@@ -138,9 +138,15 @@ export class ViewWithoutState extends Error {
  * was drawn in and the camera it was drawn from. A view is drawn in the state its picture shows or not at all:
  * where the record does not say the state (a page built before the key), where the view names none, or where the
  * record's tick is not the state's, this throws ViewWithoutState and the caller writes nothing.
- * Returns { id, state: { preset, tick }, camera: { key, area } | null, note }.
+ * `tickAsked` is the tick of `--tick`, or null where none was asked (the lead's rulings of 3:21 and 3:37 PM MT,
+ * Dec 3, 2026): the view's own preset stepped to that tick. Such a still is kept only where the page's record says
+ * the tick asked for, that it drew that tick, and whether it is the state's (`ofState`); a page that takes no tick
+ * drew the state's own and gives no still. Without a tick asked, a record that says a tick was asked, or that it
+ * is not of the state, gives none either.
+ * Returns { id, state: { preset, tick }, camera: { key, area } | null, note, tick, tickAsked, ofState }: `tick` is
+ * the one drawn, and `ofState` is true only where that is the tick the state names.
  */
-export function viewStill(record, view) {
+export function viewStill(record, view, { tickAsked = null } = {}) {
   if (!record || typeof record !== 'object' || !Object.hasOwn(record, 'state')) {
     throw new ViewWithoutState(`The page's record of the still of "${view}" does not say which state of the world it shows: its build is older than the state of a view (views.${view}.state). No still is written. For the walker at a preset give --preset <preset> in place of --view.`);
   }
@@ -152,7 +158,19 @@ export function viewStill(record, view) {
   if (typeof state !== 'object' || typeof state.preset !== 'string' || !state.preset || !Number.isInteger(state.tick) || state.tick < 0) {
     throw new ViewWithoutState(`The page's record of the still of "${view}" holds a state that is no { preset, tick }: ${JSON.stringify(state)}. No still is written.`);
   }
-  if (record.tick !== state.tick) throw new ViewWithoutState(`The page says the still of "${view}" stands at tick ${String(record.tick)}, and the state it names is the preset ${state.preset} at tick ${state.tick}. No still is written.`);
   const camera = record.camera && typeof record.camera === 'object' ? { key: record.camera.key ?? null, area: record.camera.area ?? null } : null;
-  return { id: view, state: { preset: state.preset, tick: state.tick }, camera, note: typeof record.note === 'string' ? record.note : null };
+  const said = { id: view, state: { preset: state.preset, tick: state.tick }, camera, note: typeof record.note === 'string' ? record.note : null };
+  if (tickAsked === null) {
+    if (record.tickAsked !== undefined && record.tickAsked !== null) throw new ViewWithoutState(`The page says a tick was asked for the still of "${view}" (tick ${String(record.tickAsked)}), and none was. No still is written.`);
+    if (record.ofState !== undefined && record.ofState !== true) throw new ViewWithoutState(`The page says the still of "${view}" is not of the state the view names (ofState ${String(record.ofState)}), and no tick was asked. No still is written.`);
+    if (record.tick !== state.tick) throw new ViewWithoutState(`The page says the still of "${view}" stands at tick ${String(record.tick)}, and the state it names is the preset ${state.preset} at tick ${state.tick}. No still is written.`);
+    return { ...said, tick: state.tick, tickAsked: null, ofState: true };
+  }
+  if (!Object.hasOwn(record, 'tickAsked') || !Object.hasOwn(record, 'ofState')) {
+    throw new ViewWithoutState(`The page's record of the still of "${view}" says nothing of a tick asked for (no tickAsked, no ofState): its build is older than the tick of a still, and it drew the view's own state${Number.isInteger(record.tick) ? `, tick ${record.tick}` : ''}, not tick ${tickAsked}. No still is written.`);
+  }
+  if (record.tickAsked !== tickAsked) throw new ViewWithoutState(`Tick ${tickAsked} was asked for the still of "${view}", and the page says the tick asked was ${String(record.tickAsked)}. No still is written.`);
+  if (record.tick !== tickAsked) throw new ViewWithoutState(`Tick ${tickAsked} was asked for the still of "${view}", and the page says it drew tick ${String(record.tick)}. No still is written.`);
+  if (record.ofState !== (tickAsked === state.tick)) throw new ViewWithoutState(`The page says of the still of "${view}" at tick ${tickAsked} that ofState is ${String(record.ofState)}, and the state the view names is the preset ${state.preset} at tick ${state.tick}: the two do not agree. No still is written.`);
+  return { ...said, tick: tickAsked, tickAsked, ofState: record.ofState };
 }

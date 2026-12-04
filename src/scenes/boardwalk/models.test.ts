@@ -15,7 +15,7 @@ interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[];
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }>; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string; noStop?: string[] } }>; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
 const tablePath = config.units[UNIT].build.models;
@@ -449,6 +449,37 @@ describe('the built models of the boardwalk', () => {
       expect(max[0], thing.file).toBeLessThanOrEqual(gaps.bounds.x[1]);
       expect(min[2], thing.file).toBeGreaterThanOrEqual(gaps.bounds.z[0]);
       expect(max[2], thing.file).toBeLessThanOrEqual(gaps.bounds.z[1]);
+    }
+  });
+
+  it('carries the foot of a thing that lies across the planks and stops no body down into the water beside the deck, and none of it under the planks', () => {
+    // Addendum 012, rule 1: the model may carry the foot below the deck's edge, outside the layout's box, as the picture of the broken end shows it.
+    // The foot comes up out of the water at the deck's side: under the water's level the model lies beside every floor of the layout, never below one.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const named = config.units[UNIT].build.noStop ?? [];
+    const lying = area.solids.filter((solid) => named.includes(solid.name) && onFloor(solid.centre[0], solid.centre[2]));
+    expect(lying.length).toBeGreaterThan(0);
+    for (const solid of lying) {
+      const mine = things.filter((t) => t.part === `${UNIT}.${slug(solid.name)}`);
+      expect(mine.length, solid.name).toBeGreaterThan(0);
+      for (const thing of mine) {
+        const tris = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+        let wet = 0; let under = 0; let dry = 0;
+        for (let i = 0; i < tris.length; i += 3) {
+          if (tris[i + 1] >= area.water_level_y) { dry += 1; continue; }
+          wet += 1;
+          if (onFloor(tris[i], tris[i + 2])) under += 1;
+        }
+        expect(wet, `${thing.file}: corners of its triangles under the water`).toBeGreaterThan(0);
+        expect(under, `${thing.file}: corners under the water that lie below a floor`).toBe(0);
+        // Most of it still lies on the planks, where the layout has it.
+        expect(dry, thing.file).toBeGreaterThan(wet);
+      }
     }
   });
 

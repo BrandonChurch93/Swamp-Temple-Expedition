@@ -16,7 +16,7 @@
 import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
 import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
-import { gatherParts, partsSettings, registerText, standInState, statesOf } from './parts-core.mjs';
+import { ADDENDA, gatherParts, isEnded, partsSettings, registerText, standInState, statesOf } from './parts-core.mjs';
 import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
 import { WORLD_ADDRESS } from './preset-core.mjs';
@@ -548,11 +548,18 @@ export function worldDeterminismLine(ctx) {
   return runTool(ctx, 'determinism', ['--scene', WORLD_ADDRESS.scene, '--take', take], said);
 }
 
-// The line "every part registered", as the manager ruled it on Dec 3, 2026, 5:49 PM MT (the lead's note n1810): "The
-// line passes when every part has its row, every mark is one of the three, every `built` row holds by rule 54 of addendum
-// 005 and passes its rule 56, and every `fallback` row is one by the fallback chain." "It fails on a part without a row
-// and on a `built` row that fails rule 56." What a row must hold is read by parts-core.mjs, the same check as npm run
-// parts; here git is asked which files it tracks, once and only where a built row stands, and no answer is a fault.
+// The line "every part registered" (kit/08-BUILD-ORDER.md, Phase 2), as addendum 014, rule 6, reads it whole: it
+// passes "when every part has its row and every row's state is `stand-in`, `built` or `fallback`", and "only if every
+// `built` row also holds by rule 54 and passes rule 56, and every `fallback` row is one by the fallback chain". It
+// fails "on a part without a row, on a state that is none of the three, on a `built` row that does not hold by rule 54
+// or fails rule 56, and on a `fallback` row that is none by the fallback chain". "A mark stands beside a row's state
+// and is no state": a row that carries the mark of the stop's frames (kit/05-ARCHITECTURE.md, Placeholders) or of an
+// ended part (addendum 012, rule 7) "as those two have it does not fail for its mark". (The manager's mail of Dec 3,
+// 2026, 5:49 PM MT, the lead's note n1810, read the line so for the three states, which it called marks.)
+// What a row must hold is read by parts-core.mjs, the same check as npm run parts; here git is asked which files it
+// tracks, once and only where a built row stands, and no answer is a fault. A row that carries the mark of an ended
+// part is counted apart and in no state's count (addendum 012, rule 7); the same check as npm run parts says whether
+// its mark stands as that rule has it: a row of which no kept record lists the stand-ins fails.
 export function partsLine(ctx) {
   const settings = partsSettings(ctx.config);
   const under = (path) => ctx.list(path);
@@ -567,6 +574,18 @@ export function partsLine(ctx) {
   };
   const repo = {
     tracked,
+    trackedUnder: (folder) => (tracked(folder) === null ? null : [...known].filter((path) => path.startsWith(`${folder}/`)).sort()),
+    behindHead: (commit) => {
+      let got = null;
+      try { got = ctx.run('git', ['merge-base', '--is-ancestor', `${commit}^{commit}`, 'HEAD']); } catch { got = null; }
+      if (!got || typeof got.code !== 'number') return null;
+      return got.code === 0;
+    },
+    within: (commit, of) => {
+      let got = null;
+      try { got = ctx.run('git', ['merge-base', '--is-ancestor', `${commit}^{commit}`, `${of}^{commit}`]); } catch { got = null; }
+      return got && got.code === 0 ? true : got && got.code === 1 ? false : null;
+    },
     exists: (path) => ctx.read(path) !== null,
     isFolder: (path) => under(path).length > 0,
     read: (path) => ctx.read(path),
@@ -584,8 +603,14 @@ export function partsLine(ctx) {
   const rows = Object.entries(got.register.units).flatMap(([unit, body]) => body.parts.map((row) => ({ unit, ...row })));
   const empty = settings.units.filter((unit) => !rows.some((row) => row.unit === unit));
   if (empty.length) return fail(`a unit lists no part: ${empty.join(', ')}`);
-  const counts = statesOf(settings).map((state) => `${rows.filter((row) => row.state === state).length} \`${state}\``).join(', ');
-  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand`);
+  const live = rows.filter((row) => !isEnded(settings, row));
+  const counts = statesOf(settings).map((state) => `${live.filter((row) => row.state === state).length} \`${state}\``).join(', ');
+  const ended = rows.length - live.length;
+  // A mark stands beside a row's state and is no state (addendum 014, rule 6): the rows that carry one are named, and none fails for it.
+  const marked = settings.marks.map((mark) => [mark, live.filter((row) => row.mark === mark).length]).filter(([, n]) => n > 0);
+  const markedSays = marked.length === 0 ? '' : `; ${marked.map(([mark, n]) => `${n} row(s) carry the mark \`${mark}\``).join(', ')} beside their state, which fails no row`;
+  const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart: each is ended by name in the addendum it gives, its commit lies behind the head, its id stands in no tracked file of the source but its own list, the layout holds no solid of its name and leaves nothing open for it, and the newest kept record that lists the stand-ins of its unit holds none of them among the stand-ins it was drawn from (addendum 012, rule 7); the first: ${short(got.ended.lines[0]?.says ?? '', 200)}`;
+  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row's state is one of the ${statesOf(settings).length} and holds what that state asks (addendum 014, rule 6; addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand${markedSays}${endedSays}`);
 }
 
 export function judgedLine(ctx) {
@@ -676,8 +701,8 @@ const phase2 = [
 // says what it waits for; one that is there and wrong reads FAIL.
 
 const PROGRESS = 'kit/PROGRESS.md';
-/** Where the addenda lie (kit/00-README.md, Which file wins). A path of the kit, like the build order's own: no key of the config holds it. */
-export const ADDENDA = 'kit/addenda';
+/** Where the addenda lie (kit/00-README.md, Which file wins): parts-core.mjs holds the path, a path of the kit that no key of the config holds. */
+export { ADDENDA };
 /** The two words of the kit's sentence on the Look lock that every such section holds: "settings, what worked and its cost". */
 const LOOK_LOCK_WORDS = ['settings', 'cost'];
 /** A number with its word, as kit/PROGRESS.md, Units, writes one: "6, clear". */
@@ -782,6 +807,8 @@ export function comparisonLine(ctx) {
       const got = made.still?.state ?? null;
       if (made.still?.view !== id || !got) return `${record.kept}: the record of its still does not say that it is of ${id} and in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes both)`;
       if (got.preset !== want.preset || got.tick !== want.tick) return `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}`;
+      // Only a still whose own record says it was drawn in the state its view names is judged (the lead's ruling of Dec 3, 2026, 7:19 PM MT).
+      if (made.still.ofState !== true) return `${record.kept}: the record of its still does not say that it was drawn in the state its view names (still.ofState is ${made.still.ofState === false ? 'false: a working still, never the judged one' : 'not there: the still was drawn before that word'}); draw it again (npm run still -- --scene <scene> --view ${id})`;
       return null;
     });
     const good = why.indexOf(null);
@@ -886,6 +913,54 @@ export function placedViewsLine(ctx) {
   return pass(`recorded under "${heading}" of ${file}, each with its place: ${fine.join('; ')}`);
 }
 
+/**
+ * What a unit's sheet is made from (`kit/08-BUILD-ORDER.md`, Phase 3: "the unit's rows of `kit/02-SUBJECT.md` ..., its views, its keys and any
+ * picture of `keysPending`, its settled points, and its area in `world/layout.json`"), read at the sheet's last commit and in the tree.
+ * The files are the ones the sheet itself cites at the head of a line. A file of words is held whole, byte for byte: the sheet copies its
+ * lines by their numbers, so a line that moved changes the sheet. The config and the layout are held by value in the parts the sheet copies,
+ * the unit's own `build` left out as the sheet leaves it out. What cannot be read counts as changed: the line never passes by silence.
+ */
+function sheetSourcesSince(ctx, { file, sheet, unit }) {
+  const got = ctx.run('git', ['rev-list', '-1', 'HEAD', '--', file]);
+  const commit = got.code === 0 ? String(got.out).trim().split('\n')[0] : '';
+  if (!/^[0-9a-f]{7,40}$/.test(commit)) return { commit: null, same: [], changed: [`git does not give the last commit of ${file}`] };
+  const then = (path) => { const was = ctx.run('git', ['show', `${commit}:${path}`]); return was.code === 0 ? String(was.out) : null; };
+  const cited = [...new Set(sheet.split('\n').map((r) => (r.match(/^`([^`\s]+\.[a-z]+)`[,:]/) || [])[1]).filter(Boolean))].sort();
+  const same = []; const changed = [];
+  if (cited.length === 0) changed.push(`${file} cites no file at the head of a line, so what it is made from cannot be read`);
+  const json = (text) => { try { return JSON.parse(text); } catch { return null; } };
+  const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const layoutFile = ctx.config.world?.layout?.path;
+  for (const path of cited) {
+    const now = ctx.read(path); const was = then(path);
+    if (now === null || was === null) { changed.push(`${path} cannot be read ${now === null ? 'in the tree' : `at ${commit.slice(0, 7)}`}`); continue; }
+    if (!/\.json$/.test(path)) { (now === was ? same : changed).push(now === was ? `${path} the same bytes` : `${path} (its bytes differ)`); continue; }
+    const a = json(was); const b = json(now);
+    if (a === null || b === null) { changed.push(`${path} does not parse`); continue; }
+    const parts = [];
+    if (path === layoutFile) {
+      const area = (doc) => (doc.areas || []).find((x) => String(x.id) === String(ctx.config.units[unit]?.area)) ?? null;
+      parts.push(['differences', a.differences, b.differences], [`area ${ctx.config.units[unit]?.area}`, area(a), area(b)]);
+      if (area(b) === null) { changed.push(`${path} has no area ${ctx.config.units[unit]?.area}`); continue; }
+    } else if (b.units && b.units[unit]) {
+      const own = (doc) => { const { build, ...rest } = doc.units?.[unit] ?? {}; return rest; };
+      parts.push([`units.${unit} without build`, own(a), own(b)]);
+      // Its views are the ones the sheet cites and the ones that name the unit; its keys are the ones the sheet cites and the unit names.
+      const ids = (pattern) => [...sheet.matchAll(pattern)].map((m) => m[1]);
+      const views = (doc) => { const all = doc.views ?? {}; const mine = new Set([...ids(/`views\["([^"]+)"\]`/g), ...Object.keys(a.views ?? {}).filter((id) => a.views[id]?.unit === unit), ...Object.keys(b.views ?? {}).filter((id) => b.views[id]?.unit === unit)]); return [...mine].sort().map((id) => [id, all[id] ?? null]); };
+      const keys = (doc) => { const mine = new Set([...ids(/`keys\.([^`\s]+)`/g), ...(a.units?.[unit]?.keys ?? []), ...(b.units?.[unit]?.keys ?? []), ...(a.units?.[unit]?.pending ?? []), ...(b.units?.[unit]?.pending ?? [])]); return [...mine].sort().map((id) => [id, doc.keys?.[id] ?? null]); };
+      const was = { views: new Map(views(a)), keys: new Map(keys(a)) };
+      for (const [id, view] of views(b)) parts.push([`views["${id}"]`, was.views.get(id), view]);
+      for (const [id, key] of keys(b)) parts.push([`keys.${id}`, was.keys.get(id), key]);
+      for (const key of ['keysPending', 'settled']) parts.push([key, a[key], b[key]]);
+    } else { changed.push(`${path} is neither the config nor the layout, so the check does not know what the sheet copies from it`); continue; }
+    const moved = parts.filter(([, x, y]) => !equal(x, y)).map(([name]) => name);
+    if (moved.length) changed.push(`${path}: ${moved.join(', ')}`);
+    else same.push(`${path}: ${parts.map(([name]) => name).join(', ')} the same by value`);
+  }
+  return { commit: commit.slice(0, 7), same, changed };
+}
+
 export function sheetLine(ctx) {
   const unit = lookSampleUnit(ctx.config);
   const text = phase3Text(ctx);
@@ -907,7 +982,14 @@ export function sheetLine(ctx) {
   const names = (text) => text.includes(`\`${unit}\``) || (name !== '' && text.toLowerCase().includes(name));
   const naming = ctx.list(ADDENDA).filter((f) => /\/\d+[^/]*\.md$/.test(f) && names(ctx.read(f) || '')).sort();
   const newer = naming.filter((f) => (when(f) ?? Infinity) > made);
-  if (newer.length) return fail(`${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit: the sheet is made again after any addendum that names the unit`);
+  if (newer.length) {
+    // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes. No command of the build
+    // writes the sheet (its owner's script does), so the check reads what the sheet is made from, at the sheet's last commit and in the tree.
+    const since = sheetSourcesSince(ctx, { file, sheet, unit });
+    const older = `${file} is older than ${newer.join(', ')}, which name${newer.length === 1 ? 's' : ''} the unit`;
+    if (since.changed.length) return fail(`${older}, and since its last commit ${since.commit ?? '(not found)'} this has changed: ${since.changed.join('; ')}: the sheet is made again after any addendum that names the unit`);
+    return pass(`${file} holds the ${sections.length} sections the kit names; ${older}, and nothing the sheet is made from has changed since its last commit ${since.commit}, so made again it would hold the same lines: ${since.same.join('; ')}`);
+  }
   return pass(`${file} holds the ${sections.length} sections the kit names; committed after the ${naming.length} addend${naming.length === 1 ? 'um' : 'a'} that name${naming.length === 1 ? 's' : ''} \`${unit}\``);
 }
 
@@ -945,7 +1027,8 @@ function stopStandIns(ctx, stop) {
   const unit = lookSampleUnit(ctx.config);
   let register;
   try { register = JSON.parse(ctx.read(settings.register)); } catch { return fail(`${settings.register} is missing or cannot be read as JSON`); }
-  const rows = Object.entries(register?.units ?? {}).flatMap(([of, body]) => (body.parts ?? []).map((row) => ({ ...row, unit: of })));
+  // A row that carries the mark of an ended part is passed over here (addendum 012, rule 7): the line "every part registered" holds its mark to the rule.
+  const rows = Object.entries(register?.units ?? {}).flatMap(([of, body]) => (body.parts ?? []).map((row) => ({ ...row, unit: of }))).filter((row) => !isEnded(settings, row));
   const standIn = standInState(settings);
   const own = rows.filter((row) => row.unit === unit);
   if (own.length === 0) return fail(`${settings.register} lists no part of \`${unit}\``);

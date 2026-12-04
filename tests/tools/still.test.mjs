@@ -55,8 +55,9 @@ function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null }
       return answer ? answer(said) : said;
     },
     async drawFrame(session, index) { calls.push({ call: 'drawFrame', index }); return drawnOf(session); },
-    // `stillSays(view)` is what the page's record of a still holds beside the rest: its view, tick, camera and state.
-    async drawStill(session, { view }) { calls.push({ call: 'drawStill', view }); const drawn = drawnOf(session); return stillSays ? { ...drawn, record: { ...drawn.record, ...stillSays(view) } } : drawn; },
+    // `stillSays(view, tick)` is what the page's record of a still holds beside the rest: its view, tick, camera and
+    // state. `tick` is in the call only where the tool handed one on.
+    async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); return stillSays ? { ...drawn, record: { ...drawn.record, ...stillSays(view, tick) } } : drawn; },
     recordOf: (session, extra) => ({ tool: 'still', ...extra }),
     standInTake: (c) => ({ preset: START_PRESET, seed: c.seed, inputs: [] }),
     writeOut(file, data) { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); calls.push({ call: 'writeOut', file }); return file; },
@@ -176,10 +177,10 @@ describe('npm run still -- --scene world --preset <preset>', () => {
     expect(page.sessions.every((s) => s.closed)).toBe(true);
   });
 
-  it('refuses a flag it does not know before a page is opened, and says of --tick whose the tick is', async () => {
+  it('refuses a flag it does not know before a page is opened', async () => {
     const page = pageOf();
     const [judged] = Object.keys(config.views);
-    await expect(still(page, { scene: WORLD_ADDRESS.scene, view: judged, tick: '470' })).rejects.toThrow(/still does not know --tick\. Its flags are: --view, .*no still takes a tick\. Nothing was drawn\./);
+    await expect(still(page, { scene: WORLD_ADDRESS.scene, view: judged, tik: '470' })).rejects.toThrow(/still does not know --tik\. Its flags are: --view, [^.]*--tick\. Nothing was drawn\./);
     await expect(still(page, { scene: WORLD_ADDRESS.scene, preset: unit, frmae: '3', seeed: '2' })).rejects.toThrow(/still does not know --frmae, --seeed\. Its flags are: [^.]*\. Nothing was drawn\./);
     expect(did(page, 'openShowcase')).toEqual([]);
     expect([...did(page, 'drawFrame'), ...did(page, 'drawStill'), ...did(page, 'writeOut')]).toEqual([]);
@@ -222,7 +223,7 @@ describe('npm run still -- --scene world --view <view>', () => {
     expect(did(page, 'drawFrame')).toEqual([]);
     expect(did(page, 'drawStill')).toEqual([{ call: 'drawStill', view: judged }]);
     expect(made.record.what).toBe('one view of the world, in the state the view names');
-    expect(made.record.view).toEqual({ id: judged, state, camera: { key: camera.key, area: camera.area }, note: expect.any(String) });
+    expect(made.record.view).toEqual({ id: judged, state, camera: { key: camera.key, area: camera.area }, note: expect.any(String), tick: state.tick, tickAsked: null, ofState: true });
     expect(made.record.drawn.state).toEqual(state);
     expect(made.record.take).toBe(null);
     expect(made.record.world).toMatchObject({ address: { scene: WORLD_ADDRESS.scene }, preset: null });
@@ -266,5 +267,111 @@ describe('npm run still -- --scene world --view <view>', () => {
     expect(made.record.what).toBe('one view');
     expect(made.record.view).toBe(null);
     expect(() => viewStill(made.record.drawn, judged)).toThrow(ViewWithoutState);
+  });
+});
+
+// npm run still -- --scene world --view <view> --tick <n>: the view with the world stepped to a tick asked for, in
+// place of the tick its state names (the lead's rulings of 3:21 and 3:37 PM MT, Dec 3, 2026). A working still for
+// choosing a tick, never the judged one: the record, the file's name and the printed line say so.
+describe('npm run still -- --scene world --view <view> --tick <n>', () => {
+  const [judged] = Object.keys(config.views);
+  const camera = { key: config.views[judged].beside, area: config.units[config.views[judged].unit]?.area ?? 'an area', p: [0, 1, 2], lookAt: [0, 1, 0], vfovDeg: 40 };
+  const state = { preset: units[1], tick: 12 };
+  const other = state.tick + 467;
+  // The page as src/capture/interface.ts answers: `tick` is the one drawn, `state` stays the view's own.
+  const says = (more = {}) => (view, tick) => ({ kind: 'still', view, tick: tick ?? state.tick, camera, state, tickAsked: tick ?? null, ofState: tick === undefined || tick === state.tick, note: 'From the camera of the key.', ...more });
+  const world = { scene: WORLD_ADDRESS.scene, view: judged };
+  const size = `${config.formats.sceneStill.width}x${config.formats.sceneStill.height}`;
+
+  it('hands the tick on as a number and writes a working still: the record, the name and the line say it is not the state', async () => {
+    const page = pageOf({ stillSays: says() });
+    const lines = [];
+    // The command line gives the tick as text; the page takes a number alone.
+    const made = await runStill({ flags: { out, ...world, tick: String(other) }, config, capture: page, say: (line) => lines.push(line) });
+    expect(did(page, 'drawStill')).toEqual([{ call: 'drawStill', view: judged, tick: other }]);
+    expect(did(page, 'loadTake')).toEqual([]);
+    expect(made.record.what).toBe('one view of the world at a tick asked for, NOT the state the view names: a working still, never the judged one');
+    expect(made.record.view).toEqual({ id: judged, state, camera: { key: camera.key, area: camera.area }, note: expect.any(String), tick: other, tickAsked: other, ofState: false });
+    const onDisk = JSON.parse(readFileSync(out.replace(/\.png$/, '.json'), 'utf8'));
+    expect(onDisk.view).toMatchObject({ tick: other, tickAsked: other, ofState: false, state });
+    expect(onDisk.drawn).toMatchObject({ tick: other, tickAsked: other, ofState: false });
+    const said = lines.join('\n');
+    expect(said).toContain(`the view ${judged} at tick ${other}, the tick asked for: NOT the state the view names, which is the preset ${state.preset} at tick ${state.tick}. A working still, never the judged one`);
+    expect(said).not.toContain('in the state it names');
+  });
+
+  it('puts the tick into the file\'s name, so a working still never lies where the judged one does', async () => {
+    const names = async (flags) => {
+      const page = pageOf({ stillSays: says() });
+      // Nothing is written by this page: only where the tool would write is read.
+      page.writeOut = (file) => { page.calls.push({ call: 'writeOut', file }); return file; };
+      await runStill({ flags: { ...world, tier: 'rough', ...flags }, config, capture: page, say: () => undefined });
+      return did(page, 'writeOut').map((c) => c.file);
+    };
+    const stills = rootPath('out', 'work', 'stills');
+    expect(await names({ tick: String(other) })).toEqual([join(stills, `view-${judged}-tick-${other}-rough-${size}.png`), join(stills, `view-${judged}-tick-${other}-rough-${size}.json`)]);
+    expect(await names({})).toEqual([join(stills, `view-${judged}-rough-${size}.png`), join(stills, `view-${judged}-rough-${size}.json`)]);
+    // The state's own tick, asked for, is of the state by the page's word; its name carries the tick all the same.
+    expect(await names({ tick: String(state.tick) })).toEqual([join(stills, `view-${judged}-tick-${state.tick}-rough-${size}.png`), join(stills, `view-${judged}-tick-${state.tick}-rough-${size}.json`)]);
+  });
+
+  it('says of the state\'s own tick, asked for, that it is the state; and asks the page as before where no tick is asked', async () => {
+    const same = pageOf({ stillSays: says() });
+    const lines = [];
+    const made = await runStill({ flags: { out, ...world, tick: String(state.tick) }, config, capture: same, say: (line) => lines.push(line) });
+    expect(did(same, 'drawStill')).toEqual([{ call: 'drawStill', view: judged, tick: state.tick }]);
+    expect(made.record.what).toBe('one view of the world, in the state the view names');
+    expect(made.record.view).toMatchObject({ tick: state.tick, tickAsked: state.tick, ofState: true });
+    expect(lines.join('\n')).toContain(`in the state it names: the preset ${state.preset} at tick ${state.tick}, which is the tick asked for`);
+    const none = pageOf({ stillSays: says() });
+    const plain = await still(none, world);
+    expect(did(none, 'drawStill')).toEqual([{ call: 'drawStill', view: judged }]);
+    expect(plain.record.view).toMatchObject({ tick: state.tick, tickAsked: null, ofState: true });
+  });
+
+  it('refuses, before a page is opened, a tick that is no whole number of 0 or more, and a tick beside a preset, a frame or a take', async () => {
+    const page = pageOf({ stillSays: says() });
+    for (const word of [true, '', '4.5', '-1', 'soon', '1e2', ' 7', 4.5, -1, '99999999999999999999']) {
+      await expect(still(page, { ...world, tick: word })).rejects.toThrow(/--tick takes a whole number of 0 or more, and was given .*Nothing was drawn\./);
+    }
+    await expect(still(page, { scene: WORLD_ADDRESS.scene, tick: '5' })).rejects.toThrow(/--tick steps the world of a view to a tick: give it with --scene <scene> --view <view> alone/);
+    await expect(still(page, { scene: WORLD_ADDRESS.scene, preset: unit, tick: '5' })).rejects.toThrow(/--tick steps the world of a view to a tick/);
+    await expect(still(page, { ...world, frame: '3', tick: '5' })).rejects.toThrow(/--tick steps the world of a view to a tick/);
+    await expect(still(page, { ...world, take: 'x.json', tick: '5' })).rejects.toThrow(/--tick steps the world of a view to a tick/);
+    expect(did(page, 'openShowcase')).toEqual([]);
+    expect(did(page, 'writeOut')).toEqual([]);
+  });
+
+  it('refuses a tick on a page that does not draw the world: the heavy test scene has no such state', async () => {
+    const page = pageOf({ stillSays: says() });
+    await expect(still(page, { view: judged, tick: '5' })).rejects.toThrow(/--tick 5 steps the state of the world, and the page was not asked for the world\. Give --scene with it: the page reaches its scenes by scene=world \(world\), scene=testscene \(testscene\)\. Nothing was drawn\./);
+    await expect(still(page, { scene: 'testscene', view: judged, tick: '5' })).rejects.toThrow(/draws the scene "testscene", which has no such state/);
+    expect([...did(page, 'drawStill'), ...did(page, 'drawFrame'), ...did(page, 'writeOut')]).toEqual([]);
+    expect(page.sessions).toHaveLength(2);
+    expect(page.sessions.every((s) => s.closed)).toBe(true);
+  });
+
+  it('writes no still where the page\'s record does not say the tick asked for, the tick drawn and whether it is the state\'s', async () => {
+    const before = (view) => ({ kind: 'still', view, tick: state.tick, camera, state, note: 'A page built before the tick of a still.' });
+    const cases = [
+      // [what the page says, the tick asked or none, the words of the refusal]
+      [before, String(other), new RegExp(`says nothing of a tick asked for \\(no tickAsked, no ofState\\): its build is older than the tick of a still, and it drew the view's own state, tick ${state.tick}, not tick ${other}\\. No still is written`)],
+      [says({ tickAsked: other + 1 }), String(other), new RegExp(`Tick ${other} was asked for the still of "[\\w.]+", and the page says the tick asked was ${other + 1}`)],
+      [says({ tick: state.tick }), String(other), new RegExp(`Tick ${other} was asked for the still of "[\\w.]+", and the page says it drew tick ${state.tick}`)],
+      [says({ ofState: true }), String(other), /ofState is true, and the state the view names is .*the two do not agree/],
+      [says({ ofState: false }), String(state.tick), /ofState is false, and the state the view names is .*the two do not agree/],
+      [says({ ofState: null }), String(other), /ofState is null/],
+      [says({ tickAsked: other }), null, new RegExp(`says a tick was asked for the still of "[\\w.]+" \\(tick ${other}\\), and none was`)],
+      [says({ ofState: false }), null, /is not of the state the view names \(ofState false\), and no tick was asked/],
+    ];
+    for (const [stillSays, tick, words] of cases) {
+      const page = pageOf({ stillSays });
+      const failed = await still(page, { ...world, ...(tick !== null ? { tick } : {}) }).catch((error) => error);
+      expect(failed).toBeInstanceOf(ViewWithoutState);
+      expect(failed.message).toMatch(words);
+      expect(did(page, 'writeOut')).toEqual([]);
+      expect(existsSync(out)).toBe(false);
+      expect(page.sessions.every((s) => s.closed)).toBe(true);
+    }
   });
 });

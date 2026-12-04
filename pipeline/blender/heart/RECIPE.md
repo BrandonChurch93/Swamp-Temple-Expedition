@@ -2,7 +2,7 @@
 
 Written Dec 3, 2026, 4:05 PM MT, by `scenes_far_builder`. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
 
-A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 PM MT). The page draws the crown as one grey stand-in (`src/scenes/heart/crown.ts`); the made file is not handed to the page yet. The made files lie in `public/models/heart/` with their table `models.json` (the config's `units.heart.build.models`), with a row in `ASSETS.md`, on the lead's word of Dec 3, 2026, 4:21 PM MT; this recipe lies here, and the script only on the bake branch.
+A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 PM MT). The manager ruled since (Dec 3, 2026, 5:04 PM MT; the lead's note of 5:28 PM MT): "`LOOK` is no target for the heart's crown"; the crown's targets are the pictures the config names for the unit (`units.heart.keys`). The script and take 6's file are left as they are, so that the file is made again from the commit named below. The page draws the crown as one grey stand-in (`src/scenes/heart/crown.ts`); the made file is not handed to the page yet. The made files lie in `public/models/heart/` with their table `models.json` (the config's `units.heart.build.models`), with a row in `ASSETS.md`, on the lead's word of Dec 3, 2026, 4:21 PM MT; this recipe lies here, and the script only on the bake branch.
 
 ## Where the script lies
 
@@ -10,7 +10,7 @@ The script imports `bpy`, so it is not on this branch. It lies on the branch `ag
 
 - branch `agent/scenes-far-bake`, commit `c58d7b0` (take 6: the leaves as many small flat pieces on twigs; take 5 was `a497a58` with the shape numbers of `9c4a423`, take 4 `ef8d4a1`)
 - `pipeline/blender/heart/build.py`: the script
-- `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED
+- `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED (read before the manager's ruling; they stand as the build's starting numbers and rest on no target)
 
 ## What it reads
 
@@ -19,7 +19,7 @@ The script imports `bpy`, so it is not on this branch. It lies on the branch `ag
 ## Where the crown's top, width and lower edge come from
 
 - Top: the top of the layout's trunk, which is the top of the heart's bounds. The layout's note on the trunk says that height is CHOSEN so that the crown shows above the temple front from the causeway.
-- Width and lower edge: read off `LOOK` by eye, unmarked, as three shares of the frame (`crown.inLook` in `shapes.json`: left and right of the width, the lowest leaves from the top; ESTIMATED), and carried by the camera the layout gives `LOOK` to the upright plane through the trunk's axis. The script writes what that gives, in metres, into `models.json` (`crown`), with what it then built (`crown.built`).
+- Width and lower edge: the build's starting numbers. Before the manager's ruling of Dec 3, 2026, 5:04 PM MT they were read off `LOOK` by eye, unmarked, as three shares of the frame (`crown.inLook` in `shapes.json`: left and right of the width, the lowest leaves from the top; ESTIMATED), and carried by the camera the layout gives `LOOK` to the upright plane through the trunk's axis. The script writes what that gives, in metres, into `models.json` (`crown`), with what it then built (`crown.built`). Since that ruling `LOOK` is no target for them. MEASURED by code from the layout (Dec 3, 2026): the camera of the unit's judged view (`views.heart.test`, the camera of `S12`) sees the trunk only up to about y 2.6 m on the trunk's axis, so that picture gives neither the width nor the lower edge; where they come from next is the lead's to rule.
 - No point and no solid of the layout moves. The crown is no solid: it stops nobody.
 
 ## The command

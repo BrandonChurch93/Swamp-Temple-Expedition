@@ -177,7 +177,14 @@ export function layoutFaults(unit: string, list: DrawList): string[] {
   return faults;
 }
 
-interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] } }[] }
+interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] }; ended?: { addendum: string; rule: number; commit: string } }[] }
+
+/**
+ * A part that an addendum of the manager's ended by name (kit/addenda, addendum 012, rule 7): its row stays in the
+ * folder's list as it last stood and carries `ended` (the addendum, its rule, the commit at which the last of the
+ * part left the drawing). The tools' check holds the mark; here the row is known by what it carries.
+ */
+const isEnded = (row: { ended?: unknown }): boolean => row.ended !== undefined && row.ended !== null;
 
 /** The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. */
 export function partsFaults(unit: string, lists: readonly DrawList[]): string[] {
@@ -190,12 +197,18 @@ export function partsFaults(unit: string, lists: readonly DrawList[]): string[] 
   for (const p of file.parts) {
     if (/\s/.test(p.id) || !p.id.startsWith(`${unit}.`)) faults.push(`the id "${p.id}" has a space or is not the unit's`);
     if (!headings.has(p.method)) faults.push(`${p.id}: "${p.method}" is no heading of kit/03-METHOD.md`);
-    if (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in') faults.push(`${p.id} is not a stand-in`);
+    // An ended row stays as it last stood, whatever it was then: it is not asked to be a stand-in.
+    if (!isEnded(p) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
     if (p.madeOf.files.length === 0 || !p.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) faults.push(`${p.id}: a file it is made of is not there`);
     if (!p.name) faults.push(`${p.id} has no name`);
   }
   const drawnParts = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
-  for (const id of ids) if (!drawnParts.has(id)) faults.push(`${id} is in parts.json and is never drawn`);
+  // Turned round for an ended row: nothing draws an ended part, and one that is drawn is the fault.
+  const ended = new Set(file.parts.filter(isEnded).map((p) => p.id));
+  for (const id of ids) {
+    if (ended.has(id)) { if (drawnParts.has(id)) faults.push(`${id} is ended in parts.json and is drawn`); }
+    else if (!drawnParts.has(id)) faults.push(`${id} is in parts.json and is never drawn`);
+  }
   for (const part of drawnParts) if (!ids.includes(part)) faults.push(`${part} is drawn and is not in parts.json`);
   return faults;
 }
