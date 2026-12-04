@@ -16,10 +16,10 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
-- Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
+- Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: batch 22 (`agent/tools-batch22` `6ec4dc69`): its five ended 6:37 AM MT, one red by time, green alone; the merge is the lead's call; then batch 23; near's frames to fresh reviewers.
-- Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played at the Live address; the hosting's check refused the publish 6:18 AM MT; the lead's step. Preview 04 is drawn.
+- Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; published 6:52 AM MT, check off; `engine_builder` measures it. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks go to Brandon unopened tonight; the lead opens each and names its faults once Brandon is up.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls; the walker's own mark on the water.
-- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the head's height sheet shipped or not.
+- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -686,7 +686,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
-- Disk: 1668 MB free on the lead's machine (MEASURED Dec 4, 6:47 AM MT), under `work.freeDiskGb`; the manager has it. Long runs go to helpers' machines.
+- Disk: 1573 MB free on the lead's machine (MEASURED Dec 4, 7:17 AM MT), under `work.freeDiskGb`; the manager has it; long runs go to helpers.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The largest file the way to Brandon carries is not measured as a limit. Carried so far: a picture of 8.0 MB, a video of 6.2 MB.
@@ -1581,6 +1581,11 @@ none
 - Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
 - Dec 4, 2026, 6:37 AM MT: compaction, the hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the manager's mail sent, s2250's four pictures shared, its tick pushed; nothing taken back.
 - Dec 4, 2026, 6:45 AM MT: compaction, the hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: status s2250 sent, the hands' mail logged, three pictures kept unopened; nothing taken back.
+- Dec 4, 2026, 6:56 AM MT: compaction, the hundred-and-seventy-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the working copy published, check off; nothing taken back.
+- Dec 4, 2026, 7:03 AM MT: compaction, the hundred-and-seventy-sixth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2420's four parts written, unsent; nothing taken back.
+- Dec 4, 2026, 7:11 AM MT: compaction, the hundred-and-seventy-seventh. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: note n2421 sent to two under guard 176, three mails logged; nothing taken back.
+- Dec 4, 2026, 7:18 AM MT: compaction, the hundred-and-seventy-eighth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: four pictures copied unopened, three mails logged, note n2422 written, unsent; nothing taken back.
+- Dec 4, 2026, 7:31 AM MT: compaction, the hundred-and-seventy-ninth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: PROGRESS edited for the status, note n2430 written unsent, three mails logged; the edit undone.
 
 ## From planning (Dec 1, 2026)
 
