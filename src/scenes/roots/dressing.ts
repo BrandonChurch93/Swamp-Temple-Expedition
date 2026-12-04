@@ -11,7 +11,12 @@
 // that file in the part's row. A made file whose row does not name it is not handed in, and its thing keeps its
 // stand-in: no row is written before the page draws its part (the lead's note of Dec 3, 2026, 6:45 PM MT, point 2).
 // So stand the webs across the far end: the bake made their file, the look has no surface of its material's name
-// yet, the page leaves such a file out, and the webs stay grey until it has one.
+// yet, the page leaves such a file out, and the webs stay grey until it has one. A part of the dressing whose
+// surface the look does not hold yet waits the same way (the lead's note of Dec 4, 2026, 5:01 AM MT, point 2: the
+// pale mushrooms and the surface `pale-fungus`): the script holds its file out of the set (no file may lie under
+// public/models/ with a material the look does not dress), the bake's table names the part under `held` and says
+// in its dressing row which surface it waits for, its row in `parts.json` reads a stand-in's, and the page draws
+// nothing of it, for dressing has no stand-in.
 import { NO_TURN, type BuiltModel, type DrawList, type DrawThing } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
@@ -24,10 +29,23 @@ import rows from './parts.json';
 const UNIT = table.unit;
 
 /** One part of the dressing as the bake built it: its id and name, the layout's solid it lies against, and its box in the layout's frame, in metres. */
-export interface Dressed { part: string; name: string; at: string; min: number[]; max: number[] }
+export interface Dressed {
+  part: string; name: string; at: string; min: number[]; max: number[];
+  /** Where the part stands in groups on a floor: the box of each group. Such a part is held to its groups, not to one box against a wall. */
+  groups?: { where?: string; min: number[]; max: number[] }[];
+  /** The surface of the part's made file that the look did not hold when the bake made it: while the look has none of that name, the file is not handed in. */
+  waitsFor?: string;
+}
+
+/** How far over or under the top of the floor's box a group of the dressing may stand, in metres: a stone of the paving lies a little under that top as it is laid. */
+export const ON_FLOOR_M = 0.03;
 
 /** The bake's table: every made file of the hall, and where each part of the dressing lies. */
-export const bake: { unit: string; parts: { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }[]; maps: Record<string, never>; triangles: number; dressing: Dressed[] } = table;
+export const bake: {
+  unit: string; parts: { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }[]; maps: Record<string, never>; triangles: number; dressing: Dressed[];
+  /** The parts the script built and held out of the set: each wears a material that the look file held no surface for, so no file of it lies in the set yet. */
+  held?: { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string; waitsFor: string[] }[];
+} = table;
 
 /** One row of the bake's table: a part and its made file. */
 export type Made = (typeof bake.parts)[number];
@@ -108,7 +126,10 @@ export function clearOf(d: Dressed, a: readonly number[], b: readonly number[]):
  * on the far wall, which the layout lays past the hall's bounds, and what lies in a hole of the roof), and a part
  * that names an open place of the layout (the veil of web that hangs from a hole of the roof), meets the box of
  * the layout's entry it names instead; and the walker's way through the hall stays clear of every part by
- * half a body or more, but for one that hangs wholly over the walker's eyes.
+ * half a body or more, but for one that hangs wholly over the walker's eyes. A part that stands in groups on a
+ * floor is held group by group: each inside the hall, over the floor's solid it names, its foot on that floor's
+ * top, and the walker's way clear of each. A part that waits for a surface of the look (`waitsFor`) need not be
+ * handed in, and is then drawn as nothing; any other part with no made file handed in is a fault.
  */
 export function dressingFaults(sources: WalkSources, drawn: DrawList, bodyWidthM: number, list: readonly Dressed[] = bake.dressing): string[] {
   const faults: string[] = [];
@@ -122,7 +143,24 @@ export function dressingFaults(sources: WalkSources, drawn: DrawList, bodyWidthM
   for (const d of list) {
     if (d.part !== partId(UNIT, d.name)) faults.push(`${d.part}: its id is not the id of its name`);
     const mine = made.filter((fault) => fault.startsWith(`${d.part}: `));
-    if (mine.length > 0 || !handedIn.some((row) => row.part === d.part)) { faults.push(...mine, ...(mine.length > 0 ? [] : [`${d.part}: no made file is handed in for it`])); continue; }
+    const handed = handedIn.some((row) => row.part === d.part);
+    if (mine.length > 0 || (!handed && d.waitsFor === undefined)) { faults.push(...mine, ...(mine.length > 0 ? [] : [`${d.part}: no made file is handed in for it`])); continue; }
+    if (!handed && drawn.some((t) => partOf(t) === d.part)) faults.push(`${d.part}: it waits for the surface \"${d.waitsFor}\" and is drawn`);
+    if (d.groups !== undefined) {
+      const floor = area.solids.find((s) => s.name === d.at);
+      if (!floor || floor.size === undefined || floor.kind !== KIND.floor) { faults.push(`${d.part}: world/layout.json has no floor \"${d.at}\" for its groups to stand on`); continue; }
+      if (d.groups.length === 0) faults.push(`${d.part}: it stands in groups and has none`);
+      const top = floor.centre[1] + floor.size[1] / 2;
+      d.groups.forEach((g, n) => {
+        if ([0, 1, 2].some((k) => g.min[k] < bounds.min[k] - 1e-6 || g.max[k] > bounds.max[k] + 1e-6)) faults.push(`${d.part}: its group ${n} stands outside the hall`);
+        if ([0, 2].some((k) => g.min[k] < floor.centre[k] - floor.size![k] / 2 - 1e-6 || g.max[k] > floor.centre[k] + floor.size![k] / 2 + 1e-6)) faults.push(`${d.part}: its group ${n} does not stand over \"${d.at}\"`);
+        if (Math.abs(g.min[1] - top) > ON_FLOOR_M) faults.push(`${d.part}: the foot of its group ${n} is ${g.min[1] - top} m off the top of \"${d.at}\"`);
+        if ([0, 1, 2].some((k) => g.min[k] < d.min[k] - 1e-6 || g.max[k] > d.max[k] + 1e-6)) faults.push(`${d.part}: its group ${n} passes the part's own box`);
+        const least = Math.min(...way.slice(1).map((p, i) => clearOf({ ...d, min: g.min, max: g.max }, way[i], p)));
+        if (least < bodyWidthM / 2) faults.push(`${d.part}: the walker's way passes its group ${n} at ${least} m, nearer than half a body (${bodyWidthM / 2} m)`);
+      });
+      continue;
+    }
     const lo = d.min;
     const hi = d.max;
     const at = area.solids.find((s) => s.name === d.at);

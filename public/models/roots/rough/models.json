@@ -457,6 +457,21 @@
    "sha256": "aba83ac8a927c0aae036495d45cee7690a0fde3b3f727e1b7ebbb1249f5d7dd7"
   }
  ],
+ "held": [
+  {
+   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
+   "file": "pale-mushrooms-at-the-foot-of-the-roots.glb",
+   "materials": [
+    "pale-fungus"
+   ],
+   "triangles": 420,
+   "bytes": 23204,
+   "sha256": "cbb5b0ba772aac82e72f436636884d8adbb8abba9fa60a0be8093dc1f5dcff69",
+   "waitsFor": [
+    "pale-fungus"
+   ]
+  }
+ ],
  "maps": {},
  "triangles": 145441,
  "dressing": [
@@ -654,6 +669,76 @@
     7.1891,
     -26.3887
    ]
+  },
+  {
+   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
+   "name": "Pale mushrooms at the foot of the roots",
+   "at": "Floor slabs",
+   "waitsFor": "pale-fungus",
+   "groups": [
+    {
+     "where": "the left wall's foot, among the flares of the thick near-left trunks",
+     "min": [
+      -1.8359,
+      -0.0098,
+      -15.9939
+     ],
+     "max": [
+      -1.6296,
+      0.0974,
+      -15.5015
+     ]
+    },
+    {
+     "where": "the near left, where the roots' feet end on the floor",
+     "min": [
+      -1.8817,
+      -0.0075,
+      -14.1017
+     ],
+     "max": [
+      -1.4967,
+      0.1146,
+      -13.7541
+     ]
+    },
+    {
+     "where": "the right wall's foot, at the foot of the roots that hang before the murals",
+     "min": [
+      1.623,
+      -0.0006,
+      -17.0404
+     ],
+     "max": [
+      2.1109,
+      0.0784,
+      -16.7664
+     ]
+    },
+    {
+     "where": "the near right corner, at the wall's foot",
+     "min": [
+      1.795,
+      -0.0095,
+      -14.3644
+     ],
+     "max": [
+      2.0775,
+      0.0912,
+      -14.2147
+     ]
+    }
+   ],
+   "min": [
+    -1.8817,
+    -0.0098,
+    -17.0404
+   ],
+   "max": [
+    2.1109,
+    0.1146,
+    -13.7541
+   ]
   }
  ],
  "stone": {
@@ -722,6 +807,119 @@
    "leastOverFloorM": 3.387,
    "longestM": 3.743,
    "broughtIn": 18
+  },
+  "mushrooms": {
+   "mushrooms": 10,
+   "groups": 4,
+   "acrossM": [
+    0.0885,
+    0.1911
+   ],
+   "sizes": 10,
+   "pointsOfOtherPartsInside": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stand": [
+    {
+     "at": [
+      -1.7759,
+      -0.002,
+      -15.563
+     ],
+     "acrossM": 0.1442,
+     "tallM": 0.0727
+    },
+    {
+     "at": [
+      -1.722,
+      -0.0098,
+      -15.7601
+     ],
+     "acrossM": 0.1608,
+     "tallM": 0.1072
+    },
+    {
+     "at": [
+      -1.7839,
+      -0.0098,
+      -15.9428
+     ],
+     "acrossM": 0.1256,
+     "tallM": 0.0715
+    },
+    {
+     "at": [
+      -1.6556,
+      -0.0075,
+      -14.0297
+     ],
+     "acrossM": 0.1861,
+     "tallM": 0.0945
+    },
+    {
+     "at": [
+      -1.534,
+      -0.0075,
+      -13.8079
+     ],
+     "acrossM": 0.0885,
+     "tallM": 0.0382
+    },
+    {
+     "at": [
+      -1.7751,
+      -0.0044,
+      -13.8152
+     ],
+     "acrossM": 0.1911,
+     "tallM": 0.1189
+    },
+    {
+     "at": [
+      1.6753,
+      -0.0006,
+      -17.0066
+     ],
+     "acrossM": 0.0948,
+     "tallM": 0.0507
+    },
+    {
+     "at": [
+      2.0491,
+      -0.0006,
+      -16.8163
+     ],
+     "acrossM": 0.1097,
+     "tallM": 0.0789
+    },
+    {
+     "at": [
+      1.8578,
+      -0.0084,
+      -14.284
+     ],
+     "acrossM": 0.1327,
+     "tallM": 0.0709
+    },
+    {
+     "at": [
+      2.0077,
+      -0.0095,
+      -14.2858
+     ],
+     "acrossM": 0.1732,
+     "tallM": 0.0999
+    }
+   ]
   }
  }
 }
