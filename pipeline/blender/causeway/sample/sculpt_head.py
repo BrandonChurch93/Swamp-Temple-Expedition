@@ -282,9 +282,10 @@ def main():
     if a.export:
         import bake
         t = time.time()
-        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head", N("meshNoAreaM"))
+        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head", N("meshNoAreaM"), away=bake.away_from_the_walker(N, co, g.y0), N=N)
         bake.unwrap(lo, N)
-        print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t))
+        print("STONE'S SHEET " + bake.uv_report(lo))
+        print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
         print("SKIN", bake.skin_colour(N, g, lo, seed))
         ob.hide_render = True
@@ -292,13 +293,13 @@ def main():
         foot = footing(a.repo, solid)
         t = time.time()
         rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
-        print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
+        print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
         import fern
         t = time.time()
         fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
         print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
         glb = os.path.join(a.out, a.name + ".glb")
-        bake.export_glb([lo, rt, fn], glb)
+        bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
         if a.record:
             import hashlib

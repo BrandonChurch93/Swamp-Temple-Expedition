@@ -10,13 +10,36 @@ import bpy
 import numpy as np
 
 
-def lighter_copy(hi, target_tris, name, tiny):
+def away_from_the_walker(N, co, y0):
+    """For each point, how far it is turned away from the side the walker passes: 0 on his side, in front and behind, 1 on the far side he never comes near."""
+    side, c0, c1 = N("thinAway")[:3]  # where round the head the walker passes (degrees, as the roots are counted), and between which cosines to that side a point counts as turned away
+    a = np.arctan2(co[:, 0], -(co[:, 1] - y0)) - np.radians(side)
+    return np.clip((c0 - np.cos(a)) / (c0 - c1), 0.0, 1.0)
+
+
+def lighter_copy(hi, target_tris, name, tiny, away=None, N=None, which=0):
+    """The lighter mesh of the file. away: for each point of hi, 0 to 1; where it is high the mesh is thinned first (the far side of the head)."""
     tris = sum(len(p.vertices) - 2 for p in hi.data.polygons)
     mod = hi.modifiers.new("lighter", "DECIMATE")
     mod.ratio = min(1.0, target_tris / tris)
+    vg = None
+    if away is not None:
+        steps, least = N("thinAway")[3:5]  # in how many steps of weight the far side is told from the near one (a count), and the weight of a point on the walker's side (a point of weight 0 is never thinned at all)
+        factor = N("thinAwayFactor")[which]  # how hard the far side is thinned before the near one (the thinning's own factor): the stone's, the roots'
+        steps = int(steps)
+        vg = hi.vertex_groups.new(name="away")
+        q = np.round(np.clip(away, 0.0, 1.0) * steps).astype(np.int64)
+        for k in range(0, steps + 1):
+            idx = np.nonzero(q == k)[0]
+            if len(idx):
+                vg.add(idx.tolist(), least + (1.0 - least) * k / steps, "REPLACE")
+        mod.vertex_group = vg.name
+        mod.vertex_group_factor = factor
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(hi.evaluated_get(dg))
     hi.modifiers.remove(mod)
+    if vg is not None:
+        hi.vertex_groups.remove(vg)
     me.name = name
     bm = bmesh.new()
     bm.from_mesh(me)
@@ -33,6 +56,22 @@ def lighter_copy(hi, target_tris, name, tiny):
     return lo
 
 
+def points_of(ob):
+    co = np.empty(len(ob.data.vertices) * 3, np.float32)
+    ob.data.vertices.foreach_get("co", co)
+    return co.reshape(-1, 3)
+
+
+def share_near(N, ob, y0):
+    """The share of a mesh's triangles that lie on the side the walker passes, in front or behind (not turned away), by their first corner."""
+    w = away_from_the_walker(N, points_of(ob), y0)
+    first = np.empty(len(ob.data.polygons), np.int32)
+    ob.data.polygons.foreach_get("loop_start", first)
+    vi = np.empty(len(ob.data.loops), np.int32)
+    ob.data.loops.foreach_get("vertex_index", vi)
+    return float((w[vi[first]] < 0.5).mean())
+
+
 def only(ob, also=()):
     bpy.ops.object.select_all(action="DESELECT")
     for o in also:
@@ -41,12 +80,40 @@ def only(ob, also=()):
     bpy.context.view_layer.objects.active = ob
 
 
-def unwrap(lo, N):
+def unwrap(lo, N, margin="uvMargin"):
+    """The mesh's one sheet of UV. margin: the name of the number that holds the gap between two islands, as a share of the sheet's side."""
     only(lo)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(N("uvAngleDeg")), island_margin=N("uvMargin"))
+    bpy.ops.uv.smart_project(angle_limit=math.radians(N("uvAngleDeg")), island_margin=N(margin))
     bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def uv_report(ob):
+    """What the unwrap came to, read from the mesh: the points the file will hold (a point on a seam counts once for
+    each island it lies in), the share of triangles laid mirrored or with no area on the sheet, the share of the
+    sheet the triangles cover if none lies over another, and how unevenly the sheet is shared out (the sheet's area
+    over the mesh's area, a triangle: the 5th and the 95th hundredth over the middle one)."""
+    me = ob.data
+    nl = len(me.loops)
+    vi = np.empty(nl, np.int64)
+    me.loops.foreach_get("vertex_index", vi)
+    uv = np.empty(nl * 2, np.float64)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    key = np.stack([vi, np.round(uv[:, 0] * 1e6).astype(np.int64), np.round(uv[:, 1] * 1e6).astype(np.int64)], 1)
+    points = len(np.unique(key, axis=0))
+    ls = np.empty(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_start", ls)
+    a, b, c = uv[ls], uv[ls + 1], uv[ls + 2]
+    signed = 0.5 * ((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0]))
+    co = points_of(ob).astype(np.float64)
+    pa, pb, pc = co[vi[ls]], co[vi[ls + 1]], co[vi[ls + 2]]
+    area = 0.5 * np.linalg.norm(np.cross(pb - pa, pc - pa), axis=1)
+    ok = area > 0
+    share = np.percentile(signed[ok] / area[ok], [5, 50, 95])
+    return "points with seams %d (the mesh's own %d), mirrored or flat on the sheet %.4f of the triangles, cover %.3f of the sheet, uneven %.2f to %.2f\n" % (
+        points, len(me.vertices), float((signed <= 0).mean()), float(np.abs(signed).sum()), share[0] / share[1], share[2] / share[1])
 
 
 def detail_material(N, name="sculpt-detail"):
@@ -367,8 +434,9 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     hi = None
     if kept:
         hi = ob
-        ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots", N("meshNoAreaM"))
-        unwrap(ob, N)
+        ob = lighter_copy(hi, N("rootTriangles"), "causeway-head-roots", N("meshNoAreaM"), away=away_from_the_walker(N, points_of(hi), g.y0), N=N, which=1)
+        unwrap(ob, N, "rootUvMargin")
+        print("ROOTS' SHEET " + uv_report(ob))
     me = ob.data
     me.name = "causeway-head-roots"
     ob.name = "causeway-head-roots"
@@ -420,7 +488,7 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     return ob, len(lines)
 
 
-def export_glb(obs, path):
+def export_glb(obs, path, quality):
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:
         o.select_set(True)
@@ -428,6 +496,6 @@ def export_glb(obs, path):
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
         export_tangents=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False,
-        export_image_format="WEBP", export_image_quality=95, export_apply=True,
+        export_image_format="WEBP", export_image_quality=int(quality), export_apply=True,
         export_draco_mesh_compression_enable=False, export_animations=False, export_cameras=False, export_lights=False,
     )
