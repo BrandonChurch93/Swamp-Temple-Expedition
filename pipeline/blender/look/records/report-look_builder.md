@@ -1,8 +1,68 @@
-# Report of look_builder: the rounds of the lead's notes n2480, n2482, n2483, n2490, n2500 and n2510
+# Report of look_builder: the rounds of the lead's notes n2480 to n2540
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 4:07:05 PM MT, Dec 4, 2026 (the clock): the rounds of the notes n2530 and n2540
+
+This part is the newest and stands over the parts below where they differ.
+
+### The heads
+
+- MEASURED: the head offered and green is `3d6f0b2abfed3ff37e916bf1dced4c8de0dd69ae` (in batch 29 by the note n2530). Its four ran alone 3:04:48 to 3:35:05 PM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81; `npm test`: "Test Files  194 passed (194)", "Tests  2111 passed | 1 expected fail | 2 skipped (2114)", "Duration  1744.90s". /tmp: 0 folders `sound-test-*` and 1.1G free before and after.
+- It held `main` at 72ccdd88; the part below says ce5b3be6: `main` had moved by its log alone before the push.
+- NOT OFFERED, the four have NOT run on any of them: babccd7a (the air of the inside, the reading of `_THIN`), fc5a2cd3 (with `main` a438ab1f), fc134a8f (with `main` b9fb842e, which holds batch 27 at b1404784), eb56a9a4 (the duckweed's numbers) and the commit of this file. MEASURED on each code commit: my own tests under `tests/world` all passed (141 of 141), `tsc` exit 0.
+
+### The hall's air (n2490, point 3; the keys of n2510, point 1)
+
+- BUILT in `src/world/air.ts` (tests `tests/world/air.test.ts`, 18): one last pass that marches the room's box (the fog's steps by tier): an even mist (`inside.mistPerM`), a low mist under `inside.lowMistHeightM` (`inside.lowMistPerM`), each shaft's light scattered by the mist where the shaft passes, cut by its opening as the light itself is; the dust as points inside each shaft (`dust.*`). A diagnostic view gets neither. MEASURED: each of the 18 tests failed once on a broken copy of what it guards (19 copies).
+- Numbers after measures beside S07 (each logged in its note): `inside.mistPerM` 0.02 (0.03 met S07's middle air and lifted the whole frame to 102), `inside.lowMistPerM` 0.03, `inside.lowMistHeightM` 0.5, `dust.perCubicM` 8.
+- MEASURED at `roots.test`, film, 1280 wide, on fc5a2cd3 (`main` a438ab1f, before batch 27), of 255 (no air | mist | with dust | with low mist; S07): middle air 60.9 | 108.0 | 108.4 | 108.9 (120.1); top fifth 56.4 | 72.6 | 72.7 | 73.3 (76.0); whole frame 79.6 | 97.0 | 97.1 | 100.1 (85.1); lower third 96.6 | 105.8 | 105.8 | 111.6 (84.5); the far end's box 132.2 | 163.8 | 164.2 | 168.5 (101.8); darker than 10: 0.5 | 0 | 0 | 0 percent (2.3). Pixels moved by more than 12: the mist 44.2 percent, the dust 0.28, the low mist 5.8.
+- Its three largest gaps beside S07, by my eye: (1) no beam reads in the air: the mist throws a shaft's light to all sides alike, so a thin shaft is faint against the haze of the whole hall; (2) the hall stands evenly pale, 15 over S07 in the mean with nothing dark left, where S07 is dark at the near sides and on the floor; (3) the dust reads as a few white specks, where S07 has gold motes inside the beam and falling leaves.
+- NAMED to the lead, not added: a key `inside.shaftMistTimes` (how many times brighter the mist stands inside a shaft than the even scattering gives; start 6).
+- STATED, not in the air yet: a thing in a shaft does not shade the air behind it; the carried light does not glow in the mist.
+- The kept still of `roots.test` (`out/look/hall-of-roots-roots.test-film-2720x1530-on-b2af9930.png`) was drawn before the air and is not drawn anew.
+
+### The thinness of the walker's skin (n2500, point 1)
+
+- BUILT: `surfaces.ts` reads the attribute `_THIN` (one value a point) where the surface has a row of `surfaces.lanternThroughByName`; the term's share is the row's `share01` times the value; a file without it keeps the one number. Test in `tests/world/index.test.ts`, failed once on a broken copy.
+- NOT DRAWN: no pair on agent/hands b436f055. STATED by hands_builder: the closed far end of the arm reads thin too (1,005 points).
+
+### The duckweed (n2530, point 1)
+
+- BUILT, numbers and notes only (commit eb56a9a4): `water.weedColour` [0.4, 0.15, 0.03] -> [0.29, 0.22, 0.06]; `water.weedCover01` 0.36 -> 0.45; `water.weedShore01` 0.3 -> 0.6; `water.weedLight` measured and kept.
+- MEASURED by colour alone at the film tier, 1280 wide, on batch 27's world: the lit weed-like pixels of the frame's lower 45 percent (share; middle colour; red over green), before | after: `boardwalk.look` 4.39 percent (174, 103, 32) 1.69 | 6.99 percent (159, 117, 39) 1.33; `crossing.test` 0.12 percent (192, 121, 57) 1.59 | 1.24 percent (169, 134, 60) 1.26. The pictures: S03 about 3.6 percent (150, 132, 56) 1.29; S02 1.25; LOOK 1.61 (about 4.8 percent).
+- STATED: two of the three pictures show the weed green-gold and LOOK alone orange; one colour serves all three, and the two were taken. Against LOOK's lower left patch, for which the orange was tuned at 1:33 AM MT, this moves away; that patch was not measured anew.
+- The pairs, mailed as copies at 4:06 PM MT: `duckweed-take-D1-crossing.test-film-on-batch-27-before-after-beside-S03.png` and `duckweed-take-D1-boardwalk.look-film-on-batch-27-before-after-beside-LOOK.png`.
+- Crossing. Seen: gold-yellow flecks round the posts and along the steps' foot, dark olive patches in the shade. Differs: S03's weed lies as broad soft yellow-green mats that close at the steps. Next: flecks that join into mats near a foot.
+- Boardwalk. Seen: the near left is a field of gold flecks, denser than before. Differs: LOOK's lower left is rust-orange litter and its weed on the middle water is dark olive in thin broken drifts. Next: whether that corner is weed or fallen leaves is to be settled; leaves would be a thing of their own.
+- Its three largest gaps, by my eye: (1) flecks of one size in an even scatter, where the pictures have mats with soft edges and bare water between; (2) one cover for both views: at the crossing a third of S03's lit weed, at the boardwalk more than LOOK's; (3) in shade at the crossing the weed reads as flat dark olive squares in a pattern that repeats.
+
+### The spider's coat (n2530, point 2)
+
+- NOT BUILT. MEASURED by search: nothing under `src/world` reads `_COAT`.
+- What it needs, STATED: shells or a hair sheet are more passes of the same mesh, which is the drawer's part (`src/core/`); inside the look's own material a coat can only be a term by the value at each point (a soft pale rim, a matte grain along the hair), read as `_TONE` and `_THIN` are read; its numbers would be new keys, to be named first. The pair beside S08 needs a scratch with agent/creatures 844a051c.
+
+### A normal map inside a file with the height sheet's relief (n2530, point 3)
+
+- STATED from the code, not built: yes, they can work together. The drawer's own chunk bends the normal by the height only where no normal map is bound, and `surfaces.ts` holds its own relief out likewise. The look's body already reads the height sheet for the colour; it can bend the mapped normal by that same value afterwards. Cost: no further read of a sheet, two derivatives a pixel; about twenty lines, a test with broken copies and a pair. A surface with one of the two keeps its bytes.
+
+### Not begun
+
+- n2510, point 4: more light on the left near trunk at `boardwalk.look`.
+- n2500, point 3: what the water draws from a still body's mark; the walker's rings as a list.
+- n2490, point 4: the alligator at the escape's glance (tick 38120).
+- n2540: the letters of the pick-up messages: nothing done; engine_builder traces it.
+
+### Slips, to name (these rounds)
+
+- The brief was read again late after a memory cut seven more times, each after the first steps instead of before them: at 3:07:39 (the twenty-fifth time), 3:13:19 (the twenty-sixth), 3:18:11 (the twenty-seventh), 3:24:12 (the twenty-eighth), 3:38:22 (the twenty-ninth), 3:43:58 (the thirtieth: the tuned numbers, a commit, a push and four draws came first) and 3:56:32 PM MT (the thirty-first: the weed's trials, a pair opened and a mail to the lead came first).
+- Three lines of python that did nothing ran beside the four on 3d6f0b2a (at about 3:08 and between 3:13:59 and 3:16:21 PM MT), against my own rule that nothing runs beside them. The run ended green.
+- The air's four film frames were drawn on fc5a2cd3, before batch 27 was in my tree; the note n2540 asks the next pairs on it. The duckweed's pairs are drawn on it.
+- The key named for the beam is `inside.shaftMistTimes` in my mail of 3:54 PM MT; an earlier note of mine called it by another name. The mail's name holds.
+
+## The rounds of n2480 to n2510, as written at 3:03:27 PM MT
 
 ## The head offered
 
