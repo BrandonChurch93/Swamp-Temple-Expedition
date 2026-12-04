@@ -83,7 +83,7 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         moss *= skin.get('mossGain', 1.0)
     return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None, rough=None):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square.
     heart: a broken end with a hollow heart (LOOK's cut stubs): a rim of bare wood round a hole that narrows up into the stem, darker the deeper."""
     pts = [Vector(p) for p in pts]
@@ -121,6 +121,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 # The rim's inner edge is torn, not turned: its width changes round the end.
                 r *= 1 + heart['ragged'] * nz(pts[ii].x * 9 + dirn.x * 6.5, pts[ii].y * 9 + dirn.y * 6.5, pts[ii].z * 9 + dirn.z * 6.5)
             if lump: r *= 1 + lump * nz(pts[ii].x * 2.3 + dirn.x * 1.7, pts[ii].y * 2.3 + dirn.y * 1.7, pts[ii].z * 2.3 + dirn.z * 1.7)  # no true round: knots and flats
+            if rough: r *= 1 + rough[0] * nz(pts[ii].x * rough[1] + dirn.x * 3.1 + 11, pts[ii].y * rough[1] + dirn.y * 3.1, pts[ii].z * rough[1] + dirn.z * 3.1)  # the bark's relief in the model: (how deep, as a part of the girth; how many to the metre along)
             p = pts[ii] + dirn * r
             if len(ring) > 2:
                 # The hollow heart: the rim keeps the torn edge's own line, the hole goes back into the stem from it.
@@ -341,8 +342,31 @@ def trunk(s, part, rng):
             c = centre(y0)
             pts.append(Vector((c.x, y0 + Ln * (0.28 * q - 0.42 * q * q) + 0.1 * nz(k + li, q * 3, 0), c.z)) + dd * out + Vector((0.12 * nz(q * 3, k, li), 0, 0.12 * nz(li, q * 3, k))))
             rad.append(T['limbRadiusM'][0] + (T['limbRadiusM'][1] - T['limbRadiusM'][0]) * q ** 0.7)
+        LS = T.get('limbShape')
+        if LS:
+            # The lead's note n2450 (Dec 4, 2026, 11:46 AM MT), point 3: the shape of a limb of a trunk of another unit, what a still from the walker's place
+            # can show of it. It leaves the trunk in a thick collar, turns at a few crooks with a knot at each, thins to its end, and forks; where it forks it
+            # turns away from the branch it gives off. All by draws of its own stream, so that nothing else of the trunk changes; no colour is touched.
+            lr = rng_for(f'{part}:limb shape:{li}')
+            crooks = [(lr.uniform(*LS['crookAtOfLength']), math.tan(math.radians(lr.uniform(*LS['crookDeg']) * lr.choice((-1, 1)))), math.tan(math.radians(lr.uniform(*LS['crookUpDeg'])))) for _ in range(lr.randint(*LS['crooks']))]
+            forks = sorted(lr.uniform(*LS['forkAtOfLength']) for _ in range(lr.randint(*LS['forks']))); fork_side = [lr.choice((-1, 1)) for _ in forks]
+            crooks += [(qf, -sd * math.tan(math.radians(LS['forkTurnsLimbDeg'])), 0.0) for qf, sd in zip(forks, fork_side)]
+            for i in range(n + 1):
+                q = i / n; aside = Vector((-math.sin(a + bend * q), 0, math.cos(a + bend * q)))
+                for at_, s_, u_ in crooks:
+                    past = max(0.0, q - at_) * Ln; pts[i] += aside * (s_ * past) + Vector((0, u_ * past, 0))
+                knot = min(1.0, sum(math.exp(-((q - at_) / LS['knotOverOfLength']) ** 2) for at_, _, _ in crooks))
+                rad[i] *= (1 + LS['collar'] * clamp(1 - q / LS['collarOverOfLength']) ** 2) * (1 + LS['knot'] * knot) * (1 - LS['tipThin'] * q ** 3)
+            for qf, sd in zip(forks, fork_side):
+                i0 = min(n - 1, max(1, int(round(qf * n)))); along = (pts[i0 + 1] - pts[i0 - 1]).normalized(); flat = Vector((-along.z, 0, along.x)).normalized()
+                ang = math.radians(lr.uniform(*LS['forkDeg'])); lift = math.tan(math.radians(lr.uniform(*LS['forkUpDeg'])))
+                go = (along * math.cos(ang) + flat * (sd * math.sin(ang)) + Vector((0, lift, 0))).normalized()
+                Lf = Ln * (1 - qf) * lr.uniform(*LS['forkLengthOfRest']); m = LS['forkRings']; kf = lr.random() * 53
+                fp = [pts[i0] + go * (Lf * j / m) + Vector((0, -LS['forkDroop'] * Lf * (j / m) ** 2, 0)) + Vector((0.08 * nz(kf, j * 0.4, 1), 0.06 * nz(1, kf, j * 0.4), 0.08 * nz(j * 0.4, 2, kf))) * (j / m) for j in range(m + 1)]
+                fr = [rad[i0] * LS['forkRadiusOfLimb'] * (1 - (1 - LS['forkTipOfBase']) * (j / m) ** 0.8) for j in range(m + 1)]
+                tube(sh, fp, fr, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=LS.get('bark'))
         # limbLump (a trunk of another unit, the lead's note n2440, point 4): a limb is no true round, it has the knots and flats of the trunk it grows from.
-        tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0)); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
+        tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=(LS or {}).get('bark')); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
         run = rng.uniform(0.5, 1.0)
         while run < Ln:
             q = run / Ln; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i)
