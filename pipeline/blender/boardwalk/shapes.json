@@ -509,6 +509,11 @@
    7.0
   ],
   "wayHalfM": 0.5,
+  "cutByTake": {
+   "note": "The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 3: each strand in the way is cut inside the band the carried tool's tip crosses at the swing that takes it. Working numbers of the bake, MEASURED from the performer's take (whole.take.json, sha256 904644ce6a6de4f93f2d4b2d00035a41be9875573bb46ce872ec32865d2837e4) played tick by tick on agent/scenes-near-planks 5fa41465. bandM: for each of the three swings, in their order, the lowest and the highest the tip stands over the planks while the hand moves at the swing's speed or faster (ticks 3209 to 3218, 3254 to 3261, 3298 to 3306). The second swing's tip stays within 0.07 m (1.515 to 1.587), which would make a row; its band is widened down to where the hand itself is at that swing (1.349), the span the tool covers from hand to tip. takenBy: for each strand, by its number, the swing that takes it, by the page's own rule (takenBy in src/scenes/boardwalk/models.ts) on the file of take 59 with the take's three passes; where a strand hangs across the curtain does not change with the height of its cut. When the take or the strands change, both are measured again.",
+   "bandM": [[1.233, 1.573], [1.349, 1.587], [1.215, 1.549]],
+   "takenBy": {"00": 2, "01": 1, "02": 2, "03": 1, "04": 1, "05": 1, "06": 1, "07": 1, "08": 0, "09": 1, "10": 0, "11": 0, "12": 1, "13": 2, "14": 0, "15": 0, "16": 2, "17": 1, "18": 0, "19": 0, "20": 2, "21": 2, "22": 2, "23": 1, "24": 2, "25": 2, "26": 0, "27": 0, "28": 2, "29": 1, "30": 2, "31": 0, "32": 0, "33": 1, "34": 0, "35": 1, "36": 2, "37": 2, "38": 0}
+  },
   "cutHighM": [
    1.75,
    2.1

@@ -720,7 +720,11 @@ def curtain(s, part, rng, trees):
                 ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
                 pts.append(on_way(q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
-            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] or any(lo < x < hi for lo, hi in stub_clear) else r.uniform(*Cu['cutLowM']))
+            # The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 3: a strand in the way is cut inside the band the carried tool's tip crosses at the swing
+            # that takes it (`cutByTake`: measured from the performer's take), unlike from strand to strand. The same one draw of the stream as before.
+            in_way = abs(x) < Cu['wayHalfM'] or any(lo < x < hi for lo, hi in stub_clear); by_take = Cu.get('cutByTake'); took = (by_take or {}).get('takenBy', {}).get(f'{len(stems):02d}')
+            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*(by_take['bandM'][took] if took is not None else Cu['cutHighM'])) if in_way else r.uniform(*Cu['cutLowM']))
+            if in_way and not cls.get('cutM'): print('CUT', json.dumps({'strand': len(stems), 'x': round(x, 3), 'swing': took, 'overPlanksM': round(cut_y - DECK_Y, 3), 'cls': cls['name']}))
             if cls.get('stubTaper'):
                 # A stub that tapers to its cut end (LOOK): from its full girth where it hangs to a part of it where the blade parts it; below the cut it keeps that girth.
                 for j in range(len(pts)): rad[j] *= 1 - cls['stubTaper'] * clamp((pts[0].y - pts[j].y) / max(1e-6, pts[0].y - cut_y))
