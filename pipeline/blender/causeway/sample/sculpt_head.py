@@ -329,9 +329,11 @@ def main():
         t = time.time()
         fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
         print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
+        unseen_facts = None
         if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
             import unseen
-            print("UNSEEN " + unseen.thin(N, a.repo, solid, lo, [rt], a.floors))
+            said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
+            print("UNSEEN " + said)
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
@@ -353,6 +355,8 @@ def main():
                 "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
                 "blender": bpy.app.version_string,
             }
+            if unseen_facts:
+                rec["unseen"] = unseen_facts
             with open(a.record, "w") as f:
                 json.dump(rec, f, indent=1)
                 f.write("\n")

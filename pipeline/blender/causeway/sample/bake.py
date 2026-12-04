@@ -169,7 +169,7 @@ def detail_material(N, name="sculpt-detail"):
         v.feature = "F1"
         v.inputs["Scale"].default_value = scale
         links.new(pmix.outputs[0], v.inputs["Vector"])
-        pit = math_("MULTIPLY", ramp(v.outputs["Distance"], 0.0, radius), math_("GREATER_THAN", sep_r(v.outputs["Color"]), 1.0 - keep))
+        pit = math_("MULTIPLY", ramp(v.outputs["Distance"], radius * N("pitFloor"), radius), math_("GREATER_THAN", sep_r(v.outputs["Color"]), 1.0 - keep))  # a pit has a floor and a wall: the floor reaches pitFloor of its radius
         h = math_("MULTIPLY", pit, -depth)
         total = h if total is None else math_("ADD", total, h)
     # the weathered grain of the skin: swells too small for the form itself

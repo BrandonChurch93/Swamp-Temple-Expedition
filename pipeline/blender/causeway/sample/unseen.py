@@ -3,6 +3,7 @@ stand (the walk's own floors, his eyes at the config's height over them, and the
 lines in the layout), with the stone itself, the roots, the plinth and the platform under it hiding them.
 Only those are thinned, after the maps are made, so that no seen triangle, its sheet or its colour moves;
 then it is measured again that no thinned triangle has come into sight. Blender 4.5.17 LTS, headless."""
+import hashlib
 import json
 import math
 import os
@@ -197,4 +198,11 @@ def thin(N, repo, solid, lo, hiders, floors_path):
             % (len(E), left_out, before, int(un.sum()), int(inner.sum()), nearest, turn + 1, len(tri2), before - len(tri2), lost, into_sight, time.time() - t))
     if lost or into_sight:
         raise SystemExit("UNSEEN: the thinning moved what is seen: " + line)
-    return line
+    with open(floors_path, "rb") as f:
+        table = hashlib.sha256(f.read()).hexdigest()
+    return line, {
+        "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched.",
+        "floorsSha256": table, "eyePlaces": len(E), "eyePlacesLeftOutInsideASolid": left_out,
+        "trianglesBefore": before, "unseen": int(un.sum()), "thinnedFrom": int(inner.sum()), "gone": before - len(tri2), "turns": turn + 1,
+        "nearestEyePlaceM": round(nearest, 3), "seenTrianglesMoved": lost, "cameIntoSight": into_sight,
+    }
