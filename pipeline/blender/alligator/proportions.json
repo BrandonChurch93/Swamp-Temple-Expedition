@@ -536,13 +536,13 @@
         "what": "the flank, between the legs",
         "from01": 0.31,
         "to01": 0.57,
-        "count": 4.4,
-        "deep01": 0.05,
+        "count": 3.2,
+        "deep01": 0.075,
         "ease": 0.4,
-        "sharp": 0.8,
+        "sharp": 0.6,
         "lowOnly": false,
         "flank": 1.5,
-        "uneven01": 0.4,
+        "uneven01": 0.6,
         "lean": 0.7
       },
       {
