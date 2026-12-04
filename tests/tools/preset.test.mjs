@@ -15,6 +15,13 @@ const config = readConfig();
 const scratch = rootPath('out', 'work', 'scratch', 'preset-test');
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
+// One line and no more on the tool's stderr. Where there are more, the failure prints every line that was counted,
+// so that a red names what the tool wrote (the lead's note n2110, point 5).
+const expectOneLine = (stderr) => {
+  const lines = stderr.trim().split('\n');
+  expect(lines, `the tool wrote ${lines.length} lines to stderr where one is expected:\n${lines.map((line, at) => `  ${at + 1}: ${line}`).join('\n')}\n`).toHaveLength(1);
+};
+
 // What the page answers, as src/capture/interface.ts writes it; the lines of why are this test's own.
 const WHY = 'No folder hands in a floor at the first point of the path yet: the walker would stand on nothing.';
 const HEAVY = 'The page draws the heavy test scene, which no preset changes.';
@@ -253,7 +260,7 @@ describe('npm run still, on the built page', () => {
     } else {
       // Either the preset is not built, or it is and a hand stands at the head: one line of which, and no file.
       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built, so nothing is drawn or recorded of it\\. \\S|the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${START_PRESET}"\\. \\S`));
-      expect(done.stderr.trim().split('\n')).toHaveLength(1);
+      expectOneLine(done.stderr);
       expect(existsSync(out)).toBe(false);
       expect(existsSync(record)).toBe(false);
     }
@@ -275,7 +282,7 @@ describe('npm run still, on the built page', () => {
     expect(done.status).not.toBe(0);
     expect(existsSync(out)).toBe(false);
     expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
-    expect(done.stderr.trim().split('\n')).toHaveLength(1);
+    expectOneLine(done.stderr);
     if (clear.status === 0) {
       // The start is built and the take's first frame is clear: the later frame is refused for the hand, by its frame.
       expect(existsSync(first)).toBe(true);
@@ -293,7 +300,7 @@ describe('npm run still, on the built page', () => {
     try {
       const run = spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), '--scene', WORLD_ADDRESS.scene, '--take', take, '--free-disk-gb', String(config.work.freeDiskGb), '--from', '0', '--count', String(later + 1), '--tier', 'rough', '--width', '160', '--height', '90', '--name', name], { cwd: rootPath(), encoding: 'utf8' });
       expect(run.status).not.toBe(0);
-      expect(run.stderr.trim().split('\n')).toHaveLength(1);
+      expectOneLine(run.stderr);
       expect(existsSync(join(folder, 'frames'))).toBe(false);
       expect(existsSync(join(folder, 'record.json'))).toBe(false);
       if (clear.status === 0) expect(run.stderr).toMatch(new RegExp(`the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "${START_PRESET}"\\. At frame \\d+ of the take the page gives the hand "main" exactly the head's point`));

@@ -118,7 +118,7 @@
    "part": "boardwalk.reeds",
    "file": "reeds.glb",
    "materials": [
-    "fern"
+    "reed"
    ],
    "triangles": 6048,
    "bytes": 424916

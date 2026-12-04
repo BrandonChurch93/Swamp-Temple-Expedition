@@ -99,9 +99,13 @@ export function speedInWaterMps(world: World, dryMps: number, depthM: number): n
 
 /**
  * True at the one tick that begins the walk: the first tick of a state made in the table's first state. No act and
- * no set-back of the table leads to its first state, so no row marks that tick. The one who draws the source of a
- * cue that belongs to it (the bow of the boat for the cues of the table's start, a creature for those of its beat on
- * the first state) asks here and sets the cue off itself, at the source's place. The walk sets off none of them.
+ * no set-back of the table leads to its first state, so no row marks that tick, and the walk sets off none of the
+ * cues that belong to that state. The one who draws the source of such a cue sets it off itself, at the source's
+ * place, in the tick the source makes its sound. The cue of the boat's bow against the dock (B01 of the cue sheet)
+ * sounds in the tick the bow meets the dock, where the boat's glide in ends, and not in this one (the lead's ruling
+ * of Dec 3, 2026, 6:16 PM MT): the landing's system counts its glide to that tick, and asks here only for a walk
+ * in which the boat lies at the dock from the first tick. A creature whose beat on the first state sounds as the
+ * walk begins asks here.
  */
 export function beginsWalk(world: World, before: WorldState): boolean {
   return before.tick === 0 && before.walker.table.at === world.table.first;

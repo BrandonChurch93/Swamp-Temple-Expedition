@@ -1374,6 +1374,16 @@ describe('the world on the page', () => {
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    // The record of that still names the model left out, with the reason; and so does the record of a frame of a take.
+    expect(missing.record.modelsLeftOut).toEqual([{ file: file('none'), why: expect.stringMatching(/404/) }]);
+    expect(lit.record.modelsLeftOut).toEqual([]);
+    const framed = await worldPage({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    const frame = await framed.page.evaluate(async (take) => {
+      await window.showcase.loadTake(take);
+      return window.showcase.frame(0);
+    }, TAKE);
+    expect(frame.kind).toBe('frame');
+    expect(frame.modelsLeftOut).toEqual(missing.record.modelsLeftOut);
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
@@ -1808,6 +1818,10 @@ describe('the world on the page', () => {
     // A surface the look has no material for: the model is not drawn, and the look's own words say why.
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
+    // The still's own record names each model left out of its picture, with the reason; a picture that holds them all names none.
+    expect(undressed.record.modelsLeftOut).toEqual([{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }]);
+    expect(painted.record.modelsLeftOut).toEqual([]);
+    expect(bare.record.modelsLeftOut).toEqual([]);
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
     // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
     // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
@@ -1826,6 +1840,58 @@ describe('the world on the page', () => {
     // The grade is the look's: half the exposure, a darker frame.
     const graded = await drawn({ [LOOK_WORD.grade]: '0.5' });
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
+  });
+
+  test('the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at a mild contrast, at a stronger one and at the look file\'s own where that is over 1', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The two contrasts and the colour are the tests' own: the mild one is the number the look file held on Dec 3,
+    // 2026 when the dark water was cut to black, and the test does not hang on what the look file holds now. The
+    // look file's own number, read by code, is 1 or more, and is turned too where it is over 1.
+    const contrast = JSON.parse(readFileSync(rootPath(...CONFIG.look.file.split('/')), 'utf8')).grade.contrast;
+    expect(contrast).toBeGreaterThanOrEqual(1);
+    const MILD = 1.04;
+    const STRONGER = 1.5;
+    // Linear light, as the dark water of the world's start has it: red over green over blue, all three small.
+    // Through the filmic curve the green and the blue lie under the 0.02 that a straight line about the middle
+    // takes from every channel at the mild contrast, and the red over it.
+    const DARK = [0.06, 0.025, 0.012];
+    const drawn = async (query) => {
+      const { page, said } = await worldPage(query);
+      const pixels = await page.evaluate(async (still) => {
+        await window.showcase.still(still);
+        return window.showcase.pixels().base64;
+      }, Object.keys(CONFIG.views)[0]);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
+      return Buffer.from(pixels, 'base64');
+    };
+    // Where the drawer alone leaves black, the look's sky stands: the colour of the test, through the last pass.
+    const bare = await drawn({});
+    const sky = [];
+    for (let i = 0; i < bare.length; i += 3) if (bare[i] === 0 && bare[i + 1] === 0 && bare[i + 2] === 0) sky.push(i);
+    // MEASURED Dec 3, 2026 at 320 by 180: 22741 of 57600 pixels; the bound is a quarter of the frame.
+    expect(sky.length).toBeGreaterThan(bare.length / 3 / 4);
+    const least = (rgb) => [0, 1, 2].map((c) => Math.min(...sky.map((i) => rgb[i + c])));
+    const most = (rgb) => [0, 1, 2].map((c) => Math.max(...sky.map((i) => rgb[i + c])));
+    const at = (k) => drawn({ [LOOK_WORD.draws]: '1', [LOOK_WORD.sky]: DARK.join(','), [LOOK_WORD.grade]: '1', ...(k === null ? {} : { [LOOK_WORD.contrast]: String(k) }) });
+    const plain = await at(null);
+    // With no contrast the colour holds light in all three channels, red over green over blue.
+    expect(Math.min(...least(plain))).toBeGreaterThan(0);
+    expect(least(plain)[0]).toBeGreaterThan(most(plain)[1]);
+    expect(least(plain)[1]).toBeGreaterThan(most(plain)[2]);
+    // A contrast of 1 leaves it as it is, byte for byte.
+    expect((await at(1)).equals(plain)).toBe(true);
+    for (const k of [...new Set([MILD, STRONGER, contrast])].filter((k) => k > 1)) {
+      const turned = await at(k);
+      // It is another picture: the contrast reached the last pass.
+      expect(turned.equals(plain), `contrast ${k}`).toBe(false);
+      // No channel is cut to nothing, and the three keep their order.
+      expect(Math.min(...least(turned)), `contrast ${k}: the least of each channel over the sky ${least(turned)}`).toBeGreaterThan(0);
+      expect(least(turned)[0], `contrast ${k}`).toBeGreaterThan(most(turned)[1]);
+      expect(least(turned)[1], `contrast ${k}`).toBeGreaterThan(most(turned)[2]);
+      // Under the middle a contrast over 1 makes a dark colour darker, and never brighter.
+      for (let c = 0; c < 3; c += 1) expect(most(turned)[c], `contrast ${k}, channel ${c}`).toBeLessThanOrEqual(most(plain)[c]);
+    }
   });
 
   test('a built model that names a file for a tier is drawn from the file of the page\'s tier, and from the new tier\'s once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier\'s file that is not there is said by its own name', async () => {
