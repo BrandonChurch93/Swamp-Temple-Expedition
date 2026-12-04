@@ -202,9 +202,9 @@
    "materials": [
     "pale-fungus"
    ],
-   "triangles": 1320,
-   "bytes": 57732,
-   "sha256": "e5b73bd902c0c44fbb22a57f071b96fc126329aad7f5aa033b1f7a652efae166"
+   "triangles": 1452,
+   "bytes": 63340,
+   "sha256": "3fa395f0f4ad113257c7241d03ae79163f7e078cf8eb3481429a8c6750cd22c0"
   },
   {
    "part": "roots.right-wall-lower",
@@ -470,7 +470,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 301559,
+ "triangles": 301691,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -674,67 +674,54 @@
    "waitsFor": "pale-fungus",
    "groups": [
     {
+     "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
+     "min": [
+      -1.9633,
+      -0.009,
+      -18.8391
+     ],
+     "max": [
+      -1.6467,
+      0.1655,
+      -18.427
+     ]
+    },
+    {
+     "where": "the right side, on the clear stone before the feet of the strands down the right wall",
+     "min": [
+      1.8183,
+      -0.0079,
+      -17.9722
+     ],
+     "max": [
+      2.1498,
+      0.1033,
+      -17.5581
+     ]
+    },
+    {
      "where": "the left wall's foot, among the flares of the thick near-left trunks",
      "min": [
-      -1.8359,
+      -2.0971,
       -0.0098,
-      -16.0048
+      -15.9283
      ],
      "max": [
-      -1.6296,
-      0.098,
-      -15.4955
-     ]
-    },
-    {
-     "where": "the near left, where the roots' feet end on the floor",
-     "min": [
-      -1.8817,
-      -0.0075,
-      -14.1212
-     ],
-     "max": [
-      -1.4967,
-      0.115,
-      -13.7466
-     ]
-    },
-    {
-     "where": "the right wall's foot, at the foot of the roots that hang before the murals",
-     "min": [
-      1.623,
-      -0.0006,
-      -17.0451
-     ],
-     "max": [
-      2.1109,
-      0.0801,
-      -16.7596
-     ]
-    },
-    {
-     "where": "the near right corner, at the wall's foot",
-     "min": [
-      1.795,
-      -0.0095,
-      -14.3683
-     ],
-     "max": [
-      2.0775,
-      0.093,
-      -14.2093
+      -1.479,
+      0.1415,
+      -15.6002
      ]
     }
    ],
    "min": [
-    -1.8817,
+    -2.0971,
     -0.0098,
-    -17.0451
+    -18.8391
    ],
    "max": [
-    2.1109,
-    0.115,
-    -13.7466
+    2.1498,
+    0.1655,
+    -15.6002
    ]
   }
  ],
@@ -894,14 +881,15 @@
    "broughtIn": 18
   },
   "mushrooms": {
-   "mushrooms": 10,
-   "groups": 4,
+   "mushrooms": 11,
+   "groups": 3,
    "acrossM": [
-    0.0885,
-    0.1911
+    0.0878,
+    0.1962
    ],
-   "sizes": 10,
+   "sizes": 11,
    "pointsOfOtherPartsInside": [
+    0,
     0,
     0,
     0,
@@ -916,93 +904,102 @@
    "stand": [
     {
      "at": [
-      -1.7759,
+      -1.7441,
+      -0.0085,
+      -18.535
+     ],
+     "acrossM": 0.1962,
+     "tallM": 0.1394
+    },
+    {
+     "at": [
+      -1.7474,
+      -0.009,
+      -18.746
+     ],
+     "acrossM": 0.1647,
+     "tallM": 0.1738
+    },
+    {
+     "at": [
+      -1.8297,
+      -0.009,
+      -18.714
+     ],
+     "acrossM": 0.1535,
+     "tallM": 0.1229
+    },
+    {
+     "at": [
+      -1.749,
+      -0.009,
+      -18.6515
+     ],
+     "acrossM": 0.0934,
+     "tallM": 0.0896
+    },
+    {
+     "at": [
+      -1.8828,
+      -0.0085,
+      -18.5077
+     ],
+     "acrossM": 0.1384,
+     "tallM": 0.135
+    },
+    {
+     "at": [
+      1.979,
+      -0.0079,
+      -17.8447
+     ],
+     "acrossM": 0.0878,
+     "tallM": 0.0643
+    },
+    {
+     "at": [
+      2.0736,
+      -0.0079,
+      -17.6506
+     ],
+     "acrossM": 0.181,
+     "tallM": 0.1058
+    },
+    {
+     "at": [
+      1.886,
+      -0.0079,
+      -17.6571
+     ],
+     "acrossM": 0.1214,
+     "tallM": 0.111
+    },
+    {
+     "at": [
+      2.0231,
+      -0.0079,
+      -17.9161
+     ],
+     "acrossM": 0.107,
+     "tallM": 0.0906
+    },
+    {
+     "at": [
+      -1.9996,
+      -0.0098,
+      -15.8566
+     ],
+     "acrossM": 0.1764,
+     "tallM": 0.1371
+    },
+    {
+     "at": [
+      -1.5511,
       -0.002,
-      -15.563
+      -15.6663
      ],
-     "acrossM": 0.1442,
-     "tallM": 0.0727
-    },
-    {
-     "at": [
-      -1.722,
-      -0.0098,
-      -15.7601
-     ],
-     "acrossM": 0.1608,
-     "tallM": 0.1072
-    },
-    {
-     "at": [
-      -1.7839,
-      -0.0098,
-      -15.9428
-     ],
-     "acrossM": 0.1256,
-     "tallM": 0.0715
-    },
-    {
-     "at": [
-      -1.6556,
-      -0.0075,
-      -14.0297
-     ],
-     "acrossM": 0.1861,
-     "tallM": 0.0945
-    },
-    {
-     "at": [
-      -1.534,
-      -0.0075,
-      -13.8079
-     ],
-     "acrossM": 0.0885,
-     "tallM": 0.0382
-    },
-    {
-     "at": [
-      -1.7751,
-      -0.0044,
-      -13.8152
-     ],
-     "acrossM": 0.1911,
-     "tallM": 0.1189
-    },
-    {
-     "at": [
-      1.6753,
-      -0.0006,
-      -17.0066
-     ],
-     "acrossM": 0.0948,
-     "tallM": 0.0507
-    },
-    {
-     "at": [
-      2.0491,
-      -0.0006,
-      -16.8163
-     ],
-     "acrossM": 0.1097,
-     "tallM": 0.0789
-    },
-    {
-     "at": [
-      1.8578,
-      -0.0084,
-      -14.284
-     ],
-     "acrossM": 0.1327,
-     "tallM": 0.0709
-    },
-    {
-     "at": [
-      2.0077,
-      -0.0095,
-      -14.2858
-     ],
-     "acrossM": 0.1732,
-     "tallM": 0.0999
+     "acrossM": 0.1279,
+     "tallM": 0.1412
     }
    ]
   }
