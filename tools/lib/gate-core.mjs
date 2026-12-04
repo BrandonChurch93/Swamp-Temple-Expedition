@@ -548,13 +548,18 @@ export function worldDeterminismLine(ctx) {
   return runTool(ctx, 'determinism', ['--scene', WORLD_ADDRESS.scene, '--take', take], said);
 }
 
-// The line "every part registered", as the manager ruled it on Dec 3, 2026, 5:49 PM MT (the lead's note n1810): "The
-// line passes when every part has its row, every mark is one of the three, every `built` row holds by rule 54 of addendum
-// 005 and passes its rule 56, and every `fallback` row is one by the fallback chain." "It fails on a part without a row
-// and on a `built` row that fails rule 56." What a row must hold is read by parts-core.mjs, the same check as npm run
-// parts; here git is asked which files it tracks, once and only where a built row stands, and no answer is a fault.
-// A row that carries the mark of an ended part (addendum 012, rule 7) is counted apart and in no state's count; the
-// same check as npm run parts says whether its mark may stand: a row of which no kept record lists the stand-ins fails.
+// The line "every part registered" (kit/08-BUILD-ORDER.md, Phase 2), as addendum 014, rule 6, reads it whole: it
+// passes "when every part has its row and every row's state is `stand-in`, `built` or `fallback`", and "only if every
+// `built` row also holds by rule 54 and passes rule 56, and every `fallback` row is one by the fallback chain". It
+// fails "on a part without a row, on a state that is none of the three, on a `built` row that does not hold by rule 54
+// or fails rule 56, and on a `fallback` row that is none by the fallback chain". "A mark stands beside a row's state
+// and is no state": a row that carries the mark of the stop's frames (kit/05-ARCHITECTURE.md, Placeholders) or of an
+// ended part (addendum 012, rule 7) "as those two have it does not fail for its mark". (The manager's mail of Dec 3,
+// 2026, 5:49 PM MT, the lead's note n1810, read the line so for the three states, which it called marks.)
+// What a row must hold is read by parts-core.mjs, the same check as npm run parts; here git is asked which files it
+// tracks, once and only where a built row stands, and no answer is a fault. A row that carries the mark of an ended
+// part is counted apart and in no state's count (addendum 012, rule 7); the same check as npm run parts says whether
+// its mark stands as that rule has it: a row of which no kept record lists the stand-ins fails.
 export function partsLine(ctx) {
   const settings = partsSettings(ctx.config);
   const under = (path) => ctx.list(path);
@@ -601,8 +606,11 @@ export function partsLine(ctx) {
   const live = rows.filter((row) => !isEnded(settings, row));
   const counts = statesOf(settings).map((state) => `${live.filter((row) => row.state === state).length} \`${state}\``).join(', ');
   const ended = rows.length - live.length;
+  // A mark stands beside a row's state and is no state (addendum 014, rule 6): the rows that carry one are named, and none fails for it.
+  const marked = settings.marks.map((mark) => [mark, live.filter((row) => row.mark === mark).length]).filter(([, n]) => n > 0);
+  const markedSays = marked.length === 0 ? '' : `; ${marked.map(([mark, n]) => `${n} row(s) carry the mark \`${mark}\``).join(', ')} beside their state, which fails no row`;
   const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart: each is ended by name in the addendum it gives, its commit lies behind the head, its id stands in no tracked file of the source but its own list, the layout holds no solid of its name and leaves nothing open for it, and the newest kept record that lists the stand-ins of its unit holds none of them among the stand-ins it was drawn from (addendum 012, rule 7); the first: ${short(got.ended.lines[0]?.says ?? '', 200)}`;
-  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand${endedSays}`);
+  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row's state is one of the ${statesOf(settings).length} and holds what that state asks (addendum 014, rule 6; addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand${markedSays}${endedSays}`);
 }
 
 export function judgedLine(ctx) {
