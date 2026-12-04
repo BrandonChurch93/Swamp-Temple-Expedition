@@ -579,7 +579,7 @@
         },
         "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "models": "public/models/causeway/models.json",
-        "modelsNote": "The table of the unit's built models, from the root of the repo, beside the files it names (so the look finds it in their folder): today the table of the sample head alone (src/scenes/causeway/sample/head.ts): under tiers a record for each tier, written by the bake that pipeline/blender/causeway/sample/RECIPE.md names, each naming its file from the root of the repo; under maps the sheets beside the files by material name, none today, since the head's maps lie inside its files. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT.",
+        "modelsNote": "The table of the unit's built models, from the root of the repo, beside the files it names (so the look finds it in their folder): today the table of the sample head alone (src/scenes/causeway/sample/head.ts): under tiers a record for each tier, written by the bake that pipeline/blender/causeway/sample/RECIPE.md names, each naming its file from the root of the repo; under maps the sheets that lie beside the files by material name for every tier alike, none, since the head's normal maps lie inside its files; under mapsByFile, since v90 (Dec 4, 2026), the height sheet of the stone beside each tier's file, by the file's last name. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of the sample head (src/scenes/causeway/sample/) on the lead's word of Dec 3, 2026, 3:50 PM MT.",
         "sampleHead": {
           "solid": "Near left head (wrapped in roots)",
           "file": "public/models/causeway/head-wrapped-in-roots.glb",
@@ -1024,6 +1024,35 @@
         "S08"
       ],
       "note": "The walker's still of a low view. It stands at no picture's camera: lookTargets names the unit's pictures, the first of them the picture the unit's test view sits beside, read for the look of the place and of the thing in it, not for the camera. Every critic but R1 judges it; R3's crops and the texels measure read it in place of the test still. It is for the critics and is not added to a review stop."
+    },
+    "roots.murals": {
+      "unit": "roots",
+      "camera": "at walk.eyeHeightM over the floor, where the walk first turns the walker to a mural (world/layout.json: the path point [0.8, 0, -16], the stop \"Hold the lantern up to the murals\" of area 6), looking at the middle of the solid \"Murals on the right wall\"",
+      "fovDegrees": "formats.captureFovDegrees",
+      "tier": "film",
+      "format": "formats.sceneStill",
+      "beside": "none",
+      "state": {
+        "preset": "setback.roots.cutWebs",
+        "tick": 0,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The walk's own tick at this place is tick 18650 of the performer's whole take, where the walker stands at the stop and his head first rests on the middle of the murals (MEASURED by scenes_far_builder, Dec 4, 2026, 10:31 AM MT, by playing the whole take written on agent/scenes-far 9aeaa6a5 through the walk with no drawing; he comes to the stop at tick 18620 and leaves it after tick 18960). A view's state is a preset with no inputs, so that tick cannot stand here. The preset taken is the one of the hall in which the table has the right curtain cut and the murals uncovered, as they are at the walk's tick: the set-back point after the webs are cut, at its first tick, with the machete and the lantern in the hands. What differs from the walk's tick: the thin roots and the webs are cut too, and the spider still sits at the far end, behind the walker's back. Added on the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 3."
+      },
+      "place": {
+        "p": [
+          0.8,
+          -16
+        ],
+        "lookAt": [
+          2.475,
+          1.7,
+          -16.1
+        ],
+        "note": "`p` is x and z of the stop \"Hold the lantern up to the murals (5 s).\" of the path of area 6 in world/layout.json; `lookAt` is the centre of the solid \"Murals on the right wall\" there. The wall's face is 1.65 m from the place."
+      },
+      "lookTargets": [
+        "S07"
+      ],
+      "note": "A test view, not a judged one (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 3): the camera is at the walker's eyes where the walk first turns him to a mural, in the state named above, so that the murals' paint and the order of the rings can be seen in a still; roots.test does not see them. It stands at no picture's camera; lookTargets names the unit's picture, read for the look of the painted wall, not for the camera. It is added to no review stop and no critic judges it."
     },
     "flooded.test": {
       "unit": "flooded",

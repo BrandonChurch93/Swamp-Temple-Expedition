@@ -190,6 +190,10 @@ describe('the built hands', () => {
         const turned = (a: { q: number[] }, b: { q: number[] }) => a.q.some((v, i) => Math.abs(v - b.q[i]) > 1e-6);
         const others = Object.keys(sk.hook).filter((name) => turned(hooked[name] as { q: number[] }, shut[name] as { q: number[] }));
         expect(others.length * 2, `${hand}: the hook is another pose than the fist`).toBeGreaterThan(Object.keys(sk.hook).length);
+        // The thumb closes the hook (the lead's note n2450, points 2 and 4): it is bent onto the hooked finger from its side, so no bone
+        // the hook states stands as the open hand has it. In takes 43 and 44 the thumb's first two bones lay as in the open hand, and
+        // the eye found a straight thumb and no grip.
+        for (const name of Object.keys(sk.hook)) expect(turned({ q: sk.hook[name] }, { q: sk.open[name] }), `${hand} ${name}: a bone of the hook stands as the open hand has it`).toBe(true);
         for (const name of Object.keys(shut)) {
           if (sk.hook[name] === undefined) { expect(hooked[name], name).toEqual(shut[name]); continue; }
           expect(hooked[name], name).toEqual({ q: between(sk.open[name] as unknown as Quat, sk.hook[name] as unknown as Quat, 1) });

@@ -152,32 +152,69 @@ export function toWalkerM(p: Vec3, feet: Vec3, topY: number, halfM: number): num
   return Math.hypot(flat, up);
 }
 
+/**
+ * Skins kept as they were posed: every point of an animal's skin in the frame of the world, by what of the animal
+ * poses it (its line, its metres along it, its depth). An animal that lies still, and the same animal met at the
+ * same place in another play of the same world, is posed once and measured from the kept points. A keep is for one
+ * file, one record and one world's numbers; its maker hands it to no other. What is kept is the answer of a pure
+ * function, number for number: with a keep and with none the measure is the same.
+ */
+export interface KeptSkins {
+  readonly by: Map<string, Float64Array>;
+  /** How many posed skins it holds at the most: the oldest leaves for a new one. */
+  readonly most: number;
+  /** What of an animal poses its skin, as a word. */
+  readonly keyOf: (animal: Animal) => string;
+}
+
+/** All of an animal that ./skin.ts reads to pose its skin. */
+export const poseKey = (animal: Animal): string => `${animal.line}/${animal.alongM}/${animal.deepM}`;
+
+export const keptSkins = (most = 512, keyOf: (animal: Animal) => string = poseKey): KeptSkins => ({ by: new Map(), most, keyOf });
+
+/** Every point of one animal's skin as the rig poses it, in the frame of the world: x, y, z after one another. */
+function worldSkin(skin: SkinFile, animal: Animal, n: AlligatorNumbers, record: SpineRecord, kept?: KeptSkins): Float64Array {
+  const key = kept?.keyOf(animal);
+  const had = key === undefined ? undefined : kept?.by.get(key);
+  if (had !== undefined) return had;
+  const posed = skinOf(animal, n, record);
+  const local = posedSkin(skin, posed.bones);
+  const points = new Float64Array(3 * local.length);
+  local.forEach((p, i) => points.set(add(posed.pose.p, turned(posed.pose.q, p)), 3 * i));
+  if (kept !== undefined && key !== undefined && kept.most > 0) {
+    if (kept.by.size >= kept.most) kept.by.delete(kept.by.keys().next().value as string);
+    kept.by.set(key, points);
+  }
+  return points;
+}
+
 /** The least distance between the walker's body and the skin of one animal as the rig poses it, in metres. */
-export function animalClearM(skin: SkinFile, animal: Animal, n: AlligatorNumbers, feet: Vec3, topY: number, halfM: number, record: SpineRecord = body): number {
+export function animalClearM(skin: SkinFile, animal: Animal, n: AlligatorNumbers, feet: Vec3, topY: number, halfM: number, record: SpineRecord = body, kept?: KeptSkins): number {
   // Far off, answered early: no point of the skin lies farther from the nose than the skin is long and reaches to a
   // side, so the true distance is never less than this. It is the answer only where it is more than the skin's own
   // length: nearer than that every point is measured, so the least of a play is the true one wherever it is less.
   const nose = onLine(n.lines[animal.line], animal.alongM).p;
   const far = Math.hypot(nose[0] - feet[0], nose[2] - feet[2]) - skin.lengthM - skin.reachM - halfM;
   if (far > skin.lengthM) return far;
-  const posed = skinOf(animal, n, record);
+  const points = worldSkin(skin, animal, n, record, kept);
   let least = Infinity;
-  for (const p of posedSkin(skin, posed.bones)) least = Math.min(least, toWalkerM(add(posed.pose.p, turned(posed.pose.q, p)), feet, topY, halfM));
+  for (let i = 0; i < points.length; i += 3) least = Math.min(least, toWalkerM([points[i], points[i + 1], points[i + 2]], feet, topY, halfM));
   return least;
 }
 
 /**
  * The least distance between the walker's body and the skin of the animals that show at this tick, in metres;
  * nothing or less where they meet. No number where no animal shows: an animal that has slid wholly under is not drawn.
+ * `kept`: a keep of posed skins of this world, this file and this record, where the caller plays many ticks.
  */
-export function skinClearM(world: World, state: WorldState, skin: SkinFile, record: SpineRecord = body): number | null {
+export function skinClearM(world: World, state: WorldState, skin: SkinFile, record: SpineRecord = body, kept?: KeptSkins): number | null {
   const n = alligatorNumbers(world);
   const slot = ALLIGATOR in state.slots ? slotOf<AlligatorSlot>(state, ALLIGATOR) : undefined;
   const halfM = world.sources.config.walk.bodyWidthM / 2;
   let least: number | null = null;
   for (const animal of slot?.animals ?? []) {
     if (!shows(animal, n)) continue;
-    const clear = animalClearM(skin, animal, n, state.walker.feet, state.walker.head.p[1], halfM, record);
+    const clear = animalClearM(skin, animal, n, state.walker.feet, state.walker.head.p[1], halfM, record, kept);
     if (least === null || clear < least) least = clear;
   }
   return least;
