@@ -2197,6 +2197,11 @@ describe('the page in the headset emulator', () => {
       await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
     };
     const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    // The head read from the rig's point: where the world's start has the walker on a floor that moves (a boat that
+    // glides in), the floor carries the rig and the head with it from tick to tick, and the head's own move is what
+    // is left of it over the rig.
+    const over = (s) => less(s.walker.head.p, s.walker.rig.p);
     await page.evaluate(() => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
@@ -2204,10 +2209,15 @@ describe('the page in the headset emulator', () => {
     expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
+    const before = await state();
+    await step(1);
     const entered = await state();
+    // What the world carried the rig in a tick with the head still: nothing on a floor that lies still.
+    const carried = less(entered.walker.rig.p, before.walker.rig.p);
     expect(entered.walker.grip.main).toBe(false);
     // The head is 1.6 m over the rig's point on the floor, wherever the world's start has the rig.
-    expect(entered.walker.head.p[1] - entered.walker.rig.p[1]).toBeCloseTo(1.6, 5);
+    expect(over(entered)[1]).toBeCloseTo(1.6, 5);
+    expect(far(over(entered), over(before))).toBeCloseTo(0, 5);
     // The head goes 0.4 m down, and the head in the world with it. It goes to no side here: a step of the head to a
     // side is a step of the body, which the walk lets onto a floor only (src/walk/state.ts), and the world as it ships
     // has a floor only once a folder hands one in. The step to a side is played in the run on the small world, above.
@@ -2218,9 +2228,13 @@ describe('the page in the headset emulator', () => {
     await seen();
     await step(1);
     const moved = await state();
-    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.4, 5);
-    expect(entered.walker.head.p[1] - moved.walker.head.p[1]).toBeCloseTo(0.4, 5);
-    expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
+    expect(far(over(moved), over(entered))).toBeCloseTo(0.4, 5);
+    expect(over(entered)[1] - over(moved)[1]).toBeCloseTo(0.4, 5);
+    // The head's move moves no rig: the rig goes on as the world carried it the tick before, to under a millimetre
+    // (a floor that slows or gathers way changes its step a little from tick to tick), and stays where it was on a
+    // floor that lies still.
+    expect(far(less(moved.walker.rig.p, entered.walker.rig.p), carried)).toBeLessThan(0.001);
+    if (far(carried, [0, 0, 0]) === 0) expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
