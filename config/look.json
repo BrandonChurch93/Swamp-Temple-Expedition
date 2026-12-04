@@ -46,7 +46,7 @@
     },
     "lantern": {
       "strength": 3.5,
-      "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group lantern: the carried light at its flame. It is the strength the look's own lamp burns with outside and the strength of the point light handed to the drawer of models (src/world/index.ts, carriedLightOf). The kit's own lines: kit/04-LOOK.md, line 34 (\"It puts a glint on wet wood and stone and brings out the grain of what is near. Gives it away: a lantern that lights a whole room\"). Not yet set beside LOOK with the light lit.",
+      "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group lantern: the carried light at its flame. It is the strength the look's own lamp burns with outside and the strength of the point light handed to the drawer of models (src/world/index.ts, carriedLightOf). The kit's own lines: kit/04-LOOK.md, line 34 (\"It puts a glint on wet wood and stone and brings out the grain of what is near. Gives it away: a lantern that lights a whole room\"). Set beside LOOK with the light lit at a hand's height, 11:50 PM MT, Dec 3, 2026 (preview tier, batch 15's world): at 3.5 the near left trunk and the cut ends turn warm orange, as LOOK's near left does (kit/04-LOOK.md, line 48: \"In the scene pictures it is the orange light on the near walls and the lower left\"), and the sunlit deck does not change (the lower third's mean (79, 63, 40) without, (80, 63, 40) with); at 2 the trunk's warmth is hardly seen. Kept at 3.5. Not set in the dark of the inside: no frame of it is drawn yet.",
       "colour": [
         1,
         0.6,
@@ -59,8 +59,8 @@
       "flickerShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the strength the flame gives and takes as it flickers, a function of the tick and the seed.",
       "flickerHz": 7,
       "flickerHzNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How fast the flame flickers, in turns a second.",
-      "fogScatter": 0.6,
-      "fogScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the carried light the fog near it turns toward the eye: the warm glow around the flame.",
+      "fogScatter": 0.05,
+      "fogScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the carried light the fog near it turns toward the eye: the warm glow around the flame. 0.05 since 11:50 PM MT, Dec 3, 2026 (0.6 before): MEASURED at boardwalk.look, preview tier, batch 15's world, the light at a hand's height (0.25 m right of the camera, 0.45 m under it, 0.35 m ahead: STATED by the look's builder, hands_builder says where it rides): at 0.6 the light in the fog between the eye and everything lifted 72 in 100 pixels of the frame by more than 12 of 255, a pale veil in daylight (kit/04-LOOK.md, line 34, gives it away: \"a lantern that lights a whole room\"); at 0.08, 7 in 100; at 0, 6 in 100, which are the near trunks, the cut ends and the vines the light reaches.",
       "nearM": 0.25,
       "nearMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The size of the flame's glow in the fog, in metres: closer than this the glow grows no brighter."
     },
@@ -110,11 +110,11 @@
       "note": "The direction a shaft's light travels, by the name of its entry of `fires` in world/layout.json, in the layout's frame. A name here that the layout does not carry is a loud failure.",
       "Gap high in the right wall": {
         "along": [
-          -0.591,
-          -0.748,
-          0.302
+          -0.656,
+          -0.7,
+          0.283
         ],
-        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. STATED by scenes_far_builder for its working take of the hall of roots (its mail of 10:18 PM MT, Dec 3, 2026): the line from the middle of the gap's opening on the wall's inner face, (2.5, 2.72, -18.05), to the bright patch of the layout's note, (0.35, 0, -16.95); 48.4 degrees over the floor. The shaft passes the middle of that face, which the code finds from the layout's void."
+        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The manager's answer of 11:00 PM MT, Dec 3, 2026 (the lead's note of 11:18 PM MT): from the place of the layout's entry, (2.9, 2.72, -18.05), which is the middle of the gap's void, to the bright patch of the layout's note, (0.35, 0, -16.95): a fall of 44.4 degrees; \"a start, aimed by the still beside S07\". Not yet aimed by a still: none of the hall is drawn under the look. Before it, until 11:30 PM MT: [-0.591, -0.748, 0.302], scenes_far_builder's line from the middle of the wall's inner face to the same patch (48.4 degrees). The direction as aimed is mailed to the lead, who logs it in kit/PROGRESS.md."
       }
     },
     "shaftHalfWidthM": 0.6,
@@ -932,13 +932,13 @@
         "colour": [
           0.14,
           0.146,
-          0.13
+          0.138
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132).",
         "darkColour": [
           0.04,
           0.042,
-          0.037
+          0.0395
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.97,
@@ -1504,7 +1504,7 @@
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       },
       "machete-steel": {
-        "note": "Machete steel: grey, worn, with dark stains toward the grip. Half a metal until the look has an environment for a metal to mirror: a whole one read flat black.",
+        "note": "Machete steel: grey, worn, with dark stains toward the grip and a paler edge (the hands' sheet times sheetTint). A third of a metal: a whole one read flat black, since the look has no environment for a metal to mirror. Tuned beside the machete's key (T-A) on Dec 3, 2026, 11:50 PM MT, the blade held 0.75 m before the camera of boardwalk.look, its flat to the eye, in shade, preview tier, batch 15's world: MEASURED the flat's median (6, 6, 6) at metal01 1 and sheetTint 1; (24, 24, 22) at 0.5 and 1.4; (37, 37, 34) at 0.3 and 1.9, the edge's brightest (157, 156, 141). T-A's flat reads (92, 94, 102) to (139, 139, 146) and its edge (154, 147, 149) under an open grey sky: the flat is still darker here, in the shade of the trunks.",
         "colour": [
           0.42,
           0.42,
@@ -1517,7 +1517,7 @@
           0.1
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.35,
+        "roughness01": 0.4,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
           0.05,
@@ -1534,14 +1534,14 @@
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
-        "metal01": 0.5,
+        "metal01": 0.3,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal. Set to 0.5 by the lead's note of 11:18 PM MT, Dec 3, 2026: at 1 the blade read flat black in the page, because a whole metal has no colour of its own and the look has no environment for it to mirror yet.",
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          1.4,
-          1.4,
-          1.35
+          1.9,
+          1.9,
+          1.85
         ],
         "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. Raised on the steel with its metal share lowered (the lead's note of 11:18 PM MT, Dec 3, 2026): a start, to be tuned beside the machete's picture.",
         "through01": 0,
