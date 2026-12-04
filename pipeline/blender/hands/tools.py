@@ -17,7 +17,7 @@ ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def flag(name, default=None):
     key = '--' + name
     return ARGS[ARGS.index(key) + 1] if key in ARGS else default
-CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))
+CFG = json.load(open(flag('config', os.path.join(ROOT, 'config', 'showcase.json'))))       # --config <file>: the config of the tree the take is handed in to, where it is ahead of this one's
 T = json.load(open(os.path.join(HERE, 'tools.json')))
 def at(path):
     v = CFG
@@ -356,20 +356,28 @@ def belt_hook():
     return sh.mesh('belt-hook')
 
 def post_hook():
-    """The hook on the mooring post, where the lantern hangs: a forged bar of rusted iron out of the post, its outer
-    end turned up, a square plate where it enters the wood. The bar runs out along +Y (the file's -z) and lies as
-    high as the hole of the lantern's ring, so that the ring hangs on it at the outer end of the box."""
-    N = T['postHook']; bx, by, bz = at(T['config']['postHook']); sh = Shape()
+    """The hook on the mooring post, where the lantern hangs (the landing's picture, the lead's note n2560): a short
+    stout forged hook lying flat down the post's face, an eye with a nail at its top, its foot bent out and up. The
+    post's face is the box's inner end; out is +Y (the file's -z). The foot's lowest point lies as far out as the
+    config hangs the lantern (hands.build.postHookOutM) and as high as the hole of the lantern's ring, so that the
+    ring hangs in the crook."""
+    N = T['postHook']; bx, by, bz = at(T['config']['postHook']); out_m = at(T['config']['postHookOut']); sh = Shape()
     box = at(T['config']['lantern']); R = box[0] / 2; H = box[1]; Rg = T['lantern']['ring']
-    rod = N['rod01'] * bx / 2
+    B = N['bar']; thick = B['thick01'] * bx / 2; across = B['across01'] * bx / 2
     hole = (Rg['at01'] - 1) * H + (1.8 * Rg['radius01'] - Rg['wire01']) * R       # the top of the hole of the lantern's ring over the lantern's own top, as lantern() makes the ring
-    z = hole - rod - by / 2                                                # the box's underside is the lantern's top
-    y0 = -bz / 2 - N['into01'] * bz; y1 = bz / 2 + N['past01'] * bz; out = N['out01'] * bz; rise = N['rise01'] * by
-    path = smooth_path([Vector((0, y0, z)), Vector((0, bz / 2, z)), Vector((0, y1, z)), Vector((0, y1 + out, z + rise * 0.3)), Vector((0, y1 + out * 0.9, z + rise))], N['smooth'])       # straight as far as the box's outer end, where the ring hangs
-    sh.tube(path, 'rust', rod, rod, N['sides'], up=X, square=N['square'])
-    Pl = N['plate']; half = Pl['half01'] * bx
-    sh.tube([Vector((0, -bz / 2, z)), Vector((0, -bz / 2 + Pl['thick01'] * bz, z))], 'rust', half, half, 8, up=X, square=8.0)
-    return sh.mesh('post-hook'), {'ringHoleTopM': round(hole, 6), 'barAxisM': round(z, 6), 'barHalfM': round(rod, 6)}
+    zc = hole - thick - by / 2                                             # the box's underside is the lantern's top; the bar's upper side in the crook is the hole's top
+    yf = -bz / 2; ys = yf + thick; yc = yf + out_m                         # the post's face, the shank's middle line on it, the crook
+    if yc - ys < 4 * thick: raise SystemExit('the lantern hangs %.4f m out, too near the post for a hook %.4f m thick' % (out_m, 2 * thick))
+    E = N['eye']; er = E['radius01'] * bx; ze = zc + N['shank01'] * bz     # the eye at the shank's top
+    r = N['crook01'] * bz; rise = N['rise01'] * bz; lift = N['lift01'] * bz; span = yc - ys
+    pts = [(ys, ze - er), (ys, zc + lift), (ys + N['footFrom01'] * span, zc + N['dip01'] * lift), (yc - 0.4 * r, zc), (yc + 0.4 * r, zc), (yc + r, zc + 0.35 * rise), (yc + 0.9 * r, zc + rise)]
+    path = smooth_path([Vector((0, y, z)) for y, z in pts], N['smooth'])    # the middle of the short level stretch stays where it is: the crook's lowest point
+    sh.tube(path, 'rust', thick, across, N['sides'], up=X, square=N['square'])
+    ring = [Vector((er * math.cos(a), ys, ze + er * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
+    sh.tube(ring, 'rust', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
+    nr = E['nail01'] * er; nh = E['nailHigh01'] * thick                    # the nail's head, through the eye into the wood
+    sh.lathe([(0, 0), (nr, 0), (nr, nh * 0.45), (nr * 0.62, nh * 0.9), (0, nh)], 'rust', E['around'], Vector((0, yf, ze)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
+    return sh.mesh('post-hook'), {'ringHoleTopM': round(hole, 6), 'barAxisM': round(zc, 6), 'barHalfM': round(thick, 6), 'barAcrossM': round(2 * across, 6), 'crookOutM': round(out_m, 6), 'eyeAtM': round(ze, 6), 'eyeRadiusM': round(er, 6), 'tipRiseM': round(rise, 6), 'crookM': round(r, 6)}
 
 # ---- the stone disc ------------------------------------------------------------------------------------------
 

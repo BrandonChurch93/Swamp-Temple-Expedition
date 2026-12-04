@@ -10,7 +10,8 @@
   "lanternPicture": "hands.items.lantern.picture",
   "beltHook": "hands.build.beltHookM",
   "postHook": "hands.build.postHookM",
-  "discName": "hands.items.disc.name"
+  "discName": "hands.items.disc.name",
+  "postHookOut": "hands.build.postHookOutM"
  },
  "materials": {
   "steel": "machete-steel",
@@ -1377,20 +1378,28 @@
   }
  },
  "postHook": {
-  "note": "The hook on the mooring post, where the lantern hangs when the walker finds it (the same notes): a forged bar of rusted iron driven into the post, its outer end turned up, with a square plate where it enters the wood. Lengths are shares of the box the config gives the hook (hands.build.postHookM: across, up, out from the post's side); the file's origin is the box's middle and the bar runs out along the file's -z. The bar lies as high as the hole of the lantern's ring (read from the lantern's own numbers here: the box's underside is the lantern's top), so that the ring hangs on it at the box's outer end. The builder's starting numbers.",
-  "rod01": 0.4,
+  "note": "The hook on the mooring post, where the lantern hangs when the walker finds it (the landing's approved picture; the lead's note n2560 of Dec 4, 2026, 4:13 PM MT, point 2): a short stout forged hook of rusted iron lying flat down the post's face, an eye with a nail through it at its top, its foot bent out and up. The file's origin is the middle of the box the config gives the hook (hands.build.postHookM: across, up, out from the post's side); the post's face is the box's inner end and out is the file's -z. The foot's lowest point lies hands.build.postHookOutM out from the face, where the config hangs the lantern, and as high as the hole of the lantern's ring (read from the lantern's own numbers here: the box's underside is the lantern's top), so that the ring hangs in the crook. Before this take it was a straight bar out of the post, as long as the box. The builder's starting numbers.",
+  "bar": {
+   "thick01": 0.36,
+   "across01": 0.66
+  },
   "square": 4.0,
   "sides": 8,
   "smooth": 3,
-  "into01": 0.1,
-  "past01": 0.12,
-  "out01": 0.1,
-  "rise01": 1.6,
-  "plate": {
-   "half01": 1.3,
-   "thick01": 0.02
+  "shank01": 0.62,
+  "lift01": 0.2,
+  "footFrom01": 0.3,
+  "dip01": 0.2,
+  "crook01": 0.1,
+  "rise01": 0.24,
+  "eye": {
+   "radius01": 0.6,
+   "flat01": 0.8,
+   "around": 20,
+   "nail01": 0.8,
+   "nailHigh01": 3.2
   },
-  "numbersNote": "rod01: half the bar's thickness, of half the box across. square: how square its section is. into01: how far the bar runs into the post, past01: how far it runs on past the box's outer end before it turns up, out01: how far the turned end reaches on, each of the box out. rise01: how high the end turns up, of the box up. plate: half its side, of the box across, and its thickness, of the box out."
+  "numbersNote": "bar: half its thickness (out from the face) and half its breadth across, each of half the box across; on a box 0.02 m across a bar 7 mm thick and 13 mm broad, stout for a hook that carries a lantern. square: how square its section is. shank01: how high the eye's middle stands over the crook's lowest point; lift01: how high over that point the foot leaves the post's face; crook01: how far past that point the foot's end stands out; rise01: how high the foot's end turns up; each of the box out. footFrom01: where the foot's slope ends, of the way from the face to the crook; dip01: how high it is there, of lift01. eye: its radius, of the box across; how flat its wire is, of the bar's thickness; the nail's head: its radius of the eye's, its height of the bar's half thickness."
  },
  "disc": {
   "note": "The stone disc (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey round). The thing's words in the plan: a carved stone disc with a centre boss, ripple rings and four pits; four lugs go into the four keyways of the round door. Its size is its solid's in world/layout.json, found by the name the config gives the thing; lengths here are shares of the body's radius (01 of a radius), of the disc's height (01 of a height) or degrees. It wears the look's surface of carved stone with rings, the nearest the look file holds: a surface of the disc's own would be the look's to add. The builder's starting numbers.",
