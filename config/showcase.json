@@ -1633,7 +1633,15 @@
       "arm": {
         "elbowBelowEyesM": 0.45,
         "elbowToSideM": 0.19,
-        "elbowBehindM": 0.6
+        "elbowBehindM": 0.6,
+        "shoulderToSideM": 0.19,
+        "shoulderToSideMNote": "The walker's shoulder, from the body's middle to the hand's own side, in metres (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2, and its word of 10:58 PM MT, note n2140, point 5): the upper arm of each hand hangs from it. A grown man's measure, the builder's starting number (addendum 005, rule 23). Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBelowEyesM": 0.2,
+        "shoulderBelowEyesMNote": "The walker's shoulder, under his eyes (walk.eyeHeightM above his feet), in metres. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBehindM": 0.05,
+        "shoulderBehindMNote": "The walker's shoulder, behind the body's middle, in metres: the eyes stand a little ahead of the shoulders. The builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "upperArmM": 0.3,
+        "upperArmMNote": "The length of the walker's upper arm, from the shoulder to the elbow, in metres. The forearm's length is the file's own (src/hands/skin.json, arm.elbow). Where a wrist stands farther from the shoulder than the two lengths together, the arm is drawn straight (the lead's word, note n2140, point 5), along the line from the wrist to the point behind the walker that the three keys above give, as it was drawn before it had an elbow; between the longer of the two lengths and their sum it straightens by degrees. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (elbowAt)."
       },
       "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes (walk.eyeHeightM above the feet), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). CHOSEN by the builder of src/hands/, MEASURED over the whole take on Dec 3, 2026: of 32 places tried, each with two lengths of forearm, only the four that lie 0.6 m behind and 0.45 m below (the farthest tried each way) keep the arm's end out of the frame at every tick and the arm from coming in at the top at every tick; of their two widths the nearer to the body is taken. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
       "lighterModels": {
