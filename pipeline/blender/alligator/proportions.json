@@ -200,12 +200,7 @@
     "eyeSide01": 0.2,
     "eyeUp01": 0.6,
     "eyeLong": 1.5,
-    "lidUp01": 0.55,
-    "lidTall01": 0.75,
-    "lowerLidTall01": 0.6,
-    "lidIn01": 0.3,
-    "lidWide": 1.12,
-    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again.",
+    "lidWide": 1.22,
     "roofWide01": 0.56,
     "roofEase": 1.4,
     "roofFrom01": [
@@ -218,7 +213,20 @@
       0.31
     ],
     "snoutRound": 1.8,
-    "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet."
+    "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet.",
+    "lidEdgeIn": 0.97,
+    "lidEdgeTurn": 0.5,
+    "lidOpenUpDeg": 30,
+    "lidOpenDownDeg": 20,
+    "lidCornerDeg": 62,
+    "lidPoint": 1.5,
+    "lidAround": 20,
+    "lidRings": 4,
+    "ballAround": 16,
+    "ballRings": 8,
+    "pupilWide01": 0.3,
+    "pupilTall01": 0.75,
+    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids (the lead's note of Dec 3, 2026, 9:32 PM MT: an eye with lids that read) are one shell round the ball, lidWide times its size, open on the outer side in the shape of an almond: the opening reaches lidOpenUpDeg degrees up from the axis that looks out, lidOpenDownDeg down and lidCornerDeg ahead and behind, the sharper at its corners the smaller lidPoint (2 is an oval); its edge turns in to lidEdgeIn of the ball's size, which is the lids' thickness (lidEdgeTurn says to which side the edge's faces look). lidAround and lidRings count its points. The ball (ballAround, ballRings) lies on one place of the sheet, so it wears no scales; its points within pupilWide01 of its radius of the upright through the axis, up to pupilTall01 high, are the pupil. The tones of ball, pupil and the lids' edge are hide.byKind's. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again."
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
@@ -660,7 +668,10 @@
     "bandLow01": 0.3,
     "byKind": {
       "leg": 0.4,
-      "tooth": 2.3
+      "tooth": 2.3,
+      "ball": 1.05,
+      "pupil": 0.06,
+      "lid": 0.9
     },
     "dryKinds": [
       "tooth"

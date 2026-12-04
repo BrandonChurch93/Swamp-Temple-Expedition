@@ -472,7 +472,7 @@ def orb(sh, middle, half, tag, bind, uv, finer=1.0):
         for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], middle)
 
 def eye(sh, s, side):
-    """An eye as the sheet has it: a bony brow that runs along the skull, and on its outer flank, under its top, the ball of the eye between an upper and a lower lid, looking out to the side."""
+    """An eye as the sheet has it: a bony brow that runs along the skull, and on its outer flank, under its top, the ball of the eye inside its lids, looking out to the side through an opening the shape of an almond."""
     w = half_width(s)
     brow_tall = HD['browTall01'] * TALL
     ridge(sh, s + HD['browAhead01'], side * HD['eyeOut01'], HD['browLong01'] * LONG, HD['browWide01'] * w * 2, brow_tall, 'eye')
@@ -480,11 +480,48 @@ def eye(sh, s, side):
     bind, uv = spine_weights(s), body_uv(s, math.pi - side * HD['eyeOut01'] * math.pi / 2)
     r = HD['eyeBall01'] * TALL
     middle = base + Vector((0, brow_tall * HD['eyeUp01'], 0))
+    half = (r, r, r * HD['eyeLong'])
+    out, upward, ahead = Vector((side, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    def at(theta, psi, k):
+        """A point round the eye's middle: theta from the axis that looks out to the side, psi round that axis (0 up, a quarter turn the corner ahead), k times the ball's own size."""
+        d = math.cos(theta) * out + math.sin(theta) * (math.cos(psi) * upward + math.sin(psi) * ahead)
+        return middle + Vector((half[0] * d.x, half[1] * d.y, half[2] * d.z)) * k
+    sh.bind = bind
+    # The ball: one flat place of the sheet on all of it (no scales on an eye), paler than the lids by its tone, with an upright slit of a pupil on the axis that looks out.
     sh.mat = 'eye'  # the ball alone: the brow and the lids are hide
-    orb(sh, middle, (r, r, r * HD['eyeLong']), 'eye', bind, uv, fine(s))
+    A, R = HD['ballAround'], HD['ballRings']
+    def ball_point(theta, psi):
+        across, tall = abs(math.sin(theta) * math.sin(psi)), abs(math.sin(theta) * math.cos(psi))
+        sh.tag = 'pupil' if theta < math.pi / 2 and across <= HD['pupilWide01'] and tall <= HD['pupilTall01'] else 'ball'
+        return sh.point(at(theta, psi, 1), uv)
+    front = ball_point(0, 0)
+    rows = [[ball_point(math.pi * i / R, TWO_PI * j / A) for j in range(A)] for i in range(1, R)]
+    back = ball_point(math.pi, 0)
+    for j in range(A):
+        sh.face([front, rows[0][j], rows[0][(j + 1) % A]], middle)
+        sh.face([back, rows[-1][j], rows[-1][(j + 1) % A]], middle)
+    for ra, rb in zip(rows, rows[1:]):
+        for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], middle)
     sh.mat = None
-    for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
-        orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv, fine(s))
+    # The lids: one shell round the ball, a little larger than it, open on its outer side in the shape of an almond, taller over the eye's middle than under it and closing to a corner ahead and behind. The opening's edge turns in to the ball, so the lids have a thickness.
+    A, R, k, k_in, f = HD['lidAround'], HD['lidRings'], HD['lidWide'], HD['lidEdgeIn'], fine(s)
+    far = sum(half) / len(half) * k
+    def open_to(psi):
+        c, q, n = math.cos(psi), math.sin(psi), HD['lidPoint']
+        tall = math.radians(HD['lidOpenUpDeg'] if c >= 0 else HD['lidOpenDownDeg'])
+        return ((abs(c) / tall) ** n + (abs(q) / math.radians(HD['lidCornerDeg'])) ** n) ** (-1 / n)
+    def lid_point(theta, psi, size, tag):
+        sh.tag = tag
+        return sh.point(at(theta, psi, size), (uv[0] + f * theta * far * math.sin(psi) / UVS['tileM'][0], uv[1] + f * theta * far * math.cos(psi) / UVS['tileM'][1]))
+    edge = [lid_point(open_to(TWO_PI * j / A), TWO_PI * j / A, k_in, 'lid') for j in range(A)]
+    rows = [[lid_point(lerp(open_to(TWO_PI * j / A), math.pi, i / R), TWO_PI * j / A, k, 'lid' if i == 0 else 'eye') for j in range(A)] for i in range(R)]
+    back = lid_point(math.pi, 0, k, 'eye')
+    for j in range(A):
+        psi = TWO_PI * (j + 0.5) / A
+        sh.face([edge[j], edge[(j + 1) % A], rows[0][(j + 1) % A], rows[0][j]], at(open_to(psi) + HD['lidEdgeTurn'], psi, (k + k_in) / 2))
+        sh.face([back, rows[-1][j], rows[-1][(j + 1) % A]], middle)
+    for ra, rb in zip(rows, rows[1:]):
+        for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], middle)
 
 def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None, outward=False):
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's.
