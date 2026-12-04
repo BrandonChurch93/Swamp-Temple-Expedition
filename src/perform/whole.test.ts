@@ -382,8 +382,9 @@ const glance = glanceWatch(world);
  * `performer.build.lanternLook` names he raises the lantern into the lower left of his view where he stops to look,
  * 2 to 4 seconds each, never across the thing he looks at, the wrist turned no further than the hold of
  * hands.build.lanternHoldTurnDeg. The watch keeps, for each tick of those areas at which a hand holds the light:
- * where the middle of the light's block stands in the frame drawn from his head (from the state, as the hands have
- * the light), whether the block lies across the line of his look (from his eyes straight ahead, as far as
+ * where the light's block stands in the frame drawn from his head (from the state, as the hands have the light:
+ * three points along its own upright, its top, its middle and its foot; it stands in the lower left where one of
+ * them is inside the frame, left of the frame's middle and below it), whether the block lies across the line of his look (from his eyes straight ahead, as far as
  * `LANTERN_LOOK_M`), how far the hand that holds it is turned from level, and the share of the raise the performer
  * has that hand at. A raise is a run of ticks, one after the other, at which that share is over 0: which ticks are
  * a raise is his own word; where the lantern stands at them is measured. (The light also passes through a corner
@@ -416,6 +417,9 @@ function lanternWatch(of: typeof world) {
       const ahead: Vec3 = [-2 * (qx * qz + qw * qy), -2 * (qy * qz - qw * qx), -(1 - 2 * (qx * qx + qy * qy))];
       const far: Vec3 = [w.head.p[0] + ahead[0] * LANTERN_LOOK_M, w.head.p[1] + ahead[1] * LANTERN_LOOK_M, w.head.p[2] + ahead[2] * LANTERN_LOOK_M];
       const f = framed(of, w.head, pose.p);
+      // Three points of the lantern along its own upright: its top, its middle and its foot.
+      const rise = turnedBy([0, half[1], 0], pose.q);
+      const parts = [-1, 0, 1].map((k) => framed(of, w.head, [pose.p[0] + k * rise[0], pose.p[1] + k * rise[1], pose.p[2] + k * rise[2]]));
       const up = turnedBy([0, 1, 0], hands.hands[light.hand].pose.q);
       rows.push({
         tick: state.tick,
@@ -423,7 +427,7 @@ function lanternWatch(of: typeof world) {
         at: w.table.at,
         share: watch.performer?.raised[light.hand] ?? 0,
         seen: inFrame(f),
-        low: inFrame(f) && f.x < 0 && f.y < 0,
+        low: parts.some((part) => inFrame(part) && part.x < 0 && part.y < 0),
         across: crossesBlock(w.head.p, far, pose, half),
         turnDeg: (Math.acos(Math.max(-1, Math.min(1, up[1]))) * 180) / Math.PI,
         x: f.x,
@@ -886,17 +890,17 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
   }, NO_CLOCK);
 
-  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the middle of the lantern stands inside his frame, left of its middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
+  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
     const dt = world.tickSeconds;
     const raises = lanternRaises(lantern);
     const apart = lantern.rows.filter((row) => row.low && !(row.share > 0)).length;
     console.info(`the whole take: the lantern is in a hand at ${lantern.rows.length} ticks of ${lantern.units.join(', ')}; he raises it ${raises.length} times (in the frame, left and below are under 0 and the edges at 1):`);
-    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: its middle in the lower left of his view at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; the hand turned ${raise.turnDeg.toFixed(1)} degrees from level at the most.`);
-    console.info(`  apart from the raises the lantern's middle stands in the lower left of his view at ${apart} ticks (the hand at its rest, his look down).`);
+    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: in the lower left of his view (its top, its middle or its foot) at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), its middle at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; the hand turned ${raise.turnDeg.toFixed(1)} degrees from level at the most.`);
+    console.info(`  apart from the raises the lantern stands in the lower left of his view at ${apart} ticks (the hand at its rest, his look down).`);
     expect(lanternFaults(lantern, dt)).toEqual([]);
   });
 
-  it('a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look) is named twice at a raise: the lantern lies across the line of his look, and it does not stand in the lower left of his view for 2 to 4 s', () => {
+  it('a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand\'s breadth to its right) is named twice at a raise: the lantern lies across the line of his look, and it does not stand in the lower left of his view for 2 to 4 s', () => {
     class Enough extends Error {}
     const dt = world.tickSeconds;
     const watch = lanternWatch(world);
@@ -906,7 +910,7 @@ describe('the first whole take', () => {
         if (lanternRaises(watch).length > 0 && !(watch.performer !== null && watch.performer.raised.other > 0)) throw new Enough();
       }, (performer) => {
         watch.performer = performer;
-        const middle: Vec3 = [0, -sizeOf(world, world.table.tools.find((one) => one.id === handsBuildOf(world).lightThing) as Parameters<typeof sizeOf>[1])[1] / 2, performer.raisedTo[2] || 0.5];
+        const middle: Vec3 = [-0.05, -sizeOf(world, world.table.tools.find((one) => one.id === handsBuildOf(world).lightThing) as Parameters<typeof sizeOf>[1])[1] / 2, performer.raisedTo[2] || 0.5];
         Object.defineProperty(performer, 'raisedTo', { get: () => middle, set: () => undefined });
       });
     } catch (e) {

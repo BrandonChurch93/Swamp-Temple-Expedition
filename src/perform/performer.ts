@@ -208,6 +208,8 @@ export class Performer {
   raised: Record<HandName, number> = { main: 0, other: 0 };
   /** That place, in metres: to the hand's own side of the line of his look, below that line, and ahead along it. */
   raisedTo: Vec3 = [0, 0, 0];
+  /** How near to his eyes, along the line of his look, the raised place may come where his arm does not reach it: no nearer than this, in metres. */
+  raisedNearestM = 0;
 
   /** The hand that hangs at his left. */
   get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
@@ -382,16 +384,35 @@ export class Performer {
       const [beside, below, ahead] = this.raisedTo;
       const [ax, az] = turned(0, -1, this.headYaw);
       const [sx, sz] = turned(1, 0, this.headYaw);
-      const [c, s] = [Math.cos(this.headPitch * RAD), Math.sin(this.headPitch * RAD)];
-      const up: Vec3 = [head.p[0] + ax * (c * ahead + s * below) + sx * side * beside, head.p[1] + s * ahead - c * below, head.p[2] + az * (c * ahead + s * below) + sz * side * beside];
-      // No further from his shoulder than his arm reaches (performer.build.armReachM): where his look goes steeply up
-      // the place comes nearer along the line from his eyes, so that it stays where it is in his view.
-      const d = less(up, head.p);
-      const sh: Vec3 = [(side * this.world.sources.config.walk.bodyWidthM) / 2, -this.engine().desktopHandDownM, 0];
-      const [dd, ds, ss] = [d[0] * d[0] + d[1] * d[1] + d[2] * d[2], d[0] * sh[0] + d[1] * sh[1] + d[2] * sh[2], sh[0] * sh[0] + sh[1] * sh[1] + sh[2] * sh[2]];
-      const within = ds * ds - dd * (ss - this.n.armReachM * this.n.armReachM);
-      const near = within > 0 && dd > 0 ? clamp((ds + Math.sqrt(within)) / dd, 0.5, 1) : 1;
-      for (let i = 0; i < 3; i += 1) at[i] += (head.p[i] + d[i] * near - at[i]) * share;
+      // The place from his eyes in a frame tilted by `tilt` degrees, `scale` of its way out.
+      const placeAt = (tilt: number, scale: number): Vec3 => {
+        const [c, s] = [Math.cos(tilt * RAD), Math.sin(tilt * RAD)];
+        return [scale * (ax * (c * ahead + s * below) + sx * side * beside), scale * (s * ahead - c * below), scale * (az * (c * ahead + s * below) + sz * side * beside)];
+      };
+      // The shoulder the arm hangs from, from his eyes: half his body's width to the hand's side, as far down as a hand's rest.
+      const sh: Vec3 = [(sx * side * w.bodyWidthM) / 2, -this.engine().desktopHandDownM, (sz * side * w.bodyWidthM) / 2];
+      const out = (d: Vec3): boolean => Math.hypot(d[0] - sh[0], d[1] - sh[1], d[2] - sh[2]) > this.n.armReachM;
+      // No further from his shoulder than his arm reaches (performer.build.armReachM). Where the place is, it comes
+      // nearer along the line from his eyes first, so that it stays where it is in his view, but no nearer than
+      // `raisedNearestM` (a thing held nearer fills his view); where his look goes up more steeply than the arm can
+      // follow even so, the place stays behind the look: it is taken in a frame tilted less, and so stands lower
+      // in his view.
+      const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
+      let [tilt, scale] = [this.headPitch, 1];
+      if (out(placeAt(tilt, scale))) {
+        if (!out(placeAt(tilt, least))) {
+          let [lo, hi] = [least, 1];
+          for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(tilt, mid))) hi = mid; else lo = mid; }
+          scale = lo;
+        } else {
+          scale = least;
+          let [lo, hi] = [Math.min(0, tilt), tilt];
+          for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(mid, scale))) hi = mid; else lo = mid; }
+          tilt = lo;
+        }
+      }
+      const d = placeAt(tilt, scale);
+      for (let i = 0; i < 3; i += 1) at[i] += (head.p[i] + d[i] - at[i]) * share;
     }
     const near = this.carriedIn(at, turnDeg, h.p[1]);
     return [at[0] * near, at[1], at[2] * near];

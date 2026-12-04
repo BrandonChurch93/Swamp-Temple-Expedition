@@ -142,13 +142,14 @@ function counts(p: Performer, r: Route): void {
  * The lantern at his looks (the lead's note n2500 of Dec 4, 2026, point 1): `performer.build.lanternLook`. In the
  * areas it names he raises the lantern into the lower left of his view where he stops to look: `seconds` the least
  * and the most it is held up, `easeSeconds` its way up and its way down, and the place of the hand `leftM` to the
- * left of the line of his look, `belowM` below it and `aheadM` along it.
+ * left of the line of his look, `belowM` below it and `aheadM` along it; `nearestM` is the nearest to his eyes it
+ * comes where his arm does not reach the place (at a steep look up it stays lower in his view instead).
  */
-interface LanternLook { units: string[]; seconds: [number, number]; easeSeconds: number; leftM: number; belowM: number; aheadM: number }
+interface LanternLook { units: string[]; seconds: [number, number]; easeSeconds: number; leftM: number; belowM: number; aheadM: number; nearestM: number }
 
 function lanternLookOf(p: Performer): LanternLook {
   const k = (p.world.sources.config as unknown as { performer: { build: { lanternLook?: Partial<LanternLook> } } }).performer.build.lanternLook;
-  const numbers = [k?.easeSeconds, k?.leftM, k?.belowM, k?.aheadM, k?.seconds?.[0], k?.seconds?.[1]];
+  const numbers = [k?.easeSeconds, k?.leftM, k?.belowM, k?.aheadM, k?.nearestM, k?.seconds?.[0], k?.seconds?.[1]];
   if (k === undefined || !Array.isArray(k.units) || numbers.some((v) => typeof v !== 'number' || !Number.isFinite(v))) throw new Error('performer.build.lanternLook is missing from config/showcase.json, or a number of it is');
   return k as LanternLook;
 }
@@ -173,6 +174,7 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   const held = Math.min(Math.max(seconds, k.seconds[0]), k.seconds[1]);
   r.up = { hand, from: p.state.tick, until: p.state.tick + Math.round((held + k.easeSeconds) / p.dt) };
   p.raisedTo = [k.leftM, k.belowM, k.aheadM];
+  p.raisedNearestM = k.nearestM;
   return took;
 }
 
