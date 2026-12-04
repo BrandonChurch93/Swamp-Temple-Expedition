@@ -210,7 +210,7 @@ export class Sheets {
 
   /**
    * `unitTables` are the tables the units themselves name (`units.<unit>.build.models` of the config), each a path
-   * from the root of the repo: a model in the folder of one is read by that table. A model in any other folder has
+   * from the root of the repo: a model in the folder of one, or in a folder under it, is read by that table. A model in any other folder has
    * no table: nothing is asked for it, its surfaces keep the look's own made grain, and its folder stands in
    * `without` once (the lead's ruling of Dec 3, 2026, 4:21 PM MT: the look file names no table of its own).
    */
@@ -220,11 +220,34 @@ export class Sheets {
     }
   }
 
-  /** The name of the table that holds the sheets of the model `file`: the one a unit names in the file's own folder; null where no unit names one. */
-  tableNameOf(file: string): string | null {
+  /**
+   * The table a unit names for the model `file`: the one in the file's own folder, or else the nearest one in a
+   * folder above it (a unit's smaller set of models lies in a folder under its table's, and wears the same sheets;
+   * the lead's ruling of Dec 4, 2026, 2:51 AM MT). `up` is how many letters of the file's folder lie under the
+   * table's folder. Null where no unit names one.
+   */
+  private unitTableOf(file: string): { name: string; up: number } | null {
     const within = file.slice(0, file.lastIndexOf('/') + 1);
-    const own = this.unitTables.find((table) => table.slice(0, table.lastIndexOf('/') + 1) === within);
-    return own === undefined ? null : own.slice(own.lastIndexOf('/') + 1);
+    let found: { name: string; up: number } | null = null;
+    for (const table of this.unitTables) {
+      const at = table.slice(0, table.lastIndexOf('/') + 1);
+      if (!within.startsWith(at)) continue;
+      const up = within.length - at.length;
+      if (found === null || up < found.up) found = { name: table.slice(at.length), up };
+    }
+    return found;
+  }
+
+  /** The name of the table that holds the sheets of the model `file`: the one a unit names in the file's own folder or, where that has none, in the nearest folder above it; null where no unit names one. */
+  tableNameOf(file: string): string | null {
+    return this.unitTableOf(file)?.name ?? null;
+  }
+
+  /** The folder, as the site serves it and with its last slash, of the table of the model `file` and of the sheets the table names; null where no unit names one or the file is none the drawer would load. */
+  tableFolderOf(file: string): string | null {
+    const own = folderOfModel(file);
+    const table = this.unitTableOf(file);
+    return own === null || table === null || table.up > own.length ? null : own.slice(0, own.length - table.up);
   }
 
   private table(folder: string, name: string): Promise<unknown> {
@@ -252,20 +275,21 @@ export class Sheets {
     return have;
   }
 
-  /** Lays on `material` the sheets that the table beside the model `file` names for the material's name, once they are read. */
+  /** Lays on `material` the sheets that the unit's table of the model `file` names for the material's name, once they are read: the sheets lie beside the table. */
   dress(file: string, material: THREE.MeshStandardMaterial): void {
     const folder = folderOfModel(file);
     if (folder === null) return;
     const tableName = this.tableNameOf(file);
-    if (tableName === null) {
+    const beside = this.tableFolderOf(file);
+    if (tableName === null || beside === null) {
       if (!this.without.some((w) => w.file === folder)) this.without.push({ file: folder, why: NO_TABLE });
       return;
     }
-    const work = this.table(folder, tableName)
+    const work = this.table(beside, tableName)
       .then(async (table) => {
         const entry = sheetsOf(table, material.name);
         if (entry === null) return;
-        const one = (name: string | null) => (name === null ? null : this.picture(folder + name));
+        const one = (name: string | null) => (name === null ? null : this.picture(beside + name));
         // The second set is read only for a surface whose mesh has the field: no other reads it.
         const other = entry.second && secondOf(material) !== null ? entry.second : null;
         const [colour, normal, height, colour2, normal2, height2] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height), one(other?.colour ?? null), one(other?.normal ?? null), one(other?.height ?? null)]);
@@ -273,7 +297,7 @@ export class Sheets {
         if (other) laySecond(material, { colour: colour2, normal: normal2, height: height2 }, this.numbers);
       })
       .catch((e: unknown) => {
-        this.without.push({ file: folder + tableName, why: String((e as Error)?.message ?? e).split('\n')[0] });
+        this.without.push({ file: beside + tableName, why: String((e as Error)?.message ?? e).split('\n')[0] });
       })
       .finally(() => {
         this.onTheWay.delete(work);
