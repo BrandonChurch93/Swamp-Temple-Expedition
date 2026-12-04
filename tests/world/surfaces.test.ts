@@ -175,6 +175,25 @@ describe('a surface of the look', () => {
     expect(spider.mossMaskTimes).toBe(0);
   });
 
+  it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
+    // The name is the build's, as the gate's built files carry it.
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('round-door-stone');
+    expect(surfaceMaterial('round-door-stone', look, facts, 'attribute').name).toBe('round-door-stone');
+    // Stone: no metal in it, matte, and grey (its three parts near each other), darker than chalk.
+    expect(door.metal01).toBe(0);
+    expect(door.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...door.colour) / Math.max(...door.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...door.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(door.darkColour[i]).toBeLessThan(door.colour[i]);
+    // Out in the weather it carries lichen, which the hall's stone in the dark does not.
+    expect(door.lichen01).toBeGreaterThan(look.surfaces.byName['wet-wall-block-stone'].lichen01);
+    // Nothing in this world glows by itself except a flame and a firefly; stone lets no light through.
+    expect(door.glow).toBe(0);
+    expect(door.through01).toBe(0);
+    expect(door.clear01).toBe(0);
+  });
+
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
     // The name is the build's, as the mushrooms' built files carry it.
     const pale = look.surfaces.byName['pale-fungus'];

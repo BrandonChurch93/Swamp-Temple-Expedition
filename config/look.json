@@ -3230,6 +3230,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, by the eye and by code from T-E (the spider's abdomen reads 78, 62, 55 of 255 in its lightest quarter and 26, 18, 14 in its darkest, a leg 75, 57, 47 and 21, 12, 9, measured by code at 1280 wide) before any frame of the spider was drawn under the look (the lead's note n2483 of Dec 4, 2026, 1:48 PM MT); it is judged at the spider's first look on the page beside T-E and S08, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; 1, 1, 1 leaves the surface as it is. The fangs, black and smooth in T-E, have no number of their own yet: one material covers hair and fangs in the spider's file."
+      },
+      "round-door-stone": {
+        "note": "Round door stone: the stone of the round door at the gate, the one great disc that rolls aside in its track, with the socket for the carved disc in its middle (kit/02-SUBJECT.md, Stone disc, socket and round door; S05's entry in the config: \"the round stone door with its socket\"). The name is the build's, asked by scenes_far_builder for the gate's built files (the lead's note n2510, point 3, of Dec 4, 2026, 2:59 PM MT). The temple's own stone, out in the weather: grey, matte, pitted, with lichen on its face and moss where the wet gathers at its rim and in its track. Dressed from the words of the kit and of S05's entry, not yet beside the picture: its first pass beside S05 comes when the door's built files stand on main. Nothing in it gives light by itself.",
+        "colour": [
+          0.085,
+          0.105,
+          0.11
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "darkColour": [
+          0.024,
+          0.03,
+          0.032
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "grainM": [
+          0.12,
+          0.12
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "furrow01": 0.32,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.015,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.8,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "lichen01": 1,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 3,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 0.3,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "lichenMore": 0.045,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "wetGloss01": 0.6,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged."
       }
     },
     "mossMask01": 0.5,
