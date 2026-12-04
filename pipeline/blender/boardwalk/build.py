@@ -1283,18 +1283,38 @@ def snapped_post(s, part, rng):
         splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
 def dock_post(s, part, rng):
-    """A post of a dock that stands whole (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: the landing's posts): one round of the deck's wood from under the
-    bed to its top in the layout, no true round and never plumb, its top worn and a little torn, not cut square. A post whose name says it leans, leans more."""
-    P = SH['dockPost']; sh = planks(part); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = P['rings']
-    y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM']); k = rng.random() * 61
+    """A post of a dock that stands whole (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: the landing's posts; its picture shows squared timbers, each taller
+    than the deck, mossy, their tops worn): one squared timber of the deck's wood from under the bed to its top in the layout, never plumb and never square to the
+    dock, its top a little torn. A post whose name says it leans, leans more."""
+    P = SH['dockPost']; sh = planks(part); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth'])
+    y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM'])
     a = rng.uniform(0, 2 * math.pi); lean = math.tan(math.radians(rng.uniform(*(P['leaningDeg'] if 'leaning' in s['name'].lower() else P['leanDeg']))))
-    way = Vector((math.cos(a), 0, math.sin(a)))
-    # It leans about the deck's height, so that it stands where the layout has it there, and bows a little on its way up.
-    pts = [Vector((c.x, y0 + (y1 - y0) * i / n, c.z)) + way * (lean * (y0 + (y1 - y0) * i / n - DECK_Y)) + Vector((P['bowM'] * nz(k, i * 0.35, 0), 0, P['bowM'] * nz(0, i * 0.35, k))) for i in range(n + 1)]
-    girth = rng.uniform(*P['girth'])
-    rad = [r * girth * (P['footOfGirth'] - (P['footOfGirth'] - 1) * i / n) * (1 + P['lumpOfGirth'] * nz(k, i * 0.6, 3)) for i in range(n + 1)]
-    tube(sh, pts, rad, segs=P['around'], tile=0.5, broken_end=rng.uniform(*P['topTornM']), grain_along=True, end_sh=ends_of(sh))
-    if rng.random() < P['splinterChance']: splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), rad[-1], f"{part}:top", of=SH['deck']['postSplinters'])
+    way = Vector((math.cos(a), 0, math.sin(a))); along = (Vector((0, 1, 0)) + way * lean).normalized()
+    yaw = math.radians((s.get('turn_y_deg') or 0) + rng.uniform(*P['yawDeg'])); across = Vector((math.cos(yaw), 0, -math.sin(yaw)))
+    across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
+    # It leans about the deck's height, so that it stands where the layout has it there.
+    mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - DECK_Y))
+    plank(sh, mid + thick * (d * g / 2.3), along, across, (y1 - y0) / along.y, w * g, d * g / 1.15, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), nu=P['cuts'], nv=3)
+
+def flat_boat(s, part, rng, floor_y):
+    """The flat boat at its rest in the layout (the same note; its picture shows grey boards along its floor, sides that lean out, a square bow with a board across it
+    to sit on): the floor's boards with their tops at the height the walker stands at, two sides of strakes out to the rim at the layout's width, a raked board
+    across each end and a seat over it. The scene moves the whole file along the boat's line."""
+    B = SH['flatBoat']; sh = planks(part); c, ax, az = frame_of(s); w, hgt, L = s['size']; up = Vector((0, 1, 0))
+    f = math.radians(B['flareDeg']); r = math.radians(B['rakeDeg']); th = B['boardThickM']; rim = c.y + hgt / 2
+    half = w / 2 - (rim - floor_y) * math.tan(f) - th / math.cos(f); n = B['floorBoards']; bw = 2 * half / n
+    for i in range(n):
+        plank(sh, Vector((c.x, floor_y - B['underFeetM'], c.z)) + ax * (-half + bw * (i + 0.5)), az, ax, L - 2 * th - 2 * (rim - floor_y) * math.tan(r), bw - B['seamM'], th, rng, ragged=B['raggedM'], nu=B['cuts'], nv=2)
+    wide = hgt / math.cos(f); m = B['strakes']
+    for sx in (-1, 1):
+        out = (ax * (sx * math.cos(f)) - up * math.sin(f)).normalized(); rise = (up * math.cos(f) + ax * (sx * math.sin(f))).normalized()
+        mid = c + ax * (sx * (w / 2 - hgt * math.tan(f) / 2))
+        for k in range(m):
+            plank(sh, mid + rise * (wide * ((k + 0.5) / m - 0.5)), az, rise, L + rng.uniform(-0.02, 0.02), wide / m - B['seamM'], th, rng, ragged=B['raggedM'], up=out, nu=B['cuts'], nv=2)
+    for sz in (-1, 1):
+        out = (az * (sz * math.cos(r)) - up * math.sin(r)).normalized(); rise = (up * math.cos(r) + az * (sz * math.sin(r))).normalized()
+        plank(sh, c + az * (sz * (L / 2 - hgt * math.tan(r) / 2)), ax, rise, w - hgt * math.tan(f), hgt / math.cos(r), th, rng, ragged=B['raggedM'], up=out, nu=4, nv=3)
+        plank(sh, Vector((c.x, rim + B['seatOverRimM'], c.z)) + az * (sz * (L / 2 - B['endSeatM'] / 2)), ax, az, w + B['seatOverhangM'], B['endSeatM'], th * B['seatThick'], rng, ragged=B['raggedM'], nu=6, nv=3)
 
 def sunken_plank(s, part, rng):
     """A board that lies sunk beside a dock (the same note): one board of the deck's wood where the layout has it, long as the solid's longest side, a little askew and tipped, a torn end."""
@@ -1537,6 +1557,7 @@ def build():
                 elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_)
                 elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_)
                 elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
+                elif s['name'] in (of.get('boats') or []): flat_boat(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1])
                 else: continue
                 print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
         finally: AREA = here
