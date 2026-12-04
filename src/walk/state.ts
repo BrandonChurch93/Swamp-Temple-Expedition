@@ -375,14 +375,70 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
  * whose area has no path, stands at the route's first point whatever the stop.
  */
 export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
-  const areas = sources.layout.areas;
-  const unit = preset.split('.')[0];
-  const own = areas.find((a) => a.unit === unit && a.path.length > 0);
-  const area = own ?? areas.find((a) => a.path.length > 0);
-  const at = own?.path[stop] ? stop : 0;
+  const { area, at } = presetArea(sources, preset, stop);
   const p = area?.path[at].p ?? [0, 0, 0];
   const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+}
+
+/** The area whose path a preset's place is a point of, and which point (presetPlace). */
+function presetArea(sources: WalkSources, preset: string, stop: number): { area: WalkSources['layout']['areas'][number] | undefined; at: number } {
+  const areas = sources.layout.areas;
+  const unit = preset.split('.')[0];
+  const own = areas.find((a) => a.unit === unit && a.path.length > 0);
+  return { area: own ?? areas.find((a) => a.path.length > 0), at: own?.path[stop] ? stop : 0 };
+}
+
+/**
+ * The ride that brings a preset's walker to his place: where the place lies in a solid of its area that moves and
+ * has a line it comes in along (`line_in` of world/layout.json: the flat boat of the landing, which the layout lays
+ * at that line's end), the walker rides the solid in. `from` is his place moved back along the line, by its end
+ * less its start; `to` is his place. Null where the place lies in no such solid. The walk reads the line and
+ * nothing else: where the solid is at a tick, and how long it takes, are its system's (makeState, the ride).
+ */
+export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: Vec3; to: Vec3 } | null {
+  const { area } = presetArea(sources, preset, stop);
+  const { p } = presetPlace(sources, preset, stop);
+  for (const s of area?.solids ?? []) {
+    const line = s.line_in;
+    if (!s.moves || !line || line.length < 2 || !s.size) continue;
+    const lies: Shape = { kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 };
+    if (!inside(lies, p[0], p[2])) continue;
+    const [start, end] = [line[0], line[line.length - 1]];
+    return { from: [p[0] + start[0] - end[0], p[1], p[2] + start[2] - end[2]], to: [p[0], p[1], p[2]] };
+  }
+  return null;
+}
+
+/**
+ * The floor the walker comes in on, or null: a moving floor he stands on that is on its way in along the line of a
+ * solid of the layout (`line_in` of world/layout.json, a solid of the unit of the state he is in), short of the
+ * line's end. While it is, it is the one floor of his move, so that its edge is shut on every side, as the side
+ * edges of a deck with nothing beside it are: he slides along it and leaves it nowhere, whatever floor it passes.
+ * From the tick it lies at the line's end, its rest, the floors beside it are his again and he steps off onto
+ * them (the manager's ruling of Dec 3, 2026, 5:49 PM MT). A state of another unit is not ruled by this: the ride
+ * out of the escape is the escape's. No set-back and no words come of it.
+ */
+function comingIn(world: World, state: WorldState, moving: readonly { moving: Moving }[]): Floor | null {
+  const unit = indexOf(world).states.get(state.walker.table.at)?.unit;
+  const lines = world.sources.layout.areas.filter((a) => a.unit === unit).flatMap((a) => a.solids.filter((s) => s.moves && s.line_in && s.line_in.length > 1).map((s) => s.line_in!));
+  if (lines.length === 0) return null;
+  const [x, y, z] = state.walker.feet;
+  for (const f of moving.flatMap((m) => m.moving.floors)) {
+    if (!inside(f.shape, x, z) || topOf(f.shape) !== y) continue;
+    const [cx, cz] = [f.shape.centre[0], f.shape.centre[2]];
+    for (const line of lines) {
+      const [a, b] = [line[0], line[line.length - 1]];
+      const [lx, lz] = [b[0] - a[0], b[2] - a[2]];
+      const length = Math.hypot(lx, lz);
+      if (length <= EPS_M) continue;
+      // How far along the line its middle lies, and how far off it to the side.
+      const on = ((cx - a[0]) * lx + (cz - a[2]) * lz) / length;
+      const off = Math.abs((cx - a[0]) * lz - (cz - a[2]) * lx) / length;
+      if (off <= EPS_M && on >= -EPS_M && on < length - EPS_M) return f;
+    }
+  }
+  return null;
 }
 
 function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
@@ -415,10 +471,22 @@ export function makeState(world: World, seed: number, preset: string): WorldStat
   // A floor that moves and lies under him in the state he is made in (the boat he starts in) is a floor like the
   // ground's: he stands on the highest of them all. What moves is known only once the systems are made, so they are
   // made with him on the ground first and, where a moving floor lifts him, once more with him on it.
-  const tops = movingOf(world, { tick: 0, seed, preset, walker, slots }).flatMap((m) => m.moving.floors).filter((f) => inside(f.shape, rig.p[0], rig.p[2])).map((f) => topOf(f.shape));
-  const top = tops.reduce<number | null>((a, y) => (a === null || y > a ? y : a), floorAt(world.ground, rig.p[0], rig.p[2]));
-  if (top !== null && top !== rig.p[1] && tops.includes(top)) {
-    walker = walkerAt({ p: [rig.p[0], top, rig.p[2]], yawDeg: rig.yawDeg });
+  const floors = movingOf(world, { tick: 0, seed, preset, walker, slots }).flatMap((m) => m.moving.floors);
+  /** The top of the highest moving floor under a point, where no floor of the ground lies higher there. */
+  const lifts = (x: number, z: number): number | null => {
+    const ground = floorAt(world.ground, x, z);
+    const top = floors.filter((f) => inside(f.shape, x, z)).reduce<number | null>((a, f) => (a === null || topOf(f.shape) > a ? topOf(f.shape) : a), null);
+    return top !== null && (ground === null || top > ground) ? top : null;
+  };
+  // The ride (rideIn): where a moving floor lies at the start of the line his place's solid comes in along, the
+  // solid is there and not yet at his place, and he is made on it there; it carries him in. Where none lies there
+  // (a system that lays the solid at the line's end, or none), he is made at his place as before.
+  const ride = setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, indexOf(world).states.get(table.at)?.stop);
+  const rides = ride ? lifts(ride.from[0], ride.from[2]) : null;
+  const top = ride && rides !== null ? rides : lifts(rig.p[0], rig.p[2]);
+  const at: Vec3 | null = ride && rides !== null ? [ride.from[0], rides, ride.from[2]] : top !== null && top !== rig.p[1] ? [rig.p[0], top, rig.p[2]] : null;
+  if (at) {
+    walker = walkerAt({ p: at, yawDeg: rig.yawDeg });
     slots = slotsWith(walker);
   }
   return { tick: 0, seed, preset, walker, slots };
@@ -478,7 +546,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const events: TickEvent[] = [];
   const was = movingOf(world, before);
   const waters = [...world.ground.waters, ...was.flatMap((m) => m.moving.waters)];
-  const floors = [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
+  // The deck of a boat that comes in is his one floor till it lies at its rest: its edge is shut on every side.
+  const deck = comingIn(world, before, was);
+  const floors = deck ? [deck] : [...world.ground.floors, ...was.flatMap((m) => m.moving.floors)];
 
   // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
   const y0 = before.walker.feet[1];
