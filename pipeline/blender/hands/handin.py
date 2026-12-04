@@ -39,10 +39,12 @@ def put_sheet(src, dst, grey=False):
 def dump(data, path):
     json.dump(data, open(path, 'w'), indent=1); open(path, 'a').write('\n')
 
+FLAME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools.json')))['materials']['flame']     # the name of the material the flame wears, as the bake's own table has it
+
 def read_glb(path):
     """What a model file says of itself: its nodes by name, its materials in the order its meshes wear them, and its box in its own frame."""
     raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]; doc = json.loads(raw[20:20 + size])
-    lo = [float('inf')] * 3; hi = [float('-inf')] * 3; names = []
+    lo = [float('inf')] * 3; hi = [float('-inf')] * 3; names = []; lit = None
     for node in doc['nodes']:
         if any(k in node for k in ('translation', 'rotation', 'scale', 'matrix')): raise SystemExit('%s: the node %s is moved in its file; the box is read with every node at rest at the origin' % (path, node.get('name')))
         if 'mesh' not in node: continue
@@ -50,7 +52,13 @@ def read_glb(path):
             acc = doc['accessors'][prim['attributes']['POSITION']]; name = doc['materials'][prim['material']]['name']
             if name not in names: names.append(name)
             lo = [min(a, b) for a, b in zip(lo, acc['min'])]; hi = [max(a, b) for a, b in zip(hi, acc['max'])]
-    return {'nodes': [n['name'] for n in doc['nodes'] if 'mesh' in n], 'materials': names, 'boxM': {'min': [round(v, 6) for v in lo], 'max': [round(v, 6) for v in hi]}}
+            # The flame: the one shape that wears the material tools.json calls the flame's. Its middle is where the thing's light is.
+            if name == FLAME:
+                if lit is not None: raise SystemExit('%s: more than one shape wears %s; the light of a thing has one place' % (path, FLAME))
+                lit = {'node': node['name'], 'middleM': [round((a + b) / 2, 6) for a, b in zip(acc['min'], acc['max'])]}
+    seen = {'nodes': [n['name'] for n in doc['nodes'] if 'mesh' in n], 'materials': names, 'boxM': {'min': [round(v, 6) for v in lo], 'max': [round(v, 6) for v in hi]}}
+    if lit is not None: seen['flame'] = lit
+    return seen
 
 ARM_BONES = ('palm', 'wrist')     # the forearm's bone and the bone it hangs from, as pipeline/blender/hands/build.py names them
 ARM_UPPER = 'upper'                # the upper arm's bone, hanging from the forearm's at the elbow, where the file has one
@@ -233,7 +241,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
              'parts': rows, 'maps': maps}
     dump(table, os.path.join(folder, table_name))
     dump({'note': 'What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file\'s own bytes. No path of a file stands here: the paths are the config\'s, hands.build.toolModels.',
-          'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z].',
+          'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z]. flame, where a file has one, names the shape that wears the flame\'s material and gives the middle of its box in that frame: where the thing\'s light is.',
           'things': things}, os.path.join(root, 'src', 'hands', 'things.json'))
     return {'branch': branch, 'commit': commit,
             'commands': ['sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model',
