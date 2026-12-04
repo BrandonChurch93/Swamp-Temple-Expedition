@@ -125,9 +125,9 @@ States:
 What the walker does to move on:
 
 - In `crossing.climb`:
-  - `wade` (`crossing.climb:wade`): leads to `crossing.water`. Cue: F06 "Wading, waist-deep".
+  - `wade` (`crossing.climb:wade`): leads to `crossing.water`.
 - In `crossing.water`:
-  - `wade` (`crossing.water:wade`): leads to `crossing.shallows`. Cue: F06 "Wading, waist-deep".
+  - `wade` (`crossing.water:wade`): leads to `crossing.shallows`.
 - In `crossing.shallows`:
   - `take disc` (`crossing.shallows:take:disc`): the walker stays in `crossing.shallows`. It asks for both hands free: what they hold is stowed or set down first. It puts the disc in the hands. Cue: P11 "Stone disc lifted out of the shallows".
   - `climb` (`crossing.shallows:climb`): leads to `causeway.flight`. Cue: F08 "Climbing out".
@@ -336,7 +336,7 @@ What the walker does to move on:
 - In `roots.backInLogRun`:
   - `walk` (`roots.backInLogRun:walk`): leads to `roots.murals`.
 - In `roots.far`:
-  - `walk` (`roots.far:walk`): leads to `flooded.foot`. Cue: F06 "Wading, waist-deep".
+  - `walk` (`roots.far:walk`): leads to `flooded.foot`.
 
 The outline here: `walk` (`logrun.past:walk`); `cut roots` (`roots.curtains:cut:roots`); `light murals` (`roots.murals:light:murals`); `walk` (`roots.murals:walk`); `cut thin roots` (`roots.thin:cut:thin roots`); `cut webs` (`roots.webs:cut:webs`); `back` (`roots.cutWebs:back`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`) (if the creature still stands); `hit spider` (`roots.opening:hit:spider`) (if the creature still stands); `walk` (`roots.fallen:walk`).
 

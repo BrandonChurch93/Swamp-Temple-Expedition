@@ -230,12 +230,13 @@ describe('the head against the water: one cue as it goes under, one as it comes 
 });
 
 describe('a set-back and the walk\'s own cues', () => {
-  it('the tick of a set-back gives no step cue and no cue of the head, and both begin anew from the point', () => {
+  it('the tick of a set-back gives no step cue and no cue of the head, and both begin anew from the point: put back under water, his head goes under again the tick after', () => {
     const deep = cfg.walk.eyeHeightM + 2 * band;
     for (const depthM of [0, deep]) {
       // The test's own system: a floor of stone at a set-back point, dry or under water over his eyes, and the set-back when the other hand closes.
-      const preset = setBackPresets(worldOf(sources, 'stone', 0))[0].name;
-      const at = presetPlace(sources, preset);
+      // The ground lies at the point itself, so that he is put back onto it, and under its water where it has water.
+      const { name: preset, row } = setBackPresets(worldOf(sources, 'stone', 0))[0];
+      const at = { p: row.point };
       const asker: System<{ idle: true }> = {
         name: 'site',
         ground: () => {
@@ -266,6 +267,13 @@ describe('a set-back and the walk\'s own cues', () => {
       expect(back.events.filter((e) => e.kind === 'cue' && own.includes(e.from)), String(depthM)).toEqual([]);
       expect(back.state.walker.trodM, String(depthM)).toBeUndefined();
       expect(back.state.walker.headUnder, String(depthM)).toBeUndefined();
+      // Put back under water, his head goes under again in the next tick, and its cue falls once; put back on dry ground, none does.
+      const next = stepState(world, back.state, still);
+      const heard = next.events.flatMap((e) => (e.kind === 'cue' && own.includes(e.from) ? [e.cue] : []));
+      expect(heard, String(depthM)).toEqual(depthM > 0 ? [cue(HEAD_CUES.under)] : []);
+      expect(next.state.walker.headUnder, String(depthM)).toBe(depthM > 0 ? true : undefined);
+      const after = stepState(world, next.state, still);
+      expect(after.events.filter((e) => e.kind === 'cue' && own.includes(e.from)), String(depthM)).toEqual([]);
     }
   });
 });

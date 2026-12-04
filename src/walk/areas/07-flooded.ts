@@ -65,7 +65,7 @@ export function flooded(b: AreaBuilder): void {
   }, b.unitSeconds('doorSinkSeconds'));
 
   // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
-  b.sound(down, 'Wading, waist-deep');
+  // The way down into the water has no cue of its own: its steps are the walk's, picked by the water's depth at his feet (../steps.ts).
   // The two cues of the head are the walk's own, at every water (../steps.ts): the rows here keep the change of state.
   b.sound(duck, 'Bubbles');
   for (const r of [...pulls, ...wrong]) {
