@@ -54,10 +54,14 @@ def from_config(repo, N, tier):
     N.j["modelFile"] = head["file"] if tier == full[0] else stem + "." + tier + ending
     for name in ("mapSize", "rootMapSize"):
         N.n[name] = {"v": head["mapSide"][tier], "note": "From the config."}
+    N.j["tierTriangles"] = None  # the heaviest tier: the data file's own counts stand, the ferns with every leaflet
     if tier != full[0]:
+        import fern
+        N.j["tierTriangles"] = head["triangles"][tier]
+        left = head["triangles"][tier] - fern.count(N, head["triangles"][tier])  # the ferns' triangles are known before they are built
         stone, wood = N("keptTriangles"), N("rootTriangles")
         for name, part in (("keptTriangles", stone), ("rootTriangles", wood)):
-            N.n[name] = {"v": int(round(head["triangles"][tier] * part / (stone + wood))), "note": "From the config, shared out as the heaviest tier's are."}
+            N.n[name] = {"v": int(round(left * part / (stone + wood))), "note": "From the config, less the ferns, shared out as the heaviest tier's are."}
     return tier
 
 
@@ -289,8 +293,12 @@ def main():
         t = time.time()
         rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
         print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
+        import fern
+        t = time.time()
+        fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
+        print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
         glb = os.path.join(a.out, a.name + ".glb")
-        bake.export_glb([lo, rt], glb)
+        bake.export_glb([lo, rt, fn], glb)
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
         if a.record:
             import hashlib
@@ -301,7 +309,10 @@ def main():
                 "tier": tier, "file": N.j["modelFile"], "bytes": os.path.getsize(glb), "sha256": sha,
                 "layoutSolid": N.j["layoutSolid"], "sheetKey": N.j["sheetKey"],
                 "meshes": [{"material": lo.data.materials[0].name, "triangles": len(lo.data.polygons), "points": len(lo.data.vertices)},
-                           {"material": rt.data.materials[0].name, "triangles": len(rt.data.polygons), "points": len(rt.data.vertices)}],
+                           {"material": rt.data.materials[0].name, "triangles": len(rt.data.polygons), "points": len(rt.data.vertices)},
+                           {"material": fn.data.materials[0].name, "triangles": len(fn.data.polygons), "points": len(fn.data.vertices)}],
+                "plantFeet": fern_feet,
+                "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
                 "mapSize": N("mapSize"), "voxelM": vox, "seed": seed,
                 "boxMin": [round(float(v), 4) for v in co.min(0)], "boxMax": [round(float(v), 4) for v in co.max(0)],
                 "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
