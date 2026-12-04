@@ -322,6 +322,27 @@ def unwrap(hand):
     bpy.ops.uv.smart_project(angle_limit=rad(P['skin'].get('unwrapAngleDeg', 66)), island_margin=0.003)
     bpy.ops.object.mode_set(mode='OBJECT')
 
+def normal_map(hand, fine, folder):
+    """The relief that folding the triangles away takes out of the skin, kept as a normal map inside the file: the
+    fine skin, as the relief was pressed into it, read onto the folded skin's own unwrapping in the frame of its
+    tangents. A place where the fine skin is not found within reach keeps the folded skin's own normal."""
+    N = P['detail']['normalMap']; tier = flag('tier'); T = dict(N, **N.get('tiers', {}).get(tier, {})) if tier else N
+    size = int(flag('normal-px', T['sizePx']))
+    scene = bpy.context.scene; scene.render.engine = 'CYCLES'; scene.cycles.device = 'CPU'; scene.cycles.samples = T['samples']
+    scene.cycles.use_denoising = False; scene.cycles.seed = 0; scene.render.threads_mode = 'FIXED'; scene.render.threads = 1
+    img = bpy.data.images.new(N['name'], size, size, alpha=False); img.colorspace_settings.name = 'Non-Color'
+    img.generated_color = (0.5, 0.5, 1.0, 1.0)
+    mat = hand.data.materials[0]; nodes = mat.node_tree.nodes; links = mat.node_tree.links
+    tex = nodes.new('ShaderNodeTexImage'); tex.image = img; nodes.active = tex
+    for o in scene.objects: o.select_set(False)
+    fine.select_set(True); hand.select_set(True); bpy.context.view_layer.objects.active = hand
+    bpy.ops.object.bake(type='NORMAL', use_selected_to_active=True, use_clear=False, cage_extrusion=m(T['cage']), max_ray_distance=m(T['ray']), margin=T['marginPx'], normal_space='TANGENT')
+    os.makedirs(folder, exist_ok=True); img.filepath_raw = os.path.join(folder, 'hand-%s.%s.png' % (SIDE, N['name'])); img.file_format = 'PNG'; img.save()
+    bsdf = nodes['Principled BSDF']; nm = nodes.new('ShaderNodeNormalMap')
+    links.new(tex.outputs['Color'], nm.inputs['Color']); links.new(nm.outputs['Normal'], bsdf.inputs['Normal'])
+    bpy.data.meshes.remove(fine.data)
+    return {'name': N['name'], 'sizePx': size, 'file': os.path.basename(img.filepath_raw)}
+
 # ---- the skeleton --------------------------------------------------------------------------------------------
 
 def bone_list(CH):
@@ -535,7 +556,12 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease, nail, knuckle = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow); thin(hand); unwrap(hand)
+    crease, nail, knuckle = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow)
+    fine = None
+    if flag('normal-map') and flag('out'):       # a trial until the take is chosen: asked for by name, not made otherwise
+        fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
+    thin(hand); unwrap(hand)
+    made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
     mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
     hand.data.calc_loop_triangles()
@@ -550,6 +576,7 @@ def main():
     record['grip'] = {'centre': [gc.x, gc.z, -gc.y], 'axis': [ga.x, ga.z, -ga.y], 'radiusM': gr,
                       'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
     record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
+    if made_normal: record['normalMap'] = made_normal
     record['tone'] = dict(made_tone, note='As the bake made it on the fine skin, before its triangles were folded away; handin.py reads it back out of each file.')
     print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks', 'tone')}))
     print('POSES', json.dumps(record['poses']))

@@ -684,6 +684,21 @@
    "nail": 0.22,
    "least": 0.4,
    "most": 1.4
+  },
+  "normalMap": {
+   "note": "A TRIAL, not in a handed-in file yet (build.py --normal-map 1): the relief that folding the triangles away takes out of the skin, read from the fine skin onto the folded skin's unwrapping as a normal map in the frame of its tangents. sizePx is the picture's side; cage and ray are how far outside the folded skin the reading starts and how far it looks for the fine skin, each a share of the hand's length; a tier of the page has its own under tiers, since its skin lies farther from the fine one. The builder's starting numbers.",
+   "name": "normal",
+   "sizePx": 1024,
+   "samples": 1,
+   "cage": 0.02,
+   "ray": 0.04,
+   "marginPx": 4,
+   "tiers": {
+    "rough": {
+     "cage": 0.05,
+     "ray": 0.1
+    }
+   }
   }
  },
  "sides": [
