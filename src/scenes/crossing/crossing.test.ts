@@ -8,7 +8,7 @@ import { standInsOf, type BuiltModel } from '../../core/draw.ts';
 import { allSetBacks } from '../../walk/table.ts';
 import { partOf, pointAt, thingOf } from '../area.ts';
 import { reachAt } from '../reach.ts';
-import { ownParts } from '../standins.ts';
+import { ownParts, stillStandIns } from '../standins.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
 import { actsIn, drawn, farFrom, foundIn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
@@ -22,9 +22,16 @@ const before = pointAt(sources, UNIT, -1);
 describe('the crossing', () => {
   it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them only the built way of steps', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
-    expect(layoutFaults(UNIT, standInsOf(list))).toEqual([]);
-    // What is no stand-in is a built way of steps of the unit (./models.test.ts holds it to the walk's footing).
-    expect(list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)).sort()).toEqual(ownParts(sources, UNIT).sort());
+    // A thing of the layout that a built file stands for hands in no stand-in: its stand-in takes the file's place here,
+    // so that the one check of the layout reads the whole area (as ../boardwalk/boardwalk.test.ts does).
+    const built = list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)).sort();
+    const replaced = stillStandIns(sources, UNIT).filter((thing) => built.includes(thing.part) && !ownParts(sources, UNIT).includes(thing.part));
+    expect(standInsOf(list).filter((thing) => built.includes(thing.part))).toEqual([]);
+    expect(layoutFaults(UNIT, [...standInsOf(list), ...replaced])).toEqual([]);
+    // What is no stand-in is a built way of steps of the unit (./models.test.ts holds it to the walk's footing) or a built thing of its area.
+    expect(built).toEqual([...ownParts(sources, UNIT), ...replaced.map((thing) => thing.part)].sort());
+    // The broken copy: without the stand-ins the files stand for, the layout's check finds each of them missing.
+    if (replaced.length) expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(replaced.length);
   });
 
   it('lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest as stand-ins', () => {
