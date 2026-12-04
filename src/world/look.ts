@@ -19,7 +19,7 @@ export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
   lightGroups: Record<string, GroupNumbers>;
   sky: GroupNumbers & { groundColour: Triple; awayFromSunColour: Triple };
-  lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number; fogScatter: number; nearM: number };
+  lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number; fogScatter: number; nearM: number; leastM: number };
   exposure: { byArea: Record<string, number>; easeSeconds: number };
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
@@ -222,7 +222,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   return {
     lightGroups: Object.fromEntries(lightGroups.map((name) => [name, group(name)])),
     sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
-    lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz'), fogScatter: lantern.number('fogScatter'), nearM: lantern.number('nearM') },
+    lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz'), fogScatter: lantern.number('fogScatter'), nearM: lantern.number('nearM'), leastM: lantern.number('leastM') },
     exposure: { byArea, easeSeconds: exposure.number('easeSeconds') },
     inside: {
       shaftState: inside.text('shaftState'), openingKind: inside.text('openingKind'), shaftAlong: inside.triple('shaftAlong'),
