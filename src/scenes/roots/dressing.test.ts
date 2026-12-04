@@ -13,6 +13,7 @@ import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
+import { KIND } from '../logrun/words.ts';
 import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
@@ -36,6 +37,51 @@ const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).di
 /** A part of the dressing set elsewhere: its box moved by so many metres. */
 const movedBy = (d: Dressed, by: readonly number[]): Dressed => ({ ...d, min: d.min.map((v, k) => v + by[k]), max: d.max.map((v, k) => v + by[k]) });
 const withOne = (other: Dressed): Dressed[] => bake.dressing.map((d) => (d.part === other.part ? other : d));
+/** The cover one material of a made file carries: the fourth value of the colour at its corners (`COLOR_0`), its least and its most, 0 to 1. */
+type Cover = { file: string; material: string; least: number; most: number };
+/** The covers of a made file, read from its own bytes: a line for each material of it. A file whose corners carry no colour of four values is no file of the hall. */
+function coversOf(beside: string, file: string): Cover[] {
+  const bytes = readFileSync(resolve(beside, file));
+  const jsonLength = bytes.readUInt32LE(12);
+  const gltf = JSON.parse(bytes.subarray(20, 20 + jsonLength).toString('utf8')) as { meshes: { primitives: { attributes: Record<string, number>; material: number }[] }[]; materials: { name: string }[]; accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string; normalized?: boolean }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+  const bin = 20 + jsonLength + 8;
+  const UNSIGNED_SHORT = 5123;
+  const FLOAT = 5126;
+  const lines = new Map<string, Cover>();
+  for (const mesh of gltf.meshes) for (const primitive of mesh.primitives) {
+    const accessor = gltf.accessors[primitive.attributes.COLOR_0];
+    if (accessor === undefined || accessor.type !== 'VEC4' || (accessor.componentType !== UNSIGNED_SHORT && accessor.componentType !== FLOAT)) throw new Error(`${file}: its corners carry no colour of four values`);
+    const view = gltf.bufferViews[accessor.bufferView];
+    const each = accessor.componentType === FLOAT ? 4 : 2;
+    const stride = view.byteStride ?? 4 * each;
+    const from = bin + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0) + 3 * each;
+    const material = gltf.materials[primitive.material].name;
+    const line = lines.get(material) ?? { file, material, least: 1, most: 0 };
+    for (let i = 0; i < accessor.count; i++) {
+      const value = accessor.componentType === FLOAT ? bytes.readFloatLE(from + i * stride) : bytes.readUInt16LE(from + i * stride) / 65535;
+      line.least = Math.min(line.least, value);
+      line.most = Math.max(line.most, value);
+    }
+    lines.set(material, line);
+  }
+  return [...lines.values()];
+}
+/**
+ * What is wrong with the covers of a set: one material alone carries a cover (the gauze of the webs: the lead's
+ * note n2310 of Dec 4, 2026, 3:18 AM MT, point 5), every file that wears it carries one that is not one value at
+ * every point and that falls to nothing somewhere (the torn edge), and every other material is whole at every point.
+ */
+function coverFaults(rows: Table['parts'], covers: readonly Cover[]): string[] {
+  const out: string[] = [];
+  const thin = [...new Set(covers.filter((c) => c.least < 1).map((c) => c.material))];
+  if (thin.length !== 1) out.push(`${thin.length} materials carry a cover that is not whole (${thin.join(', ')}): one is asked for, the webs' gauze`);
+  for (const row of rows.filter((r) => r.materials.includes(thin[0]))) {
+    const line = covers.find((c) => c.file === row.file && c.material === thin[0]);
+    if (!line) out.push(`${row.file}: no cover is read for ${thin[0]}`);
+    else if (line.least > 0 || line.most < 1) out.push(`${row.file}: its cover runs from ${line.least} to ${line.most}, not from nothing at the torn edge to whole along a strand`);
+  }
+  return out;
+}
 
 describe('the dressing of the hall of roots', () => {
   it('is drawn as the made file of each part where the bake built it, against the solid it names or in the opening it names, and clear of the walker\'s way', () => {
@@ -76,9 +122,19 @@ describe('the dressing of the hall of roots', () => {
     // Over the hall's roof, clear of the solid it names.
     expect(faultsOf(withOne(movedBy(first, [0, 2 * (first.max[1] - first.min[1]), 0])))).not.toEqual([]);
     expect(faultsOf(withOne({ ...first, at: `${first.at}, twice` }))).not.toEqual([]);
+    // A part that names an open place of the layout (what hangs from a hole of the roof, inside the hall's bounds):
+    // it meets that place and is asked for no wall's face; set clear of the place it names, it is caught.
+    const area = areaOf(sources, UNIT);
+    const bounds = boundsOf(area);
+    const hung = bake.dressing.filter((d) => area.solids.some((s) => s.name === d.at && s.kind === KIND.void) && [0, 1, 2].every((k) => d.min[k] >= bounds.min[k] && d.max[k] <= bounds.max[k]));
+    expect(hung.length).toBeGreaterThan(0);
+    for (const d of hung) {
+      const others = bake.dressing.filter((o) => o !== d);
+      expect(faultsOf([...others, d]), d.part).toEqual([]);
+      expect(faultsOf([...others, movedBy(d, [0, 0, 2 * (d.max[2] - d.min[2])])]).some((fault) => fault.startsWith(`${d.part}: `) && fault.includes('does not meet')), d.part).toBe(true);
+    }
     expect(faultsOf([...bake.dressing, first])).not.toEqual([]);
     // A part that stands past the hall's bounds (the far end's, a roof hole's) meets what it names: moved off it by its own length along the hall and a body more, it is caught.
-    const bounds = boundsOf(areaOf(sources, UNIT));
     const past = bake.dressing.filter((d) => [0, 1, 2].some((k) => d.min[k] < bounds.min[k] || d.max[k] > bounds.max[k]));
     expect(past.length).toBeGreaterThan(0);
     for (const d of past) expect(faultsOf(withOne(movedBy(d, [0, 0, (d.max[2] - d.min[2]) + 2 * body + (bounds.max[2] - bounds.min[2])]))), d.part).not.toEqual([]);
@@ -192,6 +248,19 @@ describe('the dressing of the hall of roots', () => {
       expect(readdirSync(beside).filter((name) => name !== tableName && !small.parts.some((row) => row.file === name)), tier).toEqual([]);
       // It is a smaller set and no copy of the full one.
       expect(triangles(small.parts), tier).toBeLessThan(triangles(bake.parts));
+    }
+  });
+  it('carries a cover on the gauze of the webs and on nothing else, in every set: nothing at the torn edge, whole along a strand; one value everywhere, or a second material thinned, is caught', () => {
+    const sets: [string, Table, string][] = [['full', bake, folder], ...Object.entries(smallerPaths).map(([tier, path]): [string, Table, string] => [tier, readTable(path), dirname(resolve(ROOT, path))])];
+    for (const [name, table, beside] of sets) {
+      const covers = table.parts.flatMap((row) => coversOf(beside, row.file));
+      expect(coverFaults(table.parts, covers), name).toEqual([]);
+      const gauze = covers.find((c) => c.least < 1)!;
+      // The broken copies: the gauze of one file as clear everywhere (one value at every point), and a stone thinned.
+      expect(coverFaults(table.parts, covers.map((c) => (c === gauze ? { ...c, least: c.most } : c))), name).not.toEqual([]);
+      expect(coverFaults(table.parts, covers.map((c) => (c === gauze ? { ...c, least: 0.5, most: 0.5 } : c))), name).not.toEqual([]);
+      const whole = covers.find((c) => c.material !== gauze.material)!;
+      expect(coverFaults(table.parts, covers.map((c) => (c === whole ? { ...c, least: 0.5 } : c))), name).not.toEqual([]);
     }
   });
   it('fails on a broken copy of a smaller set: a tier the config has not, the budget passed, a thing left out, one added, another file, another material, a heavier row, a part of the dressing left out or set elsewhere, and bytes that are not the table\'s', () => {

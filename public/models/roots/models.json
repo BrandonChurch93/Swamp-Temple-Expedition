@@ -20,9 +20,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1752,
-   "bytes": 94952,
-   "sha256": "6e9d24dfb1342210f665b0f47a6c61c7bedb726bcfa17dc8c3324b526e1f6cfb"
+   "triangles": 2400,
+   "bytes": 135240,
+   "sha256": "986ff367383c2e2d829ecf0493589c7cdda5ad5923262265af110a3057823e88"
   },
   {
    "part": "roots.broken-edge-near-hole-in-the-roof",
@@ -242,8 +242,8 @@
     "hanging-root-curtain"
    ],
    "triangles": 2069,
-   "bytes": 107492,
-   "sha256": "11194966925eb6d759016a37247dffdeabf173432ab8bd78a533f706f7c08f97"
+   "bytes": 107496,
+   "sha256": "0e94a8a38ff86ecf7ed0048b53ef1a1c4c8c1e6733cd4dd7575eeff771eb60d5"
   },
   {
    "part": "roots.roots-through-near-hole-in-the-roof",
@@ -426,14 +426,24 @@
    "sha256": "79307197ff49a03a5ff939d6c0e61bc6265f489376faf38198e9b83616323f12"
   },
   {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "file": "veil-of-web-hole-in-the-roof-above-the-webs.glb",
+   "materials": [
+    "spider-web"
+   ],
+   "triangles": 2825,
+   "bytes": 142704,
+   "sha256": "aac38c321084e0535e512692aaf2f3c039713fd12faa3818de5370d11605b542"
+  },
+  {
    "part": "roots.web-sheets-on-the-left-wall",
    "file": "web-sheets-on-the-left-wall.glb",
    "materials": [
     "spider-web"
    ],
-   "triangles": 8772,
-   "bytes": 416920,
-   "sha256": "99a924eeaf86c49df20473582f97af6597b802c10412b75d62c9b16fad97dda8"
+   "triangles": 7504,
+   "bytes": 327216,
+   "sha256": "d2dec37f6d7acf55787df097dac92754e0c0d66c137896934b18b35fd1c09d57"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -442,13 +452,13 @@
     "leaf-litter",
     "spider-web"
    ],
-   "triangles": 19636,
-   "bytes": 888648,
-   "sha256": "d46147dae1bf0f7243ed86500aba02a51df01510e6b152cf4c1a667b7ff024c4"
+   "triangles": 16814,
+   "bytes": 700632,
+   "sha256": "122438c57236d9ec387b74352f59cc7b4fb59bd577f5c04f87b6a063b37bf8ac"
   }
  ],
  "maps": {},
- "triangles": 277356,
+ "triangles": 276739,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -526,6 +536,21 @@
    ]
   },
   {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "name": "Veil of web: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -1.15,
+    4.9959,
+    -27.2485
+   ],
+   "max": [
+    1.1254,
+    6.7744,
+    -26.2502
+   ]
+  },
+  {
    "part": "roots.arched-head-way-on-behind-the-webs",
    "name": "Arched head: Way on behind the webs",
    "at": "Far wall, above the way on",
@@ -571,21 +596,6 @@
    ]
   },
   {
-   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
-   "name": "Broken edge: Hole in the roof above the webs",
-   "at": "Hole in the roof above the webs",
-   "min": [
-    -0.7102,
-    5.7599,
-    -28.0103
-   ],
-   "max": [
-    0.7075,
-    6.9649,
-    -26.1935
-   ]
-  },
-  {
    "part": "roots.broken-edge-near-hole-in-the-roof",
    "name": "Broken edge: Near hole in the roof",
    "at": "Near hole in the roof",
@@ -598,6 +608,21 @@
     0.7073,
     6.9739,
     -21.0455
+   ]
+  },
+  {
+   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+   "name": "Broken edge: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -0.6886,
+    6.5165,
+    -27.9847
+   ],
+   "max": [
+    0.6869,
+    6.884,
+    -26.2145
    ]
   },
   {
@@ -620,14 +645,14 @@
    "name": "Roots through: Hole in the roof above the webs",
    "at": "Hole in the roof above the webs",
    "min": [
-    -0.6714,
+    -0.6388,
     5.0482,
-    -27.9409
+    -27.871
    ],
    "max": [
-    0.698,
+    0.5689,
     7.1891,
-    -26.2274
+    -26.3887
    ]
   }
  ],
@@ -651,9 +676,19 @@
    "pieces": 702
   },
   "webs": {
-   "cells": 8002,
-   "threads": 110,
-   "leaves": 20
+   "cells": 9063,
+   "cut": 1845,
+   "threads": 56,
+   "leaves": 20,
+   "coverMean": 0.348
+  },
+  "veil": {
+   "cells": 910,
+   "cut": 401,
+   "threads": 24,
+   "halfTopM": 0.66,
+   "halfFootM": 1.15,
+   "widerFromY": 5.643
   },
   "murals": {
    "stones": 3,
@@ -662,7 +697,7 @@
   "farEnd": {
    "archStones": 11,
    "jambStones": 6,
-   "rimStones": 30,
+   "rimStones": 39,
    "archClearM": 3.353,
    "openM2": 5.535,
    "openX": [
@@ -672,6 +707,11 @@
    "openZ": [
     -28.0,
     -21.05
+   ],
+   "roundStones": 22,
+   "roundY": [
+    6.521,
+    6.879
    ]
   },
   "holeRoots": {
@@ -679,7 +719,8 @@
    "roots": 47,
    "notMade": 4,
    "leastOverFloorM": 3.387,
-   "longestM": 3.743
+   "longestM": 3.743,
+   "broughtIn": 18
   }
  }
 }

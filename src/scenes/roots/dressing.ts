@@ -16,6 +16,7 @@ import { NO_TURN, type BuiltModel, type DrawList, type DrawThing } from '../../c
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
 import { areaOf, boundsOf, METHOD, partId, wayOf, type OwnPart } from '../logrun/blockout.ts';
+import { KIND } from '../logrun/words.ts';
 import table from '../../../public/models/roots/models.json';
 import rows from './parts.json';
 
@@ -104,8 +105,9 @@ export function clearOf(d: Dressed, a: readonly number[], b: readonly number[]):
  * The faults of the dressing: each part is drawn once as its made file (`madeFaults` holds how); its box, as the
  * bake's table has it, stands inside the hall, on the hall's side of the layout's solid it names and no further
  * from that solid's face than it is deep; a part whose box passes the hall's bounds (the far end's arch and jambs
- * on the far wall, which the layout lays past the hall's bounds, and what lies in a hole of the roof) meets the
- * box of the layout's entry it names instead; and the walker's way through the hall stays clear of every part by
+ * on the far wall, which the layout lays past the hall's bounds, and what lies in a hole of the roof), and a part
+ * that names an open place of the layout (the veil of web that hangs from a hole of the roof), meets the box of
+ * the layout's entry it names instead; and the walker's way through the hall stays clear of every part by
  * half a body or more, but for one that hangs wholly over the walker's eyes.
  */
 export function dressingFaults(sources: WalkSources, drawn: DrawList, bodyWidthM: number, list: readonly Dressed[] = bake.dressing): string[] {
@@ -127,8 +129,9 @@ export function dressingFaults(sources: WalkSources, drawn: DrawList, bodyWidthM
     if (!at || at.size === undefined) { faults.push(`${d.part}: world/layout.json has no solid \"${d.at}\" for it to lie against`); continue; }
     const atLo = [0, 1, 2].map((k) => at.centre[k] - at.size![k] / 2);
     const atHi = [0, 1, 2].map((k) => at.centre[k] + at.size![k] / 2);
-    if ([0, 1, 2].some((k) => lo[k] < bounds.min[k] - 1e-6 || hi[k] > bounds.max[k] + 1e-6)) {
-      // Past the hall's bounds: it lies where the entry it names lies, and nowhere else.
+    if (at.kind === KIND.void || [0, 1, 2].some((k) => lo[k] < bounds.min[k] - 1e-6 || hi[k] > bounds.max[k] + 1e-6)) {
+      // Past the hall's bounds, or hung from an open place of the layout (a void is no stone and has no face to lie
+      // against): it lies where the entry it names lies, and nowhere else.
       if ([0, 1, 2].some((k) => lo[k] >= atHi[k] || hi[k] <= atLo[k])) faults.push(`${d.part}: it stands outside the hall and does not meet \"${d.at}\"`);
     } else {
       const left = at.centre[0] < hallMiddle;
