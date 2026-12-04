@@ -147,7 +147,10 @@ def thin(N, repo, solid, lo, hiders, floors_path):
     un, cen = _unseen_triangles(tree, E, co, no, tri, lift, back)
     deep = np.ones(len(co), bool)
     deep[np.unique(tri[~un])] = False  # a point of a seen triangle is never touched
+    ring = un & ~deep[tri].all(1)  # the ring: an unseen triangle that shares a point with a seen one stays as it is, so no point of it is touched either
+    deep[np.unique(tri[ring])] = False
     seen_before = {tuple(np.round(co[t3].reshape(-1), 5)) for t3 in tri[~un]}
+    ring_before = {tuple(np.round(co[t3].reshape(-1), 5)) for t3 in tri[ring]}
     before = len(tri)
     name, whole = lo.data.name, lo.data.copy()
     for turn in range(int(rounds)):
@@ -176,6 +179,7 @@ def thin(N, repo, solid, lo, hiders, floors_path):
         co2, no2, tri2 = _mesh(lo)
         kept = np.array([tuple(np.round(co2[t3].reshape(-1), 5)) in seen_before for t3 in tri2])
         lost = len(seen_before) - int(kept.sum())
+        ring_lost = len(ring_before) - sum(1 for t3 in tri2 if tuple(np.round(co2[t3].reshape(-1), 5)) in ring_before)
         tree2 = _tree([(co2, tri2)] + others, boxes)
         un2, _ = _unseen_triangles(tree2, E, co2, no2, tri2, lift, back, only=np.nonzero(~kept)[0])
         bad = ~kept & ~un2
@@ -191,18 +195,18 @@ def thin(N, repo, solid, lo, hiders, floors_path):
             bpy.data.meshes.remove(old)
             lo.data.name = name
     bpy.data.meshes.remove(whole)
-    inner = deep[tri].all(1)
+    inner = deep[tri].any(1)  # the triangles that hold a point that may move: each lies inside the ring
     nearest = min((float(np.linalg.norm(E - c, axis=1).min()) for c in cen[inner]), default=float("nan"))
-    line = ("eye places %d (inside a solid of the walk and left out %d); triangles %d, unseen %d, of them thinned (no point shared with a seen one) %d, nearest eye place to one of those %.3f m; "
-            "after %d turns: triangles %d, gone %d; seen triangles that moved or went %d; thinned triangles that came into sight %d; in %.0fs"
-            % (len(E), left_out, before, int(un.sum()), int(inner.sum()), nearest, turn + 1, len(tri2), before - len(tri2), lost, into_sight, time.time() - t))
-    if lost or into_sight:
+    line = ("eye places %d (inside a solid of the walk and left out %d); triangles %d, unseen %d, of them in the ring that is kept as it is (a point shared with a seen one) %d, thinned (inside the ring) %d, nearest eye place to one of those %.3f m; "
+            "after %d turns: triangles %d, gone %d; seen triangles that moved or went %d; triangles of the ring that moved or went %d; thinned triangles that came into sight %d; in %.0fs"
+            % (len(E), left_out, before, int(un.sum()), int(ring.sum()), int(inner.sum()), nearest, turn + 1, len(tri2), before - len(tri2), lost, ring_lost, into_sight, time.time() - t))
+    if lost or into_sight or ring_lost:
         raise SystemExit("UNSEEN: the thinning moved what is seen: " + line)
     with open(floors_path, "rb") as f:
         table = hashlib.sha256(f.read()).hexdigest()
     return line, {
-        "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched.",
+        "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
         "floorsSha256": table, "eyePlaces": len(E), "eyePlacesLeftOutInsideASolid": left_out,
         "trianglesBefore": before, "unseen": int(un.sum()), "thinnedFrom": int(inner.sum()), "gone": before - len(tri2), "turns": turn + 1,
-        "nearestEyePlaceM": round(nearest, 3), "seenTrianglesMoved": lost, "cameIntoSight": into_sight,
+        "ringKept": int(ring.sum()), "nearestEyePlaceM": round(nearest, 3), "seenTrianglesMoved": lost, "ringTrianglesMoved": ring_lost, "cameIntoSight": into_sight,
     }
