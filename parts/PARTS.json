@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 286,
-    "built": 14,
+    "stand-in": 252,
+    "built": 55,
     "fallback": 0,
     "ended": 2
   },
@@ -3482,21 +3482,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/floor-slabs.glb",
+              "sha256": "be22d1eef171b03be31a3883b1b57e0d6e10a7d65bfc54550cdda9530fbbc8ab"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3506,21 +3520,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/left-wall.glb",
+              "sha256": "9c7b555cf67b48ad10567932fe7251b266279ae64a53b23c9d0f37e128bcf39f"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3530,21 +3558,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/right-wall-lower.glb",
+              "sha256": "beb375e907e17b163e41f9cf752184154bc072131c00fa0453ae29259dbfc994"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3554,21 +3596,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/right-wall-upper-near.glb",
+              "sha256": "eb20f107b11d287f7fb5c7121ad9e11eca855ddeb2be1ee11cad7f21992bea80"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3578,21 +3634,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/right-wall-upper-far.glb",
+              "sha256": "a6bcd4b5de06b5ca2726ae0d217111195dbe1c6c1dfc0327dcfab2da8c9f36b5"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3602,21 +3672,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-1-left.glb",
+              "sha256": "fba427549d6247e8051f8d441140de18582cd0b1657910ffa61506003e924503"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3626,21 +3710,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-1-right.glb",
+              "sha256": "3cebb0da09b55c83e2899b0b89346fc5c9518279579e04ce46632576a0d6e3d8"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3650,21 +3748,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-2-left.glb",
+              "sha256": "3a6b7689413a4db207a3bcc7c8bfd70159ab7384c8131d70e78434c26dd6ab92"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3674,21 +3786,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-2-right.glb",
+              "sha256": "519bffcc731aeb295c3d675a5efdbb8c7752ad4751a18b39f5cf229323909213"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3698,21 +3824,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-3-left.glb",
+              "sha256": "cae19181611e764c84f7c54842ad36ea358773c5f288636cd2365aa1e070a837"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3722,21 +3862,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/stepped-vault-course-3-right.glb",
+              "sha256": "475dd88a80a536ef1e96597c206b591c3071b012203ede795f27c4803f7e371e"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3746,21 +3900,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/vault-crown-entry-end.glb",
+              "sha256": "2fc07f08f7f2fd3c6020d36b419c5dd3900666ef9972c237fdac9fdf0b64f3a1"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3770,21 +3938,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/vault-crown-middle.glb",
+              "sha256": "79307197ff49a03a5ff939d6c0e61bc6265f489376faf38198e9b83616323f12"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3794,21 +3976,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/far-wall-left-of-the-way-on.glb",
+              "sha256": "2a22597de947b116b808f5b45fd0ae99c44d196a4c4c07df3d838d9cf7e0e12e"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3818,21 +4014,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/far-wall-right-of-the-way-on.glb",
+              "sha256": "2b1c3c1ec6337ed9574ee269aa5a0655f170374434043f5d6aa17739e7ea1524"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3842,21 +4052,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/far-wall-above-the-way-on.glb",
+              "sha256": "f6eefd6ce19045311b5daae4c81b4a4a7f3ae1289c757057d679bc41a4ad5b15"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3866,21 +4090,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/entry-wall-left-of-the-way-in.glb",
+              "sha256": "cff8957e548711266f699b216c2a55f98eaf6dd65b5813c9553635bd55b9880b"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3890,21 +4128,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/entry-wall-right-of-the-way-in.glb",
+              "sha256": "c5f2520cbde0998e251315200ac3da68d86fbdc94878bba413610cfb090e1753"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3914,21 +4166,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/entry-wall-above-the-way-in.glb",
+              "sha256": "068d765591e2471d44292840834e0db895a6e2773b41de541bd5a1cdaec6599f"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3938,21 +4204,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-left-1.glb",
+              "sha256": "b69e281c9439c4e13b9036f1e1357d17c676bee64928e38917de8de3aefb135a"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3962,21 +4242,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-left-2.glb",
+              "sha256": "bed7696901839612fc6824826d35d9c04414fb956560a2bdb0ed1e75c561e329"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -3986,21 +4280,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-left-3.glb",
+              "sha256": "e9a6dd3cb97a64dc282b1f03cc56d0407ac7f0a14e90af3c75b44145106a744e"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4010,21 +4318,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-right-1.glb",
+              "sha256": "5cd2f049dcb8b61dd2c7d75c2bc5aec9d3df6b285420b4aba20af8d048e41e60"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4034,21 +4356,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-right-2.glb",
+              "sha256": "f4c263564f0f3f751b2186217fdfd1cdc61aa4d5bb2746ce65acdd195028ee3d"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4058,21 +4394,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/square-pier-right-3.glb",
+              "sha256": "9ef42d39c2c7b67f74f3a06af6ed61335f8cb5c738685ababa35949489e62cd1"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4082,21 +4432,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/hanging-roots-thick-near-left.glb",
+              "sha256": "a5d8ad4b6c5616d66d13dc46cb3108e7a7128cdf598ea1660b4085ebe6ff3c19"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4106,21 +4470,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/hanging-roots-thin-across-the-hall.glb",
+              "sha256": "ebaeaca96585cacf444291d70a8669f06138b9603db05421dd148c2247d227fb"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4130,21 +4508,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/hanging-roots-thick-right-over-the-murals.glb",
+              "sha256": "66a6a8bda9864db6876b22864da3d04d27559ca7fa70c408b9a8b7af131866e6"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4165,7 +4557,7 @@
           "files": [
             {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
           "standInSha256": null,
@@ -4178,21 +4570,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/roots-sprawling-over-the-floor-on-the-path.glb",
+              "sha256": "698d2788a483ec2ca0f20e245661c5e890ad68f7d69a8aa2a323d66198b90171"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4213,7 +4619,7 @@
           "files": [
             {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
           "standInSha256": null,
@@ -4237,7 +4643,7 @@
           "files": [
             {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
           "standInSha256": null,
@@ -4308,21 +4714,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/strands-down-the-left-wall.glb",
+              "sha256": "d0120f8c02efcf8fd290db174f25b861f1157662f8f225906a8fe60ddf3f05ff"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4332,21 +4752,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/strands-down-the-right-wall.glb",
+              "sha256": "da0c2e414c666c1ea59b10ee39e0fc8586b4c87cdf12241b42317be935c34a8c"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4356,21 +4790,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/strands-twisting-into-one-trunk-at-the-pier.glb",
+              "sha256": "cc832f7f5b5c4aa2de1915d6d2c9a2b1add07af8e34061960e7db17e79fb9648"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4380,21 +4828,35 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/clinging-roots-on-the-left-wall.glb",
+              "sha256": "056785db7ecaa8c0d5df1762b2fa528fe9bc3c8d11758d8f2ad37c3f2d05a2d0"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
           "light": null,
           "fallback": null
         },
@@ -4404,18 +4866,284 @@
           "unit": "roots",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/roots/loose-strands-before-the-pier.glb",
+              "sha256": "7ecb08f8237fdb244b392b06cbe549be46f193cfab00d40cefa8d3ac2fcb3066"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
               "path": "src/scenes/roots/draw.ts",
-              "sha256": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": {
+            "src/scenes/roots/draw.ts": "b4dd303feefb0144522ca3dba227e2666fe09f0065900297acdecc04bfc7d4b6"
+          },
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.arched-head-way-on-behind-the-webs",
+          "name": "Arched head: Way on behind the webs",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/arched-head-way-on-behind-the-webs.glb",
+              "sha256": "48038ca9a62eb7a79837bca98787e0160ceefa89a31296c870918fac5e7928a9"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.broken-left-jamb-way-on-behind-the-webs",
+          "name": "Broken left jamb: Way on behind the webs",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/broken-left-jamb-way-on-behind-the-webs.glb",
+              "sha256": "8709aaee2a484b17902c9719b47b44bbd667b1f870769b4b134356d4d1ef08af"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.broken-right-jamb-way-on-behind-the-webs",
+          "name": "Broken right jamb: Way on behind the webs",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/broken-right-jamb-way-on-behind-the-webs.glb",
+              "sha256": "38b9b39ac452ebdecd9491fedca2e45edddb9c83c3eee2b957ac1c601807ec6b"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+          "name": "Broken edge: Hole in the roof above the webs",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/broken-edge-hole-in-the-roof-above-the-webs.glb",
+              "sha256": "6e9d24dfb1342210f665b0f47a6c61c7bedb726bcfa17dc8c3324b526e1f6cfb"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.broken-edge-near-hole-in-the-roof",
+          "name": "Broken edge: Near hole in the roof",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/broken-edge-near-hole-in-the-roof.glb",
+              "sha256": "80b12be31f36c320b2daddd445e0082ab001bb4dbae1b74e8e2963a33539c0ef"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.roots-through-near-hole-in-the-roof",
+          "name": "Roots through: Near hole in the roof",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/roots-through-near-hole-in-the-roof.glb",
+              "sha256": "e458aa40bd9f8591d70d41cb7644447cae55aaf99b692ac7a1490f294f312fd1"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "roots.roots-through-hole-in-the-roof-above-the-webs",
+          "name": "Roots through: Hole in the roof above the webs",
+          "unit": "roots",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "718e6625",
+              "path": "pipeline/blender/roots/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/roots/roots-through-hole-in-the-roof-above-the-webs.glb",
+              "sha256": "11194966925eb6d759016a37247dffdeabf173432ab8bd78a533f706f7c08f97"
+            },
+            {
+              "path": "public/models/roots/models.json",
+              "sha256": "93a1851e119902813091716c8e30e5d3195bf1d7733d382d8fd1750690fc0b93"
+            },
+            {
+              "path": "src/scenes/roots/draw.ts",
+              "sha256": "f1916cf01f153716080862c9a44acae58be439eca4a8a9551c8f2f964f92f8ef"
             }
           ],
           "standInSha256": null,
@@ -7635,7 +8363,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
+              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
             }
           ],
           "standInSha256": null,
@@ -7663,7 +8391,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
+              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
             }
           ],
           "standInSha256": null,
@@ -7691,7 +8419,7 @@
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "4cc43443f7de568376399240eceb7d066266da72ea314d97f8d33b8e49b81aad"
+              "sha256": "3fdaddb82ac04379d32d52417293d8a7164641bdb80b66af1a4e81d92d40a3ea"
             }
           ],
           "standInSha256": null,

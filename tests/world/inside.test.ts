@@ -116,7 +116,12 @@ describe('the lights of the inside', () => {
     const light = look.lightGroups[openings];
     expect(inside.soft.intensity).toBeCloseTo(light.strength * n.bounce01, 9);
     expect(n.bounce01).toBeGreaterThan(0);
-    expect(n.bounce01).toBeLessThan(0.2);
+    // Less than a half of the openings' strength: at 0.5 the walls measured as bright as the pools of the shafts on the
+    // first stills of the hall beside S07, and the hall was flat (the note of bounce01 in the look file). The first
+    // bound, 0.2, was set before any frame of the inside was drawn, and with it the hall was black beside S07.
+    expect(n.bounce01).toBeLessThan(0.5);
+    expect(n.bounceBelow01).toBeGreaterThan(0);
+    expect(n.bounceBelow01).toBeLessThan(1);
     expect(inside.soft.groundColor.r).toBeCloseTo(inside.soft.color.r * n.bounceBelow01, 6);
     const lights: THREE.Object3D[] = [];
     inside.rig.traverse((o) => { if ((o as THREE.Light).isLight) lights.push(o); });

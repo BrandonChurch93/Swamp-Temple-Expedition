@@ -488,6 +488,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   }
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);
+  // The carried light's least distance: laid in only where the look file has one, so that a file without it draws as before.
+  const least = look.lantern.leastM;
+  if (least > 0) uniforms.uSfLampLeast = { value: least };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
@@ -499,11 +502,28 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
+    if (least > 0) shader.fragmentShader = shader.fragmentShader.replace('#include <lights_pars_begin>', () => withLeastDistance(THREE.ShaderChunk.lights_pars_begin));
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${least > 0 ? '-least' : ''}`;
   material.name = name ?? '';
   return material;
+}
+
+/** The line of three's own fall of a point light with the distance, as its shader has it; the least distance is laid into it. */
+export const FALL_LINE = 'max( pow( lightDistance, decayExponent ), 0.01 )';
+/** The same line with the least distance: a point nearer the flame than `uSfLampLeast` metres is lit as if it stood that far away. */
+export const FALL_LINE_WITH_LEAST = 'max( pow( max( lightDistance, uSfLampLeast ), decayExponent ), 0.01 )';
+
+/**
+ * The shader text that holds how a point light falls with the distance, with the carried light's least distance
+ * laid in (`lightGroups.lantern.leastM` of the look file): a flame held close to a surface lights it as from that
+ * distance and no nearer, so that what the walker carries beside the flame does not burn out. The reach is untouched.
+ * A text that lacks the line is a loud failure: the look says so rather than draw without it.
+ */
+export function withLeastDistance(chunk: string): string {
+  if (chunk.split(FALL_LINE).length !== 2) throw new Error("The shader's fall of a point light with the distance is not the line the look knows: the carried light's least distance cannot be laid in.");
+  return `uniform float uSfLampLeast;\n${chunk.replace(FALL_LINE, FALL_LINE_WITH_LEAST)}`;
 }
 
 /** The names of the surfaces the look file has. */
