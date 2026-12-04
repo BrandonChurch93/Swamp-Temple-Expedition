@@ -2,23 +2,233 @@
  "note": "Every shape number of pipeline/blender/roots/build.py. Each is the build's own starting number (addendum 005, rule 23), set by scenes_far_builder by eye beside S07, unmarked; none is a size of the world: the hall's sizes and places are read from world/layout.json by the script. Where these should lie in config/showcase.json is asked of the lead; no key was added.",
  "stone": {
   "note": "How a rough solid of the layout is laid up of blocks. Metres. A range is drawn from by the seed.",
-  "wall": { "material": "Wet wall block stone", "courseM": [0.5, 0.8], "blockM": [0.8, 1.7] },
-  "vault": { "material": "Wet wall block stone", "acrossM": [0.5, 0.7], "blockM": [0.6, 1.2], "stepsPerCourse": 2, "stepsNote": "S07's vault climbs in many small steps; each course of the layout is laid as this many, inside the course's own box." },
-  "capstone": { "material": "Wet wall block stone", "blockM": [0.5, 0.95] },
-  "pier": { "material": "Ripple-ring carved stone", "courseM": [0.7, 1.0] },
-  "floor": { "material": "Wet wall block stone", "acrossM": [0.7, 1.3], "blockM": [0.7, 1.5] },
-  "jointM": [0.012, 0.035], "jointNote": "The open joint between two blocks.",
-  "proudM": [-0.03, 0.03], "proudNote": "How far a block's face stands before or behind its neighbours'.",
-  "edgeM": [0.02, 0.06], "edgeNote": "The radius of a block's worn edge.",
-  "cellM": 0.22, "cellNote": "The spacing of a face's points, for the wear.",
-  "wearM": 0.018, "wearScaleM": 0.35, "wearNote": "How far a face is worn in and out, and over what length.",
-  "chipM": 0.05, "chipShare01": 0.35, "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
-  "backM": 0.06, "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
-  "sliverM": 0.08, "sliverNote": "A piece thinner than this beside a hole of the layout is left out."
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.4,
+    0.62
+   ],
+   "blockM": [
+    0.5,
+    1.15
+   ]
+  },
+  "vault": {
+   "material": "Wet wall block stone",
+   "acrossM": [
+    0.5,
+    0.7
+   ],
+   "blockM": [
+    0.6,
+    1.2
+   ],
+   "stepsPerCourse": 2,
+   "stepsNote": "S07's vault climbs in many small steps; each course of the layout is laid as this many, inside the course's own box."
+  },
+  "capstone": {
+   "material": "Wet wall block stone",
+   "blockM": [
+    0.5,
+    0.95
+   ]
+  },
+  "pier": {
+   "material": "Ripple-ring carved stone",
+   "courseM": [
+    0.7,
+    1.0
+   ]
+  },
+  "floor": {
+   "material": "Wet wall block stone",
+   "acrossM": [
+    0.7,
+    1.3
+   ],
+   "blockM": [
+    0.7,
+    1.5
+   ]
+  },
+  "jointM": [
+   0.012,
+   0.035
+  ],
+  "jointNote": "The open joint between two blocks.",
+  "proudM": [
+   -0.07,
+   0.03
+  ],
+  "proudNote": "How far a block's face stands before or behind its neighbours'.",
+  "edgeM": [
+   0.03,
+   0.09
+  ],
+  "edgeNote": "The radius of a block's worn edge.",
+  "cellM": 0.22,
+  "cellNote": "The spacing of a face's points, for the wear.",
+  "wearM": 0.03,
+  "wearScaleM": 0.35,
+  "wearNote": "How far a face is worn in and out, and over what length.",
+  "chipM": 0.11,
+  "chipShare01": 0.5,
+  "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
+  "backM": 0.06,
+  "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
+  "sliverM": 0.08,
+  "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
+  "leanM": 0.035,
+  "leanNote": "How far a face leans in over its length: no face is true."
  },
  "render": {
-  "note": "The working look: the hall's stone alone under the layout's sun and a plain sky through the holes the layout leaves, with one small warm lamp at the eye (S07's key note: the orange light on the near wall is the walker's lantern) and one plain working lamp in the hall's middle, so that the vault's steps can be read; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. No roots, no webs, no fog, no dust: those are other rows. Never the world's own frame.",
-  "samples": 64, "scale": 0.5, "sun": 6.0, "skyStrength": 1.2, "lampW": 40.0, "beyondM": 1.2, "fillW": 220.0, "fillHeight01": 0.45, "earthBelowFloorM": 0.09, "lampColour": [1.0, 0.62, 0.3],
-  "colours": { "wet-wall-block-stone": [0.13, 0.135, 0.12], "ripple-ring-carved-stone": [0.16, 0.155, 0.135], "core": [0.02, 0.02, 0.018] }
+  "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp at the eye (S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
+  "samples": 96,
+  "scale": 0.5,
+  "sun": 3.0,
+  "skyStrength": 0.6,
+  "lampW": 30.0,
+  "beyondM": 1.2,
+  "fillW": 18.0,
+  "fillHeight01": 0.45,
+  "earthBelowFloorM": 0.09,
+  "lampColour": [
+   1.0,
+   0.62,
+   0.3
+  ],
+  "colours": {
+   "wet-wall-block-stone": [
+    0.045,
+    0.047,
+    0.04
+   ],
+   "ripple-ring-carved-stone": [
+    0.06,
+    0.058,
+    0.048
+   ],
+   "hanging-root-curtain": [
+    0.3,
+    0.115,
+    0.035
+   ],
+   "core": [
+    0.012,
+    0.012,
+    0.01
+   ]
+  },
+  "surfaces": {
+   "wet-wall-block-stone": {
+    "second": [
+     0.03,
+     0.055,
+     0.016
+    ],
+    "patchM": 0.9,
+    "share01": 0.4,
+    "roughness": 0.5
+   },
+   "ripple-ring-carved-stone": {
+    "second": [
+     0.03,
+     0.05,
+     0.016
+    ],
+    "patchM": 0.7,
+    "share01": 0.3,
+    "roughness": 0.55
+   },
+   "hanging-root-curtain": {
+    "second": [
+     0.16,
+     0.07,
+     0.03
+    ],
+    "patchM": 0.25,
+    "share01": 0.5,
+    "roughness": 0.7
+   }
+  },
+  "shafts": {
+   "note": "The daylight of an opening, for the working look only: how far behind its hole the light stands, its power and colour, how soft its edge, how much wider than the hole its cone, and the mist's thickness a metre and how far it throws light forward.",
+   "behindM": 7.0,
+   "watts": 60000.0,
+   "colour": [
+    1.0,
+    0.93,
+    0.78
+   ],
+   "softM": 0.25,
+   "coneTimes": 1.6,
+   "mistPerM": 0.035,
+   "mistForward01": 0.55
+  }
+ },
+ "roots": {
+  "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. Every root stays inside its solid's box.",
+  "material": "Hanging root curtain",
+  "tileM": 0.5,
+  "thick": {
+   "perSquareM": 11.5,
+   "radiusM": [
+    0.012,
+    0.045
+   ],
+   "stoutShare01": 0.2,
+   "stoutTimes": 1.7,
+   "length01": [
+    0.8,
+    1.0
+   ],
+   "tip01": 0.45,
+   "sides": 6,
+   "stepM": 0.3,
+   "swayM": 0.16,
+   "swayScaleM": 1.1,
+   "swayAfterM": 1.2,
+   "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout."
+  },
+  "thin": {
+   "sheetBelowM": 0.5,
+   "perSquareM": 45,
+   "radiusM": [
+    0.005,
+    0.012
+   ],
+   "length01": [
+    0.55,
+    1.0
+   ],
+   "tip01": 0.5,
+   "sides": 3,
+   "stepM": 0.35,
+   "swayM": 0.1,
+   "swayScaleM": 1.4,
+   "swayAfterM": 1.5,
+   "note": "A sheet of thin roots across the hall: a root solid thinner than sheetBelowM along the hall (the layout's sheet, 1.32 square metres, gives about 60)."
+  },
+  "lying": {
+   "flatBelowM": 0.2,
+   "count": 12,
+   "radiusM": [
+    0.015,
+    0.05
+   ],
+   "lengthM": [
+    1.0,
+    3.0
+   ],
+   "tip01": 0.35,
+   "sides": 5,
+   "stepM": 0.2,
+   "swayM": 0.14,
+   "swayScaleM": 0.8,
+   "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have."
+  }
  }
 }

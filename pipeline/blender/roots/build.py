@@ -1,10 +1,11 @@
-# Builds the stone of the unit whose folder this file lies in, from world/layout.json and config/showcase.json,
+# Builds the stone and the roots of the unit whose folder this file lies in, from world/layout.json and config/showcase.json,
 # and writes it as binary glTF (kit/03-METHOD.md, The places; kit/06-ASSETS.md, Built assets: the script is the recipe).
 #   blender -b --python pipeline/blender/<unit>/build.py -- --out <folder> [--render <png>] [--view <view of the config>]
 # Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
 # The frame of world/layout.json is +y up, -z into the site; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
 # Every solid of the layout keeps its box: the blocks fill it and none stands outside it. A hole of the layout (kind void) is left open.
-import bpy, json, math, os, random, sys
+# A root solid of the layout is filled with roots as they stand uncut; what a hand does to them is the unit's system's, not this file's.
+import bpy, json, math, os, random, re, sys
 from mathutils import Vector, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +42,7 @@ def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material
 
 def box_of(s): return [s['centre'][i] - s['size'][i] / 2 for i in range(3)], [s['centre'][i] + s['size'][i] / 2 for i in range(3)]
 VOIDS = [box_of(s) for s in AREA['solids'] if s['kind'] == 'void']
+MID = [(AREA['bounds']['min'][a] + AREA['bounds']['max'][a]) / 2 for a in range(3)]
 
 def without(lo, hi, vlo, vhi):
     """A box less a hole of the layout: the pieces that are left."""
@@ -62,11 +64,15 @@ def ticks(h, r, cell):
     n = max(1, round((2 * (h - r)) / cell)); inner = [-(h - r) + 2 * (h - r) * i / n for i in range(n + 1)]
     return [-h] + inner + [h]
 
-def block(sh, lo, hi, rng, tile=1.0):
-    """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there."""
+def block(sh, lo, hi, rng, tile=1.0, unseen=()):
+    """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
+    an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core and is not made."""
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
     r = min(rng.uniform(*ST['edgeM']), min(h) * 0.45); off = rng.uniform(0, 1000)
     chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < ST['chipShare01']}
+    if rng.random() < ST['brokenShare01']:   # a broken edge: two corners that share it, knocked off deep
+        k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
+    lean = [rng.uniform(-1, 1) * ST['leanM'] for _ in range(3)]   # a face that is not true: it leans in over its length
     def place(q):
         inner = [max(-(h[i] - r), min(h[i] - r, q[i])) for i in range(3)]; d = Vector([q[i] - inner[i] for i in range(3)])
         p = Vector(inner) + (d.normalized() * r if d.length > 1e-9 else Vector((0, 0, 0)))
@@ -74,6 +80,9 @@ def block(sh, lo, hi, rng, tile=1.0):
         if k in chips:   # a knocked-off corner: the nearer the corner, the further in
             corner = Vector([h[i] if q[i] > 0 else -h[i] for i in range(3)]); near = max(0.0, 1.0 - (Vector(q) - corner).length / (chips[k] * 4))
             p -= corner.normalized() * chips[k] * near * near
+        for a in range(3):   # always inward: the block stays inside its box
+            t = 0.5 + 0.5 * (q[(a + 1) % 3] / h[(a + 1) % 3]) * (1 if lean[a] > 0 else -1)
+            p[a] -= (1 if q[a] > 0 else -1) * abs(lean[a]) * t * (abs(q[a]) / h[a])
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         return tuple(w + n * ST['wearM'])
@@ -81,6 +90,7 @@ def block(sh, lo, hi, rng, tile=1.0):
     for a in range(3):
         b, d = (a + 1) % 3, (a + 2) % 3; tb, td = ticks(h[b], r, ST['cellM']), ticks(h[d], r, ST['cellM'])
         for sgn in (-1, 1):
+            if (a, sgn) in unseen: continue
             base = len(V)
             for i in tb:
                 for j in td:
@@ -146,12 +156,60 @@ def build():
             for a in range(3):
                 if a == thin: l2[a] += max(0.0, -proud) ; h2[a] -= max(0.0, -proud)
                 else: l2[a] += j; h2[a] -= j
-            block(sh, l2, h2, rng); facts['blocks'] += 1
+            away = 1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else -1          # the side of the solid that looks away from the hall's middle
+            block(sh, l2, h2, rng, unseen=((thin, away),) if kind in ('wall', 'floor') else ()); facts['blocks'] += 1
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
             if all(h2[a] > l2[a] for a in range(3)): plain(shape(part, 'core'), l2, h2)
+    return facts
+
+def tube(sh, pts, radii, sides, tile):
+    """One root: a tube along its points, a ring of `sides` at each, closed at its tip."""
+    V, F, UV, along = [], [], [], 0.0
+    for i, p in enumerate(pts):
+        p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
+        u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
+        if i: along += (p - Vector(pts[i - 1])).length
+        for k in range(sides):
+            t = 2 * math.pi * k / sides; V.append(tuple(p + (u * math.cos(t) + v * math.sin(t)) * radii[i])); UV.append((k / sides, along / tile))
+    for i in range(len(pts) - 1):
+        for k in range(sides):
+            a, b = i * sides + k, i * sides + (k + 1) % sides; F.append([a, b, b + sides, a + sides])
+    V.append(tuple(pts[-1])); UV.append((0.5, along / tile)); tip = len(V) - 1; last = (len(pts) - 1) * sides
+    F += [[last + (k + 1) % sides, last + k, tip] for k in range(sides)]
+    sh.add(V, F, UV)
+
+def hung(s):
+    """How a root solid of the layout is filled: as roots that hang from its top, or as roots that lie along it."""
+    R = SH['roots']
+    if s['size'][1] <= R['lying']['flatBelowM']: return 'lying'
+    return 'thin' if s['size'][2] <= R['thin']['sheetBelowM'] else 'thick'
+
+def build_roots():
+    """The roots of the layout's root solids, as they stand before any hand has cut them: every root stays inside its solid's box."""
+    R = SH['roots']; facts = {'solids': 0, 'roots': 0}
+    for s in AREA['solids']:
+        if s['kind'] != 'root': continue
+        how = hung(s); K = R[how]; lo, hi = box_of(s); rng = rng_for(s['name']); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(R['material'])); facts['solids'] += 1
+        n = max(1, round(K['perSquareM'] * (hi[0] - lo[0]) * (hi[2] - lo[2]))) if how != 'lying' else K['count']
+        for _ in range(n):
+            r0 = rng.uniform(*K['radiusM']) * (1.0 if rng.random() > K.get('stoutShare01', 0) else K.get('stoutTimes', 1)); off = rng.uniform(0, 1000); pts, radii = [], []
+            keep = lambda q, r: [max(lo[a] + r, min(hi[a] - r, q[a])) for a in range(3)]
+            if how == 'lying':
+                r0 = min(r0, (hi[1] - lo[1]) / 2); L = min(rng.uniform(*K['lengthM']), hi[0] - lo[0]); x0 = rng.uniform(lo[0], hi[0] - L); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
+                for i in range(m + 1):
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t); x = x0 + L * t
+                    z = z0 + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
+                    pts.append(keep([x, y, z], r)); radii.append(r)
+            else:
+                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
+                for i in range(m + 1):
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
+                    x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway; z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway
+                    q = keep([x, y, z], r); q[1] = y; pts.append(q); radii.append(r)
+            tube(sh, pts, radii, K['sides'], R['tileM']); facts['roots'] += 1
     return facts
 
 def to_blender():
@@ -193,8 +251,15 @@ def render(mats, png, view):
     p, la = cam_of['p'], cam_of['look_at']
     if flag('eye'): p = [float(v) for v in flag('eye').split(',')]; la = [float(v) for v in flag('at').split(',')]
     for name, m in mats.items():
-        m.use_nodes = True; bsdf = m.node_tree.nodes.get('Principled BSDF')
-        bsdf.inputs['Base Color'].default_value = (*Rr['colours'].get(name, [0.4, 0.4, 0.4]), 1); bsdf.inputs['Roughness'].default_value = 0.85
+        m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes.get('Principled BSDF'); look = Rr['surfaces'].get(name)
+        bsdf.inputs['Base Color'].default_value = (*Rr['colours'].get(name, [0.4, 0.4, 0.4]), 1); bsdf.inputs['Roughness'].default_value = look['roughness'] if look else 0.85
+        if not look: continue
+        # a working stand-in for the material's sheet, which is the look's: its ground colour broken by a second one in patches of the place
+        co = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); ramp = nt.nodes.new('ShaderNodeValToRGB'); mix = nt.nodes.new('ShaderNodeMixRGB')
+        nz.inputs['Scale'].default_value = 1.0 / look['patchM']; nz.inputs['Detail'].default_value = 8.0; nz.inputs['Roughness'].default_value = 0.65
+        ramp.color_ramp.elements[0].position = 0.5 - look['share01'] * 0.25; ramp.color_ramp.elements[1].position = 0.5 + (1 - look['share01']) * 0.25
+        mix.inputs['Color1'].default_value = (*Rr['colours'][name], 1); mix.inputs['Color2'].default_value = (*look['second'], 1)
+        nt.links.new(co.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], mix.inputs['Fac']); nt.links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
     ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
@@ -218,6 +283,25 @@ def render(mats, png, view):
     fill = bpy.data.lights.new('working fill', 'POINT'); fill.energy = Rr['fillW']; fill.shadow_soft_size = 0.5
     fo = bpy.data.objects.new('working fill', fill); sc.collection.objects.link(fo)
     fo.location = ((b0[0] + b1[0]) / 2, -(b0[2] + b1[2]) / 2, lerp(AREA['floor_y'], b1[1], Rr['fillHeight01']))
+    # The daylight of each opening (kit/03-METHOD.md, Fog and sun shafts: inside, a shaft is the daylight of one opening, with a light of its own).
+    # The layout names each in `fires`. The light stands outside, behind the hole of the layout that lies nearest its point, and the hole's own stone cuts its edges.
+    Sh = Rr['shafts']; holes = [s for s in AREA['solids'] if s['kind'] == 'void']
+    for f in AREA.get('fires', []):
+        hole = min(holes, key=lambda s: (Vector(s['centre']) - Vector(f['p'])).length); c = Vector(hole['centre']); thin = min(range(3), key=lambda a: hole['size'][a])
+        said = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', f['note'].split('(')[-1])] if '(' in f['note'] else None    # a patch the note gives as a point
+        to = Vector(said[:3]) if said and len(said) >= 3 else Vector((c.x, AREA['floor_y'], c.z)) if thin == 1 else None
+        if to is None: continue
+        d = (to - c).normalized(); at = c - d * Sh['behindM']
+        sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts']; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM']
+        sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / Sh['behindM']); sp.spot_blend = 0.3
+        so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
+        so2.rotation_euler = Vector((d.x, -d.z, d.y)).to_track_quat('-Z', 'Y').to_euler()
+        print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to])
+    air = bpy.data.materials.new('mist and dust'); air.use_nodes = True; nt = air.node_tree; nt.nodes.remove(nt.nodes.get('Principled BSDF'))
+    vol = nt.nodes.new('ShaderNodeVolumeScatter'); vol.inputs['Density'].default_value = Sh['mistPerM']; vol.inputs['Anisotropy'].default_value = Sh['mistForward01']
+    nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=((b0[0] + b1[0]) / 2, -(b0[2] + b1[2]) / 2, (AREA['floor_y'] + b1[1]) / 2)); o = bpy.context.object
+    o.scale = (b1[0] - b0[0], b1[2] - b0[2], b1[1] - AREA['floor_y']); o.data.materials.append(air)
     for op in AREA['openings']:                                                                                              # a way in or on is a dark threshold
         c = op['centre']; out = -1 if c[2] < (b0[2] + b1[2]) / 2 else 1
         dark_box([c[0] - op['width'], c[1] - op['height'], c[2] + out * m], [c[0] + op['width'], c[1] + op['height'], c[2] + out * (m + 0.2)])
@@ -231,6 +315,7 @@ def render(mats, png, view):
 
 facts = build()
 print('STONE', json.dumps(facts))
+if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', json.dumps(facts['roots']))
 objects, mats = to_blender()
 if flag('out'):
     for row in export(objects, flag('out'), facts): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
