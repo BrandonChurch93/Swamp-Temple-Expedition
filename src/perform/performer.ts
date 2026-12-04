@@ -200,6 +200,18 @@ export class Performer {
   /** How far below its place each hand's rest lies, in metres: the hand that carries is lowered while he glances (src/perform/whole.ts, the look back with the glance). */
   lowered: Record<HandName, number> = { main: 0, other: 0 };
 
+  /**
+   * How far each hand's rest is taken up to the place before his eyes (`raisedTo`), 0 for not at all to 1 for all
+   * the way: the hand that holds the lantern is raised where he stops to look in the dark places (src/perform/whole.ts,
+   * the lantern at his looks; the lead's note n2500 of Dec 4, 2026).
+   */
+  raised: Record<HandName, number> = { main: 0, other: 0 };
+  /** That place, in metres: to the hand's own side of the line of his look, below that line, and ahead along it. */
+  raisedTo: Vec3 = [0, 0, 0];
+
+  /** The hand that hangs at his left. */
+  get leftHand(): HandName { return MAIN_HAND_SIDE === 'right' ? 'other' : 'main'; }
+
   /** The alligators as the state has them at this tick; none where the state has no slot of theirs (a world played without them). */
   alligators(): AlligatorSlot['animals'] {
     return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
@@ -364,6 +376,23 @@ export class Performer {
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
     const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - this.lowered[hand] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const share = this.raised[hand];
+    if (share > 0) {
+      // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.
+      const [beside, below, ahead] = this.raisedTo;
+      const [ax, az] = turned(0, -1, this.headYaw);
+      const [sx, sz] = turned(1, 0, this.headYaw);
+      const [c, s] = [Math.cos(this.headPitch * RAD), Math.sin(this.headPitch * RAD)];
+      const up: Vec3 = [head.p[0] + ax * (c * ahead + s * below) + sx * side * beside, head.p[1] + s * ahead - c * below, head.p[2] + az * (c * ahead + s * below) + sz * side * beside];
+      // No further from his shoulder than his arm reaches (performer.build.armReachM): where his look goes steeply up
+      // the place comes nearer along the line from his eyes, so that it stays where it is in his view.
+      const d = less(up, head.p);
+      const sh: Vec3 = [(side * this.world.sources.config.walk.bodyWidthM) / 2, -this.engine().desktopHandDownM, 0];
+      const [dd, ds, ss] = [d[0] * d[0] + d[1] * d[1] + d[2] * d[2], d[0] * sh[0] + d[1] * sh[1] + d[2] * sh[2], sh[0] * sh[0] + sh[1] * sh[1] + sh[2] * sh[2]];
+      const within = ds * ds - dd * (ss - this.n.armReachM * this.n.armReachM);
+      const near = within > 0 && dd > 0 ? clamp((ds + Math.sqrt(within)) / dd, 0.5, 1) : 1;
+      for (let i = 0; i < 3; i += 1) at[i] += (head.p[i] + d[i] * near - at[i]) * share;
+    }
     const near = this.carriedIn(at, turnDeg, h.p[1]);
     return [at[0] * near, at[1], at[2] * near];
   }
