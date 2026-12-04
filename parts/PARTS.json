@@ -8645,7 +8645,7 @@
             "by": "script",
             "script": {
               "branch": "agent/creatures-bake",
-              "commit": "edc3a1e7a9f2fc71b60d2db6c160ec6c58d4a324",
+              "commit": "0ff046cecf700a508943dec01e0ad8061646142e",
               "path": "pipeline/blender/alligator/build.py"
             },
             "planned": null,
@@ -8666,15 +8666,15 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "339fb1b4c0e0e1ea6e7f2628f43001244ef4536b1db81e341c6ad8108a79dcab"
+              "sha256": "75325b5bbe8c1566c46c819c43427c82e691c3e62b6e17f2702b221528d0775a"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "a5110ba59038b43bc8385dba0b3fcf7624d2654badf8dedbfe5dece765a37c16"
+              "sha256": "32471e9fe793f19625e1e8922a9513917a2bab30c7e6b858a95cb9553e79ffb3"
             },
             {
               "path": "public/models/alligator/alligator.glb",
-              "sha256": "5a99b619acfc48747029a9fed2ef6efb95399b05c21735fd80e96f1aec94cee7"
+              "sha256": "639dc1491a9e340285a6a42e88d1f84533bd86e01186228e2365c9c81389ef56"
             }
           ],
           "standInSha256": {
@@ -8699,7 +8699,7 @@
             "by": "script",
             "script": {
               "branch": "agent/creatures-bake",
-              "commit": "edc3a1e7a9f2fc71b60d2db6c160ec6c58d4a324",
+              "commit": "0ff046cecf700a508943dec01e0ad8061646142e",
               "path": "pipeline/blender/alligator/build.py"
             },
             "planned": null,
@@ -8720,15 +8720,15 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "339fb1b4c0e0e1ea6e7f2628f43001244ef4536b1db81e341c6ad8108a79dcab"
+              "sha256": "75325b5bbe8c1566c46c819c43427c82e691c3e62b6e17f2702b221528d0775a"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "a5110ba59038b43bc8385dba0b3fcf7624d2654badf8dedbfe5dece765a37c16"
+              "sha256": "32471e9fe793f19625e1e8922a9513917a2bab30c7e6b858a95cb9553e79ffb3"
             },
             {
               "path": "public/models/alligator/alligator.glb",
-              "sha256": "5a99b619acfc48747029a9fed2ef6efb95399b05c21735fd80e96f1aec94cee7"
+              "sha256": "639dc1491a9e340285a6a42e88d1f84533bd86e01186228e2365c9c81389ef56"
             }
           ],
           "standInSha256": {
