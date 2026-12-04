@@ -24,7 +24,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { framed, inFrame, viewWatch } from './view.ts';
+import { framed, inFrame, passFaults, passWatch, viewWatch } from './view.ts';
 import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -37,6 +37,8 @@ const touch = touchWatch(world);
 const skin = skinWatch(skinRowsOf(world, root));
 /** The hands against his own body: the ticks a hand's own point lies inside the walk's column, by run. A measure. */
 const body = bodyWatch(world);
+/** The passes of the blade through the vines that are cut: where he stood at each, and the hand and the grip of the tool in his frame at its ticks. */
+const cuts = passWatch(world);
 let run: Performed;
 /**
  * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
@@ -128,7 +130,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -277,6 +279,39 @@ describe('the first whole take', () => {
     expect(view.strikes.length).toBeGreaterThan(0);
     expect(view.strikes.filter((s) => s.body < s.ticks || s.eyes < s.ticks).map((s) => `tick ${s.tick}: body ${s.body}, eyes ${s.eyes} of ${s.ticks}`)).toEqual([]);
   });
+
+  it('stands back from the vines he cuts and has the tool in view (the lead\'s note n2180 of Dec 4, 2026, 12:51 AM MT, point 3a): each unit whose vines are cut has the passes its build asks; as each pass begins his feet stand performer.build.curtainStandBackM from the vines\' face, within performer.build.arriveWithinM; and at every tick of every pass the hand\'s own point and the grip of the blade, from end to end, stand inside the frame drawn from his head', () => {
+    expect(cuts.passes.length).toBeGreaterThan(0);
+    expect(passFaults(world, cuts.passes, n.curtainStandBackM, n.arriveWithinM)).toEqual([]);
+  });
+
+  it('a broken copy fails: where he stands further back than performer.build.curtainStandBackM, the stand is named; and where his head cannot tilt down to the hand, the hand and the grip out of his view are named', () => {
+    const unit = cuts.passes[0].unit;
+    class Enough extends Error {}
+    /** The first cut of the take, played on a copy of the world with other numbers of the performer: what the watch says of its passes. */
+    const faultsWith = (other: Record<string, number>): string[] => {
+      const config = world.sources.config as unknown as { performer: { build: Record<string, unknown> } };
+      const copy = { ...world, sources: { ...world.sources, config: { ...config, performer: { ...config.performer, build: { ...config.performer.build, ...other } } } } } as unknown as typeof world;
+      const watch = passWatch(copy);
+      let left = -1;
+      try {
+        perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+          watch.see(was, inputs, state);
+          if (left < 0 && watch.passes.length > 0 && state.walker.table.at !== cuts.passes[0].state) left = state.tick;
+          // A second of ticks after the table has left the state of the cut, the passes are over.
+          if (left >= 0 && state.tick > left + Math.round(1 / world.tickSeconds)) throw new Enough();
+        });
+      } catch (e) {
+        if (!(e instanceof Enough)) throw e;
+      }
+      return passFaults(copy, watch.passes, n.curtainStandBackM, n.arriveWithinM, [unit]);
+    };
+    const back = faultsWith({ curtainStandBackM: n.curtainStandBackM + 5 * n.arriveWithinM });
+    expect(back.some((line) => line.includes('he stands'))).toBe(true);
+    const stiff = faultsWith({ headMaxPitchDeg: 1 });
+    expect(stiff.some((line) => line.includes('the hand is in his view at'))).toBe(true);
+    expect(stiff.some((line) => line.includes('the grip is in his view at'))).toBe(true);
+  }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
     // The lead's ruling 5 of Dec 3, 2026, 6:38 AM MT: each touching is named by its act; a solid no act names, a hand

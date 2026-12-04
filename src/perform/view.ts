@@ -9,6 +9,9 @@ import { gripPoint } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { add, turned } from '../creatures/math.ts';
 import { SPIDER, bodyBoxes, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
+import { CUT, cutBuildOf, cutRow } from '../scenes/cut.ts';
+import { grown, shapeOf, thingOf, within } from '../scenes/area.ts';
+import { gapTo } from '../walk/geometry.ts';
 import { less } from './motion.ts';
 
 /** A place in the frame: `x` to the right and `y` up from its middle, each 1 at the frame's edge; `ahead` is false for a point behind the head. */
@@ -115,4 +118,87 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
     }
   };
   return { see, pickUps, drops, fall, waits, strikes };
+}
+
+/**
+ * One pass of the blade through vines that are cut, as the scene counts it (src/scenes/cut.ts): the hand that holds
+ * the blade moving at the unit's swingMps or faster within reach of the vines, from where it starts to where it
+ * slows or leaves.
+ */
+export interface Pass {
+  unit: string;
+  /** The state of the table it began in: the one the cut leaves from. */
+  state: string;
+  /** The tick it begins at, and its ticks. */
+  tick: number;
+  ticks: number;
+  /** How far his feet stood from the vines' own face as it began, flat, in metres. */
+  standM: number;
+  /** Of its ticks, at how many the hand's own point stood in his frame, and at how many the grip of the tool did, from end to end. */
+  hand: number;
+  grip: number;
+}
+
+/**
+ * The watch of the passes through the vines that are cut (the lead's note n2180 of Dec 4, 2026, 12:51 AM MT, point
+ * 3a). It is shown every tick and keeps each pass that begins while the table stands before the cut of its unit,
+ * to its last tick: where he stood, and at how many of its ticks the hand and the grip stood in his frame. No
+ * picture is drawn: the frame is the sum of ./view.ts from his head's pose.
+ */
+export function passWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; passes: Pass[] } {
+  const units = Object.entries(world.sources.config.units as unknown as Record<string, { build?: { cut?: unknown } }>).filter(([, unit]) => unit.build?.cut !== undefined).map(([unit]) => {
+    const build = cutBuildOf(world.sources, unit);
+    const vines = shapeOf(thingOf(world.sources, unit, CUT));
+    return { unit, build, row: cutRow(world, unit).row, vines, reach: grown(vines, build.reachM), open: null as Pass | null };
+  });
+  const passes: Pass[] = [];
+  const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const before = slotOf<HandsSlot>(was, HANDS);
+    const now = slotOf<HandsSlot>(state, HANDS);
+    for (const of of units) {
+      const tools = of.row.needs?.inHand ?? [];
+      const hand = HAND_NAMES.find((h) => {
+        const holds = before.hands[h].holds;
+        if (holds === null || !tools.includes(holds)) return false;
+        const [p, q] = [state.walker.hands[h].p, was.walker.hands[h].p];
+        return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) / world.tickSeconds >= of.build.swingMps && within(of.reach, p);
+      });
+      if (hand === undefined) { of.open = null; continue; }
+      if (of.open === null) {
+        if (was.walker.table.at !== of.row.from) continue;
+        of.open = { unit: of.unit, state: of.row.from, tick: state.tick, ticks: 0, standM: gapTo(of.vines, state.walker.feet[0], state.walker.feet[2]), hand: 0, grip: 0 };
+        passes.push(of.open);
+      }
+      const at = state.walker.hands[hand].p;
+      // The grip of the blade lies about the hand's point: one end where the blade leaves it, the other as far to the other side.
+      const top = now.blade !== null && now.blade.hand === hand ? now.blade.from : at;
+      const ends: Vec3[] = [top, [2 * at[0] - top[0], 2 * at[1] - top[1], 2 * at[2] - top[2]]];
+      of.open.ticks += 1;
+      if (inFrame(framed(world, state.walker.head, at))) of.open.hand += 1;
+      if (ends.every((end) => inFrame(framed(world, state.walker.head, end)))) of.open.grip += 1;
+    }
+  };
+  return { see, passes };
+}
+
+/**
+ * What is wrong with the passes of a take, in words, for the units named (every unit whose vines are cut, where none
+ * is named); nothing where each of them has the passes its build asks, he stood `standBackM` from the vines' face
+ * as each began, within `withinM`, and the hand and the grip of the tool stood in his frame at every tick of each.
+ */
+export function passFaults(world: World, passes: readonly Pass[], standBackM: number, withinM: number, only?: readonly string[]): string[] {
+  const units = only ?? Object.entries(world.sources.config.units as unknown as Record<string, { build?: { cut?: unknown } }>).filter(([, unit]) => unit.build?.cut !== undefined).map(([unit]) => unit);
+  const out: string[] = [];
+  for (const unit of units) {
+    const of = passes.filter((pass) => pass.unit === unit);
+    const asked = cutBuildOf(world.sources, unit).swings;
+    if (of.length !== asked) out.push(`${unit}: ${of.length} passes, its build asks ${asked}`);
+    of.forEach((pass, i) => {
+      const name = `${unit}, pass ${i + 1} (tick ${pass.tick}, ${pass.ticks} ticks)`;
+      if (!(Math.abs(pass.standM - standBackM) <= withinM)) out.push(`${name}: he stands ${pass.standM.toFixed(3)} m from the vines, not ${standBackM} m`);
+      if (pass.hand < pass.ticks) out.push(`${name}: the hand is in his view at ${pass.hand} of its ticks`);
+      if (pass.grip < pass.ticks) out.push(`${name}: the grip is in his view at ${pass.grip} of its ticks`);
+    });
+  }
+  return out;
 }
