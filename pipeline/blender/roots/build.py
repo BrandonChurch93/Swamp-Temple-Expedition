@@ -465,7 +465,7 @@ def build_litter():
     """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): leaves of six corners
     and thin bent twigs lying on the floor, thicker toward the walls, thickest at the roots' feet, thin on the middle line the walker takes, and none
     under the gap's patch (addendum 014, rule 1). They stop nobody and are no solid of the layout."""
-    K = SH['litter']; n = 0; at_feet = 0; twigs = 0; feet = feet_boxes() if 'feet' in K else []; bare = K.get('bare')
+    K = SH['litter']; n = 0; at_feet = 0; twigs = 0; heaps = 0; heaped = 0; feet = feet_boxes() if 'feet' in K else []; bare = K.get('bare')
     def lies(x, z, half):
         """The stone of the paving a piece lies whole on, as that stone is laid; none where it would reach under the gap's patch."""
         if bare and bare['min'][0] - half - bare['marginM'] < x < bare['max'][0] + half + bare['marginM'] and bare['min'][1] - half - bare['marginM'] < z < bare['max'][1] + half + bare['marginM']: return None
@@ -477,8 +477,17 @@ def build_litter():
         if s['kind'] != 'floor': continue
         lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
         area = (hi[0] - lo[0]) * (hi[2] - lo[2]); spread = lambda x: lerp(K['middleShare01'], 1.0, (abs(x - mid) / half) ** K['gatherPower'])
-        def leaf(x, z, rng):
+        def leaf(x, z, rng, heap=None):
             L = rng.uniform(*K['pieceM']); W = L * rng.uniform(*K['widthOfLength']); t = rng.uniform(0, 2 * math.pi); curl = rng.uniform(0, K['curlM']); over = rng.uniform(*K['overFloorM'])
+            if heap is not None:
+                # a leaf of a heap: it lies on the leaves under it, so high as the heap stands there, tilted as it leans on them, and it may lie over a joint
+                if bare and bare['min'][0] - L / 2 - bare['marginM'] < x < bare['max'][0] + L / 2 + bare['marginM'] and bare['min'][1] - L / 2 - bare['marginM'] < z < bare['max'][1] + L / 2 + bare['marginM']: return 0
+                tops = [b[1][1] for b in PAVING if b[0][0] - L / 2 <= x <= b[1][0] + L / 2 and b[0][2] - L / 2 <= z <= b[1][2] + L / 2]
+                if not tops: return 0
+                su, sv = rng.uniform(-1, 1) * heap['tilt'] * L / 2, rng.uniform(-1, 1) * heap['tilt'] * W / 2
+                y = max(tops) + over + heap['lift'] + abs(su) + abs(sv); ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
+                sh.add([(x + ux * ku + vx * kv, y + curl * c + su * ku + sv * kv, z + uz * ku + vz * kv) for ku, kv, c in ((-1, 0, 0), (-0.25, 1, 1), (0.45, 0.7, 1), (1, 0, 0.5), (0.45, -0.7, 1), (-0.25, -1, 1))],
+                       [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); return 1
             on = lies(x, z, L / 2)
             if on is None: return 0
             y = on[1][1] + over; ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
@@ -496,6 +505,23 @@ def build_litter():
                 x, z = f_rng.uniform(lo[0], hi[0]), f_rng.uniform(lo[2], hi[2])
                 if f_rng.random() > near_feet(x, z): continue
                 made = leaf(x, z, f_rng); n += made; at_feet += made
+        if 'heaps' in K:
+            # Heaps: where the leaves have drifted together, at the feet of the roots and along the feet of the walls, they lie on one another.
+            H = K['heaps']; h_rng = rng_for(s['name'] + ':litter:heaps'); piers_h = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]; centres = []
+            for side in (-1, 1):                                        # along each wall's foot
+                z = lo[2] + h_rng.uniform(0, H['alongWallEveryM'])
+                while z < hi[2]:
+                    centres.append(((lo[0] if side < 0 else hi[0]) - side * h_rng.uniform(*H['fromWallM']), z)); z += H['alongWallEveryM'] * h_rng.uniform(0.6, 1.4)
+            for x0, z0, x1, z1 in feet:                                 # round each foot of the roots
+                for _ in range(H['perFoot']): centres.append((h_rng.uniform(x0 - H['aroundFootM'], x1 + H['aroundFootM']), h_rng.uniform(z0 - H['aroundFootM'], z1 + H['aroundFootM'])))
+            for cx, cz in centres:
+                R = h_rng.uniform(*H['radiusM']); high = h_rng.uniform(*H['highM']); count = round(H['leavesPerSquareM'] * math.pi * R * R); made = 0
+                if abs(cx - mid) - R < H['clearOfMiddleM']: continue      # the walker's way through the hall stays as it was
+                for _ in range(count):
+                    d = R * h_rng.random() ** H['gatherPower']; a = h_rng.uniform(0, 2 * math.pi); x, z = cx + d * math.cos(a), cz + d * math.sin(a)
+                    if not (lo[0] + K['pieceM'][1] / 2 < x < hi[0] - K['pieceM'][1] / 2 and lo[2] + K['pieceM'][1] / 2 < z < hi[2] - K['pieceM'][1] / 2) or any(b0[0] < x < b1[0] and b0[2] < z < b1[2] for b0, b1 in piers_h): continue
+                    made += leaf(x, z, h_rng, heap={'lift': high * (1 - (d / R) ** 2) * h_rng.uniform(H['fill01'], 1.0), 'tilt': H['tiltOfLength']})
+                if made: heaps += 1; heaped += made; n += made
         if 'twigs' in K:
             T = K['twigs']; t_rng = rng_for(s['name'] + ':litter:twigs'); S = TIER.get('twigSides', T['sides']); piers = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]
             def stick(pts, r0, r1):
@@ -530,7 +556,7 @@ def build_litter():
                 stick(pts, r, r * T['tip01']); twigs += 1
                 if fork:
                     fr = r * lerp(1.0, T['tip01'], 0.5 + fa / 2); stick([(fx, y, fz), (tip[0], y, tip[1])], fr * 0.8, fr * 0.45)
-    return {'pieces': n, 'leavesAtTheFeet': at_feet, 'twigs': twigs, 'feet': [[round(v, 3) for v in f] for f in feet]}
+    return {'pieces': n, 'leavesAtTheFeet': at_feet, 'twigs': twigs, 'heaps': heaps, 'leavesInHeaps': heaped, 'feet': [[round(v, 3) for v in f] for f in feet]}
 
 def gauze(nu, nv, over, place):
     """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
