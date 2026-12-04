@@ -337,6 +337,20 @@ def main():
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
+        # the points of each mesh as the file holds them (more than the mesh's own: a point on a seam of the sheet stands twice)
+        import struct
+        with open(glb, "rb") as f:
+            head = f.read(20)
+            file_json = json.loads(f.read(struct.unpack("<I", head[12:16])[0]))
+        file_points = {}
+        for m in file_json["meshes"]:
+            for q in m["primitives"]:
+                stuff = file_json["materials"][q["material"]]["name"]
+                file_points[stuff] = file_points.get(stuff, 0) + file_json["accessors"][q["attributes"]["POSITION"]]["count"]
+        print("POINTS in the file, by material: %s" % file_points)
+        stone_points = file_points[lo.data.materials[0].name]
+        if "stonePointsUnder" in N.n and stone_points >= N("stonePointsUnder"):
+            raise SystemExit("the stone holds %d points in the file, not under stonePointsUnder %d: lower keptTriangles" % (stone_points, N("stonePointsUnder")))
         if a.record:
             import hashlib
             with open(glb, "rb") as f:

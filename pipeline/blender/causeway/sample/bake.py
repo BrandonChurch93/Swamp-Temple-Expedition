@@ -163,13 +163,24 @@ def detail_material(N, name="sculpt-detail"):
     pmix.inputs[0].default_value = pw
     links.new(tc.outputs["Object"], pmix.inputs[1])
     links.new(pwn.outputs["Color"], pmix.inputs[2])
+    # the pits lie in clusters: a slow noise says where stone is pitted and where it is plain; a cell's chance of a pit is its own share times that
+    cluster = None
+    if "pitCluster" in N.n:
+        cs, c_lo, c_hi, c_most, c_least = N("pitCluster")
+        cn = nodes.new("ShaderNodeTexNoise")
+        cn.inputs["Scale"].default_value = cs
+        cn.inputs["Detail"].default_value = 1.0
+        links.new(tc.outputs["Object"], cn.inputs["Vector"])
+        cluster = math_("ADD", math_("MULTIPLY", math_("SUBTRACT", 1.0, ramp(cn.outputs["Fac"], c_lo, c_hi)), c_most - c_least), c_least)
     for scale, radius, keep, depth in N("pits"):
         v = nodes.new("ShaderNodeTexVoronoi")
         v.voronoi_dimensions = "3D"
         v.feature = "F1"
         v.inputs["Scale"].default_value = scale
         links.new(pmix.outputs[0], v.inputs["Vector"])
-        pit = math_("MULTIPLY", ramp(v.outputs["Distance"], radius * N("pitFloor"), radius), math_("GREATER_THAN", sep_r(v.outputs["Color"]), 1.0 - keep))  # a pit has a floor and a wall: the floor reaches pitFloor of its radius
+        chance = sep_r(v.outputs["Color"])
+        held = math_("GREATER_THAN", chance, 1.0 - keep) if cluster is None else math_("GREATER_THAN", math_("ADD", chance, math_("MULTIPLY", cluster, keep)), 1.0)
+        pit = math_("MULTIPLY", ramp(v.outputs["Distance"], radius * N("pitFloor"), radius), held)  # a pit has a floor and a wall: the floor reaches pitFloor of its radius
         h = math_("MULTIPLY", pit, -depth)
         total = h if total is None else math_("ADD", total, h)
     # the weathered grain of the skin: swells too small for the form itself
