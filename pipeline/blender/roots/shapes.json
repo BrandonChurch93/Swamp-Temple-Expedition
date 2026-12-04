@@ -266,8 +266,8 @@
    "flatBelowM": 0.2,
    "count": 12,
    "radiusM": [
-    0.015,
-    0.03
+    0.012,
+    0.026
    ],
    "lengthM": [
     1.0,
@@ -275,11 +275,11 @@
    ],
    "tip01": 0.25,
    "sides": 5,
-   "stepM": 0.2,
-   "swayM": 0.45,
-   "swayScaleM": 0.6,
+   "stepM": 0.1,
+   "swayM": 0.22,
+   "swayScaleM": 0.4,
    "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have.",
-   "fanM": 1.5
+   "fanM": 0.5
   }
  },
  "litter": {
@@ -300,5 +300,123 @@
    0.012
   ],
   "curlM": 0.012
+ },
+ "wallStrands": {
+  "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
+  "material": "Hanging root curtain",
+  "thickRadiusM": [
+   0.028,
+   0.06
+  ],
+  "thinRadiusM": [
+   0.005,
+   0.014
+  ],
+  "tip01": 0.55,
+  "thickSides": 6,
+  "thinSides": 3,
+  "stepM": 0.22,
+  "offWallM": [
+   0.0,
+   0.1
+  ],
+  "windM": 0.12,
+  "windScaleM": 0.7,
+  "flareOverM": 0.9,
+  "flareRunM": [
+   0.2,
+   0.7
+  ],
+  "letThroughNote": "In front of a void of the layout only thin strands hang (letThrough), so that the opening's light comes through as S07 shows.",
+  "groups": [
+   {
+    "name": "Strands down the left wall",
+    "at": "Left wall",
+    "runsOnFrom": "Hanging roots, thick, near left",
+    "zTo": -19.0,
+    "topM": 5.5,
+    "thick": [
+     5,
+     6
+    ],
+    "thin": [
+     25,
+     30
+    ],
+    "flareM": [
+     0.3,
+     0.6
+    ]
+   },
+   {
+    "name": "Strands down the right wall",
+    "at": "Right wall, lower",
+    "zFrom": -17.25,
+    "zTo": -18.6,
+    "topM": 5.5,
+    "thick": [
+     3,
+     4
+    ],
+    "thin": [
+     8,
+     10
+    ],
+    "flareM": [
+     0.1,
+     0.25
+    ],
+    "letThrough": true
+   },
+   {
+    "name": "Strands twisting into one trunk at the pier",
+    "at": "Square pier, right 2",
+    "twist": [
+     8,
+     10
+    ],
+    "topM": 5.5,
+    "spreadM": 0.5,
+    "boundM": 0.07,
+    "boundByM": 2.6,
+    "turns": 1.5
+   },
+   {
+    "name": "Clinging roots on the left wall",
+    "at": "Left wall",
+    "zFrom": -19.8,
+    "zTo": -22.5,
+    "topM": 4.3,
+    "thick": [
+     0,
+     0
+    ],
+    "thin": [
+     3,
+     5
+    ],
+    "clingRadiusM": [
+     0.012,
+     0.025
+    ]
+   },
+   {
+    "name": "Loose strands before the pier",
+    "at": "Square pier, left 2",
+    "topM": 5.5,
+    "thick": [
+     0,
+     0
+    ],
+    "thin": [
+     4,
+     6
+    ],
+    "endsUpM": [
+     1.3,
+     2.4
+    ]
+   }
+  ]
  }
 }

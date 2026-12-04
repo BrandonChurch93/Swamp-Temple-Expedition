@@ -222,6 +222,49 @@ def build_roots():
         for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
     return facts
 
+def build_wall_strands():
+    """Strands down the wall faces, as dressing (the manager's ruling of Dec 3, 2026, 6:21 PM MT): they lie against the face of the layout's solid each group names,
+    are no solid, carry no state and are never cut. A thick one flares out over the floor at its foot; in front of a void only thin ones hang."""
+    W = SH['wallStrands']; solids = {s['name']: s for s in AREA['solids']}; facts = {'groups': 0, 'strands': 0}; floor = AREA['floor_y']
+    for G in W['groups']:
+        s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
+        inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
+        z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
+        def strand(r0, sides, z, foot, flare=0.0, off=None):
+            seedv = rng.uniform(0, 1000); off = rng.uniform(*W['offWallM']) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = top - (top - foot) * t; r = r0 * lerp(W['tip01'], 1.0, t) if flare else r0 * lerp(1.0, W['tip01'], t)
+                out = flare * max(0.0, 1 - (y - foot) / W['flareOverM']) ** 2
+                x = face + inward * (r + off + out + abs(noise.noise(Vector((seedv, y / W['windScaleM'], 1.3)))) * W['windM'] * 0.5)
+                pts.append([x, max(y, foot + r), z + noise.noise(Vector((seedv, y / W['windScaleM'], 6.1))) * W['windM']]); radii.append(r)
+            if flare:                                                                                              # and its foot runs out over the floor
+                run = rng.uniform(*W['flareRunM']); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
+                for i in range(1, k + 1):
+                    t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
+            tube(sh, pts, radii, sides, SH['roots']['tileM']); facts['strands'] += 1
+        if 'twist' in G:                                                                                           # strands that wind into one trunk and go to the floor as one
+            n = rng.randint(*G['twist']); zc = s['centre'][2]; m = max(3, round((top - floor) / (W['stepM'] / 2)))
+            for j in range(n):
+                a0 = 2 * math.pi * j / n; r0 = rng.uniform(*W['thinRadiusM']) * 1.6; zs = zc + rng.uniform(-1, 1) * G['spreadM']; pts, radii = [], []
+                for i in range(m + 1):
+                    t = i / m; y = top - (top - floor) * t; b = min(1.0, (top - y) / G['boundByM']); b = b * b * (3 - 2 * b); a = a0 + 2 * math.pi * G['turns'] * t
+                    cx = face + inward * (G['boundM'] + r0); x = lerp(face + inward * (r0 + 0.02), cx + math.cos(a) * G['boundM'] * 0.7, b); z = lerp(zs, zc + math.sin(a) * G['boundM'], b)
+                    pts.append([x, max(y, floor + r0), z]); radii.append(r0 * lerp(1.0, 1.25, t))
+                tube(sh, pts, radii, 4, SH['roots']['tileM']); facts['strands'] += 1
+            continue
+        holes = [v for v in VOIDS if v[0][2] < max(z0, z1) and v[1][2] > min(z0, z1)] if G.get('letThrough') else []
+        for _ in range(rng.randint(*G['thick'])):
+            z = rng.uniform(min(z0, z1), max(z0, z1))
+            for _try in range(20):
+                if not any(v[0][2] - 0.08 < z < v[1][2] + 0.08 for v in holes): break
+                z = rng.uniform(min(z0, z1), max(z0, z1))
+            else: continue
+            strand(rng.uniform(*W['thickRadiusM']), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
+        for _ in range(rng.randint(*G['thin'])):
+            foot = floor + (rng.uniform(*G['endsUpM']) if 'endsUpM' in G else 0.0)
+            strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
+    return facts
+
 def build_litter():
     """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): flat pieces of two
     triangles lying on the floor, thicker toward the walls and thin on the middle line the walker takes. They stop nobody and are no solid of the layout."""
@@ -327,7 +370,7 @@ def render(mats, png, view):
         sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / Sh['behindM']); sp.spot_blend = 0.3
         so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
         so2.rotation_euler = Vector((d.x, -d.z, d.y)).to_track_quat('-Z', 'Y').to_euler()
-        print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to])
+        print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to], 'direction', [round(v, 3) for v in d], 'fall over the floor, degrees', round(math.degrees(math.asin(-d.y)), 1))
     air = bpy.data.materials.new('mist and dust'); air.use_nodes = True; nt = air.node_tree; nt.nodes.remove(nt.nodes.get('Principled BSDF'))
     vol = nt.nodes.new('ShaderNodeVolumeScatter'); vol.inputs['Density'].default_value = Sh['mistPerM']; vol.inputs['Anisotropy'].default_value = Sh['mistForward01']
     nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
@@ -347,6 +390,7 @@ def render(mats, png, view):
 facts = build()
 print('STONE', json.dumps(facts))
 if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', json.dumps(facts['roots']))
+if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', json.dumps(facts['wallStrands']))
 if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', json.dumps(facts['litter']))
 objects, mats = to_blender()
 if flag('out'):
