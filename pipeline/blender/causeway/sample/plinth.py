@@ -1,0 +1,68 @@
+"""The plinth of a causeway head: courses of cut stone blocks inside the layout's own box of the plinth, with
+joints, worn edges and bites off its corners, by the seed. A field, as the head's is (form.py); sculpt_head.py
+--plinth makes the mesh, the maps and the file from it. It never passes the layout's box: the head's roots lie
+on that box. Every number comes from the data file beside the script."""
+import numpy as np
+
+import form
+
+
+def build(N, size, vox, seed=0):
+    """size: the layout's box of the plinth (wide, tall, deep), in metres; its foot at z 0, its middle on the axis."""
+    W, H, D = size
+    m = N("gridMarginM")
+    g = form.Grid((-W / 2 - m, -D / 2 - m, -m), (W / 2 + m, D / 2 + m, H + m), vox)
+    rng = np.random.default_rng(seed)
+    sl, X, Y, Z = g.box(g.lo, g.lo + vox * np.array(g.n))
+    mid, half = (0.0, 0.0, H / 2), (W / 2, D / 2, H / 2)
+    sharp = form.rbox(X, Y, Z, mid, half, 0.0).astype(np.float32)  # the layout's box itself
+    F = form.rbox(X, Y, Z, mid, half, N("plinthEdgeRoundM")).astype(np.float32)
+    # the courses, counted down from the top so that the top course is whole; each stands a little back or out by the seed
+    course = N("plinthCourseM")
+    tops = [H - k * course for k in range(int(np.ceil(H / course)) + 1) if H - k * course > -1e-6]
+    width, depth, soft = N("plinthJointWidthM"), N("plinthJointDepthM"), N("plinthJointEdgeM")
+    for k, top in enumerate(tops):
+        bottom = max(top - course, 0.0)
+        if top - bottom < 1e-6:
+            continue
+        inside = np.minimum(top - Z, Z - bottom)  # above zero inside this course's height
+        back = rng.uniform(0.0, N("plinthCourseBackM"))
+        if back > 0 and k > 0:  # a lower course stands back a little, as a block that has settled
+            F = form.smax(F, np.minimum(inside, F + back).astype(np.float32), soft)
+        if bottom > 1e-6:  # the bed joint under the course
+            F = form.smax(F, np.minimum(width / 2 - np.abs(Z - bottom), F + depth).astype(np.float32), soft)
+        # the upright joints: on each of the four sides its own places along the side, by the seed
+        lo_n, hi_n = N("plinthBlocksASide")
+        for across, along, length in ((Y, X, W), (X, Y, D)):
+            for sign in (-1.0, 1.0):
+                n = int(rng.integers(lo_n, hi_n + 1))
+                cuts = (np.arange(1, n) + rng.uniform(-0.25, 0.25, n - 1)) / n * length - length / 2
+                for c in cuts:
+                    slot = np.minimum(np.minimum(width / 2 - np.abs(along - c), inside), np.minimum(sign * across, F + depth))
+                    F = form.smax(F, slot.astype(np.float32), soft)
+    g.F = F.astype(np.float32)
+    # wear: the stone's skin moves in and out a little, large and small, by the seed, as the head's does
+    for cellM, ampM in N("wear"):
+        g.F += (ampM * form.noise3(g.F.shape, max(cellM / vox, 1.0), rng)).astype(np.float32)
+    # bites off the top edges and the upright corners, by the seed
+    lo_r, hi_r = N("plinthChipRadiusM")
+    for _ in range(int(N("plinthChipCount"))):
+        r = rng.uniform(lo_r, hi_r)
+        t = rng.uniform(-1.0, 1.0)
+        sx, sy = rng.choice([-1.0, 1.0]), rng.choice([-1.0, 1.0])
+        kind = int(rng.integers(0, 3))
+        if kind == 0:  # a top edge along x
+            c = (t * W / 2, sy * D / 2, H)
+        elif kind == 1:  # a top edge along y
+            c = (sx * W / 2, t * D / 2, H)
+        else:  # an upright corner
+            c = (sx * W / 2, sy * D / 2, (0.5 + 0.5 * t) * H)
+        out = rng.uniform(*N("chipOut")) * 0.5
+        c = (c[0] + np.sign(c[0]) * r * out, c[1] + np.sign(c[1]) * r * out, c[2] + (r * out if kind < 2 else 0.0))
+        rr = (r * rng.uniform(0.8, 1.6), r * rng.uniform(0.8, 1.6), r * rng.uniform(0.6, 1.2))
+        s, Xc, Yc, Zc = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
+        g.F[s] = form.smax(g.F[s], -form.ell(Xc, Yc, Zc, c, rr).astype(np.float32), N("chipEdgeM"))
+    g.F = form.worn(g.F, N("wearRoundM") / vox)
+    g.F = np.maximum(g.F, sharp)  # never past the layout's box: it stands on the bed, its top is the head's foot
+    g.y0 = 0.0
+    return g

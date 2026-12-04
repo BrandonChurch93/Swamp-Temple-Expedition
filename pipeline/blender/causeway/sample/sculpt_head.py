@@ -32,6 +32,7 @@ def args():
     p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
     p.add_argument("--solid", default=None, help="another head of the sample head's kind in the layout, by its name there (the driver reads the names from world/layout.json by code): the model is that head's, its file named from that name, made from the data file given by --data (a variant written by variants.py)")
     p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone alone is made, upright in its file, its height the long side of the layout's box; the scene lays it on its side. No roots, no ferns, no working look (the footing is not worked out for a turned head)")
+    p.add_argument("--plinth", action="store_true", help="a plinth of the layout, named by --solid: courses of cut stone inside the layout's own box (plinth.py), the stone alone")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -313,7 +314,11 @@ def main():
     vox = N("voxelFineM") if a.fine else N("voxelM")
     with open(os.path.join(a.repo, "config", "showcase.json")) as f:
         seed = json.load(f)["seed"] + int(N.j.get("seedAdd", 0))  # a variant's data file names what is added to the config's seed for that head (variants.py); the sample head adds nothing
-    g = form.build(N, (W, H, D), vox, upto=a.upto, seed=seed)
+    if a.plinth:
+        import plinth
+        g = plinth.build(N, (W, H, D), vox, seed=seed)
+    else:
+        g = form.build(N, (W, H, D), vox, upto=a.upto, seed=seed)
     print("FIELD cells %s in %.1fs" % (g.n, time.time() - t))
     t = time.time()
     ob = mesh_from_field(g, "head")
@@ -326,7 +331,10 @@ def main():
     if a.export:
         import bake
         t = time.time()
-        lo = bake.lighter_copy(ob, N("keptTriangles"), "causeway-head", N("meshNoAreaM"), away=bake.away_from_the_walker(N, co, g.y0), N=N)
+        kept = N("keptTriangles")
+        if a.plinth:  # a plinth is a plain block: a share of a head's stone
+            kept = int(round(kept * N("plinthKeptShare")))
+        lo = bake.lighter_copy(ob, kept, "causeway-head", N("meshNoAreaM"), away=None if a.plinth else bake.away_from_the_walker(N, co, g.y0), N=N)
         bake.unwrap(lo, N)
         print("STONE'S SHEET " + bake.uv_report(lo))
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
@@ -334,7 +342,7 @@ def main():
         print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
         ob.hide_render = True
         parts, fern_feet, unseen_facts = [lo], [], None
-        if not a.lying:
+        if not a.lying and not a.plinth:
             gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
             foot = footing(a.repo, solid, body_width(a.repo))
             t = time.time()
@@ -402,6 +410,8 @@ def main():
                 rec["variant"] = N.j["variant"]
             if a.lying:
                 rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."}
+            if a.plinth:
+                rec["plinth"] = {"wide": W, "tall": H, "deep": D, "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."}
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:
@@ -413,9 +423,11 @@ def main():
             with open(a.record, "w") as f:
                 json.dump(rec, f, indent=1)
                 f.write("\n")
-        if a.looks and not a.lying:
+        if a.looks and not a.lying and not a.plinth:
             stand_ins(N, foot)
             plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid), foot=foot)
+        elif a.looks and a.plinth:  # a working look at the plinth alone, plain
+            plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid), foot=None)
     elif a.looks:
         foot = None
         if a.roots:
