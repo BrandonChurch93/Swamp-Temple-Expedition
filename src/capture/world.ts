@@ -41,7 +41,7 @@ export interface WorldSeam<S = unknown, I = unknown> {
   /**
    * What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show.
    * With `leave.hands` nothing of the hands' folder is in the list, and the picture names what was left out
-   * (`handsLeftOut`): the stills of the look sample (kit/04-LOOK.md, 4. The lens and camera). With
+   * (`handsLeftOut`): the stills that sit beside a picture (kit/04-LOOK.md, 4. The lens and camera). With
    * `leave.standing` the carried light is asked for a walker who stands there, in place of where the state has it.
    */
   picture(state: S, leave?: { hands?: boolean; standing?: Standing }): WorldPicture;
