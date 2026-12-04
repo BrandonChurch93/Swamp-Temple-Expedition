@@ -12,7 +12,7 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { TONE_ATTRIBUTE, surfaceMaterial, surfaceNames, toneOf } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -157,6 +157,59 @@ describe('the look\'s hook', () => {
     expect((without.material as THREE.Material).vertexColors).toBe(false);
     const stranger = new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ name: 'a surface the look file lacks' })));
     expect(() => hook.dressModel(null, stranger)).toThrow(/a surface the look file lacks/);
+  });
+});
+
+describe('the tone of a built shape', () => {
+  const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  const compiled = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is read by the page where a mesh has the attribute: the surface\'s own colour is multiplied by it before lichen, moss and wet, and a mesh without it is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const toned = new THREE.BoxGeometry(1, 1, 1);
+    toned.setAttribute(TONE_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(toned.getAttribute('position').count).fill(0.5), 1));
+    const withTone = new THREE.Mesh(toned, own);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+    hook.dressModel(null, new THREE.Group().add(withTone, without));
+    const a = withTone.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    // Two materials, two programs: the one with the tone never stands in for the one without.
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    const [sa, sb] = [compiled(a), compiled(b)];
+    // The mesh with the attribute: the file's number reaches the pixel and multiplies the surface's own colour.
+    expect(sa.vertexShader).toContain(`attribute float ${TONE_ATTRIBUTE};`);
+    expect(sa.vertexShader).toContain(`vLookTone = ${TONE_ATTRIBUTE};`);
+    expect(sa.fragmentShader).toContain('#define LOOK_TONE');
+    expect(sa.fragmentShader.match(/sfAlbedo \*= vLookTone;/g)).toHaveLength(1);
+    // Before the lichen, the moss and the wet, and after the maker's sheet.
+    const at = (text: string) => sa.fragmentShader.indexOf(text);
+    expect(at('sfAlbedo *= vLookTone;')).toBeGreaterThan(at('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;'));
+    expect(at('sfAlbedo *= vLookTone;')).toBeLessThan(at('float sfLichen ='));
+    expect(at('sfAlbedo *= vLookTone;')).toBeLessThan(at('float sfMoss ='));
+    // The mesh without it: no define, no attribute, and the same text as a surface made with no word of a tone.
+    expect(sb.fragmentShader).not.toContain('#define LOOK_TONE');
+    expect(sb.vertexShader).not.toContain(TONE_ATTRIBUTE);
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up', own));
+    expect(sb.fragmentShader).toBe(plain.fragmentShader);
+    expect(sb.vertexShader).toBe(plain.vertexShader);
+    // Take the define away and the two fragment texts are one: the tone is that one line and nothing else.
+    expect(sa.fragmentShader.replace('#define LOOK_TONE\n', '')).toBe(sb.fragmentShader);
+  });
+
+  it('is the number itself onto the colour: 1 leaves it, a half halves it, more than 1 makes it paler, nothing is clamped', () => {
+    const colour: [number, number, number] = [0.2, 0.4, 0.1];
+    expect(toneOf(colour, 1)).toEqual(colour);
+    expect(toneOf(colour, 0.5)).toEqual([0.1, 0.2, 0.05]);
+    expect(toneOf(colour, 3)[1]).toBeCloseTo(1.2, 12);
+    // The name on the page is the file's `_TONE` in small letters, as the reader of the file hands it on.
+    expect(TONE_ATTRIBUTE).toBe('_TONE'.toLowerCase());
   });
 });
 
