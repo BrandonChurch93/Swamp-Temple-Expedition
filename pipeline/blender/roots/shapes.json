@@ -1090,6 +1090,108 @@
   "take11Note": "Take 11: a thick trunk has thickSides 8 or more by its radius (roots.sidesByRadiusM) and is corded and lumpy (roots.knots); the lead's bound of note n2000: a six-sided trunk is not handed in.",
   "take12Note": "Take 12 (the lead's eye, note n1920: the left wall's trunks are too few and too fat at the foot): more trunks down the left wall (thick was [9, 11]), thinner (thickRadiusM was [0.014, 0.046]), flaring less at the foot (flareM was [0.3, 0.6]); more and thicker stems wound round each (companions was [1, 3], companionRadius01 [0.18, 0.34])."
  },
+ "mushrooms": {
+  "note": "Take 31 (the lead's ruling of note n2380, Dec 4, 2026, 5:01 AM MT, point 1): the pale mushrooms of world/inventory.json, area 6 (\"Pale mushrooms at the foot of the roots\", about 10, ESTIMATED 0.08 to 0.2 across, pale fungus). One part of the dressing, no thing of the layout: caps and stems, no two of one size, in small groups where S07 has them, each standing on the stone of the paving under it as that stone is laid. They stop no body and are not cut. Every number here is the build's own starting number, set by eye beside S07, unmarked. The material's name is the inventory's own word; the look's key of it (pale-fungus) is look_builder's to write (the same note, point 2): until the look holds it the table's row of this part says so (waitsFor) and the page draws no file of it.",
+  "name": "Pale mushrooms at the foot of the roots",
+  "material": "Pale fungus",
+  "on": "Floor slabs",
+  "acrossM": [
+   0.08,
+   0.2
+  ],
+  "stemHeightOfAcross": [
+   0.3,
+   0.55
+  ],
+  "stemRadiusOfAcross": [
+   0.1,
+   0.15
+  ],
+  "footOfStem": 1.25,
+  "capHeightOfAcross": [
+   0.1,
+   0.2
+  ],
+  "rimWave01": [
+   0.05,
+   0.16
+  ],
+  "rimLobes": [
+   2,
+   4
+  ],
+  "leanOfAcross": 0.12,
+  "tilt": 0.14,
+  "sides": 12,
+  "rings": 3,
+  "nearestOfRadii": 0.8,
+  "tries": 400,
+  "clear": {
+   "note": "Addendum 014, rule 5: none on the fight's ground (the floor between the walker's stop and the spider's place and the spider's way up the hall, as wide as the spider's legs reach: the layout's note has a leg span of about 2.6 m, so 1.3 m to either side of the hall's middle line, and the walker's path lies inside that), none under the gap's patch (rule 1 of the same: x -0.1 to 0.8, z -17.2 to -16.7). A cap keeps marginM more than that.",
+   "fromMiddleM": 1.3,
+   "marginM": 0.1,
+   "patch": {
+    "min": [
+     -0.1,
+     -17.2
+    ],
+    "max": [
+     0.8,
+     -16.7
+    ]
+   }
+  },
+  "groups": [
+   {
+    "where": "the left wall's foot, among the flares of the thick near-left trunks",
+    "x": [
+     -2.15,
+     -1.55
+    ],
+    "z": [
+     -15.95,
+     -15.5
+    ],
+    "count": 3
+   },
+   {
+    "where": "the near left, where the roots' feet end on the floor",
+    "x": [
+     -1.95,
+     -1.5
+    ],
+    "z": [
+     -14.15,
+     -13.75
+    ],
+    "count": 3
+   },
+   {
+    "where": "the right wall's foot, at the foot of the roots that hang before the murals",
+    "x": [
+     1.55,
+     2.05
+    ],
+    "z": [
+     -17.1,
+     -16.65
+    ],
+    "count": 2
+   },
+   {
+    "where": "the near right corner, at the wall's foot",
+    "x": [
+     1.6,
+     2.1
+    ],
+    "z": [
+     -14.3,
+     -13.85
+    ],
+    "count": 2
+   }
+  ]
+ },
  "fullTier": "film",
  "tiers": {
   "rough": {
@@ -1125,7 +1227,9 @@
    "cellM": 0.8,
    "ringCellM": 0.034,
    "cushionSides": 3,
-   "webCellTimes": 2
+   "webCellTimes": 2,
+   "mushroomSides": 6,
+   "mushroomRings": 1
   },
   "film": {
    "sidesByRadiusM": [

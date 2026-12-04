@@ -789,6 +789,57 @@ def build_hole_roots():
         if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
     return facts
 
+def build_mushrooms():
+    """The pale mushrooms at the foot of the roots (world/inventory.json, area 6; the lead's ruling of note n2380): one part of the dressing, caps and stems,
+    no two of one size, in small groups, each standing on the stone of the paving under it as that stone is laid. Placed from seeds of the part's own, the
+    same in every set and every run: where one stands hangs on the paving and the layout alone, never on how a set cuts its shapes. None stands on the
+    fight's ground, on the walker's path or under the gap's patch (addendum 014, rules 1 and 5), and none in a wall or a pier."""
+    K = SH['mushrooms']; part = f'{UNIT}.{slug(K["name"])}'; mat = slug(K['material']); sh = shape(part, mat); rng = rng_for('mushrooms'); C = K['clear']
+    total = sum(g['count'] for g in K['groups']); lo_d, hi_d = K['acrossM']
+    across = [lo_d + (i + rng.uniform(0.15, 0.85)) * (hi_d - lo_d) / total for i in range(total)]; rng.shuffle(across)       # one from each of as many steps of the range: no two of one size
+    stone = [box_of(s) for s in AREA['solids'] if s['kind'] in ('wall', 'pillar', 'plinth', 'statue')]
+    S = TIER.get('mushroomSides', K['sides']); rings = TIER.get('mushroomRings', K['rings']); groups, stood, n = [], [], 0
+    for gi, G in enumerate(K['groups']):
+        g_rng = rng_for(f'mushrooms:{gi}'); mine = []; first = len(sh.v)
+        for _ in range(G['count']):
+            D = across[n]; R = D / 2; n += 1; m_rng = rng_for(f'mushrooms:{gi}:{len(mine)}')
+            rs = D * m_rng.uniform(*K['stemRadiusOfAcross']); h = D * m_rng.uniform(*K['stemHeightOfAcross']); ch = D * m_rng.uniform(*K['capHeightOfAcross'])
+            for _try in range(K['tries']):
+                x, z = g_rng.uniform(*G['x']), g_rng.uniform(*G['z']); foot = rs * K['footOfStem']
+                on = next((b for b in PAVING if b[0][0] + foot < x < b[1][0] - foot and b[0][2] + foot < z < b[1][2] - foot), None)     # its foot stands whole on one stone of the paving
+                if on is None: continue
+                if abs(x - MID[0]) - R < C['fromMiddleM'] + C['marginM']: continue
+                if C['patch']['min'][0] - R < x < C['patch']['max'][0] + R and C['patch']['min'][1] - R < z < C['patch']['max'][1] + R: continue
+                if any(lo[0] - R < x < hi[0] + R and lo[2] - R < z < hi[2] + R and lo[1] < on[1][1] + h + ch and hi[1] > on[1][1] for lo, hi in stone): continue
+                if any(math.hypot(x - o[0], z - o[1]) < K['nearestOfRadii'] * (R + o[2]) for o in mine): continue
+                break
+            else: raise SystemExit(f'no place for a mushroom of "{G["where"]}"')
+            y0 = on[1][1]; mine.append((x, z, R)); stood.append({'at': [round(x, 4), round(y0, 4), round(z, 4)], 'acrossM': round(D, 4), 'tallM': round(h + ch, 4)})
+            lean = [m_rng.uniform(-1, 1) * D * K['leanOfAcross'] for _ in range(2)]; tilt = [m_rng.uniform(-1, 1) * K['tilt'] for _ in range(2)]
+            wave = m_rng.uniform(*K['rimWave01']); lobes = m_rng.randint(*K['rimLobes']); ph = m_rng.uniform(0, 2 * math.pi); cx, cz = x + lean[0], z + lean[1]
+            rim = lambda t: 1 + wave * (math.sin(lobes * t + ph) - 1) / 2                                                           # the widest of a cap is its size across; its rim draws in between
+            # the rings of its outline, from the floor up: the stem's foot, the stem under the cap, the cap's rim, the cap's back up to its crown
+            prof = [(x, z, rs * K['footOfStem'], y0, False), (cx, cz, rs, y0 + h * 0.92, False), (cx, cz, R, y0 + h, True)]
+            prof += [(cx, cz, R * math.cos(math.pi / 2 * j / (rings + 1)), y0 + h + ch * math.sin(math.pi / 2 * j / (rings + 1)), True) for j in range(1, rings + 1)]
+            V, F, UV = [], [], []
+            for i, (px, pz, r, y, of_cap) in enumerate(prof):
+                for k in range(S):
+                    t = 2 * math.pi * k / S; rr = r * (rim(t) if of_cap else 1); dx, dz = rr * math.cos(t), rr * math.sin(t)
+                    V.append((px + dx, y + ((tilt[0] * dx + tilt[1] * dz) if of_cap else 0.0), pz + dz)); UV.append((k / S, i / (len(prof))))
+            for i in range(len(prof) - 1):
+                for k in range(S):
+                    a, b = i * S + k, i * S + (k + 1) % S; F.append([a, a + S, b + S, b])
+            V.append((cx, y0 + h + ch, cz)); UV.append((0.5, 1.0)); last = (len(prof) - 1) * S
+            F += [[last + k, len(V) - 1, last + (k + 1) % S] for k in range(S)]
+            sh.add(V, F, UV)
+        its = sh.v[first:]; groups.append({'where': G['where'], 'min': [round(min(v[a] for v in its), 4) for a in range(3)], 'max': [round(max(v[a] for v in its), 4) for a in range(3)]})
+    # how much of the other parts' shapes stands in the round of each cap, between the floor and its crown: a number for the builder's eye, read off the full set
+    low = [v for other, by_mat in PARTS.items() if other != part for m, o in by_mat.items() if m != slug(SH['litter']['material']) and not other.endswith(slug(K['on'])) for v in o.v if v[1] < 0.35]
+    inside = [sum(1 for v in low if math.hypot(v[0] - s['at'][0], v[2] - s['at'][2]) < s['acrossM'] / 2 and s['at'][1] < v[1] < s['at'][1] + s['tallM']) for s in stood]
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'waitsFor': mat, 'groups': groups})
+    return {'mushrooms': len(stood), 'groups': len(groups), 'acrossM': [min(s['acrossM'] for s in stood), max(s['acrossM'] for s in stood)], 'sizes': len({s['acrossM'] for s in stood}),
+            'pointsOfOtherPartsInside': inside, 'stand': stood}
+
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
@@ -988,6 +1039,7 @@ def build_set(tier):
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
+    if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
