@@ -326,9 +326,30 @@ def round_m(s, around01):
     i = min(int(f), len(ARCS) - 2)
     return lerp(sampled(ARCS[i], around01), sampled(ARCS[i + 1], around01), f - i)
 
+def fine(s):
+    """How many times finer than on the trunk the sheet lies at this place along the body (`uv.fine`): `most` on the head, up to `to01` of the length, eased down to 1 over `over01` of the length behind it. The head of the sheet (T-F) has small scales where the back has large plates."""
+    F = UVS.get('fine')
+    if not F: return 1.0
+    t = clamp((s - F['to01']) / F['over01'])
+    return F['most'] + (1 - F['most']) * t * t * (3 - 2 * t)
+
+ALONG_STEPS = 2000
+ALONG = []
+def along_tiles(s):
+    """u at a place along the body, in tiles from the nose: the length up to it, each stretch counted as many times as the sheet is finer there, so that a scale stays as long as it is wide where the sheet grows finer."""
+    if not ALONG:
+        run = [0.0]
+        for i in range(ALONG_STEPS): run.append(run[-1] + fine((i + 0.5) / ALONG_STEPS) / ALONG_STEPS)
+        ALONG.extend(run)
+    if s <= 0: return s * fine(0) * LONG / UVS['tileM'][0]
+    if s >= 1: return (ALONG[-1] + (s - 1) * fine(1)) * LONG / UVS['tileM'][0]
+    f = s * ALONG_STEPS
+    i = min(int(f), ALONG_STEPS - 1)
+    return lerp(ALONG[i], ALONG[i + 1], f - i) * LONG / UVS['tileM'][0]
+
 def uv_body(around01, s):
     """The skin's place on its sheets, counted in tiles (the look lays a sheet that repeats, found by the material's name): u runs along the animal from the nose; v runs round it by the metre, from the middle of the back down each side alike to the belly's middle, so that a scale is as wide as it is long on the head and the tail as on the trunk, and the two sides meet on the belly with no seam."""
-    return (s * LONG / UVS['tileM'][0], abs(round_m(s, around01) - round_m(s, 1 / 2)) / UVS['tileM'][1])
+    return (along_tiles(s), fine(s) * abs(round_m(s, around01) - round_m(s, 1 / 2)) / UVS['tileM'][1])
 
 def uv_strip(around01, row, v01):
     """The same for a leg: u along it, v round it, each on a stretch of the sheet of its own."""
@@ -340,7 +361,7 @@ def uv_metres(row, along_m, around01, girth_m):
 
 def body_uv(s, theta):
     """For what stands on the skin (a bump, a scute, a tooth): its place round the body, counted on from the middle of the back to both sides, so that no face of it lies over the line where the skin's sheet turns."""
-    return (s * LONG / UVS['tileM'][0], (round_m(s, (theta % TWO_PI) / TWO_PI) - round_m(s, 1 / 2)) / UVS['tileM'][1])
+    return (along_tiles(s), fine(s) * (round_m(s, (theta % TWO_PI) / TWO_PI) - round_m(s, 1 / 2)) / UVS['tileM'][1])
 
 TENTHS = 10
 def drawn_out(sh):
@@ -431,19 +452,19 @@ def ridge(sh, s, across01, long_m, wide_m, tall_m, tag):
         for j in range(A): sh.face([ra[j], ra[(j + 1) % A], rb[(j + 1) % A], rb[j]], inside)
     for j in range(A): sh.face([rings[-1][j], rings[-1][(j + 1) % A], tip], inside)
 
-def orb(sh, middle, half, tag, bind, uv):
+def orb(sh, middle, half, tag, bind, uv, finer=1.0):
     """A closed lump round a middle, with its own half sizes: the ball of an eye, a lid."""
     sh.tag, sh.bind = tag, bind
     R, A = HD['bumpRings'], HD['bumpAround']
     # Its UVs are laid out from its top, by how far each point lies from there over the lump: true to size on its top, which is what shows.
     far = sum(half) / len(half)
-    at = lambda a, j: (uv[0] + a * far * math.sin(TWO_PI * j / A) / UVS['tileM'][0], uv[1] + a * far * math.cos(TWO_PI * j / A) / UVS['tileM'][1])
+    at = lambda a, j: (uv[0] + finer * a * far * math.sin(TWO_PI * j / A) / UVS['tileM'][0], uv[1] + finer * a * far * math.cos(TWO_PI * j / A) / UVS['tileM'][1])
     top = sh.point(middle + Vector((0, half[1], 0)), uv)
     rows = []
     for i in range(1, R):
         a = math.pi * i / R
         rows.append([sh.point(middle + Vector((half[0] * math.sin(a) * math.cos(TWO_PI * j / A), half[1] * math.cos(a), half[2] * math.sin(a) * math.sin(TWO_PI * j / A))), at(a, j)) for j in range(A)])
-    bottom = sh.point(middle - Vector((0, half[1], 0)), (uv[0], uv[1] + math.pi * far / UVS['tileM'][1]))
+    bottom = sh.point(middle - Vector((0, half[1], 0)), (uv[0], uv[1] + finer * math.pi * far / UVS['tileM'][1]))
     for j in range(A):
         sh.face([top, rows[0][j], rows[0][(j + 1) % A]], middle)
         sh.face([bottom, rows[-1][j], rows[-1][(j + 1) % A]], middle)
@@ -460,10 +481,10 @@ def eye(sh, s, side):
     r = HD['eyeBall01'] * TALL
     middle = base + Vector((0, brow_tall * HD['eyeUp01'], 0))
     sh.mat = 'eye'  # the ball alone: the brow and the lids are hide
-    orb(sh, middle, (r, r, r * HD['eyeLong']), 'eye', bind, uv)
+    orb(sh, middle, (r, r, r * HD['eyeLong']), 'eye', bind, uv, fine(s))
     sh.mat = None
     for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
-        orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
+        orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv, fine(s))
 
 def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None, outward=False):
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's.
@@ -637,7 +658,7 @@ def jaw_piece(sh):
         # Round the jaw the sheet counts by the metre along the jaw's own skin, from its upper middle down both sides alike.
         run = [0.0]
         for a, b in zip(ring, ring[1:]): run.append(run[-1] + (b - a).length)
-        rings.append([sh.point(p, (s * LONG / UVS['tileM'][0], abs(run[j] - run[-1] / 2) / UVS['tileM'][1])) for j, p in enumerate(ring)])
+        rings.append([sh.point(p, (along_tiles(s), fine(s) * abs(run[j] - run[-1] / 2) / UVS['tileM'][1])) for j, p in enumerate(ring)])
     middle = lambda s: Vector((0, (mouth(s)[1] + mouth(s)[0] - JW['gap01'] * TALL) / 2, z_of(s)))
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = middle((stations[a] + stations[a + 1]) / 2)

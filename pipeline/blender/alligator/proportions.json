@@ -402,7 +402,13 @@
     "stripAroundTiles": 2,
     "stripStep": 0.37,
     "toeApart": 1.5,
-    "drawnOutOver": 2
+    "drawnOutOver": 2,
+    "fine": {
+      "most": 2.6,
+      "to01": 0.17,
+      "over01": 0.16
+    },
+    "fineNote": "fine: the sheet lies finer on the head than on the trunk (the lead's note of Dec 3, 2026, 9:32 PM MT: the head wore the back's large plates; T-F has small scales there). most: how many times finer, from the nose to to01 of the length; over over01 of the length behind that it eases back to 1. Along the animal u adds up the length, each stretch counted as many times as the sheet is finer there; round it v is multiplied by the same, so a scale stays as long as it is wide. Where it eases, the sheet is sheared a little on the sides of the neck, the more the further from the middle of the back; the script's count of drawn-out faces says how much."
   },
   "render": {
     "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane. tiltDeg of the sheet view: raised from 4 to 10 after the render of 42bdbd9, by eye (STATED): the sheet shows the top of the back, so its eye stands higher than 4 degrees over the ground.",
