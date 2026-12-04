@@ -5,7 +5,7 @@
 import type { Pose, Quat, Shape, Vec3, World, WorldState } from '../walk/contract.ts';
 import { movingOf, slotOf } from '../walk/state.ts';
 import { HANDS, HAND_NAMES } from '../hands/numbers.ts';
-import { gripPoint } from '../hands/places.ts';
+import { gripPoint, sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { add, turned } from '../creatures/math.ts';
 import { SPIDER, bodyBoxes, spiderNumbers, spiderPose, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
@@ -385,7 +385,7 @@ export function asideSpanFaults(world: World, watch: { looks: readonly WayLook[]
   const n = buildOf(world);
   const out: string[] = [];
   for (const one of log) {
-    if (one.kind === 'footing') continue;
+    if (one.kind === 'footing' || one.kind === 'held') continue;
     const until = one.until < 0 ? Infinity : one.until;
     for (const look of watch.looks) {
       if (look.tick > until || look.tick + look.ticks <= one.tick) continue;
@@ -393,6 +393,71 @@ export function asideSpanFaults(world: World, watch: { looks: readonly WayLook[]
       const seconds = ticks.size * world.tickSeconds;
       if (seconds >= n.wayLookSeconds[0] / 2) out.push(`the look aside at the ${one.kind} from tick ${one.tick} has a near plain face come into his view for ${seconds.toFixed(2)} s of the ${(look.ticks * world.tickSeconds).toFixed(2)} s his head is turned: ${Object.keys(look.came).join(', ')}`);
     }
+  }
+  return out;
+}
+
+/** What the watch of the carried thing keeps: the spans of ticks at which both of his hands carry one thing, the ticks of those at which the middle of his view lies on that thing's face, and the states of the table with the tick each began at. */
+export interface Carry {
+  spans: { thing: string; from: number; to: number }[];
+  onFace: number[];
+  states: { tick: number; at: string }[];
+}
+
+/**
+ * The watch of the thing he carries in both hands (the lead's note n2410 of Dec 4, 2026, 6:11 AM MT). It is shown
+ * every tick. The middle of his view lies on the thing's face where the line from his eyes, the way his head is
+ * turned, meets the level of the thing's middle no further from that middle than half the thing's lesser width
+ * (its size in world/layout.json, as the hands read it): the thing is carried flat. No picture is drawn.
+ */
+export function carryWatch(world: World): Carry & { see: (was: WorldState, inputs: unknown, state: WorldState) => void } {
+  const spans: Carry['spans'] = [];
+  const onFace: number[] = [];
+  const states: Carry['states'] = [];
+  const half = new Map(world.table.tools.map((tool) => { const size = sizeOf(world, tool); return [tool.id, Math.min(size[0], size[2]) / 2]; }));
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const at = state.walker.table.at;
+    if (states[states.length - 1]?.at !== at) states.push({ tick: state.tick, at });
+    const slot = slotOf<HandsSlot>(state, HANDS);
+    const id = slot.hands[HAND_NAMES[0]].holds;
+    if (id === null || !HAND_NAMES.every((name) => slot.hands[name].holds === id)) return;
+    const last = spans[spans.length - 1];
+    if (last !== undefined && last.thing === id && last.to === state.tick - 1) last.to = state.tick; else spans.push({ thing: id, from: state.tick, to: state.tick });
+    const pose = slot.things[id]?.pose;
+    if (!pose) return;
+    const [x, y, z, w] = state.walker.head.q;
+    // Where his head's turn carries "ahead" (-z).
+    const ahead: Vec3 = [-2 * (x * z + w * y), 2 * (w * x - y * z), 2 * (x * x + y * y) - 1];
+    const eye = state.walker.head.p;
+    if (!(ahead[1] < 0) || !(eye[1] > pose.p[1])) return;
+    const far = (eye[1] - pose.p[1]) / -ahead[1];
+    if (Math.hypot(eye[0] + ahead[0] * far - pose.p[0], eye[2] + ahead[2] * far - pose.p[2]) <= (half.get(id) ?? 0)) onFace.push(state.tick);
+  };
+  return { see, spans, onFace, states };
+}
+
+/**
+ * What is wrong with his looks on the way while both of his hands carry one thing (the lead's note n2410, points
+ * 1 and 2), in words: of the looks of his record (`Performer.wayLooks.log`), judged by the spans the watch saw.
+ * Nothing where no look down at the water or at his footing lies in such a span, and where his record has one look
+ * at the thing he carries, at which the middle of his view lies on the thing's face for as long as a look is
+ * counted from: half the shortest look at his footing (performer.build.wayLookFootingSeconds).
+ */
+export function carryFaults(world: World, watch: Carry, log: readonly { tick: number; until: number; kind: string }[]): string[] {
+  const n = buildOf(world);
+  const out: string[] = [];
+  const span = (tick: number): Carry['spans'][number] | undefined => watch.spans.find((one) => one.from <= tick && tick <= one.to);
+  for (const one of log) {
+    const carried = span(one.tick);
+    if ((one.kind === 'water' || one.kind === 'footing') && carried !== undefined) out.push(`he looks down at ${one.kind === 'water' ? 'the water' : 'his footing'} from tick ${one.tick} while both of his hands carry \`${carried.thing}\``);
+    if (one.kind !== 'held') continue;
+    const until = one.until < 0 ? Infinity : one.until;
+    const seconds = watch.onFace.filter((tick) => tick >= one.tick && tick <= until).length * world.tickSeconds;
+    if (seconds < n.wayLookFootingSeconds[0] / 2) out.push(`the look at the thing he carries from tick ${one.tick} has the middle of his view on its face for ${seconds.toFixed(2)} s only`);
+  }
+  for (const thing of new Set(watch.spans.map((one) => one.thing))) {
+    const looks = log.filter((one) => one.kind === 'held' && span(one.tick)?.thing === thing).length;
+    if (looks !== 1) out.push(`his record has ${looks} looks on the way at \`${thing}\`, which he carries in both hands: one is asked`);
   }
   return out;
 }
