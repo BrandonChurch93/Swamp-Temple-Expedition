@@ -2074,6 +2074,8 @@
         "note": "The alligator's own numbers (src/creatures/alligator/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23): its grey body and its glide. Each key carries its unit in its name and a note beside it.",
         "glideSpeedMps": 2.2,
         "glideSpeedMpsNote": "The speed of the glide along its line through the water (world/layout.json), in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
+        "leaveRest": "boardwalk.curtain",
+        "leaveRestNote": "Where the walk's table stands when the alligator of the way in leaves its rest: the name of a state of the table. As the table comes to that state (boardwalk.curtain: the walker has left the landing for the boardwalk), or stands past it, the animal glides along its line from its rest to the line's first corner at glideSpeedMps, and waits there for the pass, which begins from the corner as before; until then it lies afloat at its rest, where the arrival leaves it (kit/addenda/009, rule 6). The build's starting number (addendum 005, rule 23); the key allowed by the lead's note n2300 of Dec 4, 2026.",
         "scatterSpeedMps": 3,
         "scatterSpeedMpsNote": "The speed at which the two alligators of the escape move off from the wave, in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
         "widths01": [0.5, 0.8, 1, 1, 0.8, 0.5, 0.3, 0.18],

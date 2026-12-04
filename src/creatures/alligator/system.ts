@@ -1,10 +1,23 @@
 // The alligator's system: its part of the one state, stepped once a tick (src/walk/contract.ts).
 //
 // What starts each stretch of its glide is the table's (src/walk/WALK.md), never a clock of its own:
-//   its wake crosses the water     the table stands in the first state of the landing: it glides the first
-//                                  stretch of its line (world/layout.json).
+//   its wake crosses the water     the table stands in the first state of the landing. In a walk that begins
+//                                  with the arrival (kit/addenda/009, rule 6) the walk's timetable lays it, tick
+//                                  by tick (src/walk/arrival.ts): it crosses behind the boat on the layout's
+//                                  `line_before`, goes under as it comes to that line's end, is wholly under and
+//                                  not drawn from there, and comes up at its rest. In every other walk it lies
+//                                  afloat at its rest. It stays at its rest while the walker is at the landing.
+//   it leaves its rest             the table comes to the state creatures.alligator.build.leaveRest names (the
+//                                  walker leaves the landing for the boardwalk), or stands past it: it glides
+//                                  along its line to the line's first corner, at the speed of its glide, and
+//                                  waits there. This is no beat of the table and has no cue: the stretch of the
+//                                  wake that the arrival does not take (the lead's ruling n2300, Dec 4, 2026).
+// How it comes up (the builder's, logged): straight up at its rest, where it lies, from wholly under to afloat as
+// the timetable's ticks have it; it is drawn from the first tick of its way up, and it glides nowhere as it comes.
 //   glides past the broken end     the table comes to the state of the end of the boardwalk: it glides on past
-//                                  the broken end, and slides under a little past it.
+//                                  the broken end, and slides under a little past it. It glides on from where it
+//                                  is: from the corner where it waits, or, where the walker is at the broken end
+//                                  before it is at the corner, from where it has come to, at the same speed, late.
 //   its eyes in the crossing       the walker's wade into the crossing: it comes up until only its eyes and the
 //                                  tips of its back show, and glides to the end of its line, off to one side.
 //   two scatter from the wave      the table comes to the state of the boat in the escape: two animals move off
@@ -30,7 +43,8 @@
 // Dec 3, 2026, 5:08 AM MT): at the animal's nose, at the tick the beat begins. A beat that begins as the state is
 // made (the wake at the start of the walk: the table never comes to its first state, it starts in it) owes its
 // cues to the first step, which sets them off at the nose as the animal lies then.
-import type { Moving, System, TickContext, WalkerPart, World } from '../../walk/contract.ts';
+import { arrivalAt, arrivalBegins, arrivalOf, type ArrivalAt } from '../../walk/arrival.ts';
+import type { MakeContext, Moving, System, TickContext, WalkerPart, World } from '../../walk/contract.ts';
 import { beatStarts, routeIndex } from '../table.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, noseOf, piecesOf, shows, type AlligatorBeat, type AlligatorNumbers, type AlligatorSlot, type Animal } from './rig.ts';
 import { wetOf } from './wet.ts';
@@ -53,9 +67,9 @@ function endIn(beat: AlligatorBeat, animal: Animal, n: AlligatorNumbers): number
   return beat === 'scatter' ? n.lines[animal.line].lengthM : n.toM[beat];
 }
 
-/** The animals as a beat leaves them when it has run out; before the first beat, the one at the start of its line. */
+/** The animals as a beat leaves them when it has run out (the wake: at the first corner of the way in, where it waits for the pass); before the first beat, the one afloat at its rest. */
 function afterBeat(index: number, n: AlligatorNumbers): Animal[] {
-  if (index < 0) return [{ line: WAY, alongM: 0, deepM: 0 }];
+  if (index < 0) return [{ line: WAY, alongM: n.restM, deepM: 0 }];
   const beat = BEATS[index];
   const lines = beat === 'scatter' ? n.scatterLines : [WAY];
   return lines.map((line) => {
@@ -71,21 +85,31 @@ function beginBeat(index: number, n: AlligatorNumbers): AlligatorSlot {
   return { beat: index, animals: afterBeat(index - 1, n) };
 }
 
+/** The animal of the arrival as the walk's timetable has it at a tick: on the line of the crossing by its nose, then at its rest; as deep as the timetable's share of its own depth under. */
+function laid(at: ArrivalAt, n: AlligatorNumbers): Animal {
+  const deepM = at.drawn ? Math.min(at.under01, 1) * n.underDepthM : n.underDepthM;
+  return at.where === 'line' ? { line: n.crossLine, alongM: at.alongM, deepM } : { line: WAY, alongM: n.restM, deepM };
+}
+
 /** The cues of a beat that the alligator sets off itself: those of a beat that hangs on a state. */
 function cuesHere(n: AlligatorNumbers, index: number): string[] {
   const beat = n.beats[BEATS[index]];
   return 'state' in beat.on ? beat.cues ?? [] : [];
 }
 
-function make(world: World, at: string): AlligatorSlot {
+function make(world: World, ctx: MakeContext): AlligatorSlot {
   const n = alligatorNumbers(world);
+  const at = ctx.table.at;
   const here = routeIndex(world, at);
   let last = -1;
   BEATS.forEach((beat, i) => { if (routeIndex(world, n.states[beat]) <= here) last = i; });
   if (last < 0) return { beat: -1, animals: afterBeat(-1, n) };
-  // In the state a beat starts in, the beat begins; past it, the beat has run out.
-  if (n.states[BEATS[last]] !== at) return { beat: last, animals: afterBeat(last, n) };
-  const begun = beginBeat(last, n);
+  // In the state a beat starts in, the beat begins; past it, the beat has run out. Past the state of the wake it
+  // lies afloat at its rest while the table stands before the state it leaves its rest in; a state made in that
+  // state or past it has it at the corner, where it waits for the pass.
+  if (n.states[BEATS[last]] !== at) return { beat: last, animals: afterBeat(BEATS[last] === 'wake' && here < n.leaveRestAt ? -1 : last, n) };
+  // A walk that begins with the arrival: the animal lies where the timetable has it before the first tick, and the timetable lays it from there.
+  const begun: AlligatorSlot = BEATS[last] === 'wake' && arrivalBegins(world, ctx) ? { beat: last, animals: [laid(arrivalAt(world, 0), n)], arrives: true } : beginBeat(last, n);
   return cuesHere(n, last).length > 0 ? { ...begun, owes: true } : begun;
 }
 
@@ -129,9 +153,9 @@ export const givesWayToWet: Cause = ({ world, walker, beat, clearM, n }) => {
 export const givesWayToNone: Cause = () => false;
 
 /** One animal a tick on: along its line as its beat has it, and as deep as its beat or its giving way has it. */
-function moved(a: Animal, beat: AlligatorBeat, n: AlligatorNumbers, ctx: TickContext, cause: Cause): Animal {
+function moved(a: Animal, beat: AlligatorBeat, n: AlligatorNumbers, ctx: TickContext, cause: Cause, endM: number = endIn(beat, a, n)): Animal {
   const speed = beat === 'scatter' ? n.scatterTickM : n.glideTickM;
-  const alongM = toward(a.alongM, endIn(beat, a, n), speed);
+  const alongM = toward(a.alongM, endM, speed);
   const wants = depthIn(beat, { ...a, alongM }, n);
   const plain: Animal = { line: a.line, alongM, deepM: toward(a.deepM, wants, n.sinkTickM) };
   // Under, and its beat keeps it under: nothing to give.
@@ -141,30 +165,58 @@ function moved(a: Animal, beat: AlligatorBeat, n: AlligatorNumbers, ctx: TickCon
   return { line: a.line, alongM, deepM: toward(a.deepM, n.underDepthM, n.giveTickM), gave: has ? 0 : (a.gave as number) + 1 };
 }
 
+/**
+ * The animal of the arrival a tick on: where and as deep as the walk's timetable has it. It gives way as in every
+ * beat: nearer than its number to a walker in the water it goes under faster than the timetable has it, stays under
+ * its ticks, and comes up as slowly as it slides under, never higher than the timetable has it.
+ */
+function arrived(a: Animal, at: ArrivalAt, n: AlligatorNumbers, ctx: TickContext, cause: Cause): Animal {
+  const plain = laid(at, n);
+  // Wholly under by the timetable: nothing to give.
+  if (!shows(plain, n)) return plain;
+  const has = cause({ world: ctx.world, walker: ctx.walker, beat: 'wake', animal: plain, clearM: clearOf(ctx.world, ctx.walker, plain, n), n });
+  if (!has && a.gave === undefined) return plain;
+  if (has || (a.gave as number) < n.stayTicks) return { ...plain, deepM: Math.max(plain.deepM, toward(a.deepM, n.underDepthM, n.giveTickM)), gave: has ? 0 : (a.gave as number) + 1 };
+  const deepM = a.deepM - n.sinkTickM;
+  return deepM > plain.deepM ? { ...plain, deepM, gave: a.gave } : plain;
+}
+
 function stepWith(cause: Cause, slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
   const { world } = ctx;
   const n = alligatorNumbers(world);
   const at = ctx.table().at;
   const was = ctx.before.walker.table.at;
   let now: AlligatorSlot = { beat: slot.beat, animals: slot.animals };
-  // The cues a beat owes since the state was made, each once, at the nose.
-  if (slot.owes) for (const id of cuesHere(n, slot.beat)) ctx.cue(id, noseOf(slot.animals[0], n));
+  // The cues a beat owes since the state was made, each once, at the nose; those of the arrival at the timetable's tick.
+  const owed = slot.owes === true && slot.arrives === true && ctx.tick < arrivalOf(world).cueTick;
+  if (slot.owes && !owed) for (const id of cuesHere(n, slot.beat)) ctx.cue(id, noseOf(slot.animals[0], n));
   // A beat begins as the table comes to its state, or by its act; each once, and none before the one ahead of it.
   BEATS.forEach((beat, i) => {
     if (i <= now.beat || !beatStarts(world, n.beats[beat], was, at)) return;
-    const begun = beginBeat(i, n);
+    // The pass begins from where the animal is on the way in: at the corner where it waits, or short of it and late.
+    const onWay = beat === 'pass' && now.beat === i - 1 && now.animals.length === 1 && now.animals[0].line === WAY;
+    const begun: AlligatorSlot = onWay ? { beat: i, animals: [{ line: WAY, alongM: now.animals[0].alongM, deepM: now.animals[0].deepM }] } : beginBeat(i, n);
     // An animal that was giving way as the beat began is still giving way: it does not come up with the beat.
     const giving = now.animals.find((a) => a.gave !== undefined);
     now = giving === undefined ? begun : { ...begun, animals: begun.animals.map((a, k) => (k === 0 ? { ...a, deepM: Math.max(a.deepM, giving.deepM), gave: giving.gave } : a)) };
     for (const id of cuesHere(n, i)) ctx.cue(id, noseOf(now.animals[0], n));
   });
   if (now.beat < 0) return now;
+  // The arrival: the timetable lays the animal until it lies afloat at its rest; a later beat that has begun ends it.
+  if (slot.arrives && now.beat === slot.beat) {
+    const animal = arrived(slot.animals[0], arrivalAt(world, ctx.tick), n, ctx, cause);
+    if (ctx.tick >= arrivalOf(world).afloatTick && animal.gave === undefined) return { beat: now.beat, animals: [animal] };
+    return owed ? { beat: now.beat, animals: [animal], arrives: true, owes: true } : { beat: now.beat, animals: [animal], arrives: true };
+  }
   const beat = BEATS[now.beat];
+  // In the wake it stays where it lies until the table stands in the state it leaves its rest in, or past it; it never glides back.
+  const stays = beat === 'wake' && routeIndex(world, at) < n.leaveRestAt;
   // An animal that a beat brings up where a walker gives it cause is not brought up: it starts under.
   const animals = now.animals.map((a) => {
+    const endM = stays ? a.alongM : endIn(beat, a, n);
     const fresh = now.beat !== slot.beat && a.gave === undefined && shows(a, n);
-    if (fresh && cause({ world, walker: ctx.walker, beat, animal: a, clearM: clearOf(world, ctx.walker, a, n), n })) return moved({ ...a, deepM: n.underDepthM, gave: 0 }, beat, n, ctx, cause);
-    return moved(a, beat, n, ctx, cause);
+    if (fresh && cause({ world, walker: ctx.walker, beat, animal: a, clearM: clearOf(world, ctx.walker, a, n), n })) return moved({ ...a, deepM: n.underDepthM, gave: 0 }, beat, n, ctx, cause, endM);
+    return moved(a, beat, n, ctx, cause, endM);
   });
   return { beat: now.beat, animals };
 }
@@ -173,7 +225,7 @@ function stepWith(cause: Cause, slot: AlligatorSlot, ctx: TickContext): Alligato
 export function alligatorSystemWith(cause: Cause): System<AlligatorSlot> {
   return {
     name: ALLIGATOR,
-    make: (at) => make(at.world, at.table.at),
+    make: (at) => make(at.world, at),
     step: (slot, ctx) => stepWith(cause, slot, ctx),
     moving: (): Moving => ({ shapes: [], waters: [], floors: [] }),
   };

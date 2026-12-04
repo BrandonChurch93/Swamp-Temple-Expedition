@@ -9,7 +9,7 @@ import type { LayoutSolid } from '../../walk/sources.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import type { BeatRow } from '../../walk/types.ts';
 import { add, bodyTurn, distFlat, headingOf, mix3, turned } from '../math.ts';
-import { areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, stateOfBeat } from '../table.ts';
+import { areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, routeIndex, stateOfBeat } from '../table.ts';
 
 /** The alligator's key in `creatures` of the config: the name of its system and of its part of the state. */
 export const ALLIGATOR = 'alligator';
@@ -37,6 +37,11 @@ export interface AlligatorSlot {
   beat: number;
   animals: Animal[];
   /**
+   * Set while the walk's timetable of the arrival lays the animal (src/walk/arrival.ts; kit/addenda/009, rule 6): in
+   * a walk that began with the arrival, until it lies afloat at its rest or a later beat begins.
+   */
+  arrives?: true;
+  /**
    * Set while the cues of the beat are still owed: the beat was begun as the state was made (the start of the
    * walk, a preset or a set-back that puts the table in the beat's state), where nothing can be set off. The
    * first step sets them off and the mark is gone.
@@ -50,8 +55,18 @@ export interface AlligatorNumbers {
   size: Vec3;
   /** How far the middle of the body lies above its line. */
   liftM: number;
-  /** The lines: the way in first, then the two lines of the escape. */
+  /** The lines: the way in first, then the two lines of the escape, then the line of the arrival's crossing. */
   lines: WaterLine[];
+  /** Which of the lines the animal of the arrival crosses on, behind the boat (`line_before` of world/layout.json; kit/addenda/009, rule 6). */
+  crossLine: number;
+  /** How far along the way in its nose lies at its rest: its middle at the layout's `centre` of its solid. */
+  restM: number;
+  /**
+   * The state of the table in which it leaves its rest (creatures.alligator.build.leaveRest), and where that state
+   * stands along the route: from there on it glides to the first corner of the way in and waits there for the pass.
+   */
+  leaveRest: string;
+  leaveRestAt: number;
   /** The lines the two animals of the escape move off along, the big one's first. */
   scatterLines: [number, number];
   /** Where along the way in the nose passes the broken end of the boardwalk, and the broken end. */
@@ -153,6 +168,8 @@ const made = new WeakMap<World, AlligatorNumbers>();
 /** Where the two lines of the escape stand among the lines: after the line of the way in, the entry's `line` and then its `line_2` (world/layout.json). */
 const FIRST_LINE = 1;
 const SECOND_LINE = 2;
+/** Where the line of the arrival's crossing stands among the lines: after them. */
+const CROSS_LINE = 3;
 
 /** Every number of the alligator, read once for a world. */
 export function alligatorNumbers(world: World): AlligatorNumbers {
@@ -166,10 +183,10 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   const states = Object.fromEntries(BEATS.map((b) => [b, stateOfBeat(world, beats[b])])) as Record<AlligatorBeat, string>;
   // Its areas are its unit's; its solids there are those that carry its unit's name and a line through the water.
   const areas = areaOf(world, ALLIGATOR).split(',').map((id) => id.trim());
-  const withLine = (areaId: string): (LayoutSolid & { line?: unknown; line_2?: unknown })[] => {
+  const withLine = (areaId: string): (LayoutSolid & { line?: unknown; line_2?: unknown; line_before?: unknown })[] => {
     if (!areas.includes(areaId)) fail(`area ${areaId}, where a beat of the table has it, is not one of its unit's areas (${areas.join(', ')}).`);
     const area = layout.areas.find((a) => a.id === areaId) ?? fail(`world/layout.json has no area \`${areaId}\`.`);
-    return (area.solids as (LayoutSolid & { line?: unknown; line_2?: unknown })[]).filter((s) => s.moves && s.line !== undefined && s.name.toLowerCase().includes(creature.unit));
+    return (area.solids as (LayoutSolid & { line?: unknown; line_2?: unknown; line_before?: unknown })[]).filter((s) => s.moves && s.line !== undefined && s.name.toLowerCase().includes(creature.unit));
   };
   const first = withLine(beats.wake.area);
   if (first.length !== 1) fail(`area ${beats.wake.area} of world/layout.json has ${first.length} solids of the alligator with a line; the way in is the one.`);
@@ -177,7 +194,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   if (last.length !== 1) fail(`area ${beats.scatter.area} of world/layout.json has ${last.length} solids of the alligator with two lines; the two of the escape are the one.`);
   const size = v3(first[0].size, 'the size of the alligator in world/layout.json');
   const way = lineOf(first[0].line, 'the alligator\'s line in world/layout.json');
-  const lines = [way, lineOf(last[0].line, 'the first line of the escape'), lineOf(last[0].line_2, 'the second line of the escape')];
+  const lines = [way, lineOf(last[0].line, 'the first line of the escape'), lineOf(last[0].line_2, 'the second line of the escape'), lineOf(first[0].line_before, 'the line of the arrival\'s crossing')];
   // The broken end of the boardwalk: where the path of the area of the pass ends.
   const passArea = layout.areas.find((a) => a.id === beats.pass.area) ?? fail(`world/layout.json has no area \`${beats.pass.area}\`.`);
   if (passArea.path.length === 0) fail(`area ${passArea.id} of world/layout.json has no path: the broken end is where it ends.`);
@@ -188,7 +205,18 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
   const widths01 = numbersOf(build, ALLIGATOR, 'widths01');
   const model = typeof build.model === 'string' && build.model !== '' ? build.model : fail('creatures.alligator.build.model is not a path in the config.');
   if (widths01.length < 2 || widths01.some((w) => !(w > 0) || w > 1)) fail('creatures.alligator.build.widths01 is not a list of two shares or more, each over 0 and no more than 1.');
-  const liftM = v3(first[0].centre, 'the centre of the alligator in world/layout.json')[1] - way.points[0][1];
+  const centre = v3(first[0].centre, 'the centre of the alligator in world/layout.json');
+  const liftM = centre[1] - way.points[0][1];
+  // Its rest is the layout's: the middle of its body at the `centre` of its solid, which lies on the way in; its nose half its length on.
+  const restAtM = nearestAlong(way, centre);
+  if (distFlat(onLine(way, restAtM).p, centre) > 1e-6) fail('the centre of its solid in world/layout.json does not lie on its line: its rest is where its middle lies on the way in.');
+  const restM = restAtM + size[2] / 2;
+  if (!(restM <= way.at[1])) fail('its rest lies past the first corner of its line: it glides from its rest to that corner before the pass.');
+  // It leaves its rest as the table comes to a state of the walk's own: one after the state of the wake, and no later than the state of the pass.
+  const leaveRest = typeof build.leaveRest === 'string' ? build.leaveRest : fail('creatures.alligator.build.leaveRest is not the name of a state in the config.');
+  const leaveRestAt = routeIndex(world, leaveRest);
+  if (leaveRestAt < 0) fail(`creatures.alligator.build.leaveRest names \`${leaveRest}\`, which is no state of the table.`);
+  if (!(leaveRestAt > routeIndex(world, states.wake)) || leaveRestAt > routeIndex(world, states.pass)) fail(`creatures.alligator.build.leaveRest names \`${leaveRest}\`: it leaves its rest after the state of its wake (\`${states.wake}\`) and no later than the state of the pass (\`${states.pass}\`).`);
   // It slides under by the config's depth, and no deeper than the bed under its lines lets it: its underside never goes into the bed.
   const underDepthM = Math.min(n('underDepthM'), bedRoomM(world, lines, size, liftM, widths01.length));
   if (!(underDepthM > n('eyesDepthM'))) fail('the bed under its lines leaves it no room to slide under: less than creatures.alligator.build.eyesDepthM.');
@@ -199,6 +227,10 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     lines,
     // The big one moves off along the second line of the escape, which starts where the way in left it lying, turned end for end (kit/addenda/008, rule 6); the other along the first.
     scatterLines: [SECOND_LINE, FIRST_LINE],
+    crossLine: CROSS_LINE,
+    restM,
+    leaveRest,
+    leaveRestAt,
     passAtM,
     brokenEnd,
     beats,
