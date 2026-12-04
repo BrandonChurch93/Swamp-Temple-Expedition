@@ -110,6 +110,12 @@ export interface AlligatorNumbers {
   underAfterPassM: number;
   underDepthM: number;
   eyesDepthM: number;
+  /**
+   * How far higher than its gliding height each of the two of the escape floats at its rest (the lead's ruling n2550,
+   * Dec 4, 2026, point 4): an animal that lies so has a `deepM` under 0, and its back and tail lie flat behind its
+   * neck by that share (./skin.ts).
+   */
+  escapeRestUpM: number;
   /** The file of the built body, as a path under the folder the build copies into the site. */
   model: string;
 }
@@ -280,7 +286,9 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     underAfterPassM: n('underAfterPassM'),
     underDepthM,
     eyesDepthM: n('eyesDepthM'),
+    escapeRestUpM: n('escapeRestUpM'),
   };
+  if (!(out.escapeRestUpM >= 0)) fail('creatures.alligator.build.escapeRestUpM is under 0: the two of the escape float no lower at their rests than the one at the landing.');
   if (!(out.swimInM >= 0)) fail('creatures.alligator.build.swimInM is under 0: it swims in from behind its rest.');
   if (!(out.swimInTickM > 0)) fail('creatures.alligator.build.swimInMps is not over 0: it would never come to its rest.');
   if (!(out.giveWayM > 0)) fail('creatures.alligator.build.giveWayM is not over 0.');
