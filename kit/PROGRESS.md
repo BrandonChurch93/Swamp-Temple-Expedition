@@ -12,13 +12,13 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 4:47 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 5:07 AM MT). The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 21 runs again at `tools_builder` (`agent/tools-batch21a` `55ae5b3e`: near's page `b576019f` in, the engine's `8063d5e9` out), ends about 5:07 AM MT; merged once green, batch 22's newer heads named; then near's judged frames to fresh reviewers.
+- Open step: batch 21 (a) is green at `tools_builder` (`agent/tools-batch21a` `a5ee2f40`: near's page `b576019f` in, the engine's `8063d5e9` out); the lead merges it next, names batch 22's heads; then near's judged frames to fresh reviewers.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
@@ -511,6 +511,7 @@ none
 - Dec 4, 2026, 5:01 AM MT, the lead, on `world/inventory.json` (the rows "Pale mushrooms at the foot of the roots" and "Pale mushrooms"), `kit/03-METHOD.md`, line 69, and addendum 014, rule 5, by note n2380: the hall of roots gets its pale mushrooms as a new part with a row in its `parts.json`: about 10, 0.08 to 0.2 m across, at the roots' feet, none under the gap's patch, on the path or on the fight's ground; no state is ruled; the surface's key `pale-fungus` in `config/look.json` is named for `look_builder`. Then the floor's leaves and twigs. Why: a thing the inventory names is in scope; `scenes_far_builder` found it not built at all. Its take 31 (roots from the right wall) is withdrawn by it on the same rule.
 - Dec 4, 2026, 5:01 AM MT, the lead, on `world/layout.json`, the look camera's fit line ("the place is not bent to it. Weak pass."), by note n2380: the roof tree stays the layout's tree (foot 3.75, top 20.0) and the camera is not moved; the crown begins lower, with leafy boughs and hanging moss on the fork's limbs reaching into the frame's top band; a number for it is the key `units.gate.build.crownFromM`; the trial `74edfcdd` is not offered and its key `units.gate.build.bareFork` is struck. Why, STATED by `scenes_near_builder` from the layout: the look camera's frame holds the tree's lowest 5 m of 16.25 m, so the picture's whole small tree cannot stand in it; the trial's bare fork reads as a dead tree in its own words.
 - Dec 4, 2026, 5:01 AM MT, the lead, on `config/showcase.json`, `budgets.rough` and its note, by note n2380: the boardwalk's about 350,000 triangles in the cut state at the rough tier hold nothing back today, and no film file is thinned for them; the sums by tier go into `scenes_near_builder`'s final report, and a red test or gate that reads the number goes first. Why: the note reads "STATED starting numbers for a Quest 3 browser, not measured; the Quest stage owns the real ones", and this chat builds the showcase version.
+- Dec 4, 2026, 5:09 AM MT, the lead, on addendum 005, rule 23 ("A number the build needs and the config does not hold goes into the config as a key of its own, with a note that it is the build's starting number"): the keys `inside.shaftEdgeSoftM` (0.1) and `inside.shaftCutCells` (256) of `config/look.json` are named, as `look_builder` wrote them on `agent/look` `4096af10`, each with its note as the build's starting number. Why: the light of an opening is cut by the opening's own edges (note n2350, point 4), and the cut needs a softness and a count of cells that the config did not hold; one test stands on them, red on seven broken copies (STATED by `look_builder`).
 
 ## Calls by the manager
 
@@ -709,16 +710,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:19 AM MT, Dec 4 | `agent/core` | Notes n2350, n2360: its page test mended on near's built boardwalk; then `causeway.head`'s place | working; `c74a3b58` on `main`; `8063d5e9`, `df65856d`, `f1e01a2e` wait for the mend |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:19 AM MT, Dec 4 | `agent/core` | Notes n2350, n2360: the page test mended, its five run; `causeway.head`'s place holds numbers | working; `c74a3b58` on `main`; the mended head `98f89e83` runs its five alone |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 7:00 AM MT, Dec 4 | `agent/walk` | Note n2380: step cues by the walk; F15, F16 at every water; the escape's falls left | working; `e0b32cc9` on `main`; `e50f01a4`, `9adb4c91` in batch 21; `ed8cf3e6` green |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:27 AM MT, Dec 4 | `agent/tools` | Note n2360: batch 21 again without the engine's `8063d5e9`; then batch 22, as named | working; batch 20 on `main` at `e7a95046`; `agent/tools-batch21a` `55ae5b3e` runs |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:27 AM MT, Dec 4 | `agent/tools` | Note n2360: batch 21 again without the engine's `8063d5e9`; then batch 22, as named | working; batch 20 on `main` at `e7a95046`; `agent/tools-batch21a` `a5ee2f40` green, merged next |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/scenes-near` | Notes n2370, n2380: the crown lower on the limbs; the window alone; the page's faults | working; `486891cb` on `main`; page `b576019f` in batch 21; `da9f0b98` runs |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/scenes-far` | Notes n2370, n2380: take 30, the paving; the pale mushrooms; the floor's litter | working; `309fca6a` on `main`; `cb72e53d` in batch 21; `d093116b` green; `e1f68110` runs |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2340, n2370: takes 37, 39; the lantern at rest; the fingers' groove | working; `a80f1949` on `main`; `a0cf2297` in batch 21; `755f2301` green |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:19 AM MT, Dec 4 | `agent/creatures` | Notes n2310, n2350: the arrival's animal, the escape's two, after batch 21; the spider sends C13 | working; `ecfeb841` on `main`; `cb68c951` in batch 21; `58eb608c` green |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:39 AM MT, Dec 4 | `agent/perform` | Notes n2340, n2370: the look on the boat; the span check tested; looks beyond the boardwalk | working; `71026bdf` on `main`; `ef2c9eaa` in batch 21; `9560407d` green |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:19 AM MT, Dec 4 | `agent/look` | Quality team, notes n2340, n2350: the far end's veil, the webs' cover; then the weed | working; `eb4a1ec5` on `main`; `5cfb9c6c` in batch 21; `84ca749c` green; `e43cf731` next |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:19 AM MT, Dec 4 | `agent/look` | Quality team, notes n2340, n2350: the far end's veil, the webs' cover; then the weed | working; `eb4a1ec5` on `main`; `5cfb9c6c` in batch 21; `4096af10` green |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 6:39 AM MT, Dec 4 | `agent/hero` | Quality team, notes n2340, n2370: the stone's fine surface; the far side level; tangents measured | working; v84 on `main`; v85 `8b43ebe5` in batch 21; v87 `b2d9fcf7` green |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -1520,6 +1521,9 @@ none
 - Dec 4, 2026, 5:03 AM MT: far's take 30 (the paving) on `agent/scenes-far` `e1f68110`, its four running; take 31's roots withdrawn by it on addendum 014, rule 5. `walk.headUnderBandM` named for the walk, if its code needs a band.
 - Dec 4, 2026, 5:03 AM MT: status s2220: six pictures, none opened by the lead: the hall's takes 29 and 30 on the page, the roof tree's bare-fork trial twice, two views before and after the far wall's window.
 - Dec 4, 2026, 5:06 AM MT: compaction, the hundred-and-sixty-second. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: s2220's two scripts ran, `f8caf1c9` pushed; nothing taken back.
+- Dec 4, 2026, 5:09 AM MT: `engine_builder`'s mended head `agent/core` `98f89e83` (the page test takes its part as the list stands, stand-in or built) runs its five alone; `causeway.head`'s place holds numbers there.
+- Dec 4, 2026, 5:09 AM MT: batch 21 (a) green by its five at `tools_builder`: `agent/tools-batch21a` `a5ee2f40` (`55ae5b3e` with `main`); 51 keys over `main`, twenty under `performer.build`; the lead merges it after the readings.
+- Dec 4, 2026, 5:09 AM MT: green by its four: `agent/look` `4096af10` (an opening's light cut by its own edges; the webs' thread cool), for batch 22 in `84ca749c`'s place; its keys `inside.shaftEdgeSoftM`, `inside.shaftCutCells` named.
 
 ## From planning (Dec 1, 2026)
 
