@@ -20,7 +20,7 @@ export interface HeadRecord {
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
-export const headTable = table as unknown as { maps: Record<string, unknown>; tiers: Record<string, HeadRecord> };
+export const headTable = table as unknown as { maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord> };
 
 /** What the config holds of the sample head. */
 export interface SampleHeadKeys {
