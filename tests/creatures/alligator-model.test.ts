@@ -304,6 +304,24 @@ describe('the hide the built body carries in its own points', () => {
     else data.setFloat32(start + at * Float32Array.BYTES_PER_ELEMENT, value, true);
     return hideFaults(pack(json, numbers), hide).join(' ');
   };
+  /** A copy of the file with one number of the look's masks changed on every point of its first primitive (the masks are shares held as whole numbers). */
+  const everyMaskOf = (at: number, value: number): string => {
+    const { json, bin } = unpack(bytes);
+    const acc = json.accessors![json.meshes![0].primitives[0].attributes[hide.masks]];
+    const view = json.bufferViews![acc.bufferView];
+    const whole = acc.componentType === WHOLE_SHORT.type ? WHOLE_SHORT : WHOLE_BYTE;
+    expect([WHOLE_SHORT.type, WHOLE_BYTE.type]).toContain(acc.componentType);
+    const width = acc.type === 'VEC4' ? 4 : 3;
+    const stride = view.byteStride ?? width * whole.bytes;
+    const numbers = bin.slice();
+    const data = new DataView(numbers.buffer, numbers.byteOffset);
+    const start = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    for (let i = 0; i < acc.count; i++) {
+      if (whole === WHOLE_SHORT) data.setUint16(start + i * stride + at * whole.bytes, Math.round(value * whole.most), true);
+      else data.setUint8(start + i * stride + at * whole.bytes, Math.round(value * whole.most));
+    }
+    return hideFaults(pack(json, numbers), hide).join(' ');
+  };
   /** Where the masks of the first point stand in their row: red, the wet, the sky, and where the file holds a fourth number, that. */
   const [RED, WET, OPEN, FOURTH] = [0, 1, 2, 3];
 
@@ -313,6 +331,9 @@ describe('the hide the built body carries in its own points', () => {
     expect(skinOfHide.toneFrom).toBeLessThan(1);
     expect(skinOfHide.toneTo).toBeGreaterThan(1);
     expect(skinOfHide.wetMost).toBeGreaterThan(0);
+    // Moss in flecks alone: on some points, never on all of them.
+    expect(skinOfHide.mossShare).toBeGreaterThan(0);
+    expect(skinOfHide.mossShare).toBeLessThan(1);
     const first = file.json.meshes![0].primitives[0];
     const wet = sharesOf(file.json, file.bin, first.attributes[hide.masks]).map((row) => row[1]);
     expect(wet.some((share) => share === 0)).toBe(true);
@@ -327,7 +348,9 @@ describe('the hide the built body carries in its own points', () => {
     expect(hideOf((json) => { json.accessors![first(json)[hide.tone]].type = 'VEC2'; })).toMatch(/is not one float/);
     expect(numberOf(hide.tone, 0, 0)).toMatch(/not over nought/);
     expect(hideOf((json) => { delete first(json)[hide.masks]; })).toMatch(/the masks: the points of .* carry no /);
-    expect(numberOf(hide.masks, RED, 1)).toMatch(/holds moss/);
+    // Moss in flecks alone: red 1 on every point is a coat of it, and more points than the record's share; and a record that says no moss fails on the file's own flecks.
+    expect(everyMaskOf(RED, 1)).toMatch(/holds moss .* more than the share its record says/);
+    expect(hideFaults(bytes, { ...hide, by: hide.by.map((row) => ({ ...row, mossShare: 0 })) }).join(' ')).toMatch(/holds moss/);
     expect(numberOf(hide.masks, OPEN, 0)).toMatch(/is not open everywhere/);
     expect(numberOf(hide.masks, WET, 1)).toMatch(/the wet of .* reaches/);
     if (file.json.accessors![first(file.json)[hide.masks]].type === 'VEC4') expect(numberOf(hide.masks, FOURTH, 0)).toMatch(/a fourth number that is not one/);
