@@ -25,7 +25,7 @@ import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { apart, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import type { PassRow } from './numbers.ts';
-import { STRIKE, spiderEyes, viewOf } from './view.ts';
+import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
 
 /** What became of the whole take: how many acts of the route were played, and, where it ended early, at which act and why. */
@@ -545,7 +545,9 @@ function pickUp(p: Performer, thing: string): void {
  * with him from one leg of a walk to the next (`Performer.wayLooks`). A look aside is checked so along its whole
  * span (the lead's note n2340, point 4): where a near plain face comes into it, he turns to the next thing or the
  * look ends early. As he passes a carved head that stands upright beside the way he looks at it, once in its unit
- * (the lead's note n2340, point 5). Every number is of performer.build.
+ * (the lead's note n2340, point 5). He keeps a record of each look he begins here, with its kind and the ticks he
+ * begins it and lets it go at (`Performer.wayLooks.log`): the tests judge his looks aside by it; it is no part of
+ * the take. Every number is of performer.build.
  */
 function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void; end: () => void } {
   const s = p.stream('way');
@@ -554,7 +556,7 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
   const between = ([least, most]: readonly [number, number]): number => least + (most - least) * s.next();
   const ticksOf = (seconds: number): number => Math.round(seconds / p.dt);
   const farTo = (at: readonly number[]): number => Math.hypot(at[0] - p.feet[0], at[at.length - 1] - p.feet[2]);
-  const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>() });
+  const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>(), log: [] });
   let was: Vec3 = [...p.feet];
   let heading: [number, number] | null = null;
   let mine: Vec3 | (() => Vec3) | null = null;
@@ -648,14 +650,16 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
     return () => { const h = heading ?? [0, 0]; return [p.feet[0] + h[0] * ahead, p.feet[1], p.feet[2] + h[1] * ahead]; };
   };
   const end = (): void => {
+    // His record of the look: the tick he lets it go at.
+    const last = kept.log[kept.log.length - 1];
+    if (mine !== null && last !== undefined && last.until < 0) last.until = p.state.tick;
     if (mine !== null && p.gaze === mine) p.gaze = null;
     mine = null;
     aside = null;
     p.paceNow = 1;
   };
   // The carved heads that stand upright beside the causeway, as world/layout.json has them (the solids of the kind `statue` of the unit the note names, taller than they are wide), each with the unit of its area.
-  const heads = (p.world.sources.layout as unknown as { areas: { unit?: string; solids?: { kind?: string; centre: number[]; size: number[] }[] }[] }).areas.filter((area) => area.unit === 'causeway').flatMap((area) =>
-    (area.solids ?? []).filter((x) => x.kind === 'statue' && Array.isArray(x.size) && x.size[1] > Math.max(x.size[0], x.size[2])).map((x) => ({ unit: area.unit ?? '', centre: x.centre, size: x.size })));
+  const heads = carvedHeads(p.world).map((x) => ({ unit: 'causeway', centre: x.centre, size: x.size }));
   /**
    * The carved head he comes past next (the lead's note n2340, point 5: one look at a carved head as he passes it):
    * of those ahead of him in units where he has looked at none on the way, no further off than the far end of
@@ -691,6 +695,7 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
       aside = typeof at === 'function' ? null : { at, own, from: tick, second };
       p.paceNow = between(kind === 2 ? n.wayLookFootingPaceTimes : n.wayLookAsidePaceTimes);
       until = tick + ticksOf(kind === 2 ? between(n.wayLookFootingSeconds) : seconds);
+      kept.log.push({ tick, until: -1, kind: kind === 0 ? 'trunk' : kind === 1 ? 'water' : 'footing' });
       kept.turn = kind + 1;
     }
   };
@@ -726,6 +731,7 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
       const long = n.wayLookSeconds[1] + (n.lookSeconds[1] - n.wayLookSeconds[1]) * s.next();
       if (farTo(to) >= walk.walkSpeedMps * (long + n.wayLookSeconds[0])) {
         kept.heads.add(head.unit);
+        kept.log.push({ tick, until: -1, kind: 'head' });
         mine = head.at;
         p.gaze = head.at;
         // On a near plain face it ends early; he does not turn from it to another thing.
