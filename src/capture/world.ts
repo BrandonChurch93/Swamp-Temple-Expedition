@@ -40,7 +40,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   read(written: Record<string, unknown>, state: S): I;
   /**
    * What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show.
-   * With `leave.hands` nothing of the hands' folder is in the list, and the picture names what was left out
+   * With `leave.hands` nothing that the hands' folder hands in and that is on the walker is in the list, and the
+   * picture names what was left out and what of that folder stays because it waits in the world
    * (`handsLeftOut`): the stills that sit beside a picture (kit/04-LOOK.md, 4. The lens and camera). With
    * `leave.standing` the carried light is asked for a walker who stands there, in place of where the state has it.
    */

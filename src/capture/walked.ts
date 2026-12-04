@@ -1,7 +1,7 @@
 // The seam to the one state, filled from src/walk/ (./world.ts): the state is made by makeState and stepped by
 // stepState, the inputs of a tick are the walk's TickInputs and no other type, and the things to draw come from
 // the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
-import { turnAboutY, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
+import { turnAboutY, type DrawThing, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
 import { MAKE_LOOK, type LookFacts, type LookHook } from '../core/look-hook.ts';
 import type { ViewCameras } from '../core/view-camera.ts';
 import type { ColliderPicture } from '../core/standins.ts';
@@ -164,9 +164,14 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     picture(state, leave) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
       const all = drawEach(drawings, state.slots, state.tick, world, units);
-      // A still that sits beside a picture: nothing the hands' folder hands in is drawn, and the picture names it.
-      const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)) : [];
-      const each = leave?.hands ? all.filter((e) => !handsSlots.includes(e.slot)) : all;
+      // A still that sits beside a picture: what the hands' folder hands in is not drawn, and the picture names it.
+      // What that folder says is not on the walker (`waiting`: on its post, on its hook, lying) stays, and is named too.
+      const waits = new Set<string>();
+      if (leave?.hands) for (const d of drawings) if (handsSlots.includes(d.slot) && typeof d.waiting === 'function') for (const part of d.waiting(state.slots[d.slot], state.tick, world)) waits.add(part);
+      const stays = (thing: DrawThing): boolean => thing.is !== 'words' && waits.has(thing.part);
+      const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)).map((e) => ({ slot: e.slot, list: e.list.filter((thing) => !stays(thing)) })) : [];
+      const kept = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)).map((e) => ({ slot: e.slot, list: e.list.filter(stays) })) : [];
+      const each = leave?.hands ? all.map((e) => (handsSlots.includes(e.slot) ? { slot: e.slot, list: e.list.filter(stays) } : e)) : all;
       // The light the walker carries: where the folder that hands one in says its flame is, at this state or, for a
       // still that sits beside a picture, on a walker standing at the camera's place. No folder hands one: no field.
       let carried: Vec3 | null | undefined;
@@ -178,7 +183,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       }
       return {
         ...(carried === undefined ? {} : { carriedLight: carried }),
-        ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length } } : {}),
+        ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length, waiting: partsOfSlots(kept, handsSlots).sort() } } : {}),
         tick: state.tick,
         things: each.flatMap((e) => e.list),
         rigParts: partsOfSlots(each, options.rigSlots ?? []),

@@ -89,13 +89,17 @@ export const HANDS_OUT_OF = 'handsOutOf';
  * address) is such a rig, as the site does where a creature's folder hands in a built model for its part.
  */
 export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold', model: 'model' } as const;
+/** The word of the address by which the small rig says that its part waits in the world (the contract's `waiting`), as the hands' folder says of a tool on its post. */
+export const WAITS_WORD = 'waits';
 
 /**
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
  * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
  */
-export function smallRig(unit: string, carried: string | null = null): FolderDrawing<undefined> {
+export function smallRig(unit: string, carried: string | null = null, waits = false): FolderDrawing<undefined> {
   return {
+    // With `waits` the rig says its one part is not on the walker: it waits in the world, as a tool on its post does.
+    ...(waits ? { waiting: () => [SMALL_RIG.part] } : {}),
     slot: SMALL_RIG.slot,
     draw(_part, tick) {
       return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: SMALL_RIG.at, q: turnAboutY(90 * tick) } }];

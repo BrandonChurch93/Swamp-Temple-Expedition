@@ -289,6 +289,15 @@ export interface FolderDrawing<Part = unknown> {
    * Pure, like `draw`. A folder that hands none leaves the picture as it is: no field, the same bytes.
    */
   light?(part: Part, tick: number, world: World, standing?: Standing): Vec3 | null;
+  /**
+   * Left out by every folder but the hands'. The part ids of the things of `draw`'s list, at this same part of
+   * the state, that are not on the walker: a thing that waits where the table has it (on its post, on its
+   * hook) or lies in the world, and what holds it there. A still that sits beside a picture leaves out what
+   * the hands' folder hands in and is on the walker, and keeps these, since the picture shows them where it
+   * shows their place (the lead's note n2160, Dec 4, 2026, 12:30 AM MT, point 1a). A folder without the
+   * member: nothing of its list is kept in such a still. Pure, like `draw`.
+   */
+  waiting?(part: Part, tick: number, world: World): readonly string[];
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */

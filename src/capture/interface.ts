@@ -782,7 +782,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why }): the
      * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
      * the walker's hands, tools and messages, and its record names in `handsLeftOut` the parts left out, how many lines of
-     * words, and why; every other still carries null there. Where a folder hands in the place of the light the
+     * words, why, and in `waiting` the parts of the hands' folder that stay because they are not on the walker
+     * (they wait on a post or a hook, or lie in the world); every other still carries null there. Where a folder hands in the place of the light the
      * walker carries, the record says in `carriedLight` where it stands and how the place was found: in a still
      * beside a picture on a walker standing at the camera's place in plan, in every other from the state.
      */

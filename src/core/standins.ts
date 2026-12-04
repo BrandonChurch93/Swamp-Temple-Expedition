@@ -87,9 +87,10 @@ export interface WorldPicture extends Carried {
   lights?: Lights;
   /**
    * Where the list was made without the walker's hands and tools (a still that sits beside a picture): the parts of the
-   * hands' folder that are not in `things`, and how many of its lines of words.
+   * hands' folder that are not in `things`, and how many of its lines of words; and in `waiting` the parts of
+   * that folder that are in `things`, since they are not on the walker: they wait or lie in the world.
    */
-  handsLeftOut?: { parts: readonly string[]; words: number };
+  handsLeftOut?: { parts: readonly string[]; words: number; waiting: readonly string[] };
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:

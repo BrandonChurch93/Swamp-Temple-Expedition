@@ -68,6 +68,12 @@ describe('the cameras of the judged views', () => {
 
 describe('the stills that sit beside a picture', () => {
   const copy = (value) => JSON.parse(JSON.stringify(value));
+  // WAITING on the hands' head on main (the lead's note n2160, Dec 4, 2026, 12:30 AM MT, point 1a): the hands'
+  // drawing on main has no `waiting` yet (it is on agent/hands 6cef4f8, commit 71f2f7f), so that the still of
+  // landing.test leaves out what waits on the hands' post too. The engine's side is held on the small world
+  // (tests/core/page.test.mjs, "a still that sits beside a picture is drawn without ..."). When that head is on
+  // main this line becomes a test of the page.
+  it.todo('landing.test keeps what waits on the hands\' post (the machete, the lantern on its hook, hands.postHook) and names it in handsLeftOut.waiting: waiting on the hands\' head on main');
   const names = Object.keys(CONFIG.views);
   const besideOf = (view) => CONFIG.views[view].beside;
 
