@@ -1,6 +1,6 @@
 {
  "unit": "hands",
- "note": "The table of the things the walker's hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material's name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too and wear no sheet.",
+ "note": "The table of the things the walker's hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material's name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too: the row of the sheet of their skin (of: hand) is written by the hand-in of the hands and kept by the hand-in of the things.",
  "frame": "metres, +y up. The machete: its length along -z (the hand's forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file.",
  "parts": [
   {
@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063340
+   "bytes": 1063328
   },
   {
    "thing": "sheath",
@@ -51,11 +51,25 @@
   }
  ],
  "maps": {
+  "walker-skin": {
+   "colour": "walker-skin.colour.png",
+   "height": "walker-skin.height.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 990889,
+    "height": 697561
+   },
+   "wornBy": [
+    "hand"
+   ],
+   "of": "hand",
+   "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json"
+  },
   "machete-steel": {
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 344480
+    "colour": 300645
    },
    "wornBy": [
     "machete"

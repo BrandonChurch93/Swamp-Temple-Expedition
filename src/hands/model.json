@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "5132eaf",
+ "commit": "4185abd",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -20,40 +20,40 @@
  ],
  "files": {
   "handRight": {
-   "bytes": 3626396,
-   "sha256": "a7054aad94b191cd7cd5368da44e18719bf054112004739a53cd44a20551e82a"
+   "bytes": 3896332,
+   "sha256": "cfdc2015c4d514cea4345da2174292eaa2c88520740dde2a4364612766151997"
   },
   "handLeft": {
-   "bytes": 3626396,
-   "sha256": "dc28dd80ec82128c27cd323a987ad5d12c1721b93fe8386e8a157635b31c6f67"
+   "bytes": 3896332,
+   "sha256": "4eb6930c631541aee83b3daf61471e77e078a9b66f2e72679188b1136f6bc1e7"
   }
  },
  "lighter": {
   "rough": {
    "handRight": {
-    "bytes": 421052,
-    "sha256": "62e9754609426f8cf4d59f89877cc9892cde3bb1f60b7e0d7110c09d655ce7b8",
-    "vertices": 3643,
-    "triangles": 7282,
+    "bytes": 482128,
+    "sha256": "c59d67b34a563abc498846eac75babd66f0a405a99d650caf1d23bfbb89e55db",
+    "vertices": 3827,
+    "triangles": 7650,
     "tone": {
      "attribute": "_TONE",
-     "points": 4642,
-     "least": 0.550322949886322,
+     "points": 5374,
+     "least": 0.7768605351448059,
      "most": 1.2200000286102295,
-     "mean": 1.016802869111184
+     "mean": 1.041130360957633
     }
    },
    "handLeft": {
-    "bytes": 421048,
-    "sha256": "47a17f55db7df42dd0902d9cb3519b9ccb057babeea50cb076210e3d48b30544",
-    "vertices": 3643,
-    "triangles": 7282,
+    "bytes": 482132,
+    "sha256": "fbedeeb4e852cc1156e07136cd93653833a602c28819e4ebc200814bee6a681c",
+    "vertices": 3827,
+    "triangles": 7650,
     "tone": {
      "attribute": "_TONE",
-     "points": 4642,
-     "least": 0.550322949886322,
+     "points": 5374,
+     "least": 0.7768605351448059,
      "most": 1.2200000286102295,
-     "mean": 1.016802869111184
+     "mean": 1.041130360957633
     }
    }
   }
@@ -61,40 +61,40 @@
  "tone": {
   "handRight": {
    "attribute": "_TONE",
-   "points": 39793,
-   "least": 0.5231220126152039,
+   "points": 42887,
+   "least": 0.7625977396965027,
    "most": 1.2200000286102295,
-   "mean": 1.027343967085949
+   "mean": 1.0424239266960253
   },
   "handLeft": {
    "attribute": "_TONE",
-   "points": 39793,
-   "least": 0.5231220126152039,
+   "points": 42887,
+   "least": 0.7625977396965027,
    "most": 1.2200000286102295,
-   "mean": 1.027343967085949
+   "mean": 1.0424239266960253
   },
   "note": "The skin's own tone as each full file holds it (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file's bytes by the hand-in script. 1 leaves the surface's own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail's plate, the palm's side). The lighter files hold theirs under lighter."
  },
  "hand": {
-  "vertices": 36413,
-  "triangles": 72822,
+  "vertices": 38255,
+  "triangles": 76506,
   "boxM": {
    "across": [
-    -0.08648321777582169,
-    0.04860633984208107
+    -0.08650203794240952,
+    0.04919120669364929
    ],
    "along": [
     -0.9000000953674316,
     0.17935234308242798
    ],
    "up": [
-    -0.04103769734501839,
-    0.03773384913802147
+    -0.0470963791012764,
+    0.040567830204963684
    ]
   },
   "handBoxM": [
-   0.13508955761790276,
-   0.06054677814245224,
+   0.13510837778449059,
+   0.06058377027511597,
    0.17935234308242798
   ],
   "masks": {
@@ -102,13 +102,14 @@
    "red": "moss, 0",
    "green": "wet, 0",
    "blue": "open",
-   "blueLeast": 0.24700511356591695,
-   "blueMean": 0.9921111064219148
+   "blueLeast": 0.5114901216031417,
+   "blueMean": 0.9946723618457401
   }
  },
  "bones": [
   "palm",
   "wrist",
+  "upper",
   "index_1",
   "index_2",
   "index_3",
@@ -125,17 +126,42 @@
   "thumb_2",
   "thumb_3"
  ],
+ "skinSheet": {
+  "material": "walker-skin",
+  "sizePx": 1024,
+  "files": {
+   "colour": {
+    "bytes": 990889,
+    "sha256": "b29f4735af8b356fb1a549dd022c635c9eb91be628176799776665d6db088860",
+    "file": "walker-skin.colour.png"
+   },
+   "height": {
+    "bytes": 697561,
+    "sha256": "dfd71d700517c3fc52d05d2a5104da4344501610eee5a9e51d9e9e76f508706a",
+    "file": "walker-skin.height.png"
+   }
+  },
+  "fill01": {
+   "handRight": 0.6009369492530823,
+   "handLeft": 0.6009369492530823,
+   "rough": {
+    "handRight": 0.5619239807128906,
+    "handLeft": 0.5619239807128906
+   }
+  },
+  "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands' files; its row stands in that folder's table under maps, by the material's name, and the look reads it there. fill01: the share of the sheet's square the faces of each file fill, as the bake measured it."
+ },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "349a5f8",
+  "commit": "c28d621",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063340,
-    "sha256": "86ba3a0776193fa5534225125936714230295ceb363eecf944bb6451eb7a0ba1"
+    "bytes": 1063328,
+    "sha256": "b1d59a6a7384315fd9a5fe1bec2678ad89c71bef2b49434db16bfed6624555f7"
    },
    "sheath": {
     "bytes": 605840,
@@ -148,8 +174,8 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 344480,
-    "sha256": "f82df691bc2822119d4c5843fb72a4fb839eb65a3212ddebc6fd64bbb37d0585"
+    "bytes": 300645,
+    "sha256": "60e3539ca4941be840d9eeef0b9dd78d574362cedde50258708162eee675ccc6"
    },
    "tool-grip-wood.colour.png": {
     "bytes": 371339,
@@ -177,8 +203,8 @@
    }
   },
   "table": {
-   "bytes": 4707,
-   "sha256": "76c33b0a953d53a63d389e1e0f14837d4976b31bf2d8eed69cd883cffa643bf2",
+   "bytes": 5383,
+   "sha256": "bf022413b2678c79ab60cbd83ef9cb68438f211aeab4328c10a1eb6451d89b17",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -196,7 +222,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063340
+    "bytes": 1063328
    },
    "sheath": {
     "triangles": 8432,
@@ -242,7 +268,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 415269
+      "colour": 366892
      },
      "wornBy": [
       "machete"

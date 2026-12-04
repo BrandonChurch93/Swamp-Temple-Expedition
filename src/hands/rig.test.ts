@@ -7,13 +7,14 @@
 // (the same note, point 4 (a)). Each test here fails on a broken copy of what it guards.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type BuiltModel, type Quat } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
+import { sheetsOf } from '../world/maps.ts';
 import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
@@ -103,12 +104,14 @@ describe('the built hands', () => {
     expect(w.hands.hands.other.holds).toBe(second.id);
     expect(curlOf(w.world, w.hands, 'main')).toBe(curl[kindOf(w.world, first.id)]);
     expect(curlOf(w.world, w.hands, 'other')).toBe(curl[kindOf(w.world, second.id)]);
-    // Every bone but the forearm's is set by how far the hand is shut alone; the forearm's is turned to the elbow (./arm.test.ts).
+    // Every bone but the arm's two is set by how far the hand is shut alone; the forearm's is turned to the elbow and the upper arm's toward the shoulder (./arm.test.ts).
     for (const hand of HAND_NAMES) {
       const forearm = skin.hands[sideOfHand(hand)].arm.bones.at(-1) as string;
-      const { [forearm]: aimed, ...shut } = handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>;
-      const { [forearm]: _rest, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand)) as Record<string, unknown>;
+      const upperArm = skin.hands[sideOfHand(hand)].arm.upper;
+      const { [forearm]: aimed, [upperArm]: hung, ...shut } = handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>;
+      const { [forearm]: _rest, [upperArm]: _hangs, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand)) as Record<string, unknown>;
       expect(aimed).toBeDefined();
+      expect(hung).toBeDefined();
       expect(shut).toEqual(byCurl);
     }
     // A share the config gives is the share the bones get: a config with another share bends them otherwise.
@@ -207,6 +210,8 @@ interface Hand {
   materials: string[];
   attributes: string[];
   triangles: number;
+  /** The points of each triangle, three and three. */
+  corners: number[];
   points: Float32Array;
   /** For each point of the skin, the bone it hangs from most. */
   bone: string[];
@@ -260,6 +265,7 @@ function handOf(bytes: Buffer): Hand {
     materials: doc.materials.map((m) => m.name),
     attributes: Object.keys(prim.attributes).sort(),
     triangles: table(prim.indices).rows / 3,
+    corners: table(prim.indices).values,
     points: Float32Array.from(table(prim.attributes.POSITION).values),
     bone,
     tableOf: (name) => (prim.attributes[name] === undefined ? null : { ...table(prim.attributes[name]), kind: doc.accessors[prim.attributes[name]].componentType }),
@@ -381,5 +387,146 @@ describe("the skin's own tone in the built hands", () => {
     // The other hand is the built one mirrored: the same tone, point for point.
     const names = Object.keys(read);
     for (const name of names.filter((n) => n.endsWith(KEY[SIDES[0]]))) expect(read[name.replace(KEY[SIDES[0]], KEY[SIDES[1]])], name).toEqual(read[name]);
+  });
+});
+
+/** How many cuts the arm is measured in over one length of the hand (hands.build.handSizeM): the file's own count. */
+const ARM_CUTS_A_HAND = 4;
+/**
+ * Within how many lengths of the hand behind the wrist the forearm is fullest, and over how many the arm is
+ * measured, which is as far as the elbow and the upper arm behind it lie and as far as every cut holds points of
+ * the skin in the lightest file: the file's own bounds.
+ */
+const ARM_FULLEST_WITHIN_HANDS = 1.5;
+const ARM_MEASURED_HANDS = 3;
+/**
+ * By what share of its girth an arm swells and narrows where a tube does not: from the wrist to the fullest of
+ * the forearm, from there to the elbow, and from the elbow to the upper arm. The file's own bound (MEASURED on
+ * take 21: 0.67 from the wrist to the fullest, 0.06 down to the elbow, 0.14 up again; the take before it, one
+ * tapering form, never narrows going back).
+ */
+const ARM_SWELLS = 0.03;
+
+describe('the arm of the built hands', () => {
+  it('is an arm and no tube, in every file, the full and the lighter alike: behind the hand the skin is narrowest at the wrist, fills to the forearm\'s muscles, is narrower again at the elbow and fuller again on the upper arm', () => {
+    const w = new Walk();
+    const cut = buildOf(w.world).handSizeM[2] / ARM_CUTS_A_HAND;
+    for (const hand of HAND_NAMES) {
+      for (const path of [handFile(w.world, hand), ...Object.values(handFiles(w.world, hand))]) {
+        const { points } = handOf(readFileSync(resolve(ROOT, path)));
+        // The file's frame: the wrist at its origin, the arm along +z, across is x and the back of the hand +y.
+        const box: { x: [number, number]; y: [number, number] }[] = [];
+        for (let i = 0; i < points.length; i += 3) {
+          if (points[i + 2] < 0) continue;
+          const k = Math.floor(points[i + 2] / cut);
+          box[k] ??= { x: [Infinity, -Infinity], y: [Infinity, -Infinity] };
+          box[k].x = [Math.min(box[k].x[0], points[i]), Math.max(box[k].x[1], points[i])];
+          box[k].y = [Math.min(box[k].y[0], points[i + 1]), Math.max(box[k].y[1], points[i + 1])];
+        }
+        // The girth of each cut: how wide and how thick the skin is there.
+        const girth = Array.from(box.slice(0, ARM_MEASURED_HANDS * ARM_CUTS_A_HAND), (b, k) => { expect(b, `${path}: no point of the skin in cut ${k} of the arm`).toBeDefined(); return b.x[1] - b.x[0] + (b.y[1] - b.y[0]); });
+        const most = (from: number, to: number): number => { let at = from; for (let k = from; k < to; k += 1) if (girth[k] > girth[at]) at = k; return at; };
+        const least = (from: number, to: number): number => { let at = from; for (let k = from; k < to; k += 1) if (girth[k] < girth[at]) at = k; return at; };
+        expect(girth.length, `${path}: the arm runs on past its elbow`).toBe(ARM_MEASURED_HANDS * ARM_CUTS_A_HAND);
+        const fullest = most(0, ARM_FULLEST_WITHIN_HANDS * ARM_CUTS_A_HAND);
+        const wrist = least(0, fullest + 1);
+        const elbow = least(fullest, girth.length);
+        const upper = most(elbow, girth.length);
+        // The wrist comes first, then the fullest of the forearm, then the elbow, then the upper arm.
+        expect(wrist, `${path}: the wrist lies before the fullest of the forearm`).toBeLessThan(fullest);
+        expect(elbow, `${path}: the elbow lies behind the fullest of the forearm`).toBeGreaterThan(fullest);
+        expect(upper, `${path}: the upper arm lies behind the elbow`).toBeGreaterThan(elbow);
+        expect(girth[fullest] / girth[wrist] - 1, `${path}: the forearm fills from the wrist (girth ${girth[wrist]} to ${girth[fullest]})`).toBeGreaterThan(ARM_SWELLS);
+        expect(1 - girth[elbow] / girth[fullest], `${path}: the arm narrows to the elbow (girth ${girth[fullest]} to ${girth[elbow]})`).toBeGreaterThan(ARM_SWELLS);
+        expect(girth[upper] / girth[elbow] - 1, `${path}: the upper arm is fuller than the elbow (girth ${girth[elbow]} to ${girth[upper]})`).toBeGreaterThan(ARM_SWELLS);
+      }
+    }
+  });
+});
+
+/**
+ * The least share of the sheet's square that the faces of a hand's file fill: the file's own bound (MEASURED: 0.60
+ * in the full files and 0.56 in the rough ones; the unwrapping before this one filled 0.20 of its square).
+ */
+const SHEET_FILLED = 0.5;
+/**
+ * How far the place in the sheet of a point of a lighter skin may lie from the place of one of the nearest points
+ * of the full skin, as a share of the sheet's side; how many of the nearest points are asked; and the least share
+ * of a lighter skin's points that lie so near: the file's own bounds. Where islands of the unwrapping meet, a point
+ * lies in the sheet once an island, so the one nearest point may be the other island's (MEASURED on take 22's rough
+ * files: 0.72 of the points by the one nearest point, 0.95 by the nearest eight).
+ */
+const SAME_PLACE = 0.02;
+const SAME_PLACE_NEAREST = 8;
+const SAME_PLACE_SHARE = 0.9;
+const PNG_HEAD = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+describe('the sheet of the skin of the built hands', () => {
+  it('is one sheet, its colour and its height, found by the skin\'s name in the table of the hands\' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it', () => {
+    const w = new Walk();
+    const sheet = (record as unknown as { skinSheet: { material: string; sizePx: number; files: Record<string, { file: string; bytes: number; sha256: string }>; fill01: Record<string, unknown> } }).skinSheet;
+    const tableFile = resolve(ROOT, (record.tools as unknown as { table: { file: string } }).table.file);
+    const table = JSON.parse(readFileSync(tableFile, 'utf8')) as { maps: Record<string, { sizePx: number }> };
+    const entry = sheetsOf(table, sheet.material);
+    expect(entry, `the table names no sheet for ${sheet.material}`).not.toBeNull();
+    expect([entry?.normal, entry?.alpha]).toEqual([null, false]);
+    expect(Object.keys(sheet.files).sort()).toEqual(['colour', 'height']);
+    for (const kind of ['colour', 'height'] as const) {
+      const name = entry?.[kind];
+      expect(name, kind).toBe(sheet.files[kind].file);
+      const bytes = readFileSync(resolve(dirname(tableFile), name as string));
+      expect([...bytes.subarray(0, PNG_HEAD.length)]).toEqual(PNG_HEAD);
+      expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([sheet.sizePx, sheet.sizePx]);
+      expect(table.maps[sheet.material].sizePx).toBe(sheet.sizePx);
+      expect(bytes.length).toBe(sheet.files[kind].bytes);
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(sheet.files[kind].sha256);
+    }
+    for (const hand of HAND_NAMES) {
+      // The hands lie in the folder of that table: the look finds a model's sheets in the table beside it.
+      expect(dirname(resolve(ROOT, handFile(w.world, hand)))).toBe(dirname(tableFile));
+      const full = handOf(readFileSync(resolve(ROOT, handFile(w.world, hand))));
+      const fullPlaces = full.tableOf('TEXCOORD_0');
+      for (const path of [handFile(w.world, hand), ...Object.values(handFiles(w.world, hand))]) {
+        expect(dirname(resolve(ROOT, path))).toBe(dirname(tableFile));
+        const skinOf = path === handFile(w.world, hand) ? full : handOf(readFileSync(resolve(ROOT, path)));
+        expect(skinOf.materials, path).toEqual([sheet.material]);
+        const places = skinOf.tableOf('TEXCOORD_0');
+        expect(places, `${path}: no places in a sheet`).not.toBeNull();
+        if (places === null || fullPlaces === null) continue;
+        expect(places.wide).toBe(2);
+        let [least, most] = [Infinity, -Infinity];
+        for (const v of places.values) { if (v < least) least = v; if (v > most) most = v; }
+        expect(least, path).toBeGreaterThanOrEqual(0);
+        expect(most, path).toBeLessThanOrEqual(1);
+        let filled = 0;
+        for (let t = 0; t < skinOf.corners.length; t += 3) {
+          const [a, b, c] = [skinOf.corners[t] * 2, skinOf.corners[t + 1] * 2, skinOf.corners[t + 2] * 2];
+          filled += Math.abs((places.values[b] - places.values[a]) * (places.values[c + 1] - places.values[a + 1]) - (places.values[b + 1] - places.values[a + 1]) * (places.values[c] - places.values[a])) / 2;
+        }
+        expect(filled, `${path}: the share of the sheet's square its faces fill`).toBeGreaterThan(SHEET_FILLED);
+        expect(filled, path).toBeLessThanOrEqual(1);
+        if (skinOf === full) continue;
+        // A lighter skin lies on the full skin's places: one sheet serves both.
+        let same = 0;
+        for (let i = 0; i < skinOf.points.length; i += 3) {
+          const near: number[] = new Array<number>(SAME_PLACE_NEAREST).fill(Infinity);
+          const nearest: number[] = new Array<number>(SAME_PLACE_NEAREST).fill(-1);
+          for (let j = 0; j < full.points.length; j += 3) {
+            const far = (skinOf.points[i] - full.points[j]) ** 2 + (skinOf.points[i + 1] - full.points[j + 1]) ** 2 + (skinOf.points[i + 2] - full.points[j + 2]) ** 2;
+            if (far >= near[SAME_PLACE_NEAREST - 1]) continue;
+            let at = SAME_PLACE_NEAREST - 1;
+            while (at > 0 && near[at - 1] > far) { near[at] = near[at - 1]; nearest[at] = nearest[at - 1]; at -= 1; }
+            near[at] = far; nearest[at] = j / 3;
+          }
+          let apart = Infinity;
+          for (const j of nearest) {
+            if (j < 0) continue;
+            apart = Math.min(apart, Math.hypot(places.values[(i / 3) * 2] - fullPlaces.values[j * 2], places.values[(i / 3) * 2 + 1] - fullPlaces.values[j * 2 + 1]));
+          }
+          if (apart <= SAME_PLACE) same += 1;
+        }
+        expect(same / (skinOf.points.length / 3), `${path}: the share of its points that lie on the full skin's places`).toBeGreaterThan(SAME_PLACE_SHARE);
+      }
+    }
   });
 });

@@ -20,9 +20,13 @@ export interface Measures {
   ticks: number;
   feetMps: number; feetMps2: number; turnDegPerSecond: number; turnDegPerSecond2: number; headDegPerSecond: number; headDegPerSecond2: number;
   handMps: number; handMps2: number; leastHeadHandM: number; leastHandsM: number; leastWorldM: number; longestHeldSeconds: number; mostHeldBackM: number;
+  /** The ticks a hand is within performer.build.clearWorldM of the solid that the thing of its act lies within: counted and said, no fault. */
+  withinByActTicks: number;
 }
 
 const HAND_NAMES: readonly HandName[] = ['main', 'other'];
+/** A line of the motion watch as it was said, and whether it stands. */
+interface Said { line: string; stands: boolean }
 /** A hair for the sums of the floats and the rounding of the inputs. */
 const HAIR = 1e-9;
 
@@ -34,8 +38,23 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   const n = buildOf(world);
   const dt = world.tickSeconds;
   const faults: string[] = [];
-  const say = (tick: number, what: string): void => { if (faults.length < most) faults.push(`tick ${tick}: ${what}`); };
-  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0 };
+  // Every line as it is said; `faults` shows the first `most` of those that stand. A line said of a hand at a solid
+  // is taken back when its touching turns out to be the one its act has by the world's own shapes (see below).
+  const said: Said[] = [];
+  const say = (tick: number, what: string): Said => {
+    const line = { line: `tick ${tick}: ${what}`, stands: true };
+    said.push(line);
+    if (faults.length < most) faults.push(line.line);
+    return line;
+  };
+  const takeBack = (lines: Said[]): void => {
+    for (const line of lines) line.stands = false;
+    faults.length = 0;
+    for (const line of said) { if (faults.length >= most) break; if (line.stands) faults.push(line.line); }
+  };
+  /** The touchings that are open: a hand within clearWorldM of a solid, from its first tick on, with the lines said of it. */
+  const open = new Map<string, { named: boolean; byAct: boolean; lines: Said[] }>();
+  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0, withinByActTicks: 0 };
   // The round of the inputs is one part in roundTo: a rate made from two of them is off by that over a tick, a change of a rate by twice that.
   const grain = 4 / n.roundTo / dt / dt;
   let feetV: [number, number] | null = null;
@@ -147,12 +166,47 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     m.leastHandsM = Math.min(m.leastHandsM, between);
     if (!both && between < n.clearHandsM) say(tick, `the hands are ${between.toFixed(3)} m apart, under ${n.clearHandsM}`);
     const solids = [...world.ground.solids, ...movingNow.flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
-    for (const [name, p] of [['head', w.head.p], ['main hand', w.hands.main.p], ['other hand', w.hands.other.p]] as const) {
+    for (const solid of solids) {
+      const gap = clearOf(solid.shape, w.head.p);
+      m.leastWorldM = Math.min(m.leastWorldM, gap);
+      if (gap < n.clearWorldM) { say(tick, `the head is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`); break; }
+    }
+    // A hand within clearWorldM of a solid is a fault at every tick of it, but for one touching: the hand at the
+    // solid that the thing of its act itself lies within (the manager's addendum 009, rule 11: ring 1 on the sunken
+    // head in the deep pool; the lead's ruling of Dec 3, 2026, 8:04 AM MT). That touching is told as the watch of
+    // the touchings tells it (`touchWatch`): named once by the act the table could take while the hand was at what
+    // the scene hands in to reach for it, an act done with no tool, whose thing lies within that solid. Its ticks
+    // are counted, and the lines said of it before it was named are taken back. Every other touching stands.
+    let reaches: ReturnType<typeof reachAt> | null = null;
+    let acts: ReturnType<typeof actsFrom> | null = null;
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const seen = new Set<string>();
+      let told = false;
       for (const solid of solids) {
         const gap = clearOf(solid.shape, p);
         m.leastWorldM = Math.min(m.leastWorldM, gap);
-        if (gap < n.clearWorldM) { say(tick, `the ${name} is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`); break; }
+        if (gap >= n.clearWorldM) continue;
+        const key = `${hand} ${solid.id}`;
+        seen.add(key);
+        const t = open.get(key) ?? { named: false, byAct: false, lines: [] };
+        open.set(key, t);
+        if (!t.named) {
+          acts ??= [...actsFrom(world.table, was.walker.table.at), ...actsFrom(world.table, w.table.at)];
+          const offered = acts;
+          reaches ??= reachAt(world, state).filter((r) => offered.some((a) => a.verb === r.verb && a.thing === r.thing));
+          const at = reaches.find((r) => clearOf(r.shape, p) < n.clearWorldM);
+          if (at) {
+            t.named = true;
+            const tool = offered.some((a) => a.verb === at.verb && a.thing === at.thing && (a.needs?.inHand ?? []).length > 0);
+            t.byAct = !tool && clearOf(solid.shape, at.shape.centre) <= 0;
+            if (t.byAct) { m.withinByActTicks += t.lines.length; takeBack(t.lines); t.lines = []; }
+          }
+        }
+        if (t.byAct) { m.withinByActTicks += 1; continue; }
+        if (!told) { t.lines.push(say(tick, `the ${hand} hand is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`)); told = true; }
       }
+      for (const key of [...open.keys()]) if (key.startsWith(`${hand} `) && !seen.has(key)) open.delete(key);
     }
     before = inputs;
   };
@@ -278,4 +332,49 @@ export function skinWatch(rows: SkinRows | null): { measured: boolean; see: (was
       : `the skin of \`${l.creature}\` comes within ${l.clearM.toFixed(3)} m of the walker's body at the least, at tick ${l.tick} (drawn at ${l.ticks} ticks).`);
   };
   return { measured: rows !== null, see, least, faults, lines };
+}
+
+/**
+ * One run of a hand's own point inside the walk's column: the ticks, without a break, at which the point of a hand
+ * as the walk has it lies within the body the walk gives him (round, walk.bodyWidthM across, from his feet up to
+ * his head: `meetsBody` of src/walk/state.ts). `leastM` is the least distance of the point from the column's axis,
+ * `overFeetM` its height over his feet at that tick, `at` the table's state at that tick, `holds` what the hand held then.
+ */
+export interface InBody { hand: HandName; from: number; ticks: number; leastM: number; leastTick: number; overFeetM: number; at: string; holds: string | null }
+
+/**
+ * The watch of the hands against his own body (the lead's ruling of Dec 3, 2026, 9:48 PM MT: "the measure only, as
+ * a check that fails nothing: the ticks at which a hand's own point lies inside the walk's column, by run"). It is
+ * shown every tick and keeps the runs; it has no faults. Call `end` after the last tick.
+ */
+export function bodyWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; end: () => void; runs: InBody[]; ticks: Record<HandName, number>; seen: () => number; lines: () => string[] } {
+  const halfM = world.sources.config.walk.bodyWidthM / 2;
+  const runs: InBody[] = [];
+  const ticks: Record<HandName, number> = { main: 0, other: 0 };
+  const open = new Map<HandName, InBody>();
+  let seen = 0;
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const w = state.walker;
+    const slot = HANDS in state.slots ? slotOf<HandsSlot>(state, HANDS) : null;
+    seen += 1;
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const fromAxisM = Math.hypot(p[0] - w.feet[0], p[2] - w.feet[2]);
+      const within = fromAxisM <= halfM && p[1] >= w.feet[1] && p[1] <= w.head.p[1];
+      const run = open.get(hand);
+      if (!within) { if (run) { open.delete(hand); runs.push(run); } continue; }
+      ticks[hand] += 1;
+      const now = run ?? { hand, from: state.tick, ticks: 0, leastM: Infinity, leastTick: state.tick, overFeetM: 0, at: w.table.at, holds: null };
+      now.ticks += 1;
+      if (fromAxisM < now.leastM) { now.leastM = fromAxisM; now.leastTick = state.tick; now.overFeetM = p[1] - w.feet[1]; now.at = w.table.at; now.holds = slot?.hands[hand].holds ?? null; }
+      open.set(hand, now);
+    }
+  };
+  const end = (): void => { for (const run of open.values()) runs.push(run); open.clear(); runs.sort((a, b) => a.from - b.from || a.hand.localeCompare(b.hand)); };
+  const lines = (): string[] => {
+    const all = [...runs, ...open.values()].sort((a, b) => a.from - b.from || a.hand.localeCompare(b.hand));
+    const head = `a hand's own point inside the walk's column (round, ${halfM * 2} m across, from his feet to his head): the main hand at ${ticks.main} ticks, the other at ${ticks.other}, in ${all.length} runs, of ${seen} ticks; a measure, no fault.`;
+    return [head, ...all.map((r) => `  inside the column: the ${r.hand} hand, ticks ${r.from} to ${r.from + r.ticks - 1} (${r.ticks}): ${r.leastM.toFixed(3)} m from the axis at the least, at tick ${r.leastTick}, ${r.overFeetM.toFixed(3)} m over his feet, in \`${r.at}\`, ${r.holds === null ? 'the hand empty' : `\`${r.holds}\` in the hand`}.`)];
+  };
+  return { see, end, runs, ticks, seen: () => seen, lines };
 }

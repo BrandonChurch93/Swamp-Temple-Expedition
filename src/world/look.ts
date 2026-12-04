@@ -21,6 +21,11 @@ export interface LookNumbers {
   sky: GroupNumbers & { groundColour: Triple; awayFromSunColour: Triple };
   lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number; fogScatter: number; nearM: number };
   exposure: { byArea: Record<string, number>; easeSeconds: number };
+  /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
+  inside: {
+    shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>;
+    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; bounce01: number; bounceBelow01: number;
+  };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
   fog: {
@@ -52,7 +57,7 @@ export interface LookNumbers {
     rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; lichenUp: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
-    sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
+    sheets: { alphaCut01: number; anisotropy: number };
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
   };
@@ -62,7 +67,9 @@ export interface LookNumbers {
 export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
   /** How many times the look's one size of a lichen speck a speck measures on this surface (1: as everywhere), and what is added to the field the lichen grows from (0: as everywhere). */
-  lichenSizeTimes: number; lichenMore: number;
+  lichenSizeTimes: number; lichenMore: number; wetGloss01: number;
+  /** What the surface's own colour is multiplied by where the mesh's own tint (`_TINT`) is 1: red, green, blue; 1, 1, 1 leaves it. */
+  secondTint: Triple;
   /** How many times the look's one weight of a model's moss mask counts on this surface (1: as everywhere). */
   mossMaskTimes: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
@@ -175,6 +182,8 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   if (!sameSet(Object.keys(byArea), areaIds)) {
     throw new Error(`The look file gives an exposure to the areas ${Object.keys(byArea).join(', ') || 'none'}; world/layout.json has the areas ${areaIds.join(', ')}. Each area has one, and no other id.`);
   }
+  const inside = top.child('inside');
+  const alongByFire = inside.child('shaftAlongByFire');
   const tone = top.child('toneCurve');
   const grade = top.child('grade');
   const fog = top.child('fog');
@@ -193,7 +202,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), lichenSizeTimes: s.number('lichenSizeTimes'), lichenMore: s.number('lichenMore'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), lichenSizeTimes: s.number('lichenSizeTimes'), lichenMore: s.number('lichenMore'), wetGloss01: s.number('wetGloss01'), secondTint: s.triple('secondTint'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {
@@ -215,6 +224,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
     lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz'), fogScatter: lantern.number('fogScatter'), nearM: lantern.number('nearM') },
     exposure: { byArea, easeSeconds: exposure.number('easeSeconds') },
+    inside: {
+      shaftState: inside.text('shaftState'), openingKind: inside.text('openingKind'), shaftAlong: inside.triple('shaftAlong'),
+      shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),
+      shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
+      bounce01: inside.number('bounce01'), bounceBelow01: inside.number('bounceBelow01'),
+    },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
       shadowTint: grade.triple('shadowTint'), highlightTint: grade.triple('highlightTint'), saturation: grade.number('saturation'),
@@ -263,7 +278,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
-      sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
+      sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };

@@ -1374,6 +1374,16 @@ describe('the world on the page', () => {
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    // The record of that still names the model left out, with the reason; and so does the record of a frame of a take.
+    expect(missing.record.modelsLeftOut).toEqual([{ file: file('none'), why: expect.stringMatching(/404/) }]);
+    expect(lit.record.modelsLeftOut).toEqual([]);
+    const framed = await worldPage({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    const frame = await framed.page.evaluate(async (take) => {
+      await window.showcase.loadTake(take);
+      return window.showcase.frame(0);
+    }, TAKE);
+    expect(frame.kind).toBe('frame');
+    expect(frame.modelsLeftOut).toEqual(missing.record.modelsLeftOut);
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
@@ -1533,6 +1543,142 @@ describe('the world on the page', () => {
     expect(bare.record.camera).toBeNull();
     expect(bare.base64).toBe(before.base64);
     expect(bare.camera).toEqual(before.camera);
+  });
+
+  test('a still of the look sample is drawn without what the hands\' folder hands in, and its record names it; every other still and a frame of a take hold it as before', async () => {
+    const { HANDS_OUT_OF } = await import('./small-world/small-world.ts');
+    const [view, other] = Object.keys(CONFIG.views);
+    // The still of the view, of another view and of the view again, and after them the first frame of a take.
+    const drawn = async (query) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64 });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64 });
+        return out;
+      }, { views: [view, other, view], preset: START_PRESET });
+    };
+    // The small rig stands in for the hands: the seam is told its slot is theirs, as the site tells it of the hands' folder.
+    const rig = { [RIG_WORD.key]: RIG_WORD.untold };
+    const [without, others, again, frame] = await drawn({ ...rig, [HANDS_OUT_OF]: view });
+    const [held, othersHeld, , frameHeld] = await drawn(rig);
+    const [bare] = await drawn({});
+    // The rig shows in the view where nothing leaves it out.
+    expect(held.base64).not.toBe(bare.base64);
+    expect(held.record.handsLeftOut).toBeNull();
+    // The still of the look sample holds nothing of it: the same bytes as a page on which no such thing stands.
+    expect(without.base64).toBe(bare.base64);
+    expect(without.record.handsLeftOut).toEqual({ parts: [SMALL_RIG.part], words: 0, why: expect.stringMatching(/look sample[\s\S]*hands and tools are not drawn/) });
+    expect(again.base64).toBe(without.base64);
+    expect(again.record.handsLeftOut).toEqual(without.record.handsLeftOut);
+    // Every other view and the frames of a take hold it as before, also right after such a still.
+    expect(others.base64).toBe(othersHeld.base64);
+    expect(others.record.handsLeftOut).toBeNull();
+    expect(frame.base64).toBe(frameHeld.base64);
+    expect(frame.base64).not.toBe(bare.base64);
+    expect(frame.record.handsLeftOut).toBeUndefined();
+  });
+
+  test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still of the look sample on a walker standing at the camera\'s place in plan', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { viewCameras } = await import('../../src/build/view-cameras.ts');
+    const { eyesLookingAt } = await import('../../src/core/view-camera.ts');
+    const { yawOf } = await import('../../src/walk/geometry.ts');
+    const { HANDS_OUT_OF, CARRIED_WORD, CARRIED_AT, carriedOn, MODEL_WORD, VIEW_CAMERAS } = await import('./small-world/small-world.ts');
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `carried${MODEL_ENDING}`), sheetGlb({ colour: [0.9, 0.5, 0.1], normal: [0, 0, 1] }));
+    const [view, other] = Object.keys(CONFIG.views);
+    // A sheet that only a light can show, the flame of the small look by its group, and the small rig in the hands' place.
+    const lit = { [MODEL_WORD.key]: `${PUBLIC_DIR}/${folder}/carried${MODEL_ENDING}`, [LOOK_WORD.point]: CONFIG.look.lightGroups[3], [RIG_WORD.key]: RIG_WORD.untold };
+    // The still of the view and of another view, and after them the first frame of a take; after each, what the look was handed.
+    const drawn = async (query) => {
+      const { page } = await worldPage({ ...lit, ...query });
+      return page.evaluate(async ({ views, preset, seen }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64, seen: { ...window[seen] } });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64, seen: { ...window[seen] } });
+        return out;
+      }, { views: [view, other], preset: START_PRESET, seen: LOOK_SEEN });
+    };
+    const rgb = (one) => Buffer.from(one.base64, 'base64');
+    const mean = (bytes, of) => {
+      let sum = 0;
+      let all = 0;
+      for (let i = 0; i < bytes.length; i += 3) if (of(i)) { all += 1; sum += bytes[i]; }
+      return all === 0 ? 0 : sum / all;
+    };
+    // No folder hands a carried light in: the record has no such field, and the look is asked with the tick and the world alone.
+    const asToday = await drawn({});
+    for (const one of asToday) {
+      expect('carriedLight' in one.record).toBe(false);
+      expect(one.seen.lightsHanded).toBe(2);
+      expect(one.seen.carried).toBe('none');
+    }
+    const asTodayOut = await drawn({ [HANDS_OUT_OF]: view });
+    expect('carriedLight' in asTodayOut[0].record).toBe(false);
+    expect(asTodayOut[0].seen.lightsHanded).toBe(2);
+    // The rig hands one in, at the place where the small look's own flame stands: the look is handed that place, and the bytes are the same.
+    const carried = await drawn({ [CARRIED_WORD.key]: CARRIED_WORD.lit });
+    carried.forEach((one, i) => {
+      expect(one.seen.lightsHanded).toBe(3);
+      expect(one.seen.carried).toEqual(CARRIED_AT);
+      expect(one.base64).toBe(asToday[i].base64);
+    });
+    expect(carried[0].record.carriedLight).toEqual({ at: CARRIED_AT, from: expect.stringMatching(/state/) });
+    expect(carried[1].record.carriedLight).toEqual(carried[0].record.carriedLight);
+    // In the still of the look sample it rides on a walker standing where the still is drawn from: here the walker's own eyes.
+    const [out, othersOut, frameOut] = await drawn({ [CARRIED_WORD.key]: CARRIED_WORD.lit, [HANDS_OUT_OF]: view });
+    const { standing } = out.record.carriedLight;
+    expect(standing).toEqual({ x: out.record.drawnFrom.p[0], z: out.record.drawnFrom.p[2], yawDeg: expect.any(Number) });
+    expect(out.record.carriedLight).toEqual({ at: carriedOn(standing), from: expect.stringMatching(/standing at the camera's place in plan/), standing });
+    expect(out.seen.carried).toEqual(carriedOn(standing));
+    expect(out.record.carriedLight.at).not.toEqual(CARRIED_AT);
+    // The sheet is lit from there and no longer from before it: where the two stills differ, the flame before the sheet was the brighter.
+    const [near, far] = [rgb(asTodayOut[0]), rgb(out)];
+    const moved = (i) => near[i] !== far[i] || near[i + 1] !== far[i + 1] || near[i + 2] !== far[i + 2];
+    expect(mean(near, moved)).toBeGreaterThan(mean(far, moved) + 10);
+    // Every other still and the frames of a take have it from the state, also right after such a still.
+    expect(othersOut.record.carriedLight).toEqual({ at: CARRIED_AT, from: expect.stringMatching(/state/) });
+    expect(othersOut.base64).toBe(asToday[1].base64);
+    expect(frameOut.seen.carried).toEqual(CARRIED_AT);
+    expect(frameOut.base64).toBe(asToday[2].base64);
+    // None carried or lit: the look is handed null, and its flame is off.
+    const [dark] = await drawn({ [CARRIED_WORD.key]: CARRIED_WORD.out });
+    expect(dark.record.carriedLight).toEqual({ at: null, from: expect.stringMatching(/state/) });
+    expect(dark.seen.lightsHanded).toBe(3);
+    expect(dark.seen.carried).toBeNull();
+    const [lightless, lighted] = [rgb(dark), rgb(asToday[0])];
+    const flame = (i) => lightless[i] !== lighted[i] || lightless[i + 1] !== lighted[i + 1] || lightless[i + 2] !== lighted[i + 2];
+    expect(mean(lighted, flame)).toBeGreaterThan(mean(lightless, flame) + 10);
+    // From the camera of a judged view, as the layout carries it: the walker stands at the camera's x and z and faces as it looks.
+    const layout = JSON.parse(readFileSync(rootPath(...CONFIG.world.layout.path.split('/')), 'utf8'));
+    const { cameras } = viewCameras(CONFIG, layout);
+    const judged = Object.keys(cameras)[0];
+    const { page } = await worldPage({ ...lit, [VIEW_CAMERAS]: '1', [CARRIED_WORD.key]: CARRIED_WORD.lit, [HANDS_OUT_OF]: judged });
+    const record = await page.evaluate((still) => window.showcase.still(still), judged);
+    const camera = cameras[judged];
+    const stands = record.carriedLight.standing;
+    expect([stands.x, stands.z]).toEqual([camera.p[0], camera.p[2]]);
+    // The heading is worked out on the page: the same as here but for the last place of the number.
+    expect(stands.yawDeg).toBeCloseTo(yawOf(eyesLookingAt(camera.p, camera.lookAt).q), 9);
+    expect(Object.keys(stands).sort()).toEqual(['x', 'yawDeg', 'z']);
+    expect(record.carriedLight.at).toEqual(carriedOn(stands));
+    expect(record.handsLeftOut.parts).toEqual([SMALL_RIG.part]);
   });
 
   test('a still of a view that names a state is drawn of the world in that state: made anew from the state\'s preset, at its tick; the page\'s own run stands as it was after it; a state that cannot be reached stops the still', async () => {
@@ -1808,15 +1954,23 @@ describe('the world on the page', () => {
     // A surface the look has no material for: the model is not drawn, and the look's own words say why.
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
+    // The still's own record names each model left out of its picture, with the reason; a picture that holds them all names none.
+    expect(undressed.record.modelsLeftOut).toEqual([{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }]);
+    expect(painted.record.modelsLeftOut).toEqual([]);
+    expect(bare.record.modelsLeftOut).toEqual([]);
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
     // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
     // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
     const late = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.late });
     expect(late.rgb.equals(painted.rgb)).toBe(true);
     expect(late.scene.modelsDrawn.lookWithout).toEqual([]);
+    expect(late.record.lookLeftOut).toEqual([]);
     // A load of the look's that fails: the page shows what the look says it lacks, and the model wears what the look gave it first.
     const lost = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.lost });
     expect(lost.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [], lookWithout: [LOST] });
+    // The still's own record names it too, beside the models left out: the model is drawn, so it is none of those.
+    expect(lost.record.lookLeftOut).toEqual([LOST]);
+    expect(lost.record.modelsLeftOut).toEqual([]);
     const [lr, lg] = mean(lost.rgb, sheet);
     expect(lr).toBeGreaterThan(lg + 100);
     // A light from one place, by its group: the flame in front of the sheet lights it.
@@ -1826,6 +1980,58 @@ describe('the world on the page', () => {
     // The grade is the look's: half the exposure, a darker frame.
     const graded = await drawn({ [LOOK_WORD.grade]: '0.5' });
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
+  });
+
+  test('the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at a mild contrast, at a stronger one and at the look file\'s own where that is over 1', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The two contrasts and the colour are the tests' own: the mild one is the number the look file held on Dec 3,
+    // 2026 when the dark water was cut to black, and the test does not hang on what the look file holds now. The
+    // look file's own number, read by code, is 1 or more, and is turned too where it is over 1.
+    const contrast = JSON.parse(readFileSync(rootPath(...CONFIG.look.file.split('/')), 'utf8')).grade.contrast;
+    expect(contrast).toBeGreaterThanOrEqual(1);
+    const MILD = 1.04;
+    const STRONGER = 1.5;
+    // Linear light, as the dark water of the world's start has it: red over green over blue, all three small.
+    // Through the filmic curve the green and the blue lie under the 0.02 that a straight line about the middle
+    // takes from every channel at the mild contrast, and the red over it.
+    const DARK = [0.06, 0.025, 0.012];
+    const drawn = async (query) => {
+      const { page, said } = await worldPage(query);
+      const pixels = await page.evaluate(async (still) => {
+        await window.showcase.still(still);
+        return window.showcase.pixels().base64;
+      }, Object.keys(CONFIG.views)[0]);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
+      return Buffer.from(pixels, 'base64');
+    };
+    // Where the drawer alone leaves black, the look's sky stands: the colour of the test, through the last pass.
+    const bare = await drawn({});
+    const sky = [];
+    for (let i = 0; i < bare.length; i += 3) if (bare[i] === 0 && bare[i + 1] === 0 && bare[i + 2] === 0) sky.push(i);
+    // MEASURED Dec 3, 2026 at 320 by 180: 22741 of 57600 pixels; the bound is a quarter of the frame.
+    expect(sky.length).toBeGreaterThan(bare.length / 3 / 4);
+    const least = (rgb) => [0, 1, 2].map((c) => Math.min(...sky.map((i) => rgb[i + c])));
+    const most = (rgb) => [0, 1, 2].map((c) => Math.max(...sky.map((i) => rgb[i + c])));
+    const at = (k) => drawn({ [LOOK_WORD.draws]: '1', [LOOK_WORD.sky]: DARK.join(','), [LOOK_WORD.grade]: '1', ...(k === null ? {} : { [LOOK_WORD.contrast]: String(k) }) });
+    const plain = await at(null);
+    // With no contrast the colour holds light in all three channels, red over green over blue.
+    expect(Math.min(...least(plain))).toBeGreaterThan(0);
+    expect(least(plain)[0]).toBeGreaterThan(most(plain)[1]);
+    expect(least(plain)[1]).toBeGreaterThan(most(plain)[2]);
+    // A contrast of 1 leaves it as it is, byte for byte.
+    expect((await at(1)).equals(plain)).toBe(true);
+    for (const k of [...new Set([MILD, STRONGER, contrast])].filter((k) => k > 1)) {
+      const turned = await at(k);
+      // It is another picture: the contrast reached the last pass.
+      expect(turned.equals(plain), `contrast ${k}`).toBe(false);
+      // No channel is cut to nothing, and the three keep their order.
+      expect(Math.min(...least(turned)), `contrast ${k}: the least of each channel over the sky ${least(turned)}`).toBeGreaterThan(0);
+      expect(least(turned)[0], `contrast ${k}`).toBeGreaterThan(most(turned)[1]);
+      expect(least(turned)[1], `contrast ${k}`).toBeGreaterThan(most(turned)[2]);
+      // Under the middle a contrast over 1 makes a dark colour darker, and never brighter.
+      for (let c = 0; c < 3; c += 1) expect(most(turned)[c], `contrast ${k}, channel ${c}`).toBeLessThanOrEqual(most(plain)[c]);
+    }
   });
 
   test('a built model that names a file for a tier is drawn from the file of the page\'s tier, and from the new tier\'s once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier\'s file that is not there is said by its own name', async () => {
