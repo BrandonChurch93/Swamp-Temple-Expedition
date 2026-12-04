@@ -16,6 +16,8 @@
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
 //              again by itself and strikes again; the cues of those beats are then set off from here.
+//              A strike that began with no step back, and that the table's step back joins midway, leaves the
+//              cues of the stand-off to the table's row: they come once, with the act.
 //   flinches   the act `light spider`, which this system reports: the lantern held up to it while it is reared.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
 //
@@ -48,7 +50,8 @@ function dropCues(world: World): { strain: string[]; lands: string[] } {
 
 /** A new action, from the tick it begins: it leads on from the carry the body has now. */
 function begin(slot: SpiderSlot, action: SpiderAction, tick: number, n: SpiderNumbers, more: Partial<SpiderSlot> = {}): SpiderSlot {
-  return { ...slot, own: false, catches: false, ...more, action, since: tick, from: carryAt(slot, tick, n) };
+  const { told: _told, ...rest } = slot;
+  return { ...rest, own: false, catches: false, ...more, action, since: tick, from: carryAt(slot, tick, n) };
 }
 
 /** Up in the webs, whole: as before the webs are cut, and as after a set-back. */
@@ -204,9 +207,13 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
     }
     case 'strike': {
       if (slot.catches && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
+      // The table's step back joins a strike that began without it: the row sets off the cues of the stand-off with
+      // the act, at this tick, and the spider sets off none as the strike ends (addendum 006, C13: once for each
+      // time it stands off; the lead's ruling n2310 of Dec 4, 2026).
+      if (slot.catches && at === n.states.opening && was !== n.states.opening) now = { ...now, told: true };
       if (t < n.strikeTicks) return now;
-      // A strike the table did not carry (no step back went with it) sets off the stand-off's cues from here.
-      if (slot.catches) cue(ctx, SPIDER_DOES.standsOff, pose.p);
+      // A strike the table did not carry (no step back went with it, at its start or midway) sets off the stand-off's cues from here.
+      if (slot.catches && !now.told) cue(ctx, SPIDER_DOES.standsOff, pose.p);
       return begin(now, 'standOff', tick, n);
     }
     case 'standOff': {

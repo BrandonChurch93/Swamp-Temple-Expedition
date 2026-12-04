@@ -63,6 +63,8 @@ export interface SpiderSlot {
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
   catches: boolean;
+  /** Set on a strike that began with no step back of the table's, once that step back has joined it midway: the table's row has set off the cues of the stand-off with the act, and the spider sets off none as the strike ends. Left out otherwise. */
+  told?: true;
   /** The body's standing place: the middle of the body, and its heading. */
   body: { p: Vec3; yawDeg: number };
   /** How far it has come up the hall from where it landed, in metres. */
