@@ -1977,6 +1977,14 @@ describe('the world on the page', () => {
     const flame = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group });
     expect(flame.scene.modelsDrawn.lightGroups).toEqual([group]);
     expect(mean(flame.rgb, sheet)[0]).toBeGreaterThan(40);
+    // The flame's least distance (`leastM` of a light from one place): left out or 0, the same bytes; at a metre,
+    // twice the half metre the flame stands from the sheet, the sheet is lit as if the flame stood a metre off:
+    // less, and still lit.
+    const leastNone = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group, [LOOK_WORD.least]: '0' });
+    expect(leastNone.rgb.equals(flame.rgb)).toBe(true);
+    const leastOne = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.point]: group, [LOOK_WORD.least]: '1' });
+    expect(mean(leastOne.rgb, sheet)[0]).toBeLessThan(mean(flame.rgb, sheet)[0] - 10);
+    expect(mean(leastOne.rgb, sheet)[0]).toBeGreaterThan(mean(plain.rgb, sheet)[0] + 10);
     // The grade is the look's: half the exposure, a darker frame.
     const graded = await drawn({ [LOOK_WORD.grade]: '0.5' });
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);

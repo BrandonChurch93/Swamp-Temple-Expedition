@@ -223,11 +223,14 @@ export interface BoneSet {
  *   far   light from far off, like the sun: `to` points from the world at the light.
  *   dome  soft light from all round: the colour from above and the colour from below.
  *   point light from one place, like a flame: `at` in the world, in metres; it reaches `reachM` and no further.
+ *         `leastM`, where it is given and over 0: a surface nearer the light than that is lit as if it stood
+ *         `leastM` away. The distance is held from below before the fall with its square; the fade to the reach
+ *         reads the true distance. Left out or 0: the light as it was before the field was.
  */
 export type GroupLight =
   | { kind: 'far'; to: Vec3; colour: Vec3; strength: number }
   | { kind: 'dome'; above: Vec3; below: Vec3; strength: number }
-  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number };
+  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number; leastM?: number };
 
 /** The light at a tick, by the name of its group (`look.lightGroups` of the config). A group left out is off. */
 export type Lights = Readonly<Record<string, GroupLight>>;
