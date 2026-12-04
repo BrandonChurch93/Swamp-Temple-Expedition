@@ -324,6 +324,7 @@ def trunk(s, part, rng):
             row.append(tuple(p)); uvr.append((j / segs * U, (y - y_bot) / T['uvTileM'])); cr.append(mask(p, n, T['rootMoss'] * clamp(n.y * 2.0) * clamp(1 - (y - WATER_Y) / Hb))[:2] + (hollow(y, th),))
         P.append(row); UV.append(uvr); C.append(cr)
     for i in range(len(P) - 1): sh.grid(P[i:i + 2], UV[i:i + 2], C[i:i + 2], tuple(centre((ys[i] + ys[i + 1]) / 2)))
+    if T.get('limbShape'): print('TRUNKLINE', json.dumps({'part': part, 'pts': [[round(v, 4) for v in centre(y_)] for y_ in ys if y_ >= WATER_Y], 'rad': round(Rt, 4)}))  # for the same measure: the trunk's middle line and its least girth
     # Limbs, and what hangs from them.
     M = SH['moss']; msh = shape(part.rsplit('.', 1)[0] + '.hanging-moss', 'hanging-moss')
     mcards = SHEETS['cards'].get('hanging-moss', {}).get('cards') if M['cards'] else None
@@ -365,7 +366,9 @@ def trunk(s, part, rng):
                 fp = [pts[i0] + go * (Lf * j / m) + Vector((0, -LS['forkDroop'] * Lf * (j / m) ** 2, 0)) + Vector((0.08 * nz(kf, j * 0.4, 1), 0.06 * nz(1, kf, j * 0.4), 0.08 * nz(j * 0.4, 2, kf))) * (j / m) for j in range(m + 1)]
                 fr = [rad[i0] * LS['forkRadiusOfLimb'] * (1 - (1 - LS['forkTipOfBase']) * (j / m) ** 0.8) for j in range(m + 1)]
                 tube(sh, fp, fr, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=LS.get('bark'))
+                print('LIMB', json.dumps({'part': part, 'fork': True, 'pts': [[round(v, 4) for v in p] for p in fp], 'rad': [round(r_, 4) for r_ in fr]}))  # for a measure by code (look_builder, Dec 4, 2026, 11:40 AM MT): where a limb lies
         # limbLump (a trunk of another unit, the lead's note n2440, point 4): a limb is no true round, it has the knots and flats of the trunk it grows from.
+        if LS: print('LIMB', json.dumps({'part': part, 'fork': False, 'pts': [[round(v, 4) for v in p] for p in pts], 'rad': [round(r_, 4) for r_ in rad]}))
         tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=(LS or {}).get('bark')); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
         run = rng.uniform(0.5, 1.0)
         while run < Ln:
