@@ -41,7 +41,7 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 
 7. `contract.ts` 209 to 238 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
    fitted, a hit landed); the table steps at once and the result says whether it held. `setBack(by)` asks for the
-   set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries, and the cues of a row marked `cuesLater` (`types.ts`) when its change happens. `table()` is the table's state now.
+   set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries, and the cues of a row marked `cuesLater` (`types.ts`) when its change happens: a mechanism's row, or a creature's beat (the spider's stand-off, whose cue the spider gives from its body as each stand-off begins; the row keeps the cue's id for it). `table()` is the table's state now.
 8. `contract.ts` 195 to 207 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
 9. `contract.ts` 240 to 251 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
