@@ -23,10 +23,12 @@ export interface CardRow { uv: number[]; px: number[] }
  * the bake laid one. `sizePx` is the side of the colour sheet (width and height where the sheet is no square),
  * `reliefSizePx` that of the normal map and the height where it differs. `alpha`: the colour sheet's alpha cuts
  * the shape (a card). `from`: the generated picture the sheets were made out of, in `pipeline/generated/<unit>/`.
+ * `sheetsOf`: the surface whose sheets this one wears (its row names the same files): a second surface of the same
+ * stuff, which the look dresses apart by its name.
  */
 export interface MapRow {
   colour?: string; normal?: string; height?: string; alpha?: boolean; sizePx: number | number[]; reliefSizePx?: number;
-  tileM?: number[]; reliefM?: number; bytes: { colour?: number; normal?: number; height?: number }; from?: string; cards?: CardRow[]; reads: string;
+  tileM?: number[]; reliefM?: number; bytes: { colour?: number; normal?: number; height?: number }; from?: string; sheetsOf?: string; cards?: CardRow[]; reads: string;
 }
 
 /** The bake's table. */
