@@ -216,10 +216,27 @@ def skin_sheet(hand, root, under, models, lighter, config):
             if 'unwrap' not in rec: raise SystemExit('%s: the record of the %s hand says nothing of its unwrapping' % (under_take, side))
             (fills if tier is None else fills.setdefault(tier, {}))[key] = rec['unwrap']['fill01']
     table = json.load(open(path))
+    # The smaller copies a tier of the page reads (the record's lighterPx, by the tier's name): made from the sheet itself as it
+    # lies in the folder, and named in the folder's table for the tier's own files alone (mapsByFile, src/world/maps.ts).
+    from PIL import Image
+    smaller = {}; by_file = {name: rows for name, rows in table.get('mapsByFile', {}).items() if row['material'] not in rows}
+    for tier, px in (row.get('lighterPx') or {}).items():
+        if tier not in lighter: raise SystemExit('the sheet names a smaller copy for the tier %s, for which hands.build.lighterModels names no file' % tier)
+        if not px < row['sizePx']: raise SystemExit('the copy of the sheet for the tier %s is %d px a side, the sheet %d: it is no smaller' % (tier, px, row['sizePx']))
+        copies = {}
+        for k in SKIN_SHEETS:
+            name = row[k].replace('.png', '.%s.png' % tier)
+            with Image.open(os.path.join(folder, row[k])) as picture: picture.resize((px, px), Image.LANCZOS).save(os.path.join(folder, name), format='PNG', optimize=True)
+            copies[k] = dict(facts(os.path.join(folder, name)), file=name)
+        smaller[tier] = {'sizePx': px, 'files': copies}
+        for key in ('handRight', 'handLeft'):
+            by_file.setdefault(os.path.basename(lighter[tier][key]), {})[row['material']] = dict({k: copies[k]['file'] for k in SKIN_SHEETS}, sizePx=px, bytes={k: copies[k]['bytes'] for k in SKIN_SHEETS}, of=OF_HAND)
+    if by_file: table['mapsByFile'] = by_file
+    elif 'mapsByFile' in table: del table['mapsByFile']
     table['maps'][row['material']] = dict({k: row[k] for k in SKIN_SHEETS}, sizePx=row['sizePx'], bytes={k: files[k]['bytes'] for k in SKIN_SHEETS},
                                          wornBy=skins_of(os.path.join(hand, 'hand-right.glb')), of=OF_HAND, reads=row['reads'])
     dump(table, path)
-    return {'material': row['material'], 'sizePx': row['sizePx'], 'files': files, 'fill01': fills,
+    return {'material': row['material'], 'sizePx': row['sizePx'], 'files': files, 'smaller': smaller, 'fill01': fills,
             'note': 'The skin\'s own sheet (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands\' files; its row stands in that folder\'s table under maps, by the material\'s name, and the look reads it there. fill01: the share of the sheet\'s square the faces of each file fill, as the bake measured it.'}
 
 def hand_in(hand, root, under, models, lighter, branch, commit, was, config):

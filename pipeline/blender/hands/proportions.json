@@ -42,7 +42,10 @@
   },
   "sheet": {
    "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py alone (sheet) and read by the look by the material's name. Every length is in metres on the skin. height: the net of fine furrows (cells cellM wide, their furrows cellSoft of a cell wide, cell01 of the height), the wider lines (lineM, lineSoft, line01), the rest a fine unevenness grainM wide; depth01 is how much of the picture's range the whole relief takes, from 1 down; bendM and bendByM bend the net so that no cell is regular. colour: the look's own two colours of the surface, the darker by furrow01 where the height is 0; patches patchM wide lean cooler or warmer by the two multipliers; marks markM apart, markShare of them drawn, each markSize of that wide, darken to markTone. The builder's starting numbers, by eye from the working renders.",
-   "sizePx": 1024,
+   "sizePx": 2048,
+   "sizePxNote": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). 2,048 pixels a side (was 1,024): a pixel of the sheet is about a third of a millimetre on the skin, and a hair half a millimetre wide can be drawn as a hair. MEASURED, Dec 4, 2026, take 46: the colour and the height together are under 8 MB, each file under the 10 MB of repo.hostedFileMaxMb in config/showcase.json; RECIPE.md gives the bytes.",
+   "lighterPx": {"rough": 1024},
+   "lighterPxNote": "The side of the smaller copy of the sheet a tier of the page reads, by the tier's name (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, point 2: 2,048 px at the film tier, smaller copies at the other tiers). handin.py makes each copy from the sheet itself and names it for the tier's own files in the folder's table (mapsByFile); a tier that is drawn from the full file reads the full sheet.",
    "marginPx": 6,
    "bendM": 0.004,
    "bendByM": 0.0012,
@@ -105,11 +108,11 @@
      "share": 0.55
     },
     "hollow": {
-     "share": 0.7,
+     "share": 0.9,
      "tint": [
-      0.8,
-      0.74,
-      0.72
+      0.72,
+      0.65,
+      0.62
      ]
     },
     "under": {
@@ -134,37 +137,38 @@
       0.56
      ],
      "lessUnder": 0.35,
-     "rise": 0.6,
+     "rise": 0.9,
      "share": 0.9,
      "tint": [
       0.66,
       0.8,
       0.9
      ],
-     "tone": {"wide01": 0.34, "share": 0.38, "tint": [0.8, 0.88, 0.93], "armFadeAt": [-0.2, -0.85]},
+     "tone": {"wide01": 0.3, "share": 0.85, "tint": [0.6, 0.78, 0.88], "armFadeAt": [-0.2, -0.85]},
      "toneNote": "Hand take 44 (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 5; the fault named by the builder at 10:32 AM MT: the sheet was an even ground with marks drawn hard upon it). In the colour a vein is a wide, soft, faint shade (tone: how wide of its cell, how much of the tint is laid on, the tint) and thins out up the arm: whole from armFadeAt[0] hands behind the wrist toward the hand, gone at armFadeAt[1] (negative is behind the wrist). With the lantern held up the veins stood as a grey net over the whole forearm. share and tint above are no longer read; the height keeps its veins as they were (wide01, rise)."
     },
     "hair": {
-     "acrossM": 0.0022,
-     "alongM": 0.012,
-     "wide01": 0.36,
+     "acrossM": 0.0013,
+     "alongM": 0.014,
+     "wide01": 0.3,
      "drawn": 0.85,
-     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.5}, {"turnDeg": -21, "long01": 0.6, "drawn": 0.42}, {"turnDeg": 34, "long01": 0.38, "drawn": 0.3}],
-     "least": 0.2,
+     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.55}, {"turnDeg": -21, "long01": 0.8, "drawn": 0.45}, {"turnDeg": 34, "long01": 0.6, "drawn": 0.3}],
+     "least": 0.5,
      "thickM": 0.035,
      "thickFrom": 0.3,
      "thickTo": 0.7,
-     "thinnest": 0.3,
+     "thinnest": 0.55,
      "setsNote": "Hand take 44 (the same note and fault): the hairs stood as even dashes of one length. They are drawn in sets: every hair of a set lies turned by turnDeg from the arm's length and is long01 of alongM long, and drawn of its cells carry a hair; each hair has a strength of its own between least and 1; and the hairs stand thick and thin in patches thickM wide (thinnest of their strength in the thin ones). drawn above is no longer read.",
+     "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). No hair was seen at an arm's length. The hairs are finer and longer (acrossM was 0.0022, alongM 0.012, wide01 0.36), more of the cells carry one (sets: drawn was 0.5, 0.42, 0.3; long01 was 1, 0.6, 0.38), none is fainter than half (least was 0.2, thinnest 0.3), they are laid on darker (share was 0.5, tint [0.62, 0.5, 0.42]) and they thin out sooner on the back of the hand (fadeAt was [0.1, 0.45]). The veins' shade in the colour is stronger (vein.tone: wide01 was 0.34, share 0.38, tint [0.8, 0.88, 0.93]) and their rise in the height is 0.9 (was 0.6); the hollows between the cords are darker (hollow: share was 0.7, tint [0.8, 0.74, 0.72]).",
      "fadeAt": [
-      0.1,
-      0.45
+      0.0,
+      0.36
      ],
-     "share": 0.5,
+     "share": 0.62,
      "tint": [
-      0.62,
       0.5,
-      0.42
+      0.37,
+      0.29
      ]
     },
     "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
@@ -815,7 +819,7 @@
    "thumb01Note": "Hand take 30: how much of the wrinkles over a knuckle, and of their tone and their mark in the sheet, the thumb's two knuckles keep. In the shut hand the thumb is bent round the grip and the skin over its knuckles is drawn smooth; whole, the wrinkles read as a dark knot there."
   },
   "tendon": {
-   "height": 0.0045,
+   "height": 0.008,
    "wide": 0.019,
    "from": [
     0.0,
@@ -826,6 +830,7 @@
     0.3
    ],
    "endBeforeKnuckle": 0.05,
+   "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). The cords on the back of the hand stand higher: height was 0.0045. This is in the skin's shape, not in the sheet.",
    "note": "The tendons on the back of the hand: low soft cords, not grooves, and no two alike. `each` gives a finger's cord its share of the height and of the width, how far it bows aside on its way (in hands, + toward the little finger), and where along its way it has faded out (0 at the wrist, 1 at its end before the knuckle).",
    "each": {
     "index": {
@@ -957,8 +962,9 @@
      0.115,
      -0.07
     ],
-    "height": 0.022,
-    "wide": 0.05
+    "height": 0.032,
+    "wide": 0.05,
+    "take46Note": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): the skin read smooth as wax from the walker's own eyes). The bone at the wrist stands higher, so that it is seen as a bump on the little finger's side: height was 0.022. This is in the skin's shape, not in the sheet."
    },
    "cords": {
     "across": [
@@ -984,8 +990,18 @@
    "least": 0.4,
    "most": 1.4
   },
+  "thin": {
+   "note": "How thin the body is under a point of the skin, one number a point, in the file as the attribute named here: 0 thick, 1 thin (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, point 1: the fingers' edges, the web of the thumb, the ear of the fist; the look's skin reads it for the carried light passing through the thin parts). build.py (thinness) crosses the body inward from each point, straight against its normal and along four rays leaned leanDeg from it, starting startIn inside the skin, and keeps the shortest way through: thin or less is 1, thick or more is 0, soft between. Lengths are shares of the hand's length. The builder's starting numbers, hand take 46.",
+   "attribute": "_THIN",
+   "leanDeg": 40,
+   "startIn": 0.002,
+   "thin": 0.03,
+   "thick": 0.11
+  },
   "normalMap": {
-   "note": "A TRIAL, not in a handed-in file yet (build.py --normal-map 1): the relief that folding the triangles away takes out of the skin, read from the fine skin onto the folded skin's unwrapping as a normal map in the frame of its tangents. sizePx is the picture's side; cage and ray are how far outside the folded skin the reading starts and how far it looks for the fine skin, each a share of the hand's length; a tier of the page has its own under tiers, since its skin lies farther from the fine one. The builder's starting numbers.",
+   "note": "From hand take 46 the table says which file keeps one: made, false for the full file and true under tiers.rough (build.py --normal-map 1 or 0 on the line overrules it for a trial): the relief that folding the triangles away takes out of the skin, read from the fine skin onto the folded skin's unwrapping as a normal map in the frame of its tangents. sizePx is the picture's side; cage and ray are how far outside the folded skin the reading starts and how far it looks for the fine skin, each a share of the hand's length; a tier of the page has its own under tiers, since its skin lies farther from the fine one. The builder's starting numbers.",
+   "madeNote": "Hand take 46 (the lead's note n2484 of Dec 4, 2026, 1:53 PM MT, point 2 (a): let the normal map out from behind its flag for this take). MEASURED on take 46, Dec 4, 2026: the page reads a height sheet as relief only on a surface that has no normal map (three's own rule), so a map inside the file switches the relief of the skin's height sheet off; in the full file the map is flat nearly everywhere, since its triangles carry the relief themselves, and it costs 144,980 bytes a side; in the rough file it carries the knuckles and the cords that 7,492 triangles cannot, and costs 433,972 bytes a side. So from this take no flag stands before it (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, point 2): the table decides, the rough files keep one and the full files none, until the lead rules otherwise; made: true here puts it into the full files too.",
+   "made": false,
    "name": "normal",
    "sizePx": 1024,
    "samples": 1,
@@ -994,6 +1010,7 @@
    "marginPx": 4,
    "tiers": {
     "rough": {
+     "made": true,
      "cage": 0.05,
      "ray": 0.1
     }

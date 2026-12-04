@@ -347,6 +347,28 @@ def tone(hand, crease, nail, knuckle, hollow, between):
     att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
     return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean())}
 
+def thinness(hand):
+    """How thin the body is under a point of the skin, one number a point, in the file as the attribute the table
+    names (0 thick, 1 thin: the fingers' edges, the web of the thumb, the ear of the fist; the look lets the carried
+    light pass through the thin parts by it). From each point the body is crossed inward, straight against the
+    point's normal and along the rays leaned from it, to where each ray leaves the skin again; the shortest way
+    through is the body's thickness there. A ray that leaves through the arm's open end finds nothing: thick."""
+    from mathutils.bvhtree import BVHTree
+    T = P['detail']['thin']; me = hand.data; n = len(me.vertices)
+    me.calc_loop_triangles()
+    tree = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [tuple(t.vertices) for t in me.loop_triangles])
+    lean = math.radians(T['leanDeg']); start = m(T['startIn']); far = m(T['thick']) * 4
+    through = np.full(n, far)
+    for v in me.vertices:
+        inward = -v.normal; side = inward.orthogonal().normalized(); other = inward.cross(side)
+        ways = [inward] + [(inward * math.cos(lean) + (side * math.cos(k * math.pi / 2) + other * math.sin(k * math.pi / 2)) * math.sin(lean)).normalized() for k in range(4)]
+        for way in ways:
+            hit = tree.ray_cast(v.co + inward * start, way, far)
+            if hit[0] is not None and hit[3] + start < through[v.index]: through[v.index] = hit[3] + start
+    value = 1 - sstep(m(T['thin']), m(T['thick']), through)
+    att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
+    return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean()), 'thinPoints01': float((value > 0.5).mean())}
+
 def thin(hand):
     """Folds away the triangles that carry the least shape, down to the share proportions.json names; the masks and the tone go with their points."""
     tier = flag('tier')            # the lighter file of a tier of the page: the same hand with the share of triangles proportions.json names for it
@@ -519,7 +541,7 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', 1.0, colour, K['colour']['overAll'])          # the sheet's mean colour held where it was before the marks changed
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
-    os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}
+    os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'lighterPx': K.get('lighterPx', {}), 'bytes': {}, 'reads': K['reads']}
     for kind, sock, space in (('colour', colour, 'sRGB'), ('height', relief, 'Non-Color')):
         img = bpy.data.images.new(P['material'] + '.' + kind, px, px, alpha=False); img.colorspace_settings.name = space
         t = node('ShaderNodeTexImage'); t.image = img; N.active = t
@@ -777,9 +799,10 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease, nail, knuckle, between = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow, between)
+    crease, nail, knuckle, between = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow, between); made_thin = thinness(hand)
     fine = None
-    if flag('normal-map') and flag('out'):       # a trial until the take is chosen: asked for by name, not made otherwise
+    N = P['detail']['normalMap']; made = dict(N, **N.get('tiers', {}).get(flag('tier'), {})).get('made', False)       # the table says which file of the take keeps one (`made`, a tier's own under `tiers`)
+    if flag('normal-map', '1' if made else '0') == '1' and flag('out'):       # `--normal-map 1` or `0` on the line overrules the table, for a trial
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
     made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
@@ -804,6 +827,7 @@ def main():
     if made_normal: record['normalMap'] = made_normal
     record['unwrap'] = dict(laid, note='TEXCOORD_0 as this file holds it: the share of the sheet\'s square its faces fill, and the least and the most of its places before the triangles were folded away.')
     if made_sheet: record['sheet'] = made_sheet
+    record['thin'] = dict(made_thin, note='As the bake made it on the fine skin, before its triangles were folded away: 0 thick, 1 thin.')
     record['tone'] = dict(made_tone, note='As the bake made it on the fine skin, before its triangles were folded away; handin.py reads it back out of each file.')
     print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks', 'tone', 'unwrap')}))
     print('POSES', json.dumps(record['poses']))
