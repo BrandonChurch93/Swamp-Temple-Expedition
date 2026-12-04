@@ -306,6 +306,63 @@ export function waveCuesBetween(wasM: number, boatM: number, world: World): { cu
   return waveCues(world).flatMap((cue, i) => (i < now.length && !was[i] && now[i] ? [{ cue, p: places[i] }] : []));
 }
 
+/** The names, in the sound list, of the two cues of a block that lands: on a floor, and in water. The walk's table finds a cue by its name (addendum 006, rule 10), and so does this. */
+const BLOCK_ON_FLOOR = 'Block falls and breaks on the floor';
+const BLOCK_INTO_WATER = 'Block falls into water';
+
+/**
+ * The cues of a block that lands, by their ids in the sound list: the two of the names above, each a cue of a row
+ * of the walk's table whose cues the walk leaves to this system at its own events (`cuesAtEvents`,
+ * src/walk/types.ts: "what falls in the escape"; the lead's ruling of Dec 4, 2026, 5:00 AM MT, and note n2440,
+ * point 5). The ids are the list's and the table's; none is written here.
+ */
+export function fallCues(world: Pick<World, 'sources' | 'table'>): { floor: string; water: string } {
+  return kept(world.table, 'the cues of a block that lands', () => {
+    const left = allMechanisms(world.table).filter((m) => m.cuesAtEvents).flatMap((m) => m.cues ?? []);
+    const named = (name: string): string => {
+      const cue = world.sources.cues.find((c) => c.name === name);
+      if (!cue) throw new Error(`The escape: the sound list has no cue named "${name}", and a block that lands gives it.`);
+      if (!left.includes(cue.id)) throw new Error(`The escape: no row of the walk's table leaves "${name}" (${cue.id}) to the unit's system at its own events, and a block that lands gives it.`);
+      return cue.id;
+    };
+    return { floor: named(BLOCK_ON_FLOOR), water: named(BLOCK_INTO_WATER) };
+  }, world.sources);
+}
+
+/** How high the sheet of a slot stands over a place seen from above: the top of the water there, or nothing where none stands. */
+function sheetAt(slot: EscapeSlot, world: World, x: number, z: number): number {
+  return Math.max(-Infinity, ...waterOf(slot, world).filter((w) => inside(w.shape, x, z)).map((w) => topOf(w.shape)));
+}
+
+/**
+ * The cues that fall in a tick in which the blocks go from one share of their fall to another: for each block
+ * that was falling, the cue of what it meets, at the place of contact (the walk's table, "Collapse, sinking and
+ * the wave": "The world gives the cue of what a block meets, at the place of contact"). Where no water stands over
+ * the floor under it, it breaks on the floor in the tick its fall ends, and is heard from where the layout's
+ * travel ends. Where water stands over that floor, it falls into the water in the tick it goes from over the sheet
+ * to not over it, and is heard from the sheet's top there; it gives no second cue at the floor. A block meets one
+ * of the two, once: one that lay fallen before the tick gives none (a slot made at once, a set-back).
+ */
+export function fallCuesBetween(was: EscapeSlot, now: EscapeSlot, world: World): { cue: string; p: Vec3 }[] {
+  if (!was.fallen.some((f) => f < 1)) return [];
+  const cues = fallCues(world);
+  const given: { cue: string; p: Vec3 }[] = [];
+  for (const of of travellers(world)) {
+    const i = was.fell.indexOf(of.thing.part);
+    if (of.inRoom < 0 || i < 0 || !(was.fallen[i] < 1)) continue;
+    const c = of.thing.solid.centre;
+    const endYM = c[1] + fallFromM(world, of) + of.thing.solid.travel![1];
+    const [x, z] = [c[0] + of.thing.solid.travel![0] * now.fallen[i], c[2] + of.thing.solid.travel![2] * now.fallen[i]];
+    const [wasYM, nowYM] = [c[1] + travelBy(was, world, of)[1], c[1] + travelBy(now, world, of)[1]];
+    const [sheetWas, sheetNow] = [sheetAt(was, world, x, z), sheetAt(now, world, x, z)];
+    // Under the sheet already as the tick began: its cue lies behind.
+    if (sheetWas > endYM && wasYM <= sheetWas) continue;
+    if (sheetNow > endYM && nowYM <= sheetNow) given.push({ cue: cues.water, p: [x, sheetNow, z] });
+    else if (now.fallen[i] >= 1) given.push({ cue: cues.floor, p: [x, endYM, z] });
+  }
+  return given;
+}
+
 /**
  * How high over its place in the layout a block of a room stands before its fall: with its middle at the height of the
  * underside of the hole in the room's roof that it lies under, seen from above (the lead's ruling of Dec 3, 2026,
@@ -555,7 +612,10 @@ export const system: System<EscapeSlot> = {
     // A block falls by the tick, in the seconds the config gives the fall.
     const perTick = world.tickSeconds / buildOf(world.sources).blockFallSeconds;
     const fallen = slot.fallen.some((f) => f < 1) ? slot.fallen.map((f) => (f + perTick >= 1 - 1e-9 ? 1 : f + perTick)) : slot.fallen;
-    return sunkAtTick({ ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen }, before, tick);
+    const next = { ...slot, surfaceYM, climbedTicks, alongM, boatM, fallen };
+    // What a block meets: its cue falls in the tick it lands, from the place of contact, once (the walk's row marked `cuesAtEvents`).
+    for (const given of fallCuesBetween(slot, next, world)) tick.cue(given.cue, given.p);
+    return sunkAtTick(next, before, tick);
   },
   moving(slot, _tick, world) {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
