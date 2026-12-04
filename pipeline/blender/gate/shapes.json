@@ -14,7 +14,7 @@
  ],
  "sheetsLaidNote": "The surface kinds whose sheets are laid beside this unit's files, by the material's name: the moss's cards, whose colour sheet cuts their shape. The bark of the trunks and limbs wears the name of the kit's swamp trunk bark and no sheet of its own here: they stand in the fog or high beside the temple, and the boardwalk's three bark sheets (12.6 MB) are not laid in the repo a second time. The build's choice, to be judged under the look.",
  "roots": {
-  "note": "The roof tree's roots. A root leaves the layout's trunk at startOfRadius of its radius, comes down by `fall` metres a metre like a leg, lies on the stone it meets (the layout's walls, read as boxes; bridgeM: a gap between two blocks narrower than twice this is bridged), sinks sunkOfRadius of its radius into it, and may hang down a front face at its end. world/layout.json, the note of the roof tree: roots up to 0.4 thick pour over the lintel and both sides.",
+  "note": "The roof tree's roots. A root leaves the layout's trunk at startOfRadius of its radius, comes down by `fall` metres a metre like a leg, lies on the stone it meets (the layout's walls, read as boxes; bridgeM: a gap between two blocks narrower than twice this is bridged), sinks sunkOfRadius of its radius into it, and may hang down a front face at its end. world/layout.json, the note of the roof tree: roots up to 0.4 thick pour over the lintel and both sides. No root lies where the round door stands or rolls (its box of the layout drawn out along its travel): a root ends where its way would take it there.",
   "material": "pale-root-bark-of-the-temple-tree",
   "bridgeM": 0.2,
   "stepM": 0.06,

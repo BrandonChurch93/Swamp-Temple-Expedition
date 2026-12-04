@@ -27,6 +27,8 @@ def part_of(key): return f"{UNIT}.{G['parts'][key]}"
 WALLS = [s for s in AREA['solids'] if s['kind'] == 'wall']
 TREES = sorted([s for s in AREA['solids'] if s['kind'] == 'tree'], key=lambda s: s['centre'][1] - s['size'][1] / 2)
 ROOF_TREE, FOG_ROWS = TREES[-1], TREES[:-1]
+# The round door: the thing the config names (units.gate.build.things.door), with its travel as the layout has it.
+DOOR = [s for s in AREA['solids'] if s['name'] == CFG['units'][UNIT]['build']['things']['door']][0]
 for s in WALLS:
     if s.get('turn_y_deg'): raise SystemExit(f"{s['name']} is turned: the drape of the roots reads the stone as boxes along the layout's axes")
 BLOCKS = [{'x0': s['centre'][0] - s['size'][0] / 2, 'x1': s['centre'][0] + s['size'][0] / 2, 'y0': s['centre'][1] - s['size'][1] / 2, 'y1': s['centre'][1] + s['size'][1] / 2,
@@ -53,6 +55,11 @@ def front_at(x, y, r):
 def in_a_room(x, y, z, margin):
     return any(b['min'][0] - margin < x < b['max'][0] + margin and b['min'][1] - margin < y < b['max'][1] + margin and b['min'][2] - margin < z < b['max'][2] + margin for b in ROOMS)
 
+def in_the_door(x, y, z, r):
+    """Whether a root of radius r at a place lies where the round door stands or rolls: the door's box of the layout, drawn out along its travel."""
+    d = DOOR; tr = d.get('travel') or [0, 0, 0]; p = (x, y, z)
+    return all(abs(p[i] - (d['centre'][i] + tr[i] / 2)) < (d['size'][i] + abs(tr[i])) / 2 + r for i in range(3))
+
 def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
     """One root: from the trunk it comes down like a leg, lies over the stone it meets, and may hang down a front face at its end."""
     ds = R_['stepM']; S, T = Vector(S), Vector(T); flat = Vector((T.x - S.x, 0, T.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized()
@@ -64,7 +71,7 @@ def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
         ground = top_at(p.x, p.z, r) - R_['sunkOfRadius'] * r
         y = S.y if i == 0 else max(ground, y - fall * (Vector((p.x, 0, p.z)) - Vector((pts[-1].x, 0, pts[-1].z))).length)
         # A root ends where its way would take it lower than it may come (endAboveFloorM): it thins to its tip there.
-        if i > 0 and y < low: break
+        if i > 0 and (y < low or in_the_door(p.x, y, p.z, r * 1.3)): break
         pts.append(Vector((p.x, y, p.z))); rad.append(r)
     if len(pts) < n + 1: rad = [r0 + (r1 - r0) * (i / max(len(pts) - 1, 1)) ** 0.8 for i in range(len(pts))]
     # The end hangs down the front face it has come to, close on the stone, and stops above the floor.
@@ -75,6 +82,7 @@ def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
             f = front_at(x, y, r)
             x += ds * 0.5 * nz(kk, down * 1.3, 7)
             z = max(z - ds * 0.8, (f + r * (1 - R_['sunkOfRadius'])) if f is not None else z)
+            if in_the_door(x, y, z, r * 1.3): break
             pts.append(Vector((x, y, z))); rad.append(r)
     for _ in range(R_['smooth']):
         pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
@@ -109,7 +117,7 @@ def roots():
                 d = Vector((d.x * math.cos(turn) - d.z * math.sin(turn), 0, d.x * math.sin(turn) + d.z * math.cos(turn))).normalized() * ln
                 root(sh, rng, at, (at.x + d.x, 0, at.z + d.z), r0 * S_['forkOfRadius'], r0 * S_['forkOfRadius'] * S_['tipOfRadius'], rng.uniform(*S_['fall']) * 1.5, rng.uniform(*S_['hangM']), {**Rz, **S_}, f'fork:{sign}:{i}')
     # Thin roots beside the door frame: over the wall above the door and the lintel, then down the front beside the door.
-    D_ = Rz['door']; door = [s for s in AREA['solids'] if s['name'] == CFG['units'][UNIT]['build']['things']['door']][0]; half = door['size'][0] / 2
+    D_ = Rz['door']; door = DOOR; half = door['size'][0] / 2
     dsh = B.shape(part_of('doorRoots'), Rz['material'])
     for sign in (-1, 1):
         rng = rng_for(f'door roots:{sign}')
