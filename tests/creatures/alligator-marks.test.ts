@@ -2,9 +2,11 @@
 // lead's ruling n2410, Dec 4, 2026): one mark for each animal that went on along its line in the tick and is drawn,
 // at that tick, with its place, heading, speed and strength as `wakeOf` reads them from the state of the tick; one
 // with its body's heading and the speed 0 for the animal that lies at its rest at the landing, where its middle
-// lies, as it comes up there and while it lies there (`restMarkOf`; the lead's ruling n2483, Dec 4, 2026); and none
-// for an animal that lies still anywhere else or is wholly under. The mark at its rest lies in the frame of the
-// camera of picture S01 (world/layout.json), where the marks of its crossing lie behind that camera. The contract's
+// lies, while it lies there (`restMarkOf`; the lead's ruling n2483, Dec 4, 2026); and none for an animal that lies
+// still anywhere else or is wholly under. At the arrival it comes up behind its rest and swims in to it (the lead's
+// ruling n2500, Dec 4, 2026): at the tick of the landing's judged view its mark moves, lies in the frame of the
+// camera of picture S01 (world/layout.json) and heads away from that camera; the marks of its swim in and of its
+// rest lie in that frame, where the marks of its crossing lie behind that camera. The contract's
 // own check finds no fault in them, the same state gives the same marks, and the picture of the tick carries them.
 // The check is shown failing on broken copies.
 import { describe, expect, it } from 'vitest';
@@ -18,7 +20,7 @@ import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { ALLIGATOR_PARTS, drawing } from '../../src/creatures/alligator/draw.ts';
-import { ALLIGATOR, alligatorNumbers, restMarkOf, wakeOf, type AlligatorNumbers, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
+import { ALLIGATOR, alligatorNumbers, onLine, restMarkOf, wakeOf, type AlligatorNumbers, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { sources } from './hall.ts';
 
 const seed = sources.config.seed;
@@ -116,22 +118,41 @@ function inFrame(c: LayoutCamera, at: readonly [number, number, number]): boolea
 }
 
 /** What the marks' test saw, for the report. */
-const seen = { firstRestTick: 0, restAcross01: 0, restDown01: 0, restAheadM: 0, crossingBehindM: [0, 0] as [number, number] };
+const seen = { firstRestTick: 0, firstSwimTick: 0, judgedTick: 0, judgedAcross01: 0, judgedDown01: 0, judgedAheadM: 0, judgedSpeedMps: 0, judgedAwayDeg: 0, restAcross01: 0, restDown01: 0, restAheadM: 0, crossingBehindM: [0, 0] as [number, number] };
 
 describe('the alligator hands the water its marks through the drawing', () => {
   const world = makeWorld(sources, systems);
   const n = alligatorNumbers(world);
   const a = arrivalOf(world);
   const own: Marks = (slot, tick, w) => drawing.marks!(slot, tick, w);
+  // Its swim in to its rest (the lead's ruling n2500, Dec 4, 2026), by a sum of the test's own from the config's two
+  // numbers and the walk's timetable: how far short of its rest its nose is at a tick, and the first tick it is at its rest.
+  const build = (sources.config as unknown as { creatures: { alligator: { build: { swimInM: number; swimInMps: number } } } }).creatures.alligator.build;
+  const shortAt = (tick: number): number => {
+    const short = build.swimInM + (a.afloatTick - Math.max(tick, a.upFromTick)) * build.swimInMps * world.tickSeconds;
+    return short > 1e-9 ? short : 0;
+  };
+  let restTick = a.afloatTick;
+  while (shortAt(restTick) > 0) restTick += 1;
+  /** How long the walks of these tests run: a second past the tick it comes to its rest. */
+  const END = restTick + 60;
 
-  it('Arrival: a mark at every tick of its crossing behind the boat, heading as the walk reads a heading; none while it lies under; and one with the speed 0 from the tick it comes up at its rest and while it lies there', () => {
-    const ticks = played(world, 'start', a.afloatTick + 60);
+  it('Arrival: a mark at every tick of its crossing behind the boat, heading as the walk reads a heading; none while it lies under; a moving one at every tick of its swim in, from the tick it comes up behind its rest; and one with the speed 0 while it lies at its rest', () => {
+    expect(restTick).toBeGreaterThan(a.afloatTick);
+    const ticks = played(world, 'start', END);
     expect(markFaults(ticks, own, world, n)).toEqual([]);
     const lists = ticks.map((t) => own(t.slot, t.tick, world));
     const moving = ticks.filter((_, i) => lists[i].some((m) => (m.speedMps as number) > 0)).map((t) => t.tick);
-    expect(moving[0]).toBe(1);
-    expect(moving.at(-1)).toBe(a.underTick - 1);
-    expect(moving.length).toBe(a.underTick - 1);
+    // It moves on its crossing, from the first tick to the last before it is under; and on its swim in, from the first tick it is drawn to the tick it comes to its rest.
+    const crossing = moving.filter((tick) => tick < a.underTick);
+    const swim = moving.filter((tick) => tick > a.upFromTick);
+    expect(crossing.length + swim.length).toBe(moving.length);
+    expect(crossing[0]).toBe(1);
+    expect(crossing.at(-1)).toBe(a.underTick - 1);
+    expect(crossing.length).toBe(a.underTick - 1);
+    expect(swim[0]).toBe(a.upFromTick + 1);
+    expect(swim.at(-1)).toBe(restTick);
+    expect(swim.length).toBe(restTick - a.upFromTick);
     // The heading is the walk's: the way from its place at one tick to its place at the next, as the walk reads it.
     const first = lists[0][0];
     const next = lists[1][0];
@@ -143,56 +164,101 @@ describe('the alligator hands the water its marks through the drawing', () => {
     expect(none[0]).toBe(a.underTick);
     expect(none.at(-1)).toBe(a.upFromTick);
     expect(none.length).toBe(a.upFromTick - a.underTick + 1);
-    // At its rest: one mark at every tick from the first it is drawn there, at the middle of its solid on the water,
-    // stronger as it comes up and whole from the tick it lies afloat.
-    const still = ticks.filter((_, i) => lists[i].some((m) => m.speedMps === 0)).map((t) => t.tick);
-    expect(still[0]).toBe(a.upFromTick + 1);
-    expect(still.at(-1)).toBe(ticks.at(-1)!.tick);
-    expect(still.length).toBe(ticks.at(-1)!.tick - a.upFromTick);
+    // The swim in: one mark a tick, at its nose on the water, on its line carried straight back past its start;
+    // stronger as it comes up and whole from the tick it lies afloat; heading as its line heads, at the config's speed.
+    const way = headingOf(n.lines[0].points[1][0] - n.lines[0].points[0][0], n.lines[0].points[1][2] - n.lines[0].points[0][2]);
     const rising = lists[a.upFromTick][0];
-    const afloat = lists[a.afloatTick - 1][0];
-    const last = lists.at(-1)![0];
+    const judged = lists[a.afloatTick - 1][0];
     expect(rising.strength).toBeGreaterThan(0);
     expect(rising.strength).toBeLessThan(lists[a.upFromTick + 30][0].strength);
-    expect(afloat.strength).toBe(1);
+    expect(judged.strength).toBe(1);
+    for (const tick of swim) {
+      const mark = lists[tick - 1][0];
+      expect(lists[tick - 1].length).toBe(1);
+      expect(mark.headingDeg).toBeCloseTo(way, 6);
+      const nose = onLine(n.lines[0], n.restM - shortAt(tick)).p;
+      expect(Math.hypot(mark.at[0] - nose[0], mark.at[2] - nose[2])).toBeLessThan(1e-6);
+      if (tick > a.upFromTick + 1 && tick < restTick) {
+        const was = lists[tick - 2][0];
+        expect(mark.speedMps).toBeCloseTo(build.swimInMps, 6);
+        expect(headingOf(mark.at[0] - was.at[0], mark.at[2] - was.at[2])).toBeCloseTo(way, 4);
+      }
+    }
+    // At the tick of the landing's judged view its nose is the config's metres short of its rest, and it moves.
+    const restNose = onLine(n.lines[0], n.restM).p;
+    expect(Math.hypot(judged.at[0] - restNose[0], judged.at[2] - restNose[2])).toBeCloseTo(build.swimInM, 6);
+    expect(judged.speedMps).toBeCloseTo(build.swimInMps, 6);
+    // At its rest: one mark at every tick after the one it comes to its rest in, at the middle of its solid on the water, whole, with the speed 0.
+    const still = ticks.filter((_, i) => lists[i].some((m) => m.speedMps === 0)).map((t) => t.tick);
+    expect(still[0]).toBe(restTick + 1);
+    expect(still.at(-1)).toBe(ticks.at(-1)!.tick);
+    expect(still.length).toBe(ticks.at(-1)!.tick - restTick);
+    const lying = lists[restTick][0];
+    const last = lists.at(-1)![0];
+    expect(lying.strength).toBe(1);
     expect(last.strength).toBe(1);
-    expect(Math.hypot(rising.at[0] - a.rest[0], rising.at[2] - a.rest[2])).toBeLessThan(1e-6);
-    expect(last.at).toEqual(rising.at);
-    // It heads as its line heads at its rest: the way it glides off when the walker leaves the landing.
-    expect(last.headingDeg).toBe(rising.headingDeg);
-    expect(last.headingDeg).toBeCloseTo(headingOf(n.lines[0].points[1][0] - n.lines[0].points[0][0], n.lines[0].points[1][2] - n.lines[0].points[0][2]), 6);
+    expect(Math.hypot(lying.at[0] - a.rest[0], lying.at[2] - a.rest[2])).toBeLessThan(1e-6);
+    expect(last.at).toEqual(lying.at);
+    // It heads as its line heads at its rest: the way it swam in, and the way it glides off when the walker leaves the landing.
+    expect(last.headingDeg).toBe(lying.headingDeg);
+    expect(last.headingDeg).toBeCloseTo(way, 6);
     expect(last.part).toBe(ALLIGATOR_PARTS[0]);
-    seen.firstRestTick = still[0];
+    Object.assign(seen, { firstRestTick: still[0], firstSwimTick: swim[0], judgedTick: a.afloatTick, judgedSpeedMps: judged.speedMps });
   });
 
-  it('S01: the mark at its rest lies in the frame of the camera of picture S01, and the marks of its crossing lie behind that camera', () => {
+  it('S01: at the tick of the landing\'s judged view its mark lies in the frame of the camera of picture S01, moves, and heads away from that camera; every mark of its swim in and of its rest lies in that frame, and the marks of its crossing lie behind that camera', () => {
     const camera = cameraOfS01();
-    const ticks = played(world, 'start', a.afloatTick + 60);
+    const ticks = played(world, 'start', END);
     const framed = (marks: Marks) => ticks.filter((t) => marks(t.slot, t.tick, world).some((m) => inFrame(camera, m.at))).map((t) => t.tick);
-    // In the frame: at every tick from the first it is drawn at its rest, and at no tick before.
+    // In the frame: at every tick from the first it is drawn as it comes up, and at no tick before.
     const mine = framed(own);
     expect(mine[0]).toBe(a.upFromTick + 1);
     expect(mine.length).toBe(ticks.at(-1)!.tick - a.upFromTick);
     const crossing = ticks.slice(0, a.underTick - 1).map((t) => inPicture(camera, own(t.slot, t.tick, world)[0].at).aheadM);
     expect(Math.max(...crossing)).toBeLessThan(0);
+    // The judged view is the config's (views, landing.test): its tick is the tick the timetable has the animal afloat.
+    const view = (sources.config as unknown as { views: Record<string, { state: { preset: string; tick: number } }> }).views['landing.test'].state;
+    expect(view.preset).toBe('start');
+    expect(view.tick).toBe(a.afloatTick);
+    // A mark that moves, in the frame, heading away: the way it heads and the way the camera looks, seen from above, lie less than a quarter turn apart.
+    const movesAway = (marks: Marks): { across01: number; down01: number; aheadM: number; awayDeg: number; speedMps: number }[] => {
+      const t = ticks[view.tick - 1];
+      const look = headingOf(camera.look_at[0] - camera.p[0], camera.look_at[2] - camera.p[2]);
+      return marks(t.slot, t.tick, world).filter((m) => (m.speedMps as number) > 0 && inFrame(camera, m.at)).map((m) => {
+        const apart = Math.abs((((m.headingDeg as number) - look + 540) % 360) - 180);
+        return { ...inPicture(camera, m.at), awayDeg: apart, speedMps: m.speedMps as number };
+      }).filter((m) => m.awayDeg < 90);
+    };
+    const judged = movesAway(own);
+    expect(judged.length).toBe(1);
     const rest = inPicture(camera, own(ticks.at(-1)!.slot, ticks.at(-1)!.tick, world)[0].at);
-    Object.assign(seen, { restAcross01: rest.across01, restDown01: rest.down01, restAheadM: rest.aheadM, crossingBehindM: [-Math.max(...crossing), -Math.min(...crossing)] });
-    // Broken: with the marks as they were (none for an animal that lies still) no mark of the walk lies in the frame.
+    // It swims in from the right of its rest and from nearer: at the judged tick its mark lies further across the picture and lower than the mark of its rest.
+    expect(judged[0].across01).toBeGreaterThan(rest.across01);
+    expect(judged[0].down01).toBeGreaterThan(rest.down01);
+    Object.assign(seen, { judgedAcross01: judged[0].across01, judgedDown01: judged[0].down01, judgedAheadM: judged[0].aheadM, judgedAwayDeg: judged[0].awayDeg, restAcross01: rest.across01, restDown01: rest.down01, restAheadM: rest.aheadM, crossingBehindM: [-Math.max(...crossing), -Math.min(...crossing)] });
+    // Broken: as it was before (straight up at its rest, where it lay still at the judged tick) nothing moves in the frame at that tick; and with no mark for an animal that lies still, none of its rest lies in the frame.
+    const wake = ticks[view.tick - 1].slot.beat;
+    const straight: Marks = (slot, tick, w) => own(tick > a.upFromTick ? { beat: wake, animals: [{ line: 0, alongM: n.restM, deepM: slot.animals[0].deepM }] } : slot, tick, w);
+    expect(movesAway(straight)).toEqual([]);
     const old: Marks = (slot, tick, w) => own(slot, tick, w).filter((m) => (m.speedMps as number) > 0);
-    expect(framed(old)).toEqual([]);
+    expect(framed(old).at(-1)).toBe(restTick);
   });
 
-  it('Picture: the whole picture of a tick of the crossing carries the alligator\'s mark, and the picture of a tick at its rest the one of its rest', () => {
+  it('Picture: the whole picture of a tick of the crossing carries the alligator\'s mark, the picture of the judged tick the moving one of its swim in, and the picture of a tick at its rest the one of its rest', () => {
     const whole = makeWorld(sources, gatherSystems());
     const roundSides = (sources.config as unknown as { engine: { standInRoundSidesCount: number } }).engine.standInRoundSidesCount;
     const seam = walkSeam(whole, gatherDrawings(), { roundSides, handsSlots: gatherHandsSlots() });
-    const ticks = played(whole, 'start', a.afloatTick + 60);
+    const ticks = played(whole, 'start', END);
     const mine = (t: MTick) => (seam.picture(t.state).waterMarks ?? []).filter((m) => m.unit === n.unit);
     const crossing = ticks[9];
     expect(mine(crossing).length).toBe(1);
     expect(mine(crossing)).toEqual([...own(crossing.slot, crossing.tick, whole)]);
     const under = ticks[a.underTick + 9];
     expect(mine(under)).toEqual([]);
+    const judged = ticks[a.afloatTick - 1];
+    expect(mine(judged).length).toBe(1);
+    expect(mine(judged)).toEqual([...own(judged.slot, judged.tick, whole)]);
+    expect(mine(judged)[0].speedMps as number).toBeGreaterThan(0);
     const atRest = ticks.at(-1)!;
     expect(mine(atRest).length).toBe(1);
     expect(mine(atRest)).toEqual([...own(atRest.slot, atRest.tick, whole)]);
@@ -210,7 +276,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
   });
 
   it('Marks, broken: a mark born a tick late, one for an animal that lies wholly under, none at its rest, one at its rest that moves, one with no heading, and none at all all fail', () => {
-    const ticks = played(world, 'start', a.afloatTick + 60);
+    const ticks = played(world, 'start', END);
     const late: Marks = (slot, tick, w) => own(slot, tick, w).map((m) => ({ ...m, bornTick: tick + 1 }));
     expect(markFaults(ticks, late, world, n).join(' ')).toMatch(/was born at tick/);
     const under: Marks = (slot, tick, w) => (tick === a.underTick + 30 ? [{ part: ALLIGATOR_PARTS[0], unit: n.unit, at: [0, 0, 0], bornTick: tick, strength: 1, headingDeg: 0, speedMps: 1 }] : own(slot, tick, w));
@@ -229,6 +295,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
   });
 
   it('prints what it saw', () => {
+    console.log(`MARKS swim in from tick ${seen.firstSwimTick}; at the judged tick ${seen.judgedTick} in S01's picture ${(100 * seen.judgedAcross01).toFixed(1)}% across, ${(100 * seen.judgedDown01).toFixed(1)}% down, ${seen.judgedAheadM.toFixed(2)} m ahead, ${seen.judgedSpeedMps.toFixed(2)} m/s, heading ${seen.judgedAwayDeg.toFixed(1)} degrees off the camera's look`);
     console.log(`MARKS first tick at its rest ${seen.firstRestTick}; in S01's picture ${(100 * seen.restAcross01).toFixed(1)}% across, ${(100 * seen.restDown01).toFixed(1)}% down, ${seen.restAheadM.toFixed(2)} m ahead; the crossing ${seen.crossingBehindM[0].toFixed(2)} to ${seen.crossingBehindM[1].toFixed(2)} m behind the camera`);
     expect(seen.firstRestTick).toBeGreaterThan(0);
   });

@@ -7,6 +7,9 @@
 //   Fourth   in his whole walk the alligator moves as it does with the giving way switched off: its part of the
 //            state is the same at every tick. Broken: an alligator that gives way to any walker nearer than 5 m,
 //            wet or dry, moves otherwise.
+//   Landing  the animal of the arrival has swum in and lies afloat at its rest by the tick he stands on the landing
+//            platform (kit/addenda/009, rule 6; the lead's ruling n2500, Dec 4, 2026). Broken: one that swims in
+//            at a tenth of its speed is still on its way.
 // The escape's lists (rule 4: "A list may follow the performer's list up to a tick and leave it there"): the walk's
 // twelve of the boat and the flight (src/walk/boats.ts) leave his list at the last tick he stands on the land
 // before the flight. They are made and played here from his state at that tick, kept as his take is played; the
@@ -22,6 +25,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { MovingShape, System, World, WorldState } from '../../src/walk/contract.ts';
 import { makeWorld, slotOf, stepState } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
+import { arrivalOf } from '../../src/walk/arrival.ts';
 import { flightLists, leavesHere, rideLists, type Ride } from '../../src/walk/boats.ts';
 import { playFree } from '../../src/walk/free.ts';
 import { boarding, boatOf } from '../../src/scenes/escape/system.ts';
@@ -39,9 +43,10 @@ function worldWith(alligator: System<AlligatorSlot> | null): World {
 
 /**
  * The tests' own: the distance of the addendum's broken copy, in metres; how much thicker all round the broken
- * alligator of the escape's lists is, in metres; and how long the whole may take, in ms.
+ * alligator of the escape's lists is, in metres; how many times slower the broken alligator of the landing swims in;
+ * and how long the whole may take, in ms.
  */
-const OWN = { brokenNearM: 5, brokenThickerM: 5, wholeMs: 1500000 } as const;
+const OWN = { brokenNearM: 5, brokenThickerM: 5, brokenSlower: 10, wholeMs: 1500000 } as const;
 
 const real = worldWith(alligatorSystem);
 const n = alligatorNumbers(real);
@@ -79,6 +84,9 @@ const seen = {
   brokenAt: null as number | null,
   /** The first tick at which the walker stood elsewhere with the alligator left out. */
   movedAt: null as number | null,
+  /** The first tick at which the table has left its first state (the walker stands on the landing platform), and the first at which the animal of the arrival lies afloat at its rest, its swim in ended. */
+  platformAt: null as number | null,
+  restAt: null as number | null,
   /** The tick the escape's lists leave his list at, the lists as played, and the list whose walker the solid, thicker alligator moved. */
   leftAt: null as number | null,
   escape: [] as Played[],
@@ -109,6 +117,8 @@ beforeAll(() => {
     const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
     seen.beats.add(slot.beat);
     if (slot.animals.some((a) => a.gave !== undefined)) seen.gaveTicks += 1;
+    if (seen.platformAt === null && state.walker.table.at !== real.table.first) seen.platformAt = state.tick;
+    if (seen.restAt === null && slot.arrives !== true && slot.animals.length === 1 && slot.animals[0].line === 0 && slot.animals[0].alongM === n.restM && slot.animals[0].deepM === 0) seen.restAt = state.tick;
     const clearM = skinClearM(real, state, skin, undefined, kept);
     if (clearM !== null && (seen.least === null || clearM < seen.least.clearM)) seen.least = { clearM, tick: state.tick };
     if (clearM !== null && clearM <= 0) seen.met.push(state.tick);
@@ -206,6 +216,19 @@ describe('the alligator\'s giving way and the performer\'s whole walk', () => {
     expect(seen.gaveTicks).toBe(0);
     // Broken: an alligator that gives way to any walker nearer than 5 m, wet or dry, moves otherwise.
     expect(seen.brokenAt).not.toBeNull();
+  });
+
+  it('Landing: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform', () => {
+    const a = arrivalOf(real);
+    expect(seen.platformAt).not.toBeNull();
+    expect(seen.restAt).not.toBeNull();
+    // It still swims at the tick of the landing's judged view, the tick the timetable has it afloat; and it is at its rest before he has left the boat.
+    expect(seen.restAt as number).toBeGreaterThan(a.afloatTick);
+    expect(seen.restAt as number).toBeLessThanOrEqual(seen.platformAt as number);
+    console.log(`LANDING the animal lies at its rest from tick ${seen.restAt}; the performer stands on the platform from tick ${seen.platformAt}`);
+    // Broken: one that swims in so many times slower is still on its way when he stands there (the same sum with the slower speed).
+    const slowRestAt = a.afloatTick + Math.ceil((n.swimInM / (n.swimInTickM / OWN.brokenSlower)) - 1e-9);
+    expect(slowRestAt).toBeGreaterThan(seen.platformAt as number);
   });
 
   it('the escape\'s lists are the walk\'s: each leaves the performer\'s list at the tick he last stands on the land before the flight', () => {

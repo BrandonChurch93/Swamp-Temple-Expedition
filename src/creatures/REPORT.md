@@ -1,6 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:28 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:12 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 3:12 PM MT: the spider's built body, handed in as it stands (note n2500, point 1; note n2510, point 3)
+
+- Branch `agent/creatures`. Offered, green: head `844a051c1b2e4d750a984945e6345e1fef0681d7`. It holds `1ee0e7ca` (offered at 2:29 PM MT, in batch 28), the body's commit `c9001a74`, `agent/look` `f4d0e7d1` merged (`6fc27621`) for the surface `spider-hair-and-fangs`, and main `4b54c2f2`. look_builder mailed at 2:43 PM MT that `f4d0e7d1` is green by its own four. The two heads go into one batch: mine holds the look's.
+- THE FOUR, alone on `844a051c`, MEASURED 2:42:07 PM to 3:11:46 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.53s".
+  - npm test : exit 0; "Test Files  197 passed (197)"; "Tests  2118 passed | 1 expected fail | 2 skipped (2121)"; "Duration  1719.79s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81", as before.
+  The logs lie in `out/work/creatures/four-844a051c/`.
+- WHAT THE COMMIT `c9001a74` HOLDS (17 files; the diff of the scratch tree of 1:45 PM MT, whose own four were red in `tests/world/tables.test.ts` alone, both answered since): `public/models/spider/spider.glb` (823,316 bytes, of bake `6bf1031e` on `agent/creatures-bake`: one skin with hard leg segments and its coat as `_COAT`); the key `creatures.spider.build.model` with its note (named by notes n2440 and n2500); `src/creatures/spider/skin.ts`, the page's code that lays the 28 bones from the rig at each tick; `src/creatures/spider/draw.ts`, which hands the one built model in the place of the grey boxes (the boxes stay for the fight's checks); the tests `spider-skin` and `spider-model` with their broken copies; the recipe; the rows of `kit/06-ASSETS.md` and `spider.body`. The rows `spider.fangs` and `spider.legs` stand untouched (the lead's, n2483 point 5).
+- ITS THREE LARGEST GAPS beside its picture T-E. STATED, by my eye on the clay pair of 10:27 AM MT (the bake is the same file); the still in the fight follows with the next mail:
+  1. The legs: on T-E each leg bends softly in several joints and stays stout down to a blunt foot; the built leg is two straight cones that thin to a point, and the near knees stand as high as the hind body's top.
+  2. The coat: T-E wears a dense soft coat; the built body is bare with sparse thin spikes. What the look draws from `_COAT` in the fight is UNKNOWN to me until the still is drawn.
+  3. The front: T-E shows short hairy feelers and its front body; the built one shows two large bare pegs, and its legs hide most of the front body.
+- SLIPS 80 AND 81. 80 (said in the mail of 2:50 PM MT): after a cut at about 2:46 PM MT my first step was a read of the layout, of one file and of the four's status before the reread. 81: after a cut at about 2:56 PM MT my first steps were reads and two text edits in a scratch tree (the swim-in's bed and solids, uncommitted, not run) before the reread. No run, commit, push or mail lay in either. The reread was done at 2:47 and at 2:58 PM MT. Slips 1 to 81 are said.
+- NEXT, in this order: the still of the built spider in the fight beside its picture; the swim-in of note n2500, point 2, with the two keys of note n2510 (`creatures.alligator.build.swimInM`, `swimInMps`), written in a scratch tree, not run yet; point 3, the three specks at tick 38120.
 
 ## 2:28 PM MT: the alligator's mark at its rest, in S01's frame, and the spider's table (note n2483, points 1, 3 and 4)
 
