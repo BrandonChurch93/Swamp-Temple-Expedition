@@ -1967,6 +1967,77 @@ describe('the world on the page', () => {
     if (filled.length) console.log(`Views that name a state and in which one part fills the frame, in the view of the parts (said, not held):\n${filled.join('\n')}`);
   });
 
+  test('on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit\'s view is drawn from that view\'s own camera turned to the part\'s middle, and with the part alone the view is whole', async () => {
+    // kit/05-ARCHITECTURE.md, The helper commands: "`npm run look -- --part <id>` draws one look", and "A look is a
+    // low-tier still that an agent draws to see what it is tuning". The tool (tools/lib/look-run.mjs) opens the page
+    // with the part and the mark of a look and asks the still of the view <unit>.test.
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    const view = `${sample}.test`;
+    expect(CONFIG.views[view], view).toBeDefined();
+    const { viewCameras } = await import('../../src/build/view-cameras.ts');
+    const camera = viewCameras(CONFIG, JSON.parse(readFileSync(rootPath(...CONFIG.world.layout.path.split('/')), 'utf8'))).cameras[view];
+    expect(camera, `${view}: the layout carries its camera`).toBeDefined();
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query, 'shipped');
+      const got = await page.evaluate(async (v) => {
+        const record = await window.showcase.still(v);
+        return { record, things: window.showcase.testscene.pieces().things };
+      }, view);
+      return { ...got, said };
+    };
+    const along = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (v) => v.map((x) => x / Math.hypot(...v));
+    const turned = ([x, y, z, w], [vx, vy, vz]) => {
+      const [tx, ty, tz] = [2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)];
+      return [vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx)];
+    };
+    const bare = await draw({});
+    expect(bare.record.look).toBeUndefined();
+    expect(bare.record.part).toBeUndefined();
+    // The part, taken by code and not by a name: of the unit's stand-ins that are one box and do not move with the
+    // state, the one that stands before the view's camera and farthest off its axis without leaving the picture's
+    // height: a camera that is turned to it is plainly turned.
+    const axis = unit(camera.lookAt.map((v, i) => v - camera.p[i]));
+    const half = (camera.vfovDeg * Math.PI) / 360;
+    const boxes = bare.things
+      .filter((t) => t.is === 'standin' && t.unit === sample && t.shape.kind === 'box' && bare.things.filter((o) => o.part === t.part).length === 1)
+      .map((t) => ({ part: t.part, middle: t.pose.p, off: Math.acos(Math.min(1, along(axis, unit(t.pose.p.map((v, i) => v - camera.p[i]))))), awayM: Math.hypot(...t.pose.p.map((v, i) => v - camera.p[i])), radiusM: Math.hypot(...t.shape.size) / 2 }))
+      .filter((b) => b.off < half && b.awayM > b.radiusM / Math.sin(half))
+      .sort((a, b) => b.off - a.off);
+    expect(boxes.length, `the stand-ins of ${sample} that are one box before the camera of ${view}`).toBeGreaterThan(0);
+    const [thing] = boxes;
+    expect(thing.off).toBeGreaterThan(0.02);
+
+    // The part alone: the view whole, from the view's own camera.
+    const whole = await draw({ [PART_WORD]: thing.part });
+    expect(whole.record.look).toBeUndefined();
+    expect(whole.record.drawnFrom).toEqual(bare.record.drawnFrom);
+    expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample });
+    for (const i of [0, 1, 2]) expect(whole.record.drawnFrom.p[i]).toBeCloseTo(camera.p[i], 6);
+    expect(along(turned(whole.record.drawnFrom.q, [0, 0, -1]), axis)).toBeCloseTo(1, 6);
+
+    // The part and the mark of a look: the same view, state and tick, the camera turned to the part.
+    const look = await draw({ [PART_WORD]: thing.part, [LOOK_WORD]: LOOK_MARK });
+    expect(look.record.look).toMatchObject({ part: thing.part, drawn: true, turned: true, from: `the camera of ${camera.key}` });
+    expect(look.record.view).toBe(view);
+    expect(look.record.state).toEqual(whole.record.state);
+    expect(look.record.tick).toBe(whole.record.tick);
+    const from = look.record.drawnFrom;
+    const line = unit(look.record.look.middle.map((v, i) => v - from.p[i]));
+    expect(along(turned(from.q, [0, 0, -1]), line)).toBeCloseTo(1, 9);
+    expect(along(turned(from.q, [0, 0, -1]), axis)).toBeLessThan(Math.cos(0.02));
+    expect(from.viewHeightDegrees).toBeCloseTo(camera.vfovDeg, 9);
+    // On the line from the view's camera to the part, no farther from it than that camera stands.
+    const toPart = unit(look.record.look.middle.map((v, i) => v - camera.p[i]));
+    expect(along(line, toPart)).toBeCloseTo(1, 6);
+    expect(Math.hypot(...look.record.look.middle.map((v, i) => v - from.p[i]))).toBeLessThanOrEqual(Math.hypot(...look.record.look.middle.map((v, i) => v - camera.p[i])) + 1e-6);
+    // More of the picture is the part's own than in the whole view, and not all of it.
+    expect(look.record.part.ownPixels).toBeGreaterThan(whole.record.part.ownPixels);
+    expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
+    console.log(`The look of ${thing.part} at ${view} on the site as it ships: ${look.record.part.ownPixels} of ${look.record.part.ofPixels} pixels are the part's own (${whole.record.part.ownPixels} in the whole view); moved ${look.record.look.moved}, turned ${look.record.look.turned}.`);
+    for (const got of [bare, whole, look]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
