@@ -6,22 +6,40 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2058148,
-   "sha256": "22a6e7660bad7081ff384749ce253c5bb1a1052ffac4d26c660b9f4d3b1c4f74",
+   "bytes": 2184980,
+   "sha256": "d885f88473e8f23eab41ce6f634694d263bcebc108a99c5250f879c87c206e86",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 12585,
-     "points": 6295
+     "triangles": 11911,
+     "points": 5958
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7050,
-     "points": 3634
+     "triangles": 6652,
+     "points": 3435
+    },
+    {
+     "material": "fern",
+     "triangles": 1072,
+     "points": 3216
     }
    ],
+   "plantFeet": [
+    [
+     0.8446,
+     -0.4697,
+     1.118
+    ],
+    [
+     0.8961,
+     -0.1822,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
    "mapSize": 1024,
    "voxelM": 0.007,
    "seed": 1936,
@@ -41,22 +59,40 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5946812,
-   "sha256": "80a70a8f4efa2c021a71532560de90d7b87754539e7f958a8b4dea5effb9dc86",
+   "bytes": 6143476,
+   "sha256": "fb060d4a0edab379a5aa0257b245ef2256c8f87a7525d95606ac7e34246de39f",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 37761,
-     "points": 18883
+     "triangles": 36773,
+     "points": 18389
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 21877,
-     "points": 11047
+     "triangles": 21295,
+     "points": 10756
+    },
+    {
+     "material": "fern",
+     "triangles": 1568,
+     "points": 4704
     }
    ],
+   "plantFeet": [
+    [
+     0.8447,
+     -0.4697,
+     1.118
+    ],
+    [
+     0.8975,
+     -0.1827,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
    "mapSize": 2048,
    "voxelM": 0.007,
    "seed": 1936,
@@ -76,8 +112,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9799292,
-   "sha256": "265dbb0a4f3acd743ad17c503d778919b817b11a84fcb845666f21ed2844f32e",
+   "bytes": 10069356,
+   "sha256": "088f1e12ae510e4f910fbbbd03d6ada8f4392539c328d59a20fdde0d04de2032",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -90,8 +126,26 @@
      "material": "pale-root-bark-of-the-temple-tree",
      "triangles": 52640,
      "points": 26428
+    },
+    {
+     "material": "fern",
+     "triangles": 1568,
+     "points": 4704
     }
    ],
+   "plantFeet": [
+    [
+     0.8448,
+     -0.4698,
+     1.118
+    ],
+    [
+     0.8978,
+     -0.1828,
+     1.378
+    ]
+   ],
+   "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
    "mapSize": 2048,
    "voxelM": 0.007,
    "seed": 1936,

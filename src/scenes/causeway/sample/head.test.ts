@@ -17,7 +17,7 @@ const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string } };
+const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string } };
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
@@ -34,7 +34,9 @@ const limits: ModelLimits = {
   fillToleranceM: numberOf('fillToleranceM'),
   rootsReachM: data.numbers.rootsReachM.v as number[],
   walked: walkedGround(areaOf(sources, UNIT), BODY),
-  materials: { stone: data.materials.stone, roots: data.materials.roots },
+  materials: { stone: data.materials.stone, roots: data.materials.roots, plant: data.materials.plant },
+  plantFootM: data.numbers.fernFootReachM.v as [number, number],
+  plantLeanMost: numberOf('fernLeanMost'),
   noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
   noAreaM: numberOf('meshNoAreaM'),
 };
@@ -109,6 +111,25 @@ describe('the sample causeway head: its model', () => {
       expect(told.filter((f) => /no normal map/.test(f) && f.includes(name)).length).toBe(1);
     }
     expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
+  });
+
+  it('has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without', () => {
+    const { plant } = limits.materials;
+    expect((record.plantFeet ?? []).length).toBeGreaterThan(0);
+    expect(record.meshes.some((m) => m.material === plant && m.triangles > 0)).toBe(true);
+    // the ferns gone, or under another name
+    expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === plant)!.name = 'some-other-leaf'; })), new RegExp(`has no mesh of the material "${plant}"`))).toBe(true);
+    // the ferns moved off their feet
+    expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, plant).attributes.POSITION, (p) => [p[0] + 0.5, p[1], p[2]]))), /fern 0 begins .* m from its foot/)).toBe(true);
+    // a foot written into the air
+    expect(has(faultsOf(bytes, { ...record, plantFeet: record.plantFeet!.map((f) => [f[0] + 0.5, f[1], f[2]]) }), /grows from the air/)).toBe(true);
+    expect(has(faultsOf(bytes, { ...record, plantFeet: [] }), /names no foot of a fern/)).toBe(true);
+    // the material two-sided in the file
+    expect(has(faultsOf(broken((g) => { g.json.materials!.find((m) => m.name === plant)!.doubleSided = true; })), /two-sided in the file/)).toBe(true);
+    // the leaves without their backs: one triangle alone
+    expect(has(faultsOf(broken((g) => { g.json.accessors![primOf(g, plant).indices!].count = 3; })), /not every leaf of .* has a back/)).toBe(true);
+    // a leaf needs no tangent and no normal map; its place, its normal, its unwrap and its colour it needs
+    expect(has(faultsOf(broken((g) => { delete primOf(g, plant).attributes.COLOR_0; })), /has no COLOR_0/)).toBe(true);
   });
 
   it('is told from a copy that is too large, too small, inside out, turned away or of one flat colour', () => {
@@ -257,7 +278,9 @@ describe('the sample causeway head: a file for each tier', () => {
       const r = headRecord(sources, t);
       const b = new Uint8Array(readFileSync(join(ROOT, r.file)));
       expect(modelFaults(b, sha(b), r, solid, limits), t).toEqual([]);
-      expect(has(modelFaults(b.subarray(0, b.length - 4), sha(b), r, solid, limits), /bytes, its record/), t).toBe(true);
+      const cut = modelFaults(b.subarray(0, b.length - 4), sha(b), r, solid, limits);
+      expect(has(cut, /bytes, its record/), t).toBe(true);
+      expect(has(cut, /cut short/), t).toBe(true);
     }
   });
 
