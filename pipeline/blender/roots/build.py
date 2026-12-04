@@ -37,7 +37,7 @@ def slug(name):
 
 class Shape:
     """The triangles of one material of one part, gathered in the layout's frame."""
-    def __init__(self): self.v, self.f, self.uv, self.col = [], [], [], []
+    def __init__(self): self.v, self.f, self.uv, self.col, self.tint = [], [], [], [], []   # tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
     def add(self, V, F, UV, C=None):
         base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
         self.f += [[base + i for i in f] for f in F]
@@ -677,8 +677,11 @@ def build_veil():
 def build_murals():
     """The carved stones of the layout's mural solids (world/inventory.json, area 6: "3 visible: a ripple-ring relief with red in its grooves, a block with a red
     disc above a white crescent, a block with red patches", 0.7 to 1.0 across). Each is one stone set against the wall, inside the layout's box, its carving on the
-    face toward the hall's middle line. The paint is not made: the look file holds no surface for its material yet."""
+    face toward the hall's middle line. The paint (the lead's note n2400, point 4) lies on the stones as the look's one surface for it, red where `_TINT`
+    is 0 and white where it is 1: red in the grooves of the ring relief, the red disc and the white crescent, and on the third stone the order of the rings."""
     U = SH['murals']; facts = {'stones': 0, 'paint': 'not made: no surface in the look file for "%s"' % U['paint']}
+    P = U.get('paintOn'); painted = bool(P) and P['surface'] in LOOK_FILE['surfaces']['byName']
+    if painted: facts['paint'] = {'surface': P['surface'], 'triangles': 0}
     for name in (U['material'], U['paint']):
         if name not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{name}" for the murals, which world/inventory.json does not list')
     for s in AREA['solids']:
@@ -695,7 +698,81 @@ def build_murals():
             elif K['figure'] == 'disc over crescent':
                 F = U['discOverCrescent']; carve = {'figure': F, 'rings': 1, 'pitchM': F['fieldHalfM'] + F['edgeM'], 'deepM': F['deepM'], 'moss01': F['moss01'], 'cellM': TIER.get('ringCellM', F['cellM']), 'axis': thin, 'sgn': inner, 'centre': centre}
             block(sh, l2, h2, rng, of=U, unseen=((thin, -inner),), seen=((thin, inner), (1, -1), (1, 1), (run, -1), (run, 1)), carve=carve); facts['stones'] += 1
+            if not painted: continue
+            # The paint: flat pieces in the plane of the stone's carved face, `a` toward the right hand of one who faces the stone, `b` up, from the stone's middle;
+            # `out` how far before the face (under 0: behind it, in a groove, where the stone itself hides what does not lie in the groove).
+            psh = shape(part, P['surface']); face = h2[thin] if inner > 0 else l2[thin]; rs = (-inner if thin == 0 else inner); prng = rng_for(f"{s['name']}:paint:{i}"); n0 = len(psh.f)
+            def tri(q, tint, out):
+                W3 = []
+                for a, b in q:
+                    w = [0.0, 0.0, 0.0]; w[run] = centre[run] + a * rs; w[1] = centre[1] + b; w[thin] = face + inner * out; W3.append(tuple(w))
+                e1 = [W3[1][k] - W3[0][k] for k in range(3)]; e2 = [W3[2][k] - W3[0][k] for k in range(3)]
+                nrm = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
+                if nrm[thin] * inner < 0: W3[1], W3[2] = W3[2], W3[1]; q = [q[0], q[2], q[1]]
+                psh.add(W3, [[0, 1, 2]], [(a, b) for a, b in q]); psh.tint += [tint] * 3
+            def annulus(ca, cb, r0, r1, n, tint, out, worn):
+                for k in range(n):
+                    if prng.random() < worn: continue
+                    t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                    A = [(ca + r * math.cos(t), cb + r * math.sin(t)) for t in (t0, t1) for r in (r0, r1)]
+                    tri([A[0], A[1], A[3]], tint, out); tri([A[0], A[3], A[2]], tint, out)
+            def disc(ca, cb, r, n, tint, out):
+                for k in range(n):
+                    t0, t1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+                    tri([(ca, cb), (ca + r * math.cos(t0), cb + r * math.sin(t0)), (ca + r * math.cos(t1), cb + r * math.sin(t1))], tint, out)
+            def cells(inside, a0, a1, b0, b1, tint, out, worn):
+                c = P['cellM']; na = max(1, round((a1 - a0) / c)); nb = max(1, round((b1 - b0) / c))
+                for ia in range(na):
+                    for ib in range(nb):
+                        x0, x1, y0, y1 = a0 + (a1 - a0) * ia / na, a0 + (a1 - a0) * (ia + 1) / na, b0 + (b1 - b0) * ib / nb, b0 + (b1 - b0) * (ib + 1) / nb
+                        if not inside((x0 + x1) / 2, (y0 + y1) / 2) or prng.random() < worn: continue
+                        tri([(x0, y0), (x1, y0), (x1, y1)], tint, out); tri([(x0, y0), (x1, y1), (x0, y1)], tint, out)
+            if K['figure'] == 'rings':                                  # red in the grooves: a band in each groove, set behind the face at a share of the groove's depth
+                R = U['rings']; Gp = P['grooves']
+                for k in range(R['rings']): annulus(0.0, 0.0, R['pitchM'] * (k + 0.5 - Gp['halfWidthOfPitch']), R['pitchM'] * (k + 0.5 + Gp['halfWidthOfPitch']), Gp['segments'], 0.0, -R['deepM'] * Gp['depth01'], P['worn01'])
+            elif K['figure'] == 'disc over crescent':                   # the red disc and, under it, the white crescent, on the figure that is left standing
+                F = U['discOverCrescent']; rd = F['discM'] - F['edgeM']; ro = F['moonM'] - F['edgeM']; ri = F['moonM'] * F['moonInner01'] + F['edgeM']
+                cells(lambda a, b: math.hypot(a, b - F['discUpM']) < rd, -rd, rd, F['discUpM'] - rd, F['discUpM'] + rd, 0.0, P['proudM'], P['worn01'])
+                cells(lambda a, b: math.hypot(a, b - F['moonUpM']) < ro and math.hypot(a, b - F['moonUpM'] - F['moonBiteUpM']) > ri, -ro, ro, F['moonUpM'] - ro, F['moonUpM'] + ro, 1.0, P['proudM'], P['worn01'])
+            elif K['figure'] == 'patches':                              # the order of the rings, as the walk has it (ORDER: read by code from the walk, never written here)
+                O = P['order']; names = ring_order(); rings = []
+                for nm in names:
+                    hit = [(a2, s2) for a2 in LAY['areas'] for s2 in a2['solids'] if s2['name'] == nm and s2.get('moves')]
+                    if len(hit) != 1: raise SystemExit(f'the walk names the ring "{nm}", which the layout has {len(hit)} times as a moving solid')
+                    rings.append(hit[0])
+                room = rings[0][0]
+                if any(a2 is not room for a2, _ in rings): raise SystemExit('the rings of the walk lie in more than one area of the layout')
+                start = room['path'][0]['p']; mean = [sum(s2['centre'][k] for _, s2 in rings) / len(rings) for k in range(3)]
+                fa = 0 if abs(mean[0] - start[0]) > abs(mean[2] - start[2]) else 2; fs = 1.0 if mean[fa] > start[fa] else -1.0
+                Fv = [0.0, 0.0, 0.0]; Fv[fa] = fs; Rv = (-Fv[2], 0.0, Fv[0])       # the right hand of one who comes into that room and faces its far end
+                across = [sum(s2['centre'][k] * Rv[k] for k in range(3)) for _, s2 in rings]; high = [s2['centre'][1] for _, s2 in rings] + [room['water_level_y']]
+                am, bm = (min(across) + max(across)) / 2, (min(high) + max(high)) / 2
+                sa = 2 * O['fieldHalfM'][0] / (max(across) - min(across)); sb = 2 * O['fieldHalfM'][1] / (max(high) - min(high))
+                at = [((across[k] - am) * sa, (rings[k][1]['centre'][1] - bm) * sb) for k in range(len(rings))]; r0, r1 = O['markM'][1], O['markM'][0]
+                near = min(math.hypot(at[x][0] - at[y][0], at[x][1] - at[y][1]) for x in range(len(at)) for y in range(x))
+                if near < 2 * r1 + O['clearM']: raise SystemExit(f'two ring signs of the mural would lie {near:.3f} m apart, nearer than they are wide')
+                d = O['dotOffM']; DOTS = {1: [(0, 0)], 2: [(-d, 0), (d, 0)], 3: [(0, d), (-d, -0.7 * d), (d, -0.7 * d)], 4: [(-0.8 * d, 0.8 * d), (0.8 * d, 0.8 * d), (-0.8 * d, -0.8 * d), (0.8 * d, -0.8 * d)]}
+                if len(rings) not in DOTS: raise SystemExit(f'the mural counts a ring\'s turn in 1 to {len(DOTS)} dots; the walk has {len(rings)} rings')
+                for turn, (ca, cb) in enumerate(at, 1):                 # a red ring for each ring of the room, where one who faces the room's far end sees it; in it, white dots: its turn
+                    annulus(ca, cb, r0, r1, O['segments'], 0.0, P['proudM'], P['worn01'] * O['wornShare01'])
+                    for da, db in DOTS[turn]: disc(ca + da, cb + db, O['dotM'], O['dotSides'], 1.0, P['proudM'])
+                Wl = O['water']; wb = (room['water_level_y'] - bm) * sb; half = O['fieldHalfM'][0] + r1; n = max(2, round(2 * half / (Wl['lengthM'] / 2)))
+                for k in range(n):                                      # the water's surface as a white wavy line, broken where a ring's sign lies on it
+                    x0, x1 = -half + 2 * half * k / n, -half + 2 * half * (k + 1) / n; y0, y1 = wb + Wl['waveM'] * (1 if k % 2 else -1) / 2, wb + Wl['waveM'] * (-1 if k % 2 else 1) / 2
+                    if any(math.hypot((x0 + x1) / 2 - ca, wb - cb) < r1 + O['clearM'] for ca, cb in at): continue
+                    tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2)], 1.0, P['proudM']); tri([(x0, y0 - Wl['widthM'] / 2), (x1, y1 + Wl['widthM'] / 2), (x0, y0 + Wl['widthM'] / 2)], 1.0, P['proudM'])
+                facts['paint']['order'] = names; facts['paint']['waterLineUpM'] = round(wb, 4)
+                facts['paint']['signs'] = [{'ring': names[k], 'turn': k + 1, 'dots': k + 1, 'rightM': round(at[k][0], 4), 'upM': round(at[k][1], 4)} for k in range(len(at))]
+            facts['paint']['triangles'] += len(psh.f) - n0
     return facts
+
+def ring_order():
+    """The names of the rings in the order the walk pulls them: the file `--order` names, which pipeline/blender/roots/ring-order.ts prints from the walk's own
+    table (src/scenes/flooded/system.ts, ringsOf). The order is written nowhere in this folder."""
+    if not flag('order'): raise SystemExit('the murals\' paint shows the order of the rings: give --order <the file ring-order.ts printed> (RECIPE.md)')
+    names = json.load(open(flag('order'), encoding='utf8'))
+    if not (isinstance(names, list) and names and all(isinstance(nm, str) for nm in names)): raise SystemExit('--order: a list of the rings\' names is expected')
+    return names
 
 def build_far_end():
     """Dressing at the hall's far end (the lead's note n2100, point 1 (ii): "an arched head and broken edges on the far wall and round the two roof holes, as dressing"):
@@ -913,6 +990,10 @@ def to_blender():
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)   # the fourth value: a web's cover where the script gives one (web_cover), else 1
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
+            if sh.tint:
+                if len(sh.tint) != len(sh.v): raise SystemExit(f'{part}:{mat}: a tint for {len(sh.tint)} of {len(sh.v)} points')
+                tint = me.attributes.new('_TINT', 'FLOAT', 'POINT')
+                for vi, tv in enumerate(sh.tint): tint.data[vi].value = tv
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
@@ -934,7 +1015,7 @@ def export(objects, out, facts):
         waits = sorted({o.data.materials[0].name for o in mine} - look); into = os.path.join(out, 'held') if waits else out; os.makedirs(into, exist_ok=True)
         file = os.path.join(into, part.split('.', 1)[1] + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
-                                  export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+                                  export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_attributes=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
         (held if waits else table).append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {})})

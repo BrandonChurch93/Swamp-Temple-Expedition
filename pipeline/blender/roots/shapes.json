@@ -780,7 +780,7 @@
   }
  },
  "murals": {
-  "note": "The carved stones on the right wall (world/inventory.json, area 6: three visible, 0.7 to 1.0 across: a ripple-ring relief, a block with a disc above a crescent, a block with patches of paint). Three stones side by side along the wall inside the layout's box (0.05 m thick), each with its carving on the face toward the hall. along01 and up01: where a stone's middle lies along the box and up it. The paint (red in the grooves, the red disc, the white crescent, the red patches) is NOT made: the look file holds no surface for the inventory's material of it. Every number is the build's own starting number, tuned by the still beside S07.",
+  "note": "The carved stones on the right wall (world/inventory.json, area 6: three visible, 0.7 to 1.0 across: a ripple-ring relief, a block with a disc above a crescent, a block with patches of paint). Three stones side by side along the wall inside the layout's box (0.05 m thick), each with its carving on the face toward the hall. along01 and up01: where a stone's middle lies along the box and up it. The paint is made since take 33 (`paintOn`). Every number is the build's own starting number, tuned by the still beside S07.",
   "material": "Ripple-ring carved stone",
   "paint": "Mural paint, red and white on stone",
   "leanM": 0.002,
@@ -830,6 +830,39 @@
       "highM": 0.95
      }
     ]
+   }
+  },
+  "paintOn": {
+   "note": "Take 33 (the lead's note n2400, Dec 4, 2026, 5:47 AM MT, point 4; kit/02-SUBJECT.md, line 217: \"Mural paint, red and white on stone\"; line 100: \"Once the roots are cut, the murals show the order of the rings clearly enough to read\"). The paint is flat pieces on the stones' faces, of the look's one surface for it (the lead's note n2290: `mural-paint`, red its own colour, white its second tint where the file's `_TINT` is 1). On the ring relief: a red band in each groove, set behind the face at depth01 of the groove's depth, so that the stone hides what is not in the groove. On the disc over the crescent: the disc red, the crescent white, on the figure left standing. On the third stone (the inventory's \"block with red patches\"): the order of the rings. For each ring of the walk a red ring sign stands where one who comes into the room of the rings and faces its far end sees that ring (right and left as the layout has them, up and down by its height), over and under a white wavy line at the height of the water; in each sign white dots count its turn, 1 to 4. The two ways are stretched each to its own field (fieldHalfM: across, up): a sign of where, not a plan to scale. The order itself is the walk's and is not written here: the bake reads it from the file `--order` names, which ring-order.ts prints from the walk's table. Every number is the build's own starting number.",
+   "surface": "mural-paint",
+   "proudM": 0.004,
+   "worn01": 0.18,
+   "cellM": 0.012,
+   "grooves": {
+    "depth01": 0.45,
+    "halfWidthOfPitch": 0.3,
+    "segments": 36
+   },
+   "order": {
+    "fieldHalfM": [
+     0.3,
+     0.18
+    ],
+    "markM": [
+     0.06,
+     0.04
+    ],
+    "segments": 28,
+    "wornShare01": 0.5,
+    "dotM": 0.011,
+    "dotOffM": 0.018,
+    "dotSides": 10,
+    "clearM": 0.012,
+    "water": {
+     "widthM": 0.012,
+     "waveM": 0.014,
+     "lengthM": 0.08
+    }
    }
   }
  },
