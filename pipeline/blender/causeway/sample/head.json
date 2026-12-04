@@ -638,8 +638,8 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.12,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1)."
+   "v": 0.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1). Since v86 for the lead's note n2290, point 2 (the brim): no shelf: the forehead under the band lies in the face's own plane, so that the band alone stands over the brow as T-G's does; with the shelf the band and the forehead under it stood over the eyes and the cheeks as one cap's brim (trial looks at 0.07, 0.03 and 0; before: 0.12)."
   },
   "socketLowZ": {
    "v": 0.52,

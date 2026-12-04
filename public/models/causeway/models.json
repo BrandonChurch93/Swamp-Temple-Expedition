@@ -6,8 +6,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2193508,
-   "sha256": "48113f2e3d860531eb00565815548325d8d04b80f0a6a6437c018b56edb3d09e",
+   "bytes": 2180660,
+   "sha256": "3cf4adbfaa1685010b771dcb02113ddddcd19f702ee8a24261eedbb2d5aa5c71",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -18,8 +18,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7869,
-     "points": 3743
+     "triangles": 7783,
+     "points": 3733
     },
     {
      "material": "fern",
@@ -34,8 +34,8 @@
      0.923
     ],
     [
-     0.8961,
-     -0.1821,
+     0.8962,
+     -0.1822,
      1.378
     ]
    ],
@@ -44,7 +44,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
@@ -59,8 +59,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 6068420,
-   "sha256": "850ccda00dba3d91cfe39734df14af6e604f51436f776d8b531315fa57808857",
+   "bytes": 6051448,
+   "sha256": "02565b364c96c15d69fdbd51394a5311abf5981ad624f603d2603b8a65bada1a",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -71,8 +71,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 24543,
-     "points": 12079
+     "triangles": 24453,
+     "points": 12069
     },
     {
      "material": "fern",
@@ -97,7 +97,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
@@ -112,8 +112,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10074900,
-   "sha256": "b04fa154ec84da66351d03e08621ce9395f52a030b8e7d8d952a62fcd2238884",
+   "bytes": 10007900,
+   "sha256": "4f0400239cffaf2e429b97c2a26a28b49a0db9aae34ef6a7789c2917f5efeb99",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -124,8 +124,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 60812,
-     "points": 30208
+     "triangles": 60727,
+     "points": 30198
     },
     {
      "material": "fern",
@@ -150,7 +150,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
