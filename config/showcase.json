@@ -448,6 +448,35 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloorIn": {
+          "Bed under the crossing": [
+            "escape"
+          ]
+        },
+        "noFloorInNote": "Floors of world/layout.json that are no floor of the walk while the table stands in a state of another unit: the solid's name, and the units (addendum 013, rule 3: in the escape the crossing is not waded, the layout has it then as crossed by boat, not on foot, so the crossing's bed is no floor of the walk in the escape; from the flight he steps onto the boat or back up, and not onto the bed; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 7). The floor takes the mark notIn (src/walk/contract.ts, Floor; groundOf in src/scenes/area.ts), and so does every seam found only with it. It is drawn as ever, and on the way in it is his floor. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
+        "noFloorBoxesM": [
+          {
+            "xM": [
+              -10,
+              -9
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          },
+          {
+            "xM": [
+              9,
+              10
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          }
+        ],
+        "noFloorBoxesMNote": "Boxes of the plan in which nothing is a floor of the walk, in any state, each from x to x and from z to z in metres of world/layout.json: the two corners of the crossing's bed that no water lies over (the bed begins at z 20 and reaches to x 10 on each side; the crossing's water begins at z 21.75, and the causeway's waters beside it end at x 9). Addendum 013, rule 3; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 6. The key leaves when a pass of the layout lays water there. Read by the walk's step (src/walk/state.ts, noFloorBoxes); the bed is handed in and drawn as ever. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "handThrough": {
           "verb": "hand through",
           "thing": "water",
@@ -874,7 +903,7 @@
       "state": {
         "preset": "setback.boardwalk.end",
         "tick": 479,
-        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 464 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at d1c1a352; from tick 466 with the body of df9f92b0 before it, from tick 467 with that of 830cca5, from tick 466 with that of ca76a73), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
+        "note": "The state the still of this view is drawn in, the state LOOK shows (the lead's ruling of 10:04 AM MT and word of 10:12 AM MT, Dec 3, 2026): the world made anew from the preset, with the config's seed and no inputs, at this tick after it. The preset is the set-back point at the boardwalk's broken end: the vine curtain is cut and its pieces have come to rest (curtain.cut true, fallenTicks past the fall), the walker stands at the broken end, and the alligator glides on its line (scenes_near_builder read the same off LOOK at 10:08 AM MT, Dec 3). The tick is 479 (the lead's ruling of 3:06 PM MT, Dec 3, 2026, on kit/07-QUALITY-BAR.md, Judged views; changed from 348 by creatures_builder on that word): the last tick of the walker's 8 s stop at the broken end, which is world/layout.json's (the stop_s of the path point the preset puts him on, by clock.tickHz: ticks 0 to 479 after the preset; walk_builder, 3:09 PM MT, Dec 3, 2026). The built alligator lies afloat with every dry point of it right of the deck from both cameras from tick 466 to tick 493 after the preset (with creatures.alligator.build.underAfterPassM and the body handed in from the bake at edc3a1e7; from tick 464 with the body of d1c1a352 before it, from tick 466 with that of df9f92b0, from tick 467 with that of 830cca5, from tick 466 with that of ca76a73), and of the ticks that lie in that row and in the stop this is the one at which the largest share of its skin's points shows from the camera of LOOK: the share rises with every tick as its tail comes out from behind the deck. tests/creatures/alligator-judged.test.ts holds all three and prints the shares; it is to be run again when the body handed in or the layout changes. Before it the tick was 348, found by code at 10:19 AM MT, Dec 3, 2026 on the page of agent/core with the stand-in alligator: of the even ticks 0 to 960 the one at which most pixels of a 1280x720 still from the camera of LOOK were the stand-in's own (15,730); the built alligator of the 1:43 PM MT ruling has not yet passed the deck's end at that tick. boardwalk.test carries the same state: one tick fixes the state of the world for both stills."
       },
       "note": "The look-sample view: the look-sample unit seen from the camera of the key LOOK, judged beside LOOK. It is taken at the same tick as boardwalk.test: one tick fixes the state of the world for both stills. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in kit/PROGRESS.md. A still's take need not be the film's take. The state of the world at that tick: the vine curtain is cut and its pieces lie on the planks, and the tick lies within the walker's 8 s stop at the broken end, where the alligator, on its line, has passed the deck's end and glides off to the right of the deck; the builder picks the tick, through both cameras, at which most of the alligator shows from the camera of LOOK. Full text: kit/07-QUALITY-BAR.md, Judged views. The manager's call (Dec 2, 2026)."
     },
@@ -1662,7 +1691,15 @@
       "arm": {
         "elbowBelowEyesM": 0.45,
         "elbowToSideM": 0.19,
-        "elbowBehindM": 0.6
+        "elbowBehindM": 0.6,
+        "shoulderToSideM": 0.19,
+        "shoulderToSideMNote": "The walker's shoulder, from the body's middle to the hand's own side, in metres (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2, and its word of 10:58 PM MT, note n2140, point 5): the upper arm of each hand hangs from it. A grown man's measure, the builder's starting number (addendum 005, rule 23). Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBelowEyesM": 0.2,
+        "shoulderBelowEyesMNote": "The walker's shoulder, under his eyes (walk.eyeHeightM above his feet), in metres. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBehindM": 0.05,
+        "shoulderBehindMNote": "The walker's shoulder, behind the body's middle, in metres: the eyes stand a little ahead of the shoulders. The builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "upperArmM": 0.3,
+        "upperArmMNote": "The length of the walker's upper arm, from the shoulder to the elbow, in metres. The forearm's length is the file's own (src/hands/skin.json, arm.elbow). Where a wrist stands farther from the shoulder than the two lengths together, the arm is drawn straight (the lead's word, note n2140, point 5), along the line from the wrist to the point behind the walker that the three keys above give, as it was drawn before it had an elbow; between the longer of the two lengths and their sum it straightens by degrees. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (elbowAt)."
       },
       "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes (walk.eyeHeightM above the feet), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). CHOSEN by the builder of src/hands/, MEASURED over the whole take on Dec 3, 2026: of 32 places tried, each with two lengths of forearm, only the four that lie 0.6 m behind and 0.45 m below (the farthest tried each way) keep the arm's end out of the frame at every tick and the arm from coming in at the top at every tick; of their two widths the nearer to the body is taken. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
       "lighterModels": {

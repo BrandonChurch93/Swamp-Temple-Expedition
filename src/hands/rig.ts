@@ -16,7 +16,7 @@ import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
 
-interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number } }
+interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number; upper?: string; elbow?: number[] } }
 const SKINS = skin.hands as Record<Side, SkinOfSide>;
 
 /** The side of the body a hand is on. */
@@ -150,42 +150,159 @@ function turnOnto(from: Vec3, to: Vec3): Quat {
 const chained = (names: string[], of: (name: string) => Quat): Quat => names.reduce<Quat>((q, name) => quatTimes(q, of(name)), [0, 0, 0, 1]);
 
 /**
- * Every bone of a hand's skin at this tick: the fingers and the thumb by how far the hand is shut, and the bone of
- * the forearm (the last of `arm.bones`) turned so that the forearm runs from the wrist toward the elbow
- * (elbowOf). The forearm of the file runs from its origin, the wrist, to the middle of its far end; that line is
- * brought onto the line to the elbow by the shortest turn.
+ * The walker's shoulder on a hand's side (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2): a place on
+ * his body under his eyes, to the hand's side and a little behind his middle (hands.build.arm). The upper arm
+ * hangs from it. It moves with the body alone.
+ */
+export function shoulderOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
+  const arm = buildOf(world).arm;
+  return onBody(slot.body, hand, [arm.shoulderToSideM, world.sources.config.walk.eyeHeightM - arm.shoulderBelowEyesM, arm.shoulderBehindM]);
+}
+
+/**
+ * The point the skin behind the elbow runs toward: at the shoulder's height and on its side, as far behind the
+ * walker's middle as the point a straight arm aims at (hands.build.arm.elbowBehindM). The skin of the file runs
+ * on behind the elbow for longer than an upper arm is long, so that its end is never seen (./arm.test.ts). Led
+ * through the shoulder itself, that end stood up beside the walker's head and came into his view at 126 ticks of
+ * the whole take (MEASURED, Dec 3, 2026); so the upper arm rises from the elbow to the shoulder's height leaning
+ * back, and its end lies behind him.
+ */
+export function behindShoulderOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
+  const arm = buildOf(world).arm;
+  return onBody(slot.body, hand, [arm.shoulderToSideM, world.sources.config.walk.eyeHeightM - arm.shoulderBelowEyesM, arm.elbowBehindM]);
+}
+
+const plus = (a: Vec3, b: Vec3, times = 1): Vec3 => [a[0] + b[0] * times, a[1] + b[1] * times, a[2] + b[2] * times];
+
+/** A share that rises smoothly from 0 at one number to 1 at another. */
+const eased = (from: number, to: number, at: number): number => { const t = Math.min(1, Math.max(0, (at - from) / (to - from))); return t * t * (3 - 2 * t); };
+
+/**
+ * How far a hand's arm is bent at its elbow at this tick, from 1 (wholly: the elbow lies where the two lengths of
+ * the arm put it) to 0 (the arm is straight). It is 1 while the wrist stands no farther from the shoulder than the
+ * longer of the arm's two lengths, and falls to 0 where the wrist stands the two lengths together from it, the
+ * arm's reach: an arm held out straightens. 0 in a file with no elbow.
+ */
+export function bendOf(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): number {
+  const arm = SKINS[sideOfHand(hand)].arm;
+  if (!arm.elbow || !arm.upper) return 0;
+  const fore = length(arm.elbow as unknown as Vec3);
+  const upper = buildOf(world).arm.upperArmM;
+  return 1 - eased(Math.max(fore, upper), fore + upper, length(less(pose.p, shoulderOf(world, slot, hand))));
+}
+
+/** The way an elbow hangs from the line between shoulder and wrist: down, and out to the hand's own side of the body, in equal shares. A direction, not a length. */
+export function hangsOf(slot: HandsSlot, hand: HandName): Vec3 {
+  return toUnit(less(onBody(slot.body, hand, [1, -1, 0]), onBody(slot.body, hand, [0, 0, 0]))) as Vec3;
+}
+
+/**
+ * Where the elbow of a hand's arm lies at this tick, in the world (the same note): the joint between the forearm,
+ * whose length is the file's own (./skin.json, `arm.elbow`), and the upper arm (hands.build.arm.upperArmM), which
+ * hangs from the shoulder (shoulderOf). The two lengths and the line from the shoulder to the wrist leave the
+ * elbow a ring to lie on; it lies on that ring where an elbow hangs: as far down and out to its own side as the
+ * ring goes (hangsOf). The ring's point nearest the point behind him (elbowOf) was tried first and stood before
+ * his eyes with a hand held up near his face, where that point, the shoulder and the wrist lie in one line
+ * (MEASURED, Dec 3, 2026: the lantern 0.34 m before the eyes). As the wrist is held out toward the arm's reach the arm
+ * straightens (bendOf): the forearm swings from the line to that elbow onto the line to the point behind him,
+ * and past the reach the arm is straight along it (the lead's word of Dec 3, 2026, 10:58 PM MT, note n2140,
+ * point 5), so that its far end stays out of his view however far a hand is held out. Nothing is kept from tick
+ * to tick: the same state gives the same elbow.
+ */
+export function elbowAt(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): Vec3 {
+  const arm = SKINS[sideOfHand(hand)].arm;
+  const aim = elbowOf(world, slot, hand);
+  if (!arm.elbow || !arm.upper) return aim;
+  const fore = length(arm.elbow as unknown as Vec3);
+  const upper = buildOf(world).arm.upperArmM;
+  const straight = toUnit(less(aim, pose.p));
+  const bend = bendOf(world, slot, hand, pose);
+  const shoulder = shoulderOf(world, slot, hand);
+  const out = less(pose.p, shoulder);
+  const along = toUnit(out);
+  if (straight === null) return aim;
+  if (along === null || bend <= 0) return plus(pose.p, straight, fore);
+  // Two rounds about the shoulder and the wrist meet in a ring about the line between them.
+  const apart = Math.min(fore + upper, Math.max(length(out), Math.abs(fore - upper)));
+  const up = (upper * upper - fore * fore + apart * apart) / (2 * apart);
+  const wide = Math.sqrt(Math.max(0, upper * upper - up * up));
+  const middle = plus(shoulder, along, up);
+  // On the ring the elbow hangs down and out to its own side (hangsOf), as far as the line from the shoulder to the wrist lets it.
+  const hangs = hangsOf(slot, hand);
+  const across = toUnit(plus(hangs, along, -dot(hangs, along))) ?? (toUnit(cross(along, Math.abs(along[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])) as Vec3);
+  const bent = toUnit(less(plus(middle, across, wide), pose.p)) ?? straight;
+  // The forearm of the skin has its own length: its elbow lies at that length from the wrist, between the two lines by how far the arm is bent.
+  const toward = toUnit(plus([straight[0] * (1 - bend), straight[1] * (1 - bend), straight[2] * (1 - bend)], bent, bend)) ?? straight;
+  return plus(pose.p, toward, fore);
+}
+
+/** The turns of a hand's arm at this tick, in the file's own frame: the forearm's about the wrist, and the upper arm's (null in a file with no elbow), which also carries it about the elbow. */
+function armTurns(world: World, slot: HandsSlot, hand: HandName, pose: Pose): { fore: Quat; upper: Quat | null } | null {
+  const arm = SKINS[sideOfHand(hand)].arm;
+  const middle = arm.end[arm.end.length - 1] as unknown as Vec3;
+  const jointed = arm.elbow !== undefined && arm.upper !== undefined;
+  const lies = toUnit(jointed ? (arm.elbow as unknown as Vec3) : middle);
+  const elbow = elbowAt(world, slot, hand, pose);
+  const toElbow = toUnit(less(elbow, pose.p));
+  if (lies === null || toElbow === null) return null;
+  // In the file's own frame: the wrist's pose turned back. The forearm's line is brought onto the line to the elbow by the shortest turn.
+  const fore = turnOnto(lies, turnedBy(toElbow, back(pose.q)));
+  if (!jointed) return { fore, upper: null };
+  // The upper arm runs on from the elbow as the forearm's turn carries it; it is turned on from there, by the shortest turn, toward the line from the elbow up and back past the shoulder (behindShoulderOf).
+  const runs = toUnit(less(middle, arm.elbow as unknown as Vec3));
+  const toShoulder = toUnit(turnedBy(less(behindShoulderOf(world, slot, hand), elbow), back(pose.q)));
+  if (runs === null || toShoulder === null) return { fore, upper: fore };
+  // By how far the arm is bent: a straight arm's upper part runs straight on behind the forearm.
+  const on = turnedBy(runs, fore);
+  const bend = bendOf(world, slot, hand, pose);
+  const toward = toUnit(plus([on[0] * (1 - bend), on[1] * (1 - bend), on[2] * (1 - bend)], toShoulder, bend)) ?? toShoulder;
+  return { fore, upper: unit(quatTimes(turnOnto(on, toward), fore)) };
+}
+
+/**
+ * Every bone of a hand's skin at this tick: the fingers and the thumb by how far the hand is shut, and the bones
+ * of the arm. The forearm's bone (the last of `arm.bones`) is turned about the wrist so that the forearm runs
+ * from the wrist to the elbow (elbowAt); the upper arm's bone (`arm.upper`), which hangs from it at the elbow, is
+ * turned so that the upper arm runs from the elbow toward the shoulder (shoulderOf). One skin over a skeleton, set
+ * by code from the state (addendum 015): no action of a file is played.
  */
 export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): Record<string, BoneSet> {
   const side = sideOfHand(hand);
   const arm = SKINS[side].arm;
   const bones = bonesOf(side, curlOf(world, slot, hand));
-  const lies = toUnit(arm.end[arm.end.length - 1] as unknown as Vec3);
-  const toElbow = toUnit(less(elbowOf(world, slot, hand), pose.p));
-  if (lies === null || toElbow === null) return bones;
-  // In the file's own frame: the wrist's pose turned back.
-  const turn = turnOnto(lies, turnedBy(toElbow, back(pose.q)));
+  const turns = armTurns(world, slot, hand, pose);
+  if (turns === null) return bones;
   const last = arm.bones[arm.bones.length - 1];
   const before = chained(arm.bones.slice(0, -1), (name) => bones[name].q);
   const rest = chained(arm.bones, (name) => arm.rest[name] as unknown as Quat);
   // The forearm's skin is turned by (the bones before it, then its own) over (the same at rest): its own is what is left.
-  bones[last] = { q: unit(quatTimes(quatTimes(back(before), turn), rest)) };
+  bones[last] = { q: unit(quatTimes(quatTimes(back(before), turns.fore), rest)) };
+  if (turns.upper !== null && arm.upper !== undefined) {
+    // The same for the upper arm's bone, one further down the chain.
+    const above = chained(arm.bones, (name) => bones[name].q);
+    bones[arm.upper] = { q: unit(quatTimes(quatTimes(back(above), turns.upper), quatTimes(rest, arm.rest[arm.upper] as unknown as Quat))) };
+  }
   return bones;
 }
 
 /**
- * Where the far end of a hand's forearm stands at this tick, in the world: the points of the skin round the end
- * and its middle last, as the file's maker wrote them (./skin.json, `arm`), carried by the bones that carry the
- * forearm as this tick sets them and by the wrist's pose. The walker never sees the end of his own arm:
- * ./arm.test.ts holds these points outside his view at every tick of the whole take.
+ * Where the far end of a hand's arm stands at this tick, in the world: the points of the skin round the end and
+ * its middle last, as the file's maker wrote them (./skin.json, `arm`), carried by the bones of the arm as this
+ * tick sets them (about the wrist, and behind the elbow about the elbow) and by the wrist's pose. The walker
+ * never sees the end of his own arm: ./arm.test.ts holds these points outside his view at every tick of the whole take.
  */
 export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
   const arm = SKINS[sideOfHand(hand)].arm;
   const pose = skinPose(world, slot, hand);
   const bones = bonesAt(world, slot, hand, pose);
-  // The turn of the forearm from where it lies at rest.
-  const turn = quatTimes(chained(arm.bones, (name) => bones[name].q), back(chained(arm.bones, (name) => arm.rest[name] as unknown as Quat)));
+  const chain = arm.upper !== undefined && arm.elbow !== undefined ? [...arm.bones, arm.upper] : arm.bones;
+  // The turn of the arm's far part from where it lies at rest, read back from the bones themselves.
+  const turn = quatTimes(chained(chain, (name) => bones[name].q), back(chained(chain, (name) => arm.rest[name] as unknown as Quat)));
+  const fore = quatTimes(chained(arm.bones, (name) => bones[name].q), back(chained(arm.bones, (name) => arm.rest[name] as unknown as Quat)));
+  const pivot: Vec3 = chain === arm.bones ? [0, 0, 0] : (arm.elbow as unknown as Vec3);
+  const carried = turnedBy(pivot, fore);
   return arm.end.map((point): Vec3 => {
-    const at = turnedBy(turnedBy(point as unknown as Vec3, turn), pose.q);
+    const at = turnedBy(plus(carried, turnedBy(less(point as unknown as Vec3, pivot), turn)), pose.q);
     return [pose.p[0] + at[0], pose.p[1] + at[1], pose.p[2] + at[2]];
   });
 }

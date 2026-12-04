@@ -63,6 +63,10 @@ export interface Seen {
   airReads: boolean[];
   /** For each sample: whether the words' group was to be seen in what the look was handed. */
   wordsShown: boolean[];
+  /** How many things the look's `lights` was handed when it was last asked: two where no folder hands in a carried light. */
+  lightsHanded: number | null;
+  /** The place of the carried light it was last handed: a place, null (none carried or lit), or the word `none` where it was handed none. */
+  carried: readonly number[] | null | 'none';
 }
 
 export function smallLookOf(address: URLSearchParams): LookHook {
@@ -75,9 +79,20 @@ export function smallLookOf(address: URLSearchParams): LookHook {
   if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
   if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
   if (point) lights[point] = { kind: 'point', at: [SMALL_MODEL.at[0], SMALL_MODEL.at[1], SMALL_MODEL.at[2] + 0.5], colour: [1, 1, 1], strength: 2, reachM: 3 };
-  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, tiers: [], samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [] };
+  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, tiers: [], samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [], lightsHanded: null, carried: 'none' };
   (globalThis as unknown as Record<string, unknown>)[LOOK_SEEN] = seen;
-  const look: { -readonly [K in keyof LookHook]: LookHook[K] } = { lights: () => lights };
+  // The light the walker carries: where the seam hands its place, the flame of the small look stands there, and
+  // is off where the place is null. Handed none, the flame stands where the small look itself puts it.
+  const look: { -readonly [K in keyof LookHook]: LookHook[K] } = {
+    lights: (...handed) => {
+      const carried = handed[2];
+      seen.lightsHanded = handed.length;
+      seen.carried = carried === undefined ? 'none' : carried;
+      if (carried === undefined || !point) return lights;
+      const { [point]: flame, ...rest } = lights;
+      return carried === null ? rest : { ...rest, [point]: { ...flame, at: [carried[0], carried[1], carried[2]] } as GroupLight };
+    },
+  };
   // The grade of the small look: its exposure by the word `grade`, and its contrast by the word `contrast` where the address has it.
   if (address.has(LOOK_WORD.grade)) look.grade = { exposure: Number(address.get(LOOK_WORD.grade)), shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: address.has(LOOK_WORD.contrast) ? Number(address.get(LOOK_WORD.contrast)) : 1, vignette: 0 };
   // The sky of the small look: its own, or the three numbers of linear light the word `sky` gives.
