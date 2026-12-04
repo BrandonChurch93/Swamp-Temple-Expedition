@@ -130,6 +130,20 @@
     "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+  },
+  "walker-skin": {
+   "colour": "walker-skin.colour.png",
+   "height": "walker-skin.height.png",
+   "sizePx": 1024,
+   "bytes": {
+    "colour": 926260,
+    "height": 694845
+   },
+   "wornBy": [
+    "hand"
+   ],
+   "of": "hand",
+   "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json"
   }
  }
 }

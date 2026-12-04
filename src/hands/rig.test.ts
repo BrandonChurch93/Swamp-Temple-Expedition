@@ -7,13 +7,14 @@
 // (the same note, point 4 (a)). Each test here fails on a broken copy of what it guards.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type BuiltModel, type Quat } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
+import { sheetsOf } from '../world/maps.ts';
 import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
@@ -207,6 +208,8 @@ interface Hand {
   materials: string[];
   attributes: string[];
   triangles: number;
+  /** The points of each triangle, three and three. */
+  corners: number[];
   points: Float32Array;
   /** For each point of the skin, the bone it hangs from most. */
   bone: string[];
@@ -260,6 +263,7 @@ function handOf(bytes: Buffer): Hand {
     materials: doc.materials.map((m) => m.name),
     attributes: Object.keys(prim.attributes).sort(),
     triangles: table(prim.indices).rows / 3,
+    corners: table(prim.indices).values,
     points: Float32Array.from(table(prim.attributes.POSITION).values),
     bone,
     tableOf: (name) => (prim.attributes[name] === undefined ? null : { ...table(prim.attributes[name]), kind: doc.accessors[prim.attributes[name]].componentType }),
@@ -433,6 +437,93 @@ describe('the arm of the built hands', () => {
         expect(girth[fullest] / girth[wrist] - 1, `${path}: the forearm fills from the wrist (girth ${girth[wrist]} to ${girth[fullest]})`).toBeGreaterThan(ARM_SWELLS);
         expect(1 - girth[elbow] / girth[fullest], `${path}: the arm narrows to the elbow (girth ${girth[fullest]} to ${girth[elbow]})`).toBeGreaterThan(ARM_SWELLS);
         expect(girth[upper] / girth[elbow] - 1, `${path}: the upper arm is fuller than the elbow (girth ${girth[elbow]} to ${girth[upper]})`).toBeGreaterThan(ARM_SWELLS);
+      }
+    }
+  });
+});
+
+/**
+ * The least share of the sheet's square that the faces of a hand's file fill: the file's own bound (MEASURED: 0.60
+ * in the full files and 0.56 in the rough ones; the unwrapping before this one filled 0.20 of its square).
+ */
+const SHEET_FILLED = 0.5;
+/**
+ * How far the place in the sheet of a point of a lighter skin may lie from the place of one of the nearest points
+ * of the full skin, as a share of the sheet's side; how many of the nearest points are asked; and the least share
+ * of a lighter skin's points that lie so near: the file's own bounds. Where islands of the unwrapping meet, a point
+ * lies in the sheet once an island, so the one nearest point may be the other island's (MEASURED on take 22's rough
+ * files: 0.72 of the points by the one nearest point, 0.95 by the nearest eight).
+ */
+const SAME_PLACE = 0.02;
+const SAME_PLACE_NEAREST = 8;
+const SAME_PLACE_SHARE = 0.9;
+const PNG_HEAD = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+describe('the sheet of the skin of the built hands', () => {
+  it('is one sheet, its colour and its height, found by the skin\'s name in the table of the hands\' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it', () => {
+    const w = new Walk();
+    const sheet = (record as unknown as { skinSheet: { material: string; sizePx: number; files: Record<string, { file: string; bytes: number; sha256: string }>; fill01: Record<string, unknown> } }).skinSheet;
+    const tableFile = resolve(ROOT, (record.tools as unknown as { table: { file: string } }).table.file);
+    const table = JSON.parse(readFileSync(tableFile, 'utf8')) as { maps: Record<string, { sizePx: number }> };
+    const entry = sheetsOf(table, sheet.material);
+    expect(entry, `the table names no sheet for ${sheet.material}`).not.toBeNull();
+    expect([entry?.normal, entry?.alpha]).toEqual([null, false]);
+    expect(Object.keys(sheet.files).sort()).toEqual(['colour', 'height']);
+    for (const kind of ['colour', 'height'] as const) {
+      const name = entry?.[kind];
+      expect(name, kind).toBe(sheet.files[kind].file);
+      const bytes = readFileSync(resolve(dirname(tableFile), name as string));
+      expect([...bytes.subarray(0, PNG_HEAD.length)]).toEqual(PNG_HEAD);
+      expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([sheet.sizePx, sheet.sizePx]);
+      expect(table.maps[sheet.material].sizePx).toBe(sheet.sizePx);
+      expect(bytes.length).toBe(sheet.files[kind].bytes);
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(sheet.files[kind].sha256);
+    }
+    for (const hand of HAND_NAMES) {
+      // The hands lie in the folder of that table: the look finds a model's sheets in the table beside it.
+      expect(dirname(resolve(ROOT, handFile(w.world, hand)))).toBe(dirname(tableFile));
+      const full = handOf(readFileSync(resolve(ROOT, handFile(w.world, hand))));
+      const fullPlaces = full.tableOf('TEXCOORD_0');
+      for (const path of [handFile(w.world, hand), ...Object.values(handFiles(w.world, hand))]) {
+        expect(dirname(resolve(ROOT, path))).toBe(dirname(tableFile));
+        const skinOf = path === handFile(w.world, hand) ? full : handOf(readFileSync(resolve(ROOT, path)));
+        expect(skinOf.materials, path).toEqual([sheet.material]);
+        const places = skinOf.tableOf('TEXCOORD_0');
+        expect(places, `${path}: no places in a sheet`).not.toBeNull();
+        if (places === null || fullPlaces === null) continue;
+        expect(places.wide).toBe(2);
+        let [least, most] = [Infinity, -Infinity];
+        for (const v of places.values) { if (v < least) least = v; if (v > most) most = v; }
+        expect(least, path).toBeGreaterThanOrEqual(0);
+        expect(most, path).toBeLessThanOrEqual(1);
+        let filled = 0;
+        for (let t = 0; t < skinOf.corners.length; t += 3) {
+          const [a, b, c] = [skinOf.corners[t] * 2, skinOf.corners[t + 1] * 2, skinOf.corners[t + 2] * 2];
+          filled += Math.abs((places.values[b] - places.values[a]) * (places.values[c + 1] - places.values[a + 1]) - (places.values[b + 1] - places.values[a + 1]) * (places.values[c] - places.values[a])) / 2;
+        }
+        expect(filled, `${path}: the share of the sheet's square its faces fill`).toBeGreaterThan(SHEET_FILLED);
+        expect(filled, path).toBeLessThanOrEqual(1);
+        if (skinOf === full) continue;
+        // A lighter skin lies on the full skin's places: one sheet serves both.
+        let same = 0;
+        for (let i = 0; i < skinOf.points.length; i += 3) {
+          const near: number[] = new Array<number>(SAME_PLACE_NEAREST).fill(Infinity);
+          const nearest: number[] = new Array<number>(SAME_PLACE_NEAREST).fill(-1);
+          for (let j = 0; j < full.points.length; j += 3) {
+            const far = (skinOf.points[i] - full.points[j]) ** 2 + (skinOf.points[i + 1] - full.points[j + 1]) ** 2 + (skinOf.points[i + 2] - full.points[j + 2]) ** 2;
+            if (far >= near[SAME_PLACE_NEAREST - 1]) continue;
+            let at = SAME_PLACE_NEAREST - 1;
+            while (at > 0 && near[at - 1] > far) { near[at] = near[at - 1]; nearest[at] = nearest[at - 1]; at -= 1; }
+            near[at] = far; nearest[at] = j / 3;
+          }
+          let apart = Infinity;
+          for (const j of nearest) {
+            if (j < 0) continue;
+            apart = Math.min(apart, Math.hypot(places.values[(i / 3) * 2] - fullPlaces.values[j * 2], places.values[(i / 3) * 2 + 1] - fullPlaces.values[j * 2 + 1]));
+          }
+          if (apart <= SAME_PLACE) same += 1;
+        }
+        expect(same / (skinOf.points.length / 3), `${path}: the share of its points that lie on the full skin's places`).toBeGreaterThan(SAME_PLACE_SHARE);
       }
     }
   });
