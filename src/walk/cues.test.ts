@@ -252,15 +252,28 @@ describe('the rows the cue check asked for', () => {
     };
     const flood = rows.indexOf(actsNaming(cue('Idol lifted free'))[0].id);
     expect(flood).toBeGreaterThan(-1);
-    const order = ['Roof breaks open', 'The temple sinks', 'Giant air bubbles break the surface', 'Wave reaches the boat', 'Last bubbles'].map(at);
+    const order = ['Roof breaks open', 'The temple sinks', 'Giant air bubbles break the surface', 'The wave'].map(at);
     expect(order[0]).toBeGreaterThan(flood);
     for (let i = 1; i < order.length; i += 1) expect(order[i], String(i)).toBeGreaterThan(order[i - 1]);
-    expect(at('The wave')).toBe(order[2]);
-    // The wave reaches the boat beside the alligators that scatter from it, and the last bubbles rise at the act that ends the walk.
+    // The wave (addendum 009, rule 8): born as the boat leaves, at the boat, and past it. One act, the boarding, sets
+    // the three off; they come after it, so each row is marked and they stand in the table in the order they happen.
+    const wave = ['The wave', 'Wave reaches the boat', 'Last bubbles'];
+    for (const name of wave) expect(at(name), name).toBe(order[3]);
+    const all = allMechanisms(table);
+    const places = wave.map((name) => all.indexOf(mechanismsNaming(cue(name))[0]));
+    for (let i = 1; i < places.length; i += 1) expect(places[i], wave[i]).toBeGreaterThan(places[i - 1]);
+    for (const name of wave) expect(mechanismsNaming(cue(name))[0].cuesLater, name).toBe(true);
+    for (const name of ['Roof breaks open', 'The temple sinks', 'Giant air bubbles break the surface']) expect(mechanismsNaming(cue(name))[0].cuesLater, name).toBeUndefined();
+    // The wave reaches the boat beside the alligators that scatter from it, and the act that ends the walk sets off no part of the wave.
     const scatter = allBeats(table).find((b) => (b.cues ?? []).includes(cue('Alligators thrash away')))!;
     const boat = allActs(table).find((r) => r.id === rows[order[3]])!;
     expect('state' in scatter.on ? scatter.on.state : '').toBe(boat.to);
-    expect(allActs(table).find((r) => r.id === rows[order[4]])!.to).toBe(table.last);
+    const last = allActs(table).find((r) => r.to === table.last && rows.includes(r.id))!;
+    expect(rows.indexOf(last.id)).toBeGreaterThan(order[3]);
+    expect(all.filter((m) => m.setOffBy.includes(last.id) && wave.some((name) => (m.cues ?? []).includes(cue(name))))).toEqual([]);
+    // Fails on a broken copy: the order as it stood before, with the wave at the run to the flight and the last bubbles at the last act.
+    expect(at('The wave')).not.toBe(at('Giant air bubbles break the surface'));
+    expect(at('Last bubbles')).not.toBe(rows.indexOf(last.id));
   });
 
   it('the far door sinks when the last catch holds, the disc is lifted out of the shallows only, and one bat has its beat', () => {

@@ -375,14 +375,39 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
  * whose area has no path, stands at the route's first point whatever the stop.
  */
 export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
-  const areas = sources.layout.areas;
-  const unit = preset.split('.')[0];
-  const own = areas.find((a) => a.unit === unit && a.path.length > 0);
-  const area = own ?? areas.find((a) => a.path.length > 0);
-  const at = own?.path[stop] ? stop : 0;
+  const { area, at } = presetArea(sources, preset, stop);
   const p = area?.path[at].p ?? [0, 0, 0];
   const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+}
+
+/** The area whose path a preset's place is a point of, and which point (presetPlace). */
+function presetArea(sources: WalkSources, preset: string, stop: number): { area: WalkSources['layout']['areas'][number] | undefined; at: number } {
+  const areas = sources.layout.areas;
+  const unit = preset.split('.')[0];
+  const own = areas.find((a) => a.unit === unit && a.path.length > 0);
+  return { area: own ?? areas.find((a) => a.path.length > 0), at: own?.path[stop] ? stop : 0 };
+}
+
+/**
+ * The ride that brings a preset's walker to his place: where the place lies in a solid of its area that moves and
+ * has a line it comes in along (`line_in` of world/layout.json: the flat boat of the landing, which the layout lays
+ * at that line's end), the walker rides the solid in. `from` is his place moved back along the line, by its end
+ * less its start; `to` is his place. Null where the place lies in no such solid. The walk reads the line and
+ * nothing else: where the solid is at a tick, and how long it takes, are its system's (makeState, the ride).
+ */
+export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: Vec3; to: Vec3 } | null {
+  const { area } = presetArea(sources, preset, stop);
+  const { p } = presetPlace(sources, preset, stop);
+  for (const s of area?.solids ?? []) {
+    const line = s.line_in;
+    if (!s.moves || !line || line.length < 2 || !s.size) continue;
+    const lies: Shape = { kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 };
+    if (!inside(lies, p[0], p[2])) continue;
+    const [start, end] = [line[0], line[line.length - 1]];
+    return { from: [p[0] + start[0] - end[0], p[1], p[2] + start[2] - end[2]], to: [p[0], p[1], p[2]] };
+  }
+  return null;
 }
 
 function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
@@ -396,13 +421,42 @@ function rigAt(world: World, preset: string, at: string): WalkerPart['rig'] {
 /** Makes the whole state: the world's fixed part, a seed and a preset in; the state at tick 0 out. */
 export function makeState(world: World, seed: number, preset: string): WorldState {
   const table = tableAt(world, seed, preset);
-  const stands = placed(world, rigAt(world, preset, table.at), stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
-  // A state that a step of the feet leaves: the step is counted from where he is made.
-  const walker: WalkerPart = stepOutOf(world, table.at) ? { ...stands, stoodAt: [stands.feet[0], stands.feet[1], stands.feet[2]] } : stands;
-  const slots: WorldState['slots'] = {};
-  for (const s of world.systems) {
-    const at: MakeContext = { world, seed, preset, table, walker, stream: streamOf(seed, s.name, `preset/${preset}`) };
-    slots[s.name] = s.make(at);
+  const rig = rigAt(world, preset, table.at);
+  const walkerAt = (at: WalkerPart['rig']): WalkerPart => {
+    const stands = placed(world, at, stillInputs(world), { gait: 'still', flashTicks: 0, table }, world.ground.waters);
+    // A state that a step of the feet leaves: the step is counted from where he is made.
+    return stepOutOf(world, table.at) ? { ...stands, stoodAt: [stands.feet[0], stands.feet[1], stands.feet[2]] } : stands;
+  };
+  const slotsWith = (walker: WalkerPart): WorldState['slots'] => {
+    const slots: WorldState['slots'] = {};
+    for (const s of world.systems) {
+      const at: MakeContext = { world, seed, preset, table, walker, stream: streamOf(seed, s.name, `preset/${preset}`) };
+      slots[s.name] = s.make(at);
+    }
+    return slots;
+  };
+  let walker = walkerAt(rig);
+  let slots = slotsWith(walker);
+  // A floor that moves and lies under him in the state he is made in (the boat he starts in) is a floor like the
+  // ground's: he stands on the highest of them all. What moves is known only once the systems are made, so they are
+  // made with him on the ground first and, where a moving floor lifts him, once more with him on it.
+  const floors = movingOf(world, { tick: 0, seed, preset, walker, slots }).flatMap((m) => m.moving.floors);
+  /** The top of the highest moving floor under a point, where no floor of the ground lies higher there. */
+  const lifts = (x: number, z: number): number | null => {
+    const ground = floorAt(world.ground, x, z);
+    const top = floors.filter((f) => inside(f.shape, x, z)).reduce<number | null>((a, f) => (a === null || topOf(f.shape) > a ? topOf(f.shape) : a), null);
+    return top !== null && (ground === null || top > ground) ? top : null;
+  };
+  // The ride (rideIn): where a moving floor lies at the start of the line his place's solid comes in along, the
+  // solid is there and not yet at his place, and he is made on it there; it carries him in. Where none lies there
+  // (a system that lays the solid at the line's end, or none), he is made at his place as before.
+  const ride = setBackPresets(world).some((x) => x.name === preset) ? null : rideIn(world.sources, preset, indexOf(world).states.get(table.at)?.stop);
+  const rides = ride ? lifts(ride.from[0], ride.from[2]) : null;
+  const top = ride && rides !== null ? rides : lifts(rig.p[0], rig.p[2]);
+  const at: Vec3 | null = ride && rides !== null ? [ride.from[0], rides, ride.from[2]] : top !== null && top !== rig.p[1] ? [rig.p[0], top, rig.p[2]] : null;
+  if (at) {
+    walker = walkerAt({ p: at, yawDeg: rig.yawDeg });
+    slots = slotsWith(walker);
   }
   return { tick: 0, seed, preset, walker, slots };
 }
@@ -426,7 +480,9 @@ function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from:
   for (const e of r.events) {
     if (e.kind === 'mechanism') {
       const at = setOff.findIndex((m) => m.id === e.id && m.area === e.area);
-      if (at >= 0) for (const cue of setOff.splice(at, 1)[0].cues ?? []) out.push({ cue, from: e.id });
+      // A row marked `cuesLater` gives nothing here: its change comes after the act, and its unit's system gives its cues then.
+      const m = at >= 0 ? setOff.splice(at, 1)[0] : undefined;
+      if (m && !m.cuesLater) for (const cue of m.cues ?? []) out.push({ cue, from: e.id });
     }
     if (e.kind === 'setBack') { out.push({ cue: e.cue, from: e.id }); out.push({ cue: e.returnCue, from: e.id }); }
     if (e.kind === 'free') {
