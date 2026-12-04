@@ -80,7 +80,7 @@ describe('the hands on the built page', () => {
     opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
     const said = [];
-    page.on('pageerror', (e) => said.push(e.message));
+    page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
     await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world' }).toString()}`, { waitUntil: 'load' });
     // Asked of the page, never slept for: the page says when it is ready.
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
@@ -170,7 +170,7 @@ describe('the hands on the built page', () => {
     opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
     const said = [];
-    page.on('pageerror', (e) => said.push(e.message));
+    page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
     await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'desktop' }).toString()}`, { waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
     await page.evaluate((format) => window.showcase.setFormat(format), size);
@@ -341,7 +341,7 @@ describe('the hands on the built page', () => {
     opened.context.setDefaultTimeout(TEST_MS);
     const { page } = opened;
     const said = [];
-    page.on('pageerror', (e) => said.push(e.message));
+    page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
     await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
     await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' }).toString()}`, { waitUntil: 'load' });
