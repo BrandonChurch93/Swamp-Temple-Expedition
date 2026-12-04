@@ -38,6 +38,14 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
    - Seen: in v93 a darker band lies under the brow over the eye; the eye lies flat in it with thin lids; the thick root passes the eye's corner in one stem where v92's knot stood; the small pits are fewer.
    - Differs from the aim: the eye itself reads fainter than v92's almond; the clusters of pits are hard to tell from an even scatter; the lids' edges are thin, not hard.
    - Next: as above, the lids.
+3. `pipeline/blender/causeway/sample/looks/head-v93-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place-beside-S04-and-T-G.jpg` (drawn 1:19 PM MT, after the four, on a scratch of this branch with look_builder's green head `a4d55ced` merged): v93 at the film tier from the ruled close camera, beside `S04` and `T-G`.
+   - Seen: a dark grey-olive head from below and the side; a darker band of shade under the brow; under it the eye as two faint lines; the nose, the lips, a pale lichen patch, a fern; cream roots that now stand off the stone.
+   - Differs: both pictures show a clear almond eye with a rim, a ring inside it and its own shade; many thin grey roots over the face; crusts, runs and moss on the band. Here the eye is nearly lost in the dark, the roots are few, thick and smooth, and the stone is even.
+   - Next: the lids' relief inside the sunk socket; then thinner and more roots toward `T-G`.
+4. `pipeline/blender/causeway/sample/looks/head-v93-working-frame-of-the-page-film-on-agent-look-ea10bf98-beside-a4d55ced-from-the-ruled-place.jpg`: v93 on the look `ea10bf98` (left) beside v93 on `a4d55ced` (right), the same part of the film frame. MEASURED: 80.9 percent of the part's pixels differ by more than 4 of 255; the part's median 53, 49, 34 against 37, 38, 27.
+   - Seen: the same shape; on the right the stone is darker and greyer, the roots and the lichen keep their value, the pits and the shade band still read.
+   - Differs from the aim: on the darker stone the eye's thin lids read fainter still; the pits read as round dots, few of them as clusters.
+   - Next: the lids, judged on `a4d55ced` or newer, not on `ea10bf98`.
 
 ## What ran
 
@@ -77,7 +85,7 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
 - A chance fork of the thick first root still stands at z 1.06; the pits' clusters read faintly.
 - `stonePointsUnder` holds with 1,005 points to spare; a later form may split more points and stop the bake again.
 - The roots: flat facets and speckle in the page (cause UNKNOWN); near the stone's colour in the page (the look's share).
-- On `main` alone no pits are drawn until the look's mend (`mapsByFile`) lands with batch 25; the frames here were drawn on `agent/look` ea10bf98, not on its green head 00c435d9 (STATED by look_builder: the same mend).
+- On `main` alone no pits are drawn until the look's mend (`mapsByFile`) lands with batch 25; the frames here were drawn on `agent/look` ea10bf98, not on its green head 00c435d9 (STATED by look_builder: the same mend). Since 1:19 PM MT one frame of v93 stands on `a4d55ced` (pictures 3 and 4); the four ran on `54eec4a5` without that look.
 - No test on the bake branch for `height_sheet`, `fine_hollow`, `pitFloor`, `pitCluster`, `unseen.py`, the lean or the stop on the points; literals stand in `unseen.py`, `roots.py`, `fern.py` and `checks.ts`.
 - The plinth is a stand-in box; the band is not seen from the ruled place.
 - A second bake is not the same bytes (said in the recipe); the rough tier's texture total is UNKNOWN.
