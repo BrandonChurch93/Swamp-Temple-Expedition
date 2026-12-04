@@ -1,0 +1,135 @@
+// The built way down off the broken end (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 2): broken boards
+// that slant into the water, drawn in the place of the plain steps. The walk's footing stays the steps the config
+// gives (`units.crossing.build.stairs`, ../area.ts): no point of a board stands over it, and none lies beside it.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { standInsOf } from '../../core/draw.ts';
+import { makeState } from '../../walk/state.ts';
+import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
+import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+import { areaOf, buildOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
+import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
+import { ownParts, stairPart } from '../standins.ts';
+import { UNIT } from './system.ts';
+
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+const config = json<{ repo: { hostedFileMaxMb: number }; units: Record<string, { build?: { models?: string } } | string> }>('config', 'showcase.json');
+const build = buildOf<UnitBuild & { models: string }>(sources, UNIT);
+const tablePath = build.models;
+const table = json<ModelTable>(tablePath);
+const things = builtModels(table, tablePath);
+
+/** A way of steps as the walk reads it: where it starts seen from above, its direction, the depth and the tops of its steps, its width, and the floors at its two ends. */
+interface Way { start: number[]; d: number[]; depth: number; width: number; tops: number[]; upper: number; lower: number }
+function wayOf(key: string): Way {
+  const boxes = stairsOf(sources, UNIT).filter((s) => s.key === key).sort((a, b) => a.index - b.index).map((s) => {
+    if (s.shape.kind !== 'box') throw new Error('a step is no box');
+    return s.shape;
+  });
+  const first = boxes[0]; const last = boxes[boxes.length - 1];
+  const run = [last.centre[0] - first.centre[0], last.centre[2] - first.centre[2]]; const n = Math.hypot(run[0], run[1]);
+  const d = [run[0] / n, run[1] / n]; const depth = first.size[2]; const spec = build.stairs[key];
+  return {
+    start: [first.centre[0] - (d[0] * depth) / 2, first.centre[2] - (d[1] * depth) / 2], d, depth, width: first.size[0],
+    tops: boxes.map((box) => box.centre[1] + box.size[1] / 2), upper: pointAt(sources, UNIT, spec.path[0])[1], lower: pointAt(sources, UNIT, spec.path[1])[1],
+  };
+}
+
+/**
+ * Where a board would stand in the walker's way or lie under his feet higher than the footing: `over` is how far
+ * the highest point stands over the footing at its own place (the top of the step it is over, the upper floor
+ * before the first step, the lower floor past the last; below zero: under the footing everywhere), `aside` how
+ * far the widest point lies from the middle line of the steps.
+ */
+function against(way: Way, points: ArrayLike<number>): { over: number; aside: number } {
+  let over = -Infinity; let aside = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    const x = points[i] - way.start[0]; const z = points[i + 2] - way.start[1];
+    const step = Math.floor((x * way.d[0] + z * way.d[1]) / way.depth);
+    const footing = step < 0 ? way.upper : step >= way.tops.length ? way.lower : way.tops[step];
+    over = Math.max(over, points[i + 1] - footing);
+    aside = Math.max(aside, Math.abs(x * way.d[1] - z * way.d[0]));
+  }
+  return { over, aside };
+}
+
+describe('the built way down off the broken end', () => {
+  it('hands to the page the table the config names: every way of steps of the unit as a built file, and no stand-in of it', () => {
+    const drawTs = resolve(ROOT, 'src', 'scenes', UNIT, 'draw.ts');
+    const tables = [...readFileSync(drawTs, 'utf8').matchAll(/from '([^']+\.json)'/g)].map((m) => resolve(drawTs, '..', m[1]));
+    expect(tables).toEqual([resolve(ROOT, tablePath)]);
+    expect(table.unit).toBe(UNIT);
+    expect(things.map((thing) => thing.part).sort()).toEqual(ownParts(sources, UNIT).sort());
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    const models = list.filter((thing) => thing.is === 'model');
+    expect(models.map((thing) => thing.part).sort()).toEqual(ownParts(sources, UNIT).sort());
+    expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
+    expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
+    // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.
+    const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
+    expect(beside.length).toBe(1);
+    const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
+    things.forEach((thing, i) => {
+      const row = table.parts[i];
+      expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
+      const path = resolve(ROOT, thing.file);
+      expect(existsSync(path), thing.file).toBe(true);
+      expect(statSync(path).size, thing.file).toBe(row.bytes);
+      expect(row.bytes, thing.file).toBeLessThanOrEqual(config.repo.hostedFileMaxMb * 1024 * 1024);
+      const glb = readGlb(path);
+      expect(glb.magic, thing.file).toBe('glTF');
+      expect(glb.version, thing.file).toBe(2);
+      expect((glb.json.extensionsUsed ?? []).filter((name) => /meshopt|draco|basisu/i.test(name)), thing.file).toEqual([]);
+      for (const node of glb.json.nodes ?? []) {
+        expect(node.scale ?? [1, 1, 1], thing.file).toEqual([1, 1, 1]);
+        (node.translation ?? [0, 0, 0]).forEach((v) => expect(Math.abs(v), `${thing.file}: ${node.name} is moved`).toBeLessThan(1e-5));
+        expect(Math.abs((node.rotation ?? [0, 0, 0, 1])[3]), `${thing.file}: ${node.name} is turned`).toBeGreaterThan(1 - 1e-9);
+      }
+      const materials = (glb.json.materials ?? []).map((material) => material.name);
+      expect(materials.sort(), thing.file).toEqual([...row.materials].sort());
+      expect(materials.filter((name) => !sheets.includes(name)), thing.file).toEqual([]);
+      expect(trianglesOf(glb).length / 9, thing.file).toBe(row.triangles);
+    });
+  });
+
+  it('lays no point of a board over the walk\'s footing and none beside the steps, and a copy that is lifted by one rise or pushed aside is found', () => {
+    for (const [key, spec] of Object.entries(build.stairs)) {
+      const way = wayOf(key);
+      const rise = Math.abs(way.upper - way.lower) / spec.rises;
+      for (const thing of things.filter((model) => model.part === stairPart(UNIT, key))) {
+        const points = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+        expect(points.length, thing.file).toBeGreaterThan(0);
+        const found = against(way, points);
+        expect(found.over, `${thing.file}: a point stands over the footing`).toBeLessThan(0);
+        expect(found.aside, `${thing.file}: a point lies beside the steps`).toBeLessThanOrEqual(way.width / 2);
+        // The broken copies: the same boards one rise higher, and the same boards pushed aside by the width of the steps.
+        const lifted = Float32Array.from(points, (v, i) => (i % 3 === 1 ? v + rise : v));
+        expect(against(way, lifted).over, 'the lifted copy').toBeGreaterThan(0);
+        const pushed = Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + way.d[1] * way.width : i % 3 === 2 ? v - way.d[0] * way.width : v));
+        expect(against(way, pushed).aside, 'the copy pushed aside').toBeGreaterThan(way.width / 2);
+      }
+    }
+  });
+
+  it('slants the boards from under the upper floor into the water and down to the bed', () => {
+    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number };
+    for (const [key, spec] of Object.entries(build.stairs)) {
+      const way = wayOf(key);
+      for (const thing of things.filter((model) => model.part === stairPart(UNIT, key))) {
+        const points = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+        let low = Infinity; let high = -Infinity; let lowAt = 0; let highAt = 0;
+        for (let i = 0; i < points.length; i += 3) {
+          const along = (points[i] - way.start[0]) * way.d[0] + (points[i + 2] - way.start[1]) * way.d[1];
+          if (points[i + 1] < low) { low = points[i + 1]; lowAt = along; }
+          if (points[i + 1] > high) { high = points[i + 1]; highAt = along; }
+        }
+        expect(high, thing.file).toBeGreaterThan(area.water_level_y);
+        expect(high, thing.file).toBeLessThan(way.upper);
+        expect(low, thing.file).toBeLessThanOrEqual(way.lower);
+        // Down the way: the highest point lies nearer the upper floor than the lowest, by more than half the run of the steps.
+        expect(lowAt - highAt, thing.file).toBeGreaterThan((way.depth * (spec.rises - 1)) / 2);
+      }
+    }
+  });
+});

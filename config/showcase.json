@@ -485,7 +485,9 @@
         },
         "handThroughNote": "The hand drawn through the water (src/scenes/water.ts), kept here for every water of the world, the crossing's being the first on the way: verb and thing are the table's row; mps is how fast a hand under the surface must move, by its own going and not by the walker's, to count as drawn through, in metres a second; againSeconds is how long after it was said the same hand is not said again, in seconds. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "joinM": 0.05,
-        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "joinMNote": "How near two floors of one height, or of heights no more than a step's rise apart (the treads of a flight), lie, in metres, to be joined over the seam between them. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "models": "public/models/boardwalk/crossing.models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/crossing/draw.ts, src/scenes/boardwalk/models.ts): the one file it names, the way of steps down off the broken end built as broken boards that slant into the water (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 2), lies in the boardwalk's folder beside it, where the bake that pipeline/blender/boardwalk/RECIPE.md names writes both, and where the look finds the wood's sheets in the boardwalk's own table by the name of the material. A path, no number. Added in Phase 3 by the builder of src/scenes/crossing/."
       }
     },
     "causeway": {
