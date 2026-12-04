@@ -676,6 +676,33 @@
     "leavesFromM": 0.5,
     "leavesBelowTopM": 1.8
    }
+  },
+  "veil": {
+   "note": "The veil of web under the hole in the roof above the webs (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (i)): torn, open gauze and threads from the hole's rim down to the top of the webs' box, as dressing that stops nobody; S07's pale rounded head over the webs is that hole seen from below and lit through web. name: the part's name is this and the hole's. under, onto: the layout's void it hangs from and the layout's solid whose top its foot reaches. clearM: how far it stays from the stone beside it. footHalfM: half its width at its foot; it is as wide as the hole while stone stands beside it and grows to this under that stone. spanDegrees: how far round the hole's middle it hangs, from the front; behind it is open. layerM: where each layer hangs, out from the first. keepOver01: a layer keeps the gauze where its cover stands over this. topCover01, footCover01: the cover at the rim and at the foot, before the tear. tearM: the size of its tears. threads: its threads; up01 of those that start in the hole's own width go up into the hole by upM, the others down to the webs' top, spreadM to a side. Every number is the build's own starting number, tuned by the still beside S07.",
+   "name": "Veil of web",
+   "under": "Hole in the roof above the webs",
+   "onto": "Webs across the far end",
+   "clearM": 0.04,
+   "footHalfM": 1.15,
+   "spanDegrees": 200,
+   "layerM": [
+    0.0,
+    -0.06
+   ],
+   "keepOver01": [
+    0.62,
+    0.72
+   ],
+   "topCover01": 1.0,
+   "footCover01": 0.9,
+   "tearM": 0.4,
+   "threads": 24,
+   "up01": 0.5,
+   "upM": [
+    0.05,
+    0.3
+   ],
+   "spreadM": 0.5
   }
  },
  "murals": {

@@ -460,11 +460,36 @@ def build_litter():
                    [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); n += 1
     return {'pieces': n}
 
+def gauze(nu, nv, over, place):
+    """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
+    corner of the net; the gauze stands where that is not under nothing. A cell that the edge crosses keeps the piece on the gauze's side of it, cut where the
+    cover crosses along each side: so the outline follows the tear and does not run in steps of whole cells. place(u, v) gives a point of the net and its place
+    on the surface's tile, in cells from the net's first corner. Returns the points, the faces, the places on the tile, the cells kept and the cells cut."""
+    idx = {}; val = {}; V, F, UV = [], [], []; cells = cut = 0
+    def stands(i, j):
+        if (i, j) not in val: val[(i, j)] = over(i, j)
+        return val[(i, j)]
+    def point(key, u, v):
+        if key not in idx: q, t = place(u, v); idx[key] = len(V); V.append(q); UV.append(t)
+        return idx[key]
+    def crossing(p, q):
+        (i0, j0), (i1, j1) = key = (min(p, q), max(p, q)); t = stands(i0, j0) / (stands(i0, j0) - stands(i1, j1)); return point(key, lerp(i0, i1, t), lerp(j0, j1, t))
+    for i in range(nu):
+        for j in range(nv):
+            ring = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; piece = []
+            for k in range(4):
+                p, q = ring[k], ring[(k + 1) % 4]
+                if stands(*p) >= 0: piece.append(point(p, *p))
+                if (stands(*p) >= 0) != (stands(*q) >= 0): piece.append(crossing(p, q))
+            if len(piece) < 3: continue
+            F += [piece] if len(piece) <= 4 else [[piece[0], piece[k], piece[k + 1]] for k in range(1, len(piece) - 1)]; cells += 1; cut += any(stands(*p) < 0 for p in ring)
+    return V, F, UV, cells, cut
+
 def build_webs():
     """The webs of the layout's web solids, as they hang before any hand has cut them (world/inventory.json, area 6: "Webs across the far end", one mass with
     dead leaves caught in it; addendum 009, rule 4: the thick sheet in the middle, thinner sheets and anchor strands from its edges to both walls).
-    Gauze in layers, each a net of small cells with ragged holes, and threads from its rim to the walls, the roof side and the floor. All of it stays inside its solid's box."""
-    W = SH['webs']; facts = {'cells': 0, 'threads': 0, 'leaves': 0}
+    Gauze in layers, each a net of small cells with ragged holes whose torn edge is cut on the slant through the cells it crosses, and threads from its rim to the walls, the roof side and the floor. All of it stays inside its solid's box."""
+    W = SH['webs']; facts = {'cells': 0, 'cut': 0, 'threads': 0, 'leaves': 0}
     if W['material'] not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{W["material"]}" for the webs, which world/inventory.json does not list')
     for s in AREA['solids']:
         G = W['on'].get(s['name'])
@@ -482,17 +507,15 @@ def build_webs():
             return G['layerM'][layer] + W['drapeM'] * noise.noise(Vector((a / W['drapeOverM'], y / W['drapeOverM'], 3.1 + 5.7 * layer)))
         rims = []
         for layer in range(len(G['layerM'])):
-            na = max(2, round((hi[across] - lo[across]) / cell)); ny = max(2, round((hi[1] - lo[1]) / cell)); idx = {}; V, F, UV = [], [], []
-            def corner(i, j):
-                if (i, j) not in idx:
-                    a = lerp(lo[across], hi[across], i / na); y = lerp(lo[1], hi[1], j / ny); idx[(i, j)] = len(V); V.append(at(a, y, drape(a, y, layer))); UV.append(((a - lo[across]) / W['tileM'], (y - lo[1]) / W['tileM']))
-                return idx[(i, j)]
-            for i in range(na):
+            na = max(2, round((hi[across] - lo[across]) / cell)); ny = max(2, round((hi[1] - lo[1]) / cell))
+            keep = G['keepOver01'][layer]
+            def place(u, v):
+                a = lerp(lo[across], hi[across], u / na); y = lerp(lo[1], hi[1], v / ny); return at(a, y, drape(a, y, layer)), ((a - lo[across]) / W['tileM'], (y - lo[1]) / W['tileM'])
+            V, F, UV, cells, cut = gauze(na, ny, lambda i, j: cover(lerp(lo[across], hi[across], i / na), lerp(lo[1], hi[1], j / ny), layer) - keep, place); facts['cells'] += cells; facts['cut'] += cut
+            for i in range(na):                                                                    # the threads start where they did: at the cells whose middle stands in the gauze, along its rims
                 for j in range(ny):
                     a = lerp(lo[across], hi[across], (i + 0.5) / na); y = lerp(lo[1], hi[1], (j + 0.5) / ny)
-                    if cover(a, y, layer) < G['keepOver01'][layer]: continue
-                    F.append([corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)]); facts['cells'] += 1
-                    if abs(abs(a - mid) - G['middleHalfM']) < cell or y > hi[1] - 2 * cell or y < lo[1] + G['lowBelowM']: rims.append((a, y, drape(a, y, layer)))
+                    if cover(a, y, layer) >= keep and (abs(abs(a - mid) - G['middleHalfM']) < cell or y > hi[1] - 2 * cell or y < lo[1] + G['lowBelowM']): rims.append((a, y, drape(a, y, layer)))
             sh.add(V, F, UV)
         rng = rng_for(s['name'] + ':threads')
         for _ in range(G['threads']):                                                              # an anchor thread: from the gauze's rim to a wall, to the solid's top or to the floor, sagging
@@ -518,6 +541,45 @@ def build_webs():
                 P = [c - u * L, c - u * L * 0.25 + v * Wd + cup, c + u * L * 0.45 + v * Wd * 0.7 + cup, c + u * L, c + u * L * 0.45 - v * Wd * 0.7 + cup, c - u * L * 0.25 - v * Wd + cup]
                 P = [tuple(max(lo[k], min(hi[k], q[k])) for k in range(3)) for q in P]
                 lf.add(P, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); facts['leaves'] += 1
+    return facts
+
+def build_veil():
+    """The veil of web under the hole in the roof above the webs (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (i)): torn, open gauze and threads from
+    the hole's rim down to the top of the webs' box, as dressing. No solid of the layout, no state, no cut, no stop of the body. It hangs round the front and the
+    two sides of the air under the hole and is open behind; it is as wide as the hole while stone stands beside it, and wider under that stone, down to its foot
+    in the webs' box. No point of it lies in stone: its width at every height is held inside the air between the stones beside the hole, read from the layout."""
+    W = SH['webs']; K = W['veil']; facts = {'cells': 0, 'cut': 0, 'threads': 0}; solids = {s['name']: s for s in AREA['solids']}
+    h_lo, h_hi = box_of(solids[K['under']]); w_lo, w_hi = box_of(solids[K['onto']]); top, foot = h_lo[1], w_hi[1]; cx = (h_lo[0] + h_hi[0]) / 2; cell = W['cellM'] * TIER.get('webCellTimes', 1)
+    stones = [box_of(s) for s in AREA['solids'] if s['kind'] in ('wall', 'ceiling')]
+    def clear_half(y):
+        """Half the width of the air under the hole at a height: to the nearest stone beside the hole's middle line, less the veil's clear distance."""
+        return min([min(abs(b[0][0] - cx), abs(b[1][0] - cx)) for b in stones if b[0][1] <= y <= b[1][1] and b[0][2] < h_hi[2] and b[1][2] > h_lo[2] and not b[0][0] < cx < b[1][0]] + [K['footHalfM'] + K['clearM']]) - K['clearM']
+    half = (h_hi[0] - h_lo[0]) / 2 - K['clearM']; nv = max(2, round((top - foot) / cell)); free = min(1.0, max([(j + 1) / nv for j in range(nv + 1) if clear_half(lerp(top, foot, j / nv)) <= half + 1e-6] + [0.0]))   # from the rim down to here stone stands beside the veil
+    def half_at(t):
+        f = max(0.0, (t - free) / max(1 - free, 1e-6)); return min(lerp(half, K['footHalfM'], f * f * (3 - 2 * f)), clear_half(lerp(top, foot, t)))
+    span = math.radians(K['spanDegrees']); nu = max(2, round(span * (half + K['footHalfM']) / 2 / cell))
+    z_top, z_foot = (h_lo[2] + h_hi[2]) / 2, (w_lo[2] + w_hi[2]) / 2; d_top, d_foot = (h_hi[2] - h_lo[2]) / 2 - K['clearM'], (w_hi[2] - w_lo[2]) / 2 - W['insideM']
+    part = f'{UNIT}.{slug(K["name"] + ": " + K["under"])}'; sh = shape(part, slug(W['material'])); DRESSING.append({'part': part, 'name': K['name'] + ': ' + K['under'], 'at': K['under']}); kept = []
+    for layer in range(len(K['layerM'])):
+        def at(u, v, layer=layer):
+            th = lerp(-span / 2, span / 2, u / nu); t = 1 - v / nv; y = lerp(top, foot, t)
+            off = K['layerM'][layer] + W['drapeM'] * noise.noise(Vector((u * cell / W['drapeOverM'], v * cell / W['drapeOverM'], 9.7 + 5.7 * layer)))
+            x = cx + max(-clear_half(y), min(clear_half(y), (half_at(t) + off) * math.sin(th))); return (x, y, lerp(z_top, z_foot, t) + max(0.0, lerp(d_top, d_foot, t) + off) * math.cos(th))
+        def over(i, j, layer=layer):
+            return lerp(K['footCover01'], K['topCover01'], j / nv) - W['tear01'] * (0.5 + 0.5 * noise.noise(Vector((i * cell / K['tearM'] + 17.3 * layer, j * cell / K['tearM'], 11.9 + 7.3 * layer)))) - K['keepOver01'][layer]
+        V, F, UV, cells, cut = gauze(nu, nv, over, lambda u, v: (at(u, v), (u * cell / W['tileM'], v * cell / W['tileM']))); sh.add(V, F, UV); facts['cells'] += cells; facts['cut'] += cut
+        kept += [at(i + 0.5, j + 0.5) for i in range(nu) for j in range(nv) if over(i, j) >= 0 and over(i + 1, j + 1) >= 0]
+    rng = rng_for('veil:threads')
+    for _ in range(K['threads'] if kept else 0):                                                   # a thread: up into the hole from the gauze that hangs in its own width, else down to the webs' top
+        a0 = Vector(rng.choice(kept)); up = abs(a0[0] - cx) <= half and a0[1] > lerp(top, foot, free) and rng.random() < K['up01']
+        if up: a1 = Vector((a0[0], top + rng.uniform(*K['upM']), a0[2]))
+        else:                                                                                      # one that starts beside stone stays in the hole's own width all the way down
+            reach = half if a0[1] > lerp(top, foot, free) else clear_half(foot)
+            a1 = Vector((cx + max(-reach, min(reach, a0[0] - cx + rng.uniform(-1, 1) * K['spreadM'])), foot, rng.uniform(w_lo[2] + W['insideM'], w_hi[2] - W['insideM'])))
+        n = max(2, round((a1 - a0).length / (W['threadStepM'] * TIER.get('webCellTimes', 1)))); sag = rng.uniform(*W['sag01']) * (a1 - a0).length
+        pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]; r = rng.uniform(*W['threadRadiusM'])
+        tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True, tone=False); facts['threads'] += 1
+    facts['halfTopM'] = round(half, 3); facts['halfFootM'] = round(half_at(1.0), 3); facts['widerFromY'] = round(lerp(top, foot, free), 3)
     return facts
 
 def build_murals():
@@ -855,6 +917,7 @@ def build_set(tier):
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
+    if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
