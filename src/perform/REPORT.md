@@ -289,3 +289,76 @@ RED, by one test of mine; mended in the commit after.
   gate I ran the three glance tests and not that file. The note is mended; that file then passes (14 tests).
 - I stopped the gate after the take; `tests/hands/reading.test.mjs` did not run on this head.
 - The four run again, alone, on the head that carries the lantern build of note n2500.
+
+## The lantern at his looks (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT)
+
+What was asked: in the hall of roots, the flooded room, the side room and the heart he raises the lantern into the lower left of his view where he stops to look, 2 to 4 seconds each, never across the thing he looks at, the wrist turned no further than the hold of 30 degrees; one new key with its note; frames at three such stops; what the take's hash does.
+
+### What is built
+
+- The key (STATED): `performer.build.lanternLook` in `config/showcase.json`, with `lanternLookNote`. Its numbers, the build's starting ones: `units` roots, sideroom, heart; `seconds` 2.8 to 3.4 (the least and the most it is held up); `easeSeconds` 0.7 (its way up, its way down); the place of the hand `leftM` 0.21 to the left of the line of his look, `belowM` -0.09 (the hand 9 cm above that line: the lantern hangs under the hand by its ring, so its body stands in the lower left), `aheadM` 0.5 along it.
+- `src/perform/performer.ts`: `raised` (the share of the raise for each hand, 0 to 1), `raisedTo` (the place before his eyes), `leftHand`. The rest of the hand is taken toward that place in the frame of his look (head turn and tilt), no further from his shoulder than `performer.build.armReachM`: where his look goes steeply up the place comes nearer along the line from his eyes.
+- `src/perform/whole.ts`: `lanternUp` begins a raise once at each place he stops to look (after he halts at a stop of the way, at the first look of a stay, before he stands to see a thing that waits over him), only in the key's areas, never while a creature is after him; `lanternTick` eases the share up and down and cuts the raise short (down within `easeSeconds`) where a creature comes after him or the hand lets go of the light; where the lantern rides at his belt and his left hand is free he takes it into that hand for the look, and `lanternBack` puts it back when the hand is down.
+
+### What was measured (MEASURED, the take of this head, by `src/perform/whole.test.ts`)
+
+The take has 6 raises (in the frame, left and below are under 0 and the edges at 1):
+
+| from tick | state | ticks of the raise | lantern's middle in the lower left of his view | where in the frame at its height | across the line of his look | hand turned from level, most |
+|---|---|---|---|---|---|---|
+| 16296 | `roots.murals` (the stay at the murals) | 228 | 183 ticks, 3.05 s | [-0.36, -0.53] | 0 ticks | 13.0 degrees |
+| 18625 | `roots.murals` (the stop of the way by the murals) | 245 | 183 ticks, 3.05 s | [-0.67, -0.44] | 0 ticks | 3.5 degrees |
+| 20193 | `roots.webs` (before he stands to see the webs) | 209 | 139 ticks, 2.32 s | [-0.89, -0.67] | 0 ticks | 21.6 degrees |
+| 27378 | `sideroom.read` (taken from the belt for it) | 228 | 182 ticks, 3.03 s | [-0.65, -0.49] | 0 ticks | 19.7 degrees |
+| 30071 | `heart.chamber` (the first sight of the tree; taken from the belt) | 221 | 150 ticks, 2.50 s | [-0.89, -0.69] | 0 ticks | 23.5 degrees |
+| 30814 | `heart.freed` (taken from the belt) | 228 | 178 ticks, 2.97 s | [-0.46, -0.35] | 0 ticks | 13.2 degrees |
+
+- Each is 2 to 4 s in the lower left; none lies across the line of his look; the hand is turned 23.5 degrees at the most, under the hold's 30 (`hands.build.lanternHoldTurnDeg`).
+- Apart from the raises the lantern's middle stands in the lower left of his view at 854 ticks of these areas (the hand at its rest, his look down): that is no raise and is not judged.
+- The glance of n2485 holds in this take (MEASURED, the same test): the middle of the nearer animal clear in the middle third at 70 ticks, 38608 to 38677, 59 of them before it begins to go under (38667); the carried tool over it at 0 of those 59; fastest head turn 72.8 degrees a second.
+
+- The flooded room (MEASURED): no raise. The take has no stop to look above the water there: the layout's stop of that room is held while his hands work (the grips), so he never halts to look, and the stay at the foot is the look under the water. `flooded` is therefore not among the key's `units`. OPEN, a ruling is asked: where in the flooded room he is to stop and look with the light.
+- What the carried light does to the spider and to the curtain (MEASURED): nothing. No raise begins while a creature is after him and a raise under way is cut short; head and main hand are the same at every tick of the trial that had no take from the belt (trial a against the take before, 732 ticks of the left hand differ, all in the hall of roots); set-backs 0, cues 366.
+
+### What the take's hash does
+
+- Before (head 3ae8ce35, MEASURED): 38788 ticks, sha256 9bd76feace2418f4a0dc80c67cc5668843d757d1b5a21ecb488ef6761fa92e25.
+- Now (MEASURED): 39302 ticks (655.03 s, 10.92 min), 77 of 77 acts, 0 set-backs, 366 cues, 200 steps of the table, 0 refused; `whole.take.json` sha256 5a6963b1a6584cebf6c07d745bb302e33079b9b118f5c67974aeaad737bbc130, `whole.inputs.json` 2309f3abf40f97b4e0bfda7594a873f84e38dfe9a243f807f7ac0bdfa539cb75. The hash changes and the take is 514 ticks (8.6 s) longer.
+- Why the length changes (MEASURED): taking the lantern from the belt and putting it back are acts of the hands that take ticks (side room and heart: 514 ticks, 8.6 s, in all; steps of the table 194 to 200). With no take from the belt (trial a) the length stayed 38788 and only the left hand's place differed.
+
+### The test and its broken copy
+
+- `raises the lantern into the lower left of his view where he stops to look`: which ticks are a raise is the performer's own share; where the lantern's block stands in the frame drawn from his head, whether it lies across the line of his look, and the turn of the holding hand from level are measured from the state at each of those ticks.
+- Broken copy (MEASURED): a performer who raises the lantern to the middle of his view is named twice: "at the raise from tick 16296 (`roots.murals`, 228 ticks) the lantern stands in the lower left of his view for 1.65 s: not 2 to 4 s" and "at the raise from tick 16296 (`roots.murals`) the lantern lies across the line of his look at 178 of its 228 ticks". (That copy is stopped after its first raise, so it also names the side room and the heart as having none.)
+
+### The pictures (film tier, unmarked; no approved picture of these stops is in my hands, so the gaps are named against the words of the note)
+
+Each was drawn by `npm run still`, scene world, film tier, from the take 5a6963b1 (the tree of head 8a9f504c). Copies for the mail lie in `out/work/perform/send/mail-lantern/` (git-ignored).
+
+1. `perform-roots-lantern-tick-16410-take-5a6963b1.png` (the hall of roots, the stay at the murals).
+   - Seen: the lantern whole in the lower left, lit, the left fist on its ring and the forearm coming in from the left edge; the wall of blocks, the floor with leaves and the hanging roots clear in the middle and right; the tool in the right hand at the lower right.
+   - Gaps: (1) the lantern is near and large, about a third of the frame's width; (2) it casts no warm light on the wall beside it that the eye can tell; (3) the middle of his view rests on a plain block of the wall, not on a mural (none is built there yet).
+   - Next: hold it a little further out and lower so it takes less of the frame.
+2. `perform-sideroom-lantern-tick-27492-take-5a6963b1.png` (the side room, as he begins to read).
+   - Seen: the lantern in the lower left with the fist and forearm, its foot cut by the bottom edge; the room is grey stand-ins (two walls and a block); the tool's tip at the lower right corner.
+   - Gaps: (1) the room is unbuilt, so the light has nothing to show; (2) the lantern's foot is cut by the frame; (3) the forearm enters from the left edge at mid height, where an arm would rise from below.
+   - Next: the same tuning of the place as in 1; the room's look is another folder's.
+3. `perform-heart-lantern-tick-30182-take-5a6963b1.png` (the heart, the first sight of the tree, his look steeply up).
+   - Seen: the lantern from below, very near, filling the left two fifths of the frame, its guard wire reaching the left side of the grey trunk in the middle; the fist at the upper left; the tree is a grey stand-in.
+   - Gaps: (1) the largest of all three pictures: at a steep look up the arm's reach pulls the lantern to about 0.3 m from his eyes, so it is far too large and crowds the tree he looks at (the line of his look itself stays clear, which is all the test judges); (2) only its top and chimney show, not the flame; (3) the tree is unbuilt.
+   - Next: at looks steeper than the arm can follow, keep the lantern low at the corner (the fist and the lantern's top only) instead of bringing it nearer, and judge "never across the thing he looks at" by the thing's own shape, not only by the line of his look.
+
+### Not done, or open
+
+- OPEN, a ruling asked: the flooded room (above).
+- OPEN, a ruling asked: whether the take may be 8.6 s longer for the taking of the lantern from his belt and its putting back in the side room and the heart.
+- NOT DONE: the lantern at a steep look up (picture 3) is too near and crowds the tree; the test judges the line of his look only, not the shape of the thing he looks at.
+- NOT DONE: no picture stands beside an approved one: none of these stops is in my hands as an approved picture.
+
+### The four, alone (MEASURED, gate31 on head 8a9f504c, 3:20 to 3:51 PM MT, Dec 4, 2026; log `out/work/perform/gates/gate31-8a9f504c.log`, git-ignored)
+
+- `npx tsc --noEmit`: clean. `npm run build`: exit 0.
+- `npx vitest run --exclude tests/hands/reading.test.mjs`: 193 files passed of 193; 2109 tests passed, 1 expected fail, 2 skipped, of 2112.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order.
+- `npm run perform -- --take whole`: the take above, the same bytes as the take the pictures were drawn from.
+- `tests/hands/reading.test.mjs` was left out of the run of the tests, as the lead asked, and run alone after: 1 file, 1 test passed.
