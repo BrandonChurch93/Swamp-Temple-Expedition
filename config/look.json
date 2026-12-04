@@ -112,11 +112,11 @@
       "note": "The direction a shaft's light travels, by the name of its entry of `fires` in world/layout.json, in the layout's frame. A name here that the layout does not carry is a loud failure.",
       "Gap high in the right wall": {
         "along": [
-          -0.656,
-          -0.7,
-          0.283
+          -0.603,
+          -0.737,
+          0.306
         ],
-        "alongNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The manager's answer of 11:00 PM MT, Dec 3, 2026 (the lead's note of 11:18 PM MT): from the place of the layout's entry, (2.9, 2.72, -18.05), which is the middle of the gap's void, to the bright patch of the layout's note, (0.35, 0, -16.95): a fall of 44.4 degrees; \"a start, aimed by the still beside S07\". Not yet aimed by a still: none of the hall is drawn under the look. Before it, until 11:30 PM MT: [-0.591, -0.748, 0.302], scenes_far_builder's line from the middle of the wall's inner face to the same patch (48.4 degrees). The direction as aimed is mailed to the lead, who logs it in kit/PROGRESS.md."
+        "alongNote": "The build's starting number, set by the quality team on Dec 4, 2026, with the first stills of the hall under the look (view roots.test beside S07); it is tuned by measuring, and every change is logged. The manager's answer on addendum 014 (the lead's note n2170 of Dec 4, 2026, 12:39 AM MT, point 3): from the middle of the bright core on the wall's inner face, (2.5, 2.63, -18.04), to the bright patch of the layout's note, (0.35, 0, -16.95): a fall of 47.5 degrees. The light passes the middle of the gap's void all the same (src/world/inside.ts). Kept as the manager gives it on Dec 4, 2026, 12:59 AM MT: in the still the camera of the view shows more of the roof and less of the floor than S07 does, and the light is still a round soft cone with no cut by the opening and no shadow, so the patch on the floor could not yet be laid beside S07's by eye. Before it: [-0.656, -0.7, 0.283] (44.4 degrees, through the void's middle, until Dec 4, 2026, 12:59 AM MT) and [-0.591, -0.748, 0.302] (48.4 degrees, until Dec 3, 11:30 PM MT). The direction as aimed is mailed to the lead, who logs it in kit/PROGRESS.md."
       }
     },
     "shaftHalfWidthM": 0.6,
@@ -125,10 +125,10 @@
     "shaftFromMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. How far behind its opening a shaft's light starts, m: the further, the nearer its rays run side by side, as the sun's do.",
     "shaftSoft01": 0.35,
     "shaftSoft01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. How soft the rim of a shaft is: the share of its half width over which it fades (0 a hard rim, 1 soft to the middle).",
-    "bounce01": 0.012,
-    "bounce01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The light the room throws back, as a share of the openings' strength, from all round: what no shaft reaches is dark, and the shapes in it can still be made out.",
-    "bounceBelow01": 0.4,
-    "bounceBelow01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any frame of the inside was drawn or measured against a picture; it is tuned by measuring, and every change is logged. The share of that soft light that comes from below (off the floor) against that from above."
+    "bounce01": 0.25,
+    "bounce01Note": "The build's starting number, set by the quality team on Dec 4, 2026, with the first stills of the hall under the look (view roots.test beside S07); it is tuned by measuring, and every change is logged. The light the room throws back, as a share of the openings' strength, from all round: what no shaft reaches is dark, and the shapes in it can still be made out (kit/04-LOOK.md, 3. The light, the inside). Raised from 0.012 on the lead's note n2170 of Dec 4, 2026, point 4: with 0.012 the hall was black beside S07. MEASURED on a scratch tree of scenes_far_builder's 7b1736b2 and this branch, view roots.test, film tier, as the share of the frame darker than 10 of 255 and the mean grey: 0.012 with 0.4 from below: 72.0 percent and 38.2; 0.25 with 0.6 from below: 12.5 percent and 51.9; S07: 2.4 percent and 85.1. Tried at the preview tier: 0.2 with 0.4: 24.6 and 47.6; 0.35 with 0.4: 10.5 and 55.3; 0.35 with 0.7: 7.1 and 58.3; 0.5 with 0.8: 1.6 and 67.5, and there the walls stand as bright as the pools of the shafts and the hall is flat. The rest of S07's brightness is the shafts in the mist and the carried light on the near wall, which the inside does not draw yet: the fill is not raised to stand in for them, and it comes down again when they are there.",
+    "bounceBelow01": 0.6,
+    "bounceBelow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, with the first stills of the hall under the look (view roots.test beside S07); it is tuned by measuring, and every change is logged. The share of that soft light that comes from below (off the floor) against that from above. Raised from 0.4 with bounce01, so that the vault and the undersides of the roots can be made out; the measures stand in the note of bounce01."
   },
   "toneCurve": {
     "note": "The filmic curve on linear light, y = x(a x + b) / (x(c x + d) + e), the fitted curve of K. Narkowicz: the numbers the last pass of src/core/renderer.ts holds today as its own; they are named here so that the look owns them once the engine reads them.",
