@@ -54,8 +54,8 @@
     "scuteRoom01": 0.09,
     "noseRound01": 0.06,
     "noseSmall01": 0.18,
-    "tailTipTop01": 0.14,
-    "tailEase": 1.15,
+    "tailTipTop01": 0.1,
+    "tailEase": 2.2,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -215,8 +215,8 @@
     "long01": 0.9,
     "wide01": 0.92,
     "tall01": 0.05,
-    "crestTall01": 0.11,
-    "tipCrestTall01": 0.05,
+    "crestTall01": 0.17,
+    "tipCrestTall01": 0.08,
     "sink01": 0.25,
     "ridgeFrontAt01": 0.15,
     "ridgeFrontTall01": 0.2,
@@ -419,10 +419,10 @@
         "tiltDeg": 10,
         "backM": 12,
         "tailYawDeg": [
-          -8,
-          -13,
-          -15,
-          -10
+          -9,
+          -14,
+          -16,
+          -11
         ],
         "tailYawNote": "The tail's curve in the sheet's view (the lead's note of Dec 3, 2026, 1:10 PM MT): each bone of the tail turned by so many degrees on the one before it, toward the eye of the view. A pose for the picture only: the file's tail lies straight on the solid's middle line, and the rig bends it in the world."
       },
@@ -534,12 +534,14 @@
         "what": "the flank, between the legs",
         "from01": 0.31,
         "to01": 0.57,
-        "count": 6,
-        "deep01": 0.12,
+        "count": 4.4,
+        "deep01": 0.05,
         "ease": 0.4,
-        "sharp": 1.0,
+        "sharp": 0.8,
         "lowOnly": false,
-        "flank": 1.5
+        "flank": 1.5,
+        "uneven01": 0.4,
+        "lean": 0.7
       },
       {
         "what": "the loose skin behind the foreleg",
