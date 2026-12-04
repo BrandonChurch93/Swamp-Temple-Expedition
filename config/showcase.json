@@ -448,6 +448,35 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloorIn": {
+          "Bed under the crossing": [
+            "escape"
+          ]
+        },
+        "noFloorInNote": "Floors of world/layout.json that are no floor of the walk while the table stands in a state of another unit: the solid's name, and the units (addendum 013, rule 3: in the escape the crossing is not waded, the layout has it then as crossed by boat, not on foot, so the crossing's bed is no floor of the walk in the escape; from the flight he steps onto the boat or back up, and not onto the bed; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 7). The floor takes the mark notIn (src/walk/contract.ts, Floor; groundOf in src/scenes/area.ts), and so does every seam found only with it. It is drawn as ever, and on the way in it is his floor. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
+        "noFloorBoxesM": [
+          {
+            "xM": [
+              -10,
+              -9
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          },
+          {
+            "xM": [
+              9,
+              10
+            ],
+            "zM": [
+              20,
+              21.75
+            ]
+          }
+        ],
+        "noFloorBoxesMNote": "Boxes of the plan in which nothing is a floor of the walk, in any state, each from x to x and from z to z in metres of world/layout.json: the two corners of the crossing's bed that no water lies over (the bed begins at z 20 and reaches to x 10 on each side; the crossing's water begins at z 21.75, and the causeway's waters beside it end at x 9). Addendum 013, rule 3; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 6. The key leaves when a pass of the layout lays water there. Read by the walk's step (src/walk/state.ts, noFloorBoxes); the bed is handed in and drawn as ever. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "handThrough": {
           "verb": "hand through",
           "thing": "water",
@@ -1657,7 +1686,15 @@
       "arm": {
         "elbowBelowEyesM": 0.45,
         "elbowToSideM": 0.19,
-        "elbowBehindM": 0.6
+        "elbowBehindM": 0.6,
+        "shoulderToSideM": 0.19,
+        "shoulderToSideMNote": "The walker's shoulder, from the body's middle to the hand's own side, in metres (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2, and its word of 10:58 PM MT, note n2140, point 5): the upper arm of each hand hangs from it. A grown man's measure, the builder's starting number (addendum 005, rule 23). Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBelowEyesM": 0.2,
+        "shoulderBelowEyesMNote": "The walker's shoulder, under his eyes (walk.eyeHeightM above his feet), in metres. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBehindM": 0.05,
+        "shoulderBehindMNote": "The walker's shoulder, behind the body's middle, in metres: the eyes stand a little ahead of the shoulders. The builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "upperArmM": 0.3,
+        "upperArmMNote": "The length of the walker's upper arm, from the shoulder to the elbow, in metres. The forearm's length is the file's own (src/hands/skin.json, arm.elbow). Where a wrist stands farther from the shoulder than the two lengths together, the arm is drawn straight (the lead's word, note n2140, point 5), along the line from the wrist to the point behind the walker that the three keys above give, as it was drawn before it had an elbow; between the longer of the two lengths and their sum it straightens by degrees. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (elbowAt)."
       },
       "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes (walk.eyeHeightM above the feet), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). CHOSEN by the builder of src/hands/, MEASURED over the whole take on Dec 3, 2026: of 32 places tried, each with two lengths of forearm, only the four that lie 0.6 m behind and 0.45 m below (the farthest tried each way) keep the arm's end out of the frame at every tick and the arm from coming in at the top at every tick; of their two widths the nearer to the body is taken. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
       "lighterModels": {
@@ -1756,15 +1793,17 @@
       "build": {
         "note": "The spider's own numbers (src/creatures/spider/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23): its grey rig, its gait and the lengths and reaches of its actions. Each key carries its unit in its name and a note beside it.",
         "legSpanM": 3.0,
-        "legSpanMNote": "The span of the spider across its planted feet, in metres. world/layout.json gives it only in the words of the note of its solid (about 2.6, read from picture 08), so it stands here as a number. The build's starting number (addendum 005, rule 23), free to tune.",
+        "legSpanMNote": "The span of the spider across its planted feet, in metres. world/layout.json gives it only in the words of the note of its solid (about 2.6, read from picture 08), so it stands here as a number. The build's starting number (addendum 005, rule 23), free to tune. 3.0 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT, for the low, wide stand of the spider's sheet; 2.6 before.",
         "legAnglesDegrees": [38, 72, 108, 128],
         "legAnglesDegreesNote": "Where the four legs of a side stand around the body, in degrees from straight ahead. The build's starting number (addendum 005, rule 23), free to tune.",
         "hipRadiusM": 0.35,
         "hipRadiusMNote": "How far from the middle of the body a hip sits, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "upperLegM": 0.7,
-        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "upperLegMNote": "The length of the upper bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 0.7 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.65 before.",
         "lowerLegM": 1.05,
-        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "lowerLegMNote": "The length of the lower bone of a leg, in metres. The build's starting number (addendum 005, rule 23), free to tune. 1.05 since the lead's note n2155 of Dec 3, 2026, 11:55 PM MT; 0.9 before. The note names 1.0: with 1.0 and the span of 3.0 a hind leg falls 10 mm short of its foot in the strike and a fore leg 22 mm short in the stumble of a hit, so the least length that reaches every foot stands here.",
+        "standLowerM": 0.144,
+        "standLowerMNote": "How far under the stand that world/layout.json gives its solid the body is carried on its legs, in metres: 0.144 hangs the body between its knees as the spider's sheet shows it, and the bake hangs the skin by the same number; the layout's solid is not moved, and what the fight lifts or lowers the body by (rearLiftM, standOffLowerM) is counted from the layout's stand as before (from the low stand the floor holds its abdomen as it rears and strikes). The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2160 and n2170 of Dec 4, 2026.",
         "legThickM": 0.08,
         "legThickMNote": "How thick the grey box of a leg bone is, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "kneeMinDegrees": 20,
@@ -1847,12 +1886,14 @@
         "lightHeightMNote": "How high above the walker's feet the hand with the lantern has to be for the lantern to count as held up, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "fallSeconds": 1.2,
         "fallSecondsNote": "The seconds of the fall after the last hit. The build's starting number (addendum 005, rule 23), free to tune.",
-        "fallRollDegrees": 25,
-        "fallRollDegreesNote": "How far the body rolls to its side as it falls, in degrees. The build's starting number (addendum 005, rule 23), free to tune.",
-        "fallCurlIn01": 0.5,
-        "fallCurlIn01Note": "How far the feet curl in toward the body as it lies fallen, as a share of their stance. The build's starting number (addendum 005, rule 23), free to tune.",
-        "fallCurlUpM": 0.3,
-        "fallCurlUpMNote": "How high above the middle of the body the curled feet lie, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
+        "fallRollDegrees": 40,
+        "fallRollDegreesNote": "How far the body rolls to its side as it falls, in degrees: 40 (25 before) lays it far enough over that its legs, curled in, fit between the walker's way and the piers. The build's starting number (addendum 005, rule 23); the number allowed by the lead's note n2185 of Dec 4, 2026.",
+        "fallCurlIn01": 0.6,
+        "fallCurlIn01Note": "How far out the feet lie from the body as it lies fallen, as a share of their stance: 0.6 (0.5 before) is where the legs lie narrowest across the hall with the other numbers of the fall. The build's starting number (addendum 005, rule 23); the number allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
+        "fallCurlUpM": 0.5,
+        "fallCurlUpMNote": "How high above the middle of the body the curled feet lie, in metres: 0.5 (0.3 before) draws the feet up over the body, so that the legs lie 1.455 m wide and not 1.88 m. The build's starting number (addendum 005, rule 23); the number allowed by the lead's note n2185 of Dec 4, 2026.",
+        "fallAsideM": 1.4,
+        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.364 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
         "tremorM": 0.004,
         "tremorMNote": "How far the body shakes up and down while it holds a pose (reared, standing off, flinching), in metres: a hold is never only a slow sway (kit/03-METHOD.md, The creatures, point 2 of the list). The build's starting number (addendum 005, rule 23), free to tune.",
         "tremorDegrees": 0.5,

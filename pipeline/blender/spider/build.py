@@ -28,9 +28,10 @@ SOLID = [s for s in AREA['solids'] if s.get('moves') and 'travel' in s and 'size
 WIDE, TALL, LONG = SOLID['size']
 # How high the middle of the body stands over the floor when it has landed: as the rig has it (src/creatures/spider/rig.ts, standM).
 STAND = SOLID['centre'][1] + SOLID['travel'][1] - AREA['floor_y']
-# The body hangs lower between the knees than the rig's stand-in carries it (body.hangTall01 of the solid's height; the lead's note of Dec 3, 2026,
-# 11:00 PM MT, point 4): the floor lies that much nearer under it, the feet stay at their homes, and the knees stand higher over the hips.
-HANG = PR['body'].get('hangTall01', 0.0) * TALL
+# The body hangs lower between the knees than the layout's solid stands (creatures.spider.build.standLowerM of the config, the number the rig
+# carries it by; the lead's notes of Dec 3, 2026, 11:00 PM MT, point 4, and n2170 of Dec 4): the floor lies that much nearer under it, the feet
+# stay at their homes, and the knees stand higher over the hips.
+HANG = BUILD['standLowerM']
 GROUND = -(STAND - HANG)
 MATERIAL = PR['material']['name']
 BD, JW, EY, PL, LG, SK, UVS, BEND = PR['body'], PR['jaws'], PR['eyes'], PR['palps'], PR['legs'], PR['skeleton'], PR['uv'], PR['bend']
@@ -505,7 +506,7 @@ if out:
     half = (WIDE / 2, TALL / 2, LONG / 2)
     past = [(max(0.0, -half[k] - body_low_high[k][0]), max(0.0, body_low_high[k][1] - half[k])) for k in range(3)]
     # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest, and its rest place and turn in the file; and the pose the skin was proved by.
-    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND - HANG, 5), 'hangsUnderTheRigM': round(HANG, 5), 'coat': {**COAT, 'note': PR['coat']['recordNote']}, 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
+    json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'], 'standsOverFloorM': round(STAND - HANG, 5), 'hangsUnderTheLayoutsStandM': round(HANG, 5), 'coat': {**COAT, 'note': PR['coat']['recordNote']}, 'foot': {'long01': LG['footLong01'], 'steepDeg': LG['footSteepDeg']},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'bodyPassesSolidM': {'side': rnd(past[0]), 'downUp': rnd(past[1]), 'aheadBehind': rnd(past[2])},
                'bend': {'degrees': {k: v for k, v in BEND.items() if k != 'note'}, 'bones': bones_for_the_page(HELD['bones'], POSE), 'skinFollowsWithinM': round(apart, 6)}},
