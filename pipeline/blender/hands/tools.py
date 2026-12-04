@@ -112,6 +112,9 @@ def wear(kind):
         mask = mr.outputs[0]
         if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
+            if 'scuff' in w:       # the number is moved up and down by the layer's own noise, so the band's rim is ragged and the band patchy
+                sc = nt.nodes.new('ShaderNodeMath'); sc.operation = 'MULTIPLY_ADD'; link(nz.outputs['Fac'], sc.inputs[0]); sc.inputs[1].default_value = w['scuff']; sc.inputs[2].default_value = -w['scuff'] / 2
+                ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(an.outputs['Fac'], ad.inputs[0]); link(sc.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
         if 'height01' in w:       # a band of the lantern's height, from its foot; the lantern's own origin is at its top
             H = at(T['config']['lantern'])[1]; g = nt.nodes.new('ShaderNodeMapRange')
             g.inputs['From Min'].default_value = (w['height01'][0] - 1) * H; g.inputs['From Max'].default_value = (w['height01'][1] - 1) * H; link(sep.outputs['Z'], g.inputs['Value'])

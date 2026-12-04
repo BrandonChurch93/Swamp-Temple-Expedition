@@ -23,15 +23,15 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.2,
-    0.205,
-    0.215
+    0.11,
+    0.115,
+    0.125
    ],
    "metal": 1.0,
    "rough": 0.42,
    "wear": [
     {
-     "note": "dark stains in patches, as T-A has them: worn steel shows between (the lead's note n2040, point 1 (iii): the blade was dark and evenly speckled)",
+     "note": "dark stains in patches, as T-A has them: worn steel shows between (the lead's note n2040, point 1 (iii): the blade was dark and evenly speckled); take 19 (the lead's note n2100, point 2): darker over more of its length, so the stains reach farther and the steel between them is darker",
      "colour": [
       0.05,
       0.053,
@@ -40,21 +40,21 @@
      "rough": 0.6,
      "metal": 0.8,
      "perMetre": 11.0,
-     "from": 0.43,
-     "to": 0.57
+     "from": 0.36,
+     "to": 0.52
     },
     {
      "note": "paler worn patches in the grey",
      "colour": [
-      0.33,
-      0.335,
-      0.345
+      0.25,
+      0.255,
+      0.265
      ],
      "rough": 0.4,
      "perMetre": 26.0,
      "detail": 8.0,
-     "from": 0.56,
-     "to": 0.72
+     "from": 0.6,
+     "to": 0.76
     },
     {
      "note": "fine scratches run along the blade",
@@ -114,18 +114,25 @@
      "to": 0.78
     },
     {
-     "note": "the cutting edge worn bare and bright",
+     "note": "the long pale scuffed band along the edge, as T-A has it (the lead's note n2100, point 2): the cutting edge worn bare and bright, and the bareness reaches up over the bevel's line onto the flat (machete.blade.worn); scuff moves it up and down by this layer's own noise, drawn long along the blade, so the band's rim is ragged and the band patchy",
      "by": "worn",
      "colour": [
-      0.74,
-      0.74,
-      0.73
+      0.72,
+      0.72,
+      0.705
      ],
      "rough": 0.3,
      "metal": 1.0,
-     "perMetre": 1.0,
-     "from": 0.1,
-     "to": 0.8
+     "perMetre": 55.0,
+     "from": 0.22,
+     "to": 0.62,
+     "detail": 9.0,
+     "stretch": [
+      1.0,
+      0.22,
+      1.0
+     ],
+     "scuff": 0.9
     },
     {
      "note": "dark flecks left in the bare edge, as T-A shows it: the bright band is speckled, not clean",
@@ -557,12 +564,12 @@
    "worn": [
     0.0,
     0.0,
-    0.0,
+    0.34,
     1.0,
     1.0,
-    0.0
+    0.34
    ],
-   "wornNote": "How bare each of a section's six points is worn: the two of the cutting edge are bare, so the bevel runs from dark at its line to bright at the edge."
+   "wornNote": "How bare each of a section's six points is worn: the two of the cutting edge are bare; the two of the bevel's line are a third bare, so the pale band along the edge reaches over that line onto the flat and fades toward the spine (take 19: the long pale scuffed band of T-A)."
   },
   "grip": {
    "rings": 40,
