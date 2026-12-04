@@ -8,6 +8,7 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { readToolState } from '../../tools/lib/record.mjs';
 import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
 import { START_PRESET } from '../../src/capture/presets.ts';
+import { ALONE_IN_THE_WORLD } from '../../tools/lib/determinism-core.mjs';
 
 const config = readConfig();
 const hasDist = existsSync(rootPath('dist', 'index.html'));
@@ -38,15 +39,24 @@ describe('npm run determinism -- --scene world, on the built page', () => {
       const got = JSON.parse(readFileSync(record, 'utf8'));
       expect(got.pass).toBe(true);
       expect(got.frames.map((f) => f.index)).toEqual([0, 1, 3]);
-      // Each frame: in a run, out of order, and alone in a process of its own.
-      for (const frame of got.frames) { expect(frame.same).toBe(true); expect(frame.draws.map((d) => d.how).sort()).toEqual(['alone', 'in a run', 'out of order']); }
-      expect(got.processes).toBe(4);
-      expect(got.takeMade).toBe(4);
+      // Each frame: in a run, out of order, and alone in two fresh processes, each a process of its own (the lead's note n2055).
+      const fresh = ALONE_IN_THE_WORLD;
+      for (const frame of got.frames) {
+        expect(frame.same).toBe(true);
+        expect(frame.draws.map((d) => d.how).sort()).toEqual([...Array(fresh).fill('alone'), 'in a run', 'out of order']);
+        const alone = frame.draws.filter((d) => d.how === 'alone').map((d) => d.process);
+        expect(new Set(alone).size).toBe(fresh);
+        expect(alone).not.toContain(1);
+      }
+      expect(got.alone).toBe(fresh);
+      expect(got.processes).toBe(1 + 3 * fresh);
+      expect(got.takeMade).toBe(1 + 3 * fresh);
       expect(got.take).toMatchObject({ preset: take.preset, seed: take.seed, frames: take.frames, inputs: take.inputs.length });
       expect(got.worldAsked.address).toEqual({ scene: WORLD_ADDRESS.scene });
       expect(got.worldAsked.world.drawn).toBe(true);
       expect(got.record.drawnBy).toEqual(readToolState());
-      expect(done.stdout).toMatch(/determinism: PASS: 9 draws in 4 fresh browser processes/);
+      expect(done.stdout).toContain(`determinism: PASS: ${3 * (2 + fresh)} draws in ${1 + 3 * fresh} fresh browser processes`);
+      expect(done.stdout).toContain(`each frame alone in ${fresh} fresh processes`);
     } else {
       // No floor under the start on this tree: one line of why, and no record of a proof that was not made.
       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET}" is not built`));
@@ -76,5 +86,10 @@ describe('npm run determinism -- --scene world, on the built page', () => {
     expect(named.status).not.toBe(0);
     expect(named.stderr).toMatch(/--name names the folder of a run in the world/);
     expect(existsSync(folderOf(names[2]))).toBe(false);
+    for (const bad of ['0', 'two', '1.5', '-1']) {
+      const alone = run(['--alone', bad]);
+      expect(alone.status).not.toBe(0);
+      expect(alone.stderr).toMatch(/--alone takes a whole number of 1 or more/);
+    }
   }, 60000);
 });
