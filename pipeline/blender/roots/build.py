@@ -461,7 +461,7 @@ def build_wall_strands():
                 x = face + inward * (r + off + out + abs(noise.noise(Vector((seedv, y / W['windScaleM'], 1.3)))) * W['windM'] * 0.5 + abs(noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 8.8)))) * W.get('kinkM', 0))
                 pts.append([x, max(y, foot + r), z + noise.noise(Vector((seedv, y / W['windScaleM'], 6.1))) * W['windM'] + noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 2.7))) * W.get('kinkM', 0)]); radii.append(r)
             if flare:                                                                                              # and its foot runs out over the floor
-                run = rng.uniform(*W['flareRunM']); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
+                run = rng.uniform(*G.get('flareRunM', W['flareRunM'])); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
             tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None); facts['strands'] += 1
@@ -489,7 +489,8 @@ def build_wall_strands():
                 if not any(v[0][2] - 0.08 < z < v[1][2] + 0.08 for v in holes): break
                 z = rng.uniform(min(z0, z1), max(z0, z1))
             else: continue
-            strand(lerp(W['thickRadiusM'][0], W['thickRadiusM'][1], rng.random() ** W.get('thickRadiusPower', 1)), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
+            TR = G.get('thickRadiusM', W['thickRadiusM'])                                                          # a group that is a mass has trunks of its own thickness
+            strand(lerp(TR[0], TR[1], rng.random() ** G.get('thickRadiusPower', W.get('thickRadiusPower', 1))), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
         for _ in range(rng.randint(*G['thin'])):
             foot = floor + (rng.uniform(*G['endsUpM']) if 'endsUpM' in G else 0.0)
             strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
@@ -501,6 +502,7 @@ def feet_boxes():
     K = SH['litter']['feet']; solids = {s['name']: s for s in AREA['solids']}; out = []
     for name in K['roots']: lo, hi = box_of(solids[name]); out.append((lo[0], lo[2], hi[0], hi[2]))
     for G in SH.get('wallStrands', {}).get('groups', []):
+        if G.get('feet') is False: continue                                                                # a group added after the floor's litter was laid: the litter stays where it lies
         s = solids[G['at']]; lo, hi = box_of(s); inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2])
         out.append((min(face, face + inward * K['strandDepthM']), min(z0, z1), max(face, face + inward * K['strandDepthM']), max(z0, z1)))
