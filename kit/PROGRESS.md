@@ -18,9 +18,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 18 is green (`agent/tools-batch18` `fe257bc2`, MEASURED by `tools_builder`): the lead merges `31f92eb4` next. Batch 19 (notes n2230, n2240, n2245): near, hero, walk, look, far, creatures; its run starts by 1:55 AM MT.
+- Open step: batch 19 runs on `agent/tools-batch19` `cbd58967` since 1:34 AM MT (near, hero, walk, look, far, creatures); the lead merges it once its five lines are green.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
-- Open step: addendum 013: the waterless corners and the lowered head are on `main`; `0abaa38` is in batch 18; `e0b32cc9` (no list made with `put`) is green, in batch 19.
+- Open step: addendum 013: `0abaa38` came onto `main` with batch 18; `e0b32cc9` (no list made with `put`) is green, in batch 19.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -30,6 +30,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the quality team's looks: tonight they go to Brandon unopened, under their builders' words; the lead opens each and names its faults once Brandon is up.
 - Open step: the boardwalk's built things onto the page (note n2200), then its two judged views beside their pictures.
 - Open step: rulings owed: near's moss; the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the hall's mural surface, an arch before its webs; the landing's tick.
+- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; the spider's leg lengths; addendum 009's scatter and crossing.
+- Open step: `walk_builder` gets other work by a note (its turn was blocked at 1:43 AM MT; Blocked turns).
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -615,9 +617,10 @@ This chat, the lead's:
 
 A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that step, do not try a third way, tell the manager; the rest of the build carries on):
 
-- Dec 2, 2026, 9:03 PM MT: `engine_builder`. Its notice: "This agent's turn failed: Response blocked by safety filter". At the readings for the walk as a state table; nothing written or pushed; cause UNKNOWN. Second way: `walk_builder`. The manager was told at 9:07 PM MT (mail `b9eb2dd1`). Whole at `a7b09b4`.
-- Dec 3, 2026, about 3:04 AM MT: `walk_builder`. The same notice. At the groundwork for the performer; three uncommitted changes moved out unread; cause UNKNOWN. Second way: `perform_builder`. The manager was told at 3:20 AM MT (mail `88447538`).
-- Dec 3, 2026, 5:32 PM MT: `walk_builder`. The same notice, while it waited for its whole run on `2d28caf`; nothing built or uncommitted; cause UNKNOWN. It does not poll or start that run again. Second way, by the manager's ruling of 5:49 PM MT: `walk_tester` ran that head's four once: green (6:31 PM MT). The manager was told at 5:41 PM MT (mail `fcbf3e4f`). Whole at `78de4bd`.
+- Dec 2, 2026, 9:03 PM MT: `engine_builder`. Its notice: "This agent's turn failed: Response blocked by safety filter". At the readings for the walk as a state table; cause UNKNOWN. Second way: `walk_builder`. Whole at `a7b09b4`.
+- Dec 3, 2026, about 3:04 AM MT: `walk_builder`. The same notice, at the groundwork for the performer; cause UNKNOWN. Second way: `perform_builder`. Whole at `dea1e95f`.
+- Dec 3, 2026, 5:32 PM MT: `walk_builder`. The same notice, while it waited for its whole run on `2d28caf`; cause UNKNOWN. Second way, by the manager's ruling: `walk_tester` ran that head's four once, green. Whole at `78de4bd`.
+- Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the plan for the hull's lift at E15); nothing built; cause UNKNOWN. That step is stopped for it; no second way taken yet.
 
 ## Probe results
 
@@ -678,16 +681,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:30 AM MT, Dec 4 | `agent/core` | Notes n2160, n2190, n2205: the views' states as keys; the lantern's place in a still | working; `6691a3a` in batch 18; `dc90b21b`: run to 1:51 AM MT |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:36 AM MT, Dec 4 | `agent/walk` | Note n2250: the plan for the hull's lift at E15; what the take hash is taken over | working; `e0b32cc9` green, in batch 19 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:18 AM MT, Dec 4 | `agent/tools` | Notes n2230, n2240, n2245: batch 19 on `agent/tools-batch19`; its run by 1:55 AM MT | working; batch 18 green; the gate: 18 of 19 |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:30 AM MT, Dec 4 | `agent/core` | Notes n2160, n2190, n2205: the views' states as keys; the lantern's place in a still | working; `6691a3a` on `main`; `dc90b21b`: run to 1:51 AM MT |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:36 AM MT, Dec 4 | `agent/walk` | Note n2250, stopped at the notice of 1:43 AM MT (Blocked turns); other work follows | turn blocked; `0abaa38` on `main`; `e0b32cc9` green, in batch 19 |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:18 AM MT, Dec 4 | `agent/tools` | Notes n2230, n2240, n2245: batch 19 on `agent/tools-batch19` `cbd58967`, running since 1:34 AM MT | working; batch 18 on `main`; the gate: 18 of 19 |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:56 AM MT, Dec 4 | `agent/scenes-near` | Note n2200: the boardwalk's built things onto the page; then the far trunk rows, a trial | working; `486891cb` in batch 19; `agent/scenes-near-page` `556ee709`: four running |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:40 AM MT, Dec 4 | `agent/scenes-far` | The hall of roots on the page: its webs and murals as made shapes | working; `309fca6a` in batch 19 behind the look's; take 25 (`9603f2d0`): four running |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:51 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2180, n2220: the elbow from his eyes; the emulator test's red | working; `6cef4f8` green; `cfcf7445` red by its own test, mended next |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:30 AM MT, Dec 4 | `agent/creatures` | Notes n2170, n2185, n2225: the fallen spider beside the way; the alligator's takes; the spider's still | working; `300c354e` in batch 18; `275ed3da` green, in batch 19 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:30 AM MT, Dec 4 | `agent/creatures` | Notes n2170, n2185, n2225: the fallen spider beside the way; the alligator's takes; the spider's still | working; `300c354e` on `main`; `275ed3da` in batch 19; `ecfeb841` follows |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 2:51 AM MT, Dec 4 | `agent/perform` | Note n2180: the curtain from a stand 0.9 m back, three passes | working; `8fd79892` in batch 19 brings no byte; `5d1f2610`: its four owed |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 2:30 AM MT, Dec 4 | `agent/look` | Quality team: the hall's light beside `S07`; the carried light in the hall's dark | working; `6542b8f8` in batch 18; `eb4a1ec5` green, in batch 19 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 2:30 AM MT, Dec 4 | `agent/look` | Quality team: the hall's light beside `S07`; the carried light in the hall's dark | working; `6542b8f8` on `main`; `eb4a1ec5` green, in batch 19 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 3:18 AM MT, Dec 4 | `agent/hero` | Quality team: the causeway head v83, next v84 (the band) | working; `1239f3dd` (v83) green, in batch 19 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -1406,6 +1409,9 @@ none
 - Dec 4, 2026, 1:34 AM MT: status s2130 goes with thirty-seven pictures; eighteen more came after its list was closed and go with the next (Decisions).
 - Dec 4, 2026, 1:36 AM MT: note n2250: `walk_builder` plans the hull's lift at E15 (addendum 009, rule 8), builds none of it, and reads what the take hash is taken over; its limit is 3:36 AM MT.
 - Dec 4, 2026, 1:38 AM MT: compaction, the hundred-and-forty-third. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: this file committed twice, note n2250 sent, one mail logged.
+- Dec 4, 2026, 1:49 AM MT: batch 18 is on `main` at `cfb1fc5a` (`agent/tools-batch18` `31f92eb4`; tsc, the build and the quick eight green on the merged tree).
+- Dec 4, 2026, 1:49 AM MT: `walk_builder`'s turn was blocked at 1:43 AM MT in note n2250 (Blocked turns): that step is stopped; the manager is told by mail.
+- Dec 4, 2026, 1:49 AM MT: `creatures_builder` measured (note n2225): no preset brings the spider to `S08`'s place; the alligator's sheets hardly change its pixels at any tier.
 
 ## From planning (Dec 1, 2026)
 
