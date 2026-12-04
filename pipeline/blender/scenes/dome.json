@@ -1,6 +1,9 @@
 {
  "note": "The picture for the painted dome beyond the fog (kit/03-METHOD.md, The places: far things are real geometry out to where fog hides them, and a painted dome beyond that; the lead's note n2040, Dec 3, 2026, 8:44 PM MT, point 5). One picture for the outdoor areas, painted by pipeline/blender/scenes/dome.py: far trunks and canopy masses as faint shapes round the whole horizon, as LOOK has them behind the temple. Up: the upward part of the eye ray, from the water's line at the picture's foot to topUp01 at its top. The picture has one channel: how much a far shape covers the sky behind it (0 none, 255 whole), fainter the farther; the look tints it from its own keys (look_builder, Dec 3, 2026, 8:58 PM MT). Across, the middle of the picture looks along -z and the angle grows toward +x; the seam lies at +z. The trunks' girth, flare, height and the distances between which they stand are the look's own far trunks' (farTrunks) and the sky dome's radius (sky.domeRadiusM), read by code. Every number below is a working number of the script, set by eye beside the picture, the build's starting number.",
- "size": [4096, 1024],
+ "size": [
+  4096,
+  1024
+ ],
  "topUp01": 0.8,
  "trunks": {
   "count": 220,
@@ -8,17 +11,69 @@
   "coverFar01": 0.07,
   "nearerPower": 1.8,
   "edgePx": 1.2,
-  "leanRadPerUp": 0.05,
-  "footFade01": 0.25
+  "leanRadPerUp": 0.1,
+  "footFade01": 0.25,
+  "bowRadPerUp2": 0.3,
+  "girthSpread": [
+   -0.6,
+   0.5
+  ],
+  "heightShare": [
+   0.7,
+   1.2
+  ],
+  "forkShare": 0.3,
+  "forkAt": [
+   0.35,
+   0.6
+  ],
+  "forkApartRadPerUp": [
+   0.04,
+   0.12
+  ],
+  "limbOfTrunk": 0.7,
+  "groupShare": 0.45,
+  "groupPx": 60,
+  "groupDeep": 0.08
  },
  "crowns": {
-  "radiusM": [9.0, 16.0],
+  "radiusM": [
+   9.0,
+   16.0
+  ],
   "flat": 0.5,
   "coverOfTrunk": 1.1,
-  "lobes": [5, 9],
-  "lobeOfRadius": [0.35, 0.7],
+  "lobes": [
+   5,
+   9
+  ],
+  "lobeOfRadius": [
+   0.35,
+   0.7
+  ],
   "spread": 0.9,
-  "soft": 0.9
+  "soft": 0.9,
+  "leafCells": [
+   [
+    900,
+    220
+   ],
+   [
+    420,
+    100
+   ],
+   [
+    150,
+    36
+   ]
+  ],
+  "fray": 0.6,
+  "gaps": [
+   0.4,
+   0.5
+  ],
+  "thin01": 0.1,
+  "gapWide01": 0.65
  },
  "roof": {
   "fromUp01": 0.3,
@@ -26,7 +81,51 @@
   "cover01": 0.45,
   "ragged": 0.45,
   "thin01": 0.35,
-  "holes": [0.35, 0.6],
-  "clumps": [[24, 6, 0.5], [60, 14, 0.3], [150, 36, 0.2]]
- }
+  "holes": [
+   0.35,
+   0.6
+  ],
+  "clumps": [
+   [
+    24,
+    6,
+    0.5
+   ],
+   [
+    60,
+    14,
+    0.3
+   ],
+   [
+    150,
+    36,
+    0.2
+   ]
+  ],
+  "fray": 0.08,
+  "gaps": [
+   0.38,
+   0.48
+  ],
+  "gapThin01": 0.3
+ },
+ "moss": {
+  "strands": [
+   2,
+   5
+  ],
+  "lengthM": [
+   3.0,
+   9.0
+  ],
+  "widthM": [
+   0.3,
+   0.8
+  ],
+  "minPx": 1.0,
+  "fade": 0.7,
+  "coverOfTrunk": 0.8,
+  "swayPx": 1.5
+ },
+ "take2Note": "The second take (the lead's note n2100, Dec 3, 2026, 9:48 PM MT, point 5: the first take's trunks stood too straight and too even, like posts with flared feet, and its canopy was round cloud puffs). trunks: girthSpread (each girth times e to a number between the two), leanRadPerUp and bowRadPerUp2 (how far each leans and bows, drawn round nothing), heightShare (each its own height as a share of the look's), forkShare, forkAt, forkApartRadPerUp and limbOfTrunk (how many fork, how high up the trunk, how fast the two limbs part and how thick each is beside the trunk), groupShare, groupPx and groupDeep (how many stand by one made before, how near across and in distance). crowns: leafCells (the cells of the three leaf fields, across and up: the first frays edges, the second and third open the gaps, the third wide and the second torn, mixed by gapWide01), fray (how far the first field frays a mass's edge, as a share of its lobe), gaps and thin01 (between which values of the second field the sky shows through, and how much cover is left there). moss: strands under each lobe, their length and width in metres at the trunk's distance, minPx (no strand thinner), fade (how it thins to its lower end), coverOfTrunk and swayPx. roof: fray, gaps and gapThin01 as for the crowns. All working numbers of the script, set by eye, the build's starting numbers."
 }

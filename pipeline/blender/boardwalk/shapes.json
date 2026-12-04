@@ -648,13 +648,14 @@
     "fromTopThroughSweep": true,
     "behindSweep": true,
     "heart": {
-     "rimOfRadius": 0.7,
+     "rimOfRadius": 0.55,
+     "ragged": 0.22,
      "mouthOfRim": 0.93,
      "mouthBackOfRadius": 0.08,
      "backOfRadius": 2.2,
      "floorOfRadius": 0.3,
      "floorBack": 1.05,
-     "rimDeep": 0.0,
+     "rimDeep": 0.3,
      "mouthDeep": 0.9,
      "evenBack": 1.0,
      "wet": 0.3
@@ -669,8 +670,17 @@
       0.75,
       1.0
      ],
-     "dark": 0.35
+     "dark": 0.35,
+     "grain": {
+      "turnsPerM": 1.2,
+      "wander": 0.2,
+      "everyM": 0.2
+     },
+     "lump": 0.14,
+     "tileM": 0.22
     },
+    "grainNote": "The stubs' sixth run, first mend (the lead's note n2100, Dec 3, 2026, 9:48 PM MT, point 3: the bark stood in straight even ribs). grain: the sheet's ribs turn round the stem by turnsPerM for each metre down it and wander by up to wander of a turn, changing every everyM; lump: the stem is no true round, its girth changes by this share in knots and flats; tileM: the length of stem one sheet covers (0.5 without the key): the sheet lay once round a stem this thin and twice as long down it, which drew its ridges out into straight ribs; at about the stem's own girth the ridges keep their own bends. Working numbers of the bake, set by eye beside LOOK.",
+    "rimNote": "The stubs' sixth run, second mend (the lead's note n2100, point 3: the cut's rim thin and bright). rimOfRadius 0.7 to 0.55: the rim of bare wood is nearly half the girth wide, as LOOK's is; ragged: its inner edge and the hole's mouth change their width round the end by up to this share, torn and not turned; rimDeep 0 to 0.3: the rim counts as lying a little deep, so the look darkens it by its own number and it no longer stands brighter than the wood round it. Working numbers of the build.",
     "heartNote": "The stubs' fifth run (the lead's note n2040, Dec 3, 2026, 8:44 PM MT, point 2(i) and (iii)). heart: LOOK's cut end has a dark hollow heart inside a pale splintered rim; the fourth run's was a flat face, at the right a fan of flat facets. The end is a rim of bare wood from the skin in to rimOfRadius of the girth, then a hole: its mouth at mouthOfRim of that, mouthBackOfRadius girths back, the hole's floor floorOfRadius of the girth wide and backOfRadius girths back inside the stem; rimDeep and mouthDeep are how deep in a hollow the look reads the rim and the mouth (the floor reads wholly deep); evenBack: how much of the torn edge's raggedness the hole loses toward its floor; wet: how wet the bare wood inside reads. With it endCore is not read for this class. skin: the two logs' own masks over curtain.stemSkin: LOOK's bark is darker than the fourth run's, with moss on the upper side: more moss, more of it on the side that faces up, wetter, and dark: the whole skin reads this deep in a hollow, which the look darkens. Working numbers of the bake, by eye beside the picture.",
     "plumbUnderCutM": 0.08,
     "wayXBySideM": [

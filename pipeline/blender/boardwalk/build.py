@@ -82,6 +82,9 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     side = tang[0].cross(ref).normalized()
     P, UV, C = [], [], []
     run = 0.0
+    grain = (skin or {}).get('grain')
+    # The sheet's ribs do not run straight down a stem (LOOK): they turn slowly round it and wander, by the skin's own key.
+    def turn(at): return (grain['turnsPerM'] * at + grain['wander'] * nz(at / grain['everyM'] + 3.1, pts[0].x * 0.7, pts[0].z * 0.7)) if grain else 0.0
     rings = [(-1, shut)] + [(i, 1.0) for i in range(n)] + [(n, shut)]
     if heart and broken_end:
         # rim, mouth of the hole, its wall, its floor: each ring as (place, part of the girth, how far back into the stem in girths, how deep in the hollow)
@@ -98,13 +101,16 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             a = 2 * math.pi * j / segs
             dirn = side * math.cos(a) + up * math.sin(a)
             r = radii[ii] * scale
+            if len(ring) > 2 and heart.get('ragged') and ring[2] <= heart['mouthBackOfRadius']:
+                # The rim's inner edge is torn, not turned: its width changes round the end.
+                r *= 1 + heart['ragged'] * nz(pts[ii].x * 9 + dirn.x * 6.5, pts[ii].y * 9 + dirn.y * 6.5, pts[ii].z * 9 + dirn.z * 6.5)
             if lump: r *= 1 + lump * nz(pts[ii].x * 2.3 + dirn.x * 1.7, pts[ii].y * 2.3 + dirn.y * 1.7, pts[ii].z * 2.3 + dirn.z * 1.7)  # no true round: knots and flats
             p = pts[ii] + dirn * r
             if len(ring) > 2:
                 # The hollow heart: the rim keeps the torn edge's own line, the hole goes back into the stem from it.
                 q = pts[ii] + dirn * radii[ii]; edge = broken_end * (0.5 + nz(q.x * 40, q.y * 40, q.z * 40))
                 p += tang[ii] * (edge * (1 - heart['evenBack'] * clamp(ring[2] / max(1e-6, heart['backOfRadius']))) - ring[2] * radii[ii])
-                uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + ring[2] * radii[ii]) / (tile or 1.0))
+                uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + ring[2] * radii[ii]) / (tile or 1.0))
                 row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], ring[3])); continue
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
@@ -112,7 +118,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else core))
             if torn_start and i <= 0:
                 p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else core))
-            uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
+            uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
             cr.append(mask(p, dirn, moss[ii] if isinstance(moss, (list, tuple)) else moss, skin=skin, hollow=hollow[ii] if hollow else 0.0))
         P.append(row); UV.append(uvr); C.append(cr)
@@ -121,6 +127,8 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
         inner = tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5))
         if len(rings[k + 1]) > 2: inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # the rim and the hole's wall face out of the end, toward who looks into it
+        # The hole's wall and floor are dark old wood, not the bare bright wood of the rim (LOOK: a dark heart), where the heart says so.
+        if len(rings[k + 1]) > 2 and heart.get('wallOfSkin') and rings[k + 1][2] > heart['mouthBackOfRadius']: torn = False
         (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], inner)
 
 def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None):
@@ -447,7 +455,7 @@ def sweep_line(s, side, trees):
         for j, p_ in enumerate(even):
             d = runs[-1] * j / m; ease = clamp(d / Ev['wanderEaseM']) * clamp((runs[-1] - d) / Ev['wanderEaseM'])
             line.append(p_ + Vector((nz(kk, d / Ev['wanderEveryM'], 0), nz(0, d / Ev['wanderEveryM'], kk), nz(kk, 7, d / Ev['wanderEveryM']))) * (Ev['wanderM'] * ease))
-    return {'line': line, 'r': rs.uniform(*Sw['strandRadiusM']), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
+    return {'line': line, 'r': rs.uniform(*Sw['strandRadiusM']) * (Sw['radiusBySide'][0 if side < 0 else 1] if Sw.get('radiusBySide') else 1.0), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
 
 def sweep(vsh, sw):
     """One heavy liana as strands wound round each other along its middle line; moss on its upper side, wet along it."""
@@ -735,8 +743,8 @@ def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
         run = [0.0]
         for i in range(1, len(pts)): run.append(run[-1] + (pts[i] - pts[i - 1]).length)
         top = [math.exp(-d / skin['topM']) for d in run]
-        more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [max(skin.get('dark', 0.0), skin['hollowAtTop'] * t) for t in top[a:b + 1]]}
-    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], heart=st.get('heart') if torn else None, **more)
+        more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [max(skin.get('dark', 0.0), skin['hollowAtTop'] * t) for t in top[a:b + 1]], 'lump': skin.get('lump', 0.0)}
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=(skin or {}).get('tileM', 0.5), broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], heart=st.get('heart') if torn else None, **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}", of=st.get('fibres'))
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}", of=st.get('fibres'))
     if st['twin']:

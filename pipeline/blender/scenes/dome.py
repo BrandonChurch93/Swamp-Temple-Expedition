@@ -33,44 +33,77 @@ def lay(x0, block):
     cols = (x0 + np.arange(block.shape[1])) % W
     cover[:, cols] = 1 - (1 - cover[:, cols]) * (1 - block)
 
-T = D['trunks']; Cr = D['crowns']; r = rng_for('trunks')
-trunks = []
-for i in range(T['count']):
-    u = r.uniform() ** T['nearerPower']  # thicker near than far, as the look's own far trunks stand
-    trunks.append({'d': NEAR_M + (FAR_M - NEAR_M) * u, 'u': u, 'at': r.uniform(0, W), 'g': r.uniform(*far['girthM']), 'lean': r.uniform(-1, 1) * T['leanRadPerUp'],
-                   'crown': r.uniform(*Cr['radiusM']), 'k': r.uniform(0, 1000)})
-for t in sorted(trunks, key=lambda t: -t['d']):  # the farthest first
-    c = T['coverNear01'] + (T['coverFar01'] - T['coverNear01']) * t['u']
-    px_per_rad = W / (2 * math.pi); top_up = up_of(far['heightM'], t['d']); flare_up = up_of(far['flareHeightM'], t['d'])
-    half = t['g'] / t['d'] * px_per_rad  # half its width, in columns, above the foot
-    # Its half width at each row: the foot flares at the water as the look's far trunks do, the top is narrower.
-    g = np.clip(UP / max(1e-9, flare_up), 0, 1); wide = half * (1 + (far['flare'] - 1) * (1 - g) ** 2) * (1 - (1 - far['topShare01']) * np.clip(UP / max(1e-9, top_up), 0, 1))
-    mid = t['lean'] * UP * px_per_rad  # where its middle stands at each row, from its foot
-    reach = int(math.ceil(half * far['flare'] + abs(t['lean']) * TOP * px_per_rad + 3)); xs = np.arange(-reach, reach + 1)
-    block = c * smooth(0, T['edgePx'], wide[:, None] - np.abs(xs[None, :] - mid[:, None]) + T['edgePx'] / 2)
-    block *= (1 - smooth(top_up * 0.95, top_up * 1.05, UP))[:, None] * (T['footFade01'] + (1 - T['footFade01']) * smooth(0, flare_up, UP))[:, None]
-    lay(int(round(t['at'])) - reach, block)
-    # Its crown: a flat mass of a few soft lobes over its top, each lobe its own size and place.
-    rad = t['crown'] / t['d'] * px_per_rad; reach = int(math.ceil(rad * 2.2 + 3)); xs = np.arange(-reach, reach + 1)
-    rows_up = (UP - top_up) * px_per_rad  # the same measure across and up, near the horizon
-    rc = rng_for(f"crown:{t['k']:.3f}"); mass = np.zeros((H, xs.size)); cx = t['lean'] * top_up * px_per_rad
-    for _ in range(rc.randint(Cr['lobes'][0], Cr['lobes'][1] + 1)):
-        lx = cx + rc.uniform(-1, 1) * rad * Cr['spread']; ly = rc.uniform(-0.15, 0.7) * rad * Cr['flat']; lr = rad * rc.uniform(*Cr['lobeOfRadius'])
-        dist = np.hypot(xs[None, :] - lx, (rows_up[:, None] - ly) / Cr['flat'])
-        mass = 1 - (1 - mass) * (1 - smooth(0, max(2.0, lr * Cr['soft']), lr - dist))
-    lay(int(round(t['at'])) - reach, np.clip(c * Cr['coverOfTrunk'], 0, 1) * mass)
-
-# The canopy closes overhead: a roof of leaf masses from where the crowns stand up to the picture's top, its lower edge
-# in clumps (a field of clumps that closes on itself round the turn), thinner where the sky shows through.
 def field(key, cells_across, cells_up):
     """A soft field between 0 and 1 over the whole picture, the same at its two side edges."""
     rf = rng_for(key); g = rf.uniform(0, 1, (cells_up + 1, cells_across)); g = np.concatenate([g, g[:, :3]], axis=1)  # three cells more, the first again
     im = Image.fromarray(g.astype(np.float32), 'F').resize((round(W * (cells_across + 3) / cells_across), H), Image.BICUBIC)
     return np.asarray(im, dtype=np.float64)[:, round(W / cells_across):round(W / cells_across) + W]
+
+T = D['trunks']; Cr = D['crowns']; Ms = D['moss']; r = rng_for('trunks')
+# Leaves: two fine fields over the whole picture. The first frays every mass's edge, the second opens gaps of sky in it.
+LEAF = [field(f'leaf:{k}', ca, cu) for k, (ca, cu) in enumerate(Cr['leafCells'])]
+def cols_of(x0, n): return (x0 + np.arange(n)) % W
+# Where the sky shows through: wide openings (the third field) with torn edges (the second), by the share Cr['gapWide01'].
+GAPS = Cr['gapWide01'] * LEAF[2] + (1 - Cr['gapWide01']) * LEAF[1]
+trunks = []
+for i in range(T['count']):
+    u = r.uniform() ** T['nearerPower']  # thicker near than far, as the look's own far trunks stand
+    trunks.append({'d': NEAR_M + (FAR_M - NEAR_M) * u, 'u': u, 'at': r.uniform(0, W), 'g': r.uniform(*far['girthM']), 'lean': r.uniform(-1, 1) * T['leanRadPerUp'],
+                   'crown': r.uniform(*Cr['radiusM']), 'k': r.uniform(0, 1000)})
+# No two alike (the lead's note n2100, point 5): each its own girth, lean, bow and height; many stand in groups, some fork.
+r2 = rng_for('trunks:uneven')
+for i, t in enumerate(trunks):
+    t['g'] *= math.exp(r2.uniform(*T['girthSpread'])); t['lean'] = r2.normal() * T['leanRadPerUp']; t['bow'] = r2.normal() * T['bowRadPerUp2']
+    t['tall'] = r2.uniform(*T['heightShare']); t['fork'] = r2.uniform(*T['forkAt']) if r2.uniform() < T['forkShare'] else None; t['apart'] = r2.uniform(*T['forkApartRadPerUp'])
+    if i and r2.uniform() < T['groupShare']:
+        # It stands by one made before it: a little to its side and near its distance.
+        o = trunks[r2.randint(0, i)]; t['at'] = (o['at'] + r2.normal() * T['groupPx']) % W; t['u'] = float(np.clip(o['u'] + r2.normal() * T['groupDeep'], 0, 1)); t['d'] = NEAR_M + (FAR_M - NEAR_M) * t['u']
+for t in sorted(trunks, key=lambda t: -t['d']):  # the farthest first
+    c = T['coverNear01'] + (T['coverFar01'] - T['coverNear01']) * t['u']
+    px_per_rad = W / (2 * math.pi); top_up = up_of(far['heightM'] * t['tall'], t['d']); flare_up = up_of(far['flareHeightM'], t['d'])
+    half = t['g'] / t['d'] * px_per_rad  # half its width, in columns, above the foot
+    # Its half width at each row: the foot flares at the water as the look's far trunks do, the top is narrower.
+    g = np.clip(UP / max(1e-9, flare_up), 0, 1); wide = half * (1 + (far['flare'] - 1) * (1 - g) ** 2) * (1 - (1 - far['topShare01']) * np.clip(UP / max(1e-9, top_up), 0, 1))
+    mid = (t['lean'] * UP + t['bow'] * UP * UP) * px_per_rad  # where its middle stands at each row, from its foot: it leans and bows
+    fork_up = top_up * t['fork'] if t['fork'] else None
+    part = (t['apart'] * np.clip(UP - fork_up, 0, None) * px_per_rad) if t['fork'] else None  # how far each limb stands from the middle above the fork
+    reach = int(math.ceil(half * far['flare'] + (abs(t['lean']) * TOP + abs(t['bow']) * TOP * TOP + (t['apart'] * TOP if t['fork'] else 0)) * px_per_rad + 3)); xs = np.arange(-reach, reach + 1)
+    if t['fork']:
+        # Above its fork it is two limbs, each thinner, that part as they rise.
+        limb = np.where(UP > fork_up, T['limbOfTrunk'], 1.0) * wide
+        block = c * np.maximum(smooth(0, T['edgePx'], limb[:, None] - np.abs(xs[None, :] - (mid + part)[:, None]) + T['edgePx'] / 2), smooth(0, T['edgePx'], limb[:, None] - np.abs(xs[None, :] - (mid - part)[:, None]) + T['edgePx'] / 2))
+    else: block = c * smooth(0, T['edgePx'], wide[:, None] - np.abs(xs[None, :] - mid[:, None]) + T['edgePx'] / 2)
+    block *= (1 - smooth(top_up * 0.95, top_up * 1.05, UP))[:, None] * (T['footFade01'] + (1 - T['footFade01']) * smooth(0, flare_up, UP))[:, None]
+    lay(int(round(t['at'])) - reach, block)
+    # Its crown: a flat mass of a few soft lobes over its top, each lobe its own size and place.
+    rad = t['crown'] / t['d'] * px_per_rad; reach = int(math.ceil(rad * 2.2 + 3)); xs = np.arange(-reach, reach + 1)
+    rows_up = (UP - top_up) * px_per_rad  # the same measure across and up, near the horizon
+    rc = rng_for(f"crown:{t['k']:.3f}"); mass = np.zeros((H, xs.size)); cx = (t['lean'] * top_up + t['bow'] * top_up * top_up) * px_per_rad
+    x0 = int(round(t['at'])) - reach; fray = LEAF[0][:, cols_of(x0, xs.size)] - 0.5; gaps = GAPS[:, cols_of(x0, xs.size)]; lobes = []
+    for _ in range(rc.randint(Cr['lobes'][0], Cr['lobes'][1] + 1)):
+        lx = cx + rc.uniform(-1, 1) * rad * Cr['spread']; ly = rc.uniform(-0.15, 0.7) * rad * Cr['flat']; lr = rad * rc.uniform(*Cr['lobeOfRadius'])
+        dist = np.hypot(xs[None, :] - lx, (rows_up[:, None] - ly) / Cr['flat']); lobes.append((lx, ly, lr))
+        # A leaf mass, not a puff: its edge is frayed by the leaves' field and the sky shows through it in gaps.
+        mass = 1 - (1 - mass) * (1 - smooth(0, max(1.5, lr * Cr['soft']), lr * (1 + Cr['fray'] * 2 * fray) - dist))
+    mass *= Cr['thin01'] + (1 - Cr['thin01']) * smooth(Cr['gaps'][0], Cr['gaps'][1], gaps)
+    lay(x0, np.clip(c * Cr['coverOfTrunk'], 0, 1) * mass)
+    # Moss hangs from its crown in strands: each from under a lobe, thin, fading to its lower end.
+    for (lx, ly, lr) in lobes:
+        for _ in range(rc.randint(Ms['strands'][0], Ms['strands'][1] + 1)):
+            sx = lx + rc.uniform(-0.8, 0.8) * lr; top_r = ly - rc.uniform(0.2, 0.8) * lr * Cr['flat']; ln = rc.uniform(*Ms['lengthM']) / t['d'] * px_per_rad; wd = max(Ms['minPx'], rc.uniform(*Ms['widthM']) / t['d'] * px_per_rad)
+            down = (top_r - rows_up) / max(1e-6, ln)  # 0 at its top, 1 at its lower end
+            strand = (down > 0) * (down < 1) * np.clip(1 - down, 0, 1) ** Ms['fade']
+            block = c * Ms['coverOfTrunk'] * strand[:, None] * smooth(0, 1.0, wd / 2 - np.abs(xs[None, :] - sx - Ms['swayPx'] * np.sin(down * 3.0 + sx)[:, None]) + 0.5)
+            lay(x0, np.clip(block, 0, 1))
+
+# The canopy closes overhead: a roof of leaf masses from where the crowns stand up to the picture's top, its lower edge
+# in clumps (a field of clumps that closes on itself round the turn), thinner where the sky shows through.
 R = D['roof']; clumps = np.zeros((H, W)); share = 0.0
 for k, (ca, cu, part) in enumerate(R['clumps']): clumps += field(f'roof:{k}', ca, cu) * part; share += part
 clumps = clumps / share
-roof = R['cover01'] * smooth(R['fromUp01'], R['fullUp01'], UP[:, None] + (clumps - 0.5) * R['ragged']) * (R['thin01'] + (1 - R['thin01']) * smooth(R['holes'][0], R['holes'][1], clumps))
+roof = R['cover01'] * smooth(R['fromUp01'], R['fullUp01'], UP[:, None] + (clumps - 0.5) * R['ragged'] + (LEAF[0] - 0.5) * R['fray']) * (R['thin01'] + (1 - R['thin01']) * smooth(R['holes'][0], R['holes'][1], clumps))
+# Broken leaf masses with gaps of sky (the lead's note n2100, point 5): the leaves' second field opens the roof too.
+roof *= R['gapThin01'] + (1 - R['gapThin01']) * smooth(R['gaps'][0], R['gaps'][1], GAPS)
 cover[:, :] = 1 - (1 - cover) * (1 - roof)
 
 # One channel (look_builder, Dec 3, 2026, 8:58 PM MT): the value is how much of the sky the far shape covers, 0 none, 255 whole;
