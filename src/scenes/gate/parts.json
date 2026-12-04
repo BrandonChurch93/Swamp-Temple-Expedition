@@ -249,7 +249,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "8e17755",
+          "commit": "e0cdbef",
           "path": "pipeline/blender/gate/build.py"
         }
       }
@@ -301,7 +301,7 @@
     },
     {
       "id": "gate.hanging-moss",
-      "name": "Hanging moss on the bare limbs beside the temple",
+      "name": "Hanging moss on the bare limbs beside the temple and on the roof tree's limbs",
       "method": "The places",
       "state": "built",
       "madeOf": {
@@ -313,7 +313,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "65d0dec",
+          "commit": "e0cdbef",
           "path": "pipeline/blender/gate/build.py"
         }
       }

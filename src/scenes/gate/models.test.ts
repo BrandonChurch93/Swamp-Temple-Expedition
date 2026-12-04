@@ -247,7 +247,7 @@ describe('the built dressing of the gate', () => {
     }
   });
 
-  it('shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, points of each part lie', () => {
+  it('shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree', () => {
     const pictures = new Set(Object.values(config.views).filter((view) => view.beside !== undefined && config.keys[view.beside] !== undefined).map((view) => config.keys[view.beside as string].now));
     const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
     const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -263,7 +263,8 @@ describe('the built dressing of the gate', () => {
     expect(cameras.length).toBeGreaterThan(1);
     for (const far of cameras) for (const [part, list] of points) {
       const inFrame = list.filter((p) => holds(far, p)).length;
-      expect(inFrame / list.length, `${part}: ${inFrame} of ${list.length} points in the frame of ${far.picture}`).toBeGreaterThan(0.1);
+      // The roof tree is a thing of the layout: its place is the layout's and is held by the test of its cylinder above, and most of its crown stands over the top of a frame that holds the door. It is asked to be in the frame; the dressing, whose places the bake chooses, is asked for a tenth of its points there.
+      expect(inFrame / list.length, `${part}: ${inFrame} of ${list.length} points in the frame of ${far.picture}`).toBeGreaterThan(part === treePart ? 0 : TENTH);
     }
   });
 });

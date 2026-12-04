@@ -14,7 +14,7 @@ The roof tree itself came with the lead's note of Dec 3, 2026, 5:28 PM MT, on th
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-near-bake`, commit `8e17755` (the roof tree, written 5:45 PM MT; the six files of the dressing are those of `65d0dec`, byte for byte)
+- branch `agent/scenes-near-bake`, commit `e0cdbef` (the roof tree's take 3 and the moss on its limbs, written 6:27 PM MT; the tree's take 2 stood at `8e17755`; the five files of the dressing other than the moss are those of `65d0dec`, byte for byte)
 - `pipeline/blender/gate/build.py`: the script. It reads the boardwalk's script (`pipeline/blender/boardwalk/build.py`, which bakes only when it is run as the script) as a module, for the shapes, the tubes, the cards and the writer of sheets.
 - `pipeline/blender/gate/shapes.json`: every shape number the script uses, each the build's starting number, set by eye beside `LOOK`.
 
@@ -39,7 +39,7 @@ MEASURED (Dec 3, 2026, 5:25 PM MT): two runs at `65d0dec` on one machine wrote t
 
 - `models.json`: the table, as the boardwalk's: for each file its `part`, its material names, its triangles and its bytes; under `maps` the one sheet.
 - `far-canopy.glb`: part `gate.far-canopy`, 56,320 triangles, 2,032,276 bytes, sha256 `4c6ae1ee7a01d9720989b8bf5589a72909ff5388b8a68b4c3cf5d5930b9597a6`; it wears `canopy-leaf`.
-- `hanging-moss.glb`: part `gate.hanging-moss`, 4,528 triangles, 345,728 bytes, sha256 `11afbd2d175df4f9cce2b2181f090b92b52720bb16d3275c44d6ab58577ee13f`; it wears `hanging-moss`.
+- `hanging-moss.glb`: part `gate.hanging-moss`, 6,208 triangles, 473,412 bytes, sha256 `60651fe9a519f4f94e0b98e22f380e22d299f5f485a134254590472eab7c921e`; it wears `hanging-moss`. Since take 3 of the roof tree it holds the tresses on the roof tree's limbs too (210 of them); the tresses on the bare limbs are those of `65d0dec`.
 - `more-trunks-in-the-fog.glb`: part `gate.more-trunks-in-the-fog`, 6,912 triangles, 462,416 bytes, sha256 `c435fa4a409824057517272e30ecc331850317ae91f5b1e52359558de9ced7b4`; it wears `swamp-trunk-bark`.
 - `roots-over-the-temple-top.glb`: part `gate.roots-over-the-temple-top`, 22,496 triangles, 1,553,908 bytes, sha256 `0f9bd14803ebeb3f4c49fc12a33abed201abaa36e7624b9a711ebe4c66de9eb6`; it wears `pale-root-bark-of-the-temple-tree`.
 - `thin-bare-limbs.glb`: part `gate.thin-bare-limbs`, 5,928 triangles, 428,716 bytes, sha256 `4b78600b760240eb70eff74a1b1de263a0dfc434e37a0d7c2694066e17193887`; it wears `swamp-trunk-bark`.
@@ -54,7 +54,7 @@ Each `.glb` is binary glTF 2.0, not packed, no map inside, in the frame of `worl
 - The far canopy: pale lumpy masses of leaf behind and beside the temple, shells without leaf cards (a first take).
 - The trunks and limbs wear `swamp-trunk-bark` by name and no sheet of their own here: the boardwalk's three bark sheets are not laid in the repo twice (`shapes.json`, `sheetsLaid`).
 
-- `giant-tree-on-the-roof-front-trunk.glb`: part `gate.giant-tree-on-the-roof-front-trunk`, 48,600 triangles, 4,550,376 bytes, sha256 `87db43018c886a0f0149d666b63d7605d6194d7572b393c7d787a6fff1875675`; it wears `pale-root-bark-of-the-temple-tree` and `canopy-leaf`. Take 2 of the tree. MEASURED (5:45 PM MT): two runs at `8e17755` wrote the same bytes for all 9 files, and the six files of the dressing kept the bytes they had at `65d0dec`.
+- `giant-tree-on-the-roof-front-trunk.glb`: part `gate.giant-tree-on-the-roof-front-trunk`, 45,918 triangles, 4,233,900 bytes, sha256 `cc38b52f7d1f46023ee860f7cc5381754dc14e4fa692e837410a8bdf73f3396f`; it wears `pale-root-bark-of-the-temple-tree` and `canopy-leaf`. Take 3 of the tree (take 2: 48,600 triangles, 4,550,376 bytes, at `8e17755`). MEASURED (6:27 PM MT): two runs of take 3 wrote the same bytes for all 9 files; the files other than the tree and the moss kept the bytes they had at `65d0dec`.
 
 ## The roof tree
 
@@ -62,7 +62,8 @@ Each `.glb` is binary glTF 2.0, not packed, no map inside, in the frame of `worl
 - CHOSEN inside the manager's words (`shapes.json`, `roofTree`): 5 flanges ("4 to 6 big flanges", from `S05`), the longest reaching twice the trunk's radius at the roof line, the first straight to the front; the fork 2.0 m over the roof line ("about 1.6 to 2.4 m", from `LOOK` and `S04`); 5 limbs ("3 to 6 limbs").
 - CHOSEN, no picture shows it: the top (a dome that ends at the layout's top of the tree) and the crown's radius, 5.6 m (ESTIMATED by eye from `LOOK`, unmarked, then widened once). The leaves' underside at the trunk stays under y 8.8.
 - The leaves are the flat leaf pieces of the heart tree's crown, take 6 (`scenes_far_builder`, `pipeline/blender/heart/build.py` and `shapes.json` on `agent/scenes-far-bake` at `c58d7b0`, its mail of 5:34 PM MT): one lozenge of two triangles a piece, in sprays on thin twigs, with the same numbers; only the rings of sprays stand lower and closer, for the dense crown `LOOK` has from the fork up. Both crowns are of one kind.
-- Not built: moss on its limbs; a sheet for the leaves (`canopy-leaf` is the name the kit lacks).
+- Take 3 (6:27 PM MT), by eye beside `LOOK` and `S04`, unmarked: moss hangs from the tree's own limbs and boughs, from 0.3 of a limb's length outward, as tresses of the boardwalk's moss cards up to 5 m long that end 0.6 m or more over the stone ("What `LOOK` shows over the front hangs on this trunk's limbs", the lead's note of 5:28 PM MT); it goes into `hanging-moss.glb`, the part `gate.hanging-moss`. Toward the rim of the crown 0.7 of the leaf pieces are laid, so that the limbs show there ("lacy and pale in `S04`"). The numbers are `roofTree` in `shapes.json`.
+- Not built: a sheet for the leaves (`canopy-leaf` is the name the kit lacks). The far canopy's rule `openToSun01` (`shapes.json`, `farCanopy`) stands in the script and rejects no mass at its number: the file is the one of `65d0dec`; whether the canopy's shape is opened waits for the lead's ruling (look_builder's finding of 6:22 PM MT).
 
 ## What these files are not
 
