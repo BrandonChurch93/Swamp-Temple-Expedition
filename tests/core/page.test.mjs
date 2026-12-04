@@ -1545,7 +1545,7 @@ describe('the world on the page', () => {
     expect(bare.camera).toEqual(before.camera);
   });
 
-  test('a still of the look sample is drawn without what the hands\' folder hands in, and its record names it; every other still and a frame of a take hold it as before', async () => {
+  test('a still that sits beside a picture is drawn without what the hands\' folder hands in, and its record names it; every other still and a frame of a take hold it as before', async () => {
     const { HANDS_OUT_OF } = await import('./small-world/small-world.ts');
     const [view, other] = Object.keys(CONFIG.views);
     // The still of the view, of another view and of the view again, and after them the first frame of a take.
@@ -1572,9 +1572,9 @@ describe('the world on the page', () => {
     // The rig shows in the view where nothing leaves it out.
     expect(held.base64).not.toBe(bare.base64);
     expect(held.record.handsLeftOut).toBeNull();
-    // The still of the look sample holds nothing of it: the same bytes as a page on which no such thing stands.
+    // The still beside a picture holds nothing of it: the same bytes as a page on which no such thing stands.
     expect(without.base64).toBe(bare.base64);
-    expect(without.record.handsLeftOut).toEqual({ parts: [SMALL_RIG.part], words: 0, why: expect.stringMatching(/look sample[\s\S]*hands and tools are not drawn/) });
+    expect(without.record.handsLeftOut).toEqual({ parts: [SMALL_RIG.part], words: 0, why: expect.stringMatching(/sits beside a picture[\s\S]*hands, the tools and the messages are not drawn[\s\S]*own light is/) });
     expect(again.base64).toBe(without.base64);
     expect(again.record.handsLeftOut).toEqual(without.record.handsLeftOut);
     // Every other view and the frames of a take hold it as before, also right after such a still.
@@ -1585,7 +1585,7 @@ describe('the world on the page', () => {
     expect(frame.record.handsLeftOut).toBeUndefined();
   });
 
-  test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still of the look sample on a walker standing at the camera\'s place in plan', async () => {
+  test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera\'s place in plan', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
     const { viewCameras } = await import('../../src/build/view-cameras.ts');
@@ -1641,7 +1641,7 @@ describe('the world on the page', () => {
     });
     expect(carried[0].record.carriedLight).toEqual({ at: CARRIED_AT, from: expect.stringMatching(/state/) });
     expect(carried[1].record.carriedLight).toEqual(carried[0].record.carriedLight);
-    // In the still of the look sample it rides on a walker standing where the still is drawn from: here the walker's own eyes.
+    // In the still beside a picture it rides on a walker standing where the still is drawn from: here the walker's own eyes.
     const [out, othersOut, frameOut] = await drawn({ [CARRIED_WORD.key]: CARRIED_WORD.lit, [HANDS_OUT_OF]: view });
     const { standing } = out.record.carriedLight;
     expect(standing).toEqual({ x: out.record.drawnFrom.p[0], z: out.record.drawnFrom.p[2], yawDeg: expect.any(Number) });
