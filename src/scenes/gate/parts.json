@@ -288,7 +288,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "65d0dec",
+          "commit": "677feee",
           "path": "pipeline/blender/gate/build.py"
         }
       }
