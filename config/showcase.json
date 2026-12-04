@@ -1884,7 +1884,13 @@
         "eyesDepthM": 0.1,
         "eyesDepthMNote": "How far below its gliding height it lies in the crossing, where only the eyes and the tips of its back show, in metres. The build's starting number (addendum 005, rule 23), free to tune.",
         "sinkMps": 0.4,
-        "sinkMpsNote": "How fast it slides under or comes up, in metres a second. The build's starting number (addendum 005, rule 23), free to tune."
+        "sinkMpsNote": "How fast it slides under or comes up, in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
+        "giveWayM": 3.0,
+        "giveWayMNote": "How near a walker who is in the water or on the way down may come to an alligator before it starts to give way and slide under, in metres (addendum 013, rule 1: the key of that rule). Measured along the ground from his body to the rough pieces of its rig, never more than the true distance to its skin. While it glides past the broken end it does not wait for this distance: it gives way to such a walker at once. The builder's number (addendum 005, rule 23), free to tune; its bound is the performer's least in the water, 4.05 m (addendum 013, rule 4).",
+        "giveWaySinkMps": 1.0,
+        "giveWaySinkMpsNote": "How fast it goes under when it gives way, in metres a second: faster than sinkMps, and drawn at every tick of the way under (addendum 013, rule 1). The tightest case measured at the pass asks 0.75 or more (addendum 013, rule 4). The builder's number (addendum 005, rule 23), free to tune.",
+        "giveWayStaySeconds": 3,
+        "giveWayStaySecondsNote": "How long it stays under after the walker it gave way to is no longer in the water or on the way down, or is further off than giveWayM, in seconds; then it comes up at sinkMps. The builder's number (addendum 005, rule 23), free to tune."
       },
       "ifItGetsTheWalker": "it never does",
       "never": [

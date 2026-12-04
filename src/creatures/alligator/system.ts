@@ -12,14 +12,28 @@
 // A beat plays once, in the order of the route. Between beats the animal glides on to where its beat takes it and
 // stays. It is never fought, it touches nobody and it stops nobody: no shape is handed to the walk for it.
 //
+// It gives way to a walker who is in the water or on the way down off the broken end, and to no other (kit/addenda/
+// 013, rule 1): before he comes to it, or it to him, it has slid under and is no longer shown. It keeps to its line
+// and glides on under the water as its beat has it; it only lies deeper, and it is drawn at every tick of its way
+// under. How (the builder's, logged in kit/PROGRESS.md):
+//   when it starts     while it glides past the broken end, at once, however far off he is: head-on no plain
+//                      distance serves there. In every other beat, when he is nearer to it than
+//                      creatures.alligator.build.giveWayM.
+//   how fast           at creatures.alligator.build.giveWaySinkMps, faster than its own slide under.
+//   when it comes up   when it has had no cause for creatures.alligator.build.giveWayStaySeconds; then it comes
+//                      up as slowly as it slides under, and goes under again at once if cause comes back.
+// It never holds back. Where it lies under by its beat anyway there is nothing to give, and it carries no mark: so
+// a walk that never gives it cause leaves its part of the state as it is with the giving way switched off.
+//
 // The cues of a beat that hangs on an act are set off by the walk with the act. The cues of a beat that hangs on a
 // state are set off here, by the one who draws their source and at the source's place (the lead's ruling of
 // Dec 3, 2026, 5:08 AM MT): at the animal's nose, at the tick the beat begins. A beat that begins as the state is
 // made (the wake at the start of the walk: the table never comes to its first state, it starts in it) owes its
 // cues to the first step, which sets them off at the nose as the animal lies then.
-import type { Moving, System, TickContext, World } from '../../walk/contract.ts';
+import type { Moving, System, TickContext, WalkerPart, World } from '../../walk/contract.ts';
 import { beatStarts, routeIndex } from '../table.ts';
-import { ALLIGATOR, BEATS, alligatorNumbers, noseOf, type AlligatorBeat, type AlligatorNumbers, type AlligatorSlot, type Animal } from './rig.ts';
+import { ALLIGATOR, BEATS, alligatorNumbers, noseOf, piecesOf, shows, type AlligatorBeat, type AlligatorNumbers, type AlligatorSlot, type Animal } from './rig.ts';
+import { wetOf } from './wet.ts';
 
 /** The line of the way in. */
 const WAY = 0;
@@ -75,7 +89,57 @@ function make(world: World, at: string): AlligatorSlot {
   return cuesHere(n, last).length > 0 ? { ...begun, owes: true } : begun;
 }
 
-function step(slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
+/** What is asked of the one who says whether an animal has cause to give way at a tick. */
+export interface CauseAt {
+  world: World;
+  /** The walker as he is moved in this tick. */
+  walker: WalkerPart;
+  beat: AlligatorBeat;
+  animal: Animal;
+  /** How far the animal's body is from the walker's, along the ground, by the system's own cheap measure (`clearOf`). */
+  clearM: number;
+  n: AlligatorNumbers;
+}
+export type Cause = (at: CauseAt) => boolean;
+
+/**
+ * How far an animal is from a walker's body along the ground, in metres, and never more than is true: from his
+ * feet to the middle of the nearest piece of its rig, less the half of that piece from corner to corner and less
+ * half his own breadth. The skin as built is measured point by point in ./touch.ts; this is the tick's own sum.
+ */
+export function clearOf(world: World, walker: Pick<WalkerPart, 'feet'>, animal: Animal, n: AlligatorNumbers): number {
+  const halfM = world.sources.config.walk.bodyWidthM / 2;
+  let least = Infinity;
+  for (const piece of piecesOf(animal, n)) {
+    const away = Math.hypot(piece.p[0] - walker.feet[0], piece.p[2] - walker.feet[2]) - Math.hypot(piece.size[0], piece.size[2]) / 2;
+    if (away < least) least = away;
+  }
+  return least - halfM;
+}
+
+/** The alligator's own cause: a walker in the water or on the way down; at any distance while it glides past the broken end, else nearer than its number. */
+export const givesWayToWet: Cause = ({ world, walker, beat, clearM, n }) => {
+  const wet = wetOf(world, walker);
+  return (wet.inWater || wet.onWayDown) && (beat === 'pass' || clearM < n.giveWayM);
+};
+
+/** The giving way switched off: no walker is cause. */
+export const givesWayToNone: Cause = () => false;
+
+/** One animal a tick on: along its line as its beat has it, and as deep as its beat or its giving way has it. */
+function moved(a: Animal, beat: AlligatorBeat, n: AlligatorNumbers, ctx: TickContext, cause: Cause): Animal {
+  const speed = beat === 'scatter' ? n.scatterTickM : n.glideTickM;
+  const alongM = toward(a.alongM, endIn(beat, a, n), speed);
+  const wants = depthIn(beat, { ...a, alongM }, n);
+  const plain: Animal = { line: a.line, alongM, deepM: toward(a.deepM, wants, n.sinkTickM) };
+  // Under, and its beat keeps it under: nothing to give.
+  if (!shows(a, n) && wants >= n.underDepthM) return plain;
+  const has = cause({ world: ctx.world, walker: ctx.walker, beat, animal: plain, clearM: clearOf(ctx.world, ctx.walker, plain, n), n });
+  if (!has && (a.gave === undefined || a.gave >= n.stayTicks)) return plain;
+  return { line: a.line, alongM, deepM: toward(a.deepM, n.underDepthM, n.giveTickM), gave: has ? 0 : (a.gave as number) + 1 };
+}
+
+function stepWith(cause: Cause, slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
   const { world } = ctx;
   const n = alligatorNumbers(world);
   const at = ctx.table().at;
@@ -86,23 +150,32 @@ function step(slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
   // A beat begins as the table comes to its state, or by its act; each once, and none before the one ahead of it.
   BEATS.forEach((beat, i) => {
     if (i <= now.beat || !beatStarts(world, n.beats[beat], was, at)) return;
-    now = beginBeat(i, n);
+    const begun = beginBeat(i, n);
+    // An animal that was giving way as the beat began is still giving way: it does not come up with the beat.
+    const giving = now.animals.find((a) => a.gave !== undefined);
+    now = giving === undefined ? begun : { ...begun, animals: begun.animals.map((a, k) => (k === 0 ? { ...a, deepM: Math.max(a.deepM, giving.deepM), gave: giving.gave } : a)) };
     for (const id of cuesHere(n, i)) ctx.cue(id, noseOf(now.animals[0], n));
   });
   if (now.beat < 0) return now;
   const beat = BEATS[now.beat];
-  const speed = beat === 'scatter' ? n.scatterTickM : n.glideTickM;
+  // An animal that a beat brings up where a walker gives it cause is not brought up: it starts under.
   const animals = now.animals.map((a) => {
-    const alongM = toward(a.alongM, endIn(beat, a, n), speed);
-    return { line: a.line, alongM, deepM: toward(a.deepM, depthIn(beat, { ...a, alongM }, n), n.sinkTickM) };
+    const fresh = now.beat !== slot.beat && a.gave === undefined && shows(a, n);
+    if (fresh && cause({ world, walker: ctx.walker, beat, animal: a, clearM: clearOf(world, ctx.walker, a, n), n })) return moved({ ...a, deepM: n.underDepthM, gave: 0 }, beat, n, ctx, cause);
+    return moved(a, beat, n, ctx, cause);
   });
   return { beat: now.beat, animals };
 }
 
+/** The alligator's system with the one who says when it has cause to give way: its own, or a test's. */
+export function alligatorSystemWith(cause: Cause): System<AlligatorSlot> {
+  return {
+    name: ALLIGATOR,
+    make: (at) => make(at.world, at.table.at),
+    step: (slot, ctx) => stepWith(cause, slot, ctx),
+    moving: (): Moving => ({ shapes: [], waters: [], floors: [] }),
+  };
+}
+
 /** The alligator's system. */
-export const alligatorSystem: System<AlligatorSlot> = {
-  name: ALLIGATOR,
-  make: (at) => make(at.world, at.table.at),
-  step,
-  moving: (): Moving => ({ shapes: [], waters: [], floors: [] }),
-};
+export const alligatorSystem: System<AlligatorSlot> = alligatorSystemWith(givesWayToWet);
