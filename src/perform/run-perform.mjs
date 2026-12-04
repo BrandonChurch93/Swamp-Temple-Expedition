@@ -32,6 +32,8 @@ try {
   const minutes = run.report.take.minutes;
   if (name === known.wholeTake) console.log(`perform: the whole take runs ${minutes.toFixed(2)} min; walk.minPlayMinutes is ${known.minPlayMinutes}: ${minutes >= known.minPlayMinutes ? 'not short' : 'SHORT'}.`);
   for (const line of run.skin.lines) console.log(`perform: ${line}`);
+  // The hands inside his own body: a measure that fails nothing (the lead's ruling of Dec 3, 2026, 9:48 PM MT).
+  for (const line of run.body.lines) console.log(`perform: ${line}`);
   console.log(`perform: list in ${relative(root, list)}; take in ${relative(root, take)}.`);
   // A take in which a dressed creature's skin meets him is written, so that it can be read, and fails.
   if (run.skin.faults.length > 0) throw new Error(`the take \`${name}\` fails: ${run.skin.faults.join('; ')}.`);
