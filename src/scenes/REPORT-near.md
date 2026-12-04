@@ -2,6 +2,41 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-crossing: the limbs' shape (n2450 point 3), one take
+
+Written 12:12 PM MT. Bake take 64, script at `8a91e23f` on `agent/scenes-near-bake`. Laid over 43bdcfc0 (green by its four, 11:32:08 AM to 12:01:45 PM MT: 183 files, 1933 passed; determinism PASS) with main 610c1239 merged. THE LIMBS ARE A FAULT STILL OPEN: their shape is mended once here; their colour and how they take light are look_builder's row and are not touched.
+
+MEASURED
+- The six trunks alone changed; every other file of the boardwalk keeps its bytes (the canopy is never laid).
+- The trunk behind the platform: 23,912 triangles, 1,545,412 bytes (take 63: 22,000; half of take 60 is 27,456).
+- The other five, each lighter than it: crossing left 16,648; left far 16,200; right 1 19,392; right 2 21,752; right far 18,088 triangles.
+- New test in `src/scenes/crossing/models.test.ts`: each built thing of the layout stands on its own solid (the middle of its corners between the solid's foot and the walker's eye height lies on the solid; a copy pushed aside by the solid's width is found). The file: 4 passed.
+- The view `causeway.head` changed its place with main 610c1239: take 63 was drawn again on the merged head for the pair.
+
+STATED
+- A limb now leaves the trunk in a collar, turns at two or three crooks with a knot at each, thins to its end and forks once or twice; the limb turns away from the branch it gives off; the bark has relief in the model. Working keys `trunksOfOtherUnitsBuild.trunk.limbShape` of the bake's own `shapes.json`.
+- No colour, material or sheet is changed. The moss and the lianas hang from the limbs' new places.
+- The take hash of the determinism run is the same with and without the trunks; the lead (n2460) expects it: the take is the walk's, and the walk reads the layout's solids.
+
+UNKNOWN
+- Whether the bark's relief shows at the walker's distance: at the stills' size I cannot tell it from the sheet's stripes.
+
+PICTURES (copies in `out/work/near/mail/`, unmarked, film tier)
+1. `causeway-head-limbs-take63-and-take64-film.jpg`, the view `causeway.head`: left take 63, right take 64, both on the merged head.
+   - Seen: left of the stone head the trunk; its limbs fork into two and three, bend at crooks, thicken where they leave the trunk and end thin; a tall tress of moss hangs down in front of the trunk.
+   - Differs from take 63: there the limbs were three long smooth curved spars; here they read as branches. They are as orange as before, and some thin forks stand straight as sticks.
+   - Mend next: the colour (look_builder's row); by shape, the straight thin forks want a bend and twigs, and the tress in front of the trunk hides its bark.
+2. `crossing-test-six-trunks-take64-film-target-and-trial.jpg`, the view `crossing.test` beside its target S03.
+   - Seen: the fluted trunk at the left edge with a forked, knotted limb at the top left; one thin limb with a crook across the top right; the platform, steps and heads still grey blocks.
+   - Differs from the target: its trunks are dark, mossy and hung with moss at both sides; ours stands at the left alone, orange, and bare limbs still cross the top where the target has none.
+   - Mend next: moss on the limbs and their colour (look_builder's); the right trunks' place in the frame (not looked into).
+3. `crossing-test-limbs-take63-and-take64-film.jpg`: the same view, left take 63, right take 64.
+   - Seen: the limbs at the top are thinner and bent in take 64; the big spar from the top middle to the right of take 63 is a thin crooked limb now.
+   - Differs: nothing else in the frame changed.
+   - Mend next: as picture 2.
+
+FAULTS OF MINE: slip 32 on read-first (about 11:55 AM MT); an empty python here-document beside the four of 43bdcfc0 (about 11:57 AM MT, a fraction of a second).
+
 ## agent/scenes-near-crossing: the six trunks of the crossing (n2440 point 4), a trial
 
 Written 11:31 AM MT. Bake take 63, script at `488ca40a` on `agent/scenes-near-bake`. The branch holds `agent/scenes-near-cuts` (merged) and take 63's files.

@@ -8,7 +8,7 @@ import { standInsOf } from '../../core/draw.ts';
 import { makeState } from '../../walk/state.ts';
 import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
-import { areaOf, buildOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
@@ -61,6 +61,28 @@ function tableFaults(parts: string[], own: string[], laid: string[]): string[] {
     ...parts.filter((part, i) => parts.indexOf(part) !== i).map((part) => `${part}: twice`),
     ...parts.filter((part) => !own.includes(part) && !laid.includes(part)).map((part) => `${part}: no thing of this area`),
   ];
+}
+
+/**
+ * The foot of a built thing against its solid of the layout, between the solid's own foot and the walker's eyes
+ * over it: how many corners of its triangles lie there, how far the middle of them lies off the solid seen from
+ * above (0: on it). The knees stand round the foot beside the solid, drawn only, and count with it: the middle is what is held.
+ */
+function footOf(points: ArrayLike<number>, solid: { name: string; centre: number[]; size?: number[]; turn_y_deg?: number }, eyeHeightM: number): { corners: number; middleOff: number } {
+  const size = solid.size; if (size === undefined) throw new Error(`"${solid.name}" has no size in the layout.`);
+  const foot = solid.centre[1] - size[1] / 2;
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const off = (x: number, z: number): number => {
+    const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+    const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+    return Math.hypot(Math.max(Math.abs(along) - size[0] / 2, 0), Math.max(Math.abs(across) - size[2] / 2, 0));
+  };
+  let corners = 0; let sumX = 0; let sumZ = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    if (points[i + 1] < foot || points[i + 1] > foot + eyeHeightM) continue;
+    corners += 1; sumX += points[i]; sumZ += points[i + 2];
+  }
+  return { corners, middleOff: corners === 0 ? Infinity : off(sumX / corners, sumZ / corners) };
 }
 
 describe('the built way down off the broken end', () => {
@@ -151,6 +173,24 @@ describe('the built way down off the broken end', () => {
         // Down the way: the highest point lies nearer the upper floor than the lowest, by more than half the run of the steps.
         expect(lowAt - highAt, thing.file).toBeGreaterThan((way.depth * (spec.rises - 1)) / 2);
       }
+    }
+  });
+
+  it('stands each built thing of the layout on its own solid where the walker comes up to it, and a copy pushed aside by the solid\'s width is found', () => {
+    const area = areaOf(sources, UNIT);
+    const placed = things.flatMap((thing) => area.solids.filter((solid) => partOf(UNIT, solid.name) === thing.part).map((solid) => ({ thing, solid })));
+    // Every thing of the table that is no way of steps is one solid of the layout.
+    expect(placed.map(({ thing }) => thing.part).sort()).toEqual(things.map((thing) => thing.part).filter((part) => !ownParts(sources, UNIT).includes(part)).sort());
+    expect(placed.length).toBeGreaterThan(0);
+    const { eyeHeightM } = sources.config.walk;
+    for (const { thing, solid } of placed) {
+      const points = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+      const found = footOf(points, solid, eyeHeightM);
+      expect(found.corners, `${thing.file}: corners between his feet and his eyes`).toBeGreaterThan(0);
+      expect(found.middleOff, `${thing.file}: the middle of its foot lies off the solid`).toBe(0);
+      // The broken copy: the same thing pushed aside by the width of its solid.
+      const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
+      expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
     }
   });
 });
