@@ -359,7 +359,7 @@ export function sheetFaults(folder: string, table: unknown, record: Record<strin
 }
 
 /** The hide as the file's record names it: the attribute that holds the tone of each point and the one that holds the look's masks, by their names in the file, and what each material's points hold of them. */
-export interface HideRecord { tone: string; masks: string; by: readonly { material: string; toneFrom: number; toneTo: number; wetMost: number }[] }
+export interface HideRecord { tone: string; masks: string; by: readonly { material: string; toneFrom: number; toneTo: number; wetMost: number; mossShare: number }[] }
 
 /** The whole numbers a file may hold a share in, with the most of each (the Khronos glTF 2.0 text, Accessor data types): the format's, not the build's. */
 export const WHOLE_BYTE = { type: 5121, bytes: 1, most: 255 } as const;
@@ -389,9 +389,11 @@ export function sharesOf(json: Gltf, bin: Uint8Array, index: number): number[][]
  * What is wrong with the hide a file holds, against its record (the lead's ruling of Dec 3, 2026, 4:52 PM MT: "the hide's tone
  * goes into the file as one number a point, an attribute of its own beside COLOR_0 ... the look multiplies it onto the sheet.
  * The wet goes into the wet mask of COLOR_0"). Every point of every material carries the tone, one float that is no share of a
- * whole number (so that it may pass 1), over nought; and the look's masks, never a colour: no moss (red nought), open to the
- * sky (blue one), the wet in the green, and where a fourth number stands it is one (the page multiplies it into how much shows
- * through). Each material's tones and its most of the wet are its record's.
+ * whole number (so that it may pass 1), over nought; and the look's masks, never a colour: moss in flecks alone (the lead's
+ * notes of Dec 3, 2026, 9:48 and 11:00 PM MT: red over nought on no more than the share of the points that the record names, and
+ * nought on the rest: the hide wears flecks of it, never a coat), open to the sky (blue one), the wet in the green, and where a
+ * fourth number stands it is one (the page multiplies it into how much shows through). Each material's tones, its most of the wet
+ * and its share of mossy points are its record's.
  */
 export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
   const faults: string[] = [];
@@ -419,7 +421,9 @@ export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
       if (!masks) { faults.push(`the masks: the points of ${name} carry no ${hide.masks}.`); continue; }
       const rows = sharesOf(json, bin, masksAt);
       if (masks.count !== points || rows.length !== points || !rows.every((row) => row.length >= 3)) { faults.push(`the masks: ${hide.masks} of ${name} is not three or four shares for each of its ${points} points.`); continue; }
-      if (rows.some((row) => Math.abs(row[0]) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds moss (its red is not nought): a creature's hide grows none.`);
+      if (rows.some((row) => row[0] < -NEAR_MASK || row[0] > 1 + NEAR_MASK)) faults.push(`the masks: the moss of ${name} leaves nought to one.`);
+      const mossy = rows.filter((row) => row[0] > NEAR_MASK).length;
+      if (said && mossy > said.mossShare * points) faults.push(`the masks: ${hide.masks} of ${name} holds moss (its red is over nought) on ${mossy} of its ${points} points, more than the share its record says (${said.mossShare}): a creature's hide wears flecks of it, no coat.`);
       if (rows.some((row) => Math.abs(row[2] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} is not open everywhere (its blue is not one).`);
       if (rows.some((row) => row.length > 3 && Math.abs(row[3] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds a fourth number that is not one: the page would let the hide show through.`);
       if (rows.some((row) => row[1] < -NEAR_MASK || row[1] > 1 + NEAR_MASK)) faults.push(`the masks: the wet of ${name} leaves nought to one.`);

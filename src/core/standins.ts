@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type BuiltModel, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
@@ -49,8 +49,11 @@ export interface ColliderPicture {
   pose: Pose;
 }
 
-/** What the drawer is handed for one tick: the list, the walker's eyes, and what the views show. */
-export interface WorldPicture {
+/**
+ * What the drawer is handed for one tick: the list, the walker's eyes, and what the views show. With it, by
+ * `Carried` of ./draw.ts: where the walker's own flame is at this tick. This drawer draws nothing for it: the look reads it.
+ */
+export interface WorldPicture extends Carried {
   things: DrawList;
   /** The walker's eyes: the camera. */
   eyes: Pose;
@@ -82,6 +85,11 @@ export interface WorldPicture {
   tick?: number;
   /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
   lights?: Lights;
+  /**
+   * Where the list was made without the walker's hands and tools (a still of the look sample): the parts of the
+   * hands' folder that are not in `things`, and how many of its lines of words.
+   */
+  handsLeftOut?: { parts: readonly string[]; words: number };
 }
 
 // The colours of the diagnostic views. They are marks, no setting of the world and no part of the look:
