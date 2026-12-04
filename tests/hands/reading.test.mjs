@@ -11,9 +11,10 @@
 // no higher in the frame than at the reading place; the dropped words that show once, at reading distance, for
 // a walker gone more than messages.dropFarM from the thing; and the lines at the shut way forward, for a walker
 // who took nothing, which stand one over the other with empty rows between them.
-// A letter's pixel is found by drawing the same tick of the same take on a second page without the floating
-// words (`words=off`, the engine's word of the address) and taking what differs: so the reading holds on grey
-// stand-ins and under a look alike (the lead's word of Dec 3, 2026, 11:18 AM MT).
+// A letter's pixel is found by drawing the same frame of the same take once more on the same page with the
+// floating words turned off (`setWords(false)`, the engine's call for capture) and taking what differs: so the
+// reading holds on grey stand-ins and under a look alike (the lead's word of Dec 3, 2026, 11:18 AM MT), and one
+// page serves both pictures (the lead's word of Dec 3, 2026, 6:10 PM MT).
 // Not read here: the emulator's view (the page draws nothing into a headset session yet).
 // It fails on a broken copy of what it guards: words handed in at another place or another height of a letter,
 // the words above a dropped thing not handed in, the far words handed in at another distance or not at all,
@@ -25,12 +26,12 @@ import { encodePng, writeOut } from '../../tools/lib/capture.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld, lookOf, turnOf } from '../../src/capture/hand-rest.ts';
-import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
 import { headingOf, turnedBy } from '../../src/walk/geometry.ts';
 import { HANDS, HAND_NAMES, buildOf } from '../../src/hands/numbers.ts';
 import { gripPoint } from '../../src/hands/places.ts';
 import { lineLengthM, nearestOn, shutSolid, shutWay } from '../../src/hands/messages.ts';
 import { Walk, inRig, sources } from '../../src/hands/testing.ts';
+import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
@@ -47,8 +48,8 @@ const DEG = 180 / Math.PI;
  * on whether a picture is drawn: so a tick ahead of the page's own is reached by the page's `step`, which makes the
  * ticks from the take's inputs and draws nothing, and only a tick behind it by `frame`, which draws (MEASURED on
  * this machine, Dec 3, 2026, 5:30 PM MT, on the page with the built hands and things: a frame of the small page
- * 314 ms, a step to the same tick 16 ms, and the state the same in every key). The two pages whose pictures are
- * read stay at the preview's size and draw the frame of a reading alone. At each reading the small page stands at
+ * 314 ms, a step to the same tick 16 ms, and the state the same in every key). The page whose pictures are
+ * read stays at the preview's size and draws the frame of a reading alone, twice. At each reading the small page stands at
  * the same frame of the same take, and its state must be theirs. The file's own, no number of the world.
  */
 const SMALLER = 8;
@@ -91,17 +92,6 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     await page.goto(`${server.url}?${new URLSearchParams(asked).toString()}`, { waitUntil: 'load' });
     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
     await page.evaluate((format) => window.showcase.setFormat(format), size);
-    // The same page once more without the floating words (the engine's word of the address, src/capture/interface.ts):
-    // the same tick drawn on both differs by the letters alone, whatever the world's own colours are and whatever a
-    // look does to the frame. A letter is read as a pixel that differs, not by its colour.
-    const openedBare = await openPage(launched.browser, size);
-    contexts.push(openedBare.context);
-    openedBare.context.setDefaultTimeout(TEST_MS);
-    const bare = openedBare.page;
-    bare.on('pageerror', (e) => said.push(e.message));
-    await bare.goto(`${server.url}?${new URLSearchParams({ ...asked, [WORDS_WORD]: WORDS_OFF }).toString()}`, { waitUntil: 'load' });
-    await bare.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
-    await bare.evaluate((format) => window.showcase.setFormat(format), size);
     // The page that walks: small, the state alone is read from it.
     const openedWalker = await openPage(launched.browser, small);
     contexts.push(openedWalker.context);
@@ -123,11 +113,21 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     const tickOf = (frame) => (frame * config.clock.tickHz) / config.clock.captureFps;
     const drawnOn = (on, frame) => on.evaluate(async (f) => { await window.showcase.frame(f); return { state: window.showcase.state(), pixels: window.showcase.pixels() }; }, frame);
     const drawn = (frame) => drawnOn(page, frame);
-    /** The same take at the same frame on the page without the words: the ground alone. */
-    const drawnBare = async (inputs, frame) => {
-      await bare.evaluate((take) => window.showcase.loadTake(take), { preset, seed: config.seed, inputs });
-      return drawnOn(bare, frame);
-    };
+    /**
+     * The same frame of the same take once more on the same page, the floating words turned off for it by the
+     * engine's call (`setWords`, src/capture/interface.ts) and on again after it: the ground alone. The two
+     * pictures differ by the letters alone, whatever the world's own colours are and whatever a look does to the
+     * frame. A letter is read as a pixel that differs, not by its colour.
+     */
+    const drawnBare = (frame) => page.evaluate(async (f) => {
+      const off = window.showcase.setWords(false);
+      try {
+        await window.showcase.frame(f);
+        return { off, wordsDrawn: window.showcase.info().words.drawn, state: window.showcase.state(), pixels: window.showcase.pixels() };
+      } finally {
+        window.showcase.setWords(true);
+      }
+    }, frame);
     /**
      * The state at a frame of the take on the small page: every step of a way is asked here, and no picture of it is
      * read. A tick ahead is stepped to and nothing is drawn; a tick behind, or one that is no whole tick, is asked as
@@ -142,7 +142,11 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     // The hands rest where a desktop rests them, before and below the eyes, so that the eyes are in neither.
     const eye = config.walk.eyeHeightM;
     const hands = Object.fromEntries(HAND_NAMES.map((hand) => [hand, handHeld(hand, [0, eye, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM })]));
-    const walk = { tick: 0, hands, move: { forward: 1 } };
+    // The walker stands in the boat until it lies at the dock (from tick 0 where no glide is built), then walks:
+    // every way to a reading begins at that frame.
+    const startFrame = frameOf(glideTicks(config));
+    const start = tickOf(startFrame);
+    const walk = { tick: start, hands, move: { forward: 1 } };
     const apartOf = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     const read = config.messages.readDistanceM;
     const perM = size.width / 2 / Math.tan((config.formats.captureFovDegrees * Math.PI) / 360);
@@ -166,18 +170,21 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const head = { p: [0, eye, 0], q: turnOf(0, tilt) };
       const looks = [...base, { tick: stopTick, ...held, head, turnDeg }, { tick: stopTick + 1, ...held, head }];
       expect((await loadOn(page, looks)).presetBuilt, `${name}: the take on the page that is read`).toBe(true);
-      // The page without the words draws the same frame meanwhile: two pages, each its own, drawn side by side in time.
-      const bareDrawn = drawnBare(looks, frameOf(stopTick + 1) + 1);
+      // The small page that walked here goes to the same frame of the same take meanwhile: a page of its own.
+      const walkedThere = load(looks).then(() => stateAt(frameOf(stopTick + 1) + 1));
       const got = await drawn(frameOf(stopTick + 1) + 1);
       const state = got.state;
-      // The small page that walked here, at the same frame of the same take: its state is the state of the page that is read.
-      await load(looks);
-      const walked = await stateAt(frameOf(stopTick + 1) + 1);
+      // The same frame once more without the words, on the same page, which draws the words again after it.
+      const gotBare = await drawnBare(frameOf(stopTick + 1) + 1);
+      expect(gotBare.off, `${name}: the floating words turned off`).toEqual({ words: false });
+      expect(gotBare.wordsDrawn, `${name}: the floating words in the second picture`).toBe(false);
+      expect((await page.evaluate(() => window.showcase.info())).words.drawn, `${name}: the floating words are drawn again`).toBe(true);
+      // The small page's state is the state of the page that is read.
+      const walked = await walkedThere;
       expect(walked.tick, `${name}: the small page's tick`).toBe(state.tick);
       expect(walked.walker, `${name}: the small page's walker`).toEqual(state.walker);
       expect(walked.slots[HANDS], `${name}: the small page's hands`).toEqual(state.slots[HANDS]);
       // The ground alone, at the same tick of the same take: the state is the same, the lines are in it and none is drawn.
-      const gotBare = await bareDrawn;
       expect(gotBare.state.tick).toBe(state.tick);
       expect(gotBare.state.walker.head).toEqual(state.walker.head);
       expect(gotBare.state.slots[HANDS].messages).toEqual(state.slots[HANDS].messages);
@@ -277,14 +284,14 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const id = `${item.thing}.take`;
       // He walks ahead from the boat until the words are at reading distance from his eyes.
       expect((await load([walk])).presetBuilt).toBe(true);
-      let frame = 0;
+      let frame = startFrame;
       let state = await stateAt(frame);
       const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
       expect(wordsOf(state).showing, id).toBe(true);
       expect(wordsOf(state).text).toBe(item.take);
       expect(apartOf(state.walker.head.p, wordsOf(state).at), `${id} at the start`).toBeGreaterThan(read);
       let step = 0;
-      const bound = frameOf(config.clock.tickHz * config.messages.returnSeconds);
+      const bound = startFrame + frameOf(config.clock.tickHz * config.messages.returnSeconds);
       while (apartOf(state.walker.head.p, wordsOf(state).at) > read && frame < bound) {
         const before = state.walker.head.p;
         frame += 1;
@@ -337,8 +344,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const hand = config.hands.items[item.thing].hand;
       expect(HAND_NAMES).toContain(hand);
       expect((await load([walk])).presetBuilt).toBe(true);
-      let state = await stateAt(0);
-      const bound = config.clock.tickHz * config.messages.returnSeconds;
+      let state = await stateAt(startFrame);
+      const bound = start + config.clock.tickHz * config.messages.returnSeconds;
       while (state.walker.table.at !== tool.foundIn && state.tick < bound) state = await stateAtTick(state.tick + 1);
       expect(state.walker.table.at, id).toBe(tool.foundIn);
       const stand = { tick: state.tick + 1, hands };
@@ -415,10 +422,10 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     expect(way).not.toBeNull();
     let shutWayRecord = null;
     {
-      let state = await (async () => { await load([walk]); return stateAt(0); })();
+      let state = await (async () => { await load([walk]); return stateAt(startFrame); })();
       const steps = [];
       // No longer than the whole of his path takes twice over at a walk.
-      const bound = (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const bound = start + (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
       const perFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
       const curtain = shutSolid(node.world);
       expect(curtain, 'the solid that shuts the way').not.toBeNull();
@@ -510,8 +517,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const handOf = (item) => config.hands.items[item.thing].hand;
       const toolOfItem = (item) => node.world.table.tools.find((t) => t.id === item.thing);
       expect((await load([walk])).presetBuilt).toBe(true);
-      let state = await stateAt(0);
-      const dockBound = config.clock.tickHz * config.messages.returnSeconds;
+      let state = await stateAt(startFrame);
+      const dockBound = start + config.clock.tickHz * config.messages.returnSeconds;
       while (state.walker.table.at !== toolOfItem(carried[0]).foundIn && state.tick < dockBound) state = await stateAtTick(state.tick + 1);
       expect(state.walker.table.at, pair).toBe(toolOfItem(carried[0]).foundIn);
       const stand = { tick: state.tick + 1, hands };

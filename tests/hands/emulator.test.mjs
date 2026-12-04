@@ -2,11 +2,12 @@
 // both views kept"). On the site as it is built, with the emulator (iwer, a dev dependency) put into the page by
 // the browser's driver: a session is entered, the stick of the other hand walks the walker in from the boat until
 // the words of the first thing are messages.readDistanceM from his eyes, and the page is read back as a picture.
-// The letters are read as a pair: the same walk is walked on a second page that leaves the floating words out
-// (`words=off`, the engine's word of the address), and a pixel is of the words where the two pictures of the same
-// tick differ. So the reading holds on grey stand-ins and under a look alike: what the world's own colours are,
-// and what a look does to a session's picture, is in both pictures and falls out.
-// Held of the picture drawn here: both pages stand at the same tick with the same eyes; the letters of every
+// The letters are read as a pair: the same page, in the same session at the same tick, is then told to leave the
+// floating words out (`setWords(false)`, the engine's call for capture) and is read back once more, and a pixel is
+// of the words where the two pictures differ. So the reading holds on grey stand-ins and under a look alike: what
+// the world's own colours are, and what a look does to a session's picture, is in both pictures and falls out.
+// One session serves both pictures (the lead's word of Dec 3, 2026, 6:10 PM MT): the walk is walked once.
+// Held of the picture drawn here: both pictures are of the same tick with the same eyes; the letters of every
 // start message that shows stand in it, each line in rows of its own, and brighter than the ground they float
 // before (every other pixel of the box the line fills: the rims, and what shows between the letters). Held of the pair of stills kept beside this test
 // (tests/hands/stills/messages-emulator.png and messages-emulator.ground.png), read the same way: they are as
@@ -28,9 +29,9 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { decodePng } from '../../tools/lib/png.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld } from '../../src/capture/hand-rest.ts';
-import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, HAND_NAMES } from '../../src/hands/numbers.ts';
+import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
@@ -40,7 +41,7 @@ const KEPT = fileURLToPath(new URL('./stills/messages-emulator.png', import.meta
 const KEPT_GROUND = fileURLToPath(new URL('./stills/messages-emulator.ground.png', import.meta.url));
 /**
  * How long the build, or the one test, may take in all: the file's own bound, no number of the world. The test
- * draws two pages in a session each; under a look, where the processor alone draws, one page takes about a minute.
+ * draws one page in one session; under a look, where the processor alone draws, that takes about a minute.
  */
 const TEST_MS = 600000;
 /** How far the brightness of the kept still may stand from the picture drawn here, of 1: the file's own bound. */
@@ -119,11 +120,11 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
     const takeId = `${first.thing}.take`;
     const read = config.messages.readDistanceM;
     const aTick = config.walk.walkSpeedMps / config.clock.tickHz;
-    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
     const said = [];
 
-    /** One page of the site in a session of the emulator, walked in to reading distance and read back: with the floating words, or without them. */
-    const session = async (words) => {
+    /** One page of the site in a session of the emulator, walked in to reading distance and read back twice at the same tick: with the floating words, then without them. */
+    const session = async () => {
       const opened = await openPage(launched.browser, config.formats.preview);
       contexts.push(opened.context);
       opened.context.setDefaultTimeout(TEST_MS);
@@ -131,7 +132,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       page.on('pageerror', (e) => said.push(e.message));
       await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
-      const asked = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', ...(words ? {} : { [WORDS_WORD]: WORDS_OFF }) };
+      const asked = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
       await page.goto(`${server.url}?${new URLSearchParams(asked).toString()}`, { waitUntil: 'load' });
       await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
       const state = () => page.evaluate(() => window.showcase.state());
@@ -156,6 +157,9 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       await step(1);
       let s = await state();
 
+      // He stands in the boat until it lies at the dock (no tick where no glide is built).
+      if (glideTicks(config) > 0) { await step(glideTicks(config)); s = await state(); }
+
       // The stick of the other hand, pushed away, walks ahead until the words of the first thing are at reading
       // distance: in runs of as many ticks as he is sure to be short of it by, then tick by tick.
       const wordsOf = (id) => s.slots[HANDS].messages.find((m) => m.id === id);
@@ -176,22 +180,33 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       const showing = s.slots[HANDS].messages.filter((m) => m.showing);
       expect(showing.map((m) => m.id).sort()).toEqual(config.messages.items.map((item) => `${item.thing}.take`).sort());
 
-      // The page as the session draws it, read back.
+      // The page as the session draws it, read back: the floating words are drawn.
       await seen();
+      const first = await info();
+      expect(first.words.drawn, 'the floating words are drawn in the first picture').toBe(true);
       const png = await page.screenshot({ type: 'png' });
-      const lookDraws = Boolean((await info()).scene?.lookDraws);
+      const lookDraws = Boolean(first.scene?.lookDraws);
+
+      // The same session at the same tick, the floating words turned off by the engine's call, and read back once
+      // more when the session has drawn its next frames: the ground alone.
+      expect(await page.evaluate(() => window.showcase.setWords(false))).toEqual({ words: false });
+      await seen();
+      const second = await info();
+      expect(second.words.drawn, 'the floating words are not drawn in the second picture').toBe(false);
+      const ground = await page.screenshot({ type: 'png' });
+      const after = await state();
       await opened.context.close();
-      return { png, s, reach, showing, lookDraws };
+      return { png, s, reach, showing, lookDraws, without: { png: ground, s: after, showing: after.slots[HANDS].messages.filter((m) => m.showing), lookDraws: Boolean(second.scene?.lookDraws) } };
     };
 
-    const withWords = await session(true);
-    const without = await session(false);
+    const withWords = await session();
+    const { without } = withWords;
     writeOut(out('messages-emulator.png'), withWords.png);
     writeOut(out('messages-emulator.ground.png'), without.png);
-    // The pair shows the same tick of the same walk: the state is the same, the lines are in it, and one page draws none.
-    expect(without.s.tick, 'the page without the words stands at the same tick').toBe(withWords.s.tick);
-    expect(without.s.walker.head.p, 'the page without the words has the same eyes').toEqual(withWords.s.walker.head.p);
-    expect(without.showing.map((m) => [m.id, m.at]), 'the page without the words has the same lines in its state').toEqual(withWords.showing.map((m) => [m.id, m.at]));
+    // The pair shows the same tick of the same walk: the state is the same, the lines are in it, and one picture draws none.
+    expect(without.s.tick, 'the picture without the words is of the same tick').toBe(withWords.s.tick);
+    expect(without.s.walker.head.p, 'the picture without the words has the same eyes').toEqual(withWords.s.walker.head.p);
+    expect(without.showing.map((m) => [m.id, m.at]), 'the picture without the words has the same lines in its state').toEqual(withWords.showing.map((m) => [m.id, m.at]));
     expect(without.lookDraws).toBe(withWords.lookDraws);
     const { s, reach, showing, lookDraws } = withWords;
 
