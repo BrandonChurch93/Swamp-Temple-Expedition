@@ -11,7 +11,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
-import { drawEach, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsOfSlots, type WorldSeam } from './world.ts';
+import { drawEach, DrawingRefused, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
 const INPUT_KEYS = ['head', 'hands', 'grip', 'move', 'turnDeg'] as const;
@@ -243,7 +243,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
             carriedBy = 'eyes';
           }
         }
-        if (at !== null && !(Array.isArray(at) && at.length === 3 && at.every((n) => typeof n === 'number' && Number.isFinite(n)))) throw new Error(`The drawing of the slot "${d.slot}" hands over a place of the carried light that is neither three numbers nor null at tick ${state.tick}.`);
+        if (at !== null && !(Array.isArray(at) && at.length === 3 && at.every((n) => typeof n === 'number' && Number.isFinite(n)))) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over a place of the carried light that is neither three numbers nor null at tick ${state.tick}.`, d.slot, state.tick, []);
         carried = at === null ? null : [at[0], at[1], at[2]];
       }
       // The marks on the water: what each folder that moves something through it says of this part of the state, one
@@ -254,7 +254,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         if (typeof d.marks !== 'function') continue;
         const list = d.marks(slots[d.slot], state.tick, world);
         const faults = markFaultsOf(list, state.tick, units);
-        if (faults.length) throw new Error(`The drawing of the slot "${d.slot}" hands over marks on the water the drawing contract finds fault in at tick ${state.tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`);
+        if (faults.length) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over marks on the water the drawing contract finds fault in at tick ${state.tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`, d.slot, state.tick, partsAtFault(list, faults));
         marks = [...(marks ?? []), ...list.map((m): WaterMark => ({ part: m.part, unit: m.unit, at: [m.at[0], m.at[1], m.at[2]], bornTick: m.bornTick, strength: m.strength, ...(m.headingDeg === undefined ? {} : { headingDeg: m.headingDeg }), ...(m.speedMps === undefined ? {} : { speedMps: m.speedMps }) }))];
       }
       return {

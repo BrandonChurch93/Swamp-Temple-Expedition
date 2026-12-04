@@ -18,6 +18,7 @@ import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
 import { FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, leastDecayOf, surfaceMaterial } from './surfaces.ts';
+import type { SoftPlace } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -39,6 +40,8 @@ export interface OutsideFacts {
   exposure: number;
   /** What stands in the water and never moves (./shore.ts, shoreFeet): the duckweed gathers at its feet. Left out, it gathers nowhere. */
   shore?: readonly ShoreFoot[];
+  /** The places where less of the soft light from all round reaches a thing (./surfaces.ts, softPlacesOf). Left out, it is whole everywhere. */
+  soft?: readonly SoftPlace[];
 }
 
 /** A ring on the water: where it started, when (in seconds of the clock), and how strong (1 = a thrown stone). */
@@ -847,7 +850,7 @@ export class OutsideLook implements DrawableScene {
   private surface(name: string | null): THREE.MeshStandardMaterial {
     let have = this.surfaces.get(name);
     if (!have) {
-      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, 'attribute');
+      have = surfaceMaterial(name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, 'attribute');
       this.surfaces.set(name, have);
     }
     return have;
@@ -913,7 +916,7 @@ export class OutsideLook implements DrawableScene {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
