@@ -11,15 +11,19 @@
 // its last gap as he reaches it, and slams shut behind him once he is through. Another folder reads how the
 // door stands from `doorState`, and the rows it goes by from `shutRows`; it calls nothing to start it: the
 // door starts to roll shut by itself in the state `shutRows(world).follows`.
-import type { Shape, System, TickContext, Vec3, World } from '../../walk/contract.ts';
+import type { GroundKind, Shape, System, TickContext, Vec3, World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import type { ActRow, FreeRow } from '../../walk/types.ts';
 import { actOf, areaOf, buildOf, grown, groundOf, movedBy, partOf, pointAt, shapeOf, solidOf, statesAfter, thingOf, within, type UnitBuild } from '../area.ts';
 import { makeCut, movingCut, reachCut, stepCut, type CutBuild, type CutSlot } from '../cut.ts';
 import { handsNow, holding } from '../hands.ts';
+import { named } from '../named.ts';
 import type { ReachOf } from '../reach.ts';
 
 export const UNIT = 'gate';
+
+/** What the gate's floors are made of: wet stone, as every floor of the temple. */
+export const STUFF: GroundKind = 'stone';
 
 export interface DiscBuild { tool: string; from: string; fitVerb: string; turnVerb: string; reachM: number; turnHomeDeg: number }
 export interface ShutBuild { from: string; verb: string; thing: string; jamb: string; gapM: number; fromInsideM: number; atGapInsideM: number; slamSeconds: number }
@@ -253,7 +257,8 @@ function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
 
 export const system: System<GateSlot> = {
   name: UNIT,
-  ground: (sources) => groundOf(sources, UNIT),
+  // The forecourt's paving and the sill under the door are wet stone (kit/12-SOUND.md, Footsteps by surface: "Wet stone. Causeway and temple floors.").
+  ground: (sources) => named(groundOf(sources, UNIT), () => STUFF),
   make: (at) => {
     const { fitted, home } = discRows(at.world);
     const b = build(at.world.sources).disc;
