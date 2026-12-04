@@ -38,9 +38,9 @@ export interface ViewCameras {
   states: Record<string, ViewState>;
   statesWithout: Record<string, string>;
   /**
-   * The views whose stills draw no hands and no tools (kit/04-LOOK.md, 4. The lens and camera: the two stills of
-   * the look sample): the views of the unit the config marks as the look sample (`units.<unit>.lookSample`). Left
-   * out where there is none.
+   * The views whose stills draw no hands, no tools and no messages (kit/04-LOOK.md, 4. The lens and camera: "A
+   * still that sits beside a picture is made as the picture was made"): the views whose `beside` names a key of
+   * the config. Left out where there is none.
    */
   handsLeftOut?: readonly string[];
 }

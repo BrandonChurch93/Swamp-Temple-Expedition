@@ -33,7 +33,7 @@ import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInp
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
-const HANDS_OUT = "The view is a still of the look sample: the walker's hands and tools are not drawn in it (kit/04-LOOK.md, 4. The lens and camera).";
+const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
 const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
@@ -216,9 +216,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    */
   let viewCamera: ViewCamera | null = null;
   /**
-   * True while a still of the look sample is drawn (kit/04-LOOK.md, 4. The lens and camera: "The walker's hands
-   * and tools are not drawn in them"): the list is made without what the hands' folder hands in. False at every
-   * other time: every other view, a frame of a take and the walker's own eyes hold them as before.
+   * True while a still that sits beside a picture is drawn (kit/04-LOOK.md, 4. The lens and camera: "the walker's
+   * hands and tools out of frame, the walker's own light in it"): the list is made without what the hands' folder
+   * hands in, its messages among it. False at every other time: a still with no picture beside it, a frame of a
+   * take and the walker's own eyes hold them as the walker holds them.
    */
   let handsOut = false;
   /**
@@ -779,11 +780,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
      * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
      * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why }): the
-     * model that wears it is drawn, in what the look gave it first. A still of the look sample (a view of the unit `units.<unit>.lookSample` marks) is drawn without
-     * the walker's hands and tools, and its record names in `handsLeftOut` the parts left out, how many lines of
+     * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
+     * the walker's hands, tools and messages, and its record names in `handsLeftOut` the parts left out, how many lines of
      * words, and why; every other still carries null there. Where a folder hands in the place of the light the
-     * walker carries, the record says in `carriedLight` where it stands and how the place was found: in a still of
-     * the look sample on a walker standing at the camera's place in plan, in every other from the state.
+     * walker carries, the record says in `carriedLight` where it stands and how the place was found: in a still
+     * beside a picture on a walker standing at the camera's place in plan, in every other from the state.
      */
     async still(view: string, at: { tick?: number } = {}): Promise<Record<string, unknown>> {
       if (!viewNames().includes(view)) throw new Error(`"${String(view)}" is not a view. The views are: ${viewNames().join(', ')}.`);
@@ -817,7 +818,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (asked !== null && !state) throw new Error(`The view "${view}" names no state: a tick is taken from the preset of a view's state, and this view has none.`);
         const pageRun = run;
         viewCamera = camera;
-        // A still of the look sample is drawn without the walker's hands and tools, and its record names them.
+        // A still that sits beside a picture is drawn without the walker's hands, tools and messages, and its record names them.
         handsOut = seam!.viewCameras?.handsLeftOut?.includes(view) ?? false;
         try {
           if (state) {
