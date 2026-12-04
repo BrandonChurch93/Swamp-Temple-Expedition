@@ -67,6 +67,20 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. At the near right the picture has a few dark thick roots that snake down the wall and bend out at the foot: ours hang straight as a curtain and hide more of the murals than before.
 - What I mend next: trunks grown together at the near left, with feet over the floor; roots hanging from the vault across the far end, before the webs.
 
+## The hall of roots: take 39, trunks at the near left and roots before the webs (written 4:52 PM MT)
+
+- On the lead's notes n2550, point 4, and n2570, point 2 (heavier root masses at the near sides and at the far end; the roots in front of the pale blocks, which are the flooded room's stair and are left alone), and on my own two largest gaps of take 38.
+- What changed, two files of 49 in each set, every other file the same bytes (MEASURED by the hand-in script): `hanging-roots-thick-near-left` (49,364 triangles, 24,862 before) keeps every root it had at its place and has, inside the same solid's box, trunks of 0.07 to 0.115 m radius that start apart under the roof, are bound into one mass at the first left pier and run their feet out over the floor, with thinner stems wound round them (35 tubes); and one new part of dressing, `roots.roots-hanging-from-the-vault-before-the-webs` (7,331 triangles; 70 roots, 4 not made under the open roof): roots from the underside of the vault across the hall's width, 0.45 to 1.6 m before the webs, none ending lower than 2.6 m over the floor (the clear height the roots through the holes keep). The full set: 370,450 triangles.
+- Script: `pipeline/blender/roots/build.py` with `shapes.json` (`roots.thick.trunks`, `vaultRoots`) on `agent/scenes-far-bake` at d06b5dae. No key of the config is added. Rows: one new, built, in `src/scenes/roots/parts.json` (51 rows, 49 built).
+- Locally: tsc 0; `src/scenes/roots`, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 4 files, 72 passed.
+- The pair: view `roots.test` (the camera of S07), half size 1360x765, film tier, 441.66 s to draw beside a running four, sha256 9c3704c4...4935 (MEASURED), beside the picture S07, unmarked. The still reads: STAND-IN in part (156 built models, 172 stand-in pieces).
+- Seen: at the near left the curtain now has thick stems among its strands and feet that run out over the floor; across the top half of the far end roots hang before the web, where there were none.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The far end is still a flat pale sheet of web, the brightest thing in the frame, and the new roots before it are thin and stop above head height: the picture's far end is dark, with lit roots hanging to the floor across its whole width.
+  2. The near left is still mostly straight, parallel strands of one pale straw tone, and the pier behind them does not read as gripped: the picture has a few heavy, dark, twisting trunks that hold the pier, with a mat of roots over the floor at its foot.
+  3. The floor and the right wall: ours is bare, clean paving, with straight roots hanging over the murals; the picture's floor is strewn with litter and crossed by roots, and a few thick dark roots snake down the right wall.
+- What I mend next: fewer, heavier, twisting trunks at the near left in the place of part of the straight strands; the roots before the webs thicker, and longer at the two sides, off the walker's way.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
