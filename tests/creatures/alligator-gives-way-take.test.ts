@@ -30,7 +30,7 @@ import { perform } from '../../src/perform/take.ts';
 import { modelFile } from '../../src/creatures/alligator/draw.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, piecesOf, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { alligatorSystem, alligatorSystemWith, givesWayToNone, type Cause } from '../../src/creatures/alligator/system.ts';
-import { readSkin, skinClearM } from '../../src/creatures/alligator/touch.ts';
+import { keptSkins, readSkin, skinClearM } from '../../src/creatures/alligator/touch.ts';
 import { ROOT, sources } from './hall.ts';
 
 function worldWith(alligator: System<AlligatorSlot> | null): World {
@@ -46,6 +46,10 @@ const OWN = { brokenNearM: 5, brokenThickerM: 5, wholeMs: 1500000 } as const;
 const real = worldWith(alligatorSystem);
 const n = alligatorNumbers(real);
 const skin = readSkin(new Uint8Array(readFileSync(resolve(ROOT, modelFile(real)))));
+// The skins as they were posed, kept for the world as built: the two of the escape lie still at their rests while the
+// lists begin, and make off the same way in every list, so each place is posed once and measured from there, number
+// for number as with no keep (tests/creatures/alligator-touch.test.ts holds that).
+const kept = keptSkins();
 const told = boarding(sources, real.table);
 const ride: Ride = { from: told.from, carried: told.carried, line: boatOf(sources).line };
 
@@ -105,7 +109,7 @@ beforeAll(() => {
     const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
     seen.beats.add(slot.beat);
     if (slot.animals.some((a) => a.gave !== undefined)) seen.gaveTicks += 1;
-    const clearM = skinClearM(real, state, skin);
+    const clearM = skinClearM(real, state, skin, undefined, kept);
     if (clearM !== null && (seen.least === null || clearM < seen.least.clearM)) seen.least = { clearM, tick: state.tick };
     if (clearM !== null && clearM <= 0) seen.met.push(state.tick);
     const mine = part(state);
@@ -136,7 +140,7 @@ beforeAll(() => {
     playFree(real, list, (state) => {
       played.ticks += 1;
       feet.push([state.walker.feet[0], state.walker.feet[1], state.walker.feet[2]]);
-      const clearM = skinClearM(real, state, skin);
+      const clearM = skinClearM(real, state, skin, undefined, kept);
       if (clearM !== null && (played.least === null || clearM < played.least.clearM)) played.least = { clearM, tick: state.tick };
       if (clearM !== null && clearM <= 0) played.met.push(state.tick);
     }, left);
@@ -161,14 +165,23 @@ beforeAll(() => {
     }),
   };
   const stopping = worldWith(solid);
+  // The first tick at which a walker stands elsewhere is the proof: the list is left there, not played to its end.
+  const elsewhere = new Error('a walker stands elsewhere');
   for (const list of [...lists].reverse()) {
     const feet = feetOf.get(list.name) as number[][];
     let t = 0;
-    playFree(stopping, list, (state) => {
-      const [a, b] = [feet[t], state.walker.feet];
-      if (seen.solidMoved === null && (a === undefined || a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2])) seen.solidMoved = list.name;
-      t += 1;
-    }, left);
+    try {
+      playFree(stopping, list, (state) => {
+        const [a, b] = [feet[t], state.walker.feet];
+        t += 1;
+        if (a === undefined || a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2]) {
+          seen.solidMoved = list.name;
+          throw elsewhere;
+        }
+      }, left);
+    } catch (e) {
+      if (e !== elsewhere) throw e;
+    }
     if (seen.solidMoved !== null) break;
   }
 }, OWN.wholeMs);
