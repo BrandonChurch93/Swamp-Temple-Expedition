@@ -195,7 +195,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       // The light the walker carries: where the folder that hands one in says its flame is, at this state or, for a
       // still that sits beside a picture, on a walker standing at the camera's place. No folder hands one: no field.
       let carried: Vec3 | null | undefined;
-      let carriedBy: 'state' | 'eyes' | undefined;
+      let carriedBy: 'state' | 'eyes' | 'stands' | undefined;
       const standing = leave?.standing;
       for (const d of drawings) {
         if (typeof d.light !== 'function') continue;
@@ -223,7 +223,14 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
             // It hangs or lies in the world: the light is at the lantern, where the state has it.
             at = d.light(part, state.tick, world);
             carriedBy = 'state';
-          } else if (ref && standing.eyesY !== undefined) {
+          } else if (standing.eyesY === undefined) {
+            // He carries it, and the camera is not his eyes: he stands on the floor at the camera's place in plan,
+            // and the light is where his part has it there: the lantern as the walker's still of the pair shows it.
+            const st = { x: standing.x, z: standing.z, yawDeg: standing.yawDeg };
+            const there = typeof d.stand === 'function' ? d.stand(part, world, st) : null;
+            at = there === null ? d.light(part, state.tick, world, st) : d.light(there, state.tick, world);
+            carriedBy = 'stands';
+          } else if (ref) {
             // He carries it, and the camera is his eyes: the folder is asked where a floor lies, and the place it
             // gives is carried over from the eyes of the walker it stood there to the eyes at the camera. The
             // light keeps one offset from the camera in every such view, whatever lies under it in plan.

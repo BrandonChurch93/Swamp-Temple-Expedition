@@ -15,7 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
-import { eyesLookingAt, lookCamera, walkerAtCamera, type ViewCamera } from '../core/view-camera.ts';
+import { eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -237,7 +237,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    */
   let stood: Standing | null = null;
   let placeLook: Vec3 | null = null;
-  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes'): Record<string, unknown> =>
+  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes' | 'stands'): Record<string, unknown> =>
     at === undefined
       ? {}
       : {
@@ -246,7 +246,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             from: standing
               ? by === 'state'
                 ? "the hands' part of the state: the lantern is not on the walker, and the light is at the lantern where it hangs or lies"
-                : "a walker whose eyes are at the camera, facing as the camera looks"
+                : by === 'stands'
+                  ? "a walker standing on the floor at the camera's place in plan, facing as the camera looks: the place the walker's still of the pair has it"
+                  : "a walker whose eyes are at the camera, facing as the camera looks"
               : stood
                 ? "the hands' part of a walker standing at the view's place: the lantern that is seen"
                 : "the hands' part of the state",
@@ -857,7 +859,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (handsOut) {
             // The walker whose light the still is lit by stands at the still's own camera, and faces as it looks.
             const eyes = camera ? eyesLookingAt(camera.p, camera.lookAt) : seam!.picture(run!.state).eyes;
-            standing = walkerAtCamera(eyes, yawOf(eyes.q));
+            standing = lightWalkerOf(seam!.viewCameras, view, eyes, yawOf(eyes.q), headingOf);
           } else if (place) {
             // Where the place leaves the spot or the look to the state, the state's own walker gives it.
             const own = seam!.picture(run!.state);

@@ -27,9 +27,11 @@ const isPlan = (v: unknown): v is [number, number] => Array.isArray(v) && v.leng
  * beside a picture, and a view with a camera of the layout, is drawn from that camera and takes no place.
  * Nothing is handed on where no view names a place.
  */
-function placesOf(views: Record<string, unknown>, cameras: Record<string, ViewCamera>, beside: readonly string[]): { places?: Record<string, ViewPlace>; placesWithout?: Record<string, string> } {
+function placesOf(views: Record<string, unknown>, cameras: Record<string, ViewCamera>, beside: readonly string[]): { places?: Record<string, ViewPlace>; placesWithout?: Record<string, string>; pairs?: Record<string, string> } {
   const places: Record<string, ViewPlace> = {};
   const placesWithout: Record<string, string> = {};
+  // A view beside a picture whose camera gives a walker's still its place is one of a pair with that still.
+  const pairs: Record<string, string> = {};
   for (const [view, described] of Object.entries(views)) {
     if (!isRecord(described) || described.place === undefined) continue;
     const { place } = described;
@@ -40,13 +42,16 @@ function placesOf(views: Record<string, unknown>, cameras: Record<string, ViewCa
       if (place.p !== undefined || place.lookAt !== undefined) placesWithout[view] = 'its `place` names `ofView` together with `p` or `lookAt`: it is the one or the others';
       else if (!of) placesWithout[view] = `its \`place\` names the view ${JSON.stringify(place.ofView)}, which has no camera of the layout`;
       else if (of.lookAt[0] === of.p[0] && of.lookAt[2] === of.p[2]) placesWithout[view] = `the camera of the view ${JSON.stringify(place.ofView)} looks straight up or down: it gives no heading`;
-      else places[view] = { at: [of.p[0], of.p[2]], look: { along: [of.lookAt[0] - of.p[0], of.lookAt[2] - of.p[2]] } };
+      else {
+        places[view] = { at: [of.p[0], of.p[2]], look: { along: [of.lookAt[0] - of.p[0], of.lookAt[2] - of.p[2]] } };
+        if (beside.includes(place.ofView as string) && pairs[place.ofView as string] === undefined) pairs[place.ofView as string] = view;
+      }
     } else if (place.p !== undefined && !isPlan(place.p)) placesWithout[view] = 'the `p` of its `place` is not two numbers, x and z';
     else if (place.lookAt !== undefined && !isPoint(place.lookAt)) placesWithout[view] = 'the `lookAt` of its `place` is not three numbers';
     else if (place.p === undefined && place.lookAt === undefined) placesWithout[view] = 'its `place` names neither `ofView` nor `p` nor `lookAt`';
     else places[view] = { at: isPlan(place.p) ? [place.p[0], place.p[1]] : null, look: isPoint(place.lookAt) ? { point: [...place.lookAt] } : null };
   }
-  return Object.keys(places).length + Object.keys(placesWithout).length === 0 ? {} : { places, placesWithout };
+  return Object.keys(places).length + Object.keys(placesWithout).length === 0 ? {} : { places, placesWithout, ...(Object.keys(pairs).length ? { pairs } : {}) };
 }
 
 /**

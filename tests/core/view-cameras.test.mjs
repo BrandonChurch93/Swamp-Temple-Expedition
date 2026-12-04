@@ -188,6 +188,33 @@ describe('the places of the stills beside no picture', () => {
     });
   });
 
+  it('pair a view beside a picture with the walker\'s still whose place is its camera: the walker by whom such a view is lit is that still\'s, standing, with no height of the eyes; in every other view the camera is his eyes', async () => {
+    const { lightWalkerOf } = await import('../../src/core/view-camera.ts');
+    const bare = copy(CONFIG);
+    for (const described of Object.values(bare.views)) delete described.place;
+    const without = viewCameras(bare, LAYOUT);
+    expect('pairs' in without).toBe(false);
+    const [view, second] = none;
+    const [low, other] = without.handsLeftOut.filter((name) => without.cameras[name]);
+    bare.views[view].place = { ofView: low };
+    bare.views[second].place = { p: [1.5, -2] };
+    const read = viewCameras(bare, LAYOUT);
+    expect(read.pairs).toEqual({ [low]: view });
+    const camera = read.cameras[low];
+    const eyes = { p: [9, 8, 7], q: [0, 0, 0, 1] };
+    const heading = (x, z) => x * 10 + z;
+    expect(lightWalkerOf(read, low, eyes, 33, heading)).toEqual({ x: camera.p[0], z: camera.p[2], yawDeg: heading(camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]) });
+    expect(lightWalkerOf(read, other, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    expect(lightWalkerOf(without, low, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    expect(lightWalkerOf(null, low, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    // The config's own pairs: each view whose place is of a view beside a picture, and a pair names one state and one tick.
+    const own = viewCameras(CONFIG, LAYOUT);
+    const named = Object.entries(CONFIG.views).filter(([, v]) => v.place?.ofView !== undefined);
+    expect(named.length).toBeGreaterThan(0);
+    expect(own.pairs).toEqual(Object.fromEntries(named.map(([name, v]) => [v.place.ofView, name])));
+    for (const [beside, walker] of Object.entries(own.pairs)) expect(own.states[beside], `${beside} and ${walker}`).toEqual(own.states[walker]);
+  });
+
   it('say why a place cannot be read: on a view beside a picture, of a view without a camera, with both ways at once, with numbers that are none, with nothing in it', () => {
     const odd = copy(CONFIG);
     for (const described of Object.values(odd.views)) delete described.place;

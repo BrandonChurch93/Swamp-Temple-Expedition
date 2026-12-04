@@ -910,12 +910,22 @@
     "crossing.test": {
       "unit": "crossing",
       "camera": "world/layout.json, the camera of S03",
-      "beside": "S03"
+      "beside": "S03",
+      "state": {
+        "preset": "crossing",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S03). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "causeway.test": {
       "unit": "causeway",
       "camera": "world/layout.json, the camera of S04",
-      "beside": "S04"
+      "beside": "S04",
+      "state": {
+        "preset": "causeway",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `causeway` at tick 0, with the config's seed and no inputs: the same state as views.causeway.head.state. To be checked beside its picture (S04). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "causeway.head": {
       "unit": "causeway",
@@ -950,17 +960,32 @@
     "gate.test": {
       "unit": "gate",
       "camera": "world/layout.json, the camera of S05",
-      "beside": "S05"
+      "beside": "S05",
+      "state": {
+        "preset": "gate",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `gate` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S05). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "logrun.test": {
       "unit": "logrun",
       "camera": "world/layout.json, the camera of S06",
-      "beside": "S06"
+      "beside": "S06",
+      "state": {
+        "preset": "logrun",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "roots.test": {
       "unit": "roots",
       "camera": "world/layout.json, the camera of S07",
       "beside": "S07",
+      "state": {
+        "preset": "roots",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 2, and note n2150 of 11:53 PM MT, point 1): the hall as the walk's table has it at the preset roots and its first tick, before any act of the hall: every curtain of roots uncut and the webs across the far end whole, as picture 07 has them. The camera is the view's own, the camera of S07, and not the walker's eye. Added Dec 4, 2026, 12:17 AM MT, with the hand-in that makes the page draw the hall's made files."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; roots.walker is judged by every other critic."
     },
     "roots.walker": {
@@ -988,22 +1013,42 @@
     "flooded.test": {
       "unit": "flooded",
       "camera": "world/layout.json, the camera of S09",
-      "beside": "S09"
+      "beside": "S09",
+      "state": {
+        "preset": "flooded",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S09). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "sideroom.test": {
       "unit": "sideroom",
       "camera": "world/layout.json, the camera of S11",
-      "beside": "S11"
+      "beside": "S11",
+      "state": {
+        "preset": "sideroom",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `sideroom` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S11). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "heart.test": {
       "unit": "heart",
       "camera": "world/layout.json, the camera of S12",
-      "beside": "S12"
+      "beside": "S12",
+      "state": {
+        "preset": "heart",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `heart` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S12). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "escape.test": {
       "unit": "escape",
       "camera": "world/layout.json, the camera of S13",
       "beside": "S13",
+      "state": {
+        "preset": "setback.escape.hallDoor",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; escape.walker is judged by every other critic."
     },
     "escape.walker": {
@@ -1058,6 +1103,11 @@
       "unit": "spider",
       "camera": "world/layout.json, the camera of S08",
       "beside": "S08",
+      "state": {
+        "preset": "setback.roots.cutWebs",
+        "tick": 120,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.roots.cutWebs` at tick 120, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.spider.walker.state), not the preset `roots`; which state and tick show the spider as S08 has it the lead asks of creatures_builder, and when it is named both views of the pair move to it together. To be checked beside its picture (S08). Added Dec 4, 2026, 1:13 AM MT."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
     },
     "spider.walker": {

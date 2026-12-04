@@ -97,8 +97,12 @@ export interface WorldPicture extends Carried {
    * and the light is at the lantern where the state has it (kit/04-LOOK.md: "it lights from where it is").
    * `eyes`: he carries it, and the camera is taken as his eyes: the light is where the hands' folder has it for
    * a walker whose eyes are at the camera (the lead's note n2190, Dec 4, 2026, 12:56 AM MT, points 1 and 2).
+   * `stands`: he carries it, and the camera is not his eyes (a view whose camera is low, one of a pair with a
+   * walker's still): the light is where the hands' folder has it on a walker who stands on the floor at the
+   * camera's place in plan, facing as it looks, the place the walker's still of the pair has it (the lead's note
+   * n2205, Dec 4, 2026, 1:08 AM MT, point 4).
    */
-  carriedBy?: 'state' | 'eyes';
+  carriedBy?: 'state' | 'eyes' | 'stands';
   /**
    * Only in a picture that was asked for a walker who stands at a place of his own (a still beside no picture
    * whose view names a place): where his feet are, on the floor under that place. `eyes` are then his, at the
