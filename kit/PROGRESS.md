@@ -708,7 +708,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/scenes-near` | Notes n2340, n2370: the head's row marked `sample`; far wall open; roof tree | working; `486891cb` on `main`; page `b576019f` in batch 21; `39669eed` red, runs again |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/scenes-far` | Notes n2330, n2370: take 30, the floor's paving; take 31, more roots | working; `309fca6a` on `main`; `cb72e53d` in batch 21; take 29 `d093116b` green |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2340, n2370: takes 37, 39; the lantern at rest; the fingers' groove | working; `a80f1949` on `main`; `a0cf2297` in batch 21; `3ac7a794` green; `755f2301` runs |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:39 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2340, n2370: takes 37, 39; the lantern at rest; the fingers' groove | working; `a80f1949` on `main`; `a0cf2297` in batch 21; `755f2301` green |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:19 AM MT, Dec 4 | `agent/creatures` | Notes n2310, n2350: the arrival's animal, the escape's two, after batch 21; the spider sends C13 | working; `ecfeb841` on `main`; `cb68c951` in batch 21; `58eb608c` green |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:39 AM MT, Dec 4 | `agent/perform` | Notes n2340, n2370: the look on the boat; the span check tested; looks beyond the boardwalk | working; `71026bdf` on `main`; `ef2c9eaa` in batch 21; `9560407d` green |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:19 AM MT, Dec 4 | `agent/look` | Quality team, notes n2340, n2350: the far end's veil, the webs' cover; then the weed | working; `eb4a1ec5` on `main`; `5cfb9c6c` in batch 21; `84ca749c` green; `e43cf731` next |
@@ -1506,6 +1506,8 @@ none
 - Dec 4, 2026, 4:43 AM MT: green by its four: `agent/walk` `ed8cf3e6` (the wave in sight from boat metre 8.5; the start at 10.5 stands), for batch 22 in `03116d4b`'s place. The 16 ticks come from batch 19's spider.
 - Dec 4, 2026, 4:45 AM MT: compaction, the hundred-and-sixtieth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: s2210's scripts written, PROGRESS edited unpushed, one mail logged; nothing taken back.
 - Dec 4, 2026, 4:48 AM MT: green by its four: `agent/scenes-far` `d093116b` (take 29, the webs' curved threads), for batch 22 in `8fa3f4bd`'s place; its picture goes with the next status. Asked: the hall's pale mushrooms.
+- Dec 4, 2026, 4:55 AM MT: compaction, the hundred-and-sixty-first. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: one mail logged, kit lines read for rulings; nothing taken back.
+- Dec 4, 2026, 4:55 AM MT: green by its four: `agent/hands` `755f2301` (the wrist, take 37; the deeper hollows, take 39), for batch 22 in `3ac7a794`'s place.
 
 ## From planning (Dec 1, 2026)
 
