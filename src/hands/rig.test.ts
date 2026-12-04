@@ -99,7 +99,14 @@ describe('the built hands', () => {
     expect(w.hands.hands.other.holds).toBe(second.id);
     expect(curlOf(w.world, w.hands, 'main')).toBe(curl[kindOf(w.world, first.id)]);
     expect(curlOf(w.world, w.hands, 'other')).toBe(curl[kindOf(w.world, second.id)]);
-    for (const hand of HAND_NAMES) expect(handModel(w.world, w.hands, hand, partOf(hand)).bones).toEqual(bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand)));
+    // Every bone but the forearm's is set by how far the hand is shut alone; the forearm's is turned to the elbow (./arm.test.ts).
+    for (const hand of HAND_NAMES) {
+      const forearm = skin.hands[sideOfHand(hand)].arm.bones.at(-1) as string;
+      const { [forearm]: aimed, ...shut } = handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>;
+      const { [forearm]: _rest, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand)) as Record<string, unknown>;
+      expect(aimed).toBeDefined();
+      expect(shut).toEqual(byCurl);
+    }
     // A share the config gives is the share the bones get: a config with another share bends them otherwise.
     const kind = kindOf(w.world, first.id);
     const config = sources.config as unknown as { hands: { build: Record<string, unknown> } };

@@ -11,7 +11,7 @@ import type { World } from '../walk/contract.ts';
 import { quatTimes, turnedBy } from '../walk/geometry.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from '../capture/hand-side.ts';
 import { HANDS, buildOf, type HandName } from './numbers.ts';
-import { gripPoint, kindOf, type ThingKind } from './places.ts';
+import { gripPoint, kindOf, onBody, type ThingKind } from './places.ts';
 import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
@@ -109,6 +109,59 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
 
 const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
 
+const less = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** A vector at its length 1, or null where it has none. */
+const toUnit = (v: Vec3): Vec3 | null => { const n = length(v); return n > 1e-9 ? [v[0] / n, v[1] / n, v[2] / n] : null; };
+
+/**
+ * The elbow a hand's forearm aims at (the lead's ruling of Dec 3, 2026, 5:38 PM MT, point 3): a place on the
+ * walker's body below his eyes and on the hand's own side, drawn back behind his middle (hands.build.arm; the eyes
+ * are walk.eyeHeightM above his feet). It moves with the body alone: nothing is kept from tick to tick.
+ */
+export function elbowOf(world: World, slot: HandsSlot, hand: HandName): Vec3 {
+  const arm = buildOf(world).arm;
+  return onBody(slot.body, hand, [arm.elbowToSideM, world.sources.config.walk.eyeHeightM - arm.elbowBelowEyesM, arm.elbowBehindM]);
+}
+
+/** The turn that brings one direction onto another by the shortest way (each of length 1). */
+function turnOnto(from: Vec3, to: Vec3): Quat {
+  const w = 1 + dot(from, to);
+  if (w < 1e-9) {
+    // Straight back: half a turn about any line across it.
+    const any = toUnit(cross(from, Math.abs(from[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])) as Vec3;
+    return [any[0], any[1], any[2], 0];
+  }
+  const axis = cross(from, to);
+  return unit([axis[0], axis[1], axis[2], w]);
+}
+
+/** The turn of the chain of bones that carries the forearm (./skin.json, `arm.bones`), each in its parent's frame, the first bone's first. */
+const chained = (names: string[], of: (name: string) => Quat): Quat => names.reduce<Quat>((q, name) => quatTimes(q, of(name)), [0, 0, 0, 1]);
+
+/**
+ * Every bone of a hand's skin at this tick: the fingers and the thumb by how far the hand is shut, and the bone of
+ * the forearm (the last of `arm.bones`) turned so that the forearm runs from the wrist toward the elbow
+ * (elbowOf). The forearm of the file runs from its origin, the wrist, to the middle of its far end; that line is
+ * brought onto the line to the elbow by the shortest turn.
+ */
+export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): Record<string, BoneSet> {
+  const side = sideOfHand(hand);
+  const arm = SKINS[side].arm;
+  const bones = bonesOf(side, curlOf(world, slot, hand));
+  const lies = toUnit(arm.end[arm.end.length - 1] as unknown as Vec3);
+  const toElbow = toUnit(less(elbowOf(world, slot, hand), pose.p));
+  if (lies === null || toElbow === null) return bones;
+  // In the file's own frame: the wrist's pose turned back.
+  const turn = turnOnto(lies, turnedBy(toElbow, back(pose.q)));
+  const last = arm.bones[arm.bones.length - 1];
+  const before = chained(arm.bones.slice(0, -1), (name) => bones[name].q);
+  const rest = chained(arm.bones, (name) => arm.rest[name] as unknown as Quat);
+  // The forearm's skin is turned by (the bones before it, then its own) over (the same at rest): its own is what is left.
+  bones[last] = { q: unit(quatTimes(quatTimes(back(before), turn), rest)) };
+  return bones;
+}
+
 /**
  * Where the far end of a hand's forearm stands at this tick, in the world: the points of the skin round the end
  * and its middle last, as the file's maker wrote them (./skin.json, `arm`), carried by the bones that carry the
@@ -116,14 +169,11 @@ const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
  * ./arm.test.ts holds these points outside his view at every tick of the whole take.
  */
 export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
-  const side = sideOfHand(hand);
-  const arm = SKINS[side].arm;
-  const bones = bonesOf(side, curlOf(world, slot, hand));
-  // The turn of the forearm from where it lies at rest: each bone's turn in its parent's frame, the first bone's first.
-  const now = arm.bones.reduce<Quat>((q, name) => quatTimes(q, bones[name].q), [0, 0, 0, 1]);
-  const rest = arm.bones.reduce<Quat>((q, name) => quatTimes(q, arm.rest[name] as unknown as Quat), [0, 0, 0, 1]);
-  const turn = quatTimes(now, back(rest));
+  const arm = SKINS[sideOfHand(hand)].arm;
   const pose = skinPose(world, slot, hand);
+  const bones = bonesAt(world, slot, hand, pose);
+  // The turn of the forearm from where it lies at rest.
+  const turn = quatTimes(chained(arm.bones, (name) => bones[name].q), back(chained(arm.bones, (name) => arm.rest[name] as unknown as Quat)));
   return arm.end.map((point): Vec3 => {
     const at = turnedBy(turnedBy(point as unknown as Vec3, turn), pose.q);
     return [pose.p[0] + at[0], pose.p[1] + at[1], pose.p[2] + at[2]];
@@ -132,5 +182,6 @@ export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
 
 /** A hand as a thing to draw: its skin's file at the wrist's pose, every bone set from the state. */
 export function handModel(world: World, slot: HandsSlot, hand: HandName, part: string): BuiltModel {
-  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), pose: skinPose(world, slot, hand), bones: bonesOf(sideOfHand(hand), curlOf(world, slot, hand)) };
+  const pose = skinPose(world, slot, hand);
+  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), pose, bones: bonesAt(world, slot, hand, pose) };
 }

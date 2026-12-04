@@ -36,6 +36,11 @@ export interface HandsBuild {
   wordsFarSeconds: number;
   wordsNearLeastM: number;
   wordsMoveMps: number;
+  /**
+   * The walker's arm behind each hand: the elbow the forearm aims at, a place on the body below his eyes, to the
+   * hand's side of his middle and behind it (./rig.ts, elbowOf).
+   */
+  arm: { elbowBelowEyesM: number; elbowToSideM: number; elbowBehindM: number };
   /** The files of the built hands, each a path under the folder the site is served from. */
   models: { handRight: string; handLeft: string };
   /** How far a hand is shut on a thing of each kind, 0 (open) to 1 (shut round a grip). */
@@ -51,6 +56,7 @@ const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;
 const KINDS = ['blade', 'light', 'plain'] as const;
 const TOOL_MODELS = ['blade', 'sheath', 'light'] as const;
+const ARM = ['elbowBelowEyesM', 'elbowToSideM', 'elbowBehindM'] as const;
 
 const cache = new WeakMap<object, HandsBuild>();
 
@@ -78,6 +84,8 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   if (curl === null || typeof curl !== 'object' || !KINDS.every((key) => number(curl[key]) && (curl[key] as number) >= 0 && (curl[key] as number) <= 1)) wrong.push('gripCurl01');
   const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
   if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => typeof toolModels[key] === 'string' && (toolModels[key] as string).length > 0)) wrong.push('toolModels');
+  const arm = from.arm as Record<string, unknown> | null | undefined;
+  if (arm === null || typeof arm !== 'object' || !ARM.every((key) => number(arm[key]) && (arm[key] as number) > 0)) wrong.push('arm');
   if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);
   // The table of the unit's built files, which the look asks for by name (`units.hands.build.models`, a path from
   // the root of the repo): every file the hands draw lies beside it, or the look would dress it from no table.
