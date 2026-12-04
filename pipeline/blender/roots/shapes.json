@@ -603,12 +603,12 @@
   "tileM": 1.0,
   "threadStepM": 0.12,
   "sag01": [
-   0.01,
-   0.06
+   0.08,
+   0.2
   ],
   "threadRadiusM": [
-   0.003,
-   0.009
+   0.002,
+   0.005
   ],
   "threadSides": 3,
   "leafM": [
@@ -636,7 +636,7 @@
      0.56,
      0.7
     ],
-    "threads": 70,
+    "threads": 36,
     "toWalls01": 0.55,
     "toTop01": 0.3,
     "wallRiseM": [
@@ -665,7 +665,7 @@
      0.62,
      0.74
     ],
-    "threads": 40,
+    "threads": 20,
     "toWalls01": 0.4,
     "toTop01": 0.4,
     "wallRiseM": [
