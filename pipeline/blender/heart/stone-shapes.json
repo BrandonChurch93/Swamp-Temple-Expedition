@@ -450,12 +450,48 @@
    "folder": "rough",
    "cellM": 0.8,
    "ringCellM": 0.05,
-   "cushionSides": 3
+   "cushionSides": 3,
+   "treeSides01": 0.5,
+   "treeEveryRing": 2
   },
   "film": {
    "cellM": 0.3,
    "ringCellM": 0.024
   }
  },
- "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser.",
+ "tree": {
+  "note": "The giant tree of the heart, its root flare and its trunk, a first built pass in the place of their white stand-ins (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT: every area gets a first built look in place of its grey stand-ins; this builder's largest gap of the heart's take 1 beside S12: the middle is white stand-ins). One skin up the layout's two round solids, read by code: as wide as each is, from the flare's foot to the trunk's top; each solid a file of its own under its own part id. `ribs` ribs stand out round it and furrows are cut in between: skirtCut01 of the radius at the paving, flareCut01 at deepestAt01 of the flare's height (its roots), trunkCut01 where the trunk begins, highCut01 from ribsFadeOverM up the trunk; they turn by twistPerM (radians a metre) and wander. The flare narrows to the trunk by flarePower; the trunk thins to above01 of its width over thinsOverM (the layout's note: 1.5 thick at the idol, 1.2 above it) and to top01 at its top. Its masks: moss gathers low (mossLow01 over mossOverM) and in patches, wet at the foot. The surface is the look's `bark-of-the-heart-tree`; the colour is the look's. A smaller set: treeSides01 of the sides, every treeEveryRing-th ring (tiers). The build's own starting numbers, by eye beside S12; metres. Nothing here is judged.",
+  "material": "Bark of the heart tree",
+  "flare": "Giant tree of the heart, root flare",
+  "trunk": "Giant tree of the heart, trunk",
+  "sides": 56,
+  "ribs": 9,
+  "furrowPower": 1.6,
+  "skirtCut01": 0.1,
+  "flareCut01": 0.42,
+  "deepestAt01": 0.45,
+  "trunkCut01": 0.14,
+  "highCut01": 0.06,
+  "ribsFadeOverM": 6.0,
+  "twistPerM": 0.22,
+  "wander": 0.5,
+  "wanderScaleM": 1.6,
+  "flarePower": 2.4,
+  "above01": 0.8,
+  "thinsOverM": 2.2,
+  "top01": 0.85,
+  "bump01": 0.045,
+  "bumpScaleM": 0.35,
+  "flareStepM": 0.075,
+  "trunkStepM": 0.3,
+  "tileM": 1.0,
+  "tilesRound": 4,
+  "mossLow01": 0.7,
+  "mossOverM": 2.5,
+  "moss01": 0.35,
+  "mossScaleM": 0.6,
+  "wetLow01": 0.6,
+  "wetOverM": 1.2
+ }
 }

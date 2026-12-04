@@ -1032,6 +1032,40 @@ def build_hole_roots():
         if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
     return facts
 
+def build_tree():
+    """A standing tree of the layout as one skin up its two round solids, the root flare and the trunk (a unit's shapes name them: `tree`): rings laid round the
+    solids' own middle from the flare's foot to the trunk's top, as wide as each solid is at its foot, with ribs that stand out and furrows cut in between them,
+    deepest in the flare (its roots) and shallow up the trunk. Each solid is a part of its own, cut at the ring both share. No point leaves a solid's box by more
+    than the skin's own bumps. The same rings in every set; a smaller set has fewer sides and takes every second ring."""
+    T = SH['tree']; solids = {s['name']: s for s in AREA['solids']}; mat = slug(T['material']); fl, tr = solids[T['flare']], solids[T['trunk']]; f_lo, f_hi = box_of(fl); t_lo, t_hi = box_of(tr)
+    cx, cz = tr['centre'][0], tr['centre'][2]; Rf, Rt = fl['size'][0] / 2, tr['size'][0] / 2; rng = rng_for('tree'); seed = rng.uniform(0, 1000); turn0 = rng.uniform(0, 2 * math.pi)
+    sides = max(8, round(T['sides'] * TIER.get('treeSides01', 1))); every = TIER.get('treeEveryRing', 1); H = t_hi[1] - t_lo[1]; smooth = lambda v: v * v * (3 - 2 * v)
+    def ring(y):
+        if y < f_hi[1] - 1e-9:
+            s = (y - f_lo[1]) / (f_hi[1] - f_lo[1]); R = lerp(Rf, Rt, 1 - (1 - s) ** T['flarePower']); A = lerp(T['skirtCut01'], T['flareCut01'], s / T['deepestAt01']) if s < T['deepestAt01'] else lerp(T['flareCut01'], T['trunkCut01'], (s - T['deepestAt01']) / (1 - T['deepestAt01']))
+        else:
+            h = y - t_lo[1]; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
+        V, UV, C = [], [], []
+        for k in range(sides + 1):
+            a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
+            cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']                                                      # 1 in a furrow, 0 on a rib
+            q = Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed)); r = R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(q))
+            p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
+            moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM']))))))
+            V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2]))
+        return V, UV, C
+    def loft(part, ys, cap):
+        sh = shape(part, mat); V, UV, C, F = [], [], [], []; n = sides + 1
+        for y in ys: v, uv, c = ring(y); V += v; UV += uv; C += c
+        for i in range(len(ys) - 1):
+            for k in range(sides): a = i * n + k; F.append([a, a + n, a + n + 1, a + 1])
+        if cap: V.append((cx, ys[-1], cz)); UV.append((0.5, 0.5)); C.append(OPEN); last = (len(ys) - 1) * n; F += [[last + k, len(V) - 1, last + k + 1] for k in range(sides)]
+        sh.add(V, F, UV, C); return len(ys)
+    def heights(lo, hi, step):
+        m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
+    facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    return facts
+
 def build_vault_roots():
     """Roots hanging from the vault across the far end, before the webs, as dressing (take 39; the lead's notes n2550, point 4, and n2570, point 2: the roots in front).
     Each starts at the underside of the vault's stone over it (read from the layout by code) and hangs free; none ends lower than the clear height the roots through
@@ -1342,6 +1376,7 @@ def build_set(tier):
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
+    if 'tree' in SH: facts = {**facts, 'tree': build_tree()}; print('TREE', tier, json.dumps(facts['tree']))
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
