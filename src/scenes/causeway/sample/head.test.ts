@@ -10,7 +10,8 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/p
 import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, grainFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { GROUND_KINDS } from '../../../walk/steps.ts';
+import { blenderFaults, dataFaults, grainFaults, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -453,6 +454,18 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(tierFaults(headTable, { ...keys, triangles: { ...keys.triangles, [t]: 1 } }, TIERS, FULL), /over the config's/)).toBe(true);
   });
 
+  it("keeps the stone of every tier's file under the data file's count of points, its triangles naming their points in two bytes each; told from a lower count and from a copy whose list is four bytes a point", () => {
+    const under = numberOf('stonePointsUnder');
+    for (const t of TIERS) {
+      const b = new Uint8Array(readFileSync(join(ROOT, headRecord(sources, t).file)));
+      expect(pointCountFaults(b, data.materials.stone, under), t).toEqual([]);
+    }
+    const stonePoints = readGlb(bytes).json.accessors![primOf(readGlb(bytes), data.materials.stone).attributes.POSITION].count;
+    expect(has(pointCountFaults(bytes, data.materials.stone, stonePoints), /points in the file, not under/)).toBe(true);
+    expect(has(pointCountFaults(broken((g) => { g.json.accessors![primOf(g, data.materials.stone).indices!].componentType = 5125; }), data.materials.stone, under), /other than two bytes/)).toBe(true);
+    expect(has(pointCountFaults(bytes, 'no-such-material', under), /no mesh of/)).toBe(true);
+  });
+
   it('has each lighter file as its record has it, in the agreed form, inside the same box, and is told from a copy of another length', () => {
     for (const t of lighter) {
       const r = headRecord(sources, t);
@@ -593,6 +606,30 @@ describe('the sample causeway head: what no eye of the walker sees', () => {
     expect(faults(light).join(' ')).toMatch(new RegExp(`the tier "${t}" was thinned`));
     const none = copy(); delete none.tiers[FULL]!.unseen;
     expect(faults(none).join(' ')).toMatch(/does not say what was thinned out of sight/);
+  });
+
+  it("reads of a floor what tells where his eyes can be, and not what it is made of: a floor that names its ground kind gives the same text, a moved one another", () => {
+    const walk = sources.config.walk as { eyeHeightM: number; bodyWidthM: number };
+    expect(GROUND_KINDS.length).toBeGreaterThan(0);
+    for (const kind of GROUND_KINDS) {
+      const named = { ...world.ground, floors: world.ground.floors.map((f) => ({ ...f, ground: kind })) };
+      expect(groundText(named, walk)).toBe(today);
+    }
+    const bare = { ...world.ground, floors: world.ground.floors.map((f) => { const { ground: _kind, ...rest } = f; return rest; }) };
+    expect(groundText(bare, walk)).toBe(today);
+    // a floor that names a kind and has moved is still told
+    const first = world.ground.floors[0];
+    const shape = JSON.parse(JSON.stringify(first.shape)) as { centre: number[] };
+    shape.centre[0] += 0.5;
+    const moved = { ...world.ground, floors: [{ ...first, shape: shape as unknown as typeof first.shape, ground: GROUND_KINDS[0] }, ...world.ground.floors.slice(1)] };
+    const text = groundText(moved, walk);
+    expect(text).not.toBe(today);
+    expect(faults(headTable as Thinned, committed, text).join(' ')).toMatch(/not what the walk makes of the layout today/);
+    // and so are a floor that falls where it did not, and one that is no floor in another unit's states
+    const falls = { ...world.ground, floors: [{ ...first, fall: !first.fall }, ...world.ground.floors.slice(1)] };
+    expect(groundText(falls, walk)).not.toBe(today);
+    const shut = { ...world.ground, floors: [{ ...first, notIn: [...(first.notIn ?? []), UNIT] }, ...world.ground.floors.slice(1)] };
+    expect(groundText(shut, walk)).not.toBe(today);
   });
 });
 
