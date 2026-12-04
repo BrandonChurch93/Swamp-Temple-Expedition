@@ -14,11 +14,14 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { SPIDER } from '../creatures/spider/rig.ts';
+import { HANDS, HAND_NAMES } from '../hands/numbers.ts';
+import { sizeOf } from '../hands/places.ts';
+import type { HandsSlot } from '../hands/slot.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import { reachAt } from '../scenes/reach.ts';
 import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
-import { bottomOf, inside, topOf } from '../walk/geometry.ts';
+import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
 import { bodyWatch, motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
@@ -259,14 +262,32 @@ const GLANCE_TURN_UNDER_DPS = 103.5;
  * tick from then to the end: whether it still makes off (it shows), whether it has begun to go under (it lies
  * deeper than at its rest), whether the middle of its body stands within the middle third of the frame drawn from
  * his head, whether the line from his eyes to that middle is clear of every solid of the world (a look at a trunk
- * with the animal behind it is no look at the animal), how fast his head turns, and whether what the last stop
- * names stands in his frame.
+ * with the animal behind it is no look at the animal), which of the things he holds lie across that line (the
+ * lead's note n2485 of Dec 4, 2026, point 1: the thing he carries is no solid of the world, and stands between his
+ * eyes and the animal unless the hand that carries is lowered; a thing is its block as the hands have it, turned
+ * as it lies), how fast his head turns, and whether what the last stop names stands in his frame.
  */
+/** Whether the straight line from `a` to `b` passes through a block: its middle and its turn (`pose`), and half its size each way. */
+function crossesBlock(a: Vec3, b: Vec3, pose: Pose, half: Vec3): boolean {
+  const back: [number, number, number, number] = [-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]];
+  const o = turnedBy([a[0] - pose.p[0], a[1] - pose.p[1], a[2] - pose.p[2]], back);
+  const d = turnedBy([b[0] - a[0], b[1] - a[1], b[2] - a[2]], back);
+  let [from, to] = [0, 1];
+  for (let i = 0; i < 3; i += 1) {
+    if (Math.abs(d[i]) < 1e-12) { if (Math.abs(o[i]) > half[i]) return false; continue; }
+    const [u, v] = [(-half[i] - o[i]) / d[i], (half[i] - o[i]) / d[i]];
+    from = Math.max(from, Math.min(u, v));
+    to = Math.min(to, Math.max(u, v));
+    if (from > to) return false;
+  }
+  return true;
+}
 function glanceWatch(of: typeof world) {
-  type Row = { tick: number; shows: boolean; sinks: boolean; mid: boolean; clear: boolean; across: string[]; dps: number; back: boolean };
+  type Row = { tick: number; shows: boolean; sinks: boolean; mid: boolean; clear: boolean; across: string[]; over: string[]; dps: number; back: boolean };
   const rows: Row[] = [];
   const numbers = alligatorNumbers(of);
   const carried = boarding(of.sources, of.table).carried;
+  const halves = new Map(of.table.tools.map((tool) => [tool.id, sizeOf(of, tool).map((v) => v / 2) as Vec3]));
   let before: number[] | null = null;
   let nearer = -1;
   let restDeepM = 0;
@@ -303,6 +324,17 @@ function glanceWatch(of: typeof world) {
           for (const solid of solids) if (inside(solid.shape, at[0], at[2]) && at[1] >= bottomOf(solid.shape) && at[1] <= topOf(solid.shape)) across.add(solid.id);
         }
       }
+      // The things in his hands across that same line.
+      const over: string[] = [];
+      const hands = state.slots[HANDS] as HandsSlot | undefined;
+      if (middle !== null && hands !== undefined) {
+        for (const name of HAND_NAMES) {
+          const id = hands.hands[name].holds;
+          const half = id === null ? undefined : halves.get(id);
+          const pose = id === null ? null : hands.things[id]?.pose ?? null;
+          if (id !== null && half !== undefined && pose !== null && crossesBlock(w.head.p, middle, pose, half)) over.push(id);
+        }
+      }
       const dot = was === null ? 1 : Math.max(-1, Math.min(1, ahead[0] * was[0] + ahead[1] * was[1] + ahead[2] * was[2]));
       rows.push({
         tick: state.tick,
@@ -311,6 +343,7 @@ function glanceWatch(of: typeof world) {
         mid: f !== null && f.ahead && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3,
         clear: across.size === 0,
         across: [...across],
+        over,
         dps: (Math.acos(dot) * 180) / Math.PI / of.tickSeconds,
         back: lookBack.at !== null && inFrame(framed(of, w.head, lookBack.at)),
       });
@@ -325,6 +358,15 @@ function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
   const off = rows.filter((row) => row.shows);
   const mid = off.filter((row) => row.mid && row.clear);
   if (mid.length < GLANCE_LEAST_TICKS) out.push(`the nearer of the two stands in the middle third of his view, with nothing between, at ${mid.length} of the ${off.length} ticks it makes off (from tick ${rows[0].tick}): under ${GLANCE_LEAST_TICKS}; in the middle third at ${off.filter((row) => row.mid).length}, behind ${[...new Set(off.filter((row) => row.mid).flatMap((row) => row.across))].join(', ') || 'nothing'}`);
+  // The thing he carries (note n2485, point 1): at none of the ticks at which the middle stands in his view with no
+  // solid between, before the animal begins to go under, does a thing in his hand lie across the line to it.
+  const seen = mid.filter((row) => !row.sinks);
+  const covered = seen.filter((row) => row.over.length > 0);
+  if (covered.length > 0) out.push(`a thing he carries (${[...new Set(covered.flatMap((row) => row.over))].join(', ')}) lies over the middle of its body at ${covered.length} of the ${seen.length} ticks at which that middle stands in the middle third of his view with no solid between, before it begins to go under`);
+  // The glance ends as the animal begins to go under (note n2485, point 2): he does not look on as it sinks.
+  const sinking = off.filter((row) => row.sinks);
+  const on = sinking.filter((row) => row.mid);
+  if (!(on.length < GLANCE_LEAST_TICKS)) out.push(`he looks on as it goes under: the middle of its body stands in the middle third of his view at ${on.length} of the ${sinking.length} ticks from the one at which it begins to go under (tick ${sinking[0]?.tick}) until it is under: not under ${GLANCE_LEAST_TICKS}`);
   const most = rows.reduce((a, b) => (b.dps > a.dps ? b : a));
   const fast = rows.filter((row) => !(row.dps < GLANCE_TURN_UNDER_DPS));
   if (fast.length > 0) out.push(`his head turns ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}: not under ${GLANCE_TURN_UNDER_DPS}, at ${fast.length} ticks`);
@@ -695,12 +737,15 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('stands outside the middle third of his view'))).toBe(true);
   }, NO_CLOCK);
 
-  it('glances at the nearer of the two as they make off, from the boat (the lead\'s note n2450, point 3): while it makes off the middle of its body stands within the middle third of his view, with no solid of the world between, for 30 ticks at least; his head turns under 103.5 degrees a second, to it and back; and once it is under he looks back at what the last stop names', () => {
+  it('glances at the nearer of the two as they make off, from the boat (the lead\'s note n2450, point 3): while it makes off the middle of its body stands within the middle third of his view, with no solid of the world between, for 30 ticks at least; his head turns under 103.5 degrees a second, to it and back; and once it is under he looks back at what the last stop names. The lead\'s note n2485, points 1 and 2: no thing he carries lies over that middle before it begins to go under, and he does not look on as it goes under', () => {
     const off = glance.rows.filter((row) => row.shows);
     const mid = off.filter((row) => row.mid && row.clear);
     const most = glance.rows.reduce((a, b) => (b.dps > a.dps ? b : a));
     const under = glance.rows.find((row) => !row.shows);
     console.info(`the whole take: the two make off from tick ${glance.rows[0]?.tick}; the nearer (animal ${glance.line} of the state) is under at tick ${under?.tick}; the middle of its body within the middle third of his view and nothing between at ${mid.length} of ${off.length} ticks, ${mid[0]?.tick} to ${mid[mid.length - 1]?.tick}, ${mid.filter((row) => !row.sinks).length} of them before it begins to go under (tick ${off.find((row) => row.sinks)?.tick}); within the middle third at ${off.filter((row) => row.mid).length}, of which behind a solid ${off.filter((row) => row.mid && !row.clear).length} (${[...new Set(off.filter((row) => row.mid).flatMap((row) => row.across))].join(', ') || 'none'}); his fastest head turn from tick ${glance.rows[0]?.tick} on, ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}; what the last stop names is back in his view from tick ${glance.rows.filter((row) => !row.shows && !row.back).pop()?.tick ?? under?.tick} on, to the last tick ${glance.rows[glance.rows.length - 1]?.tick}.`);
+    const floats = mid.filter((row) => !row.sinks);
+    const sinking = off.filter((row) => row.sinks);
+    console.info(`the whole take: a thing he carries lies over the middle of its body at ${floats.filter((row) => row.over.length > 0).length} of those ${floats.length} ticks before it begins to go under, and at ${off.filter((row) => row.over.length > 0).length} of the ${off.length} it makes off; as it goes under (${sinking.length} ticks) that middle stands in the middle third of his view at ${sinking.filter((row) => row.mid).length}, the last of them tick ${sinking.filter((row) => row.mid).pop()?.tick}.`);
     expect(glanceFaults(glance)).toEqual([]);
   });
 
@@ -718,6 +763,34 @@ describe('the first whole take', () => {
     const faults = glanceFaults(watch);
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('stands in the middle third of his view, with nothing between, at 0 of the'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('a broken copy fails: a performer whose carrying hand stays at its place, and who does not see the animal begin to go under, is named twice: the thing he carries lies over the middle of its body, and he looks on as it goes under', () => {
+    class Enough extends Error {}
+    const watch = glanceWatch(world);
+    const numbers = alligatorNumbers(world);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (watch.rows.filter((row) => !row.shows && row.back).length >= GLANCE_LEAST_TICKS) throw new Enough();
+      }, (performer) => {
+        // The hand is never lowered: what is written to it is dropped.
+        performer.lowered = new Proxy({ main: 0, other: 0 }, { set: () => true });
+        // He takes an animal that still shows to lie as deep as he first saw it.
+        const real = performer.alligators.bind(performer);
+        const first = new Map<number, number>();
+        performer.alligators = () => real().map((animal, k) => {
+          if (!first.has(k)) first.set(k, animal.deepM);
+          return shows(animal, numbers) ? { ...animal, deepM: first.get(k) as number } : animal;
+        });
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = glanceFaults(watch);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('lies over the middle of its body at'))).toBe(true);
+    expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {

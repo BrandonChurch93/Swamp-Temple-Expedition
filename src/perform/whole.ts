@@ -226,8 +226,11 @@ const looksBack = new WeakMap<Performer, () => Vec3>();
  * The look back from the boat with the glance in it (the lead's note n2450 of Dec 4, 2026, 11:46 AM MT, point 3;
  * kit/addenda/009-the-layouts-seventh-pass.md, rule 9: the two make off along their lines as the wave comes in
  * sight). His look rests on what the last stop names (`back`). As the two make off, his head turns to the nearer of
- * them (the nearer by its nose), to the middle of its body as it lies at each tick, and stays on it until it is
- * wholly under; then it turns back to what it rested on. The middle of the body, and not the nose: the nose goes
+ * them (the nearer by its nose), to the middle of its body as it lies at each tick, and stays on it until it begins
+ * to go under (the lead's note n2485 of Dec 4, 2026, 2:03 PM MT, point 2); then it turns back to what it rested on.
+ * While he glances, the hand that carries a thing is lowered by performer.build.glanceCarryLowerM, so that the thing
+ * does not stand between his eyes and the animal: eased down with the turn of his head to it, and eased up again
+ * with the turn back (the same note, points 1 and 3). The middle of the body, and not the nose: the nose goes
  * behind a trunk beside the water well before the animal is under, and the body is what there is to see. Once, and never again. Each turn is led at an even pace, eased in and out: the head's whole turn to a
  * side (performer.build.headMaxYawDeg) in the time of the shortest look (performer.build.lookSeconds), so that a
  * turn across more of his view takes that much longer and is no faster.
@@ -271,6 +274,21 @@ function lookBackWithGlance(p: Performer, back: Vec3): () => Vec3 {
     const eye = p.state.walker.head.p;
     return [eye[0] + fx * Math.cos(v * RAD) * far, eye[1] + Math.sin(v * RAD) * far, eye[2] + fz * Math.cos(v * RAD) * far];
   };
+  // The hand that carries (the lead's note n2485 of Dec 4, 2026, 2:03 PM MT, points 1 and 3): the hands that hold a
+  // thing as his head turns to the animal, and how much of performer.build.glanceCarryLowerM lies on them now, 0 to 1.
+  let carries: HandName[] = [];
+  let low = 0;
+  let lowFrom = 0;
+  let floatsM = Infinity;
+  const ledShare = (): number => {
+    if (led === null) return 1;
+    const share = Math.min(1, (p.state.tick - led.tick) / led.ticks);
+    return share * share * (3 - 2 * share);
+  };
+  const lower = (share: number): void => {
+    low = share;
+    for (const name of HAND_NAMES) p.lowered[name] = carries.includes(name) ? p.n.glanceCarryLowerM * share : 0;
+  };
   const look = (): Vec3 => {
     const animals = p.alligators();
     if (phase === 'back') {
@@ -278,18 +296,24 @@ function lookBackWithGlance(p: Performer, back: Vec3): () => Vec3 {
       animals.forEach((animal, k) => { if (animal.alongM > 0 && shows(animal, n) && (seen < 0 || apart(noseOf(animal, n), p.state.walker.head.p) < apart(noseOf(animals[seen], n), p.state.walker.head.p))) seen = k; });
       if (seen < 0) return back;
       phase = 'to';
+      const hands = (p.state.slots as unknown as { hands?: { hands: Record<string, { holds: string | null }> } }).hands?.hands;
+      carries = HAND_NAMES.filter((name) => hands !== undefined && hands[name].holds !== null);
       lead(middleOf(animals[seen], n));
     }
     if (phase === 'to') {
       const animal = animals[seen];
-      if (animal !== undefined && shows(animal, n)) return ledTo(middleOf(animal, n));
+      // It floats as deep as it has lain at the least since he turned to it; deeper than that, it has begun to go under.
+      if (animal !== undefined) floatsM = Math.min(floatsM, animal.deepM);
+      if (animal !== undefined && shows(animal, n) && !(animal.deepM > floatsM)) { lower(ledShare()); return ledTo(middleOf(animal, n)); }
       phase = 'from';
+      lowFrom = low;
       lead(back);
     }
     if (phase === 'from') {
-      if (led !== null && p.state.tick - led.tick < led.ticks) return ledTo(back);
+      if (led !== null && p.state.tick - led.tick < led.ticks) { lower(lowFrom * (1 - ledShare())); return ledTo(back); }
       phase = 'done';
     }
+    lower(0);
     return back;
   };
   looksBack.set(p, look);

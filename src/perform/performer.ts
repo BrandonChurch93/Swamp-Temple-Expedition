@@ -197,6 +197,9 @@ export class Performer {
     return id !== null && HAND_NAMES.every((name) => hands[name].holds === id) ? id : null;
   }
 
+  /** How far below its place each hand's rest lies, in metres: the hand that carries is lowered while he glances (src/perform/whole.ts, the look back with the glance). */
+  lowered: Record<HandName, number> = { main: 0, other: 0 };
+
   /** The alligators as the state has them at this tick; none where the state has no slot of theirs (a world played without them). */
   alligators(): AlligatorSlot['animals'] {
     return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
@@ -360,7 +363,7 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - this.lowered[hand] + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
     const near = this.carriedIn(at, turnDeg, h.p[1]);
     return [at[0] * near, at[1], at[2] * near];
   }
