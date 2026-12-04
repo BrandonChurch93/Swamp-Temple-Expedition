@@ -703,6 +703,20 @@
     0.3
    ],
    "spreadM": 0.5
+  },
+  "cover": {
+   "note": "The cover of the webs' gauze, 0 to 1, baked as the fourth value (alpha) of the colour every point of a made file carries (COLOR_0; its first three values stay the look's masks). The lead's note n2310 of Dec 4, 2026, 3:18 AM MT, point 5: a cover that is denser along the strands than between them. It is for the look to read; the script draws nothing with it. Threads and leaves carry 1. The build's own starting numbers, by eye beside S07.",
+   "between01": 0.35,
+   "betweenNote": "The cover of the gauze between two strands; on a strand it is 1.",
+   "strandOverM": [
+    0.3,
+    0.9
+   ],
+   "strandOverNote": "Over how many metres the noise that lays the strands turns, across the web and up it: the strands run more up than across, as the gauze hangs.",
+   "strandHalf01": 0.3,
+   "strandHalfNote": "Half a strand's width, as a share of the noise's own reach: at the strand's middle line the cover is full, at this distance from it the gauze is as thin as between strands.",
+   "edgeOver01": 0.1,
+   "edgeNote": "The cover falls to nothing at the torn edge: it is full where the gauze's standing passes the layer's own by this much or more, and nothing where the edge is cut."
   }
  },
  "murals": {

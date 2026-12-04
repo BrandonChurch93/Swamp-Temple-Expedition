@@ -465,12 +465,12 @@ def gauze(nu, nv, over, place):
     corner of the net; the gauze stands where that is not under nothing. A cell that the edge crosses keeps the piece on the gauze's side of it, cut where the
     cover crosses along each side: so the outline follows the tear and does not run in steps of whole cells. place(u, v) gives a point of the net and its place
     on the surface's tile, in cells from the net's first corner. Returns the points, the faces, the places on the tile, the cells kept and the cells cut."""
-    idx = {}; val = {}; V, F, UV = [], [], []; cells = cut = 0
+    idx = {}; val = {}; V, F, UV, NET = [], [], [], []; cells = cut = 0
     def stands(i, j):
         if (i, j) not in val: val[(i, j)] = over(i, j)
         return val[(i, j)]
     def point(key, u, v):
-        if key not in idx: q, t = place(u, v); idx[key] = len(V); V.append(q); UV.append(t)
+        if key not in idx: q, t = place(u, v); idx[key] = len(V); V.append(q); UV.append(t); NET.append((u, v))
         return idx[key]
     def crossing(p, q):
         (i0, j0), (i1, j1) = key = (min(p, q), max(p, q)); t = stands(i0, j0) / (stands(i0, j0) - stands(i1, j1)); return point(key, lerp(i0, i1, t), lerp(j0, j1, t))
@@ -483,7 +483,24 @@ def gauze(nu, nv, over, place):
                 if (stands(*p) >= 0) != (stands(*q) >= 0): piece.append(crossing(p, q))
             if len(piece) < 3: continue
             F += [piece] if len(piece) <= 4 else [[piece[0], piece[k], piece[k + 1]] for k in range(1, len(piece) - 1)]; cells += 1; cut += any(stands(*p) < 0 for p in ring)
+    gauze.net = NET   # where on the net each point lies, a corner or a place on the torn edge: for the cover (web_cover)
     return V, F, UV, cells, cut
+
+def web_cover(over_at, where, layer):
+    """The cover of a web's gauze at a point, 0 to 1, for the fourth value of the colour the file carries at every point (the lead's note n2310 of Dec 4, 2026,
+    3:18 AM MT, point 5: "a cover that is denser along the strands than between them"). Full along strands, which are the lines where a noise of the place turns
+    from one side to the other, drawn out along the way the web hangs; thinner between them; and falling to nothing at the torn edge, by how far the gauze's
+    cover stands over the layer's own there. over_at is that standing at the point; where is the point across the web and up it, in metres."""
+    K = SH['webs']['cover']; n = noise.noise(Vector((where[0] / K['strandOverM'][0] + 13.1 * layer, where[1] / K['strandOverM'][1], 4.9 + 3.3 * layer)))
+    strand = max(0.0, 1 - abs(n) / K['strandHalf01']); edge = max(0.0, min(1.0, over_at / K['edgeOver01']))
+    return round(edge * lerp(K['between01'], 1.0, strand * strand * (3 - 2 * strand)), 4)
+def covered(net, over, where, layer):
+    """The colours of a layer of gauze: the look's masks as every web point has them, and the cover as the fourth value."""
+    out = []
+    for u, v in net:
+        on_corner = abs(u - round(u)) < 1e-9 and abs(v - round(v)) < 1e-9
+        out.append((OPEN[0], OPEN[1], OPEN[2], web_cover(over(round(u), round(v)) if on_corner else 0.0, where(u, v), layer)))
+    return out
 
 def build_webs():
     """The webs of the layout's web solids, as they hang before any hand has cut them (world/inventory.json, area 6: "Webs across the far end", one mass with
@@ -511,12 +528,14 @@ def build_webs():
             keep = G['keepOver01'][layer]
             def place(u, v):
                 a = lerp(lo[across], hi[across], u / na); y = lerp(lo[1], hi[1], v / ny); return at(a, y, drape(a, y, layer)), ((a - lo[across]) / W['tileM'], (y - lo[1]) / W['tileM'])
-            V, F, UV, cells, cut = gauze(na, ny, lambda i, j: cover(lerp(lo[across], hi[across], i / na), lerp(lo[1], hi[1], j / ny), layer) - keep, place); facts['cells'] += cells; facts['cut'] += cut
+            over = lambda i, j: cover(lerp(lo[across], hi[across], i / na), lerp(lo[1], hi[1], j / ny), layer) - keep
+            V, F, UV, cells, cut = gauze(na, ny, over, place); facts['cells'] += cells; facts['cut'] += cut
+            C = covered(gauze.net, over, lambda u, v: (lerp(lo[across], hi[across], u / na), lerp(lo[1], hi[1], v / ny)), layer); facts['coverMean'] = round(facts.get('coverMean', 0) + sum(c[3] for c in C) / len(C) / len(G['layerM']) / len(W['on']), 4)
             for i in range(na):                                                                    # the threads start where they did: at the cells whose middle stands in the gauze, along its rims
                 for j in range(ny):
                     a = lerp(lo[across], hi[across], (i + 0.5) / na); y = lerp(lo[1], hi[1], (j + 0.5) / ny)
                     if cover(a, y, layer) >= keep and (abs(abs(a - mid) - G['middleHalfM']) < cell or y > hi[1] - 2 * cell or y < lo[1] + G['lowBelowM']): rims.append((a, y, drape(a, y, layer)))
-            sh.add(V, F, UV)
+            sh.add(V, F, UV, C)
         rng = rng_for(s['name'] + ':threads')
         for _ in range(G['threads']):                                                              # an anchor thread: from the gauze's rim to a wall, to the solid's top or to the floor, sagging
             a, y, d = rng.choice(rims); to = rng.random(); far = rng.uniform(-deep, deep)
@@ -567,7 +586,8 @@ def build_veil():
             x = cx + max(-clear_half(y), min(clear_half(y), (half_at(t) + off) * math.sin(th))); return (x, y, lerp(z_top, z_foot, t) + max(0.0, lerp(d_top, d_foot, t) + off) * math.cos(th))
         def over(i, j, layer=layer):
             return lerp(K['footCover01'], K['topCover01'], j / nv) - W['tear01'] * (0.5 + 0.5 * noise.noise(Vector((i * cell / K['tearM'] + 17.3 * layer, j * cell / K['tearM'], 11.9 + 7.3 * layer)))) - K['keepOver01'][layer]
-        V, F, UV, cells, cut = gauze(nu, nv, over, lambda u, v: (at(u, v), (u * cell / W['tileM'], v * cell / W['tileM']))); sh.add(V, F, UV); facts['cells'] += cells; facts['cut'] += cut
+        V, F, UV, cells, cut = gauze(nu, nv, over, lambda u, v: (at(u, v), (u * cell / W['tileM'], v * cell / W['tileM']))); facts['cells'] += cells; facts['cut'] += cut
+        sh.add(V, F, UV, covered(gauze.net, over, lambda u, v: (u * cell, v * cell), layer))
         kept += [at(i + 0.5, j + 0.5) for i in range(nu) for j in range(nv) if over(i, j) >= 0 and over(i + 1, j + 1) >= 0]
     rng = rng_for('veil:threads')
     for _ in range(K['threads'] if kept else 0):                                                   # a thread: up into the hole from the gauze that hangs in its own width, else down to the webs' top
@@ -757,7 +777,7 @@ def to_blender():
             if not sh.f: continue
             me = bpy.data.meshes.new(f'{part}:{mat}'); me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
-            for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], 1.0)
+            for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)   # the fourth value: a web's cover where the script gives one (web_cover), else 1
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
