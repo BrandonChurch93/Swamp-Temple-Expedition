@@ -197,6 +197,16 @@
    "sha256": "379a026c1760880d7ceaa64a3d242da5223929d786e8d6712e37534958965e46"
   },
   {
+   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
+   "file": "pale-mushrooms-at-the-foot-of-the-roots.glb",
+   "materials": [
+    "pale-fungus"
+   ],
+   "triangles": 420,
+   "bytes": 23204,
+   "sha256": "cbb5b0ba772aac82e72f436636884d8adbb8abba9fa60a0be8093dc1f5dcff69"
+  },
+  {
    "part": "roots.right-wall-lower",
    "file": "right-wall-lower.glb",
    "materials": [
@@ -458,23 +468,9 @@
    "sha256": "aba83ac8a927c0aae036495d45cee7690a0fde3b3f727e1b7ebbb1249f5d7dd7"
   }
  ],
- "held": [
-  {
-   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
-   "file": "pale-mushrooms-at-the-foot-of-the-roots.glb",
-   "materials": [
-    "pale-fungus"
-   ],
-   "triangles": 420,
-   "bytes": 23204,
-   "sha256": "cbb5b0ba772aac82e72f436636884d8adbb8abba9fa60a0be8093dc1f5dcff69",
-   "waitsFor": [
-    "pale-fungus"
-   ]
-  }
- ],
+ "held": [],
  "maps": {},
- "triangles": 164755,
+ "triangles": 165175,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",

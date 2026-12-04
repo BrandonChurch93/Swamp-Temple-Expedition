@@ -16,7 +16,7 @@ import { configPaths } from './config-paths.ts';
 import { InsideLook } from './inside.ts';
 import { readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, type Wake } from './outside.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
 
@@ -39,6 +39,19 @@ export interface LookSceneIn {
   group: THREE.Object3D;
   camera: THREE.PerspectiveCamera;
   picture: WorldPicture;
+}
+
+/**
+ * The wakes of a tick's picture: of the marks on the water (the drawing contract's `marks`, laid into the picture
+ * as `waterMarks`), those that move. A mark heads as the walk reads a turn (0 degrees looks down -z, a turn to the
+ * left counts up), so its way in plan is (-sin, -cos) of that turn. A mark with no heading or no speed is a ring's
+ * and draws no wake; a picture without the field has none.
+ */
+export function wakesOf(marks: WorldPicture['waterMarks']): Wake[] {
+  return (marks ?? []).filter((mark) => mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0).map((mark): Wake => {
+    const turn = ((mark.headingDeg as number) * Math.PI) / 180;
+    return { x: mark.at[0], z: mark.at[2], heading: [-Math.sin(turn), -Math.cos(turn)], speedMps: mark.speedMps as number, strong01: mark.strength };
+  });
 }
 
 /** Where the flame of the carried light is, by the picture of a tick: null where the picture names none. */
@@ -200,6 +213,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.
       outside.setLantern(carriedPlaceOf(picture));
+      // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
+      // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
+      outside.setWakes(wakesOf(picture.waterMarks));
       area = areaAt(areas, picture.eyes.p);
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
