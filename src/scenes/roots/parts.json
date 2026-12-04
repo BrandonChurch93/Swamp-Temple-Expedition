@@ -15,7 +15,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "bae4e120",
+          "commit": "7642179b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
