@@ -1,11 +1,11 @@
 {
   "tool": "keep",
-  "when": "Dec 4, 2026, 2:24 AM MT",
+  "when": "Dec 4, 2026, 3:15 AM MT",
   "code": {
-    "commit": "19a4992c0c2a828996c5749a4d2a2146de2a4187",
-    "short": "19a4992",
+    "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
+    "short": "3837fe4",
     "branch": "agent/look",
-    "changed": false,
+    "changed": true,
     "hashes": {
       "tools": {
         "files": 66,
@@ -13,7 +13,7 @@
       },
       "src": {
         "files": 306,
-        "sha256": "50e075ea00692f17c505d623e173136a1ee1b672f143efdfaab8115dc432d811"
+        "sha256": "07afbe9d8be29c767052eaf439fd749c1e5f4b5904d0df117949efa278170234"
       }
     }
   },
@@ -24,10 +24,10 @@
     "memoryMb": 7957,
     "node": "v20.20.2"
   },
-  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-19a4992c.png",
+  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-3837fe4e.png",
   "from": "out/work/stills/view-roots.test-film-2720x1530.png",
-  "sha256": "ddfe0308b02f1ed8a5aa419d01e62f1cc954713f71fb8220b93da8efe80d9c3b",
-  "bytes": 3759591,
+  "sha256": "deaf4c4cbf4869a462778b1f6cb132f8724682b7b1755d4da87f1ffdeb439ec7",
+  "bytes": 3759593,
   "view": {
     "id": "roots.test",
     "tick": 0,
@@ -37,9 +37,9 @@
   "madeWith": {
     "file": "out/work/stills/view-roots.test-film-2720x1530.json",
     "record": {
-      "made": "2026-12-04T09:24:30.476Z",
+      "made": "2026-12-04T10:15:30.151Z",
       "code": {
-        "commit": "19a4992c0c2a828996c5749a4d2a2146de2a4187",
+        "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
         "commitDirty": false,
         "config": "77bfd09ee60c9a81ae2b44449b83372be652490b2580b1ea6b614c04cd649691",
         "layout": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
@@ -1563,14 +1563,14 @@
       ],
       "what": "one view of the world, in the state the view names",
       "file": "out/work/stills/view-roots.test-film-2720x1530.png",
-      "sha256": "ddfe0308b02f1ed8a5aa419d01e62f1cc954713f71fb8220b93da8efe80d9c3b",
-      "pixelSha256": "1e0b8490f0bca360d53b9ec4dfc062615526a624bc521038b7e0cccbf7fdc71a",
+      "sha256": "deaf4c4cbf4869a462778b1f6cb132f8724682b7b1755d4da87f1ffdeb439ec7",
+      "pixelSha256": "c6579f516923ebba5d291e2b5ea14c37892c7f8d286cf157b6c7e0dba15a2277",
       "width": 2720,
       "height": 1530,
       "tier": "film",
       "diagnostic": null,
-      "seconds": 246.339,
-      "loadSeconds": 1.228,
+      "seconds": 255.497,
+      "loadSeconds": 1.344,
       "drawn": {
         "kind": "still",
         "view": "roots.test",
@@ -1672,7 +1672,7 @@
         "ofState": true
       },
       "drawnBy": {
-        "commit": "19a4992c0c2a828996c5749a4d2a2146de2a4187",
+        "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
         "changed": false,
         "tools": {
           "files": 66,
