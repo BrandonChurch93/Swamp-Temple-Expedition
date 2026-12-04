@@ -49,7 +49,7 @@ export interface LookNumbers {
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
-    rimGain: number; rimPower: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
+    rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
@@ -73,6 +73,8 @@ export interface SurfaceNumbers {
   carried01: number;
   /** How much of the look's rim of sunlight this surface takes at its edge when it is seen against the sun (bark, moss and vines have a fuzz that catches it; stone and metal have none). */
   rim01: number;
+  /** How much of what lies behind this surface is seen through it (0 for everything that is not clear; a lantern's glass). */
+  clear01: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -189,7 +191,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {
@@ -255,7 +257,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
     surfaces: {
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
-      rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'),
+      rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'), rimAir01: surfaces.number('rimAir01'), rimWrap: surfaces.number('rimWrap'),
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),

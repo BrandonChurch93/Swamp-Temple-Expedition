@@ -9,7 +9,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { grainOffset, mossShare, rimShare, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -55,27 +55,48 @@ describe('the moss\'s edge', () => {
 });
 
 describe('the rim of sunlight', () => {
-  it('lies at the edge of a surface seen against the sun, on the side the sun falls on, and nowhere else', () => {
+  it('lies at the edge of a surface seen against the sun, on the side the sun falls on and a little way round it, and nowhere else', () => {
     const power = look.surfaces.rimPower;
+    const wrap = look.surfaces.rimWrap;
     // The very edge, looking straight at the sun, the face turned to it: the whole share.
-    expect(rimShare(0, 1, 0.3, power)).toBe(1);
+    expect(rimShare(0, 1, 0.3, power, wrap)).toBe(1);
     // A face that looks at the eye has none, and the rim narrows toward the edge.
-    expect(rimShare(1, 1, 0.3, power)).toBe(0);
-    expect(rimShare(0.5, 1, 0.3, power)).toBeCloseTo(Math.pow(0.5, power), 12);
-    expect(rimShare(0.5, 1, 0.3, power)).toBeLessThan(rimShare(0.2, 1, 0.3, power));
-    // With the sun behind the eye there is none, and none on a face turned from the sun: nothing shines that no sun falls on.
-    expect(rimShare(0, -0.4, 0.3, power)).toBe(0);
-    expect(rimShare(0, 0, 0.3, power)).toBe(0);
-    expect(rimShare(0, 1, -0.2, power)).toBe(0);
-    expect(rimShare(0, 0.5, 0.3, power)).toBeCloseTo(0.5, 12);
+    expect(rimShare(1, 1, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0.5, 1, 0.3, power, wrap)).toBeCloseTo(Math.pow(0.5, power), 12);
+    expect(rimShare(0.5, 1, 0.3, power, wrap)).toBeLessThan(rimShare(0.2, 1, 0.3, power, wrap));
+    // With the sun behind the eye there is none.
+    expect(rimShare(0, -0.4, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0, 0, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0, 0.5, 0.3, power, wrap)).toBeCloseTo(0.5, 12);
+    // The sun in haze is a wide lamp: the rim reaches round a shape as far as the look file says, falling evenly,
+    // and never to the face turned straight from the sun; with no reach a face turned from the sun has none.
+    expect(wrap).toBeGreaterThanOrEqual(0);
+    expect(wrap).toBeLessThan(1);
+    expect(rimShare(0, 1, 0, power, wrap)).toBeCloseTo(wrap > 0 ? 1 : 0, 3);
+    expect(rimShare(0, 1, -wrap / 2, power, wrap)).toBeCloseTo(wrap > 0 ? 0.5 : 0, 3);
+    expect(rimShare(0, 1, -wrap, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -wrap - 0.01, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -1, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -0.2, power, 0)).toBe(0);
+    expect(rimShare(0, 1, 0.2, power, 0)).toBe(1);
     expect(power).toBeGreaterThan(1);
     expect(look.surfaces.rimGain).toBeGreaterThan(0);
   });
 
-  it('is the sun\'s own light under the sun\'s own shadow in the surface\'s shader, by the look file\'s numbers, and each surface takes its own share', () => {
+  it('is the sun\'s light in the surface\'s shader, by the look file\'s numbers: the sun\'s own share goes out under the sun\'s shadow, the lit air\'s share stands, and each surface takes its own share', () => {
     const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
-    expect(source.match(/float sfRim = pow\(1\.0 - clamp\(dot\(geometryNormal, geometryViewDir\), 0\.0, 1\.0\), uSfRim\.y\) \* max\(-dot\(directionalLights\[0\]\.direction, geometryViewDir\), 0\.0\) \* step\(0\.0, dot\(geometryNormal, directionalLights\[0\]\.direction\)\);/g)).toHaveLength(1);
-    expect(source.match(/if \(receiveShadow\) sfRim \*= getShadow\(directionalShadowMap\[0\]/g)).toHaveLength(1);
+    expect(source.match(/float sfRim = pow\(1\.0 - clamp\(dot\(geometryNormal, geometryViewDir\), 0\.0, 1\.0\), uSfRim\.y\) \* max\(-dot\(directionalLights\[0\]\.direction, geometryViewDir\), 0\.0\) \* clamp\(\(dot\(geometryNormal, directionalLights\[0\]\.direction\) \+ uSfRim\.w\) \/ max\(uSfRim\.w, 0\.0001\), 0\.0, 1\.0\);/g)).toHaveLength(1);
+    expect(source.match(/if \(receiveShadow\) sfRim \*= uSfRim\.z \+ \(1\.0 - uSfRim\.z\) \* getShadow\(directionalShadowMap\[0\]/g)).toHaveLength(1);
+    expect(source.match(/sfRim \*=/g)).toHaveLength(1);
+    // In the sun the whole rim; in full shade the lit air's share alone; between them by how much sun arrives.
+    const air = look.surfaces.rimAir01;
+    expect(air).toBeGreaterThanOrEqual(0);
+    expect(air).toBeLessThanOrEqual(1);
+    expect(rimUnderShadow(1, air)).toBe(1);
+    expect(rimUnderShadow(0, air)).toBe(air);
+    expect(rimUnderShadow(0.5, air)).toBeCloseTo((1 + air) / 2, 12);
+    expect(rimUnderShadow(0, 0)).toBe(0);
+    expect(rimUnderShadow(0, 1)).toBe(1);
     expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
     expect(source.match(/\$\{THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
     let withRim = 0;
@@ -83,9 +104,11 @@ describe('the rim of sunlight', () => {
       const m = surfaceMaterial(name, look, facts, 'attribute');
       const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <opaque_fragment>' };
       m.onBeforeCompile(shader as never, null as never);
-      const rim = shader.uniforms.uSfRim.value as { x: number; y: number };
+      const rim = shader.uniforms.uSfRim.value as { x: number; y: number; z: number; w: number };
       expect(rim.x).toBeCloseTo(look.surfaces.rimGain * look.surfaces.byName[name].rim01, 12);
       expect(rim.y).toBe(look.surfaces.rimPower);
+      expect(rim.z).toBe(look.surfaces.rimAir01);
+      expect(rim.w).toBe(look.surfaces.rimWrap);
       expect(shader.fragmentShader).toContain('uSfRim.x * sfRim');
       expect(look.surfaces.byName[name].rim01).toBeGreaterThanOrEqual(0);
       expect(look.surfaces.byName[name].rim01).toBeLessThanOrEqual(1);
@@ -184,5 +207,39 @@ describe('the runs of stand-ins by the surface they wear', () => {
     near(grainOf(second, 0), [1, 0, 0]);
     // The rail is long in z and turned a quarter about y: its grain runs along x.
     near(grainOf(second, 36), [1, 0, 0]);
+  });
+});
+
+describe('a clear surface', () => {
+  it('lets what is behind it be seen by its share: it is drawn after the others, over them, and writes no depth; a flame is never clear, so it stands before the glass is laid', () => {
+    const clear = names.filter((name) => look.surfaces.byName[name].clear01 > 0);
+    // The lantern's glass is one, by the name its file gives it, and more of the flame is seen than of the glass.
+    const glass = names.find((name) => /glass/.test(name));
+    expect(glass).toBeDefined();
+    expect(clear).toContain(glass);
+    expect(look.surfaces.byName[glass as string].clear01).toBeGreaterThan(0.5);
+    for (const name of names) {
+      const n = look.surfaces.byName[name];
+      const m = surfaceMaterial(name, look, facts, 'up');
+      expect(n.clear01).toBeGreaterThanOrEqual(0);
+      expect(n.clear01).toBeLessThan(1);
+      if (n.clear01 > 0) {
+        expect(m.transparent).toBe(true);
+        expect(m.depthWrite).toBe(false);
+        expect(m.opacity).toBeCloseTo(1 - n.clear01, 12);
+        // Glass gives no light by itself.
+        expect(n.glow).toBe(0);
+      } else {
+        expect(m.transparent).toBe(false);
+        expect(m.depthWrite).toBe(true);
+        expect(m.opacity).toBe(1);
+      }
+      // What gives light by itself is solid: the drawer lays it with the solid things, before any clear one.
+      if (n.glow > 0) expect(n.clear01).toBe(0);
+    }
+    expect(clearOpacity(0)).toBe(1);
+    expect(clearOpacity(0.8)).toBeCloseTo(0.2, 12);
+    expect(clearOpacity(1)).toBe(0);
+    expect(clearOpacity(3)).toBe(0);
   });
 });

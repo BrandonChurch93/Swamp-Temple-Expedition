@@ -48,7 +48,7 @@ uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
-uniform vec2 uSfRim;
+uniform vec4 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -210,9 +210,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
 const RIM = /* glsl */ `
 if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
   #if NUM_DIR_LIGHTS > 0
-    float sfRim = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y) * max(-dot(directionalLights[0].direction, geometryViewDir), 0.0) * step(0.0, dot(geometryNormal, directionalLights[0].direction));
+    float sfRim = pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y) * max(-dot(directionalLights[0].direction, geometryViewDir), 0.0) * clamp((dot(geometryNormal, directionalLights[0].direction) + uSfRim.w) / max(uSfRim.w, 0.0001), 0.0, 1.0);
     #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
-      if (receiveShadow) sfRim *= getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+      // The lit air behind a shape gives its share of the rim in the shade too; the sun's own share goes out there.
+      if (receiveShadow) sfRim *= uSfRim.z + (1.0 - uSfRim.z) * getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
     #endif
     reflectedLight.directDiffuse += uSfRim.x * sfRim * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
   #endif
@@ -223,11 +224,14 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfRim.x > 0.0) {
  * The share of the sun's light a surface's edge catches when it is seen against the sun. `normalToEye` is the
  * cosine between the surface's normal and the way to the eye (0 at the very edge), `sunBehind` the cosine between
  * the way to the sun and the way the eye looks (1 looking straight at the sun), `normalToSun` the cosine between
- * the normal and the way to the sun (a face turned from the sun has no rim), `power` how narrow the rim is.
+ * the normal and the way to the sun, `power` how narrow the rim is. `wrap` is how far round a shape the rim reaches:
+ * the sun in haze is a wide lamp, so a face turned a little from the sun still takes it; the rim is whole on a
+ * face turned to the sun, falls evenly to none where the cosine is minus `wrap`, and with 0 a face turned from the
+ * sun has none at all.
  */
-export function rimShare(normalToEye: number, sunBehind: number, normalToSun: number, power: number): number {
-  if (normalToSun < 0) return 0;
-  return Math.pow(1 - Math.min(1, Math.max(0, normalToEye)), power) * Math.max(sunBehind, 0);
+export function rimShare(normalToEye: number, sunBehind: number, normalToSun: number, power: number, wrap: number): number {
+  const round = Math.min(1, Math.max(0, (normalToSun + wrap) / Math.max(wrap, 0.0001)));
+  return Math.pow(1 - Math.min(1, Math.max(0, normalToEye)), power) * Math.max(sunBehind, 0) * round;
 }
 
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
@@ -255,6 +259,20 @@ export function mossShare(field: number, fine: number, edge: number, soft: numbe
 export function grainOffset(seed: number): Triple {
   const part = (by: number) => ((Math.imul(seed ^ by, 2654435761) >>> 0) % 4096) / 16;
   return [part(0x9e37), part(0x85eb), part(0xc2b2)];
+}
+
+/**
+ * How much of the rim stands under the sun's shadow. `lit01` is how much of the sun reaches the place (1 in the sun,
+ * 0 in full shade) and `air01` the look file's share of the rim that the lit air behind the shape gives: the haze
+ * the sun shines through lights an edge seen against it whether or not the sun itself reaches that edge.
+ */
+export function rimUnderShadow(lit01: number, air01: number): number {
+  return air01 + (1 - air01) * lit01;
+}
+
+/** How much of a clear surface's own colour is laid over what is behind it: what is left of the whole when the share seen through is taken. */
+export function clearOpacity(clear01: number): number {
+  return 1 - Math.min(1, Math.max(0, clear01));
 }
 
 /**
@@ -304,6 +322,13 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     material.metalness = n.metal01;
     material.emissive = colourOf(n.colour);
     material.emissiveIntensity = n.glow;
+    // A clear surface (a lantern's glass): what lies behind it is seen through it by its share. It is drawn after
+    // the others and over them, and writes no depth: the flame inside stands, and the fog reads what is behind.
+    if (n.clear01 > 0) {
+      material.transparent = true;
+      material.opacity = clearOpacity(n.clear01);
+      material.depthWrite = false;
+    }
   }
   const uniforms: Record<string, { value: unknown }> = {
     ...facts.pass,
@@ -323,7 +348,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
-    uSfRim: { value: new THREE.Vector2(n ? s.rimGain * n.rim01 : 0, s.rimPower) },
+    uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);
