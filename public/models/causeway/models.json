@@ -6,8 +6,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2076024,
-   "sha256": "c2ef8ea31075efef0180445c0fa45fb7dcc0e69767b38651fd2a6be29ea3dc91",
+   "bytes": 2076032,
+   "sha256": "36931e7c84cb0243a981a8bef94f5991e5f2fcad76ad0634d827513051d48047",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -59,8 +59,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5872292,
-   "sha256": "68e8d93f0efa7df78cd7c7c04114ea9e63cd4a697458ddb7ae0a332d9150e139",
+   "bytes": 5872300,
+   "sha256": "3981c7b32ccd4e94df6b057d74a061ce796885112cc108b5ee033653893d24b0",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -112,8 +112,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9724216,
-   "sha256": "baea29a0e92c813b66a67a495e2226da793d9dfa97e8875d2766f51f0ae30dce",
+   "bytes": 9725240,
+   "sha256": "856f45ebb0cd3215909c2a24ea1a4786187437d845c656e7d2d8737e05c40665",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
