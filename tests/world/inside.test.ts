@@ -138,7 +138,8 @@ describe('the lights of the inside', () => {
       expect(cone.distance).toBe(0);
       expect(cone.castShadow).toBe(false);
       expect(cone.intensity).toBe(light.strength);
-      expect(cone.color.toArray().map((v) => Number(v.toFixed(6)))).toEqual(light.colour.map((v) => Number(v.toFixed(6))));
+      // The openings' colour, times the look file's own share for this shaft where it names one.
+      expect(cone.color.toArray().map((v) => Number(v.toFixed(6)))).toEqual(light.colour.map((v, k) => Number((v * (n.shaftTintByFire[s.name] ?? [1, 1, 1])[k]).toFixed(6))));
       expect(cone.parent).toBe(inside.rig);
       expect(cone.target.parent).toBe(inside.rig);
     }
@@ -266,6 +267,44 @@ describe('the lights of the inside', () => {
     const first = inside.shafts.find((s) => s.opening)!;
     expect(() => cutOf(first, 0, n.shaftSoft01, n.shaftCutCells)).toThrow(/0 m soft/);
     expect(() => cutOf(first, n.shaftEdgeSoftM, n.shaftSoft01, 1.5)).toThrow(/1\.5 cells/);
+  });
+
+  it('gives a shaft the look file names its own share of the group\'s light, red, green and blue, and every other shaft and the light the room throws back the group\'s own (the gold of the sun\'s beam through the gap beside S07)', () => {
+    const named = Object.keys(n.shaftTintByFire);
+    const group = look.lightGroups[openings];
+    for (const name of named) {
+      expect(fires.map((f) => f.fire.name)).toContain(name);
+      expect(n.shaftTintByFire[name]).toHaveLength(3);
+      for (const t of n.shaftTintByFire[name]) expect(t).toBeGreaterThanOrEqual(0);
+    }
+    // A table with one more name, so that the test stands whatever the look file names today.
+    const other = fires.map((f) => f.fire.name).find((name) => !named.includes(name))!;
+    expect(other).toBeDefined();
+    const tints: Record<string, readonly [number, number, number]> = { ...n.shaftTintByFire, [other]: [2, 1.5, 0.25] };
+    const inside = new InsideLook({ look: { ...look, inside: { ...n, shaftTintByFire: tints } }, layout, openings });
+    const plain = new InsideLook({ look: { ...look, inside: { ...n, shaftTintByFire: {} } }, layout, openings });
+    expect(inside.cones.length).toBe(fires.length);
+    for (const [i, s] of inside.shafts.entries()) {
+      const tint = tints[s.name] ?? [1, 1, 1];
+      expect(s.tint).toEqual(tint);
+      expect(plain.shafts[i].tint).toEqual([1, 1, 1]);
+      const c = inside.cones[i].color;
+      const p = plain.cones[i].color;
+      for (const [k, v] of [c.r, c.g, c.b].entries()) expect(v).toBeCloseTo(group.colour[k] * tint[k], 6);
+      for (const [k, v] of [p.r, p.g, p.b].entries()) expect(v).toBeCloseTo(group.colour[k], 6);
+      // The tint is in the colour alone: the strength stays the group's, so the view of one light group still switches it.
+      expect(inside.cones[i].intensity).toBe(group.strength);
+    }
+    // The cones do not share one colour: a tint on one shaft leaves its neighbour alone.
+    const j = inside.shafts.findIndex((s) => s.name === other);
+    inside.cones[j].color.setRGB(0, 0, 0);
+    for (const [i, cone] of inside.cones.entries()) if (i !== j) expect(cone.color.r + cone.color.g + cone.color.b).toBeGreaterThan(0);
+    // The room throws back the group's light, whatever one shaft's tint.
+    for (const [k, v] of [inside.soft.color.r, inside.soft.color.g, inside.soft.color.b].entries()) expect(v).toBeCloseTo(group.colour[k], 6);
+    // A name the layout does not carry, a share under 0 and a light of nothing are loud failures.
+    expect(() => shaftsOf(layout, { ...n, shaftTintByFire: { 'a hole nobody cut': [1, 1, 1] } })).toThrow(/a hole nobody cut/);
+    expect(() => shaftsOf(layout, { ...n, shaftTintByFire: { [other]: [1, -0.1, 1] } })).toThrow(/has the tint/);
+    expect(() => shaftsOf(layout, { ...n, shaftTintByFire: { [other]: [0, 0, 0] } })).toThrow(/has the tint/);
   });
 
   it('throws back a small share of the daylight from all round, less from below, and nothing else lights', () => {

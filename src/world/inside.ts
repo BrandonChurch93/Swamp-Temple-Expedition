@@ -23,6 +23,8 @@ export interface Shaft {
   halfWidthM: number;
   /** How far behind its opening the light starts: far for the sun's own beam, whose sides run side by side; near for the daylight of a hole, which spreads below it. */
   fromM: number;
+  /** What the group's light is multiplied by in this shaft, red, green and blue: 1, 1, 1 where the look file names none. */
+  tint: Triple;
   /** The opening the light comes in by, where its place lies in one: the box's middle, its sizes, and the axis the wall or the roof is cut through. */
   opening?: { centre: Triple; size: Triple; out: number };
 }
@@ -126,6 +128,8 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       const along = unit(named ?? inside.shaftAlong, named ? `\`inside.shaftAlongByFire.${fire.name}.along\` of the look file` : '`inside.shaftAlong` of the look file');
       const fromM = inside.shaftFromMByFire[fire.name] ?? inside.shaftFromM;
       if (!(fromM > 0)) throw new Error(`The shaft "${fire.name}" starts ${fromM} m behind its opening in the look file: a light starts behind the opening it comes in by.`);
+      const tint = inside.shaftTintByFire[fire.name] ?? [1, 1, 1];
+      if (!tint.every((t) => t >= 0) || !tint.some((t) => t > 0)) throw new Error(`The shaft "${fire.name}" has the tint ${tint.join(', ')} in the look file: a light's share is 0 or more, and one of the three is over 0.`);
       let through: Triple = p;
       let halfWidthM = inside.shaftHalfWidthM;
       let opening: Shaft['opening'];
@@ -141,7 +145,7 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         opening = { centre: [centre[0], centre[1], centre[2]], size: [size[0], size[1], size[2]], out };
         halfWidthM = [0, 1, 2].filter((i) => i !== out).reduce((sum, i) => sum + size[i], 0) / 4;
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, ...(opening ? { opening } : {}) });
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM, tint: [tint[0], tint[1], tint[2]], ...(opening ? { opening } : {}) });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
@@ -149,6 +153,9 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
   }
   for (const name of Object.keys(inside.shaftFromMByFire)) {
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftFromMByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
+  }
+  for (const name of Object.keys(inside.shaftTintByFire)) {
+    if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftTintByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
   }
   return shafts;
 }
@@ -194,7 +201,10 @@ export class InsideLook {
       // Where the light comes in by an opening, the opening's own edges cut it (`cutOf`): the cone is laid through a
       // sheet of shares, and is wide enough that its round soft rim lies outside the opening.
       const cut = cutOf(shaft, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
-      const cone = new THREE.SpotLight(colour, light.strength, 0, cut ? cut.angle : Math.atan2(shaft.halfWidthM, shaft.fromM), n.shaftSoft01, 0);
+      // The group's colour, times the shaft's own tint where the look file names one (`shaftTintByFire`): the sun's
+      // own beam through a gap is gold and strong, the daylight of a hole open to the sky pale.
+      const own = colour.clone().multiply(new THREE.Color().setRGB(shaft.tint[0], shaft.tint[1], shaft.tint[2], THREE.LinearSRGBColorSpace));
+      const cone = new THREE.SpotLight(own, light.strength, 0, cut ? cut.angle : Math.atan2(shaft.halfWidthM, shaft.fromM), n.shaftSoft01, 0);
       if (cut) cone.map = sheetOf(cut);
       cone.name = shaft.name;
       const t = shaft.through;

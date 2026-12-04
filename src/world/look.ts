@@ -23,7 +23,7 @@ export interface LookNumbers {
   exposure: { byArea: Record<string, number>; easeSeconds: number };
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
-    shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>;
+    shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
     shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelow01: number;
   };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
@@ -185,6 +185,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const inside = top.child('inside');
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
+  const tintByFire = inside.child('shaftTintByFire');
   const tone = top.child('toneCurve');
   const grade = top.child('grade');
   const fog = top.child('fog');
@@ -229,6 +230,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftState: inside.text('shaftState'), openingKind: inside.text('openingKind'), shaftAlong: inside.triple('shaftAlong'),
       shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),
       shaftFromMByFire: Object.fromEntries(fromByFire.names().map((name) => [name, fromByFire.child(name).number('fromM')])),
+      shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelow01: inside.number('bounceBelow01'),
