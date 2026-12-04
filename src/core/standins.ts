@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
@@ -83,6 +83,12 @@ export interface WorldPicture extends Carried {
   readDistanceM?: number;
   /** The tick of the state this picture is of, where the seam says it. */
   tick?: number;
+  /**
+   * The marks on the water at this tick, as the folders hand them in (./draw.ts, WaterMark and FolderDrawing.marks):
+   * the look draws them in the water's own surface, and the drawer draws nothing of them. Left out where no folder
+   * has the member: the picture is then the same bytes as before the field.
+   */
+  waterMarks?: readonly WaterMark[];
   /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
   lights?: Lights;
   /**
@@ -815,6 +821,25 @@ export class StandInWorld implements DrawableScene {
   /** The list the picture is drawn from, as it stands: every thing with its part, unit, flag, shape and pose. */
   piecesDocument(): Record<string, unknown> {
     return { name: this.name, standIn: this.standIn, seed: this.seed, things: this.picture.things };
+  }
+
+  /**
+   * The parts the list the picture is drawn from holds, each once with its unit: how many stand-in pieces and how
+   * many built models of it the list names, and the ball it fills as it is drawn now (ballOfPart; null where
+   * nothing of it is drawn). A part is a stand-in's, a built model's, or both while a folder hands in the two:
+   * a look of a part, and the record of a still, read a built part here as they read a stand-in.
+   */
+  partsOfList(): { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }>();
+    for (const thing of this.picture.things) {
+      if (thing.is !== 'standin' && thing.is !== 'model') continue;
+      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, ball: null };
+      if (thing.is === 'standin') have.pieces += 1;
+      else have.models += 1;
+      out.set(thing.part, have);
+    }
+    for (const have of out.values()) have.ball = this.ballOfPart(have.part);
+    return [...out.values()];
   }
 
   /** The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from. */

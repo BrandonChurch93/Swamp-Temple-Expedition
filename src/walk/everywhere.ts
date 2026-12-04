@@ -2,6 +2,7 @@
 // inputs, and the cues of the sound list that no act of the walker and no event of the walk sets off.
 // Sources: kit/02-SUBJECT.md, What the walker can do; kit/12-SOUND.md; the sound list (elevenlabs.list.file); hands.items.
 // A cue is named by its name in the sound list and looked up there: an id is never written here.
+import { HEAD_CUES, HEAD_VERBS, STEP_VERB, SURFACES } from './steps.ts';
 import { fail, type TableBuilder } from './table.ts';
 
 export function everywhere(t: TableBuilder): void {
@@ -33,16 +34,24 @@ export function everywhere(t: TableBuilder): void {
     meets: [['reeds', 'Cuts reeds'], ['stone', 'Blade on stone'], ['wood', 'Blade bites wood'], ['water, or the shallows and the soft mud under them', 'Blade through water']],
   });
 
-  // Steps and wading inside a state. The same cues go with the steps of an act that leads on.
-  t.free('step', {
+  // Steps and wading inside a state. The same cues go with the steps of an act that leads on. The walk gives them itself
+  // (./steps.ts; the lead's ruling of Dec 4, 2026, 5:00 AM MT, on kit/12-SOUND.md, Footsteps by surface).
+  t.free(STEP_VERB, {
     kit: '| Wades', asks: 'nothing',
-    what: `the walker steps, wades or runs where he stands, and comes to no other state. The same cues go with the steps of every act that leads on. ${met}`,
-    meets: [
-      ['the boat\'s deck', 'Boat deck'], ['old planks', 'Old planks'], ['a plank that takes his weight', 'Plank creaks'], ['mud and shallows', 'Mud and shallows'],
-      ['water, waist-deep', 'Wading, waist-deep'], ['water, chest-deep, in the escape', 'Wading fast, chest-deep'], ['wet stone', 'Wet stone'],
-      ['stone under a skin of water', 'Stone under a skin of water'], ['stone with leaf litter and roots', 'Stone with leaf litter and roots'],
-      ['wet stone, running, in the escape', 'Running on wet stone'],
-    ],
+    what: 'the walker steps, wades or runs where he stands, and comes to no other state. The same cues go with the steps of every act that leads on. The walk gives the cue itself, one for every walk.stepLengthM of ground his own moving covers, from the place of his feet. The surface under him picks it: water as deep as walk.build.wadeFullDepthM or deeper by its depth at his feet, and a floor by the ground kind it names; on a floor that names none a step has no cue',
+    meets: SURFACES.map((s): [string, string] => [s.what, s.cue]),
+  });
+
+  // The head against the water, at every water of the world and in every state (the same ruling): the walk gives both itself.
+  t.free(HEAD_VERBS.under, {
+    kit: '| Puts the head under the water', asks: 'nothing',
+    what: 'the walker\'s head goes under the surface of the water he stands in: his eyes are below it. The walk gives the cue itself, once each time, from the place of his head',
+    cues: [HEAD_CUES.under],
+  });
+  t.free(HEAD_VERBS.up, {
+    kit: '| Puts the head under the water', asks: 'nothing',
+    what: 'the walker\'s head comes up again: his eyes stand walk.headUnderBandM over the surface, or he stands in no water. The walk gives the cue itself, once each time, from the place of his head. A set-back gives neither cue of the head: its own cues sound',
+    cues: [HEAD_CUES.up],
   });
 
   // A hand through water, in the states that stand in water (the list the areas give).

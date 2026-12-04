@@ -122,11 +122,15 @@ function behindStern(deck: Shape, ahead: readonly [number, number], x: number, z
 /** The side of the boat's way a place lies on, from the deck's middle: over zero on one side, under on the other. */
 const sideOf = (deck: Shape, ahead: readonly [number, number], x: number, z: number): number => (x - deck.centre[0]) * ahead[1] - (z - deck.centre[2]) * ahead[0];
 
-/** What a world holds against rule 6: nothing where it is kept. `say` gets the measures. */
-function faults(w: World, say: (line: string) => void = () => {}): string[] {
+/**
+ * What a world holds against rule 6: nothing where it is kept. `say` gets the measures. `seen`: the site as
+ * measured, where it is handed in: a world that differs from the site's by a key of the timetable alone is held
+ * against the site as it was measured once (`siteSeen`), since nothing that is measured of the site (the tick the
+ * boat lies at its rest, its decks, the first feet on the platform, the cue's tick) is the timetable's.
+ */
+function faults(w: World, say: (line: string) => void = () => {}, seen: Seen = seenOf(w)): string[] {
   const out: string[] = [];
   const a = arrivalOf(w);
-  const seen = seenOf(w);
   const hz = w.sources.config.clock.tickHz;
   const s = (ticks: number): string => `${(ticks / hz).toFixed(2)} s`;
   // The cue's ticks.
@@ -205,6 +209,9 @@ function withKeys(change: (keys: WalkSources['config']['walk']['build']['arrival
 
 describe('the landing\'s arrival, the walk\'s timetable (addendum 009, rule 6)', () => {
   const a = arrivalOf(world);
+  /** The site, measured once (the lead's word of Dec 4, 2026, 3:18 AM MT, for the test's seconds). */
+  let kept: Seen | null = null;
+  const siteSeen = (): Seen => (kept ??= seenOf(world));
 
   it('reads the beat on the table\'s first state, and the line and the rest of its animal in world/layout.json', () => {
     const solid = areaOf(sources).solids.find((x) => x.line_before !== undefined)!;
@@ -231,7 +238,7 @@ describe('the landing\'s arrival, the walk\'s timetable (addendum 009, rule 6)',
 
   it('holds on the site: the cue at its tick, the crossing behind the boat while it glides in, under at the line\'s end and not drawn from there, afloat at its rest before a walker stands on the platform, ahead and left of him', () => {
     const lines: string[] = [];
-    expect(faults(world, (line) => lines.push(line))).toEqual([]);
+    expect(faults(world, (line) => lines.push(line), siteSeen())).toEqual([]);
     console.info(`the landing's arrival:\n  ${lines.join('\n  ')}`);
   });
 
@@ -254,14 +261,14 @@ describe('the landing\'s arrival, the walk\'s timetable (addendum 009, rule 6)',
 
   describe('the broken copies', () => {
     it('it comes up a second later: afloat after the boat lies at its rest, and after the runner stands on the platform', () => {
-      const broken = faults(withKeys((k) => { k.hiddenSeconds += 1; }));
+      const broken = faults(withKeys((k) => { k.hiddenSeconds += 1; }), undefined, siteSeen());
       expect(broken.some((f) => f.includes('after the boat lies at its rest'))).toBe(true);
       expect(broken.some((f) => f.includes('before it is afloat at its rest'))).toBe(true);
     });
 
     it('the crossing is longer than the glide: it has not crossed when the boat lies at its rest', () => {
       const restSeconds = glideIn(world).ticks * world.tickSeconds;
-      const broken = faults(withKeys((k) => { k.crossSeconds = restSeconds + 1; }));
+      const broken = faults(withKeys((k) => { k.crossSeconds = restSeconds + 1; }), undefined, siteSeen());
       expect(broken.some((f) => f.includes('it crosses while the boat glides in'))).toBe(true);
     });
 

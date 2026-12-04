@@ -92,8 +92,14 @@ export type Shape = BoxShape | RoundShape;
  * (the bed under the crossing in the escape, where the crossing is "crossed by boat, not on foot":
  * kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md, rule 3; the lead's ruling of Dec 3, 2026,
  * 8:44 PM MT, point 7). It is drawn as ever, and in every other state it is a floor like any.
+ * `ground` names what the floor is made of, for the walker's steps: the walk gives one step cue for every
+ * walk.stepLengthM he covers on it, of the row that kind picks (./steps.ts, SURFACES; kit/12-SOUND.md, Footsteps
+ * by surface). The unit that hands the floor in names it; a floor that names none has no step cue. Water he
+ * wades in needs no kind: its depth at his feet picks the row.
  */
-export interface Floor { id: string; shape: Shape; fall?: boolean; notIn?: readonly string[] }
+export interface Floor { id: string; shape: Shape; fall?: boolean; notIn?: readonly string[]; ground?: GroundKind }
+/** What a floor is made of: the boat's deck, old planks, a plank that creaks under his weight, mud, wet stone, stone with leaf litter and roots. */
+export type GroundKind = 'deck' | 'planks' | 'creaking plank' | 'mud' | 'stone' | 'litter';
 /** A shape that stops the walker's body: a wall, a pillar, a thing in the way. */
 export interface Solid { id: string; shape: Shape }
 /** Water: the top of the shape is its surface. How deep it is at a place is the surface less the floor there. */
@@ -177,6 +183,10 @@ export interface WalkerPart {
    * act leaves, and not while he has only gone back since he walked into it.
    */
   stoodAt?: Vec3;
+  /** The ground his own moving has covered since his last step, in metres (./steps.ts). Left out where it is 0. */
+  trodM?: number;
+  /** True from the tick his head went under the water he stands in till it has come up again (./steps.ts, headOf). */
+  headUnder?: true;
 }
 
 /** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. */

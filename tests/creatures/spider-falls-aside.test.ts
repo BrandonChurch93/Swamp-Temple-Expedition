@@ -11,15 +11,21 @@
 //            Broken: a spider whose feet are laid three stances out as it lies cannot reach them.
 //   Still    once its lagging legs have curled in it lies the same at every tick to the end of the take.
 //            Broken: a run in which it is back on its feet at one later tick.
+// The same take holds the stand-off's cues (kit/addenda/006, C13; the lead's ruling n2350 of Dec 4, 2026):
+//   One      over the whole take there are as many of each cue of the stand-off as stand-offs that begin, each
+//            comes at the tick its stand-off begins, and each from the spider's system: the walker's step back
+//            brings none. Broken: the take with the step back's row sending the cue too, as it was; and the take
+//            with one stand-off mute.
 // The take is the performer's (src/perform/), read here and not changed.
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Vec3, World } from '../../src/walk/contract.ts';
+import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { makeWorld, slotOf } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { buildOf } from '../../src/perform/numbers.ts';
 import { perform } from '../../src/perform/take.ts';
-import { SPIDER, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
-import { limitsOf, reachFaults, wallFaults, wayFaults, type SpiderTick } from './checks.ts';
+import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
+import { beatOf } from '../../src/creatures/table.ts';
+import { limitsOf, reachFaults, standOffCueFaults, wallFaults, wayFaults, type SpiderTick } from './checks.ts';
 import { sources } from './hall.ts';
 
 /**
@@ -47,6 +53,15 @@ const leastM = (sources.config as unknown as { walk: { bodyWidthM: number } }).w
 type Seen = SpiderTick & { feet: Vec3 };
 const seen = { ticks: 0, falling: [] as Seen[], lying: [] as Seen[] };
 
+/** Every tick of the take with the spider as it stands after it and what was set off in it: for the stand-off's cues. */
+type Heard = { tick: number; spider: SpiderSlot; events: TickEvent[] };
+const heard: Heard[] = [];
+/** The ticks at which the walker's act of the step back came, by the table. */
+const stepBacks: number[] = [];
+const STAND_OFF = 'standOff';
+/** The words of the walker's act that sends the spider's strike past him, as the table's rows have them. */
+const STEP_BACK = 'step back';
+
 /** How the spider lies at a tick, as text: where its body is, its turn, and every joint of its legs. */
 const lies = (world: World, t: SpiderTick): string => {
   const pose = spiderPose(t.spider, t.tick, world);
@@ -66,13 +81,19 @@ function stillFaults(world: World, ticks: readonly Seen[]): string[] {
 }
 
 beforeAll(() => {
-  perform(real, buildOf(real).wholeTake, sources.config.seed, (_was, _inputs, state) => {
+  const run = perform(real, buildOf(real).wholeTake, sources.config.seed, (_was, _inputs, state) => {
     seen.ticks += 1;
     const spider = slotOf<SpiderSlot>(state, SPIDER);
+    heard.push({ tick: state.tick, spider, events: [] });
     const at: Seen = { tick: state.tick, spider, feet: [state.walker.feet[0], state.walker.feet[1], state.walker.feet[2]] };
     if (spider.action === FALL) seen.falling.push(at);
     else if (spider.action === FALLEN || seen.lying.length > 0) seen.lying.push(at);
   });
+  const at = new Map(heard.map((h) => [h.tick, h]));
+  for (const { tick, ...event } of run.performer.events) {
+    at.get(tick)?.events.push(event);
+    if (event.kind === 'table' && event.act !== undefined && event.act.endsWith(STEP_BACK)) stepBacks.push(tick);
+  }
 }, OWN.wholeMs);
 
 describe('the spider falls aside of the performer\'s way', () => {
@@ -121,5 +142,36 @@ describe('the spider falls aside of the performer\'s way', () => {
     const at = Math.floor(seen.lying.length / 2);
     const broken = seen.lying.map((t, i) => (i === at ? { ...t, spider: up.spider } : t));
     expect(stillFaults(real, broken).join('\n')).toMatch(/does not lie as it lies at the end/);
+  });
+});
+
+describe('the cues of the stand-off over the performer\'s whole take have one sender, the spider', () => {
+  const cues = beatOf(real, SPIDER, SPIDER_DOES.standsOff).cues ?? [];
+  /** The cues of the stand-off in the take, each with its tick and its sender. */
+  const sent = (ticks: readonly Heard[]) => ticks.flatMap((t) => t.events.flatMap((e) => (e.kind === 'cue' && cues.includes(e.cue) ? [{ tick: t.tick, cue: e.cue, from: e.from }] : [])));
+  /** The ticks at which a stand-off begins. */
+  const begun = (ticks: readonly Heard[]) => ticks.filter((t, i) => i > 0 && t.spider.action === STAND_OFF && ticks[i - 1].spider.action !== STAND_OFF).map((t) => t.tick);
+
+  it('One: as many of each cue as stand-offs that begin, each at its beginning and each from the spider; the step back brings none', () => {
+    expect(cues.length).toBeGreaterThan(0);
+    const offs = begun(heard);
+    const all = sent(heard);
+    expect(offs.length).toBeGreaterThan(1);
+    expect(stepBacks.length).toBeGreaterThan(0);
+    for (const id of cues) expect(all.filter((c) => c.cue === id).length).toBe(offs.length);
+    expect(all.filter((c) => c.from !== SPIDER)).toEqual([]);
+    expect(all.filter((c) => stepBacks.includes(c.tick) && !offs.includes(c.tick))).toEqual([]);
+    expect(standOffCueFaults(heard, cues, SPIDER)).toEqual([]);
+  });
+
+  it('One, broken: the take with the step back\'s row sending the cue too, as it was; and the take with one stand-off mute', () => {
+    const row = `${SPIDER}/row`;
+    const rowToo = heard.map((t) => (stepBacks.includes(t.tick) ? { ...t, events: [...t.events, ...cues.map((cue): TickEvent => ({ kind: 'cue', cue, from: row }))] } : t));
+    expect(sent(rowToo).length).toBeGreaterThan(sent(heard).length);
+    expect(standOffCueFaults(rowToo, cues, SPIDER).join('\n')).toMatch(new RegExp(`is set off by ${row}, and its one sender is ${SPIDER}`));
+    const first = begun(heard)[0];
+    const mute = heard.map((t) => (t.tick === first ? { ...t, events: t.events.filter((e) => !(e.kind === 'cue' && cues.includes(e.cue))) } : t));
+    expect(sent(mute).length).toBeLessThan(sent(heard).length);
+    expect(standOffCueFaults(mute, cues, SPIDER).join('\n')).toMatch(new RegExp(`is set off 0 times by ${SPIDER}, and once is asked`));
   });
 });
