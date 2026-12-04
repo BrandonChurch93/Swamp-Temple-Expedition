@@ -349,6 +349,23 @@ def trunk(s, part, rng):
             # can show of it. It leaves the trunk in a thick collar, turns at a few crooks with a knot at each, thins to its end, and forks; where it forks it
             # turns away from the branch it gives off. All by draws of its own stream, so that nothing else of the trunk changes; no colour is touched.
             lr = rng_for(f'{part}:limb shape:{li}')
+            # The lead's note n2480 (Dec 4, 2026, 1:21 PM MT), point 4: the limbs of take 64 read straight as sticks. The limb's line wanders between its
+            # crooks, a branch has crooks of its own and sinks more, and twigs leave the limb and its branches. Draws of a second stream, so that the
+            # crooks and the forks stay those of take 64.
+            lt = rng_for(f'{part}:limb bends:{li}'); wk = lt.random() * 71; W = LS.get('wander'); FC = LS.get('forkCrooks'); TW = LS.get('twigs'); limb_moss = LS.get('moss', 0.35)
+            def twigs(line, radii_, count):
+                mm = len(line) - 1
+                for _ in range(count):
+                    j0 = min(mm - 1, max(1, int(round(lt.uniform(*TW['atOfLength']) * mm))))
+                    al = (line[j0 + 1] - line[j0 - 1]).normalized(); fl = Vector((-al.z, 0, al.x)); fl = fl.normalized() if fl.length > 1e-6 else Vector((1, 0, 0))
+                    an = math.radians(lt.uniform(*TW['deg'])); sd_ = lt.choice((-1, 1)); lf = math.tan(math.radians(lt.uniform(*TW['upDeg'])))
+                    g0 = (al * math.cos(an) + fl * (sd_ * math.sin(an)) + Vector((0, lf, 0))).normalized()
+                    Lt = lt.uniform(*TW['lengthM']); r0 = radii_[j0] * TW['radiusOfStem']; tr = TW['rings']; bt = math.tan(math.radians(lt.uniform(*TW['bendDeg']) * lt.choice((-1, 1))))
+                    ts = Vector((-g0.z, 0, g0.x)); ts = ts.normalized() if ts.length > 1e-6 else fl
+                    tp = [line[j0] + g0 * (Lt * t / tr) + ts * (bt * Lt * max(0.0, t / tr - TW['bendAtOfLength'])) + Vector((0, -TW['droop'] * Lt * (t / tr) ** 2, 0)) for t in range(tr + 1)]
+                    trd = [max(TW['leastRadiusM'], r0 * (1 - (1 - TW['tipOfBase']) * t / tr)) for t in range(tr + 1)]
+                    tube(sh, tp, trd, segs=TW['around'], tile=T['uvTileM'], moss=limb_moss)
+                    print('LIMB', json.dumps({'part': part, 'fork': True, 'twig': True, 'pts': [[round(v, 4) for v in p] for p in tp], 'rad': [round(r_, 4) for r_ in trd]}))
             crooks = [(lr.uniform(*LS['crookAtOfLength']), math.tan(math.radians(lr.uniform(*LS['crookDeg']) * lr.choice((-1, 1)))), math.tan(math.radians(lr.uniform(*LS['crookUpDeg'])))) for _ in range(lr.randint(*LS['crooks']))]
             forks = sorted(lr.uniform(*LS['forkAtOfLength']) for _ in range(lr.randint(*LS['forks']))); fork_side = [lr.choice((-1, 1)) for _ in forks]
             crooks += [(qf, -sd * math.tan(math.radians(LS['forkTurnsLimbDeg'])), 0.0) for qf, sd in zip(forks, fork_side)]
@@ -356,6 +373,7 @@ def trunk(s, part, rng):
                 q = i / n; aside = Vector((-math.sin(a + bend * q), 0, math.cos(a + bend * q)))
                 for at_, s_, u_ in crooks:
                     past = max(0.0, q - at_) * Ln; pts[i] += aside * (s_ * past) + Vector((0, u_ * past, 0))
+                if W: pts[i] += (aside * nz(wk, q * W['waves'], 0.3) + Vector((0, W['upOfAside'] * nz(0.7, wk, q * W['waves']), 0))) * (W['ofLength'] * Ln * min(1.0, q / W['fullAtOfLength']))
                 knot = min(1.0, sum(math.exp(-((q - at_) / LS['knotOverOfLength']) ** 2) for at_, _, _ in crooks))
                 rad[i] *= (1 + LS['collar'] * clamp(1 - q / LS['collarOverOfLength']) ** 2) * (1 + LS['knot'] * knot) * (1 - LS['tipThin'] * q ** 3)
             for qf, sd in zip(forks, fork_side):
@@ -365,11 +383,18 @@ def trunk(s, part, rng):
                 Lf = Ln * (1 - qf) * lr.uniform(*LS['forkLengthOfRest']); m = LS['forkRings']; kf = lr.random() * 53
                 fp = [pts[i0] + go * (Lf * j / m) + Vector((0, -LS['forkDroop'] * Lf * (j / m) ** 2, 0)) + Vector((0.08 * nz(kf, j * 0.4, 1), 0.06 * nz(1, kf, j * 0.4), 0.08 * nz(j * 0.4, 2, kf))) * (j / m) for j in range(m + 1)]
                 fr = [rad[i0] * LS['forkRadiusOfLimb'] * (1 - (1 - LS['forkTipOfBase']) * (j / m) ** 0.8) for j in range(m + 1)]
-                tube(sh, fp, fr, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=LS.get('bark'))
+                if FC:
+                    fs = Vector((-go.z, 0, go.x)); fs = fs.normalized() if fs.length > 1e-6 else flat
+                    for at_, s_, u_ in [(lt.uniform(*FC['atOfLength']), math.tan(math.radians(lt.uniform(*FC['deg']) * lt.choice((-1, 1)))), math.tan(math.radians(lt.uniform(*FC['upDeg'])))) for _ in range(lt.randint(*FC['count']))]:
+                        for j in range(m + 1):
+                            past = max(0.0, j / m - at_) * Lf; fp[j] += fs * (s_ * past) + Vector((0, u_ * past - FC['droop'] * Lf * max(0.0, j / m - at_) ** 2, 0))
+                tube(sh, fp, fr, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=limb_moss, lump=T.get('limbLump', 0.0), rough=LS.get('bark'))
+                if TW: twigs(fp, fr, lt.randint(*TW['perFork']))
                 print('LIMB', json.dumps({'part': part, 'fork': True, 'pts': [[round(v, 4) for v in p] for p in fp], 'rad': [round(r_, 4) for r_ in fr]}))  # for a measure by code (look_builder, Dec 4, 2026, 11:40 AM MT): where a limb lies
         # limbLump (a trunk of another unit, the lead's note n2440, point 4): a limb is no true round, it has the knots and flats of the trunk it grows from.
         if LS: print('LIMB', json.dumps({'part': part, 'fork': False, 'pts': [[round(v, 4) for v in p] for p in pts], 'rad': [round(r_, 4) for r_ in rad]}))
-        tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=0.35, lump=T.get('limbLump', 0.0), rough=(LS or {}).get('bark')); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
+        if LS and LS.get('twigs'): twigs(pts, rad, lt.randint(*LS['twigs']['perLimb']))
+        tube(sh, pts, rad, segs=T.get('limbAround', 10), tile=T['uvTileM'], moss=(LS or {}).get('moss', 0.35), lump=T.get('limbLump', 0.0), rough=(LS or {}).get('bark')); LIMB_ENDS.append(pts[int(n * rng.uniform(0.35, 0.8))].copy())
         run = rng.uniform(0.5, 1.0)
         while run < Ln:
             q = run / Ln; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i)
