@@ -1449,6 +1449,8 @@ none
 - Dec 4, 2026, 3:04 AM MT: `agent/look` `f26d44c1`: a unit's table serves folders under it, `mural-paint` with its test; its four not run. Rule 9 as `main` has it: both animals leave at the boarding (MEASURED by `walk_builder`).
 - Dec 4, 2026, 3:04 AM MT: ruled on addendum 014, rule 7: `causeway.head`'s camera stays as `engine_builder` set it, on the flight's left edge at z 21.05, 2.46 m from the face; the third step is the addendum's example.
 - Dec 4, 2026, 3:05 AM MT: the spider's two cues were one doubled C13 and one rear of 4 ticks; with the lower stand every stand-off and every rear has its cue (MEASURED by `creatures_builder`).
+- Dec 4, 2026, 3:10 AM MT: compaction, the hundred-and-fifty-first. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: four pictures shared, status s2170 sent, batch 20's merge staged, taken back.
+- Dec 4, 2026, 3:20 AM MT: compaction, the hundred-and-fifty-second. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: notes n2310 sent to ten helpers; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 

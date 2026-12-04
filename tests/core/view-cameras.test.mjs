@@ -68,6 +68,12 @@ describe('the cameras of the judged views', () => {
 
 describe('the stills that sit beside a picture', () => {
   const copy = (value) => JSON.parse(JSON.stringify(value));
+  // WAITING on the hands' head on main (the lead's note n2160, Dec 4, 2026, 12:30 AM MT, point 1a): the hands'
+  // drawing on main has no `waiting` yet (it is on agent/hands 6cef4f8, commit 71f2f7f), so that the still of
+  // landing.test leaves out what waits on the hands' post too. The engine's side is held on the small world
+  // (tests/core/page.test.mjs, "a still that sits beside a picture is drawn without ..."). When that head is on
+  // main this line becomes a test of the page.
+  it.todo('landing.test keeps what waits on the hands\' post (the machete, the lantern on its hook, hands.postHook) and names it in handsLeftOut.waiting: waiting on the hands\' head on main');
   const names = Object.keys(CONFIG.views);
   const besideOf = (view) => CONFIG.views[view].beside;
 
@@ -154,6 +160,102 @@ describe('the states of the judged views', () => {
     for (const name of named) expect(states[name], name).toEqual(states[named[0]]);
     // One tick fixes the state of the world for both stills (the note of the look sample's view): both or neither.
     expect([0, judged.length]).toContain(named.length);
+  });
+});
+
+describe('the places of the stills beside no picture', () => {
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+  const none = Object.entries(CONFIG.views).filter(([, v]) => v.beside === 'none').map(([name]) => name);
+
+  it('are read from `views.<view>.place`: the plan and the heading of another view\'s camera, or x and z and a point to look at; a config without one hands on nothing', () => {
+    const bare = copy(CONFIG);
+    for (const described of Object.values(bare.views)) delete described.place;
+    const without = viewCameras(bare, LAYOUT);
+    expect('places' in without).toBe(false);
+    expect('placesWithout' in without).toBe(false);
+    const [view, second, third] = none;
+    const [beside] = Object.keys(without.cameras);
+    const camera = without.cameras[beside];
+    bare.views[view].place = { ofView: beside, note: 'a note is not read' };
+    bare.views[second].place = { p: [1.5, -2], lookAt: [0, 1, -9] };
+    bare.views[third].place = { lookAt: [0, 1, -9] };
+    const { places, placesWithout } = viewCameras(bare, LAYOUT);
+    expect(placesWithout).toEqual({});
+    expect(places).toEqual({
+      [view]: { at: [camera.p[0], camera.p[2]], look: { along: [camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]] } },
+      [second]: { at: [1.5, -2], look: { point: [0, 1, -9] } },
+      [third]: { at: null, look: { point: [0, 1, -9] } },
+    });
+  });
+
+  it('pair a view beside a picture with the walker\'s still whose place is its camera: the walker by whom such a view is lit is that still\'s, standing, with no height of the eyes; in every other view the camera is his eyes', async () => {
+    const { lightWalkerOf } = await import('../../src/core/view-camera.ts');
+    const bare = copy(CONFIG);
+    for (const described of Object.values(bare.views)) delete described.place;
+    const without = viewCameras(bare, LAYOUT);
+    expect('pairs' in without).toBe(false);
+    const [view, second] = none;
+    const [low, other] = without.handsLeftOut.filter((name) => without.cameras[name]);
+    bare.views[view].place = { ofView: low };
+    bare.views[second].place = { p: [1.5, -2] };
+    const read = viewCameras(bare, LAYOUT);
+    expect(read.pairs).toEqual({ [low]: view });
+    const camera = read.cameras[low];
+    const eyes = { p: [9, 8, 7], q: [0, 0, 0, 1] };
+    const heading = (x, z) => x * 10 + z;
+    expect(lightWalkerOf(read, low, eyes, 33, heading)).toEqual({ x: camera.p[0], z: camera.p[2], yawDeg: heading(camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]) });
+    expect(lightWalkerOf(read, other, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    expect(lightWalkerOf(without, low, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    expect(lightWalkerOf(null, low, eyes, 33, heading)).toEqual({ x: 9, z: 7, yawDeg: 33, eyesY: 8 });
+    // The config's own pairs: each view whose place is of a view beside a picture, and a pair names one state and one tick.
+    const own = viewCameras(CONFIG, LAYOUT);
+    const named = Object.entries(CONFIG.views).filter(([, v]) => v.place?.ofView !== undefined);
+    expect(named.length).toBeGreaterThan(0);
+    expect(own.pairs).toEqual(Object.fromEntries(named.map(([name, v]) => [v.place.ofView, name])));
+    for (const [beside, walker] of Object.entries(own.pairs)) expect(own.states[beside], `${beside} and ${walker}`).toEqual(own.states[walker]);
+  });
+
+  it('say why a place cannot be read: on a view beside a picture, of a view without a camera, with both ways at once, with numbers that are none, with nothing in it', () => {
+    const odd = copy(CONFIG);
+    for (const described of Object.values(odd.views)) delete described.place;
+    const [beside] = Object.keys(viewCameras(odd, LAYOUT).cameras);
+    const [a, b, c, d, e, f] = none;
+    odd.views[beside].place = { p: [0, 0] };
+    odd.views[a].place = { ofView: b };
+    odd.views[b].place = { ofView: beside, p: [0, 0] };
+    odd.views[c].place = { p: [0, 0, 0] };
+    odd.views[d].place = { lookAt: [0, 0] };
+    odd.views[e].place = {};
+    odd.views[f].place = 'here';
+    const { places, placesWithout } = viewCameras(odd, LAYOUT);
+    expect(places).toEqual({});
+    expect(placesWithout[beside]).toMatch(/drawn from a camera of the layout, beside its picture/);
+    expect(placesWithout[a]).toMatch(/has no camera of the layout/);
+    expect(placesWithout[b]).toMatch(/`ofView` together with `p` or `lookAt`/);
+    expect(placesWithout[c]).toMatch(/not two numbers, x and z/);
+    expect(placesWithout[d]).toMatch(/not three numbers/);
+    expect(placesWithout[e]).toMatch(/names neither/);
+    expect(placesWithout[f]).toMatch(/no object/);
+  });
+
+  it('of the config are all readable; every view beside no picture names a state, each with a note, and no view beside a picture names a place', () => {
+    const { places, placesWithout, states, handsLeftOut } = viewCameras(CONFIG, LAYOUT);
+    expect(placesWithout).toEqual({});
+    expect(none.length).toBeGreaterThan(0);
+    for (const view of none) {
+      expect(states[view], view).toBeDefined();
+      expect(CONFIG.views[view].state.note, view).toEqual(expect.stringMatching(/\S/));
+      if (CONFIG.views[view].place) expect(CONFIG.views[view].place.note, view).toEqual(expect.stringMatching(/\S/));
+    }
+    for (const view of Object.keys(places)) {
+      expect(none).toContain(view);
+      expect(handsLeftOut).not.toContain(view);
+    }
+    // A view whose words name the place of another view's camera reads that camera, by code.
+    for (const [view, described] of Object.entries(CONFIG.views)) {
+      const named = /^the place in plan, the heading, the state and the tick of (\S+),/.exec(described.camera);
+      if (named) expect(described.place?.ofView, view).toBe(named[1]);
+    }
   });
 });
 
