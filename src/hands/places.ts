@@ -110,10 +110,15 @@ export function postHook(world: World, tool: ToolRow): PostHook | null {
   return { centre: [at.solid.centre[0] + fx * out, under + n.postHookM[1] / 2, at.solid.centre[2] + fz * out], size: [n.postHookM[0], n.postHookM[1], n.postHookM[2]], turnYDeg };
 }
 
-/** The walker's body as the riding places read it: the feet, and the heading of the head on the plan. */
-export interface Body { feet: Vec3; yawDeg: number }
+/**
+ * The walker's body as the riding places and the arm read it: the feet, the heading of the head on the plan, and
+ * how high his eyes are over his feet at this tick (`eyesUpM`). Standing, that is walk.eyeHeightM; ducked or
+ * crouched it is less, and the arm's elbow and shoulder come down with it (./rig.ts; the lead's note n2180 of
+ * Dec 4, 2026, point 1).
+ */
+export interface Body { feet: Vec3; yawDeg: number; eyesUpM: number }
 
-export const bodyOf = (walker: { feet: Vec3; head: Pose }): Body => ({ feet: [walker.feet[0], walker.feet[1], walker.feet[2]], yawDeg: yawOf(walker.head.q) });
+export const bodyOf = (walker: { feet: Vec3; head: Pose }): Body => ({ feet: [walker.feet[0], walker.feet[1], walker.feet[2]], yawDeg: yawOf(walker.head.q), eyesUpM: walker.head.p[1] - walker.feet[1] });
 
 /** The side of a hand on the body: +1 to the walker's right, -1 to his left. */
 export const sideOf = (hand: HandName): number => ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1);
