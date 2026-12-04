@@ -910,12 +910,22 @@
     "crossing.test": {
       "unit": "crossing",
       "camera": "world/layout.json, the camera of S03",
-      "beside": "S03"
+      "beside": "S03",
+      "state": {
+        "preset": "crossing",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S03). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "causeway.test": {
       "unit": "causeway",
       "camera": "world/layout.json, the camera of S04",
-      "beside": "S04"
+      "beside": "S04",
+      "state": {
+        "preset": "causeway",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `causeway` at tick 0, with the config's seed and no inputs: the same state as views.causeway.head.state. To be checked beside its picture (S04). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "causeway.head": {
       "unit": "causeway",
@@ -924,6 +934,23 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "causeway",
+        "tick": 0,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `causeway` is where the performer's path comes out of the water onto the flight (world/layout.json, area 3, path point 0): the thick vines are uncut and the snake still lies on the near left head, so the head and its roots stand as the walker first comes to them. In the performer's whole take the walker enters the causeway at tick 7755 (MEASURED from out/work/walk/whole.inputs.take.json). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
+      "place": {
+        "p": [
+          -1.2,
+          20
+        ],
+        "lookAt": [
+          -3.4,
+          1.9,
+          19.5
+        ],
+        "note": "`p` is x and z of a place at the top of the flight, beside the left wing of the head platform, where the walker can stand; `lookAt` is the middle of the front of the solid `Near left head (wrapped in roots)` of world/layout.json (centre [-3.4, 1.9, 18.6], 1.8 deep), the head made from T-G. In plan the place lies 2.2 m from that point, under the 2.5 m the view's `camera` allows. STATED, not seen in a still yet: that the head's face is its front towards the flight. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "S04",
         "T-G"
@@ -933,12 +960,22 @@
     "gate.test": {
       "unit": "gate",
       "camera": "world/layout.json, the camera of S05",
-      "beside": "S05"
+      "beside": "S05",
+      "state": {
+        "preset": "gate",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `gate` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S05). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "logrun.test": {
       "unit": "logrun",
       "camera": "world/layout.json, the camera of S06",
-      "beside": "S06"
+      "beside": "S06",
+      "state": {
+        "preset": "logrun",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "roots.test": {
       "unit": "roots",
@@ -958,6 +995,15 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "roots",
+        "tick": 0,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `roots` puts the walker at the mouth of the root hall (world/layout.json, the first path point of its area): the webs hang whole and the spider sits in them at the far end, so the hall shows as the walker first sees it. In the performer's whole take the walker enters the root hall at tick 16732 (MEASURED from out/work/walk/whole.inputs.take.json). roots.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
+      "place": {
+        "ofView": "roots.test",
+        "note": "The place in plan and the heading of the camera of roots.test, read by code from world/layout.json (src/build/view-cameras.ts): a walker stands there, at walk.eyeHeightM over the floor, and looks straight ahead. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "S07",
         "S08"
@@ -967,22 +1013,42 @@
     "flooded.test": {
       "unit": "flooded",
       "camera": "world/layout.json, the camera of S09",
-      "beside": "S09"
+      "beside": "S09",
+      "state": {
+        "preset": "flooded",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S09). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "sideroom.test": {
       "unit": "sideroom",
       "camera": "world/layout.json, the camera of S11",
-      "beside": "S11"
+      "beside": "S11",
+      "state": {
+        "preset": "sideroom",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `sideroom` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S11). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "heart.test": {
       "unit": "heart",
       "camera": "world/layout.json, the camera of S12",
-      "beside": "S12"
+      "beside": "S12",
+      "state": {
+        "preset": "heart",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `heart` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S12). Added Dec 4, 2026, 1:13 AM MT."
+      }
     },
     "escape.test": {
       "unit": "escape",
       "camera": "world/layout.json, the camera of S13",
       "beside": "S13",
+      "state": {
+        "preset": "setback.escape.hallDoor",
+        "tick": 0,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; escape.walker is judged by every other critic."
     },
     "escape.walker": {
@@ -992,6 +1058,15 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "setback.escape.hallDoor",
+        "tick": 0,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the escape at the door of the root hall: the idol is in the walker's hand, the tools ride, and the water rises behind him, so the hall shows as it is on the way out. In the performer's whole take the escape begins at tick 33123 (MEASURED from out/work/walk/whole.inputs.take.json); UNKNOWN: the tick at which he reaches this door. escape.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
+      "place": {
+        "ofView": "escape.test",
+        "note": "The place in plan and the heading of the camera of escape.test, read by code from world/layout.json (src/build/view-cameras.ts): a walker stands there, at walk.eyeHeightM over the floor, and looks straight ahead. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "S13",
         "S14"
@@ -1005,6 +1080,19 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "setback.boardwalk.end",
+        "tick": 479,
+        "note": "The state of boardwalk.test and boardwalk.look, and their tick: the walker stands at his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]), the last tick of his 8 s stop there, and the alligator glides on its line below the end of the deck. One state for the three views, so that the animal is judged in the frame the look sample is judged in. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
+      "place": {
+        "lookAt": [
+          0,
+          -1.2,
+          39
+        ],
+        "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is a point on the water (the boardwalk's water_level_y of world/layout.json) on the walker's line, 1.6 m past his stop: the water just past the end of the deck, as the view's `camera` asks. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "S02",
         "T-F"
@@ -1015,6 +1103,11 @@
       "unit": "spider",
       "camera": "world/layout.json, the camera of S08",
       "beside": "S08",
+      "state": {
+        "preset": "setback.roots.cutWebs",
+        "tick": 120,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.roots.cutWebs` at tick 120, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.spider.walker.state), not the preset `roots`; which state and tick show the spider as S08 has it the lead asks of creatures_builder, and when it is named both views of the pair move to it together. To be checked beside its picture (S08). Added Dec 4, 2026, 1:13 AM MT."
+      },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
     },
     "spider.walker": {
@@ -1024,6 +1117,15 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "setback.roots.cutWebs",
+        "tick": 120,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the root hall after the webs are cut: the spider drops from tick 90 and from about tick 120 it waits in the open, on the floor of the hall, where a walker's still shows it whole. With the preset `roots` it would sit in its webs at the far end and the still would be the one of roots.walker. spider.test names no state of its own. UNKNOWN: the tick of this moment in the performer's whole take. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
+      "place": {
+        "ofView": "spider.test",
+        "note": "The place in plan and the heading of the camera of spider.test, read by code from world/layout.json (src/build/view-cameras.ts): a walker stands there, at walk.eyeHeightM over the floor, and looks straight ahead. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "S08",
         "T-E"
@@ -1037,6 +1139,11 @@
       "tier": "film",
       "format": "formats.sceneStill",
       "beside": "none",
+      "state": {
+        "preset": "boardwalk",
+        "tick": 0,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2503 (MEASURED from out/work/walk/whole.inputs.take.json). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+      },
       "lookTargets": [
         "T-A",
         "T-B"
@@ -1689,19 +1796,19 @@
       },
       "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune.",
       "arm": {
-        "elbowBelowEyesM": 0.45,
-        "elbowToSideM": 0.19,
-        "elbowBehindM": 0.6,
+        "elbowBelowEyesM": 0.7,
+        "elbowToSideM": 0.45,
+        "elbowBehindM": 0.45,
         "shoulderToSideM": 0.19,
         "shoulderToSideMNote": "The walker's shoulder, from the body's middle to the hand's own side, in metres (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2, and its word of 10:58 PM MT, note n2140, point 5): the upper arm of each hand hangs from it. A grown man's measure, the builder's starting number (addendum 005, rule 23). Read by src/hands/rig.ts (shoulderOf).",
         "shoulderBelowEyesM": 0.2,
-        "shoulderBelowEyesMNote": "The walker's shoulder, under his eyes (walk.eyeHeightM above his feet), in metres. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
+        "shoulderBelowEyesMNote": "The walker's shoulder, under his eyes where they are at the tick (walk.eyeHeightM above his feet while he stands, lower while he ducks or crouches), in metres. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
         "shoulderBehindM": 0.05,
         "shoulderBehindMNote": "The walker's shoulder, behind the body's middle, in metres: the eyes stand a little ahead of the shoulders. The builder's starting number. Read by src/hands/rig.ts (shoulderOf).",
         "upperArmM": 0.3,
         "upperArmMNote": "The length of the walker's upper arm, from the shoulder to the elbow, in metres. The forearm's length is the file's own (src/hands/skin.json, arm.elbow). Where a wrist stands farther from the shoulder than the two lengths together, the arm is drawn straight (the lead's word, note n2140, point 5), along the line from the wrist to the point behind the walker that the three keys above give, as it was drawn before it had an elbow; between the longer of the two lengths and their sum it straightens by degrees. A grown man's measure, the builder's starting number. Read by src/hands/rig.ts (elbowAt)."
       },
-      "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes (walk.eyeHeightM above the feet), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). CHOSEN by the builder of src/hands/, MEASURED over the whole take on Dec 3, 2026: of 32 places tried, each with two lengths of forearm, only the four that lie 0.6 m behind and 0.45 m below (the farthest tried each way) keep the arm's end out of the frame at every tick and the arm from coming in at the top at every tick; of their two widths the nearer to the body is taken. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
+      "armNote": "The walker's arm behind each hand (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 3): the forearm of each hand aims at an elbow below the eyes on the hand's own side, for both hands and in every hold. The elbow is one place on the body: elbowBelowEyesM under the eyes where they are at the tick (walk.eyeHeightM above the feet while he stands, lower while he ducks or crouches: the lead's note n2180 of Dec 4, 2026, point 1; src/hands/duck.test.ts), elbowToSideM from the body's middle to the hand's side, elbowBehindM behind the body's middle, drawn back as an arm at rest holds it. Read by src/hands/rig.ts (elbowOf), which turns the forearm's bone toward it; the forearm of the file runs on past it so that its end is never in the frame (src/hands/arm.test.ts). First CHOSEN by the builder of src/hands/ on Dec 3, 2026, while the arm had no elbow of its own: 0.45 m below, 0.19 m to the side, 0.6 m behind. MOVED on Dec 4, 2026 (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3, way (b): the forearm lay across the view as one broad straight shape) to 0.7 m below, 0.45 m to the side and 0.45 m behind, so that the forearm comes into the view from its lower corner at a slant and less of its length crosses the view; the arm now has an elbow of its own (the four keys under these), and this place is what an arm held out straightens toward. MEASURED over the whole take on Dec 4, 2026, with the files of hand take 34: at these three numbers the arm's end is in the frame at no tick (src/hands/arm.test.ts); 0.3 m behind in their place leaves it in the frame at 3 ticks with the shoulder 0.3 m under the eyes and at none with it 0.2 m under them, and 0.15 m behind, with the shoulder 0.3 m under them, at 5 ticks; 0.45 m behind is taken for its margin. Each is the build's starting number (addendum 005, rule 23), set in Phase 3.",
       "lighterModels": {
         "rough": {
           "handRight": "models/hands/hand-right.rough.glb",
@@ -1898,7 +2005,7 @@
         "fallCurlUpM": 0.5,
         "fallCurlUpMNote": "How high above the middle of the body the curled feet lie, in metres: 0.5 (0.3 before) draws the feet up over the body, so that the legs lie 1.455 m wide and not 1.88 m. The build's starting number (addendum 005, rule 23); the number allowed by the lead's note n2185 of Dec 4, 2026.",
         "fallAsideM": 1.4,
-        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.364 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
+        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.327 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
         "tremorM": 0.004,
         "tremorMNote": "How far the body shakes up and down while it holds a pose (reared, standing off, flinching), in metres: a hold is never only a slow sway (kit/03-METHOD.md, The creatures, point 2 of the list). The build's starting number (addendum 005, rule 23), free to tune.",
         "tremorDegrees": 0.5,
