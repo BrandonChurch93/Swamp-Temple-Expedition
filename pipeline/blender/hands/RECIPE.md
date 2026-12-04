@@ -4,10 +4,13 @@ What this recipe is for: `public/models/hands/hand-right.glb` and `public/models
 
 ## The hand (`hand-right.glb`, `hand-left.glb`)
 
+Handed in from the branch `agent/hands-bake` at `8994717` (hand take 13), Dec 3, 2026, 5:21 PM MT: take 12 with the arm run on, by the lead's word of Dec 3, 2026, 4:46 PM MT.
+
 - One skin over a skeleton of 17 bones (the palm, the wrist with the forearm's stub, three bones for each finger, three for the thumb, whose base is free). The file's frame: metres, +y up, the wrist at the origin, the fingers toward -z, the back of the hand up.
 - The shape: lofts of the palm, each finger and the thumb, the ball of the thumb, the heel of the hand and the web to the forefinger, joined into one skin by a remesh; then the relief by moving its points: the domes of the knuckles and the valleys between them, the tendons on the back, the folds at each joint and across the palm, the hollow of the palm, the pads of the fingers, the nails as sunk plates, the bone and the cords at the wrist. Then it is thinned, unwrapped (`TEXCOORD_0`) and weighed to its bones by script. The sizes come from `hands.build.handSizeM` of the config; the shares of each part stand in `proportions.json` beside the script.
 - The masks: `COLOR_0` is the look's (red: moss, 0; green: wet, 0; blue: how open the skin is, lower in the folds and hollows). The one material is named `walker-skin`; the look puts the surface on by that name. `TANGENT` is in the file.
 - The poses: open, and shut round a rod of `hands.build.macheteGripM` laid across the palm, each finger bent joint after joint until it lies on the rod. Both are written beside the file as the turn of every bone in its parent's frame; `src/hands/skin.json` carries them, and `src/hands/rig.ts` sets each bone between the two from the state at every tick. No action is inside the file.
+- The forearm: one tapering form from the heel of the hand on, which runs on straight to 0.9 m behind the wrist (`forearm.stations` of `proportions.json`), so that its end lies outside the walker's view at every tick of the whole take; `handin.py` reads the end's points from the file's bytes and writes them, with the turns at rest of the two bones that carry the forearm, into `src/hands/skin.json` (`arm`), and `src/hands/arm.test.ts` holds them outside his view. The triangles that carry the least shape are folded away to 0.2 of the skin (`skin.keep01`).
 - The left hand is the right hand's file mirrored by `mirror.py` (every place, normal, tangent and bone), not a mirrored pose: a mirrored pose would turn the faces inside out.
 
 ## The machete, its sheath, the lantern (`machete.glb`, `sheath.glb`, `lantern.glb`)

@@ -819,6 +819,11 @@
         "T-A",
         "T-B"
       ],
+      "build": {
+        "note": "What the hands' unit hands to the look by name (src/hands/). Each key here is the build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of src/hands/.",
+        "models": "public/models/hands/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/hands/built.ts, src/hands/rig.ts): the files it names lie in its own folder, the two hands and the things they hold, written by the bake that pipeline/blender/hands/RECIPE.md names; under maps the colour sheets beside the files by material name. A path, no number. The build's starting number (addendum 005, rule 23), set in Phase 3 by the builder of src/hands/ on the lead's word of Dec 3, 2026, 4:21 PM MT (note n1630, point 3)."
+      },
       "pending": []
     }
   },
