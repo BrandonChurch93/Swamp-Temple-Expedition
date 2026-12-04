@@ -3330,7 +3330,7 @@
      "turn_y_deg": 0,
      "moves": false,
      "basis": "ESTIMATED",
-     "note": ""
+     "note": "Ninth pass (addendum 014): the slot between this box and \"Right wall, upper, far\", at z -18 to -17, is no opening. It lies behind the vault's courses and no light comes in through it. The gap is the void \"Gap high in the right wall\"."
     },
     {
      "name": "Right wall, upper, far",
@@ -3881,7 +3881,7 @@
      "turn_y_deg": 30,
      "moves": false,
      "basis": "ESTIMATED",
-     "note": "About 12 in all, up to 0.12 thick; the path steps over them."
+     "note": "About 12 in all, up to 0.12 thick; the path steps over them. Ninth pass (addendum 014): this box is a start. The roots are laid by picture 07, where 4 to 5 run from the left wall's roots over the floor to about x -0.1 at z -16.2 (ESTIMATED), and the floor under the gap's bright patch stays bare."
     },
     {
      "name": "Webs across the far end",
@@ -4052,11 +4052,11 @@
      "name": "Gap high in the right wall",
      "p": [
       2.9,
-      5.4,
-      -17.5
+      2.72,
+      -18.05
      ],
      "state": "sun shaft",
-     "note": "Slants down to the left; bright patch about 2 m long on the floor near (0.6, 0, -17.5)."
+     "note": "Comes in through the void of the same name and slants down to the left and toward the entry. Bright patch about 0.9 m long on the floor near (0.35, 0, -16.95), ESTIMATED from picture 07 (ninth pass, addendum 014)."
     },
     {
      "name": "Hole in the roof above the webs",
@@ -8089,7 +8089,8 @@
    "Fifth pass, Dec 2, 2026, 1:20 AM MT: the spider fight is at the near end of the hall (walker z -16.0, spider z -18.5); the logs are passed in one go and the set-back point is just inside the round door; the escape has one set-back point for each room and the water catches at the eyes; the round door follows the walker; two alligators in the escape; the escape inside keeps the last daylight.",
    "Sixth pass, Dec 3, 2026, 5:40 AM MT: the walker steps onto the boardwalk 0.28 m further right, clear of the dock post; the alligator's line on the way in is re-laid clear of every trunk and post and crosses the axis 2.0 m past the broken end; the solid \"Trunk, boardwalk right\" of area 2 stands 4.2 m further right, and the boat's line out is re-laid so that the boat clears every trunk; the two lines of the scatter are re-laid inside the water of the crossing, and the big one is the one on the right; the stone disc lies on the eighth step of the flight. The way in is 0.009 m shorter, 138.84 m, which reads 138.8 to one decimal where 138.85 read 138.9. No time of the walk changed, and no other length.",
    "Seventh pass, Dec 3, 2026, 2:38 PM MT: the wave starts at z 0.0 (centre [0, -0.575, -0.75], travel [0, 0, 66.0]) when the boat leaves the flight, passing picture 14's moment 12.0 m off the boat's temple-side end and reaching the boat after the 6 s look back ends; the sinking note is mended (top of the front, y 5.5, is 3.3 m under at 10 m down); \"Webs across the far end\" is 5.0 m wide across the full hall; three path points in the flooded room (area 7 index 7, area 9 indices 3 and 4) move clear of every wall and carved head (way in 138.79 m, escape on foot 72.58 m; both one-decimal figures unchanged); area 1 extends to z 90 with \"line_in\" on the flat boat (8.0 m glide to the dock) and \"line_before\" on the alligator (14.6 m wake behind the boat).",
-   "Eighth pass, Dec 3, 2026, 6:31 PM MT: \"Fallen branch across the planks\" (area 2) is laid where picture 02 has it, on the deck at the broken end: centre [-0.19, -0.64, 40.36], size [1.13, 0.12, 0.12], turned 33.4 (it was centre [-0.2, -0.64, 41.3], size [3.0, 0.12, 0.12], turned 20). Of the inventory's ESTIMATED 3 m, 1.13 m is laid; the foot that comes up from the water at the deck's left edge is not laid. The note of \"Loose plank standing on end at the break\" is put right: LOOK shows a split plank floating left of the deck's end, and it is not laid. No path point, line, camera or other solid changes."
+   "Eighth pass, Dec 3, 2026, 6:31 PM MT: \"Fallen branch across the planks\" (area 2) is laid where picture 02 has it, on the deck at the broken end: centre [-0.19, -0.64, 40.36], size [1.13, 0.12, 0.12], turned 33.4 (it was centre [-0.2, -0.64, 41.3], size [3.0, 0.12, 0.12], turned 20). Of the inventory's ESTIMATED 3 m, 1.13 m is laid; the foot that comes up from the water at the deck's left edge is not laid. The note of \"Loose plank standing on end at the break\" is put right: LOOK shows a split plank floating left of the deck's end, and it is not laid. No path point, line, camera or other solid changes.",
+   "Ninth pass, Dec 3, 2026, 8:27 PM MT: in the hall of roots (area 6) the fire \"Gap high in the right wall\" stands at the centre of the void of the same name, p [2.9, 2.72, -18.05] (it was [2.9, 5.4, -17.5]), where pictures 07 and 08 have the opening. Its note has the bright patch about 0.9 m long near (0.35, 0, -16.95); it had about 2 m near (0.6, 0, -17.5). The slot between the two upper boxes of the right wall is no opening, by the note of \"Right wall, upper, near\". The box of \"Roots sprawling over the floor on the path\" is a start, by its note: the roots are laid by picture 07 and the floor under the patch stays bare. differences stays 9. No box, path point, line or camera moves."
   ]
  },
  "differences": [

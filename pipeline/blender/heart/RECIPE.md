@@ -1,0 +1,44 @@
+# The crown of the giant tree of the heart: how its file is made again
+
+Written Dec 3, 2026, 4:05 PM MT, by `scenes_far_builder`. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
+
+A stand-in until the lead has judged it (the lead's ruling of Dec 3, 2026, 3:27 PM MT). The manager ruled since (Dec 3, 2026, 5:04 PM MT; the lead's note of 5:28 PM MT): "`LOOK` is no target for the heart's crown"; the crown's targets are the pictures the config names for the unit (`units.heart.keys`). The script and take 6's file are left as they are, so that the file is made again from the commit named below. The page draws the crown as one grey stand-in (`src/scenes/heart/crown.ts`); the made file is not handed to the page yet. The made files lie in `public/models/heart/` with their table `models.json` (the config's `units.heart.build.models`), with a row in `ASSETS.md`, on the lead's word of Dec 3, 2026, 4:21 PM MT; this recipe lies here, and the script only on the bake branch.
+
+## Where the script lies
+
+The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-far-bake`, which is never merged into `main`:
+
+- branch `agent/scenes-far-bake`, commit `c58d7b0` (take 6: the leaves as many small flat pieces on twigs; take 5 was `a497a58` with the shape numbers of `9c4a423`, take 4 `ef8d4a1`)
+- `pipeline/blender/heart/build.py`: the script
+- `pipeline/blender/heart/shapes.json`: every shape number the script uses, each the build's starting number, and the three shares read off `LOOK`, named ESTIMATED (read before the manager's ruling; they stand as the build's starting numbers and rest on no target)
+
+## What it reads
+
+`config/showcase.json` (the seed, the path of the layout, the path of `LOOK` among the keys, the views), `world/layout.json` (the heart's area, its tallest tree as the trunk, the camera of `LOOK`; for a working render the rough solids of the outside areas and the sun) and `config/look.json` (the fog and the sky, for a working render only). It opens no picture.
+
+## Where the crown's top, width and lower edge come from
+
+- Top: the top of the layout's trunk, which is the top of the heart's bounds. The layout's note on the trunk says that height is CHOSEN so that the crown shows above the temple front from the causeway.
+- Width and lower edge: the build's starting numbers. Before the manager's ruling of Dec 3, 2026, 5:04 PM MT they were read off `LOOK` by eye, unmarked, as three shares of the frame (`crown.inLook` in `shapes.json`: left and right of the width, the lowest leaves from the top; ESTIMATED), and carried by the camera the layout gives `LOOK` to the upright plane through the trunk's axis. The script writes what that gives, in metres, into `models.json` (`crown`), with what it then built (`crown.built`). Since that ruling `LOOK` is no target for them. MEASURED by code from the layout (Dec 3, 2026): the camera of the unit's judged view (`views.heart.test`, the camera of `S12`) sees the trunk only up to about y 2.6 m on the trunk's axis, so that picture gives neither the width nor the lower edge; where they come from next is the lead's to rule.
+- No point and no solid of the layout moves. The crown is no solid: it stops nobody.
+
+## The command
+
+Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`), unpacked outside the repo. On the bake branch:
+
+```
+blender -b --python pipeline/blender/heart/build.py -- --out <folder>
+```
+
+`--render <png> --view <a view of the config>` adds a plain render at that view's camera, and `--alone 1` one of the trunk and the crown alone, for a working look only.
+
+MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the same bytes of the crown's file. MEASURED (Dec 3, 2026, 4:25 PM MT), on take 5: of three runs on one machine two wrote the same bytes (sha256 `c7987318882576d3b982b50b7e2d4e176861f732e53bea285a1c3f29c489704a`) and one wrote other bytes of the same length (3,369,884), with the same triangles and the same measures in the table. So a second bake is not always the same bytes; why is UNKNOWN. MEASURED (Dec 3, 2026, 4:44 PM MT), on take 6, the file kept now: two runs wrote the same bytes (sha256 `ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce`). The table holds each file's sha256.
+
+## What it writes
+
+- `models.json`: the table. The file of the part with its material names, its triangles, its bytes and its sha256; `maps`, empty (the crown has no map); and `crown`: the top, the lower edge, the width, left and right, in the frame of `world/layout.json`, with what was built.
+- `giant-tree-of-the-heart-crown.glb`: binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose: the limbs from the trunk's upper part, sprays of small flat leaf pieces on twigs, and short strands of moss. The leaf pieces are flat and are seen from both sides. The trunk itself is the layout's and is not in the file.
+
+## What this file is not
+
+A shape with no surface of its own: the surfaces, the light and the fog are `look_builder`'s. It is not judged, and nothing in the page shows it.

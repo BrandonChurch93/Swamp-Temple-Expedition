@@ -51,6 +51,8 @@ export interface Seen {
   pictures: number;
   lastTick: number | null;
   frames: number;
+  /** For each frame the look was told of before its samples: the tier's name and the count of samples it was handed. */
+  tiers: [string, number][];
   samples: number;
   views: (string | null)[];
   groups: (string | null)[];
@@ -73,7 +75,7 @@ export function smallLookOf(address: URLSearchParams): LookHook {
   if (far) lights[far] = { kind: 'far', to: [1, 0.5, 1], colour: [1, 1, 1], strength: 3 };
   if (dome) lights[dome] = { kind: 'dome', above: [1, 1, 1], below: [0.2, 0.2, 0.2], strength: 1 };
   if (point) lights[point] = { kind: 'point', at: [SMALL_MODEL.at[0], SMALL_MODEL.at[1], SMALL_MODEL.at[2] + 0.5], colour: [1, 1, 1], strength: 2, reachM: 3 };
-  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [] };
+  const seen: Seen = { pictures: 0, lastTick: null, frames: 0, tiers: [], samples: 0, views: [], groups: [], dressed: [], things: [], airReads: [], wordsShown: [] };
   (globalThis as unknown as Record<string, unknown>)[LOOK_SEEN] = seen;
   const look: { -readonly [K in keyof LookHook]: LookHook[K] } = { lights: () => lights };
   if (address.has(LOOK_WORD.grade)) look.grade = { exposure: Number(address.get(LOOK_WORD.grade)), shadowTint: [1, 1, 1], highlightTint: [1, 1, 1], saturation: 1, contrast: 1, vignette: 0 };
@@ -87,8 +89,9 @@ export function smallLookOf(address: URLSearchParams): LookHook {
       seen.pictures += 1;
       seen.lastTick = (picture as { tick?: number }).tick ?? null;
     };
-    look.beginFrame = () => {
+    look.beginFrame = (_frame, _seconds, tierSamples, tier) => {
       seen.frames += 1;
+      seen.tiers.push([tier, tierSamples]);
     };
     look.drawSample = (ctx, scene) => {
       seen.samples += 1;

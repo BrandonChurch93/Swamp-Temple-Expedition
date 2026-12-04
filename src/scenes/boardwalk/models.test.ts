@@ -9,12 +9,13 @@ import { builtModels, modelsFolder, type ModelTable } from './models.ts';
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size: number[]; turn_y_deg?: number }
-interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[] }
+interface Camera { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }
+interface Area { unit?: string; floor_y: number; water_level_y: number; solids: Solid[]; path: { p: number[] }[]; cameras: Camera[] }
 interface Shaft { name: string; lands: number[]; radiusM: number; gap: number[]; in: string }
 interface Gaps { part: string; sun: number[]; bounds: { x: number[]; z: number[]; roofY: number }; shafts: Shaft[] }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string } }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; walk: { bodyWidthM: number; eyeHeightM: number }; world: { layout: { path: string } }; units: Record<string, { build: { models: string; noStop?: string[] } }>; views: Record<string, { unit: string; beside: string }>; keys: Record<string, { now: string }> }>('config', 'showcase.json');
 const layout = json<{ areas: Area[]; sun: { on_arrival: { direction_to_sun: number[] } } }>(config.world.layout.path);
 const area = layout.areas.filter((a) => a.unit === UNIT)[0];
 const tablePath = config.units[UNIT].build.models;
@@ -162,6 +163,37 @@ describe('the built models of the boardwalk', () => {
     expect(lying).toBeGreaterThan(1);
   });
 
+  it('lays the lengths that fell onto the planks apart: the wood of no two of them meets, and none meets a thing the layout lays across the planks', () => {
+    // LOOK has single bent lengths lying apart (the lead, Dec 3, 2026, 3:08 PM MT): none runs through another or through the fallen branch.
+    const apartM = 0.02;
+    const wood = (material: string): boolean => table.maps[material]?.alpha !== true;
+    const lying: { node: string; points: number[][] }[] = [];
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
+        if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        lying.push({ node: node.node, points: pointsOf(glb, node.node, wood) });
+      }
+    }
+    expect(lying.length).toBeGreaterThan(2);
+    const least = (a: number[][], b: number[][]): number => {
+      let d = Infinity;
+      for (const p of a) for (const q of b) d = Math.min(d, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2);
+      return Math.sqrt(d);
+    };
+    for (let i = 0; i < lying.length; i += 1) for (let j = i + 1; j < lying.length; j += 1) {
+      expect(least(lying[i].points, lying[j].points), `${lying[i].node} and ${lying[j].node}`).toBeGreaterThan(apartM);
+    }
+    const laid = area.solids.filter((solid) => solid.kind === 'prop').map((solid) => table.parts.find((row) => row.part === `${UNIT}.${slug(solid.name)}` && row.nodes === undefined)).filter((row) => row !== undefined);
+    expect(laid.length).toBeGreaterThan(0);
+    for (const row of laid) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const points = (glb.json.scenes?.[glb.json.scene ?? 0]?.nodes ?? []).flatMap((index: number) => pointsOf(glb, (glb.json.nodes ?? [])[index]?.name ?? ''));
+      expect(points.length, row.file).toBeGreaterThan(0);
+      for (const length of lying) expect(least(length.points, points), `${length.node} and ${row.file}`).toBeGreaterThan(apartM);
+    }
+  });
+
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each map it names', () => {
     const kit = readFileSync(resolve(ROOT, 'kit', '02-SUBJECT.md'), 'utf8');
     const section = kit.slice(kit.indexOf('\n## Materials'));
@@ -291,6 +323,36 @@ describe('the built models of the boardwalk', () => {
     expect(nearest).toBeGreaterThan(half);
   });
 
+  it('shows the two thick cut stubs in a view of the unit, one at each side of the way: the bark of both hangs whole inside the frame of the layout\'s camera of one picture the unit is judged beside', () => {
+    // LOOK has two short cut log ends hanging from the lianas at the top of its frame (the lead, Dec 3, 2026, 3:08 and 4:21 PM MT).
+    // The cameras are the layout's, of the pictures the views of this unit are judged beside. The bark is the surface the trunks wear.
+    const cameras = Object.values(config.views).filter((v) => v.unit === UNIT).map((view) => area.cameras.filter((c) => c.picture === config.keys[view.beside].now)[0]);
+    expect(cameras.length).toBeGreaterThan(0);
+    const tree = area.solids.filter((solid) => solid.kind === 'tree')[0];
+    const bark = table.parts.filter((part) => part.part === `${UNIT}.${slug(tree.name)}`)[0].materials[0];
+    const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (a: number[]): number[] => a.map((v) => v / Math.hypot(...a));
+    const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const outside = (camera: Camera, points: number[][]): number => {
+      const ahead = unit(sub(camera.look_at, camera.p)); const right = unit(cross(ahead, [0, 1, 0])); const up = cross(right, ahead);
+      const half = Math.tan((camera.vfov_deg / 2) * Math.PI / 180); const wide = half * camera.picture_size[0] / camera.picture_size[1];
+      return points.filter((p) => { const d = sub(p, camera.p); const z = dot(d, ahead); return !(z > 0 && Math.abs(dot(d, up)) <= z * half && Math.abs(dot(d, right)) <= z * wide); }).length;
+    };
+    for (const row of table.parts.filter((part) => part.nodes !== undefined)) {
+      const glb = readGlb(resolve(ROOT, folder, row.file));
+      const curtain = area.solids.filter((solid) => `${UNIT}.${slug(solid.name)}` === row.part)[0];
+      const stubs = (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')
+        .map((n) => ({ node: n.node, points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
+        .map((s) => ({ ...s, x: s.points.reduce((sum, p) => sum + p[0], 0) / s.points.length - curtain.centre[0] }));
+      // The one nearest the walker's way at each side: the stub LOOK shows there.
+      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0]);
+      for (const stub of two) expect(stub, `${row.file}: a stub that wears bark at each side`).not.toBeUndefined();
+      const left = cameras.map((camera) => two.map((stub) => `${stub.node}: ${outside(camera, stub.points)} of ${stub.points.length} points outside`).join('; '));
+      expect(cameras.some((camera) => two.every((stub) => outside(camera, stub.points) === 0)), `${row.file}: no camera holds both stubs whole (${left.join(' | ')})`).toBe(true);
+    }
+  });
+
   it('cuts every triangle that wears a sheet of cards out of one box of that sheet, so that a card shows one sprig or one tress and nothing of its neighbours', () => {
     let seen = 0;
     const worn = new Set<string>();
@@ -323,6 +385,49 @@ describe('the built models of the boardwalk', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
+  it('lays the masks of the look on the top of the deck: moss in patches on a part of the boards and never evenly, wet over most of them', () => {
+    // What look_builder reads from COLOR_0 (its mail of Dec 3, 2026, 3:10 PM MT): red is moss, over MOSSY on about a third of
+    // the top and never even; green is wet, MOSSY to 1 over most of the top. The shares are that mail's, kept here as the test's own bounds.
+    const MOSSY = 0.6; const share = [0.15, 0.5];
+    const decks = area.solids.filter((solid) => solid.kind === 'platform');
+    expect(decks.length).toBeGreaterThan(0);
+    for (const solid of decks) {
+      const thing = things.filter((t) => t.part === `${UNIT}.${slug(solid.name)}`)[0];
+      const glb = readGlb(resolve(ROOT, thing.file));
+      const top = solid.centre[1] + solid.size[1] / 2;
+      let all = 0; let mossy = 0; let bare = 0; let wet = 0;
+      for (const mesh of glb.json.meshes) for (const prim of mesh.primitives) {
+        const at = (key: string): { p0: number; stride: number; kind: number } => {
+          const acc = glb.json.accessors[prim.attributes[key]]; const view = glb.json.bufferViews[acc.bufferView];
+          return { p0: (view.byteOffset ?? 0) + (acc.byteOffset ?? 0), stride: view.byteStride ?? 0, kind: acc.componentType };
+        };
+        const pos = at('POSITION'); const col = at('COLOR_0');
+        const point = (i: number): number[] => [0, 4, 8].map((o) => glb.bin.readFloatLE(pos.p0 + i * (pos.stride || 12) + o));
+        const colour = (i: number): number[] => [0, 1].map((c) => (col.kind === 5126 ? glb.bin.readFloatLE(col.p0 + i * (col.stride || 16) + c * 4)
+          : col.kind === 5123 ? glb.bin.readUInt16LE(col.p0 + i * (col.stride || 8) + c * 2) / 65535 : glb.bin.readUInt8(col.p0 + i * (col.stride || 4) + c) / 255));
+        const ia = glb.json.accessors[prim.indices as number]; const iv = glb.json.bufferViews[ia.bufferView]; const i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+        const index = (i: number): number => (ia.componentType === 5125 ? glb.bin.readUInt32LE(i0 + i * 4) : glb.bin.readUInt16LE(i0 + i * 2));
+        for (let f = 0; f < ia.count; f += 3) {
+          const ids = [index(f), index(f + 1), index(f + 2)]; const [a, b, c] = ids.map(point);
+          const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+          const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const twice = Math.hypot(...n);
+          // The faces that look up, at the height of the layout's deck top: the top of the boards, not their sides, ends or the beams under them.
+          if (twice < 1e-12 || n[1] / twice < 0.8 || Math.abs((a[1] + b[1] + c[1]) / 3 - top) > 0.03) continue;
+          const colours = ids.map(colour); const red = (colours[0][0] + colours[1][0] + colours[2][0]) / 3; const green = (colours[0][1] + colours[1][1] + colours[2][1]) / 3;
+          all += twice; wet += twice * green;
+          if (red > MOSSY) mossy += twice;
+          if (red < MOSSY / 2) bare += twice;
+        }
+      }
+      // The boards' tops cover most of the layout's deck.
+      expect(all / 2, thing.file).toBeGreaterThan(0.5 * solid.size[0] * solid.size[2]);
+      expect(mossy / all, `${thing.file}: share of the top that is mossy`).toBeGreaterThan(share[0]);
+      expect(mossy / all, `${thing.file}: share of the top that is mossy`).toBeLessThan(share[1]);
+      expect(bare / all, `${thing.file}: share of the top that is bare of moss`).toBeGreaterThan(share[0]);
+      expect(wet / all, `${thing.file}: wet, the mean over the top`).toBeGreaterThan(MOSSY);
+    }
+  });
+
   it('stands each model where world/layout.json has its thing', () => {
     const built = area.solids.filter((solid) => things.some((thing) => thing.part === `${UNIT}.${slug(solid.name)}`));
     expect(built.length).toBeGreaterThanOrEqual(area.solids.filter((solid) => solid.kind !== 'water').length);
@@ -344,6 +449,37 @@ describe('the built models of the boardwalk', () => {
       expect(max[0], thing.file).toBeLessThanOrEqual(gaps.bounds.x[1]);
       expect(min[2], thing.file).toBeGreaterThanOrEqual(gaps.bounds.z[0]);
       expect(max[2], thing.file).toBeLessThanOrEqual(gaps.bounds.z[1]);
+    }
+  });
+
+  it('carries the foot of a thing that lies across the planks and stops no body down into the water beside the deck, and none of it under the planks', () => {
+    // Addendum 012, rule 1: the model may carry the foot below the deck's edge, outside the layout's box, as the picture of the broken end shows it.
+    // The foot comes up out of the water at the deck's side: under the water's level the model lies beside every floor of the layout, never below one.
+    const floors = area.solids.filter((solid) => Math.abs(solid.centre[1] + solid.size[1] / 2 - area.floor_y) < 1e-6);
+    const onFloor = (x: number, z: number): boolean => floors.some((solid) => {
+      const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const dx = x - solid.centre[0]; const dz = z - solid.centre[2];
+      const along = dx * Math.cos(turn) - dz * Math.sin(turn); const across = dx * Math.sin(turn) + dz * Math.cos(turn);
+      return Math.abs(along) <= solid.size[0] / 2 && Math.abs(across) <= solid.size[2] / 2;
+    });
+    const named = config.units[UNIT].build.noStop ?? [];
+    const lying = area.solids.filter((solid) => named.includes(solid.name) && onFloor(solid.centre[0], solid.centre[2]));
+    expect(lying.length).toBeGreaterThan(0);
+    for (const solid of lying) {
+      const mine = things.filter((t) => t.part === `${UNIT}.${slug(solid.name)}`);
+      expect(mine.length, solid.name).toBeGreaterThan(0);
+      for (const thing of mine) {
+        const tris = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+        let wet = 0; let under = 0; let dry = 0;
+        for (let i = 0; i < tris.length; i += 3) {
+          if (tris[i + 1] >= area.water_level_y) { dry += 1; continue; }
+          wet += 1;
+          if (onFloor(tris[i], tris[i + 2])) under += 1;
+        }
+        expect(wet, `${thing.file}: corners of its triangles under the water`).toBeGreaterThan(0);
+        expect(under, `${thing.file}: corners under the water that lie below a floor`).toBe(0);
+        // Most of it still lies on the planks, where the layout has it.
+        expect(dry, thing.file).toBeGreaterThan(wet);
+      }
     }
   });
 

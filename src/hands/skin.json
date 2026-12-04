@@ -1,7 +1,8 @@
 {
  "note": "What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config's, hands.build.models.",
- "turnsNote": "For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone's parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored, as a file of its own.",
+ "turnsNote": "For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone's parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.",
  "gripNote": "In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger's side, and its radius.",
+ "armNote": "In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry it, the second hanging from the first, both turning about the wrist; and the turn of each at rest, as [x, y, z, w] in its parent's frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker's view.",
  "hands": {
   "right": {
    "open": {
@@ -96,14 +97,14 @@
      0.770493
     ],
     "thumb_2": [
-     -0.069756,
-     -0.0,
+     -0.069757,
+     0.0,
      0.0,
      0.997564
     ],
     "thumb_3": [
      -0.104528,
-     0.0,
+     -0.0,
      -0.0,
      0.994522
     ]
@@ -128,16 +129,16 @@
      0.833886
     ],
     "index_2": [
-     -0.551937,
+     -0.559193,
      0.0,
      -0.0,
-     0.833886
+     0.829038
     ],
     "index_3": [
-     -0.406737,
+     -0.414693,
      -0.0,
      0.0,
-     0.913545
+     0.909961
     ],
     "middle_1": [
      -0.636078,
@@ -146,16 +147,16 @@
      0.771625
     ],
     "middle_2": [
-     -0.551937,
+     -0.566406,
      0.0,
      -0.0,
-     0.833886
+     0.824126
     ],
     "middle_3": [
-     -0.461749,
+     -0.446198,
      -0.0,
      0.0,
-     0.887011
+     0.894934
     ],
     "ring_1": [
      -0.649448,
@@ -164,10 +165,10 @@
      0.760406
     ],
     "ring_2": [
-     -0.477159,
+     -0.48481,
      0.0,
      -0.0,
-     0.878817
+     0.87462
     ],
     "ring_3": [
      -0.507538,
@@ -182,34 +183,34 @@
      0.824126
     ],
     "little_2": [
-     -0.309017,
+     -0.333807,
      -0.0,
      0.0,
-     0.951056
+     0.942642
     ],
     "little_3": [
-     -0.566406,
+     -0.559193,
      0.0,
      -0.0,
-     0.824126
+     0.829038
     ],
     "thumb_1": [
-     -0.215254,
-     -0.855571,
-     0.376588,
-     0.282571
+     -0.227933,
+     -0.696233,
+     0.499481,
+     0.462413
     ],
     "thumb_2": [
+     -0.317305,
      0.0,
-     -0.0,
      0.0,
-     1.0
+     0.948324
     ],
     "thumb_3": [
-     -0.292372,
-     0.0,
+     -0.325568,
      -0.0,
-     0.956305
+     -0.0,
+     0.945519
     ]
    },
    "grip": {
@@ -224,6 +225,114 @@
      0.241922
     ],
     "radiusM": 0.0175
+   },
+   "arm": {
+    "bones": [
+     "palm",
+     "wrist"
+    ],
+    "rest": {
+     "palm": [
+      -0.707107,
+      0.0,
+      0.0,
+      0.707107
+     ],
+     "wrist": [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    "end": [
+     [
+      -0.044784,
+      -0.000613,
+      0.893972
+     ],
+     [
+      -0.039988,
+      -0.017033,
+      0.893958
+     ],
+     [
+      -0.028056,
+      -0.029394,
+      0.893895
+     ],
+     [
+      -0.014086,
+      -0.035654,
+      0.892693
+     ],
+     [
+      0.014087,
+      -0.035654,
+      0.892674
+     ],
+     [
+      0.028845,
+      -0.028827,
+      0.893919
+     ],
+     [
+      0.039987,
+      -0.017033,
+      0.893943
+     ],
+     [
+      0.044784,
+      -0.000613,
+      0.893949
+     ],
+     [
+      0.044784,
+      0.000613,
+      0.893975
+     ],
+     [
+      0.039987,
+      0.017033,
+      0.893962
+     ],
+     [
+      0.028056,
+      0.029394,
+      0.893894
+     ],
+     [
+      0.014085,
+      0.035654,
+      0.892693
+     ],
+     [
+      -0.014086,
+      0.035654,
+      0.892682
+     ],
+     [
+      -0.028056,
+      0.029394,
+      0.893921
+     ],
+     [
+      -0.039987,
+      0.017033,
+      0.893959
+     ],
+     [
+      -0.044784,
+      0.000613,
+      0.89395
+     ],
+     [
+      8e-06,
+      2.2e-05,
+      0.9
+     ]
+    ],
+    "lengthM": 0.9
    }
   },
   "left": {
@@ -319,14 +428,14 @@
      0.770493
     ],
     "thumb_2": [
-     -0.069756,
-     0.0,
+     -0.069757,
+     -0.0,
      -0.0,
      0.997564
     ],
     "thumb_3": [
      -0.104528,
-     -0.0,
+     0.0,
      0.0,
      0.994522
     ]
@@ -351,16 +460,16 @@
      0.833886
     ],
     "index_2": [
-     -0.551937,
+     -0.559193,
      -0.0,
      0.0,
-     0.833886
+     0.829038
     ],
     "index_3": [
-     -0.406737,
+     -0.414693,
      0.0,
      -0.0,
-     0.913545
+     0.909961
     ],
     "middle_1": [
      -0.636078,
@@ -369,16 +478,16 @@
      0.771625
     ],
     "middle_2": [
-     -0.551937,
+     -0.566406,
      -0.0,
      0.0,
-     0.833886
+     0.824126
     ],
     "middle_3": [
-     -0.461749,
+     -0.446198,
      0.0,
      -0.0,
-     0.887011
+     0.894934
     ],
     "ring_1": [
      -0.649448,
@@ -387,10 +496,10 @@
      0.760406
     ],
     "ring_2": [
-     -0.477159,
+     -0.48481,
      -0.0,
      0.0,
-     0.878817
+     0.87462
     ],
     "ring_3": [
      -0.507538,
@@ -405,34 +514,34 @@
      0.824126
     ],
     "little_2": [
-     -0.309017,
+     -0.333807,
      0.0,
      -0.0,
-     0.951056
+     0.942642
     ],
     "little_3": [
-     -0.566406,
+     -0.559193,
      -0.0,
      0.0,
-     0.824126
+     0.829038
     ],
     "thumb_1": [
-     -0.215254,
-     0.855571,
-     -0.376588,
-     0.282571
+     -0.227933,
+     0.696233,
+     -0.499481,
+     0.462413
     ],
     "thumb_2": [
-     0.0,
-     0.0,
+     -0.317305,
      -0.0,
-     1.0
+     -0.0,
+     0.948324
     ],
     "thumb_3": [
-     -0.292372,
-     -0.0,
+     -0.325568,
      0.0,
-     0.956305
+     0.0,
+     0.945519
     ]
    },
    "grip": {
@@ -447,6 +556,114 @@
      0.241922
     ],
     "radiusM": 0.0175
+   },
+   "arm": {
+    "bones": [
+     "palm",
+     "wrist"
+    ],
+    "rest": {
+     "palm": [
+      -0.707107,
+      0.0,
+      0.0,
+      0.707107
+     ],
+     "wrist": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "end": [
+     [
+      -0.044784,
+      -0.000613,
+      0.893949
+     ],
+     [
+      -0.039987,
+      -0.017033,
+      0.893943
+     ],
+     [
+      -0.028845,
+      -0.028827,
+      0.893919
+     ],
+     [
+      -0.014087,
+      -0.035654,
+      0.892674
+     ],
+     [
+      0.014086,
+      -0.035654,
+      0.892693
+     ],
+     [
+      0.028056,
+      -0.029394,
+      0.893895
+     ],
+     [
+      0.039988,
+      -0.017033,
+      0.893958
+     ],
+     [
+      0.044784,
+      -0.000613,
+      0.893972
+     ],
+     [
+      0.044784,
+      0.000613,
+      0.89395
+     ],
+     [
+      0.039987,
+      0.017033,
+      0.893959
+     ],
+     [
+      0.028056,
+      0.029394,
+      0.893921
+     ],
+     [
+      0.014086,
+      0.035654,
+      0.892682
+     ],
+     [
+      -0.014085,
+      0.035654,
+      0.892693
+     ],
+     [
+      -0.028056,
+      0.029394,
+      0.893894
+     ],
+     [
+      -0.039987,
+      0.017033,
+      0.893962
+     ],
+     [
+      -0.044784,
+      0.000613,
+      0.893975
+     ],
+     [
+      -8e-06,
+      2.2e-05,
+      0.9
+     ]
+    ],
+    "lengthM": 0.9
    }
   }
  }

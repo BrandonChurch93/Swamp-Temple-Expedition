@@ -10,11 +10,11 @@ export interface GltfJson {
   asset: { version: string };
   extensionsUsed?: string[];
   extensionsRequired?: string[];
-  materials?: { name?: string; normalTexture?: { index: number } }[];
+  materials?: { name?: string; normalTexture?: { index: number }; doubleSided?: boolean }[];
   meshes?: { name?: string; primitives: Primitive[] }[];
   accessors?: Accessor[];
   bufferViews?: { buffer: number; byteOffset?: number; byteLength: number; byteStride?: number }[];
-  images?: { mimeType?: string; uri?: string }[];
+  images?: { mimeType?: string; uri?: string; bufferView?: number }[];
   skins?: unknown[];
 }
 
@@ -93,6 +93,36 @@ export function rowsOf(glb: Glb, index: number): number[][] {
   return rows;
 }
 
+/**
+ * The width and height, in pixels, of each map that lies inside the file, read from the map's own first
+ * bytes (WebP of each of its three kinds, or PNG); null where a map is of another kind or lies outside.
+ */
+export function mapSidesOf(glb: Glb): ([number, number] | null)[] {
+  return (glb.json.images ?? []).map((image) => {
+    const bv = image.bufferView === undefined ? undefined : glb.json.bufferViews?.[image.bufferView];
+    if (!bv) return null;
+    const at = glb.bin.byteOffset + (bv.byteOffset ?? 0);
+    if (bv.byteLength < 30 || (bv.byteOffset ?? 0) + 30 > glb.bin.byteLength) return null;
+    const view = new DataView(glb.bin.buffer, at, 30);
+    const word = (from: number): string => String.fromCharCode(view.getUint8(from), view.getUint8(from + 1), view.getUint8(from + 2), view.getUint8(from + 3));
+    if (word(0) === 'RIFF' && word(8) === 'WEBP') {
+      const kind = word(12);
+      if (kind === 'VP8 ') return [view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff];
+      if (kind === 'VP8L') {
+        const bits = view.getUint32(21, true);
+        return [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1];
+      }
+      if (kind === 'VP8X') {
+        const three = (from: number): number => view.getUint8(from) + view.getUint8(from + 1) * 256 + view.getUint8(from + 2) * 65536;
+        return [three(24) + 1, three(27) + 1];
+      }
+      return null;
+    }
+    if (view.getUint32(0) === 0x89504e47 && word(12) === 'IHDR') return [view.getUint32(16), view.getUint32(20)];
+    return null;
+  });
+}
+
 /** The corners of the triangles of a mesh: the whole numbers of its index accessor, as they stand. */
 export function cornersOf(glb: Glb, index: number): number[] {
   const a = glb.json.accessors?.[index];
@@ -113,6 +143,10 @@ export function cornersOf(glb: Glb, index: number): number[] {
 export interface ModelRecord {
   file: string; bytes: number; sha256: string; layoutSolid: string;
   meshes: { material: string; triangles: number; points: number }[];
+  /** Where each clump of ferns roots on the skin, in the sculpt's own axes (x right, y back, z up), metres. */
+  plantFeet?: number[][];
+  /** The side of the maps inside the file, in pixels, as the bake recorded it. */
+  mapSize?: number;
 }
 export interface ModelLimits {
   /** `repo.hostedFileMaxMb` of the config. */
@@ -125,8 +159,12 @@ export interface ModelLimits {
   rootsReachM: number[];
   /** The ground the walker walks in the head's area, as plans in the world (`walkedGround`): no root may stand over it. */
   walked: PlanBox[];
-  /** The material names of the data file: the stone first, then the roots. */
-  materials: { stone: string; roots: string };
+  /** The material names of the data file: the stone, the roots, the ferns. */
+  materials: { stone: string; roots: string; plant: string };
+  /** How far a clump of ferns may begin from its foot, and how far its foot may lie from the nearest point of the skin, in metres (head.json, `fernFootReachM`). */
+  plantFootM: [number, number];
+  /** The share of their area by which the leaves' faces and backs may fail to cancel (head.json, `fernLeanMost`). */
+  plantLeanMost: number;
   /** The heights of the nose on the stone, as parts of its height: its underside and the brow's edge. */
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
@@ -188,12 +226,22 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
     if (NOT_READ.includes(ext)) faults.push(`the file uses ${ext}, which the page does not read.`);
   }
   if ((json.skins ?? []).length > 0) faults.push('the file has a skeleton, which the page does not read.');
+  // a view that reaches past the end of the file's data: nothing behind it can be read, so the check stops here and says so
+  const past = (json.bufferViews ?? []).filter((v) => (v.byteOffset ?? 0) + v.byteLength > glb.bin.byteLength).length;
+  if (past > 0) return [...faults, `${past} of the file's views reach past the end of its data: the file is cut short.`];
   for (const image of json.images ?? []) {
     if (image.uri !== undefined) faults.push('a map lies outside the file by a uri.');
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(image.mimeType ?? '')) faults.push(`a map is of the kind ${image.mimeType}.`);
   }
+  if (record.mapSize !== undefined) {
+    for (const side of mapSidesOf(glb)) {
+      if (side === null) faults.push('a map inside the file gives no size that this check reads.');
+      else if (side[0] !== record.mapSize || side[1] !== record.mapSize) faults.push(`a map inside the file is ${side[0]} by ${side[1]} px, its record says ${record.mapSize} px a side.`);
+    }
+  }
   const size = solid.size ?? [0, 0, 0];
   const seen: string[] = [];
+  const placed = new Map<string, number[][]>();
   for (const mesh of json.meshes ?? []) {
     for (const prim of mesh.primitives) {
       const material = json.materials?.[prim.material ?? -1];
@@ -201,13 +249,14 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       seen.push(name);
       if (!NAME.test(name)) faults.push(`the material name "${name}" is not lower case with hyphens.`);
       const stone = name === limits.materials.stone;
+      const plant = name === limits.materials.plant;
       const row = record.meshes.find((m) => m.material === name);
       if (!row) { faults.push(`the record has no mesh of the material "${name}".`); continue; }
-      // each of the two carries a normal map baked to its own unwrap (the stone's marks, the roots' bark), so each needs tangents
-      const need = ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'];
+      // the stone and the roots each carry a normal map baked to their own unwrap (the stone's marks, the roots' bark), so each needs tangents; the ferns carry none
+      const need = plant ? ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'] : ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'];
       const missing = need.filter((k) => prim.attributes[k] === undefined);
       if (missing.length > 0) { faults.push(`the mesh of "${name}" has no ${missing.join(', ')}.`); continue; }
-      if (material?.normalTexture === undefined) faults.push(`the mesh of "${name}" has no normal map bound in the file.`);
+      if (!plant && material?.normalTexture === undefined) faults.push(`the mesh of "${name}" has no normal map bound in the file.`);
       const triangles = (json.accessors?.[prim.indices ?? -1]?.count ?? 0) / 3;
       if (triangles !== row.triangles) faults.push(`the mesh of "${name}" has ${triangles} triangles, its record ${row.triangles}.`);
       const pos = rowsOf(glb, prim.attributes.POSITION);
@@ -215,13 +264,25 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const col = rowsOf(glb, prim.attributes.COLOR_0);
       // no triangle of no area: the thinning of a mesh can leave them (run head.v53 shipped 180 in the roots)
       const corners = cornersOf(glb, prim.indices ?? -1);
+      placed.set(name, pos);
       let flat = 0;
+      const lean = [0, 0, 0];
+      let skin = 0;
       for (let i = 0; i + 2 < corners.length; i += 3) {
         const [a, b, c] = [pos[corners[i]], pos[corners[i + 1]], pos[corners[i + 2]]];
         const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
         const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
         const area = 0.5 * Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
         if (!(area >= limits.noAreaM * limits.noAreaM)) flat += 1;
+        lean[0] += (u[1] * v[2] - u[2] * v[1]) / 2;
+        lean[1] += (u[2] * v[0] - u[0] * v[2]) / 2;
+        lean[2] += (u[0] * v[1] - u[1] * v[0]) / 2;
+        skin += area;
+      }
+      if (plant) {
+        // a leaf is drawn from one side, so each has a back of its own: the file says one-sided, and the leaves' faces and backs cancel
+        if (material?.doubleSided === true) faults.push(`the material "${name}" is two-sided in the file: a leaf and its back would be drawn twice from each side.`);
+        if (Math.hypot(lean[0], lean[1], lean[2]) > limits.plantLeanMost * skin) faults.push(`not every leaf of "${name}" has a back: the faces lean ${(Math.hypot(lean[0], lean[1], lean[2]) / skin).toFixed(3)} of their area one way.`);
       }
       if (flat > 0) faults.push(`${flat} triangles of the mesh of "${name}" have no area.`);
       // the box: glTF's y is up, the foot at 0, the middle of the foot at the origin
@@ -246,7 +307,7 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
         }
       }
       for (const k of [0, 1, 2]) {
-        if (min[k] < lo[k] || max[k] > hi[k]) faults.push(`the mesh of "${name}" stands out of ${stone ? "the layout's box" : 'the reach of the roots'} along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
+        if (min[k] < lo[k] || max[k] > hi[k]) faults.push(`the mesh of "${name}" stands out of ${stone ? "the layout's box" : 'the reach of the roots and the ferns'} along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
         if (stone && (min[k] > lo[k] + out + limits.fillToleranceM || max[k] < hi[k] - out - limits.fillToleranceM)) faults.push(`the stone does not fill the layout's box along ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m.`);
       }
       if (stone) {
@@ -269,7 +330,23 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (col.some((c) => c.length === 4 && c[3] < 0.999)) faults.push(`the vertex colour's alpha of "${name}" is not one.`);
     }
   }
-  for (const want of [limits.materials.stone, limits.materials.roots]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  for (const want of [limits.materials.stone, limits.materials.roots, limits.materials.plant]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
+  const leaves = placed.get(limits.materials.plant);
+  if (leaves) {
+    const feet = record.plantFeet ?? [];
+    if (feet.length === 0) faults.push('the record names no foot of a fern.');
+    const [reach, onSkin] = limits.plantFootM;
+    const near = (points: number[][], p: number[]): number => points.reduce((m, q) => Math.min(m, Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])), Infinity);
+    const body = [...(placed.get(limits.materials.stone) ?? []), ...(placed.get(limits.materials.roots) ?? [])];
+    feet.forEach((foot, i) => {
+      const p = [foot[0], foot[2], -foot[1]]; // the sculpt's z is the file's y, its y the file's -z
+      const begins = near(leaves, p);
+      if (!(begins <= reach)) faults.push(`fern ${i} begins ${begins.toFixed(3)} m from its foot.`);
+      const lies = near(body, p);
+      if (!(lies <= onSkin)) faults.push(`the foot of fern ${i} lies ${lies.toFixed(3)} m from the skin: it grows from the air.`);
+    });
+  }
   return faults;
 }
 
@@ -288,10 +365,85 @@ export function placeFaults(thing: BuiltModel, solid: LayoutSolid, unit: string,
   return faults;
 }
 
+/** One record of the table of the made models: the file made for one tier. */
+export interface TierRecord extends ModelRecord { tier: string; mapSize: number }
+
+/**
+ * What is wrong with the table of the made models against the config: a record for every tier under the
+ * tier's own name, each for the layout's thing the config names, no two for one file; the heaviest tier's
+ * file the one the config names; a lighter tier's model no heavier than the config's count for it and
+ * lighter than the heaviest; and the side of each tier's maps the config's.
+ */
+export function tierFaults(
+  table: { tiers: Record<string, TierRecord | undefined> },
+  keys: { solid: string; file: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+): string[] {
+  const faults: string[] = [];
+  const count = (r: TierRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const files = new Set<string>();
+  for (const tier of tiers) {
+    const r = table.tiers[tier];
+    if (!r) { faults.push(`the table has no record for the tier "${tier}".`); continue; }
+    if (r.tier !== tier) faults.push(`the record under "${tier}" says it is of the tier "${r.tier}".`);
+    if (r.layoutSolid !== keys.solid) faults.push(`the record of "${tier}" is not for the thing of the layout the config names.`);
+    if (files.has(r.file)) faults.push(`two tiers name the file ${r.file}.`);
+    files.add(r.file);
+    if (r.mapSize !== keys.mapSide[tier]) faults.push(`the maps of "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[tier]}.`);
+    if (tier === full) {
+      if (r.file !== keys.file) faults.push(`the file of "${tier}" is not the one the config names.`);
+      continue;
+    }
+    const most = keys.triangles[tier];
+    if (!(count(r) <= most)) faults.push(`the model of "${tier}" has ${count(r)} triangles, over the config's ${most}.`);
+    const heaviest = table.tiers[full];
+    if (heaviest && !(count(r) < count(heaviest))) faults.push(`the model of "${tier}" is no lighter than that of "${full}".`);
+  }
+  for (const tier of Object.keys(table.tiers)) if (!tiers.includes(tier)) faults.push(`the table has a record for "${tier}", which is no tier of the config.`);
+  return faults;
+}
+
+/**
+ * What is wrong with the row that tells the page which way the wood runs (`row`, as the data file names it)
+ * on the mesh of `material`: it is there, three floats a point, each of length 1 within `unitTolerance`,
+ * and it lies in the skin: over the whole mesh the mean of |row · normal| is at most `offSkinMost`.
+ */
+export function grainFaults(bytes: Uint8Array, material: string, row: string, unitTolerance: number, offSkinMost: number): string[] {
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let found = false;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const index = prim.attributes[row];
+      const a = index === undefined ? undefined : glb.json.accessors?.[index];
+      if (!a) { faults.push(`the mesh of "${material}" has no ${row}.`); continue; }
+      if (a.type !== 'VEC3' || a.componentType !== FLOAT) { faults.push(`${row} of "${material}" is not three floats a point.`); continue; }
+      const rows = rowsOf(glb, index as number);
+      const normals = rowsOf(glb, prim.attributes.NORMAL);
+      if (rows.length !== normals.length) { faults.push(`${row} of "${material}" has ${rows.length} rows for ${normals.length} points.`); continue; }
+      let notUnit = 0;
+      let off = 0;
+      rows.forEach((r, i) => {
+        if (!(Math.abs(Math.hypot(r[0], r[1], r[2]) - 1) <= unitTolerance)) notUnit += 1;
+        off += Math.abs(r[0] * normals[i][0] + r[1] * normals[i][1] + r[2] * normals[i][2]);
+      });
+      if (notUnit > 0) faults.push(`${notUnit} of ${rows.length} rows of ${row} of "${material}" are not of length 1.`);
+      const mean = rows.length ? off / rows.length : 1;
+      if (!(mean <= offSkinMost)) faults.push(`${row} of "${material}" stands ${mean.toFixed(3)} out of the skin in the mean, over ${offSkinMost}.`);
+    }
+  }
+  if (!found) faults.push(`the file has no mesh of the material "${material}".`);
+  return faults;
+}
+
 export interface HeadData {
   numbers: Record<string, { v?: unknown; note?: string }>;
   sheet: Record<string, unknown>;
   measured: Record<string, { v?: number } | unknown>;
+  /** The file of the heaviest tier's model, as the config names it (`units.<unit>.build.sampleHead.file`). */
   modelFile: string;
 }
 

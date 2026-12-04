@@ -100,9 +100,14 @@ export function smallRig(unit: string): FolderDrawing<undefined> {
 /**
  * A built model in the small world: the address names its file (`model=<path from the root of the repo>`), and
  * it stands before the walker at the start, a little to the left, with its face to him. `piece` gives it a label
- * and `node` names the one node of the file it draws.
+ * and `node` names the one node of the file it draws. `files` names a file for a tier beside it, as
+ * `<tier>:<path>` with a comma between: the thing hands them in as its `files`, the same at every tier. `also`
+ * names the file of a second model, handed in after the first and standing at the very same place: where their
+ * faces lie in one plane, the frame shows which of the two was drawn later.
  */
-export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome', bones: 'bones' } as const;
+export const MODEL_WORD = { key: 'model', piece: 'piece', node: 'node', far: 'far', dome: 'dome', bones: 'bones', files: 'files', also: 'also' } as const;
+/** The label of the second model that the word `also` adds. */
+export const ALSO_PIECE = 'also';
 /**
  * How the word `bones` of the address sets a bone of the small model: `<name>:<degrees>` turns the bone by so
  * many degrees about its own z at every tick; `<name>:tick` leaves it out at the first tick and turns it by
@@ -113,13 +118,15 @@ export const BONE_DEGREES_A_TICK = 5;
 const turnAboutZ = (degrees: number): Quat => [0, 0, Math.sin((degrees * Math.PI) / 360), Math.cos((degrees * Math.PI) / 360)];
 export const SMALL_MODEL: { slot: string; part: string; at: Vec3 } = { slot: 'smallmodel', part: 'small.model', at: [-0.7, 1.3, -3] };
 
-export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null, bones: string | null = null): FolderDrawing<undefined> {
+export function smallModel(unit: string, file: string, piece: string | null = null, node: string | null = null, bones: string | null = null, files: string | null = null, also: string | null = null): FolderDrawing<undefined> {
   const [bone, how] = bones === null ? [null, ''] : bones.split(':');
+  const byTier = files === null ? {} : { files: Object.fromEntries(files.split(',').map((one) => [one.slice(0, one.indexOf(':')), one.slice(one.indexOf(':') + 1)])) };
   return {
     slot: SMALL_MODEL.slot,
     draw(_part, tick) {
       const set = bone === null || (how === BONE_WITH_TICK && tick === 0) ? {} : { bones: { [bone]: { q: turnAboutZ(how === BONE_WITH_TICK ? BONE_DEGREES_A_TICK * tick : Number(how)) } } };
-      return [{ is: 'model', part: SMALL_MODEL.part, unit, standIn: false, file, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), ...set, pose: { p: SMALL_MODEL.at, q: NO_TURN } }];
+      const first = { is: 'model' as const, part: SMALL_MODEL.part, unit, standIn: false as const, file, ...byTier, ...(piece === null ? {} : { piece }), ...(node === null ? {} : { node }), ...set, pose: { p: SMALL_MODEL.at, q: NO_TURN } };
+      return also === null ? [first] : [first, { is: 'model' as const, part: SMALL_MODEL.part, unit, standIn: false as const, file: also, piece: ALSO_PIECE, pose: { p: SMALL_MODEL.at, q: NO_TURN } }];
     },
   };
 }

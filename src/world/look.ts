@@ -25,7 +25,7 @@ export interface LookNumbers {
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
   fog: {
     densityPerM: number; lowFalloffM: number; highShare01: number; noiseScalePerM: Triple; driftPerSecond: Triple;
-    noiseFloor01: number; noiseGain: number; marchSteps: number; maxDistanceM: number; sunScatter: number; skyScatter: number;
+    noiseFloor01: number; noiseGain: number; marchStepsByTier: Record<string, number>; maxDistanceM: number; sunScatter: number; skyScatter: number;
     forwardG: number; forwardShare01: number; wideG: number; wideShare01: number; noiseSide: number;
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
     nearClearM: number; nearFullM: number; nearShare01: number;
@@ -38,7 +38,7 @@ export interface LookNumbers {
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
   water: {
-    deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
+    deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
     rippleSpeedMps: readonly [number, number]; rippleBend: number; weedColour: Triple; weedCover01: number; weedPatchM: number;
     murkColour: Triple; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number;
@@ -49,7 +49,7 @@ export interface LookNumbers {
   dust: { perCubicM: number; sizeM: number; brightness: number };
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
-    mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
+    rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; lichenUp: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
     wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { tableFile: string; alphaCut01: number; anisotropy: number };
@@ -61,6 +61,8 @@ export interface LookNumbers {
 /** One surface, by the name of its material: its two colours, its grain, its relief, its seams, and what grows on it. */
 export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
+  /** How many times the look's one size of a lichen speck a speck measures on this surface (1: as everywhere), and what is added to the field the lichen grows from (0: as everywhere). */
+  lichenSizeTimes: number; lichenMore: number;
   /** How many times the look's one weight of a model's moss mask counts on this surface (1: as everywhere). */
   mossMaskTimes: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
@@ -71,6 +73,10 @@ export interface SurfaceNumbers {
   through01: number;
   /** 1 where the shape that wears this surface is carried or moves by itself: its grain goes with the shape. */
   carried01: number;
+  /** How much of the look's rim of sunlight this surface takes at its edge when it is seen against the sun (bark, moss and vines have a fuzz that catches it; stone and metal have none). */
+  rim01: number;
+  /** How much of what lies behind this surface is seen through it (0 for everything that is not clear; a lantern's glass). */
+  clear01: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -187,13 +193,22 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), lichenSizeTimes: s.number('lichenSizeTimes'), lichenMore: s.number('lichenMore'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {
     const n = r.number(key);
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
     return n;
+  };
+  const wholeEach = (r: Reader, key: string, least: number): Record<string, number> => {
+    const each = r.numbers(key);
+    const names = Object.keys(each);
+    if (names.length === 0) throw new Error(`\`${key}\` of the look file names no tier.`);
+    for (const name of names) {
+      if (!Number.isInteger(each[name]) || each[name] < least) throw new Error(`\`${key}.${name}\` of the look file is not a whole number of ${least} or more.`);
+    }
+    return each;
   };
   return {
     lightGroups: Object.fromEntries(lightGroups.map((name) => [name, group(name)])),
@@ -208,7 +223,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     fog: {
       densityPerM: fog.number('densityPerM'), lowFalloffM: fog.number('lowFalloffM'), highShare01: fog.number('highShare01'),
       noiseScalePerM: fog.triple('noiseScalePerM'), driftPerSecond: fog.triple('driftPerSecond'), noiseFloor01: fog.number('noiseFloor01'),
-      noiseGain: fog.number('noiseGain'), marchSteps: whole(fog, 'marchSteps', 1), maxDistanceM: fog.number('maxDistanceM'),
+      noiseGain: fog.number('noiseGain'), marchStepsByTier: wholeEach(fog, 'marchStepsByTier', 1), maxDistanceM: fog.number('maxDistanceM'),
       sunScatter: fog.number('sunScatter'), skyScatter: fog.number('skyScatter'), forwardG: fog.number('forwardG'),
       forwardShare01: fog.number('forwardShare01'), wideG: fog.number('wideG'), wideShare01: fog.number('wideShare01'),
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
@@ -229,7 +244,8 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
     },
     water: {
-      deepColour: water.triple('deepColour'), deepSun01: water.number('deepSun01'), weedSlant: water.pair('weedSlant'), fresnelFloor01: water.number('fresnelFloor01'), fresnelPower: water.number('fresnelPower'),
+      deepColour: water.triple('deepColour'), deepSun01: water.number('deepSun01'), weedSlant: water.pair('weedSlant'), weedFleck: water.triple('weedFleck'), weedFlecksPerLength: water.number('weedFlecksPerLength'),
+      weedShoreReachM: water.number('weedShoreReachM'), weedShore01: water.number('weedShore01'), weedShoreCellM: water.number('weedShoreCellM'), weedShoreUnderM: water.number('weedShoreUnderM'), weedShoreRiseM: water.number('weedShoreRiseM'), fresnelFloor01: water.number('fresnelFloor01'), fresnelPower: water.number('fresnelPower'),
       mirrorScale01: water.number('mirrorScale01'), mirrorKeepUnderM: water.number('mirrorKeepUnderM'), mirrorFogPerM: water.number('mirrorFogPerM'),
       rippleCount: whole(water, 'rippleCount', 1), rippleLengthM: water.pair('rippleLengthM'), rippleSlope: water.number('rippleSlope'),
       rippleSpeedMps: water.pair('rippleSpeedMps'), rippleBend: water.number('rippleBend'), weedColour: water.triple('weedColour'),
@@ -242,12 +258,25 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     dust: { perCubicM: dust.number('perCubicM'), sizeM: dust.number('sizeM'), brightness: dust.number('brightness') },
     standIn: { albedo01: standIn.number('albedo01'), roughness01: standIn.number('roughness01') },
     surfaces: {
-      mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'),
-      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
+      mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'), lichenUp: surfaces.number('lichenUp'),
+      rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'), rimAir01: surfaces.number('rimAir01'), rimWrap: surfaces.number('rimWrap'),
+      fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
       wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { tableFile: sheets.text('tableFile'), alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };
+}
+
+/**
+ * How many steps the march through the fog takes at a tier (`fog.marchStepsByTier` of the look file). The
+ * engine hands the tier's name at beginFrame. With no name the most steps of all are marched, so a caller
+ * that knows no tier draws as the best one does; a name the look file does not hold is a loud failure.
+ */
+export function marchStepsOf(fog: { marchStepsByTier: Readonly<Record<string, number>> }, tier?: string): number {
+  if (tier === undefined) return Math.max(...Object.values(fog.marchStepsByTier));
+  const steps = fog.marchStepsByTier[tier];
+  if (steps === undefined) throw new Error(`The look file gives no steps of the fog's march to the tier "${tier}": \`fog.marchStepsByTier\` names ${Object.keys(fog.marchStepsByTier).join(', ')}.`);
+  return steps;
 }

@@ -74,6 +74,20 @@ async function openAt(query, init, size = SIZE, site = 'shipped') {
   return { page, said };
 }
 
+/**
+ * Closes a page as soon as its last question is asked, where a test opens another after it. A page that draws by
+ * itself (in a session, live, autopilot) goes on drawing while it is open, and takes the processors from the next:
+ * MEASURED Dec 3, 2026 on the site as it ships at the preview's size, the second page of a test opened in 8.7 s and
+ * drew its first frame in 20.6 s beside a first page left in its session; in 3.4 s and 1.3 s with the first closed.
+ * No check is left out for it: every question of the page is asked before.
+ */
+async function done(page) {
+  const context = page.context();
+  const at = open.indexOf(context);
+  if (at >= 0) open.splice(at, 1);
+  await context.close().catch(() => undefined);
+}
+
 async function capturePage() {
   const { page, said } = await openAt({ mode: 'capture', tier: 'rough' });
   await page.evaluate(async (size) => {
@@ -121,7 +135,7 @@ describe('the page in capture mode', () => {
   test('answers with every call of the frame interface, and says what stands in', async () => {
     const { page, said } = await capturePage();
     const got = await page.evaluate(() => ({ keys: Object.keys(window.showcase), info: window.showcase.info(), film: window.showcase.film(), filmState: window.showcase.filmState(0), events: window.showcase.events() }));
-    for (const name of ['ready', 'info', 'setFormat', 'setTier', 'setDiagnostic', 'loadTake', 'frame', 'still', 'step', 'state', 'inputs', 'events', 'film', 'filmState']) expect(got.keys).toContain(name);
+    for (const name of ['ready', 'info', 'setFormat', 'setTier', 'setDiagnostic', 'setWords', 'loadTake', 'frame', 'still', 'step', 'state', 'inputs', 'events', 'film', 'filmState']) expect(got.keys).toContain(name);
     expect(got.info.mode).toBe('capture');
     expect(got.info.frameRate).toEqual({ film: 30, preview: 30, capture: 30 });
     expect(got.info.tickHz).toBe(60);
@@ -600,6 +614,64 @@ describe('the world on the page', () => {
     expect(live.said.filter((line) => line.includes(WORDS_WORD)).length).toBe(1);
   });
 
+  test('a capture turns the floating words off and on at a call: with the call off the picture is the bytes of the page opened without them, and on again the bytes of the page with them, on either page; the state is the same; outside a capture and on the test scene the call is refused', async () => {
+    const bytes = (px) => Buffer.from(px.base64, 'base64');
+    // One tick of the take while its line is in the list, drawn as the page stands, then with the call off, on, and off again.
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (take) => {
+        const s = window.showcase;
+        await s.loadTake(take);
+        const one = async () => {
+          await s.frame(0);
+          return { px: s.pixels(), scene: s.info().scene, drawn: s.info().words.drawn, state: s.state() };
+        };
+        const asOpened = await one();
+        const saidOff = s.setWords(false);
+        const off = await one();
+        const saidOn = s.setWords(true);
+        const on = await one();
+        s.setWords(false);
+        const offAgain = await one();
+        let refused = null;
+        try { s.setWords('off'); } catch (e) { refused = e.message; }
+        return { asOpened, saidOff, off, saidOn, on, offAgain, refused };
+      }, WALK_TAKE);
+      return { got, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const withWords = await draw({});
+    const without = await draw({ [WORDS_WORD]: WORDS_OFF });
+    expect(withWords.said).toEqual([]);
+    expect(without.said).toEqual([]);
+    const [shown, hidden] = [bytes(withWords.got.asOpened.px), bytes(without.got.asOpened.px)];
+    // The two pages as opened differ: the line is in the list at this tick, or the test would tell nothing.
+    expect(withWords.got.asOpened.scene.wordsDrawn.map((w) => w.id)).toEqual(['small.take']);
+    expect(shown.equals(hidden)).toBe(false);
+    expect([withWords.got.asOpened.drawn, without.got.asOpened.drawn]).toEqual([true, false]);
+    for (const [name, { got }] of [['opened with the words', withWords], ['opened without them', without]]) {
+      expect(got.saidOff, name).toEqual({ words: false });
+      expect(got.saidOn, name).toEqual({ words: true });
+      // Off: the bytes of the page opened with `words=off`; the line is counted and not drawn.
+      expect(bytes(got.off.px).equals(hidden), `${name}: off`).toBe(true);
+      expect(bytes(got.offAgain.px).equals(hidden), `${name}: off again`).toBe(true);
+      expect([got.off.drawn, got.off.scene.words, got.off.scene.wordsDrawn], name).toEqual([false, 1, []]);
+      // On: the bytes of the page opened with the words.
+      expect(bytes(got.on.px).equals(shown), `${name}: on`).toBe(true);
+      expect([got.on.drawn, got.on.scene.wordsDrawn.map((w) => w.id)], name).toEqual([true, ['small.take']]);
+      // The call changes the picture, never the world.
+      for (const at of [got.off, got.on, got.offAgain]) expect(at.state, name).toEqual(withWords.got.asOpened.state);
+      expect(got.refused, name).toMatch(/setWords takes true/);
+    }
+    // Outside a capture, and on the test scene, the call is refused and says why.
+    const live = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    const inLive = await live.page.evaluate(() => { try { return window.showcase.setWords(false); } catch (e) { return e.message; } });
+    expect(inLive).toMatch(/holds in capture mode only/);
+    await done(live.page);
+    const heavy = await openAt({ mode: 'capture', tier: 'rough', scene: 'testscene' }, undefined, SIZE, 'light');
+    const onTestScene = await heavy.page.evaluate(() => { try { return window.showcase.setWords(false); } catch (e) { return e.message; } });
+    expect(onTestScene).toMatch(/test scene, which has none/);
+  });
+
   test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {
     const size = CONFIG.formats.preview;
     const E = CONFIG.engine;
@@ -1034,6 +1106,7 @@ describe('the world on the page', () => {
     const info = await page.evaluate(() => window.showcase.info());
     expect(info.world.autopilot).toMatchObject({ take: 'takes/core-test.take.json', loaded: true, endTick: ticks, ended: true, fault: null });
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
     // A file that is not there, and a word that is no file of the site: said, and the walker stands at the start.
     for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
@@ -1049,6 +1122,7 @@ describe('the world on the page', () => {
       expect(got.info.world.autopilot.fault, word).toMatch(/is not played/);
       expect(got.state.tick).toBe(got.stood + 30);
       expect(got.state.walker.rig.yawDeg).not.toBe(ended.headingDeg);
+      await done(other.page);
     }
     // The same take packed with gzip (the lead's ruling of 7:46 AM MT, Dec 3, 2026: a whole take is over the size a
     // hosted file may have): told by its bytes, unpacked by the browser, and the same take inside, by its id and its end.
@@ -1060,7 +1134,7 @@ describe('the world on the page', () => {
     writeFileSync(join(dirs.shipped, 'takes', 'core-test-cut.take.json.gz'), packedBytes.subarray(0, Math.floor(packedBytes.length / 2)));
     const idAndEnd = async (file) => {
       const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
-      return opened.page.evaluate(async (t) => {
+      const answer = await opened.page.evaluate(async (t) => {
         const ready = await window.showcase.ready;
         if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
         window.showcase.step(0);
@@ -1069,6 +1143,8 @@ describe('the world on the page', () => {
         const state = window.showcase.state();
         return { autopilot: info.world.autopilot, id: info.take.id, tick: state.tick, feet: state.walker.feet, yawDeg: state.walker.rig.yawDeg };
       }, ticks + tickHz);
+      await done(opened.page);
+      return answer;
     };
     const plain = await idAndEnd('takes/core-test.take.json');
     expect(plain.autopilot).toMatchObject({ loaded: true, ended: true, endTick: ticks, packed: false, bytes: Buffer.byteLength(plainText) });
@@ -1525,6 +1601,96 @@ describe('the world on the page', () => {
     expect(unread.refused).toMatch(/The state of the view .* cannot be read: the tick of its `state` is null, no whole number of 0 or more/);
   });
 
+  test('a still takes a tick in capture mode: the world of the view\'s state at the tick asked for in place of the state\'s, said in the record as a working still; the page\'s own run stands; a tick that is none, a word it does not know, and a view with no state are refused', async () => {
+    const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD, BONE_WITH_TICK, VIEW_STATE } = await import('./small-world/small-world.ts');
+    const folder = join(...PUBLIC_DIR.split('/'), 'test-state');
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    writeFileSync(join(dirs.light, folder, `skinned${MODEL_ENDING}`), stripGlb({ colour: [0.2, 0.9, 0.3] }));
+    const [far, dome] = CONFIG.look.lightGroups;
+    // A strip whose second bone bends with the tick: a picture of it tells the tick it was drawn at.
+    const strip = { [MODEL_WORD.key]: `${PUBLIC_DIR}/test-state/skinned${MODEL_ENDING}`, [MODEL_WORD.bones]: `${STRIP.bones[1]}:${BONE_WITH_TICK}`, [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const frameOfState = 3;
+    const frameAsked = 5;
+    const perFrame = CONFIG.clock.tickHz / CONFIG.clock.captureFps;
+    const tick = frameOfState * perFrame;
+    const other = frameAsked * perFrame;
+    expect(Number.isInteger(tick) && Number.isInteger(other) && other !== tick).toBe(true);
+    const drawn = async (query, asks) => {
+      const { page } = await worldPage({ ...strip, ...query });
+      return page.evaluate(async ({ view, preset, frames, asks }) => {
+        const bytes = () => window.showcase.pixels().base64;
+        await window.showcase.loadTake({ preset, frames: Math.max(...frames) + 1, inputs: [] });
+        const ofFrame = {};
+        for (const frame of frames) {
+          await window.showcase.frame(frame);
+          ofFrame[frame] = bytes();
+        }
+        await window.showcase.frame(0);
+        const answers = [];
+        for (const at of asks) {
+          try {
+            const record = await window.showcase.still(view, ...(at === undefined ? [] : [at]));
+            answers.push({ record: { tick: record.tick, state: record.state, tickAsked: record.tickAsked, ofState: record.ofState, note: record.note }, still: bytes(), tickAfter: window.showcase.state().tick });
+          } catch (error) {
+            answers.push({ refused: String(error.message), tickAfter: window.showcase.state().tick });
+          }
+        }
+        await window.showcase.frame(0);
+        return { ofFrame, answers, after: bytes() };
+      }, { view, preset: START_PRESET, frames: [0, frameOfState, frameAsked], asks });
+    };
+    const got = await drawn({ [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` }, [undefined, { tick: other }, { tick: 0 }, { tick }, {}, { tick: -1 }, { tick: 1.5 }, { tick: 'soon' }, { tick: other, frame: 2 }, null, [other]]);
+    const [plain, asked, first, same, empty, under, between, word, strange, none, list] = got.answers;
+    const frames = got.ofFrame;
+    expect(new Set([frames[0], frames[frameOfState], frames[frameAsked]]).size).toBe(3);
+    // With no tick, and with nothing in the braces, the still is the view's state, as before.
+    for (const answer of [plain, empty]) {
+      expect(answer.refused).toBeUndefined();
+      expect(answer.record).toMatchObject({ tick, state: { preset: START_PRESET, tick }, tickAsked: null, ofState: true });
+      expect(answer.still).toBe(frames[frameOfState]);
+      expect(answer.record.note).not.toContain('working still');
+    }
+    // With a tick, it is the world from the state's preset at that tick: the very bytes of the take's frame there. The record keeps the view's state and says that this is not it.
+    expect(asked.refused).toBeUndefined();
+    expect(asked.record).toMatchObject({ tick: other, state: { preset: START_PRESET, tick }, tickAsked: other, ofState: false });
+    expect(asked.still).toBe(frames[frameAsked]);
+    expect(asked.record.note).toContain(`NOT the state the view names: the preset "${START_PRESET}" with the config's seed and no inputs, at tick ${other}, the tick asked for; the view's state is at tick ${tick}. A working still, never the view's judged one.`);
+    expect(first.record).toMatchObject({ tick: 0, tickAsked: 0, ofState: false });
+    expect(first.still).toBe(frames[0]);
+    // The state's own tick, asked for by its number, is the state: the same bytes, and the record says both.
+    expect(same.record).toMatchObject({ tick, tickAsked: tick, ofState: true });
+    expect(same.still).toBe(frames[frameOfState]);
+    expect(same.record.note).toContain('The world in the state the view names');
+    // What is no tick, and a word the still does not know, are refused, and nothing is drawn of them.
+    expect(under.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given -1/);
+    expect(between.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given 1\.5/);
+    expect(word.refused).toMatch(/takes a whole number of 0 or more for the tick, and was given soon/);
+    expect(strange.refused).toMatch(/knows `tick` alone, and was given: frame/);
+    expect(none.refused).toMatch(/takes `at` as \{ tick \}, or nothing/);
+    expect(list.refused).toMatch(/takes `at` as \{ tick \}, or nothing/);
+    // The page's own run stands where it was through all of it.
+    for (const answer of got.answers) expect(answer.tickAfter).toBe(0);
+    expect(got.after).toBe(frames[0]);
+    // A view that names no state has no preset to take a tick of.
+    const stateless = await drawn({}, [{ tick: other }]);
+    expect(stateless.answers[0].refused).toMatch(/names no state: a tick is taken from the preset of a view's state/);
+    // And a page that follows a clock keeps its own run.
+    const live = await openAt({ mode: 'live', tier: 'rough', scene: 'world', ...strip, [VIEW_STATE]: `${view}:${START_PRESET}:${tick}` }, undefined, SIZE, 'light');
+    const refused = await live.page.evaluate(async ({ view, other }) => {
+      await window.showcase.ready;
+      try {
+        await window.showcase.still(view, { tick: other });
+        return null;
+      } catch (error) {
+        return String(error.message);
+      }
+    }, { view, other });
+    expect(refused).toMatch(/answers in capture mode only/);
+  });
+
   test('on the site as it ships, every view of the config that names a state is drawn in it, from its camera, and is not blind: no one part fills most of its frame', async () => {
     // What "most of a frame" is here: a camera that stands behind one stand-in sees that part and little else.
     const MOST_OF_A_FRAME = 0.5;
@@ -1660,6 +1826,185 @@ describe('the world on the page', () => {
     // The grade is the look's: half the exposure, a darker frame.
     const graded = await drawn({ [LOOK_WORD.grade]: '0.5' });
     expect(mean(graded.rgb, filled)[0]).toBeLessThan(mean(bare.rgb, filled)[0] - 20);
+  });
+
+  test('a built model that names a file for a tier is drawn from the file of the page\'s tier, and from the new tier\'s once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier\'s file that is not there is said by its own name', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    // Three files of one sheet, told apart by their colour: the thing's own file warm, one tier's blue, one tier's green.
+    const sheets = { own: [0.9, 0.5, 0.1], blue: [0.1, 0.3, 0.9], green: [0.1, 0.9, 0.2] };
+    for (const [name, colour] of Object.entries(sheets)) writeFileSync(join(dirs.light, folder, `tier-${name}${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/tier-${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');
+    expect(tiers.length).toBeGreaterThanOrEqual(3);
+    // The first two tiers of the config get a file of their own; the last is not named and is drawn from the thing's file.
+    const [first, second] = tiers;
+    const last = tiers[tiers.length - 1];
+    const lights = { [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    const view = Object.keys(CONFIG.views)[0];
+    const at = async (query, order) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async ({ view, order }) => {
+        const out = [];
+        for (const tier of order) {
+          if (tier !== null) window.showcase.setTier(tier);
+          await window.showcase.still(view);
+          out.push({ tier, base64: window.showcase.pixels().base64, drawn: window.showcase.info().scene.modelsDrawn, models: window.showcase.info().scene.models });
+        }
+        return out;
+      }, { view, order });
+      return { frames: got.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') })), said };
+    };
+    // The largest of the three channels over the pixels the model changes: which sheet stands there.
+    const sheetOf = (rgb, bare) => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let i = 0; i < rgb.length; i += 3) {
+        if (rgb[i] === bare[i] && rgb[i + 1] === bare[i + 1] && rgb[i + 2] === bare[i + 2]) continue;
+        count += 1;
+        for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c];
+      }
+      return { count, most: count === 0 ? null : ['red', 'green', 'blue'][sum.indexOf(Math.max(...sum))] };
+    };
+    const order = [first, last, second, first];
+    const bare = await at({}, order);
+    const byTier = await at({ [MODEL_WORD.key]: file('own'), [MODEL_WORD.files]: `${first}:${file('blue')},${second}:${file('green')}`, ...lights }, order);
+    const seen = byTier.frames.map((frame, i) => ({ tier: frame.tier, ...sheetOf(frame.rgb, bare.frames[i].rgb) }));
+    for (const one of seen) expect(one.count, one.tier).toBeGreaterThan(SIZE.width * SIZE.height * 0.005);
+    // The tier's own file, the thing's file where the tier names none, and the first tier's again when the page comes back to it.
+    expect(seen.map((one) => [one.tier, one.most])).toEqual([[first, 'blue'], [last, 'red'], [second, 'green'], [first, 'blue']]);
+    // One thing in the list at every tier, drawn each time, nothing failed.
+    for (const frame of byTier.frames) {
+      expect(frame.models, frame.tier).toBe(1);
+      expect(frame.drawn, frame.tier).toEqual({ named: 1, drawn: 1, loading: 0, failed: [], lightGroups: [far, dome], lookWithout: [] });
+    }
+    expect(byTier.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // A thing that names no file by tier is drawn from its file at every tier.
+    const plain = await at({ [MODEL_WORD.key]: file('own'), ...lights }, order);
+    expect(plain.frames.map((frame, i) => sheetOf(frame.rgb, bare.frames[i].rgb).most)).toEqual(['red', 'red', 'red', 'red']);
+    // A tier's file that is not there: at that tier the thing is not drawn and the file is said by its own name; at another tier it is drawn.
+    const missing = await at({ [MODEL_WORD.key]: file('own'), [MODEL_WORD.files]: `${first}:${file('none')}`, ...lights }, [first, last]);
+    expect(missing.frames[0].drawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
+    expect(missing.frames[0].rgb.equals(bare.frames[0].rgb)).toBe(true);
+    expect(missing.frames[1].drawn).toMatchObject({ named: 1, drawn: 1, loading: 0, failed: [] });
+    expect(sheetOf(missing.frames[1].rgb, bare.frames[1].rgb).most).toBe('red');
+  });
+
+  test('built models are drawn in the order of the list, whichever file was read first: two sheets that lie in one plane give the same frame with the first file held back and with the second, and the later of the list shows', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    // Two files of one sheet, told apart by their colour, handed in at one place: the first of the list warm, the second blue.
+    const sheets = { first: [0.9, 0.5, 0.1], second: [0.1, 0.3, 0.9] };
+    for (const [name, colour] of Object.entries(sheets)) writeFileSync(join(dirs.light, folder, `order-${name}${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/order-${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const query = { mode: 'capture', tier: 'rough', scene: 'world', [MODEL_WORD.key]: file('first'), [MODEL_WORD.also]: file('second'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    // Runs in the page before its own code: the file whose name ends as told is asked of the site only after the
+    // other model's file has come in and has had time to be read through. The page keeps the order they came in.
+    const holdBack = (held, ending, waitMs) => {
+      const ask = window.fetch.bind(window);
+      const came = [];
+      let otherIsIn = () => {};
+      const other = new Promise((done) => { otherIsIn = done; });
+      window.modelsCame = came;
+      window.fetch = async (what, ...more) => {
+        const address = String(typeof what === 'string' ? what : what.url ?? what);
+        if (!address.endsWith(ending)) return ask(what, ...more);
+        if (address.endsWith(held)) {
+          await other;
+          await new Promise((done) => setTimeout(done, waitMs));
+        }
+        const answer = await ask(what, ...more);
+        came.push(address.slice(address.lastIndexOf('/') + 1));
+        if (!address.endsWith(held)) otherIsIn();
+        return answer;
+      };
+    };
+    const view = Object.keys(CONFIG.views)[0];
+    const drawn = async (held) => {
+      const init = held === null ? undefined : `(${holdBack.toString()})(${JSON.stringify(`order-${held}${MODEL_ENDING}`)}, ${JSON.stringify(MODEL_ENDING)}, 400)`;
+      const { page, said } = await openAt(query, init, SIZE, 'light');
+      const got = await page.evaluate(async ({ view, size }) => {
+        await window.showcase.ready;
+        window.showcase.setFormat(size);
+        await window.showcase.still(view);
+        return { base64: window.showcase.pixels().base64, scene: window.showcase.info().scene, came: window.modelsCame ?? null };
+      }, { view, size: SIZE });
+      return { ...got, rgb: Buffer.from(got.base64, 'base64'), said };
+    };
+    const { page: barePage } = await worldPage({});
+    const bare = Buffer.from(await barePage.evaluate(async (view) => {
+      await window.showcase.still(view);
+      return window.showcase.pixels().base64;
+    }, view), 'base64');
+    // The largest of the three channels over the pixels the models change: which sheet shows.
+    const sheetOf = (rgb) => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let i = 0; i < rgb.length; i += 3) {
+        if (rgb[i] === bare[i] && rgb[i + 1] === bare[i + 1] && rgb[i + 2] === bare[i + 2]) continue;
+        count += 1;
+        for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c];
+      }
+      return { count, most: count === 0 ? null : ['red', 'green', 'blue'][sum.indexOf(Math.max(...sum))] };
+    };
+    const firstLate = await drawn('first');
+    const secondLate = await drawn('second');
+    const free = await drawn(null);
+    // The holding back held: the files came in the two orders.
+    expect(firstLate.came).toEqual([`order-second${MODEL_ENDING}`, `order-first${MODEL_ENDING}`]);
+    expect(secondLate.came).toEqual([`order-first${MODEL_ENDING}`, `order-second${MODEL_ENDING}`]);
+    for (const one of [firstLate, secondLate, free]) {
+      expect(one.scene.modelsDrawn).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+      expect(one.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    // The second of the list is drawn later and shows, whichever file came first; and the frames are the same bytes.
+    expect(sheetOf(firstLate.rgb), 'with the first file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(secondLate.rgb), 'with the second file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(firstLate.rgb).count).toBeGreaterThan(100);
+    expect(firstLate.rgb.equals(secondLate.rgb), 'the frame with the first file held back is the frame with the second held back').toBe(true);
+    expect(free.rgb.equals(secondLate.rgb), 'the frame with the files left free is the same frame').toBe(true);
+  });
+
+  test('the look is told the tier by its name before every frame: the page\'s tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count', async () => {
+    const { LOOK_WORD, LOOK_SEEN } = await import('./small-world/small-look.ts');
+    const tiers = Object.keys(CONFIG.tiers).filter((name) => typeof CONFIG.tiers[name] === 'object');
+    expect(tiers.length).toBeGreaterThan(1);
+    const { page } = await worldPage({ [LOOK_WORD.draws]: '1' });
+    const told = await page.evaluate(async ({ seen, preset, tiers }) => {
+      const s = window.showcase;
+      const since = async (draw) => {
+        const from = window[seen].tiers.length;
+        await draw();
+        return window[seen].tiers.slice(from);
+      };
+      await s.loadTake({ preset, frames: 2, inputs: [] });
+      const out = [];
+      for (const tier of tiers) {
+        s.setTier(tier);
+        const plain = await since(() => s.frame(0));
+        s.setDiagnostic('ids');
+        const diagnostic = await since(() => s.frame(0));
+        s.setDiagnostic(null);
+        out.push({ tier, plain, diagnostic });
+      }
+      return out;
+    }, { seen: LOOK_SEEN, preset: START_PRESET, tiers });
+    expect(told.map((t) => t.tier)).toEqual(tiers);
+    for (const { tier, plain, diagnostic } of told) {
+      expect(plain.length, tier).toBeGreaterThan(0);
+      for (const got of plain) expect(got).toEqual([tier, CONFIG.tiers[tier].samples]);
+      // A diagnostic view is one sample at every tier: the count no longer tells the tier, the name does.
+      expect(diagnostic.length, tier).toBeGreaterThan(0);
+      for (const got of diagnostic) expect(got).toEqual([tier, 1]);
+    }
   });
 
   test('the small world of these tests is in their own build only: the site as it ships does not hold it', () => {
@@ -1931,6 +2276,11 @@ describe('the page in the headset emulator', () => {
       await waitOnPage(page, (n) => window.showcase.info().world.device.frames >= n + 2, from);
     };
     const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    // The head read from the rig's point: where the world's start has the walker on a floor that moves (a boat that
+    // glides in), the floor carries the rig and the head with it from tick to tick, and the head's own move is what
+    // is left of it over the rig.
+    const over = (s) => less(s.walker.head.p, s.walker.rig.p);
     await page.evaluate(() => {
       window.emulator.primaryInputMode = 'controller';
       window.emulator.position.set(0, 1.6, 0);
@@ -1938,10 +2288,15 @@ describe('the page in the headset emulator', () => {
     expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
     await seen();
     await step(1);
+    const before = await state();
+    await step(1);
     const entered = await state();
+    // What the world carried the rig in a tick with the head still: nothing on a floor that lies still.
+    const carried = less(entered.walker.rig.p, before.walker.rig.p);
     expect(entered.walker.grip.main).toBe(false);
     // The head is 1.6 m over the rig's point on the floor, wherever the world's start has the rig.
-    expect(entered.walker.head.p[1] - entered.walker.rig.p[1]).toBeCloseTo(1.6, 5);
+    expect(over(entered)[1]).toBeCloseTo(1.6, 5);
+    expect(far(over(entered), over(before))).toBeCloseTo(0, 5);
     // The head goes 0.4 m down, and the head in the world with it. It goes to no side here: a step of the head to a
     // side is a step of the body, which the walk lets onto a floor only (src/walk/state.ts), and the world as it ships
     // has a floor only once a folder hands one in. The step to a side is played in the run on the small world, above.
@@ -1952,9 +2307,13 @@ describe('the page in the headset emulator', () => {
     await seen();
     await step(1);
     const moved = await state();
-    expect(far(moved.walker.head.p, entered.walker.head.p)).toBeCloseTo(0.4, 5);
-    expect(entered.walker.head.p[1] - moved.walker.head.p[1]).toBeCloseTo(0.4, 5);
-    expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
+    expect(far(over(moved), over(entered))).toBeCloseTo(0.4, 5);
+    expect(over(entered)[1] - over(moved)[1]).toBeCloseTo(0.4, 5);
+    // The head's move moves no rig: the rig goes on as the world carried it the tick before, to under a millimetre
+    // (a floor that slows or gathers way changes its step a little from tick to tick), and stays where it was on a
+    // floor that lies still.
+    expect(far(less(moved.walker.rig.p, entered.walker.rig.p), carried)).toBeLessThan(0.001);
+    if (far(carried, [0, 0, 0]) === 0) expect(moved.walker.rig.p).toEqual(entered.walker.rig.p);
     expect(moved.walker.grip.main).toBe(true);
     expect(moved.walker.grip.other).toBe(false);
     const info = await page.evaluate(() => window.showcase.info());
@@ -2061,6 +2420,40 @@ describe('the page in the headset emulator', () => {
     });
   });
 
+  test('an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was', async () => {
+    const size = CONFIG.formats.preview;
+    const eyesOf = async (query, calls) => {
+      const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', reading: 1, ...query }, EMULATOR, size, 'light');
+      await page.evaluate((eyeHeightM) => {
+        window.emulator.stereoEnabled = true;
+        window.emulator.primaryInputMode = 'controller';
+        window.emulator.position.set(0, eyeHeightM, 0);
+      }, CONFIG.walk.eyeHeightM);
+      await page.evaluate(() => window.showcase.enterHeadset());
+      const seen = [];
+      const marks = async () => (await page.evaluate(() => window.showcase.headsetEyes())).eyes.map((eye) => ({ mark: eye.mark, drawn: eye.drawn }));
+      seen.push(await marks());
+      for (const on of calls) {
+        expect(await page.evaluate((to) => window.showcase.setWords(to), on)).toEqual({ words: on });
+        seen.push(await marks());
+      }
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
+      return seen;
+    };
+    const [shown, off, onAgain] = await eyesOf({}, [false, true]);
+    const [hidden, on] = await eyesOf({ [WORDS_WORD]: WORDS_OFF }, [true]);
+    expect(shown.length).toBe(2);
+    // The lines of the reading test are in each eye of the page opened with the words, or the test would tell nothing.
+    shown.forEach((eye, i) => {
+      expect(eye.mark).not.toBe(hidden[i].mark);
+      expect(eye.drawn).toBeGreaterThan(hidden[i].drawn);
+    });
+    expect(off).toEqual(hidden);
+    expect(onAgain).toEqual(shown);
+    expect(on).toEqual(shown);
+  });
+
   test('an emulator run: the greys of the stand-ins in a session are the flat view\'s, within one step of 255: the drawer applies the flat view\'s curve and the display\'s transfer itself where no last pass runs', async () => {
     const size = CONFIG.formats.preview;
     // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
@@ -2104,6 +2497,7 @@ describe('the page in the headset emulator', () => {
       }
       expect((await page.evaluate(() => window.showcase.info())).world.device.colour).toMatch(/filmic curve and the display's transfer/);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
     }
   });
 
@@ -2146,6 +2540,10 @@ describe('the page in the headset emulator', () => {
       // goes on by itself while the test asks, so the count is at least the frames the answer names.
       expect(after.frames - before.frames).toBeGreaterThanOrEqual(got.framesDrawn);
       expect(after.samples - before.samples).toBe(2 * (after.frames - before.frames));
+      // Each frame of the session it was told the page's tier by its name, and one sample an eye.
+      const toldInSession = after.tiers.slice(before.tiers.length);
+      expect(toldInSession.length).toBe(after.frames - before.frames);
+      for (const got of toldInSession) expect(got).toEqual(['rough', 1]);
       for (const eye of got.eyes) {
         // Every pixel of the eye is drawn: the sky stands where nothing else does.
         expect(eye.drawn).toBe(eye.pixels);
@@ -2172,6 +2570,7 @@ describe('the page in the headset emulator', () => {
       });
       expect(again).toBe(flat.base64);
       expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await done(page);
     }
     // The grade reaches the eye: the two skies differ, as the two flat views do.
     expect(skies[0]).not.toEqual(skies[1]);

@@ -2,6 +2,8 @@
 // kit/05-ARCHITECTURE.md, The helper commands. The still goes to out/work/looks/, its row to the look
 // log out/work/looks.csv. A look is never a judged view. Past work.tuningLooksPerPartPerRound looks
 // of one part in one round it draws nothing and says so: the part goes to that round's review as it stands.
+// A look draws the built site as it lies in dist/: it prints when that site was built, and where a file
+// the build reads is newer than the site it draws nothing, counts nothing and asks for `npm run build` first.
 //
 //   npm run look -- --part <id>                      the part's unit from parts/PARTS.json, the view <unit>.test,
 //                                                    the round from the Units table of kit/PROGRESS.md

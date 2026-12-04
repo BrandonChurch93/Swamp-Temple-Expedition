@@ -6,7 +6,7 @@ import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { gateOf, runGate, lastStateOf, worldDeterminismLine, WORLD_DETERMINISM_LINE, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
 import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
-import { folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
+import { ADDENDA, folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { judgedList, judgedSettings, judgedText } from '../../tools/lib/judged-core.mjs';
 import { sizeOfKey } from '../../tools/judged.mjs';
 
@@ -39,8 +39,8 @@ const walkNotes = { [g.walkNotes]: `# The walk\n\nThe walk starts in \`the.first
 const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
 const drawOf = (unit) => `${folderOfUnit(parts, unit)}/draw.ts`;
 const partsRow = (unit, more = {}) => ({ id: `${unit}.body`, name: `the body of ${unit}`, method: 'The places', state: standInState(parts), madeOf: { by: parts.madeBy[standInState(parts)][0], files: [drawOf(unit)] }, ...more });
-function partsFiles({ units = parts.units, rowOf = partsRow } = {}) {
-  const files = { [parts.methodFile]: methodText };
+function partsFiles({ units = parts.units, rowOf = partsRow, beside = {} } = {}) {
+  const files = { [parts.methodFile]: methodText, ...beside };
   for (const unit of units) {
     files[drawOf(unit)] = `// the drawing of ${unit}`;
     files[`${folderOfUnit(parts, unit)}/${parts.file}`] = JSON.stringify({ unit, parts: [rowOf(unit)] });
@@ -312,7 +312,7 @@ describe('the logged lines of steps 3 to 6 and of the live address', () => {
 
 describe('every part registered', () => {
   const line = 'every part registered';
-  const [standIn, built] = statesOf(parts);
+  const [standIn, built, fallback] = statesOf(parts);
 
   it('passes on a register that is as the lists stand, each row a stand-in', () => {
     const got = lineOf(repo(), line);
@@ -342,11 +342,126 @@ describe('every part registered', () => {
     expect(lineOf(repo({ without: [file] }), line).status).toBe(FAIL);
   });
 
-  it('fails in Phase 2 on a row that does not read as a stand-in', () => {
-    const rowOf = (unit) => (unit === parts.units[0] ? partsRow(unit, { state: built, madeOf: { by: parts.madeBy[built][0], files: [drawOf(unit)] } }) : partsRow(unit));
-    const got = lineOf(repo({ more: partsFiles({ rowOf }) }), line);
-    expect(got.status).toBe(FAIL);
-    expect(got.evidence).toMatch(new RegExp(`listed as \`${standIn}\`|fault`));
+  // Addendum 012, rule 7: a row that carries the mark of an ended part is counted apart, and its mark is held to the rule.
+  describe('with a part that an addendum ended', () => {
+    const unit = parts.units[0];
+    const commit = 'abc1234';
+    const addendum = `${ADDENDA}/012-an-ended-part.md`;
+    const rule = 'Rule 7. A part that an addendum ends.\n\n- It ends the rows whose names begin "the web".\n';
+    const list = `${folderOfUnit(parts, unit)}/${parts.file}`;
+    const web = (more = {}) => partsRow(unit, { id: `${unit}.web`, name: `the web of ${unit}`, ...more });
+    const view = Object.keys(parts.views).find((id) => parts.views[id] === unit);
+    const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
+    const kept = `${parts.keptFolders[0]}/keep/${view}.json`;
+    const layout = JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [] }] });
+    /** The files of a repo whose first unit had a body and a web, and whose web is then ended; `git` answers as git would. */
+    function endedRepo({ more = {}, behind = [commit], three = { addendum: addendum.slice(ADDENDA.length + 1), rule: 7, commit } } = {}) {
+      const was = repo({ more: { [list]: JSON.stringify({ unit, parts: [partsRow(unit), web()] }) } });
+      const { [parts.register]: _first, ...before } = was.files;
+      const under = (files, path) => Object.keys(files).filter((f) => f.startsWith(`${path}/`));
+      const asRepo = (files) => ({
+        exists: (path) => typeof files[path] === 'string', isFolder: (path) => under(files, path).length > 0, read: (path) => files[path] ?? null, sha256: (path) => `sha-of:${files[path]}`,
+        folders: (path) => [...new Set(under(files, path).map((f) => f.slice(path.length + 1)).filter((f) => f.includes('/')).map((f) => f.split('/')[0]))].sort(),
+        trackedUnder: (folder) => under(files, folder), behindHead: (c) => behind.includes(c),
+      });
+      const first = gatherParts({ settings: parts, repo: asRepo(before), before: null }).register;
+      const now = { ...before, [addendum]: rule, [list]: JSON.stringify({ unit, parts: [partsRow(unit), web({ mark: parts.endedMark, ended: three })] }), [parts.layout]: layout, [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`]), ...more };
+      const register = registerText(gatherParts({ settings: parts, repo: asRepo(now), before: first }).register);
+      const gone = Object.keys(now).filter((f) => now[f] === undefined);
+      const ctx = repo({ more: Object.fromEntries(Object.entries({ ...now, [parts.register]: register }).filter(([, text]) => text !== undefined)), without: gone });
+      const tracked = Object.keys(ctx.files);
+      return { ...ctx, run: (cmd, args) => {
+        if (cmd !== 'git') return ctx.run(cmd, args);
+        ctx.ran.push([cmd, ...args].join(' '));
+        if (args[0] === 'ls-files') return { code: 0, out: tracked.map((f) => `${f}\0`).join('') };
+        if (args[0] === 'merge-base') return { code: behind.some((c) => args.includes(`${c}^{commit}`)) ? 0 : 1, out: '' };
+        return { code: 0, out: '' };
+      } };
+    }
+
+    it('passes and counts the ended row apart where a kept record of a still of its unit lists the stand-ins without it, and fails where none does', () => {
+      const got = lineOf(endedRepo(), line);
+      expect(got.status).toBe(PASS);
+      expect(got.evidence).toContain(`${parts.units.length} \`${standIn}\`, 0 \`${built}\`, 0 \`${fallback}\``);
+      expect(got.evidence).toContain(`1 row(s) carry the mark \`${parts.endedMark}\` and are counted apart`);
+      expect(got.evidence).toMatch(/holds none of them among the stand-ins it was drawn from \(addendum 012, rule 7\); the first: ended by rule 7 of /);
+      // UNKNOWN does not let the mark stand (the lead's rulings of Dec 3, 2026, 7:16 and 7:19 PM MT): no kept record, or a working still alone.
+      expect(lineOf(endedRepo({ more: { [kept]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: a record is missing: no kept record lists the stand-ins of/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`], { tick: 100, tickAsked: 100, ofState: false }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/a record is missing/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.web`]) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the newest kept record that lists the stand-ins of/) });
+    });
+
+    it('fails where the mark does not stand: no addendum, a commit not behind the head, the id still in the drawing', () => {
+      expect(lineOf(endedRepo({ more: { [addendum]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/the mark `\w+` does not stand: the addendum it names/) });
+      expect(lineOf(endedRepo({ behind: [] }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the commit abc1234 is not one git knows/) });
+      expect(lineOf(endedRepo({ more: { [drawOf(unit)]: `things.push({ part: '${unit}.web' })` } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: its id still stands in 1 file/) });
+      expect(lineOf(endedRepo({ more: { [parts.layout]: JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [{ name: `the web of ${unit}`, shape: 'box', centre: [0, 1, 0], size: [1, 2, 1], turn_y_deg: 0 }] }] }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the layout still holds a solid of its name/) });
+    });
+  });
+
+  // The manager's ruling of Dec 3, 2026, 5:49 PM MT: a built row that holds by rule 54 and passes rule 56 may stand.
+  const first = parts.units[0];
+  const model = 'public/models/body.glb';
+  const script = { branch: 'work/blender', commit: '0123abc', path: 'blender/body.py' };
+  const builtRow = (more = {}) => partsRow(first, { state: built, madeOf: { by: parts.scriptMade, files: [drawOf(first), model], script }, ...more });
+  const withRow = (rowOf, without = []) => repo({ more: partsFiles({ rowOf: (unit) => (unit === first ? rowOf(unit) : partsRow(unit)), beside: { [model]: 'a model' } }), without });
+  const git = (ctx, answer) => ({ ...ctx, run: (cmd, args) => (cmd === 'git' ? (ctx.ran.push([cmd, ...args].join(' ')), answer === null ? { code: 128, out: 'fatal: not a git repository' } : { code: 0, out: answer.map((f) => `${f}\0`).join('') }) : ctx.run(cmd, args)) });
+
+  it('passes with a built row that names its script and whose files git holds, and says how many rows read which state', () => {
+    const ctx = git(withRow(() => builtRow()), [drawOf(first), model]);
+    const got = lineOf(ctx, line);
+    expect(got.status).toBe(PASS);
+    expect(got.evidence).toContain(`${parts.units.length - 1} \`${standIn}\`, 1 \`${built}\`, 0 \`${fallback}\``);
+    // Git is asked once for the built rows, beside what the gate's other lines ask of it, and not at all where no row reads built.
+    const plain = repo();
+    expect(lineOf(plain, line).status).toBe(PASS);
+    const asked = (of) => of.ran.filter((text) => text === 'git ls-files -z').length;
+    expect(asked(ctx)).toBe(asked(plain) + 1);
+  });
+
+  it('fails on a built row that fails rule 56: a file git does not hold, git giving no answer, a file not there, no script named', () => {
+    const loose = lineOf(git(withRow(() => builtRow()), [drawOf(first)]), line);
+    expect(loose).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
+    expect(loose.evidence).toMatch(/not tracked by git/);
+    const silent = lineOf(git(withRow(() => builtRow()), null), line);
+    expect(silent).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/git gave no answer/) });
+    expect(lineOf(git(withRow(() => builtRow(), [model]), [drawOf(first), model]), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/its file is not in the repo/) });
+    const unnamed = lineOf(git(withRow(() => partsRow(first, { state: built, madeOf: { by: parts.scriptMade, files: [drawOf(first)] } })), [drawOf(first)]), line);
+    expect(unnamed).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not name the script's branch, commit and path/) });
+  });
+
+  it('fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it', () => {
+    const asStandIn = lineOf(git(withRow(() => partsRow(first, { state: built })), [drawOf(first)]), line);
+    expect(asStandIn).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
+    const coded = (planned) => lineOf(git(withRow(() => partsRow(first, { state: built, madeOf: { by: parts.codeMade, files: [drawOf(first)], ...(planned ? { planned } : {}) } })), [drawOf(first)]), line);
+    expect(coded(null)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });
+    expect(coded('kit/03-METHOD.md, The places: made in code').status).toBe(PASS);
+  });
+
+  it('takes a fallback row that says which fallback was taken and where it is logged, and fails on one that does not', () => {
+    const fell = (more) => partsRow(first, { state: fallback, madeOf: { by: parts.madeBy[fallback][0], files: [drawOf(first)] }, ...more });
+    const good = lineOf(withRow(() => fell({ fallback: { named: 'a simpler shape', logged: 'kit/PROGRESS.md, Decisions' } })), line);
+    expect(good.status).toBe(PASS);
+    expect(good.evidence).toContain(`1 \`${fallback}\``);
+    expect(lineOf(withRow(() => fell({})), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not say which fallback was taken/) });
+  });
+
+  // Addendum 014, rule 6: "A mark stands beside a row's state and is no state", and a row that carries one "does not fail for its mark".
+  it('fails no row for the mark of the stop\'s frames: the row is counted in its own state and held to what that state asks; a mark is no state', () => {
+    const mark = parts.marks[0];
+    const plain = lineOf(withRow(() => partsRow(first, { mark })), line);
+    expect(plain.status).toBe(PASS);
+    expect(plain.evidence).toContain(`${parts.units.length} \`${standIn}\`, 0 \`${built}\`, 0 \`${fallback}\``);
+    expect(plain.evidence).toContain(`1 row(s) carry the mark \`${mark}\` beside their state, which fails no row`);
+    const made = lineOf(git(withRow(() => builtRow({ mark })), [drawOf(first), model]), line);
+    expect(made.status).toBe(PASS);
+    expect(made.evidence).toContain(`${parts.units.length - 1} \`${standIn}\`, 1 \`${built}\`, 0 \`${fallback}\``);
+    expect(lineOf(repo(), line).evidence).not.toContain('beside their state');
+    // The mark carries no row past what its state asks, a word that is no mark of the register fails, and neither mark is a state.
+    const unnamed = lineOf(git(withRow(() => partsRow(first, { state: built, mark, madeOf: { by: parts.scriptMade, files: [drawOf(first)] } })), [drawOf(first)]), line);
+    expect(unnamed).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not name the script's branch, commit and path/) });
+    expect(lineOf(withRow(() => partsRow(first, { mark: 'finished' })), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/is not a mark of the register/) });
+    for (const word of [mark, parts.endedMark]) expect(lineOf(withRow(() => partsRow(first, { state: word })), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/is not a state of the kit/) });
   });
 });
 

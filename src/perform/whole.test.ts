@@ -15,7 +15,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SPIDER } from '../creatures/spider/rig.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
-import type { WorldState } from '../walk/contract.ts';
+import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
@@ -24,8 +24,8 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { inFrame, viewWatch } from './view.ts';
-import { stopNearM } from './whole.ts';
+import { framed, inFrame, viewWatch } from './view.ts';
+import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -52,7 +52,9 @@ const inGap = { ticks: 0, mostOffM: 0 };
 const gapBefore = gapPoint(world.sources, world.sources.config.walk.bodyWidthM);
 const toGap = { ticks: 0, mostOffM: 0, came: false, side: 0 };
 /** On the boat as it is carried off: the ticks he is on its floor, how far from its middle he stands at the last, and the ticks his inputs ask a step after he has come to stand there. */
-const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
+const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0, at: null as number[] | null, movedM: Infinity };
+/** The rows of the table's mechanisms whose cues the walk leaves to the unit's own system, given when the change comes (src/walk/types.ts, `cuesLater`): none where the table marks none. */
+const laterRows = world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]).filter((row) => row.cuesLater === true);
 /**
  * The stops the layout gives the walker on the way in (`stop_s` at a point of an area's path, every area of the
  * table but its last, which is the way out), each with the ticks his feet stand by its point while the table
@@ -61,9 +63,60 @@ const onBoat = { ticks: 0, lastOffM: Infinity, stood: false, stepsAfter: 0 };
  */
 const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
 const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
-  .map((point) => ({ area: area.area, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, byTicks: 0 }))
+  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0 }))
   .filter((stop) => stop.seconds > 0));
 const stopNear = stopNearM(world, n);
+/**
+ * What the words of a stop have him look up at, read here from world/layout.json on its own: the solid that stands
+ * highest in the stop's own area, where the words of the stop name its kind ("Look up at the tree"); its top.
+ */
+const lookedUpAt = (stop: { unit: string; words: string }): Vec3 | null => {
+  const solids = ((world.sources.layout.areas.find((a) => a.unit === stop.unit) as unknown as { solids?: { kind?: string; centre: number[]; size: number[] }[] } | undefined)?.solids ?? []);
+  const top = (solid: { centre: number[]; size: number[] }): number => solid.centre[1] + solid.size[1] / 2;
+  const highest = solids.reduce<{ kind?: string; centre: number[]; size: number[] } | null>((a, b) => (a === null || top(b) > top(a) ? b : a), null);
+  return highest !== null && highest.kind !== undefined && stop.words.toLowerCase().split(/[^a-z]+/).includes(highest.kind) ? [highest.centre[0], top(highest), highest.centre[2]] : null;
+};
+/**
+ * Whether a head looks up at such a top: the point of the line that stands under the top, as far up it as a head
+ * tilts (performer.build.headMaxPitchDeg) and no further than the top, lies in the middle half of the frame drawn
+ * from the head.
+ */
+const looksUpAt = (head: Pose, top: Vec3): boolean => {
+  const flat = Math.hypot(top[0] - head.p[0], top[2] - head.p[2]);
+  const up = Math.min(top[1] - head.p[1], Math.tan((n.headMaxPitchDeg * Math.PI) / 180) * flat);
+  return inFrame(framed(world, head, [top[0], head.p[1] + up, top[2]]), 1 / 2);
+};
+/**
+ * The last look back (world/layout.json, the last stop of the last area's path), read here on its own: its seconds,
+ * and what its words name: the top of the highest solid of the layout of a kind they name ("the crown of the
+ * tree"), as far down as the layout has the temple settled by then. And the ticks, in the last state of the table,
+ * at which that point stands in the frame drawn from his head.
+ */
+const lookBack = (() => {
+  const areas = world.sources.layout.areas as unknown as { unit: string; path?: { stop_s?: number; note?: string }[]; solids?: { kind?: string; centre: number[]; size: number[] }[]; water?: { temple_goes_down?: { settled_m?: number } } }[];
+  const last = areas.find((a) => a.unit === world.table.areas[world.table.areas.length - 1].unit);
+  const stop = [...(last?.path ?? [])].reverse().find((point) => (point.stop_s ?? 0) > 0);
+  const words = (stop?.note ?? '').toLowerCase().split(/[^a-z]+/);
+  let top: Vec3 | null = null;
+  for (const a of areas) for (const solid of a.solids ?? []) {
+    const y = solid.centre[1] + solid.size[1] / 2;
+    if (solid.kind !== undefined && words.includes(solid.kind) && (top === null || y > top[1])) top = [solid.centre[0], y, solid.centre[2]];
+  }
+  const down = last?.water?.temple_goes_down?.settled_m;
+  return { seconds: stop?.stop_s ?? 0, at: top === null || down === undefined ? null : ([top[0], top[1] - down, top[2]] as Vec3), ticks: 0, lastState: '' };
+})();
+/**
+ * The ride in (addendum 009, rule 6), as the states of the take give it: the ticks, from the first on and without a
+ * break, in which the floor under his feet lay elsewhere after the tick than before it; how far it carried him in
+ * them; in how many of them his inputs asked a step; and whether the table left the state the take begins in.
+ */
+const rideIn = { over: false, first: '', ticks: 0, movedM: 0, steps: 0, left: false };
+/** How long the line is that the layout has a solid of the first area come in along, read here loosely; 0 where it has none. */
+const lineInM = (() => {
+  const solids = ((world.sources.layout.areas.find((a) => a.unit === world.table.areas[0].unit) as unknown as { solids?: { line_in?: number[][] }[] } | undefined)?.solids ?? []);
+  const line = solids.find((solid) => (solid.line_in?.length ?? 0) > 1)?.line_in;
+  return line === undefined ? 0 : Math.hypot(line[line.length - 1][0] - line[0][0], line[line.length - 1][2] - line[0][2]);
+})();
 /** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
 const handsIn: number[] = [];
 
@@ -74,12 +127,33 @@ beforeAll(() => {
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
+    if (!rideIn.over) {
+      if (rideIn.first === '') rideIn.first = was.walker.table.at;
+      const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
+      const [before, after] = [under(was), under(state)];
+      const movedM = before === undefined || after === undefined ? 0 : Math.hypot(after[0] - before[0], after[2] - before[2]);
+      if (movedM === 0) rideIn.over = true;
+      else {
+        rideIn.ticks += 1;
+        rideIn.movedM += movedM;
+        if (inputs.move.forward !== 0 || inputs.move.right !== 0) rideIn.steps += 1;
+        if (state.walker.table.at !== rideIn.first) rideIn.left = true;
+      }
+    }
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
-    if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) stop.byTicks += 1;
+    if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
+      stop.byTicks += 1;
+      const top = lookedUpAt(stop);
+      if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
+    }
+    if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
+    if (lookBack.at !== null && inFrame(framed(world, state.walker.head, lookBack.at))) lookBack.ticks += 1;
     if (carried.includes(state.walker.table.at)) {
       const floor = movingOf(world, state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, state.walker.feet[0], state.walker.feet[2]));
       if (floor) {
         onBoat.ticks += 1;
+        onBoat.movedM = onBoat.at === null ? Infinity : Math.hypot(floor.shape.centre[0] - onBoat.at[0], floor.shape.centre[2] - onBoat.at[1]);
+        onBoat.at = [floor.shape.centre[0], floor.shape.centre[2]];
         onBoat.lastOffM = Math.hypot(state.walker.feet[0] - floor.shape.centre[0], state.walker.feet[2] - floor.shape.centre[2]);
         const steps = inputs.move.forward !== 0 || inputs.move.right !== 0;
         if (onBoat.stood && steps) onBoat.stepsAfter += 1;
@@ -155,6 +229,23 @@ describe('the first whole take', () => {
     const short = stopsIn.filter((stop) => stop.area !== fought && stop.byTicks * dt < stop.seconds);
     expect(stopsIn.some((stop) => stop.area !== fought)).toBe(true);
     expect(short.map((stop) => `[${stop.at.join(', ')}]: ${(stop.byTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+  });
+
+  it('looks up at what the words of a stop name: where they name the kind of the solid that stands highest in the stop\'s own area (the heart\'s tree), his head is turned up to its top, as far as a head tilts, for no less than the stop\'s seconds while his feet stand by its point', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ stop, top }]; });
+    const dt = run.performer.dt;
+    for (const { stop, top } of named) console.log(`the stop of the way at [${stop.at.join(', ')}] (${stop.seconds} s): his head is up at [${top.map((v) => v.toFixed(2)).join(', ')}] for ${(stop.lookTicks * dt).toFixed(1)} s of the ${(stop.byTicks * dt).toFixed(1)} s he is by it.`);
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter(({ stop }) => stop.lookTicks * dt < stop.seconds).map(({ stop }) => `[${stop.at.join(', ')}]: ${(stop.lookTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+  });
+
+  it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
+    const dt = run.performer.dt;
+    console.log(`the whole take: in \`${lookBack.lastState}\` the crown at [${(lookBack.at ?? []).map((v) => v.toFixed(2)).join(', ')}] is in his frame for ${(lookBack.ticks * dt).toFixed(1)} s; the last stop has ${lookBack.seconds} s.`);
+    expect(lookBack.at).not.toBeNull();
+    expect(lookBack.seconds).toBeGreaterThan(0);
+    expect(lookBack.lastState).toBe(run.told?.endedIn);
+    expect(lookBack.ticks).toBeGreaterThanOrEqual(Math.round(lookBack.seconds / dt));
   });
 
   it('has each thing in view as he takes it: at the tick a hand takes a thing, its grip stands inside the frame drawn from his head', () => {
@@ -248,6 +339,13 @@ describe('the first whole take', () => {
     expect(toGap.mostOffM).toBeLessThanOrEqual(n.arriveWithinM);
   });
 
+  it('rides in at the start: where the floor under his feet carries him from the first tick on (the flat boat gliding in along its line), his inputs ask no step and the table stays in its first state until that floor lies still', (ctx) => {
+    console.info(`the whole take: ${rideIn.ticks === 0 ? 'no floor carries him at its first tick: no ride in is played' : `carried in for ${rideIn.ticks} ticks (${(rideIn.ticks * run.performer.dt).toFixed(1)} s), ${rideIn.movedM.toFixed(2)} m of the ${lineInM.toFixed(2)} m of the layout's line; ${rideIn.steps} of those ticks with a step asked`}.`);
+    if (rideIn.ticks === 0) ctx.skip();
+    expect(rideIn.steps).toBe(0);
+    expect(rideIn.left).toBe(false);
+  });
+
   it('stands on the boat as it carries him off: he comes to a stand within performer.build.arriveWithinM of the middle of its floor, his inputs ask no step after that, and he is there at the last tick', () => {
     console.info(`the whole take: on the boat's floor for ${onBoat.ticks} ticks as it is carried off, ${onBoat.lastOffM.toFixed(3)} m from its middle at the last, ${onBoat.stepsAfter} ticks with a step asked after he stood there.`);
     expect(onBoat.ticks).toBeGreaterThan(0);
@@ -256,9 +354,40 @@ describe('the first whole take', () => {
     expect(onBoat.lastOffM).toBeLessThanOrEqual(n.arriveWithinM);
   });
 
+  it.skipIf(laterRows.length === 0)('rides on past the front: the take does not end while the world still owes the route a cue that its own system gives when the change comes (the wave born, at the boat, and past it), unless the boat under him has come to rest', () => {
+    const owed = owedLater(laterRows, run.played.events);
+    console.info(`the whole take: at its end the world still owes ${owed.length === 0 ? 'no cue' : `the cues ${owed.join(', ')}`} of the ${laterRows.flatMap((row) => row.cues ?? []).length} it gives later; the boat moved ${onBoat.movedM.toFixed(4)} m in the last tick he stood on it.`);
+    expect(run.told?.endedIn).toBe(world.table.last);
+    expect(onBoat.movedM === 0 ? [] : owed).toEqual([]);
+  });
+
   it('presses against nothing: the walk never holds his feet back, in one go, by more than performer.build.passWithinM of the way his inputs ask', () => {
     console.info(`the whole take: held back by ${watch.measures.mostHeldBackM.toFixed(3)} m at the most, in one go.`);
     expect(watch.measures.mostHeldBackM).toBeLessThanOrEqual(n.passWithinM);
+  });
+});
+
+describe('the cues the world still owes the route', () => {
+  const rows: LaterRow[] = [
+    { setOffBy: ['made-up:board'], cues: ['L1'], cuesLater: true },
+    { setOffBy: ['made-up:board'], cues: ['L2', 'L3'], cuesLater: true },
+    { setOffBy: ['made-up:board'], cues: ['N1'] },
+    { setOffBy: ['made-up:other'], cues: ['L4'], cuesLater: true },
+  ];
+  const act = (id: string) => ({ kind: 'table' as const, act: id });
+  const cue = (id: string) => ({ kind: 'cue' as const, cue: id });
+
+  it('owes nothing before the act that sets a row off, and nothing for a row whose cues come at the act', () => {
+    expect(owedLater(rows, [])).toEqual([]);
+    expect(owedLater(rows, [cue('N1')])).toEqual([]);
+    expect(owedLater([rows[2]], [act('made-up:board')])).toEqual([]);
+  });
+
+  it('owes, from the act on, each cue that is given later and has not come, and none that has', () => {
+    expect(owedLater(rows, [act('made-up:board')])).toEqual(['L1', 'L2', 'L3']);
+    expect(owedLater(rows, [act('made-up:board'), cue('L2'), { kind: 'touch' }])).toEqual(['L1', 'L3']);
+    expect(owedLater(rows, [act('made-up:board'), cue('L1'), cue('L2'), cue('L3')])).toEqual([]);
+    expect(owedLater(rows, [act('made-up:board'), act('made-up:other'), cue('L1'), cue('L2'), cue('L3')])).toEqual(['L4']);
   });
 });
 

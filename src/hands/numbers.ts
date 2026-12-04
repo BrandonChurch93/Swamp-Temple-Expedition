@@ -1,5 +1,6 @@
 // The numbers of the hands, read from config/showcase.json (hands.build) by code: no number of the hands is
 // written here. Each of them is the build's starting number (addendum 005, rule 23).
+import { PUBLIC_DIR } from '../core/public-dir.ts';
 import type { Vec3, World } from '../walk/contract.ts';
 
 /** The unit of this folder, a key of `units` in the config, and the name of its slot in the one state. */
@@ -35,8 +36,15 @@ export interface HandsBuild {
   wordsFarSeconds: number;
   wordsNearLeastM: number;
   wordsMoveMps: number;
+  /**
+   * The walker's arm behind each hand: the elbow the forearm aims at, a place on the body below his eyes, to the
+   * hand's side of his middle and behind it (./rig.ts, elbowOf).
+   */
+  arm: { elbowBelowEyesM: number; elbowToSideM: number; elbowBehindM: number };
   /** The files of the built hands, each a path under the folder the site is served from. */
   models: { handRight: string; handLeft: string };
+  /** The same hands as lighter files, by the name of the tier of the page that draws them: each a path under the folder the site is served from. */
+  lighterModels: Record<string, { handRight: string; handLeft: string }>;
   /** How far a hand is shut on a thing of each kind, 0 (open) to 1 (shut round a grip). */
   gripCurl01: { blade: number; light: number; plain: number };
   /** The files of the built things the hands hold, each a path under the folder the site is served from: the blade on its grip, its sheath, the light. */
@@ -50,6 +58,7 @@ const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;
 const KINDS = ['blade', 'light', 'plain'] as const;
 const TOOL_MODELS = ['blade', 'sheath', 'light'] as const;
+const ARM = ['elbowBelowEyesM', 'elbowToSideM', 'elbowBehindM'] as const;
 
 const cache = new WeakMap<object, HandsBuild>();
 
@@ -73,11 +82,23 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   if (foundAt === null || typeof foundAt !== 'object' || !Object.entries(foundAt as object).every(([id, how]) => Object.hasOwn(config.hands.items, id) && (how === 'top' || how === 'hook'))) wrong.push('foundAt');
   const models = from.models as Record<string, unknown> | null | undefined;
   if (models === null || typeof models !== 'object' || !MODELS.every((key) => typeof models[key] === 'string' && (models[key] as string).length > 0)) wrong.push('models');
+  const lighter = from.lighterModels as Record<string, Record<string, unknown> | null> | null | undefined;
+  const lighterFiles = lighter === null || typeof lighter !== 'object' ? null : Object.values(lighter).map((files) => (files === null || typeof files !== 'object' ? [] : MODELS.map((key) => files[key])));
+  if (lighterFiles === null || !lighterFiles.every((files) => files.length === MODELS.length && files.every((file) => typeof file === 'string' && file.length > 0))) wrong.push('lighterModels');
   const curl = from.gripCurl01 as Record<string, unknown> | null | undefined;
   if (curl === null || typeof curl !== 'object' || !KINDS.every((key) => number(curl[key]) && (curl[key] as number) >= 0 && (curl[key] as number) <= 1)) wrong.push('gripCurl01');
   const toolModels = from.toolModels as Record<string, unknown> | null | undefined;
   if (toolModels === null || typeof toolModels !== 'object' || !TOOL_MODELS.every((key) => typeof toolModels[key] === 'string' && (toolModels[key] as string).length > 0)) wrong.push('toolModels');
+  const arm = from.arm as Record<string, unknown> | null | undefined;
+  if (arm === null || typeof arm !== 'object' || !ARM.every((key) => number(arm[key]) && (arm[key] as number) > 0)) wrong.push('arm');
   if (wrong.length) throw new Error(`The hands: \`hands.build\` of config/showcase.json does not hold ${wrong.map((k) => `\`${k}\``).join(', ')} as the hands read ${wrong.length === 1 ? 'it' : 'them'}.`);
+  // The table of the unit's built files, which the look asks for by name (`units.hands.build.models`, a path from
+  // the root of the repo): every file the hands draw lies beside it, or the look would dress it from no table.
+  const table = (config.units[HANDS] as { build?: { models?: unknown } } | null)?.build?.models;
+  if (typeof table !== 'string' || !table.startsWith(`${PUBLIC_DIR}/`)) throw new Error(`The hands: \`units.${HANDS}.build.models\` of config/showcase.json names no table of the unit's built files under \`${PUBLIC_DIR}/\`.`);
+  const folderOf = (path: string) => path.slice(0, path.lastIndexOf('/'));
+  const astray = [...MODELS.map((key) => (models as Record<string, string>)[key]), ...(lighterFiles as string[][]).flat(), ...TOOL_MODELS.map((key) => (toolModels as Record<string, string>)[key])].filter((file) => folderOf(`${PUBLIC_DIR}/${file}`) !== folderOf(table));
+  if (astray.length) throw new Error(`The hands: ${astray.map((f) => `\`${f}\``).join(', ')} of \`hands.build\` ${astray.length === 1 ? 'does' : 'do'} not lie beside the table \`units.${HANDS}.build.models\` names (\`${table}\`).`);
   const build = from as unknown as HandsBuild;
   cache.set(config, build);
   return build;

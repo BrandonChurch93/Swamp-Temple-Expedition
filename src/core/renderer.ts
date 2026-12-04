@@ -4,6 +4,7 @@
 // Nothing here reads a clock: the time of a frame is handed in.
 import * as THREE from 'three';
 import type { Sample } from './sampler.ts';
+import { seenThroughOrder, solidOrder } from './draw-order.ts';
 
 /**
  * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
@@ -74,8 +75,13 @@ export interface DrawableScene {
   readonly grade: GradeNumbers;
   /** Puts everything that moves where it is at this time. A pure function of the time and the seed. */
   setTime(seconds: number): void;
-  /** Once a frame, before its samples: shadow maps and the like, at the middle of the open shutter. */
-  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  /**
+   * Once a frame, before its samples: shadow maps and the like, at the middle of the open shutter.
+   * `tier` is the name of the tier the frame is drawn at, as `tiers` of the config has it. `tierSamples` is the
+   * count of samples this frame is drawn with, which is 1 for a diagnostic view at any tier: what is drawn
+   * otherwise by tier is found by the name, never by the count.
+   */
+  beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier: string): void;
   /** Draws one sample and adds it to the frame through ctx.accumulate. */
   drawSample(ctx: SampleContext): void;
 }
@@ -300,6 +306,9 @@ export class FrameRenderer {
 
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(1);
+    // The shapes of a frame are drawn in an order that the list gives, not the moment a file was read (./draw-order.ts).
+    this.renderer.setOpaqueSort(solidOrder);
+    this.renderer.setTransparentSort(seenThroughOrder);
     this.renderer.autoClear = false;
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -476,9 +485,10 @@ export class FrameRenderer {
   /**
    * Draws one frame: every sample of the tier at its own pixel offset, lens point and shutter time,
    * summed in linear light, then the grade once. `shutter` is how long the shutter is open, in seconds.
+   * `tier` is the tier's name, handed on to the scene before the samples.
    * A diagnostic view is one sample at the pixel's middle, with no grade.
    */
-  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; diagnostic?: string | null; lightGroup?: string | null }): void {
+  draw(scene: DrawableScene, opts: { time: number; samples: readonly Sample[]; shutter: number; tier: string; diagnostic?: string | null; lightGroup?: string | null }): void {
     const { renderer, width, height } = this;
     const diagnostic = opts.diagnostic ?? null;
     const samples = diagnostic ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }] : opts.samples;
@@ -488,7 +498,7 @@ export class FrameRenderer {
     renderer.clear(true, false, false);
 
     scene.setTime(opts.time + 0.5 * opts.shutter * (samples.length > 1 ? 1 : 0));
-    scene.beginFrame(this, opts.time, samples.length);
+    scene.beginFrame(this, opts.time, samples.length, opts.tier);
 
     const right = new THREE.Vector3();
     const up = new THREE.Vector3();

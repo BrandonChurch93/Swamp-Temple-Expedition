@@ -43,6 +43,39 @@ describe('world: the checks', () => {
     expect(findViewCamera('landing.test', config, layout).ok).toBe(true);
   });
 
+  it('knows a close view the builder places in its own unit, and fails it where the words point at nothing (addendum 012, rule 6)', () => {
+    const words = /in front of the (.+?) made from (\S+) and no further than (\S+) m from its face/;
+    const [id, view] = Object.entries(config.views).find(([, v]) => words.test(String(v.camera)));
+    const [, thing, key, far] = String(view.camera).match(words);
+    const found = findViewCamera(id, config, layout);
+    expect(found).toMatchObject({ ok: true, how: 'placed' });
+    expect(unitAreaIds(config.units[view.unit], layout)).toContain(found.area);
+    expect(found.camera).toBe(undefined);
+    for (const part of [view.unit, thing, key, String(Number(far))]) expect(found.evidence).toContain(part);
+
+    const other = Object.keys(config.keys).find((k) => !config.units[view.unit].keys.includes(k));
+    const withWords = (camera) => { const c = copy(config); c.views[id].camera = camera; return c; };
+    const cases = {
+      'a picture that is no key': withWords(view.camera.replace(`made from ${key}`, 'made from T-nothing')),
+      'a picture of another unit': withWords(view.camera.replace(`made from ${key}`, `made from ${other}`)),
+      'a distance that is none': withWords(view.camera.replace(`no further than ${far} m`, 'no further than close m')),
+      'a distance of zero': withWords(view.camera.replace(`no further than ${far} m`, 'no further than 0 m')),
+      'a thing the area does not have': withWords(view.camera.replace(`in front of the ${thing} made`, 'in front of the lighthouse made')),
+    };
+    cases['a picture that is no look target of the view'] = copy(config);
+    cases['a picture that is no look target of the view'].views[id].lookTargets = view.lookTargets.filter((k) => k !== key);
+    cases['a unit that is none'] = copy(config);
+    cases['a unit that is none'].views[id].unit = 'nowhere';
+    for (const [what, broken] of Object.entries(cases)) expect(findViewCamera(id, broken, layout), what).toMatchObject({ ok: false, how: 'placed' });
+    expect(new Set(Object.values(cases).map((broken) => findViewCamera(id, broken, layout).evidence)).size).toBe(Object.keys(cases).length);
+
+    const noFloor = copy(layout);
+    for (const area of noFloor.areas) if (area.unit === view.unit) area.path = [];
+    expect(findViewCamera(id, config, noFloor)).toMatchObject({ ok: false, how: 'placed', evidence: expect.stringContaining('no area with a floor and a path') });
+    const { lines } = checkWorld({ config: cases['a thing the area does not have'], inventoryText, layoutText });
+    expect(lines.filter((l) => !l.ok).map((l) => l.check)).toEqual([`view ${id} has its camera`]);
+  });
+
   it('gives the walker\'s still the floor of the room it stands in where the escape has none', () => {
     const escape = layout.areas.find((a) => a.unit === 'escape');
     expect(escape.floor_y).toBe(null);

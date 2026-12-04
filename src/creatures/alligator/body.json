@@ -1,13 +1,13 @@
 {
-  "note": "What the page and the tests read of the alligator's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/alligator/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.alligator.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file. nose: the first joint of the spine at rest, in the body's frame (metres, +y up, the nose toward -z, the origin at the middle of the solid of world/layout.json). spine: the chain from the nose to the tip of the tail, each bone with its length in metres and its turn at rest in the frame of the bone it hangs on. legs: the four legs, each with the bone of the spine it hangs on and its bones one after another from the body outward, each bone with its turn at rest in the frame of the bone it hangs on; the rig lays them back along the flank while the body glides. jointsUpM: how far each joint of the chain lies over its rest height in the rest pose afloat, in which the bake found only the eye bumps, the nostrils and tips of scutes over the water (the lead's ruling of Dec 3, 2026, 9:00 AM MT). restSpanM: the lowest and the highest of the mesh's points at rest on each axis. waterOverMiddleM: how far the water of world/layout.json lies over the middle of the solid, as the bake read it.",
+  "note": "What the page and the tests read of the alligator's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/alligator/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.alligator.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file. nose: the first joint of the spine at rest, in the body's frame (metres, +y up, the nose toward -z, the origin at the middle of the solid of world/layout.json). spine: the chain from the nose to the tip of the tail, each bone with its length in metres and its turn at rest in the frame of the bone it hangs on. legs: the four legs, each with the bone of the spine it hangs on and its bones one after another from the body outward, each bone with its turn at rest in the frame of the bone it hangs on; the rig lays them back along the flank while the body glides. jointsUpM: how far each joint of the chain lies over its rest height in the rest pose afloat, in which the bake found only the eye bumps, the nostrils and tips of scutes over the water (the lead's ruling of Dec 3, 2026, 9:00 AM MT). restSpanM: the lowest and the highest of the mesh's points at rest on each axis. waterOverMiddleM: how far the water of world/layout.json lies over the middle of the solid, as the bake read it. hide: what the file's own points carry of the hide (the lead's ruling of Dec 3, 2026, 4:52 PM MT): tone, the name of the attribute that holds one number a point, which the look multiplies onto the sheet (1 the sheet as it is); masks, the name of the attribute that holds the look's masks, never a colour, the wet in its green; by, for each material the least and the most of its tones and the most of its wet, as the bake read them back out of the file.",
   "under": "public",
   "skin": "alligator",
   "skeleton": "alligator-skeleton",
   "material": [
     "alligator-hide"
   ],
-  "bytes": 830904,
-  "sha256": "43b3456400f523422a6001b22c5e569a373a1b2fd6948d3bfc87febe5110d273",
+  "bytes": 1070148,
+  "sha256": "884bccba8c5a359b59fcded367753266e28502251c27922fbf1c1cd500e426df",
   "bones": [
     "head",
     "trunk-1",
@@ -119,15 +119,15 @@
     }
   ],
   "jointsUpM": [
-    0.2737,
-    0.0173,
-    -0.0608,
-    -0.1388,
-    -0.2169,
-    -0.2813,
-    -0.3456,
-    -0.41,
-    -0.4744
+    0.2764,
+    -0.0003,
+    -0.0642,
+    -0.1282,
+    -0.1921,
+    -0.2449,
+    -0.2976,
+    -0.3503,
+    -0.4031
   ],
   "legs": [
     {
@@ -136,28 +136,28 @@
         {
           "name": "leg-front-left-upper",
           "q": [
-            -4.739672476716805e-08,
-            -0.3742765486240387,
-            -0.4920891523361206,
-            0.7859805226325989
+            -1.3192479997314877e-08,
+            -0.23719903826713562,
+            -0.47549062967300415,
+            0.8471394777297974
           ]
         },
         {
           "name": "leg-front-left-lower",
           "q": [
-            -0.5334389209747314,
-            0.3545742928981781,
-            -0.654036283493042,
-            0.40243834257125854
+            -0.3747754991054535,
+            0.29384857416152954,
+            -0.7494332194328308,
+            0.45994165539741516
           ]
         },
         {
           "name": "leg-front-left-foot",
           "q": [
-            0.37120550870895386,
-            -0.10023608058691025,
-            0.11312539130449295,
-            0.9161669611930847
+            0.3071983754634857,
+            -0.08231350779533386,
+            0.14445121586322784,
+            0.937009871006012
           ]
         }
       ]
@@ -168,28 +168,28 @@
         {
           "name": "leg-front-right-upper",
           "q": [
-            -4.739672476716805e-08,
-            0.3742765486240387,
-            0.4920891523361206,
-            0.7859805226325989
+            -1.3192479997314877e-08,
+            0.23719903826713562,
+            0.47549062967300415,
+            0.8471394777297974
           ]
         },
         {
           "name": "leg-front-right-lower",
           "q": [
-            -0.5334389209747314,
-            -0.3545742928981781,
-            0.654036283493042,
-            0.40243834257125854
+            -0.3747754991054535,
+            -0.29384857416152954,
+            0.7494332194328308,
+            0.45994165539741516
           ]
         },
         {
           "name": "leg-front-right-foot",
           "q": [
-            0.37120550870895386,
-            0.10023608058691025,
-            -0.11312539130449295,
-            0.9161669611930847
+            0.3071983754634857,
+            0.08231350779533386,
+            -0.14445121586322784,
+            0.937009871006012
           ]
         }
       ]
@@ -200,28 +200,28 @@
         {
           "name": "leg-hind-left-upper",
           "q": [
-            -8.50898729254368e-09,
-            -0.11714792251586914,
-            -0.8756130933761597,
-            0.46859169006347656
+            2.069578952657025e-09,
+            -0.12690745294094086,
+            -0.9000115990638733,
+            0.4169815480709076
           ]
         },
         {
           "name": "leg-hind-left-lower",
           "q": [
-            -0.7648418545722961,
-            0.40631815791130066,
-            -0.022373955696821213,
-            0.4994215667247772
+            -0.8282948136329651,
+            0.400773823261261,
+            0.12069849669933319,
+            0.37247806787490845
           ]
         },
         {
           "name": "leg-hind-left-foot",
           "q": [
-            0.761168897151947,
-            -0.23941510915756226,
-            -0.08831588178873062,
-            0.5962404608726501
+            0.8252703547477722,
+            -0.2602066993713379,
+            -0.1829555481672287,
+            0.46663549542427063
           ]
         }
       ]
@@ -232,28 +232,28 @@
         {
           "name": "leg-hind-right-upper",
           "q": [
-            -8.50898729254368e-09,
-            0.11714792251586914,
-            0.8756130933761597,
-            0.46859169006347656
+            2.069578952657025e-09,
+            0.12690745294094086,
+            0.9000115990638733,
+            0.4169815480709076
           ]
         },
         {
           "name": "leg-hind-right-lower",
           "q": [
-            -0.7648418545722961,
-            -0.40631815791130066,
-            0.022373955696821213,
-            0.4994215667247772
+            -0.8282948136329651,
+            -0.400773823261261,
+            -0.12069849669933319,
+            0.37247806787490845
           ]
         },
         {
           "name": "leg-hind-right-foot",
           "q": [
-            0.761168897151947,
-            0.23941510915756226,
-            0.08831588178873062,
-            0.5962404608726501
+            0.8252703547477722,
+            0.2602066993713379,
+            0.1829555481672287,
+            0.46663549542427063
           ]
         }
       ]
@@ -261,15 +261,27 @@
   ],
   "restSpanM": {
     "low": [
-      -1.00711,
-      -0.2983,
+      -1.09915,
+      -0.32573,
       -1.9
     ],
     "high": [
-      1.00711,
-      0.27486,
+      1.09915,
+      0.25824,
       1.9
     ]
   },
-  "waterOverMiddleM": 0.15
+  "waterOverMiddleM": 0.15,
+  "hide": {
+    "tone": "_TONE",
+    "masks": "COLOR_0",
+    "by": [
+      {
+        "material": "alligator-hide",
+        "toneFrom": 0.24,
+        "toneTo": 2.3,
+        "wetMost": 0.8
+      }
+    ]
+  }
 }

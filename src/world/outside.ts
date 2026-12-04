@@ -13,9 +13,11 @@ import { standInsOf, type Pose, type StandIn } from '../core/draw.ts';
 import { Random } from '../core/random.ts';
 import { passMaterial, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from '../core/renderer.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
+import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
-import { surfaceMaterial } from './surfaces.ts';
+import { shoreMap, type ShoreFoot } from './shore.ts';
+import { TONE_ATTRIBUTE, grainFrom, surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -35,6 +37,8 @@ export interface OutsideFacts {
   around?: { min: Triple; max: Triple };
   /** The exposure of the area the view stands in (exposure.byArea of the look file). */
   exposure: number;
+  /** What stands in the water and never moves (./shore.ts, shoreFeet): the duckweed gathers at its feet. Left out, it gathers nowhere. */
+  shore?: readonly ShoreFoot[];
 }
 
 /** A ring on the water: where it started, when (in seconds of the clock), and how strong (1 = a thrown stone). */
@@ -107,6 +111,10 @@ uniform vec2 uBend;
 uniform vec4 uWeedShape;
 uniform vec4 uWeedSpeck;
 uniform vec2 uWeedSlant;
+uniform vec4 uWeedFleck;
+uniform sampler2D tShore;
+uniform vec4 uShore;
+uniform float uShoreGain;
 uniform float uShadowBias;
 uniform vec4 uWaves[${waves}];
 uniform vec4 uRings[${rings}];
@@ -172,9 +180,17 @@ void main() {
   float a = texture(tNoise, vec3(vWorld.xz * uWeedShape.x, 0.77 + dot(vWorld.xz, uWeedSlant) * uWeedShape.x)).r;
   float b = texture(tNoise, vec3(vWorld.xz * uWeedShape.y, 0.13 + dot(vWorld.xz, uWeedSlant) * uWeedShape.y)).r;
   float at = a * (1.0 - uWeedShape.z) + b * uWeedShape.z;
-  float weed = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
-  float speck = smoothstep(0.62, 0.7, texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r) * smoothstep(uWeedShape.w - 4.0 * uWeedSpeck.x, uWeedShape.w, at);
-  weed = max(weed, speck * uWeedSpeck.z);
+  // The shore draws the weed: it gathers at the feet of what stands in the water and along the deck (./shore.ts, weedWithShore).
+  at += uShoreGain * texture(tShore, (vWorld.xz - uShore.xy) * uShore.zw).r;
+  // The duckweed lies as small separate flecks: a few where a drift is thin, a mat with dark gaps where it is thick,
+  // none where there is no drift. The drift moves the edge a fleck must pass (the look file's two edges).
+  float drift = smoothstep(uWeedShape.w - uWeedSpeck.x, uWeedShape.w + uWeedSpeck.x, at);
+  float speck = texture(tNoise, vec3(vWorld.xz * uWeedSpeck.y, 0.5 + dot(vWorld.xz, uWeedSlant) * uWeedSpeck.y)).r;
+  float edge = uWeedFleck.x + (uWeedFleck.y - uWeedFleck.x) * drift;
+  float fleck = smoothstep(edge - uWeedFleck.z, edge + uWeedFleck.z, speck);
+  // Flecks finer than the picture can hold go over into the share a drift covers, so far duckweed lies calm.
+  float flecks = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uWeedSpeck.y * uWeedFleck.w;
+  float weed = mix(fleck, drift * uWeedSpeck.z, smoothstep(uFade.x, uFade.y, flecks));
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
@@ -396,6 +412,18 @@ export function fogBankColour(look: LookNumbers, groups: { sun: string; sky: str
  */
 export function weedCubePlace(x: number, z: number, lengthM: number, slot: number, slant: readonly [number, number]): Triple {
   return [x / lengthM, z / lengthM, slot + (x * slant[0] + z * slant[1]) / lengthM];
+}
+
+/**
+ * How much of the water a fleck of duckweed covers at one place. `drift01` is how thick the drift is there and
+ * `speck01` the fine noise; `fleck` is the look file's: the edge the noise must pass where there is no drift, the
+ * edge in the thickest drift, and half the softness of a fleck's rim. A thin drift is a few separate flecks, a
+ * thick one a mat with dark gaps. The water's shader has the same two lines.
+ */
+export function weedFleck(drift01: number, speck01: number, fleck: Triple): number {
+  const edge = fleck[0] + (fleck[1] - fleck[0]) * drift01;
+  const t = Math.min(1, Math.max(0, (speck01 - (edge - fleck[2])) / (2 * fleck[2])));
+  return t * t * (3 - 2 * t);
 }
 
 /**
@@ -645,6 +673,8 @@ export class OutsideLook implements DrawableScene {
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
   private readonly fogMaterial: THREE.RawShaderMaterial;
+  /** The steps of the march the fog's shader is compiled for now (`fog.marchStepsByTier`). */
+  private fogSteps: number;
   private readonly mirrorFog: THREE.FogExp2;
   private readonly clip: THREE.Plane;
   private readonly mirrorMatrix = new THREE.Matrix4();
@@ -750,6 +780,17 @@ export class OutsideLook implements DrawableScene {
 
     // The water.
     const w = look.water;
+    // The shore's map covers what the sun's shadow covers: the whole outside, seen from above.
+    const shore = shoreMap(facts.shore ?? [], [facts.covers.min[0], facts.covers.min[2]], [facts.covers.max[0], facts.covers.max[2]], w.weedShoreCellM, w.weedShoreReachM);
+    const shoreTexture = new THREE.DataTexture(shore.data, shore.width, shore.height, THREE.RedFormat, THREE.UnsignedByteType);
+    shoreTexture.minFilter = THREE.LinearFilter;
+    shoreTexture.magFilter = THREE.LinearFilter;
+    shoreTexture.wrapS = THREE.ClampToEdgeWrapping;
+    shoreTexture.wrapT = THREE.ClampToEdgeWrapping;
+    shoreTexture.generateMipmaps = false;
+    shoreTexture.colorSpace = THREE.NoColorSpace;
+    shoreTexture.unpackAlignment = 1;
+    shoreTexture.needsUpdate = true;
     const noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
     this.waterMaterial = new THREE.ShaderMaterial({
       vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax), fog: false, side: THREE.DoubleSide,
@@ -765,6 +806,8 @@ export class OutsideLook implements DrawableScene {
         uWeedShape: { value: new THREE.Vector4(1 / w.weedPatchM, 1 / w.weedFineM, w.weedFineShare01, 1 - w.weedCover01) },
         uWeedSpeck: { value: new THREE.Vector4(w.weedEdge01, 1 / w.weedSpeckM, w.weedSpeckShare01, w.weedMirror01) },
         uWeedSlant: { value: new THREE.Vector2(...w.weedSlant) },
+        uWeedFleck: { value: new THREE.Vector4(...w.weedFleck, w.weedFlecksPerLength) },
+        tShore: { value: shoreTexture }, uShore: { value: new THREE.Vector4(shore.minX, shore.minZ, 1 / (shore.width * shore.cellM), 1 / (shore.height * shore.cellM)) }, uShoreGain: { value: w.weedShore01 },
         uShadowBias: { value: w.shadowBias }, uWaves: { value: ripples(facts.seed, w).map((r) => new THREE.Vector4(...r)) },
         uRings: { value: Array.from({ length: w.ringMax }, () => new THREE.Vector4(0, 0, 0, 0)) },
         uRing: { value: new THREE.Vector4(w.ringSpeedMps, w.ringLengthM, w.ringWidthM, w.ringLifeSeconds) }, uRingSlope: { value: new THREE.Vector2(w.ringSlope, 0) },
@@ -777,7 +820,8 @@ export class OutsideLook implements DrawableScene {
 
     // The fog with the sun's shafts: the last pass, which also adds the sample to the frame.
     const fog = look.fog;
-    this.fogMaterial = passMaterial(fogFrag(fog.marchSteps), {
+    this.fogSteps = marchStepsOf(fog);
+    this.fogMaterial = passMaterial(fogFrag(this.fogSteps), {
       tColor: { value: null }, tDepth: { value: null }, tShadow: { value: null }, tNoise: { value: noise },
       uShadowMatrix: { value: new THREE.Matrix4() }, uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() },
       uResolution: { value: new THREE.Vector2(1, 1) }, uSunDir: { value: this.sunDir.clone() },
@@ -861,12 +905,12 @@ export class OutsideLook implements DrawableScene {
    */
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
-    // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks} ${moves}`;
+    // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
+    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -877,12 +921,14 @@ export class OutsideLook implements DrawableScene {
     object.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
+      const grain = grainFrom((attribute) => Boolean(mesh.geometry.getAttribute(attribute)));
       // The masks are the mesh's own vertex colour (red moss, green wet, blue open), whatever its file's material does with it.
       const masks = Boolean(mesh.geometry.getAttribute('color'));
       // A mesh a skeleton bends (a hand, a creature) carries its grain with it.
       const moves = (mesh as THREE.Mesh & { isSkinnedMesh?: boolean }).isSkinnedMesh === true;
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves)) : dressed(mesh.material, grain, masks, moves);
+      // The maker's tone: one number a point, where the file has it (./surfaces.ts, toneOf).
+      const tone = Boolean(mesh.geometry.getAttribute(TONE_ATTRIBUTE));
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone)) : dressed(mesh.material, grain, masks, moves, tone);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });
@@ -972,7 +1018,14 @@ export class OutsideLook implements DrawableScene {
     this.mirrorFog.color.copy(colour(alone === null ? bank : [0, 0, 0]));
   }
 
-  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number): void {
+  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number, tier?: string): void {
+    // The one thing the name handed here changes in the look: how many steps the fog's march takes. Nothing else reads it.
+    const steps = marchStepsOf(this.facts.look.fog, tier);
+    if (steps !== this.fogSteps) {
+      this.fogSteps = steps;
+      this.fogMaterial.fragmentShader = fogFrag(steps);
+      this.fogMaterial.needsUpdate = true;
+    }
     const r = frame.renderer;
     this.camera.aspect = frame.width / frame.height;
     this.camera.updateProjectionMatrix();

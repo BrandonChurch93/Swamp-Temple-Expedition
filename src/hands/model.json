@@ -1,60 +1,109 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "05b89d0",
+ "commit": "5132eaf",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
   "pipeline/blender/hands/mirror.py",
   "pipeline/blender/hands/tools.py",
   "pipeline/blender/hands/tools.json",
+  "pipeline/blender/hands/check-sheets.py",
   "pipeline/blender/hands/handin.py"
  ],
  "commands": [
   "<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model",
   "python3 pipeline/blender/hands/mirror.py <take>/model",
-  "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take>",
-  "python3 pipeline/blender/hands/handin.py <take>/model <tools take, or -> <root> <served folder> <branch> <commit>"
+  "<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model/rough --tier rough",
+  "python3 pipeline/blender/hands/mirror.py <take>/model/rough",
+  "python3 pipeline/blender/hands/handin.py <take>/model - <root> <served folder> <branch> <commit>"
  ],
  "files": {
   "handRight": {
-   "bytes": 2618940,
-   "sha256": "f1d882cee5e42d424dacb54251d2f5a6312802b0cd46e04cd59aa60624c75293"
+   "bytes": 3626396,
+   "sha256": "a7054aad94b191cd7cd5368da44e18719bf054112004739a53cd44a20551e82a"
   },
   "handLeft": {
-   "bytes": 2618936,
-   "sha256": "6d056b290a960e068e1854976b1ecbdb67e35d62fb9aec89e36dc5c9301f2364"
+   "bytes": 3626396,
+   "sha256": "dc28dd80ec82128c27cd323a987ad5d12c1721b93fe8386e8a157635b31c6f67"
   }
  },
+ "lighter": {
+  "rough": {
+   "handRight": {
+    "bytes": 421052,
+    "sha256": "62e9754609426f8cf4d59f89877cc9892cde3bb1f60b7e0d7110c09d655ce7b8",
+    "vertices": 3643,
+    "triangles": 7282,
+    "tone": {
+     "attribute": "_TONE",
+     "points": 4642,
+     "least": 0.550322949886322,
+     "most": 1.2200000286102295,
+     "mean": 1.016802869111184
+    }
+   },
+   "handLeft": {
+    "bytes": 421048,
+    "sha256": "47a17f55db7df42dd0902d9cb3519b9ccb057babeea50cb076210e3d48b30544",
+    "vertices": 3643,
+    "triangles": 7282,
+    "tone": {
+     "attribute": "_TONE",
+     "points": 4642,
+     "least": 0.550322949886322,
+     "most": 1.2200000286102295,
+     "mean": 1.016802869111184
+    }
+   }
+  }
+ },
+ "tone": {
+  "handRight": {
+   "attribute": "_TONE",
+   "points": 39793,
+   "least": 0.5231220126152039,
+   "most": 1.2200000286102295,
+   "mean": 1.027343967085949
+  },
+  "handLeft": {
+   "attribute": "_TONE",
+   "points": 39793,
+   "least": 0.5231220126152039,
+   "most": 1.2200000286102295,
+   "mean": 1.027343967085949
+  },
+  "note": "The skin's own tone as each full file holds it (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file's bytes by the hand-in script. 1 leaves the surface's own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail's plate, the palm's side). The lighter files hold theirs under lighter."
+ },
  "hand": {
-  "vertices": 26288,
-  "triangles": 52572,
+  "vertices": 36413,
+  "triangles": 72822,
   "boxM": {
    "across": [
-    -0.09338131546974182,
-    0.049216821789741516
+    -0.08648321777582169,
+    0.04860633984208107
    ],
    "along": [
-    -0.21600010991096497,
-    0.1793869286775589
+    -0.9000000953674316,
+    0.17935234308242798
    ],
    "up": [
-    -0.04463044926524162,
-    0.035457249730825424
+    -0.04103769734501839,
+    0.03773384913802147
    ]
   },
   "handBoxM": [
-   0.14259813725948334,
-   0.06444547325372696,
-   0.1793869286775589
+   0.13508955761790276,
+   0.06054677814245224,
+   0.17935234308242798
   ],
   "masks": {
    "attribute": "COLOR_0",
    "red": "moss, 0",
    "green": "wet, 0",
    "blue": "open",
-   "blueLeast": 0.23082028243211872,
-   "blueMean": 0.976257372319723
+   "blueLeast": 0.24700511356591695,
+   "blueMean": 0.9921111064219148
   }
  },
  "bones": [

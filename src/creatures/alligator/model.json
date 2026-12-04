@@ -1,19 +1,19 @@
 {
-  "note": "The record of the alligator's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/alligator/RECIPE.md says how the file is made again. The take is the one with its UVs counted in tiles of the hide's sheets, which the lead's word of Dec 3, 2026, 10:50 AM MT put in the place of the take chosen at 10:04 AM MT (12b8d03); it is a working shape, not yet the alligator of its sheet. The sheets it wears lie beside it, in the folder's table by the material's name; ./sheets.json says what they are, and pipeline/generated/alligator/RECIPE.md how they are made.",
+  "note": "The record of the alligator's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/alligator/RECIPE.md says how the file is made again. The take is the body of df9f92b0 of the bake branch, handed in on the lead's word of Dec 3, 2026, 7:31 PM MT, the newest of the takes beside the sheet in the round of 6:10 PM MT. Like the take of 830cca5 before it, its own points carry the hide's tone, one number a point in the attribute ./body.json names under hide, and the wet in the green of the look's masks (the lead's ruling of 4:52 PM MT the same day), after further steps on the head, the flank, the plates, the tail and the tone beside the sheet; written with the body's one material by the flag --materials one (the lead's word of Dec 3, 2026, 11:35 AM MT); its UVs count in tiles of the hide's sheets; it takes the place of the take of 830cca5 and is a working shape, not yet the alligator of its sheet. The sheets it wears lie beside it, in the folder's table by the material's name; ./sheets.json says what they are, and pipeline/generated/alligator/RECIPE.md how they are made.",
   "script": {
     "branch": "agent/creatures-bake",
-    "commit": "07a5c8de2be6db56df918c69574c577bc21f9fb1",
+    "commit": "df9f92b0cfade4b7e8a21d521b6d51de1c1c4a65",
     "path": "pipeline/blender/alligator/build.py"
   },
   "recordScript": {
     "branch": "agent/creatures-bake",
-    "commit": "470ccc212fe87dde7f5d621537cb7e585ca38e87",
+    "commit": "7599b60618650535d944799a1470a1cd0be094ef",
     "path": "pipeline/blender/alligator/record.py"
   },
   "recipe": "pipeline/blender/alligator/RECIPE.md",
   "tool": "Blender 4.5.17 LTS for Linux, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, its sha256 checked against the list of the same folder, unpacked under .tools/",
   "command": [
-    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/alligator/build.py -- --out out/work/creatures/bake4",
-    "python3 pipeline/blender/alligator/record.py out/work/creatures/bake4"
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/alligator/build.py -- --out out/work/creatures/bake104 --materials one --tone on",
+    "python3 pipeline/blender/alligator/record.py out/work/creatures/bake104"
   ]
 }
