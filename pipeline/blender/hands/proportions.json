@@ -92,7 +92,7 @@
   ]
  },
  "forearm": {
-  "note": "The forearm, from the heel of the hand on: one tapering form, narrowest a little behind the wrist's bones and filling evenly toward the elbow, with no step in before it. It runs on past where an elbow would bend, straight, so that its end lies outside the walker's view at every tick of the whole take with a thing in hand and at rest (tests/hands holds that, from the end's own points in the file): the walker never sees the end of his own arm. Lengths in hands, as everywhere in this file.",
+  "note": "The arm behind the hand, from the heel of the hand on (the lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2 (a): the arm read as a smooth tube). No picture of the build shows the walker's arm (kit/02-SUBJECT.md, line 157), so its shape is a grown man's arm by its common measures, the builder's starting numbers: the wrist flat and narrow, narrowest a little behind its bones; the forearm slim over its cords for the first third and then filling fast to its muscles, fullest about two thirds of the way to the elbow, more to the palm's side and the thumb's side than to the back; narrower again at the elbow, about a hand and a half behind the wrist; then the upper arm. A station is a cut across the arm: how far along (negative is behind the wrist), half its width across and half its thickness, where its middle lies, and how square it is; build.py draws the arm through them smoothly, a ring every step. The arm is one straight form: the rig aims it from the wrist at the elbow's place on the body (hands.build.arm of the config), and it runs on past the shoulder, so that its end lies outside the walker's view at every tick of the whole take with a thing in hand and at rest (src/hands/arm.test.ts holds that, from the end's own points in the file): the walker never sees the end of his own arm. Its last two stations are the end's own and stay as they are. Lengths in hands, as everywhere in this file.",
   "stations": [
    {
     "along": -0.03,
@@ -104,40 +104,88 @@
    },
    {
     "along": -0.14,
-    "halfWidth": 0.151,
-    "halfThick": 0.092,
+    "halfWidth": 0.15,
+    "halfThick": 0.097,
     "across": 0.0,
     "up": 0.0,
+    "square": 2.3
+   },
+   {
+    "along": -0.26,
+    "halfWidth": 0.146,
+    "halfThick": 0.1,
+    "across": 0.0,
+    "up": -0.002,
     "square": 2.25
    },
    {
-    "along": -0.4,
-    "halfWidth": 0.161,
-    "halfThick": 0.11,
-    "across": 0.0,
-    "up": 0.0,
-    "square": 2.15
+    "along": -0.45,
+    "halfWidth": 0.16,
+    "halfThick": 0.12,
+    "across": -0.002,
+    "up": -0.006,
+    "square": 2.2
    },
    {
-    "along": -0.8,
-    "halfWidth": 0.19,
-    "halfThick": 0.14,
-    "across": 0.0,
-    "up": 0.0,
-    "square": 2.05
+    "along": -0.67,
+    "halfWidth": 0.192,
+    "halfThick": 0.152,
+    "across": -0.006,
+    "up": -0.014,
+    "square": 2.12
    },
    {
-    "along": -1.3,
-    "halfWidth": 0.225,
-    "halfThick": 0.18,
-    "across": 0.0,
-    "up": 0.0,
+    "along": -0.89,
+    "halfWidth": 0.228,
+    "halfThick": 0.188,
+    "across": -0.011,
+    "up": -0.022,
+    "square": 2.06
+   },
+   {
+    "along": -1.09,
+    "halfWidth": 0.25,
+    "halfThick": 0.212,
+    "across": -0.014,
+    "up": -0.027,
     "square": 2.0
    },
    {
-    "along": -1.9,
-    "halfWidth": 0.245,
-    "halfThick": 0.205,
+    "along": -1.28,
+    "halfWidth": 0.246,
+    "halfThick": 0.21,
+    "across": -0.012,
+    "up": -0.025,
+    "square": 2.0
+   },
+   {
+    "along": -1.47,
+    "halfWidth": 0.228,
+    "halfThick": 0.196,
+    "across": -0.006,
+    "up": -0.018,
+    "square": 2.0
+   },
+   {
+    "along": -1.67,
+    "halfWidth": 0.236,
+    "halfThick": 0.202,
+    "across": -0.002,
+    "up": -0.012,
+    "square": 2.0
+   },
+   {
+    "along": -2.11,
+    "halfWidth": 0.266,
+    "halfThick": 0.226,
+    "across": 0.0,
+    "up": -0.005,
+    "square": 2.0
+   },
+   {
+    "along": -2.56,
+    "halfWidth": 0.258,
+    "halfThick": 0.22,
     "across": 0.0,
     "up": 0.0,
     "square": 2.0
@@ -158,7 +206,8 @@
     "up": 0.0,
     "square": 2.0
    }
-  ]
+  ],
+  "step": 0.04
  },
  "fingers": {
   "thick01": 0.88,
@@ -489,6 +538,44 @@
     ],
     "wide": true,
     "fovDeg": 26.0
+   },
+   "arm": {
+    "from": [
+     -0.55,
+     0.35,
+     0.75
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "target": [
+     0.0,
+     -0.8,
+     0.0
+    ],
+    "distance": 6.5,
+    "wide": true
+   },
+   "armPalm": {
+    "from": [
+     0.5,
+     0.3,
+     -0.8
+    ],
+    "up": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "target": [
+     0.0,
+     -0.8,
+     0.0
+    ],
+    "distance": 6.5,
+    "wide": true
    }
   }
  },
@@ -658,18 +745,18 @@
      0.115,
      -0.07
     ],
-    "height": 0.014,
-    "wide": 0.045
+    "height": 0.022,
+    "wide": 0.05
    },
    "cords": {
     "across": [
      -0.035,
      0.02
     ],
-    "from": -0.3,
+    "from": -0.6,
     "to": -0.02,
-    "height": 0.0025,
-    "wide": 0.012
+    "height": 0.006,
+    "wide": 0.014
    }
   },
   "tone": {
@@ -699,6 +786,191 @@
      "ray": 0.1
     }
    }
+  },
+  "arm": {
+   "note": "The arm's own relief, pressed into the skin with the hand's (the same note of the lead's). Each form lies along a line on the arm: behind is how far behind the wrist the line starts and ends, in hands; roundDeg is where round the arm it starts and ends (0 the little finger's side, 90 the back, 180 the thumb's side, 270 the palm's side; a line with one place is a spot); height is how far the skin stands out along it (negative sinks in), wide how far to each side it reaches; fade01 is the share of the line over which it comes in and goes out at its ends; fold says the form is a fold of the skin and how deep the tone takes it for a crease (detail.tone). from is how far behind the wrist the arm's forms are whole. As the hand lies in its file, palm down, the hollow of the elbow faces the thumb's side and the back, and the elbow's point the little finger's side and the palm's side. The builder's starting numbers, by eye.",
+   "from": 0.02,
+   "forms": [
+    {
+     "name": "the fold of the wrist next to the hand",
+     "behind": [
+      0.035,
+      0.035
+     ],
+     "roundDeg": [
+      215,
+      325
+     ],
+     "height": -0.004,
+     "wide": 0.012,
+     "fold": 0.8
+    },
+    {
+     "name": "the second fold of the wrist",
+     "behind": [
+      0.11,
+      0.11
+     ],
+     "roundDeg": [
+      225,
+      315
+     ],
+     "height": -0.003,
+     "wide": 0.011,
+     "fold": 0.6
+    },
+    {
+     "name": "the fold across the back of the wrist",
+     "behind": [
+      0.02,
+      0.02
+     ],
+     "roundDeg": [
+      50,
+      130
+     ],
+     "height": -0.0025,
+     "wide": 0.012,
+     "fold": 0.45
+    },
+    {
+     "name": "the end of the bone on the thumb's side",
+     "behind": [
+      0.07,
+      0.07
+     ],
+     "roundDeg": [
+      172,
+      172
+     ],
+     "height": 0.012,
+     "wide": 0.05
+    },
+    {
+     "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
+     "behind": [
+      0.2,
+      1.42
+     ],
+     "roundDeg": [
+      35,
+      -25
+     ],
+     "height": -0.005,
+     "wide": 0.035,
+     "fade01": 0.15
+    },
+    {
+     "name": "the furrow down the back between the muscles",
+     "behind": [
+      0.55,
+      1.35
+     ],
+     "roundDeg": [
+      95,
+      70
+     ],
+     "height": -0.006,
+     "wide": 0.04,
+     "fade01": 0.2
+    },
+    {
+     "name": "the muscles of the thumb's side",
+     "behind": [
+      0.8,
+      1.6
+     ],
+     "roundDeg": [
+      150,
+      125
+     ],
+     "height": 0.02,
+     "wide": 0.14,
+     "fade01": 0.3
+    },
+    {
+     "name": "the muscles of the palm's side",
+     "behind": [
+      0.7,
+      1.3
+     ],
+     "roundDeg": [
+      290,
+      280
+     ],
+     "height": 0.018,
+     "wide": 0.15,
+     "fade01": 0.3
+    },
+    {
+     "name": "the elbow's point",
+     "behind": [
+      1.49,
+      1.49
+     ],
+     "roundDeg": [
+      330,
+      330
+     ],
+     "height": 0.018,
+     "wide": 0.11
+    },
+    {
+     "name": "the dimple beside the elbow's point",
+     "behind": [
+      1.44,
+      1.44
+     ],
+     "roundDeg": [
+      20,
+      20
+     ],
+     "height": -0.007,
+     "wide": 0.07
+    },
+    {
+     "name": "the fold of the elbow",
+     "behind": [
+      1.45,
+      1.45
+     ],
+     "roundDeg": [
+      125,
+      200
+     ],
+     "height": -0.0035,
+     "wide": 0.035,
+     "fold": 0.5
+    },
+    {
+     "name": "the muscle on the front of the upper arm",
+     "behind": [
+      1.75,
+      2.5
+     ],
+     "roundDeg": [
+      150,
+      150
+     ],
+     "height": 0.025,
+     "wide": 0.17,
+     "fade01": 0.3
+    },
+    {
+     "name": "the muscle on the back of the upper arm",
+     "behind": [
+      1.8,
+      2.7
+     ],
+     "roundDeg": [
+      330,
+      330
+     ],
+     "height": 0.015,
+     "wide": 0.18,
+     "fade01": 0.3
+    }
+   ]
   }
  },
  "sides": [

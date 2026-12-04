@@ -62,6 +62,28 @@ def stations_loft(bm, stations, bend):
             for v in r: v.co.y *= palm_end(v.co.x) / m(P['palm']['end'])
     loft(bm, rings)
 
+def through(x, y, q):
+    """The curve through the points (x rising, y), read at q: between two points it never leaves their span, so a
+    form drawn through its stations swells and narrows where they do and nowhere else."""
+    x = np.asarray(x, float); y = np.asarray(y, float); h = np.diff(x); d = np.diff(y) / h; k = np.zeros(len(x))
+    k[0], k[-1] = d[0], d[-1]
+    for i in range(1, len(x) - 1):
+        if d[i - 1] * d[i] > 0:
+            w1 = 2 * h[i] + h[i - 1]; w2 = h[i] + 2 * h[i - 1]; k[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+    q = np.asarray(q, float); i = np.clip(np.searchsorted(x, q) - 1, 0, len(x) - 2); t = (q - x[i]) / h[i]
+    return (2 * t ** 3 - 3 * t ** 2 + 1) * y[i] + (t ** 3 - 2 * t ** 2 + t) * h[i] * k[i] + (-2 * t ** 3 + 3 * t ** 2) * y[i + 1] + (t ** 3 - t ** 2) * h[i] * k[i + 1]
+
+def arm_at(key, along):
+    """One number of the arm's stations (its half width, its half thickness, where its middle lies) at any place along it, in hands."""
+    st = sorted(P['forearm']['stations'], key=lambda s: s['along'])
+    return through([s['along'] for s in st], [s[key] for s in st], along)
+
+def fine_stations(F):
+    """The arm's stations and the rings between them, a step apart, from its far end to the heel of the hand."""
+    st = sorted(F['stations'], key=lambda s: s['along']); a0, a1 = st[0]['along'], st[-1]['along']
+    places = sorted(set([s['along'] for s in st] + [a0 + F['step'] * i for i in range(1, int((a1 - a0) / F['step']))]))
+    return [dict(along=a, **{k: float(arm_at(k, a)) for k in ('halfWidth', 'halfThick', 'across', 'up', 'square')}) for a in places]
+
 def blob(bm, centre, long_dir, up_dir, radii):
     """An egg: radii across, along its own long direction, up."""
     side = long_dir.cross(up_dir).normalized(); rings = []; k = 9
@@ -144,7 +166,7 @@ def build_skin(CH):
     bm = bmesh.new()
     stations_loft(bm, P['palm']['stations'], True)
     web(bm, CH['thumb'])
-    stations_loft(bm, list(reversed(P['forearm']['stations'])), False)
+    stations_loft(bm, fine_stations(P['forearm']), False)
     for c in CH.values(): c.build(bm)
     for b in P['blobs']:
         blob(bm, V(b['at']), Quaternion(Z, rad(b['yawDeg'])) @ Y, Z, [m(r) for r in b['radii']])
@@ -262,6 +284,21 @@ def detail(hand, CH):
     for x in wc['across']:
         dd, t = seg_dist(p2, np.array([m(x), m(wc['from'])]), np.array([m(x * 0.6), m(wc['to'])]))
         move += m(wc['height']) * bump(dd, m(wc['wide'])) * under0 * sstep(0.0, 0.2, t) * (1 - sstep(0.75, 1.0, t))
+    # the arm: each form lies along a line on the arm's own round (how far behind the wrist, and where round it:
+    # 0 is the little finger's side, 90 the back, 180 the thumb's side, 270 the palm's side), swells or sinks by
+    # its height and is as wide as it says; one that is a fold of the skin is darker in the tone as well
+    A = D['arm']; behind = -co[:, 1]; al = co[:, 1] / L
+    rx = co[:, 0] - m(arm_at('across', al)); rz = co[:, 2] - m(arm_at('up', al))
+    r = np.hypot(rx, rz); th = np.arctan2(rz, rx); on_arm = sstep(0.0, m(A['from']), behind)
+    for f in A['forms']:
+        s0, s1 = m(f['behind'][0]), m(f['behind'][-1]); a0, a1 = rad(f['roundDeg'][0]), rad(f['roundDeg'][-1]); mid = (a0 + a1) / 2
+        tw = mid + (th - mid + math.pi) % TWO_PI - math.pi                      # the point's own place round the arm, taken on the form's side of the round
+        ux, uy = s1 - s0, r * (a1 - a0); px, py = behind - s0, r * (tw - a0)
+        t = np.clip((px * ux + py * uy) / np.maximum(ux * ux + uy * uy, 1e-12), 0, 1)
+        g = bump(np.hypot(px - t * ux, py - t * uy), m(f['wide']))
+        if f.get('fade01'): g = g * sstep(0.0, f['fade01'], t) * (1 - sstep(1 - f['fade01'], 1.0, t))
+        g = g * on_arm; move += m(f['height']) * g
+        if f.get('fold'): crease = np.maximum(crease, np.clip(f['fold'] * g, 0, 1))
     # the lines of the palm
     C = D['palmCrease']; under = sstep(0.0, m(0.02), -co[:, 2]) * (co[:, 1] > 0) * (co[:, 1] < m(P['palm']['end']) * 1.02)
     for line in C['lines']:
@@ -506,7 +543,7 @@ def shoot(co, so, view, png):
         eye = Vector((-side, -at(P['config']['eyeNear']), at(P['config']['eyeDown'])))
         co.data.angle_y = rad(v.get('fovDeg', at(P['config']['fov'])))       # narrowed to the hand where the view says so
     else:
-        eye = target + Vector(v['from']).normalized() * m(R['distance']); co.data.angle_y = rad(R['fovDeg'])
+        eye = target + Vector(v['from']).normalized() * m(v.get('distance', R['distance'])); co.data.angle_y = rad(v.get('fovDeg', R['fovDeg']))
     aim(co, eye, target, up)
     tilt = R['sunFromViewDeg']
     so.matrix_world = co.matrix_world @ Matrix.Rotation(rad(tilt[1]), 4, 'Y') @ Matrix.Rotation(rad(tilt[0]), 4, 'X')
