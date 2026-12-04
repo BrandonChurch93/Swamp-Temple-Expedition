@@ -1323,6 +1323,33 @@ def sunken_plank(s, part, rng):
     yaw = math.radians(rng.uniform(-6, 6)); al = (along * math.cos(yaw) + across * math.sin(yaw)).normalized(); ac = Vector((0, 1, 0)).cross(al).normalized()
     plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), jag=(0, SH['deck']['standingTornM']), nv=4)
 
+def pale_roots(s, part, rng):
+    """Pale roots that lie under the water beside a dock (the lead's note n2550, Dec 4, 2026, 4:07 PM MT, point 5: the landing's pale roots out of their stand-in):
+    a few long roots that run the length of the layout's solid, each wandering and thinning to its tip, with shorter roots forking from them; every point is held
+    inside the solid, which is where the layout has them. They wear the look's surface for the temple tree's pale roots, which has no sheet in this folder."""
+    R = SH['paleRoots']; sh = shape(part, R['material']); c, ax, az = frame_of(s); w, hgt, d = s['size']; up = Vector((0, 1, 0))
+    along, across, L, W = (ax, az, w, d) if w >= d else (az, ax, d, w)
+    def held(p, r):
+        q = p - c; lim = lambda v, half: max(-(half - r), min(half - r, v))
+        return c + along * lim(q.dot(along), L / 2) + across * lim(q.dot(across), W / 2) + up * lim(q.y, hgt / 2)
+    def root(start, way, length, r0, cuts):
+        k = rng.random() * 40; side = up.cross(way).normalized(); pts, rad = [], []
+        for j in range(cuts + 1):
+            t = j / cuts; r = r0 * (1 - (1 - R['tipOfBase']) * t)
+            p = start + way * (length * t) + side * (R['wanderM'] * nz(k, t * R['bends'], 1.7)) + up * (R['riseM'] * nz(3.3, t * R['bends'], k))
+            pts.append(held(p, r * (1 + R['lump']) + R['skinM'])); rad.append(r)
+        tube(sh, pts, rad, segs=R['segs'], tile=R['tileM'], lump=R['lump'], grain_along=True)
+        return pts, rad, side
+    n = R['roots']
+    for i in range(n):
+        sgn = 1 if i % 2 == 0 else -1; r0 = rng.uniform(*R['radiusM'])
+        start = c - along * (sgn * L / 2) + across * (W * ((i + 0.5 + rng.uniform(-R['strayOfStep'], R['strayOfStep'])) / n - 0.5)) + up * (hgt * rng.uniform(-0.25, 0.25))
+        way = (along * sgn + across * rng.uniform(-R['skew'], R['skew'])).normalized()
+        pts, rad, side = root(start, way, L * rng.uniform(*R['lengthOfSolid']), r0, R['cuts'])
+        for _ in range(rng.randint(*R['forks'])):
+            j = rng.randint(1, len(pts) - 3); a = math.radians(rng.uniform(*R['forkDeg'])) * rng.choice((-1, 1))
+            root(pts[j], (way * math.cos(a) + side * math.sin(a)).normalized(), L * rng.uniform(*R['forkLengthOfSolid']), rad[j] * R['forkOfRoot'], max(4, R['cuts'] // 2))
+
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
     nx, nzz = int(sx / cell), int(sz / cell); P, UV, C = [], [], []
@@ -1557,6 +1584,7 @@ def build():
                 elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_)
                 elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_)
                 elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
+                elif s['name'] in (of.get('roots') or []): pale_roots(s, part_, r_)
                 elif s['name'] in (of.get('boats') or []): flat_boat(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1])
                 else: continue
                 print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
