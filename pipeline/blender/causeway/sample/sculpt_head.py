@@ -318,7 +318,7 @@ def main():
         print("STONE'S SHEET " + bake.uv_report(lo))
         print("LIGHTER triangles %d verts %d, unwrapped, in %.1fs; on the walker's side, in front and behind: %.3f of them" % (len(lo.data.polygons), len(lo.data.vertices), time.time() - t, bake.share_near(N, lo, g.y0)))
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
-        print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height"))
+        print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
         ob.hide_render = True
         gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
         foot = footing(a.repo, solid, body_width(a.repo))
@@ -357,6 +357,12 @@ def main():
             }
             if unseen_facts:
                 rec["unseen"] = unseen_facts
+            if "sheet" in paths:
+                with open(paths["sheet"], "rb") as f:
+                    sheet_sha = hashlib.sha256(f.read()).hexdigest()
+                rec["heightSheet"] = {"file": os.path.splitext(N.j["modelFile"])[0] + N.j["heightSheet"]["ending"], "material": lo.data.materials[0].name,
+                                      "sizePx": N("mapSize"), "bytes": os.path.getsize(paths["sheet"]), "sha256": sheet_sha,
+                                      "depthM": N("sheetDepthM"), "pitShadeUnder": N("pitShadeUnderSheet")}
             with open(a.record, "w") as f:
                 json.dump(rec, f, indent=1)
                 f.write("\n")

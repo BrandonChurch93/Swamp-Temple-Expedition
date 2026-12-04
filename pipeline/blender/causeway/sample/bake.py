@@ -272,16 +272,59 @@ def bake(N, hi, lo, out_dir, stem):
     out = dmat.node_tree.nodes["Material Output"]
     dmat.node_tree.links.new(emn.outputs[0], out.inputs["Surface"])
     tex.image = himg
+    # which texels the bake writes: the picture is laid in a colour no height has (green alone) and is not cleared before the
+    # bake, so a texel that still has it afterwards is empty; those go back to black before the picture is saved
+    px = np.zeros((size * size, 4), np.float32)
+    px[:, 1] = 1.0
+    px[:, 3] = 1.0
+    himg.pixels.foreach_set(px.ravel())
     t = time.time()
-    bpy.ops.object.bake(type="EMIT", **kw)
+    bpy.ops.object.bake(type="EMIT", use_clear=False, **kw)
     print("BAKE height %.1fs" % (time.time() - t))
+    flat = np.empty(size * size * 4, np.float32)
+    himg.pixels.foreach_get(flat)
+    px = flat.reshape(-1, 4)
+    empty = (px[:, 1] - px[:, 0]) > 0.5
+    px[empty, :3] = 0.0
+    himg.pixels.foreach_set(px.ravel())
+    print("BAKE height texels %d, empty %d (%.3f of the sheet)" % (size * size, int(empty.sum()), float(empty.mean())))
     p = os.path.join(out_dir, "%s.height.png" % stem)
     himg.filepath_raw = p
     himg.file_format = "PNG"
     himg.save()
     paths["height"] = p
+    if "sheetDepthM" in N.n:
+        paths["sheet"] = height_sheet(N, px[:, 0].reshape(size, size), empty.reshape(size, size), os.path.join(out_dir, "%s.sheet.png" % stem))
     tex.image = nimg
     return mat, paths
+
+
+def height_sheet(N, value, empty, path):
+    """The stone's fine height as a sheet the page reads beside the model: one grey channel of 8 bits, linear, 1 on the stone's
+    face and above it, 0 at the depth the data names (sheetDepthM) or deeper, an empty texel 1; row 0 of the file is v = 1 of the
+    model's own TEXCOORD_0.
+    Written as a PNG by this script itself (no colour handling of Blender's between the number and the file)."""
+    import struct
+    import zlib
+    metres = (value.astype(np.float64) - 0.5) * N("heightRangeM")  # as the height map is written: 0.5 the mean, heightRangeM from black to white
+    grey = np.clip(1.0 + metres / N("sheetDepthM"), 0.0, 1.0)
+    grey[empty] = 1.0
+    # The file's first row is Blender's first row, the foot of the unwrap. The page lays a sheet that lies beside the model with
+    # its first row at v = 1 of the file's own TEXCOORD_0, and the exporter writes that v as 1 less Blender's: so this sheet is
+    # the upside-down one of the normal map inside the model, whose first row is the unwrap's top (look_builder, Dec 4, 2026, 7:25 AM MT).
+    rows = np.round(grey * 255.0).astype(np.uint8)
+    h, w = rows.shape
+    above = np.vstack([np.zeros((1, w), np.uint8), rows[:-1]])
+    body = np.hstack([np.full((h, 1), 2, np.uint8), rows - above])  # each row as its difference from the row above it (PNG's filter 2)
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(body.tobytes(), 9)) + chunk(b"IEND", b""))
+    print("SHEET %s %d px a side, %d bytes; texels under the face %.3f of the filled ones, at the floor %.4f" % (
+        path, w, os.path.getsize(path), float((grey[~empty] < 0.98).mean()), float((grey[~empty] <= 0.0).mean())))
+    return path
 
 
 from roots import sample_field  # noqa: E402
@@ -324,7 +367,7 @@ def fine_hollow(N, lo, height_name):
     return out
 
 
-def skin_colour(N, g, lo, seed, height_name=None):
+def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     """Moss (red), wet (green), hollow measure (blue, 1 open) at every corner point: from the shape, and for the blue also from the
     pits and cracks of the fine surface (fine_hollow), which the shape's field does not hold."""
     me = lo.data
@@ -379,6 +422,8 @@ def skin_colour(N, g, lo, seed, height_name=None):
         drips = np.maximum(drips, ds * rng.uniform(dv[1][0], dv[1][1]) * np.exp(-(da / w_k) ** 2) * along)
     wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
+    if sheet and "pitShadeUnderSheet" in N.n:
+        marks = marks * N("pitShadeUnderSheet")  # where a height sheet goes with the file, the page darkens the marks by the sheet: the blue is turned down so that the two do not double
     col = np.stack([moss, wet, open_ * (1.0 - marks), np.ones(nv)], 1).astype(np.float32)
     ca = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
     ca.data.foreach_set("color", col.ravel())
