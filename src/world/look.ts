@@ -62,7 +62,7 @@ export interface LookNumbers {
 export interface SurfaceNumbers {
   colour: Triple; darkColour: Triple; roughness01: number; grainM: readonly [number, number]; furrow01: number; reliefM: number; seamM: number; moss01: number; lichen01: number;
   /** How many times the look's one size of a lichen speck a speck measures on this surface (1: as everywhere), and what is added to the field the lichen grows from (0: as everywhere). */
-  lichenSizeTimes: number; lichenMore: number;
+  lichenSizeTimes: number; lichenMore: number; wetGloss01: number;
   /** How many times the look's one weight of a model's moss mask counts on this surface (1: as everywhere). */
   mossMaskTimes: number;
   /** How much of a metal it is, and the light it gives by itself (0 for everything but a flame and a firefly). */
@@ -193,7 +193,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     const s = byName.child(name);
     return {
       colour: s.triple('colour'), darkColour: s.triple('darkColour'), roughness01: s.number('roughness01'), grainM: s.pair('grainM'), furrow01: s.number('furrow01'),
-      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), lichenSizeTimes: s.number('lichenSizeTimes'), lichenMore: s.number('lichenMore'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
+      reliefM: s.number('reliefM'), seamM: s.number('seamM'), moss01: s.number('moss01'), mossMaskTimes: s.number('mossMaskTimes'), lichen01: s.number('lichen01'), lichenSizeTimes: s.number('lichenSizeTimes'), lichenMore: s.number('lichenMore'), wetGloss01: s.number('wetGloss01'), metal01: s.number('metal01'), glow: s.number('glow'), sheetTint: s.triple('sheetTint'), through01: s.number('through01'), carried01: s.number('carried01'), rim01: s.number('rim01'), clear01: s.number('clear01'),
     };
   };
   const whole = (r: Reader, key: string, least: number): number => {
