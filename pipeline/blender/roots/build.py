@@ -247,9 +247,10 @@ def build_wall_strands():
             seedv = rng.uniform(0, 1000); off = rng.uniform(*W['offWallM']) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
             for i in range(m + 1):
                 t = i / m; y = top - (top - foot) * t; r = r0 * lerp(W['tip01'], 1.0, t) if flare else r0 * lerp(1.0, W['tip01'], t)
+                r *= 1 + W.get('gnarl01', 0) * noise.noise(Vector((seedv, y / W.get('gnarlScaleM', 1), 4.4)))        # it swells and narrows along its length
                 out = flare * max(0.0, 1 - (y - foot) / W['flareOverM']) ** 2
-                x = face + inward * (r + off + out + abs(noise.noise(Vector((seedv, y / W['windScaleM'], 1.3)))) * W['windM'] * 0.5)
-                pts.append([x, max(y, foot + r), z + noise.noise(Vector((seedv, y / W['windScaleM'], 6.1))) * W['windM']]); radii.append(r)
+                x = face + inward * (r + off + out + abs(noise.noise(Vector((seedv, y / W['windScaleM'], 1.3)))) * W['windM'] * 0.5 + abs(noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 8.8)))) * W.get('kinkM', 0))
+                pts.append([x, max(y, foot + r), z + noise.noise(Vector((seedv, y / W['windScaleM'], 6.1))) * W['windM'] + noise.noise(Vector((seedv, y / W.get('kinkScaleM', 1), 2.7))) * W.get('kinkM', 0)]); radii.append(r)
             if flare:                                                                                              # and its foot runs out over the floor
                 run = rng.uniform(*W['flareRunM']); bend = rng.uniform(-0.6, 0.6); x, y, z = pts[-1]; k = max(2, round(run / W['stepM']))
                 for i in range(1, k + 1):
@@ -279,7 +280,7 @@ def build_wall_strands():
                 if not any(v[0][2] - 0.08 < z < v[1][2] + 0.08 for v in holes): break
                 z = rng.uniform(min(z0, z1), max(z0, z1))
             else: continue
-            strand(rng.uniform(*W['thickRadiusM']), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
+            strand(lerp(W['thickRadiusM'][0], W['thickRadiusM'][1], rng.random() ** W.get('thickRadiusPower', 1)), W['thickSides'], z, floor, rng.uniform(*G['flareM']))
         for _ in range(rng.randint(*G['thin'])):
             foot = floor + (rng.uniform(*G['endsUpM']) if 'endsUpM' in G else 0.0)
             strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
@@ -397,6 +398,26 @@ def render(mats, png, view):
         so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
         so2.rotation_euler = Vector((d.x, -d.z, d.y)).to_track_quat('-Z', 'Y').to_euler()
         print('SHAFT', f['name'], 'through', hole['name'], 'toward', [round(v, 2) for v in to], 'direction', [round(v, 3) for v in d], 'fall over the floor, degrees', round(math.degrees(math.asin(-d.y)), 1))
+        dust = Sh.get('dust')
+        if dust:
+            # Dust in the shaft, for the working look only: small pale flecks that hang in the air between the opening and where its light lands.
+            # A fleck shows where the daylight meets it and is lost in the dark beside the shaft. Never a file of the hall: nothing of it is exported.
+            rng = rng_for('dust: ' + f['name']); side = d.cross(Vector((0, 1, 0))).normalized(); over = side.cross(d); far = (to - c).length; verts = []; faces = []
+            def any_way():
+                while True:
+                    v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+                    if 0.05 < v.length <= 1: return v.normalized()
+            for _ in range(int(dust['count'])):
+                turn = rng.uniform(0, 2 * math.pi); out = dust['acrossM'] * math.sqrt(rng.random())
+                q = c + d * rng.uniform(0, far) + side * (out * math.cos(turn)) + over * (out * math.sin(turn)); size = rng.uniform(*dust['sizeM'])
+                e1 = any_way(); e2 = e1.cross(any_way()).normalized()
+                for corner in (e1 * size, e2 * size * 0.8 - e1 * size * 0.5, -e2 * size * 0.8 - e1 * size * 0.5):
+                    w = q + corner; verts.append((w.x, -w.z, w.y))
+                faces.append((len(verts) - 3, len(verts) - 2, len(verts) - 1))
+            me = bpy.data.meshes.new('dust: ' + f['name']); me.from_pydata(verts, [], faces); fleck = bpy.data.materials.new('dust'); fleck.use_nodes = True
+            fb = fleck.node_tree.nodes.get('Principled BSDF'); fb.inputs['Base Color'].default_value = (*dust['colour'], 1); fb.inputs['Roughness'].default_value = 0.9
+            me.materials.append(fleck); sc.collection.objects.link(bpy.data.objects.new(me.name, me))
+            print('DUST', f['name'], len(faces), 'flecks within', dust['acrossM'], 'm of the shaft\'s middle line,', round(far, 2), 'm long')
     air = bpy.data.materials.new('mist and dust'); air.use_nodes = True; nt = air.node_tree; nt.nodes.remove(nt.nodes.get('Principled BSDF'))
     vol = nt.nodes.new('ShaderNodeVolumeScatter'); vol.inputs['Density'].default_value = Sh['mistPerM']; vol.inputs['Anisotropy'].default_value = Sh['mistForward01']
     nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
