@@ -223,11 +223,14 @@ export interface BoneSet {
  *   far   light from far off, like the sun: `to` points from the world at the light.
  *   dome  soft light from all round: the colour from above and the colour from below.
  *   point light from one place, like a flame: `at` in the world, in metres; it reaches `reachM` and no further.
+ *         `leastM`, where it is given and over 0: a surface nearer the light than that is lit as if it stood
+ *         `leastM` away. The distance is held from below before the fall with its square; the fade to the reach
+ *         reads the true distance. Left out or 0: the light as it was before the field was.
  */
 export type GroupLight =
   | { kind: 'far'; to: Vec3; colour: Vec3; strength: number }
   | { kind: 'dome'; above: Vec3; below: Vec3; strength: number }
-  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number };
+  | { kind: 'point'; at: Vec3; colour: Vec3; strength: number; reachM: number; leastM?: number };
 
 /** The light at a tick, by the name of its group (`look.lightGroups` of the config). A group left out is off. */
 export type Lights = Readonly<Record<string, GroupLight>>;
@@ -286,6 +289,24 @@ export interface FolderDrawing<Part = unknown> {
    * Pure, like `draw`. A folder that hands none leaves the picture as it is: no field, the same bytes.
    */
   light?(part: Part, tick: number, world: World, standing?: Standing): Vec3 | null;
+  /**
+   * Left out by every folder but the hands'. The part ids of the things of `draw`'s list, at this same part of
+   * the state, that are not on the walker: a thing that waits where the table has it (on its post, on its
+   * hook) or lies in the world, and what holds it there. A still that sits beside a picture leaves out what
+   * the hands' folder hands in and is on the walker, and keeps these, since the picture shows them where it
+   * shows their place (the lead's note n2160, Dec 4, 2026, 12:30 AM MT, point 1a). A folder without the
+   * member: nothing of its list is kept in such a still. Pure, like `draw`.
+   */
+  waiting?(part: Part, tick: number, world: World): readonly string[];
+  /**
+   * Left out by every folder but the hands'. The part of the state of a walker who stands at a place in plan and
+   * faces that way, the rest as this part has it: `draw` and `light` of it are his things and his flame. Null
+   * where he could not stand there (no floor). A still beside no picture whose view names a place away from the
+   * walker of its state is drawn with it (`views.<view>.place`; the lead's notes n2145, point 6, and n2160,
+   * point 1c: such a still is lit by the lantern that is seen). A folder without it draws its list as the state
+   * has it.
+   */
+  stand?(part: Part, world: World, standing: Standing): Part | null;
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */
