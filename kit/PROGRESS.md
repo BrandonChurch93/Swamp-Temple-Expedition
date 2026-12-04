@@ -26,7 +26,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
-- Open step: the looks that went to Brandon unopened in the night: the lead opens each and names its faults, newest first.
+- Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon: one status an hour?
@@ -800,17 +800,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 5:47 PM MT, Dec 4 | `agent/core` | Notes n2485 to n2550: the published bytes played at the address; the words' shadow, fade and depth | plays the published copy; `90ec0edd` on `main` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 5:47 PM MT, Dec 4 | `agent/core` | Notes n2485 to n2550: the published copy played whole; the words' shadow, fade and depth | plays the published copy; `90ec0edd` on `main` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:13 PM MT, Dec 4 | `agent/walk` | Note n2560: its step's cures; addendum 009's unbuilt; the cue list's two ways | `466ade90` on `main`; `bdbea672` in batch 28; `9f2359fe` green |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:13 PM MT, Dec 4 | `agent/tools` | Note n2560: batch 29's four, then batch 30's list | batch 28 green, the lead merges `c584fa15`; batch 29 `75450265` under its four |
-| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
+| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:07 PM MT, Dec 4 | `agent/scenes-near` | Note n2550: the landing, the log run, then the crossing's rest | `4ee2eae9` in batch 28; `167e9d5e` in batch 29; `2e85fd57` under its four |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:07 PM MT, Dec 4 | `agent/scenes-far` | Note n2550: the heart, the escape, then the hall's roots | `620261b5` in batch 28; `644b6fae` in batch 29; `88033d3d` green; `3fdb0704` under its four |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:07 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2550, n2560: its last two stand-ins; the post's hook; fist, forearm | take 45 `2d9eeac2` on `main`; `b436f055` in batch 29; `881dd6ed` green |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:07 PM MT, Dec 4 | `agent/hands` | Notes n2550, n2560: its last two stand-ins; the post's hook; fist, forearm | take 45 `2d9eeac2` on `main`; `b436f055` in batch 29; `881dd6ed` green |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:07 PM MT, Dec 4 | `agent/creatures` | Note n2550: the spider's front take, one more bake; the alligator; three specks | `b1b82b38` on `main`; `844a051c` in batch 28; `66a42503` green |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:07 PM MT, Dec 4 | `agent/perform` | Notes n2485, n2550: the lantern raised where he stops to look; the heart's raise mended | `48b6cce7` on `main`; `7578485f` green |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:07 PM MT, Dec 4 | `agent/perform` | Notes n2485, n2550: the lantern raised at his stops to look; the heart's raise mended | `48b6cce7` on `main`; `7578485f` green |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:07 PM MT, Dec 4 | `agent/look` | Quality team, note n2550: the hall brought down, the carried light, the spider's coat | `a4d55ced` on `main`; `f4d0e7d1` in batch 28; `3d6f0b2a` in batch 29 |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 6:07 PM MT, Dec 4 | `agent/hero` | Quality team, note n2550: fallen heads, plinths, steps, heads unlike one another | v95 `a53ee1d8` in batch 28; `71b10875` in batch 29; `b7408b8d`: two reds, ruling owed |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 6:07 PM MT, Dec 4 | `agent/hero` | Quality team, note n2550: fallen heads, plinths, steps, unlike heads | v95 `a53ee1d8` in batch 28; `71b10875` in batch 29; `b7408b8d`: two reds, ruling owed |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1782,6 +1782,7 @@ none
 - Dec 4, 2026, 4:24 PM MT: `scenes_far_builder` (3:59, 4:15 PM MT): the heart `88033d3d` green; the escape `3fdb0704` under its four; the boat made. `hero_builder` (4:18 PM MT): `b7408b8d` two reds in others' files; asks two rulings.
 - Dec 4, 2026, 4:24 PM MT: the working copy published anew 3:57 PM MT from `947dc1b9`, refused without an account 4:09 PM MT. Notes n2550 (4:07 PM MT) to eight, n2560 (4:13 PM MT) to three: the rulings (Decisions).
 - Dec 4, 2026, 4:24 PM MT: the status follows this push: nineteen pictures given to Brandon unopened (Latest pictures).
+- Dec 4, 2026, 4:27 PM MT: compaction, the two-hundred-and-nineteenth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged, push `027b106e`, a status made, not given; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
