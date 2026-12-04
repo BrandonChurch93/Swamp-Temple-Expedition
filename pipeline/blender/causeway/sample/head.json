@@ -324,8 +324,8 @@
    "note": "Starting number. How far before the skin the middle of a spall stands, as a part of its radius (near 1 a shallow spall)."
   },
   "keptTriangles": {
-   "v": 90000,
-   "note": "Starting number. Triangles of the kept model."
+   "v": 84000,
+   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69)."
   },
   "uvAngleDeg": {
    "v": 72,
@@ -1213,8 +1213,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 64500,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two."
+   "v": 61000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`."
   },
   "rootDive": {
    "v": [
@@ -1627,6 +1627,14 @@
   "rootUvMargin": {
    "v": 0.0008,
    "note": "Starting number, set by a trial (v70): the gap between two islands of the roots' sheet, as a share of the sheet's side. The roots are thin tubes and their sheet is thousands of narrow islands, so the gap decides how much of the map they get: MEASURED on v70's roots, the islands cover 0.062 of the sheet at 0.003 (the stone's gap, used for the roots until v69), 0.166 at 0.001, 0.227 at 0.0005. At 0.0008 the gap is 1.6 px of a map 2048 px a side."
+  },
+  "grainRowUnitTolerance": {
+   "v": 0.0001,
+   "note": "Starting number. How far from 1 the length of a row of the wood's run (attributes.along) may be, in the test of the made files."
+  },
+  "grainRowOffSkinMost": {
+   "v": 0.3,
+   "note": "Starting number. The most the rows of the wood's run may stand out of the skin, as the mean over a mesh of |row · normal| (0: all in the skin; MEASURED 0.150 at the film tier and 0.174 at preview in run head.v71: a root's end and a fork stand out), in the test of the made files."
   }
  },
  "sheet": {
@@ -1847,5 +1855,9 @@
   "plant": "fern",
   "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern)."
  },
- "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's."
+ "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's.",
+ "attributes": {
+  "along": "_ALONG",
+  "alongNote": "The name of the row of the roots' mesh that holds, for each point, the way the wood runs there (a line of length 1 in the file's own space, its sign of no meaning): along the nearest root, upright on the trunk. Named by look_builder (its mail of Dec 3, 2026, 6:40 PM MT): the page reads it as `_along` and lays the bark's grain along it."
+ }
 }

@@ -6,20 +6,20 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2047452,
-   "sha256": "890fe76dc15901e19c016de085d2c4c288c60ccd53ce5c1839160cfdef570c94",
+   "bytes": 2173252,
+   "sha256": "ce838b565ff5eaf2104fc9698ce5e5e5e4e50a8e5dbbfa66621d28a18b43baac",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 11025,
-     "points": 5515
+     "triangles": 10963,
+     "points": 5484
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7541,
-     "points": 3879
+     "triangles": 7601,
+     "points": 3909
     },
     {
      "material": "fern",
@@ -59,20 +59,20 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5799712,
-   "sha256": "f94c12feee51b0834108c15e313f50bb1c01ebf9c0df4ec83e2ac4896cf9b178",
+   "bytes": 6136744,
+   "sha256": "dcc88120439d3dc2c9ec50af6fb498b23eef5c3004147ae0f32a8534ebd968c6",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 34037,
-     "points": 17021
+     "triangles": 33849,
+     "points": 16927
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 24034,
-     "points": 12125
+     "triangles": 24222,
+     "points": 12219
     },
     {
      "material": "fern",
@@ -112,20 +112,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9964252,
-   "sha256": "245d399f6b3ea781c4fe8a04150b286fcde45cdd6da0a3958e6055f1c1b0d6f7",
+   "bytes": 10356124,
+   "sha256": "6cb2158d7908a1f07e773a57454758527c367350b2c372de1cd90dc6791ee2ef",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 89999,
-     "points": 45002
+     "triangles": 83999,
+     "points": 42002
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 64138,
-     "points": 32178
+     "triangles": 60638,
+     "points": 30428
     },
     {
      "material": "fern",

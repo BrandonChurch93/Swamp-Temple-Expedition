@@ -10,7 +10,7 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/p
 import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
@@ -19,7 +19,7 @@ const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string } };
+const data = { ...JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')), modelFile: keys.file } as HeadData & { materials: { stone: string; roots: string; plant: string }; attributes: { along: string } };
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
@@ -145,6 +145,27 @@ describe('the sample causeway head: its model', () => {
     expect(has(faultsOf(broken((g) => { g.json.accessors![primOf(g, plant).indices!].count = 3; })), /not every leaf of .* has a back/)).toBe(true);
     // a leaf needs no tangent and no normal map; its place, its normal, its unwrap and its colour it needs
     expect(has(faultsOf(broken((g) => { delete primOf(g, plant).attributes.COLOR_0; })), /has no COLOR_0/)).toBe(true);
+  });
+
+  it("tells the page which way the wood runs: a row a point on the roots at every tier, of length 1, in the skin; told from a copy without", () => {
+    const { roots } = limits.materials;
+    const row = data.attributes.along;
+    const [unit, off] = [numberOf('grainRowUnitTolerance'), numberOf('grainRowOffSkinMost')];
+    for (const t of TIERS) {
+      const b = new Uint8Array(readFileSync(join(ROOT, headRecord(sources, t).file)));
+      expect(grainFaults(b, roots, row, unit, off), t).toEqual([]);
+    }
+    const grain = (b: Uint8Array): string[] => grainFaults(b, roots, row, unit, off);
+    // the row gone, or under another name
+    expect(has(grain(broken((g) => { delete primOf(g, roots).attributes[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[`${row}_2`] = a[row]; delete a[row]; })), new RegExp(`has no ${row}`))).toBe(true);
+    // rows of another length
+    expect(has(grain(broken((g) => changeRows(g, primOf(g, roots).attributes[row], (r) => r.map((v) => v * 2)))), /are not of length 1/)).toBe(true);
+    // rows that stand straight out of the skin: the normals handed in as the wood's run
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.NORMAL; })), /out of the skin in the mean/)).toBe(true);
+    // rows of another kind (the point colour, four parts a point), and a file with no roots
+    expect(has(grain(broken((g) => { const a = primOf(g, roots).attributes; a[row] = a.COLOR_0; })), /not three floats a point/)).toBe(true);
+    expect(has(grain(broken((g) => { g.json.materials!.find((m) => m.name === roots)!.name = 'some-other-bark'; })), /has no mesh of the material/)).toBe(true);
   });
 
   it('is told from a copy that is too large, too small, inside out, turned away or of one flat colour', () => {

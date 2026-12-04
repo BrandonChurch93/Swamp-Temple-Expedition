@@ -404,6 +404,41 @@ export function tierFaults(
   return faults;
 }
 
+/**
+ * What is wrong with the row that tells the page which way the wood runs (`row`, as the data file names it)
+ * on the mesh of `material`: it is there, three floats a point, each of length 1 within `unitTolerance`,
+ * and it lies in the skin: over the whole mesh the mean of |row · normal| is at most `offSkinMost`.
+ */
+export function grainFaults(bytes: Uint8Array, material: string, row: string, unitTolerance: number, offSkinMost: number): string[] {
+  const glb = readGlb(bytes);
+  const faults: string[] = [];
+  let found = false;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      found = true;
+      const index = prim.attributes[row];
+      const a = index === undefined ? undefined : glb.json.accessors?.[index];
+      if (!a) { faults.push(`the mesh of "${material}" has no ${row}.`); continue; }
+      if (a.type !== 'VEC3' || a.componentType !== FLOAT) { faults.push(`${row} of "${material}" is not three floats a point.`); continue; }
+      const rows = rowsOf(glb, index as number);
+      const normals = rowsOf(glb, prim.attributes.NORMAL);
+      if (rows.length !== normals.length) { faults.push(`${row} of "${material}" has ${rows.length} rows for ${normals.length} points.`); continue; }
+      let notUnit = 0;
+      let off = 0;
+      rows.forEach((r, i) => {
+        if (!(Math.abs(Math.hypot(r[0], r[1], r[2]) - 1) <= unitTolerance)) notUnit += 1;
+        off += Math.abs(r[0] * normals[i][0] + r[1] * normals[i][1] + r[2] * normals[i][2]);
+      });
+      if (notUnit > 0) faults.push(`${notUnit} of ${rows.length} rows of ${row} of "${material}" are not of length 1.`);
+      const mean = rows.length ? off / rows.length : 1;
+      if (!(mean <= offSkinMost)) faults.push(`${row} of "${material}" stands ${mean.toFixed(3)} out of the skin in the mean, over ${offSkinMost}.`);
+    }
+  }
+  if (!found) faults.push(`the file has no mesh of the material "${material}".`);
+  return faults;
+}
+
 export interface HeadData {
   numbers: Record<string, { v?: unknown; note?: string }>;
   sheet: Record<string, unknown>;
