@@ -87,6 +87,22 @@ def arm_end(path):
     return {'bones': list(ARM_BONES), 'rest': {name: r6(rest[name]) for name in ARM_BONES},
             'end': [r6(best[k][1]) for k in sorted(best)] + [r6([mid[0], mid[1], far])], 'lengthM': round(far, 6)}
 
+def tone_of(path, name):
+    """The tone of a hand's file as the file holds it: one float a point of its one skin under the attribute the bake
+    named, read back out of the file's own bytes: how many, the least, the most and the mean."""
+    raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]; doc = json.loads(raw[20:20 + size]); body = raw[20 + size + 8:]
+    values = []; points = 0
+    for mesh in doc['meshes']:
+        for prim in mesh['primitives']:
+            points += doc['accessors'][prim['attributes']['POSITION']]['count']
+            if name not in prim['attributes']: raise SystemExit('%s: its skin has no %s: the bake wrote no tone into it' % (path, name))
+            acc = doc['accessors'][prim['attributes'][name]]; view = doc['bufferViews'][acc['bufferView']]
+            if acc['componentType'] != 5126 or acc['type'] != 'SCALAR': raise SystemExit('%s: %s is not one float a point' % (path, name))
+            start = view.get('byteOffset', 0) + acc.get('byteOffset', 0); stride = view.get('byteStride', 4)
+            values += [struct.unpack_from('<f', body, start + i * stride)[0] for i in range(acc['count'])]
+    if len(values) != points: raise SystemExit('%s: %d numbers of %s for %d points' % (path, len(values), name, points))
+    return {'attribute': name, 'points': points, 'least': min(values), 'most': max(values), 'mean': sum(values) / len(values)}
+
 LIGHTER_SAME = ('unit', 'side', 'bones', 'poses', 'turns', 'rest', 'grip')     # what the record of a lighter file must hold exactly as the full file's record does
 
 def lighter_in(hand, under, lighter):
@@ -101,7 +117,8 @@ def lighter_in(hand, under, lighter):
             differ = [k for k in LIGHTER_SAME if full[k] != light[k]]
             if differ: raise SystemExit('%s: the %s hand of the tier %s is not the full file\'s hand: %s differ' % (folder, side, tier, differ))
             if not light['triangles'] < full['triangles']: raise SystemExit('%s: the %s hand of the tier %s has %d triangles, the full file %d: it is no lighter' % (folder, side, tier, light['triangles'], full['triangles']))
-            rows[key] = dict(put(os.path.join(folder, 'hand-%s.glb' % side), os.path.join(under, models[key])), vertices=light['vertices'], triangles=light['triangles'])
+            if light['tone']['attribute'] != full['tone']['attribute']: raise SystemExit('%s: the %s hand of the tier %s names its tone %s, the full file %s' % (folder, side, tier, light['tone']['attribute'], full['tone']['attribute']))
+            rows[key] = dict(put(os.path.join(folder, 'hand-%s.glb' % side), os.path.join(under, models[key])), vertices=light['vertices'], triangles=light['triangles'], tone=tone_of(os.path.join(folder, 'hand-%s.glb' % side), light['tone']['attribute']))
         out[tier] = rows
     return out
 
@@ -128,6 +145,8 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was):
                         + [c for tier in lighter_files for c in ('<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model/%s --tier %s' % (tier, tier), 'python3 pipeline/blender/hands/mirror.py <take>/model/%s' % tier)]
                         + ['python3 pipeline/blender/hands/handin.py <take>/model - <root> <served folder> <branch> <commit>'],
             'files': files, 'lighter': lighter_files,
+            'tone': dict({key: tone_of(src, right['tone']['attribute']) for key, src in made.items() if key in models},
+                         note='The skin\'s own tone as each full file holds it (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file\'s bytes by the hand-in script. 1 leaves the surface\'s own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail\'s plate, the palm\'s side). The lighter files hold theirs under lighter.'),
             'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
             'tools': was.get('tools', {})}
 

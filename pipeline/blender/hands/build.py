@@ -179,11 +179,12 @@ def seg_dist(p, a, b):
     return np.linalg.norm(p - (a + np.outer(t, ab)), axis=1), t
 
 def detail(hand, CH):
-    """Presses the relief in and returns, for each point, how deep it lies in a crease (0 to 1)."""
+    """Presses the relief in and returns, for each point, how deep it lies in a crease (0 to 1), and what the tone
+    reads beside it: how much of it is nail, and how much the wrinkled skin over a knuckle (each 0 to 1)."""
     D = P['detail']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
-    move = np.zeros(n); crease = np.zeros(n)
+    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n)
     for name, c in CH.items():
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
@@ -201,6 +202,7 @@ def detail(hand, CH):
         for j in c.joints[1:]:
             g = sum(bump(s - j - (i - (K['count'] - 1) / 2) * m(K['gap']), m(K['wide'])) for i in range(K['count']))
             k = inside * back * g * (1 - sstep(0.55, 0.95, np.abs(a) / hw)); move -= m(K['depth']) * k; crease = np.maximum(crease, np.clip(k * 0.6, 0, 1))
+            knuckle = np.maximum(knuckle, inside * back * bump(s - j, m(K['gap']) * K['count'] / 2) * (1 - sstep(0.55, 0.95, np.abs(a) / hw)))
         # the nail: a flat plate set into the back of the last bone, a fold of skin round its sides and root, its free end clear
         N = D['nail']; s0 = c.joints[2] + c.bones[2] * N['fromOfLast01']; s1 = c.long - c.cap * (1 - N['toOfCap01'])
         half = hw * (N['thumbHalfOfWidth01'] if name == 'thumb' else N['halfOfWidth01']); e = m(N['edge'])
@@ -211,7 +213,7 @@ def detail(hand, CH):
         flat = (ht - np.abs(u)) * N['flat01'] * (1 - (np.abs(a) / np.maximum(half, 1e-9)) ** 2).clip(0, 1) * 0     # the plate keeps the finger's round across; flattening is the normal map's
         move += -m(N['sink']) * plate + m(N['fold']) * fold + m(N['endLift']) * plate * sstep(s0, s1, s) ** 2
         move -= m(N['endDrop']) * bump(s - (s1 + e), e) * sides * onBack       # the finger's end falls away under the nail's free edge
-        crease = np.maximum(crease, fold * 0.7)
+        crease = np.maximum(crease, fold * 0.7); nail = np.maximum(nail, plate)
     # the tendons on the back of the hand, from the wrist toward each knuckle
     T = D['tendon']; p2 = co[:, :2]; top = sstep(0.0, m(0.03), co[:, 2])
     for name, c in CH.items():
@@ -267,7 +269,7 @@ def detail(hand, CH):
         for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
         k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
-    return np.clip(crease, 0, 1)
+    return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1)
 
 def masks(hand, crease):
     """COLOR_0 as the look reads it: red moss, green wet, blue open. A hand: no moss, not wet, open; less open in a crease and in a hollow."""
@@ -288,10 +290,23 @@ def masks(hand, crease):
     att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
     rgba = np.zeros((n, 4)); rgba[:, 2] = blue; rgba[:, 3] = 1; att.data.foreach_set('color', rgba.ravel())
     me.color_attributes.active_color = att; me.color_attributes.render_color_index = 0
-    return float(blue.min()), float(blue.mean())
+    return float(blue.min()), float(blue.mean()), hollow
+
+def tone(hand, crease, nail, knuckle, hollow):
+    """The skin's own tone, one number a point, as the look reads it (`_TONE`: 1 leaves the surface's colour as it is,
+    less is darker, more is paler): darker down a crease, in a hollow and over the wrinkled skin of a knuckle, paler
+    on the nail's plate and on the palm's side of the hand and the arm. Made here from what the relief was pressed
+    in by, so that a file folded down to few triangles keeps where its creases, nails and knuckles are."""
+    T = P['detail']['tone']; me = hand.data; n = len(me.vertices)
+    no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
+    under = sstep(T['palmFrom'], T['palmTo'], -no[:, 2])
+    skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle + T['palm'] * under * (1 - crease)
+    value = np.clip(skin * (1 - nail) + (1 + T['nail']) * nail, T['least'], T['most'])
+    att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
+    return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean())}
 
 def thin(hand):
-    """Folds away the triangles that carry the least shape, down to the share proportions.json names; the masks go with their points."""
+    """Folds away the triangles that carry the least shape, down to the share proportions.json names; the masks and the tone go with their points."""
     tier = flag('tier')            # the lighter file of a tier of the page: the same hand with the share of triangles proportions.json names for it
     keep = float(flag('keep', P['skin']['lighter'][tier]['keep01'] if tier else P['skin'].get('keep01', 1.0)))
     if keep >= 1.0: return
@@ -499,7 +514,7 @@ def nodes_of(file):
 def write_glb(hand, skeleton, file, at_rest):
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); skeleton.select_set(True)
     bpy.context.view_layer.objects.active = skeleton
-    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_tangents=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True,
+    bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=False, export_tangents=True, export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True,
                               export_skins=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False,
                               export_rest_position_armature=at_rest)
 
@@ -520,7 +535,7 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease = detail(hand, CH); low, mean_blue = masks(hand, crease); thin(hand); unwrap(hand)
+    crease, nail, knuckle = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow); thin(hand); unwrap(hand)
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
     mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
     hand.data.calc_loop_triangles()
@@ -535,7 +550,8 @@ def main():
     record['grip'] = {'centre': [gc.x, gc.z, -gc.y], 'axis': [ga.x, ga.z, -ga.y], 'radiusM': gr,
                       'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
     record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
-    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}))
+    record['tone'] = dict(made_tone, note='As the bake made it on the fine skin, before its triangles were folded away; handin.py reads it back out of each file.')
+    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks', 'tone')}))
     print('POSES', json.dumps(record['poses']))
     shots = flag('render')
     if shots:

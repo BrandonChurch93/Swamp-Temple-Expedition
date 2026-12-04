@@ -671,6 +671,19 @@
     "height": 0.0025,
     "wide": 0.012
    }
+  },
+  "tone": {
+   "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number.",
+   "attribute": "_TONE",
+   "crease": 0.38,
+   "hollow": 0.12,
+   "knuckle": 0.1,
+   "palm": 0.14,
+   "palmFrom": 0.1,
+   "palmTo": 0.7,
+   "nail": 0.22,
+   "least": 0.4,
+   "most": 1.4
   }
  },
  "sides": [
