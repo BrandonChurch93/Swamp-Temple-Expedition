@@ -4,9 +4,9 @@
 # bones open and shut, the grip), src/hands/things.json (what the drawing reads of each built thing: its box in
 # its file's own frame, its nodes and its materials) and src/hands/model.json (the record: the branch and the
 # commit of the scripts, the commands, the bytes and the sha256 of each file). With the things go their colour
-# sheets, into the folder of their files, and that folder's table, named as the look file names it
-# (config/look.json, surfaces.sheets.tableFile), with the sheets under `maps` by material name, as the look
-# reads them (src/world/maps.ts).
+# sheets, into the folder of their files, and that folder's table, the file the unit itself names in the config
+# (units.<unit>.build.models, a path from the root of the tree), with the sheets under `maps` by material name,
+# as the look reads them (src/world/maps.ts).
 # Plain Python: it reads and writes files and never opens Blender.
 #   python3 pipeline/blender/hands/handin.py <folder of the hand's take, or -> <folder of the tools' take, or -> <root of the tree that takes them> <the folder of that tree the site is served from> <branch> <commit>
 # A side given as - is left as the tree has it: its files, its records and its rows of src/hands/model.json stay.
@@ -76,11 +76,15 @@ def tools_in(tools, root, under, served, config, branch, commit):
     build = config['hands']['build']; models = build.get('toolModels')
     if not models: return {}
     look = json.load(open(os.path.join(root, 'config', 'look.json')))['surfaces']
-    table_name = look['sheets']['tableFile']; known = look['byName']
+    known = look['byName']
     rec = json.load(open(os.path.join(tools, 'tools.nodes.json')))
+    named = ((config.get('units', {}).get(rec['unit']) or {}).get('build') or {}).get('models')
+    if not isinstance(named, str): raise SystemExit('config/showcase.json holds no units.%s.build.models: the unit names the table of its built files there, and the look asks for it by that key' % rec['unit'])
     folders = {os.path.dirname(models[k]) for k in TOOL_FILES}
     if len(folders) != 1: raise SystemExit('hands.build.toolModels names files in more than one folder: %s; the sheets and their table lie in one' % sorted(folders))
     folder = os.path.join(under, folders.pop()); files = {}; things = {}; rows = []
+    if os.path.normpath(os.path.dirname(os.path.join(root, named))) != os.path.normpath(folder): raise SystemExit('units.%s.build.models names %s, which does not lie in the folder of the files hands.build.toolModels names (%s)' % (rec['unit'], named, folder))
+    table_name = os.path.basename(named)
     for key, name in TOOL_FILES.items():
         files[key] = put(os.path.join(tools, name + '.glb'), os.path.join(under, models[key]))
         seen = read_glb(os.path.join(under, models[key]))
