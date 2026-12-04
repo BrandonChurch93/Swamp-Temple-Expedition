@@ -4,6 +4,51 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written anew at 4:35:28 PM MT, Dec 4, 2026 (the clock): the round of the note n2550
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished.
+
+### The heads
+
+- MEASURED: the head offered and green stays `3d6f0b2abfed3ff37e916bf1dced4c8de0dd69ae` (batch 29) until the four of this round have ended; their printed ends go by mail and into this file's next writing.
+- MEASURED: pushed in this round, the four not run on any of them: f1ad4140 (the beam's key), d7d84751 (the hall brought down, 4:15 PM MT), 75b4fb33 (the gap's beam paler), 2a5392c4 (its merge with main fe07f8d4, the log and the clock alone, 4:33 PM MT). The head under this round's four is the commit that brings this writing of the file: 2a5392c4 with the still of `roots.test` and this file; its name and the four's printed ends go by mail.
+
+### The beam (n2550, point 1)
+
+- BUILT: the key `inside.shaftMistTimes` (granted by n2550; start 6, with its note): how many times brighter the mist stands inside a shaft than the even scattering to all sides gives. `src/world/air.ts`, `beamGainOf` (the number over 4 pi; under 0 is refused); test in `tests/world/air.test.ts`, failed once on each of three broken copies. Commit f1ad4140.
+- MEASURED, rough tier, `roots.test`, 1280 wide: with 6 and the numbers before this round the whole frame stood at 136.0 of 255 (S07 85.1) and the far end's box at 223.4: the number lifts every shaft's light in the mist, so the hall had to come down with it.
+
+### The hall brought down (n2550, point 2) and the roots' colour (point 3)
+
+- CHANGED, numbers of `config/look.json` only, each logged in its note with the clock (commit in d7d84751): `inside.mistPerM` 0.02 to 0.010; `inside.lowMistPerM` 0.03 to 0.015; `inside.bounce01` 0.25 to 0.12; the gap's tint [6.4, 4.6, 2.6] to [12.8, 9.8, 6.0]; the near hole's tint [1.8, 1.8, 1.85] to [1.0, 1.0, 1.03] and its `fromM` 1.2 to 2.5; `hanging-root-curtain` colour [0.2, 0.135, 0.08] to [0.24, 0.135, 0.065]. Kept: `inside.shaftMistTimes` 6, `inside.bounceBelowTimes` 2.4. No number of the far end behind the web was changed (n2490, n2530).
+- MEASURED, film tier, `roots.test`, 1280 wide, on batch 27's world, of 255 (before this round | 75b4fb33 | S07): the whole frame 100.1 | 75.7 | 85.1; darker than 10: 0 % | 1.0 % | 2.3 %; at 250 or over: 0 | 28 | 3168 pixels; the top fifth 73.3 | 50.4 | 76.0; the lower third 111.6 | 85.1 | 84.5; the left third 82.9 | 38.0 | 60.8; the far end's box 168.5 | 175.6 | 101.8 (not mine); the middle air 108.9 | 84.1 | 120.1; the beam's box 108.3 (123, 106, 81) | 150.3 (171, 147, 112) | 159.7 (179, 156, 131); the haze beside the beam 114.1 | 116.5 | 90.6; the near floor 98.7 | 81.7 | 79.5; 88.9 % of the pixels moved by more than 12. The gap's tint was changed a second time, [12.8, 9.8, 6.0] to [12.8, 10.1, 7.6] (commit 75b4fb33), since the beam stood more yellow than S07's.
+- SEEN by me in the pair before | after | S07 (the copy `hall-of-roots-beam-and-darkness-take-B2-roots.test-film-on-batch-27-before-after-beside-S07.png`, mailed): before, an evenly pale grey hall with faint haze; after, a dark hall with dark sides, one pale white-gold beam slanting from the upper right to the floor, dark orange-brown roots unlit at the near left, a pale flat glow at the far end and a broad hard-edged pale patch on the near paving. S07 has two beams with soft streaks (one under the roof's hole in the middle, one from the upper right), near-left roots lit bright orange with warm rims, a dark wet floor with rubble and a narrow bright streak, and cool grey haze deep in the hall.
+- Its three largest gaps beside S07, by my eye: (1) the near-left roots stand unlit dark brown where S07's are lit bright orange (the left third 38 against 61); (2) one flat beam and a flat pale far end where S07 has two streaked beams (the far box 176 against 102, not mine; the top fifth 50 against 76; the haze beside the beam 116 against 91); (3) the floor is dry pale paving with a broad hard patch where S07's is dark and wet with a narrow streak.
+- What I mend next: the carried light on the near roots and wall at the raises, with its glow in the mist; the beam's streaks and the second beam under the near hole; the paving's wet.
+- LOGGED, not cured (n2400, point 2: the camera's): the gap's patch lies broad on the near paving in our frame where S07 has a narrow streak farther off.
+- MEASURED: the still of `roots.test`, film tier, 2720 by 1530, drawn on 75b4fb33 (734.68 s; sha256 6e4eb1e9…3abc; the record names the commit 75b4fb33 and leaves no model out of the look): `out/look/hall-of-roots-roots.test-film-2720x1530-on-75b4fb33.png` with `.png.record.json` beside it; the one on b2af9930 is removed. By the same measure, the older still | this one: darker than 10: 0.6 % | 1.0 %; mean grey 80.4 | 75.4; the top fifth 58.3 | 52.1; the lower third 96.5 | 84.6; the left third 75.1 | 36.4. The picture is a stand-in in part (its record: 85 built models, 240 stand-in pieces).
+
+### The spider's coat (n2550, point 6)
+
+- STATED by creatures_builder (4:09 PM MT): `_COAT` lies in `public/models/spider/spider.glb`, one float a point: 1.0 on the body, 0.8 on legs and feelers, 0.5 on the fang holders, 0 on eyes, fangs and the stiff hairs, falling to 0 over the last 0.12 m of a leg; on agent/creatures 844a051c (batch 28).
+- FOUND by code: the look's rim is the sun's own light (the first directional light), and the fight stands inside where the site sun is not used, so the rim in hand cannot draw a coat there.
+- NAMED to the lead at 4:16 PM MT, not added: a table `surfaces.coatByName`, one row `spider-hair-and-fangs` with `sheen` (start 1.5) and `soft01` (start 0.6). No word on the key had come when this was written: the coat is NOT built and nothing is drawn from `_COAT`.
+
+### Not begun in this round
+
+- The carried light at the raises (n2550, point 5; agent/perform 7578485f, ticks 16410, 27492, 30182): begun as this file was written: a scratch tree of 75b4fb33 with agent/perform 7578485f (local, never pushed) draws the three ticks from the walker's eyes; no result yet. FOUND by code: the fog of the outside has the carried light's glow (`src/world/outside.ts`, the closed sum by `lantern.fogScatter`), the air of the inside (`src/world/air.ts`) has none, so inside the lantern does not glow in the mist. A term of the same form, by keys in hand, is written as text and not laid in. origin/agent/perform has moved on to 96e21184 since the note.
+- The duckweed's next pass (mats at a foot); the left near trunk's light at `boardwalk.look` (n2510, point 4); what the water draws from a mark at rest and which rings of the walker's list it carries (n2500, point 3); the alligator at tick 38120 (n2490, point 4); the hands' map with the relief (one line sent at 4:06 PM MT; not built); the messages' letters (n2540: nothing until engine_builder's line).
+
+### Slips of this round
+
+- 32: after the memory cut of about 4:06 PM MT the brief was not read again whole before the duckweed's mail, the report's commit and push and a first read of the coat's code.
+- 33: after the cut of about 4:10 PM MT a read of the hall's rows, two rough measures, a pair opened and two rough trials came before the reading.
+- 34: after the cut of about 4:16 PM MT a clock read, the mail of 4:16 PM MT, a note, a read of a helper's text and two waits came before the reading.
+- 35: after the cut of about 4:23 PM MT reads of three files for the lamp's glow and four waits came before the reading.
+- 36: after the cut of about 4:31 PM MT the text of the lamp's glow (a file under `out/work/`, not in the tree) and three waits came before the reading.
+- STATED: at each of these readings the tool shortened five middle parts of the brief file; the newest notes and the brief's own text were read whole.
+- scenes_near_builder's line of 4:28 PM MT (n2550, point 7): the landing (`landing.test`, tick 600, agent/scenes-near-landing 167e9d5e) and the log run (`logrun.test`, tick 135, agent/scenes-near-logrun 2e85fd57) are on green heads; my pass on each is not begun.
+
 ## Written anew at 4:07:05 PM MT, Dec 4, 2026 (the clock): the rounds of the notes n2530 and n2540
 
 This part is the newest and stands over the parts below where they differ.
