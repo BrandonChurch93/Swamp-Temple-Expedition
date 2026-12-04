@@ -1645,6 +1645,7 @@ none
 - Dec 4, 2026, 12:21 PM MT: `engine_builder` (12:18 PM MT), MEASURED on its machine: `main`'s build plays the performer's whole take to tick 39,344, no fault, draw calls left empty; the working address is private to it.
 - Dec 4, 2026, 12:21 PM MT: two looks opened by the lead: take 64's limbs fork but stand straight as sticks, the bark orange beside the pictures' grey-brown; the crossing's view: one trunk, one head, grey stand-ins.
 - Dec 4, 2026, 12:21 PM MT: the status of this turn follows this commit, with three files (Latest pictures), two opened by the lead; the clock ticked once; a mail to the manager goes before it.
+- Dec 4, 2026, 12:29 PM MT: compaction, the hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. Batch 25's merge, staged and uncommitted at the cut, is put back and made again after its reading.
 
 ## From planning (Dec 1, 2026)
 

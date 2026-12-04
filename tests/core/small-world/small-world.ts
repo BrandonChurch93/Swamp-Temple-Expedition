@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Quat, type Standing, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type DrawThing, type FolderDrawing, type PlanPoint, type Quat, type Standing, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -32,12 +32,20 @@ export const READING_TEXT = 'The quick brown fox jumps over the lazy dog.';
 /** How far above and below the eyes the two lines of the reading test float, in metres: the upper against nothing, the lower against the floor. */
 export const READING_OFF_M = 0.45;
 
-export function smallWorld(unit: string, reading?: Reading): FolderDrawing<SmallPart> {
+/**
+ * The word of the address by which a test asks the small world for a list the drawing contract refuses: `fault=<tick>`.
+ * From that tick on the box stands twice in the list, as one part of the escape once did on the site.
+ */
+export const FAULT_WORD = 'fault';
+/** The part that stands twice from the tick the word names. */
+export const FAULT_PART = 'small.box';
+
+export function smallWorld(unit: string, reading?: Reading, faultFrom: number | null = null): FolderDrawing<SmallPart> {
   return {
     slot: 'small',
     draw(part, tick) {
       const swing = turnAboutY((360 * (tick % part.swingTicks)) / part.swingTicks);
-      const list: DrawList = [
+      const list: DrawThing[] = [
         { is: 'standin', part: 'small.floor', unit, standIn: true, shape: { kind: 'floor', outline: SMALL_FLOOR, thicknessM: 0.3 }, pose: { p: [0, 0, 0], q: NO_TURN } },
         { is: 'standin', part: 'small.walls', unit, standIn: true, shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
         { is: 'standin', part: 'small.pool', unit, standIn: true, shape: { kind: 'water', outline: SMALL_POOL, depthM: 1 }, pose: { p: [0, -0.4, 0], q: NO_TURN } },
@@ -55,6 +63,8 @@ export function smallWorld(unit: string, reading?: Reading): FolderDrawing<Small
             { is: 'words', id: 'small.read.bright', unit, text: READING_TEXT, at: [0, reading.eyeHeightM - up, ahead], letterHeightM: reading.letterHeightM },
           ]
         : [];
+      // The fault a test asks for: the last thing of the list, the box, once more.
+      if (faultFrom !== null && tick >= faultFrom) list.push(list[list.length - 1]);
       return part.taken ? [...list, ...read] : [...list, ...read, { is: 'words', id: 'small.take', unit, text: 'Take the box.', at: [0.8, 1.1, -3], letterHeightM: 0.06, why: 'the box was never picked up' }];
     },
   };
