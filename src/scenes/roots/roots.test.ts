@@ -9,7 +9,7 @@ import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { placeOf } from '../../walk/step.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { MovingShape, Shape } from '../../walk/contract.ts';
-import { makeWorld } from '../../walk/state.ts';
+import { makeState, makeWorld } from '../../walk/state.ts';
 import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { areaOf, creatureWords, follow, groundOf, partId, partRows, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
@@ -475,5 +475,47 @@ describe('the acts of the hall of roots', () => {
     const stays = reportFaults(sources, system, UNIT, (slot, w) => takeReaches(slot, w, UNIT), foreign, true);
     expect(stays.length).toBeGreaterThan(0);
     expect(stays.every((fault) => stops.some((stop) => fault.includes(named(stop.p))))).toBe(true);
+  });
+});
+
+// The view of the murals (the lead's note n2440 of Dec 4, 2026, point 3: the key views.roots.murals): a test
+// view at the walker's eyes where the walk first turns him to a mural. Held here: its place is the stop of the
+// layout's path that names the murals, it looks at the middle of the layout's solid, and in the state it names
+// the curtain over the murals is cut, so that the still sees paint and not roots.
+describe('the view of the murals', () => {
+  const MURALS = 'Murals on the right wall';
+  const CURTAIN = 'Hanging roots, thick, right (over the murals)';
+  type MuralsView = { unit?: string; beside?: string; state?: { preset?: string; tick?: number }; place?: { p?: number[]; lookAt?: number[] } };
+  const view = (showcase as unknown as { views: Record<string, MuralsView> }).views[`${UNIT}.murals`];
+  const layoutArea = (JSON.parse(readFileSync(resolve(ROOT, 'world/layout.json'), 'utf8')) as { areas: { unit?: string; solids: { name: string; centre: number[] }[]; path: { p: number[]; note?: string }[] }[] }).areas.find((a) => a.unit === UNIT)!;
+  const viewFaults = (v: MuralsView | undefined): string[] => {
+    if (!v) return [`the config has no view ${UNIT}.murals`];
+    const faults: string[] = [];
+    const stops = layoutArea.path.filter((point) => /mural/i.test(point.note ?? ''));
+    const solid = layoutArea.solids.find((s) => s.name === MURALS);
+    if (v.unit !== UNIT) faults.push(`its unit is ${String(v.unit)}`);
+    if (v.beside !== 'none') faults.push('it sits beside a picture: it is a test view at no picture\'s camera');
+    if (stops.length === 0 || !v.place?.p || v.place.p[0] !== stops[0].p[0] || v.place.p[1] !== stops[0].p[2]) faults.push(`its place ${JSON.stringify(v.place?.p)} is not the first stop of the path that names the murals, ${JSON.stringify(stops[0]?.p)}`);
+    if (!solid || !v.place?.lookAt || v.place.lookAt.some((n, i) => n !== solid.centre[i])) faults.push(`it looks at ${JSON.stringify(v.place?.lookAt)}, not at the middle of the solid "${MURALS}", ${JSON.stringify(solid?.centre)}`);
+    if (!v.state || typeof v.state.preset !== 'string' || typeof v.state.tick !== 'number') return [...faults, 'it names no state'];
+    let slot: { gone?: string[] } | undefined;
+    try {
+      slot = makeState(world, seed, v.state.preset).slots[UNIT] as { gone?: string[] };
+    } catch (fault) {
+      return [...faults, `its preset "${v.state.preset}" makes no state: ${fault instanceof Error ? fault.message : String(fault)}`];
+    }
+    if (!slot?.gone?.includes(partId(UNIT, CURTAIN))) faults.push(`at the preset "${v.state.preset}" the curtain over the murals still hangs: the still would see roots`);
+    return faults;
+  };
+  it('stands at the stop where the walk turns the walker to the murals, looks at their middle, and names a state in which their curtain is cut', () => {
+    expect(viewFaults(view)).toEqual([]);
+  });
+  it('fails on a broken copy: no view, a place off the stop, a look past the solid, a state with the curtain uncut, a preset that is none', () => {
+    expect(viewFaults(undefined)).toHaveLength(1);
+    expect(viewFaults({ ...view, place: { ...view.place, p: [0, -16] } }).join()).toContain('is not the first stop');
+    expect(viewFaults({ ...view, place: { ...view.place, lookAt: [2.475, 1.7, -19] } }).join()).toContain('not at the middle');
+    expect(viewFaults({ ...view, state: { preset: UNIT, tick: 0 } }).join()).toContain('still hangs');
+    expect(viewFaults({ ...view, state: { preset: 'no-such-preset', tick: 0 } }).join()).toMatch(/makes no state|still hangs/);
+    expect(viewFaults({ ...view, beside: 'S07' }).join()).toContain('beside a picture');
   });
 });
