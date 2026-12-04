@@ -209,6 +209,20 @@ def tone_of(p, tag):
     if HD: lift = lerp(lift, HD.get('paleLift01', lift), h)
     return dark * (1 + lift * pale * band)
 
+def fleck_of(p, tag):
+    """How much moss lies on a point, for the red of the look's masks (0 none, the hide as it is; up to 1 in a fleck): small green flecks strewn over
+    the back, the head's top and the upper flank, in drifts, the same at every run. None on a tooth or an eye."""
+    F = HIDE.get('flecks')
+    if not F or tag in F['noneOn']: return 0.0
+    s = clamp((p[2] + LONG / 2) / LONG)
+    _, lo, _, hi = section(s)
+    if clamp((p[1] - lo) / (hi - lo)) < F['from01']: return 0.0
+    drift = 0.5 + 0.5 * sum(math.sin(TWO_PI * (a * p[2] + b_ * p[0] + c * p[1]) + shift + F['driftShift']) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
+    h = math.sin(p[0] * F['mix'][0] + p[1] * F['mix'][1] + p[2] * F['mix'][2]) * F['mix'][3]
+    h -= math.floor(h)
+    share = F['share01'] * 2 * drift
+    return 0.0 if h >= share else lerp(F['least01'], 1.0, h / share)
+
 def wet_of(p):
     """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run."""
     field = sum(math.sin(TWO_PI * (a * p[2] + b_ * p[0] + c * p[1]) + shift) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
@@ -867,7 +881,7 @@ def make_objects(sh, bones):
     masks = me.color_attributes.new(HIDE['masks'], 'FLOAT_COLOR', 'POINT')
     for i, (p, tag) in enumerate(zip(sh.v, sh.t)):
         tone.data[i].value = tone_of(p, tag)
-        masks.data[i].color = (0.0, 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
+        masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
     me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)
@@ -1161,6 +1175,12 @@ def render(png):
             toned = tree.nodes.new('ShaderNodeVectorMath'); toned.operation = 'SCALE'
             tree.links.new(tex.outputs['Color'], toned.inputs[0]); tree.links.new(both.outputs['Value'], toned.inputs['Scale'])
             tree.links.new(toned.outputs['Vector'], bsdf.inputs['Base Color'])
+            # The flecks, for the take's picture only: where the masks' red says moss, the colour goes toward a green (in the page the look draws the moss itself).
+            if 'mossColour' in T:
+                moss = tree.nodes.new('ShaderNodeMix'); moss.data_type = 'RGBA'
+                moss.inputs[7].default_value = (*T['mossColour'], 1)
+                tree.links.new(green.outputs['Red'], moss.inputs[0]); tree.links.new(toned.outputs['Vector'], moss.inputs[6])
+                tree.links.new(moss.outputs[2], bsdf.inputs['Base Color'])
             rough = tree.nodes.new('ShaderNodeMapRange')
             for name, v in (('From Min', 0.0), ('From Max', 1.0), ('To Min', T['rough01']), ('To Max', T['wetRough01'])): rough.inputs[name].default_value = v
             tree.links.new(green.outputs['Green'], rough.inputs['Value']); tree.links.new(rough.outputs['Result'], bsdf.inputs['Roughness'])

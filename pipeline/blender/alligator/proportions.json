@@ -524,6 +524,12 @@
       "note": "The working render with --tone on wears what the file holds, as the look will lay it: the sheet's colour times the point's tone (hide.attribute), darkened by wetDark01 where the masks' green says wet, and smoother there (wetRough01 against rough01).",
       "rough01": 0.38,
       "wetRough01": 0.16,
+      "mossColour": [
+        0.16,
+        0.24,
+        0.03
+      ],
+      "mossColourNote": "For the take's picture only: where the masks' red says moss, the picture's colour goes toward this green. STATED by eye of T-F; in the page the look draws the moss by its own numbers.",
       "wetDark01": 0.35
     }
   },
@@ -692,6 +698,25 @@
     "dryKinds": [
       "tooth"
     ],
+    "flecks": {
+      "from01": 0.45,
+      "share01": 0.03,
+      "least01": 0.4,
+      "driftShift": 1.3,
+      "mix": [
+        127.1,
+        311.7,
+        74.7,
+        43758.5453
+      ],
+      "noneOn": [
+        "tooth",
+        "ball",
+        "pupil",
+        "lid"
+      ]
+    },
+    "flecksNote": "The green flecks of T-F (the lead, Dec 3, 2026, 9:48 PM MT, point 2: by red of COLOR_0, 0 on the hide, up to 1 in the flecks; look_builder, 9:41 PM MT: red adds moss). A point is a fleck where a share that is its own (mix, no dice) falls under share01 times twice the drift at its place (the wet's waves, begun driftShift on), so the flecks lie in drifts; its red is from least01 to 1. Only on points that lie higher than from01 of the body's height at their place: the back, the head's top, the upper flank. None on a tooth or an eye. The builder's starting numbers, by eye beside T-F.",
     "wetMost01": 0.8,
     "wetFrom01": 0.55,
     "wetTo01": 0.8,
