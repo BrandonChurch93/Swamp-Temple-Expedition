@@ -18,8 +18,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 26: the heads of seven helpers gather, their fours running; before it the working copy is published anew from `main` (batch 25 merged, `ce78d205`); near's frames go to fresh reviewers.
-- Open step: owed: the rest of note n2471 (rulings for far, near, hands, creatures, look, tools; new limits before 1:31 PM MT); Blocked turns' last three things; a fresh helper for E15's plan.
+- Open step: batch 26: `tools_builder` makes the trial tree of seven heads; the lead checks and merges it, then publishes the working copy anew from `main`; near's frames go to fresh reviewers.
+- Open step: owed: rulings for `creatures_builder` (three), `hands_builder` (two), far's E09 to E11; Blocked turns' last three things; a fresh helper for E15's plan.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address: the lead, with `engine_builder`'s probe, after the new publish. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -704,7 +704,7 @@ none
 ## Open items
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
-- No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until the manager mails a commit that has the comparison pictures. Nothing is held.
+- No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
 - Disk: 1155 MB free on the lead's machine (MEASURED Dec 4, 12:48 PM MT), under `work.freeDiskGb`; the cure is the lead's own now; long runs go to helpers.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
@@ -752,15 +752,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:37 PM MT, Dec 4 | `agent/core` | Note n2471: the play on the same bytes, drawn; its probe for the address; the headset tests | working; `187a0d68` on `main`; `agent/core-state` `90ec0edd`: probe, batch 26 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:46 PM MT, Dec 4 | `agent/walk` | Note n2470: the rings he leaves behind, a list in the state | working; `466ade90`: no tick of the take moves; its four run, for batch 26 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:31 PM MT, Dec 4 | `agent/tools` | Note n2450, point 3: a stale `dist/` refused; then batch 26 | working; `agent/tools` `bed8142e`, its four to about 1:00 PM MT |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:21 PM MT, Dec 4 | `agent/tools` | Note n2480: batch 26's trial tree of seven heads, its four alone | working on `agent/tools-batch26`; the lead checks, then merges |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/scenes-near` | Notes n2450, n2460: take 64's limbs; floors' `ground` | working; `453b21d9` on `main`; `-crossing` `d1c174ef` green; `-ground` `c8b2578d`, its four to 1:21 PM MT |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/scenes-far` | Notes n2450, n2460: the floors' ground; E06, E07; take 36 | working; `597ef1d5`, its four since 12:26 PM MT; E09 to E11 ruled in the next note |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2472: `main` merged in, its four on take 45 | working; take 44 on `main`; take 45 `7d68b181`; rulings owed |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:46 PM MT, Dec 4 | `agent/creatures` | Note n2450: the gives-way test's two times, then its mend | working; `eb176ad8` on `main`; `f47887cf` green for batch 26; three rulings owed |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-near` | Note n2480: take 65; `-ground` `7042dad3`'s four | working; `-crossing` `d1c174ef` in batch 26; `-ground` next batch |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/scenes-far` | Note n2480: take 37 at three faults of take 36 | working; `597ef1d5` in batch 26; E09 to E11's ruling owed |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Note n2480: the ring's hold at 30, 60, 90, side by side | working; take 45 `2d9eeac2` in batch 26; two rulings owed |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 3:21 PM MT, Dec 4 | `agent/creatures` | Note n2480: the spider's whole scratch four; the alligator's way at S01 | working; `eb176ad8` on `main`; `b1b82b38` in batch 26; three rulings owed |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:46 PM MT, Dec 4 | `agent/perform` | Note n2450: the glance at the nearer alligator in the escape | working; `551d4a03` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:46 PM MT, Dec 4 | `agent/look` | Quality team, note n2450: the wake at S01's camera; the roof; the stone darker, wetter | working; `00c435d9` on `main` |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:46 PM MT, Dec 4 | `agent/hero` | Quality team, notes n2450, n2460: v93: socket, fork, pits, edges | working; v90 `e8fcac07` on `main`; v93 `54eec4a5`, its four running; `browShade`'s ruling owed |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 3:21 PM MT, Dec 4 | `agent/look` | Quality team, note n2480: the walker's skin; the boardwalk's five largest gaps | working; `00c435d9` on `main`; `a4d55ced` in batch 26 |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 3:21 PM MT, Dec 4 | `agent/hero` | Quality team, note n2480: v94, the lids in the sunk socket; thinner roots | working; v90 on `main`; v93 `54eec4a5` in batch 26 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1665,6 +1665,8 @@ none
 - Dec 4, 2026, 12:55 PM MT: `scenes_near_builder` (12:49 PM MT): `-crossing` `d1c174ef` green for batch 26; `-ground` `c8b2578d`, its four to about 1:21 PM MT. The lead drops the log owed since `84a1c36`: sent-log and git hold it.
 - Dec 4, 2026, 12:55 PM MT: the answer to Brandon's questions follows this commit, the turn's last message; the clock ticked once; no file goes with it; six unopened pictures go with the next status.
 - Dec 4, 2026, 12:58 PM MT: compaction, the hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. After the summary stand a tick, PROGRESS's edit and commit `bd4da9a2`; side of the cut: UNKNOWN.
+- Dec 4, 2026, 1:16 PM MT: compaction, the hundred-and-ninety-seventh. The check of the approved pictures passed, 26 of 26. After the summary stand log lines and the answer to Brandon; side of the cut: UNKNOWN.
+- Dec 4, 2026, 1:26 PM MT: compaction, the hundred-and-ninety-eighth. The check of the approved pictures passed, 26 of 26. After the summary stand two mails logged and notes n2480 sent to seven helpers; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
