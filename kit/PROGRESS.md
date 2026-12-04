@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 16 (`agent/tools-batch16` `81e78ea`, laid by `tools_builder`): its five lines run, due about 11:06 PM MT; green, it is merged into `main`.
+- Open step: batch 16 (`agent/tools-batch16` `81e78ea`): four lines green, `npm test` red by one test (the look's `grade.contrast` 1 against the curve's test); the lead rules the mend; green, it is merged into `main`.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: addendum 013: check 55 green on `5e1458c` (the landing's bed, the mend `76855fa`), in batch 16; then (5) the boat's edge, (7), the corners, the lowered head.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
@@ -655,7 +655,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/core` | Note n2140: the carried light's field in the picture; the four on `187296d` | working; `bd8a47d`: four and the fifth line green, in batch 16 |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:48 PM MT, Dec 3 | `agent/walk` | Addendum 013: (5) the boat's edge, (7), the two waterless corners, the head low | working; `5e1458c`: check 55 green, in batch 16 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16, `agent/tools-batch16` `81e78ea`: the five lines, their end about 11:06 PM MT | working; the gate: 18 of 19; the sheet's tool built |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:48 PM MT, Dec 3 | `agent/tools` | Batch 16, `agent/tools-batch16` `81e78ea`: `npm test` red by one test; the mend laid, then its run | working; the gate: 18 of 19; the sheet's tool built |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-near` | Plank and post ends on `broken-plank-wood`, a trial branch; the dome's fourth take; roof tree take 5 | working; `ececbd23` (stubs, sixth run): four green, for batch 17 |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:48 PM MT, Dec 3 | `agent/scenes-far` | The hall of roots: wet floor (take 21), thicker roots (22), the stone behind the blocks (23) | working; `9ea4108` in batch 16; takes 17 to 22 working |
@@ -1332,6 +1332,10 @@ none
 - Dec 3, 2026, 11:06 PM MT: `agent/look` `9aed09e1`: four green (MEASURED by `look_builder`, 10:45 to 11:01 PM MT): the inside's first light, the head's stone in shade, `broken-plank-wood`. For batch 17. No frame of the inside is drawn.
 - Dec 3, 2026, 11:06 PM MT: not yet through their four: the causeway head v79 (`agent/hero` `8f732dcf`, the lids; running since 11:02 PM MT) and hand take 33 (`agent/hands` `bce43af`, the thumb's outer knuckle). STATED by their builders.
 - Dec 3, 2026, 11:06 PM MT: working takes, not handed in: the dome's fourth (`agent/scenes-near-dome` `6872a5a1`, 520 leaf masses) and the alligator's deeper head (`agent/creatures-bake` `9f84ccfe`). STATED by their builders; the lead has opened neither picture.
+- Dec 3, 2026, 11:13 PM MT: compaction, the hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After its summary, under guard 130 (11:11 PM MT), before this reading: one reading of kit lines; nothing sent.
+- Dec 3, 2026, 11:13 PM MT: status s2100 went to Brandon at 11:09 PM MT with fourteen pictures, each opened by the lead first; `main` stood at `baf17eaf`.
+- Dec 3, 2026, 11:13 PM MT: batch 16 on `81e78ea` (MEASURED by `tools_builder`, 11:09 PM MT): four lines green, `npm test` red by one of 1,830 tests: `tests/core/page.test.mjs` line 1849 asks `grade.contrast` over 1, the look's head holds 1.
+- Dec 3, 2026, 11:22 PM MT: compaction, the hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After its summary, before this reading: four mails logged, six copies made, eighteen pictures opened; nothing sent.
 
 ## From planning (Dec 1, 2026)
 
