@@ -433,7 +433,7 @@
    ],
    "triangles": 2825,
    "bytes": 142704,
-   "sha256": "a7125aa7d7ee1b99959de52244928664ee246687ed27ac326237632438145c1d"
+   "sha256": "f685e2441e8fe7b3b9f5e0b86641f5cbfc54a3301ef15f1cd44d471afde1f722"
   },
   {
    "part": "roots.web-sheets-on-the-left-wall",
@@ -443,7 +443,7 @@
    ],
    "triangles": 9538,
    "bytes": 443300,
-   "sha256": "e96156cf3e7549528bcd420c5b418e3cdc2830807152fba9cb637053041a22a7"
+   "sha256": "9c5915ff7365ee5a4929d623f3aacd36abd1bdc5aeba39cccd903fda905998ae"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -454,7 +454,7 @@
    ],
    "triangles": 20960,
    "bytes": 934224,
-   "sha256": "db50f97b99d443807aa79587708ce69d0854a6dc1b3dba09b82143834743c121"
+   "sha256": "99997b46b1706168cbf9cfbcbb543a2095e53a881b60c2d9a96025d3f81ada8c"
   }
  ],
  "maps": {},
@@ -679,7 +679,8 @@
    "cells": 9063,
    "cut": 1845,
    "threads": 110,
-   "leaves": 20
+   "leaves": 20,
+   "coverMean": 0.348
   },
   "veil": {
    "cells": 910,
