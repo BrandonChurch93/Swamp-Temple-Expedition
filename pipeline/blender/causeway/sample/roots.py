@@ -138,15 +138,15 @@ def lay(N, L, size, foot, seed):
 
     def off_walked(q):
         """q moved out of the walked ground to its nearest edge, and whether it lay over it."""
-        over = False
+        trod = False
         for x0, x1, y0, y1 in walked:
             if x0 < q[0] < x1 and y0 < q[1] < y1:
-                over = True
+                trod = True
                 gaps = (q[0] - x0, x1 - q[0], q[1] - y0, y1 - q[1])
                 k = int(np.argmin(gaps))
                 q = q.copy()
                 q[k // 2] = (x0, x1, y0, y1)[k]
-        return q, over
+        return q, trod
 
     def val(p):
         return float(sample_field(L, p, Fc)[0])
@@ -312,8 +312,8 @@ def lay(N, L, size, foot, seed):
                 q = p + (d - np.dot(d, o) * o * 0.8) * step
                 q[0] = min(max(q[0], lim[0]), lim[1])
                 q[1] = min(max(q[1], lim[2]), lim[3])
-            q, over = off_walked(q)  # nor over the ground the walker walks, at any step, the dive's own among them
-            if over and dive < 0:
+            q, trod = off_walked(q)  # nor over the ground the walker walks, at any step, the dive's own among them
+            if trod and dive < 0:
                 dive = 0
             p = q
         if len(pts) > 4:
