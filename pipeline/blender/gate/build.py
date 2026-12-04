@@ -57,17 +57,20 @@ def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
     """One root: from the trunk it comes down like a leg, lies over the stone it meets, and may hang down a front face at its end."""
     ds = R_['stepM']; S, T = Vector(S), Vector(T); flat = Vector((T.x - S.x, 0, T.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized()
     bow = rng.uniform(*R_['bowM']) * rng.choice((-1, 1)); kk = rng.random() * 99; n = max(8, int(L / ds))
-    pts, rad = [], []; y = S.y
+    pts, rad = [], []; y = S.y; low = FLOOR_Y + R_['endAboveFloorM']
     for i in range(n + 1):
         t = i / n; p = S.lerp(T, t) + side * (bow * 4 * t * (1 - t) + R_['wanderM'] * nz(kk, t * L * 0.9, 0) * math.sin(math.pi * t))
         r = r0 + (r1 - r0) * t ** 0.8
         ground = top_at(p.x, p.z, r) - R_['sunkOfRadius'] * r
         y = S.y if i == 0 else max(ground, y - fall * (Vector((p.x, 0, p.z)) - Vector((pts[-1].x, 0, pts[-1].z))).length)
+        # A root ends where its way would take it lower than it may come (endAboveFloorM): it thins to its tip there.
+        if i > 0 and y < low: break
         pts.append(Vector((p.x, y, p.z))); rad.append(r)
+    if len(pts) < n + 1: rad = [r0 + (r1 - r0) * (i / max(len(pts) - 1, 1)) ** 0.8 for i in range(len(pts))]
     # The end hangs down the front face it has come to, close on the stone, and stops above the floor.
     if hang > 0:
         x, z = pts[-1].x, pts[-1].z; down = 0.0
-        while down < hang and y - ds > FLOOR_Y + R_['endAboveFloorM']:
+        while down < hang and y - ds > low:
             y -= ds; down += ds; q = down / hang; r = r1 * (1 - 0.6 * q)
             f = front_at(x, y, r)
             x += ds * 0.5 * nz(kk, down * 1.3, 7)
@@ -85,6 +88,8 @@ def roots():
     ends = [b for b in BLOCKS if Rz['side']['endOnTopM'][0] <= b['y1'] - FLOOR_Y <= Rz['side']['endOnTopM'][1]]
     if not ends: raise SystemExit('no block of the temple front has its top where roots.side.endOnTopM says the side roots end')
     S_ = Rz['side']; sh = B.shape(part_of('roots'), Rz['material'])
+    # A thick root comes no lower than over the walker: his eyes, his body's width and overWalkerM above the floor (the walk's numbers, read from the config).
+    S_ = {**S_, 'endAboveFloorM': CFG['walk']['eyeHeightM'] + CFG['walk']['bodyWidthM'] + S_['overWalkerM']}
     for b in ends:
         rng = rng_for(f"side roots:{round(b['x0'], 3)}"); sign = 1 if (b['x0'] + b['x1']) / 2 > c[0] else -1
         for i in range(rng.randint(*S_['perSide'])):

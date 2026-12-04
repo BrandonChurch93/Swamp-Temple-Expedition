@@ -28,7 +28,7 @@
   "startOfRadius": 0.8,
   "endAboveFloorM": 0.1,
   "side": {
-   "note": "The thick ones, over the temple top and down both sides. endOnTopM: a side root ends on a block whose top stands this high over the floor (the second tier), or pastEdgeM past its front edge.",
+   "note": "The thick ones, over the temple top and down both sides. endOnTopM: a side root ends on a block whose top stands this high over the floor (the second tier), or pastEdgeM past its front edge. overWalkerM: a thick root, lying or hanging, ends this far above the walker's eyes plus his body's width over the floor (the walk's numbers in the config), so that no thick root stands where his head can come; it thins to its tip there.",
    "endOnTopM": [
     2.0,
     2.6
@@ -66,7 +66,8 @@
     0.2,
     0.9
    ],
-   "forkOfRadius": 0.6
+   "forkOfRadius": 0.6,
+   "overWalkerM": 0.1
   },
   "door": {
    "note": "The thin ones beside the door frame: over the wall above the door and the lintel, then down the front, besideDoorM out from the edge of the door (the thing units.gate.build.things.door of the config names).",
