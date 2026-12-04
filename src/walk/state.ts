@@ -616,7 +616,8 @@ function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from:
   const setOff = row ? [...(ix.mechanismsBy.get(row.id) ?? [])] : [];
   if (r.ok && row) {
     for (const cue of row.cues ?? []) out.push({ cue, from: row.id });
-    for (const b of ix.beatsByAct.get(row.id) ?? []) for (const cue of b.cues ?? []) out.push({ cue, from: `${b.creature}/${b.does}` });
+    // A beat marked `cuesLater` gives nothing here: it begins at a moment of the creature's, and the creature's own code gives its cues then.
+    for (const b of ix.beatsByAct.get(row.id) ?? []) if (!b.cuesLater) for (const cue of b.cues ?? []) out.push({ cue, from: `${b.creature}/${b.does}` });
   }
   for (const e of r.events) {
     if (e.kind === 'mechanism') {

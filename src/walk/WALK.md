@@ -360,7 +360,7 @@ Creature beats:
 - The spider, at `back` (`roots.cutWebs:back`): comes up the hall after the walker, who backs to the near end by the murals: the fight is there, the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as S08 has it. Cues: C12 "Spider footfalls" and C14 "Spider hiss".
 - The spider, as the walker comes to `roots.rears`: rears before each strike. Cue: C15 "Spider rears".
 - The spider, at `step back` (`roots.rears:step back`): strikes. Cue: C16 "Spider strikes".
-- The spider, at `step back` (`roots.rears:step back`): stands off between a strike and its next rear: it holds low and still, facing the walker. It lasts 2.5 s. Cue: C13 "Spider at rest".
+- The spider, at `step back` (`roots.rears:step back`): stands off between a strike and its next rear: it holds low and still, facing the walker. It lasts 2.5 s. Cue: C13 "Spider at rest". Given by the spider's own code, from its body, once each time this begins, which may be before the act or after it; the act gives no cue of it.
 - The spider, at `light spider` (`roots.rears:light:spider`): flinches from lantern light. Cue: C18 "Spider flinches from the lantern".
 - The spider, as the walker comes to `roots.fallen`: falls after the last hit. Cues: C19 "Spider falls" and C20 "Last twitches".
 
