@@ -361,6 +361,13 @@
     "toeInFoot01": 0.3,
     "toeSpread01": 1.3,
     "toeThick01": 0.72,
+    "toeRootThick01": 1.4,
+    "web": {
+      "to01": 0.45,
+      "sag01": 0.55,
+      "dip01": 0.35
+    },
+    "webNote": "The lead's note of Dec 3, 2026, 9:32 PM MT: the toes thicker at the root with a web between them. toeRootThick01: a toe's thickness where it leaves the foot, as a multiple of its thickness at the knuckle. web: between each two toes a skin from the foot out to to01 of the way from knuckle to toe end, its free edge drawn back in the middle by sag01 of that way, its middle dip01 of a toe's thickness lower than the toes. The builder's starting numbers, by eye beside T-F.",
     "clawThick01": 0.12,
     "frontStance": {
       "upper": [

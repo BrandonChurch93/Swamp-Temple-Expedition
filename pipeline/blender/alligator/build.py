@@ -694,6 +694,7 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
     sh.bind = {names[-1]: 1.0}
     heading = (pad - wrist).normalized()
     across = heading.cross(Vector((0, 1, 0))).normalized()
+    lines = []
     for i in range(toes):
         k = (i + 1 / 2) / toes * 2 - 1
         base = pad + across * k * LG['footWide01'] * LONG / 2 * LG['toesAcross01'] - heading * LG['toeLong01'] * LONG * LG['toeInFoot01']
@@ -705,7 +706,30 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
         pad_end.y = GROUND + r[3] * LG['toeThick01'] * LG['toeEnd01']
         claw = pad_end + reach.normalized() * LG['clawLong01'] * LONG
         claw.y = GROUND
-        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'], r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, (i + 1) * LG['toeLong01'] * LONG * UVS['toeApart'])
+        # A toe is thicker at its root, where it leaves the foot, than at its knuckle (toeRootThick01).
+        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'] * LG.get('toeRootThick01', 1.0), r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, (i + 1) * LG['toeLong01'] * LONG * UVS['toeApart'])
+        lines.append((root, knuckle, pad_end))
+    # The web: between each two toes a skin from the foot out to web.to01 of the way from knuckle to toe end, its free edge drawn back in the middle (sag01)
+    # and its middle lying a little lower than the toes (dip01 of a toe's thickness); closed down to the ground at its free edge.
+    WB = LG.get('web')
+    if WB:
+        thick = r[3] * LG['toeThick01']
+        for n, ((ra, ka, ea), (rb, kb, eb)) in enumerate(zip(lines, lines[1:])):
+            fa, fb = lerp(ka, ea, WB['to01']), lerp(kb, eb, WB['to01'])
+            down = Vector((0, WB['dip01'] * thick, 0))
+            m0, m1 = (ra + rb) / 2 - down, (ka + kb) / 2 - down
+            m2 = lerp((fa + fb) / 2, (ka + kb) / 2, WB['sag01']) - down
+            girth, v0 = 2 * (rb - ra).length, (toes + 1 + n) * LG['toeLong01'] * LONG * UVS['toeApart']
+            def pt(p, across01, origin=ra):
+                return sh.point(p, uv_metres(row, v0 + (p - origin).length, across01, girth))
+            ground = lambda p: Vector((p.x, GROUND, p.z))
+            top = [[pt(ra, 0), pt(m0, 0.5), pt(rb, 1)], [pt(ka, 0), pt(m1, 0.5), pt(kb, 1)], [pt(fa, 0), pt(m2, 0.5), pt(fb, 1)]]
+            under = ground((ra + rb + fa + fb) / 4)
+            for row_a, row_b in zip(top, top[1:]):
+                for j in range(2): sh.face([row_a[j], row_a[j + 1], row_b[j + 1], row_b[j]], under)
+            edge = [pt(fa, 0), pt(m2, 0.5), pt(fb, 1)]
+            foot_of = [pt(ground(fa), 0), pt(ground(m2), 0.5), pt(ground(fb), 1)]
+            for j in range(2): sh.face([edge[j], edge[j + 1], foot_of[j + 1], foot_of[j]], (m0 + m1) / 2)
     # Every point of a leg is held to the ground the animal lies on.
     for v in sh.v[first:]: v.y = max(v.y, GROUND)
     rides = SPINE[bone_of(at01)]
