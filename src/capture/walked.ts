@@ -64,7 +64,7 @@ export interface WalkSeamOptions {
   look?: LookHook | null;
   /** The cameras of the judged views, as the build found them in the layout (vite.config.ts, showcaseWorld). */
   viewCameras?: ViewCameras | null;
-  /** The slots of the walker's hands and tools (the hands' drawing): left out of the stills of the look sample. */
+  /** The slots of the walker's hands and tools (the hands' drawing): left out of the stills that sit beside a picture. */
   handsSlots?: readonly string[];
 }
 
@@ -164,7 +164,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     picture(state, leave) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
       const all = drawEach(drawings, state.slots, state.tick, world, units);
-      // A still of the look sample: nothing the hands' folder hands in is drawn, and the picture names it.
+      // A still that sits beside a picture: nothing the hands' folder hands in is drawn, and the picture names it.
       const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)) : [];
       const each = leave?.hands ? all.filter((e) => !handsSlots.includes(e.slot)) : all;
       // The light the walker carries: where the folder that hands one in says its flame is, at this state or, for a
