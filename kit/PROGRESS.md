@@ -1288,6 +1288,7 @@ none
 - Dec 3, 2026, 10:06 PM MT: compaction, the hundred-and-twenty-fourth. The check of the approved pictures passed, 26 of 26. Batch 15's push (`71fdb51`), ten mail-log lines and note n2110's draft follow its summary, under guard 123: made before it.
 - Dec 3, 2026, 10:13 PM MT: compaction, the hundred-and-twenty-fifth. The check of the approved pictures passed, 26 of 26. Before this reading, a fault: six pictures opened, one look at files, one mail-log line; nothing sent.
 - Dec 3, 2026, 10:25 PM MT: compaction, the hundred-and-twenty-sixth. The check of the approved pictures passed, 26 of 26. Two mail-log lines and note n2120 to `tools_builder` (10:21 PM MT) follow its summary, under guard 125: made before it.
+- Dec 3, 2026, 10:33 PM MT: compaction, the hundred-and-twenty-seventh. The check of the approved pictures passed, 26 of 26. Four mail-log lines and note n2125 to `tools_builder`, `look_builder` and `perform_builder` follow its summary, under guard 126: made before it.
 
 ## From planning (Dec 1, 2026)
 
