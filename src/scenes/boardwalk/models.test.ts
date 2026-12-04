@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../../tests/scenes/checks.ts';
+import { farEndOf } from '../../../tests/scenes/far-end.ts';
 import { boundsOf, pointsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { builtModels, fallingModels, modelsFolder, PIECES, standingModels, type ModelTable } from './models.ts';
 import { poseOfNode } from './moves.ts';
@@ -27,6 +28,7 @@ const things = builtModels(table, tablePath);
 const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sun = layout.sun.on_arrival.direction_to_sun;
 const unitSun = sun.map((v) => v / Math.hypot(...sun));
+const farEnd = farEndOf(UNIT);
 
 describe('the built models of the boardwalk', () => {
   it('hands to the page the table the config names, and of a part in pieces the one piece its state says', () => {
@@ -609,7 +611,11 @@ describe('the built models of the boardwalk', () => {
           const o = [beside[0] - other.lands[0], 0, beside[2] - other.lands[1]]; const a = o[0] * unitSun[0] + o[2] * unitSun[2];
           return Math.hypot(o[0] - a * unitSun[0], -a * unitSun[1], o[2] - a * unitSun[2]) > other.radiusM * 2 + 1;
         });
-        if (clear) { besides += 1; expect(rayMeets(tris, beside, unitSun), `${shaft.name}: beside it`).toBe(true); }
+        // Not where the ray leaves through the window the canopy keeps open to the far end of the look picture (./far-end.test.ts), nor through its ragged rim.
+        const reach = (gaps.bounds.z[0] - beside[2]) / unitSun[2];
+        const at = reach > 0 ? farEnd.seen(beside.map((v, i) => v + unitSun[i] * reach)) : undefined;
+        const open = at !== undefined && farEnd.outside(at) < farEnd.open.ragged01;
+        if (clear && !open) { besides += 1; expect(rayMeets(tris, beside, unitSun), `${shaft.name}: beside it`).toBe(true); }
       }
     }
     expect(besides).toBeGreaterThan(0);

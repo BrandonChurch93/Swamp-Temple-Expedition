@@ -423,13 +423,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (partAsked === null) return null;
     if (!drawsWorld) return { id: partAsked, inList: false, why: 'The page draws the heavy test scene, which holds no part of the world.' };
     showWorld();
-    const found = grey!.standInParts().find((p) => p.part === partAsked);
+    const found = grey!.partsOfList().find((p) => p.part === partAsked);
     const pixels = counted
       ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
       : {};
+    // A part that is built is in the list as a stand-in is: `standIn` says whether a stand-in piece of it is drawn, `models` how many built models the list names of it.
     return found
-      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: true, ...pixels }
-      : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in of this part at this tick.', ...pixels };
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0, ...(found.models > 0 ? { models: found.models } : {}), ...pixels }
+      : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
   };
 
   // Where the page stands: read from the browser each time it is asked, never kept and never guessed.
@@ -501,7 +502,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // stands at the preset of the part's unit, where the state has one. The camera of a view is not built.
     if (partAsked !== null && params.get('preset') === null) {
       showWorld();
-      const unitOfPart = grey!.standInParts().find((p) => p.part === partAsked)?.unit;
+      const unitOfPart = grey!.partsOfList().find((p) => p.part === partAsked)?.unit;
       if (unitOfPart !== undefined && unitOfPart !== preset && presets.some((p) => p.name === unitOfPart) && seam!.presetLacks(unitOfPart) === null) {
         preset = unitOfPart;
         startRun(seed, preset);
@@ -1053,6 +1054,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     /** The stand-in scene's own calls. They go when the world stands. */
     testscene: {
       pieces: () => (drawsWorld && showWorld(), scene.piecesDocument()),
+      /** Each part the list holds as it stands, stand-in or built, with the ball it fills as drawn now (src/core/standins.ts, partsOfList). None in the heavy test scene. */
+      parts: () => (drawsWorld ? (showWorld(), grey!.partsOfList()) : []),
       describe: () => (drawsWorld && showWorld(), scene.describe()),
     },
   };

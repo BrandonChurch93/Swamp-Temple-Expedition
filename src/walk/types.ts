@@ -137,6 +137,13 @@ export interface MechanismRow {
    * step (./contract.ts), and the walk gives none of them at the act.
    */
   cuesLater?: true;
+  /**
+   * Its cues are given by the unit's system, each at the tick and the place of an event of its own, as often as
+   * that happens (what falls in the escape: a block that breaks on the floor, a root that snaps overhead), by `cue`
+   * of the step (./contract.ts), and the walk gives none of them at the act. Unlike `cuesLater`, none of them is a
+   * moment the route waits for: whether one falls in a walk, and how often, is the system's.
+   */
+  cuesAtEvents?: true;
   open?: OpenMark;
 }
 

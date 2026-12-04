@@ -15,8 +15,12 @@ import { gripPoint, kindOf, onBody, type ThingKind } from './places.ts';
 import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
+import { thingBox } from './built.ts';
 
-interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number; upper?: string; elbow?: number[] } }
+/** How far over its file's origin (its top, where the hold has it) the light's highest point stands: the top of the ring of wire it hangs by (./things.json, the box of its file). */
+const RING_TOP_M = thingBox('light').max[1];
+
+interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[]; radiusM: number; hookAlongM: number }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number; upper?: string; elbow?: number[] } }
 const SKINS = skin.hands as Record<Side, SkinOfSide>;
 
 /** The side of the body a hand is on. */
@@ -97,6 +101,20 @@ export function gripTurn(side: Side): Quat {
   return turnOfRows([-n[0], -n[1], -n[2]], f, a);
 }
 
+/**
+ * How the skin of a hand is turned to the hold while it carries the light by its ring: about the rod of its own
+ * grip, along which the ring's top lies in the crook of the forefinger, by hands.build.lanternHoldTurnDeg, the
+ * fingers up. The fist stays over the ring; the back of the hand comes to stand along the forearm that rises to it.
+ */
+export function ringTurn(world: World, side: Side): Quat {
+  const a = toUnit(SKINS[side].grip.axis as unknown as Vec3);
+  if (!a) return [0, 0, 0, 1];
+  // The rod runs toward the little finger's side: on the right hand a turn about it lifts the fingers, on the left one lowers them.
+  const half = ((a[0] >= 0 ? 1 : -1) * buildOf(world).lanternHoldTurnDeg * Math.PI) / 360;
+  const s = Math.sin(half);
+  return [a[0] * s, a[1] * s, a[2] * s, Math.cos(half)];
+}
+
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
@@ -106,10 +124,19 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const thing = held ? slot.things[held.id] : undefined;
   const kind: ThingKind | null = held ? kindOf(world, held.id) : null;
   if (held && thing?.pose && kind !== 'plain') {
-    // Shut round the grip of a blade or the top of a light: the grip of the file lies on the point of the thing a hand closes on.
-    const q = kind === 'blade' ? quatTimes(part.pose.q, gripTurn(side)) : part.pose.q;
+    // Shut round the grip of a blade: the grip of the file lies on the point of the thing a hand closes on.
+    const q = quatTimes(part.pose.q, kind === 'blade' ? gripTurn(side) : ringTurn(world, side));
     const on = gripPoint(world, held, thing.pose);
-    const off = turnedBy(SKINS[side].grip.centre as unknown as Vec3, q);
+    const of = SKINS[side].grip;
+    if (kind === 'light') {
+      // The light hangs by its ring from one finger (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2b): the
+      // forefinger is hooked through the ring, the others are shut beside it. So the place on the rod of the fist
+      // where the forefinger lies (./skin.json, `hookAlongM`) stands the rod's radius over the top of the ring: the
+      // ring's top lies in the crook of that finger, and the ring and the top of the cap show under the fist.
+      const hook = turnedBy([of.centre[0] + of.axis[0] * of.hookAlongM, of.centre[1] + of.axis[1] * of.hookAlongM, of.centre[2] + of.axis[2] * of.hookAlongM], q);
+      return { p: [on[0] - hook[0], on[1] + RING_TOP_M + of.radiusM - hook[1], on[2] - hook[2]], q: [q[0], q[1], q[2], q[3]] };
+    }
+    const off = turnedBy(of.centre as unknown as Vec3, q);
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
   }
   // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.

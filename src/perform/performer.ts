@@ -79,7 +79,7 @@ export class Performer {
   /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
   paceNow = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
-  wayLooks: { turn: number; side: number; seen: Set<Shape> } | null = null;
+  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' }[] } | null = null;
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];

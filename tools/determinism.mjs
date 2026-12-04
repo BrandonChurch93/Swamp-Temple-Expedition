@@ -10,6 +10,10 @@
 //                     is not built or a hand stands at the head at a frame. It writes out/work/determinism/world/, or
 //                     out/work/determinism/<--name>/, and leaves the record of the plain run where it is.
 //
+//                     Where the take is the performer's whole take, its count of ticks and its sum are first held
+//                     against the kept take (tools/kept-take.json; tools/lib/kept-take-core.mjs): where they differ
+//                     nothing is drawn and the line fails. `npm run take -- --file <file> --write` writes the kept file.
+//
 //   --alone <n>     how often each frame is drawn alone, each time in a fresh browser process of its own: 1 where
 //                     the page draws the heavy test scene, 2 in the world. A larger number is a probe for a race
 //                     between the loads of a page: n fresh draws of each frame, and which bytes came how often.
@@ -29,6 +33,7 @@ import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
 import { ALONE_PLAIN, MODEL_FILES, ONE_BY_ONE_GAP_MS, ONE_BY_ONE_SETTLE_MS, oneByOne, planOf, readAlone, verdictOf } from './lib/determinism-core.mjs';
+import { KEPT_TAKE_FILE, compareKept, isWholeTake, readKept, sumOf } from './lib/kept-take-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -59,6 +64,24 @@ async function main() {
   const probe = flags['one-by-one'] !== undefined;
   if (probe && !(inWorld && flags['one-by-one'] === true)) throw new Error(`--one-by-one takes no word and goes with --scene ${WORLD.scene}: a probe that lets the page's model files through one after another. Example: npm run determinism -- --scene ${WORLD.scene} --take <file> --frames 0,45 --alone 4 --one-by-one`);
   const query = inWorld ? WORLD : {};
+  // The kept take (the lead's note n2410, Dec 4, 2026, point 2; tools/lib/kept-take-core.mjs): where the take given
+  // in the world is the performer's whole take, its count of ticks and its sum are held against the file the repo
+  // keeps, before a page is opened. Where they differ nothing is drawn and the line fails: a take that moved is
+  // either a fault or meant, and a head that means it writes the kept file again in its own commit.
+  let keptTake = null;
+  if (inWorld && isWholeTake(read, config)) {
+    const sum = sumOf(take);
+    const kept = readKept(readFileSync(rootPath(...KEPT_TAKE_FILE), 'utf8'));
+    const { same, lines } = compareKept({ sum, kept, file: flags.take });
+    for (const line of lines) console.log(line);
+    if (!same) {
+      console.log('determinism: FAIL: the take differs from the kept one; nothing was drawn');
+      process.exit(1);
+    }
+    keptTake = { file: KEPT_TAKE_FILE.join('/'), ...sum, same };
+  } else if (inWorld) {
+    console.log('kept take: not compared: the take given is not the performer\'s whole take');
+  }
   const outDir = inWorld ? rootPath('out', 'work', 'determinism', `${typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : WORLD.scene}${probe ? ONE_BY_ONE_FOLDER : ''}`) : rootPath('out', 'work', 'determinism');
   let world = null;
   // The take, loaded into a page that was just opened. In the world the page is also held to play it through the walk's state.
@@ -130,6 +153,8 @@ async function main() {
     take: inWorld ? { preset: take.preset, seed: take.seed, frames: take.frames ?? null, inputs: take.inputs.length, id: takeIds[0] } : { ...take, id: takeIds[0] },
     takeMade: takeIds.length,
     takeFile: given ? flags.take : null,
+    // The performer's whole take held against the kept one, or null where another take was given.
+    keptTake,
     worldAsked: inWorld ? { address: query, world } : null,
     frames: perFrame,
     width,

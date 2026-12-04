@@ -151,7 +151,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     out.push('', 'Mechanisms:', '');
     for (const m of a.mechanisms) {
       const by = [...m.setOffBy.map((id) => { const r = told.acts.get(id); return r ? actName(r) : code(id); }), ...(m.hands ?? []).map((v) => `the hand input ${code(v)}`)];
-      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}${m.cuesLater ? ' Given when it happens, after the act, by the unit\'s system.' : ''}`);
+      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}${m.cuesLater ? ' Given when it happens, after the act, by the unit\'s system.' : ''}${m.cuesAtEvents ? ' Given by the unit\'s system, each at the tick and the place of an event of its own, as often as it happens; the act gives none.' : ''}`);
       mark(`The mechanism "${m.id}"`, m.open);
     }
   }
