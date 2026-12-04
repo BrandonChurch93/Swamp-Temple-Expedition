@@ -42,3 +42,10 @@ MEASURED (Dec 3, 2026, 4:03 PM MT), on take 4: two runs on one machine wrote the
 ## What this file is not
 
 A shape with no surface of its own: the surfaces, the light and the fog are `look_builder`'s. It is not judged, and nothing in the page shows it.
+
+## The stone of the heart (take 1, Dec 4, 2026, 3:06 PM MT)
+
+- Script `pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json` on the branch `agent/scenes-far-bake` at `404e0df0`; it runs the hall of roots' script (`pipeline/blender/roots/build.py`) as the unit `heart` with the heart's shapes file. Run: `blender -b --python pipeline/blender/heart/stone.py -- --out <folder>`; it writes one file a thing and a `models.json`, and the same under `rough/`.
+- It reads `world/layout.json` and `config/showcase.json` by code and no picture. 32 solids, 598 blocks (the script's own count).
+- The files lie under `public/models/heart/stone/`, apart from the crown's table, and are read by `src/scenes/heart/stone.ts` through `units.heart.build.stone`.
+- Not made yet: the tree's flare and trunk, the roots, the waters, the flutes of the left pier.
