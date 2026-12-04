@@ -4,10 +4,10 @@
     "alligator-hide": {
       "from": "alligator-hide.generated.png",
       "sizePx": 1024,
-      "sizePxNote": "The side of the colour sheet in pixels. The picture shows about 0.4 m of skin: 1024 px is 2.6 px a millimetre.",
+      "sizePxNote": "The side of the colour sheet in pixels. The tile is about 0.42 m of skin on the body (pictureM): 1024 px is 2.4 px a millimetre.",
       "reliefSizePx": 1024,
-      "pictureM": 0.4,
-      "pictureMNote": "How much skin the whole picture shows along one side, in metres: what the picture was asked to show. The size of the tile on the body follows from it and from the part that is cut (sheets.json, tileM), and the UVs of the alligator's bake count in that (pipeline/blender/alligator/proportions.json, uv.tileM, on agent/creatures-bake).",
+      "pictureM": 1.04,
+      "pictureMNote": "How much skin the whole picture is laid over along one side, in metres. The picture was asked to show 0.4 m; laid so, its square plates came to 18 mm on the body and read as fine upright ribs beside T-F, whose plates on the back are several centimetres across. Since the hide take of the bake (agent/creatures-bake, fbb72f66, Dec 3, 2026, 9:14 PM MT; handed in on the lead's word of 9:32 PM MT) the picture is laid over 1.04 m, so that the tile is about 0.42 m by 0.46 m and a plate about 80 mm. The size of the tile on the body follows from it and from the part that is cut (sheets.json, tileM), and the UVs of the alligator's bake count in that (pipeline/blender/alligator/proportions.json, uv.tileM, on agent/creatures-bake).",
       "window01": 0.42,
       "window01Note": "The side of the part the tile is cut from, as a share of the picture's side, before it is set to a whole count of rows of scales: the even field of square scales about the middle. The round scales toward the picture's borders stay out: laid side by side the two kinds made bands (the lead's note of Dec 3, 2026, 10:50 AM MT).",
       "windowMid01": [
@@ -39,8 +39,8 @@
         0.995
       ],
       "ends01Note": "The shares of the heights that become the deepest (0) and the highest (1).",
-      "reliefM": 0.004,
-      "reliefMNote": "The depth of the relief the normal map is made for, in metres."
+      "reliefM": 0.0104,
+      "reliefMNote": "The depth of the relief the normal map is made for, in metres: 0.004 while the picture was laid over 0.4 m, and larger by as much as the tile since pictureM is 1.04, so that the plates keep their slopes and the normal map its bytes."
     }
   }
 }

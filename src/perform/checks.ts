@@ -20,9 +20,13 @@ export interface Measures {
   ticks: number;
   feetMps: number; feetMps2: number; turnDegPerSecond: number; turnDegPerSecond2: number; headDegPerSecond: number; headDegPerSecond2: number;
   handMps: number; handMps2: number; leastHeadHandM: number; leastHandsM: number; leastWorldM: number; longestHeldSeconds: number; mostHeldBackM: number;
+  /** The ticks a hand is within performer.build.clearWorldM of the solid that the thing of its act lies within: counted and said, no fault. */
+  withinByActTicks: number;
 }
 
 const HAND_NAMES: readonly HandName[] = ['main', 'other'];
+/** A line of the motion watch as it was said, and whether it stands. */
+interface Said { line: string; stands: boolean }
 /** A hair for the sums of the floats and the rounding of the inputs. */
 const HAIR = 1e-9;
 
@@ -34,8 +38,23 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
   const n = buildOf(world);
   const dt = world.tickSeconds;
   const faults: string[] = [];
-  const say = (tick: number, what: string): void => { if (faults.length < most) faults.push(`tick ${tick}: ${what}`); };
-  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0 };
+  // Every line as it is said; `faults` shows the first `most` of those that stand. A line said of a hand at a solid
+  // is taken back when its touching turns out to be the one its act has by the world's own shapes (see below).
+  const said: Said[] = [];
+  const say = (tick: number, what: string): Said => {
+    const line = { line: `tick ${tick}: ${what}`, stands: true };
+    said.push(line);
+    if (faults.length < most) faults.push(line.line);
+    return line;
+  };
+  const takeBack = (lines: Said[]): void => {
+    for (const line of lines) line.stands = false;
+    faults.length = 0;
+    for (const line of said) { if (faults.length >= most) break; if (line.stands) faults.push(line.line); }
+  };
+  /** The touchings that are open: a hand within clearWorldM of a solid, from its first tick on, with the lines said of it. */
+  const open = new Map<string, { named: boolean; byAct: boolean; lines: Said[] }>();
+  const m: Measures = { ticks: 0, feetMps: 0, feetMps2: 0, turnDegPerSecond: 0, turnDegPerSecond2: 0, headDegPerSecond: 0, headDegPerSecond2: 0, handMps: 0, handMps2: 0, leastHeadHandM: Infinity, leastHandsM: Infinity, leastWorldM: Infinity, longestHeldSeconds: 0, mostHeldBackM: 0, withinByActTicks: 0 };
   // The round of the inputs is one part in roundTo: a rate made from two of them is off by that over a tick, a change of a rate by twice that.
   const grain = 4 / n.roundTo / dt / dt;
   let feetV: [number, number] | null = null;
@@ -147,12 +166,47 @@ export function motionWatch(world: World, most = 20): { see: (was: WorldState, i
     m.leastHandsM = Math.min(m.leastHandsM, between);
     if (!both && between < n.clearHandsM) say(tick, `the hands are ${between.toFixed(3)} m apart, under ${n.clearHandsM}`);
     const solids = [...world.ground.solids, ...movingNow.flatMap((x) => x.moving.shapes.filter((s) => s.solid))];
-    for (const [name, p] of [['head', w.head.p], ['main hand', w.hands.main.p], ['other hand', w.hands.other.p]] as const) {
+    for (const solid of solids) {
+      const gap = clearOf(solid.shape, w.head.p);
+      m.leastWorldM = Math.min(m.leastWorldM, gap);
+      if (gap < n.clearWorldM) { say(tick, `the head is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`); break; }
+    }
+    // A hand within clearWorldM of a solid is a fault at every tick of it, but for one touching: the hand at the
+    // solid that the thing of its act itself lies within (the manager's addendum 009, rule 11: ring 1 on the sunken
+    // head in the deep pool; the lead's ruling of Dec 3, 2026, 8:04 AM MT). That touching is told as the watch of
+    // the touchings tells it (`touchWatch`): named once by the act the table could take while the hand was at what
+    // the scene hands in to reach for it, an act done with no tool, whose thing lies within that solid. Its ticks
+    // are counted, and the lines said of it before it was named are taken back. Every other touching stands.
+    let reaches: ReturnType<typeof reachAt> | null = null;
+    let acts: ReturnType<typeof actsFrom> | null = null;
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const seen = new Set<string>();
+      let told = false;
       for (const solid of solids) {
         const gap = clearOf(solid.shape, p);
         m.leastWorldM = Math.min(m.leastWorldM, gap);
-        if (gap < n.clearWorldM) { say(tick, `the ${name} is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`); break; }
+        if (gap >= n.clearWorldM) continue;
+        const key = `${hand} ${solid.id}`;
+        seen.add(key);
+        const t = open.get(key) ?? { named: false, byAct: false, lines: [] };
+        open.set(key, t);
+        if (!t.named) {
+          acts ??= [...actsFrom(world.table, was.walker.table.at), ...actsFrom(world.table, w.table.at)];
+          const offered = acts;
+          reaches ??= reachAt(world, state).filter((r) => offered.some((a) => a.verb === r.verb && a.thing === r.thing));
+          const at = reaches.find((r) => clearOf(r.shape, p) < n.clearWorldM);
+          if (at) {
+            t.named = true;
+            const tool = offered.some((a) => a.verb === at.verb && a.thing === at.thing && (a.needs?.inHand ?? []).length > 0);
+            t.byAct = !tool && clearOf(solid.shape, at.shape.centre) <= 0;
+            if (t.byAct) { m.withinByActTicks += t.lines.length; takeBack(t.lines); t.lines = []; }
+          }
+        }
+        if (t.byAct) { m.withinByActTicks += 1; continue; }
+        if (!told) { t.lines.push(say(tick, `the ${hand} hand is ${gap.toFixed(3)} m from \`${solid.id}\`, under ${n.clearWorldM}`)); told = true; }
       }
+      for (const key of [...open.keys()]) if (key.startsWith(`${hand} `) && !seen.has(key)) open.delete(key);
     }
     before = inputs;
   };

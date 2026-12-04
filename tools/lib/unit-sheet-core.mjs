@@ -1,0 +1,178 @@
+// Makes a unit's sheet again from its own sources (`npm run sheet -- --unit <unit>`; the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 3).
+// The sheet (`kit/05-ARCHITECTURE.md`, Folders) gathers what the kit says of one unit and adds nothing. Made again, every block it copies
+// from the config and the layout is read from the tree and written in its place, in the form the sheet has it; every line it copies from a
+// kit file is held to that file at its line number, and a line that no longer stands there is a fault by name: the kit's files are not
+// rewritten, so such a line is never mended here. Nothing else of the sheet moves. A block the reader does not know is a fault too, so that
+// no stale line stays by silence. Pure: the caller hands in the texts and gets the new text and what moved.
+
+/** A number as its file writes it (`1.0` stays `1.0`): the sheet copies numbers, it does not round them. */
+export class Raw {
+  constructor(text) { this.text = text; }
+}
+
+/** Reads JSON and keeps every number as the file writes it. Throws with the place where the text is no JSON. */
+export function readRaw(text) {
+  let i = 0;
+  const fail = (what) => { throw new Error(`no JSON at character ${i}: ${what}`); };
+  const space = () => { while (i < text.length && ' \t\n\r'.includes(text[i])) i += 1; };
+  const string = () => {
+    const from = i; i += 1;
+    while (i < text.length && text[i] !== '"') i += text[i] === '\\' ? 2 : 1;
+    if (i >= text.length) fail('a string that does not end');
+    i += 1;
+    return JSON.parse(text.slice(from, i));
+  };
+  const value = () => {
+    space();
+    const c = text[i];
+    if (c === '{') {
+      i += 1; const out = {}; space();
+      if (text[i] === '}') { i += 1; return out; }
+      for (;;) {
+        space(); if (text[i] !== '"') fail('a key was expected');
+        const key = string(); space(); if (text[i] !== ':') fail('":" was expected'); i += 1;
+        out[key] = value(); space();
+        if (text[i] === ',') { i += 1; continue; }
+        if (text[i] === '}') { i += 1; return out; }
+        fail('"," or "}" was expected');
+      }
+    }
+    if (c === '[') {
+      i += 1; const out = []; space();
+      if (text[i] === ']') { i += 1; return out; }
+      for (;;) {
+        out.push(value()); space();
+        if (text[i] === ',') { i += 1; continue; }
+        if (text[i] === ']') { i += 1; return out; }
+        fail('"," or "]" was expected');
+      }
+    }
+    if (c === '"') return string();
+    for (const [word, is] of [['true', true], ['false', false], ['null', null]]) if (text.startsWith(word, i)) { i += word.length; return is; }
+    const number = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(text.slice(i, i + 40));
+    if (!number) fail('a value was expected');
+    i += number[0].length;
+    return new Raw(number[0]);
+  };
+  const out = value(); space();
+  if (i !== text.length) fail('text after the value');
+  return out;
+}
+
+/** Writes a value on one line, a comma and a space between items and a colon and a space after a key, as the sheet has its lists. */
+export function oneLine(v) {
+  if (v instanceof Raw) return v.text;
+  if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
+  if (v && typeof v === 'object') return `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneLine(x)}`).join(', ')}}`;
+  return JSON.stringify(v);
+}
+
+/** Writes a value over lines, two spaces a step, as the sheet has its objects. */
+export function overLines(v, depth = 0) {
+  const pad = '  '.repeat(depth + 1); const end = '  '.repeat(depth);
+  if (v instanceof Raw) return v.text;
+  if (Array.isArray(v)) return v.length === 0 ? '[]' : `[\n${v.map((x) => pad + overLines(x, depth + 1)).join(',\n')}\n${end}]`;
+  if (v && typeof v === 'object') {
+    const rows = Object.entries(v);
+    return rows.length === 0 ? '{}' : `{\n${rows.map(([k, x]) => `${pad}${JSON.stringify(k)}: ${overLines(x, depth + 1)}`).join(',\n')}\n${end}}`;
+  }
+  return JSON.stringify(v);
+}
+
+/** The lists of an area that the sheet writes apart, one thing a line, in the sheet's order. */
+export const AREA_LISTS = ['solids', 'openings', 'doors', 'path', 'fires', 'cameras', 'obstacles'];
+
+const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const plain = (v) => (v instanceof Raw ? Number(v.text) : v);
+
+/**
+ * The sheet made again. `sheet` is the sheet as it stands; `config` and `layout` are the two files' texts; `paths` gives the two files' names
+ * as the config has them; `readFile(path)` gives a kit file's text or null.
+ * Returns `{ text, moved, faults, held }`: the new text, the blocks whose bytes moved, the faults by name (with any fault the text is not to
+ * be written), and how many copied kit lines were held to their files.
+ */
+export function sheetAgain({ sheet, unit, config, layout, paths, readFile }) {
+  const cfg = readRaw(config); const lay = readRaw(layout);
+  const faults = []; const moved = []; let held = 0;
+  const own = cfg.units?.[unit];
+  if (!own) return { text: sheet, moved, faults: [`units has no unit \`${unit}\``], held };
+  const area = (lay.areas ?? []).find((a) => String(plain(a.id)) === String(plain(own.area))) ?? null;
+  if (!area) faults.push(`${paths.layout} has no area ${plain(own.area)}, the area of \`${unit}\``);
+  const rows = sheet.split('\n');
+  const out = [];
+  const C = esc(paths.config); const L = esc(paths.layout);
+  const heldViews = new Set(); const heldKeys = new Set();
+
+  // The fenced block that follows a label, after one empty line: [first row of the fence, the row after its end].
+  const fenceAfter = (at) => {
+    if (rows[at + 1] !== '' || !/^```/.test(rows[at + 2] ?? '')) return null;
+    let end = at + 3; while (end < rows.length && rows[end] !== '```') end += 1;
+    return end < rows.length ? [at + 2, end + 1] : null;
+  };
+  const put = (label, at, body, name) => {
+    const fence = fenceAfter(at);
+    if (!fence) { faults.push(`line ${at + 1}: "${label.slice(0, 60)}" is followed by no fenced block`); out.push(rows[at]); return at + 1; }
+    const now = [label, '', rows[fence[0]], ...body, '```'];
+    if (now.join('\n') !== rows.slice(at, fence[1]).join('\n')) moved.push(name);
+    out.push(...now);
+    return fence[1];
+  };
+  const lines = (v) => overLines(v).split('\n');
+
+  for (let at = 0; at < rows.length;) {
+    const row = rows[at]; let m;
+    if (new RegExp(`^\`${C}\`, \`units\\.${esc(unit)}\` \\(without \`build\``).test(row)) {
+      const { build, ...rest } = own; void build;
+      at = put(row, at, lines(rest), `units.${unit}`);
+    } else if ((m = /^`views\["([^"]+)"\]`:$/.exec(row))) {
+      heldViews.add(m[1]);
+      if (cfg.views?.[m[1]] === undefined) { faults.push(`line ${at + 1}: views has no view "${m[1]}"`); out.push(row); at += 1; } else at = put(row, at, lines(cfg.views[m[1]]), `views["${m[1]}"]`);
+    } else if ((m = /^`keys\.([^`\s]+)`:$/.exec(row))) {
+      heldKeys.add(m[1]);
+      if (cfg.keys?.[m[1]] === undefined) { faults.push(`line ${at + 1}: keys has no key ${m[1]}`); out.push(row); at += 1; } else at = put(row, at, lines(cfg.keys[m[1]]), `keys.${m[1]}`);
+    } else if ((m = new RegExp(`^\`${C}\`, \`settled\`, \`([^\`]+)\`:$`).exec(row))) {
+      const point = (cfg.settled ?? []).find((p) => p.id === m[1]);
+      if (!point) { faults.push(`line ${at + 1}: settled has no point ${m[1]}`); out.push(row); at += 1; } else at = put(row, at, lines(point), `settled ${m[1]}`);
+    } else if (new RegExp(`^\`${C}\`, \`units\\.${esc(unit)}\\.keys\`: `).test(row)) {
+      const now = `\`${paths.config}\`, \`units.${unit}.keys\`: ${(own.keys ?? []).map((k) => `\`${k}\``).join(', ')}. \`units.${unit}.pending\`: ${oneLine(own.pending ?? [])}. \`keysPending\`: ${oneLine(cfg.keysPending ?? {})}.`;
+      if (now !== row) moved.push(`units.${unit}.keys, pending and keysPending`);
+      out.push(now); at += 1;
+    } else if (row === 'The area:' && area) {
+      at = put(row, at, lines(Object.fromEntries(Object.entries(area).filter(([k]) => !AREA_LISTS.includes(k)))), `area ${plain(area.id)}`);
+    } else if ((m = /^`([a-z_]+)` \((\d+)\):$/.exec(row)) && AREA_LISTS.includes(m[1]) && area) {
+      const list = area[m[1]] ?? [];
+      at = put(`\`${m[1]}\` (${list.length}):`, at, list.map(oneLine), `area ${plain(area.id)}, ${m[1]}`);
+    } else if (new RegExp(`^The sun \\(\`${L}\`, \`sun\`\\):$`).test(row)) {
+      at = put(row, at, lines(lay.sun ?? null), 'sun');
+    } else if (new RegExp(`^\`${L}\`, \`differences\`:$`).test(row)) {
+      // One difference of the layout, copied as a quote: it is the layout's entry that begins with the same word (the picture's id).
+      const quote = rows[at + 2] ?? '';
+      const word = (/^> (\S+)/.exec(quote) || [])[1];
+      const now = (lay.differences ?? []).filter((d) => typeof d === 'string' && d.split(' ')[0] === word);
+      if (rows[at + 1] !== '' || !word || now.length !== 1) { faults.push(`line ${at + 1}: the difference copied here ${word ? `("${word} ...")` : ''} is not one entry of ${paths.layout}, differences`); out.push(row); at += 1; } else {
+        if (`> ${now[0]}` !== quote) moved.push(`differences, ${word}`);
+        out.push(row, '', `> ${now[0]}`); at += 3;
+      }
+    } else if ((m = /^`([^`\s]+\.md)`, .*, line (\d+):$/.exec(row))) {
+      // A line copied from a kit file: held, never rewritten. It stands in the block under the label, as a quote or as the last row of a table
+      // (the rows over it are the table's head, which the label's number does not count).
+      const text = readFile(m[1]); const line = text === null ? null : text.split('\n')[Number(m[2]) - 1];
+      let end = at + 2; while (end < rows.length && rows[end] !== '') end += 1;
+      const block = rows.slice(at + 2, end);
+      if (text === null) faults.push(`line ${at + 1}: ${m[1]} cannot be read`);
+      else if (line === undefined || line === '' || !(block.includes(`> ${line}`) || block[block.length - 1] === line)) faults.push(`line ${at + 1}: the line copied from ${m[1]}, line ${m[2]}, no longer stands there`);
+      else held += 1;
+      out.push(row); at += 1;
+    } else if (/^```/.test(row)) {
+      // A fenced block that no label above claimed.
+      let end = at + 1; while (end < rows.length && rows[end] !== '```') end += 1;
+      faults.push(`line ${at + 1}: a block under "${(rows[at - 2] ?? '').slice(0, 60)}" that this reader does not know how to read again`);
+      out.push(...rows.slice(at, end + 1)); at = end + 1;
+    } else { out.push(row); at += 1; }
+  }
+  // What the unit has and the sheet does not hold is named, never added in silence: where it stands in the sheet is its writer's.
+  for (const [id, view] of Object.entries(cfg.views ?? {})) if (view && view.unit === unit && !heldViews.has(id)) faults.push(`views["${id}"] is a view of \`${unit}\` and the sheet holds no block of it`);
+  for (const id of [...(own.keys ?? []), ...(own.pending ?? [])]) if (!heldKeys.has(id)) faults.push(`keys.${id} is a picture of \`${unit}\` and the sheet holds no block of it`);
+  for (const id of heldKeys) if (!(own.keys ?? []).includes(id) && !(own.pending ?? []).includes(id)) faults.push(`the sheet holds keys.${id}, which \`${unit}\` no longer names`);
+  return { text: out.join('\n'), moved, faults, held };
+}

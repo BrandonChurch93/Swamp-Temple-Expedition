@@ -1,0 +1,473 @@
+{
+ "unit": "roots",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "roots.clinging-roots-on-the-left-wall",
+   "file": "clinging-roots-on-the-left-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 483,
+   "bytes": 26448,
+   "sha256": "1bbb0eb1c74378d17328f6adead397564bb520270bf08c9c2b0d3865013f9eb7"
+  },
+  {
+   "part": "roots.entry-wall-above-the-way-in",
+   "file": "entry-wall-above-the-way-in.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1228,
+   "bytes": 77328,
+   "sha256": "ffbf394fb486fa262f32208e121d5b6f8a7c8a3c97e632def65ab26c88b05717"
+  },
+  {
+   "part": "roots.entry-wall-left-of-the-way-in",
+   "file": "entry-wall-left-of-the-way-in.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1461,
+   "bytes": 94312,
+   "sha256": "bcb63c281af53ee1221a0ed02d52204e19df52ddd9e29e8d9bbbd7e242d9fc8c"
+  },
+  {
+   "part": "roots.entry-wall-right-of-the-way-in",
+   "file": "entry-wall-right-of-the-way-in.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1461,
+   "bytes": 93812,
+   "sha256": "4faca9a510bba337e1966a4f4e6102d9d6d194b1230f3b8c2e19b7fea16170df"
+  },
+  {
+   "part": "roots.far-wall-above-the-way-on",
+   "file": "far-wall-above-the-way-on.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1266,
+   "bytes": 80016,
+   "sha256": "69dac9815b0078ae084aee3d797095d064eb47d6ae47ca395239077ce35c7b62"
+  },
+  {
+   "part": "roots.far-wall-left-of-the-way-on",
+   "file": "far-wall-left-of-the-way-on.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1673,
+   "bytes": 106896,
+   "sha256": "215da283c8f02a6e7e9ccac65b76d03f6c315fb020a8f8d285747e54732d066b"
+  },
+  {
+   "part": "roots.far-wall-right-of-the-way-on",
+   "file": "far-wall-right-of-the-way-on.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1730,
+   "bytes": 109424,
+   "sha256": "05f4311bb4646eec6f7ce0579346bdf2a587ef39201c2349f642e5ca9c31ba95"
+  },
+  {
+   "part": "roots.floor-slabs",
+   "file": "floor-slabs.glb",
+   "materials": [
+    "core",
+    "leaf-litter",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 13389,
+   "bytes": 912116,
+   "sha256": "185a8f80c14fb535f215322200c74413c362d74655adde3232382af0a235f443"
+  },
+  {
+   "part": "roots.hanging-roots-thick-near-left",
+   "file": "hanging-roots-thick-near-left.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 6761,
+   "bytes": 365464,
+   "sha256": "b690531f29c902bf2865517cba09f49377259311469c74f5ccfa08105f4a4e65"
+  },
+  {
+   "part": "roots.hanging-roots-thick-right-over-the-murals",
+   "file": "hanging-roots-thick-right-over-the-murals.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 3773,
+   "bytes": 209844,
+   "sha256": "32442b8a885e3235d097f9e7b2ca855f830436d1f7859586b9da42f2dde8c1f4"
+  },
+  {
+   "part": "roots.hanging-roots-thin-across-the-hall",
+   "file": "hanging-roots-thin-across-the-hall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 3699,
+   "bytes": 228156,
+   "sha256": "fe241176ede34072619b25b021e7476038718204594393c482eb7113e3d8715a"
+  },
+  {
+   "part": "roots.left-wall",
+   "file": "left-wall.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 16578,
+   "bytes": 1030956,
+   "sha256": "3a3ab4eec07b029c2f24dfae117653fce569fa9be0aabc4d8d34f8f26d0eb5ef"
+  },
+  {
+   "part": "roots.loose-strands-before-the-pier",
+   "file": "loose-strands-before-the-pier.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 318,
+   "bytes": 20576,
+   "sha256": "e1edbffb6a0ed594b16b3903369cf58de9b734d326dca7f9f8bea65bf4f98a54"
+  },
+  {
+   "part": "roots.right-wall-lower",
+   "file": "right-wall-lower.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11705,
+   "bytes": 741060,
+   "sha256": "f7da58357f27af0af73d718ee1f9c13ddd561fbf4480682b97d6e2a8936164d1"
+  },
+  {
+   "part": "roots.right-wall-upper-far",
+   "file": "right-wall-upper-far.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2284,
+   "bytes": 140992,
+   "sha256": "c71e09521cea854278f13f6dda4d323bfd3d508a0a4bf3171aeb4de2d55d09e0"
+  },
+  {
+   "part": "roots.right-wall-upper-near",
+   "file": "right-wall-upper-near.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1068,
+   "bytes": 68056,
+   "sha256": "0a37571d42686baeb6c536a31c60105d2cc482c4018c95270cd30fbeb01fa583"
+  },
+  {
+   "part": "roots.roots-sprawling-over-the-floor-on-the-path",
+   "file": "roots-sprawling-over-the-floor-on-the-path.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 565,
+   "bytes": 31656,
+   "sha256": "2b1cd0a5a8d945c8d01a01faf4d40c4d95f904b6c4db5811f0ad15082aef6ae2"
+  },
+  {
+   "part": "roots.square-pier-left-1",
+   "file": "square-pier-left-1.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 372,
+   "bytes": 24452,
+   "sha256": "1151b070e46f6558f7b040454ecf6229130122b0d583007845db008b8fe4b95a"
+  },
+  {
+   "part": "roots.square-pier-left-2",
+   "file": "square-pier-left-2.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 3252,
+   "bytes": 144008,
+   "sha256": "8749bbc1c8a041872de45396578b73dd8c7b96d1d06e02110aeb96d6c82de32d"
+  },
+  {
+   "part": "roots.square-pier-left-3",
+   "file": "square-pier-left-3.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 29472,
+   "sha256": "ca72ca89d308db69a6af3cd01c1aff758be81df8648b68af322cbe08c32c13a2"
+  },
+  {
+   "part": "roots.square-pier-right-1",
+   "file": "square-pier-right-1.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 29472,
+   "sha256": "6091aa4883a103bacfd2f2b6bcd552056c984c1383f8ebbcac8001d0abd7c9fc"
+  },
+  {
+   "part": "roots.square-pier-right-2",
+   "file": "square-pier-right-2.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 3320,
+   "bytes": 146324,
+   "sha256": "c1538d06b441bd4e2352197a664bf2d4217674e894681ccd9eeb237d5d7fba83"
+  },
+  {
+   "part": "roots.square-pier-right-3",
+   "file": "square-pier-right-3.glb",
+   "materials": [
+    "core",
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 29472,
+   "sha256": "71889324b16ef8dfb28db5a540914299e4fb9a1aca21e50747a82078923054cc"
+  },
+  {
+   "part": "roots.stepped-vault-course-1-left",
+   "file": "stepped-vault-course-1-left.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3000,
+   "bytes": 170856,
+   "sha256": "aab47e27719e4ab1b90ffe84629ae001ffd4f1589490a1f2f578cbc1d0edcbae"
+  },
+  {
+   "part": "roots.stepped-vault-course-1-right",
+   "file": "stepped-vault-course-1-right.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3000,
+   "bytes": 170856,
+   "sha256": "75f7bcd65b4ec9dbc16a1291a9a71744042fc21bfebbf4049d247b93506ff6ab"
+  },
+  {
+   "part": "roots.stepped-vault-course-2-left",
+   "file": "stepped-vault-course-2-left.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 4602,
+   "bytes": 260436,
+   "sha256": "07ff07e86661be0041181265ef6765f0c1bd4b56b6c9c31654eb90377bdddbb1"
+  },
+  {
+   "part": "roots.stepped-vault-course-2-right",
+   "file": "stepped-vault-course-2-right.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 4242,
+   "bytes": 240356,
+   "sha256": "bd7f31e9a55c52a2af345999543ce08d957e1a77e60f463bbca06d73a454fa2d"
+  },
+  {
+   "part": "roots.stepped-vault-course-3-left",
+   "file": "stepped-vault-course-3-left.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 7518,
+   "bytes": 422640,
+   "sha256": "2dee42a11cf33612dc1a6afc31b76e4856e65d544fb898cdeb8515f6d547e324"
+  },
+  {
+   "part": "roots.stepped-vault-course-3-right",
+   "file": "stepped-vault-course-3-right.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 7590,
+   "bytes": 426876,
+   "sha256": "c906c9c64996db755fb690661faa9f0bf745a3a75300908064ff496e546438a3"
+  },
+  {
+   "part": "roots.strands-down-the-left-wall",
+   "file": "strands-down-the-left-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 8811,
+   "bytes": 489144,
+   "sha256": "d2d17de04f05b08eea42bf28f289a5f0a23b7841f39cf322b5fab3ed1eb0efd2"
+  },
+  {
+   "part": "roots.strands-down-the-right-wall",
+   "file": "strands-down-the-right-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2134,
+   "bytes": 120076,
+   "sha256": "22f94a5a87fb66e39ffa9ee24c932da0b256c378c90db1d90567975da4978c3a"
+  },
+  {
+   "part": "roots.strands-twisting-into-one-trunk-at-the-pier",
+   "file": "strands-twisting-into-one-trunk-at-the-pier.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1632,
+   "bytes": 83588,
+   "sha256": "3c6c68eb6309abb794ba2f93d7d55318f35ca2efc55435470ed2516b86f26bd1"
+  },
+  {
+   "part": "roots.vault-crown-entry-end",
+   "file": "vault-crown-entry-end.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1590,
+   "bytes": 90460,
+   "sha256": "794fd11cb1172b83b7c52d6d8f37954e0d5d681336e0f3ecb2ec72605f6b5336"
+  },
+  {
+   "part": "roots.vault-crown-middle",
+   "file": "vault-crown-middle.glb",
+   "materials": [
+    "core",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 444,
+   "bytes": 27560,
+   "sha256": "18e1f854cd5a91b23b93188f16f524447459802479bd2501dd9ca921e6b98573"
+  }
+ ],
+ "maps": {},
+ "triangles": 122335,
+ "dressing": [
+  {
+   "part": "roots.strands-down-the-left-wall",
+   "name": "Strands down the left wall",
+   "at": "Left wall",
+   "min": [
+    -2.4911,
+    -0.0019,
+    -19.0935
+   ],
+   "max": [
+    -1.3748,
+    5.5021,
+    -16.4432
+   ]
+  },
+  {
+   "part": "roots.strands-down-the-right-wall",
+   "name": "Strands down the right wall",
+   "at": "Right wall, lower",
+   "min": [
+    1.7113,
+    -0.002,
+    -18.613
+   ],
+   "max": [
+    2.4896,
+    5.5019,
+    -17.2276
+   ]
+  },
+  {
+   "part": "roots.strands-twisting-into-one-trunk-at-the-pier",
+   "name": "Strands twisting into one trunk at the pier",
+   "at": "Square pier, right 2",
+   "min": [
+    2.026,
+    0.0086,
+    -19.7806
+   ],
+   "max": [
+    2.1849,
+    5.5005,
+    -19.0233
+   ]
+  },
+  {
+   "part": "roots.clinging-roots-on-the-left-wall",
+   "name": "Clinging roots on the left wall",
+   "at": "Left wall",
+   "min": [
+    -2.4754,
+    0.0065,
+    -21.9051
+   ],
+   "max": [
+    -2.3613,
+    4.3033,
+    -19.8026
+   ]
+  },
+  {
+   "part": "roots.loose-strands-before-the-pier",
+   "name": "Loose strands before the pier",
+   "at": "Square pier, left 2",
+   "min": [
+    -2.1003,
+    1.3848,
+    -19.954
+   ],
+   "max": [
+    -1.8673,
+    5.5024,
+    -19.1191
+   ]
+  }
+ ],
+ "stone": {
+  "solids": 25,
+  "blocks": 1114,
+  "leftOpen": [
+   "Gap high in the right wall",
+   "Near hole in the roof",
+   "Hole in the roof above the webs"
+  ],
+  "roots": {
+   "solids": 4,
+   "roots": 353
+  },
+  "wallStrands": {
+   "groups": 5,
+   "strands": 158
+  },
+  "litter": {
+   "pieces": 702
+  }
+ }
+}
