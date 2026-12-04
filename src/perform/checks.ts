@@ -333,3 +333,48 @@ export function skinWatch(rows: SkinRows | null): { measured: boolean; see: (was
   };
   return { measured: rows !== null, see, least, faults, lines };
 }
+
+/**
+ * One run of a hand's own point inside the walk's column: the ticks, without a break, at which the point of a hand
+ * as the walk has it lies within the body the walk gives him (round, walk.bodyWidthM across, from his feet up to
+ * his head: `meetsBody` of src/walk/state.ts). `leastM` is the least distance of the point from the column's axis,
+ * `overFeetM` its height over his feet at that tick, `at` the table's state at that tick, `holds` what the hand held then.
+ */
+export interface InBody { hand: HandName; from: number; ticks: number; leastM: number; leastTick: number; overFeetM: number; at: string; holds: string | null }
+
+/**
+ * The watch of the hands against his own body (the lead's ruling of Dec 3, 2026, 9:48 PM MT: "the measure only, as
+ * a check that fails nothing: the ticks at which a hand's own point lies inside the walk's column, by run"). It is
+ * shown every tick and keeps the runs; it has no faults. Call `end` after the last tick.
+ */
+export function bodyWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; end: () => void; runs: InBody[]; ticks: Record<HandName, number>; seen: () => number; lines: () => string[] } {
+  const halfM = world.sources.config.walk.bodyWidthM / 2;
+  const runs: InBody[] = [];
+  const ticks: Record<HandName, number> = { main: 0, other: 0 };
+  const open = new Map<HandName, InBody>();
+  let seen = 0;
+  const see = (_was: WorldState, _inputs: unknown, state: WorldState): void => {
+    const w = state.walker;
+    const slot = HANDS in state.slots ? slotOf<HandsSlot>(state, HANDS) : null;
+    seen += 1;
+    for (const hand of HAND_NAMES) {
+      const p = w.hands[hand].p;
+      const fromAxisM = Math.hypot(p[0] - w.feet[0], p[2] - w.feet[2]);
+      const within = fromAxisM <= halfM && p[1] >= w.feet[1] && p[1] <= w.head.p[1];
+      const run = open.get(hand);
+      if (!within) { if (run) { open.delete(hand); runs.push(run); } continue; }
+      ticks[hand] += 1;
+      const now = run ?? { hand, from: state.tick, ticks: 0, leastM: Infinity, leastTick: state.tick, overFeetM: 0, at: w.table.at, holds: null };
+      now.ticks += 1;
+      if (fromAxisM < now.leastM) { now.leastM = fromAxisM; now.leastTick = state.tick; now.overFeetM = p[1] - w.feet[1]; now.at = w.table.at; now.holds = slot?.hands[hand].holds ?? null; }
+      open.set(hand, now);
+    }
+  };
+  const end = (): void => { for (const run of open.values()) runs.push(run); open.clear(); runs.sort((a, b) => a.from - b.from || a.hand.localeCompare(b.hand)); };
+  const lines = (): string[] => {
+    const all = [...runs, ...open.values()].sort((a, b) => a.from - b.from || a.hand.localeCompare(b.hand));
+    const head = `a hand's own point inside the walk's column (round, ${halfM * 2} m across, from his feet to his head): the main hand at ${ticks.main} ticks, the other at ${ticks.other}, in ${all.length} runs, of ${seen} ticks; a measure, no fault.`;
+    return [head, ...all.map((r) => `  inside the column: the ${r.hand} hand, ticks ${r.from} to ${r.from + r.ticks - 1} (${r.ticks}): ${r.leastM.toFixed(3)} m from the axis at the least, at tick ${r.leastTick}, ${r.overFeetM.toFixed(3)} m over his feet, in \`${r.at}\`, ${r.holds === null ? 'the hand empty' : `\`${r.holds}\` in the hand`}.`)];
+  };
+  return { see, end, runs, ticks, seen: () => seen, lines };
+}

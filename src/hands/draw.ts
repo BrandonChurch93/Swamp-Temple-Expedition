@@ -8,8 +8,11 @@ import { quatOfYaw } from '../walk/geometry.ts';
 import { bladeModel, lightModel, sheathModel } from './built.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
+import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
+import type { World } from '../walk/contract.ts';
 import type { HandsSlot } from './slot.ts';
+import { standingSlot } from './standing.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -18,9 +21,29 @@ const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => (
 /** The part id of a thing of the hands, of a hand, or of a riding place: the same strings ./parts.json lists. */
 export const partOf = (name: string): string => `${HANDS}.${name}`;
 
-export const drawing: FolderDrawing<HandsSlot> = {
+/**
+ * The hands' drawing, with the one member more that the picture's carried light asks of it (the lead's note
+ * n2140, Dec 3, 2026, 10:58 PM MT; the engine's names of 11:03 PM MT): `light`, where the lantern's flame is.
+ * Without `standing`: in the world at this state, null where the state has no place for the lantern. With
+ * `standing`: on a walker who stands at that x and z, the lantern in the hand that carries it, at rest, whatever
+ * the state says of where he is. Pure, as `draw` is (./light.ts).
+ */
+export interface HandsDrawing extends FolderDrawing<HandsSlot> {
+  /**
+   * With `standing` (the engine's mail of Dec 3, 2026, 11:31 PM MT): the same things as on a walker who stands at
+   * that x and z and faces `yawDeg`, his hands at rest, what he holds in his hands and what rides on his belt
+   * (./standing.ts). Without it, and where no floor lies under the place: the list of the state as it is.
+   */
+  draw(part: HandsSlot, tick: number, world: World, standing?: Standing): DrawThing[];
+  light(part: HandsSlot, tick: number, world: World, standing?: Standing): Vec3 | null;
+  /** The slot of a walker who stands at a place in plan, the table as this slot has it: `draw` and `light` of it are the things and the flame on him. Null where no floor lies under the place. */
+  stand(part: HandsSlot, world: World, standing: Standing): HandsSlot | null;
+}
+
+export const drawing: HandsDrawing = {
   slot: HANDS,
-  draw(slot, _tick, world) {
+  draw(given, _tick, world, standing) {
+    const slot = (standing ? standingSlot(world, given, standing) : null) ?? given;
     const n = buildOf(world);
     const list: DrawThing[] = [];
     // The two hands: each one skin over a skeleton, a built file, every bone set from the state at this tick (./rig.ts).
@@ -51,5 +74,11 @@ export const drawing: FolderDrawing<HandsSlot> = {
       if (m.showing && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM: m.letterHeightM, why: m.why });
     }
     return list;
+  },
+  light(slot, _tick, world, standing) {
+    return standing ? lightOn(world, standing) : lightOf(world, slot);
+  },
+  stand(slot, world, standing) {
+    return standingSlot(world, slot, standing);
   },
 };

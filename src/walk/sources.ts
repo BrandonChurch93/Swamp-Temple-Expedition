@@ -11,6 +11,8 @@ export interface LayoutSolid {
   axis?: string; length?: number; travel?: number[];
   /** A thing that comes in before the walk's first act: the line its centre comes along, from where it starts to where it lies (the flat boat of the landing). */
   line_in?: number[][];
+  /** A thing that goes along a line from where the layout has it: the line of its centre, from its place on (the flat boat that waits in the escape). */
+  line?: number[][];
 }
 export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
