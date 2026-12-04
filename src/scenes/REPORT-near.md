@@ -2,6 +2,39 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-crossing: the six trunks of the crossing (n2440 point 4), a trial
+
+Written 11:31 AM MT. Bake take 63, script at `488ca40a` on `agent/scenes-near-bake`. The branch holds `agent/scenes-near-cuts` (merged) and take 63's files.
+
+MEASURED
+- The trunk behind the platform: 22,000 triangles, 1,414,212 bytes (take 60: 54,912 triangles; half is 27,456).
+- The other five trunks, each lighter than it: crossing left 15,264; right 1 17,344; right 2 19,632; left far 14,696; right far 16,480 triangles. They take the place of five grey stand-ins; ten things of the crossing are still stand-ins.
+- Every file of the boardwalk keeps its bytes in take 63 (the canopy is never laid).
+- `npx vitest run src/scenes/crossing src/scenes/boardwalk tests/scenes`: 13 files, 67 passed.
+
+STATED
+- Lianas: one winds up each trunk; from each limb hangs one or none, one strand, slack from the limb down to the trunk's skin.
+- Limbs: the trunk's bark (the same material as before: `swamp-trunk-bark`), with knots and flats along them, fewer faces.
+- The numbers are working keys of the bake's own `shapes.json` (`trunksOfOtherUnitsBuild`), read only while a trunk of another unit is made.
+- No test holds the triangle counts, nor a built trunk inside its solid of the layout.
+- look_builder (10:49 AM MT) takes the limbs' red as its own row; its medians of a limb's sunlit and shaded part are not measured yet.
+
+UNKNOWN
+- Why the two trunks at the right of the target S03 are not in our frame of `crossing.test` (only their limbs are); not looked into.
+
+PICTURES (copies in `out/work/near/mail/`, unmarked, film tier)
+1. `causeway-head-trunk-behind-the-platform-left-take63-film-take60-and-trial.jpg`, the view `causeway.head`: left take 60, right take 63.
+   - Seen: the head at the right; behind its nose the trunk, one limb reaching left across the frame, one liana hanging from it in a slack curve.
+   - Differs from take 60: the straight ropes down to the water are gone, one curved liana stays; the limb is as before to the eye, a smooth orange spar with one knot.
+   - Mend next: the limb's look (the knots do not show at this distance; its red is look_builder's row); fault 1 of 3 is mended only in part.
+2. `causeway-head-trunk-behind-the-platform-left-take63-film-before-and-trial.jpg`: the same view, left the frame before any trunk was built.
+3. `crossing-test-six-trunks-take63-film-target-and-trial.jpg`, the view `crossing.test` beside its target S03.
+   - Seen: a fluted red-brown trunk at the left edge, bare orange limbs across the top from both sides, knees in the water, the platform, steps and heads still grey blocks.
+   - Differs from the target: its trunks are dark and mossy with hanging moss and stand at both sides; ours shows one trunk at the left, none at the right, and the limbs cross the top of the view as bare spars where the target has none.
+   - Mend next: limbs higher and fewer over the crossing's view, moss on them; then the right trunks' place in the frame.
+
+FAULT OF MINE: twice beside the four of `agent/scenes-near-cuts` (about 10:53 and 10:57 AM MT) a one-line python print ran by mistake, each a fraction of a second.
+
 ## agent/scenes-near-cuts: the heights of the cuts (n2440 point 3, n2441 points 1 and 2)
 
 Bake take 62, script at `6485eca3` on `agent/scenes-near-bake` (its head after the merge of main: `bb976a68`).
@@ -13,6 +46,7 @@ MEASURED
 - The performer's take keeps its bytes: sha256 of `out/work/takes/whole.take.json` after `npm run perform -- --take whole` on take 62 is `904644ce6a6de4f93f2d4b2d00035a41be9875573bb46ce872ec32865d2837e4`, as before.
 - Files: the cut curtain 108,240 triangles, 8,750,768 bytes, sha256 `aa4c94ad…6cef`; the whole curtain 94,138 triangles, 6,902,068 bytes, sha256 `d2cdd9bb…876e` (whole sums in `ASSETS.md`). Every other file of the boardwalk keeps its bytes.
 - `npx vitest run src/scenes/boardwalk tests/scenes`: 11 files, 58 passed.
+- The four alone on 453b21d9 (10:52:31 to 11:25:01 AM MT): build 0; test 0 (183 files, 1933 passed); tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81` as before. See the fault named above (two one-line python prints beside it).
 - New test in `src/scenes/boardwalk/models.test.ts`: the stubs that end lower than his eyes end at unlike heights (20 ends, 1.143 to 1.587 m over the planks; no more than 0.3 of them within 0.01 m of one height; spread over more than half his body's width). Red on three broken copies inside the test: all at one height, every second at one height, the ends squeezed together.
 
 STATED

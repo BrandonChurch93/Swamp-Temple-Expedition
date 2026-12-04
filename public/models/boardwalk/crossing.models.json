@@ -25,8 +25,68 @@
     "leafy-door-vines",
     "swamp-trunk-bark"
    ],
-   "triangles": 54912,
-   "bytes": 3540392
+   "triangles": 22000,
+   "bytes": 1414212
+  },
+  {
+   "part": "crossing.trunk-crossing-left",
+   "file": "crossing-trunk-crossing-left.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 15264,
+   "bytes": 985544
+  },
+  {
+   "part": "crossing.trunk-crossing-left-far",
+   "file": "crossing-trunk-crossing-left-far.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 14696,
+   "bytes": 943860
+  },
+  {
+   "part": "crossing.trunk-crossing-right-1",
+   "file": "crossing-trunk-crossing-right-1.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 17344,
+   "bytes": 1146680
+  },
+  {
+   "part": "crossing.trunk-crossing-right-2",
+   "file": "crossing-trunk-crossing-right-2.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 19632,
+   "bytes": 1264068
+  },
+  {
+   "part": "crossing.trunk-crossing-right-far",
+   "file": "crossing-trunk-crossing-right-far.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 16480,
+   "bytes": 1072400
   }
  ],
  "maps": {}
