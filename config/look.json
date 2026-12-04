@@ -128,6 +128,10 @@
       "Hole in the roof above the webs": {
         "fromM": 1.0,
         "fromMNote": "The build's starting number, set by the quality team on Dec 4, 2026, with the stills of the hall's far end beside S07 (view roots.test, the webs and the veil of scenes_far_builder's take 26 laid in a scratch tree; the lead's notes n2290, point 3, and n2310, point 4); it is tuned by measuring, and every change is logged. The layout's note on this opening is \"A soft glow through the webs\": the daylight of a hole open to the sky, which spreads below it, where the gap in the right wall gives the sun's own beam. MEASURED in the far end's part of the frame (preview tier, 1280 by 720, grey of 255, fifth, middle and ninety-fifth of a hundred): from 30 m behind, as every shaft before, 20 / 62 / 173; from 3 m 21 / 69 / 173; from 1.2 m 24 / 76 / 173; from 0.8 m 25 / 78 / 173; from 0.5 m 30 / 79 / 173, with the whole hall lifted (mean grey 26.4 to 31.3); S07 has 74 / 99 / 134 there. 1 m is kept: nearer gains little at the far end and lights the hall. What S07 has more is the mist that glows in this light, which the inside does not draw yet."
+      },
+      "Near hole in the roof of the hall": {
+        "fromM": 1.2,
+        "fromMNote": "The build's starting number, set by the quality team on 6:25 AM MT, Dec 4, 2026, with stills of the hall beside S07 (view roots.test, rough tier, 1280 by 720, main's hall as it stands with batch 21 (a); the lead's note n2400, point 3); it is tuned by measuring, and every change is logged. The layout's note on this opening is \"One shaft straight down the middle of the hall\": a hole open to the sky, whose daylight spreads below it onto the paving and the walls' blocks, where S07's walls and floor are lit and ours stood dark. MEASURED by the mean grey of like parts (of 255; the floor left and right of the middle, a stretch of the left wall, a stretch of the right wall, the far end): from 30 m behind, as every shaft before, 31 / 30 / 38 / 23 / 107; from 1.5 m 32 / 33 / 60 / 42 / 108; from 1.2 m 48 / 62 / 70 / 44 / 108; from 1.0 m 91 / 103 / 73 / 45 / 125; from 0.8 m 95 / 105 / 74 / 46 / 146. S07 has floor 76, left wall 61, right wall 110 (its beam in the mist lies there), far end 102. 1.2 m is kept: nearer floods the paving and the far end."
       }
     },
     "shaftTintByFire": {
@@ -139,6 +143,14 @@
           2.6
         ],
         "tintNote": "The build's starting number, set by the quality team on 5:11 AM MT, Dec 4, 2026, with stills of the hall beside S07 (view roots.test, 1280 by 720, scenes_far_builder's d093116b laid on this branch in a scratch tree); it is tuned by measuring, and every change is logged. In S07 the gap high in the right wall throws the sun's own beam, gold, onto a bright warm patch on the paving, where the holes in the roof give pale daylight; with one light for all openings the patch stood grey and dim. MEASURED on the patch the gap's light lays on the floor and on what stands in it (the brightest three tenths of the pixels this light moves; mean red, green, blue of 255): with the group's light as it is 111, 103, 87 (red to blue 1.27); [2.6, 2.0, 1.25] gave 150, 131, 94 (1.61); [4.0, 2.9, 1.6] 169, 149, 104 (1.63); [5.0, 3.7, 2.15] 178, 160, 117 (1.52); [6.0, 4.5, 2.7] 184, 168, 128 (1.44), no pixel of the frame at 250 or over; S07's patch has 200, 170, 132 (1.51) and its brightest hundredth 254, 247, 203. The far end's part and the gauze keep their numbers: this light does not reach them."
+      },
+      "Near hole in the roof of the hall": {
+        "tint": [
+          1.8,
+          1.8,
+          1.85
+        ],
+        "tintNote": "The build's starting number, set by the quality team on 6:25 AM MT, Dec 4, 2026, with stills of the hall beside S07 (view roots.test, rough tier, 1280 by 720, main's hall as it stands with batch 21 (a); the lead's note n2400, point 3); it is tuned by measuring, and every change is logged. The daylight of the near hole, pale and a little cool against the gap's gold. MEASURED with the light starting 1.2 m behind the hole, same like parts: with the group's light as it is 48 / 62 / 70 / 44 / 108 (frame 51.1, darker than 10: 10.4 in a hundred); [2, 2, 2.1] gave 60 / 79 / 89 / 60 / 110 (frame 61.9, 10.3 in a hundred); S07 has 76 / 61 / 110 / 102 (frame 85.1, 2.3 in a hundred). [1.8, 1.8, 1.85] is kept, a little under that trial, so that the left wall does not stand far over the picture's. What stays dark is what this light does not reach: the roof, the near corners, the right wall where S07 has its beam in the mist, which the inside does not draw yet."
       }
     },
     "shaftSoft01": 0.35,
@@ -2810,19 +2822,19 @@
       "leaf-litter": {
         "note": "Leaf litter: dead leaves blown in over the hall of roots' floor, dry and brown, matte. A working name, as the hall's files give it (the lead's note of 9:48 PM MT, Dec 3, 2026). Dressed from the words of the kit and of S07's entry in the config, not from a picture.",
         "colour": [
-          0.15,
-          0.095,
-          0.045
+          0.085,
+          0.058,
+          0.034
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
         "darkColour": [
-          0.035,
           0.022,
-          0.012
+          0.015,
+          0.009
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.95,
-        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
+        "roughness01": 0.6,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. Darker, less red and wetter since 6:30 AM MT, Dec 4, 2026 (scenes_far_builder's finding on its take 32: the leaves read orange against the grey stone, where S07's litter is wet and dark; the file carries no sheet, so the colour is this row's): from [0.15, 0.095, 0.045] over [0.035, 0.022, 0.012] at roughness 0.95. MEASURED on the litter's own pixels at roots.test (rough tier, 1280 by 720, mean red, green, blue of 255): 124, 96, 60 (red to blue 2.08) before, 107, 87, 63 (1.70) after; the paving round it 98, 87, 68 (1.44).",
         "grainM": [
           0.08,
           0.05
