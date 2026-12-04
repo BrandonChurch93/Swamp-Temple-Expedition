@@ -144,6 +144,26 @@ def section(s):
     hi = max(lo + B['thinnest01'] * TALL, GROUND + SKIN_TALL * top_share(s) - table_under(s))
     return half_width(s), lo, lo + B['bellyShare01'] * (hi - lo), hi
 
+HIDE = PR['hide']
+def tone_of(p, tag):
+    """The hide's tone at a point: the number the look multiplies onto the sheet's colour (1 the sheet as it is). Near black on the back, paler
+    bands on flank and tail, pale under the jaw: read by how high the point lies in the body's own section at its place along the length."""
+    if tag in HIDE['byKind']: return HIDE['byKind'][tag]
+    ease = lambda t: t * t * (3 - 2 * t)
+    s = clamp((p[2] + LONG / 2) / LONG)
+    _, lo, _, hi = section(s)
+    up = clamp((p[1] - lo) / (hi - lo))
+    dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - HIDE['darkFrom01']) / (HIDE['darkTo01'] - HIDE['darkFrom01']))))
+    pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (HIDE['paleTo01'] - HIDE['paleFrom01'])))
+    band = 1.0 if s <= HIDE['bandsFrom01'] else lerp(HIDE['bandLow01'], 1.0, 0.5 + 0.5 * math.cos(TWO_PI * HIDE['bands'] * (s - HIDE['bandsFrom01']) / (1 - HIDE['bandsFrom01'])))
+    return dark * (1 + HIDE['paleLift01'] * pale * band)
+
+def wet_of(p):
+    """How wet the hide is at a point, for the green of the look's masks: patches, the same at every run."""
+    field = sum(math.sin(TWO_PI * (a * p[2] + b_ * p[0] + c * p[1]) + shift) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
+    k = clamp((0.5 + 0.5 * field - HIDE['wetFrom01']) / (HIDE['wetTo01'] - HIDE['wetFrom01']))
+    return HIDE['wetMost01'] * k * k * (3 - 2 * k)
+
 def mouth(s):
     """The line of the mouth at a share of the length: its height, and the underside and the top of the head there."""
     w, lo, mid, hi = section(s)
@@ -641,6 +661,13 @@ def make_objects(sh, bones):
     for poly, kind in zip(me.polygons, sh.m): poly.material_index = 0 if kind not in own else 1 + own.index(kind)
     me.update()
     if len(me.vertices) != len(sh.v): raise RuntimeError('the mesh does not hold the points as they were built')
+    # The hide's tone, one number a point, in an attribute of its own; and the look's masks as the mesh's colour (never a colour: red moss, green wet, blue open).
+    tone = me.attributes.new(HIDE['attribute'], 'FLOAT', 'POINT')
+    masks = me.color_attributes.new(HIDE['masks'], 'FLOAT_COLOR', 'POINT')
+    for i, (p, tag) in enumerate(zip(sh.v, sh.t)):
+        tone.data[i].value = tone_of(p, tag)
+        masks.data[i].color = (0.0, 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
+    me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)
     arm = bpy.data.armatures.new(SK['name'])
@@ -671,8 +698,41 @@ def export(objects, folder):
     for ob in objects: ob.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_tangents=True, export_skins=True,
-                              export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+                              export_extras=False, export_animations=False, export_cameras=False, export_lights=False,
+                              export_attributes=True, export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_active_vertex_color_when_no_material=True)
     return file
+
+def file_hide(file):
+    """The tone and the masks as the written file holds them, read back from it: for each primitive its material, its count of points, the tone's
+    type, least and most, and the masks' type with the most of red, the least and most of green and the least of blue."""
+    with open(file, 'rb') as f:
+        f.seek(struct.calcsize('<4sII'))
+        size, _ = struct.unpack('<I4s', f.read(struct.calcsize('<I4s')))
+        doc = json.loads(f.read(size).decode('utf8'))
+        f.read(struct.calcsize('<I4s'))
+        blob = f.read()
+    kinds = {5126: ('f', 1.0), 5121: ('B', 255.0), 5123: ('H', 65535.0)}
+    widths = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}
+    def numbers(index):
+        acc = doc['accessors'][index]; view = doc['bufferViews'][acc['bufferView']]
+        letter, full = kinds[acc['componentType']]
+        n = widths[acc['type']]; one = struct.calcsize('<' + letter * n); step = view.get('byteStride', one)
+        start = view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+        scale = full if acc.get('normalized') else 1.0
+        return acc, [[c / scale for c in struct.unpack_from('<' + letter * n, blob, start + i * step)] for i in range(acc['count'])]
+    rows = []
+    for mesh in doc['meshes']:
+        for prim in mesh['primitives']:
+            row = {'material': doc['materials'][prim['material']]['name'], 'points': doc['accessors'][prim['attributes']['POSITION']]['count']}
+            if HIDE['attribute'] in prim['attributes']:
+                acc, v = numbers(prim['attributes'][HIDE['attribute']])
+                row['tone'] = {'type': acc['type'], 'component': acc['componentType'], 'count': acc['count'], 'least': min(x[0] for x in v), 'most': max(x[0] for x in v)}
+            if 'COLOR_0' in prim['attributes']:
+                acc, v = numbers(prim['attributes']['COLOR_0'])
+                row['masks'] = {'type': acc['type'], 'component': acc['componentType'], 'normalized': bool(acc.get('normalized')), 'count': acc['count'],
+                                'redMost': max(x[0] for x in v), 'greenLeast': min(x[1] for x in v), 'greenMost': max(x[1] for x in v), 'blueLeast': min(x[2] for x in v)}
+            rows.append(row)
+    return rows
 
 def file_bones(file):
     """What the written file holds, read back from it: its skins, and each joint of the first as the file has it at rest: its name, the joint it hangs on, and its place and its turn in that joint's frame (glTF: x, y, z and x, y, z, w)."""
@@ -881,34 +941,24 @@ def render(png):
         tex = tree.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(os.path.abspath(sheet)); tex.extension = 'REPEAT'
         tree.links.new(tex.outputs['Color'], tree.nodes['Principled BSDF'].inputs['Base Color'])
         if flag('tone') and R.get('tone'):
-            # A trial of the hide's tone, in the working render ALONE (the file holds none of it, and a sheet that tiles cannot):
-            # the sheet darkened toward the top of the back, drawn toward a pale colour low on the flank, the tail and under the jaw,
-            # in bands along the body. By the body's own box: across, along, up, each from 0 to 1.
+            # The working render wears what the file holds, as the look will lay it: the sheet's colour times the point's tone,
+            # darkened where the masks' green says wet, and smoother there.
             T = R['tone']
-            new = lambda kind, **set_: (lambda node: ([setattr(node, k, v) for k, v in set_.items()], node)[1])(tree.nodes.new(kind))
-            def ranged(value, lo, hi, out_lo, out_hi):
-                node = new('ShaderNodeMapRange', clamp=True)
-                for name, v in (('From Min', lo), ('From Max', hi), ('To Min', out_lo), ('To Max', out_hi)): node.inputs[name].default_value = v
-                tree.links.new(value, node.inputs['Value'])
-                return node.outputs['Result']
-            def math_(kind, a, b_=None):
-                node = new('ShaderNodeMath', operation=kind)
-                for i, v in enumerate((a, b_)):
-                    if v is None: continue
-                    if isinstance(v, (int, float)): node.inputs[i].default_value = v
-                    else: tree.links.new(v, node.inputs[i])
-                return node.outputs['Value']
-            box = new('ShaderNodeSeparateXYZ')
-            tree.links.new(new('ShaderNodeTexCoord').outputs['Generated'], box.inputs['Vector'])
-            dark = ranged(box.outputs['Z'], T['darkFrom01'], T['darkTo01'], 1.0, T['darkest01'])
-            pale = ranged(box.outputs['Z'], T['paleFrom01'], T['paleTo01'], T['palest01'], 0.0)
-            band = ranged(math_('SINE', math_('MULTIPLY', box.outputs['Y'], TWO_PI * T['bands'])), -1.0, 1.0, T['bandLow01'], 1.0)
-            to_pale = new('ShaderNodeMixRGB', blend_type='MIX')
-            tree.links.new(math_('MULTIPLY', pale, band), to_pale.inputs['Fac']); tree.links.new(tex.outputs['Color'], to_pale.inputs['Color1']); to_pale.inputs['Color2'].default_value = (*T['paleColour'], 1)
-            darkened = new('ShaderNodeMixRGB', blend_type='MULTIPLY'); darkened.inputs['Fac'].default_value = 1.0
-            tree.links.new(to_pale.outputs['Color'], darkened.inputs['Color1']); tree.links.new(dark, darkened.inputs['Color2'])
-            tree.links.new(darkened.outputs['Color'], tree.nodes['Principled BSDF'].inputs['Base Color'])
-            tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = T['rough01']
+            bsdf = tree.nodes['Principled BSDF']
+            tone = tree.nodes.new('ShaderNodeAttribute'); tone.attribute_name = HIDE['attribute']
+            masks = tree.nodes.new('ShaderNodeAttribute'); masks.attribute_name = HIDE['masks']
+            green = tree.nodes.new('ShaderNodeSeparateColor'); tree.links.new(masks.outputs['Color'], green.inputs['Color'])
+            wet = tree.nodes.new('ShaderNodeMapRange')
+            for name, v in (('From Min', 0.0), ('From Max', 1.0), ('To Min', 1.0), ('To Max', 1.0 - T['wetDark01'])): wet.inputs[name].default_value = v
+            tree.links.new(green.outputs['Green'], wet.inputs['Value'])
+            both = tree.nodes.new('ShaderNodeMath'); both.operation = 'MULTIPLY'
+            tree.links.new(tone.outputs['Fac'], both.inputs[0]); tree.links.new(wet.outputs['Result'], both.inputs[1])
+            toned = tree.nodes.new('ShaderNodeVectorMath'); toned.operation = 'SCALE'
+            tree.links.new(tex.outputs['Color'], toned.inputs[0]); tree.links.new(both.outputs['Value'], toned.inputs['Scale'])
+            tree.links.new(toned.outputs['Vector'], bsdf.inputs['Base Color'])
+            rough = tree.nodes.new('ShaderNodeMapRange')
+            for name, v in (('From Min', 0.0), ('From Max', 1.0), ('To Min', T['rough01']), ('To Max', T['wetRough01'])): rough.inputs[name].default_value = v
+            tree.links.new(green.outputs['Green'], rough.inputs['Value']); tree.links.new(rough.outputs['Result'], bsdf.inputs['Roughness'])
         relief = flag('relief')
         if relief:
             high = tree.nodes.new('ShaderNodeTexImage'); high.image = bpy.data.images.load(os.path.abspath(relief)); high.image.colorspace_settings.name = 'Non-Color'; high.extension = 'REPEAT'
@@ -929,6 +979,10 @@ if out:
     file = export([SKIN_OB, RIG], os.path.abspath(out))
     apart = skin_follows(SKIN_OB, RIG, REST)
     HELD = file_bones(file)
+    HIDE_HELD = file_hide(file)
+    for row in HIDE_HELD:
+        if 'tone' not in row or 'masks' not in row or row['tone']['count'] != row['points'] or row['masks']['count'] != row['points']:
+            raise RuntimeError(f"the file does not hold the hide's tone and the look's masks on every point of {row['material']}: {row}")
     if HELD['skins'] != 1 or HELD['meshes'] != 1 or not HELD['outerStill'] or sorted(HELD['bones']) != sorted(name for name, _, _, _ in BONES):
         raise RuntimeError(f"the file is not one skin over the skeleton built: {HELD['skins']} skins, {HELD['meshes']} meshes, bones {sorted(HELD['bones'])}, what the skeleton hangs on stands still: {HELD['outerStill']}")
     # The rest places the file holds are those the script built: each bone's head, through the bones it hangs on.
@@ -956,4 +1010,7 @@ if out:
         row = REST['byKind'].get(tag)
         print(f"{UNIT}: afloat: {tag}: " + (f"{row['points']} points dry, the highest {row['highestM'] * 1000:.0f} mm over the water, from {row['from01']} to {row['to01']} of the length" if row else 'wholly under the water'))
     print(f"{UNIT}: afloat: dry, by kind and bone: " + ', '.join(f"{name} ({row['points']} points, to {row['highestM'] * 1000:.0f} mm, {row['from01']} to {row['to01']})" for name, row in REST['byBone'].items()) + '; nothing else is dry')
+if out:
+    for row in HIDE_HELD:
+        print(f"{UNIT}: the hide in the file: {row['material']}: {row['points']} points; {HIDE['attribute']} {row['tone']['type']} of component {row['tone']['component']}, from {row['tone']['least']:.3f} to {row['tone']['most']:.3f}; COLOR_0 {row['masks']['type']} of component {row['masks']['component']}{' normalised' if row['masks']['normalized'] else ''}: red at most {row['masks']['redMost']:.3f}, green {row['masks']['greenLeast']:.3f} to {row['masks']['greenMost']:.3f}, blue at least {row['masks']['blueLeast']:.3f}")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')

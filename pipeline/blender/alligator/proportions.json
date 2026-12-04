@@ -430,21 +430,10 @@
     "sheetReliefM": 0.003,
     "sheetNote": "--sheet <colour.png> and --relief <height.png>: the working render wears the hide's sheets as the look would lay them (repeating, by the UVs); sheetReliefM is the depth of the relief in the render, the look file's reliefM of alligator-hide as it stood on agent/look on Dec 3, 2026 (a working number of the render only).",
     "tone": {
-      "note": "A trial of the hide's tone in the working render alone (the flag --tone on): the file holds none of it. After the lead's note of Dec 3, 2026, 3:06 PM MT, (e): the sheet is near black on the back with paler bands on flank and tail, pale under the jaw. By the body's own box, each way from 0 to 1: from darkFrom01 of its height up to darkTo01 the sheet's colour is darkened down to darkest01 of itself; from paleTo01 down to paleFrom01 it is drawn toward paleColour by up to palest01, in so many bands along the body, a band's gap keeping bandLow01 of that; rough01 is the render's roughness of the wet hide. The builder's starting numbers, by eye beside the sheet.",
-      "darkFrom01": 0.12,
-      "darkTo01": 0.62,
-      "darkest01": 0.2,
-      "paleFrom01": 0.05,
-      "paleTo01": 0.3,
-      "palest01": 0.5,
-      "paleColour": [
-        0.42,
-        0.4,
-        0.27
-      ],
-      "bands": 16,
-      "bandLow01": 0.2,
-      "rough01": 0.38
+      "note": "The working render with --tone on wears what the file holds, as the look will lay it: the sheet's colour times the point's tone (hide.attribute), darkened by wetDark01 where the masks' green says wet, and smoother there (wetRough01 against rough01).",
+      "rough01": 0.38,
+      "wetRough01": 0.16,
+      "wetDark01": 0.35
     }
   },
   "jaw": {
@@ -544,5 +533,49 @@
     ],
     "sagNote": "The sag of loose skin behind the foreleg (the lead's note of Dec 3, 2026, 1:10 PM MT): creases cut into the skin of the lower flank and the belly there (cutIn), leaning back as they climb (lean), so that the skin between them reads as hanging rolls and the body's breadth does not grow. The builder's starting numbers.",
     "cutInNote": "After the play through the pass (the lead's ruling of Dec 3, 2026, 1:10 PM MT: the breadth to a side goes back until the walker's way holds): the folds of the neck are creases cut into the skin (cutIn) and no longer rolls standing out of it; the nearest point of the skin to the walker lay on the neck's flank."
+  },
+  "hide": {
+    "note": "The hide's tone and its wet, written into the file (the lead, Dec 3, 2026, 4:52 PM MT, point 4; the name agreed with look_builder the same day, 4:57 PM MT). TONE: one number a point in an attribute of its own (attribute), which the look multiplies onto the sheet's colour: 1 is the sheet as it is, under 1 darker, over 1 lighter. After the sheet (T-F): near black on the back, paler bands on flank and tail, pale under the jaw. By how high a point lies in the body's own section at its place along the length (0 the underside, 1 the top): from darkFrom01 up to darkTo01 the tone falls to darkest01; from paleTo01 down to paleFrom01 it rises by up to paleLift01, in so many bands along the body from bandsFrom01 of the length to the tail's tip, a band's gap keeping bandLow01 of the rise; before bandsFrom01 (the head and the throat) the rise is whole. A kind named in byKind has one tone on all its points; a kind named in dryKinds is never wet. WET: the green of the look's masks (masks: the colour attribute's name in Blender, written as COLOR_0; red no moss, blue open): patches of wetMost01 where a field of three waves over the skin (waves: turns a metre along, across and up, and a shift, each) stands over wetFrom01, eased in up to wetTo01. The builder's starting numbers, by eye beside the sheet.",
+    "attribute": "_TONE",
+    "masks": "Color",
+    "darkFrom01": 0.42,
+    "darkTo01": 0.85,
+    "darkest01": 0.32,
+    "paleFrom01": 0.05,
+    "paleTo01": 0.5,
+    "paleLift01": 0.7,
+    "bands": 14,
+    "bandsFrom01": 0.2,
+    "bandLow01": 0.3,
+    "byKind": {
+      "leg": 0.62,
+      "tooth": 1.0
+    },
+    "dryKinds": [
+      "tooth"
+    ],
+    "wetMost01": 0.8,
+    "wetFrom01": 0.55,
+    "wetTo01": 0.8,
+    "waves": [
+      [
+        0.9,
+        2.3,
+        0.0,
+        0.4
+      ],
+      [
+        1.7,
+        -3.1,
+        2.2,
+        1.9
+      ],
+      [
+        3.3,
+        1.1,
+        -4.0,
+        4.2
+      ]
+    ]
   }
 }
