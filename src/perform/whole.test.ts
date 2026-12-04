@@ -24,7 +24,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { framed, inFrame, passFaults, passWatch, viewWatch } from './view.ts';
+import { framed, inFrame, passFaults, passWatch, viewWatch, wayFaults, wayWatch } from './view.ts';
 import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -39,6 +39,8 @@ const skin = skinWatch(skinRowsOf(world, root));
 const body = bodyWatch(world);
 /** The passes of the blade through the vines that are cut: where he stood at each, and the hand and the grip of the tool in his frame at its ticks. */
 const cuts = passWatch(world);
+/** His looks beside the way as he walks: the runs of ticks his head is turned off the way his feet go. */
+const ways = wayWatch(world);
 let run: Performed;
 /**
  * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
@@ -130,7 +132,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -311,6 +313,31 @@ describe('the first whole take', () => {
     const stiff = faultsWith({ headMaxPitchDeg: 1 });
     expect(stiff.some((line) => line.includes('the hand is in his view at'))).toBe(true);
     expect(stiff.some((line) => line.includes('the grip is in his view at'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks beside the way on the walk up to the first vines he cuts (the lead\'s notes n2135, point 3, and n2260, point 5): down at the water to his left and to his right, and up at a trunk', () => {
+    for (const look of ways.looks.filter((l) => l.tick < cuts.passes[0].tick)) console.info(`the whole take: a look beside the way, to his ${look.side}, from tick ${look.tick} for ${look.ticks} ticks, in \`${look.state}\`: his head tilted ${look.pitchDeg.toFixed(0)} degrees at its middle.`);
+    expect(wayFaults(world, ways, cuts.passes[0].state, cuts.passes[0].tick)).toEqual([]);
+  });
+
+  it('a broken copy fails: where no look may land on anything that stands beside the way (performer.build.wayLookSolidMostShare01 at 0), the looks at the water and at a trunk are named as missing', () => {
+    class Enough extends Error {}
+    const config = world.sources.config as unknown as { performer: { build: Record<string, unknown> } };
+    const copy = { ...world, sources: { ...world.sources, config: { ...config, performer: { ...config.performer, build: { ...config.performer.build, wayLookSolidMostShare01: 0 } } } } } as unknown as typeof world;
+    const [passes, watch] = [passWatch(copy), wayWatch(copy)];
+    try {
+      perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        passes.see(was, inputs, state);
+        watch.see(was, inputs, state);
+        if (passes.passes.length > 0) throw new Enough();
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = wayFaults(copy, watch, passes.passes[0].state, passes.passes[0].tick);
+    expect(faults.some((line) => line.includes('the water to his left'))).toBe(true);
+    expect(faults.some((line) => line.includes('the water to his right'))).toBe(true);
+    expect(faults.some((line) => line.includes('up at a trunk'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
