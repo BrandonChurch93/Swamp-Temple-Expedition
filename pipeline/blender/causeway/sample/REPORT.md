@@ -21,7 +21,11 @@ Written 1:45 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2
   - MEASURED before the bake, from the form's own planes (`form.py`, no picture): the upper lid's crest stands 58 mm over its crease (v93: 5 mm over the ball), the lower lid's 69 mm, the ball's middle 30 mm over the lower crease; the upper lid lies 113 mm off the socket's floor.
   - `keptTriangles` 105,800 (v93: 106,500), for room under `stonePointsUnder`: the deeper creases split more points. What it cost, MEASURED: the film's stone has 101,930 triangles and 64,493 points (v93: 102,694 and 64,531), 764 triangles fewer, 0.7 percent of the stone; 1,043 points to spare.
   - Judged on a scratch of this branch with the look's `a4d55ced` (pictures 5 and 6). STATED by my eye: the lids now read as two rounded folds with a dark slit between them, where v93 had two faint lines; the eye reads as shut or narrowed, not as the pictures' open almond with a ring inside it.
-- Point 3, then: thinner and more roots. Not baked when this is written.
+- Point 3, then: v95, thinner and more roots. Data alone, no script change; its bakes (run `head.v95`, one a tier) started 1:53 PM MT and run when this line is written; its files are not in this commit.
+  - Thinner: eight roots of `roots` and the main root of `rootsNotHeldOff` at about 0.75 of their radii; the thickest 0.04 m at the trunk (0.08 m across, the width of the window `sheet.rootWindow` on the sheet's thick root; v94: 0.058 m).
+  - More: eleven thin roots (radii 0.012 to 0.016 m) at the end of `roots`, each with a chance stream of its own, so every root before them lies as it lay.
+  - MEASURED before the bake, from the lines laid by the bake branch's own `roots.py` (`ground`, `lay`; numpy alone, no bake, no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); 95 of their points in the open face and 10 in the open ear, as in v94; the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner.
+  - Left out on that measure: a root from the brow toward the temple (it ran over the near eye's outer part); two chance forks a root in place of one (forks of the front root ran over the far eye).
 - Point 4, `browShade`: unchanged in v94 ([0.16, 8, 0.6, 0.02, 50, 68]); written by the bake into the blue of the point colours; no key of the look moves.
 
 ## n2450, point by point
