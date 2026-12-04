@@ -62,7 +62,28 @@ describe('the cameras of the judged views', () => {
     expect(viewCameras(CONFIG, blind).without[view]).toMatch(/lacks a place, a point it looks at/);
     for (const broken of [noKey]) expect(viewCameras(broken, LAYOUT).cameras[view]).toBeUndefined();
     for (const broken of [none, two, blind]) expect(viewCameras(CONFIG, broken).cameras[view]).toBeUndefined();
-    expect(viewCameras(null, LAYOUT)).toEqual({ cameras: {}, without: {}, states: {}, statesWithout: {} });
+    expect(viewCameras(null, LAYOUT)).toEqual({ cameras: {}, without: {}, states: {}, statesWithout: {}, handsLeftOut: [] });
+  });
+});
+
+describe('the stills of the look sample', () => {
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+
+  it('are the views of the unit the config marks as the look sample, and no other: their stills draw no hands and no tools', () => {
+    const marked = Object.keys(CONFIG.units).filter((unit) => CONFIG.units[unit].lookSample === true);
+    expect(marked.length).toBe(1);
+    const { handsLeftOut } = viewCameras(CONFIG, LAYOUT);
+    // kit/04-LOOK.md, 4. The lens and camera: the unit's test view and its view beside the look pick, taken at one tick.
+    expect(handsLeftOut).toEqual([`${marked[0]}.test`, `${marked[0]}.look`]);
+    for (const view of handsLeftOut) expect(CONFIG.views[view].unit).toBe(marked[0]);
+    // The mark alone decides: with no unit marked there is none, and with another unit marked its views are the ones.
+    const none = copy(CONFIG);
+    none.units[marked[0]].lookSample = false;
+    expect(viewCameras(none, LAYOUT).handsLeftOut).toEqual([]);
+    const other = Object.keys(CONFIG.units).find((unit) => unit !== marked[0] && Object.values(CONFIG.views).some((view) => view.unit === unit));
+    none.units[other].lookSample = true;
+    expect(viewCameras(none, LAYOUT).handsLeftOut).toEqual(Object.keys(CONFIG.views).filter((view) => CONFIG.views[view].unit === other));
+    expect(viewCameras(none, LAYOUT).handsLeftOut.length).toBeGreaterThan(0);
   });
 });
 

@@ -7,7 +7,7 @@ import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
 import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
-import { MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -42,6 +42,8 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const [view, preset, tick] = stated === null ? [] : stated.split(':');
   const { states, statesWithout } = readViews(stated === null ? {} : { views: { [view]: { state: { preset, tick: Number(tick) } } } }, null);
   const { cameras, without } = address.has(VIEW_CAMERAS) ? viewCameras : { cameras: {}, without: {} };
-  const views = address.has(VIEW_CAMERAS) || stated !== null ? { cameras, without, states, statesWithout } : null;
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views);
+  // `handsOutOf` names the view whose still leaves out the hands, and tells the seam the small rig's slot is theirs.
+  const handsOutOf = address.get(HANDS_OUT_OF);
+  const views = address.has(VIEW_CAMERAS) || stated !== null || handsOutOf !== null ? { cameras, without, states, statesWithout, ...(handsOutOf === null ? {} : { handsLeftOut: [handsOutOf] }) } : null;
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views, handsOutOf === null ? [] : [SMALL_RIG.slot]);
 }

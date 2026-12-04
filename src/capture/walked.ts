@@ -11,7 +11,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
-import { drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, type WorldSeam } from './world.ts';
+import { drawEach, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsOfSlots, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
 const INPUT_KEYS = ['head', 'hands', 'grip', 'move', 'turnDeg'] as const;
@@ -64,6 +64,8 @@ export interface WalkSeamOptions {
   look?: LookHook | null;
   /** The cameras of the judged views, as the build found them in the layout (vite.config.ts, showcaseWorld). */
   viewCameras?: ViewCameras | null;
+  /** The slots of the walker's hands and tools (the hands' drawing): left out of the stills of the look sample. */
+  handsSlots?: readonly string[];
 }
 
 /** The seam over a world of src/walk/ and the drawings of the folders. */
@@ -84,6 +86,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     if (Object.hasOwn(config.units, preset)) return { no: `The unit "${preset}" has no area with a path in world/layout.json, so the preset has no place of its own: the walk would start it where the start is.` };
     return { no: `The walk makes no state of its own for the name "${preset}": it would start it as it starts another.` };
   };
+  const handsSlots = options.handsSlots ?? [];
   // What stands at every tick, made once: the solids and the floors of the ground, and the performer's path.
   const solids = world.ground.solids.map((s) => asCollider(s.shape));
   const floors = world.ground.floors.map((f) => asFloor(f.shape, options.roundSides));
@@ -158,10 +161,14 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     },
     look: options.look ?? null,
     viewCameras: options.viewCameras ?? null,
-    picture(state) {
+    picture(state, leave) {
       const moving = movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid || shape.touch).map((shape) => asCollider(shape.shape)));
-      const each = drawEach(drawings, state.slots, state.tick, world, units);
+      const all = drawEach(drawings, state.slots, state.tick, world, units);
+      // A still of the look sample: nothing the hands' folder hands in is drawn, and the picture names it.
+      const ofHands = leave?.hands ? all.filter((e) => handsSlots.includes(e.slot)) : [];
+      const each = leave?.hands ? all.filter((e) => !handsSlots.includes(e.slot)) : all;
       return {
+        ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length } } : {}),
         tick: state.tick,
         things: each.flatMap((e) => e.list),
         rigParts: partsOfSlots(each, options.rigSlots ?? []),
@@ -182,8 +189,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 }
 
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
-export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null): WorldSeam {
-  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras }) as WorldSeam;
+export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null, handsSlots: readonly string[] = []): WorldSeam {
+  return walkSeam(makeWorld(sources, systems), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras, handsSlots }) as WorldSeam;
 }
 
 type LookFile = { makeLook?: (facts: LookFacts) => LookHook };
@@ -215,5 +222,5 @@ export function gatherLook(facts: LookFacts, files: Record<string, LookFile> = l
 export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const { sources, lookFile, viewCameras } = await import('virtual:showcase-world');
   const look = gatherLook({ config: sources.config as unknown as Record<string, unknown>, layout: sources.layout, inventory: sources.inventory, lookFile });
-  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look, viewCameras);
+  return seamFrom(sources, gatherSystems(), gatherDrawings(), config, gatherRigSlots(), look, viewCameras, gatherHandsSlots());
 }

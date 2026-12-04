@@ -77,6 +77,13 @@ export const VIEW_CAMERAS = 'cameras';
 export const VIEW_STATE = 'state';
 
 /**
+ * The word of the address by which a test tells the seam that the small rig's slot is the slot of the walker's
+ * hands and tools, as the site tells it of the hands' folder, and names the view whose still leaves them out, as
+ * the build names the views of the look sample: `<view>`.
+ */
+export const HANDS_OUT_OF = 'handsOutOf';
+
+/**
  * The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that
  * moves by itself. `model` adds no small rig: it tells the seam that the slot of the built model (`model` in the
  * address) is such a rig, as the site does where a creature's folder hands in a built model for its part.

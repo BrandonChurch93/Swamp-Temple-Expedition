@@ -1545,6 +1545,46 @@ describe('the world on the page', () => {
     expect(bare.camera).toEqual(before.camera);
   });
 
+  test('a still of the look sample is drawn without what the hands\' folder hands in, and its record names it; every other still and a frame of a take hold it as before', async () => {
+    const { HANDS_OUT_OF } = await import('./small-world/small-world.ts');
+    const [view, other] = Object.keys(CONFIG.views);
+    // The still of the view, of another view and of the view again, and after them the first frame of a take.
+    const drawn = async (query) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64 });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64 });
+        return out;
+      }, { views: [view, other, view], preset: START_PRESET });
+    };
+    // The small rig stands in for the hands: the seam is told its slot is theirs, as the site tells it of the hands' folder.
+    const rig = { [RIG_WORD.key]: RIG_WORD.untold };
+    const [without, others, again, frame] = await drawn({ ...rig, [HANDS_OUT_OF]: view });
+    const [held, othersHeld, , frameHeld] = await drawn(rig);
+    const [bare] = await drawn({});
+    // The rig shows in the view where nothing leaves it out.
+    expect(held.base64).not.toBe(bare.base64);
+    expect(held.record.handsLeftOut).toBeNull();
+    // The still of the look sample holds nothing of it: the same bytes as a page on which no such thing stands.
+    expect(without.base64).toBe(bare.base64);
+    expect(without.record.handsLeftOut).toEqual({ parts: [SMALL_RIG.part], words: 0, why: expect.stringMatching(/look sample[\s\S]*hands and tools are not drawn/) });
+    expect(again.base64).toBe(without.base64);
+    expect(again.record.handsLeftOut).toEqual(without.record.handsLeftOut);
+    // Every other view and the frames of a take hold it as before, also right after such a still.
+    expect(others.base64).toBe(othersHeld.base64);
+    expect(others.record.handsLeftOut).toBeNull();
+    expect(frame.base64).toBe(frameHeld.base64);
+    expect(frame.base64).not.toBe(bare.base64);
+    expect(frame.record.handsLeftOut).toBeUndefined();
+  });
+
   test('a still of a view that names a state is drawn of the world in that state: made anew from the state\'s preset, at its tick; the page\'s own run stands as it was after it; a state that cannot be reached stops the still', async () => {
     const { stripGlb, STRIP } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -1828,9 +1868,13 @@ describe('the world on the page', () => {
     const late = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.late });
     expect(late.rgb.equals(painted.rgb)).toBe(true);
     expect(late.scene.modelsDrawn.lookWithout).toEqual([]);
+    expect(late.record.lookLeftOut).toEqual([]);
     // A load of the look's that fails: the page shows what the look says it lacks, and the model wears what the look gave it first.
     const lost = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.lost });
     expect(lost.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [], lookWithout: [LOST] });
+    // The still's own record names it too, beside the models left out: the model is drawn, so it is none of those.
+    expect(lost.record.lookLeftOut).toEqual([LOST]);
+    expect(lost.record.modelsLeftOut).toEqual([]);
     const [lr, lg] = mean(lost.rgb, sheet);
     expect(lr).toBeGreaterThan(lg + 100);
     // A light from one place, by its group: the flame in front of the sheet lights it.
