@@ -182,6 +182,11 @@
     0.14,
     0.08,
     0.03
+   ],
+   "spider-web": [
+    0.62,
+    0.63,
+    0.62
    ]
   },
   "surfaces": {
@@ -256,6 +261,24 @@
     "patchM": 0.3,
     "share01": 0.5,
     "roughness": 0.6
+   },
+   "spider-web": {
+    "note": "The webs' working look only: pale grey-white, mat, seen through as gauze is (overM: the size of its thicker and thinner places; from01 to01: the span of the noise that is laid onto least01 to most01 of the skin's cover).",
+    "roughness": 0.9,
+    "patchM": 0.4,
+    "share01": 0.5,
+    "second": [
+     0.5,
+     0.52,
+     0.52
+    ],
+    "gauze": {
+     "overM": 0.12,
+     "from01": 0.35,
+     "to01": 0.7,
+     "least01": 0.12,
+     "most01": 0.75
+    }
    }
   },
   "shafts": {
@@ -522,6 +545,65 @@
   "gatherPower": 1.6,
   "take12Note": "Take 12 (the lead's eye, note n2000: the flecks read as paper scraps): a piece is a leaf of six corners, pointed at both ends, smaller (pieceM was [0.08, 0.2]), lying whole on one stone of the paving as that stone is laid (before: over the floor's box, so that it hung in the air over a stone that stood back), flatter (overFloorM was [0.004, 0.012], curlM 0.012), and gathered at the walls (middleShare01 was 0.25; gatherPower how sharply the count falls toward the middle line)."
  },
+ "webs": {
+  "note": "The webs of the hall (world/inventory.json, area 6: one mass across the far end with about 20 dead leaves caught in it, grey-white; addendum 009, rule 4: the thick sheet in the middle stays 3 to 4 m wide, thinner sheets and anchor strands run from its edges to both walls). By eye beside S07: gauze in layers, torn, and threads from its rim to the walls, up and to the floor. Every number is the build's own starting number, tuned by the still beside S07. The mass is built whole, as it hangs before any hand has cut it; the cut is the unit's system's.",
+  "material": "Spider web",
+  "materialNote": "The inventory's own name of the material. Its slug is a working name of the build: config/look.json and the kit hold no name for it yet.",
+  "insideM": 0.01,
+  "cellM": 0.07,
+  "tear01": 0.62,
+  "tearM": 0.55,
+  "drapeM": 0.05,
+  "drapeOverM": 0.9,
+  "tileM": 1.0,
+  "threadStepM": 0.12,
+  "sag01": [
+   0.01,
+   0.06
+  ],
+  "threadRadiusM": [
+   0.003,
+   0.009
+  ],
+  "threadSides": 3,
+  "leafM": [
+   0.1,
+   0.18
+  ],
+  "leafProudM": 0.01,
+  "leafCup01": 0.18,
+  "on": {
+   "Webs across the far end": {
+    "note": "middleHalfM: half the width of the thick sheet in the middle (3.5 m, inside the inventory's 3 to 4). sideCover01: how much gauze stands just outside it, falling to none at the walls. lowCover01 and lowBelowM: the gauze thins toward the floor below that height. highFromM and highCover01: and above that height toward the top of the layout's box. layerM: where each layer hangs across the box's thin way, from its middle. keepOver01: a layer keeps a cell where the gauze of the place stands over this. threads: anchor threads, and the shares of them that go to a wall and up; the rest go to the floor. wallRiseM: how far up or down a thread to a wall ends from where it starts. spreadM: how far to the side one to the top or the floor ends. The leaves hang between leavesFromM over the floor and leavesBelowTopM under the box's top.",
+    "middleHalfM": 1.75,
+    "sideCover01": 0.78,
+    "lowCover01": 0.55,
+    "lowBelowM": 0.5,
+    "highFromM": 3.2,
+    "highCover01": 0.35,
+    "layerM": [
+     -0.09,
+     0.0,
+     0.09
+    ],
+    "keepOver01": [
+     0.42,
+     0.56,
+     0.7
+    ],
+    "threads": 70,
+    "toWalls01": 0.55,
+    "toTop01": 0.3,
+    "wallRiseM": [
+     -0.6,
+     1.6
+    ],
+    "spreadM": 0.8,
+    "leavesFromM": 0.5,
+    "leavesBelowTopM": 1.8
+   }
+  }
+ },
  "wallStrands": {
   "note": "Strands down the wall faces, as dressing: the manager's ruling of Dec 3, 2026, 6:21 PM MT (the lead's note n1825). Not cut, no state, no stop of the body; no solid of the layout. The places along the hall, the counts, the heights and the flare are his reader's on S07 (places MEASURED by the solved camera, counts and extents ESTIMATED); a count given as a range is drawn from by the seed. Which face is meant is read from the layout's solid of that name, by code: the face toward the hall's middle. Thicknesses, the hold to the wall and the winding are the build's own starting numbers, by eye beside S07. The left face's run starts at the far end of the layout's thick solid at that wall, so that it runs on without a gap.",
   "material": "Hanging root curtain",
@@ -696,7 +778,8 @@
    },
    "cellM": 0.8,
    "ringCellM": 0.034,
-   "cushionSides": 3
+   "cushionSides": 3,
+   "webCellTimes": 2
   },
   "film": {
    "sidesByRadiusM": [

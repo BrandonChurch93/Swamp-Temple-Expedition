@@ -17,10 +17,12 @@ def flag(name, default=None):
 
 CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
+INV = json.load(open(os.path.join(ROOT, CFG['world']['inventory']['path']), encoding='utf8'))
 SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
 SEED = CFG['seed']
 LOOK_FILE = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))   # read for the working look alone: the moss colour the look lays on the page
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
+INV_AREA = [a for a in INV['areas'] if str(a.get('id', a.get('area'))) == str(AREA.get('id', AREA.get('area')))][0]
 SUN = Vector(LAY['sun']['on_arrival']['direction_to_sun'])
 ST = SH['stone']
 TIER = {}   # the set that is being built: how its shapes are cut (shapes.json, `tiers`). The things and their places are the same in every set.
@@ -428,6 +430,66 @@ def build_litter():
                    [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); n += 1
     return {'pieces': n}
 
+def build_webs():
+    """The webs of the layout's web solids, as they hang before any hand has cut them (world/inventory.json, area 6: "Webs across the far end", one mass with
+    dead leaves caught in it; addendum 009, rule 4: the thick sheet in the middle, thinner sheets and anchor strands from its edges to both walls).
+    Gauze in layers, each a net of small cells with ragged holes, and threads from its rim to the walls, the roof side and the floor. All of it stays inside its solid's box."""
+    W = SH['webs']; facts = {'cells': 0, 'threads': 0, 'leaves': 0}
+    if W['material'] not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{W["material"]}" for the webs, which world/inventory.json does not list')
+    for s in AREA['solids']:
+        G = W['on'].get(s['name'])
+        if not G: continue
+        lo, hi = box_of(s); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(W['material'])); thin = min(range(3), key=lambda a: s['size'][a]); across = 0 if thin == 2 else 2
+        mid = (lo[across] + hi[across]) / 2; half = (hi[across] - lo[across]) / 2; deep = (hi[thin] - lo[thin]) / 2 - W['insideM']; cell = W['cellM'] * TIER.get('webCellTimes', 1)
+        def at(a, y, d):
+            q = [0.0, 0.0, 0.0]; q[across] = a; q[1] = y; q[thin] = (lo[thin] + hi[thin]) / 2 + max(-deep, min(deep, d)); return tuple(q)
+        def cover(a, y, layer):
+            """How much of the gauze stands at a place, 0 to 1: full in the thick middle sheet, less toward the walls, and torn by holes of the place."""
+            m = abs(a - mid); base = 1.0 if m < G['middleHalfM'] else lerp(G['sideCover01'], 0.0, ((m - G['middleHalfM']) / max(half - G['middleHalfM'], 1e-6)) ** 2)
+            base *= lerp(G['lowCover01'], 1.0, min(1.0, (y - lo[1]) / G['lowBelowM'])) * lerp(1.0, G['highCover01'], max(0.0, (y - lo[1] - G['highFromM']) / (hi[1] - lo[1] - G['highFromM'])))
+            return base - W['tear01'] * (0.5 + 0.5 * noise.noise(Vector((a / W['tearM'] + 31.7 * layer, y / W['tearM'], 7.3 * layer))))
+        def drape(a, y, layer):
+            return G['layerM'][layer] + W['drapeM'] * noise.noise(Vector((a / W['drapeOverM'], y / W['drapeOverM'], 3.1 + 5.7 * layer)))
+        rims = []
+        for layer in range(len(G['layerM'])):
+            na = max(2, round((hi[across] - lo[across]) / cell)); ny = max(2, round((hi[1] - lo[1]) / cell)); idx = {}; V, F, UV = [], [], []
+            def corner(i, j):
+                if (i, j) not in idx:
+                    a = lerp(lo[across], hi[across], i / na); y = lerp(lo[1], hi[1], j / ny); idx[(i, j)] = len(V); V.append(at(a, y, drape(a, y, layer))); UV.append(((a - lo[across]) / W['tileM'], (y - lo[1]) / W['tileM']))
+                return idx[(i, j)]
+            for i in range(na):
+                for j in range(ny):
+                    a = lerp(lo[across], hi[across], (i + 0.5) / na); y = lerp(lo[1], hi[1], (j + 0.5) / ny)
+                    if cover(a, y, layer) < G['keepOver01'][layer]: continue
+                    F.append([corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)]); facts['cells'] += 1
+                    if abs(abs(a - mid) - G['middleHalfM']) < cell or y > hi[1] - 2 * cell or y < lo[1] + G['lowBelowM']: rims.append((a, y, drape(a, y, layer)))
+            sh.add(V, F, UV)
+        rng = rng_for(s['name'] + ':threads')
+        for _ in range(G['threads']):                                                              # an anchor thread: from the gauze's rim to a wall, to the solid's top or to the floor, sagging
+            a, y, d = rng.choice(rims); to = rng.random(); far = rng.uniform(-deep, deep)
+            if to < G['toWalls01']: end = at(lo[across] if a < mid else hi[across], min(hi[1], max(lo[1], y + rng.uniform(*G['wallRiseM']))), far)
+            elif to < G['toWalls01'] + G['toTop01']: end = at(a + rng.uniform(-1, 1) * G['spreadM'], hi[1], far)
+            else: end = at(a + rng.uniform(-1, 1) * G['spreadM'], lo[1], far)
+            a0 = Vector(at(a, y, d)); a1 = Vector(end); n = max(2, round((a1 - a0).length / (W['threadStepM'] * TIER.get('webCellTimes', 1)))); sag = rng.uniform(*W['sag01']) * (a1 - a0).length
+            pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]
+            pts = [(q[0], max(lo[1], q[1]), q[2]) for q in pts]; r = rng.uniform(*W['threadRadiusM'])
+            tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True); facts['threads'] += 1
+        count = re.search(r'(\d+) dead leaves', next(f['count'] for f in INV_AREA['fixed'] if f['name'] == s['name']))   # the inventory's own count of the leaves caught in this mass
+        if count and 'litter' in SH:
+            K = SH['litter']; lf = shape(part, slug(K['material'])); rng = rng_for(s['name'] + ':leaves')
+            for _ in range(int(count.group(1))):
+                a = mid + rng.uniform(-1, 1) * G['middleHalfM']; y = rng.uniform(lo[1] + G['leavesFromM'], hi[1] - G['leavesBelowTopM']); layer = rng.randrange(len(G['layerM']))
+                c = Vector(at(a, y, drape(a, y, layer) + W['leafProudM'])); L = rng.uniform(*W['leafM']) / 2; Wd = L * rng.uniform(*K['widthOfLength'])
+                def any_way():
+                    while True:
+                        v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
+                        if 0.05 < v.length <= 1: return v.normalized()
+                u = any_way(); v = u.cross(any_way()).normalized(); cup = u.cross(v) * (L * W['leafCup01'])
+                P = [c - u * L, c - u * L * 0.25 + v * Wd + cup, c + u * L * 0.45 + v * Wd * 0.7 + cup, c + u * L, c + u * L * 0.45 - v * Wd * 0.7 + cup, c - u * L * 0.25 - v * Wd + cup]
+                P = [tuple(max(lo[k], min(hi[k], q[k])) for k in range(3)) for q in P]
+                lf.add(P, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); facts['leaves'] += 1
+    return facts
+
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
@@ -510,6 +572,11 @@ def render(mats, png, view):
                 was = bsdf.inputs['Base Color'].links[0].from_socket; furrow = nt.nodes.new('ShaderNodeMapRange'); furrow.inputs['From Min'].default_value = 0.6; furrow.inputs['From Max'].default_value = 0.35
                 dark = nt.nodes.new('ShaderNodeMixRGB'); dark.blend_type = 'MULTIPLY'; dark.inputs['Color2'].default_value = (Fb['dark01'],) * 3 + (1,)
                 nt.links.new(gz.outputs['Fac'], furrow.inputs['Value']); nt.links.new(furrow.outputs['Result'], dark.inputs['Fac']); nt.links.new(was, dark.inputs['Color1']); nt.links.new(dark.outputs['Color'], bsdf.inputs['Base Color'])
+        if look.get('gauze'):
+            # gauze, as a working stand-in for the sheet's own cut-out: the skin is seen through, more in some places than in others, so that what is lit behind it glows through
+            Gz = look['gauze']; az = nt.nodes.new('ShaderNodeTexNoise'); thin = nt.nodes.new('ShaderNodeMapRange'); az.inputs['Scale'].default_value = 1.0 / Gz['overM']; az.inputs['Detail'].default_value = 6.0
+            thin.inputs['From Min'].default_value = Gz['from01']; thin.inputs['From Max'].default_value = Gz['to01']; thin.inputs['To Min'].default_value = Gz['least01']; thin.inputs['To Max'].default_value = Gz['most01']
+            nt.links.new(co.outputs['Object'], az.inputs['Vector']); nt.links.new(az.outputs['Fac'], thin.inputs['Value']); nt.links.new(thin.outputs['Result'], bsdf.inputs['Alpha'])
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
     ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
@@ -609,6 +676,7 @@ def build_set(tier):
     if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
+    if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
