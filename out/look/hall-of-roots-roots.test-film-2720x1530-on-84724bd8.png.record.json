@@ -1,9 +1,9 @@
 {
   "tool": "keep",
-  "when": "Dec 4, 2026, 6:37 AM MT",
+  "when": "Dec 4, 2026, 8:07 AM MT",
   "code": {
-    "commit": "ab42155aa517cf5cd474cae6a7100e6658d36c09",
-    "short": "ab42155",
+    "commit": "84724bd8b84bf6211f75dc9f96172545955818c7",
+    "short": "84724bd",
     "branch": "agent/look",
     "changed": false,
     "hashes": {
@@ -13,7 +13,7 @@
       },
       "src": {
         "files": 312,
-        "sha256": "a8c1bf64a3a0cf39053049382fe3582e219e7681ae494b1a859940ccf5b33d83"
+        "sha256": "deb9df8ead593ec975f54b81ace63a27882128ffdc07762680f1bdb9765d870a"
       }
     }
   },
@@ -24,10 +24,10 @@
     "memoryMb": 7957,
     "node": "v20.20.2"
   },
-  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-ab42155a.png",
+  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-84724bd8.png",
   "from": "out/work/stills/view-roots.test-film-2720x1530.png",
-  "sha256": "26490e4daea7de1c0daa9b4e85cd790dedcfc699b58f3040fc637440a3b37bce",
-  "bytes": 5253333,
+  "sha256": "d8b796371bf3b40324a1c6249fcb01d917418edcc89042f1e43bc48855828912",
+  "bytes": 5285569,
   "view": {
     "id": "roots.test",
     "tick": 0,
@@ -37,10 +37,10 @@
   "madeWith": {
     "file": "out/work/stills/view-roots.test-film-2720x1530.json",
     "record": {
-      "made": "2026-12-04T13:37:28.182Z",
+      "made": "2026-12-04T15:07:01.258Z",
       "code": {
-        "commit": "ab42155aa517cf5cd474cae6a7100e6658d36c09",
-        "commitDirty": false,
+        "commit": "3be7989f6ef2e291a55748a8e444ae3dd3d3c8f7",
+        "commitDirty": true,
         "config": "e0c40bb9101437d7e37309444fcde0830652ed0e3332bedcfe496f23e262b607",
         "layout": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
         "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
@@ -78,7 +78,7 @@
         "cpus": 4,
         "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
         "memoryGb": 8.3,
-        "freeMemoryGb": 6.6,
+        "freeMemoryGb": 6.5,
         "node": "v20.20.2"
       },
       "seed": 1936,
@@ -1467,14 +1467,14 @@
       ],
       "what": "one view of the world, in the state the view names",
       "file": "out/work/stills/view-roots.test-film-2720x1530.png",
-      "sha256": "26490e4daea7de1c0daa9b4e85cd790dedcfc699b58f3040fc637440a3b37bce",
-      "pixelSha256": "3d5c9a25af9237bb1d3a916467f9e53901e25f80fccb099d428fed895f42d589",
+      "sha256": "d8b796371bf3b40324a1c6249fcb01d917418edcc89042f1e43bc48855828912",
+      "pixelSha256": "6730d0f2ae80dd3f2c94861cab1bd45befc44289127a8b31b7793391c0a0fad2",
       "width": 2720,
       "height": 1530,
       "tier": "film",
       "diagnostic": null,
-      "seconds": 356.633,
-      "loadSeconds": 1.408,
+      "seconds": 293.259,
+      "loadSeconds": 1.368,
       "drawn": {
         "kind": "still",
         "view": "roots.test",
@@ -1579,7 +1579,7 @@
         "ofState": true
       },
       "drawnBy": {
-        "commit": "ab42155aa517cf5cd474cae6a7100e6658d36c09",
+        "commit": "84724bd8b84bf6211f75dc9f96172545955818c7",
         "changed": false,
         "tools": {
           "files": 66,

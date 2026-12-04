@@ -4,7 +4,9 @@
 // How it moves is performer.moves in the config: eyes and head lead before the body turns, turns ease in and
 // out, a small rise and fall with each step, hands reach in curves and settle, a pause never frozen.
 import type { HandName, Pose, Shape, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
-import { floorAt, makeState, movingOf, standAt, stepState } from '../walk/state.ts';
+import { floorAt, makeState, movingOf, slotOf, standAt, stepState } from '../walk/state.ts';
+import { HANDS } from '../hands/numbers.ts';
+import type { HandsSlot } from '../hands/slot.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, topOf, turned } from '../walk/geometry.ts';
 import * as walkTiming from '../walk/timing.ts';
 import { handAtRest, turnOf, type HandRestKeys } from '../capture/hand-rest.ts';
@@ -79,7 +81,7 @@ export class Performer {
   /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
   paceNow = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
-  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' }[] } | null = null;
+  wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
   private way: [number, number][] = [];
@@ -181,6 +183,17 @@ export class Performer {
     const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z) && topOf(w.shape) > floor).map((w) => topOf(w.shape));
     return tops.length > 0 ? Math.max(...tops) : null;
+  }
+
+  /** The thing both of his hands carry, and the tick from which they have carried it without a break; null while they carry none together. Kept at every tick. */
+  holding: { id: string; from: number } | null = null;
+
+  /** The thing that both of his hands carry at this tick (the stone disc, carried before his chest), by its id; null where they carry none together, and where the state has no hands at all (a world played without them). */
+  carried(): string | null {
+    if (!(HANDS in this.state.slots)) return null;
+    const hands = slotOf<HandsSlot>(this.state, HANDS).hands;
+    const id = hands[HAND_NAMES[0]].holds;
+    return id !== null && HAND_NAMES.every((name) => hands[name].holds === id) ? id : null;
   }
 
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */
@@ -385,6 +398,11 @@ export class Performer {
     const w = this.state.walker;
     const cfg = this.world.sources.config.walk as typeof this.world.sources.config.walk & { stepLengthM: number };
     const t = this.seconds;
+
+    // Since when both of his hands carry the thing they carry.
+    const carried = this.carried();
+    if (carried === null) this.holding = null;
+    else if (this.holding === null || this.holding.id !== carried) this.holding = { id: carried, from: this.state.tick };
 
     // A floor that moves under his feet carries what he walks to with it: the points of his way are places on that floor.
     const under = movingOf(this.world, this.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
