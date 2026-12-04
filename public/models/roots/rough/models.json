@@ -20,9 +20,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1404,
-   "bytes": 79980,
-   "sha256": "2d3c6438c222e0577a35185193428497e8e9fd53c2aa7db6554c88efb665c229"
+   "triangles": 2376,
+   "bytes": 134200,
+   "sha256": "05e478c02d48d309ce8cfca04b6fe6f070b88414e13060c2bdf685dd8f7b53f8"
   },
   {
    "part": "roots.broken-edge-near-hole-in-the-roof",
@@ -131,9 +131,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 13389,
-   "bytes": 910796,
-   "sha256": "e6c22c6d8f1d7611c3f27db08dcdbaa10d62207fbf164dc6e0f8b3d67a65e115"
+   "triangles": 33263,
+   "bytes": 2497204,
+   "sha256": "4223ba1c53abf31f6d01748012881fb128dca639d30d7a113ef7f9a95f5d78b7"
   },
   {
    "part": "roots.hanging-roots-thick-near-left",
@@ -189,11 +189,12 @@
    "part": "roots.murals-on-the-right-wall",
    "file": "murals-on-the-right-wall.glb",
    "materials": [
+    "mural-paint",
     "ripple-ring-carved-stone"
    ],
-   "triangles": 4042,
-   "bytes": 160428,
-   "sha256": "5435a1ce0507cf42e776a4ca46aa8bf968131bc152d3f1c4404629ba3f9e2c91"
+   "triangles": 5498,
+   "bytes": 432760,
+   "sha256": "379a026c1760880d7ceaa64a3d242da5223929d786e8d6712e37534958965e46"
   },
   {
    "part": "roots.right-wall-lower",
@@ -242,8 +243,8 @@
     "hanging-root-curtain"
    ],
    "triangles": 857,
-   "bytes": 53792,
-   "sha256": "aa2daf159daa4c1b23b35fac8e0d40264c6c3d974d766e27cf8240ea632d815d"
+   "bytes": 53788,
+   "sha256": "74509b152891ccff4a4be6638e8f2333e58420e1e7701c8206a723cf63fc78d4"
   },
   {
    "part": "roots.roots-through-near-hole-in-the-roof",
@@ -426,14 +427,24 @@
    "sha256": "db6aaa3b0510e050fb88bdcdd78be7f758f94a520104173cd93e8170c2186838"
   },
   {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "file": "veil-of-web-hole-in-the-roof-above-the-webs.glb",
+   "materials": [
+    "spider-web"
+   ],
+   "triangles": 793,
+   "bytes": 45772,
+   "sha256": "f577d657d9ba128f76f17622cb34294881fed0b0825608e27d43ab763d9bd127"
+  },
+  {
    "part": "roots.web-sheets-on-the-left-wall",
    "file": "web-sheets-on-the-left-wall.glb",
    "materials": [
     "spider-web"
    ],
-   "triangles": 1994,
-   "bytes": 108004,
-   "sha256": "833edd3ee589bfabd81402322eb1de5a1e1829c139bbf5f3c5685daba81046e6"
+   "triangles": 1766,
+   "bytes": 81212,
+   "sha256": "36703e70cb06f1d14f38b76438f48135dc481e9178c742b1622e638a2af02b56"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -442,13 +453,28 @@
     "leaf-litter",
     "spider-web"
    ],
-   "triangles": 4760,
-   "bytes": 237520,
-   "sha256": "03811120260f5293fb2339ef2824927d4f7c5a603f1b8944f2dd564cf19e257a"
+   "triangles": 4272,
+   "bytes": 189060,
+   "sha256": "aba83ac8a927c0aae036495d45cee7690a0fde3b3f727e1b7ebbb1249f5d7dd7"
+  }
+ ],
+ "held": [
+  {
+   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
+   "file": "pale-mushrooms-at-the-foot-of-the-roots.glb",
+   "materials": [
+    "pale-fungus"
+   ],
+   "triangles": 420,
+   "bytes": 23204,
+   "sha256": "cbb5b0ba772aac82e72f436636884d8adbb8abba9fa60a0be8093dc1f5dcff69",
+   "waitsFor": [
+    "pale-fungus"
+   ]
   }
  ],
  "maps": {},
- "triangles": 142376,
+ "triangles": 164755,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -526,6 +552,21 @@
    ]
   },
   {
+   "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+   "name": "Veil of web: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -1.1527,
+    4.9954,
+    -27.2484
+   ],
+   "max": [
+    1.1036,
+    6.7996,
+    -26.2502
+   ]
+  },
+  {
    "part": "roots.arched-head-way-on-behind-the-webs",
    "name": "Arched head: Way on behind the webs",
    "at": "Far wall, above the way on",
@@ -571,21 +612,6 @@
    ]
   },
   {
-   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
-   "name": "Broken edge: Hole in the roof above the webs",
-   "at": "Hole in the roof above the webs",
-   "min": [
-    -0.7092,
-    5.7599,
-    -28.0102
-   ],
-   "max": [
-    0.7075,
-    6.9649,
-    -26.1935
-   ]
-  },
-  {
    "part": "roots.broken-edge-near-hole-in-the-roof",
    "name": "Broken edge: Near hole in the roof",
    "at": "Near hole in the roof",
@@ -598,6 +624,21 @@
     0.7073,
     6.9739,
     -21.0474
+   ]
+  },
+  {
+   "part": "roots.broken-edge-hole-in-the-roof-above-the-webs",
+   "name": "Broken edge: Hole in the roof above the webs",
+   "at": "Hole in the roof above the webs",
+   "min": [
+    -0.6886,
+    6.5165,
+    -27.9847
+   ],
+   "max": [
+    0.6869,
+    6.884,
+    -26.2145
    ]
   },
   {
@@ -620,25 +661,96 @@
    "name": "Roots through: Hole in the roof above the webs",
    "at": "Hole in the roof above the webs",
    "min": [
-    -0.6714,
+    -0.6388,
     5.0481,
-    -27.9409
+    -27.871
    ],
    "max": [
-    0.6866,
+    0.5673,
     7.1891,
-    -26.2274
+    -26.3887
+   ]
+  },
+  {
+   "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
+   "name": "Pale mushrooms at the foot of the roots",
+   "at": "Floor slabs",
+   "waitsFor": "pale-fungus",
+   "groups": [
+    {
+     "where": "the left wall's foot, among the flares of the thick near-left trunks",
+     "min": [
+      -1.8359,
+      -0.0098,
+      -15.9939
+     ],
+     "max": [
+      -1.6296,
+      0.0974,
+      -15.5015
+     ]
+    },
+    {
+     "where": "the near left, where the roots' feet end on the floor",
+     "min": [
+      -1.8817,
+      -0.0075,
+      -14.1017
+     ],
+     "max": [
+      -1.4967,
+      0.1146,
+      -13.7541
+     ]
+    },
+    {
+     "where": "the right wall's foot, at the foot of the roots that hang before the murals",
+     "min": [
+      1.623,
+      -0.0006,
+      -17.0404
+     ],
+     "max": [
+      2.1109,
+      0.0784,
+      -16.7664
+     ]
+    },
+    {
+     "where": "the near right corner, at the wall's foot",
+     "min": [
+      1.795,
+      -0.0095,
+      -14.3644
+     ],
+     "max": [
+      2.0775,
+      0.0912,
+      -14.2147
+     ]
+    }
+   ],
+   "min": [
+    -1.8817,
+    -0.0098,
+    -17.0404
+   ],
+   "max": [
+    2.1109,
+    0.1146,
+    -13.7541
    ]
   }
  ],
  "stone": {
   "solids": 25,
-  "blocks": 1114,
+  "blocks": 1142,
   "leftOpen": [
    "Gap high in the right wall",
    "Near hole in the roof",
    "Hole in the roof above the webs"
   ],
+  "paving": 182,
   "roots": {
    "solids": 4,
    "roots": 353
@@ -648,21 +760,119 @@
    "strands": 158
   },
   "litter": {
-   "pieces": 702
+   "pieces": 3968,
+   "leavesAtTheFeet": 1000,
+   "twigs": 209,
+   "heaps": 21,
+   "leavesInHeaps": 2142,
+   "feet": [
+    [
+     -2.4,
+     -16.5,
+     -1.0,
+     -14.0
+    ],
+    [
+     1.7,
+     -17.6,
+     2.4,
+     -14.6
+    ],
+    [
+     -2.5,
+     -19.0,
+     -1.9,
+     -16.5
+    ],
+    [
+     1.9,
+     -18.6,
+     2.5,
+     -17.25
+    ],
+    [
+     1.6,
+     -19.9,
+     2.2,
+     -19.1
+    ],
+    [
+     -2.5,
+     -22.5,
+     -1.9,
+     -19.8
+    ],
+    [
+     -2.2,
+     -19.9,
+     -1.6,
+     -19.1
+    ]
+   ]
   },
   "webs": {
-   "cells": 2080,
-   "threads": 110,
-   "leaves": 20
+   "cells": 2534,
+   "cut": 907,
+   "threads": 56,
+   "leaves": 20,
+   "coverMean": 0.2958
+  },
+  "veil": {
+   "cells": 285,
+   "cut": 192,
+   "threads": 24,
+   "halfTopM": 0.66,
+   "halfFootM": 1.15,
+   "widerFromY": 5.545
   },
   "murals": {
    "stones": 3,
-   "paint": "not made: no surface in the look file for \"Mural paint, red and white on stone\""
+   "paint": {
+    "surface": "mural-paint",
+    "triangles": 1456,
+    "order": [
+     "Ring under the surface",
+     "Ring, right wall far head (half in the water)",
+     "Ring, back wall right head",
+     "Ring, back wall left head"
+    ],
+    "waterLineUpM": 0.0454,
+    "signs": [
+     {
+      "ring": "Ring under the surface",
+      "turn": 1,
+      "dots": 1,
+      "rightM": -0.0011,
+      "upM": -0.18
+     },
+     {
+      "ring": "Ring, right wall far head (half in the water)",
+      "turn": 2,
+      "dots": 2,
+      "rightM": 0.3,
+      "upM": 0.0454
+     },
+     {
+      "ring": "Ring, back wall right head",
+      "turn": 3,
+      "dots": 3,
+      "rightM": 0.2118,
+      "upM": 0.18
+     },
+     {
+      "ring": "Ring, back wall left head",
+      "turn": 4,
+      "dots": 4,
+      "rightM": -0.3,
+      "upM": 0.18
+     }
+    ]
+   }
   },
   "farEnd": {
    "archStones": 11,
    "jambStones": 6,
-   "rimStones": 30,
+   "rimStones": 39,
    "archClearM": 3.353,
    "openM2": 5.535,
    "openX": [
@@ -672,6 +882,11 @@
    "openZ": [
     -28.0,
     -21.05
+   ],
+   "roundStones": 22,
+   "roundY": [
+    6.521,
+    6.879
    ]
   },
   "holeRoots": {
@@ -679,7 +894,121 @@
    "roots": 47,
    "notMade": 4,
    "leastOverFloorM": 3.387,
-   "longestM": 3.743
+   "longestM": 3.743,
+   "broughtIn": 18
+  },
+  "mushrooms": {
+   "mushrooms": 10,
+   "groups": 4,
+   "acrossM": [
+    0.0885,
+    0.1911
+   ],
+   "sizes": 10,
+   "pointsOfOtherPartsInside": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stand": [
+    {
+     "at": [
+      -1.7759,
+      -0.002,
+      -15.563
+     ],
+     "acrossM": 0.1442,
+     "tallM": 0.0727
+    },
+    {
+     "at": [
+      -1.722,
+      -0.0098,
+      -15.7601
+     ],
+     "acrossM": 0.1608,
+     "tallM": 0.1072
+    },
+    {
+     "at": [
+      -1.7839,
+      -0.0098,
+      -15.9428
+     ],
+     "acrossM": 0.1256,
+     "tallM": 0.0715
+    },
+    {
+     "at": [
+      -1.6556,
+      -0.0075,
+      -14.0297
+     ],
+     "acrossM": 0.1861,
+     "tallM": 0.0945
+    },
+    {
+     "at": [
+      -1.534,
+      -0.0075,
+      -13.8079
+     ],
+     "acrossM": 0.0885,
+     "tallM": 0.0382
+    },
+    {
+     "at": [
+      -1.7751,
+      -0.0044,
+      -13.8152
+     ],
+     "acrossM": 0.1911,
+     "tallM": 0.1189
+    },
+    {
+     "at": [
+      1.6753,
+      -0.0006,
+      -17.0066
+     ],
+     "acrossM": 0.0948,
+     "tallM": 0.0507
+    },
+    {
+     "at": [
+      2.0491,
+      -0.0006,
+      -16.8163
+     ],
+     "acrossM": 0.1097,
+     "tallM": 0.0789
+    },
+    {
+     "at": [
+      1.8578,
+      -0.0084,
+      -14.284
+     ],
+     "acrossM": 0.1327,
+     "tallM": 0.0709
+    },
+    {
+     "at": [
+      2.0077,
+      -0.0095,
+      -14.2858
+     ],
+     "acrossM": 0.1732,
+     "tallM": 0.0999
+    }
+   ]
   }
  }
 }

@@ -422,8 +422,7 @@ describe('the masks of a surface', () => {
       m.onBeforeCompile(got as never, null as never);
       return got;
     };
-    // A look file with a least distance of the carried light compiles its own program: the key says so.
-    const least = look.lantern.leastM > 0 ? '-least' : '';
+    // The carried light's least distance compiles no program of its own: it rides on the light (./surfaces.ts, leastDecayOf).
     const facts = { seed: config.seed, waterY: 0, pass };
     const carried = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 > 0);
     const standing = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 === 0);
@@ -435,7 +434,7 @@ describe('the masks of a surface', () => {
       expect(got.vertexShader, n).toMatch(/vLookOwn = position \* vec3\(length\(modelMatrix\[0\]\.xyz\), length\(modelMatrix\[1\]\.xyz\), length\(modelMatrix\[2\]\.xyz\)\);/);
       expect(got.vertexShader, n).toMatch(/vLookGrain = normalize\(tangent\.xyz\);/);
       expect(got.fragmentShader, n).toMatch(/#define LOOK_OWN_SPACE/);
-      expect(m.customProgramCacheKey()).toBe(`look-surface-tangent-own${least}`);
+      expect(m.customProgramCacheKey()).toBe(`look-surface-tangent-own`);
     }
     // A standing shape: by the world. The same surface on a mesh that a skeleton bends: by the shape.
     const still = surfaceMaterial(standing[0], look, facts, 'tangent');
@@ -443,10 +442,10 @@ describe('the masks of a surface', () => {
     expect(stillGot.vertexShader).not.toMatch(/vLookOwn/);
     expect(stillGot.vertexShader).toMatch(/vLookGrain = normalize\(mat3\(modelMatrix\) \* tangent\.xyz\);/);
     expect(stillGot.fragmentShader).not.toMatch(/#define LOOK_OWN_SPACE/);
-    expect(still.customProgramCacheKey()).toBe(`look-surface-tangent${least}`);
+    expect(still.customProgramCacheKey()).toBe(`look-surface-tangent`);
     const bent = surfaceMaterial(standing[0], look, facts, 'tangent', null, true);
     expect(compiled(bent).fragmentShader).toMatch(/#define LOOK_OWN_SPACE/);
-    expect(bent.customProgramCacheKey()).toBe(`look-surface-tangent-own${least}`);
+    expect(bent.customProgramCacheKey()).toBe(`look-surface-tangent-own`);
     // The grain alone goes with the shape: the water line is still found by the place in the world, before the swap.
     const body = stillGot.fragmentShader;
     expect(body).toMatch(/#ifdef LOOK_OWN_SPACE\s*(\/\/[^\n]*\n\s*)*sfP = vLookOwn;\s*#endif/);

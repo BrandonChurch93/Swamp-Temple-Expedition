@@ -50,6 +50,13 @@ export function yawOf(q: Quat): number {
 }
 
 /** The top of a shape. */
+/** The length of a line of points seen from above, in metres. */
+export function lineLengthM(line: readonly (readonly number[])[]): number {
+  let m = 0;
+  for (let i = 1; i < line.length; i++) m += Math.hypot(line[i][0] - line[i - 1][0], line[i][2] - line[i - 1][2]);
+  return m;
+}
+
 export const topOf = (s: Shape): number => (s.kind === 'box' ? s.centre[1] + s.size[1] / 2 : s.centre[1] + s.heightM / 2);
 /** The underside of a shape. */
 export const bottomOf = (s: Shape): number => (s.kind === 'box' ? s.centre[1] - s.size[1] / 2 : s.centre[1] - s.heightM / 2);

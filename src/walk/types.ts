@@ -137,6 +137,13 @@ export interface MechanismRow {
    * step (./contract.ts), and the walk gives none of them at the act.
    */
   cuesLater?: true;
+  /**
+   * Its cues are given by the unit's system, each at the tick and the place of an event of its own, as often as
+   * that happens (what falls in the escape: a block that breaks on the floor, a root that snaps overhead), by `cue`
+   * of the step (./contract.ts), and the walk gives none of them at the act. Unlike `cuesLater`, none of them is a
+   * moment the route waits for: whether one falls in a walk, and how often, is the system's.
+   */
+  cuesAtEvents?: true;
   open?: OpenMark;
 }
 
@@ -189,8 +196,22 @@ export interface BeatRow {
   area: string;
   /** What sets it off: an act, or the walker coming to a state. */
   on: { act: string } | { state: string };
+  /**
+   * Where a beat on a state begins later than the coming to it: what it waits for in that state and how it then
+   * goes, in words. Its cues fall then, given by the creature's own code (the two alligators of the escape, which
+   * lie at their rests until the wave is in sight from the boat: ./scatter.ts).
+   */
+  then?: string;
   /** The cues of the sound list that the beat sets off, by their ids there. */
   cues?: string[];
+  /**
+   * On a beat that an act sets off: the beat begins at a moment of the creature's, which may lie before the act or
+   * after it (the spider's stand-off, which begins as its strike ends, whether the walker has stepped back by then
+   * or not). The creature's own code gives its cues then, from its body, once each time the beat begins, by `cue`
+   * of the step (./contract.ts), and the walk gives none of them at the act. The row keeps the cues by their ids:
+   * the creature's code reads them there.
+   */
+  cuesLater?: true;
   /** How long the beat lasts, in seconds, where the config gives it a length (addendum 006, rule 11). */
   lastsSeconds?: number;
   open?: OpenMark;

@@ -21,7 +21,7 @@ import things from './things.json';
 /** A built thing of the hands: a key of hands.build.toolModels and of ./things.json. */
 export type BuiltThing = 'blade' | 'sheath' | 'light';
 
-interface ThingRecord { nodes: string[]; materials: string[]; boxM: { min: number[]; max: number[] } }
+interface ThingRecord { nodes: string[]; materials: string[]; boxM: { min: number[]; max: number[] }; ring?: { wireM: number; outerM: number; innerM: number } }
 const THINGS = things.things as Record<BuiltThing, ThingRecord>;
 
 const HALF = Math.SQRT1_2;
@@ -39,6 +39,13 @@ export function thingFile(world: World, thing: BuiltThing): string {
 export function thingBox(thing: BuiltThing): { min: Vec3; max: Vec3 } {
   const box = THINGS[thing].boxM;
   return { min: [box.min[0], box.min[1], box.min[2]], max: [box.max[0], box.max[1], box.max[2]] };
+}
+
+/** The ring of wire a built thing hangs by, as the bake made it and the hand-in wrote it (./things.json): how thick its wire is, and how wide the ring is outside and inside. It stands in the plane of the file's x and y, its top the top of the file's box. */
+export function thingRing(thing: BuiltThing): { wireM: number; outerM: number; innerM: number } {
+  const ring = THINGS[thing].ring;
+  if (!ring) throw new Error(`./things.json holds no ring of wire for the thing ${thing}`);
+  return { wireM: ring.wireM, outerM: ring.outerM, innerM: ring.innerM };
 }
 
 /** The names of the materials a built thing's file wears, as the hand-in read them from the file. */

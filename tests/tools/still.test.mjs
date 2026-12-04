@@ -25,7 +25,7 @@ const RESTING = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [1.7
 const AT_HEAD = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [...HEAD] }, other: { p: [...HEAD] } } } };
 
 /** A stand-in for tools/lib/capture.mjs. `state` is what the page's state() gives. `lacks` is what the page says each preset lacks: { preset: line }; a preset not in it is built. */
-function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null } = {}) {
+function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null } = {}) {
   const calls = [];
   const sessions = [];
   const drawnOf = (session) => ({ png: Buffer.from(`pixels of ${session.scene}`), sha256: 'a'.repeat(64), pixelSha256: 'b'.repeat(64), seconds: 0, width: session.width, height: session.height, record: { samples: 1, standIn: true } });
@@ -37,7 +37,8 @@ function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null }
       const drawn = query.scene === WORLD_ADDRESS.scene;
       const session = {
         scene: drawn ? WORLD_ADDRESS.scene : 'testscene', width, height, closed: false, loadSeconds: 0,
-        page: { evaluate: async (fn) => { calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : 'other' }); return state; } },
+        // What the page says its picture is drawn from (testscene.parts()) where a test hands a list in; the state for every other ask, as before.
+        page: { evaluate: async (fn) => { const list = parts !== null && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? parts : state; } },
         info: {
           presets: [START_PRESET, ...units].map((name) => ({ name })),
           world: { drawn, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } },
@@ -239,6 +240,51 @@ describe('npm run still -- --scene world --view <view>', () => {
     const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
     expect(made.record.view).toMatchObject({ state, camera: null });
     expect(lines.join('\n')).toContain('from the walker\'s eyes (the page has no camera for this view)');
+  });
+
+  it('says of a view that names a place that the still is from a walker\'s eyes at that place, never that the page has no camera', async () => {
+    // The record as the page writes it for a view with a place (src/capture/interface.ts, still): no camera, and the walker who stands there.
+    const place = { p: [-1.8, 21.05], lookAt: [-3.4, 1.9, 19.5], standing: { x: -1.8, z: 21.05, yawDeg: 45.909380449199126 }, feet: [-1.8, 0, 21.05] };
+    const page = pageOf({ stillSays: says({ camera: null, place }) });
+    const lines = [];
+    const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
+    expect(made.record.view).toMatchObject({ state, camera: null, place: { x: -1.8, z: 21.05, yawDeg: 45.909380449199126, lookAt: [-3.4, 1.9, 19.5] } });
+    expect(lines.join('\n')).toContain('from the eyes of a walker who stands at the place the view names (x -1.8, z 21.05, facing 45.91 degrees), looking at the point [-3.4,1.9,19.5]');
+    expect(lines.join('\n')).not.toContain('the page has no camera for this view');
+    // A place with no point to look at: straight ahead.
+    const ahead = pageOf({ stillSays: says({ camera: null, place: { ...place, lookAt: null } }) });
+    const aheadLines = [];
+    await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: ahead, say: (line) => aheadLines.push(line) });
+    expect(aheadLines.join('\n')).toContain('facing 45.91 degrees), looking straight ahead');
+  });
+
+  it('says the world is drawn grey only where the page\'s list names no built thing; where it names some, it counts both, in the line and in the record', async () => {
+    const unit = units[0];
+    const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, ball: null }];
+    const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, ball: null }];
+    const whole = 'STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
+    const ask = async (parts, more = {}) => {
+      const page = pageOf({ stillSays: says({ standIn: true, ...more }), parts });
+      const lines = [];
+      const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
+      return { text: lines.join('\n'), things: made.record.things, page };
+    };
+    const allGrey = await ask(grey);
+    expect(allGrey.text).toContain(whole);
+    expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtLeftOut: null });
+    expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+    const both = await ask(mixed, { modelsLeftOut: [{ file: 'a/rope.glb', why: 'a file that failed' }] });
+    expect(both.text).not.toContain(whole);
+    expect(both.text).toContain('STAND-IN in part: the list the picture is drawn from names 4 built models of 2 parts, and 3 stand-in pieces of 2 parts drawn grey beside them, which stand in for what is not built yet. 1 built model the list names is left out of the picture (modelsLeftOut in the record).');
+    expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+    const allBuilt = await ask(mixed.slice(2), { modelsLeftOut: [] });
+    expect(allBuilt.text).not.toContain('STAND-IN');
+    expect(allBuilt.text).toContain('No stand-in piece is in the list the picture is drawn from: it names 4 built models of 2 parts.');
+    // A page that gives no list: grey is not claimed of the whole world, and the record says null.
+    const noList = await ask(null);
+    expect(noList.text).not.toContain(whole);
+    expect(noList.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
+    expect(noList.things).toBe(null);
   });
 
   it('writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state\'s', async () => {

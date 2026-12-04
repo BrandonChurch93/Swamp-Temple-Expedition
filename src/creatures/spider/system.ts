@@ -16,6 +16,9 @@
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
 //              again by itself and strikes again; the cues of those beats are then set off from here.
+//              The cues of the stand-off have one sender, this system: once, from its body, at the tick each
+//              stand-off begins, however it began (kit/addenda/006, C13; the lead's ruling n2350 of Dec 4,
+//              2026). The table's row of the step back sets off none of them.
 //   flinches   the act `light spider`, which this system reports: the lantern held up to it while it is reared.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
 //
@@ -205,8 +208,9 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
     case 'strike': {
       if (slot.catches && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
       if (t < n.strikeTicks) return now;
-      // A strike the table did not carry (no step back went with it) sets off the stand-off's cues from here.
-      if (slot.catches) cue(ctx, SPIDER_DOES.standsOff, pose.p);
+      // The stand-off begins: its cues, once, from the body, whoever began the strike (the table's step back or
+      // the spider itself) and whenever the step back came (kit/addenda/006, C13; the lead's ruling n2350).
+      cue(ctx, SPIDER_DOES.standsOff, pose.p);
       return begin(now, 'standOff', tick, n);
     }
     case 'standOff': {

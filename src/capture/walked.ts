@@ -1,7 +1,7 @@
 // The seam to the one state, filled from src/walk/ (./world.ts): the state is made by makeState and stepped by
 // stepState, the inputs of a tick are the walk's TickInputs and no other type, and the things to draw come from
 // the folders' draw.ts files (src/core/draw.ts). Nothing here knows a device or draws a pixel.
-import { turnAboutY, type DrawThing, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3 } from '../core/draw.ts';
+import { markFaultsOf, turnAboutY, type DrawThing, type FolderDrawing, type PlanPoint, type StandInShape, type Vec3, type WaterMark } from '../core/draw.ts';
 import { MAKE_LOOK, type LookFacts, type LookHook } from '../core/look-hook.ts';
 import type { ViewCameras } from '../core/view-camera.ts';
 import type { ColliderPicture } from '../core/standins.ts';
@@ -246,8 +246,20 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         if (at !== null && !(Array.isArray(at) && at.length === 3 && at.every((n) => typeof n === 'number' && Number.isFinite(n)))) throw new Error(`The drawing of the slot "${d.slot}" hands over a place of the carried light that is neither three numbers nor null at tick ${state.tick}.`);
         carried = at === null ? null : [at[0], at[1], at[2]];
       }
+      // The marks on the water: what each folder that moves something through it says of this part of the state, one
+      // folder's after the other in the folders' own order. The engine keeps none from one picture to the next, so the
+      // picture of a tick is the same alone and inside a take. No folder has the member: no field.
+      let marks: WaterMark[] | undefined;
+      for (const d of drawings) {
+        if (typeof d.marks !== 'function') continue;
+        const list = d.marks(slots[d.slot], state.tick, world);
+        const faults = markFaultsOf(list, state.tick, units);
+        if (faults.length) throw new Error(`The drawing of the slot "${d.slot}" hands over marks on the water the drawing contract finds fault in at tick ${state.tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`);
+        marks = [...(marks ?? []), ...list.map((m): WaterMark => ({ part: m.part, unit: m.unit, at: [m.at[0], m.at[1], m.at[2]], bornTick: m.bornTick, strength: m.strength, ...(m.headingDeg === undefined ? {} : { headingDeg: m.headingDeg }), ...(m.speedMps === undefined ? {} : { speedMps: m.speedMps }) }))];
+      }
       return {
         ...(carried === undefined ? {} : { carriedLight: carried }),
+        ...(marks === undefined ? {} : { waterMarks: marks }),
         ...(carried === undefined || carriedBy === undefined ? {} : { carriedBy }),
         ...(leave?.hands ? { handsLeftOut: { parts: partsOfSlots(ofHands, handsSlots).sort(), words: ofHands.flatMap((e) => e.list).filter((thing) => thing.is === 'words').length, waiting: partsOfSlots(kept, handsSlots).sort() } } : {}),
         tick: state.tick,
