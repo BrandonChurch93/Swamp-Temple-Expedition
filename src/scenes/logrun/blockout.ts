@@ -5,7 +5,7 @@
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
 import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
-import type { Floor, Ground, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
+import type { Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
@@ -285,6 +285,26 @@ export function joinStandIn(unit: string, join: Join): StandIn {
 }
 
 /**
+ * What the floors of the far units are made of, for the walker's steps (src/walk/contract.ts, Floor.ground;
+ * src/walk/steps.ts; the lead's notes n2440, point 4, and n2460, point 1, of Dec 4, 2026). The layout says of none
+ * of these floors what lies on it (its floors are "floor slabs", ledges, steps and paving), so the cue list tells
+ * it (kit/12-SOUND.md, Footsteps by surface): F09 "Wet stone: Causeway and temple floors", and F11 "Stone with
+ * leaf litter and roots: Hall of roots, the heart". Every other row of the steps is picked by the walk itself
+ * (water by its depth, the escape). A unit that is not here hands in floors without a kind.
+ */
+export const GROUND_OF_UNIT: Readonly<Record<string, GroundKind>> = { logrun: 'stone', roots: 'litter', flooded: 'stone', sideroom: 'stone', heart: 'litter' };
+/**
+ * The floors of those units that are of another kind than the rest of their unit, by their names in the layout.
+ * The steps up out of the flooded room and their landing lie in the area of the heart and are stone (the lead's
+ * ruling of Dec 4, 2026, 12:07 PM MT, note n2460: "the temple's passage up out of the flooded room's water";
+ * "F11's litter lies where the heart stands open to the sky, not on steps the water washes").
+ */
+export const GROUND_OF_FLOOR: Readonly<Record<string, readonly { floors: RegExp; ground: GroundKind }[]>> = { heart: [{ floors: /^(Step up to the heart \d+|Passage landing)$/, ground: 'stone' }] };
+/** The kind of one floor of a unit, by its name in the layout or as a joined floor: undefined where the unit names none. */
+export const groundKindOf = (unit: string, floor: string): GroundKind | undefined => GROUND_OF_FLOOR[unit]?.find((row) => row.floors.test(floor))?.ground ?? GROUND_OF_UNIT[unit];
+const withKind = (unit: string, floor: Floor): Floor => { const ground = groundKindOf(unit, floor.id); return ground === undefined ? floor : { ...floor, ground }; };
+
+/**
  * The ground of a unit as the layout gives it: its floors (floors, steps, platforms), its solids (walls, pillars,
  * statues, plinths, rocks, trees, things that stand), its waters, the boxes the layout keeps the walker out of,
  * and the joined floors. What moves is left out: its system hands it over at every tick. Roots, webs and roofs
@@ -296,7 +316,7 @@ export function groundOf(sources: WalkSources, unit: string, places: Place[]): G
   const solids: Solid[] = things.filter((t) => SOLID_KINDS.includes(t.solid.kind)).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
   for (const keep of area.walk_keep_out ?? []) solids.push({ id: keep.name, shape: boxBetween(keep.min, keep.max) });
   const waters: Water[] = things.filter((t) => t.solid.kind === WATER_KIND).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
-  return { floors: [...floorsOf(area), ...joinsOf(sources, unit).map((j) => ({ id: j.id, shape: j.shape }))], solids, waters, places };
+  return { floors: [...floorsOf(area), ...joinsOf(sources, unit).map((j) => ({ id: j.id, shape: j.shape }))].map((floor) => withKind(unit, floor)), solids, waters, places };
 }
 
 /** Every stand-in of a unit: each thing as the layout has it, but for those `over` gives another list for (none: it is gone). */
