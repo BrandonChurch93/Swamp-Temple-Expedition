@@ -74,7 +74,9 @@
     "markM": 0.006,
     "markShare": 0.1,
     "markSize": 0.22,
-    "markTone": 0.8
+    "markTone": 0.8,
+    "level": [0.9495, 1.0319, 1.0812],
+    "levelNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
    "marks": {"between": {"share": 0.8, "tint": [0.7, 0.6, 0.56]}, 
@@ -89,7 +91,7 @@
      ]
     },
     "knuckle": {
-     "share": 0.4,
+     "share": 0.5,
      "tint": [
       0.86,
       0.68,
@@ -138,13 +140,22 @@
       0.66,
       0.8,
       0.9
-     ]
+     ],
+     "tone": {"wide01": 0.34, "share": 0.38, "tint": [0.8, 0.88, 0.93], "armFadeAt": [-0.2, -0.85]},
+     "toneNote": "Hand take 44 (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 5; the fault named by the builder at 10:32 AM MT: the sheet was an even ground with marks drawn hard upon it). In the colour a vein is a wide, soft, faint shade (tone: how wide of its cell, how much of the tint is laid on, the tint) and thins out up the arm: whole from armFadeAt[0] hands behind the wrist toward the hand, gone at armFadeAt[1] (negative is behind the wrist). With the lantern held up the veins stood as a grey net over the whole forearm. share and tint above are no longer read; the height keeps its veins as they were (wide01, rise)."
     },
     "hair": {
      "acrossM": 0.0022,
      "alongM": 0.012,
      "wide01": 0.36,
      "drawn": 0.85,
+     "sets": [{"turnDeg": 13, "long01": 1.0, "drawn": 0.5}, {"turnDeg": -21, "long01": 0.6, "drawn": 0.42}, {"turnDeg": 34, "long01": 0.38, "drawn": 0.3}],
+     "least": 0.2,
+     "thickM": 0.035,
+     "thickFrom": 0.3,
+     "thickTo": 0.7,
+     "thinnest": 0.3,
+     "setsNote": "Hand take 44 (the same note and fault): the hairs stood as even dashes of one length. They are drawn in sets: every hair of a set lies turned by turnDeg from the arm's length and is long01 of alongM long, and drawn of its cells carry a hair; each hair has a strength of its own between least and 1; and the hairs stand thick and thin in patches thickM wide (thinnest of their strength in the thin ones). drawn above is no longer read.",
      "fadeAt": [
       0.1,
       0.45
@@ -171,7 +182,10 @@
       1.07,
       1.05
      ]
-    }
+    },
+    "flush": {"sizeM": 0.11, "from": 0.3, "to": 0.7, "cooler": [0.97, 1.0, 1.01], "redder": [1.07, 0.95, 0.92]},
+    "sun": {"from": 0.1, "to": 0.8, "share": 1.0, "tint": [0.9, 0.86, 0.81]},
+    "groundNote": "Hand take 44 (the same note and fault): wide, soft change in the ground itself, so that the skin is not one even tone where the light washes the marks out. flush: patches sizeM wide go from a cooler to a redder tint. sun: the skin that faces up as the hand lies in its file, palm down (the back of the hand, of the fingers and of the arm), is browner by tint, from where its normal leans up by from to where it leans up by to. The knuckles' share went from 0.4 to 0.5 with them."
    }
   }
  },

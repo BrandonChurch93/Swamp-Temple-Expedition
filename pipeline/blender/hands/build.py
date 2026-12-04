@@ -490,18 +490,33 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', calc('MULTIPLY', mark, 1 - C['markTone']), toned, (C['markTone'],) * 3)
     wideTone = noise(M['mottle']['sizeM'], 1).outputs[0]
     colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(wideTone, M['mottle']['from'], M['mottle']['to']), M['mottle']['darker'], M['mottle']['paler']))
+    F = M['flush']; colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(noise(F['sizeM'], 1).outputs[0], F['from'], F['to']), F['cooler'], F['redder']))          # wide, soft change in the ground itself
+    S = M['sun']; colour = mix('MULTIPLY', calc('MULTIPLY', step(faces.outputs['Z'], S['from'], S['to']), S['share']), colour, S['tint'])          # the back of the hand and of the arm, which the sun has browned
     colour = mix('MULTIPLY', calc('MULTIPLY', under, M['under']['share']), colour, M['under']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', hollow, M['hollow']['share']), colour, M['hollow']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', of('between'), M['between']['share']), colour, M['between']['tint'])          # the sides of two fingers that face each other
     colour = mix('MULTIPLY', calc('MULTIPLY', knuckle, M['knuckle']['share']), colour, M['knuckle']['tint'])
-    colour = mix('MULTIPLY', calc('MULTIPLY', vein, V['share']), colour, V['tint'])
-    R = M['hair']; drawnOut = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(moved.outputs[0], drawnOut.inputs[0]); drawnOut.inputs[1].default_value = (1.0, R['acrossM'] / R['alongM'], 1.0)
-    hairs = node('ShaderNodeTexVoronoi', feature='F1'); link(drawnOut.outputs[0], hairs.inputs['Vector']); hairs.inputs['Scale'].default_value = 1 / R['acrossM']
-    some = node('ShaderNodeSeparateColor'); link(hairs.outputs['Color'], some.inputs[0])
-    hair = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], R['wide01'] * 0.5, R['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - R['drawn'])),
+    VT = V['tone']          # in the colour a vein is a wide soft shade under the skin, and up the arm it is gone: a mask of its own; the height keeps `vein` as it was
+    veinTone = calc('MULTIPLY', calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(ways.outputs['Distance'], 0.0, VT['wide01'])), step(noise(V['breakM'], 1).outputs[0], V['breakFrom'], V['breakTo'])),
+                calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(V['fadeAt'][0]), m(V['fadeAt'][1]))), calc('SUBTRACT', 1.0, calc('MULTIPLY', under, V['lessUnder'])))),
+                step(at.outputs['Y'], m(VT['armFadeAt'][1]), m(VT['armFadeAt'][0])))
+    colour = mix('MULTIPLY', calc('MULTIPLY', veinTone, VT['share']), colour, VT['tint'])
+    R = M['hair']
+    def hairs_of(way):          # one set of hairs: every hair of it lies at the set's turn and is as long as the set says; which are drawn and how strong each is, is the cell's own
+        turned = node('ShaderNodeVectorRotate', rotation_type='Z_AXIS'); link(moved.outputs[0], turned.inputs['Vector']); turned.inputs['Angle'].default_value = math.radians(way['turnDeg'])
+        drawnOut = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(turned.outputs[0], drawnOut.inputs[0]); drawnOut.inputs[1].default_value = (1.0, R['acrossM'] / (R['alongM'] * way['long01']), 1.0)
+        hairs = node('ShaderNodeTexVoronoi', feature='F1'); link(drawnOut.outputs[0], hairs.inputs['Vector']); hairs.inputs['Scale'].default_value = 1 / R['acrossM']
+        some = node('ShaderNodeSeparateColor'); link(hairs.outputs['Color'], some.inputs[0])
+        strong = calc('ADD', R['least'], calc('MULTIPLY', some.outputs[1], 1 - R['least']))
+        return calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], R['wide01'] * 0.5, R['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - way['drawn'])), strong)
+    hair = hairs_of(R['sets'][0])
+    for way in R['sets'][1:]: hair = calc('MAXIMUM', hair, hairs_of(way))
+    thick = calc('ADD', R['thinnest'], calc('MULTIPLY', step(noise(R['thickM'], 1).outputs[0], R['thickFrom'], R['thickTo']), 1 - R['thinnest']))
+    hair = calc('MULTIPLY', calc('MULTIPLY', hair, thick),
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(R['fadeAt'][0]), m(R['fadeAt'][1]))), calc('SUBTRACT', 1.0, under)))          # short hairs along the arm, on its back and its sides, none on the palm's side
     colour = mix('MULTIPLY', calc('MULTIPLY', hair, R['share']), colour, R['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
+    colour = mix('MULTIPLY', 1.0, colour, K['colour']['level'])          # the sheet's mean colour held where it was before the marks changed
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
     os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}
