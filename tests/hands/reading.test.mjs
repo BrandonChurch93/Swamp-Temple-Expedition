@@ -31,6 +31,7 @@ import { HANDS, HAND_NAMES, buildOf } from '../../src/hands/numbers.ts';
 import { gripPoint } from '../../src/hands/places.ts';
 import { lineLengthM, nearestOn, shutSolid, shutWay } from '../../src/hands/messages.ts';
 import { Walk, inRig, sources } from '../../src/hands/testing.ts';
+import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
@@ -141,7 +142,11 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     // The hands rest where a desktop rests them, before and below the eyes, so that the eyes are in neither.
     const eye = config.walk.eyeHeightM;
     const hands = Object.fromEntries(HAND_NAMES.map((hand) => [hand, handHeld(hand, [0, eye, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM })]));
-    const walk = { tick: 0, hands, move: { forward: 1 } };
+    // The walker stands in the boat until it lies at the dock (from tick 0 where no glide is built), then walks:
+    // every way to a reading begins at that frame.
+    const startFrame = frameOf(glideTicks(config));
+    const start = tickOf(startFrame);
+    const walk = { tick: start, hands, move: { forward: 1 } };
     const apartOf = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
     const read = config.messages.readDistanceM;
     const perM = size.width / 2 / Math.tan((config.formats.captureFovDegrees * Math.PI) / 360);
@@ -279,14 +284,14 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const id = `${item.thing}.take`;
       // He walks ahead from the boat until the words are at reading distance from his eyes.
       expect((await load([walk])).presetBuilt).toBe(true);
-      let frame = 0;
+      let frame = startFrame;
       let state = await stateAt(frame);
       const wordsOf = (s) => s.slots[HANDS].messages.find((m) => m.id === id);
       expect(wordsOf(state).showing, id).toBe(true);
       expect(wordsOf(state).text).toBe(item.take);
       expect(apartOf(state.walker.head.p, wordsOf(state).at), `${id} at the start`).toBeGreaterThan(read);
       let step = 0;
-      const bound = frameOf(config.clock.tickHz * config.messages.returnSeconds);
+      const bound = startFrame + frameOf(config.clock.tickHz * config.messages.returnSeconds);
       while (apartOf(state.walker.head.p, wordsOf(state).at) > read && frame < bound) {
         const before = state.walker.head.p;
         frame += 1;
@@ -339,8 +344,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const hand = config.hands.items[item.thing].hand;
       expect(HAND_NAMES).toContain(hand);
       expect((await load([walk])).presetBuilt).toBe(true);
-      let state = await stateAt(0);
-      const bound = config.clock.tickHz * config.messages.returnSeconds;
+      let state = await stateAt(startFrame);
+      const bound = start + config.clock.tickHz * config.messages.returnSeconds;
       while (state.walker.table.at !== tool.foundIn && state.tick < bound) state = await stateAtTick(state.tick + 1);
       expect(state.walker.table.at, id).toBe(tool.foundIn);
       const stand = { tick: state.tick + 1, hands };
@@ -417,10 +422,10 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     expect(way).not.toBeNull();
     let shutWayRecord = null;
     {
-      let state = await (async () => { await load([walk]); return stateAt(0); })();
+      let state = await (async () => { await load([walk]); return stateAt(startFrame); })();
       const steps = [];
       // No longer than the whole of his path takes twice over at a walk.
-      const bound = (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
+      const bound = start + (2 * config.clock.tickHz * route.slice(1).reduce((sum, p, i) => sum + onPlan(p, route[i]), 0)) / config.walk.walkSpeedMps;
       const perFrameM = config.walk.walkSpeedMps / config.clock.captureFps;
       const curtain = shutSolid(node.world);
       expect(curtain, 'the solid that shuts the way').not.toBeNull();
@@ -512,8 +517,8 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const handOf = (item) => config.hands.items[item.thing].hand;
       const toolOfItem = (item) => node.world.table.tools.find((t) => t.id === item.thing);
       expect((await load([walk])).presetBuilt).toBe(true);
-      let state = await stateAt(0);
-      const dockBound = config.clock.tickHz * config.messages.returnSeconds;
+      let state = await stateAt(startFrame);
+      const dockBound = start + config.clock.tickHz * config.messages.returnSeconds;
       while (state.walker.table.at !== toolOfItem(carried[0]).foundIn && state.tick < dockBound) state = await stateAtTick(state.tick + 1);
       expect(state.walker.table.at, pair).toBe(toolOfItem(carried[0]).foundIn);
       const stand = { tick: state.tick + 1, hands };

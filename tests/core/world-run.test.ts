@@ -5,9 +5,12 @@ import { walkSeam } from '../../src/capture/walked.ts';
 import { MODES } from '../../src/capture/interface.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import { checkWritten, drawAll, drawEach, gatherDrawings, gatherRigSlots, partsOfSlots, sceneByDefault, WorldRun, type WrittenInput } from '../../src/capture/world.ts';
-import type { TickInputs, WorldState } from '../../src/walk/contract.ts';
+import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
-import { floorAt, makeWorld, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { partOf } from '../../src/scenes/area.ts';
+import { inside } from '../../src/walk/geometry.ts';
+import { floorAt, makeState, makeWorld, movingOf, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
 import { SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
 import { BOX, smallSources, smallSystem } from './small-world/system.ts';
@@ -255,6 +258,60 @@ describe('the seam over the walk', () => {
     expect(bare.presetLacks(noArea as string)).toMatch(/has no area with a path/);
     expect(small(seam.make(config.seed, units[0])).taken).toBe(true);
     expect(seam.drawings).toEqual(['small']);
+  });
+
+  it('says a preset is built where the walker stands on a floor that moves in the state it makes, with no floor of the ground under it', () => {
+    const real = readWalkSources(ROOT);
+    // A unit with a path of its own, and the place its preset puts the walker.
+    const area = real.layout.areas.find((a) => a.path.length > 0 && Object.hasOwn(real.config.units, a.unit));
+    if (!area) throw new Error('world/layout.json has no area of a unit with a path');
+    const [x, y, z] = area.path[0].p;
+    const none = { floors: [], solids: [], waters: [], places: [] };
+    /** A raft of the test's own: no ground at all, and one floor that moves, laid `awayM` from the preset's place. */
+    const raft = (awayM: number): System<Record<string, never>> => ({
+      name: 'raft',
+      ground: () => none,
+      make: () => ({}),
+      step: (slot) => slot,
+      moving: () => ({ shapes: [], waters: [], floors: [{ id: 'raft.deck', shape: { kind: 'box', centre: [x + awayM, y - 0.1, z], size: [2, 0.2, 2], turnYDeg: 0 } }] }),
+    });
+    const on = walkSeam(makeWorld(real, [raft(0) as System]), [], { roundSides: 12 });
+    expect(floorAt(makeWorld(real, [raft(0) as System]).ground, x, z)).toBe(null);
+    expect(on.presetLacks(area.unit)).toBe(null);
+    expect(on.presetBuilt(area.unit)).toBe(true);
+    // The walker of that state stands on the raft's deck.
+    expect(on.make(real.config.seed, area.unit).walker.feet[1]).toBeCloseTo(y, 9);
+    // The same raft lying elsewhere holds nobody up: not built, and the reason is the floor.
+    const off = walkSeam(makeWorld(real, [raft(50) as System]), [], { roundSides: 12 });
+    expect(off.presetBuilt(area.unit)).toBe(false);
+    expect(off.presetLacks(area.unit)).toMatch(/No folder hands in a floor/);
+  });
+
+  it('keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit\'s `build`)', () => {
+    const real = readWalkSources(ROOT);
+    const site = makeWorld(real, gatherSystems());
+    const seed = real.config.seed;
+    // Every unit whose preset puts the walker on a floor that moves in the state it makes (the boat at the landing,
+    // once the folders hand it in), with the solids of the layout whose floors lie under him there, by name.
+    const riding: { unit: string; names: string[] }[] = [];
+    for (const area of real.layout.areas) {
+      if (area.path.length === 0 || !Object.hasOwn(real.config.units, area.unit)) continue;
+      // Where the state puts his feet: the boat he starts in lies out on the water, not at the path's first point.
+      const state = makeState(site, seed, area.unit);
+      const [x, , z] = state.walker.feet;
+      if (!movingOf(site, state).some((m) => m.moving.floors.some((f) => inside(f.shape, x, z)))) continue;
+      const under = site.ground.floors.filter((f) => inside(f.shape, x, z)).map((f) => f.id);
+      riding.push({ unit: area.unit, names: area.solids.map((s) => s.name).filter((name) => under.includes(partOf(area.unit, name))) });
+    }
+    // The config with those names under `noFloor` of each such unit, beside what the unit lists already.
+    const config = structuredClone(real.config) as typeof real.config;
+    const builds = config.units as unknown as Record<string, { build: { noFloor?: string[] } }>;
+    for (const { unit, names } of riding) builds[unit].build.noFloor = [...new Set([...(builds[unit].build.noFloor ?? []), ...names])];
+    const seam = walkSeam(makeWorld({ ...real, config }, gatherSystems()), [], { roundSides: 12 });
+    for (const { unit } of riding) expect(seam.presetLacks(unit), unit).toBe(null);
+    // As the site stands, with nothing taken off, the same presets are built too.
+    const whole = walkSeam(site, [], { roundSides: 12 });
+    for (const { unit } of riding) expect(whole.presetLacks(unit), unit).toBe(null);
   });
 
   it('hands over the set-back points as presets, by the names the walk gives them, and each makes the state at its point', () => {

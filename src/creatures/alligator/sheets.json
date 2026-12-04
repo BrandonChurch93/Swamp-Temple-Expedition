@@ -17,10 +17,10 @@
       "sizePx": 1024,
       "reliefSizePx": 1024,
       "tileM": [
-        0.1611,
-        0.1781
+        0.4189,
+        0.4631
       ],
-      "reliefM": 0.004,
+      "reliefM": 0.0104,
       "colour": {
         "file": "alligator-hide.colour.png",
         "bytes": 2090422,
