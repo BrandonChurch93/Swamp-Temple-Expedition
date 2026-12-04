@@ -22,8 +22,8 @@ for (const [unit, body] of Object.entries(register.units)) {
   else if (body.file) console.log(`pass  ${unit}: ${body.parts.length} part(s) from ${body.file}`);
 }
 const counts = Object.entries(register.counts).map(([state, n]) => `${n} ${state}`).join(', ');
-// A part that an addendum ended (addendum 012, rule 7): what no kept record can say of the standins view is said, not passed over.
-for (const row of ended?.unknown ?? []) console.log(`UNKNOWN  ${row.id}: it carries the mark \`${settings.endedMark}\`; whether the standins view flags a pixel of it: ${row.why}`);
+// A part that an addendum ended (addendum 012, rule 7): where its mark stands, the line says what was measured.
+for (const row of ended?.lines ?? []) console.log(`pass  \`${settings.endedMark}\` ${row.id}: ${row.says}`);
 writeJson(rootPath('out', 'work', 'parts', 'record.json'), makeRecord('parts', {
   register: settings.register, registerSha256: sha256Of(text), counts: register.counts, waiting: waits, faults, check: Boolean(flags.check), sameAsOnDisk: same, ended,
 }));

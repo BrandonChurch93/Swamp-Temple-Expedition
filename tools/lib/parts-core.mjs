@@ -45,12 +45,20 @@
 // `counts`, and in no state's count. The mark stands only when the addendum named lies in kit/addenda and, under the
 // rule named, holds in double quotes a name that the row's name is or begins with; the commit is one git knows and
 // lies behind the head of the tree; the part's id stands in no file git tracks under the folder of the source but
-// its folder's own list; and the newest kept record of a still of a view of its unit does not hold the part among
-// the stand-ins of the list it was drawn from. Where no such record is kept, that last is UNKNOWN and is said so.
+// its folder's own list; the layout holds no solid of the part's name, and leaves nothing open between the solids
+// that its name names (measured from the layout by code: the stand-in that fills a gap to a wall has no gap to
+// fill); and the newest kept record that lists the stand-ins of its unit (a still of a view in the view's state, or
+// a still of the world at the unit's own preset) does not hold the part among them, and was not drawn before the
+// commit that ends the part. Where no such record is kept the mark does not stand, and the fault names the record
+// that is missing (the lead's ruling of Dec 3, 2026, 7:16 PM MT: UNKNOWN does not let the mark stand).
+
+import { WORLD_ADDRESS } from './preset-core.mjs';
 
 const named = (v) => typeof v === 'string' && v.trim().length > 0;
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const COMMIT = /^[0-9a-f]{7,40}$/;
+/** Two faces of the layout that lie nearer than this, in metres, touch: the layout's numbers are written to the millimetre. */
+const TOUCH_M = 1e-9;
 /** Where the addenda lie (kit/00-README.md, Which file wins). A path of the kit: no key of the config holds it. */
 export const ADDENDA = 'kit/addenda';
 
@@ -69,6 +77,8 @@ export function partsSettings(config) {
     register: text('register'), file: text('file'), folders, handsUnit: text('handsUnit'), methodFile: text('methodFile'),
     madeBy, scriptMade: text('scriptMade'), codeMade: text('codeMade'), marks: from?.marks, endedMark: text('endedMark'),
     keptFolders: Array.isArray(keep) ? keep.filter(named) : [],
+    layout: config?.world?.layout?.path ?? null,
+    areas: isObject(config?.units) ? Object.fromEntries(Object.entries(config.units).map(([unit, body]) => [unit, body?.area ?? null])) : {},
     views: isObject(config?.views) ? Object.fromEntries(Object.entries(config.views).filter(([, view]) => isObject(view) && named(view.unit)).map(([id, view]) => [id, view.unit])) : {},
     units: isObject(config?.units) ? Object.keys(config.units) : [],
     creatures: isObject(config?.creatures) ? Object.keys(config.creatures) : [],
@@ -124,6 +134,57 @@ export function ruleText(addendumText, rule) {
   let to = lines.length;
   for (let i = from + 1; i < lines.length; i += 1) if (/^Rule \d+\./.test(lines[i]) || /^#{1,6} /.test(lines[i])) { to = i; break; }
   return lines.slice(from, to).join('\n');
+}
+
+/** The box of a solid of the layout that stands square to the axes: { min, max }, or null for a turned one or another shape. */
+function boxOf(solid) {
+  const three = (v) => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
+  if (!isObject(solid) || solid.shape !== 'box' || !three(solid.centre) || !three(solid.size) || (solid.turn_y_deg ?? 0) !== 0) return null;
+  return { min: solid.centre.map((c, i) => c - solid.size[i] / 2), max: solid.centre.map((c, i) => c + solid.size[i] / 2) };
+}
+
+/**
+ * What the layout says of an ended part, measured by code and with no browser (the lead's ruling of Dec 3, 2026,
+ * 7:16 PM MT, on addendum 012, rule 7: "no file draws the part or stops a body with it"). `layout` is the parsed
+ * layout, `area` the id of the area of the part's unit (or null). Two things are read:
+ *   - no solid of any area carries the part's name;
+ *   - of the solids of the unit's area whose names stand in the part's name (a stand-in that fills what is open
+ *     between a thing and a wall is named after both), the first named and each other one leave nothing open
+ *     between them: where two boxes overlap on two axes and lie apart on the third, that much is open, and a part
+ *     named after both could still stand there.
+ * Returns { faults, says }: `says` is the line of what was measured.
+ */
+export function layoutSaysOf(row, layout, area) {
+  const faults = [];
+  const areas = Array.isArray(layout?.areas) ? layout.areas.filter(isObject) : [];
+  if (areas.length === 0) return { faults: ['the layout cannot be read, or has no area'], says: 'the layout was not read' };
+  const solidsOf = (a) => (Array.isArray(a.solids) ? a.solids.filter((s) => isObject(s) && named(s.name)) : []);
+  const same = areas.filter((a) => solidsOf(a).some((s) => s.name === row.name));
+  if (same.length) faults.push(`the layout still holds a solid of its name, in area ${same.map((a) => a.id).join(', ')}`);
+  const said = [`no solid of the ${areas.length} areas of the layout carries its name`];
+  const own = areas.find((a) => String(a.id) === String(area));
+  const inName = own ? solidsOf(own).filter((s) => row.name.includes(s.name)).sort((a, b) => b.name.length - a.name.length) : [];
+  // A name that stands inside a longer name that was found is the longer one's word, not a second solid.
+  const found = inName.filter((s, i) => !inName.slice(0, i).some((longer) => longer.name.includes(s.name))).sort((a, b) => row.name.indexOf(a.name) - row.name.indexOf(b.name));
+  if (found.length < 2) said.push(own ? `its name names ${found.length} solid(s) of area ${own.id}, so nothing between two solids was measured` : 'its unit has no one area of the layout, so nothing between two solids was measured');
+  else {
+    const [first, ...others] = found;
+    const a = boxOf(first);
+    for (const other of others) {
+      const b = boxOf(other);
+      if (!a || !b) { said.push(`"${first.name}" and "${other.name}" were not measured: one of them is no box square to the axes`); continue; }
+      const gaps = [0, 1, 2].map((i) => Math.max(a.min[i] - b.max[i], b.min[i] - a.max[i]));
+      const apart = gaps.map((gap, i) => ({ gap, axis: 'xyz'[i] })).filter(({ gap }) => gap > TOUCH_M);
+      if (apart.length === 1 && gaps.filter((gap) => gap < -TOUCH_M).length === 2) {
+        faults.push(`the layout leaves ${apart[0].gap.toFixed(3)} m open along ${apart[0].axis} between "${first.name}" and "${other.name}" in area ${own.id}: a part named after both could still stand there`);
+        said.push(`${apart[0].gap.toFixed(3)} m lies open along ${apart[0].axis} between "${first.name}" and "${other.name}"`);
+      } else if (apart.length === 0) {
+        const along = gaps.map((gap, i) => ({ gap, axis: 'xyz'[i] })).sort((p, q) => q.gap - p.gap)[0];
+        said.push(`"${first.name}" and "${other.name}" of area ${own.id} leave ${Math.max(0, along.gap).toFixed(3)} m open between them (along ${along.axis} their faces ${along.gap < -TOUCH_M ? `overlap by ${(-along.gap).toFixed(3)} m` : 'meet'})`);
+      } else said.push(`"${first.name}" and "${other.name}" of area ${own.id} do not face each other (they lie apart along ${apart.map((p) => p.axis).join(' and ')}), so nothing between them was measured`);
+    }
+  }
+  return { faults, says: said.join('; ') };
 }
 
 /** The headings of the method file, as a row's `method` names them. */
@@ -228,19 +289,29 @@ function endedRegisterRow(row, unit, settings, before) {
  * Whether the mark of each ended row may stand (addendum 012, rule 7). `rows` are rows of the register that carry
  * the mark, `lists` the file of each unit's list. Asks of `repo`: exists, read, and three that only a repo with git
  * and a disk can give: behindHead(commit) (true, false, or null where git gave no answer), trackedUnder(folder)
- * (the files git tracks under a folder, or null) and the same for the kept folders. Returns { faults, unknown }:
- * `unknown` names the rows of which no kept record says what the `standins` view would flag.
+ * (the files git tracks under a folder, or null) and the same for the kept folders, and `within(commit, of)`
+ * (whether the first commit lies in the second: true, false, or null where git cannot tell). Returns { faults, lines }:
+ * `lines` gives for each row whose mark stands what was measured, as { id, says }.
  */
 export function endedFaults({ settings, repo, rows, lists }) {
   const faults = [];
-  const unknown = [];
-  if (rows.length === 0) return { faults, unknown };
+  const lines = [];
+  if (rows.length === 0) return { faults, lines };
+  let layout = null;
+  try { layout = settings.layout ? JSON.parse(repo.read(settings.layout) ?? '') : null; } catch { layout = null; }
   const under = (folder) => (typeof repo.trackedUnder === 'function' ? repo.trackedUnder(folder) : null);
   const source = sourceFolder(settings);
   const sourceFiles = under(source);
   let texts = null;
   const textOf = (file) => { if (texts === null) texts = new Map(); if (!texts.has(file)) texts.set(file, repo.read(file) ?? ''); return texts.get(file); };
-  // The kept records of stills of a view, the newest of each unit first: a record names its view and the stand-ins of the list it was drawn from.
+  // The kept records that say what the `standins` view would flag, the newest first. Two kinds are taken (the lead's
+  // rulings of Dec 3, 2026, 7:19 and 7:22 PM MT):
+  //   - a still of a view of the unit whose `view.ofState` is true (a kept working still, drawn at a tick that is
+  //     not the view's state, says nothing here);
+  //   - a still of the world at the preset of the unit's own name, with no view and no tick asked for: its
+  //     `standIns` is the list of the whole world that the `standins` view flags from, and a part that is not in
+  //     that list has no pixel in any view.
+  // A kept file is the still's own record, or the record of `npm run keep` that holds it (`madeWith.record`).
   let kept = null;
   const keptOf = (unit) => {
     if (kept === null) {
@@ -248,11 +319,17 @@ export function endedFaults({ settings, repo, rows, lists }) {
       for (const folder of settings.keptFolders) {
         for (const file of under(folder) ?? []) {
           if (!file.endsWith('.json')) continue;
-          let record;
-          try { record = JSON.parse(repo.read(file) ?? ''); } catch { continue; }
-          const view = isObject(record) && isObject(record.view) ? record.view.id : null;
-          if (!named(view) || !named(settings.views[view]) || !named(record.made) || !isObject(record.drawn)) continue;
-          kept.push({ file, unit: settings.views[view], view, made: record.made, standIns: Array.isArray(record.standIns) ? record.standIns : null });
+          let read;
+          try { read = JSON.parse(repo.read(file) ?? ''); } catch { continue; }
+          const record = isObject(read) && isObject(read.madeWith) && isObject(read.madeWith.record) ? read.madeWith.record : read;
+          if (!isObject(record) || !named(record.made) || !isObject(record.drawn) || !Array.isArray(record.standIns)) continue;
+          const drawnAt = isObject(record.code) && named(record.code.commit) ? record.code.commit : null;
+          const view = isObject(record.view) ? record.view.id : null;
+          if (named(view)) {
+            if (named(settings.views[view]) && record.view.ofState === true) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });
+          } else if (record.view === undefined && record.drawn.scene === WORLD_ADDRESS.scene && settings.units.includes(record.drawn.preset) && (record.drawn.tick ?? 0) === 0 && (record.drawn.index ?? 0) === 0) {
+            kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, made: record.made, standIns: record.standIns, drawnAt });
+          }
         }
       }
       kept.sort((a, b) => (a.made < b.made ? 1 : a.made > b.made ? -1 : a.file < b.file ? -1 : 1));
@@ -260,6 +337,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
     return kept.find((record) => record.unit === unit) ?? null;
   };
   for (const row of rows) {
+    const before = faults.length;
     const say = (text) => faults.push(`part (${row.id}): the mark \`${settings.endedMark}\` does not stand: ${text} (addendum 012, rule 7)`);
     const { addendum, rule, commit } = row.ended ?? {};
     const file = `${ADDENDA}/${addendum}`;
@@ -282,11 +360,22 @@ export function endedFaults({ settings, repo, rows, lists }) {
       const holds = sourceFiles.filter((path) => path !== own && textOf(path).includes(row.id));
       if (holds.length) say(`its id still stands in ${holds.length} file(s) under ${source}, the first: ${holds[0]}`);
     }
+    const measured = layoutSaysOf(row, layout, settings.areas[row.unit] ?? null);
+    for (const fault of measured.faults) say(`${fault} (${settings.layout})`);
     const record = keptOf(row.unit);
-    if (record === null || record.standIns === null) unknown.push({ id: row.id, unit: row.unit, why: record === null ? `no record of a still of a view of \`${row.unit}\` is kept` : `the newest kept record of a still of \`${row.unit}\` (${record.file}) lists no stand-ins` });
-    else if (record.standIns.some((s) => isObject(s) && s.part === row.id)) say(`the newest kept record of a still of \`${row.unit}\` (${record.file}, the view ${record.view}) holds the part among the stand-ins of the list it was drawn from`);
+    const views = Object.keys(settings.views).filter((id) => settings.views[id] === row.unit);
+    let drawn = '';
+    if (record === null) say(`a record is missing: no kept record lists the stand-ins of \`${row.unit}\`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under ${settings.keptFolders.join(', ')} with \`drawn\` and \`standIns\`, of one of two kinds: a still of a view of the unit (${views.join(' or ') || 'the config names none'}) whose view.ofState is true, or a still of the world at the preset ${row.unit} with no tick asked for (npm run still -- --scene ${WORLD_ADDRESS.scene} --preset ${row.unit}); npm run keep copies it there`);
+    else {
+      if (record.standIns.some((s) => isObject(s) && s.part === row.id)) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) holds the part among the stand-ins of the list it was drawn from`);
+      // Where the record carries the commit it was drawn at and git can tell: the commit that ends the part must be in it.
+      const within = record.drawnAt !== null && typeof repo.within === 'function' ? repo.within(commit, record.drawnAt) : null;
+      if (within === false) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) was drawn at the commit ${record.drawnAt}, and the commit ${commit} that ends the part is not in it: the record is of the tree before the part was ended`);
+      drawn = record.drawnAt === null ? 'the record names no commit it was drawn at' : within === true ? `it was drawn at ${record.drawnAt}, which holds the commit ${commit}` : `it was drawn at ${record.drawnAt}, of which git could not tell whether it holds the commit ${commit}`;
+    }
+    if (faults.length === before) lines.push({ id: row.id, says: `ended by rule ${rule} of ${file} at ${commit}, which lies behind the head; its id stands in none of the ${sourceFiles.length} tracked files under ${source} but its own list; ${measured.says} (${settings.layout}); the record read: ${record.file}, ${record.kind}, made ${record.made}: it holds ${record.standIns.length} stand-ins and the part is not among them; ${drawn}` });
   }
-  return { faults, unknown };
+  return { faults, lines };
 }
 
 /** Every row of a register as it stands on disk, by id; an older or broken register gives none. */
@@ -303,7 +392,8 @@ export function rowsOfRegister(register) {
  * (the names of the folders in a folder), and, where it can, tracked(path): true where git tracks the file,
  * false where it does not, null where git gave no answer. `before` is the register as it stands (parsed), or null.
  * Returns { register, faults, waits, ended }: `faults` fail the command, `waits` are units whose folder is not there
- * yet, `ended` is { rows, unknown } of the rows that carry the mark of an ended part (addendum 012, rule 7).
+ * yet, `ended` is { rows, lines } of the rows that carry the mark of an ended part (addendum 012, rule 7): `lines`
+ * says of each whose mark stands what was measured.
  */
 export function gatherParts({ settings, repo, before = null, head = {} }) {
   const faults = [];
@@ -386,7 +476,7 @@ export function gatherParts({ settings, repo, before = null, head = {} }) {
     waiting: waits,
     units,
   };
-  return { register, faults, waits, ended: { rows: endedRows.length, unknown: ended.unknown } };
+  return { register, faults, waits, ended: { rows: endedRows.length, lines: ended.lines } };
 }
 
 /** The register as the text of its file. */

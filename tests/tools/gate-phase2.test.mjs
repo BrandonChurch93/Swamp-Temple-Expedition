@@ -351,6 +351,9 @@ describe('every part registered', () => {
     const list = `${folderOfUnit(parts, unit)}/${parts.file}`;
     const web = (more = {}) => partsRow(unit, { id: `${unit}.web`, name: `the web of ${unit}`, ...more });
     const view = Object.keys(parts.views).find((id) => parts.views[id] === unit);
+    const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
+    const kept = `${parts.keptFolders[0]}/keep/${view}.json`;
+    const layout = JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [] }] });
     /** The files of a repo whose first unit had a body and a web, and whose web is then ended; `git` answers as git would. */
     function endedRepo({ more = {}, behind = [commit], three = { addendum: addendum.slice(ADDENDA.length + 1), rule: 7, commit } } = {}) {
       const was = repo({ more: { [list]: JSON.stringify({ unit, parts: [partsRow(unit), web()] }) } });
@@ -362,7 +365,7 @@ describe('every part registered', () => {
         trackedUnder: (folder) => under(files, folder), behindHead: (c) => behind.includes(c),
       });
       const first = gatherParts({ settings: parts, repo: asRepo(before), before: null }).register;
-      const now = { ...before, [addendum]: rule, [list]: JSON.stringify({ unit, parts: [partsRow(unit), web({ mark: parts.endedMark, ended: three })] }), ...more };
+      const now = { ...before, [addendum]: rule, [list]: JSON.stringify({ unit, parts: [partsRow(unit), web({ mark: parts.endedMark, ended: three })] }), [parts.layout]: layout, [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`]), ...more };
       const register = registerText(gatherParts({ settings: parts, repo: asRepo(now), before: first }).register);
       const gone = Object.keys(now).filter((f) => now[f] === undefined);
       const ctx = repo({ more: Object.fromEntries(Object.entries({ ...now, [parts.register]: register }).filter(([, text]) => text !== undefined)), without: gone });
@@ -376,24 +379,23 @@ describe('every part registered', () => {
       } };
     }
 
-    it('passes, counts the ended row apart, and writes UNKNOWN where no kept record says what the standins view would flag', () => {
+    it('passes and counts the ended row apart where a kept record of a still of its unit lists the stand-ins without it, and fails where none does', () => {
       const got = lineOf(endedRepo(), line);
       expect(got.status).toBe(PASS);
       expect(got.evidence).toContain(`${parts.units.length} \`${standIn}\`, 0 \`${built}\`, 0 \`${fallback}\``);
       expect(got.evidence).toContain(`1 row(s) carry the mark \`${parts.endedMark}\` and are counted apart`);
-      expect(got.evidence).toMatch(/what the `standins` view would flag is UNKNOWN for 1 of them/);
-      const record = (made, ids) => JSON.stringify({ made, view: { id: view }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
-      const kept = `${parts.keptFolders[0]}/keep/${view}.json`;
-      const seen = lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`]) } }), line);
-      expect(seen.status).toBe(PASS);
-      expect(seen.evidence).toMatch(/holds none of them among the stand-ins it was drawn from/);
-      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.web`]) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
+      expect(got.evidence).toMatch(/holds none of them among the stand-ins it was drawn from \(addendum 012, rule 7\); the first: ended by rule 7 of /);
+      // UNKNOWN does not let the mark stand (the lead's rulings of Dec 3, 2026, 7:16 and 7:19 PM MT): no kept record, or a working still alone.
+      expect(lineOf(endedRepo({ more: { [kept]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: a record is missing: no kept record lists the stand-ins of/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`], { tick: 100, tickAsked: 100, ofState: false }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/a record is missing/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.web`]) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the newest kept record that lists the stand-ins of/) });
     });
 
     it('fails where the mark does not stand: no addendum, a commit not behind the head, the id still in the drawing', () => {
       expect(lineOf(endedRepo({ more: { [addendum]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/the mark `\w+` does not stand: the addendum it names/) });
       expect(lineOf(endedRepo({ behind: [] }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the commit abc1234 is not one git knows/) });
       expect(lineOf(endedRepo({ more: { [drawOf(unit)]: `things.push({ part: '${unit}.web' })` } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: its id still stands in 1 file/) });
+      expect(lineOf(endedRepo({ more: { [parts.layout]: JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [{ name: `the web of ${unit}`, shape: 'box', centre: [0, 1, 0], size: [1, 2, 1], turn_y_deg: 0 }] }] }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the layout still holds a solid of its name/) });
     });
   });
 

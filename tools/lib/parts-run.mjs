@@ -24,8 +24,18 @@ export function commitBehindHead(commit, run = (args) => spawnSync('git', args, 
   return got.status === 0;
 }
 
+/**
+ * Whether a commit lies in another (is the same, or an ancestor of it): true, false, or null where git cannot tell
+ * (a commit it does not know, or no answer). `run` is for tests.
+ */
+export function commitWithin(commit, of, run = (args) => spawnSync('git', args, { cwd: rootPath(), encoding: 'utf8' })) {
+  let got;
+  try { got = run(['merge-base', '--is-ancestor', `${commit}^{commit}`, `${of}^{commit}`]); } catch { return null; }
+  return got && got.status === 0 ? true : got && got.status === 1 ? false : null;
+}
+
 /** The files of the repo, from its root, as `gatherParts` asks for them. */
-export function repoOnDisk({ tracked = trackedFiles, behindHead = commitBehindHead } = {}) {
+export function repoOnDisk({ tracked = trackedFiles, behindHead = commitBehindHead, within = commitWithin } = {}) {
   const isFolder = (path) => existsSync(rootPath(path)) && statSync(rootPath(path)).isDirectory();
   let known;
   return {
@@ -33,6 +43,7 @@ export function repoOnDisk({ tracked = trackedFiles, behindHead = commitBehindHe
     // For the mark of an ended part (addendum 012, rule 7): the files git tracks under a folder, and whether a commit lies behind the head.
     trackedUnder: (folder) => { if (known === undefined) known = tracked(); return known === null ? null : [...known].filter((path) => path.startsWith(`${folder}/`)).sort(); },
     behindHead,
+    within,
     exists: (path) => existsSync(rootPath(path)) && statSync(rootPath(path)).isFile(),
     isFolder,
     read: (path) => { try { return readFileSync(rootPath(path), 'utf8'); } catch { return null; } },

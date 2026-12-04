@@ -554,7 +554,7 @@ export function worldDeterminismLine(ctx) {
 // and on a `built` row that fails rule 56." What a row must hold is read by parts-core.mjs, the same check as npm run
 // parts; here git is asked which files it tracks, once and only where a built row stands, and no answer is a fault.
 // A row that carries the mark of an ended part (addendum 012, rule 7) is counted apart and in no state's count; the
-// same check as npm run parts says whether its mark may stand, and what no kept record can say is written as UNKNOWN.
+// same check as npm run parts says whether its mark may stand: a row of which no kept record lists the stand-ins fails.
 export function partsLine(ctx) {
   const settings = partsSettings(ctx.config);
   const under = (path) => ctx.list(path);
@@ -576,6 +576,11 @@ export function partsLine(ctx) {
       if (!got || typeof got.code !== 'number') return null;
       return got.code === 0;
     },
+    within: (commit, of) => {
+      let got = null;
+      try { got = ctx.run('git', ['merge-base', '--is-ancestor', `${commit}^{commit}`, `${of}^{commit}`]); } catch { got = null; }
+      return got && got.code === 0 ? true : got && got.code === 1 ? false : null;
+    },
     exists: (path) => ctx.read(path) !== null,
     isFolder: (path) => under(path).length > 0,
     read: (path) => ctx.read(path),
@@ -596,8 +601,7 @@ export function partsLine(ctx) {
   const live = rows.filter((row) => !isEnded(settings, row));
   const counts = statesOf(settings).map((state) => `${live.filter((row) => row.state === state).length} \`${state}\``).join(', ');
   const ended = rows.length - live.length;
-  const unknown = got.ended?.unknown ?? [];
-  const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart: each is ended by name in the addendum it gives, its commit lies behind the head, and its id stands in no tracked file of the source but its own list (addendum 012, rule 7)${unknown.length ? `; what the \`standins\` view would flag is UNKNOWN for ${unknown.length} of them (${short(unknown[0].why, 120)})` : '; the newest kept record of a still of its unit holds none of them among the stand-ins it was drawn from'}`;
+  const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart: each is ended by name in the addendum it gives, its commit lies behind the head, its id stands in no tracked file of the source but its own list, the layout holds no solid of its name and leaves nothing open for it, and the newest kept record that lists the stand-ins of its unit holds none of them among the stand-ins it was drawn from (addendum 012, rule 7); the first: ${short(got.ended.lines[0]?.says ?? '', 200)}`;
   return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand${endedSays}`);
 }
 
