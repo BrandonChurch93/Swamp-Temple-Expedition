@@ -8,7 +8,7 @@
 // they lie the same on every layout. DESKTOP_KEYS below is the one list of them: the page shows it, and the
 // lines for README.md are the same lines.
 import type { HandName, Pose, TickInputs, Vec3 } from '../walk/contract.ts';
-import { handHeld, turnOf, type HandRestKeys } from './hand-rest.ts';
+import { handHeld, handResting, turnOf, type HandRestKeys, type HandRestingKeys } from './hand-rest.ts';
 
 /** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
 export interface DesktopNumbers {
@@ -26,6 +26,12 @@ export interface DesktopNumbers {
   handNearM: number;
   handFarM: number;
   handWheelStepM: number;
+  /**
+   * engine.desktopHandRestDownM, desktopHandRestNearM: where a hand lies that the mouse and the wheel have not
+   * moved. A device made without the two lays such a hand where a reach starts, as before the keys were.
+   */
+  handRestDownM?: number;
+  handRestNearM?: number;
 }
 
 /** What each key and each part of the mouse does. The page lists these lines, and so does README.md. */
@@ -67,8 +73,10 @@ const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(
  */
 export class DesktopDevice {
   private readonly n: DesktopNumbers;
-  /** The three keys of the rest place, under the names ./hand-rest.ts reads them by. */
+  /** The three keys of a reach, under the names ./hand-rest.ts reads them by. */
   private readonly restKeys: HandRestKeys;
+  /** The keys of a hand that nothing holds, under the names ./hand-rest.ts reads them by. */
+  private readonly restingKeys: HandRestingKeys | null;
   private readonly down = new Set<string>();
   /** The turn the mouse asked for since the last tick, in degrees to the left. */
   private turnDeg = 0;
@@ -77,6 +85,8 @@ export class DesktopDevice {
   private readonly closed: Record<HandName, boolean> = { main: false, other: false };
   /** Each hand's own aim away from the view, in degrees (to the left, and up), and its reach along it. */
   private readonly aim: Record<HandName, { yawDeg: number; pitchDeg: number; reachM: number }>;
+  /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
+  private readonly rests: Record<HandName, boolean> = { main: true, other: true };
   private aimedLast: HandName = 'main';
   /** True once a key or the mouse was used: from then on the device makes the ticks. */
   touched = false;
@@ -84,6 +94,8 @@ export class DesktopDevice {
   constructor(numbers: DesktopNumbers) {
     this.n = numbers;
     this.restKeys = { desktopHandSideM: numbers.handSideM, desktopHandDownM: numbers.handDownM, desktopHandNearM: numbers.handNearM };
+    const [restDownM, restNearM] = [numbers.handRestDownM, numbers.handRestNearM];
+    this.restingKeys = restDownM === undefined || restNearM === undefined ? null : { desktopHandSideM: numbers.handSideM, desktopHandRestDownM: restDownM, desktopHandRestNearM: restNearM };
     this.aim = { main: this.rest(), other: this.rest() };
   }
 
@@ -101,6 +113,8 @@ export class DesktopDevice {
     if (isDown && code === REST_KEY) {
       this.aim.main = this.rest();
       this.aim.other = this.rest();
+      this.rests.main = true;
+      this.rests.other = true;
     }
     if (isDown && code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
     return true;
@@ -120,6 +134,7 @@ export class DesktopDevice {
     const hand = this.aiming();
     if (hand) {
       const a = this.aim[hand];
+      this.rests[hand] = false;
       a.yawDeg = clamp(a.yawDeg + left, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       a.pitchDeg = clamp(a.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       return;
@@ -142,6 +157,7 @@ export class DesktopDevice {
     if (!Number.isFinite(deltaY) || deltaY === 0) return;
     this.touched = true;
     const a = this.aim[this.aimedLast];
+    this.rests[this.aimedLast] = false;
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
   }
 
@@ -151,13 +167,15 @@ export class DesktopDevice {
   }
 
   /**
-   * Where a hand is held. The sum is ./hand-rest.ts's, written once: a hand that the mouse and the wheel have
-   * not moved stands exactly where `handAtRest` puts it for this head.
+   * Where a hand is. The sums are ./hand-rest.ts's, each written once: a hand that the mouse and the wheel have
+   * not moved lies exactly where `handResting` puts it for this head, by the keys of the rest alone; one they
+   * have moved is held by `handHeld`, from where every reach starts, and reads nothing of the rest.
    */
   private hand(name: HandName, head: Vec3): Pose {
     const a = this.aim[name];
     const pitchDeg = clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
     // In the rig's frame the walker faces ahead: the rig turns, and the head only tilts.
+    if (this.rests[name] && this.restingKeys) return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
     return handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
   }
 

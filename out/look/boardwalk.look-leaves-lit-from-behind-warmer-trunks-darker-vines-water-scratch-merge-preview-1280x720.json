@@ -1,0 +1,30 @@
+{
+ "view": "boardwalk.look",
+ "alone": null,
+ "frame": null,
+ "tier": "preview",
+ "width": 1280,
+ "height": 720,
+ "seconds": 18.03,
+ "sha256": "a08e155775f75e68d9eccdb8a1452e54e333485cf5d929323e5fa98a737db8b1",
+ "pixelSha256": "3bfa609e579d46dbf1ac6d7d490dd58fe1482bc144e876fb7779042350b865f7",
+ "record": {
+  "kind": "still",
+  "view": "boardwalk.look",
+  "tick": 0,
+  "standIn": true,
+  "standsInFor": "boardwalk.look",
+  "note": "The view \"boardwalk.look\" is not built: its camera, state and tick are the world's. This is the heavy test scene standing in, at its own camera.",
+  "seconds": 0,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "preview",
+  "samples": 4,
+  "diagnostic": null,
+  "preset": "start",
+  "scene": "outside",
+  "drawCalls": 766,
+  "triangles": 4595046
+ }
+}

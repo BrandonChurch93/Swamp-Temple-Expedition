@@ -712,7 +712,9 @@ export class StandInWorld implements DrawableScene {
       things: this.picture.things.length,
       standIns: flagged.length,
       standInParts: parts,
-      // The parts drawn in the set of greys of a rig that moves by itself, as the picture names them.
+      // The parts that stand in the picture as built models, as the list names them: a part is a stand-in's, a built model's, or both while a folder hands in the two.
+      modelParts: [...new Set(this.picture.things.filter((t) => t.is === 'model').map((t) => t.part))],
+      // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
       // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
       lookDraws: Boolean(this.look?.drawSample),
@@ -731,6 +733,20 @@ export class StandInWorld implements DrawableScene {
   /** Where the drawer's camera stands with the picture it holds, how it is turned, and the height of its view as the last frame had it. */
   cameraNow(): { p: number[]; q: number[]; viewHeightDegrees: number } {
     return { p: this.camera.position.toArray(), q: this.camera.quaternion.toArray(), viewHeightDegrees: this.camera.fov };
+  }
+
+  /**
+   * The ball one part fills in the world as the list has it now: around the box of every stand-in piece and every
+   * built model of the part that is drawn. Null where nothing of the part is drawn.
+   */
+  ballOfPart(part: string): { middle: [number, number, number]; radiusM: number } | null {
+    const all = new THREE.Box3();
+    const one = new THREE.Box3();
+    for (const kept of this.kept.values()) if (kept.thing.part === part) all.union(one.setFromObject(kept.mesh));
+    for (const root of this.models?.rootsOf(part) ?? []) all.union(one.setFromObject(root));
+    if (all.isEmpty()) return null;
+    const ball = all.getBoundingSphere(new THREE.Sphere());
+    return { middle: [ball.center.x, ball.center.y, ball.center.z], radiusM: ball.radius };
   }
 
   /** The views the look draws in the drawer's place: its own list, less the drawer's own views. None where the look draws no sample. */

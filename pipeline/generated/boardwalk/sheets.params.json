@@ -1,0 +1,14 @@
+{
+ "note": "What sheets.py makes out of the generated pictures of this folder (RECIPE.md), by the material's name as the meshes wear it. from: the generated picture, untouched. sizePx: the side of the made colour sheet. reliefSizePx: the side of the height and the normal map made from it (the normal map of a picture at 2048 comes out over repo.hostedFileMaxMb). tileM: what one tile covers on the mesh, about, along u and v (the mesh's own UV counts in tiles; the look reads this for nothing but the slope of the normal map). reliefM: the depth the height spans. seamBand: the share of the side, at each edge, over which the picture is laid over its own middle so that it repeats. flatten: how much of the slow change of brightness across the picture is taken out (0 none, 1 all), so that a tile does not show as a patch. grainPx: the widest thing, in pixels of the made sheet, that counts as relief. These are the build's starting numbers.",
+ "tiles": {
+  "swamp-trunk-bark": {"from": "swamp-trunk-bark.generated.png", "sizePx": 2048, "reliefSizePx": 1024, "tileM": [1.5, 2.0], "reliefM": 0.03, "seamBand": 0.14, "flatten": 0.7, "grainPx": 90},
+  "dock-and-boardwalk-wood": {"from": "dock-and-boardwalk-wood.generated.png", "sizePx": 2048, "reliefSizePx": 1024, "tileM": [1.0, 1.0], "reliefM": 0.004, "seamBand": 0.14, "flatten": 0.85, "grainPx": 40},
+  "leafy-door-vines": {"from": "leafy-door-vines.generated.png", "sizePx": 1024, "reliefSizePx": 1024, "tileM": [0.25, 0.5], "reliefM": 0.006, "seamBand": 0.14, "flatten": 0.7, "grainPx": 50},
+  "cut-vine-wood": {"from": "cut-vine-wood.generated.png", "sizePx": 512, "reliefSizePx": 512, "tileM": [0.1, 0.1], "reliefM": 0.003, "seamBand": 0.14, "flatten": 0.6, "grainPx": 30}
+ },
+ "cards": {
+  "vine-leaf": {"from": "vine-leaf.generated.png", "solidOver": 0.78, "joinPx": 3, "smallestShare": 0.004, "padPx": 4},
+  "hanging-moss": {"from": "hanging-moss.generated.png", "solidOver": 0.6, "joinPx": 6, "smallestShare": 0.01, "padPx": 2}
+ },
+ "cardsNote": "A card sheet keeps the picture's own size and its own alpha. solidOver: a pixel at least this opaque gives its colour to the clear pixels round it, so that no dark rim shows where the look cuts the alpha. joinPx: how far apart two bits may lie and still be one sprig. smallestShare: a bit smaller than this share of the sheet is no sprig. padPx: the rim kept round a sprig's box."
+}

@@ -6,9 +6,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
+import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord } from './checks.ts';
 import { headRecord, sampleHead, sampleHeadSolid } from './head.ts';
+import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -16,6 +18,8 @@ const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadDa
 const numberOf = (name: string): number => data.numbers[name].v as number;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const HEIGHTS = ['bandTopZ', 'bandBottomZ', 'browEdgeZ', 'noseBaseZ', 'mouthZ', 'underLipZ'] as const;
+
+const BODY = (sources.config.walk as { bodyWidthM: number }).bodyWidthM;
 
 const record: ModelRecord = headRecord;
 const solid = sampleHeadSolid(sources);
@@ -25,9 +29,11 @@ const limits: ModelLimits = {
   hostedFileMaxMb: (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb,
   fitToleranceM: numberOf('fitToleranceM'),
   fillToleranceM: numberOf('fillToleranceM'),
-  rootsOutM: numberOf('rootsOutM'),
+  rootsReachM: data.numbers.rootsReachM.v as number[],
+  walked: walkedGround(areaOf(sources, UNIT), BODY),
   materials: { stone: data.materials.stone, roots: data.materials.roots },
   noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
+  noAreaM: numberOf('meshNoAreaM'),
 };
 const faultsOf = (b: Uint8Array, r: ModelRecord = record, l: ModelLimits = limits): string[] => modelFaults(b, sha(b), r, solid, l);
 
@@ -50,10 +56,18 @@ function changeRows(glb: Glb, index: number, change: (row: number[]) => number[]
   const width = rowsOf(glb, index)[0].length;
   const view = new DataView(glb.bin.buffer, glb.bin.byteOffset, glb.bin.byteLength);
   const start = (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
-  const stride = bv.byteStride ?? width * 4;
+  // floats, or parts of one kept as whole numbers of two bytes or of one (the point colour of the made file)
+  const size = a.componentType === 5126 ? 4 : a.componentType === 5123 ? 2 : 1;
+  const stride = bv.byteStride ?? width * size;
+  const get = (p: number): number => (size === 4 ? view.getFloat32(p, true) : size === 2 ? view.getUint16(p, true) / 65535 : view.getUint8(p) / 255);
+  const set = (p: number, v: number): void => {
+    if (size === 4) view.setFloat32(p, v, true);
+    else if (size === 2) view.setUint16(p, Math.round(Math.min(Math.max(v, 0), 1) * 65535), true);
+    else view.setUint8(p, Math.round(Math.min(Math.max(v, 0), 1) * 255));
+  };
   for (let i = 0; i < a.count; i += 1) {
-    const row = Array.from({ length: width }, (_, k) => view.getFloat32(start + i * stride + k * 4, true));
-    change(row).forEach((v, k) => view.setFloat32(start + i * stride + k * 4, v, true));
+    const row = Array.from({ length: width }, (_, k) => get(start + i * stride + k * size));
+    change(row).forEach((v, k) => set(start + i * stride + k * size, v));
   }
 }
 const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
@@ -86,7 +100,11 @@ describe('the sample causeway head: its model', () => {
     for (const key of ['NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT']) {
       expect(has(faultsOf(broken((g) => { delete primOf(g, stone).attributes[key]; })), new RegExp(`has no .*${key}`))).toBe(true);
     }
-    expect(has(faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === stone)!.normalTexture; })), /no normal map/)).toBe(true);
+    expect(has(faultsOf(broken((g) => { delete primOf(g, roots).attributes.TANGENT; })), /has no TANGENT/)).toBe(true);
+    for (const name of [stone, roots]) {
+      const told = faultsOf(broken((g) => { delete g.json.materials!.find((m) => m.name === name)!.normalTexture; }));
+      expect(told.filter((f) => /no normal map/.test(f) && f.includes(name)).length).toBe(1);
+    }
     expect(has(faultsOf(bytes, { ...record, meshes: record.meshes.map((m) => ({ ...m, triangles: m.triangles + 1 })) }), /triangles, its record/)).toBe(true);
   });
 
@@ -95,14 +113,86 @@ describe('the sample causeway head: its model', () => {
     const moved = (material: string, change: (row: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, material).attributes.POSITION, change)));
     expect(has(moved(stone, (p) => p.map((v) => v * 1.2)), /stands out of the layout's box/)).toBe(true);
     expect(has(moved(stone, (p) => p.map((v) => v * 0.8)), /does not fill the layout's box/)).toBe(true);
-    expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the layout's box/)).toBe(true);
+    expect(has(moved(roots, (p) => p.map((v) => v * 1.5)), /stands out of the reach of the roots/)).toBe(true);
     expect(has(moved(stone, (p) => [-p[0], p[1], -p[2]]), /\+z is not the face/)).toBe(true);
     expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.NORMAL, (n) => n.map((v) => -v)))), /normals of the stone point outward/)).toBe(true);
+    // a triangle of no area: the second corner of the first triangle of the roots set on its first corner
+    const flat = broken((g) => {
+      const a = g.json.accessors![primOf(g, roots).indices!];
+      const bv = g.json.bufferViews![a.bufferView];
+      const size = a.componentType === 5125 ? 4 : a.componentType === 5123 ? 2 : 1;
+      const start = g.bin.byteOffset + (bv.byteOffset ?? 0) + (a.byteOffset ?? 0);
+      new Uint8Array(g.bin.buffer).copyWithin(start + size, start, start + size);
+    });
+    expect(has(faultsOf(flat), /1 triangles of the mesh of .* have no area/)).toBe(true);
+    // the point colour, whichever kind of number the file keeps it in: moss gone flat, the stains gone flat, alpha under one
+    const coloured = (change: (c: number[]) => number[]) => faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, change)));
+    expect(has(coloured((c) => [0.5, ...c.slice(1)]), /red \(moss\) of the stone is one flat number/)).toBe(true);
+    expect(has(coloured((c) => [c[0], 0.03, ...c.slice(2)]), /green \(wet\) of the stone is one flat number/)).toBe(true);
     const colour = readGlb(bytes).json.accessors![primOf(readGlb(bytes), stone).attributes.COLOR_0];
-    if (colour.componentType === 5126) {
-      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [0.5, c[1], c[2], c[3] ?? 1].slice(0, c.length)))), /red \(moss\) of the stone is one flat number/)).toBe(true);
-      expect(has(faultsOf(broken((g) => changeRows(g, primOf(g, stone).attributes.COLOR_0, (c) => [c[0], 2, c[2], c[3] ?? 1].slice(0, c.length)))), /green \(wet\).*leaves 0 to 1/)).toBe(true);
-    }
+    if (colour.type === 'VEC4') expect(has(coloured((c) => [c[0], c[1], c[2], 0.5]), /alpha of .* is not one/)).toBe(true);
+    if (colour.componentType === 5126) expect(has(coloured((c) => [c[0], 2, ...c.slice(2)]), /green \(wet\).*leaves 0 to 1/)).toBe(true);
+  });
+});
+
+describe("the sample causeway head: the walker's path", () => {
+  it('finds the ground the walker walks in the area from the layout: the way and its steps, not the platform the head stands on', () => {
+    const area = areaOf(sources, UNIT);
+    expect(limits.walked.length).toBeGreaterThan(0);
+    const foot = [solid.centre[0], solid.centre[2]];
+    expect(limits.walked.some((b) => foot[0] > b.x[0] && foot[0] < b.x[1] && foot[1] > b.z[0] && foot[1] < b.z[1])).toBe(false);
+    // where the walker passes nearest the head he stands on walked ground
+    const far = (q: { p: number[] }): number => Math.hypot(q.p[0] - foot[0], q.p[2] - foot[1]);
+    const { p } = area.path.reduce((a, b) => (far(b) < far(a) ? b : a));
+    expect(limits.walked.some((b) => p[0] >= b.x[0] && p[0] <= b.x[1] && p[2] >= b.z[0] && p[2] <= b.z[1])).toBe(true);
+    // a broken copy: a layout whose path runs high over everything walks on nothing
+    const tall = area.solids.reduce((m, q) => Math.max(m, q.centre[1] + (q.size?.[1] ?? 0)), 0);
+    expect(walkedGround({ ...area, path: area.path.map((q) => ({ p: [q.p[0], q.p[1] + 2 * tall + 1, q.p[2]] })) }, BODY)).toEqual([]);
+  });
+
+  it('keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way', () => {
+    const { roots } = limits.materials;
+    expect(has(faultsOf(bytes), /walker's path/)).toBe(false);
+    const way = limits.walked[0];
+    const dx = (way.x[0] + way.x[1]) / 2 - solid.centre[0];
+    const dz = (way.z[0] + way.z[1]) / 2 - solid.centre[2];
+    const moved = faultsOf(broken((g) => changeRows(g, primOf(g, roots).attributes.POSITION, (p) => [p[0] + dx, p[1], p[2] + dz])));
+    expect(has(moved, /stand over the walker's path/)).toBe(true);
+  });
+});
+
+describe('the sample causeway head: the camera of its close working frame', () => {
+  const area = areaOf(sources, UNIT);
+  const { eyeHeightM } = sources.config.walk as { eyeHeightM: number };
+  const { captureFovDegrees: wide, sceneStill } = sources.config.formats;
+  const [W, H] = [sceneStill.width ?? 0, sceneStill.height ?? 0];
+
+  it("stands at the walker's eye height on walked ground, where the path passes nearest the head, and looks at the head", () => {
+    const camera = closeWorkingCamera(sources, W, H);
+    const [x, , z] = camera.p;
+    expect(limits.walked.some((b) => x >= b.x[0] && x <= b.x[1] && z >= b.z[0] && z <= b.z[1])).toBe(true);
+    const from = (p: number[]): number => Math.hypot(p[0] - solid.centre[0], p[2] - solid.centre[2]);
+    for (const q of area.path) expect(from(camera.p)).toBeLessThanOrEqual(from(q.p));
+    expect(camera.p[1]).toBeCloseTo(nearestOnPath(area.path, solid.centre[0], solid.centre[2])[1] + eyeHeightM, 9);
+    expect(camera.lookAt).toEqual(solid.centre);
+    // as wide as the walker's own view, as high as the frame's shape makes it: a square frame is as high as wide
+    expect(camera.vfovDeg).toBeCloseTo(heightOfView(wide, W, H), 9);
+    expect(camera.vfovDeg).toBeLessThan(wide);
+    expect(heightOfView(wide, H, H)).toBeCloseTo(wide, 9);
+    expect(() => heightOfView(wide, 0, H)).toThrow(/needs a width/);
+    expect(camera.what).toMatch(/working frame, no judged view/);
+  });
+
+  it('follows the layout and the config: another path, another eye height, another camera; no path, no camera', () => {
+    const camera = closeWorkingCamera(sources, W, H);
+    const other = (change: (a: typeof area) => typeof area, walk: Record<string, unknown> = {}): ReturnType<typeof closeWorkingCamera> =>
+      closeWorkingCamera({ ...sources, config: { ...sources.config, walk: { ...(sources.config.walk as object), ...walk } }, layout: { ...sources.layout, areas: sources.layout.areas.map((a) => (a.id === area.id ? change(a) : a)) } } as typeof sources, W, H);
+    const aside = other((a) => ({ ...a, path: a.path.map((q) => ({ p: [q.p[0] + 1, q.p[1], q.p[2]] })) }));
+    expect(aside.p[0]).toBeCloseTo(camera.p[0] + 1, 9);
+    expect(other((a) => a, { eyeHeightM: eyeHeightM + 0.5 }).p[1]).toBeCloseTo(camera.p[1] + 0.5, 9);
+    expect(() => other((a) => ({ ...a, path: [] }))).toThrow(/no nearest point/);
+    // a point between two points of a path is found, not only its ends
+    expect(nearestOnPath([{ p: [0, 0, 0] }, { p: [0, 2, 10] }], 3, 5)).toEqual([0, 1, 5]);
   });
 });
 

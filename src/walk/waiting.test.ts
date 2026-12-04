@@ -8,7 +8,7 @@
 // walk.build.escapeWaterStandingTimes times the room's time (./timing.ts), and a room's time is a part of the time
 // the whole way out takes at walk.wadeSpeedMps. So within that many times the whole way's time, by the layout's
 // path of the last area, he is set back at every one of its points.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import type { World, WorldState } from './contract.ts';
 import { awayFrom, moveToward } from './drive.ts';
@@ -16,6 +16,10 @@ import { topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
+import { SLOW_TEST_MS } from './testworld.ts';
+
+// No test of this file fails by the machine's time alone (./testworld.ts): it steps the site tick by tick.
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -52,13 +56,13 @@ describe('a walker who waits on the way out', () => {
     expect(boundTicks()).toBeGreaterThan(0);
   });
 
-  it('is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to', { timeout: 300000 }, () => {
+  it('is set back on the site at every set-back point of the way out where he stands still: the water rises there in the state the row puts him back to', { timeout: SLOW_TEST_MS }, () => {
     const bound = boundTicks();
     const never = points.map((p) => ({ state: p.row.to, row: p.row.id, tick: caughtAt(site, p.name, p.row.id, bound) })).filter((x) => x.tick < 0);
     expect(never.map((x) => `\`${x.state}\`: a walker who stands there is not set back by "${x.row}" within ${bound} ticks`)).toEqual([]);
   });
 
-  it('a broken copy: on a world with no system no water rises, and he is set back at none of them', { timeout: 300000 }, () => {
+  it('a broken copy: on a world with no system no water rises, and he is set back at none of them', { timeout: SLOW_TEST_MS }, () => {
     const alone = makeWorld(sources, []);
     const bound = boundTicks();
     for (const p of points) expect(caughtAt(alone, p.name, p.row.id, bound), p.row.to).toBe(-1);
@@ -74,9 +78,28 @@ describe('a walker who waits on the way out', () => {
 describe('a walker who waited at the altar and then keeps going down the steps', () => {
   const below = cfg.walk.build.escapeWaterHeldBelowEyesM;
   const way = sources.layout.areas.filter((a) => a.unit === out.unit).flatMap((a) => a.path.map((s) => s.p));
-  const at = (p: number[]): number => way.findIndex((w) => w.every((v, k) => v === p[k]));
-  /** The room's stretch of the way: from its own point to the point of the next room, both stops of the layout's path. */
-  const stretch = points.length > 1 ? way.slice(at(points[0].row.point), at(points[1].row.point) + 1) : [];
+  /**
+   * Where a point lies on the way: the index of the stop it is, or of the stop at which the leg it lies on starts;
+   * -1 where it lies on none. A set-back's point is the layout's own and need not be a stop of the path (the
+   * layout's seventh pass moved a stop and left the point of the far door on its leg).
+   */
+  const at = (p: number[]): number => way.findIndex((w, i) => {
+    if (w.every((v, k) => v === p[k])) return true;
+    const next = way[i + 1];
+    if (!next) return false;
+    const leg = next.map((v, k) => v - w[k]);
+    const share = leg.reduce((sum, v, k) => sum + v * (p[k] - w[k]), 0) / leg.reduce((sum, v) => sum + v * v, 0);
+    return share > 0 && share < 1 && Math.hypot(...p.map((v, k) => v - (w[k] + share * leg[k]))) < 1e-9;
+  });
+  /** The room's stretch of the way: from its own point along the layout's path to the point of the next room. */
+  const stretch = ((): number[][] => {
+    if (points.length < 2) return [];
+    const [from, to] = [at(points[0].row.point), at(points[1].row.point)];
+    if (from < 0 || to < from) return [];
+    const end = points[1].row.point;
+    const stops = way.slice(from, to + 1);
+    return stops[stops.length - 1].every((v, k) => v === end[k]) ? stops : [...stops, [end[0], end[1], end[2]]];
+  })();
   /** The top of the water the systems move, as it stands in a state: the water of the way out. */
   const surfaceOf = (world: World, state: WorldState): number => Math.max(...movingOf(world, state).flatMap((m) => m.moving.waters.map((w) => topOf(w.shape))));
 
@@ -115,7 +138,7 @@ describe('a walker who waited at the altar and then keeps going down the steps',
     expect(Math.min(...stretch.map((p) => p[1]))).toBeLessThan(stretch[0][1] - below);
   });
 
-  it('is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room\'s point', { timeout: 300000 }, () => {
+  it('is not set back on the site; the water never falls; and his eyes stay walk.build.escapeWaterHeldBelowEyesM or more over it all the way to the next room\'s point', { timeout: SLOW_TEST_MS }, () => {
     const shown = waitsAndGoes(site);
     // The water rises while he waits, up to the ceiling: he has waited, and not for the whole bound.
     expect(shown.waited).toBeGreaterThan(0);

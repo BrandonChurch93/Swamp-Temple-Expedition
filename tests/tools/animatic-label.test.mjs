@@ -161,7 +161,11 @@ describe('the shot label of the rough cut', () => {
     expect(tool).toMatch(/const LABEL = numbers\.label;/);
     expect(tool).toMatch(/const LOOK = numbers\.words;/);
     expect(tool).toMatch(/const FILTER = numbers\.encoder\.filter;/);
-    expect(tool).not.toMatch(/veryslow|aq-mode=\d|scale=|Garamond/);
+    // None of the config's own words stands in it: the preset of the page copy, the filter, a font, a number of aq-mode.
+    const own = [from.pageCopy.preset, from.encoder.filter, `${from.encoder.filter.split('=')[0]}=`, ...from.fonts];
+    expect(own.every((word) => typeof word === 'string' && word.length > 3)).toBe(true);
+    for (const word of own) expect(tool).not.toContain(word);
+    expect(tool).not.toMatch(/aq-mode=\d/);
     // A config without one of them, or with a word in its place, is refused by name.
     const broken = JSON.parse(JSON.stringify(config));
     delete broken.film.roughCut.label.bandPart;
@@ -186,26 +190,40 @@ describe('the shot label of the rough cut', () => {
     for (const key of ['encoder', 'codec', 'pixelFormat', 'colour', 'plain', 'start']) expect(typeof from.file[`${key}Note`]).toBe('string');
     expect(Object.keys(from.file).filter((key) => !key.endsWith('Note')).sort()).toEqual(['codec', 'colour', 'encoder', 'pixelFormat', 'plain', 'start']);
     expect(typeof from.note).toBe('string');
-    // The words as ffmpeg takes them are, word for word, what the tool held in code before they were keys:
-    // the bytes of the cut on record rest on them and on their order.
+    // The words as ffmpeg takes them: ffmpeg's own flags in the order the cut on record was made with, and after
+    // each flag the word of the config. The bytes of a cut rest on the words and on their order; the words stand
+    // in tools.animatic.file and nowhere else, this test included.
     expect(fileArgs(numbers.file)).toEqual({
-      codec: ['-c:v', 'libx264'],
-      pixels: ['-pix_fmt', 'yuv420p'],
-      colour: ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'],
-      plain: ['-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact'],
-      start: ['-movflags', '+faststart'],
+      codec: ['-c:v', encoder],
+      pixels: ['-pix_fmt', pixelFormat],
+      colour: ['-colorspace', colour.space, '-color_primaries', colour.primaries, '-color_trc', colour.transfer, '-color_range', colour.range],
+      plain,
+      start: ['-movflags', start],
     });
-    // They come from the config and from nowhere else: another word in the config is another word for ffmpeg.
+    expect(fileArgs(numbers.file).plain).not.toBe(numbers.file.plain);
+    // They come from the config and from nowhere else: another word in the config is another word for ffmpeg, in
+    // the same place of the same line, and no other word moves.
+    const another = (word) => `another-${word}`;
     const other = structuredClone(config);
-    other.tools.animatic.file.pixelFormat = 'yuv444p'; other.tools.animatic.file.colour.range = 'pc'; other.tools.animatic.folder = 'out/work/elsewhere';
+    const file = other.tools.animatic.file;
+    file.encoder = another(encoder); file.pixelFormat = another(pixelFormat); file.start = another(start); file.plain = [...plain].reverse();
+    for (const key of Object.keys(colour)) file.colour[key] = another(`${key}-${colour[key]}`);
+    other.tools.animatic.folder = another(from.folder);
     const changed = roughCutNumbers(other);
-    expect(fileArgs(changed.file).pixels).toEqual(['-pix_fmt', 'yuv444p']);
-    expect(fileArgs(changed.file).colour.slice(-2)).toEqual(['-color_range', 'pc']);
-    expect(changed.folder).toBe('out/work/elsewhere');
+    expect(fileArgs(changed.file)).toEqual({
+      codec: ['-c:v', another(encoder)],
+      pixels: ['-pix_fmt', another(pixelFormat)],
+      colour: ['-colorspace', another(`space-${colour.space}`), '-color_primaries', another(`primaries-${colour.primaries}`), '-color_trc', another(`transfer-${colour.transfer}`), '-color_range', another(`range-${colour.range}`)],
+      plain: [...plain].reverse(),
+      start: ['-movflags', another(start)],
+    });
+    expect(changed.folder).toBe(another(from.folder));
     // The code of the tool and of its parts names none of them (their comments may).
     const code = (file) => readFileSync(rootPath(...file), 'utf8').split('\n').filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join('\n');
     for (const file of [['tools', 'animatic.mjs'], ['tools', 'lib', 'animatic-page.mjs'], ['tools', 'lib', 'seq-core.mjs'], ['tools', 'seq.mjs']]) {
-      expect(code(file)).not.toMatch(/libx264|yuv420p|bt709|faststart|bitexact|map_metadata|'h264'|'out', 'work', 'animatic'|out\/work\/animatic/);
+      const words = [encoder, pixelFormat, ...Object.values(colour).filter((word) => word.length > 3), start.replace(/^\W+/, ''), ...plain.map((word) => word.replace(/^\W+/, '')).filter((word) => word.length > 3), `'${codec}'`, from.folder, from.folder.split('/').map((part) => `'${part}'`).join(', ')];
+      expect(words.length).toBeGreaterThan(6);
+      for (const word of words) expect(code(file)).not.toContain(word);
     }
     // A config without one of them is refused by name.
     const broken = structuredClone(config);

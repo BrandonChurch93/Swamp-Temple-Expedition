@@ -3,17 +3,17 @@
   "parts": [
     {
       "id": "alligator.big",
-      "name": "the big alligator: its grey body from the nose to the tip of the tail, and its two eye bumps",
+      "name": "the big alligator: its body from the nose to the tip of the tail, one skin over a skeleton, a working shape not yet the alligator of its sheet",
       "method": "The creatures",
       "state": "stand-in",
-      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts"] }
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts", "src/creatures/alligator/skin.ts", "src/creatures/alligator/body.json", "src/creatures/alligator/model.json"] }
     },
     {
       "id": "alligator.second",
-      "name": "the second alligator of the escape: the same grey body on its own line",
+      "name": "the second alligator of the escape: the same body on its own line",
       "method": "The creatures",
       "state": "stand-in",
-      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts"] }
+      "madeOf": { "by": "stand-in", "files": ["src/creatures/alligator/draw.ts", "src/creatures/alligator/rig.ts", "src/creatures/alligator/skin.ts", "src/creatures/alligator/body.json", "src/creatures/alligator/model.json"] }
     }
   ]
 }

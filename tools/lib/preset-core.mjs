@@ -126,3 +126,33 @@ export async function mayKeep(session, loaded, frame, { given = false, stateOf =
   }
   return loaded;
 }
+
+/** No still of a view of the world is written: the page does not say its state, or the view names none. */
+export class ViewWithoutState extends Error {
+  constructor(message) { super(message); this.name = 'ViewWithoutState'; }
+}
+
+/**
+ * What the page's own record says of the still of a judged view of the world (src/capture/interface.ts,
+ * still(view); `views.<view>.state` of the config, the lead's ruling of 10:04 AM MT, Dec 3, 2026): the state it
+ * was drawn in and the camera it was drawn from. A view is drawn in the state its picture shows or not at all:
+ * where the record does not say the state (a page built before the key), where the view names none, or where the
+ * record's tick is not the state's, this throws ViewWithoutState and the caller writes nothing.
+ * Returns { id, state: { preset, tick }, camera: { key, area } | null, note }.
+ */
+export function viewStill(record, view) {
+  if (!record || typeof record !== 'object' || !Object.hasOwn(record, 'state')) {
+    throw new ViewWithoutState(`The page's record of the still of "${view}" does not say which state of the world it shows: its build is older than the state of a view (views.${view}.state). No still is written. For the walker at a preset give --preset <preset> in place of --view.`);
+  }
+  if (record.view !== view) throw new ViewWithoutState(`The page's record of the still names the view "${String(record.view)}", and "${view}" was asked for. No still is written.`);
+  const { state } = record;
+  if (state === null) {
+    throw new ViewWithoutState(`The view "${view}" names no state (views.${view}.state of the config: { preset, tick }), so the page drew the world as it happens to stand${Number.isInteger(record.tick) ? `, at tick ${record.tick}` : ''}: no key fixes what such a still shows, and it is no judged view. No still is written.${typeof record.note === 'string' ? ` The page's line: ${record.note}` : ''}`);
+  }
+  if (typeof state !== 'object' || typeof state.preset !== 'string' || !state.preset || !Number.isInteger(state.tick) || state.tick < 0) {
+    throw new ViewWithoutState(`The page's record of the still of "${view}" holds a state that is no { preset, tick }: ${JSON.stringify(state)}. No still is written.`);
+  }
+  if (record.tick !== state.tick) throw new ViewWithoutState(`The page says the still of "${view}" stands at tick ${String(record.tick)}, and the state it names is the preset ${state.preset} at tick ${state.tick}. No still is written.`);
+  const camera = record.camera && typeof record.camera === 'object' ? { key: record.camera.key ?? null, area: record.camera.area ?? null } : null;
+  return { id: view, state: { preset: state.preset, tick: state.tick }, camera, note: typeof record.note === 'string' ? record.note : null };
+}
