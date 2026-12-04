@@ -15,6 +15,11 @@ import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepRe
 /** A hair of a metre, so that a rise of exactly a step is a step whatever the sums of the floats give. */
 const EPS_M = 1e-9;
 
+/** Whether an act is a going by place alone: the walker's, with no thing, no step, no head and no line to tell it (goingOf). */
+function goesByPlace(act: ActRow): boolean {
+  return act.by === 'walker' && act.thing === undefined && act.step === undefined && act.head === undefined && act.line === undefined;
+}
+
 /** What the walk looks up in the table at a tick, made once a world. */
 interface Index {
   states: Map<string, StateRow>;
@@ -26,6 +31,11 @@ interface Index {
   /** The set-back that returns to a state: its row. */
   setBackTo: Map<string, SetBackRow>;
   cues: Set<string>;
+  /**
+   * The goings back over a border walked each way: of a pair of states that a going by place joins each way, the
+   * act that leads to the earlier state of the table.
+   */
+  backOver: Set<string>;
 }
 const indexes = new WeakMap<World, Index>();
 
@@ -33,13 +43,18 @@ function indexOf(world: World): Index {
   let ix = indexes.get(world);
   if (ix) return ix;
   const t = world.table;
-  ix = { states: new Map(), acts: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)) };
+  ix = { states: new Map(), acts: new Map(), mechanismsBy: new Map(), beatsByAct: new Map(), setBackFor: new Map(), setBackTo: new Map(), cues: new Set(world.sources.cues.map((c) => c.id)), backOver: new Set() };
   for (const s of allStates(t)) ix.states.set(s.id, s);
   for (const r of allActs(t)) ix.acts.set(r.id, r);
   for (const m of allMechanisms(t)) for (const act of m.setOffBy) ix.mechanismsBy.set(act, [...(ix.mechanismsBy.get(act) ?? []), m]);
   for (const b of allBeats(t)) if ('act' in b.on) ix.beatsByAct.set(b.on.act, [...(ix.beatsByAct.get(b.on.act) ?? []), b]);
   for (const sb of allSetBacks(t)) for (const s of sb.obstacle) ix.setBackFor.set(s, sb);
   for (const sb of allSetBacks(t)) if (!ix.setBackTo.has(sb.to)) ix.setBackTo.set(sb.to, sb);
+  const order = new Map(allStates(t).map((s, i) => [s.id, i]));
+  const byPlace = allActs(t).filter(goesByPlace);
+  for (const back of byPlace) {
+    if ((order.get(back.to) ?? 0) < (order.get(back.from) ?? 0) && byPlace.some((on) => on.from === back.to && on.to === back.from)) ix.backOver.add(back.id);
+  }
   indexes.set(world, ix);
   return ix;
 }
@@ -91,7 +106,10 @@ function stoodAtOf(world: World, before: WalkerPart, now: WalkerPart, walkedIn: 
  * The act of the table that the walker's going sets off, where there is one: a going with no thing, into a
  * state whose place his feet stand in, or across the line of a set-back point (types.ts, ActRow.line), or by
  * a step of his feet from where they stood (types.ts, ActRow.step), or by his eyes against the surface of the
- * water at his feet (types.ts, ActRow.head).
+ * water at his feet (types.ts, ActRow.head). Of a pair of states that a going by place joins each way, the going
+ * to the earlier state is not taken while his feet still stand in a place of the state he is in (the lead's ruling
+ * of Dec 3, 2026, 7:31 PM MT): where the two places share ground the table goes on once and never steps back
+ * while his feet go one way through it, and no tick of a going forward changes.
  */
 function goingOf(world: World, table: Walker, feet: Vec3, stoodAt: Vec3 | undefined, head: { eyesYM: number; waterYM: number | null }): ActRow | null {
   const ix = indexOf(world);
@@ -116,7 +134,10 @@ function goingOf(world: World, table: Walker, feet: Vec3, stoodAt: Vec3 | undefi
       if (act.line === 'out' ? past : !past) return act;
       continue;
     }
-    if (world.ground.places.some((p) => p.state === act.to && inside(p.shape, feet[0], feet[2]))) return act;
+    if (!world.ground.places.some((p) => p.state === act.to && inside(p.shape, feet[0], feet[2]))) continue;
+    // A border walked each way: the going to the earlier state waits till his feet have left the place of the state he is in.
+    if (ix.backOver.has(act.id) && world.ground.places.some((p) => p.state === table.at && inside(p.shape, feet[0], feet[2]))) continue;
+    return act;
   }
   return null;
 }
