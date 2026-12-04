@@ -52,8 +52,8 @@
     "bellyShare01": 0.33,
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
-    "noseRound01": 0.07,
-    "noseSmall01": 0.62,
+    "noseRound01": 0.06,
+    "noseSmall01": 0.18,
     "tailTipTop01": 0.14,
     "tailEase": 1.15,
     "thinnest01": 0.02,
@@ -123,10 +123,26 @@
     "taller01": [
       [
         0,
+        1.3
+      ],
+      [
+        0.025,
+        1.12
+      ],
+      [
+        0.06,
         1.0
       ],
       [
-        0.15,
+        0.1,
+        0.94
+      ],
+      [
+        0.118,
+        0.92
+      ],
+      [
+        0.143,
         1.0
       ],
       [
@@ -134,12 +150,20 @@
         1.0
       ]
     ],
-    "tallerNote": "taller01 after the render of 67e2ec1, measured on the two pictures by code-free reading of their edges beside each other: the brow stood at about 0.87 of the back's peak against the sheet's 0.67. The skull keeps the sheet's own top edge from the eyes back (1.0); only the snout before the eyes stands deeper than its measured edge.",
+    "tallerNote": "The head's top line (the lead's eye of Dec 3, 2026, 4:21 PM MT: a straight wedge beside T-F): the builder's shares on the sheet's top edge, so that the snout runs long, low and level from the nostril mound, which stands a little over it at the tip, to the brow, and rises there in a short step to the table of the skull. The builder's starting numbers, by eye beside the sheet.",
     "neckEven01": [
       0.185,
       0.33
     ],
-    "neckEvenNote": "The neck rises evenly behind the skull (the lead's note of Dec 3, 2026, 1:10 PM MT): between these two shares of the length the top edge runs straight from the back of the skull to the shoulder. The builder's starting number, by eye beside the sheet."
+    "neckEvenNote": "The neck rises evenly behind the skull (the lead's note of Dec 3, 2026, 1:10 PM MT): between these two shares of the length the top edge runs straight from the back of the skull to the shoulder. The builder's starting number, by eye beside the sheet.",
+    "noseBlunt": 2.6,
+    "noseWide": {
+      "round01": 0.05,
+      "small01": 0.3,
+      "blunt": 3.4
+    },
+    "noseRings": 7,
+    "noseNote": "The snout's tip (the lead's eye of Dec 3, 2026, 4:21 PM MT: cut square beside T-F, where the sheet's is broad, blunt and round with the nostril mound on top). The section closes toward the tip by its height (noseRound01 of the length, to noseSmall01 of itself, by noseBlunt: 2 a circle's arc, more a blunter end) and by its breadth with numbers of its own (noseWide), so that the tip is round from the side and broad and blunt from above; noseRings more rings stand where it closes, closer toward the tip. The builder's starting numbers, by eye beside the sheet."
   },
   "head": {
     "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height. brow*: the raised ridge each eye sits on, running forward along the skull. The table of the skull: on the sheet the top edge of the head is the eyes on their ridges, so the skin between them lies tableUnder01 of the body's height under that edge, eased in over tableFrom01 and out over tableTo01 (shares of the length), and the head's top is flat across (tableRound, eased into the trunk's round over tableEase01 behind the skull). STATED: read off the sheet by eye; the sheet shows one side only.",

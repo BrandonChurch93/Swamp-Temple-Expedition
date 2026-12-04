@@ -92,10 +92,32 @@ def spine_weights(s):
     if k > 0 and across(k) < 1: w = across(k); return {SPINE[k - 1]: 1 - w, SPINE[k]: w}
     return {SPINE[k]: 1.0}
 
+def nose_close(s, round01, small01, blunt):
+    """How far a section has closed toward the nose's tip: small01 of itself at the tip, whole from round01 of the length on; blunt shapes the way
+    between (2 a circle's arc, more a blunter end that closes later)."""
+    k = clamp(s / round01)
+    return lerp(small01, 1.0, (1 - (1 - k) ** blunt) ** (1 / blunt))
+
 def nose_round(s):
-    """The body closes round at the nose: from a small ring at the tip to the whole section."""
-    k = clamp(s / B['noseRound01'])
-    return lerp(B['noseSmall01'], 1.0, math.sqrt(1 - (1 - k) ** 2))
+    """The body closes round at the nose, seen from the side: its height, from a small ring at the tip to the whole section."""
+    return nose_close(s, B['noseRound01'], B['noseSmall01'], B.get('noseBlunt', 2.0))
+
+def nose_wide(s):
+    """The body closes round at the nose, seen from above: its breadth. The snout's tip is broad and blunt from above and round from the side,
+    so the breadth closes by numbers of its own (noseWide) where the data gives them."""
+    W = B.get('noseWide')
+    return nose_close(s, W['round01'], W['small01'], W['blunt']) if W else nose_round(s)
+
+def nose_stations(first=0.0):
+    """More rings where the nose closes, closer toward the tip, so that its round end is a curve and no cut: shares of the length behind `first`."""
+    n = B.get('noseRings', 0)
+    far = max(B['noseRound01'], B['noseWide']['round01'] if 'noseWide' in B else 0.0)
+    return [first + (far - first) * (i / (n + 1)) ** 2 for i in range(1, n + 1)] if far > first else []
+
+def with_nose(stations):
+    """A row of stations with the nose's rings laid in, in order, none twice."""
+    out = sorted(stations + nose_stations(stations[0]))
+    return [s for i, s in enumerate(out) if i == 0 or s - out[i - 1] > 1e-5]
 
 def half_width(s):
     """Half the body's width at a share of its length: the config's widths at the middles of the pieces, the tail running out to its tip,
@@ -145,6 +167,7 @@ def section(s):
     return half_width(s), lo, lo + B['bellyShare01'] * (hi - lo), hi
 
 HIDE = PR['hide']
+MASKS_IN_FILE = 'COLOR_0'  # glTF's own name for the first colour of a point: the look reads its masks there
 def tone_of(p, tag):
     """The hide's tone at a point: the number the look multiplies onto the sheet's colour (1 the sheet as it is). Near black on the back, paler
     bands on flank and tail, pale under the jaw: read by how high the point lies in the body's own section at its place along the length."""
@@ -200,13 +223,13 @@ def fold(s, theta):
 def skin(s, theta, shrink=1.0, part='upper'):
     """A point of the skin: at a share of the length, and round the spine from the belly's middle (0) over the right side to the top (pi) and on."""
     w, lo, mid, hi = section(s)
-    r = nose_round(s) * shrink
+    r, rw = nose_round(s) * shrink, nose_wide(s) * shrink
     sn, cs = math.sin(theta), -math.cos(theta)
     top_round, belly_round = rounds(s)
     x = w * spow(sn, 2 / (top_round if cs > 0 else belly_round))
     y = mid + (hi - mid) * abs(cs) ** (2 / top_round) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / belly_round)
     f = 1 + fold(s, theta)
-    p = Vector((x * r * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
+    p = Vector((x * rw * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
     if s < HINGE:
         if part == 'upper': p.y = max(p.y, mouth(s)[0])
@@ -295,7 +318,7 @@ def body_skin(sh):
     """The skin of the body: one run of rings from the nose to the tip of the tail, closed at both, each ring held by the bones of the spine at its place."""
     A = B['around']
     sh.tag = 'skin'
-    stations = [i / B['rings'] for i in range(B['rings'] + 1)]
+    stations = with_nose([i / B['rings'] for i in range(B['rings'] + 1)])
     rings = []
     for s in stations:
         sh.bind = spine_weights(s)
@@ -538,7 +561,7 @@ def jaw_piece(sh):
     sh.bind = {JAW: 1.0}
     A = B['around']
     uv = lambda s, j: uv_body(j / A, s)  # the jaw wears the sheet as the skull over it does
-    stations = [lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)]
+    stations = with_nose([lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)])
     shrinks = [1.0] * len(stations)
     # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
     stations.append(HINGE + JW['tuck01']); shrinks.append(JW['tuckShrink01'])
@@ -564,14 +587,14 @@ def teeth(sh):
     for i in range(n):
         for k, side in enumerate(SIDES):
             s = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1 / 2) / n) * HINGE
-            x = half_width(s) * nose_round(s)
+            x = half_width(s) * nose_wide(s)
             # Few and uneven, as the sheet has them: some places stand empty and each tooth has a height of its own.
             if chance(i, k, JW['toothMix'][0]) < JW['toothGaps01']: continue
             tall = JW['toothTall01'] * TALL * lerp(1, JW['toothBackTall01'], i / n) * (1 - JW['toothDiffer01'] * chance(i, k, JW['toothMix'][1]))
             sh.bind = spine_weights(s)
             tooth(sh, Vector((side * x * JW['teethOut01'], mouth(s)[0], z_of(s))), -tall, JW['toothWide01'] * TALL, body_uv(s, math.pi + side * math.pi / 2))
             s2 = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1) / n) * HINGE
-            x2 = half_width(s2) * nose_round(s2) * JW['narrow01']
+            x2 = half_width(s2) * nose_wide(s2) * JW['narrow01']
             sh.bind = {JAW: 1.0}
             tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
                   body_uv(HINGE / 2, 0))
@@ -586,7 +609,7 @@ def build():
     for side in SIDES:
         # The raised ridge over the eye, running along the skull, and the lidded eye under its top, on its outer flank.
         eye(sh, eye_at, side)
-        w_nose = half_width(HD['nostrilAt01']) * nose_round(HD['nostrilAt01'])
+        w_nose = half_width(HD['nostrilAt01']) * nose_wide(HD['nostrilAt01'])
         bump(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
     step = (SC['to01'] - SC['from01']) / SC['alongCount']
     for i in range(SC['alongCount']):
@@ -727,8 +750,8 @@ def file_hide(file):
             if HIDE['attribute'] in prim['attributes']:
                 acc, v = numbers(prim['attributes'][HIDE['attribute']])
                 row['tone'] = {'type': acc['type'], 'component': acc['componentType'], 'count': acc['count'], 'least': min(x[0] for x in v), 'most': max(x[0] for x in v)}
-            if 'COLOR_0' in prim['attributes']:
-                acc, v = numbers(prim['attributes']['COLOR_0'])
+            if MASKS_IN_FILE in prim['attributes']:
+                acc, v = numbers(prim['attributes'][MASKS_IN_FILE])
                 row['masks'] = {'type': acc['type'], 'component': acc['componentType'], 'normalized': bool(acc.get('normalized')), 'count': acc['count'],
                                 'redMost': max(x[0] for x in v), 'greenLeast': min(x[1] for x in v), 'greenMost': max(x[1] for x in v), 'blueLeast': min(x[2] for x in v)}
             rows.append(row)
@@ -991,6 +1014,9 @@ if out:
     # What the rig needs of the file and cannot read on the page: each bone, the bone it hangs on, where its two ends stand in the animal's frame at rest; and the rest pose in the water.
     rnd = lambda v: [round(c, 5) for c in v]
     json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'],
+               # The hide as the file holds it, read back from it: the attribute of the tone and that of the look's masks by their names in the file,
+               # and for each material the tone's least and most and the most of the wet.
+               'hide': {'tone': HIDE['attribute'], 'masks': MASKS_IN_FILE, 'by': [{'material': row['material'], 'toneFrom': round(row['tone']['least'], 4), 'toneTo': round(row['tone']['most'], 4), 'wetMost': round(row['masks']['greenMost'], 4)} for row in HIDE_HELD]},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'afloat': {'noseUpM': round(REST['noseUp'], 4), 'pitchDeg': {name: round(math.degrees(a), 3) for name, a in zip(SPINE, REST['pitches'])}, 'jointsUpM': [round(u, 4) for u in REST['joints']], 'bones': bones_for_the_page(HELD['bones'], REST['pose']),
                           'waterOverMiddleM': round(MEET['waterY'], 4), 'dry': REST['byBone'], 'skinFollowsWithinM': round(apart, 6)}},
@@ -1012,5 +1038,5 @@ if out:
     print(f"{UNIT}: afloat: dry, by kind and bone: " + ', '.join(f"{name} ({row['points']} points, to {row['highestM'] * 1000:.0f} mm, {row['from01']} to {row['to01']})" for name, row in REST['byBone'].items()) + '; nothing else is dry')
 if out:
     for row in HIDE_HELD:
-        print(f"{UNIT}: the hide in the file: {row['material']}: {row['points']} points; {HIDE['attribute']} {row['tone']['type']} of component {row['tone']['component']}, from {row['tone']['least']:.3f} to {row['tone']['most']:.3f}; COLOR_0 {row['masks']['type']} of component {row['masks']['component']}{' normalised' if row['masks']['normalized'] else ''}: red at most {row['masks']['redMost']:.3f}, green {row['masks']['greenLeast']:.3f} to {row['masks']['greenMost']:.3f}, blue at least {row['masks']['blueLeast']:.3f}")
+        print(f"{UNIT}: the hide in the file: {row['material']}: {row['points']} points; {HIDE['attribute']} {row['tone']['type']} of component {row['tone']['component']}, from {row['tone']['least']:.3f} to {row['tone']['most']:.3f}; {MASKS_IN_FILE} {row['masks']['type']} of component {row['masks']['component']}{' normalised' if row['masks']['normalized'] else ''}: red at most {row['masks']['redMost']:.3f}, green {row['masks']['greenLeast']:.3f} to {row['masks']['greenMost']:.3f}, blue at least {row['masks']['blueLeast']:.3f}")
 if flag('render'): render(flag('render')); print(f'{UNIT}: render {flag("render")}')

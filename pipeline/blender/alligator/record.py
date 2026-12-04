@@ -55,6 +55,8 @@ out = {
     'legs': legs,
     'restSpanM': {'low': low, 'high': high},
     'waterOverMiddleM': made['afloat']['waterOverMiddleM'],
+    # The hide as the file holds it: the names of the tone's attribute and of the look's masks, and their ranges by material.
+    'hide': made['hide'],
 }
 path = os.path.join(folder, f'{UNIT}.body.json')
 json.dump(out, open(path, 'w', encoding='utf8'), indent=2)
