@@ -1,25 +1,45 @@
 // The boardwalk as it is drawn (src/core/draw.ts): the built models of the bake's table, each where the layout has
-// its thing, the piece of the vine curtain that the unit's slot says stands (its cut pieces one by one while they fall), and a grey stand-in for every thing
+// its thing, the piece of the vine curtain that the unit's slot says stands (from the first swing on its strands one by one: cut and falling where a swing went through them, hanging where none has yet), and a grey stand-in for every thing
 // of area 2 of world/layout.json that no model stands for yet.
-import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
+import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.boardwalk.build.models`).
 import table from '../../../public/models/boardwalk/models.json';
-import { buildOf, type UnitBuild } from '../area.ts';
+import type { World } from '../../walk/contract.ts';
+import { buildOf, thingOf, type UnitBuild } from '../area.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
-import { fallTicks } from '../cut.ts';
-import { builtModels, fallingModels, standingModels, type ModelTable } from './models.ts';
+import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
+import { builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 
 export const drawing: FolderDrawing<BoardwalkSlot> = {
   slot: UNIT,
-  draw: (slot, _tick, world): DrawThing[] => {
+  draw: (slot, tick, world): DrawThing[] => {
     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
     const built = new Set(models.map((model) => model.part));
     const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part));
-    // From the tick of the cut until the fall's time is over the cut pieces move, each from the slot's own count of ticks; then the cut file stands whole.
-    const share = slot.curtain.fallenTicks / fallTicks(world, UNIT);
-    const moving = slot.curtain.cut && share < 1;
-    return [...standIns, ...(moving ? fallingModels(models, table as ModelTable, share) : standingModels(models, slot.curtain.cut))];
+    return [...standIns, ...curtainModels(models, slot.curtain, tick, world)];
   },
 };
+
+/**
+ * The curtain as the slot has it at a tick (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 4: every swing
+ * is seen to cut). Before the first swing the whole file stands; when the last swing's fall is over, the cut file.
+ * Between them the cut file is drawn node by node: the strands a swing took (`takenBy`: the ones nearest to where
+ * the blade's hand was) swing and fall from that swing's tick, by the share of the fall's time since; a strand no
+ * counted swing took hangs where it hung, and falls with the cut itself where the table went on without the swings.
+ * Read from the slot and the tick alone, never from a clock: the same on every run.
+ */
+export function curtainModels(models: readonly BuiltModel[], curtain: CutSlot, tick: number, world: World): BuiltModel[] {
+  const total = fallTicks(world, UNIT);
+  const passes = curtain.passes ?? [];
+  if ((curtain.cut && curtain.fallenTicks >= total) || (!curtain.cut && passes.length === 0)) return standingModels(models, curtain.cut);
+  const vines = thingOf(world.sources, UNIT, CUT);
+  const taken = takenBy(strandsOf(cutNodes(table as ModelTable), (p) => acrossOf(vines, p)), passes, cutBuildOf(world.sources, UNIT).swings);
+  const untaken = curtain.cut ? curtain.fallenTicks / total : 0;
+  return cutModels(models, table as ModelTable, (node) => {
+    const strand = strandOf(node.node);
+    const by = strand === null ? undefined : taken.get(strand);
+    return by === undefined ? untaken : Math.min(1, Math.max(0, (tick - passes[by].tick) / total));
+  });
+}

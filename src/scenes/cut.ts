@@ -2,7 +2,7 @@
 // curtain or a wall of vines that closes the way until the machete has swung through it. Shared by the units
 // that have one. The unit's numbers stand under `units.<unit>.build.cut`, and the layout's thing under
 // `units.<unit>.build.things.cut`. It stands as the table's state says and is moved by nothing else: its count
-// of swings and of the ticks its pieces have fallen are part of the unit's slot. It imports no drawing.
+// of swings, the tick and the place of each, and the ticks its pieces have fallen are part of the unit's slot. It imports no drawing.
 import type { MakeContext, MovingShape, TickContext, Vec3, World } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import type { ActRow } from '../walk/types.ts';
@@ -34,6 +34,21 @@ export interface CutSlot {
   swinging: boolean;
   /** The ticks the cut pieces have fallen, up to the ticks of the fall. */
   fallenTicks: number;
+  /**
+   * The swings that were counted, in their order, each with the tick it was counted at and where the hand with the
+   * blade was then (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 4: every swing is seen to cut). Left out
+   * where none was counted: the table went on without the swings, or no swing has come yet.
+   */
+  passes?: CutPass[];
+}
+
+/** A swing that went through the vines: the tick it was counted at, and where across the vines the hand with the blade was then (`acrossOf`). */
+export interface CutPass { tick: number; across: number }
+
+/** Where a point is across the vines, in metres from their middle along their width, as the layout turns them (the frame `cutStandIns` lays its pieces in). */
+export function acrossOf(vines: { centre: readonly number[]; turn_y_deg?: number }, p: readonly number[]): number {
+  const turn = ((vines.turn_y_deg ?? 0) * Math.PI) / 180;
+  return (p[0] - vines.centre[0]) * Math.cos(turn) - (p[2] - vines.centre[2]) * Math.sin(turn);
 }
 
 export const cutBuildOf = (sources: WalkSources, unit: string): CutBuild => buildOf<UnitBuild & { cut: CutBuild }>(sources, unit).cut;
@@ -81,13 +96,15 @@ export function stepCut(slot: CutSlot, tick: TickContext, unit: string): CutSlot
   const vines = thingOf(tick.world.sources, unit, CUT);
   const reach = grown(shapeOf(vines), build.reachM);
   const blades = (row.needs?.inHand ?? []).flatMap((tool) => holding(tick, tool));
-  const swung = blades.some((h) => h.mps >= build.swingMps && within(reach, h.p));
-  if (!swung) return slot.swinging ? { ...slot, swinging: false } : slot;
+  const blade = blades.find((h) => h.mps >= build.swingMps && within(reach, h.p));
+  if (blade === undefined) return slot.swinging ? { ...slot, swinging: false } : slot;
   if (slot.swinging) return slot;
-  if (slot.swings + 1 < build.swings) return { ...slot, swings: slot.swings + 1, swinging: true };
+  // The swing is counted here, once: with its tick and its place across the vines, so that what it went through is drawn cut from this tick on.
+  const passes: CutPass[] = [...(slot.passes ?? []), { tick: tick.tick, across: acrossOf(vines, blade.p) }];
+  if (slot.swings + 1 < build.swings) return { ...slot, swings: slot.swings + 1, swinging: true, passes };
   const p: Vec3 = [vines.centre[0], vines.centre[1], vines.centre[2]];
   const done = tick.act({ verb: row.verb, thing: row.thing as string }, { p });
-  return done.ok ? { cut: true, swings: build.swings, swinging: false, fallenTicks: 0 } : { ...slot, swinging: true };
+  return done.ok ? { cut: true, swings: build.swings, swinging: false, fallenTicks: 0, passes } : { ...slot, swinging: true };
 }
 
 /** The vines as a shape of the walk: they stop the body while they are whole. */

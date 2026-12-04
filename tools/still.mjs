@@ -35,6 +35,7 @@ import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
+import { cameraLine, standInLine, thingsOf } from './lib/still-says.mjs';
 import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
 
@@ -157,6 +158,9 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       // A still with a tick asked never takes the name of the judged one.
       name = `view-${flags.view}${tickAsked !== null ? tickWord(tickAsked) : ''}`;
     }
+    // What the picture is drawn from, as the page's own list has it once the still is drawn: each part with its
+    // stand-in pieces and its built models (tools/lib/still-says.mjs). Null where the page gives no such list.
+    const things = drawsWorld ? thingsOf(await session.page.evaluate(() => window.showcase.testscene?.parts?.() ?? null), drawn.record.modelsLeftOut) : null;
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
@@ -166,18 +170,23 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null, view,
       drawnBy: readToolState(),
+      // The count of what the still holds, stand-in and built, from the page's list; left out where the world is not drawn.
+      ...(drawsWorld ? { things } : {}),
       world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
     say(`still: ${relative(rootPath(), to)}`);
     const handed = `${world?.drawings?.length ?? 0} drawings handed in${(world?.drawings?.length ?? 0) ? `: ${world.drawings.join(', ')}` : ''}`;
-    const cameraSays = view ? (view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)') : '';
+    // Where the still is taken from, by what the view names: its camera, its place, or neither (tools/lib/still-says.mjs).
+    const cameraSays = view ? cameraLine(view) : '';
     if (view && !view.ofState) say(`  the world, the view ${view.id} at tick ${view.tick}, the tick asked for: NOT the state the view names, which is the preset ${view.state.preset} at tick ${view.state.tick}. A working still, never the judged one: compare puts it beside no picture. The preset ${view.state.preset} with the config's seed and no inputs; ${cameraSays}; ${handed}`);
-    else if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}${view.tickAsked !== null ? ', which is the tick asked for' : ''}; ${view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)'}; ${handed}`);
+    else if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}${view.tickAsked !== null ? ', which is the tick asked for' : ''}; ${cameraSays}; ${handed}`);
     else if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${handed}`);
     say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
     say(`  sha256 ${drawn.sha256}`);
-    if (drawn.record.standIn) say(drawsWorld ? '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.' : `  STAND-IN: this is the heavy test scene${drawn.record.standsInFor ? `, standing in for the view ${drawn.record.standsInFor}, which is not built` : ''}.`);
+    // What stands in: grey is said of the whole world only where no built thing is in the list the picture is drawn from.
+    const standInSays = standInLine({ drawsWorld, record: drawn.record, things });
+    if (standInSays !== null) say(standInSays);
     return { file: to, record, drawn };
   } finally {
     await session.close();

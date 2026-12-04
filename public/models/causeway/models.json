@@ -6,20 +6,20 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2193508,
-   "sha256": "48113f2e3d860531eb00565815548325d8d04b80f0a6a6437c018b56edb3d09e",
+   "bytes": 1910844,
+   "sha256": "be2c3adead3781210f8bf1b4e2596bff26a54c418a7c84eef117b08434f54fdf",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 11111,
-     "points": 5558
+     "triangles": 10741,
+     "points": 5373
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7869,
-     "points": 3743
+     "triangles": 8209,
+     "points": 3871
     },
     {
      "material": "fern",
@@ -29,13 +29,13 @@
    ],
    "plantFeet": [
     [
-     0.7344,
-     -0.5652,
+     0.7345,
+     -0.5653,
      0.923
     ],
     [
-     0.8961,
-     -0.1821,
+     0.8967,
+     -0.1824,
      1.378
     ]
    ],
@@ -44,7 +44,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
@@ -59,20 +59,20 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 6068420,
-   "sha256": "850ccda00dba3d91cfe39734df14af6e604f51436f776d8b531315fa57808857",
+   "bytes": 5317440,
+   "sha256": "3de5646ce2508e849feb0054480cf859bbbd950a618c447599a704ef8da5ee49",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 34071,
-     "points": 17038
+     "triangles": 32935,
+     "points": 16470
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 24543,
-     "points": 12079
+     "triangles": 25649,
+     "points": 12590
     },
     {
      "material": "fern",
@@ -82,13 +82,13 @@
    ],
    "plantFeet": [
     [
-     0.7347,
-     -0.5655,
+     0.7349,
+     -0.5657,
      0.923
     ],
     [
-     0.8977,
-     -0.1827,
+     0.8973,
+     -0.1826,
      1.378
     ]
    ],
@@ -97,7 +97,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
@@ -112,20 +112,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10074900,
-   "sha256": "b04fa154ec84da66351d03e08621ce9395f52a030b8e7d8d952a62fcd2238884",
+   "bytes": 10035844,
+   "sha256": "3e2431801a717951ffe5772e6e5d78188103fa16c5cea4a12bcfdb466a4ff602",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 83999,
-     "points": 42002
+     "triangles": 109810,
+     "points": 54907
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 60812,
-     "points": 30208
+     "triangles": 62782,
+     "points": 31151
     },
     {
      "material": "fern",
@@ -140,8 +140,8 @@
      0.923
     ],
     [
-     0.8977,
-     -0.1827,
+     0.8978,
+     -0.1828,
      1.378
     ]
    ],
@@ -150,7 +150,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0052,
+    -1.0,
     -0.8725,
     -0.0
    ],
@@ -160,7 +160,23 @@
     2.5899
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-   "blender": "4.5.17 LTS"
+   "blender": "4.5.17 LTS",
+   "unseen": {
+    "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
+    "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
+    "eyePlaces": 10108,
+    "eyePlacesLeftOutInsideASolid": 2116,
+    "trianglesBefore": 113999,
+    "unseen": 12720,
+    "thinnedFrom": 5583,
+    "gone": 4189,
+    "turns": 1,
+    "ringKept": 6481,
+    "nearestEyePlaceM": 0.445,
+    "seenTrianglesMoved": 0,
+    "ringTrianglesMoved": 0,
+    "cameIntoSight": 0
+   }
   }
  }
 }
