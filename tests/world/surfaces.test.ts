@@ -10,7 +10,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { FALL_LINE, FALL_LINE_WITH_LEAST, clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames, withLeastDistance } from '../../src/world/surfaces.ts';
+import { FALL_LINE, FALL_LINE_WITH_LEAST, clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames, throughLines, withLeastDistance } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -170,6 +170,31 @@ describe('a surface of the look', () => {
     expect(paint.glow).toBe(0);
     expect(paint.through01).toBe(0);
     expect(paint.clear01).toBe(0);
+  });
+
+  it('lets a share of the light through a thin sheet from each kind of light that falls on its far face: the sun, and inside the cone of each opening, so that a web in the hall is no board (the lead\'s note n2290, point 2)', () => {
+    // The web's own numbers: a share of the light comes through it, and it is partly clear.
+    const web = look.surfaces.byName['spider-web'];
+    expect(web.through01).toBeGreaterThan(0);
+    expect(web.clear01).toBeGreaterThan(0);
+    expect(web.glow).toBe(0);
+    // The sun's share and the cones' share are the same line: the far face, the light's own direction and colour, the sheet's share.
+    const sun = 'uSfSheet.w * sfLit * directionalLights[0].color * BRDF_Lambert(material.diffuseColor)';
+    const cone = 'uSfSheet.w * max(dot(sfBack, sfCone.direction), 0.0) * sfCone.color * BRDF_Lambert(material.diffuseColor)';
+    expect(throughLines.split(sun)).toHaveLength(2);
+    expect(throughLines.split(cone)).toHaveLength(2);
+    // Every cone of the inside is asked, by the drawer's own count and its own reading of a cone, and only where it reaches.
+    expect(throughLines).toContain('for (int sfI = 0; sfI < NUM_SPOT_LIGHTS; sfI++)');
+    expect(throughLines).toContain('getSpotLightInfo(spotLights[sfI], geometryPosition, sfCone);');
+    expect(throughLines).toContain('if (sfCone.visible)');
+    expect(THREE.ShaderChunk.lights_pars_begin).toContain('void getSpotLightInfo( const in SpotLight spotLight, const in vec3 geometryPosition, out IncidentLight light )');
+    // Nothing is let through where the sheet has no share, and the lines stand in the web's shader once.
+    expect(throughLines).toContain('uSfSheet.w > 0.0');
+    const material = surfaceMaterial('spider-web', look, facts, 'attribute');
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    material.onBeforeCompile(shader as never, null as never);
+    expect(shader.fragmentShader.split(throughLines)).toHaveLength(2);
+    expect((shader.uniforms.uSfSheet.value as THREE.Vector4).w).toBe(web.through01);
   });
 
   it('is as much a metal as the look file says, and gives light by itself only where it is a flame or a firefly', () => {
