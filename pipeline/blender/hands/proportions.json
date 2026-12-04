@@ -78,18 +78,18 @@
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
    "marks": {
-    "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against.",
+    "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already.",
     "crease": {
      "deep": 0.55,
-     "share": 0.6,
+     "share": 0.25,
      "tint": [
-      0.58,
-      0.45,
-      0.42
+      0.74,
+      0.62,
+      0.58
      ]
     },
     "knuckle": {
-     "share": 0.55,
+     "share": 0.4,
      "tint": [
       0.86,
       0.68,
