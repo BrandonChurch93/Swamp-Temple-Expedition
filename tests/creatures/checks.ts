@@ -87,6 +87,9 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
   return out;
 }
 
+/** A rounding's worth of an angle, in degrees: a knee that the rig holds at its limit is measured back from its drawn bones to within this, and is not past it. */
+const ROUNDING_DEGREES = 1e-9;
+
 /**
  * No joint goes past its limit: the knee of every leg, the angle between its two bones as they are drawn, stays
  * within the rig's two limits. `poseOf` is the rig's own pose; a test hands in another to show the check failing.
@@ -100,7 +103,7 @@ export function jointFaults(world: World, ticks: readonly SpiderTick[], limits: 
       const lower = sub(leg.tip, leg.knee);
       const degrees = (Math.acos(Math.max(-1, Math.min(1, dot(upper, lower) / (len(upper) * len(lower))))) * 180) / Math.PI;
       const past = Math.max(n.kneeMinDeg - degrees, degrees - n.kneeMaxDeg);
-      if (past > limits.jointPastLimitMaxDegrees) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands at ${degrees.toFixed(3)} degrees, ${past.toFixed(3)} past its limit`);
+      if (past > limits.jointPastLimitMaxDegrees + ROUNDING_DEGREES) out.push(`tick ${t.tick} (${t.spider.action}): the knee of leg ${k} stands at ${degrees.toFixed(3)} degrees, ${past.toFixed(3)} past its limit`);
     });
   }
   return out;
