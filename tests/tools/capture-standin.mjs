@@ -22,10 +22,12 @@ function ramp(name, width, height) {
   ]);
 }
 
-export async function drawStill(session, { view, tier, width, height, diagnostic = null }) {
+export async function drawStill(session, { view, tier, width, height, diagnostic = null, tick = null }) {
   if (session.closed) throw new Error('the session is closed');
-  calls.push({ call: 'drawStill', view, tier, width, height, diagnostic });
-  const png = ramp(`${view}|${tier}|${diagnostic}|${JSON.stringify(session.info.query)}`, width, height);
+  // As the engine's: no tick, the call and the bytes as before; a tick is a whole number of 0 or more, never a string.
+  if (tick !== null && !(Number.isInteger(tick) && tick >= 0)) throw new Error(`drawStill takes a whole number of 0 or more for \`tick\`, or none, and was given ${JSON.stringify(tick)}`);
+  calls.push({ call: 'drawStill', view, tier, width, height, diagnostic, ...(tick !== null ? { tick } : {}) });
+  const png = ramp(`${view}|${tier}|${diagnostic}|${JSON.stringify(session.info.query)}${tick !== null ? `|tick ${tick}` : ''}`, width, height);
   return { png, sha256: createHash('sha256').update(png).digest('hex'), seconds: 0 };
 }
 

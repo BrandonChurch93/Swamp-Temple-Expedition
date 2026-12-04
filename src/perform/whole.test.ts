@@ -105,6 +105,18 @@ const lookBack = (() => {
   const down = last?.water?.temple_goes_down?.settled_m;
   return { seconds: stop?.stop_s ?? 0, at: top === null || down === undefined ? null : ([top[0], top[1] - down, top[2]] as Vec3), ticks: 0, lastState: '' };
 })();
+/**
+ * The ride in (addendum 009, rule 6), as the states of the take give it: the ticks, from the first on and without a
+ * break, in which the floor under his feet lay elsewhere after the tick than before it; how far it carried him in
+ * them; in how many of them his inputs asked a step; and whether the table left the state the take begins in.
+ */
+const rideIn = { over: false, first: '', ticks: 0, movedM: 0, steps: 0, left: false };
+/** How long the line is that the layout has a solid of the first area come in along, read here loosely; 0 where it has none. */
+const lineInM = (() => {
+  const solids = ((world.sources.layout.areas.find((a) => a.unit === world.table.areas[0].unit) as unknown as { solids?: { line_in?: number[][] }[] } | undefined)?.solids ?? []);
+  const line = solids.find((solid) => (solid.line_in?.length ?? 0) > 1)?.line_in;
+  return line === undefined ? 0 : Math.hypot(line[line.length - 1][0] - line[0][0], line[line.length - 1][2] - line[0][2]);
+})();
 /** Where each hand stood at each tick of the way in, as the states of the take have them: the tick, then the main hand's point and the other's. */
 const handsIn: number[] = [];
 
@@ -115,6 +127,19 @@ beforeAll(() => {
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
+    if (!rideIn.over) {
+      if (rideIn.first === '') rideIn.first = was.walker.table.at;
+      const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
+      const [before, after] = [under(was), under(state)];
+      const movedM = before === undefined || after === undefined ? 0 : Math.hypot(after[0] - before[0], after[2] - before[2]);
+      if (movedM === 0) rideIn.over = true;
+      else {
+        rideIn.ticks += 1;
+        rideIn.movedM += movedM;
+        if (inputs.move.forward !== 0 || inputs.move.right !== 0) rideIn.steps += 1;
+        if (state.walker.table.at !== rideIn.first) rideIn.left = true;
+      }
+    }
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
     if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
       stop.byTicks += 1;
@@ -312,6 +337,13 @@ describe('the first whole take', () => {
     expect(toGap.ticks).toBeGreaterThan(0);
     expect(toGap.came).toBe(true);
     expect(toGap.mostOffM).toBeLessThanOrEqual(n.arriveWithinM);
+  });
+
+  it('rides in at the start: where the floor under his feet carries him from the first tick on (the flat boat gliding in along its line), his inputs ask no step and the table stays in its first state until that floor lies still', (ctx) => {
+    console.info(`the whole take: ${rideIn.ticks === 0 ? 'no floor carries him at its first tick: no ride in is played' : `carried in for ${rideIn.ticks} ticks (${(rideIn.ticks * run.performer.dt).toFixed(1)} s), ${rideIn.movedM.toFixed(2)} m of the ${lineInM.toFixed(2)} m of the layout's line; ${rideIn.steps} of those ticks with a step asked`}.`);
+    if (rideIn.ticks === 0) ctx.skip();
+    expect(rideIn.steps).toBe(0);
+    expect(rideIn.left).toBe(false);
   });
 
   it('stands on the boat as it carries him off: he comes to a stand within performer.build.arriveWithinM of the middle of its floor, his inputs ask no step after that, and he is there at the last tick', () => {
