@@ -153,7 +153,7 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "68316d2",
+  "commit": "c28d621",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"

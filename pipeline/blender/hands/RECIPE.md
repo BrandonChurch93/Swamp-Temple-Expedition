@@ -39,3 +39,5 @@ The machete was handed in again on Dec 3, 2026, 9:22 PM MT from tools take 18 of
 ## To make them again
 
 Check out the commit `src/hands/model.json` names on `agent/hands-bake` (`commit` for the hands, `tools.commit` for the things), and from the root run the commands that record lists, with Blender 4.5.17 LTS. The same commit writes the same bytes (MEASURED for the hand, twice, Dec 3, 2026, and twice again at `5132eaf`); one bake of the same scripts, made while the tests ran beside it, differed in one number of one point's tangent by 0.0001 (MEASURED), so make them on a machine at rest.
+
+The things were handed in again on Dec 3, 2026, 11:27 PM MT from the same tools take 19, by the hand-in script of `c28d621`: no bake, and no file of a model or a sheet changed a byte (MEASURED by sha256). The script now also writes where the lantern's flame is in its file (`src/hands/things.json`, `things.light.flame`), read from the file's own bytes: the carried light's place is made from it (`src/hands/light.ts`; the lead's note n2140).
