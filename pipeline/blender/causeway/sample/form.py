@@ -203,7 +203,9 @@ def face_planes(N, H, x, z, upto=None):
         lr = N("lidRidgeM")
         heavy = lr[1] + (lr[0] - lr[1]) * sstep((z - ez) / N("lidTurnM") + 0.5)
         fold = N("lidBandM") + heavy * np.sin(np.pi * across) ** N("lidRidgePower")
-        eye = mix(ball, fold, a2, e)
+        # the eye leans: its upper lid lies back under the brow, its lower lid forward toward the cheek
+        lean = N("lidLeanM") * np.clip((z - ez) / lo_[1], -1.0, 1.0)
+        eye = mix(ball, fold, a2, e) + lean
         rel = mix(eye, rel, a1, e)
         # the inner corner lies deep
         cp = N("eyeCornerPit")
