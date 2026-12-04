@@ -1241,13 +1241,14 @@
    0.6
   ],
   "stubM": [
-   0.14,
-   0.26
+   0.2,
+   0.34
   ],
   "stubOfRadius": [
-   0.45,
-   0.65
+   0.26,
+   0.36
   ],
+  "stubNote": "A TRIAL (the lead's note n2380 of Dec 4, 2026, 5:00 AM MT, point 4): the stub of the broken limb stood short and thick like a peg beside the twigs (0.14 to 0.26 m long, 0.45 to 0.65 of the girth); now longer and thinner, as the picture of the broken end has a thin side limb on its branch. Working numbers of the bake, set by eye.",
   "numbersNote": "segs: sides of the round. lump: how far the body strays from a true round. tornOfRadius: how deep an end is torn, as a part of its girth. endMaterial: the bare old wood in a broken end. stubAt: where along the branch the stub of a limb stands. stubM: its length. stubOfRadius: its girth, as a part of the branch's there.",
   "rings": 36,
   "knots": [
