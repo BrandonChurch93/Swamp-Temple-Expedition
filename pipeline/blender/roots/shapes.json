@@ -839,7 +839,26 @@
     0.0,
     0.08
    ],
-   "note": "Along every edge where an open place of the roof meets stone: stones alongM long that stand reachM into the open place (a share of them further: brokenReachM), as deep as the stone beside them or deepM, hanging hangM under it and standing upM over it."
+   "note": "Along every edge where an open place of the roof meets stone: stones alongM long that stand reachM into the open place (a share of them further: brokenReachM), as deep as the stone beside them or deepM, hanging hangM under it and standing upM over it.",
+   "round": {
+    "of": "Hole in the roof above the webs",
+    "ofNote": "The void of the layout whose outline is to read round from below (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (ii): \"inside the void only: broken stones at the rim so that its outline reads round from below\"). Its name as world/layout.json has it; the same void the veil of web hangs under.",
+    "alongM": [
+     0.16,
+     0.3
+    ],
+    "offM": [
+     -0.03,
+     0.03
+    ],
+    "leastM": 0.04,
+    "thinM": [
+     0.0,
+     0.06
+    ],
+    "insideM": 0.02,
+    "note": "In the place of the straight rim's stones at this one hole: stones alongM long, as deep as the void itself (thinM less at its underside and at its top), each standing into the hole as far as the oval that touches the hole's four sides (offM before or past it); where that is less than leastM no stone is laid and the hole's own edge is the oval's. Each stone is laid insideM inside the void's box on every side, and no point of one leaves that box: the script stops if one does. The straight rim's stones of this hole are still drawn from the seed and not kept, so that the other holes' stones stay the stones they were. The build's own starting numbers, by eye beside S07; metres."
+   }
   }
  },
  "holeRoots": {

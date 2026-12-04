@@ -665,7 +665,8 @@ def build_far_end():
                 if col.get((i + di, k + dk)) is not None: edges.setdefault((di, dk, i if di else k), []).append(k if di else i)
     cells = [(i, k) for i in range(nx) for k in range(nz) if is_open(i, k)]
     facts['openM2'] = round(len(cells) * cell * cell, 3); facts['openX'] = [round(x0 + min(i for i, _ in cells) * cell, 3), round(x0 + (max(i for i, _ in cells) + 1) * cell, 3)]; facts['openZ'] = [round(z0 + min(k for _, k in cells) * cell, 3), round(z0 + (max(k for _, k in cells) + 1) * cell, 3)]
-    rng = rng_for('farEnd:rims'); by_hole = {}
+    rng = rng_for('farEnd:rims'); by_hole = {}; Q = R.get('round'); facts['roundStones'] = 0; facts['roundY'] = [1e9, -1e9]
+    nearest = lambda c: min(holes, key=lambda h: math.hypot(max(box_of(h)[0][0] - c[0], 0, c[0] - box_of(h)[1][0]), max(box_of(h)[0][2] - c[1], 0, c[1] - box_of(h)[1][2])))
     for (di, dk, line), along in sorted(edges.items()):
         along.sort(); runs = [[along[0], along[0]]]
         for a in along[1:]:
@@ -682,8 +683,33 @@ def build_far_end():
                 n_lo, n_hi = sorted((at_line, at_line - way * reach)); t_lo, t_hi = pieces[p] + half_j, pieces[p + 1] - half_j
                 if t_hi - t_lo < ST['sliverM']: continue
                 lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]; c = [(lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2]
-                hole = min(holes, key=lambda h: math.hypot(max(box_of(h)[0][0] - c[0], 0, c[0] - box_of(h)[1][0]), max(box_of(h)[0][2] - c[1], 0, c[1] - box_of(h)[1][2])))
+                hole = nearest(c)
+                if Q and hole['name'] == Q['of']: block(Shape(), lo, hi, rng, of=ST['capstone'], seen=ALL); continue   # this hole's rim is laid round, below: the straight stone is drawn from the seed as before and not kept, so that the other holes' stones stay the stones they were
                 part = f'{UNIT}.{slug(R["name"] + ": " + hole["name"])}'; block(shape(part, mat), lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[hole['name']] = part; facts['rimStones'] += 1
+    # the hole whose outline is to read round from below (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1 (ii)): stones to an oval's line, inside the void's own box only
+    rng = rng_for('farEnd:rims:round')
+    for (di, dk, line), along in sorted(edges.items()) if Q else ():
+        along.sort(); runs = [[along[0], along[0]]]
+        for a in along[1:]:
+            if a == runs[-1][1] + 1: runs[-1][1] = a
+            else: runs.append([a, a])
+        t_from = z0 if di else x0; n_from = x0 if di else z0; way = di or dk; at_line = n_from + (line + (1 if way > 0 else 0)) * cell
+        for a0, a1 in runs:
+            tr = t_from + (a0 + a1 + 1) / 2 * cell; near = nearest((at_line, tr) if di else (tr, at_line))
+            if near['name'] != Q['of']: continue
+            h_lo, h_hi = box_of(near); na, ta = (0, 2) if di else (2, 0); ra, rb = (h_hi[na] - h_lo[na]) / 2, (h_hi[ta] - h_lo[ta]) / 2; tc = (h_lo[ta] + h_hi[ta]) / 2; ins = Q['insideM']
+            gap = lambda t: ra * (1 - math.sqrt(max(0.0, 1 - ((t - tc) / rb) ** 2)))   # from the hole's straight edge in to the oval that touches its four sides
+            pieces = cuts(max(t_from + a0 * cell, h_lo[ta] + ins), min(t_from + (a1 + 1) * cell, h_hi[ta] - ins), Q['alongM'], rng)
+            for p in range(len(pieces) - 1):
+                t_lo, t_hi = pieces[p] + half_j, pieces[p + 1] - half_j
+                if t_hi - t_lo < ST['sliverM']: continue
+                reach = min(ra, (gap(pieces[p]) + gap(pieces[p + 1])) / 2 + rng.uniform(*Q['offM']))   # the stone ends on the oval's line, a little before it or past it
+                if reach < Q['leastM']: continue
+                n_lo, n_hi = sorted((at_line - way * ins, at_line - way * reach)); y_lo = h_lo[1] + ins + rng.uniform(*Q['thinM']); y_hi = h_hi[1] - ins - rng.uniform(*Q['thinM'])
+                lo = [n_lo, y_lo, t_lo] if di else [t_lo, y_lo, n_lo]; hi = [n_hi, y_hi, t_hi] if di else [t_hi, y_hi, n_hi]
+                part = f'{UNIT}.{slug(R["name"] + ": " + near["name"])}'; sh = shape(part, mat); n0 = len(sh.v); block(sh, lo, hi, rng, of=ST['capstone'], seen=ALL); by_hole[near['name']] = part; facts['rimStones'] += 1; facts['roundStones'] += 1
+                if any(v[i] < h_lo[i] - 1e-6 or v[i] > h_hi[i] + 1e-6 for v in sh.v[n0:] for i in range(3)): raise SystemExit(f'a stone of the round rim leaves the box of "{near["name"]}"')
+                facts['roundY'] = [round(min(facts['roundY'][0], y_lo), 3), round(max(facts['roundY'][1], y_hi), 3)]
     for name, part in by_hole.items(): DRESSING.append({'part': part, 'name': R['name'] + ': ' + name, 'at': name})
     return facts
 
