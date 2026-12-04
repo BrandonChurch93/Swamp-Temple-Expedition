@@ -19,7 +19,7 @@ import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { gripPoint, kindOf } from './places.ts';
-import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, sideOfHand, skinPose } from './rig.ts';
+import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, ringTurn, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import skin from './skin.json';
 import record from './model.json';
@@ -149,6 +149,19 @@ describe('the built hands', () => {
       const centre = turnedBy(of.centre as Vec3, pose.q);
       const on = gripPoint(w.world, held, w.hands.things[held.id].pose as Pose);
       for (const i of [0, 1, 2]) expect(pose.p[i] + centre[i], `${hand} ${i}`).toBeCloseTo(on[i], 9);
+      if (kindOf(w.world, held.id) === 'light') {
+        // On the ring of the light: the rod of the fist lies where the hold has it, and round it the hand is turned, fingers up, by the degrees of the config.
+        const hold = w.hands.hands[hand].pose.q as Quat;
+        const rod = turnedBy(of.axis as Vec3, hold);
+        const now = turnedBy(of.axis as Vec3, pose.q);
+        for (const i of [0, 1, 2]) expect(now[i], `${hand}: the rod, ${i}`).toBeCloseTo(rod[i], 12);
+        const across = (v: Vec3): Vec3 => { const along = dot(v, rod) / dot(rod, rod); return [v[0] - along * rod[0], v[1] - along * rod[1], v[2] - along * rod[2]]; };
+        const [was, is] = [across(turnedBy([0, 0, -1], hold)), across(turnedBy([0, 0, -1], pose.q))];
+        expect(n.lanternHoldTurnDeg).toBeGreaterThan(0);
+        expect((Math.acos(dot(was, is) / (long(was) * long(is))) * 180) / Math.PI, `${hand}: the turn round the ring's wire`).toBeCloseTo(n.lanternHoldTurnDeg, 9);
+        expect(dot(is, turnedBy([0, 1, 0], hold)), `${hand}: the fingers stand up from the hold's level`).toBeGreaterThan(dot(was, turnedBy([0, 1, 0], hold)));
+        expect(long(ringTurn(w.world, side))).toBeCloseTo(1, 12);
+      }
       if (kindOf(w.world, held.id) !== 'blade') continue;
       // The blade runs along the grip of the fist and leaves it on the thumb's side; the forearm stands above the grip.
       const blade = turnedBy([0, 0, -1], (w.hands.things[held.id].pose as Pose).q);
