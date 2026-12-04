@@ -27,13 +27,13 @@ def facts(path):
 def put(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst); return facts(dst)
 
-def put_sheet(src, dst):
+def put_sheet(src, dst, grey=False):
     """A sheet as the look reads it (src/world/maps.ts: row 0 of a file is v = 1 of the mesh's TEXCOORD_0). The bake
     writes a sheet as the .glb's own pictures lie (row 0 is v = 0), which is how its own render reads it, so the rows
     are turned top to bottom here, pixel for pixel, and nothing else of the picture changes."""
     from PIL import Image
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    with Image.open(src) as picture: picture.transpose(Image.FLIP_TOP_BOTTOM).save(dst, format='PNG', optimize=True)
+    with Image.open(src) as picture: (picture.convert('L') if grey else picture).transpose(Image.FLIP_TOP_BOTTOM).save(dst, format='PNG', optimize=True)       # a height is one grey: it is kept as one channel
     return facts(dst)
 
 def dump(data, path):
@@ -144,7 +144,7 @@ def skin_sheet(hand, root, under, models, lighter, config):
         raise SystemExit('the skin is named %s, which config/look.json (surfaces.byName) does not hold' % row['material'])
     path = os.path.join(root, named)
     if not os.path.exists(path): raise SystemExit('%s: the table of the folder does not stand yet; the hand-in of the things writes it' % path)
-    files = {k: dict(put_sheet(os.path.join(hand, row[k]), os.path.join(folder, row[k])), file=row[k]) for k in SKIN_SHEETS}
+    files = {k: dict(put_sheet(os.path.join(hand, row[k]), os.path.join(folder, row[k]), grey=k == 'height'), file=row[k]) for k in SKIN_SHEETS}
     fills = {}
     for tier, under_take in [(None, hand)] + [(t, os.path.join(hand, t)) for t in lighter]:
         for side, key in (('right', 'handRight'), ('left', 'handLeft')):

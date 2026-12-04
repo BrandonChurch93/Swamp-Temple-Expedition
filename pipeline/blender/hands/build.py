@@ -446,6 +446,7 @@ def sheet(hand, folder):
     H = K['height']
     fine = net(H['cellM'], H['cellSoft']); wide = net(H['lineM'], H['lineSoft']); grain = noise(H['grainM'], 3).outputs[0]
     height = calc('ADD', calc('ADD', calc('MULTIPLY', fine, H['cell01']), calc('MULTIPLY', wide, H['line01'])), calc('MULTIPLY', grain, 1 - H['cell01'] - H['line01']))
+    relief = calc('ADD', 1 - H['depth01'], calc('MULTIPLY', height, H['depth01']))       # the picture's height: the whole relief in the upper part of its range, so the look's bump stays a skin's
     C = K['colour']
     base = mix('MIX', calc('ADD', C['furrow01'], calc('MULTIPLY', height, 1 - C['furrow01'])), own['darkColour'], own['colour'])
     patch = step(noise(C['patchM'], 2).outputs[0], C['patchFrom'], C['patchTo'])
@@ -457,7 +458,7 @@ def sheet(hand, folder):
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
     os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}
-    for kind, sock, space in (('colour', colour, 'sRGB'), ('height', height, 'Non-Color')):
+    for kind, sock, space in (('colour', colour, 'sRGB'), ('height', relief, 'Non-Color')):
         img = bpy.data.images.new(P['material'] + '.' + kind, px, px, alpha=False); img.colorspace_settings.name = space
         t = node('ShaderNodeTexImage'); t.image = img; N.active = t
         link(sock, glow.inputs['Color']); bpy.ops.object.bake(type='EMIT')
@@ -548,7 +549,8 @@ def weigh(hand, CH, bones):
     W += body * (1 - taken)[:, None]
     c = CH['thumb']; s, dn = along(c); rb = m(c.spec['rootBlend'])
     reach = 1.9 + (P['web']['reach'] - 1.9) * (1 - sstep(c.joints[1] * 0.7, c.joints[1] * 1.1, s))       # the web goes with the thumb's first bone and fades toward the palm
-    share = sstep(-rb * 0.3, rb, s) * (1 - sstep(1.25, reach, dn))
+    ra = c.spec.get('rootAlong')      # along the thumb's first bone the skin goes over from the palm to the thumb over this length, so the ball of the thumb turns with it and is not wrung where the thumb shuts
+    share = (sstep(m(ra[0]), m(ra[1]), s) if ra else sstep(-rb * 0.3, rb, s)) * (1 - sstep(1.25, reach, dn))
     E = c.spec.get('shareEven')       # on the back of the hand the thumb's share is evened over the skin's edges, so the web swells and does not stand as a point when the thumb shuts
     if E and E['times']:
         ed = np.empty(len(hand.data.edges) * 2, dtype=np.int32); hand.data.edges.foreach_get('vertices', ed); ed = ed.reshape(-1, 2)

@@ -41,19 +41,20 @@
    ]
   },
   "sheet": {
-   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py alone (sheet) and read by the look by the material's name. Every length is in metres on the skin. height: the net of fine furrows (cells cellM wide, their furrows cellSoft of a cell wide, cell01 of the height), the wider lines (lineM, lineSoft, line01), the rest a fine unevenness grainM wide; bendM and bendByM bend the net so that no cell is regular. colour: the look's own two colours of the surface, the darker by furrow01 where the height is 0; patches patchM wide lean cooler or warmer by the two multipliers; marks markM apart, markShare of them drawn, each markSize of that wide, darken to markTone. The builder's starting numbers, by eye from the working renders.",
+   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py alone (sheet) and read by the look by the material's name. Every length is in metres on the skin. height: the net of fine furrows (cells cellM wide, their furrows cellSoft of a cell wide, cell01 of the height), the wider lines (lineM, lineSoft, line01), the rest a fine unevenness grainM wide; depth01 is how much of the picture's range the whole relief takes, from 1 down; bendM and bendByM bend the net so that no cell is regular. colour: the look's own two colours of the surface, the darker by furrow01 where the height is 0; patches patchM wide lean cooler or warmer by the two multipliers; marks markM apart, markShare of them drawn, each markSize of that wide, darken to markTone. The builder's starting numbers, by eye from the working renders.",
    "sizePx": 1024,
    "marginPx": 6,
    "bendM": 0.004,
    "bendByM": 0.0012,
    "height": {
-    "cellM": 0.0022,
+    "cellM": 0.0018,
     "cellSoft": 0.3,
     "cell01": 0.4,
     "lineM": 0.0065,
     "lineSoft": 0.1,
-    "line01": 0.25,
-    "grainM": 0.0009
+    "line01": 0.2,
+    "grainM": 0.0009,
+    "depth01": 0.55
    },
    "colour": {
     "furrow01": 0.25,
@@ -361,7 +362,12 @@
     -0.1,
     -0.04
    ]
-  }
+  },
+  "rootAlong": [
+   -0.12,
+   0.2
+  ],
+  "rootAlongNote": "From where to where along the thumb's first bone, from its base (shares of the hand's length; behind the base is less than 0), the skin goes over from the palm to the thumb: long enough that the ball of the thumb turns with the thumb and the skin is not wrung in a short ring when the hand shuts (the lead's note n2000, point 2 (c)). The builder's number, by eye from the working renders."
  },
  "blobs": [
   {
