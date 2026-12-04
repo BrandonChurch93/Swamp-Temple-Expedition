@@ -884,7 +884,12 @@
     "landing.test": {
       "unit": "landing",
       "camera": "world/layout.json, the camera of S01",
-      "beside": "S01"
+      "beside": "S01",
+      "state": {
+        "preset": "start",
+        "tick": 600,
+        "note": "The build's own reading, on the lead's note n2340 of Dec 4, 2026, 3:55 AM MT, point 2, which names these keys: the world made anew from the preset `start`, the one this view stood at before, at tick 600, with the config's seed and no inputs. Why 600: it is the first tick at which the boat lies at its rest (MEASURED by code: its middle at z 75.2 at tick 0, 69.2 at tick 300, 67.2 from tick 600 on), and its rest is where world/layout.json has the solid `Flat boat` (centre [3.1, -1.125, 67.2]), the place the camera of S01 was fitted to: the camera stands over the boat's deck. At tick 0 the boat lay 8 m behind that and the still held none of it (0 pixels of 921,600 at rough; 13,022 at tick 600). The things on the mooring post stand as S01 has them at this tick: with no inputs the walker has not acted, so the machete is in the post's top and the lantern on its hook (1,236 and 2,533 pixels), and the still's light is at the lantern on the hook. No later tick is taken: from tick 600 to tick 1800 the boat, the post's things and the animal stand at the same places (MEASURED by code). Said, not mended here: the big alligator of this head has ended its line by tick 300 and lies out of the frame at tick 600 (0 pixels; 151 at tick 0), so no tick of this state has both the boat at rest and the wake that S01 shows ahead and to the left (kit/02-SUBJECT.md, the landing wake); the animal's line is the creatures' folder's. To be checked beside its picture (S01). Added 4:10 AM MT."
+      }
     },
     "boardwalk.test": {
       "unit": "boardwalk",

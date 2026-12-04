@@ -1971,10 +1971,11 @@ describe('the world on the page', () => {
     // The lead's note n2160 (Dec 4, 2026, 12:30 AM MT, point 1a): what waits on the hands' post stays in the
     // landing's test, marked as waiting. The hands' `waiting` is on main since batch 20 (the lead's note n2310).
     const POST = ['hands.machete', 'hands.lantern', 'hands.postHook'];
-    // The view the note names: it names no state, so it is drawn where the page starts, before the walker acts.
+    // The view the note names. Its state is the start with no inputs (the lead's note n2340, point 2: the boat at
+    // its rest), so the walker has not acted in it and both things still wait on the post.
     const landing = 'landing.test';
     expect(CONFIG.keys[CONFIG.views[landing].beside]).toBeDefined();
-    expect(CONFIG.views[landing].state).toBeUndefined();
+    expect(CONFIG.views[landing].state?.preset ?? START_PRESET).toBe(START_PRESET);
     const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
     const carried = Object.entries(CONFIG.views).find(([, described]) => described.unit === sample && CONFIG.keys[described.beside] && described.state)[0];
     const { page, said } = await worldPage({}, 'shipped');
