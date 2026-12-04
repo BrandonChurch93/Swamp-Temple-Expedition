@@ -17,7 +17,7 @@ const scratch = rootPath('out', 'work', 'scratch', 'determinism-test');
 const names = ['determinism-test-stands', 'determinism-test-hand', 'determinism-test-named'];
 const folderOf = (name) => rootPath('out', 'work', 'determinism', name);
 const plain = rootPath('out', 'work', 'determinism', 'determinism.json');
-const clear = () => { rmSync(scratch, { recursive: true, force: true }); for (const name of names) rmSync(folderOf(name), { recursive: true, force: true }); };
+const clear = () => { rmSync(scratch, { recursive: true, force: true }); for (const name of names) for (const folder of [name, `${name}-one-by-one`]) rmSync(folderOf(folder), { recursive: true, force: true }); };
 afterAll(clear);
 
 const run = (flags) => spawnSync(process.execPath, [rootPath('tools', 'determinism.mjs'), '--tier', 'rough', '--width', '160', '--height', '90', ...flags], { cwd: rootPath(), encoding: 'utf8' });
@@ -86,6 +86,13 @@ describe('npm run determinism -- --scene world, on the built page', () => {
     expect(named.status).not.toBe(0);
     expect(named.stderr).toMatch(/--name names the folder of a run in the world/);
     expect(existsSync(folderOf(names[2]))).toBe(false);
+    // The probe goes with the world and takes no word; outside it nothing is opened and nothing written.
+    for (const flags of [['--one-by-one'], ['--scene', WORLD_ADDRESS.scene, '--take', write('probe.take.json', { preset: START_PRESET, seed: config.seed, inputs: [{ tick: 0, ...at(apart) }], frames: 2 }), '--name', names[2], '--one-by-one', 'yes']]) {
+      const probe = run(flags);
+      expect(probe.status).not.toBe(0);
+      expect(probe.stderr).toMatch(/--one-by-one takes no word and goes with --scene world: a probe/);
+    }
+    expect(existsSync(folderOf(`${names[2]}-one-by-one`))).toBe(false);
     for (const bad of ['0', 'two', '1.5', '-1']) {
       const alone = run(['--alone', bad]);
       expect(alone.status).not.toBe(0);

@@ -13,6 +13,10 @@
 //   --alone <n>     how often each frame is drawn alone, each time in a fresh browser process of its own: 1 where
 //                     the page draws the heavy test scene, 2 in the world. A larger number is a probe for a race
 //                     between the loads of a page: n fresh draws of each frame, and which bytes came how often.
+//   --one-by-one    with --scene world: a probe, no proof. The page's model files are held back and let through one
+//                     after another in every process, so that no two loads overlap. Frames that are the same bytes so
+//                     and differ with the loads left free hang on how the loads overlap. It writes beside the run's
+//                     folder, into <folder>-one-by-one/.
 //
 // Process 1 draws the frames in a run, in order, then again out of order. Then every frame is drawn
 // alone, each in a fresh browser process of its own, first thing after the load: once, and in the world
@@ -24,10 +28,12 @@ import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, write
 import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
-import { ALONE_PLAIN, planOf, readAlone, verdictOf } from './lib/determinism-core.mjs';
+import { ALONE_PLAIN, MODEL_FILES, ONE_BY_ONE_GAP_MS, ONE_BY_ONE_SETTLE_MS, oneByOne, planOf, readAlone, verdictOf } from './lib/determinism-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
+// What the probe's folder adds to the name of the run's.
+const ONE_BY_ONE_FOLDER = '-one-by-one';
 
 async function main() {
   const { flags } = readFlags();
@@ -48,8 +54,12 @@ async function main() {
   if (inWorld && !given) throw new Error(`--scene ${WORLD.scene} goes with --take <file>: the take that is played in the world`);
   if (flags.name !== undefined && !(inWorld && typeof flags.name === 'string')) throw new Error(`--name names the folder of a run in the world, under out/work/determinism/; it goes with --scene ${WORLD.scene}`);
   const alone = readAlone(flags.alone, { inWorld });
+  // The probe: the model files let through one after another (tools/lib/determinism-core.mjs). It is no proof of the
+  // run, so it goes with the world, writes into a folder of its own and says in its last line what it is.
+  const probe = flags['one-by-one'] !== undefined;
+  if (probe && !(inWorld && flags['one-by-one'] === true)) throw new Error(`--one-by-one takes no word and goes with --scene ${WORLD.scene}: a probe that lets the page's model files through one after another. Example: npm run determinism -- --scene ${WORLD.scene} --take <file> --frames 0,45 --alone 4 --one-by-one`);
   const query = inWorld ? WORLD : {};
-  const outDir = inWorld ? rootPath('out', 'work', 'determinism', typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : WORLD.scene) : rootPath('out', 'work', 'determinism');
+  const outDir = inWorld ? rootPath('out', 'work', 'determinism', `${typeof flags.name === 'string' ? flags.name.replace(/[^\w.-]+/g, '-') : WORLD.scene}${probe ? ONE_BY_ONE_FOLDER : ''}`) : rootPath('out', 'work', 'determinism');
   let world = null;
   // The take, loaded into a page that was just opened. In the world the page is also held to play it through the walk's state.
   const load = async (session) => {
@@ -70,6 +80,7 @@ async function main() {
   let opened = null;
   let loadedNow = null;
   const takeIds = [];
+  const letThrough = [];
 
   const say = (line) => console.log(line);
   say(`determinism: frames ${frames.join(', ')} at ${width}x${height}, tier ${tier}${inWorld ? `, in the world, the take of ${flags.take}` : ''}${alone === ALONE_PLAIN ? '' : `, each frame alone in ${alone} fresh processes`}`);
@@ -79,7 +90,11 @@ async function main() {
   const plan = planOf({ frames, alone });
   let processNumber = 0;
   for (const [n, step] of plan.entries()) {
-    const session = step.process === processNumber ? null : await openShowcase({ mode: 'capture', width, height, tier, query });
+    // In the probe every process holds its model files back and lets them through one after another.
+    const held = probe && step.process !== processNumber ? oneByOne() : null;
+    const before = held ? (page) => page.route(MODEL_FILES, (route) => held.take({ address: new URL(route.request().url()).pathname, go: () => route.continue() })) : null;
+    const session = step.process === processNumber ? null : await openShowcase({ mode: 'capture', width, height, tier, query, before });
+    if (held) { await held.idle(); letThrough.push({ process: step.process, files: [...held.went], stillHeld: held.waiting() }); }
     if (session) { processNumber = step.process; opened = session; }
     try {
       if (session) {
@@ -122,13 +137,15 @@ async function main() {
     tier,
     processes: processNumber,
     alone,
+    oneByOne: probe ? { what: 'a probe, no proof of the run: the model files of every process were held back and let through one after another, in the order of their addresses', files: MODEL_FILES, settleMs: ONE_BY_ONE_SETTLE_MS, gapMs: ONE_BY_ONE_GAP_MS, letThrough } : null,
     aloneOf: 'how often each frame is drawn alone, each time first thing in a fresh browser process of its own',
     problems,
     record,
   };
   const file = writeOut(resolve(outDir, 'determinism.json'), JSON.stringify(result, null, 1) + '\n');
   for (const f of perFrame) say(`  frame ${f.index}: ${f.same ? 'the same bytes in all ' + f.draws.length + ' draws' : 'DIFFERS'}`);
-  say(`determinism: ${pass ? 'PASS' : 'FAIL'}: ${draws.length} draws in ${processNumber} fresh browser processes${pass ? ', every frame the same bytes alone, in a run and out of order' : ''}`);
+  if (probe) for (const p of letThrough) say(`  process ${p.process}: ${p.files.length} model file(s) let through one by one${p.stillHeld ? `, ${p.stillHeld} still held` : ''}`);
+  say(`determinism${probe ? ' (a probe, the model files let through one by one; no proof of the run)' : ''}: ${pass ? 'PASS' : 'FAIL'}: ${draws.length} draws in ${processNumber} fresh browser processes${pass ? ', every frame the same bytes alone, in a run and out of order' : ''}`);
   for (const p of problems) say(`  ${p}`);
   say(`take hash ${takeHash}`);
   say(`written: ${relative(rootPath(), file)}`);

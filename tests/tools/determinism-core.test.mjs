@@ -1,7 +1,7 @@
 // Tests of what `npm run determinism` draws and how it reads it (tools/lib/determinism-core.mjs), with no browser:
 // the order of the draws, and the verdict over draws that a made-up page hands back.
 import { describe, expect, it } from 'vitest';
-import { ALONE_IN_THE_WORLD, ALONE_PLAIN, aloneOf, planOf, readAlone, verdictOf } from '../../tools/lib/determinism-core.mjs';
+import { ALONE_IN_THE_WORLD, ALONE_PLAIN, MODEL_FILES, ONE_BY_ONE_GAP_MS, ONE_BY_ONE_SETTLE_MS, aloneOf, oneByOne, planOf, readAlone, verdictOf } from '../../tools/lib/determinism-core.mjs';
 
 const frames = [0, 45, 90];
 const bytes = (word) => Buffer.from(word, 'utf8');
@@ -84,5 +84,70 @@ describe('the verdict of npm run determinism', () => {
     const ids = verdictOf({ frames, draws: drawn(planOf({ frames, alone: 1 }), steady), takeIds: ['take-1', 'take-1', 'take-2', 'take-1'] });
     expect(ids.pass).toBe(false);
     expect(ids.problems).toEqual(['The take made 4 times has 2 different ids.']);
+  });
+});
+
+describe('the probe that lets the model files through one by one', () => {
+  // A clock of the test's own: nothing here waits on wall time. `fire(ms)` runs the oldest waiting timer of that length.
+  const clock = () => {
+    const set = [];
+    let id = 0;
+    const timers = { set: (run, ms) => { id += 1; set.push({ id, run, ms }); return id; }, clear: (which) => { const at = set.findIndex((t) => t.id === which); if (at >= 0) set.splice(at, 1); } };
+    const fire = async (ms) => { const at = set.findIndex((t) => t.ms === ms); if (at < 0) throw new Error(`no timer of ${ms} ms waits`); set.splice(at, 1)[0].run(); for (let i = 0; i < 20; i += 1) await Promise.resolve(); };
+    return { timers, fire, waiting: (ms) => set.filter((t) => t.ms === ms).length };
+  };
+  const asks = (gone) => (address) => ({ address, go: async () => { gone.push(address); } });
+
+  it('holds every ask until no new one has come for the settle time, then lets them through in the order of their addresses, one a gap', async () => {
+    const { timers, fire, waiting } = clock();
+    const gone = [];
+    const ask = asks(gone);
+    const held = oneByOne({ settleMs: 5, gapMs: 3, timers });
+    for (const address of ['/models/gate/roots.glb', '/models/boardwalk/deck.glb', '/models/gate/moss.glb']) held.take(ask(address));
+    // Each new ask starts the quiet again: one settle timer waits, and nothing has gone.
+    expect(waiting(5)).toBe(1);
+    expect(gone).toEqual([]);
+    expect(held.waiting()).toBe(3);
+    await fire(5);
+    // The first has gone, and the second waits for the first one's gap: no two loads overlap.
+    expect(gone).toEqual(['/models/boardwalk/deck.glb']);
+    expect(waiting(3)).toBe(1);
+    await fire(3);
+    expect(gone).toEqual(['/models/boardwalk/deck.glb', '/models/gate/moss.glb']);
+    await fire(3);
+    expect(gone).toEqual(['/models/boardwalk/deck.glb', '/models/gate/moss.glb', '/models/gate/roots.glb']);
+    await fire(3);
+    await held.idle();
+    expect(held.went).toEqual(gone);
+    expect(held.waiting()).toBe(0);
+  });
+
+  it('lets a later ask through after those before it, and is idle only when everything asked has gone', async () => {
+    const { timers, fire } = clock();
+    const gone = [];
+    const ask = asks(gone);
+    const held = oneByOne({ settleMs: 5, gapMs: 3, timers });
+    held.take(ask('/models/b.glb'));
+    let idle = false;
+    const waits = held.idle().then(() => { idle = true; });
+    await fire(5);
+    // While the first one's gap runs a second file is asked for, with an address that sorts before it: it goes after.
+    held.take(ask('/models/a.glb'));
+    await fire(5);
+    expect(gone).toEqual(['/models/b.glb']);
+    expect(idle).toBe(false);
+    await fire(3);
+    expect(gone).toEqual(['/models/b.glb', '/models/a.glb']);
+    expect(idle).toBe(false);
+    await fire(3);
+    await waits;
+    expect(idle).toBe(true);
+    expect(held.went).toEqual(['/models/b.glb', '/models/a.glb']);
+  });
+
+  it('names its files and its two waits, which are the probe\'s own and by the clock', () => {
+    expect(MODEL_FILES).toBe('**/*.glb');
+    expect(ONE_BY_ONE_SETTLE_MS).toBeGreaterThan(ONE_BY_ONE_GAP_MS);
+    expect(ONE_BY_ONE_GAP_MS).toBeGreaterThan(0);
   });
 });

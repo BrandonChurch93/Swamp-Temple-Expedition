@@ -73,3 +73,56 @@ export function verdictOf({ frames, draws, takeIds }) {
   const takeHash = sha256(Buffer.from(perFrame.map((f) => `${f.index}:${f.sha256}`).join('\n') + '\n', 'utf8'));
   return { perFrame, problems, takeHash, differing, pass: problems.length === 0 };
 }
+
+// The probe `--one-by-one`: the page's model files are held back and let through one after another, so that no two of
+// their loads overlap. It is a probe and no proof: where the frames are the same bytes one by one and differ with the
+// loads left free, what the page draws hangs on how its loads overlap (MEASURED Dec 3, 2026, on batch 15: one by one
+// 4 of 4 fresh draws of frame 0 were one file; left free, 4 fresh draws gave two files).
+// The model files: binary glTF, as kit/06-ASSETS.md has every model. The config holds no key for the ending.
+export const MODEL_FILES = '**/*.glb';
+// The probe waits by the clock, which no proof of the build does: until no model file has been asked for this long,
+// the asks are taken to be all in; and each file is given this long in the page before the next is let through.
+// Neither changes what a page draws from the same loads; they are the probe's own and no setting of the config.
+export const ONE_BY_ONE_SETTLE_MS = 1500;
+export const ONE_BY_ONE_GAP_MS = 700;
+
+/**
+ * Holds asks back and lets them through one after another. `take(ask)` is called for every ask (a route of the page);
+ * an ask has `address` and `go()`, which lets it through and resolves when it has gone. When no ask has come for
+ * `settleMs`, those waiting go in the order of their addresses, each followed by a wait of `gapMs`; an ask that comes
+ * later waits for its own quiet and goes after those before it. `timers` is { set, clear }, the clock's by default and
+ * a test's own in a test. Returns { take, went, idle }: `went` the addresses in the order they were let through,
+ * `idle()` resolves when everything asked so far has gone.
+ */
+export function oneByOne({ settleMs = ONE_BY_ONE_SETTLE_MS, gapMs = ONE_BY_ONE_GAP_MS, timers = { set: setTimeout, clear: clearTimeout } } = {}) {
+  const waiting = [];
+  const went = [];
+  let quiet = null;
+  // What stands open while asks wait for their quiet: `idle()` waits for it, so that nothing is taken as gone too early.
+  let open = null;
+  let line = Promise.resolve();
+  const drain = async () => {
+    const list = waiting.splice(0).sort((a, b) => (a.address < b.address ? -1 : a.address > b.address ? 1 : 0));
+    for (const ask of list) {
+      await ask.go();
+      went.push(ask.address);
+      await new Promise((ok) => timers.set(ok, gapMs));
+    }
+  };
+  const take = (ask) => {
+    waiting.push(ask);
+    if (quiet !== null) timers.clear(quiet);
+    if (open === null) { let done; const promise = new Promise((ok) => { done = ok; }); open = { promise, done }; }
+    quiet = timers.set(() => {
+      const mine = open;
+      quiet = null;
+      open = null;
+      line = line.then(drain).then(mine.done);
+    }, settleMs);
+  };
+  const idle = async () => {
+    while (open !== null) await open.promise;
+    await line;
+  };
+  return { take, went, idle, waiting: () => waiting.length };
+}
