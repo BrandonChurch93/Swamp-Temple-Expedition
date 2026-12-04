@@ -5,26 +5,40 @@
       "id": "gate.forecourt-paving",
       "name": "Forecourt paving",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/forecourt-paving.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.sill-slabs-under-the-door",
       "name": "Sill slabs under the door",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/sill-slabs-under-the-door.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
@@ -57,156 +71,240 @@
       "id": "gate.temple-front-base-tier-left",
       "name": "Temple front, base tier, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-base-tier-left.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.temple-front-base-tier-right",
       "name": "Temple front, base tier, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-base-tier-right.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.temple-front-second-tier-left",
       "name": "Temple front, second tier, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-second-tier-left.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.temple-front-second-tier-right",
       "name": "Temple front, second tier, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-second-tier-right.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.temple-front-third-tier-left",
       "name": "Temple front, third tier, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-third-tier-left.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.temple-front-third-tier-right",
       "name": "Temple front, third tier, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/temple-front-third-tier-right.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.top-blocks-left",
       "name": "Top blocks, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/top-blocks-left.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.top-blocks-right",
       "name": "Top blocks, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/top-blocks-right.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.door-jamb-left",
       "name": "Door jamb, left",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/door-jamb-left.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.door-jamb-right",
       "name": "Door jamb, right",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/door-jamb-right.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.door-lintel",
       "name": "Door lintel",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/door-lintel.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.wall-above-the-lintel",
       "name": "Wall above the lintel",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/wall-above-the-lintel.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "71a31a40",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
