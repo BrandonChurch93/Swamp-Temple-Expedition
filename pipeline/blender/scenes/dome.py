@@ -115,6 +115,22 @@ roof *= R['gapThin01'] + (1 - R['gapThin01']) * smooth(R['gaps'][0], R['gaps'][1
 roof *= R['leafThin01'] + (1 - R['leafThin01']) * smooth(R['leaf'][0], R['leaf'][1], LEAF[0])
 cover[:, :] = 1 - (1 - cover) * (1 - roof)
 
+# Take 4: over the soft roof, leaf masses laid one by one as the crowns are (lobes with frayed edges, opened by the gaps' field),
+# each its own size, place and faintness, larger toward the picture's top where the roof is nearer the eye. Between them the sky shows.
+Rm = R.get('masses')
+if Rm:
+    rr = rng_for('roof:masses'); px_up = (H - 1) / TOP
+    for _ in range(Rm['count']):
+        up0 = rr.uniform(Rm['fromUp01'], TOP); rad = rr.uniform(*Rm['radiusPx']) * (Rm['lowSize'] + (1 - Rm['lowSize']) * up0 / TOP); c = rr.uniform(*Rm['cover01'])
+        reach = int(math.ceil(rad * 2.2 + 3)); xs = np.arange(-reach, reach + 1); x0 = int(rr.uniform(0, W)) - reach; rows_up = (UP - up0) * px_up
+        fray = LEAF[0][:, cols_of(x0, xs.size)] - 0.5; gaps = GAPS[:, cols_of(x0, xs.size)]; mass = np.zeros((H, xs.size))
+        for _ in range(rr.randint(Rm['lobes'][0], Rm['lobes'][1] + 1)):
+            lx = rr.uniform(-1, 1) * rad * Rm['spread']; ly = rr.uniform(-0.5, 0.5) * rad * Rm['flat']; lr = rad * rr.uniform(*Rm['lobeOfRadius'])
+            dist = np.hypot(xs[None, :] - lx, (rows_up[:, None] - ly) / Rm['flat'])
+            mass = 1 - (1 - mass) * (1 - smooth(0, max(1.5, lr * Rm['soft']), lr * (1 + Rm['fray'] * 2 * fray) - dist))
+        mass *= Rm['thin01'] + (1 - Rm['thin01']) * smooth(Rm['gaps'][0], Rm['gaps'][1], gaps)
+        lay(x0, c * mass)
+
 # One channel (look_builder, Dec 3, 2026, 8:58 PM MT): the value is how much of the sky the far shape covers, 0 none, 255 whole;
 # far things are fainter by a lower value, so the haze is in the picture. Every colour stays with the look's own keys.
 out = np.round(np.clip(cover, 0, 1) * 255).astype(np.uint8)
