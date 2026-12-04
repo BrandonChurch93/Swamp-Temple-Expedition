@@ -426,8 +426,9 @@ def sheet(hand, folder, pressed):
     (skin.sheet.marks; the lead's note n2040, point 1 (i)): what the relief was pressed in by (`pressed`: a crease,
     a knuckle, a hollow, one number a point of the fine skin) is drawn darker and deeper, with fine wrinkles across
     each knuckle; the hollows between the tendons of the back of the hand are darker; the palm's side of the hand
-    and of the arm is paler; veins run under the skin of the back of the hand and of the arm; wide patches of
-    paler and darker lie over all of it."""
+    and of the arm is paler; veins run under the skin of the back of the hand and of the arm; short hairs lie
+    along the arm on its back and its sides, and thin out over the back of the hand; wide patches of paler and
+    darker lie over all of it."""
     K = P['skin']['sheet']; px = int(flag('sheet-px', K['sizePx'])); sc = bpy.context.scene
     own = json.load(open(os.path.join(ROOT, 'config', 'look.json')))['surfaces']['byName'][P['material']]
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.seed = 0
@@ -494,6 +495,12 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', calc('MULTIPLY', of('between'), M['between']['share']), colour, M['between']['tint'])          # the sides of two fingers that face each other
     colour = mix('MULTIPLY', calc('MULTIPLY', knuckle, M['knuckle']['share']), colour, M['knuckle']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', vein, V['share']), colour, V['tint'])
+    R = M['hair']; drawnOut = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(moved.outputs[0], drawnOut.inputs[0]); drawnOut.inputs[1].default_value = (1.0, R['acrossM'] / R['alongM'], 1.0)
+    hairs = node('ShaderNodeTexVoronoi', feature='F1'); link(drawnOut.outputs[0], hairs.inputs['Vector']); hairs.inputs['Scale'].default_value = 1 / R['acrossM']
+    some = node('ShaderNodeSeparateColor'); link(hairs.outputs['Color'], some.inputs[0])
+    hair = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(hairs.outputs['Distance'], R['wide01'] * 0.5, R['wide01'])), calc('GREATER_THAN', some.outputs[0], 1 - R['drawn'])),
+                calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(R['fadeAt'][0]), m(R['fadeAt'][1]))), calc('SUBTRACT', 1.0, under)))          # short hairs along the arm, on its back and its sides, none on the palm's side
+    colour = mix('MULTIPLY', calc('MULTIPLY', hair, R['share']), colour, R['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand

@@ -140,6 +140,23 @@
       0.9
      ]
     },
+    "hair": {
+     "acrossM": 0.0022,
+     "alongM": 0.012,
+     "wide01": 0.36,
+     "drawn": 0.85,
+     "fadeAt": [
+      0.1,
+      0.45
+     ],
+     "share": 0.5,
+     "tint": [
+      0.62,
+      0.5,
+      0.42
+     ]
+    },
+    "hairNote": "Take 41 (the lead's note n2400 of Dec 4, 2026, 5:47 AM MT, point 3: from the walker's eyes the bare forearm read large and smooth beside the built vines): short hairs drawn into the sheet's colour, along the arm, on its back and its sides, none on the palm's side. Each lies in a cell acrossM wide and alongM long; it is wide01 of a cell wide at its foot and soft to half of that; drawn is the share of the cells that hold one; they thin out over the back of the hand between fadeAt[0] and fadeAt[1] of a hand before the wrist; share and tint as for the other marks. The colour alone: the height is not changed by them. The builder's numbers, by eye from the page's frames at the walker's eye.",
     "mottle": {
      "sizeM": 0.045,
      "from": 0.35,
