@@ -155,9 +155,11 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         if len(rings[k + 1]) > 2 and heart.get('wallOfSkin') and rings[k + 1][2] > heart['mouthBackOfRadius']: torn = False
         (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], inner)
 
-def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None, end_sh=None):
+def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None, end_sh=None, inside=None):
     """A bent box: f(u, v, w) gives the point for u, v, w in 0..1 (length, width, thickness). Six sides, hard edges between them."""
-    inside = f(0.5, 0.5, 0.5)
+    # The point every side is wound away from. A board's f knows two depths alone (its top, and all else its underside), so its f(0.5, 0.5, 0.5) lies on the
+    # underside and that side winds as chance has it: nobody sees under a deck, but a post is seen from every side, so a caller may hand the point in.
+    inside = inside or f(0.5, 0.5, 0.5)
     def side(g, na, nb, sa, sb, dry=0.0, fm=1.0, top=None, to=None):
         P = [[g(a / na, b / nb) for b in range(nb + 1)] for a in range(na + 1)]
         UV = [[(a / na * sa / tile, b / nb * sb / tile) for b in range(nb + 1)] for a in range(na + 1)]
@@ -190,8 +192,9 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3):
-    """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends."""
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False):
+    """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends. whole: it is seen from every side (a post), so
+    its sides are wound away from its true middle, the underside too."""
     k = rng.random() * 100
     up = up or Vector((0, 1, 0))
     def f(u, v, w):
@@ -205,7 +208,8 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh))
+    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
+        inside=tuple((Vector(f(0.5, 0.5, 1)) + Vector(f(0.5, 0.5, 0))) / 2) if whole else None)
 
 def deck(s, part, rng, break_at=None):
     D = SH['deck']; sh = planks(part)
@@ -1295,7 +1299,7 @@ def dock_post(s, part, rng):
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - DECK_Y))
-    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), nu=P['cuts'], nv=3)
+    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, nu=P['cuts'], nv=3)
 
 def flat_boat(s, part, rng, floor_y):
     """The flat boat at its rest in the layout (the same note; its picture shows grey boards along its floor, sides that lean out, a square bow with a board across it
@@ -1322,7 +1326,7 @@ def sunken_plank(s, part, rng):
     sh = planks(part); c, ax, az = frame_of(s); w, th, length = s['size']
     along, across = (az, ax) if length >= w else (ax, az); L, Wd = max(length, w), min(length, w)
     yaw = math.radians(rng.uniform(-6, 6)); al = (along * math.cos(yaw) + across * math.sin(yaw)).normalized(); ac = Vector((0, 1, 0)).cross(al).normalized()
-    plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), jag=(0, SH['deck']['standingTornM']), nv=4)
+    plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), whole=True, jag=(0, SH['deck']['standingTornM']), nv=4)
 
 def pale_roots(s, part, rng):
     """Pale roots that lie under the water beside a dock (the lead's note n2550, Dec 4, 2026, 4:07 PM MT, point 5: the landing's pale roots out of their stand-in):
