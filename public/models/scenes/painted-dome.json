@@ -1,0 +1,17 @@
+{
+ "file": "painted-dome.png",
+ "size": [
+  4096,
+  1024
+ ],
+ "kind": "one channel, 8 bits: how much of the sky the far shape covers, 0 none, 255 whole",
+ "across": "by the eye ray d in the world's axes: u = atan2(d.x, -d.z) / a full turn + 0.5, wrapped to 0 to 1: the middle of the picture looks along -z, u grows toward +x, the seam lies at +z",
+ "up": "v = d.y, the upward part of the eye ray, linear: 0 at the water's line (the last row of the file), topUp01 at the first row",
+ "topUp01": 0.8,
+ "trunks": 220,
+ "seed": 1936,
+ "coverMean01": 0.2057,
+ "coverMax01": 0.9985,
+ "bytes": 1834904,
+ "sha256": "013777546c543d59ea45b99fa7146800a712bcacd3024f4addc5349aedc892ed"
+}
