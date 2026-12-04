@@ -383,3 +383,57 @@ describe("the skin's own tone in the built hands", () => {
     for (const name of names.filter((n) => n.endsWith(KEY[SIDES[0]]))) expect(read[name.replace(KEY[SIDES[0]], KEY[SIDES[1]])], name).toEqual(read[name]);
   });
 });
+
+/** How many cuts the arm is measured in over one length of the hand (hands.build.handSizeM): the file's own count. */
+const ARM_CUTS_A_HAND = 4;
+/**
+ * Within how many lengths of the hand behind the wrist the forearm is fullest, and over how many the arm is
+ * measured, which is as far as the elbow and the upper arm behind it lie and as far as every cut holds points of
+ * the skin in the lightest file: the file's own bounds.
+ */
+const ARM_FULLEST_WITHIN_HANDS = 1.5;
+const ARM_MEASURED_HANDS = 3;
+/**
+ * By what share of its girth an arm swells and narrows where a tube does not: from the wrist to the fullest of
+ * the forearm, from there to the elbow, and from the elbow to the upper arm. The file's own bound (MEASURED on
+ * take 21: 0.67 from the wrist to the fullest, 0.06 down to the elbow, 0.14 up again; the take before it, one
+ * tapering form, never narrows going back).
+ */
+const ARM_SWELLS = 0.03;
+
+describe('the arm of the built hands', () => {
+  it('is an arm and no tube, in every file, the full and the lighter alike: behind the hand the skin is narrowest at the wrist, fills to the forearm\'s muscles, is narrower again at the elbow and fuller again on the upper arm', () => {
+    const w = new Walk();
+    const cut = buildOf(w.world).handSizeM[2] / ARM_CUTS_A_HAND;
+    for (const hand of HAND_NAMES) {
+      for (const path of [handFile(w.world, hand), ...Object.values(handFiles(w.world, hand))]) {
+        const { points } = handOf(readFileSync(resolve(ROOT, path)));
+        // The file's frame: the wrist at its origin, the arm along +z, across is x and the back of the hand +y.
+        const box: { x: [number, number]; y: [number, number] }[] = [];
+        for (let i = 0; i < points.length; i += 3) {
+          if (points[i + 2] < 0) continue;
+          const k = Math.floor(points[i + 2] / cut);
+          box[k] ??= { x: [Infinity, -Infinity], y: [Infinity, -Infinity] };
+          box[k].x = [Math.min(box[k].x[0], points[i]), Math.max(box[k].x[1], points[i])];
+          box[k].y = [Math.min(box[k].y[0], points[i + 1]), Math.max(box[k].y[1], points[i + 1])];
+        }
+        // The girth of each cut: how wide and how thick the skin is there.
+        const girth = Array.from(box.slice(0, ARM_MEASURED_HANDS * ARM_CUTS_A_HAND), (b, k) => { expect(b, `${path}: no point of the skin in cut ${k} of the arm`).toBeDefined(); return b.x[1] - b.x[0] + (b.y[1] - b.y[0]); });
+        const most = (from: number, to: number): number => { let at = from; for (let k = from; k < to; k += 1) if (girth[k] > girth[at]) at = k; return at; };
+        const least = (from: number, to: number): number => { let at = from; for (let k = from; k < to; k += 1) if (girth[k] < girth[at]) at = k; return at; };
+        expect(girth.length, `${path}: the arm runs on past its elbow`).toBe(ARM_MEASURED_HANDS * ARM_CUTS_A_HAND);
+        const fullest = most(0, ARM_FULLEST_WITHIN_HANDS * ARM_CUTS_A_HAND);
+        const wrist = least(0, fullest + 1);
+        const elbow = least(fullest, girth.length);
+        const upper = most(elbow, girth.length);
+        // The wrist comes first, then the fullest of the forearm, then the elbow, then the upper arm.
+        expect(wrist, `${path}: the wrist lies before the fullest of the forearm`).toBeLessThan(fullest);
+        expect(elbow, `${path}: the elbow lies behind the fullest of the forearm`).toBeGreaterThan(fullest);
+        expect(upper, `${path}: the upper arm lies behind the elbow`).toBeGreaterThan(elbow);
+        expect(girth[fullest] / girth[wrist] - 1, `${path}: the forearm fills from the wrist (girth ${girth[wrist]} to ${girth[fullest]})`).toBeGreaterThan(ARM_SWELLS);
+        expect(1 - girth[elbow] / girth[fullest], `${path}: the arm narrows to the elbow (girth ${girth[fullest]} to ${girth[elbow]})`).toBeGreaterThan(ARM_SWELLS);
+        expect(girth[upper] / girth[elbow] - 1, `${path}: the upper arm is fuller than the elbow (girth ${girth[elbow]} to ${girth[upper]})`).toBeGreaterThan(ARM_SWELLS);
+      }
+    }
+  });
+});

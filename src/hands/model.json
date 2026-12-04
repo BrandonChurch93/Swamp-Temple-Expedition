@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "5132eaf",
+ "commit": "b70ab41",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -20,40 +20,40 @@
  ],
  "files": {
   "handRight": {
-   "bytes": 3626396,
-   "sha256": "a7054aad94b191cd7cd5368da44e18719bf054112004739a53cd44a20551e82a"
+   "bytes": 3785380,
+   "sha256": "f661ed1c5c6f928c6e2f543261dd7ce56458782df9d2150149c44d2612b8d1cf"
   },
   "handLeft": {
-   "bytes": 3626396,
-   "sha256": "dc28dd80ec82128c27cd323a987ad5d12c1721b93fe8386e8a157635b31c6f67"
+   "bytes": 3785380,
+   "sha256": "071cbcfb79a30e34913e0fda03d07cbeb8a55581f220a5475a0f8ab6cf33d8fb"
   }
  },
  "lighter": {
   "rough": {
    "handRight": {
-    "bytes": 421052,
-    "sha256": "62e9754609426f8cf4d59f89877cc9892cde3bb1f60b7e0d7110c09d655ce7b8",
-    "vertices": 3643,
-    "triangles": 7282,
+    "bytes": 432208,
+    "sha256": "d70cea90bf8a5c6edd61eb86ea7cba396795c7126a3e6a170366a1b827a6bba7",
+    "vertices": 3793,
+    "triangles": 7582,
     "tone": {
      "attribute": "_TONE",
-     "points": 4642,
-     "least": 0.550322949886322,
+     "points": 4759,
+     "least": 0.5503226518630981,
      "most": 1.2200000286102295,
-     "mean": 1.016802869111184
+     "mean": 1.0239142526671474
     }
    },
    "handLeft": {
-    "bytes": 421048,
-    "sha256": "47a17f55db7df42dd0902d9cb3519b9ccb057babeea50cb076210e3d48b30544",
-    "vertices": 3643,
-    "triangles": 7282,
+    "bytes": 432208,
+    "sha256": "920a6330d8da4c5866f9fd06544a04b925b3ff11dc7212a0dbb6cb2d1243f3a0",
+    "vertices": 3793,
+    "triangles": 7582,
     "tone": {
      "attribute": "_TONE",
-     "points": 4642,
-     "least": 0.550322949886322,
+     "points": 4759,
+     "least": 0.5503226518630981,
      "most": 1.2200000286102295,
-     "mean": 1.016802869111184
+     "mean": 1.0239142526671474
     }
    }
   }
@@ -61,35 +61,35 @@
  "tone": {
   "handRight": {
    "attribute": "_TONE",
-   "points": 39793,
-   "least": 0.5231220126152039,
+   "points": 41555,
+   "least": 0.5231221318244934,
    "most": 1.2200000286102295,
-   "mean": 1.027343967085949
+   "mean": 1.0276323120009667
   },
   "handLeft": {
    "attribute": "_TONE",
-   "points": 39793,
-   "least": 0.5231220126152039,
+   "points": 41555,
+   "least": 0.5231221318244934,
    "most": 1.2200000286102295,
-   "mean": 1.027343967085949
+   "mean": 1.0276323120009667
   },
   "note": "The skin's own tone as each full file holds it (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file's bytes by the hand-in script. 1 leaves the surface's own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail's plate, the palm's side). The lighter files hold theirs under lighter."
  },
  "hand": {
-  "vertices": 36413,
-  "triangles": 72822,
+  "vertices": 37915,
+  "triangles": 75826,
   "boxM": {
    "across": [
     -0.08648321777582169,
-    0.04860633984208107
+    0.04918994754552841
    ],
    "along": [
     -0.9000000953674316,
     0.17935234308242798
    ],
    "up": [
-    -0.04103769734501839,
-    0.03773384913802147
+    -0.045812271535396576,
+    0.0405728854238987
    ]
   },
   "handBoxM": [
@@ -102,8 +102,8 @@
    "red": "moss, 0",
    "green": "wet, 0",
    "blue": "open",
-   "blueLeast": 0.24700511356591695,
-   "blueMean": 0.9921111064219148
+   "blueLeast": 0.247005393636214,
+   "blueMean": 0.9909085535104271
   }
  },
  "bones": [
