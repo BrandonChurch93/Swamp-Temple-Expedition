@@ -76,7 +76,7 @@ def trunk_field(N, X, Y, Z, H, y0, top=None):
     ang = np.arctan2(dx, -dy)
     r = r * (1.0 + fu[1] * np.cos(fu[0] * ang + 2.0 * np.pi * fu[2] * Z))
     bt = N("trunkButtress")  # over each root the trunk stands out as a buttress: how far (metres, for the thickest root), over what height that dies away (metres), its half width round the trunk (degrees)
-    rows = N("roots")
+    rows = [row for row in N("roots") if row is not None]  # a root taken out of the list leaves its place empty
     thick = max(row[2] for row in rows)
     lobes = np.zeros_like(ang)
     for row in rows:
@@ -151,6 +151,8 @@ def lay(N, L, size, foot, seed):
     fk = N("rootForks")      # most forks of one root, where down the head (two shares), the child's share of the thickness, how far it parts (degrees, two), the thinnest root in metres, how deep forks of forks go
     opens = N("rootsOpen")   # what stays open: from and to round the head in degrees, from and to up the head in shares, the air kept beside it in degrees
     ft = N("rootFoot")       # how far a root runs on over the platform in metres, its end's share of the thickness, how far it swings aside at the foot in degrees, how likely it forks on the plinth
+    foot_depth = ft[4] if len(ft) > 4 else fk[7]  # on the plinth forks of forks may go deeper than on the head: a fifth number of rootFoot, where it stands
+    foot_share = ft[5] if len(ft) > 5 else fk[3]  # and a fork there may keep more of its root's thickness: a sixth number of rootFoot, where it stands
     fl = N("rootFlare")      # toward the head's foot a root swells: within this share of the height, by this share of its thickness
     sw = N("rootSway")       # a slow swing round the head: how far in degrees, how many turns down the head
     dv = N("rootDive")       # a root's end goes into the ground: over how many steps, how deep in radii
@@ -168,6 +170,8 @@ def lay(N, L, size, foot, seed):
 
     sure = N("rootForkAt")   # forks that are sure, each: which root of the list (from 0), at which share of the way down the head, how far the child parts round the head in degrees, the child's share of the thickness, the share the root itself keeps
     for ir, entry in enumerate(N("roots")):
+        if entry is None:  # a root taken out of the list: its place stays empty, so that every other root keeps its place and with it its stream
+            continue
         a_top, a_foot, r_top, r_foot, wander, swing = root_of(entry)
         name = (lists["roots"], ir)
         rng = stream(*name)
@@ -175,11 +179,13 @@ def lay(N, L, size, foot, seed):
         sh = rng.uniform(up[0], up[1])
         p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
         todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir, name, rng, swing))
-    over = [tuple(r) for r in N("rootsNotHeldOff")]  # roots, thin or thick, that are not held off what the others leave open; laid after every other root and its forks
+    over = [None if r is None else tuple(r) for r in N("rootsNotHeldOff")]  # roots, thin or thick, that are not held off what the others leave open; laid after every other root and its forks
     crossing = -2  # the mark of such a root where the others carry their place in the list
     while todo or over:
         if not todo:
             for io, entry in enumerate(over):
+                if entry is None:
+                    continue
                 a_top, a_foot, r_top, r_foot, wander, swing = root_of(entry)
                 name = (lists["rootsNotHeldOff"], io)
                 rng = stream(*name)
@@ -205,7 +211,8 @@ def lay(N, L, size, foot, seed):
             t = float(np.clip(1.0 - zf, 0.0, 1.0))
             u = float(np.clip((t - t0) / max(1.0 - t0, 1e-6), 0.0, 1.0))
             taper = 1.0 + (ft[1] - 1.0) * float(np.clip(gdist / N("rootGroundTaperM"), 0.0, 1.0))
-            r = (r_top + (r_foot - r_top) * u) * thin * taper * (1.0 + fl[1] * float(np.clip(1.0 - abs(p[2]) / (fl[0] * H), 0.0, 1.0)) ** 2)
+            swell = 1.0 + fl[1] * float(np.clip(1.0 - abs(p[2]) / (fl[0] * H), 0.0, 1.0)) ** 2
+            r = (r_top + (r_foot - r_top) * u) * thin * taper * swell
             sit = sit0 if dive < 0 else sit0 - (sit0 + dv[1]) * (dive + 1) / dv[0]
             n = grad(p)
             for _ in range(2):  # sit on the ground's skin, part sunk
@@ -222,12 +229,12 @@ def lay(N, L, size, foot, seed):
             if not on_ground and flat_here and p[2] < 2 * r + e:  # it has reached the plinth
                 on_ground = True
                 a_ground = az(p) + np.radians(rng.uniform(-ft[2], ft[2]))
-                if rng.random() < ft[3] and r * fk[3] >= fk[6] and depth <= fk[7]:
+                if rng.random() < ft[3] and r * foot_share >= fk[6] and depth <= foot_depth:
                     kid = name + (born,)
                     born += 1
                     krng = stream(*kid)  # how the fork parts is the fork's own chance, so that its root's chances do not move with it
                     part = np.radians(krng.uniform(fk[4], fk[5])) * (1.0 if krng.random() < 0.5 else -1.0)
-                    rc = r * fk[3] / (thin * taper)
+                    rc = r * foot_share / (thin * taper * (swell if len(ft) > 5 else 1.0))  # with a share of its own the fork begins at that share of its root as it lies there; without one, as before (the foot's swell counted twice)
                     todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1, -1, kid, krng, 1.0))
             if on_ground:
                 gdist += step
