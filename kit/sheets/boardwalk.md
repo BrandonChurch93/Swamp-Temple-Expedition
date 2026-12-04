@@ -227,6 +227,11 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "tier": "film",
   "format": "formats.sceneStill",
   "beside": "none",
+  "state": {
+    "preset": "boardwalk",
+    "tick": 0,
+    "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2503 (MEASURED from out/work/walk/whole.inputs.take.json). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
   "lookTargets": [
     "T-A",
     "T-B"
@@ -245,6 +250,19 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "tier": "film",
   "format": "formats.sceneStill",
   "beside": "none",
+  "state": {
+    "preset": "setback.boardwalk.end",
+    "tick": 479,
+    "note": "The state of boardwalk.test and boardwalk.look, and their tick: the walker stands at his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]), the last tick of his 8 s stop there, and the alligator glides on its line below the end of the deck. One state for the three views, so that the animal is judged in the frame the look sample is judged in. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
+  "place": {
+    "lookAt": [
+      0,
+      -1.2,
+      39
+    ],
+    "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is a point on the water (the boardwalk's water_level_y of world/layout.json) on the walker's line, 1.6 m past his stop: the water just past the end of the deck, as the view's `camera` asks. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
   "lookTargets": [
     "S02",
     "T-F"
