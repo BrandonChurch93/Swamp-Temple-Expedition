@@ -1859,9 +1859,12 @@
       "toolModels": {
         "blade": "models/hands/machete.glb",
         "sheath": "models/hands/sheath.glb",
-        "light": "models/hands/lantern.glb"
+        "light": "models/hands/lantern.glb",
+        "beltHook": "models/hands/belt-hook.glb",
+        "postHook": "models/hands/post-hook.glb",
+        "disc": "models/hands/disc.glb"
       },
-      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, and the light (hands.build.lightThing) with its flame as a node of its own. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, the light (hands.build.lightThing) with its flame as a node of its own, the hook on the walker's belt where the light rides (beltHook: a strap of leather with a hook of brass wire, inside the box hands.build.beltHookM, its origin the box's middle) and the hook on the mooring post where the light hangs when the walker finds it (postHook: a bar of rusted iron out of the post, inside the reach of the box hands.build.postHookM, its origin the box's middle, the bar along the file's -z) and the stone disc (disc, the key of the thing in hands.items: a round carved slab the size of its solid in world/layout.json, its origin its middle, its carved face up; a thing of hands.items that has no key here is drawn as a grey stand-in). The hooks and the disc: the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
       "gripCurl01": {
         "blade": 1,
         "light": 1,

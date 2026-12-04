@@ -74,7 +74,7 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath and the lantern as built files made by script, every other part a stand-in of the unit of the hands', () => {
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on and the stone disc as built files made by script, every other part a stand-in of the unit of the hands', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
@@ -90,9 +90,16 @@ describe('the drawing of the hands', () => {
     const tools = w.world.table.tools.filter((t) => kindOf(w.world, t.id) !== 'plain').map((t) => partOf(t.id));
     expect(tools.length).toBe(2);
     const things = [...tools, partOf('sheath')];
-    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things].sort());
+    // The two hooks are built files too, a take of their own on the bake branch (the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1).
+    // So is each plain thing the config names a file for (the stone disc); one it names none for stays a stand-in (the idol).
+    const plain = w.world.table.tools.filter((t) => kindOf(w.world, t.id) === 'plain');
+    const filed = plain.filter((t) => Object.hasOwn(buildOf(w.world).toolModels, t.id)).map((t) => partOf(t.id));
+    expect(filed.length).toBeGreaterThan(0);
+    expect(filed.length).toBeLessThan(plain.length);
+    const hooks = [partOf('beltHook'), partOf('postHook'), ...filed];
+    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
-    const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string } };
+    const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string; more: { branch: string; commit: string } } };
     // The hands and the things are takes of their own on the one bake branch: each row names the commit of its own.
     for (const row of file.parts) {
       expect(row.madeOf.files).toContain(`${partsOf.folders.hands}/draw.ts`);
@@ -101,7 +108,7 @@ describe('the drawing of the hands', () => {
         // A built row names the script that made it, as the record beside the file has it (addendum 005, rule 56).
         expect(row.state).toBe('built');
         expect(row.madeOf.by).toBe(partsOf.scriptMade);
-        const record = things.includes(row.id) ? whole.tools : whole;
+        const record = hooks.includes(row.id) ? whole.tools.more : things.includes(row.id) ? whole.tools : whole;
         expect(row.madeOf.script?.branch).toBe(record.branch);
         expect(row.madeOf.script?.commit).toBe(record.commit);
         expect(whole.scripts).toContain(row.madeOf.script?.path);

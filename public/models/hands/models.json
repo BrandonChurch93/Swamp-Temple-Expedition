@@ -48,6 +48,43 @@
    ],
    "triangles": 47972,
    "bytes": 2474620
+  },
+  {
+   "thing": "beltHook",
+   "file": "belt-hook.glb",
+   "nodes": [
+    "belt-hook"
+   ],
+   "materials": [
+    "sheath-leather",
+    "tool-brass"
+   ],
+   "triangles": 1420,
+   "bytes": 90172
+  },
+  {
+   "thing": "postHook",
+   "file": "post-hook.glb",
+   "nodes": [
+    "post-hook"
+   ],
+   "materials": [
+    "rusted-tin"
+   ],
+   "triangles": 664,
+   "bytes": 35916
+  },
+  {
+   "thing": "disc",
+   "file": "disc.glb",
+   "nodes": [
+    "disc"
+   ],
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 33276,
+   "bytes": 1249288
   }
  ],
  "maps": {
@@ -169,6 +206,24 @@
      "height": 611649
     },
     "of": "hand"
+   }
+  },
+  "belt-hook.glb": {
+   "sheath-leather": {
+    "of": "beltHook"
+   },
+   "tool-brass": {
+    "of": "beltHook"
+   }
+  },
+  "post-hook.glb": {
+   "rusted-tin": {
+    "of": "postHook"
+   }
+  },
+  "disc.glb": {
+   "ripple-ring-carved-stone": {
+    "of": "disc"
    }
   }
  }
