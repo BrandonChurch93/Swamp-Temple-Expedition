@@ -11,3 +11,20 @@ describe('a built model\'s file', () => {
     }
   });
 });
+
+describe('the least distance of a light from one place', () => {
+  it('stands in three.js\'s light chunk once, with three\'s own line kept for a light that carries none; a chunk without that line stops in words', async () => {
+    const THREE = await import('three');
+    const { LEAST_DISTANCE_CHUNK, withLeastDistance } = await import('./models.ts');
+    const chunk = (THREE.ShaderChunk as Record<string, string>)[LEAST_DISTANCE_CHUNK.chunk];
+    // The load of the drawer's file has changed the chunk: the held fall is in it once, and three's line once, under the other branch.
+    expect(chunk.split('pointLight.decay < 0.0').length - 1).toBe(1);
+    expect(chunk.split(LEAST_DISTANCE_CHUNK.was).length - 1).toBe(1);
+    expect(chunk.split('max( lightDistance, - pointLight.decay )').length - 1).toBe(1);
+    // three's own fall stands in the chunk word for word, once (the look lays its own line into it, look_builder's mail of 12:35 AM MT, Dec 4, 2026).
+    expect(chunk.split('max( pow( lightDistance, decayExponent ), 0.01 )').length - 1).toBe(1);
+    // Changed once: a second pass leaves the text as it is.
+    expect(withLeastDistance(chunk)).toBe(chunk);
+    expect(() => withLeastDistance('void main() {}')).toThrow(/holds the line of a light from one place 0 times, not once/);
+  });
+});

@@ -129,7 +129,9 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       contexts.push(opened.context);
       opened.context.setDefaultTimeout(TEST_MS);
       const { page } = opened;
-      page.on('pageerror', (e) => said.push(e.message));
+      // What the page throws, each line with the step of the session at which it came: a red run names its place.
+      let where = 'the page opens';
+      page.on('pageerror', (e) => said.push(`${where}: ${e.message}`));
       await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
 ;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
       const asked = { mode: 'capture', tier: 'rough', scene: 'world', device: 'headset' };
@@ -152,6 +154,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
         e.position.set(0, eye, 0);
         for (const side of Object.keys(at)) e.controllers[side].position.set(at[side][0], at[side][1], at[side][2]);
       }, { eye: config.walk.eyeHeightM, at: rest });
+      where = 'the session is entered';
       expect(await page.evaluate(() => window.showcase.enterHeadset())).toMatchObject({ inSession: true });
       await seen();
       await step(1);
@@ -165,6 +168,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       const wordsOf = (id) => s.slots[HANDS].messages.find((m) => m.id === id);
       const far = (m) => Math.hypot(...m.at.map((v, i) => v - s.walker.head.p[i]));
       const stick = (x, y) => page.evaluate(([c, ax, ay]) => window.emulator.controllers[c].updateAxes('thumbstick', ax, ay), [sideOfHand(HAND_NAMES[1]), x, y]);
+      where = 'the walk to the words';
       expect(wordsOf(takeId).showing).toBe(true);
       expect(far(wordsOf(takeId))).toBeGreaterThan(read);
       await stick(0, -1);
@@ -181,6 +185,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       expect(showing.map((m) => m.id).sort()).toEqual(config.messages.items.map((item) => `${item.thing}.take`).sort());
 
       // The page as the session draws it, read back: the floating words are drawn.
+      where = 'the picture with the words';
       await seen();
       const first = await info();
       expect(first.words.drawn, 'the floating words are drawn in the first picture').toBe(true);
@@ -189,12 +194,28 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
 
       // The same session at the same tick, the floating words turned off by the engine's call, and read back once
       // more when the session has drawn its next frames: the ground alone.
+      where = 'the picture without the words';
       expect(await page.evaluate(() => window.showcase.setWords(false))).toEqual({ words: false });
       await seen();
       const second = await info();
       expect(second.words.drawn, 'the floating words are not drawn in the second picture').toBe(false);
       const ground = await page.screenshot({ type: 'png' });
       const after = await state();
+
+      // The session is left before the page is closed, and the page itself says that it is left. A page closed
+      // under a running session still gets frames of the emulator while its graphics context is already gone,
+      // and each such frame throws in the emulator's own clear (iwer, XRSession: the clear colour it reads from a
+      // lost context is null, and it reads its first number): on a loaded machine the closing takes many frames
+      // (perform_builder's run of Dec 4, 2026: 23 lines "Cannot read properties of null (reading '0')").
+      // Waited for is the thing itself, never a time: the page's word that no session runs, and a count of the
+      // device's frames that stands still over two frames of the page.
+      where = 'the session is left';
+      expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
+      await page.waitForFunction(() => window.showcase.info().world.device.inSession === false);
+      const framesAtItsEnd = (await info()).world.device.frames;
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+      expect((await info()).world.device.frames, 'no frame of the session comes after its end').toBe(framesAtItsEnd);
+      where = 'the page is closed';
       await opened.context.close();
       return { png, s, reach, showing, lookDraws, without: { png: ground, s: after, showing: after.slots[HANDS].messages.filter((m) => m.showing), lookDraws: Boolean(second.scene?.lookDraws) } };
     };

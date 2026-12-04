@@ -11,6 +11,7 @@ import { isRound, kindOf, postHook, sizeOf } from './places.ts';
 import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
+import type { ToolPlace } from '../walk/types.ts';
 import type { HandsSlot } from './slot.ts';
 import { standingSlot } from './standing.ts';
 
@@ -38,7 +39,18 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
   light(part: HandsSlot, tick: number, world: World, standing?: Standing): Vec3 | null;
   /** The slot of a walker who stands at a place in plan, the table as this slot has it: `draw` and `light` of it are the things and the flame on him. Null where no floor lies under the place. */
   stand(part: HandsSlot, world: World, standing: Standing): HandsSlot | null;
+  /**
+   * The part ids of what is NOT on the walker at this state (the engine's mail of Dec 4, 2026, 12:34 AM MT, by
+   * the lead's note n2160, point 1 (a)): a thing that waits where the table has it or lies where it was let go,
+   * each where it has a place in the world, and the hook on the post where a thing waits. The two hands, a thing
+   * in a hand, a thing that rides, the sheath and the hook on the belt are never in it; the messages are not
+   * parts. Each id is the `part` of a thing of `draw`'s list at the same state. Pure.
+   */
+  waiting(part: HandsSlot, tick: number, world: World): readonly string[];
 }
+
+/** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
+const OFF_THE_WALKER: readonly ToolPlace[] = ['found', 'down'];
 
 export const drawing: HandsDrawing = {
   slot: HANDS,
@@ -80,5 +92,14 @@ export const drawing: HandsDrawing = {
   },
   stand(slot, world, standing) {
     return standingSlot(world, slot, standing);
+  },
+  waiting(slot, _tick, world) {
+    const ids = new Set<string>();
+    for (const tool of world.table.tools) {
+      if (postHook(world, tool)) ids.add(partOf('postHook'));
+      const thing = slot.things[tool.id];
+      if (thing?.pose && OFF_THE_WALKER.includes(thing.place)) ids.add(partOf(tool.id));
+    }
+    return [...ids];
   },
 };
