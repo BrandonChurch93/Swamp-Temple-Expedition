@@ -119,7 +119,14 @@ def ground(N, g, size, foot):
 def lay(N, L, size, foot, seed):
     """The lines of the roots: (points, radius at each, the ground's normal at each)."""
     W, H, D = size
-    rng = np.random.default_rng(seed + 2)
+    lists = {"roots": 0, "rootsNotHeldOff": 1}  # which list a root stands in, as the first part of its stream's name
+
+    def stream(*name):
+        """A chance stream of its own for one root: the build's seed, then the root's list and its place in it and, for a
+        fork, which fork of its root it is. So a root's chances are its own all its way down, and a change to one root,
+        to the stone under it or to how often roots fork leaves every other root's chances as they were."""
+        return np.random.default_rng([seed + 2] + [int(k) for k in name])
+
     Fc, e, y0 = L.Fc, L.vox, L.y0
     px0, px1, py0, py1, ph = foot["plinth"]
     rx0, rx1, ry0, ry1 = foot["reach"]
@@ -152,27 +159,41 @@ def lay(N, L, size, foot, seed):
     sit0 = N("rootSitOut")
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     todo = []
+    named = []
+
+    def root_of(entry):
+        """One root of a list: its five numbers and, where a sixth stands, the share of the slow swing it keeps (without one it keeps the whole)."""
+        a_top, a_foot, r_top, r_foot, wander, *more = entry
+        return a_top, a_foot, r_top, r_foot, wander, (more[0] if more else 1.0)
+
     sure = N("rootForkAt")   # forks that are sure, each: which root of the list (from 0), at which share of the way down the head, how far the child parts round the head in degrees, the child's share of the thickness, the share the root itself keeps
-    for ir, (a_top, a_foot, r_top, r_foot, wander) in enumerate(N("roots")):
+    for ir, entry in enumerate(N("roots")):
+        a_top, a_foot, r_top, r_foot, wander, swing = root_of(entry)
+        name = (lists["roots"], ir)
+        rng = stream(*name)
         a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
         sh = rng.uniform(up[0], up[1])
         p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
-        todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir))
-    over = [tuple(r) for r in N("rootsThin")]  # thin roots that are not held off what the others leave open; laid after every other root and its forks, so that those lie as they lay without these
+        todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir, name, rng, swing))
+    over = [tuple(r) for r in N("rootsNotHeldOff")]  # roots, thin or thick, that are not held off what the others leave open; laid after every other root and its forks
     crossing = -2  # the mark of such a root where the others carry their place in the list
     while todo or over:
         if not todo:
-            for a_top, a_foot, r_top, r_foot, wander in over:
+            for io, entry in enumerate(over):
+                a_top, a_foot, r_top, r_foot, wander, swing = root_of(entry)
+                name = (lists["rootsNotHeldOff"], io)
+                rng = stream(*name)
                 a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
                 sh = rng.uniform(up[0], up[1])
                 p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
-                todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, crossing))
+                todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, crossing, name, rng, swing))
             over = []
             continue
-        p, a0, a1, r_top, r_foot, wander, t0, depth, ir = todo.pop(0)
+        p, a0, a1, r_top, r_foot, wander, t0, depth, ir, name, rng, swing = todo.pop(0)
+        born = 0  # how many forks this root has let go: each fork's stream is named by its root's name and this count
         mine = sorted([f for f in sure if int(f[0]) == ir], key=lambda f: f[1])
         pts, rad, lie = [], [], []
-        sway = (np.radians(sw[0]) * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
+        sway = (np.radians(sw[0]) * swing * rng.uniform(0.4, 1.0) * (1.0 if r_top < sw[2] else 0.4), rng.uniform(0, 2 * np.pi), 2 * np.pi * sw[1] * rng.uniform(0.6, 1.4))
         nf = 0 if (depth >= fk[7] or r_top * fk[3] < fk[6]) else int(rng.integers(1, int(fk[0]) + 1))
         forks = sorted(rng.uniform(max(fk[1], t0 + 0.08), max(fk[2], t0 + 0.12), nf).tolist())
         drift, thin, keep = 0.0, 1.0, {}
@@ -202,9 +223,12 @@ def lay(N, L, size, foot, seed):
                 on_ground = True
                 a_ground = az(p) + np.radians(rng.uniform(-ft[2], ft[2]))
                 if rng.random() < ft[3] and r * fk[3] >= fk[6] and depth <= fk[7]:
-                    part = np.radians(rng.uniform(fk[4], fk[5])) * (1.0 if rng.random() < 0.5 else -1.0)
+                    kid = name + (born,)
+                    born += 1
+                    krng = stream(*kid)  # how the fork parts is the fork's own chance, so that its root's chances do not move with it
+                    part = np.radians(krng.uniform(fk[4], fk[5])) * (1.0 if krng.random() < 0.5 else -1.0)
                     rc = r * fk[3] / (thin * taper)
-                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1, -1))
+                    todo.append((p.copy(), az(p), az(p) + part, rc, rc, wander * 1.4, 1.0, depth + 1, -1, kid, krng, 1.0))
             if on_ground:
                 gdist += step
             if dive < 0 and flat_here and p[2] < -ph + 2 * r + e:  # on the platform
@@ -246,14 +270,19 @@ def lay(N, L, size, foot, seed):
                 d = down.copy()
             if forks and t >= forks[0] and 0.0 < zf < 1.0:  # a fork: a thinner root parts from this one
                 forks.pop(0)
-                part = np.radians(rng.uniform(fk[4], fk[5])) * (1.0 if rng.random() < 0.5 else -1.0)
+                kid = name + (born,)
+                born += 1
+                krng = stream(*kid)
+                part = np.radians(krng.uniform(fk[4], fk[5])) * (1.0 if krng.random() < 0.5 else -1.0)
                 rc = r * fk[3]
-                todo.append((p.copy(), here, want + part, rc, max(rc * 0.5, fk[6]), wander * 1.4, t, depth + 1, -1))
+                todo.append((p.copy(), here, want + part, rc, max(rc * 0.5, fk[6]), wander * 1.4, t, depth + 1, -1, kid, krng, 1.0))
                 thin *= 0.9
             if mine and t >= mine[0][1] and 0.0 < zf < 1.0:  # a fork that is sure: the root parts in two that both run on
                 _, _, part_deg, child, own = mine.pop(0)
                 rc = r * child
-                todo.append((p.copy(), here, want + np.radians(part_deg), rc, rc * r_foot / max(r_top, 1e-9), wander, t, depth + 1, -1))
+                kid = name + (born,)
+                born += 1
+                todo.append((p.copy(), here, want + np.radians(part_deg), rc, rc * r_foot / max(r_top, 1e-9), wander, t, depth + 1, -1, kid, stream(*kid), 1.0))
                 thin *= own
             q = p + d * step
             if dive < 0 and not (lim[0] < q[0] < lim[1] and lim[2] < q[1] < lim[3]):  # never past what the layout leaves the roots
@@ -270,8 +299,21 @@ def lay(N, L, size, foot, seed):
             for _ in range(6):  # and its thickness: slow swells, no beads
                 rad[1:-1] = 0.25 * rad[:-2] + 0.5 * rad[1:-1] + 0.25 * rad[2:]
             out.append((pts, rad, np.array(lie)))
-            print("ROOT %2d fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (
-                len(out), depth, r_top, np.degrees(a0), step * (len(pts) - 1), pts[0][2], pts[-1][2], "into the ground" if dive >= 0 else "ENDS IN THE AIR", least[0] if least[0] < 9e8 else 1.0, least[1]))
+            named.append("/".join(str(k) for k in name))
+            print("ROOT %2d stream %s fork-depth %d, %.3f m thick, leaves at %4.0f deg, %5.2f m long, from z %.2f to z %.2f, %s; least way made %.2f of its steps at %.2f of the height" % (
+                len(out), named[-1], depth, r_top, np.degrees(a0), step * (len(pts) - 1), pts[0][2], pts[-1][2], "into the ground" if dive >= 0 else "ENDS IN THE AIR", least[0] if least[0] < 9e8 else 1.0, least[1]))
+    # which roots lie over the eyes, the nose and the mouth, measured on the lines: where each crosses the height of each
+    marks = (("an eye", N("eyeZ") * H, N("eyeXM"), N("lidOuterM")[0]), ("the nose", N("noseBaseZ") * H, 0.0, N("noseWingHalfM")), ("the mouth", N("mouthZ") * H, 0.0, N("lipHalfM")))
+    for what, z_at, x_mid, half in marks:
+        over_it = []
+        for (pts, rad, _), nm in zip(out, named):
+            for k in range(len(pts) - 1):
+                (a, b) = (pts[k], pts[k + 1])
+                if (a[2] - z_at) * (b[2] - z_at) <= 0.0 and a[2] != b[2] and a[1] < y0:  # it crosses this height on the face's side
+                    x = a[0] + (b[0] - a[0]) * (z_at - a[2]) / (b[2] - a[2])
+                    if abs(abs(x) - x_mid) < half + rad[k]:
+                        over_it.append("%s at %+.2f m" % (nm, x))
+        print("OVER %s (at z %.2f m, within %.2f m of %s%.2f m): %s" % (what, z_at, half, "+-" if x_mid else "", x_mid, "; ".join(over_it) if over_it else "none"))
     return out
 
 
