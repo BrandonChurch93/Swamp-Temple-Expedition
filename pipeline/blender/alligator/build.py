@@ -272,6 +272,22 @@ def fold(s, theta):
 
 def skin(s, theta, shrink=1.0, part='upper'):
     """A point of the skin: at a share of the length, and round the spine from the belly's middle (0) over the right side to the top (pi) and on."""
+    p = whole_skin(s, theta, shrink, part)
+    # Toward the hinge the skull's floor draws in to the head's own outline at the height of the mouth (lipFadeFrom01): the lip's overhang over the lower jaw
+    # is gone at the corner of the mouth, so the wall behind the jaw's end stands inside the outline and no fin of it shows beside the jaw.
+    if part == 'upper' and 'lipFadeFrom01' in JW and JW['lipFadeFrom01'] * HINGE < s < HINGE and p.y <= mouth(s)[0] + 1e-9 and abs(p.x) > 0:
+        e = clamp((s / HINGE - JW['lipFadeFrom01']) / (1 - JW['lipFadeFrom01'])); e = e * e * (3 - 2 * e)
+        a, b = math.pi / 2, math.pi
+        for _ in range(24):
+            m = (a + b) / 2
+            if whole_skin(s, m, shrink, part, False).y < mouth(s)[0]: a = m
+            else: b = m
+        most = abs(whole_skin(s, (a + b) / 2, shrink, part, False).x)
+        if abs(p.x) > most: p.x = math.copysign(lerp(abs(p.x), most, e), p.x)
+    return p
+
+def whole_skin(s, theta, shrink=1.0, part='upper', cut=True):
+    """The skin's point before the skull's floor is drawn in (skin); cut False: the head not yet cut along the line of the mouth."""
     w, lo, mid, hi = section(s)
     sc = jaw_s(s) if part == 'jaw' else s
     r, rw = nose_round(sc) * shrink, nose_wide(sc) * shrink
@@ -288,10 +304,13 @@ def skin(s, theta, shrink=1.0, part='upper'):
     f = 1 + fold(s, theta)
     p = Vector((x * rw * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
     # Before the hinge the head is cut along the line of the mouth: the skull above it, the lower jaw, a piece of its own, below.
-    if s < HINGE:
+    if s < HINGE and cut:
         if part == 'upper': p.y = max(p.y, mouth(s)[0])
         # The jaw is narrower than the skull over it at the nose and as broad as the neck at its hinge (narrowEase): no step stands where the jaw ends.
         if part == 'jaw': p.x *= lerp(JW['narrow01'], 1.0, clamp(s / HINGE) ** JW['narrowEase']) if 'narrowEase' in JW else JW['narrow01']; p.y = min(p.y, mouth(s)[0] - JW['gap01'] * TALL)
+    elif part == 'jaw' and 'wallBefore01' in JW:
+        # At the hinge and inside the throat behind it the jaw is still only what lies under the line of the mouth: its last rings do not climb over the back of the skull.
+        p.y = min(p.y, mouth(HINGE)[0] - JW['gap01'] * TALL)
     return p
 
 def top_at(s, across01):
@@ -397,14 +416,21 @@ def body_skin(sh):
     A = B['around']
     sh.tag = 'skin'
     stations = with_nose([i / B['rings'] for i in range(B['rings'] + 1)])
-    rings = []
-    for s in stations:
+    # Before the hinge the skin under the line of the mouth is the skull's floor; from the hinge on it is the whole throat. Between the two stands a wall.
+    # It stands upright at the hinge itself, behind the lower jaw's end (a ring just before the hinge and one on it), and no longer leans across a ring's
+    # width of the neck, where it showed from the side as a dark flap behind the corner of the mouth.
+    if 'wallBefore01' in JW:
+        stations = sorted([s for s in stations if not HINGE - 2 * JW['wallBefore01'] < s <= HINGE] + [HINGE - JW['wallBefore01'], HINGE])
+    def ring_at(s):
         sh.bind = spine_weights(s)
         # The seam of the skin lies on the belly's middle: its points stand twice, once at each end of u.
-        rings.append([sh.point(skin(s, TWO_PI * j / A), uv_body(j / A, s)) for j in range(A + 1)])
+        return [sh.point(skin(s, TWO_PI * j / A), uv_body(j / A, s)) for j in range(A + 1)]
+    rings = [ring_at(s) for s in stations]
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         s = (stations[a] + stations[a + 1]) / 2
         inside = Vector((0, section(s)[2], z_of(s)))
+        # The wall at the hinge has points of its own: the skin before it and behind it is not shaded as if it turned into the wall.
+        if 'wallBefore01' in JW and abs(stations[a + 1] - HINGE) < 1e-9: ra, rb = ring_at(stations[a]), ring_at(stations[a + 1])
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
     for ring, s, away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
         sh.bind = spine_weights(s)
@@ -689,16 +715,18 @@ def jaw_piece(sh):
     shrinks = [1.0] * len(stations)
     # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
     stations.append(HINGE + JW['tuck01']); shrinks.append(JW['tuckShrink01'])
-    rings = []
-    for s, shrink in zip(stations, shrinks):
+    def ring_at(s, shrink):
         ring = [skin(s, TWO_PI * j / A, shrink, 'jaw') for j in range(A + 1)]
         # Round the jaw the sheet counts by the metre along the jaw's own skin, from its upper middle down both sides alike.
         run = [0.0]
         for a, b in zip(ring, ring[1:]): run.append(run[-1] + (b - a).length)
-        rings.append([sh.point(p, (along_tiles(s), fine(s) * abs(run[j] - run[-1] / 2) / UVS['tileM'][1])) for j, p in enumerate(ring)])
+        return [sh.point(p, (along_tiles(s), fine(s) * abs(run[j] - run[-1] / 2) / UVS['tileM'][1])) for j, p in enumerate(ring)]
+    rings = [ring_at(s, shrink) for s, shrink in zip(stations, shrinks)]
     middle = lambda s: Vector((0, (mouth(s)[1] + mouth(s)[0] - JW['gap01'] * TALL) / 2, z_of(s)))
     for a, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = middle((stations[a] + stations[a + 1]) / 2)
+        # The part inside the throat hangs on points of its own at the hinge: the jaw's last ring is not shaded as if it turned in there.
+        if 'wallBefore01' in JW and a == len(rings) - 2: ra = ring_at(stations[a], shrinks[a])
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
     for ring, s, away in ((rings[0], stations[0], 1), (rings[-1], stations[-1], -1)):
         c = sh.point(middle(s), uv(s, A / 2))

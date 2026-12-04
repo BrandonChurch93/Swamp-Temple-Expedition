@@ -536,8 +536,12 @@
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
     "mouthEase": 1.6,
-    "tuck01": 0.08,
-    "tuckShrink01": 0.985,
+    "tuck01": 0.012,
+    "tuckShrink01": 0.97,
+    "wallBefore01": 0.0002,
+    "lipFadeFrom01": 0.8,
+    "lipFadeNote": "The skull's floor, which overhangs the lower jaw as a lip, draws in to the head's own outline at the height of the mouth from lipFadeFrom01 of the way from the nose to the hinge on, and is at that outline at the hinge: the wall behind the jaw's end no longer stands out beside the jaw as a fin (the dark flap seen when the head turns). The builder's number.",
+    "wallNote": "The lead's note of Dec 3, 2026, 9:32 PM MT, head (c): the dark flap at the corner of the mouth. Before the hinge the skin under the line of the mouth is the skull's floor, from the hinge on the whole throat; the wall between the two leaned across one ring of the neck and showed from the side. Now a ring of the skin stands wallBefore01 of the length before the hinge and one on the hinge, so the wall is upright, behind the jaw's end. The builder's number.",
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
     "toothGaps01": 0.12,
@@ -548,7 +552,7 @@
     ],
     "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet.",
     "mouthWave": {
-      "tall01": 0.13,
+      "tall01": 0.17,
       "waves": 1.5,
       "shift": 0.55,
       "ease": 0.6
