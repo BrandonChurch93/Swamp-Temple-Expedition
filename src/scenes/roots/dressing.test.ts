@@ -13,7 +13,7 @@ import { standInsOf, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { areaOf, boundsOf, partId, slotAt, statesOf, thingsOf } from '../logrun/blockout.ts';
-import { bake, clearOf, dressing, dressingFaults, madeFaults, type Dressed } from './dressing.ts';
+import { bake, clearOf, dressing, dressingFaults, handedIn, handedInBy, madeFaults, type Dressed, type Made } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -43,7 +43,7 @@ describe('the dressing of the hall of roots', () => {
     expect(dressingFaults(sources, atRest(), body)).toEqual([]);
     expect(madeFaults(sources, atRest())).toEqual([]);
     // No part that the bake made a file of is drawn grey any more.
-    expect(standInsOf(atRest()).filter((t) => bake.parts.some((row) => row.part === t.part))).toEqual([]);
+    expect(standInsOf(atRest()).filter((t) => handedIn.some((row) => row.part === t.part))).toEqual([]);
     expect(bake.unit).toBe(UNIT);
     for (const d of dressing) expect(d.part).toBe(partId(UNIT, d.name));
     // No part of the dressing is a thing of the layout: nothing of world/layout.json is drawn twice or moved by it.
@@ -97,6 +97,30 @@ describe('the dressing of the hall of roots', () => {
     }
     // The broken copy of the first check: a list of solids that names a part of the dressing is caught by the same filter.
     expect([...world.ground.solids, { id: dressing[0].part }].filter((s: { id: string }) => named(s.id))).not.toEqual([]);
+  });
+  it('hands in no made file that the look does not dress: every material of a handed-in file is a surface of the look, and a made file with a material that is none keeps its stand-in', () => {
+    // The page leaves out a file whose material the look has no surface for, so such a file is not handed in and
+    // its row stays a stand-in's (the lead's note of Dec 3, 2026, 6:45 PM MT, point 2: no row before the page draws its part).
+    const lookFile = (config as unknown as { look: { file: string } }).look.file;
+    const surfaces = (JSON.parse(readFileSync(resolve(ROOT, lookFile), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName;
+    const undressed = (made: readonly Made[]): string[] => made.filter((m) => m.materials.some((name) => !Object.hasOwn(surfaces, name))).map((m) => m.part);
+    expect(handedIn.length).toBeGreaterThan(0);
+    expect(undressed(handedIn)).toEqual([]);
+    expect(undressed([...handedIn, { ...handedIn[0], materials: [`${handedIn[0].materials[0]}-of-no-look`] }])).not.toEqual([]);
+    // A made file that is not handed in is drawn as no model: its thing, where the layout has one, stands grey.
+    const held = bake.parts.filter((m) => !handedIn.includes(m));
+    const drawn = atRest();
+    for (const m of held) {
+      expect(drawn.filter((t) => t.is === 'model' && t.part === m.part), m.part).toEqual([]);
+      expect(standInsOf(drawn).some((t) => t.part === m.part) || dressing.some((d) => d.part === m.part), m.part).toBe(true);
+    }
+    // What hands a file in is the part's own row naming it: a list that names every file hands in the whole table,
+    // one that names none hands in nothing, and a row of another part hands in nothing for this one.
+    const naming = (ids: (m: Made) => string): { parts: { id: string; madeOf: { files: string[] } }[] } => ({ parts: bake.parts.map((m) => ({ id: ids(m), madeOf: { files: [`${tablePath.slice(0, tablePath.lastIndexOf('/'))}/${m.file}`] } })) });
+    expect(handedInBy(naming((m) => m.part))).toEqual(bake.parts);
+    expect(undressed(handedInBy(naming((m) => m.part)))).toEqual(undressed(bake.parts));
+    expect(handedInBy({ parts: bake.parts.map((m) => ({ id: m.part, madeOf: { files: [tablePath] } })) })).toEqual([]);
+    expect(handedInBy(naming((m) => `${m.part}-another`))).toEqual([]);
   });
   /** What is wrong between a table's rows and the files beside it: a size, the bytes, a file too large for the repo. */
   const fileFaults = (rows: typeof bake.parts, beside: string): string[] => rows.flatMap((row) => {

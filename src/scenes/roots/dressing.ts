@@ -7,12 +7,17 @@
 // folder of the table that the config names (`units.roots.build.models`), a smaller set of the same files in the
 // folder of the table that `units.roots.build.files` names for a tier, written by the script that the recipe
 // beside the bake names (`dressing.test.ts` holds this file's import to the config's path). The page draws each
-// as its made file (the lead's note of Dec 3, 2026, 11:53 PM MT, point 1).
+// as its made file (the lead's note of Dec 3, 2026, 11:53 PM MT, point 1), where this folder's `parts.json` names
+// that file in the part's row. A made file whose row does not name it is not handed in, and its thing keeps its
+// stand-in: no row is written before the page draws its part (the lead's note of Dec 3, 2026, 6:45 PM MT, point 2).
+// So stand the webs across the far end: the bake made their file, the look has no surface of its material's name
+// yet, the page leaves such a file out, and the webs stay grey until it has one.
 import { NO_TURN, type BuiltModel, type DrawList, type DrawThing } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
 import { areaOf, boundsOf, METHOD, partId, wayOf, type OwnPart } from '../logrun/blockout.ts';
 import table from '../../../public/models/roots/models.json';
+import rows from './parts.json';
 
 /** The unit of this folder, as the bake's table names it (the unit's `system.ts` holds the same word; the test holds the two together). */
 const UNIT = table.unit;
@@ -22,6 +27,16 @@ export interface Dressed { part: string; name: string; at: string; min: number[]
 
 /** The bake's table: every made file of the hall, and where each part of the dressing lies. */
 export const bake: { unit: string; parts: { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }[]; maps: Record<string, never>; triangles: number; dressing: Dressed[] } = table;
+
+/** One row of the bake's table: a part and its made file. */
+export type Made = (typeof bake.parts)[number];
+
+/** The rows of the bake's table that a list of parts hands in: those whose part's row names the made file among the files it is made of. */
+export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files: readonly string[] } }[] }, made: readonly Made[] = bake.parts): Made[] =>
+  made.filter((m) => list.parts.some((row) => row.id === m.part && row.madeOf.files.some((f) => f.endsWith(`/${m.file}`))));
+
+/** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
+export const handedIn: Made[] = handedInBy(rows);
 
 /** The dressing as parts of the unit's own: no things of the layout, shapes of the place made under "The places". */
 export const dressing: OwnPart[] = bake.dressing.map((d) => ({ part: d.part, name: d.name, method: METHOD.place }));
@@ -33,12 +48,12 @@ const folderOf = (tablePath: string): string => tablePath.slice(0, tablePath.las
 type MadeBuild = UnitBuild & { models: string; files?: Record<string, string> };
 
 /**
- * The made shape of one part as the page draws it, or nothing where the bake's table holds no file for the part.
+ * The made shape of one part as the page draws it, or nothing where no made file is handed in for the part.
  * The file stands in the layout's own frame: it is drawn with no turn at the layout's origin, lower by the metres
  * the temple is down. A tier that the config names a smaller set for takes the file of the same name from that set.
  */
 export function builtOf(sources: WalkSources, part: string, downM = 0): BuiltModel | undefined {
-  const row = bake.parts.find((r) => r.part === part);
+  const row = handedIn.find((r) => r.part === part);
   if (!row) return undefined;
   const build = buildOf<MadeBuild>(sources, UNIT);
   const files = Object.fromEntries(Object.entries(build.files ?? {}).map(([tier, path]) => [tier, `${folderOf(path)}/${row.file}`]));
@@ -49,13 +64,13 @@ export function builtOf(sources: WalkSources, part: string, downM = 0): BuiltMod
 const partOf = (t: DrawThing): string | undefined => ('part' in t ? t.part : undefined);
 
 /**
- * The faults of the made shapes as drawn: each part that the table holds a file for and the state has not taken
+ * The faults of the made shapes as drawn: each part that a made file is handed in for and the state has not taken
  * away (`gone`) is drawn once, as that file and as no stand-in, with no turn and nowhere but under the layout's
- * origin; one that the state took away is not drawn; and no made shape is drawn that the table does not name.
+ * origin; one that the state took away is not drawn; and no made shape is drawn that is not handed in.
  */
 export function madeFaults(sources: WalkSources, drawn: DrawList, gone: readonly string[] = []): string[] {
   const faults: string[] = [];
-  for (const row of bake.parts) {
+  for (const row of handedIn) {
     const mine = drawn.filter((t) => partOf(t) === row.part);
     if (gone.includes(row.part)) { if (mine.length > 0) faults.push(`${row.part}: it is gone and is drawn`); continue; }
     if (mine.length !== 1) { faults.push(`${row.part}: drawn ${mine.length} times`); continue; }
@@ -66,7 +81,7 @@ export function madeFaults(sources: WalkSources, drawn: DrawList, gone: readonly
     if (t.file !== want.file || JSON.stringify(t.files ?? {}) !== JSON.stringify(want.files)) faults.push(`${row.part}: it is not drawn from the file the table names`);
     if (t.pose.p[0] !== 0 || t.pose.p[2] !== 0 || t.pose.p[1] > 0 || t.pose.q.some((v, k) => v !== NO_TURN[k])) faults.push(`${row.part}: it is not drawn where the bake built it`);
   }
-  for (const t of drawn) if (t.is === 'model' && !bake.parts.some((row) => row.part === t.part)) faults.push(`${t.part}: a made shape that the bake's table does not name`);
+  for (const t of drawn) if (t.is === 'model' && !handedIn.some((row) => row.part === t.part)) faults.push(`${t.part}: a made shape that is not handed in`);
   return faults;
 }
 
@@ -105,7 +120,7 @@ export function dressingFaults(sources: WalkSources, drawn: DrawList, bodyWidthM
   for (const d of list) {
     if (d.part !== partId(UNIT, d.name)) faults.push(`${d.part}: its id is not the id of its name`);
     const mine = made.filter((fault) => fault.startsWith(`${d.part}: `));
-    if (mine.length > 0 || !bake.parts.some((row) => row.part === d.part)) { faults.push(...mine, ...(mine.length > 0 ? [] : [`${d.part}: the bake's table names no file for it`])); continue; }
+    if (mine.length > 0 || !handedIn.some((row) => row.part === d.part)) { faults.push(...mine, ...(mine.length > 0 ? [] : [`${d.part}: no made file is handed in for it`])); continue; }
     const lo = d.min;
     const hi = d.max;
     const at = area.solids.find((s) => s.name === d.at);

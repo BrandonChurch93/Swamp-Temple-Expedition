@@ -568,19 +568,12 @@
       "id": "roots.webs-across-the-far-end",
       "name": "Webs across the far end",
       "method": "The hands and the tools",
-      "state": "built",
+      "state": "stand-in",
       "madeOf": {
-        "by": "script",
+        "by": "stand-in",
         "files": [
-          "public/models/roots/webs-across-the-far-end.glb",
-          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ],
-        "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
-          "path": "pipeline/blender/roots/build.py"
-        }
+        ]
       }
     },
     {

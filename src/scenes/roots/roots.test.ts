@@ -15,7 +15,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import { areaOf, creatureWords, follow, groundOf, partId, partRows, slotAt, statesOf, walkedInto, walkShape } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, standsOf, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { goneDrawing, heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts, type GoneSlot, type WallPart } from '../logrun/takes.ts';
-import { bake, dressing, madeFaults } from './dressing.ts';
+import { dressing, handedIn, madeFaults } from './dressing.ts';
 import { drawing } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 import { BY_DANGER, BY_WALKER, KIND } from '../logrun/words.ts';
@@ -41,8 +41,8 @@ const walls = wallParts(world, UNIT);
 const ownIds = walls.map((wall) => wall.own.part);
 /** And the hall's dressing (./dressing.ts): parts of the unit's own under either width of the webs. */
 const dressed = dressing.map((d) => d.part);
-/** The things of the layout that the bake's table holds a made file for: the page draws each as that file. */
-const madeThings = bake.parts.map((row) => row.part).filter((part) => !dressed.includes(part));
+/** The things of the layout that a made file is handed in for (./dressing.ts): the page draws each as that file. */
+const madeThings = handedIn.map((row) => row.part).filter((part) => !dressed.includes(part));
 /** The hall as stand-ins alone, as it was drawn before the made shapes stood on the page. */
 const grey = goneDrawing(UNIT);
 /**
@@ -125,7 +125,7 @@ describe('the hall of roots, drawn', () => {
       // Each thing that the bake made a file of is drawn as that file, once, and as no stand-in beside it.
       const page = drawing.draw(undefined, 0, l.world);
       expect(madeFaults(l.src, page), l.name).toEqual([]);
-      expect(standInsOf(page).filter((t) => bake.parts.some((row) => row.part === t.part)), l.name).toEqual([]);
+      expect(standInsOf(page).filter((t) => handedIn.some((row) => row.part === t.part)), l.name).toEqual([]);
     }
     expect(madeThings.length).toBeGreaterThan(0);
   });
@@ -173,7 +173,7 @@ describe('the hall of roots, drawn', () => {
     // read as the row it began as.
     const asked = partRows(sources, UNIT, own);
     const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {
-      const made = bake.parts.find((r) => r.part === row.id);
+      const made = handedIn.find((r) => r.part === row.id);
       const of = (row as unknown as { madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }).madeOf;
       if (!made) return row.state === partsConfig.states.built ? [`${row.id}: it reads built and the bake made no file of it`] : [];
       const out: string[] = [];
@@ -184,15 +184,15 @@ describe('the hall of roots, drawn', () => {
       return out;
     });
     expect(builtFaults(sifted.parts)).toEqual([]);
-    const firstBuilt = sifted.parts.findIndex((row) => bake.parts.some((r) => r.part === row.id));
+    const firstBuilt = sifted.parts.findIndex((row) => handedIn.some((r) => r.part === row.id));
     const withBuilt = (change: (row: Record<string, unknown>) => Record<string, unknown>): typeof file.parts => sifted.parts.map((row, i) => (i === firstBuilt ? change(JSON.parse(JSON.stringify(row)) as Record<string, unknown>) as unknown as typeof row : row));
     expect(builtFaults(withBuilt((row) => ({ ...row, state: asked.parts[0].state })))).not.toEqual([]);
     expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), files: [drawFile] } })))).not.toEqual([]);
     expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), script: {} } })))).not.toEqual([]);
-    const greyRow = sifted.parts.findIndex((row) => !bake.parts.some((r) => r.part === row.id));
+    const greyRow = sifted.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
     expect(builtFaults(sifted.parts.map((row, i) => (i === greyRow ? { ...row, state: partsConfig.states.built } : row)))).not.toEqual([]);
     // The rows as they began: a built row with the state and the making of the row the layout asks for.
-    sifted.parts = sifted.parts.map((row) => { const began = asked.parts.find((r) => r.id === row.id); return began && bake.parts.some((r) => r.part === row.id) ? { ...row, state: began.state, madeOf: began.madeOf } as typeof row : row; });
+    sifted.parts = sifted.parts.map((row) => { const began = asked.parts.find((r) => r.id === row.id); return began && handedIn.some((r) => r.part === row.id) ? { ...row, state: began.state, madeOf: began.madeOf } as typeof row : row; });
     expect(partsFaults(sources, UNIT, sifted, list, own)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...sifted, parts: sifted.parts.slice(1) }, list, own)).not.toEqual([]);
     // Nothing is let stand where the layout leaves gaps, and nothing but a row of a stand-in to the wall anywhere:
