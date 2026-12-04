@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { makeLook, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { cutCards, cutOfSample, folderOfModel, laySecond, NO_TABLE, secondOf, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
+import { cutCards, cutOfSample, folderOfModel, laySecond, MAPS_BY_FILE, NO_TABLE, rowsOfFile, secondOf, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
 import { OutsideLook } from '../../src/world/outside.ts';
 import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
@@ -218,6 +218,73 @@ describe('the sheets of a dressed model', () => {
     surface(bark).onBeforeCompile(shader as never, null as never);
     const body = shader.fragmentShader;
     expect(body).toMatch(/roughnessFactor = sfRough;\s*\}\s*#ifdef USE_COLOR\s*else \{[^}]*diffuseColor\.rgb = diffuse;\s*\}\s*#endif/);
+  });
+});
+
+describe('the sheets a table names for one model file alone', () => {
+  // A unit whose tiers are files of their own, each with its own unwrap: the film file's height sheet fits no other.
+  const film = `public/${folder}a-head.glb`;
+  const smaller = `public/${folder}a-head.rough.glb`;
+  const middle = `public/${folder}a-head.preview.glb`;
+  const table = {
+    maps: { [bark]: { colour: 'bark.colour.png', height: 'bark.height.png' }, [wood]: { height: 'wood.height.png' } },
+    [MAPS_BY_FILE]: {
+      'a-head.rough.glb': { [bark]: { colour: 'bark.colour.png', height: null } },
+      'a-head.preview.glb': { [bark]: { height: 'bark.preview.height.png' }, [wood]: { height: null } },
+    },
+  };
+
+  it('are read first, by the file\'s last name and then by the material, whole in the place of the unit\'s row; a file or a material without a row of its own takes the unit\'s; a height of null is none for that file', () => {
+    // No file handed, or a file the field does not name: the unit's row, as before.
+    expect(sheetsOf(table, bark)).toEqual({ colour: 'bark.colour.png', normal: null, height: 'bark.height.png', alpha: false });
+    expect(sheetsOf(table, bark, film)).toEqual(sheetsOf(table, bark));
+    // The file's own row is read whole: the smaller file keeps the colour it names and has no height.
+    expect(sheetsOf(table, bark, smaller)).toEqual({ colour: 'bark.colour.png', normal: null, height: null, alpha: false });
+    // The middle file names a height of its own and no colour: the unit's colour is not mixed into its row.
+    expect(sheetsOf(table, bark, middle)).toEqual({ colour: null, normal: null, height: 'bark.preview.height.png', alpha: false });
+    // A row that names nothing but a height of null: no sheets at all for that material in that file.
+    expect(sheetsOf(table, wood, middle)).toBeNull();
+    // A material the file's rows do not name takes the unit's row.
+    expect(sheetsOf(table, wood, smaller)).toEqual({ colour: null, normal: null, height: 'wood.height.png', alpha: false });
+    // A file in a folder under the table's is found by its last name too.
+    expect(sheetsOf(table, bark, `public/${folder}a-smaller-set/a-head.rough.glb`)).toEqual(sheetsOf(table, bark, smaller));
+    // A table without the field is read as it always was.
+    expect(sheetsOf({ maps: table.maps }, bark, smaller)).toEqual(sheetsOf(table, bark));
+    expect(rowsOfFile({ maps: table.maps }, smaller)).toBeUndefined();
+    expect(rowsOfFile(table, film)).toBeUndefined();
+    expect(rowsOfFile(table, smaller)).toBe(table[MAPS_BY_FILE]['a-head.rough.glb']);
+    expect(MAPS_BY_FILE).toBe('mapsByFile');
+  });
+
+  it('throw where the field is no object, names what is no plain file name, holds no object for the drawn file, or names a sheet outside the folder', () => {
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: 'a-head.rough.glb' }, bark, smaller)).toThrow(/`mapsByFile`[^]*no object/);
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: [] }, bark, smaller)).toThrow(/`mapsByFile`[^]*no object/);
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: { '../a-head.glb': {} } }, bark, smaller)).toThrow(/no plain file name/);
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: { 'a-head.rough.glb': null } }, bark, smaller)).toThrow(/holds no object for "a-head\.rough\.glb"/);
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: { 'a-head.rough.glb': { [bark]: { height: '../bark.height.png' } } } }, bark, smaller)).toThrow(/no plain file name/);
+    // A wrong row for another file is no fault of this one's material, but a wrong field is said for every file.
+    expect(() => sheetsOf({ maps: table.maps, [MAPS_BY_FILE]: { 'a/b.glb': {} } }, bark, film)).toThrow(/no plain file name/);
+  });
+
+  it('are what a dressed model wears: each file of the folder asks for its own sheets and for no other file\'s', async () => {
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    const [onFilm, onSmaller, onMiddle] = [surface(bark), surface(bark), surface(bark)];
+    sheets.dress(film, onFilm);
+    sheets.dress(smaller, onSmaller);
+    sheets.dress(middle, onMiddle);
+    await sheets.settled();
+    expect(sheets.without).toEqual([]);
+    // The film file: the unit's colour and height.
+    expect(onFilm.map).toBe(loader.sheets.get(`${folder}bark.colour.png`));
+    expect(onFilm.bumpMap).toBe(loader.sheets.get(`${folder}bark.height.png`));
+    // The smaller file: the colour, and no height at all.
+    expect(onSmaller.map).toBe(loader.sheets.get(`${folder}bark.colour.png`));
+    expect(onSmaller.bumpMap).toBeNull();
+    // The middle file: its own height, and no colour.
+    expect(onMiddle.map).toBeNull();
+    expect(onMiddle.bumpMap).toBe(loader.sheets.get(`${folder}bark.preview.height.png`));
+    expect(loader.asked.sort()).toEqual([folder + tableName, `${folder}bark.colour.png`, `${folder}bark.height.png`, `${folder}bark.preview.height.png`].sort());
   });
 });
 

@@ -94,7 +94,9 @@ export function cutNodes(table: ModelTable): NodeRow[] {
 /**
  * The strand a node of the cut file is of: the bake names the stub of strand k `hang-<k>` and each lower length of
  * it `fall-<k>`, with a word after it where a strand falls in two (pipeline/blender/boardwalk/build.py on the bake
- * branch, `cut_stems`). Null for a node that is of no strand (the one that stays still).
+ * branch, `cut_stems`), and each chip struck from it `chip-<k>` with a word after it: a chip sits inside its strand's
+ * cut end until the strand is cut and flies to where it lies with that swing. Null for a node that is of no strand
+ * (the one that stays still).
  */
 export function strandOf(node: string): number | null {
   const found = /^[a-z]+-(\d+)(?:-[a-z]+)?$/.exec(node);

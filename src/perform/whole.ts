@@ -556,7 +556,7 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
   const between = ([least, most]: readonly [number, number]): number => least + (most - least) * s.next();
   const ticksOf = (seconds: number): number => Math.round(seconds / p.dt);
   const farTo = (at: readonly number[]): number => Math.hypot(at[0] - p.feet[0], at[at.length - 1] - p.feet[2]);
-  const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>(), log: [] });
+  const kept = (p.wayLooks ??= { turn: Math.floor(3 * s.next()), side: s.next() < 0.5 ? 1 : -1, seen: new Set<Shape>(), heads: new Set<string>(), held: new Set<string>(), log: [] });
   let was: Vec3 = [...p.feet];
   let heading: [number, number] | null = null;
   let mine: Vec3 | (() => Vec3) | null = null;
@@ -684,18 +684,35 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
     }
     return best;
   };
-  // Begins the next look in turn that is there, from the kind `kept.turn` on; `second` where he turns to it from a look cut short.
+  // The thing he carries in both hands, as a thing to look at (the lead's note n2410, point 2): its middle, where it is at each tick; once in the take for each such thing.
+  const onHeld = (id: string, tick: number): (() => Vec3) | null => {
+    if (kept.held.has(id)) return null;
+    // Not before he has carried it for as long as the longest look of a stop and the longest gap between two looks last: he looked at it as he took it up.
+    if (p.holding === null || p.holding.id !== id || (tick - p.holding.from) * p.dt < n.lookSeconds[1] + n.wayLookGapSeconds[1]) return null;
+    kept.held.add(id);
+    return () => { const pose = handsOf(p).things[id]?.pose; return pose ? [pose.p[0], pose.p[1], pose.p[2]] : [p.feet[0], p.feet[1], p.feet[2]]; };
+  };
+  /**
+   * Begins the next look in turn that is there, from the kind `kept.turn` on; `second` where he turns to it from a
+   * look cut short. While both of his hands carry one thing before his chest (the stone disc) he looks down at
+   * nothing beside or below him (the lead's note n2410, point 1): the thing would fill his view, and the look would
+   * show neither the water nor his footing. Then his looks go to what stands tall, and, in the turn of the look at
+   * the water, once to the thing he carries itself, as short as a look at his footing (the same note, point 2).
+   */
   const begin = (h: [number, number], tick: number, seconds: number, second: boolean): void => {
+    const held = p.carried();
     for (let i = 0; i < 3 && mine === null; i += 1) {
       const kind = (kept.turn + i) % 3;
-      const at = kind === 0 ? tall(h) : kind === 1 ? water(h) : footing();
+      if (held !== null && kind === 2) continue;
+      const at = kind === 0 ? tall(h) : kind === 1 ? (held !== null ? onHeld(held, tick) : water(h)) : footing();
       if (at === null) continue;
+      const short = typeof at === 'function';
       mine = at;
       p.gaze = at;
       aside = typeof at === 'function' ? null : { at, own, from: tick, second };
-      p.paceNow = between(kind === 2 ? n.wayLookFootingPaceTimes : n.wayLookAsidePaceTimes);
-      until = tick + ticksOf(kind === 2 ? between(n.wayLookFootingSeconds) : seconds);
-      kept.log.push({ tick, until: -1, kind: kind === 0 ? 'trunk' : kind === 1 ? 'water' : 'footing' });
+      p.paceNow = between(short ? n.wayLookFootingPaceTimes : n.wayLookAsidePaceTimes);
+      until = tick + ticksOf(short ? between(n.wayLookFootingSeconds) : seconds);
+      kept.log.push({ tick, until: -1, kind: kind === 0 ? 'trunk' : kind === 2 ? 'footing' : held !== null ? 'held' : 'water' });
       kept.turn = kind + 1;
     }
   };
@@ -747,6 +764,8 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
     const seconds = between(n.wayLookSeconds);
     if (farTo(to) < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) return;
     begin(heading, tick, seconds, false);
+    // Where there is nothing to look at now (he carries a thing in both hands and nothing stands tall beside the way), he looks again after the gap between two looks.
+    if (mine === null) next = tick + ticksOf(between(n.wayLookGapSeconds));
   };
   return { look, end };
 }

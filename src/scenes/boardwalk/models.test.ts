@@ -213,6 +213,8 @@ describe('the built models of the boardwalk', () => {
       const glb = readGlb(resolve(ROOT, folder, row.file));
       for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
         if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        // A chip is no length: it does not drop on a foot but flies from the cut to where it lies (its drop is its start), and chips lie as they fell, some on others.
+        const moves = node.moves; if (moves?.kind === 'fall' && moves.drop.every((v, i) => v === moves.from[i])) continue;
         lying.push({ node: node.node, points: pointsOf(glb, node.node, wood) });
       }
     }
@@ -449,10 +451,11 @@ describe('the built models of the boardwalk', () => {
       const glb = readGlb(resolve(ROOT, folder, row.file));
       const curtain = area.solids.filter((solid) => `${UNIT}.${slug(solid.name)}` === row.part)[0];
       const stubs = (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')
-        .map((n) => ({ node: n.node, points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
+        .map((n) => ({ node: n.node, hangsFrom: n.at.p[1], points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
         .map((s) => ({ ...s, x: s.points.reduce((sum, p) => sum + p[0], 0) / s.points.length - curtain.centre[0] }));
-      // The one nearest the walker's way at each side: the stub LOOK shows there.
-      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0]);
+      // The one its liana holds at each side, the stub LOOK shows there: it hangs from the place where it is held, lower than every other stub of its side, which
+      // hang from the curtain's top (the thin and the middle stems wear the bark too since the lead's note n2430, so the bark alone no longer tells it).
+      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => a.hangsFrom - b.hangsFrom)[0]);
       for (const stub of two) expect(stub, `${row.file}: a stub that wears bark at each side`).not.toBeUndefined();
       const left = cameras.map((camera) => two.map((stub) => `${stub.node}: ${outside(camera, stub.points)} of ${stub.points.length} points outside`).join('; '));
       expect(cameras.some((camera) => two.every((stub) => outside(camera, stub.points) === 0)), `${row.file}: no camera holds both stubs whole (${left.join(' | ')})`).toBe(true);

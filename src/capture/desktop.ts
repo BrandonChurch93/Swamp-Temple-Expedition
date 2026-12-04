@@ -9,6 +9,7 @@
 // lines for README.md are the same lines.
 import type { HandName, Pose, TickInputs, Vec3 } from '../walk/contract.ts';
 import { handHeld, handResting, turnOf, type HandRestKeys, type HandRestingKeys } from './hand-rest.ts';
+import { mouseHold, type MouseHold } from './mouse-held.ts';
 
 /** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
 export interface DesktopNumbers {
@@ -36,7 +37,7 @@ export interface DesktopNumbers {
 
 /** What each key and each part of the mouse does. The page lists these lines, and so does README.md. */
 export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
-  { with: 'Mouse', does: 'looks: turns the walker and tilts the head. Click the picture first, so that the mouse is held by the page; Esc gives it back' },
+  { with: 'Mouse', does: `looks: turns the walker and tilts the head. ${mouseHold.words}` },
   { with: 'W A S D, or the arrow keys', does: 'walk: forward, left, back, right, from where the walker faces' },
   { with: 'Shift, held', does: 'run' },
   { with: 'C, held', does: 'lowers the head, so that it can go under the water' },
@@ -211,13 +212,16 @@ export function keyLines(): string[] {
 /**
  * Wires a device to the page: the keys of the window, the mouse over the canvas. The mouse turns the view
  * while the page holds it (a click on the canvas asks the browser for that); with `free` its movement counts
- * without that too, for a browser that will not give the mouse over and for the tests. Returns the unwiring.
+ * without that too, for a browser that will not give the mouse over and for the tests. A build whose page
+ * does not hold the mouse (./mouse-free.ts) is free from the start: no click is spent on the asking.
+ * `hold` is the build's own where none is handed in. Returns the unwiring.
  */
-export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, options: { free: boolean; onList(): void }): () => void {
+export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, options: { free: boolean; onList(): void; hold?: MouseHold }): () => void {
   const doc = canvas.ownerDocument;
   const win = doc.defaultView as Window;
-  let free = options.free;
-  const held = () => doc.pointerLockElement === canvas;
+  const hold = options.hold ?? mouseHold;
+  let free = options.free || !hold.holds;
+  const held = () => hold.isHeld(canvas);
   const onKey = (isDown: boolean) => (e: KeyboardEvent) => {
     if (e.code === LIST_KEY) {
       if (isDown && !e.repeat) options.onList();
@@ -232,16 +236,15 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   const move = (e: MouseEvent) => {
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
+  const refused = () => { free = true; };
   const press = (e: MouseEvent) => {
     // The first click only hands the mouse to the page; it closes no hand.
     if (!held() && !free) {
-      const asked = canvas.requestPointerLock?.() as unknown;
-      if (asked instanceof Promise) asked.catch(() => { free = true; });
+      hold.ask(canvas, refused);
       return;
     }
     if (device.press(e.button)) e.preventDefault();
   };
-  const refused = () => { free = true; };
   const wheel = (e: WheelEvent) => {
     if (held() || free) {
       device.wheel(e.deltaY);
@@ -254,7 +257,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   win.addEventListener('keyup', keyUp);
   win.addEventListener('blur', blur);
   doc.addEventListener('mousemove', move);
-  doc.addEventListener('pointerlockerror', refused);
+  const unhear = hold.onRefused(doc, refused);
   canvas.addEventListener('mousedown', press);
   canvas.addEventListener('wheel', wheel, { passive: false });
   canvas.addEventListener('contextmenu', menu);
@@ -263,7 +266,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     win.removeEventListener('keyup', keyUp);
     win.removeEventListener('blur', blur);
     doc.removeEventListener('mousemove', move);
-    doc.removeEventListener('pointerlockerror', refused);
+    unhear();
     canvas.removeEventListener('mousedown', press);
     canvas.removeEventListener('wheel', wheel);
     canvas.removeEventListener('contextmenu', menu);

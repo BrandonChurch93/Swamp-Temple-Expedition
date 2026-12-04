@@ -56,8 +56,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 933617,
-    "height": 651247
+    "colour": 972778,
+    "height": 651293
    },
    "wornBy": [
     "hand"
@@ -127,7 +127,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 805941
+    "colour": 804971
    },
    "wornBy": [
     "lantern"

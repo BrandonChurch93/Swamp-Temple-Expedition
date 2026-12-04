@@ -4,6 +4,7 @@
 //   npm run hostcheck -- --address <url>    another address
 //   npm run hostcheck -- --delivery         at delivery: anything but a measured "allowed" at the address fails
 //   npm run hostcheck -- --no-build         measures dist/ as it stands (for a second look; the build is not clean)
+//   npm run hostcheck -- --mode <name>      builds that mode (npm run build -- --mode <name>), as the working address is built
 // The site is measured from dist/. The feature is read by a browser of the build from the world's own info()
 // at the address; where that browser cannot reach the world there (a sign-in wall, no network), the line
 // reads UNKNOWN and never passes by silence. It is also read at a local server, named as that.
@@ -15,23 +16,26 @@ import { makeRecord, writeJson, writeText } from './lib/record.mjs';
 import { liveAddress } from './lib/status-core.mjs';
 import { launchBrowser, openPage } from './lib/browser.mjs';
 import { serveDist } from './lib/serve.mjs';
-import { FAIL, PASS, hostcheckEnd, hostcheckSettings, siteLines, xrLine } from './lib/hostcheck-core.mjs';
+import { FAIL, PASS, buildCall, hostcheckEnd, hostcheckSettings, siteLines, xrLine } from './lib/hostcheck-core.mjs';
 
 const { flags } = readFlags();
 const config = readConfig();
 let settings;
 try { settings = hostcheckSettings(config); } catch (error) { console.error(`hostcheck: ${error.message}`); process.exit(1); }
 const dist = rootPath('dist');
+// The build it runs: as today with no argument, with the mode handed on where --mode names one.
+let call;
+try { call = buildCall(flags.mode); } catch (error) { console.error(`hostcheck: ${error.message}`); process.exit(1); }
 
 // 1. The clean build.
-let built = { ran: false, ok: true, text: 'not built: dist/ is measured as it stands (--no-build)' };
+let built = { ran: false, ok: true, mode: null, text: `not built: dist/ is measured as it stands (--no-build)${call.mode === null ? '' : '; the mode named builds nothing here'}` };
 if (!flags['no-build']) {
   rmSync(dist, { recursive: true, force: true });
   try {
-    execFileSync('npm', ['run', 'build'], { cwd: rootPath(), stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
-    built = { ran: true, ok: true, text: 'npm run build, into an emptied dist/, ended with 0' };
+    execFileSync('npm', call.args, { cwd: rootPath(), stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+    built = { ran: true, ok: true, mode: call.mode, text: `${call.text}, into an emptied dist/, ended with 0` };
   } catch (error) {
-    built = { ran: true, ok: false, text: `npm run build failed (${error.status}): ${String(error.stderr || error.stdout || error.message).trim().split('\n').slice(-3).join(' | ')}` };
+    built = { ran: true, ok: false, mode: call.mode, text: `${call.text} failed (${error.status}): ${String(error.stderr || error.stdout || error.message).trim().split('\n').slice(-3).join(' | ')}` };
   }
 }
 const lines = [{ id: 'build', result: built.ok && existsSync(`${dist}/index.html`) ? PASS : FAIL, text: built.ok && !existsSync(`${dist}/index.html`) ? 'dist/ holds no index.html: run it without --no-build' : built.text }];

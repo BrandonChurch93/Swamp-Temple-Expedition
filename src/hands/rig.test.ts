@@ -11,16 +11,16 @@ import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type BuiltModel, type Quat } from '../core/draw.ts';
 import type { Pose, Vec3 } from '../walk/contract.ts';
-import { turnedBy } from '../walk/geometry.ts';
+import { quatTimes, turnedBy } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { sheetsOf } from '../world/maps.ts';
 import { TONE_ATTRIBUTE } from '../world/surfaces.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { thingBox } from './built.ts';
+import { thingBox, thingRing } from './built.ts';
 import { gripPoint, kindOf } from './places.ts';
-import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, ringTurn, sideOfHand, skinPose } from './rig.ts';
+import { between, bonesOf, curlOf, gripTurn, handFile, handFiles, handModel, hooksRing, ringTurn, sideOfHand, skinPose } from './rig.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import skin from './skin.json';
 import record from './model.json';
@@ -110,7 +110,7 @@ describe('the built hands', () => {
       const forearm = skin.hands[sideOfHand(hand)].arm.bones.at(-1) as string;
       const upperArm = skin.hands[sideOfHand(hand)].arm.upper;
       const { [forearm]: aimed, [upperArm]: hung, ...shut } = handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>;
-      const { [forearm]: _rest, [upperArm]: _hangs, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand)) as Record<string, unknown>;
+      const { [forearm]: _rest, [upperArm]: _hangs, ...byCurl } = bonesOf(sideOfHand(hand), curlOf(w.world, w.hands, hand), hooksRing(w.world, w.hands, hand)) as Record<string, unknown>;
       expect(aimed).toBeDefined();
       expect(hung).toBeDefined();
       expect(shut).toEqual(byCurl);
@@ -144,34 +144,57 @@ describe('the built hands', () => {
     for (const hand of HAND_NAMES) {
       const side = sideOfHand(hand);
       const held = toolOf(w, w.hands.hands[hand].holds as string);
-      const of = (skin.hands as Record<string, { grip: { centre: number[]; axis: number[]; radiusM: number; hookAlongM: number } }>)[side].grip;
+      const of = (skin.hands as Record<string, { grip: { centre: number[]; axis: number[]; radiusM: number; hook: { at: number[]; into: number[]; across: number[] } } }>)[side].grip;
       const pose = skinPose(w.world, w.hands, hand);
       const centre = turnedBy(of.centre as Vec3, pose.q);
       const on = gripPoint(w.world, held, w.hands.things[held.id].pose as Pose);
       // The grip of the file lies on the point of the thing a hand closes on: of a blade. A light hangs by its ring from the forefinger.
       if (kindOf(w.world, held.id) !== 'light') for (const i of [0, 1, 2]) expect(pose.p[i] + centre[i], `${hand} ${i}`).toBeCloseTo(on[i], 9);
+      expect(hooksRing(w.world, w.hands, hand), `${hand}: only the hand that carries the light hooks a finger`).toBe(kindOf(w.world, held.id) === 'light');
       if (kindOf(w.world, held.id) === 'light') {
-        // The ring's top lies in the crook of the forefinger: the place on the rod of the fist where that finger lies stands the
-        // rod's radius straight over the top of the ring, which is the highest point of the light's file, over its middle.
+        // The light hangs by its ring from the forefinger, bent to a hook (the lead's notes n2390, point 2b, and n2430, point 3).
+        const ring = thingRing('light');
         const ringTop = thingBox('light').max[1];
-        const rodAt = turnedBy([0, 1, 2].map((i) => of.centre[i] + of.axis[i] * of.hookAlongM) as Vec3, pose.q);
+        const lamp = (w.hands.things[held.id].pose as Pose).q as Quat;
+        const up = turnedBy([0, 1, 0], lamp);
         expect(ringTop, 'the ring stands up over the top the hold has').toBeGreaterThan(0);
-        expect(of.radiusM).toBeGreaterThan(0);
-        expect(of.hookAlongM, 'the forefinger lies on the thumb\'s side of the rod\'s middle').toBeLessThan(0);
-        expect(pose.p[0] + rodAt[0], `${hand}: over the ring, across`).toBeCloseTo(on[0], 9);
-        expect(pose.p[1] + rodAt[1], `${hand}: the rod's radius over the ring's top`).toBeCloseTo(on[1] + ringTop + of.radiusM, 9);
-        expect(pose.p[2] + rodAt[2], `${hand}: over the ring, along`).toBeCloseTo(on[2], 9);
-        // On the ring of the light: the rod of the fist lies where the hold has it, and round it the hand is turned, fingers up, by the degrees of the config.
+        expect(ring.wireM).toBeGreaterThan(0);
+        expect(ring.innerM, 'the ring is as wide inside as outside, less its wire twice').toBeCloseTo(ring.outerM - 2 * ring.wireM, 9);
+        // In the hook: the middle of the wire at the ring's top lies half the wire's thickness off the skin of the
+        // hollow of the forefinger's last joint, on the way out of the skin there. So the wire rests on the finger and stands in no flesh.
+        const lies = turnedBy([0, 1, 2].map((i) => of.hook.at[i] + (of.hook.into[i] * ring.wireM) / 2) as Vec3, pose.q);
+        for (const i of [0, 1, 2]) expect(pose.p[i] + lies[i], `${hand}: the wire in the hook, ${i}`).toBeCloseTo(on[i] + up[i] * (ringTop - ring.wireM / 2), 9);
+        expect(long(of.hook.into)).toBeCloseTo(1, 5);
+        expect(long(of.hook.across)).toBeCloseTo(1, 5);
+        expect(Math.abs(dot(of.hook.into, of.hook.across)), 'the way across the finger lies along its skin, near enough').toBeLessThan(0.2);
+        // The hollow is open upward: the weight of the light lies in it.
+        expect(dot(turnedBy(of.hook.into as Vec3, pose.q), up), `${hand}: the hollow of the hook is open upward`).toBeGreaterThan(0.9);
+        // Straight: the way across the finger lies in the plane of the ring, which is the plane of the file's x and y.
+        expect(dot(turnedBy(of.hook.across as Vec3, pose.q), turnedBy([0, 0, 1], lamp)), `${hand}: the wire runs straight across the finger`).toBeCloseTo(0, 9);
+        // The hand is turned as the hold has it, fingers up round the rod of its grip by the degrees of the config,
+        // and from there about the light's own upright alone, the nearer way.
         const hold = w.hands.hands[hand].pose.q as Quat;
-        const rod = turnedBy(of.axis as Vec3, hold);
-        const now = turnedBy(of.axis as Vec3, pose.q);
-        for (const i of [0, 1, 2]) expect(now[i], `${hand}: the rod, ${i}`).toBeCloseTo(rod[i], 12);
-        const across = (v: Vec3): Vec3 => { const along = dot(v, rod) / dot(rod, rod); return [v[0] - along * rod[0], v[1] - along * rod[1], v[2] - along * rod[2]]; };
-        const [was, is] = [across(turnedBy([0, 0, -1], hold)), across(turnedBy([0, 0, -1], pose.q))];
+        const held0 = quatTimes(hold, ringTurn(w.world, side));
+        const about = quatTimes(pose.q as Quat, [-held0[0], -held0[1], -held0[2], held0[3]]);
+        const axis: Vec3 = [about[0], about[1], about[2]];
+        const off: Vec3 = [axis[1] * up[2] - axis[2] * up[1], axis[2] * up[0] - axis[0] * up[2], axis[0] * up[1] - axis[1] * up[0]];
+        expect(long(off), `${hand}: turned about the light's upright alone`).toBeCloseTo(0, 9);
+        expect(Math.abs(about[3]), `${hand}: the nearer way`).toBeGreaterThanOrEqual(Math.SQRT1_2 - 1e-9);
         expect(n.lanternHoldTurnDeg).toBeGreaterThan(0);
-        expect((Math.acos(dot(was, is) / (long(was) * long(is))) * 180) / Math.PI, `${hand}: the turn round the ring's wire`).toBeCloseTo(n.lanternHoldTurnDeg, 9);
-        expect(dot(is, turnedBy([0, 1, 0], hold)), `${hand}: the fingers stand up from the hold's level`).toBeGreaterThan(dot(was, turnedBy([0, 1, 0], hold)));
         expect(long(ringTurn(w.world, side))).toBeCloseTo(1, 12);
+        // The bones: the forefinger's are bent to the hook of the file, every other bone is shut as in a fist; the hand's model has them so.
+        const sk = (skin.hands as unknown as Record<string, { open: Record<string, number[]>; closed: Record<string, number[]>; hook: Record<string, number[]> }>)[side];
+        const [shut, hooked] = [bonesOf(side, 1), bonesOf(side, 1, true)];
+        expect(Object.keys(sk.hook).length).toBeGreaterThan(0);
+        // The hook is another pose than the fist: most of its bones turn otherwise (a far bone may bend as much in both).
+        const turned = (a: { q: number[] }, b: { q: number[] }) => a.q.some((v, i) => Math.abs(v - b.q[i]) > 1e-6);
+        const others = Object.keys(sk.hook).filter((name) => turned(hooked[name] as { q: number[] }, shut[name] as { q: number[] }));
+        expect(others.length * 2, `${hand}: the hook is another pose than the fist`).toBeGreaterThan(Object.keys(sk.hook).length);
+        for (const name of Object.keys(shut)) {
+          if (sk.hook[name] === undefined) { expect(hooked[name], name).toEqual(shut[name]); continue; }
+          expect(hooked[name], name).toEqual({ q: between(sk.open[name] as unknown as Quat, sk.hook[name] as unknown as Quat, 1) });
+          expect((handModel(w.world, w.hands, hand, partOf(hand)).bones as Record<string, unknown>)[name], `${hand} ${name}: the model's bone`).toEqual(bonesOf(side, curlOf(w.world, w.hands, hand), true)[name]);
+        }
       }
       if (kindOf(w.world, held.id) !== 'blade') continue;
       // The blade runs along the grip of the fist and leaves it on the thumb's side; the forearm stands above the grip.
