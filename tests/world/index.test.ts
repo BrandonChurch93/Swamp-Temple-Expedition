@@ -12,7 +12,7 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, lichenLift, surfaceMaterial, surfaceNames, toneOf } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -305,6 +305,36 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/sfLichen = mix\(smoothstep\([0-9.]+, [0-9.]+, sfFbm\(sfP \/ uSfPatch\.z \+ [0-9.]+\) \+ sfGather\), uSfLichen\.w \* clamp\([^;]*sfGather[^;]*\), smoothstep/);
   });
 
+  it('give a surface its own share of the wet\'s gloss, by the look file\'s number: a pitted stone stays matte under a run of water', () => {
+    const made = (name: string | null) => {
+      const s = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(s as never, null as never);
+      return s;
+    };
+    const names = surfaceNames(look);
+    for (const name of names) {
+      const n = look.surfaces.byName[name];
+      expect(made(name).uniforms.uSfWetOwn.value).toBe(n.wetGloss01);
+      expect(n.wetGloss01).toBeGreaterThanOrEqual(0);
+      expect(n.wetGloss01).toBeLessThanOrEqual(1);
+    }
+    // At least one surface takes less of the gloss than the others, or the number would guard nothing.
+    expect(names.some((name) => look.surfaces.byName[name].wetGloss01 < 1)).toBe(true);
+    // A grey stand-in has no surface: the whole of the gloss, as everywhere.
+    expect(made(null).uniforms.uSfWetOwn.value).toBe(1);
+    // The shader's line: the wet takes the roughness to the look's wet roughness by the wet, less the moss, times the surface's own share.
+    expect(made(names[0]).fragmentShader).toMatch(/sfRough = mix\(sfRough, uSfWet\.z, sfWet \* \(1\.0 - sfMoss\) \* uSfWetOwn\);/);
+    // The same line in numbers: dry keeps its own; wet with the whole share is the wet roughness; no share keeps its own; moss takes none.
+    const w = look.surfaces.wetRoughness01;
+    const own = 0.9;
+    expect(wetRoughness(own, w, 0, 0, 1)).toBe(own);
+    expect(wetRoughness(own, w, 1, 0, 1)).toBeCloseTo(w, 12);
+    expect(wetRoughness(own, w, 1, 0, 0)).toBe(own);
+    expect(wetRoughness(own, w, 1, 1, 1)).toBe(own);
+    expect(wetRoughness(own, w, 1, 0, 0.5)).toBeCloseTo((own + w) / 2, 12);
+    expect(wetRoughness(own, w, 0.5, 0.5, 1)).toBeCloseTo(own + (w - own) * 0.25, 12);
+  });
+
   it('give a surface its own size of fleck and its own more of lichen, and more of it on a face that looks up, by the look file\'s numbers', () => {
     const made = (name: string | null) => {
       const s = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
@@ -404,5 +434,119 @@ describe('the masks of a surface', () => {
     expect(shader.fragmentShader).toMatch(/if \(receiveShadow\) sfLit \*= getShadow\(directionalShadowMap\[0\]/);
     expect(shader.fragmentShader).toMatch(/reflectedLight\.directDiffuse \+= uSfSheet\.w \* sfLit \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/);
     expect(shader.fragmentShader).toMatch(/reflectedLight\.indirectDiffuse \+= uSfSheet\.w \* getIBLIrradiance\(sfBack\)/);
+  });
+});
+
+describe('the tint and the field of a built shape', () => {
+  const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  const compiled = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+  const boxWith = (...attributes: string[]) => {
+    const shape = new THREE.BoxGeometry(1, 1, 1);
+    for (const attribute of attributes) shape.setAttribute(attribute, new THREE.BufferAttribute(new Float32Array(shape.getAttribute('position').count).fill(0.5), 1));
+    return shape;
+  };
+
+  it('are read by the page where a mesh has the attributes: the tint multiplies the surface\'s own colour toward its second tint after the tone and before lichen, moss and wet; the field lays the second set of sheets; a mesh without them is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const tinted = new THREE.Mesh(boxWith(TINT_ATTRIBUTE), own);
+    const fielded = new THREE.Mesh(boxWith(FIELD_ATTRIBUTE), own);
+    const both = new THREE.Mesh(boxWith(TINT_ATTRIBUTE, FIELD_ATTRIBUTE), own);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+    hook.dressModel(null, new THREE.Group().add(tinted, fielded, both, without));
+    const [t, f, b, w] = [tinted, fielded, both, without].map((mesh) => mesh.material as THREE.MeshStandardMaterial);
+    // Four materials, four programs: none stands in for another.
+    expect(new Set([t, f, b, w]).size).toBe(4);
+    expect(new Set([t, f, b, w].map((m) => m.customProgramCacheKey())).size).toBe(4);
+    const [st, sf, sb, sw] = [t, f, b, w].map(compiled);
+    // The tint: the file's number reaches the pixel, held between 0 and 1, and takes the colour toward the second tint.
+    expect(st.vertexShader).toContain(`attribute float ${TINT_ATTRIBUTE};`);
+    expect(st.vertexShader).toContain(`vLookTint = ${TINT_ATTRIBUTE};`);
+    expect(st.fragmentShader).toContain('#define LOOK_TINT');
+    expect(st.fragmentShader).not.toContain('#define LOOK_FIELD');
+    expect(st.vertexShader).not.toContain(FIELD_ATTRIBUTE);
+    const tintLine = 'sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));';
+    expect(st.fragmentShader.split(tintLine)).toHaveLength(2);
+    expect(st.fragmentShader).toMatch(/#ifdef LOOK_TINT\s*\/\/[^\n]*\n\s*sfAlbedo \*= mix\(vec3\(1\.0\), uSfSecondTint, clamp\(vLookTint, 0\.0, 1\.0\)\);\s*#endif/);
+    const at = (text: string) => st.fragmentShader.indexOf(text);
+    expect(at(tintLine)).toBeGreaterThan(at('sfAlbedo *= vLookTone;'));
+    expect(at(tintLine)).toBeGreaterThan(at('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;'));
+    expect(at(tintLine)).toBeLessThan(at('float sfLichen ='));
+    expect(at(tintLine)).toBeLessThan(at('float sfMoss ='));
+    // The field: the file's number reaches the pixel; each kind of the second set lies by its share and only where it is there.
+    expect(sf.vertexShader).toContain(`attribute float ${FIELD_ATTRIBUTE};`);
+    expect(sf.vertexShader).toContain(`vLookField = ${FIELD_ATTRIBUTE};`);
+    expect(sf.fragmentShader).toContain('#define LOOK_FIELD');
+    expect(sf.fragmentShader).not.toContain('#define LOOK_TINT');
+    expect(sf.vertexShader).not.toContain(TINT_ATTRIBUTE);
+    const body = sf.fragmentShader;
+    expect(body.split('vec3 sfSecond = clamp(vLookField, 0.0, 1.0) * uSfSecondHas;')).toHaveLength(2);
+    expect(body).toMatch(/#if defined\(LOOK_FIELD\) && defined\(USE_MAP\)\s*\/\/[^\n]*\n\s*sfAlbedo = mix\(sfAlbedo, texture2D\(uSfSecondMap, vMapUv\)\.rgb \* uSfSheet\.rgb, sfSecond\.x\);\s*#endif/);
+    expect(body).toMatch(/#ifdef USE_NORMALMAP_TANGENTSPACE\s*vec3 sfSecondN = texture2D\(uSfSecondNormal, vNormalMapUv\)\.xyz \* 2\.0 - 1\.0;\s*sfSecondN\.xy \*= normalScale;\s*normal = normalize\(mix\(normal, normalize\(tbn \* sfSecondN\), sfSecond\.y\)\);\s*#endif/);
+    expect(body).toMatch(/#if defined\(LOOK_FIELD\) && defined\(USE_BUMPMAP\)[^#]*float sfSecondH = texture2D\(uSfSecondHeight, vBumpMapUv\)\.r;\s*sfAlbedo = mix\(sfAlbedo, mix\(uSfDark, uSfColour, sfSecondH \* sfSecondH\)[^;]*, sfSecond\.z\);\s*sfH = mix\(sfH, sfSecondH, sfSecond\.z\);\s*#endif/);
+    // The second normal bends the normal before the surface reads it; the second colour lies after the first and before the tone.
+    expect(body.indexOf('normal = normalize(mix(normal, normalize(tbn * sfSecondN), sfSecond.y));')).toBeLessThan(body.indexOf('vec3 sfN = inverseTransformDirection(normal, viewMatrix);'));
+    expect(body.indexOf('texture2D(uSfSecondMap, vMapUv)')).toBeGreaterThan(body.indexOf('sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;'));
+    expect(body.indexOf('texture2D(uSfSecondMap, vMapUv)')).toBeLessThan(body.indexOf('sfAlbedo *= vLookTone;'));
+    // Until a second set is laid none of it counts, and every holder holds a picture: nothing unbound is ever read.
+    const has = sf.uniforms.uSfSecondHas.value as THREE.Vector3;
+    expect([has.x, has.y, has.z]).toEqual([0, 0, 0]);
+    for (const key of ['uSfSecondMap', 'uSfSecondNormal', 'uSfSecondHeight']) expect((sf.uniforms[key].value as THREE.Texture).isTexture, key).toBe(true);
+    // A mesh without the field has no holder of a second set at all.
+    expect(st.uniforms.uSfSecondMap).toBeUndefined();
+    expect(sw.uniforms.uSfSecondHas).toBeUndefined();
+    // Both at once.
+    expect(sb.fragmentShader).toContain('#define LOOK_FIELD\n#define LOOK_TINT\n');
+    // The mesh without them: no define, no attribute, and the same text as a surface made with no word of either.
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up', own));
+    expect(sw.fragmentShader).toBe(plain.fragmentShader);
+    expect(sw.vertexShader).toBe(plain.vertexShader);
+    expect(sw.vertexShader).not.toContain(TINT_ATTRIBUTE);
+    expect(sw.vertexShader).not.toContain(FIELD_ATTRIBUTE);
+    // Take the defines away and the fragment texts are one: the tint and the field are those lines and nothing else.
+    expect(st.fragmentShader.replace('#define LOOK_TINT\n', '')).toBe(sw.fragmentShader);
+    expect(sf.fragmentShader.replace('#define LOOK_FIELD\n', '')).toBe(sw.fragmentShader);
+    expect(sb.fragmentShader.replace('#define LOOK_FIELD\n#define LOOK_TINT\n', '')).toBe(sw.fragmentShader);
+  });
+
+  it('take the second tint of each surface from the look file, and the tint is laid by its share: 0 leaves the colour, 1 multiplies it by the second tint, and the number is held between 0 and 1', () => {
+    const names = surfaceNames(look);
+    for (const name of names) {
+      const second = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
+      expect([second.x, second.y, second.z], name).toEqual([...look.surfaces.byName[name].secondTint]);
+      for (const part of look.surfaces.byName[name].secondTint) expect(part, name).toBeGreaterThanOrEqual(0);
+    }
+    // At least one surface has a second tint that is a colour of its own, or the number would guard nothing.
+    expect(names.some((name) => look.surfaces.byName[name].secondTint.some((part) => part !== 1))).toBe(true);
+    // A grey stand-in has no surface and no second tint.
+    const none = compiled(surfaceMaterial(null, look, { seed: config.seed, waterY: 0, pass }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
+    expect([none.x, none.y, none.z]).toEqual([1, 1, 1]);
+    const colour: [number, number, number] = [0.2, 0.4, 0.1];
+    const tan: [number, number, number] = [1, 0.5, 0.25];
+    expect(tintOf(colour, tan, 0)).toEqual(colour);
+    expect(tintOf(colour, tan, 1).map((x) => Number(x.toFixed(12)))).toEqual([0.2, 0.2, 0.025]);
+    expect(tintOf(colour, tan, 0.5).map((x) => Number(x.toFixed(12)))).toEqual([0.2, 0.3, 0.0625]);
+    expect(tintOf(colour, tan, 7)).toEqual(tintOf(colour, tan, 1));
+    expect(tintOf(colour, tan, -3)).toEqual(colour);
+    expect(tintOf(colour, [1, 1, 1], 1)).toEqual(colour);
+    // The names on the page are the file's `_TINT` and `_FIELD` in small letters, as the reader of the file hands them on.
+    expect(TINT_ATTRIBUTE).toBe('_TINT'.toLowerCase());
+    expect(FIELD_ATTRIBUTE).toBe('_FIELD'.toLowerCase());
+  });
+
+  it('lay one kind of the second set by the field\'s share: 0 the first set, 1 the second, eased between, held between 0 and 1, and the first set alone where the second has no sheet of that kind', () => {
+    const first: [number, number, number] = [0.2, 0.4, 0.6];
+    const second: [number, number, number] = [0.6, 0.2, 0.2];
+    expect(fieldOf(first, second, 0, 1)).toEqual(first);
+    expect(fieldOf(first, second, 1, 1).map((x) => Number(x.toFixed(12)))).toEqual(second);
+    expect(fieldOf(first, second, 0.25, 1).map((x) => Number(x.toFixed(12)))).toEqual([0.3, 0.35, 0.5]);
+    expect(fieldOf(first, second, 4, 1)).toEqual(fieldOf(first, second, 1, 1));
+    expect(fieldOf(first, second, -1, 1)).toEqual(first);
+    expect(fieldOf(first, second, 1, 0)).toEqual(first);
   });
 });

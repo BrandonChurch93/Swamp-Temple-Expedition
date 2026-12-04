@@ -69,13 +69,18 @@ describe('the crossing', () => {
       expect(farFrom(fallen, setBack.point), stateId).toBeLessThan(1e-9);
       expect(fallen.walker.table.at, stateId).toBe(setBack.to);
       expect(Math.abs(fallen.walker.feet[1] - setBack.point[1]), stateId).toBeLessThan(1e-9);
-      expect(actsIn(events).filter((id) => !id.startsWith(setBack.obstacle[0]) && !id.startsWith(setBack.to))).toEqual([]);
+      // The acts reported are the table's own, of the states the fall's row names and of the state it returns to (addendum 013, rule 2): none is the scene's.
+      const ofTheRow = [...setBack.obstacle, setBack.to];
+      expect(actsIn(events).filter((id) => !ofTheRow.some((s) => id.startsWith(s))), stateId).toEqual([]);
     }
-    // In a state that is not of the fall he lands in the water and wades on: no set-back.
-    const events: TickEvent[] = [];
-    const later = walkTo(walkTo(stateIn(setBack.to.split('.')[0], lastStateOf(UNIT)), before), beside, { events, maxTicks: 600 });
-    expect(events.filter((e) => e.kind === 'setBack')).toEqual([]);
-    expect(later.walker.feet[1]).toBeLessThan(setBack.point[1] - 1);
+    // In a state of the crossing that the fall's row does not name he lands in the water and wades on: no set-back.
+    // Since addendum 013, rule 2, the row may name every state of the crossing; then no such state is left and this part runs over none.
+    for (const stateId of wayStates().filter((s) => s.startsWith(`${UNIT}.`) && !statesOfTheFall(world).has(s))) {
+      const events: TickEvent[] = [];
+      const later = walkTo(walkTo(stateIn(setBack.to.split('.')[0], stateId), before), beside, { events, maxTicks: 600 });
+      expect(events.filter((e) => e.kind === 'setBack'), stateId).toEqual([]);
+      expect(later.walker.feet[1], stateId).toBeLessThan(setBack.point[1] - 1);
+    }
   });
 
   it('draws the same frame from the same tick', () => {

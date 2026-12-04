@@ -268,9 +268,18 @@ export function groundOf(sources: WalkSources, unit: string): Ground {
     const top = bed((a[0] + b[0]) / 2, (a[2] + b[2]) / 2);
     return stretchShapes(sources, unit, s, top, build.joinM).map((shape, k) => ({ id: `${unit}.fall/${i}/${k}`, shape, fall: true }));
   });
-  const own: Floor[] = [...layoutFloors(sources, unit), ...stairsOf(sources, unit).map((s) => ({ id: `${unit}.${s.key}/${s.index}`, shape: s.shape }))];
+  // A floor of the layout that is no floor of the walk (addendum 013, rule 3: `noFloor` under the unit's `build`,
+  // by the solid's name) is left out here and among the floors the seams are found between. It keeps its kind in
+  // the layout and is drawn. The floor a fall ends on is still read off it above: nothing of the fall changes.
+  const walked = (u: string): Floor[] => {
+    const floors = layoutFloors(sources, u);
+    const off = new Set(((buildOf(sources, u) as UnitBuild & { noFloor?: string[] }).noFloor ?? []).map((name) => partOf(u, name)));
+    for (const id of off) if (!floors.some((f) => f.id === id)) fail(`\`units.${u}.build.noFloor\` names \`${id}\`, which is no floor of the unit in world/layout.json.`);
+    return floors.filter((f) => !off.has(f.id));
+  };
+  const own: Floor[] = [...walked(unit), ...stairsOf(sources, unit).map((s) => ({ id: `${unit}.${s.key}/${s.index}`, shape: s.shape }))];
   // The seams are found among the floors of every unit, and each unit hands in those of its own floors.
-  const all: Floor[] = sources.layout.areas.flatMap((a) => (a.unit === unit || !hasBuild(sources, a.unit) ? [] : layoutFloors(sources, a.unit)));
+  const all: Floor[] = sources.layout.areas.flatMap((a) => (a.unit === unit || !hasBuild(sources, a.unit) ? [] : walked(a.unit)));
   const mine = new Set(own.map((f) => f.id));
   const joins = joinsOf([...own, ...all], build.joinM, sources.config.walk.build.stepRiseM).filter((j) => mine.has(j.id.split('/join/')[0]));
   const solids: Solid[] = of('solids').filter(({ solid }) => !(build.noStop ?? []).includes(solid.name)).map(({ solid, part }) => ({ id: part, shape: shapeOf(solid) }));
