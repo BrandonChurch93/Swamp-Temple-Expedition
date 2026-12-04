@@ -2,7 +2,7 @@
 
 This file is made from the data under `src/walk/` by `node src/walk/write-copy.mjs`. It is not written by hand: a test fails when it is stale.
 
-The table has 11 areas, 72 states, 116 acts, 40 mechanisms, 9 set-backs, 8 messages, 30 creature beats, 10 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
+The table has 11 areas, 72 states, 116 acts, 40 mechanisms, 9 set-backs, 8 messages, 30 creature beats, 12 acts that change no state. The walk starts in `landing.boat` and ends in `escape.away`.
 
 The start of the walk. Before the walker's first act: the boat comes in to the dock, and its bow nudges it. Cue: B01 "Bow nudges the dock".
 
@@ -125,9 +125,9 @@ States:
 What the walker does to move on:
 
 - In `crossing.climb`:
-  - `wade` (`crossing.climb:wade`): leads to `crossing.water`. Cue: F06 "Wading, waist-deep".
+  - `wade` (`crossing.climb:wade`): leads to `crossing.water`.
 - In `crossing.water`:
-  - `wade` (`crossing.water:wade`): leads to `crossing.shallows`. Cue: F06 "Wading, waist-deep".
+  - `wade` (`crossing.water:wade`): leads to `crossing.shallows`.
 - In `crossing.shallows`:
   - `take disc` (`crossing.shallows:take:disc`): the walker stays in `crossing.shallows`. It asks for both hands free: what they hold is stowed or set down first. It puts the disc in the hands. Cue: P11 "Stone disc lifted out of the shallows".
   - `climb` (`crossing.shallows:climb`): leads to `causeway.flight`. Cue: F08 "Climbing out".
@@ -336,7 +336,7 @@ What the walker does to move on:
 - In `roots.backInLogRun`:
   - `walk` (`roots.backInLogRun:walk`): leads to `roots.murals`.
 - In `roots.far`:
-  - `walk` (`roots.far:walk`): leads to `flooded.foot`. Cue: F06 "Wading, waist-deep".
+  - `walk` (`roots.far:walk`): leads to `flooded.foot`.
 
 The outline here: `walk` (`logrun.past:walk`); `cut roots` (`roots.curtains:cut:roots`); `light murals` (`roots.murals:light:murals`); `walk` (`roots.murals:walk`); `cut thin roots` (`roots.thin:cut:thin roots`); `cut webs` (`roots.webs:cut:webs`); `back` (`roots.cutWebs:back`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`); `hit spider` (`roots.opening:hit:spider`); `step back` (`roots.rears:step back`) (if the creature still stands); `hit spider` (`roots.opening:hit:spider`) (if the creature still stands); `walk` (`roots.fallen:walk`).
 
@@ -360,7 +360,7 @@ Creature beats:
 - The spider, at `back` (`roots.cutWebs:back`): comes up the hall after the walker, who backs to the near end by the murals: the fight is there, the walker at z -16.0 and the spider at z -18.5, 2.5 m off, as S08 has it. Cues: C12 "Spider footfalls" and C14 "Spider hiss".
 - The spider, as the walker comes to `roots.rears`: rears before each strike. Cue: C15 "Spider rears".
 - The spider, at `step back` (`roots.rears:step back`): strikes. Cue: C16 "Spider strikes".
-- The spider, at `step back` (`roots.rears:step back`): stands off between a strike and its next rear: it holds low and still, facing the walker. It lasts 2.5 s. Cue: C13 "Spider at rest".
+- The spider, at `step back` (`roots.rears:step back`): stands off between a strike and its next rear: it holds low and still, facing the walker. It lasts 2.5 s. Cue: C13 "Spider at rest". Given by the spider's own code, from its body, once each time this begins, which may be before the act or after it; the act gives no cue of it.
 - The spider, at `light spider` (`roots.rears:light:spider`): flinches from lantern light. Cue: C18 "Spider flinches from the lantern".
 - The spider, as the walker comes to `roots.fallen`: falls after the last hit. Cues: C19 "Spider falls" and C20 "Last twitches".
 
@@ -384,11 +384,11 @@ States:
 What the walker does to move on:
 
 - In `flooded.foot`:
-  - `duck` (`flooded.foot:duck`): leads to `flooded.under`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are below the surface of the water at his feet. Cues: F15 "Head goes under" and F18 "Bubbles".
+  - `duck` (`flooded.foot:duck`): leads to `flooded.under`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are below the surface of the water at his feet. Cue: F18 "Bubbles".
 - In `flooded.under`:
-  - `rise` (`flooded.under:rise`): leads to `flooded.foot`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water. Cue: F16 "Head comes up".
+  - `rise` (`flooded.under:rise`): leads to `flooded.foot`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water.
 - In `flooded.under1`:
-  - `rise` (`flooded.under1:rise`): leads to `flooded.catch1`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water. Cue: F16 "Head comes up".
+  - `rise` (`flooded.under1:rise`): leads to `flooded.catch1`. It is told by the walker's head, not by a place: he stands where both states are, and the walk sets it off when the walker's eyes are at the surface of the water at his feet or above it, or when he stands in no water.
 - In `flooded.under`:
   - `pull ring 1` (`flooded.under:pull:ring 1`): leads to `flooded.under1`. It is in its turn. Cues: M13 "Ring grabbed", M18 "Ring pulled under water" and M15 "Ring let go".
 - In `flooded.foot`:
@@ -404,12 +404,12 @@ What the walker does to move on:
   - `pull ring 4` (`flooded.catch1:pull:ring 4`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
 - In `flooded.catch2`:
   - `pull ring 3` (`flooded.catch2:pull:ring 3`): leads to `flooded.catch3`. It is in its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
-  - `pull ring 1` (`flooded.catch2:pull:ring 1`): leads to `flooded.foot`. It is out of its turn. Cues: F15 "Head goes under", M13 "Ring grabbed", M18 "Ring pulled under water", M15 "Ring let go" and F16 "Head comes up".
+  - `pull ring 1` (`flooded.catch2:pull:ring 1`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M18 "Ring pulled under water" and M15 "Ring let go".
   - `pull ring 2` (`flooded.catch2:pull:ring 2`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
   - `pull ring 4` (`flooded.catch2:pull:ring 4`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
 - In `flooded.catch3`:
   - `pull ring 4` (`flooded.catch3:pull:ring 4`): leads to `flooded.open`. It is in its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
-  - `pull ring 1` (`flooded.catch3:pull:ring 1`): leads to `flooded.foot`. It is out of its turn. Cues: F15 "Head goes under", M13 "Ring grabbed", M18 "Ring pulled under water", M15 "Ring let go" and F16 "Head comes up".
+  - `pull ring 1` (`flooded.catch3:pull:ring 1`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M18 "Ring pulled under water" and M15 "Ring let go".
   - `pull ring 2` (`flooded.catch3:pull:ring 2`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
   - `pull ring 3` (`flooded.catch3:pull:ring 3`): leads to `flooded.foot`. It is out of its turn. Cues: M13 "Ring grabbed", M14 "Ring pulled" and M15 "Ring let go".
 - In `flooded.foot`:
@@ -597,7 +597,7 @@ The outline here: `stow machete` (the hands); `take idol` (`heart.freed:take:ido
 Mechanisms:
 
 - Idol and the flood. Set off by `take idol` (`heart.freed:take:idol`). It changes: the idol is lifted out; one deep shock goes through the stone; the tree groans, roots tear at the walls, water bursts in through the seams and starts to rise. Cues: E02 "The chamber answers", E01 "The tree groans", E03 "Roots tear at the walls" and E04 "Water bursts through a seam".
-- Collapse, sinking and the wave. Set off by `run` (`escape.altar:run`), `run` (`escape.heart:run`), `run` (`escape.farDoor:run`), `run` (`escape.flooded:run`), `run` (`escape.stairTop:run`), `run` (`escape.roots:run`) and `run` (`escape.hallDoor:run`). It changes: room by room as the walker runs: blocks fall and break on the floor or drop into the water, small debris patters down, roots whip and snap overhead, the building shudders. Nothing that falls lands on the walker. The world gives the cue of what a block meets, at the place of contact. Cues: E06 "Block falls and breaks on the floor", E07 "Block falls into water", E09 "Small debris patters down", E10 "Roots whip and snap overhead" and E11 "Shudder".
+- Collapse, sinking and the wave. Set off by `run` (`escape.altar:run`), `run` (`escape.heart:run`), `run` (`escape.farDoor:run`), `run` (`escape.flooded:run`), `run` (`escape.stairTop:run`), `run` (`escape.roots:run`) and `run` (`escape.hallDoor:run`). It changes: room by room as the walker runs: blocks fall and break on the floor or drop into the water, small debris patters down, roots whip and snap overhead, the building shudders. Nothing that falls lands on the walker. The world gives the cue of what a block meets, at the place of contact. Cues: E06 "Block falls and breaks on the floor", E07 "Block falls into water", E09 "Small debris patters down", E10 "Roots whip and snap overhead" and E11 "Shudder". Given by the unit's system, each at the tick and the place of an event of its own, as often as it happens; the act gives none.
 - Collapse, sinking and the wave. Set off by `run` (`escape.farDoor:run`). It changes: the flooded room climbs to chest-deep.
 - Collapse, sinking and the wave. Set off by `run` (`escape.stairTop:run`). It changes: the hall of roots comes down: its roof breaks open, and its blocks fall. It takes 1.2 s. Cue: E08 "Roof breaks open".
 - Collapse, sinking and the wave. Set off by `run` (`escape.stairTop:run`). It changes: a torrent through a wall of the hall may hit the walker; no state of the walk changes. Cue: E05 "A wall gives way to water".
@@ -606,7 +606,7 @@ Mechanisms:
 - Collapse, sinking and the wave. Set off by `squeeze through gap` (`escape.logrun:squeeze through:gap`). It changes: outside, the temple sinks behind the walker until only the crown of the tree shows. Cue: E12 "The temple sinks".
 - Collapse, sinking and the wave. Set off by `run` (`escape.forecourt:run`). It changes: giant air bubbles break the surface where the temple went down. Cue: E13 "Giant air bubbles break the surface".
 - Collapse, sinking and the wave. Set off by `board boat` (`escape.flight:board:boat`). It changes: the water turns and carries the boat off from the flight, and one wave is born at the round door and rolls out after it, over the causeway and through the trees. Cue: E14 "The wave". Given when it happens, after the act, by the unit's system.
-- Collapse, sinking and the wave. Set off by `board boat` (`escape.flight:board:boat`). It changes: the wave's front reaches the temple-side end of the boat: the hull lifts and knocks; the alligators scatter from the wave. Cue: E15 "Wave reaches the boat". Given when it happens, after the act, by the unit's system.
+- Collapse, sinking and the wave. Set off by `board boat` (`escape.flight:board:boat`). It changes: the wave's front reaches the temple-side end of the boat: the hull lifts and knocks. Cue: E15 "Wave reaches the boat". Given when it happens, after the act, by the unit's system.
 - Collapse, sinking and the wave. Set off by `board boat` (`escape.flight:board:boat`). It changes: the wave has passed the boat: the last bubbles rise as the water settles. Cue: E16 "Last bubbles". Given when it happens, after the act, by the unit's system.
 - Flash and set-back. Set off by `caught` (`escape.heart:caught`), `caught` (`escape.flooded:caught`), `caught` (`escape.behindFarDoor:caught`), `caught` (`escape.roots:caught`), `caught` (`escape.behindStairTop:caught`), `caught` (`escape.logrun:caught`) and `caught` (`escape.behindHallDoor:caught`). It changes: the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room's water starts again; what he did stays done.
 
@@ -623,7 +623,7 @@ Pick-up messages:
 
 Creature beats:
 
-- The alligator, as the walker comes to `escape.boat`: in the escape two alligators, the big one and one more (the two pairs of eyes of S14), scatter from the wave in the water of the crossing as the boat passes (cue C05); the 3 or 4 dark shapes in the wave are logs and wreckage, not animals. Cue: C05 "Alligators thrash away". The words are the config's; a ruling reads them, under the open points below.
+- The alligator, as the walker comes to `escape.boat`: in the escape two alligators, the big one and one more (the two pairs of eyes of S14), scatter from the wave in the water of the crossing as the boat passes (cue C05); the 3 or 4 dark shapes in the wave are logs and wreckage, not animals. In that state it begins later: both lie at their rests until the wave is in sight from the boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 9). They make off, and the cue falls, when it has come in sight: when the boat has gone 10.5 m along its line (walk.build.scatter.startBoatM; src/walk/scatter.ts refuses a start that lies before the first metre at which the wave is in sight). The two keep their timetable in the boat's metres, so a tuned boat speed moves their speeds with it: at units.escape.build.boatSpeedMps, 1.3 m/s, the second animal makes off at 2.67 m/s and the big one at 2.85 m/s. Cue: C05 "Alligators thrash away". The words are the config's; a ruling reads them, under the open points below.
 - The fireflies, as the walker comes to `escape.boat`: the same words as in area 1.
 - The bats, as the walker comes to `escape.roots` and `escape.logrun`: the same words as in area 6. Cue: L12 "One bat passes".
 
@@ -649,7 +649,9 @@ These rows are a kind of their own. Each is an act of the walker's that the worl
 - `pick up stone` (`free:pick up:stone`): a loose stone is picked up and carried. It holds in every state; `world/inventory.json` has it as "Loose things". It asks for a free hand, and a loose stone within reach. What answers, in the kit's words (kit/02-SUBJECT.md, line 239: "A stone can be thrown in the water, and ripples spread where it lands"). Cue: P01 "Loose stone picked up". The state stays as it was.
 - `throw stone` (`free:throw:stone`): a stone in the hand is thrown or dropped, and lands. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. It holds in every state; `world/inventory.json` has it as "Loose things". It asks for a loose stone in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 246: "Things the walker does not need can be picked up, carried, dropped and thrown. They fall, roll, float or break like the real thing at its real weight, on the fixed clock (`kit/05-ARCHITECTURE.md`, Determinism)."). By what is met: water, P02 "Stone lands in water"; stone, P03 "Stone hits stone and skitters"; wood, P04 "Stone hits wood"; mud, P05 "Stone lands in mud"; reeds at the waterside, or leaf litter in the hall of roots and the heart, P18 "Something lands in reeds or leaf litter". The state stays as it was.
 - `swing machete` (`free:swing:machete`): the machete is swung at the air, at a wall, at wood, at water or at the reeds by the waterside; a held tool stops at stone, wood and water as the real one would. Nothing that bars the way is cut by it. The world has no bare earth, so a swing into earth has no cue: the mud under the shallows goes with the water (addendum 006, rule 12). The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. It holds in every state. It asks for the machete in a hand. What answers, in the kit's words (kit/02-SUBJECT.md, line 229: "Cut pieces fall, and float where there is water. A cut rope drops its log"). Cue: H04 "Machete through air". By what is met: reeds, H11 "Cuts reeds"; stone, H12 "Blade on stone"; wood, H13 "Blade bites wood"; water, or the shallows and the soft mud under them, H14 "Blade through water". The state stays as it was.
-- `step` (`free:step`): the walker steps, wades or runs where he stands, and comes to no other state. The same cues go with the steps of every act that leads on. The world gives the cue of what was met, at the place of contact; no state of the table holds a ground kind. It holds in every state. It asks for nothing. What answers, in the kit's words (kit/02-SUBJECT.md, line 233: "Ring ripples spread, duckweed and leaves part and drift, things brush past under the water"). By what is met: the boat's deck, F01 "Boat deck"; old planks, F02 "Old planks"; a plank that takes his weight, F03 "Plank creaks"; mud and shallows, F04 "Mud and shallows"; water, waist-deep, F06 "Wading, waist-deep"; water, chest-deep, in the escape, F07 "Wading fast, chest-deep"; wet stone, F09 "Wet stone"; stone under a skin of water, F10 "Stone under a skin of water"; stone with leaf litter and roots, F11 "Stone with leaf litter and roots"; wet stone, running, in the escape, F12 "Running on wet stone". The state stays as it was.
+- `step` (`free:step`): the walker steps, wades or runs where he stands, and comes to no other state. The same cues go with the steps of every act that leads on. The walk gives the cue itself, one for every walk.stepLengthM of ground his own moving covers, from the place of his feet. The surface under him picks it: water as deep as walk.build.wadeFullDepthM or deeper by its depth at his feet, and a floor by the ground kind it names; on a floor that names none a step has no cue. It holds in every state. It asks for nothing. What answers, in the kit's words (kit/02-SUBJECT.md, line 233: "Ring ripples spread, duckweed and leaves part and drift, things brush past under the water"). By what is met: the boat's deck, F01 "Boat deck"; old planks, F02 "Old planks"; a plank that takes his weight, F03 "Plank creaks"; mud and shallows, F04 "Mud and shallows"; water, waist-deep, F06 "Wading, waist-deep"; water, chest-deep, in the escape, F07 "Wading fast, chest-deep"; wet stone, F09 "Wet stone"; stone under a skin of water, F10 "Stone under a skin of water"; stone with leaf litter and roots, F11 "Stone with leaf litter and roots"; wet stone, running, in the escape, F12 "Running on wet stone". The state stays as it was.
+- `head under` (`free:head under`): the walker's head goes under the surface of the water he stands in: his eyes are below it. The walk gives the cue itself, once each time, from the place of his head. It holds in every state. It asks for nothing. What answers, in the kit's words (kit/02-SUBJECT.md, line 236: "The view changes to green murk lit from above, with small fish, sunken statues and glints of gold"). Cue: F15 "Head goes under". The state stays as it was.
+- `head up` (`free:head up`): the walker's head comes up again: his eyes stand walk.headUnderBandM over the surface, or he stands in no water. The walk gives the cue itself, once each time, from the place of his head. A set-back gives neither cue of the head: its own cues sound. It holds in every state. It asks for nothing. What answers, in the kit's words (kit/02-SUBJECT.md, line 236: "The view changes to green murk lit from above, with small fish, sunken statues and glints of gold"). Cue: F16 "Head comes up". The state stays as it was.
 - `hand through water` (`free:hand through:water`): a hand is drawn through the water; ripples spread from it. It holds in `crossing.climb`, `crossing.water`, `crossing.shallows`, `causeway.flight`, `gate.backShallows`, `gate.backFlight`, `flooded.foot`, `flooded.under`, `flooded.under1`, `flooded.catch1`, `flooded.catch2`, `flooded.catch3`, `flooded.open`, `sideroom.cellFoot`, `sideroom.cellCatch1`, `sideroom.cellCatch2`, `sideroom.cellCatch3`, `sideroom.cell`, `heart.chamber`, `escape.altar`, `escape.heart`, `escape.farDoor`, `escape.flooded`, `escape.behindFarDoor`, `escape.stairTop`, `escape.roots`, `escape.behindStairTop`, `escape.hallDoor`, `escape.logrun` and `escape.behindHallDoor`. It asks for a hand, with or without a thing in it. What answers, in the kit's words (kit/02-SUBJECT.md, line 233: "Ring ripples spread, duckweed and leaves part and drift, things brush past under the water"). Cue: F17 "Hand through water". The state stays as it was.
 
 The hand inputs and their cues. What an input does to the walker's hands is told above, under the things the walker carries; these lines name what sounds:

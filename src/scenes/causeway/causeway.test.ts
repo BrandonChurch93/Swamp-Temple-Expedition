@@ -1,21 +1,62 @@
-// The causeway (src/scenes/causeway/): what it draws against world/layout.json, its floors along the path,
-// the thick vines at every state of the table, and the same frame from the same tick.
+// The causeway (src/scenes/causeway/): what it draws against world/layout.json (the sample head as its built
+// model, the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 2; every other thing as a stand-in), its floors
+// along the path, the thick vines at every state of the table, and the same frame from the same tick.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { standInsOf, type BuiltModel } from '../../core/draw.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
+import { standInOf } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
+import { filesFaults, sampleHead, sampleHeadSolid } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
 
 describe('the causeway', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, makeState(world, SEED, UNIT)))).toEqual([]);
+  it('draws every thing of its area of the layout once: the sample head as its built model where the layout has its thing, with a file for every tier, and every other thing as a stand-in at its size and place', () => {
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    const models = list.filter((thing): thing is BuiltModel => thing.is === 'model');
+    const head = sampleHead(sources);
+    const solid = sampleHeadSolid(sources);
+    // One built model, and it is the head as hero_builder's folder hands it in with no tier named: the drawer takes the file of the page's tier from its list.
+    expect(models).toEqual([head]);
+    expect(filesFaults(models[0], sources)).toEqual([]);
+    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual([]);
+    expect(standInsOf(list).filter((s) => s.part === head.part)).toEqual([]);
+    // It is held to its solid in ./sample/head.test.ts. Here the layout's own stand-in of the head takes the model's
+    // place, so that the one check of the layout reads the whole area.
+    expect(layoutFaults(UNIT, [...standInsOf(list), standInOf(UNIT, solid)])).toEqual([]);
+    // The broken copies: the head left out is missed by name, and the head drawn as a model and as a stand-in is found.
+    expect(layoutFaults(UNIT, standInsOf(list)).some((fault) => fault.includes(solid.name))).toBe(true);
+    expect(layoutFaults(UNIT, [...standInsOf(list), standInOf(UNIT, solid), standInOf(UNIT, solid)]).some((fault) => fault.includes(solid.name))).toBe(true);
   });
 
-  it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
-    expect(partsFaults(UNIT, wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s))))).toEqual([]);
+  it('lists in parts.json every part it draws under a heading of the kit: the sample head as made by the script of its bake, with its files; the rest as stand-ins', () => {
+    const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
+    const models = lists.flatMap((list) => list.filter((t): t is BuiltModel => t.is === 'model'));
+    // The stand-ins, and every other row of the file, are held as they were: the check reads the rows of the parts no model stands for.
+    const others = partsFaults(UNIT, lists).filter((fault) => !models.some((m) => fault.startsWith(`${m.part} `) || fault.startsWith(`${m.part}:`)));
+    expect(others).toEqual([]);
+    expect([...new Set(models.map((m) => m.part))]).toEqual([sampleHead(sources).part]);
+    const partsOf = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }).tools.parts;
+    const rows = (JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', UNIT, partsOf.file), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
+    for (const part of new Set(models.map((m) => m.part))) {
+      const row = rows.find((r) => r.id === part);
+      expect(row, `${part} is drawn and is not in parts.json`).toBeDefined();
+      expect(row!.madeOf.by, part).toBe(partsOf.scriptMade);
+      expect(partsOf.madeBy[row!.state], `${part}: ${row!.state}`).toContain(row!.madeOf.by);
+      // Every file the drawer may draw for it, at any tier, stands in its row; and every file of the row is there.
+      const drawnFiles = models.filter((m) => m.part === part).flatMap((m) => [m.file, ...Object.values(m.files ?? {})]);
+      expect(drawnFiles.filter((f) => !row!.madeOf.files.includes(f)), part).toEqual([]);
+      expect(row!.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), part).toEqual([]);
+      expect(row!.madeOf.script?.branch, part).toBeTruthy();
+      expect(row!.madeOf.script?.path, part).toBeTruthy();
+      expect(row!.madeOf.script?.commit ?? '', part).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(lists.flatMap((list) => standInsOf(list)).some((t) => t.part === part), `${part} is a model and a stand-in`).toBe(false);
+    }
   });
 
   it('holds the walker on its floors along the path of the layout, from its entry to its exit', () => {
