@@ -12,7 +12,7 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -22,6 +22,8 @@ const lookFile = read(config.look.file);
 const look = readLook(lookFile, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
 const facts = { config, layout, inventory: null, lookFile };
 const areas = areasOf(layout);
+// The places where less of the soft light from all round reaches a thing, as the page hands them to every surface.
+const soft = softPlacesOf(layout, look.surround.softLightByPlace);
 const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
 const outsideArea = areas.find((a) => a.outside)!;
 const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
@@ -144,6 +146,32 @@ describe('the look\'s hook', () => {
     expect(source.match(/if \(\(o as THREE\.Light\)\.isLight === true && o\.visible && \(o as THREE\.PointLight\)\.isPointLight !== true\) \{/g)).toHaveLength(1);
   });
 
+  it('burns the carried light stronger inside, by the look file\'s one number, and as the file has it outside and between areas', () => {
+    // The lead's note n2440 of Dec 4, 2026: inside.lanternTimes, the lantern's strength inside, times this number.
+    const hook = makeLook(facts);
+    const times: number = lookFile.inside.lanternTimes;
+    const strength: number = lookFile.lightGroups[lantern].strength;
+    expect(look.inside.lanternTimes).toBe(times);
+    // Inside the lantern is the walker's own light: more than outside, and no flood.
+    expect(times).toBeGreaterThan(1);
+    expect(times).toBeLessThanOrEqual(8);
+    const within = middle(insideArea) as [number, number, number];
+    const without = middle(outsideArea) as [number, number, number];
+    expect(areaAt(areas, without)?.outside).toBe(true);
+    expect(hook.lights(0, null, within)[lantern]).toEqual({ ...carriedLightOf(look, within), strength: strength * times });
+    expect(hook.lights(0, null, within)[lantern]).toEqual(carriedLightOf(look, within, true));
+    expect(hook.lights(0, null, without)[lantern]).toEqual(carriedLightOf(look, without));
+    expect((hook.lights(0, null, without)[lantern] as { strength: number }).strength).toBe(strength);
+    // A flame in no area of the layout burns as outside.
+    const nowhere: [number, number, number] = [0, 1e6, 0];
+    expect(areaAt(areas, nowhere)).toBeNull();
+    expect((hook.lights(0, null, nowhere)[lantern] as { strength: number }).strength).toBe(strength);
+    // Nothing else of the light changes with the place: colour, reach and least distance are the file's.
+    const { strength: _a, at: _b, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
+    const { strength: _c, at: _d, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
+    expect(inside).toEqual(outside);
+  });
+
   it('gives the grade with the exposure of the area the eyes stand in, and none where they stand inside', () => {
     const hook = makeLook(facts);
     expect(hook.grade).toBeUndefined();
@@ -232,7 +260,7 @@ describe('the tone of a built shape', () => {
     // The mesh without it: no define, no attribute, and the same text as a surface made with no word of a tone.
     expect(sb.fragmentShader).not.toContain('#define LOOK_TONE');
     expect(sb.vertexShader).not.toContain(TONE_ATTRIBUTE);
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up', own));
     expect(sb.fragmentShader).toBe(plain.fragmentShader);
     expect(sb.vertexShader).toBe(plain.vertexShader);
     // Take the define away and the two fragment texts are one: the tone is that one line and nothing else.
@@ -276,7 +304,7 @@ describe('the tone of a built shape', () => {
     expect(sa.fragmentShader).toBe(sb.fragmentShader);
     // The mesh without it: its tangents, as before.
     expect(sb.vertexShader).not.toContain(ALONG_ATTRIBUTE);
-    expect(sb.vertexShader).toBe(compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'tangent', own)).vertexShader);
+    expect(sb.vertexShader).toBe(compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'tangent', own)).vertexShader);
     // The order: the maker's direction, then the tangents, then up; and the name is the file's `_ALONG` in small letters.
     expect(grainFrom((n) => n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('along');
     expect(grainFrom((n) => n === 'tangent')).toBe('tangent');
@@ -287,7 +315,7 @@ describe('the tone of a built shape', () => {
 
 describe('the masks of a surface', () => {
   const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
-  const material = surfaceMaterial(surfaceNames(look)[0], look, { seed: config.seed, waterY: 0, pass }, 'up');
+  const material = surfaceMaterial(surfaceNames(look)[0], look, { seed: config.seed, waterY: 0, pass, soft }, 'up');
   const shader = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
   material.onBeforeCompile(shader as never, null as never);
 
@@ -298,7 +326,7 @@ describe('the masks of a surface', () => {
     const more = surfaceNames(look).find((name) => look.surfaces.byName[name].mossMaskTimes !== first.mossMaskTimes);
     expect(more).toBeDefined();
     const other = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
-    surfaceMaterial(more as string, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(other as never, null as never);
+    surfaceMaterial(more as string, look, { seed: config.seed, waterY: 0, pass, soft }, 'up').onBeforeCompile(other as never, null as never);
     expect(other.uniforms.uSfPatch.value.y).toBe(look.surfaces.mossMask01 * look.surfaces.byName[more as string].mossMaskTimes);
     expect(other.uniforms.uSfPatch.value.y).not.toBe(shader.uniforms.uSfPatch.value.y);
     expect(shader.uniforms.uSfWet.value.w).toBe(look.surfaces.hollowDarken01);
@@ -344,7 +372,7 @@ describe('the masks of a surface', () => {
   it('give a surface its own share of the wet\'s gloss, by the look file\'s number: a pitted stone stays matte under a run of water', () => {
     const made = (name: string | null) => {
       const s = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
-      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(s as never, null as never);
+      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up').onBeforeCompile(s as never, null as never);
       return s;
     };
     const names = surfaceNames(look);
@@ -374,7 +402,7 @@ describe('the masks of a surface', () => {
   it('give a surface its own size of fleck and its own more of lichen, and more of it on a face that looks up, by the look file\'s numbers', () => {
     const made = (name: string | null) => {
       const s = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
-      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up').onBeforeCompile(s as never, null as never);
+      surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up').onBeforeCompile(s as never, null as never);
       return s;
     };
     const names = surfaceNames(look);
@@ -409,7 +437,7 @@ describe('the masks of a surface', () => {
 
   it('multiply a colour sheet of the maker by the tint the look file gives the surface, and by nothing else', () => {
     const name = surfaceNames(look).find((n) => look.surfaces.byName[n].sheetTint.some((t) => t !== 1))!;
-    const tinted = surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up');
+    const tinted = surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up');
     const got = { uniforms: {} as Record<string, { value: THREE.Vector3 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
     tinted.onBeforeCompile(got as never, null as never);
     expect(got.uniforms.uSfSheet.value.toArray().slice(0, 3)).toEqual([...look.surfaces.byName[name].sheetTint]);
@@ -460,7 +488,7 @@ describe('the masks of a surface', () => {
       const t = look.surfaces.byName[n].through01;
       expect(t).toBeGreaterThanOrEqual(0);
       expect(t).toBeLessThan(1);
-      const m = surfaceMaterial(n, look, { seed: config.seed, waterY: 0, pass }, 'up');
+      const m = surfaceMaterial(n, look, { seed: config.seed, waterY: 0, pass, soft }, 'up');
       const got = { uniforms: {} as Record<string, { value: THREE.Vector4 }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
       m.onBeforeCompile(got as never, null as never);
       expect(got.uniforms.uSfSheet.value.w).toBe(t);
@@ -540,7 +568,7 @@ describe('the tint and the field of a built shape', () => {
     // Both at once.
     expect(sb.fragmentShader).toContain('#define LOOK_FIELD\n#define LOOK_TINT\n');
     // The mesh without them: no define, no attribute, and the same text as a surface made with no word of either.
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up', own));
     expect(sw.fragmentShader).toBe(plain.fragmentShader);
     expect(sw.vertexShader).toBe(plain.vertexShader);
     expect(sw.vertexShader).not.toContain(TINT_ATTRIBUTE);
@@ -554,14 +582,14 @@ describe('the tint and the field of a built shape', () => {
   it('take the second tint of each surface from the look file, and the tint is laid by its share: 0 leaves the colour, 1 multiplies it by the second tint, and the number is held between 0 and 1', () => {
     const names = surfaceNames(look);
     for (const name of names) {
-      const second = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
+      const second = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
       expect([second.x, second.y, second.z], name).toEqual([...look.surfaces.byName[name].secondTint]);
       for (const part of look.surfaces.byName[name].secondTint) expect(part, name).toBeGreaterThanOrEqual(0);
     }
     // At least one surface has a second tint that is a colour of its own, or the number would guard nothing.
     expect(names.some((name) => look.surfaces.byName[name].secondTint.some((part) => part !== 1))).toBe(true);
     // A grey stand-in has no surface and no second tint.
-    const none = compiled(surfaceMaterial(null, look, { seed: config.seed, waterY: 0, pass }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
+    const none = compiled(surfaceMaterial(null, look, { seed: config.seed, waterY: 0, pass, soft }, 'up')).uniforms.uSfSecondTint.value as THREE.Vector3;
     expect([none.x, none.y, none.z]).toEqual([1, 1, 1]);
     const colour: [number, number, number] = [0.2, 0.4, 0.1];
     const tan: [number, number, number] = [1, 0.5, 0.25];
