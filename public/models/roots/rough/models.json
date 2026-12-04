@@ -242,8 +242,8 @@
     "hanging-root-curtain"
    ],
    "triangles": 857,
-   "bytes": 53792,
-   "sha256": "aa2daf159daa4c1b23b35fac8e0d40264c6c3d974d766e27cf8240ea632d815d"
+   "bytes": 53788,
+   "sha256": "74509b152891ccff4a4be6638e8f2333e58420e1e7701c8206a723cf63fc78d4"
   },
   {
    "part": "roots.roots-through-near-hole-in-the-roof",
@@ -645,14 +645,14 @@
    "name": "Roots through: Hole in the roof above the webs",
    "at": "Hole in the roof above the webs",
    "min": [
-    -0.6714,
+    -0.6388,
     5.0481,
-    -27.9409
+    -27.871
    ],
    "max": [
-    0.6866,
+    0.5673,
     7.1891,
-    -26.2274
+    -26.3887
    ]
   }
  ],
@@ -719,7 +719,8 @@
    "roots": 47,
    "notMade": 4,
    "leastOverFloorM": 3.387,
-   "longestM": 3.743
+   "longestM": 3.743,
+   "broughtIn": 18
   }
  }
 }
