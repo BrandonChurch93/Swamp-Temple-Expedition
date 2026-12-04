@@ -139,14 +139,6 @@
       ],
       [
         0.06,
-        1.1
-      ],
-      [
-        0.09,
-        1.15
-      ],
-      [
-        0.118,
         1.0
       ],
       [
@@ -210,7 +202,7 @@
     "lidIn01": 0.3,
     "lidWide": 1.12,
     "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids are two flatter lumps over and under the ball: lidUp01 of the ball's radius up or down, lidIn01 of it in toward the brow, lidTall01 and lowerLidTall01 of it tall, lidWide times as wide and long; the ball shows between them. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again.",
-    "roofWide01": 0.66,
+    "roofWide01": 0.56,
     "roofEase": 1.4,
     "roofFrom01": [
       0.085,
@@ -220,7 +212,9 @@
     "roofTo01": [
       0.165,
       0.31
-    ]
+    ],
+    "snoutRound": 2.6,
+    "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet."
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
@@ -437,7 +431,7 @@
       "sheet": {
         "from": "sheet",
         "sheetShrink": 2,
-        "tiltDeg": 10,
+        "tiltDeg": 7,
         "backM": 12,
         "tailYawDeg": [
           -9,
@@ -486,7 +480,7 @@
   "jaw": {
     "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",
     "hingeOfHead01": 0.97,
-    "mouth01": 0.35,
+    "mouth01": 0.44,
     "gap01": 0.007,
     "narrow01": 0.94,
     "from01": 0.02,
@@ -500,7 +494,7 @@
     "toothWide01": 0.025,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
-    "mouthBack01": 0.58,
+    "mouthBack01": 0.62,
     "mouthEase": 1.6,
     "tuck01": 0.03,
     "tuckShrink01": 0.985,

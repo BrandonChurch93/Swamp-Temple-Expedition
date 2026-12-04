@@ -152,7 +152,12 @@ def rounds(s):
     k = clamp((s - TAIL_FROM) / B['tailFlatOver01'])
     # The head's top is flat across, the table of the skull, and eases into the round of the trunk over the neck.
     h = clamp((s - SHEET['headTo01']) / HD['tableEase01'])
-    return lerp(lerp(HD['tableRound'], B['topRound'], h * h * (3 - 2 * h)), B['tailRound'], k), lerp(B['bellyRound'], B['tailRound'], k)
+    table = HD['tableRound']
+    # Before the skull the snout is rounder across than the table (snoutRound), and grows flat as the table eases in (tableFrom01): its tip is no box.
+    if 'snoutRound' in HD:
+        t = clamp((s - HD['tableFrom01'][0]) / (HD['tableFrom01'][1] - HD['tableFrom01'][0]))
+        table = lerp(HD['snoutRound'], table, t * t * (3 - 2 * t))
+    return lerp(lerp(table, B['topRound'], h * h * (3 - 2 * h)), B['tailRound'], k), lerp(B['bellyRound'], B['tailRound'], k)
 
 def table_under(s):
     """How far the skin of the skull lies under the sheet's top edge: on the sheet that edge is the eyes on their ridges, and the table of the skull between them lies lower. Eased in before the eyes and out over the neck."""
