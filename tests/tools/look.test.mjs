@@ -2,12 +2,15 @@
 // it starts no browser and draws a ramp of colour by code. Every look goes into a folder of the
 // test's own under out/work/, never into the real look log.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, utimesSync, existsSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { runLook, LOOK_LOG } from '../../tools/lib/look-run.mjs';
 import { parseLooks, looksDrawn, lookAllowed, unitOfPart, roundOfUnit, lookFile, csvLine, LOOK_COLUMNS } from '../../tools/lib/look-core.mjs';
 import { pngSize, decodePng, encodePng } from '../../tools/lib/png.mjs';
+import { siteAge, siteFilesOfConfig, newerWords, SITE_PAGE, SITE_FOLDERS, SITE_FILES } from '../../tools/lib/site-age.mjs';
+import { mountainTime } from '../../tools/lib/config.mjs';
+import { PUBLIC_DIR } from '../../src/core/public-dir.ts';
 import * as standIn from './capture-standin.mjs';
 
 const config = readConfig();
@@ -129,6 +132,97 @@ describe('look: what stops it', () => {
     expect((await run({ part: 'plank', unit: 'gate', round: '0' })).code).toBe(1);
     expect((await run({ part: 'plank', unit: 'gate', size: '4000x2000' })).lines[0]).toContain('low-tier');
     expect((await run({ part: 'plank', unit: 'heart' })).lines[0]).toContain('--round');
+  });
+});
+
+describe('look: the built site it draws', () => {
+  // The files' own times are set by the test: no clock is read and nothing waits.
+  const at = (minute) => new Date(Date.UTC(2026, 0, 5, 12, minute, 0));
+  const lay = (path, minute, text = 'x') => {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), text);
+    utimesSync(join(root, path), at(minute), at(minute));
+  };
+  const source = `${SITE_FOLDERS[0]}/scenes/gate/draw.ts`;
+  const shipped = `${SITE_FOLDERS[1]}/models/gate/door.glb`;
+
+  it('finds no site where none is built, and the look of a stand-in goes on as before', async () => {
+    lay(source, 10);
+    expect(siteAge(root, config)).toBe(null);
+    const got = await run({ part: 'plank', unit: 'boardwalk', size: '32x18' });
+    expect(got.code).toBe(0);
+    expect(got.record.site).toBe(null);
+    expect(got.lines.join('\n')).not.toContain('as built');
+  });
+
+  it('draws from a site that is newer than everything it is built from, and says when it was built', async () => {
+    lay(source, 10); lay(shipped, 11); lay(SITE_FILES[0], 12);
+    for (const path of siteFilesOfConfig(config)) lay(path, 13);
+    lay(SITE_PAGE, 20);
+    const site = siteAge(root, config);
+    expect(site).toMatchObject({ page: SITE_PAGE, builtAt: mountainTime(at(20)), newer: [] });
+    expect(site.inputs).toBe(3 + siteFilesOfConfig(config).length);
+    const got = await run({ part: 'plank', unit: 'boardwalk', size: '32x18' });
+    expect(got.code).toBe(0);
+    expect(got.record.site).toEqual({ page: SITE_PAGE, builtAt: mountainTime(at(20)), inputs: site.inputs, newer: 0 });
+    expect(got.lines.join('\n')).toContain(`drawn from the site as built ${mountainTime(at(20))}`);
+    expect(JSON.parse(readFileSync(join(root, got.record.file.replace(/\.png$/, '.json')), 'utf8')).site.builtAt).toBe(mountainTime(at(20)));
+  });
+
+  it('draws nothing and counts nothing where a file the build reads is newer than the site', async () => {
+    lay(SITE_PAGE, 20); lay(shipped, 11);
+    lay(source, 25);
+    const got = await run({ part: 'plank', unit: 'boardwalk', size: '32x18' });
+    expect(got.code).toBe(1);
+    expect(got.record).toBe(null);
+    expect(got.lines[0]).toContain('nothing drawn and nothing counted');
+    expect(got.lines[0]).toContain(source);
+    expect(got.lines[0]).not.toContain(shipped);
+    expect(got.lines[0]).toContain('npm run build');
+    expect(got.lines[0]).toContain(mountainTime(at(20)));
+    expect(standIn.calls.filter((c) => c.call === 'openShowcase')).toHaveLength(0);
+    expect(existsSync(join(root, LOOK_LOG))).toBe(false);
+    // The build made again: the same look is drawn, and it is look 1.
+    utimesSync(join(root, SITE_PAGE), at(30), at(30));
+    const again = await run({ part: 'plank', unit: 'boardwalk', size: '32x18' });
+    expect(again.code).toBe(0);
+    expect(again.record.look).toBe(1);
+  });
+
+  it('holds each kind of file the build reads, the config\'s named files among them, and nothing else', () => {
+    lay(SITE_PAGE, 20);
+    lay('tests/tools/look.test.mjs', 40); lay('tools/look.mjs', 40); lay('kit/PROGRESS.md', 40); lay('dist/assets/a.js', 40);
+    expect(siteAge(root, config).newer).toEqual([]);
+    const named = siteFilesOfConfig(config);
+    expect(named.length).toBeGreaterThan(0);
+    for (const path of named) expect(typeof path).toBe('string');
+    const all = [source, shipped, ...SITE_FILES, ...named];
+    all.forEach((path, n) => lay(path, 21 + n));
+    // The newest first.
+    expect(siteAge(root, config).newer).toEqual([...all].reverse());
+    expect(siteAge(root, config).inputs).toBe(all.length);
+    // A file as old as the site, to the same instant, is not newer than it.
+    all.forEach((path) => utimesSync(join(root, path), at(20), at(20)));
+    expect(siteAge(root, config).newer).toEqual([]);
+    expect(siteFilesOfConfig({})).toEqual([]);
+  });
+
+  it('reads the folders and files the build itself reads: the public folder by the engine\'s name for it, the site where the build writes it', () => {
+    expect(SITE_FOLDERS).toContain(PUBLIC_DIR);
+    expect(new Set(SITE_FOLDERS).size).toBe(SITE_FOLDERS.length);
+    for (const path of [...SITE_FOLDERS, ...SITE_FILES, ...siteFilesOfConfig(config)]) expect(existsSync(rootPath(path)), path).toBe(true);
+    // The build's own file names where the site goes and reads the source by its folder's name.
+    const build = readFileSync(rootPath('vite.config.ts'), 'utf8');
+    const out = build.match(/outDir:\s*'([^']+)'/);
+    expect(out).not.toBe(null);
+    expect(SITE_PAGE).toBe(`${out[1]}/index.html`);
+    for (const folder of SITE_FOLDERS.filter((name) => name !== PUBLIC_DIR)) expect(build).toContain(`'./${folder}/`);
+    expect(SITE_FILES).toContain('vite.config.ts');
+  });
+
+  it('names the first few newer files and counts the rest', () => {
+    expect(newerWords(['a', 'b'])).toBe('a, b');
+    expect(newerWords(['a', 'b', 'c', 'd', 'e'])).toBe('a, b, c and 2 more');
   });
 });
 

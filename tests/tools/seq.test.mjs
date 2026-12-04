@@ -455,14 +455,16 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
   const clear = () => { rmSync(scratch, { recursive: true, force: true }); for (const name of names) rmSync(rootPath(settings.folder, name), { recursive: true, force: true }); };
   afterAll(clear);
   const seq = (flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags], { cwd: rootPath(), encoding: 'utf8' });
-  // A take file made by code: the walker stands at the start for six frames, the hands apart. Its list of areas is this
-  // test's own: the first area from tick 0 and the second from frame 2, sooner than the part asked for (4 frames).
-  const asked = 4; const frames = 6; const second = 2;
+  // A take file made by code: the walker stands at the start for three frames, the hands apart. Its list of areas is
+  // this test's own: the first area from tick 0 and the second from frame 1, sooner than the part asked for (2 frames).
+  // These are the fewest frames that show it: a first part cut short, a second of its whole length, the take's end.
+  const asked = 2; const frames = 3; const second = 1;
+  const everyFrame = Array.from({ length: frames }, (_, i) => i);
   const still = { tick: 0, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, hands: { main: { p: [0.22, 1.35, -0.3], q: [0, 0, 0, 1] }, other: { p: [-0.22, 1.35, -0.3], q: [0, 0, 0, 1] } }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
   const write = async () => {
     const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
     mkdirSync(scratch, { recursive: true });
-    const file = join(scratch, 'six.take.json');
+    const file = join(scratch, 'short.take.json');
     writeFileSync(file, `${JSON.stringify({ record: { tool: 'walk' }, format: TAKE_FORMAT, list: 'made by tests/tools/seq.test.mjs', take: { preset: START_PRESET, seed: config.seed, inputs: [still], frames }, areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: second * settings.ticksPerFrame }] })}\n`);
     return file;
   };
@@ -473,8 +475,8 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
     const done = seq(['--blockout', '--walk', file, '--trial', '--name', names[0], '--seconds-per-area', String(asked / settings.fps), ...enoughDisk]);
     if (done.status === 0) {
       const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
-      expect(record.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5]);
-      expect(record.frames.map((f) => f.unit)).toEqual([areas[0].unit, areas[0].unit, areas[1].unit, areas[1].unit, areas[1].unit, areas[1].unit]);
+      expect(record.frames.map((f) => f.frame)).toEqual(everyFrame);
+      expect(record.frames.map((f) => f.unit)).toEqual(everyFrame.map((i) => areas[i < second ? 0 : 1].unit));
       expect(record.framesSeenTwice).toEqual([]);
       expect(record.shorterParts).toEqual([{ unit: areas[0].unit, next: areas[1].unit, frames: second, seconds: second / settings.fps, askedSeconds: asked / settings.fps }]);
       expect(record.preview.measured).toMatchObject({ frames, width: settings.width, height: settings.height });
@@ -494,7 +496,7 @@ describe('npm run seq, a trial on the built page: from a take file to an encoded
     const done = seq(['--motion', '--walk', file, '--trial', '--name', names[1], ...enoughDisk]);
     if (done.status === 0) {
       const record = JSON.parse(readFileSync(join(folder, 'record.json'), 'utf8'));
-      expect(record.frames.map((f) => f.frame)).toEqual([0, 1, 2, 3, 4, 5]);
+      expect(record.frames.map((f) => f.frame)).toEqual(everyFrame);
       expect(record.preview.measured).toMatchObject({ frames, width: settings.width, height: settings.height });
       expect(record.preview.file).toBe(`${settings.folder}/${names[1]}/${motionSettings(config).trialFile}`);
       expect(record.preview.plan.areasEntered).toEqual([areas[0].unit, areas[1].unit]);

@@ -195,6 +195,15 @@ export interface BuiltModel {
   bones?: Readonly<Record<string, BoneSet>>;
   /** The model's file, as a path from the root of the repo: a `.glb` under `public/`, in plain names. */
   file: string;
+  /**
+   * Where it is given, the file of the thing by tier: one path under a tier's name, as `tiers` of the config
+   * names the tiers, each a path as `file` is. The drawer draws the one of the page's tier, and the one of the
+   * new tier once the page's tier is changed; at a tier that is not named here it draws `file`. A scene is not
+   * told the tier: it hands the same list at every tier, and the same tick is the same list. The files of one
+   * thing differ in how fine they are and in nothing a tick sets: the node, the bones and the names of the
+   * materials are the same in each.
+   */
+  files?: Readonly<Record<string, string>>;
   pose: Pose;
 }
 
@@ -294,6 +303,12 @@ function shapeFaults(shape: StandInShape | undefined): string[] {
   }
 }
 
+/** True where `files` is what a built model may hand in beside its file: a record with a path under every name it holds. */
+function filesByTier(files: unknown): boolean {
+  if (files === null || typeof files !== 'object' || Array.isArray(files)) return false;
+  return Object.entries(files).every(([tier, file]) => named(tier) && named(file));
+}
+
 /**
  * What is wrong with a list, in words, one line a fault; empty where nothing is. `units` is the list of
  * the unit names of the config. A folder's own test runs its lists through this, and so does the engine.
@@ -328,6 +343,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     } else {
       if (thing.standIn !== false) say('it is a built model and carries the flag of a stand-in');
       if (!named(thing.file)) say('its model names no file');
+      if (thing.files !== undefined && !filesByTier(thing.files)) say('its files by tier are not one path under each name');
     }
     return undefined;
   });
