@@ -21,14 +21,22 @@ const plain = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$
  * The cameras of the views that have one in the layout, by the view's name, and for each view whose words name
  * a key and that has none, why. A view whose camera is no camera of the layout (the walker's own stills, the
  * film) is in neither list. And the states of the views that name one, with why for a `state` that cannot be read.
+ * And the views of the look-sample unit (`units.<unit>.lookSample` of the config), whose stills draw no hands.
  */
 export function viewCameras(config: unknown, layout: unknown): ViewCameras {
   const cameras: Record<string, ViewCamera> = {};
   const without: Record<string, string> = {};
   const states: Record<string, ViewState> = {};
   const statesWithout: Record<string, string> = {};
-  if (!isRecord(config)) return { cameras, without, states, statesWithout };
+  const handsLeftOut: string[] = [];
+  if (!isRecord(config)) return { cameras, without, states, statesWithout, handsLeftOut };
   const views = isRecord(config.views) ? config.views : {};
+  // The stills of the look sample draw no hands and no tools: the views of the unit that is the look sample.
+  const units = isRecord(config.units) ? config.units : {};
+  for (const [view, described] of Object.entries(views)) {
+    const unit = isRecord(described) && typeof described.unit === 'string' ? units[described.unit] : undefined;
+    if (isRecord(unit) && unit.lookSample === true) handsLeftOut.push(view);
+  }
   for (const [view, described] of Object.entries(views)) {
     if (!isRecord(described) || described.state === undefined) continue;
     const { state } = described;
@@ -37,11 +45,11 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
     else if (typeof state.tick !== 'number' || !Number.isInteger(state.tick) || state.tick < 0) statesWithout[view] = `the tick of its \`state\` is ${JSON.stringify(state.tick)}, no whole number of 0 or more`;
     else states[view] = { preset: state.preset, tick: state.tick };
   }
-  if (!isRecord(layout)) return { cameras, without, states, statesWithout };
+  if (!isRecord(layout)) return { cameras, without, states, statesWithout, handsLeftOut };
   const keys = isRecord(config.keys) ? config.keys : {};
   const world = isRecord(config.world) && isRecord(config.world.layout) ? config.world.layout : {};
   const layoutPath = typeof world.path === 'string' ? world.path : '';
-  if (layoutPath === '') return { cameras, without, states, statesWithout };
+  if (layoutPath === '') return { cameras, without, states, statesWithout, handsLeftOut };
   const ofKey = new RegExp(`^${plain(layoutPath)}, the camera of (\\S+)$`);
   const all = (Array.isArray(layout.areas) ? layout.areas : []).flatMap((area) =>
     isRecord(area) && Array.isArray(area.cameras) ? area.cameras.filter(isRecord).map((camera) => ({ area: String(area.id), camera })) : [],
@@ -67,5 +75,5 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
     }
     cameras[view] = { key: named[1], area, p: [...p], lookAt: [...lookAt], vfovDeg };
   }
-  return { cameras, without, states, statesWithout };
+  return { cameras, without, states, statesWithout, handsLeftOut };
 }

@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Quat, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, turnAboutY, type DrawList, type FolderDrawing, type PlanPoint, type Quat, type Standing, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -77,6 +77,13 @@ export const VIEW_CAMERAS = 'cameras';
 export const VIEW_STATE = 'state';
 
 /**
+ * The word of the address by which a test tells the seam that the small rig's slot is the slot of the walker's
+ * hands and tools, as the site tells it of the hands' folder, and names the view whose still leaves them out, as
+ * the build names the views of the look sample: `<view>`.
+ */
+export const HANDS_OUT_OF = 'handsOutOf';
+
+/**
  * The word of the address that adds the small rig to the page, and its value that tells the seam it is a rig that
  * moves by itself. `model` adds no small rig: it tells the seam that the slot of the built model (`model` in the
  * address) is such a rig, as the site does where a creature's folder hands in a built model for its part.
@@ -87,14 +94,26 @@ export const RIG_WORD = { key: 'rig', told: 'told', untold: 'untold', model: 'mo
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
  * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
  */
-export function smallRig(unit: string): FolderDrawing<undefined> {
+export function smallRig(unit: string, carried: string | null = null): FolderDrawing<undefined> {
   return {
     slot: SMALL_RIG.slot,
     draw(_part, tick) {
       return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: SMALL_RIG.at, q: turnAboutY(90 * tick) } }];
     },
+    ...(carried === null ? {} : { light: (_part: undefined, _tick: number, _world: World, standing?: Standing) => (carried === CARRIED_WORD.out ? null : standing ? carriedOn(standing) : CARRIED_AT) }),
   };
 }
+
+/**
+ * The word of the address that makes the small rig hand in the place of a light it carries, as the hands' folder
+ * does for the lantern: `lit` gives a place, `out` gives null (none carried or lit). Without the word the rig has
+ * no such function, as no folder of the repo had before the field.
+ */
+export const CARRIED_WORD = { key: 'carried', lit: 'lit', out: 'out' } as const;
+/** Where the small rig's light is by the state: half a metre in front of the small model, where the small look's own flame stands. */
+export const CARRIED_AT: Vec3 = [-0.7, 1.3, -2.5];
+/** Where it rides on a walker who stands at a place in plan: over that place, and higher the further he is turned, so that the place tells that x, z and the heading all arrived. The tests' own numbers. */
+export const carriedOn = (standing: Standing): Vec3 => [standing.x, 1 + Math.abs(standing.yawDeg) / 360, standing.z];
 
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
 /**
