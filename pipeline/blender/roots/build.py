@@ -72,6 +72,8 @@ def ticks(h, r, cell):
     n = max(1, round((2 * (h - r)) / cell)); inner = [-(h - r) + 2 * (h - r) * i / n for i in range(n + 1)]
     return [-h] + inner + [h]
 
+def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
+
 def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
     an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
@@ -102,7 +104,15 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         return tuple(w + n * wear_m)
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
-        b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; rho = math.hypot(c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d])
+        b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
+        G = carve.get('figure')
+        if G:   # a figure left standing in a sunk field: the field is cut away round a disc and, under it, a crescent with its horns up
+            soft = lambda x: max(0.0, min(1.0, 0.5 + x / (2 * G['edgeM'])))                              # 0 outside an edge, 1 inside, over the edge's width
+            if axis_up(carve['axis']) != b: u, v = v, u
+            field = soft(G['fieldHalfM'] - max(abs(u), abs(v)))
+            disc = soft(G['discM'] - math.hypot(u - G['discUpM'], v))
+            moon = min(soft(G['moonM'] - math.hypot(u - G['moonUpM'], v)), 1.0 - soft(G['moonM'] * G['moonInner01'] - math.hypot(u - G['moonUpM'] - G['moonBiteUpM'], v)))
+            return field * (1.0 - max(disc, moon))
         return 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
     def masks(q, w, a, sgn):
         b, d = (a + 1) % 3, (a + 2) % 3; joint = (a, sgn) not in seen
@@ -494,7 +504,7 @@ def build_webs():
             pts = [tuple(a0.lerp(a1, k / n) - Vector((0, sag * 4 * (k / n) * (1 - k / n), 0))) for k in range(n + 1)]
             pts = [(q[0], max(lo[1], q[1]), q[2]) for q in pts]; r = rng.uniform(*W['threadRadiusM'])
             tube(sh, pts, [r] * len(pts), W['threadSides'], W['tileM'], both=True, tone=False); facts['threads'] += 1
-        count = re.search(r'(\d+) dead leaves', next(f['count'] for f in INV_AREA['fixed'] if f['name'] == s['name']))   # the inventory's own count of the leaves caught in this mass
+        count = re.search(r'(\d+) dead leaves', next((f['count'] for f in INV_AREA['fixed'] if f['name'] == s['name']), ''))   # the inventory's own count of the leaves caught in this mass
         if count and 'litter' in SH:
             K = SH['litter']; lf = shape(part, slug(K['material'])); rng = rng_for(s['name'] + ':leaves')
             for _ in range(int(count.group(1))):
@@ -508,6 +518,29 @@ def build_webs():
                 P = [c - u * L, c - u * L * 0.25 + v * Wd + cup, c + u * L * 0.45 + v * Wd * 0.7 + cup, c + u * L, c + u * L * 0.45 - v * Wd * 0.7 + cup, c - u * L * 0.25 - v * Wd + cup]
                 P = [tuple(max(lo[k], min(hi[k], q[k])) for k in range(3)) for q in P]
                 lf.add(P, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); facts['leaves'] += 1
+    return facts
+
+def build_murals():
+    """The carved stones of the layout's mural solids (world/inventory.json, area 6: "3 visible: a ripple-ring relief with red in its grooves, a block with a red
+    disc above a white crescent, a block with red patches", 0.7 to 1.0 across). Each is one stone set against the wall, inside the layout's box, its carving on the
+    face toward the hall's middle line. The paint is not made: the look file holds no surface for its material yet."""
+    U = SH['murals']; facts = {'stones': 0, 'paint': 'not made: no surface in the look file for "%s"' % U['paint']}
+    for name in (U['material'], U['paint']):
+        if name not in [m['name'] for m in INV['materials']]: raise SystemExit(f'shapes.json names the material "{name}" for the murals, which world/inventory.json does not list')
+    for s in AREA['solids']:
+        G = U['on'].get(s['name'])
+        if not G: continue
+        lo, hi = box_of(s); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(U['material'])); thin = min(range(3), key=lambda a: s['size'][a]); run = 2 if thin == 0 else 0
+        inner = -1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else 1
+        for i, K in enumerate(G['stones']):
+            rng = rng_for(f"{s['name']}:stone:{i}"); mid = lerp(lo[run], hi[run], K['along01']); up = lerp(lo[1], hi[1], K['up01'])
+            l2, h2 = list(lo), list(hi); l2[run], h2[run] = max(lo[run], mid - K['acrossM'] / 2), min(hi[run], mid + K['acrossM'] / 2); l2[1], h2[1] = max(lo[1], up - K['highM'] / 2), min(hi[1], up + K['highM'] / 2)
+            centre = [0.0, 0.0, 0.0]; centre[run] = (l2[run] + h2[run]) / 2; centre[1] = (l2[1] + h2[1]) / 2
+            carve = None
+            if K['figure'] == 'rings': carve = {**U['rings'], 'cellM': TIER.get('ringCellM', U['rings']['cellM']), 'axis': thin, 'sgn': inner, 'centre': centre}
+            elif K['figure'] == 'disc over crescent':
+                F = U['discOverCrescent']; carve = {'figure': F, 'rings': 1, 'pitchM': F['fieldHalfM'] + F['edgeM'], 'deepM': F['deepM'], 'moss01': F['moss01'], 'cellM': TIER.get('ringCellM', F['cellM']), 'axis': thin, 'sgn': inner, 'centre': centre}
+            block(sh, l2, h2, rng, of=U, unseen=((thin, -inner),), seen=((thin, inner), (1, -1), (1, 1), (run, -1), (run, 1)), carve=carve); facts['stones'] += 1
     return facts
 
 def build_far_end():
@@ -756,7 +789,11 @@ def render(mats, png, view):
             # So the light is aimed through the middle of the opening on that face, stands far off so that its rays run nearly side by side, and of the stone
             # only a mask in the plane of that face, with the opening's own hole, stands in its way; what hangs in the hall cuts it as before.
             side = -1 if c[thin] > MID[thin] else 1; c = c.copy(); c[thin] += side * hole['size'][thin] / 2; behind = land['behindM']
-        d = (to - c).normalized(); at = c - d * behind; far = behind / Sh['behindM']
+        d = (to - c).normalized()
+        along = LOOK_FILE.get('inside', {}).get('shaftAlongByFire', {}).get(f['name'], {}).get('along') if isinstance(LOOK_FILE.get('inside', {}).get('shaftAlongByFire', {}).get(f['name']), dict) else None
+        if along: d = Vector(along).normalized()                                                                             # the light's direction is the look's number (the lead's note n2170, point 3): read, never set here
+        print('SHAFT', f['name'], 'direction', [round(v, 3) for v in d], 'fall %.1f degrees' % math.degrees(math.asin(-d.y)), 'from the look file' if along else 'from the patch of shapes.json or the note')
+        at = c - d * behind; far = behind / Sh['behindM']
         sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts'] * far * far; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM'] * far
         sp.spot_size = 2 * math.atan(max(hole['size']) * Sh['coneTimes'] / 2 / behind); sp.spot_blend = 0.3
         so2 = bpy.data.objects.new(sp.name, sp); sc.collection.objects.link(so2); so2.location = (at.x, -at.z, at.y)
@@ -818,6 +855,7 @@ def build_set(tier):
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
+    if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
     objects, mats = to_blender()

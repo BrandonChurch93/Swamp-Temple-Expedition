@@ -646,6 +646,89 @@
     "spreadM": 0.8,
     "leavesFromM": 0.5,
     "leavesBelowTopM": 1.8
+   },
+   "Web sheets on the left wall": {
+    "note": "The sheets of web that hang on the left wall (world/layout.json: a box 0.2 m thick, 4 m high, 4 m along the wall; its note names picture 08). The same gauze as the far end, thinner and more torn, with no thick middle sheet as wide; its anchor threads go to the ends of the box, up and to the floor. The inventory lists no leaves for it: none made. Every number is the build's own starting number, tuned by the still.",
+    "middleHalfM": 1.1,
+    "sideCover01": 0.7,
+    "lowCover01": 0.25,
+    "lowBelowM": 0.9,
+    "highFromM": 2.8,
+    "highCover01": 0.45,
+    "layerM": [
+     -0.06,
+     0.0,
+     0.06
+    ],
+    "keepOver01": [
+     0.5,
+     0.62,
+     0.74
+    ],
+    "threads": 40,
+    "toWalls01": 0.4,
+    "toTop01": 0.4,
+    "wallRiseM": [
+     -0.5,
+     1.2
+    ],
+    "spreadM": 0.6,
+    "leavesFromM": 0.5,
+    "leavesBelowTopM": 1.8
+   }
+  }
+ },
+ "murals": {
+  "note": "The carved stones on the right wall (world/inventory.json, area 6: three visible, 0.7 to 1.0 across: a ripple-ring relief, a block with a disc above a crescent, a block with patches of paint). Three stones side by side along the wall inside the layout's box (0.05 m thick), each with its carving on the face toward the hall. along01 and up01: where a stone's middle lies along the box and up it. The paint (red in the grooves, the red disc, the white crescent, the red patches) is NOT made: the look file holds no surface for the inventory's material of it. Every number is the build's own starting number, tuned by the still beside S07.",
+  "material": "Ripple-ring carved stone",
+  "paint": "Mural paint, red and white on stone",
+  "leanM": 0.002,
+  "wearM": 0.003,
+  "rings": {
+   "rings": 5,
+   "pitchM": 0.075,
+   "deepM": 0.014,
+   "cellM": 0.022,
+   "moss01": 0.3
+  },
+  "discOverCrescent": {
+   "fieldHalfM": 0.36,
+   "edgeM": 0.012,
+   "deepM": 0.014,
+   "cellM": 0.022,
+   "moss01": 0.3,
+   "discM": 0.13,
+   "discUpM": 0.16,
+   "moonM": 0.2,
+   "moonUpM": -0.1,
+   "moonInner01": 0.92,
+   "moonBiteUpM": 0.09
+  },
+  "on": {
+   "Murals on the right wall": {
+    "stones": [
+     {
+      "figure": "patches",
+      "along01": 0.83,
+      "up01": 0.45,
+      "acrossM": 0.8,
+      "highM": 0.8
+     },
+     {
+      "figure": "rings",
+      "along01": 0.5,
+      "up01": 0.52,
+      "acrossM": 0.9,
+      "highM": 0.9
+     },
+     {
+      "figure": "disc over crescent",
+      "along01": 0.17,
+      "up01": 0.55,
+      "acrossM": 0.85,
+      "highM": 0.95
+     }
+    ]
    }
   }
  },
