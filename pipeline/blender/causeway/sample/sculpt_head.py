@@ -29,6 +29,7 @@ def args():
     p.add_argument("--export", action="store_true", help="make the kept model: lighter mesh, maps, vertex colour, .glb")
     p.add_argument("--roots", action="store_true", help="a working look with the roots laid on")
     p.add_argument("--record", default=None, help="where the table of the made model is written")
+    p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -328,6 +329,9 @@ def main():
         t = time.time()
         fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
         print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
+        if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
+            import unseen
+            print("UNSEEN " + unseen.thin(N, a.repo, solid, lo, [rt], a.floors))
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
