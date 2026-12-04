@@ -8,16 +8,16 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 1. **One file.** `src/<folder>/systems.ts` exports `systems: readonly System[]` and nothing else is looked for:
    `contract.ts` 26 to 37 (`WHAT ANOTHER FOLDER WRITES`). The walk gathers scenes, then hands, then creatures, and
    steps them in that order. The file runs under `npm run walk` with no page: it imports no three.js and no drawing.
-2. **A system.** `contract.ts` 250 to 263 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
+2. **A system.** `contract.ts` 254 to 267 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
    `make` and `step` are pure; chance comes from `stream()` only: `contract.ts` 39 to 46 (`THE RULES OF A SYSTEM`).
-3. **A slot.** `contract.ts` 178 to 179 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
+3. **A slot.** `contract.ts` 182 to 183 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
    yours, declared beside your system, plain data. Others read it with `slotOf<YourSlot>(state, name)` of `state.ts`.
-4. **The colliders.** `contract.ts` 104 to 109 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
-   - `floors`: `contract.ts` 87 to 92 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
-     is. He takes a rise or a drop up to `walk.build.stepRiseM`; a drop beyond it only onto a floor marked `fall`.
-   - `solids`: `contract.ts` 93 to 94 (`Solid`). They stop his body, round and `walk.bodyWidthM` across.
-   - `waters`: `contract.ts` 95 to 96 (`Water`). Water that stands. With his feet in it his gait is `wade`; his speed is `speedInWaterMps` (`timing.ts`).
-5. **The places.** `contract.ts` 97 to 98 (`Place`): where a state of the table is, seen from above. A going with no
+4. **The colliders.** `contract.ts` 108 to 113 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
+   - `floors`: `contract.ts` 87 to 96 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
+     is. He takes a rise or a drop up to `walk.build.stepRiseM`; a drop beyond it only onto a floor marked `fall`. One marked `notIn` is no floor in the states of the units it names.
+   - `solids`: `contract.ts` 97 to 98 (`Solid`). They stop his body, round and `walk.bodyWidthM` across.
+   - `waters`: `contract.ts` 99 to 100 (`Water`). Water that stands. With his feet in it his gait is `wade`; his speed is `speedInWaterMps` (`timing.ts`).
+5. **The places.** `contract.ts` 101 to 102 (`Place`): where a state of the table is, seen from above. A going with no
    thing happens at the tick his feet stand in a place of the state it leads to; a state with no place is never walked
    into. Of two states joined by such a going each way, the one to the earlier state waits till his feet have left the place of the state he is in: where the two places share ground the table never steps back. Not so the step back of the fight and the head under water: his feet and his eyes tell them. States that need one:
    - landing: `landing.dock`, `landing.run`. Boardwalk: `boardwalk.curtain`, `boardwalk.end`. Crossing:
@@ -31,21 +31,21 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
      `sideroom.cell` (one shape, five places). Heart: `heart.chamber`, `heart.altar`.
    - escape: `escape.heart`, `escape.flooded`, `escape.roots`, `escape.logrun`, `escape.flight`, `escape.away`.
      The doors and the stair top of the escape need no place: the walk reads the line through their set-back points.
-6. **What moves.** `contract.ts` 122 to 132 (`Moving`), from `moving(slot, tick, world)`, at every tick:
-   - `shapes`: `contract.ts` 111 to 120 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
+6. **What moves.** `contract.ts` 126 to 136 (`Moving`), from `moving(slot, tick, world)`, at every tick:
+   - `shapes`: `contract.ts` 115 to 124 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
      the shape meets his body; the walk finds that from the shapes at every tick, so hand in the true shape.
    - `waters`: water that rises. It gets the walker at the tick its surface closes over his eyes.
    - `floors`: the two boats and nothing else. A walker who stands on one is carried by as much as it moved. One under a preset's place, or at the start of its ride (`rideIn`, `state.ts`), is where he is made; `make` then runs once more, with him on it. One that comes in along a `line_in` of his state's unit is his one floor till it lies at the line's end: its edge is shut on every side, and he steps off at its rest.
 
 ## What a system does at a tick
 
-7. `contract.ts` 205 to 234 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
+7. `contract.ts` 209 to 238 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
    fitted, a hit landed); the table steps at once and the result says whether it held. `setBack(by)` asks for the
    set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries, and the cues of a row marked `cuesLater` (`types.ts`) when its change happens. `table()` is the table's state now.
-8. `contract.ts` 191 to 203 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
-9. `contract.ts` 236 to 247 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
+8. `contract.ts` 195 to 207 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
+9. `contract.ts` 240 to 251 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
-10. `contract.ts` 265 to 276 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
+10. `contract.ts` 269 to 280 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
 ## Who reports an act
 

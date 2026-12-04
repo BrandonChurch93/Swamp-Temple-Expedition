@@ -1,6 +1,6 @@
 {
  "note": "What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file's own bytes. No path of a file stands here: the paths are the config's, hands.build.toolModels.",
- "frameNote": "metres, +y up. The machete: its length along -z (the hand's forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file. boxM is the box of a file in that frame: its least and its greatest [x, y, z].",
+ "frameNote": "metres, +y up. The machete: its length along -z (the hand's forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file. boxM is the box of a file in that frame: its least and its greatest [x, y, z]. flame, where a file has one, names the shape that wears the flame's material and gives the middle of its box in that frame: where the thing's light is.",
  "things": {
   "blade": {
    "nodes": [
@@ -69,6 +69,14 @@
      0.12016,
      0.00394,
      0.072
+    ]
+   },
+   "flame": {
+    "node": "lantern-flame",
+    "middleM": [
+     0.0,
+     -0.1893,
+     0.0
     ]
    }
   }

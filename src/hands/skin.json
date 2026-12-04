@@ -2,7 +2,7 @@
  "note": "What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config's, hands.build.models.",
  "turnsNote": "For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone's parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.",
  "gripNote": "In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger's side, and its radius.",
- "armNote": "In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry it, the second hanging from the first, both turning about the wrist; and the turn of each at rest, as [x, y, z, w] in its parent's frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker's view.",
+ "armNote": "In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry the forearm, the second hanging from the first, both turning about the wrist; `upper`, the bone of the upper arm, which hangs from the forearm's and turns about the elbow, whose place is `elbow`; and the turn of each at rest, as [x, y, z, w] in its parent's frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker's view.",
  "hands": {
   "right": {
    "open": {
@@ -17,6 +17,12 @@
      0.0,
      -1.0,
      0.0
+    ],
+    "upper": [
+     0.001632,
+     7e-06,
+     0.004453,
+     0.999989
     ],
     "index_1": [
      -0.069714,
@@ -122,6 +128,12 @@
      -1.0,
      0.0
     ],
+    "upper": [
+     0.001632,
+     7e-06,
+     0.004453,
+     0.999989
+    ],
     "index_1": [
      -0.551937,
      -0.0,
@@ -195,22 +207,22 @@
      0.829038
     ],
     "thumb_1": [
-     -0.119351,
-     -0.739695,
-     0.391821,
-     0.533931
+     -0.14203,
+     -0.724645,
+     0.512962,
+     0.437707
     ],
     "thumb_2": [
-     -0.0,
+     -0.325568,
      0.0,
      0.0,
-     1.0
+     0.945519
     ],
     "thumb_3": [
-     0.0,
+     -0.267238,
      -0.0,
      -0.0,
-     1.0
+     0.96363
     ]
    },
    "grip": {
@@ -243,96 +255,108 @@
       0.0,
       -1.0,
       0.0
+     ],
+     "upper": [
+      0.001632,
+      7e-06,
+      0.004453,
+      0.999989
      ]
     },
     "end": [
      [
       -0.044783,
       -0.000613,
-      0.895179
+      0.895147
      ],
      [
       -0.039988,
       -0.017033,
-      0.893958
+      0.893957
      ],
      [
-      -0.028367,
-      -0.029151,
-      0.895627
+      -0.028845,
+      -0.028827,
+      0.893849
      ],
      [
       -0.014086,
       -0.035654,
-      0.892696
+      0.892693
      ],
      [
-      0.014832,
-      -0.035436,
-      0.893977
+      0.012996,
+      -0.03597,
+      0.893894
      ],
      [
-      0.028684,
-      -0.028812,
-      0.896942
+      0.028056,
+      -0.029394,
+      0.893917
      ],
      [
       0.039987,
       -0.017033,
-      0.893942
+      0.895126
      ],
      [
       0.044784,
       -0.000613,
-      0.895181
+      0.89518
      ],
      [
       0.044783,
-      0.000614,
-      0.89515
+      0.000613,
+      0.895145
      ],
      [
-      0.040302,
-      0.016364,
-      0.897058
+      0.039988,
+      0.017033,
+      0.893959
      ],
      [
-      0.028845,
-      0.028827,
-      0.893851
+      0.028367,
+      0.029151,
+      0.895627
      ],
      [
-      0.014781,
-      0.035451,
-      0.892796
+      0.012995,
+      0.035971,
+      0.89399
      ],
      [
-      -0.014454,
-      0.035547,
-      0.894003
+      -0.014484,
+      0.035538,
+      0.893996
      ],
      [
       -0.028845,
       0.028827,
-      0.89387
+      0.893872
      ],
      [
-      -0.039988,
+      -0.039987,
       0.017033,
-      0.893942
+      0.89513
      ],
      [
       -0.044784,
       0.000613,
-      0.895147
+      0.895181
      ],
      [
-      0.000302,
-      -0.000321,
+      -0.000403,
+      -0.00014,
       0.9
      ]
     ],
-    "lengthM": 0.9
+    "lengthM": 0.9,
+    "upper": "upper",
+    "elbow": [
+     -0.00553,
+     -0.002027,
+     0.279
+    ]
    }
   },
   "left": {
@@ -348,6 +372,12 @@
      0.0,
      1.0,
      0.0
+    ],
+    "upper": [
+     0.001632,
+     -7e-06,
+     -0.004453,
+     0.999989
     ],
     "index_1": [
      -0.069714,
@@ -453,6 +483,12 @@
      1.0,
      0.0
     ],
+    "upper": [
+     0.001632,
+     -7e-06,
+     -0.004453,
+     0.999989
+    ],
     "index_1": [
      -0.551937,
      0.0,
@@ -526,22 +562,22 @@
      0.829038
     ],
     "thumb_1": [
-     -0.119351,
-     0.739695,
-     -0.391821,
-     0.533931
+     -0.14203,
+     0.724645,
+     -0.512962,
+     0.437707
     ],
     "thumb_2": [
+     -0.325568,
      -0.0,
      -0.0,
-     -0.0,
-     1.0
+     0.945519
     ],
     "thumb_3": [
+     -0.267238,
      0.0,
      0.0,
-     0.0,
-     1.0
+     0.96363
     ]
    },
    "grip": {
@@ -574,96 +610,108 @@
       0.0,
       1.0,
       0.0
+     ],
+     "upper": [
+      0.001632,
+      -7e-06,
+      -0.004453,
+      0.999989
      ]
     },
     "end": [
      [
       -0.044784,
       -0.000613,
-      0.895181
+      0.89518
      ],
      [
       -0.039987,
       -0.017033,
-      0.893942
+      0.895126
      ],
      [
-      -0.028684,
-      -0.028812,
-      0.896942
+      -0.028056,
+      -0.029394,
+      0.893917
      ],
      [
-      -0.014832,
-      -0.035436,
-      0.893977
+      -0.012996,
+      -0.03597,
+      0.893894
      ],
      [
       0.014086,
       -0.035654,
-      0.892696
+      0.892693
      ],
      [
-      0.028367,
-      -0.029151,
-      0.895627
+      0.028845,
+      -0.028827,
+      0.893849
      ],
      [
       0.039988,
       -0.017033,
-      0.893958
+      0.893957
      ],
      [
       0.044783,
       -0.000613,
-      0.895179
+      0.895147
      ],
      [
       0.044784,
       0.000613,
-      0.895147
+      0.895181
      ],
      [
-      0.039988,
+      0.039987,
       0.017033,
-      0.893942
+      0.89513
      ],
      [
       0.028845,
       0.028827,
-      0.89387
+      0.893872
      ],
      [
-      0.014454,
-      0.035547,
-      0.894003
+      0.014484,
+      0.035538,
+      0.893996
      ],
      [
-      -0.014781,
-      0.035451,
-      0.892796
+      -0.012995,
+      0.035971,
+      0.89399
      ],
      [
-      -0.028845,
-      0.028827,
-      0.893851
+      -0.028367,
+      0.029151,
+      0.895627
      ],
      [
-      -0.040302,
-      0.016364,
-      0.897058
+      -0.039988,
+      0.017033,
+      0.893959
      ],
      [
       -0.044783,
-      0.000614,
-      0.89515
+      0.000613,
+      0.895145
      ],
      [
-      -0.000302,
-      -0.000321,
+      0.000403,
+      -0.00014,
       0.9
      ]
     ],
-    "lengthM": 0.9
+    "lengthM": 0.9,
+    "upper": "upper",
+    "elbow": [
+     0.00553,
+     -0.002027,
+     0.279
+    ]
    }
   }
  }

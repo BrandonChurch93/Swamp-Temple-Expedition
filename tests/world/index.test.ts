@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
-import { areaAt, areasOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
+import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
@@ -26,7 +26,7 @@ const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } 
 const outsideArea = areas.find((a) => a.outside)!;
 const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
 const eyesAt = (p: number[]) => ({ things: [], eyes: { p: p as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] } });
-const [sun, sky] = config.look.lightGroups;
+const [sun, sky, , lantern] = config.look.lightGroups;
 
 describe('the area a point stands in', () => {
   it('is the smallest box that holds the point, and none where no box holds it', () => {
@@ -106,6 +106,38 @@ describe('the look\'s hook', () => {
     expect(Object.keys(lights)).toEqual([sun, sky]);
     expect(lights[sun]).toEqual({ kind: 'far', to: Object.values(layout.sun)[0].direction_to_sun, colour: look.lightGroups[sun].colour, strength: look.lightGroups[sun].strength });
     expect(lights[sky]).toEqual({ kind: 'dome', above: look.sky.colour, below: look.sky.groundColour, strength: look.sky.strength });
+  });
+
+  it('lights the carried light where a picture names its place, and draws a picture without one as before', () => {
+    const hook = makeLook(facts);
+    // No place: the very list of a world where no light is carried, with no group more.
+    const plain = hook.lights(0, null);
+    expect(hook.lights(0, null, null)).toBe(plain);
+    expect(hook.lights(0, null, undefined)).toBe(plain);
+    expect(Object.keys(plain)).toEqual([sun, sky]);
+    // A place: the group of the carried light as a point light there, its numbers the look file's own.
+    const at: [number, number, number] = [0.3, 1.1, 41.2];
+    const lit = hook.lights(0, null, at);
+    expect(Object.keys(lit)).toEqual([sun, sky, lantern]);
+    expect(lit[lantern]).toEqual({ kind: 'point', at, colour: lookFile.lightGroups[lantern].colour, strength: lookFile.lightGroups[lantern].strength, reachM: lookFile.lightGroups[lantern].reachM });
+    expect(lit[sun]).toBe(plain[sun]);
+    expect(carriedLightOf(look, at)).toEqual(lit[lantern]);
+    // The picture's field: a place of three numbers, or none.
+    const picture = eyesAt(middle(outsideArea));
+    expect(carriedPlaceOf(picture)).toBeNull();
+    expect(carriedPlaceOf({ ...picture, carriedLight: null } as never)).toBeNull();
+    expect(carriedPlaceOf({ ...picture, carriedLight: [1, 2] } as never)).toBeNull();
+    expect(carriedPlaceOf({ ...picture, carriedLight: [1, Number.NaN, 3] } as never)).toBeNull();
+    expect(carriedPlaceOf({ ...picture, carriedLight: at } as never)).toEqual(at);
+    // The hook hands the place on at every picture, also where the list of stand-ins is the one before, and takes it
+    // away again with a picture that has none.
+    const source = readFileSync(resolve(root, 'src/world/index.ts'), 'utf8');
+    const body = source.slice(source.indexOf('    setPicture(picture: WorldPicture): void {'));
+    expect(body.indexOf('outside.setLantern(carriedPlaceOf(picture));')).toBeGreaterThan(0);
+    expect(body.indexOf('outside.setLantern(carriedPlaceOf(picture));')).toBeLessThan(body.indexOf('return;'));
+    expect(source.match(/outside\.setLantern\(/g)).toHaveLength(1);
+    // Inside, the drawer's own sun and sky are hidden for the sample; the carried light, a point light, stays.
+    expect(source.match(/if \(\(o as THREE\.Light\)\.isLight === true && o\.visible && \(o as THREE\.PointLight\)\.isPointLight !== true\) \{/g)).toHaveLength(1);
   });
 
   it('gives the grade with the exposure of the area the eyes stand in, and none where they stand inside', () => {
