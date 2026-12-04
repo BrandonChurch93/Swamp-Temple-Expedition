@@ -158,7 +158,17 @@ def lay(N, L, size, foot, seed):
         sh = rng.uniform(up[0], up[1])
         p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
         todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir))
-    while todo:
+    over = [tuple(r) for r in N("rootsThin")]  # thin roots that are not held off what the others leave open; laid after every other root and its forks, so that those lie as they lay without these
+    crossing = -2  # the mark of such a root where the others carry their place in the list
+    while todo or over:
+        if not todo:
+            for a_top, a_foot, r_top, r_foot, wander in over:
+                a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
+                sh = rng.uniform(up[0], up[1])
+                p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
+                todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, crossing))
+            over = []
+            continue
         p, a0, a1, r_top, r_foot, wander, t0, depth, ir = todo.pop(0)
         mine = sorted([f for f in sure if int(f[0]) == ir], key=lambda f: f[1])
         pts, rad, lie = [], [], []
@@ -211,7 +221,7 @@ def lay(N, L, size, foot, seed):
             side = np.cross(n, tdir)
             here = az(p)
             want = a_ground if on_ground else a0 + (a1 - a0) * u + sway[0] * np.sin(sway[1] + sway[2] * t)
-            for io, (lo_a, hi_a, lo_z, hi_z, air) in enumerate(opens):  # what stays open: one eye, the nose and the mouth; the ear
+            for io, (lo_a, hi_a, lo_z, hi_z, air) in enumerate([] if ir == crossing else opens):  # what stays open: one eye, the nose and the mouth; the ear
                 la, ha = np.radians(lo_a - air), np.radians(hi_a + air)
                 if io not in keep:  # a root keeps to one side of each open place all its way down
                     aim = a1 if depth == 0 else here
