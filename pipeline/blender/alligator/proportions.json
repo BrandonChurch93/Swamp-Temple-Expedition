@@ -317,9 +317,9 @@
     "around": 14,
     "radii01": [
       1.0,
-      0.6,
+      0.58,
       0.36,
-      0.36
+      0.32
     ],
     "rootOut01": 0.83,
     "rootUp01": 0.4,
@@ -339,11 +339,11 @@
       0.88
     ],
     "toesAcross01": 0.8,
-    "toeLong01": 0.037,
+    "toeLong01": 0.048,
     "toeInFoot01": 0.3,
-    "toeSpread01": 1.1,
-    "toeThick01": 0.85,
-    "clawThick01": 0.1,
+    "toeSpread01": 1.3,
+    "toeThick01": 0.72,
+    "clawThick01": 0.12,
     "frontStance": {
       "upper": [
         0.5,
@@ -355,7 +355,7 @@
         -0.4
       ],
       "footTurnDeg": 30,
-      "thick01": 1.0
+      "thick01": 0.72
     },
     "hindStance": {
       "upper": [
@@ -381,10 +381,10 @@
       0.0
     ],
     "knuckleAt01": 0.4,
-    "knuckleUp01": 0.38,
+    "knuckleUp01": 0.22,
     "knuckleThick01": 1.0,
     "toeEnd01": 0.75,
-    "clawLong01": 0.012,
+    "clawLong01": 0.022,
     "shapeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: round thighs, a wrist, toes with claws. around is the points round a leg; swell01 is how much thicker each part (upper, lower, foot) is in its middle than its joints give, the round of the thigh and the forearm; radii01 are the radii at the root, the elbow or knee, the wrist or ankle (the leanest) and the pad of the foot. A toe has three joints: it rises to its knuckle (knuckleAt01 of its length along, knuckleUp01 of its length up), comes down to the ground at its end (toeEnd01 of its thickness) and ends in a claw clawLong01 of the animal's length long, down to a point on the ground. bendRound01: the share of a part, on each side of a joint, over which the leg's middle runs round the joint in a bow. steepLeast: under this length of the cross of a part's way with straight up, the part counts as running straight up or down and a ring keeps the side of the ring before it.",
     "bendRound01": 0.4,
     "steepLeast": 0.2,
