@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 17 (`agent/tools-batch17` `6aad2109`): eight builders' heads, the sheet and the register laid unedited; `tools_builder` runs its five lines since 11:56 PM MT; green, the lead merges it into `main`.
+- Open step: batch 18, named to `tools_builder`: look `6542b8f8`, core `6691a3a`, creatures `300c354e`, walk `0abaa38` once its check 58 is green; laid unedited over `main`, then its five lines; green, the lead merges it.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: addendum 013: the two waterless corners on `agent/walk` `d60d461`, in batch 17; `0abaa38` (line 76's lists, no `put`): check 58 running; owed: the ruling on `put`, the kerb; the lowered head.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
@@ -1345,6 +1345,8 @@ none
 - Dec 4, 2026, 12:24 AM MT: a second cut fell after 12:16 AM MT, that line unwritten. After its summary, before Part A: rule 2's second half, kit lines, one try to resume the wake-up, refused; nothing sent.
 - Dec 4, 2026, 12:24 AM MT: a turn of this chat was blocked about midnight MT, in the reading after a compaction; cause UNKNOWN. Wake-up paused 12:03 AM MT; Brandon's message of 12:12 AM MT lifted the stop.
 - Dec 4, 2026, 12:24 AM MT: status s2130, due Dec 3, 11:39 PM MT, has not gone: late by the notes owed, two cuts of memory and the stop from midnight to 12:12 AM MT. It goes next.
+- Dec 4, 2026, 12:35 AM MT: compaction, the hundred-and-thirty-seventh. The check of the approved pictures passed, 26 of 26. After its summary, under guard 136, before its reading: notes n2160 to ten helpers, log lines, batch 17's merge (`fe07498d`).
+- Dec 4, 2026, 12:35 AM MT: batch 17 is on `main` (`fe07498d`, 12:32 AM MT): `agent/tools-batch17` `54cabe7d`, its five lines green on `6aad2109` (MEASURED by `tools_builder`); tsc, the build and the tools' eight files passed on the merged tree.
 
 ## From planning (Dec 1, 2026)
 
