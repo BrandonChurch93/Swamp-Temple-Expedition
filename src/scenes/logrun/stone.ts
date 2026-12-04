@@ -6,8 +6,8 @@
 // the layout's origin, and it goes down with the temple as the stand-ins do. The table lies where the config
 // names it (`units.logrun.build.models`), beside the files it names. The page draws a thing as its made file
 // where this folder's `parts.json` names that file in the part's row; a made file whose row does not name it is
-// not handed in, and its thing keeps its stand-in. The three spiked logs stay stand-ins, posed by the walk's
-// state (./draw.ts). The stone is the walk's solid and floor as the layout has it: no point and no solid moves.
+// not handed in, and its thing keeps its stand-in. The three spiked logs are not stone: their made files are the
+// rows of the same table that name a piece, posed by the walk's state (./logs.ts, ./draw.ts). The stone is the walk's solid and floor as the layout has it: no point and no solid moves.
 // This file is new beside ./blockout.ts, ./takes.ts, ./checks.ts and ./words.ts, which five other folders read
 // and which stand as they were. Nothing here is judged: his eye judges.
 import type { BuiltModel, DrawList, DrawThing } from '../../core/draw.ts';
@@ -29,13 +29,13 @@ export type StoneBuild = UnitBuild & { models: string };
 export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files: readonly string[] } }[] }, made: readonly ModelRow[] = bake.parts): ModelRow[] =>
   made.filter((m) => list.parts.some((row) => row.id === m.part && row.madeOf.files.some((f) => f.endsWith(`/${m.file}`))));
 
-/** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
-export const handedIn: ModelRow[] = handedInBy(rows);
+/** The made stone that the page draws: the rows of the bake's table that this folder's `parts.json` hands in and that are the whole of their part (a row with a piece is a log's: ./logs.ts). */
+export const handedIn: ModelRow[] = handedInBy(rows).filter((row) => row.piece === undefined);
 
 /** The made stone as the page draws it at rest: each handed-in file under its thing's part id, at the layout's origin. */
 export function stoneOf(sources: WalkSources, made: readonly ModelRow[] = handedIn): BuiltModel[] {
   const models = builtModels(bake, buildOf<StoneBuild>(sources, bake.unit).models);
-  return models.filter((model) => made.some((row) => row.part === model.part));
+  return models.filter((model) => model.piece === undefined && made.some((row) => row.part === model.part));
 }
 
 /**

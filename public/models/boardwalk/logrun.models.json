@@ -77,7 +77,96 @@
    ],
    "triangles": 408,
    "bytes": 23568
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "log",
+   "file": "logrun-spiked-log-1.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "hanging-root-curtain",
+    "rusted-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 3948,
+   "bytes": 284616
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-1.ropes.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 4752,
+   "bytes": 340604,
+   "pivot": [
+    0.0,
+    3.2,
+    -2.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "log",
+   "file": "logrun-spiked-log-2.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "hanging-root-curtain",
+    "rusted-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 3948,
+   "bytes": 284612
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-2.ropes.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 5136,
+   "bytes": 367992,
+   "pivot": [
+    0.0,
+    3.2,
+    -4.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "log",
+   "file": "logrun-spiked-log-3.log.glb",
+   "materials": [
+    "broken-plank-wood",
+    "hanging-root-curtain",
+    "rusted-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 3948,
+   "bytes": 284612
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-3.ropes.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 4416,
+   "bytes": 316636,
+   "pivot": [
+    0.0,
+    3.2,
+    -6.4
+   ]
   }
  ],
- "maps": {}
+ "maps": {},
+ "pieces": {
+  "log": "log",
+  "ropes": "ropes"
+ },
+ "piecesNote": "The spiked logs of the unit and their ropes (pipeline/blender/logrun/logs.py on the bake branch): two files of each log, in the frame of world/layout.json with the log hanging at its rest; pivot: the point on the roof over the log's middle that its ropes turn about."
 }
