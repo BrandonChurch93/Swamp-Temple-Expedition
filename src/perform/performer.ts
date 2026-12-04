@@ -6,6 +6,7 @@
 import type { HandName, Pose, Shape, TickEvent, TickInputs, Vec3, World, WorldState } from '../walk/contract.ts';
 import { floorAt, makeState, movingOf, slotOf, standAt, stepState } from '../walk/state.ts';
 import { HANDS } from '../hands/numbers.ts';
+import { ALLIGATOR, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, topOf, turned } from '../walk/geometry.ts';
 import * as walkTiming from '../walk/timing.ts';
@@ -194,6 +195,11 @@ export class Performer {
     const hands = slotOf<HandsSlot>(this.state, HANDS).hands;
     const id = hands[HAND_NAMES[0]].holds;
     return id !== null && HAND_NAMES.every((name) => hands[name].holds === id) ? id : null;
+  }
+
+  /** The alligators as the state has them at this tick; none where the state has no slot of theirs (a world played without them). */
+  alligators(): AlligatorSlot['animals'] {
+    return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
   }
 
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */

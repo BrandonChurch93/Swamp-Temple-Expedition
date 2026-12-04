@@ -15,15 +15,24 @@
 // Moving) and no floor of the ground. In a walk made further along the way, or behind a set-back, the boat lies
 // at its rest from the first tick. The scene keeps of its own only the table's state it stands in and whether
 // its walk began with the glide; it imports no drawing.
-import type { Floor, System, Vec3, World } from '../../walk/contract.ts';
+import type { Floor, GroundKind, System, Vec3, World } from '../../walk/contract.ts';
 import { setBackPresets } from '../../walk/state.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 import { boatLeftLanding } from '../escape/system.ts';
+import { dry, named, stepIds } from '../named.ts';
 
 export const UNIT = 'landing';
+
+/**
+ * What the landing's floors are made of (kit/12-SOUND.md, Footsteps by surface): the boat's floor and its bow, the one step
+ * between the boat and the platform (`units.landing.build.stairs`), are the boat's deck ("Boat deck. A hollow knock and the
+ * hull rocking. Landing and ending."); the platform of the dock and the first run are old planks ("Old planks. Steps on wet
+ * boards. Dock and boardwalk.").
+ */
+export const STUFF: { boat: GroundKind; dock: GroundKind } = { boat: 'deck', dock: 'planks' };
 
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; glideInS: number }
 
@@ -64,7 +73,7 @@ export function boatFloor(sources: WalkSources, away: Vec3 = [0, 0, 0]): Floor {
   if (hull.kind !== 'box') throw new Error('src/scenes/landing: the boat of the layout is no box.');
   const top = pointAt(sources, UNIT, build(sources).boatFloorPoint)[1];
   const bottom = hull.centre[1] - hull.size[1] / 2;
-  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0] + away[0], (top + bottom) / 2, hull.centre[2] + away[2]], size: [hull.size[0], top - bottom, hull.size[2]] } };
+  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0] + away[0], (top + bottom) / 2, hull.centre[2] + away[2]], size: [hull.size[0], top - bottom, hull.size[2]] }, ground: STUFF.boat };
 }
 
 /**
@@ -85,7 +94,12 @@ export const system: System<LandingSlot> = {
   name: UNIT,
   // The bed under the water stays a floor of the walk for now (the lead's ruling of Dec 3, 2026, 9:48 PM MT: the page reads a preset's floor off the
   // ground's floors alone, and the boat's floor is one that moves). `groundOf` in ../area.ts leaves a floor out where the unit's `build` names it under `noFloor`.
-  ground: (sources) => groundOf(sources, UNIT),
+  // The bow is the boat's; every other floor that lies dry is the dock's. A floor under the water would name no kind: there the depth picks the row.
+  ground: (sources) => {
+    const ground = groundOf(sources, UNIT);
+    const bow = stepIds(sources, UNIT);
+    return named(ground, (floor) => (bow.has(floor.id) ? STUFF.boat : dry(ground, floor) ? STUFF.dock : undefined));
+  },
   // The boat glides in where the walk begins at the table's first state and is no set-back's (the walk rides it
   // on the same word: src/walk/state.ts, makeState).
   make: (at) => ({ at: at.table.at, glides: at.table.at === at.world.table.first && !setBackPresets(at.world).some((back) => back.name === at.preset) }),
