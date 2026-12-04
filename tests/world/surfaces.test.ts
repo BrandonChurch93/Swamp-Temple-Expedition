@@ -148,6 +148,34 @@ describe('a surface of the look', () => {
     expect(reed.through01).toBeGreaterThan(0);
   });
 
+  it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
+    // The name is the build's, as the mushrooms' built files carry it.
+    const pale = look.surfaces.byName['pale-fungus'];
+    const bracket = look.surfaces.byName['bracket-fungus'];
+    expect(names).toContain('pale-fungus');
+    expect(surfaceMaterial('pale-fungus', look, facts, 'attribute').name).toBe('pale-fungus');
+    // Pale: every part of its colour over the bracket fungus's lightest part, and no brighter than chalk.
+    expect(Math.min(...pale.colour)).toBeGreaterThan(Math.max(...bracket.colour));
+    expect(Math.max(...pale.colour)).toBeLessThan(0.8);
+    // Cream, as S07 has the caps: red over green over blue, the three near each other.
+    expect(pale.colour[0]).toBeGreaterThan(pale.colour[1]);
+    expect(pale.colour[1]).toBeGreaterThan(pale.colour[2]);
+    expect(Math.min(...pale.colour) / Math.max(...pale.colour)).toBeGreaterThan(0.7);
+    // Its gills and its edge are darker, in the same hue.
+    for (let i = 0; i < 3; i += 1) expect(pale.darkColour[i]).toBeLessThan(pale.colour[i] / 2);
+    // A thin cap lets a little light through; it is no leaf.
+    expect(pale.through01).toBeGreaterThan(0);
+    expect(pale.through01).toBeLessThan(0.5);
+    // Pale, never lit from inside: nothing in this world glows by itself except a flame and a firefly.
+    expect(pale.glow).toBe(0);
+    expect(pale.metal01).toBe(0);
+    expect(pale.clear01).toBe(0);
+    // No moss and no lichen grow on a mushroom's cap.
+    expect(pale.moss01).toBe(0);
+    expect(pale.mossMaskTimes).toBe(0);
+    expect(pale.lichen01).toBe(0);
+  });
+
   it('gives the murals one paint: red by itself, white where the second tint lies, matt, and no light of its own (the lead\'s ruling of Dec 4, 2:31 AM MT)', () => {
     // The name is the build's, after the kit's one paint ("Mural paint, red and white on stone").
     const paint = look.surfaces.byName['mural-paint'];

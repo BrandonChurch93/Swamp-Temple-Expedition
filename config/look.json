@@ -1527,6 +1527,70 @@
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       },
+      "pale-fungus": {
+        "note": "Pale fungus: the pale mushrooms that stand in small groups on the floor of the hall of roots, flat cream caps on short stems, as S07 has them at the foot of the roots (the name is the build's, by the lead's note n2390, point 5, of Dec 4, 2026, 5:20 AM MT, for scenes_far_builder's take 31). Pale because they are pale, never because they shine: nothing in it gives light by itself.",
+        "colour": [
+          0.6,
+          0.55,
+          0.47
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The colour of the surface where it is lightest.",
+        "darkColour": [
+          0.2,
+          0.165,
+          0.125
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The colour in its grain, cracks and furrows.",
+        "roughness01": 0.7,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How rough it is, dry.",
+        "grainM": [
+          0.01,
+          0.04
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The length of its grain along and across, in metres.",
+        "furrow01": 0,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of its relief is furrows (bark) and how much plain grain (0).",
+        "reliefM": 0.001,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The depth of its relief, in metres.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How readily moss takes it.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "through01": 0.25,
+        "through01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "rim01": 0.2,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01.",
+        "wetGloss01": 0.6,
+        "wetGloss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: 1 as everywhere, less for a pitted stone that darkens under a run of water and stays matte.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, from S07 (its pale caps on the hall's floor read 170, 151, 131 of 255 in their lightest quarter and 128, 107, 85 in their middle, measured by code at 1280 wide) before any frame of the mushrooms was drawn under the look; it is tuned by measuring beside S07, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
       "machete-steel": {
         "note": "Machete steel: grey, worn, with dark stains toward the grip and a paler edge (the hands' sheet times sheetTint). A third of a metal: a whole one read flat black, since the look has no environment for a metal to mirror. Tuned beside the machete's key (T-A) on Dec 3, 2026, 11:50 PM MT, the blade held 0.75 m before the camera of boardwalk.look, its flat to the eye, in shade, preview tier, batch 15's world: MEASURED the flat's median (6, 6, 6) at metal01 1 and sheetTint 1; (24, 24, 22) at 0.5 and 1.4; (37, 37, 34) at 0.3 and 1.9, the edge's brightest (157, 156, 141). T-A's flat reads (92, 94, 102) to (139, 139, 146) and its edge (154, 147, 149) under an open grey sky: the flat is still darker here, in the shade of the trunks.",
         "colour": [
