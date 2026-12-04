@@ -46,6 +46,7 @@ export const configPaths: readonly string[] = [
   'walk.runSpeedMps',
   'walk.stepLengthM',
   'walk.headUnderBandM',
+  'walk.ringKeepSeconds',
   'walk.turn.smoothDegreesPerSecond',
   'danger.flashSeconds',
   'danger.causes',
