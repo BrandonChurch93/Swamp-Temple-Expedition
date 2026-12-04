@@ -11,7 +11,7 @@
 // Every number is read from the config, the layout and the ground. The figures of rule 4 are the keys of
 // `walk.build.freeWalkers`. Whose the pass is and where the animal's line runs is the alligator's folder's: both
 // are handed in (Animal), and nothing here reads a slot of another folder.
-import type { Floor, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
+import type { Floor, Shape, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { gapTo, inside, topOf } from './geometry.ts';
 import { makeState, setBackPresets, stepState, stillInputs } from './state.ts';
@@ -109,13 +109,13 @@ export interface Animal {
 }
 
 export type FreeGait = 'walk' | 'run';
-export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end';
+export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 'press';
 
 /** One free walker's list: where he is made, and his inputs tick by tick from there. */
 export interface FreeList {
   /** Said in a failing test: the group, the kind, the side where there is one, the gait and the tick of his first step down after the pass's start. */
   name: string;
-  group: 'pass' | 'crossing';
+  group: 'pass' | 'crossing' | 'drop' | 'behind';
   kind: FreeKind;
   gait: FreeGait;
   seed: number;
@@ -125,6 +125,8 @@ export interface FreeList {
   firstDownTick: number | null;
   /** The tick his feet are first under the surface, as the list was made. */
   firstWetTick: number | null;
+  /** The tick a set-back first took him, as the list was made; none where none did. */
+  setBackTick: number | null;
 }
 
 /** The way down as the lists walk it: its line from the set-back's point to its foot, and the wading path beyond. */
@@ -256,6 +258,7 @@ class Driven {
   readonly inputs: TickInputs[] = [];
   firstDownTick: number | null = null;
   firstWetTick: number | null = null;
+  setBackTick: number | null = null;
   private readonly still: TickInputs;
 
   constructor(private readonly world: World, public state: WorldState) {
@@ -263,8 +266,10 @@ class Driven {
   }
 
   private step(inputs: TickInputs): void {
-    this.state = stepState(this.world, this.state, inputs).state;
+    const stepped = stepState(this.world, this.state, inputs);
+    this.state = stepped.state;
     this.inputs.push(inputs);
+    if (this.setBackTick === null && stepped.events.some((e) => e.kind === 'setBack')) this.setBackTick = this.state.tick;
     const wet = wetOf(this.world, this.state.walker);
     if (wet.onWayDown && this.firstDownTick === null) this.firstDownTick = this.state.tick;
     if (wet.inWater && this.firstWetTick === null) this.firstWetTick = this.state.tick;
@@ -274,6 +279,11 @@ class Driven {
 
   stand(ticks: number): void {
     for (let i = 0; i < ticks; i++) this.step(this.still);
+  }
+
+  /** Toward a place for so many ticks, whether he comes nearer or not. */
+  press(p: Plan, ticks: number): void {
+    for (let i = 0; i < ticks; i++) this.step({ ...this.still, move: moveToward(this.world, this.state, this.still, p, 1, false) });
   }
 
   /**
@@ -382,7 +392,7 @@ export function passOf(world: World, of: Animal): Pass {
 function listOf(world: World, of: Animal, d: Driven, group: FreeList['group'], kind: FreeKind, gait: FreeGait, what: string): FreeList {
   const site = siteOf(world);
   const after = d.firstDownTick === null ? 'never down' : `+${d.firstDownTick - trunkOf(world, of).passStartTick}`;
-  return { name: `${group}/${kind}${what === '' ? '' : `/${what}`}/${gait}/${after}`, group, kind, gait, seed: site.seed, preset: site.preset, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick };
+  return { name: `${group}/${kind}${what === '' ? '' : `/${what}`}/${gait}/${after}`, group, kind, gait, seed: site.seed, preset: site.preset, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick };
 }
 
 /** Along the wading path from where he is, until his feet are dry again. */
@@ -513,6 +523,149 @@ export function crossingLists(world: World, of: Animal): FreeList[] {
   }
   if (ends.length < figures.atLeast) throw new Error(`The free walkers: only ${ends.length} of the ways tried from the path onto the end of the animal's line are free; ${figures.atLeast} are wanted.`);
   out.push(...ends);
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The drop off the broken end, and the waters that are no floor of the walk.
+
+const planArea = (s: Shape): number => (s.kind === 'box' ? s.size[0] * s.size[2] : s.kind === 'round' ? Math.PI * s.radiusM * s.radiusM : 0);
+
+/** The floor of the ground his feet stand on: of those at their height and under them, the widest that no fall ends on. */
+function floorUnder(world: World, feet: readonly number[]): Floor {
+  const under = world.ground.floors.filter((f) => !f.fall && Math.abs(topOf(f.shape) - feet[1]) <= REACHED_M && inside(f.shape, feet[0], feet[2]));
+  if (under.length === 0) throw new Error(`The free walkers: no floor of the ground lies under feet at [${feet.join(', ')}].`);
+  return under.reduce((a, b) => (planArea(b.shape) > planArea(a.shape) ? b : a));
+}
+
+/** A floor of the layout that is no floor of the walk: `noFloor` under its unit's `build` in the config, by the solid's name (rule 3 of the addendum). */
+export interface BedOff { unit: string; name: string; shape: Shape }
+
+export function bedsOff(world: World): BedOff[] {
+  const units = world.sources.config.units as unknown as Record<string, { build?: { noFloor?: string[] } } | undefined>;
+  const out: BedOff[] = [];
+  for (const area of world.sources.layout.areas) {
+    for (const name of units[area.unit]?.build?.noFloor ?? []) {
+      const s = area.solids.find((x) => x.name === name);
+      if (!s || s.shape !== 'box' || s.size === undefined) throw new Error(`The free walkers: \`units.${area.unit}.build.noFloor\` names "${name}", which is no box of the area in world/layout.json.`);
+      out.push({ unit: area.unit, name, shape: { kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 } });
+    }
+  }
+  return out;
+}
+
+/** After the pass: down the middle of the way to its foot. */
+function downAfterPass(world: World, of: Animal): Driven {
+  const site = siteOf(world);
+  const trunk = trunkOf(world, of);
+  const d = leave(world, trunk, trunk.passEndTick);
+  if (!(d.to(site.top, false) && d.to(site.foot, false))) throw new Error(`The free walkers: after the pass the way \`${site.way.id}\` is not free down to its foot.`);
+  return d;
+}
+
+/** The deck over the set-back's point, and how far it reaches from the middle of the way to a side. */
+function deckHalfM(world: World, of: Animal, side: Plan): number {
+  const site = siteOf(world);
+  const deck = floorUnder(world, trunkOf(world, of).states[0].walker.feet);
+  return reachM((p) => inside(deck.shape, p[0], p[1]), site.top, side, world.sources.config.walk.bodyWidthM);
+}
+
+/**
+ * The list of the drop (kit/02-SUBJECT.md, line 266; rule 2 of the addendum: as built at batch 14 "a drop off the
+ * broken end sets nothing off once the table has `crossing.water`"): after the pass he goes down the middle of the
+ * way, wades on along the path until the table has left the first state of the way's unit, comes back up the way
+ * onto the deck, and walks off the deck's end beside the way, on its left, between the way and the deck's side.
+ * It ends as many ticks after the set-back as two starts lie apart, or where he stands in the water with none.
+ */
+export function dropList(world: World, of: Animal): FreeList {
+  const site = siteOf(world);
+  const unit = site.way.id.split('.')[0];
+  const first = allStates(world.table).find((s) => s.unit === unit)?.id;
+  const past = (x: Driven): boolean => x.state.walker.table.at !== site.state && x.state.walker.table.at !== first;
+  const d = downAfterPass(world, of);
+  for (const p of site.path) if (past(d) || !d.to(p, false, past)) break;
+  if (!past(d)) throw new Error(`The free walkers: a walker who wades the path of \`${unit}\` after the pass never leaves its first state.`);
+  if (!(d.to(site.foot, false) && d.to(site.top, false))) throw new Error(`The free walkers: the way \`${site.way.id}\` is not free back up onto the deck.`);
+  const left: Plan = [-site.right[0], -site.right[1]];
+  const wayHalfM = site.edgeM + world.sources.config.walk.bodyWidthM / 2;
+  const beside = off(site.top, left, (wayHalfM + deckHalfM(world, of, left)) / 2);
+  const over = (x: Driven): boolean => x.setBackTick !== null || x.wet.inWater;
+  if (d.to(beside, false)) d.to(off(beside, site.along, apart(site.top, site.foot)), false, over);
+  d.stand(freeFigures(world).startsApartTicks);
+  return listOf(world, of, d, 'drop', 'drop', 'walk', '');
+}
+
+/**
+ * The lists behind the broken end and beside the causeway (rule 4), each made after the pass, from the foot of the
+ * way, wading. Each first wades two bodies on from the foot, clear of what stands beside it, then goes to where
+ * it starts (a list that does not come there is not made: it throws), then on toward its end until he is
+ * stopped, and presses on for the press of rule 4. On each side:
+ * `end`: a body's width beside the deck, "back from the foot of the way toward the landing".
+ * `strip`: outward along the edge of the bed behind the foot, half a body inside it, toward the strips of rule 3.
+ * (Rule 4 has "along z 39"; the near trunks stand on that line, and this one runs clear of them.)
+ * `beyond`: beside the unit after the way's, "toward the temple ... outside the head platform": in the middle of
+ * the water between the side of the bed that lies off the walk there and the first dry floor inward.
+ * The lists with his head low, and those of the two corners of the bed with no water over them, are not here yet.
+ */
+export function behindLists(world: World, of: Animal): FreeList[] {
+  const site = siteOf(world);
+  const figures = freeFigures(world);
+  const w = world.sources.config.walk;
+  const body = w.bodyWidthM;
+  const back: Plan = [-site.along[0], -site.along[1]];
+  // Further than he comes in the ticks he presses, at any gait.
+  const farM = figures.pressTicks * w.runSpeedMps * world.tickSeconds;
+  // The bed of the water at the foot: of the floors of the ground under it, seen from above, the lowest that no fall ends on.
+  const under = world.ground.floors.filter((f) => !f.fall && inside(f.shape, site.foot[0], site.foot[1]));
+  if (under.length === 0) throw new Error(`The free walkers: no floor of the ground lies under the foot of \`${site.way.id}\`.`);
+  const bed = under.reduce((a, b) => (topOf(b.shape) < topOf(a.shape) ? b : a));
+  const inBed = (p: Plan): boolean => inside(bed.shape, p[0], p[1]);
+  const go = (d: Driven, name: string, ...places: Plan[]): void => {
+    for (const p of places) if (!d.to(p, false)) throw new Error(`The free walkers: the list \`${name}\` does not come to [${p.join(', ')}], where it starts.`);
+  };
+  const pressOn = (d: Driven, toward: Plan): void => {
+    const to = off(planOf(d.state.walker.feet), toward, farM);
+    d.to(to, false);
+    d.press(to, figures.pressTicks);
+  };
+  // The bed's edges behind the foot and beyond it, and the bed off the walk that lies beyond.
+  const behindM = reachM(inBed, site.foot, back, body);
+  const beyondM = reachM(inBed, site.foot, site.along, body);
+  const over = off(site.foot, site.along, beyondM + body);
+  const beyond = bedsOff(world).find((b) => inside(b.shape, over[0], over[1]));
+  const ahead = off(site.foot, site.along, 2 * body);
+  const out: FreeList[] = [];
+  for (const [name, sign] of [['left', -1], ['right', 1]] as const) {
+    const side: Plan = [site.right[0] * sign, site.right[1] * sign];
+    const inward: Plan = [-side[0], -side[1]];
+    const besideM = deckHalfM(world, of, side) + body;
+
+    const end = downAfterPass(world, of);
+    go(end, `end/${name}`, ahead, off(ahead, side, besideM));
+    pressOn(end, back);
+    out.push(listOf(world, of, end, 'behind', 'press', 'walk', `end/${name}`));
+
+    const strip = downAfterPass(world, of);
+    go(strip, `strip/${name}`, ahead, off(ahead, side, besideM), off(off(site.foot, back, Math.max(0, behindM - body / 2)), side, besideM));
+    pressOn(strip, side);
+    out.push(listOf(world, of, strip, 'behind', 'press', 'walk', `strip/${name}`));
+
+    if (beyond) {
+      // From the side of that bed inward, as far as the ground has neither a floor over the bed nor a solid there.
+      const open = (p: Plan): boolean => inside(beyond.shape, p[0], p[1])
+        && !world.ground.floors.some((f) => topOf(f.shape) > topOf(bed.shape) + REACHED_M && inside(f.shape, p[0], p[1]))
+        && !world.ground.solids.some((s) => inside(s.shape, p[0], p[1]));
+      const outerM = reachM((p) => inside(beyond.shape, p[0], p[1]), over, side, body) - body / 2;
+      const outer = off(over, side, outerM);
+      const mid = off(outer, inward, open(outer) ? reachM(open, outer, inward, body) / 2 : 0);
+      // Abreast of that, a step short of the bed's far edge.
+      const acrossM = (mid[0] - site.foot[0]) * side[0] + (mid[1] - site.foot[1]) * side[1];
+      const d = downAfterPass(world, of);
+      go(d, `beyond/${name}`, ahead, off(off(site.foot, site.along, Math.max(0, beyondM - w.stepLengthM)), side, acrossM));
+      pressOn(d, site.along);
+      out.push(listOf(world, of, d, 'behind', 'press', 'walk', `beyond/${name}`));
+    }
+  }
   return out;
 }
 
