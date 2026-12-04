@@ -51,6 +51,23 @@ describe('the landing', () => {
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
   });
 
+  it('hands in the boat\'s floor as the one that moves and no floor of the ground, and leaves out of the ground every floor the config names under noFloor, still drawn', () => {
+    const ground = system.ground?.(sources);
+    if (ground === undefined) throw new Error('the landing hands in no ground');
+    const kept = new Set(ground.floors.map((floor) => floor.id));
+    // The boat's floor is a floor that moves (the glide) and no floor of the ground.
+    expect(kept.has(boatFloor(sources).id)).toBe(false);
+    expect(ground.floors.length).toBeGreaterThan(0);
+    // A floor the config names under `noFloor` of the unit's `build` (addendum 013, rule 3; `groundOf` in ../area.ts) is no floor of the ground and is drawn as before.
+    // Today the list is empty here: the landing's bed stays a floor of the walk for now (the lead's ruling of Dec 3, 2026, 9:48 PM MT), and this part runs over none.
+    const off = ((build as LandingBuild & { noFloor?: string[] }).noFloor ?? []).map((name) => partOf(UNIT, name));
+    const parts = new Set(standInsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((t) => t.part));
+    for (const id of off) {
+      expect(kept.has(id), id).toBe(false);
+      expect(parts.has(id), id).toBe(true);
+    }
+  });
+
   it('keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in', () => {
     expect(tools.length).toBeGreaterThan(0);
     for (const stateId of wayStates()) {

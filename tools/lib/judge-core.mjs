@@ -11,18 +11,31 @@ export const besideNone = (view) => !view.beside || String(view.beside).toLowerC
  * not this still's record and says nothing of it. Returns { standIn, says, still }: standIn true or false only where
  * the record says so in `drawn.standIn`, and null where nothing is known (no record, another file's record, or a
  * record without that word: a still is never taken for "no stand-in" by silence); `says` is the line that tells
- * which; still { view, state: { preset, tick } | null, tick } or null.
+ * which; still { view, state: { preset, tick } | null, tick, tickAsked, ofState } or null.
+ * `refuse` is null, or the line of why the still is put beside no picture (the lead's ruling of 3:37 PM MT, Dec 3,
+ * 2026): a still of a view of the world is judged only where its own record says `view.ofState` is true, that is,
+ * drawn in the state the view names. One drawn at a tick asked for (`npm run still -- --tick <n>`) is a working
+ * still; a record of a view without the word was written before the word and is drawn again. A still with no
+ * record of its own, or one that is no view of the world, is not refused here: it says UNKNOWN as before.
  */
 export function stillSays(record, sha256) {
-  if (!record || typeof record !== 'object') return { standIn: null, says: 'UNKNOWN: no record of the still lies beside it', still: null };
-  if (typeof record.sha256 === 'string' && record.sha256 !== sha256) return { standIn: null, says: 'UNKNOWN: the record beside the still names another file (another sha256)', still: null };
+  if (!record || typeof record !== 'object') return { standIn: null, says: 'UNKNOWN: no record of the still lies beside it', still: null, refuse: null };
+  if (typeof record.sha256 === 'string' && record.sha256 !== sha256) return { standIn: null, says: 'UNKNOWN: the record beside the still names another file (another sha256)', still: null, refuse: null };
   const state = record.view?.state;
   const whole = state && typeof state.preset === 'string' && Number.isInteger(state.tick);
   const standIn = typeof record.drawn?.standIn === 'boolean' ? record.drawn.standIn : null;
+  const ofView = record.view && typeof record.view === 'object';
+  const ofState = ofView && typeof record.view.ofState === 'boolean' ? record.view.ofState : null;
+  const tickAsked = ofView && Number.isInteger(record.view.tickAsked) ? record.view.tickAsked : null;
+  const named = whole ? `the preset ${state.preset} at tick ${state.tick}` : 'not in its record';
+  let refuse = null;
+  if (ofView && ofState === false) refuse = `the still is a working one, by its own record: it was drawn at tick ${Number.isInteger(record.view.tick) ? record.view.tick : String(tickAsked)}, the tick asked for, and the state its view names is ${named}. A working still is never the judged one and is put beside no picture. Draw the view without --tick.`;
+  else if (ofView && ofState !== true) refuse = `the record of the still does not say that it was drawn in the state its view names (no view.ofState): it was written before that word. Draw the still again (npm run still -- --scene <scene> --view ${String(record.view.id ?? '<view>')}).`;
   return {
+    refuse,
     standIn,
     says: standIn === null ? 'UNKNOWN: the record beside the still does not say whether it is a stand-in (no drawn.standIn)' : (standIn ? 'the still is a stand-in, by its own record' : 'the still is no stand-in, by its own record'),
-    still: { view: record.view?.id ?? record.drawn?.view ?? null, state: whole ? { preset: state.preset, tick: state.tick } : null, tick: Number.isInteger(record.drawn?.tick) ? record.drawn.tick : null },
+    still: { view: record.view?.id ?? record.drawn?.view ?? null, state: whole ? { preset: state.preset, tick: state.tick } : null, tick: Number.isInteger(record.drawn?.tick) ? record.drawn.tick : null, tickAsked, ofState },
   };
 }
 
@@ -93,6 +106,36 @@ export function packFolder(config, unit, round) {
  * Where `npm run keep` copies a file: { to, record }. Throws when the folder is none of tools.keep.folders, when it
  * is one git ignores (`ignored` is a list of path prefixes), or when the file is over repo.maxFileMb.
  */
+/** The word a still's name carries for a tick that was asked for, as `npm run still` writes it. */
+export const tickWord = (tick) => `-tick-${tick}`;
+
+/** Where the record of an output may lie beside it: "<file>.json", "<file without its ending>.json" (as `npm run still` writes it), or "record.json" in its folder. */
+export function recordsBeside(file) {
+  const folder = file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '.';
+  return [...new Set([`${file}.json`, `${file.replace(/\.[^./]+$/, '')}.json`, `${folder}/record.json`])].filter((path) => path !== file);
+}
+
+/**
+ * What the record of a still says of its view, as { id, tick, tickAsked, ofState, working }; null where the record
+ * is of no view. `working` is true where the record itself says the still was not drawn in the state its view
+ * names (the lead's ruling of Dec 3, 2026, 7:19 PM MT): such a still is kept and packed as what it is.
+ */
+export function stillViewOf(record) {
+  const view = record && typeof record === 'object' && record.view && typeof record.view === 'object' ? record.view : null;
+  if (!view) return null;
+  const ofState = typeof view.ofState === 'boolean' ? view.ofState : null;
+  return { id: typeof view.id === 'string' ? view.id : null, tick: Number.isInteger(view.tick) ? view.tick : null, tickAsked: Number.isInteger(view.tickAsked) ? view.tickAsked : null, ofState, working: ofState === false };
+}
+
+/**
+ * Why `npm run keep` refuses a name, or null: a still whose record does not say that it was drawn in the state its
+ * view names keeps the tick it was asked for in its name, so a working still never lies under the name of a judged one.
+ */
+export function keptNameFault(view, name) {
+  if (!view || view.ofState === true || view.tickAsked === null || String(name).includes(tickWord(view.tickAsked))) return null;
+  return `the name ${name} drops the tick: the still is of the view ${view.id ?? '(not named)'} at tick ${view.tickAsked}, the tick asked for, and its record does not say that this is the state the view names (view.ofState is ${view.ofState === null ? 'not there' : 'false'}). A working still never lies under the name of a judged one: keep it under a name that holds "${tickWord(view.tickAsked)}", or give no --name`;
+}
+
 export function keepPlan(config, { file, to, name, bytes, ignored = [] }) {
   const folders = config.tools?.keep?.folders;
   if (!Array.isArray(folders) || folders.length === 0) throw new Error('config/showcase.json does not hold tools.keep.folders');

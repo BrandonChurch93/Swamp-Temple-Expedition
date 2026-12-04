@@ -29,7 +29,9 @@ export function runCompare(config, { view, key, still, number, full = false, nam
   // Phase 3 holds that state against views.<view>.state.
   let beside = null;
   try { beside = JSON.parse(readFileSync(rootPath(still.replace(/\.png$/i, '.json')), 'utf8')); } catch { beside = null; }
-  const { standIn, says: standInSays, still: stillOf } = stillSays(beside, sha256OfFile(rootPath(still)));
+  const { standIn, says: standInSays, still: stillOf, refuse } = stillSays(beside, sha256OfFile(rootPath(still)));
+  // A working still (drawn at a tick asked for, not in the state its view names) is put beside no picture.
+  if (refuse) throw new Error(`${still}: ${refuse} Nothing is written.`);
   const own = names ?? (view ? compareNames(plan) : ['the build', `the picture: ${key}`]);
   const bandNames = names || !standIn ? own : [`${own[0]}, a stand-in`, ...own.slice(1)];
   if (bandNames.length !== shown.length) throw new Error(`--names gives ${bandNames.length} name(s) for ${shown.length} pictures`);

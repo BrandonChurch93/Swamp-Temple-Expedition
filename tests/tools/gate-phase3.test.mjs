@@ -45,7 +45,7 @@ const placed = placedViews(config);
 const keepFolder = `${config.tools.keep.folders[0]}/keep/phase-3`;
 const keptFile = (id) => `${keepFolder}/compare-${id}.png`;
 const stateOf = (id) => ({ preset: config.views[id].state.preset, tick: config.views[id].state.tick });
-const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}`, still = { view: id, state: stateOf(id), tick: stateOf(id).tick } } = {}) => JSON.stringify({
+const keptRecord = (id, { standInStill = false, beside = config.keys[config.views[id].beside].sha256, sha = `sha-of:png of ${id}`, still = { view: id, state: stateOf(id), tick: stateOf(id).tick, tickAsked: null, ofState: true } } = {}) => JSON.stringify({
   tool: 'keep', kept: keptFile(id), sha256: sha,
   madeWith: { file: `out/work/compare/compare-${id}.png.json`, record: { tool: 'compare', view: id, unit, standIn: standInStill, still, sha256: sha, pictures: [{ what: 'still', sha256: 'a' }, { what: config.views[id].beside, sha256: beside }] } },
 });
@@ -172,6 +172,9 @@ describe('comparison images committed', () => {
     expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: null } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('does not say') });
     expect(statusOf(repo({ more: keptFiles({ [first]: { still: null } }) }), line)).toBe(FAIL);
     expect(statusOf(repo({ more: keptFiles({ [first]: { still: { view: 'another.view', state: want } } }) }), line)).toBe(FAIL);
+    // Only a still whose record says it was drawn in the state its view names is judged: a working still and one from before that word are not.
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: want, tick: want.tick, tickAsked: want.tick + 3, ofState: false } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('a working still, never the judged one') });
+    expect(lineOf(repo({ more: keptFiles({ [first]: { still: { view: first, state: want, tick: want.tick } } }) }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('drawn before that word') });
     expect(lineOf(repo(), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`the preset ${want.preset} at tick ${want.tick}`) });
   });
   it('fails where a view of the look sample names no state, and where the two name two states: the stills are taken at one tick', () => {
@@ -315,6 +318,14 @@ describe('the REVIEW block of the stop, with no stand-in', () => {
     const ctx = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.water`, state: standIn, mark: null }] }) } });
     expect(lineOf(ctx, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.water`) });
     expect(lineOf(ctx, block)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('never shows a stand-in') });
+  });
+  it('passes over a row that carries the mark of an ended part, in the look sample and among the other units (addendum 012, rule 7)', () => {
+    const gone = { state: standIn, mark: parts.endedMark, ended: { addendum: '012-an-ended-part.md', rule: 7, commit: 'abc1234' } };
+    const ctx = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, ...gone }], others: [partRow('another', { mark }), { id: 'another.web', ...gone }] }) } });
+    expect(lineOf(ctx, none)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`none of the 1 parts of \`${unit}\``) });
+    // The same row without the mark is a stand-in that still stands, and fails.
+    const still = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, state: standIn, mark: null }] }) } });
+    expect(lineOf(still, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.web`) });
   });
   it('fails on a stand-in among the parts of other units built for the frames of the stop, and waits while none carries the mark', () => {
     expect(lineOf(repo({ more: { [parts.register]: register({ others: [partRow('another', { mark, state: standIn })] }) } }), none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('another.body') });

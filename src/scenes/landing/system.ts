@@ -83,6 +83,8 @@ export function bowPoint(sources: WalkSources): Vec3 {
 
 export const system: System<LandingSlot> = {
   name: UNIT,
+  // The bed under the water stays a floor of the walk for now (the lead's ruling of Dec 3, 2026, 9:48 PM MT: the page reads a preset's floor off the
+  // ground's floors alone, and the boat's floor is one that moves). `groundOf` in ../area.ts leaves a floor out where the unit's `build` names it under `noFloor`.
   ground: (sources) => groundOf(sources, UNIT),
   // The boat glides in where the walk begins at the table's first state and is no set-back's (the walk rides it
   // on the same word: src/walk/state.ts, makeState).

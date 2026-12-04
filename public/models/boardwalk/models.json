@@ -66,8 +66,8 @@
     "dock-and-boardwalk-wood",
     "swamp-trunk-bark"
    ],
-   "triangles": 2376,
-   "bytes": 203680
+   "triangles": 2076,
+   "bytes": 143632
   },
   {
    "part": "boardwalk.hanging-moss",
@@ -118,7 +118,7 @@
    "part": "boardwalk.reeds",
    "file": "reeds.glb",
    "materials": [
-    "fern"
+    "reed"
    ],
    "triangles": 6048,
    "bytes": 424916
