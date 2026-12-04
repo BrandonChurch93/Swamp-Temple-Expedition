@@ -395,12 +395,84 @@
         "files": [
           "src/scenes/roots/draw.ts"
         ]
+      },
+      "mark": "ended",
+      "ended": {
+        "addendum": "012-the-fallen-branch-a-close-view-an-ended-part.md",
+        "rule": 7,
+        "commit": "1dac84b"
       }
     },
     {
       "id": "roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower",
       "name": "STAND-IN to the wall: Webs across the far end, as far as Right wall, lower",
       "method": "The hands and the tools",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      },
+      "mark": "ended",
+      "ended": {
+        "addendum": "012-the-fallen-branch-a-close-view-an-ended-part.md",
+        "rule": 7,
+        "commit": "1dac84b"
+      }
+    },
+    {
+      "id": "roots.strands-down-the-left-wall",
+      "name": "Strands down the left wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.strands-down-the-right-wall",
+      "name": "Strands down the right wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.strands-twisting-into-one-trunk-at-the-pier",
+      "name": "Strands twisting into one trunk at the pier",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.clinging-roots-on-the-left-wall",
+      "name": "Clinging roots on the left wall",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "src/scenes/roots/draw.ts"
+        ]
+      }
+    },
+    {
+      "id": "roots.loose-strands-before-the-pier",
+      "name": "Loose strands before the pier",
+      "method": "The places",
       "state": "stand-in",
       "madeOf": {
         "by": "stand-in",

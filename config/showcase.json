@@ -718,7 +718,11 @@
         "S07",
         "S08"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "models": "public/models/roots/models.json",
+        "modelsNote": "The table of the unit's built models, from the root of the repo (src/scenes/roots/dressing.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/roots/RECIPE.md names. A path, no number. The build's starting number (addendum 005, rule 23), set by the builder of src/scenes/roots/ on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2)."
+      }
     },
     "flooded": {
       "name": "The flooded room",
