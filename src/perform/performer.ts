@@ -16,6 +16,18 @@ import { Stream } from '../core/random.ts';
 import { apart, bowed, clamp, driftOf, eased, glide, less, lengthOf, plus, times, toward, wrap } from './motion.ts';
 import { buildOf, type PerformBuild } from './numbers.ts';
 
+/** By this much, in metres, a thing's circle lies further than the least gap before the thing is passed by unmeasured: far over any rounding of the sum, far under any gap that is asked. */
+const ROUND_SPARE_M = 1e-6;
+
+/** For each shape, in order: the middle (x, z) and the radius of a circle of the plan that holds it whole, its top and its bottom. */
+function roundOf(shapes: readonly Shape[]): Float64Array {
+  const out = new Float64Array(shapes.length * 5);
+  shapes.forEach((s, i) => {
+    out.set([s.centre[0], s.centre[2], s.kind === 'round' ? s.radiusM : Math.hypot(s.size[0], s.size[2]) / 2, topOf(s), bottomOf(s)], i * 5);
+  });
+  return out;
+}
+
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -98,6 +110,14 @@ export class Performer {
   private readonly hands: Record<HandName, Hand>;
   /** The solid things of a tick, kept for that tick; and where his feet stood at the tick before. */
   private solidsTick = -1; private solidsKept: Shape[] = [];
+  /**
+   * For each of those solid things five numbers, in its order: the middle of a circle of the plan that holds it
+   * whole (x, z), that circle's radius, its top and its bottom. The gap to a thing is never less than the gap to
+   * its circle, so a thing whose circle already lies further than the least gap found is not measured: the same
+   * gap is found, sooner. The things that stand still are measured once; and the things that move, once a state.
+   */
+  private solidsRound: Float64Array = new Float64Array(0); private stillSolids: Shape[] | null = null; private stillRound: Float64Array = new Float64Array(0);
+  private movingOfState: WorldState | null = null; private movingKept: ReturnType<typeof movingOf> = [];
   private feetWas: Vec3 | null = null;
   private readonly headDrift: ((s: number) => number)[];
   private readonly paceDrift: ((s: number) => number)[];
@@ -173,7 +193,7 @@ export class Performer {
   /** True where water stands over the floor at a point of the plan. */
   wetAt(x: number, z: number): boolean {
     const floor = floorAt(this.world.ground, x, z);
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     return floor !== null && waters.some((w) => inside(w.shape, x, z) && topOf(w.shape) > floor);
   }
 
@@ -181,7 +201,7 @@ export class Performer {
   surfaceAt(x: number, z: number): number | null {
     const floor = floorAt(this.world.ground, x, z);
     if (floor === null) return null;
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z) && topOf(w.shape) > floor).map((w) => topOf(w.shape));
     return tops.length > 0 ? Math.max(...tops) : null;
   }
@@ -221,7 +241,7 @@ export class Performer {
 
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */
   openWaterAt(x: number, z: number): number | null {
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     const tops = waters.filter((w) => inside(w.shape, x, z)).map((w) => topOf(w.shape));
     if (tops.length === 0) return null;
     const top = Math.max(...tops);
@@ -232,19 +252,39 @@ export class Performer {
   /** The solid things as they stand at this tick. */
   solids(): Shape[] {
     if (this.solidsTick !== this.state.tick) {
-      this.solidsKept = [...this.world.ground.solids.map((s) => s.shape), ...movingOf(this.world, this.state).flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape))];
+      if (this.stillSolids === null) { this.stillSolids = this.world.ground.solids.map((s) => s.shape); this.stillRound = roundOf(this.stillSolids); }
+      const moved = this.moving().flatMap((m) => m.moving.shapes.filter((s) => s.solid).map((s) => s.shape));
+      this.solidsKept = [...this.stillSolids, ...moved];
+      this.solidsRound = new Float64Array(this.solidsKept.length * 5);
+      this.solidsRound.set(this.stillRound);
+      this.solidsRound.set(roundOf(moved), this.stillRound.length);
       this.solidsTick = this.state.tick;
     }
     return this.solidsKept;
   }
 
-  /** How far a point of the world is from the nearest solid thing: under 0 inside one, by as much as its nearest side is away. */
-  gapAt(at: Vec3): number {
-    let least = Infinity;
-    for (const s of this.solids()) {
-      const up = Math.max(0, at[1] - topOf(s), bottomOf(s) - at[1]);
+  /** What moves in the world at this state, as the walk reads it (src/walk/state.ts): read once for a state, however often a tick asks. */
+  private moving(): ReturnType<typeof movingOf> {
+    if (this.movingOfState !== this.state) { this.movingKept = movingOf(this.world, this.state); this.movingOfState = this.state; }
+    return this.movingKept;
+  }
+
+  /**
+   * How far a point of the world is from the nearest solid thing: under 0 inside one, by as much as its nearest side is away.
+   * With `most`, a number over 0, a gap of `most` or more is given as `most`: the asker needs no more, and the things further off are passed by.
+   */
+  gapAt(at: Vec3, most = Infinity): number {
+    let least = most;
+    const all = this.solids();
+    const round = this.solidsRound;
+    for (let i = 0; i < all.length; i += 1) {
+      const k = i * 5;
+      const up = Math.max(0, at[1] - round[k + 3], round[k + 4] - at[1]);
       if (up >= least) continue;
-      const flat = gapOrDepth(s, at[0], at[2]);
+      // Its circle further off than the least gap, and by more than any rounding: the thing itself is further still.
+      const dx = at[0] - round[k]; const dz = at[2] - round[k + 1]; const far = round[k + 2] + least + ROUND_SPARE_M;
+      if (dx * dx + dz * dz >= far * far) continue;
+      const flat = gapOrDepth(all[i], at[0], at[2]);
       least = Math.min(least, up > 0 ? Math.hypot(Math.max(0, flat), up) : flat);
     }
     return least;
@@ -252,7 +292,7 @@ export class Performer {
 
   /** The highest surface of the waters over a point of the plan, whether it stands over the floor there or under it. */
   private waterTopAt(x: number, z: number): number | null {
-    const waters = [...this.world.ground.waters, ...movingOf(this.world, this.state).flatMap((m) => m.moving.waters)];
+    const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
     let top: number | null = null;
     for (const w of waters) if (inside(w.shape, x, z) && (top === null || topOf(w.shape) > top)) top = topOf(w.shape);
     return top;
@@ -269,7 +309,7 @@ export class Performer {
     const w = this.state.walker;
     const half = cfg.bodyWidthM / 2;
     const body = { riseM: cfg.build.stepRiseM, headM: w.head.p[1] - w.feet[1] };
-    const moving = movingOf(this.world, this.state);
+    const moving = this.moving();
     // Only what lies within his reach of this tick is read.
     const close = (s: Shape): boolean => gapTo(s, w.feet[0], w.feet[2]) <= within + half;
     const floors = [...this.world.ground.floors, ...moving.flatMap((m) => m.moving.floors)].filter((x) => close(x.shape));
@@ -437,11 +477,14 @@ export class Performer {
     const lead = this.n.handSettleSeconds / this.dt;
     const went: [number, number] = this.feetWas ? [feet[0] - this.feetWas[0], feet[2] - this.feetWas[2]] : [0, 0];
     // Where the place is now, and where his steps and his turn carry it half way and all the way through that time.
-    let gap = Infinity;
+    // A gap of what he keeps or more asks nothing of the hand: no gap is measured further than that, nor further
+    // than the least found so far while that is over 0. (Inside a thing each place is measured whole, as before:
+    // a gap asked for only up to a depth would pass by the very thing he is in.)
+    let gap = keeps;
     for (const share of [0, 1 / 2, 1]) {
       for (const high of [0, 1 / 2, 1]) {
         const place = this.outOfRig([at[0], at[1] + (handY - at[1]) * high, at[2]], turnDeg * (1 + lead * share));
-        gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share]));
+        gap = Math.min(gap, this.gapAt([place[0] + went[0] * lead * share, place[1], place[2] + went[1] * lead * share], gap > 0 ? gap : keeps));
       }
     }
     // The two hands carried in keep clear of each other: never nearer the middle than their own clearance asks.
@@ -464,7 +507,7 @@ export class Performer {
     else if (this.holding === null || this.holding.id !== carried) this.holding = { id: carried, from: this.state.tick };
 
     // A floor that moves under his feet carries what he walks to with it: the points of his way are places on that floor.
-    const under = movingOf(this.world, this.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
+    const under = this.moving().flatMap((m) => m.moving.floors).find((f) => inside(f.shape, w.feet[0], w.feet[2]));
     if (under && this.carriedBy !== null && this.carriedBy.id === under.id) {
       const [dx, dz] = [under.shape.centre[0] - this.carriedBy.at[0], under.shape.centre[2] - this.carriedBy.at[1]];
       if (dx !== 0 || dz !== 0) {
