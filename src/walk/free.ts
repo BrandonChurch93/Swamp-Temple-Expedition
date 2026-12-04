@@ -261,7 +261,7 @@ export class Driven {
   firstDownTick: number | null = null;
   firstWetTick: number | null = null;
   setBackTick: number | null = null;
-  private readonly still: TickInputs;
+  private still: TickInputs;
 
   constructor(private readonly world: World, public state: WorldState) {
     this.still = stillInputs(world);
@@ -281,6 +281,11 @@ export class Driven {
 
   stand(ticks: number): void {
     for (let i = 0; i < ticks; i++) this.step(this.still);
+  }
+
+  /** From here on he holds his head so high over his feet. */
+  lower(headM: number): void {
+    this.still = { ...this.still, head: { ...this.still.head, p: [this.still.head.p[0], headM, this.still.head.p[2]] } };
   }
 
   /** Toward a place for so many ticks, whether he comes nearer or not. */
@@ -607,7 +612,10 @@ export function dropList(world: World, of: Animal): FreeList {
  * (Rule 4 has "along z 39"; the near trunks stand on that line, and this one runs clear of them.)
  * `beyond`: beside the unit after the way's, "toward the temple ... outside the head platform": in the middle of
  * the water between the side of the bed that lies off the walk there and the first dry floor inward.
- * The lists with his head low, and those of the two corners of the bed with no water over them, are not here yet.
+ * `under`, one list, on the left: "One goes at the deck's end with his head lower than 1.40 m over his feet". He
+ * comes along the bed's edge from beside the deck, lowers his head under the bound of rule 4 by the rise of a
+ * step, goes in under the deck's side, between the way and the side, and presses back from there.
+ * The lists of the two corners of the bed with no water over them are not here yet.
  */
 export function behindLists(world: World, of: Animal): FreeList[] {
   const site = siteOf(world);
@@ -651,6 +659,18 @@ export function behindLists(world: World, of: Animal): FreeList[] {
     go(strip, `strip/${name}`, ahead, off(ahead, side, besideM), off(off(site.foot, back, Math.max(0, behindM - body / 2)), side, besideM));
     pressOn(strip, side);
     out.push(listOf(world, of, strip, 'behind', 'press', 'walk', `strip/${name}`));
+
+    if (sign < 0) {
+      const low = figures.headBelowM - w.build.stepRiseM;
+      if (!(low > 0)) throw new Error(`The free walkers: \`walk.build.freeWalkers.headBelowM\` less a step's rise is ${low}; above zero is wanted.`);
+      const edge = off(site.foot, back, Math.max(0, behindM - body / 2));
+      const under = downAfterPass(world, of);
+      go(under, `under/${name}`, ahead, off(ahead, side, besideM), off(edge, side, besideM));
+      under.lower(low);
+      go(under, `under/${name}`, off(edge, side, (site.edgeM + body / 2 + deckHalfM(world, of, side)) / 2));
+      pressOn(under, back);
+      out.push(listOf(world, of, under, 'behind', 'press', 'walk', `under/${name}`));
+    }
 
     if (beyond) {
       // From the side of that bed inward, as far as the ground has neither a floor over the bed nor a solid there.

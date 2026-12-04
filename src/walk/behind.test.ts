@@ -9,7 +9,7 @@
 // The beds, a part of the Sixth test of rule 4: "In no list of this file ... do a walker's feet stand on a bed at
 // z over 40, at z 4 to under 20, or in the strips of rule 3." Its two broken copies stand in this file: "a bed
 // behind the broken end that is his floor; the bed beside the causeway as his floor", each a world in which the
-// key `noFloor` of that unit names nothing. The lists of the boat, of the escape, of the lowered head and of the
+// key `noFloor` of that unit names nothing. The lists of the boat, of the escape and of the
 // two corners with no water are not built yet, and this file says nothing of them.
 //
 // The bed under the landing (the lead's note of Dec 3, 2026, 9:48 PM MT, point 1: the key comes back with a test):
@@ -94,9 +94,14 @@ describe('the drop off the broken end', () => {
 });
 
 describe('the lists behind the broken end and beside the causeway', () => {
-  it('are two of each kind, one on each side, and each presses on for the press of rule 4 at its end', () => {
+  it('are two of each kind, one on each side, and one under the deck with his head low, and each presses on for the press of rule 4 at its end', () => {
     expect(beds.length).toBeGreaterThan(0);
-    expect(lists.map((l) => l.name.split('/walk/')[0]).sort()).toEqual(['end', 'strip', 'beyond'].flatMap((k) => ['left', 'right'].map((s) => `behind/press/${k}/${s}`)).sort());
+    expect(lists.map((l) => l.name.split('/walk/')[0]).sort()).toEqual([...['end', 'strip', 'beyond'].flatMap((k) => ['left', 'right'].map((s) => `behind/press/${k}/${s}`)), 'behind/press/under/left'].sort());
+    // "With his head lower than 1.40 m over his feet": the one under the deck, for the whole of its press; the others stand upright.
+    for (const list of lists) {
+      const low = list.inputs.slice(-figures.pressTicks).every((i) => i.head.p[1] < figures.headBelowM);
+      expect(low, list.name).toBe(list.name.includes('/under/'));
+    }
     for (const list of lists) {
       expect(list.firstWetTick, list.name).not.toBeNull();
       expect(list.setBackTick, list.name).toBeNull();
@@ -118,7 +123,7 @@ describe('the lists behind the broken end and beside the causeway', () => {
     }
   });
 
-  it('fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end and of the strips stand on it', () => {
+  it('fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end, of the strips and under the deck stand on it', () => {
     const bed = bedOf(areas[wayAt - 1].unit);
     expect(bed).toBeDefined();
     const broken = withBeds(bed!.unit);
