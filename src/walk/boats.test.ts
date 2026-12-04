@@ -13,13 +13,20 @@
 // `noFloorIn` of the unit's `build`): "In the escape they come onto the crossing's bed at no tick", with the lists
 // that press off the flight beside the boat before he boards, down to its last step. Its broken copy stands in
 // this file: "the crossing's bed as his floor in the escape", a world in which the key names nothing.
+//
+// The lists of the escape leave the performer's list at a tick (rule 4: "A list may follow the performer's list up
+// to a tick and leave it there"; the lead's ruling of Dec 4, 2026, 12:39 AM MT): this file follows his whole take
+// once, to the tick the table takes the boarding, keeps the state `leavesHere` of ./boats.ts last held for, and
+// hands it to the lists and to every playing of them. No state is made for them.
 // No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
+import { buildOf } from '../perform/numbers.ts';
+import { perform } from '../perform/take.ts';
 import { boarding, boatOf } from '../scenes/escape/system.ts';
 import type { Shape, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
-import { boatLists, deckUnder, flightLists, glideIn, rideLists, rideSite, type Ride } from './boats.ts';
+import { boatLists, deckUnder, flightLists, glideIn, leavesHere, rideLists, rideSite, type Ride } from './boats.ts';
 import { freeFigures, playFree, type FreeList } from './free.ts';
 import { inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
@@ -39,8 +46,32 @@ const landing = boatLists(world);
 const told = boarding(sources, world.table);
 const ride: Ride = { from: told.from, carried: told.carried, line: boatOf(sources).line };
 const site = rideSite(world, ride);
-const out = rideLists(world, ride);
-const flight = flightLists(world, ride);
+
+/** The performer's list followed once, to the tick the table takes the boarding: the last state of it at which a list of the escape may leave it. */
+function followed(): { from: WorldState; onTheFlight: WorldState } {
+  let kept: WorldState | null = null;
+  let last: WorldState | null = null;
+  const boardedNow = new Error('the table has taken the boarding');
+  try {
+    perform(world, buildOf(world).wholeTake, sources.config.seed, (_was, _inputs, state) => {
+      if (leavesHere(world, ride, state)) kept = state;
+      if (ride.carried.includes(state.walker.table.at)) throw boardedNow;
+      last = state;
+    });
+  } catch (e) {
+    if (e !== boardedNow) throw e;
+  }
+  if (kept === null || last === null) throw new Error(`The boats' test: in the performer's whole take no tick stands in \`${ride.from}\` with his feet on the land before the flight.`);
+  return { from: kept, onTheFlight: last };
+}
+
+/** His state at the tick the lists leave his list at, and his last before the table takes the boarding: down the flight, for the broken copy. */
+const { from, onTheFlight } = followed();
+const out = rideLists(world, ride, from);
+const flight = flightLists(world, ride, from);
+
+/** Plays a list: one that leaves the performer's list, from his state at that tick. */
+const play = (w: World, list: FreeList, each: (state: WorldState) => void): WorldState => playFree(w, list, each, list.leavesAtTick === undefined ? undefined : from);
 
 /** The floors of the layout that the config marks as no floor in the states of other units: each with its units. */
 const marked: { name: string; units: string[]; shape: Shape }[] = sources.layout.areas.flatMap((area) => {
@@ -62,7 +93,7 @@ function unmarked(): World {
 function onMarked(w: World, list: FreeList): string[] {
   const faults: string[] = [];
   const unitOf = new Map(allStates(w.table).map((s) => [s.id, s.unit]));
-  playFree(w, list, (s) => {
+  play(w, list, (s) => {
     const [x, y, z] = s.walker.feet;
     const held = (shape: Shape): boolean => Math.abs(topOf(shape) - y) <= REACHED_M && inside(shape, x, z);
     for (const m of marked) {
@@ -78,7 +109,7 @@ function ridden(w: World, list: FreeList): { firstOn: number | null; off: number
   const states: WorldState[] = [];
   let firstOn: number | null = null;
   const off: number[] = [];
-  playFree(w, list, (s) => {
+  play(w, list, (s) => {
     states.push(s);
     const on = deckUnder(w, s) !== undefined;
     if (on && firstOn === null) firstOn = s.tick;
@@ -131,36 +162,58 @@ describe('the lists on the boat at the landing', () => {
 });
 
 describe('the lists on the boat in the escape', () => {
-  it('are eight, each made on land in the state he boards from, and each boards: the table takes the boarding with his feet on the deck', () => {
+  it('are eight, each leaves the performer\'s list on the land in the state he boards from, and each boards: the table takes the boarding with his feet on the deck', () => {
     expect(out.map((l) => l.name).length).toBe(8);
     expect(new Set(out.map((l) => l.name)).size).toBe(8);
-    const made = makeState(world, site.seed, site.unit, site.put);
-    expect(made.walker.table.at).toBe(ride.from);
-    expect(deckUnder(world, made)).toBeUndefined();
-    expect(onGround(world, made)).toBe(true);
+    expect(from.tick).toBeGreaterThan(0);
+    expect(from.walker.table.at).toBe(ride.from);
+    expect(deckUnder(world, from)).toBeUndefined();
+    expect(onGround(world, from)).toBe(true);
+    // The last point of the way on land: he stands at its height, within a step of it.
+    expect(from.walker.feet[1]).toBe(site.land[1]);
+    expect(Math.hypot(from.walker.feet[0] - site.land[0], from.walker.feet[2] - site.land[2])).toBeLessThanOrEqual(sources.config.walk.stepLengthM);
+    for (const list of [...out, ...flight]) expect(list.leavesAtTick, list.name).toBe(from.tick);
+  });
+
+  it('are played from his state at the tick they name, and from nothing else: from a preset, or from his state at another tick, each is refused', () => {
+    expect(onTheFlight.tick).toBeGreaterThan(from.tick);
+    for (const list of [...out, ...flight]) {
+      expect(() => playFree(world, list, () => {}), list.name).toThrow();
+      expect(() => playFree(world, list, () => {}, makeState(world, list.seed, list.preset)), list.name).toThrow();
+      expect(() => playFree(world, list, () => {}, onTheFlight), list.name).toThrow();
+    }
+  });
+
+  it('fail on the broken copy that leaves his list down the flight: his last state before the boarding is none to leave it at, and no list is made of it', () => {
+    expect(onTheFlight.walker.table.at).toBe(ride.from);
+    expect(onTheFlight.walker.feet[1]).toBeLessThan(site.land[1]);
+    expect(leavesHere(world, ride, onTheFlight)).toBe(false);
+    expect(() => rideLists(world, ride, onTheFlight)).toThrow();
+    expect(() => flightLists(world, ride, onTheFlight)).toThrow();
   });
 
   it('keep his feet on its deck from the tick the table takes the boarding to the end of its line and through the press after it: its edge is shut on every side for the whole ride', () => {
     for (const list of out) {
       const played = ridden(world, list);
-      const boardedAt = played.states.find((s) => ride.carried.includes(s.walker.table.at))?.tick;
-      expect(boardedAt, list.name).toBeDefined();
+      const at = played.states.findIndex((s) => ride.carried.includes(s.walker.table.at));
+      expect(at, list.name).toBeGreaterThan(0);
+      const boardedAt = played.states[at].tick;
       expect(played.firstOn, list.name).not.toBeNull();
-      expect(played.firstOn!, list.name).toBeLessThanOrEqual(boardedAt!);
-      expect(played.off.filter((t) => t >= boardedAt!), list.name).toEqual([]);
+      expect(played.firstOn!, list.name).toBeLessThanOrEqual(boardedAt);
+      expect(played.off.filter((t) => t >= boardedAt), list.name).toEqual([]);
       // The boat went the whole of its line under him, and he pressed on at its end.
-      const [first, last] = [deckUnder(world, played.states[boardedAt! - 1])!, deckUnder(world, played.states[played.states.length - 1])!];
+      const [first, last] = [deckUnder(world, played.states[at - 1])!, deckUnder(world, played.states[played.states.length - 1])!];
       expect(Math.hypot(last.shape.centre[0] - first.shape.centre[0] - site.endBy[0], last.shape.centre[2] - first.shape.centre[2] - site.endBy[1]), list.name).toBeLessThan(REACHED_M);
       const pressed = played.states.slice(-figures.pressTicks);
       expect(pressed.every((s) => { const c = deckUnder(world, s)!.shape.centre; return c[0] === last.shape.centre[0] && c[2] === last.shape.centre[2]; }), list.name).toBe(true);
-      expect(list.inputs.slice(boardedAt!).every((i) => Math.hypot(i.move.forward, i.move.right) > 0), list.name).toBe(true);
+      expect(list.inputs.slice(at).every((i) => Math.hypot(i.move.forward, i.move.right) > 0), list.name).toBe(true);
       expect(list.setBackTick, list.name).toBeNull();
     }
   });
 
   it('leave the side at the flight open until the table takes the boarding: with his feet on the deck and the boat at its place he steps back off onto the land', () => {
     const still = stillInputs(world);
-    let state = makeState(world, site.seed, site.unit, site.put);
+    let state = from;
     const back: readonly [number, number] = [state.walker.feet[0], state.walker.feet[2]];
     const toward = (s: WorldState, p: readonly [number, number]): WorldState => stepState(world, s, { ...still, move: moveToward(world, s, still, p, 1, false) }).state;
     // Onto the deck: the first tick his feet stand on it. The table has not taken the boarding then.
@@ -190,7 +243,7 @@ describe('the crossing\'s bed in the escape', () => {
     for (const list of flight) {
       expect(onMarked(world, list), list.name).toEqual([]);
       const states: WorldState[] = [];
-      playFree(world, list, (s) => states.push(s));
+      play(world, list, (s) => states.push(s));
       expect(states.every((s) => s.walker.table.at === ride.from), list.name).toBe(true);
       expect(states.every((s) => onGround(world, s)), list.name).toBe(true);
       const pressed = states.slice(-figures.pressTicks);

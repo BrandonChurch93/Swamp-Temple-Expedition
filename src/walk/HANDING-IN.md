@@ -78,6 +78,6 @@ The walk itself reports only the goings that name no thing (point 5) and the dan
 - `words.ts`: `wordsPlace(numbers, thing, eyes, atShutWay)`, where the words of a dropped thing stand.
 - `logline.ts`: `logRunOf(sources)`, `swingAt(swing, log, seconds)`, `logShape(log, spikeReachM, acrossM)`: the swing and
   the shape that `logs.test.ts` passes. It takes the unit's own logs once a system hands in a `touch` shape in the log run.
-- `state.ts`: `slotOf`, `floorAt`, `makeWorld`, `makeState`, `stepState`; `testworld.ts` for a floor to test on. `free.ts` (addendum 013): `wetOf(world, walker)`, in the water or on the way down, read from his feet; `passLists(world, { passNow, line })`, `crossingLists` and `playFree(world, list, each)`: the lists of free walkers, each a preset, a seed and its inputs tick by tick.
+- `state.ts`: `slotOf`, `floorAt`, `makeWorld`, `makeState`, `stepState`; `testworld.ts` for a floor to test on. `free.ts` (addendum 013): `wetOf(world, walker)`, in the water or on the way down, read from his feet; `passLists(world, { passNow, line })`, `crossingLists` and `playFree(world, list, each, from)`: the lists of free walkers, each a preset, a seed and its inputs tick by tick; one that leaves the performer's list names the tick (`leavesAtTick`) and is played from his state at it (`from`).
 
 The keys of the config your folder reads go into your own `config-paths.ts` (`src/core/draw.ts`, its head comment).
