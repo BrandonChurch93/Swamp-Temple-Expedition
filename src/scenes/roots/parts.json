@@ -537,12 +537,19 @@
       "id": "roots.murals-on-the-right-wall",
       "name": "Murals on the right wall",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/roots/murals-on-the-right-wall.glb",
+          "public/models/roots/models.json",
           "src/scenes/roots/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "aedaf530",
+          "path": "pipeline/blender/roots/build.py"
+        }
       }
     },
     {
