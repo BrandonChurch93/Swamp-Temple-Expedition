@@ -1,0 +1,46 @@
+{
+  "note": "The numbers of sheets.py, each the builder's starting number of Dec 3, 2026, set by eye beside the alligator's sheet (T-F of keys) and tuned by looking at the working render; none is measured on a picture.",
+  "tiles": {
+    "alligator-hide": {
+      "from": "alligator-hide.generated.png",
+      "sizePx": 1024,
+      "sizePxNote": "The side of the colour sheet in pixels. The picture shows about 0.4 m of skin: 1024 px is 2.6 px a millimetre.",
+      "reliefSizePx": 1024,
+      "pictureM": 0.4,
+      "pictureMNote": "How much skin the whole picture shows along one side, in metres: what the picture was asked to show. The size of the tile on the body follows from it and from the part that is cut (sheets.json, tileM), and the UVs of the alligator's bake count in that (pipeline/blender/alligator/proportions.json, uv.tileM, on agent/creatures-bake).",
+      "window01": 0.42,
+      "window01Note": "The side of the part the tile is cut from, as a share of the picture's side, before it is set to a whole count of rows of scales: the even field of square scales about the middle. The round scales toward the picture's borders stay out: laid side by side the two kinds made bands (the lead's note of Dec 3, 2026, 10:50 AM MT).",
+      "windowMid01": [
+        0.5,
+        0.5
+      ],
+      "windowMid01Note": "The middle of that part in the picture, across and down, as shares of its side.",
+      "stepEnds01": [
+        0.012,
+        0.09
+      ],
+      "stepEnds01Note": "The least and the most a row of scales may lie from the next, as shares of the picture's side: between them the script finds the step by laying the picture over itself.",
+      "agreeStrip01": 0.008,
+      "agreeEveryPx": 3,
+      "agreeNote": "agreeStrip01: the width of the strip, as a share of the side, on which the cut's two edges are compared; agreeEveryPx: how many pixels lie between two places tried.",
+      "lift": 1.3,
+      "liftNote": "How much brighter the colour is made. MEASURED on Dec 3, 2026: the darkest fifth of T-F, the animal, reads 71.6 of 255 in the mean, the picture 52.7; the sheet is the skin's own colour without light, and the look tints it (config/look.json on agent/look, surfaces.byName).",
+      "seamBand01": 0.06,
+      "seamBand01Note": "The share of the side, at each edge, over which the picture is laid over its own middle so that it repeats.",
+      "flatten01": 0.85,
+      "flatten01Note": "How much of the slow change of brightness across the picture is taken out, so that no patch shows when the sheet repeats.",
+      "slowPx01": 0.125,
+      "slowPx01Note": "The width of what counts as slow, as a share of the side.",
+      "grainPx01": 0.02,
+      "grainPx01Note": "The width of a scale's relief, as a share of the side: brightness is counted as height only up to this width.",
+      "smoothPx": 0.8,
+      "ends01": [
+        0.005,
+        0.995
+      ],
+      "ends01Note": "The shares of the heights that become the deepest (0) and the highest (1).",
+      "reliefM": 0.004,
+      "reliefMNote": "The depth of the relief the normal map is made for, in metres."
+    }
+  }
+}

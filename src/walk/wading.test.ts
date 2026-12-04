@@ -6,10 +6,11 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import type { Moving, System, World } from './contract.ts';
+import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { readWalkSources } from './sources-node.ts';
 import type { WalkSources } from './sources.ts';
 import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
-import { flatFloor } from './testworld.ts';
+import { flatFloor, spot } from './testworld.ts';
 import { speedInWaterMps } from './timing.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
@@ -97,4 +98,61 @@ describe('the speed of a walker whom water comes up on, and goes down from', () 
       expect(mostChange(g.speed)).toBeCloseTo(fall, 9);
     });
   }
+});
+
+// The walk's own driver (./drive.ts) ends a go on its place: its last step is as short as the way that is left, by
+// the speed the walk gives him where he stands. In water shallower than the full depth that is no longer the wading
+// speed, and a driver that still reckons with it steps past the place and back, for as long as he runs.
+describe('a go that ends in shallow water', () => {
+  /** The test's own: water that stands a quarter of the full depth over the floor, and a place this far ahead, in metres. */
+  const SHALLOW_M = cfg.walk.build.wadeFullDepthM / 4;
+  const AHEAD_M = 1;
+  const pond: System<{ idle: true }> = {
+    name: 'pond',
+    ground: () => ({ ...flatFloor({ x: base.p[0], y: base.p[1], z: base.p[2] }, SIDE_M), waters: [{ id: 'test pond', shape: { kind: 'box', centre: [base.p[0], base.p[1] + SHALLOW_M / 2, base.p[2]], size: [SIDE_M, SHALLOW_M, SIDE_M], turnYDeg: 0 } }] }),
+    make: () => ({ idle: true }),
+    step: (slot) => slot,
+  };
+  const world = makeWorld(sources, [pond]);
+  const place = spot(base, AHEAD_M, 0);
+  const bound = Math.ceil((2 * AHEAD_M / cfg.walk.wadeSpeedMps) * hz);
+
+  /** He runs to the place. `old` is the broken copy: the last step reckoned with the wading speed, as before the ruling. */
+  function runsTo(old: boolean): { reachedAt: number; wentAway: number } {
+    const still = stillInputs(world);
+    let state = makeState(world, cfg.seed, PRESET);
+    let wentAway = 0;
+    for (let t = 1; t <= bound; t += 1) {
+      const away = awayFrom(state, place);
+      if (away <= REACHED_M) return { reachedAt: t - 1, wentAway };
+      let move = moveToward(world, state, still, place, 1, true);
+      if (old) {
+        const part = Math.min(1, away / (speedInWaterMps(world, cfg.walk.runSpeedMps, state.walker.depthM) * world.tickSeconds));
+        const oldPart = Math.min(1, away / (cfg.walk.wadeSpeedMps * world.tickSeconds));
+        move = { ...move, forward: (move.forward * oldPart) / part, right: (move.right * oldPart) / part };
+      }
+      state = stepState(world, state, { ...still, move }).state;
+      if (awayFrom(state, place) > away) wentAway += 1;
+    }
+    return { reachedAt: -1, wentAway };
+  }
+
+  it('he stands in water, shallower than the full depth, all the way', () => {
+    const state = stepState(world, makeState(world, cfg.seed, PRESET), stillInputs(world)).state;
+    expect(state.walker.depthM).toBeCloseTo(SHALLOW_M, 9);
+    expect(speedInWaterMps(world, cfg.walk.runSpeedMps, state.walker.depthM)).toBeGreaterThan(cfg.walk.wadeSpeedMps);
+  });
+
+  it('ends on the place, sooner than the wading speed would take him there, and never steps away from it', () => {
+    const went = runsTo(false);
+    expect(went.reachedAt).toBeGreaterThan(0);
+    expect(went.reachedAt).toBeLessThan(Math.ceil((AHEAD_M / cfg.walk.wadeSpeedMps) * hz));
+    expect(went.wentAway).toBe(0);
+  });
+
+  it('a broken copy: a last step reckoned with the wading speed takes him past the place, and he does not end on it', () => {
+    const went = runsTo(true);
+    expect(went.reachedAt).toBe(-1);
+    expect(went.wentAway).toBeGreaterThan(0);
+  });
 });

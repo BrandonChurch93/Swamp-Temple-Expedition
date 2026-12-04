@@ -10,7 +10,7 @@ export interface LayoutSolid {
   /** A thing that swings: the axis it lies along, its length along it, and how far it travels to each side. */
   axis?: string; length?: number; travel?: number[];
 }
-export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[] }[]; bounds?: { min: number[]; max: number[] } }
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
 export interface InventoryMechanism { name: string; areas: string[] }
 /** A cue of the sound list (elevenlabs.list.file). */

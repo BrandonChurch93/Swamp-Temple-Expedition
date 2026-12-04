@@ -7,7 +7,7 @@ import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
 import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
-import { MODEL_WORD, RIG_WORD, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, VIEW_CAMERAS, VIEW_STATE, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -28,9 +28,10 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
     : undefined;
   const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0], reading) as FolderDrawing];
   // `rig` in the address adds the small rig. `rig=told` hands its slot to the seam as a rig that moves by itself,
-  // as the site does for a creature's folder; any other word draws it as a thing like any other.
+  // as the site does for a creature's folder; any other word draws it as a thing like any other. `rig=model` adds
+  // no small rig and hands the seam the slot of the built model as such a rig: a rig's part may be a built model.
   const rig = address.get(RIG_WORD.key);
-  if (rig !== null && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
+  if (rig !== null && rig !== RIG_WORD.model && !none) drawings.push(smallRig(Object.keys(config.units)[0]) as FolderDrawing);
   // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
   const model = address.get(MODEL_WORD.key);
   if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node), address.get(MODEL_WORD.bones)) as FolderDrawing);
@@ -42,5 +43,5 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   const { states, statesWithout } = readViews(stated === null ? {} : { views: { [view]: { state: { preset, tick: Number(tick) } } } }, null);
   const { cameras, without } = address.has(VIEW_CAMERAS) ? viewCameras : { cameras: {}, without: {} };
   const views = address.has(VIEW_CAMERAS) || stated !== null ? { cameras, without, states, statesWithout } : null;
-  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : [], look, views);
+  return seamFrom(smallSources(sources), [smallSystem(sources.cues[0].id)], drawings, config, rig === RIG_WORD.told ? [SMALL_RIG.slot] : rig === RIG_WORD.model ? [SMALL_MODEL.slot] : [], look, views);
 }

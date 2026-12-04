@@ -23,7 +23,7 @@ import { serveDist } from '../../tools/lib/serve.mjs';
 import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
-import { WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { LOOK_MARK, LOOK_WORD, PART_WORD, WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
 import { MAKE_LOOK } from '../../src/core/look-hook.ts';
 import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
@@ -959,12 +959,15 @@ describe('the world on the page', () => {
       expect(got.state.standIn).toBe(false);
     } else expect(got.notBuilt.things).toBeUndefined();
     // The rigs that move by themselves: where a creature's folder holds a drawing, the site names the parts of it to
-    // the drawer, each one a part that stands in the picture, and the rooms' and the hands' parts are not among them.
+    // the drawer, each one a part that stands in the picture as a stand-in or as a built model, and the rooms' and the
+    // hands' parts are not among them.
     const creatures = rootPath('src', 'creatures');
     const rigFolders = readdirSync(creatures, { withFileTypes: true }).filter((entry) => entry.isDirectory() && existsSync(join(creatures, entry.name, 'draw.ts')));
     expect(got.scene.rigParts.length > 0).toBe(rigFolders.length > 0);
-    expect(got.scene.rigParts.filter((part) => !got.scene.standInParts.includes(part))).toEqual([]);
-    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(got.scene.standInParts.length);
+    // A rig's part is a stand-in's or a built model's (the lead's ruling of 11:18 AM MT, Dec 3, 2026: a rig's part may be a built model).
+    const partsDrawn = [...new Set([...got.scene.standInParts, ...got.scene.modelParts])];
+    expect(got.scene.rigParts.filter((part) => !partsDrawn.includes(part))).toEqual([]);
+    if (got.world.drawings.length > rigFolders.length) expect(got.scene.rigParts.length).toBeLessThan(partsDrawn.length);
     expect(got.state.tick).toBe(30);
     expect(got.state.walker.head.p.length).toBe(3);
     expect(got.state.preset).toBe(START_PRESET);
@@ -1138,6 +1141,85 @@ describe('the world on the page', () => {
     expect(other.record.part.ownPixels).toBeUndefined();
   });
 
+  test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
+    const view = Object.keys(CONFIG.views)[0];
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (v) => {
+        const record = await window.showcase.still(v);
+        return { record, things: window.showcase.testscene.pieces().things };
+      }, view);
+      return { ...got, said };
+    };
+    const turned = ([x, y, z, w], [vx, vy, vz]) => {
+      const [tx, ty, tz] = [2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)];
+      return [vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx)];
+    };
+    const bare = await draw({});
+    // The smallest thing of the small world that is one box: its corners are plain from the list the picture is drawn from.
+    const boxes = bare.things.filter((t) => t.is === 'standin' && t.shape.kind === 'box' && bare.things.filter((o) => o.part === t.part).length === 1);
+    const [thing] = boxes.sort((a, b) => Math.hypot(...a.shape.size) - Math.hypot(...b.shape.size));
+    const corners = [];
+    for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) corners.push(turned(thing.pose.q, [(a * thing.shape.size[0]) / 2, (b * thing.shape.size[1]) / 2, (c * thing.shape.size[2]) / 2]).map((v, i) => v + thing.pose.p[i]));
+    // The part's ball: around the box, along the world's axes, that holds every corner.
+    const [low, high] = [[0, 1, 2].map((i) => Math.min(...corners.map((c) => c[i]))), [0, 1, 2].map((i) => Math.max(...corners.map((c) => c[i])))];
+    const middle = low.map((v, i) => (v + high[i]) / 2);
+    const radiusM = Math.hypot(...high.map((v, i) => v - low[i])) / 2;
+    const away = (p) => Math.hypot(...p.map((v, i) => v - middle[i]));
+    const eyes = bare.record.drawnFrom;
+    const half = (eyes.viewHeightDegrees * Math.PI) / 360;
+    const fitsFromM = radiusM / Math.sin(half);
+    // The small world's own premise: the walker's eyes stand farther from the box than the box fills the picture from.
+    expect(away(eyes.p)).toBeGreaterThan(fitsFromM);
+
+    // The part alone, with no mark of a look: the view whole, from the same camera as with no part.
+    const whole = await draw({ [PART_WORD]: thing.part });
+    expect(whole.record.look).toBeUndefined();
+    expect(whole.record.drawnFrom).toEqual(eyes);
+    expect(whole.record.part).toMatchObject({ id: thing.part, inList: true });
+
+    // The part and the mark of a look, as `npm run look -- --part` gives them.
+    const look = await draw({ [PART_WORD]: thing.part, [LOOK_WORD]: LOOK_MARK });
+    expect(look.record.look).toMatchObject({ part: thing.part, drawn: true, moved: true, turned: true, from: 'the walker\'s eyes' });
+    expect(look.record.look.radiusM).toBeCloseTo(radiusM, 5);
+    for (const i of [0, 1, 2]) expect(look.record.look.middle[i]).toBeCloseTo(middle[i], 5);
+    const from = look.record.drawnFrom;
+    // The same height of view, from where the part's ball just fills the picture's height, on the line from the eyes to the part.
+    expect(from.viewHeightDegrees).toBeCloseTo(eyes.viewHeightDegrees, 9);
+    expect(away(from.p)).toBeCloseTo(fitsFromM, 5);
+    const line = (p) => p.map((v, i) => (middle[i] - v) / away(p));
+    const along = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    expect(along(line(from.p), line(eyes.p))).toBeCloseTo(1, 9);
+    // It looks at the part's middle: a camera looks along its own -z.
+    expect(along(turned(from.q, [0, 0, -1]), line(from.p))).toBeCloseTo(1, 9);
+    // Every corner of the box falls inside the picture, and more of the picture is the part's own than in the whole view.
+    const inverse = [-from.q[0], -from.q[1], -from.q[2], from.q[3]];
+    for (const corner of corners) {
+      const c = turned(inverse, corner.map((v, i) => v - from.p[i]));
+      expect(c[2]).toBeLessThan(0);
+      expect(Math.abs(c[1] / (-c[2] * Math.tan(half)))).toBeLessThan(1);
+      expect(Math.abs(c[0] / (-c[2] * Math.tan(half) * (look.record.width / look.record.height)))).toBeLessThan(1);
+    }
+    expect(look.record.part.ownPixels).toBeGreaterThan(whole.record.part.ownPixels);
+    expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
+    // The view, its state and the walker are the view's own: a look moves the camera of one still and nothing else.
+    expect(look.record.view).toBe(view);
+    expect(look.record.tick).toBe(whole.record.tick);
+
+    // A word that is no part of the list: the view whole, and the record says why.
+    const none = await draw({ [PART_WORD]: `${thing.part}-no-such-part`, [LOOK_WORD]: LOOK_MARK });
+    expect(none.record.look).toMatchObject({ drawn: false });
+    expect(none.record.look.why).toMatch(/draws nothing of this part/);
+    expect(none.record.drawnFrom).toEqual(eyes);
+    // A part that lies around the camera (the walker stands inside its ball): the view whole, and the record says why.
+    const around = bare.things.find((t) => t.is === 'standin' && t.shape.kind === 'floor');
+    const wide = await draw({ [PART_WORD]: around.part, [LOOK_WORD]: LOOK_MARK });
+    expect(wide.record.look).toMatchObject({ part: around.part, drawn: true, moved: false, turned: false });
+    expect(wide.record.look.why).toMatch(/inside the part's ball/);
+    expect(wide.record.drawnFrom).toEqual(eyes);
+    for (const got of [bare, whole, look, none, wide]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
   test('a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -1169,6 +1251,18 @@ describe('the world on the page', () => {
     expect(lit.record.drawCalls).toBe(bare.record.drawCalls + 1);
     expect(lit.record.triangles).toBe(bare.record.triangles + 2);
     expect(lit.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    // The page names the parts that stand in the picture as built models, apart from the stand-ins' parts.
+    expect(lit.scene.modelParts).toEqual([SMALL_MODEL.part]);
+    expect(bare.scene.modelParts).toEqual([]);
+    expect(lit.scene.standInParts).not.toContain(SMALL_MODEL.part);
+    // A rig that moves by itself may hand in a built model for its part (the lead's ruling of 11:18 AM MT, Dec 3, 2026):
+    // the page names the part as a rig's and as a built model's, and the model is drawn as the model it is, pixel for pixel.
+    const rigged = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome, [RIG_WORD.key]: RIG_WORD.model });
+    expect(rigged.scene.rigParts).toEqual([SMALL_MODEL.part]);
+    expect(rigged.scene.modelParts).toEqual([SMALL_MODEL.part]);
+    expect(rigged.scene.modelsDrawn).toEqual(lit.scene.modelsDrawn);
+    expect(rigged.rgb.equals(lit.rgb)).toBe(true);
+    expect(lit.scene.rigParts).toEqual([]);
     // Where the picture changed is where the sheet stands: a good share of the picture, and not the whole of it.
     const changed = [];
     for (let i = 0; i < lit.rgb.length; i += 3) if (lit.rgb[i] !== bare.rgb[i] || lit.rgb[i + 1] !== bare.rgb[i + 1] || lit.rgb[i + 2] !== bare.rgb[i + 2]) changed.push(i);

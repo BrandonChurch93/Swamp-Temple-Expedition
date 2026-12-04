@@ -1,0 +1,76 @@
+{
+ "note": "What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file's own bytes. No path of a file stands here: the paths are the config's, hands.build.toolModels.",
+ "frameNote": "metres, +y up. The machete: its length along -z (the hand's forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file. boxM is the box of a file in that frame: its least and its greatest [x, y, z].",
+ "things": {
+  "blade": {
+   "nodes": [
+    "machete"
+   ],
+   "materials": [
+    "machete-steel",
+    "tool-grip-wood",
+    "tool-brass",
+    "tool-copper",
+    "sheath-leather"
+   ],
+   "boxM": {
+    "min": [
+     -0.01673,
+     -0.059505,
+     -0.52
+    ],
+    "max": [
+     0.01673,
+     0.029,
+     0.087762
+    ]
+   }
+  },
+  "sheath": {
+   "nodes": [
+    "sheath"
+   ],
+   "materials": [
+    "sheath-leather",
+    "tool-brass"
+   ],
+   "boxM": {
+    "min": [
+     -0.038367,
+     -0.07308,
+     -0.477886
+    ],
+    "max": [
+     0.011091,
+     0.034734,
+     0.086907
+    ]
+   }
+  },
+  "light": {
+   "nodes": [
+    "lantern",
+    "lantern-flame"
+   ],
+   "materials": [
+    "lantern-tin",
+    "tool-brass",
+    "lantern-glass",
+    "rusted-tin",
+    "lantern-flame"
+   ],
+   "boxM": {
+    "min": [
+     -0.0912,
+     -0.3,
+     -0.072
+    ],
+    "max": [
+     0.12016,
+     0.00394,
+     0.072
+    ]
+   }
+  }
+ }
+}
