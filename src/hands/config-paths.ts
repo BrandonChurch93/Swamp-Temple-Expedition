@@ -3,11 +3,12 @@
 // carries it whole. This file imports nothing and exports one constant. The table of the walk, which the hands
 // read their things and the numbers of `messages` from, is made from the paths that src/walk/config-paths.ts
 // lists; the hand of each thing and the words of the messages are read here too, and so are named here too.
-// The unit of the hands is named by one key of it, as the walk names the other units: every thing the hands draw
-// carries the unit, and the page holds it to the units of the config it carries.
+// The unit of the hands is named by one key of it, the one the hands read: the table of the unit's built files
+// (`units.hands.build.models`), to whose folder the hands hold their files and which the look asks for by that
+// key. Every thing the hands draw carries the unit, and the page holds it to the units of the config it carries.
 // ./config-paths.test.ts holds this list to what the hands' code reads.
 export const configPaths: readonly string[] = [
-  'units.hands.area',
+  'units.hands.build.models',
   'hands.build',
   'hands.items.machete.hand',
   'hands.items.lantern.hand',

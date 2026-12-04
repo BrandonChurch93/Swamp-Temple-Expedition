@@ -6,6 +6,7 @@ import { mountainTime } from './config.mjs';
 import { makeRecord, sha256Of, writeJson, freeDiskGb } from './record.mjs';
 import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
+import { siteAge, newerWords } from './site-age.mjs';
 import { LOOK_COLUMNS, csvLine, parseLooks, lookAllowed, unitOfPart, roundOfUnit, lookFile } from './look-core.mjs';
 
 const isThing = (value) => value !== null && typeof value === 'object';
@@ -66,6 +67,13 @@ export async function runLook({ flags, config, root, capture, read }) {
   const free = freeDiskGb(root);
   const tight = free !== null && free < config.work.freeDiskGb;
 
+  // A look draws the built site as it lies. Where a file the build reads is newer than the site, the look
+  // would show the code of before and still be counted: so it is refused, and the build comes first.
+  const site = siteAge(root, config);
+  if (site && site.newer.length > 0) {
+    return stop(`nothing drawn and nothing counted: the built site (${site.page}, built ${site.builtAt}) is older than ${site.newer.length} of the files it is built from: ${newerWords(site.newer)}. Run: npm run build, then the look again.`);
+  }
+
   let session = null; let still = null;
   try {
     session = await capture.module.openShowcase({ mode: 'capture', width, height, tier: LOOK_TIER, query: { part, look: '1' } });
@@ -96,6 +104,7 @@ export async function runLook({ flags, config, root, capture, read }) {
     drawn: true, judged: false, part, unit, round, look: count.next, of: limit, view, tier: LOOK_TIER, samples: config.tiers[LOOK_TIER].samples,
     format: { width, height }, diagnostic, seconds, sha256, file, freeDiskGb: free, drawnBy: capture.standIn ? `a stand-in (${capture.path})` : capture.path,
     sceneStandIn: standsIn, drew, engine,
+    site: site ? { page: site.page, builtAt: site.builtAt, inputs: site.inputs, newer: site.newer.length } : null,
   });
   writeJson(at(file.replace(/\.png$/, '.json')), record);
   if (!existsSync(at(LOOK_LOG))) { mkdirSync(dirname(at(LOOK_LOG)), { recursive: true }); writeFileSync(at(LOOK_LOG), `${csvLine(LOOK_COLUMNS)}\n`); }
@@ -105,6 +114,7 @@ export async function runLook({ flags, config, root, capture, read }) {
   return { code: 0, record, lines: [
     `look: ${part} (${unit}), round ${round}, look ${count.next} of ${limit}: ${view} at ${width}x${height}, the ${LOOK_TIER} tier${diagnostic ? `, the diagnostic view ${diagnostic} (flat colour: read it by code, do not open it)` : ''}, ${seconds} s. ${file}`,
     ...(standsIn ? [`look: STAND-IN. ${drew.note ? drew.note : `The engine drew a stand-in scene${drew.standsInFor ? ` in place of the view ${drew.standsInFor}, which is not built` : ''}.`} It shows nothing of the part ${part} yet, and it still counts as a look.`] : []),
+    ...(site ? [`look: drawn from the site as built ${site.builtAt}; none of the ${site.inputs} files it is built from is newer.`] : []),
     ...(tight ? [`look: the disk has ${free} GB free, under work.freeDiskGb (${config.work.freeDiskGb}). This look is one small file and was drawn; no long render should start here.`] : []),
     `look: ${left === 0 ? `that was the last look of ${part} in round ${round}` : `${left} left for ${part} in round ${round}`}. A look is never a judged view.${capture.standIn ? ' Drawn by a stand-in, not by the engine.' : ''}`,
   ] };

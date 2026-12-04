@@ -16,7 +16,7 @@ import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
 
-interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] } }
+interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number } }
 const SKINS = skin.hands as Record<Side, SkinOfSide>;
 
 /** The side of the body a hand is on. */
@@ -105,6 +105,29 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
   const back = turnedBy([0, 0, n.handSizeM[2] / 2], part.pose.q);
   return { p: [part.pose.p[0] + back[0], part.pose.p[1] + back[1], part.pose.p[2] + back[2]], q: [part.pose.q[0], part.pose.q[1], part.pose.q[2], part.pose.q[3]] };
+}
+
+const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
+
+/**
+ * Where the far end of a hand's forearm stands at this tick, in the world: the points of the skin round the end
+ * and its middle last, as the file's maker wrote them (./skin.json, `arm`), carried by the bones that carry the
+ * forearm as this tick sets them and by the wrist's pose. The walker never sees the end of his own arm:
+ * ./arm.test.ts holds these points outside his view at every tick of the whole take.
+ */
+export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
+  const side = sideOfHand(hand);
+  const arm = SKINS[side].arm;
+  const bones = bonesOf(side, curlOf(world, slot, hand));
+  // The turn of the forearm from where it lies at rest: each bone's turn in its parent's frame, the first bone's first.
+  const now = arm.bones.reduce<Quat>((q, name) => quatTimes(q, bones[name].q), [0, 0, 0, 1]);
+  const rest = arm.bones.reduce<Quat>((q, name) => quatTimes(q, arm.rest[name] as unknown as Quat), [0, 0, 0, 1]);
+  const turn = quatTimes(now, back(rest));
+  const pose = skinPose(world, slot, hand);
+  return arm.end.map((point): Vec3 => {
+    const at = turnedBy(turnedBy(point as unknown as Vec3, turn), pose.q);
+    return [pose.p[0] + at[0], pose.p[1] + at[1], pose.p[2] + at[2]];
+  });
 }
 
 /** A hand as a thing to draw: its skin's file at the wrist's pose, every bone set from the state. */

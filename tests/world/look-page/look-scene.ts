@@ -19,6 +19,7 @@ import { gatherSystems } from '../../../src/walk/systems.ts';
 import { facts } from './look-facts.ts';
 import { readLook } from '../../../src/world/look.ts';
 import { LIGHT_VIEW, OutsideLook, type Worn } from '../../../src/world/outside.ts';
+import { shoreFeet } from '../../../src/world/shore.ts';
 
 /** The one diagnostic view the look draws: a light group alone. */
 export const TESTSCENE_DIAGNOSTICS: readonly string[] = [LIGHT_VIEW];
@@ -131,6 +132,7 @@ export function createTestScene(seed: number, _numbers: unknown): OutsideLook {
   const scene = new OutsideLook({
     seed, look, groups: { sun, sky, lantern }, directionToSun: facts.directionToSun, waterY: facts.waterY, covers: box, around: facts.around,
     roundSides: config.engine.standInRoundSidesCount, exposure: look.exposure.byArea[first.area],
+    shore: shoreFeet(facts.shoreLayout, look.water.weedShoreUnderM, look.water.weedShoreRiseM),
   });
   // From a view's camera: the place of the carried light and of the rings on the water, by the tests' own numbers.
   const dress = (camera: { p: readonly number[]; lookAt: readonly number[] }, lit: boolean) => {
