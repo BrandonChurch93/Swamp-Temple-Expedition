@@ -15,6 +15,16 @@
    "bytes": 2032276
   },
   {
+   "part": "gate.giant-tree-on-the-roof-front-trunk",
+   "file": "giant-tree-on-the-roof-front-trunk.glb",
+   "materials": [
+    "canopy-leaf",
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 48600,
+   "bytes": 4550376
+  },
+  {
    "part": "gate.hanging-moss",
    "file": "hanging-moss.glb",
    "materials": [

@@ -4,15 +4,17 @@ Written Dec 3, 2026, 5:25 PM MT, by `scenes_near_builder`. `kit/06-ASSETS.md`, B
 
 ## What it is
 
-The lead's ruling of Dec 3, 2026, 4:52 PM MT (note n1700, point 2): "Roots over the top, hanging moss from bare limbs, more trunks in the fog and the far canopy move no point and no solid of the layout: they are dressing of the gate's unit, built by script as the boardwalk's is, and judged in boardwalk.look beside LOOK, its far end, side by side and unmarked." The roof tree's foot and fork are not built here: they are with the manager.
+The lead's ruling of Dec 3, 2026, 4:52 PM MT (note n1700, point 2): "Roots over the top, hanging moss from bare limbs, more trunks in the fog and the far canopy move no point and no solid of the layout: they are dressing of the gate's unit, built by script as the boardwalk's is, and judged in boardwalk.look beside LOOK, its far end, side by side and unmarked." The roof tree's foot and fork were then with the manager.
 
 The dressing stands for no thing of `world/layout.json`. It is drawn (`src/scenes/gate/draw.ts`) and it is no floor and no solid: it stops nobody.
+
+The roof tree itself came with the lead's note of Dec 3, 2026, 5:28 PM MT, on the manager's ruling of 5:04 PM MT: "the roof tree forks low and bears leaves of its own"; "The layout's cylinder is its solid, not its shape." Its model stands under the part id of the layout's thing, `gate.giant-tree-on-the-roof-front-trunk`, and the scene draws it in the place of that thing's grey stand-in. The cylinder stays the walk's solid: nothing of the walk reads the model.
 
 ## Where the script lies
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-near-bake`, commit `65d0dec`
+- branch `agent/scenes-near-bake`, commit `8e17755` (the roof tree, written 5:45 PM MT; the six files of the dressing are those of `65d0dec`, byte for byte)
 - `pipeline/blender/gate/build.py`: the script. It reads the boardwalk's script (`pipeline/blender/boardwalk/build.py`, which bakes only when it is run as the script) as a module, for the shapes, the tubes, the cards and the writer of sheets.
 - `pipeline/blender/gate/shapes.json`: every shape number the script uses, each the build's starting number, set by eye beside `LOOK`.
 
@@ -52,6 +54,16 @@ Each `.glb` is binary glTF 2.0, not packed, no map inside, in the frame of `worl
 - The far canopy: pale lumpy masses of leaf behind and beside the temple, shells without leaf cards (a first take).
 - The trunks and limbs wear `swamp-trunk-bark` by name and no sheet of their own here: the boardwalk's three bark sheets are not laid in the repo twice (`shapes.json`, `sheetsLaid`).
 
+- `giant-tree-on-the-roof-front-trunk.glb`: part `gate.giant-tree-on-the-roof-front-trunk`, 48,600 triangles, 4,550,376 bytes, sha256 `87db43018c886a0f0149d666b63d7605d6194d7572b393c7d787a6fff1875675`; it wears `pale-root-bark-of-the-temple-tree` and `canopy-leaf`. Take 2 of the tree. MEASURED (5:45 PM MT): two runs at `8e17755` wrote the same bytes for all 9 files, and the six files of the dressing kept the bytes they had at `65d0dec`.
+
+## The roof tree
+
+- From the layout, by code: its place (the cylinder's axis), its thickness at the roof line (the cylinder's width), its foot (the cylinder's foot) and its top (the cylinder's top).
+- CHOSEN inside the manager's words (`shapes.json`, `roofTree`): 5 flanges ("4 to 6 big flanges", from `S05`), the longest reaching twice the trunk's radius at the roof line, the first straight to the front; the fork 2.0 m over the roof line ("about 1.6 to 2.4 m", from `LOOK` and `S04`); 5 limbs ("3 to 6 limbs").
+- CHOSEN, no picture shows it: the top (a dome that ends at the layout's top of the tree) and the crown's radius, 5.6 m (ESTIMATED by eye from `LOOK`, unmarked, then widened once). The leaves' underside at the trunk stays under y 8.8.
+- The leaves are the flat leaf pieces of the heart tree's crown, take 6 (`scenes_far_builder`, `pipeline/blender/heart/build.py` and `shapes.json` on `agent/scenes-far-bake` at `c58d7b0`, its mail of 5:34 PM MT): one lozenge of two triangles a piece, in sprays on thin twigs, with the same numbers; only the rings of sprays stand lower and closer, for the dense crown `LOOK` has from the fork up. Both crowns are of one kind.
+- Not built: moss on its limbs; a sheet for the leaves (`canopy-leaf` is the name the kit lacks).
+
 ## What these files are not
 
-They are shapes. The surfaces, the light, the fog and the water are `look_builder`'s (`src/world/`). The roof tree itself, its foot and its fork, is still the layout's grey box.
+They are shapes. The surfaces, the light, the fog and the water are `look_builder`'s (`src/world/`).
