@@ -258,6 +258,11 @@ export class AreaBuilder {
     return row;
   }
 
+  /** Marks rows of a mechanism whose change comes after the act that sets them off: their cues are the unit's system's to give, when it happens. */
+  later(...rows: MechanismRow[]): void {
+    for (const r of rows) r.cuesLater = true;
+  }
+
   /** The seconds a change of this area's unit takes, as the unit's own numbers in the config have them, by their key there. */
   unitSeconds(key: (typeof UNIT_SECONDS)[number]): number {
     const found = this.t.times().takes.find((x) => x.unit === this.rows.unit && x.key === key);
