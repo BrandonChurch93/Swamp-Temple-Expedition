@@ -1,20 +1,26 @@
 # Report of look_builder: the round of the lead's note n2450
 
-Written 12:32:02 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
+Written 1:03:48 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 
 ## The head offered
 
-- The head offered is the commit of `agent/look` that the four ran on; the mail names it, and the section below does once the four have ended. It holds, over the green head 00c435d9 (which lies in batch 25): 2facec5a (the roof's number), 59e4f60b (the wake), ec6966f0 (the head's stone), c3d8d265 (the wake softer), 36441a38 (the trunk's tint), the still of `roots.test` with its record, this file, and `main` merged.
+- MEASURED. The head offered is `agent/look` a4d55ced074ead3046ee7e57887df029a6ce1589: the four ran alone on it. It holds `main` ce78d205 (batch 25). Over the green head 00c435d9 (which lies in batch 25) it holds: 2facec5a (the roof's number), 59e4f60b (the wake), ec6966f0 (the head's stone), c3d8d265 (the wake softer), 36441a38 (the trunk's tint), and 1f5ad26e (the still of `roots.test` with its record, and this file as first written).
+- The commit that wrote these lines came after the four. It changes this file only and merges `main`, which had moved by `kit/PROGRESS.md` and `kit/CLOCK.json` alone; the four did not run on it.
 - It is offered as a set of two with the head's take v92 (`agent/hero` e56d5645), for batch 26, as the note's point 1 has it.
 
 ## The four on it, as printed
 
-- Not run yet at this writing. They run alone on the commit that holds this file, after its push; their printed ends are written here by a later commit that changes this file only, and the mail names both commits.
+- MEASURED. The four ran alone on a4d55ced, from 12:32:48 PM MT to 1:03:21 PM MT; nothing ran beside them, and nothing was pushed during the run. The logs are copied aside.
+- `npx tsc --noEmit -p .`: exit 0.
+- `npm run build`: exit 0.
+- `npm run determinism`: exit 0. "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- `npm test`: exit 0. "Test Files  191 passed (191)"; "Tests  2075 passed | 1 expected fail | 2 skipped (2078)"; "Duration  1771.83s".
+- No red by time, on any file.
 
 ## The folders under /tmp
 
-- MEASURED before the four: 0 folders `/tmp/sound-test-*` (none went, none was there); 1.5G free on `/tmp`. The reading after the four comes with their lines.
+- MEASURED before the four: 0 folders `/tmp/sound-test-*` (none went, none was there); 1.5G free on `/tmp`. After the four: 0 folders, 1.3G free.
 
 ## What this round built, by the note's points
 
@@ -39,6 +45,7 @@ Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me,
 
 - MEASURED. `surfaces.byName.swamp-trunk-bark.sheetTint` [0.7, 0.42, 0.26] to [0.5, 0.42, 0.3]. At `boardwalk.test`, rough tier, the sunlit bark of the trunk at the right: median (73, 33, 12) before, (58, 34, 15) after. S02's trunks, by my boxes: (42, 37, 23) to (69, 57, 30).
 - MEASURED. The cost at the judged view: at `boardwalk.look`, preview tier, the kit's colour distance beside LOOK rose from 35.72 to 36.13. Greyer tints cost more there ([0.42, 0.45, 0.42]: 36.51) and take little more red out of the bark (51 against 58).
+- MEASURED by scenes_near_builder (its mail of 12:51 PM MT, by its code, on its `agent/scenes-near-crossing` d1c174ef, take 64, at `causeway.head`, film tier): the limbs alone, median (62, 28, 11); the trunk alone (67, 33, 15); the whole frame (55, 46, 32). STATED: that head does not hold my new tint, so these are the limbs under [0.7, 0.42, 0.26]; by the tint's ratio alone their median would come to about (44, 28, 13). Not drawn.
 - STATED. The red that is left comes from the sun's own colour on the bark, not from the tint. UNKNOWN: how the limbs of scenes_near_builder's take 63 read with it at `causeway.head`; I did not draw that head.
 
 ### 4. The three numbers of the walker's skin (none is on the branch)
