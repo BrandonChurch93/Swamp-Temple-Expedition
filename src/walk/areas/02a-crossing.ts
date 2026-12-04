@@ -17,7 +17,10 @@ export function crossing(b: AreaBuilder): void {
   b.found(disc, shallows);
   b.outline(down, wade, across, { verb: 'stow', thing: b.tool('machete') }, { verb: 'stow', thing: b.tool('lantern') }, takeDisc);
 
-  const fall = b.setBack([climb], end, {
+  // The fall gets him in every state in which he can stand on the broken end: also once he has waded and come
+  // back up (kit/02-SUBJECT.md, line 266, has that fall with no bound; addendum 013, rule 2; the lead's ruling of
+  // Dec 3, 2026, 8:44 PM MT). A drop of more than a step is there only onto the floor a fall ends on.
+  const fall = b.setBack([climb, water, shallows], end, {
     point: 'a reading of the lead\'s on the stone disc at a set-back, Dec 2, 2026; read by the manager, Dec 2, 2026, 10:03 PM MT', ruled: true,
     reading: `the line names the tools and the idol, and the disc is neither. At a set-back a disc in the hands stays in the hands; a disc that is down stays where it was set down; a disc out of reach comes back by the rule of messages.returnSeconds, as always, to the place messages.neededLaterNote gives: "${b.comesBack(disc)}" The step moves nothing`,
     where: ['- The tools come back with the walker'],
