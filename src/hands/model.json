@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "e04d762",
+ "commit": "f35032d",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -21,11 +21,11 @@
  "files": {
   "handRight": {
    "bytes": 3855380,
-   "sha256": "54627ef48cb291cee2f16c71938c32642e40e344908518fae0eaead5a3d56c63"
+   "sha256": "a501176f68667eeb551dd2132e74f487ddeeddef5dc90da5fe55deae8806b0d5"
   },
   "handLeft": {
    "bytes": 3855380,
-   "sha256": "d4842d5295e6c2f6fb72f9ea63d48cf66daf6cbf81fe88d21cd1cf57fc662256"
+   "sha256": "6dfaa3bbe002f0342f97adc1110d6eb266d72f6db3633bc546e5bc10759fdc64"
   }
  },
  "lighter": {
