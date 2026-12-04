@@ -2,7 +2,7 @@
 // box and the form agreed for a model; its place from world/layout.json; the data file of its numbers; and
 // that no file of this branch imports Blender's module. Each guard is shown to fail on a broken copy.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources, world } from '../../../../tests/scenes/checks.ts';
@@ -10,7 +10,7 @@ import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/p
 import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { blenderFaults, dataFaults, grainFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -405,7 +405,7 @@ describe('the sample causeway head: a file for each tier', () => {
 
   it('has the table the config names, with a record a tier: the config\'s thing, the config\'s file, counts and map sides', () => {
     expect(JSON.parse(readFileSync(join(ROOT, keys.models), 'utf8'))).toEqual(headTable);
-    // the look reads the same table from the folder of the files for the sheets of a material: none lie beside this head's files
+    // the look reads the same table from the folder of the files for the sheets of a material: none is named for the files of every tier alike
     expect(dirname(keys.models)).toBe(dirname(keys.file));
     expect(headTable.maps).toEqual({});
     expect(lighter.length).toBeGreaterThan(0);
@@ -485,6 +485,73 @@ describe('the sample causeway head: a file for each tier', () => {
     expect(has(filesFaults({ ...whole, files: undefined }, sources), /hands in no list of files by tier/)).toBe(true);
     expect(new Set(TIERS.map((t) => sampleHead(sources, t).file)).size).toBe(TIERS.length);
     expect(() => sampleHead(sources, 'no-such-tier')).toThrow(/not a tier of the config/);
+  });
+
+  it("has beside each tier's file the height sheet of its stone, as that tier's own bake recorded it, named by the table under the file's own name; told from broken copies", () => {
+    type SheetTable = Parameters<typeof sheetFaults>[0];
+    const whole = headTable as unknown as SheetTable;
+    const stone = data.materials.stone;
+    const ending = (data as unknown as { heightSheet: { ending: string } }).heightSheet.ending;
+    const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
+    const read = (file: string): { bytes: Uint8Array; sha256: string } | null => {
+      if (!existsSync(join(ROOT, file))) return null;
+      const b = new Uint8Array(readFileSync(join(ROOT, file)));
+      return { bytes: b, sha256: sha(b) };
+    };
+    const faults = (table: SheetTable = whole, reader = read): string[] => sheetFaults(table, TIERS, stone, ending, limits.hostedFileMaxMb, reader);
+    const fresh = (): SheetTable => JSON.parse(JSON.stringify(headTable)) as SheetTable;
+    const rowsOfTable = (table: SheetTable) => table.mapsByFile as Record<string, Record<string, { height: string; sizePx: number }>>;
+    expect(faults()).toEqual([]);
+    // the look reads a file's own row first and `maps` for every file alike: `maps` stays empty, and every tier's file has its row
+    expect(headTable.maps).toEqual({});
+    expect(Object.keys(rowsOfTable(whole)).sort()).toEqual(TIERS.map((t) => last(headRecord(sources, t).file)).sort());
+    for (const t of TIERS) {
+      const model = headRecord(sources, t).file;
+      const sheet = whole.tiers[t]!.heightSheet!;
+      const real = read(sheet.file)!;
+      // the sheet's side is the side of the tier's maps, as the config has it; its depth and what it leaves in the blue are the data file's numbers
+      expect(sheet.sizePx, t).toBe(keys.mapSide[t]);
+      expect(sheet.depthM, t).toBe(numberOf('sheetDepthM'));
+      expect(sheet.pitShadeUnder, t).toBe(numberOf('pitShadeUnderSheet'));
+      let c = fresh();
+      (c.maps as Record<string, unknown>)[stone] = { height: last(sheet.file) };
+      expect(has(faults(c), /under `maps`/), t).toBe(true);
+      c = fresh();
+      delete rowsOfTable(c)[last(model)];
+      expect(has(faults(c), /names no height sheet for the stone/), t).toBe(true);
+      const other = TIERS.find((o) => o !== t)!;
+      c = fresh();
+      rowsOfTable(c)[last(model)][stone].height = last(whole.tiers[other]!.heightSheet!.file);
+      expect(has(faults(c), /as the height sheet of/), t).toBe(true);
+      c = fresh();
+      rowsOfTable(c)[last(model)][stone].sizePx = sheet.sizePx / 2;
+      expect(has(faults(c), /another side or other bytes/), t).toBe(true);
+      c = fresh();
+      delete c.tiers[t]!.heightSheet;
+      expect(has(faults(c), /names no height sheet\./), t).toBe(true);
+      c = fresh();
+      c.tiers[t]!.heightSheet!.sizePx = sheet.sizePx / 2;
+      expect(has(faults(c), /px a side, the tier's maps are/), t).toBe(true);
+      c = fresh();
+      c.tiers[t]!.heightSheet!.file = sheet.file.replace(ending, '.png');
+      expect(has(faults(c), /not its model's name with/), t).toBe(true);
+      const withFile = (b: Uint8Array | null) => (file: string) => (file === sheet.file ? (b === null ? null : { bytes: b, sha256: sha(b) }) : read(file));
+      expect(has(faults(whole, withFile(null)), /does not lie at/), t).toBe(true);
+      const bent = new Uint8Array(real.bytes);
+      bent[bent.length - 20] ^= 1;
+      expect(has(faults(whole, withFile(bent)), /not the file of its record/), t).toBe(true);
+      expect(has(faults(whole, withFile(real.bytes.subarray(0, real.bytes.length - 4))), /bytes, its record/), t).toBe(true);
+      const coloured = new Uint8Array(real.bytes);
+      coloured[25] = 2;
+      expect(has(faults(whole, withFile(coloured)), /not one grey channel of 8 bits/), t).toBe(true);
+      const noPng = new Uint8Array(real.bytes);
+      noPng[1] = 0x4a;
+      expect(has(faults(whole, withFile(noPng)), /is no PNG/), t).toBe(true);
+      expect(has(sheetFaults(whole, TIERS, stone, ending, real.bytes.length / (1024 * 1024) / 2, read), /over the size the site ships/), t).toBe(true);
+    }
+    const c = fresh();
+    rowsOfTable(c)['another.glb'] = {};
+    expect(has(faults(c), /which is no file of a tier/)).toBe(true);
   });
 });
 
