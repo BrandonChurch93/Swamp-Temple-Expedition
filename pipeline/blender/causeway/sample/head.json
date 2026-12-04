@@ -1131,8 +1131,8 @@
    "note": "Starting number. How far past the plinth a root may run on over the platform, in metres (the manager ruled on Dec 3 that the roots may pass the layout box of the head so long as the path of the walker stays clear; the test beside the code of the scene checks the path)."
   },
   "rootReachInM": {
-   "v": 0.3,
-   "note": "Starting number. How far inside the edge of the platform the roots stay, in metres. Set so that a root with its own width stays off the ground the walker walks beside the platform (the first step of the flight, widened by half of walk.bodyWidthM): the test beside the scene code holds the made model to that."
+   "v": 0.4,
+   "note": "Starting number. How far inside the edge of the platform the roots stay, in metres. Set so that a root with its own width stays off the ground the walker walks beside the platform (the first step of the flight, widened by half of walk.bodyWidthM): the test beside the scene code holds the made model to that. Since v83 0.4 (before: 0.3): with v82's thicker first root and its forks on the plinth, 13 points of the film file's roots and 6 of the preview's stood over the first step of the flight widened by half the body's width, and the test beside the scene code was red on v82 as pushed."
   },
   "rootFarM": {
    "v": 0.3,

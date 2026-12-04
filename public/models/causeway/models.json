@@ -6,8 +6,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2183588,
-   "sha256": "48ecc8fd292358079c3476cac008909d32555eaf2aefbadc63d99feaae8d1711",
+   "bytes": 2189968,
+   "sha256": "e01bbee754b645798535ee7333c8a3ae34400affa5bddc341772c18ed3f4fec9",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -18,8 +18,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7852,
-     "points": 3749
+     "triangles": 7859,
+     "points": 3743
     },
     {
      "material": "fern",
@@ -59,8 +59,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 6053152,
-   "sha256": "8a56897b5c563ff0e1c9198043651d67a5e153632f060d58cad243f4ed5415fb",
+   "bytes": 6050232,
+   "sha256": "74631489cb0e48471843e9b814a3eacde59922aeab3c49cf6f14d2e1320acb92",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -71,8 +71,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 24523,
-     "points": 12085
+     "triangles": 24531,
+     "points": 12079
     },
     {
      "material": "fern",
@@ -112,8 +112,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10041500,
-   "sha256": "eb5f89206e38de69308d5c4b3d8447015d7927264035f33c1f009adeade702c4",
+   "bytes": 10048804,
+   "sha256": "93a3fd6da02dc9058036d0c42cbd49e2abd49ec8668a3660326040ea4d431833",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -124,8 +124,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 60792,
-     "points": 30214
+     "triangles": 60791,
+     "points": 30208
     },
     {
      "material": "fern",
