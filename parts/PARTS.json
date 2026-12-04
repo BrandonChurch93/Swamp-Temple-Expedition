@@ -17,17 +17,19 @@
     "usedBy": "the other units that use the part, if any",
     "method": "the heading of the section of kit/03-METHOD.md that plans how the part is made",
     "state": "one of `states`",
-    "mark": "one of `sample`, or null",
+    "mark": "one of `sample`, or `ended` for a part that an addendum ended (addendum 012, rule 7), or null",
     "madeOf": "what the part is made of as it stands: `by` is how it is made (for each state, the ways of tools.parts.madeBy in config/showcase.json); `script` is the branch, the commit and the path of the script that made it, for a part made by script; `planned` is the line of the kit that plans code for it, for a built part made by code; `assets` are its rows in ASSETS.md",
     "files": "the part's files, each as {path, sha256}",
     "standInSha256": "the sha256 of each of its stand-in files, by path, kept when the part stops being a stand-in: the parts check passes only when the hash has changed since",
     "light": "for a part that is a source of light: its group in `look.lightGroups`; else null",
-    "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
+    "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null",
+    "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
     "stand-in": 284,
     "built": 13,
-    "fallback": 0
+    "fallback": 0,
+    "ended": 0
   },
   "waiting": [],
   "units": {

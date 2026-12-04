@@ -2813,6 +2813,8 @@
       "scriptMade": "script",
       "codeMade": "code",
       "marks": ["sample"],
+      "endedMark": "ended",
+      "endedMarkNote": "The mark of a part that an addendum of the manager's ended by name (addendum 012, rule 7): a row that carries it also gives, in `ended`, the addendum, its rule and the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood and is counted under this word in the register's counts, in no state's count. Added by the tools on the lead's word (note of Dec 3, 2026, 6:47 PM MT); the word is the addendum's own.",
       "note": "What npm run parts (tools/parts.mjs) reads; the build's starting names (Dec 3, 2026), none Brandon's or the manager's. register is the file it writes. file is the name of the list of parts that the owner of a folder keeps beside its drawing. folders are where those folders stand, as the drawing contract (src/core/draw.ts) has them: under scenes one folder for each unit of an area, under creatures one for each unit that is a key of creatures, and hands is the one folder of the unit handsUnit. methodFile is the kit file whose headings a row's method names. madeBy gives, for each state of the kit (kit/03-METHOD.md, The parts register and fallback chain; addendum 005, rules 54 and 55), the ways a part in that state may be made; a row made the way scriptMade names gives the branch and the commit of its script (addendum 005, rule 56), and one made the way codeMade names gives the line of the kit that plans code for it. marks are the marks a row may carry (kit/05-ARCHITECTURE.md, Folders)."
     },
     "hostcheck": {

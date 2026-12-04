@@ -2,8 +2,8 @@
 // of `npm run parts`. They run on a made-up repo held in memory; the last ones read the real one.
 import { describe, it, expect } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
-import { builtState, folderOfUnit, gatherParts, headingsOf, partsFileFaults, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
-import { readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
+import { ADDENDA, builtState, folderOfUnit, gatherParts, headingsOf, partsFileFaults, partsSettings, registerText, ruleText, sourceFolder, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
+import { commitBehindHead, readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
 
 const config = readConfig();
 const settings = partsSettings(config);
@@ -28,6 +28,7 @@ function repo(lists, more = {}) {
   for (const [path, text] of Object.entries(more)) { if (text === null) delete files[path]; else files[path] = text; }
   const under = (path) => Object.keys(files).filter((f) => f.startsWith(`${path}/`));
   return {
+    all: () => Object.keys(files),
     exists: (path) => path in files,
     isFolder: (path) => under(path).length > 0,
     read: (path) => (path in files ? files[path] : null),
@@ -123,7 +124,7 @@ describe('npm run parts: the gathering', () => {
     expect(floor).toMatchObject({ id: 'a.floor', unit: sceneUnit, state: standIn, madeOf: { by: plain }, standInSha256: null });
     expect(floor.files).toEqual([{ path: drawOf(sceneUnit), sha256: `sha-of:// the drawing of ${sceneUnit}` }]);
     expect(got.register.units[settings.handsUnit].parts[0].usedBy).toEqual([sceneUnit]);
-    expect(got.register.counts).toEqual({ [standIn]: 3, [built]: 0, [fallback]: 0 });
+    expect(got.register.counts).toEqual({ [standIn]: 3, [built]: 0, [fallback]: 0, [settings.endedMark]: 0 });
     expect(got.register.states).toEqual(statesOf(settings));
     expect(standInState(settings)).toBe(standIn);
     expect(JSON.parse(registerText(got.register))).toEqual(got.register);
@@ -207,6 +208,124 @@ describe('npm run parts: the gathering', () => {
     delete broken.tools.parts.file;
     broken.tools.parts.madeBy = {};
     expect(() => partsSettings(broken)).toThrow(/tools\.parts\.madeBy.*tools\.parts\.file|tools\.parts\.file.*tools\.parts\.madeBy/);
+  });
+});
+
+// Addendum 012, rule 7: a part that an addendum ends keeps its row, as it last stood, with the mark and the three.
+describe('a part that an addendum ends (addendum 012, rule 7)', () => {
+  const ended = settings.endedMark;
+  const commit = 'abc1234';
+  const addendum = '012-an-ended-part.md';
+  const rules = ['# Addendum 012', '', 'Rule 6. A view. It names "the a.floor".', '', 'Rule 7. A part that an addendum ends.', '', '- This rule ends the rows whose names begin "the a.web".', '', '## What is whose', '', 'A heading ends the rule: "the a.wall".'].join('\n');
+  const three = { addendum, rule: 7, commit };
+  const web = (more = {}) => row(sceneUnit, 'a.web', { mark: ended, ended: three, ...more });
+  const view = Object.keys(settings.views).find((id) => settings.views[id] === sceneUnit);
+  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+  /** The made-up repo with git's answers: every file is tracked, and `behind` are the commits that lie behind the head. */
+  const withGit = (lists, more = {}, { behind = [commit], tracked = true, git = true } = {}) => {
+    const plain = repo(lists, { [`${ADDENDA}/${addendum}`]: rules, ...more });
+    if (!git) return plain;
+    return { ...plain, trackedUnder: (folder) => (tracked ? plain.all().filter((f) => f.startsWith(`${folder}/`)) : null), behindHead: (c) => behind.includes(c) };
+  };
+  // The register as it last stood: the web and the floor, both stand-ins, the drawing as it then was.
+  const before = () => gather({ [sceneUnit]: [row(sceneUnit, 'a.floor'), row(sceneUnit, 'a.web')] }).register;
+  const after = (webRow = web(), more = {}, git = {}) => gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), webRow] }, { [drawOf(sceneUnit)]: '// the drawing, without the web', ...more }, git), before: before() });
+
+  it('asks a row with the mark for the three and no more, and a row with the three for the mark', () => {
+    expect(faultsOfFile({ unit: sceneUnit, parts: [web()] })).toEqual([]);
+    for (const broken of [undefined, { addendum, rule: 7 }, { addendum, commit }, { rule: 7, commit }, { addendum: `kit/${addendum}`, rule: 7, commit }, { addendum, rule: '7', commit }, { addendum, rule: 0, commit }, { addendum, rule: 7, commit: 'main' }, { ...three, why: 'no place for it' }]) {
+      expect(faultsOfFile({ unit: sceneUnit, parts: [web({ ended: broken })] }).join('\n')).toMatch(/does not give the three, and no more/);
+    }
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.web', { ended: three })] }).join('\n')).toMatch(new RegExp(`has \`ended\` and does not carry the mark \`${ended}\``));
+    expect(faultsOfFile({ unit: sceneUnit, parts: [row(sceneUnit, 'a.web', { mark: settings.marks[0], ended: three })] }).join('\n')).toMatch(/does not carry the mark/);
+  });
+
+  it('keeps the row as the register last had it, with the mark and the three, and counts it apart', () => {
+    const was = before().units[sceneUnit].parts.find((r) => r.id === 'a.web');
+    // The drawing has changed since, and a file of the row may be gone: the row's files are not read again.
+    const got = after(web({ madeOf: { by: plain, files: ['src/gone.ts'] } }));
+    expect(got.faults).toEqual([]);
+    const rows = got.register.units[sceneUnit].parts;
+    expect(rows.find((r) => r.id === 'a.web')).toEqual({ ...was, mark: ended, ended: three });
+    expect(rows.find((r) => r.id === 'a.web').files).toEqual([{ path: drawOf(sceneUnit), sha256: `sha-of:// the drawing of ${sceneUnit}` }]);
+    expect(rows.find((r) => r.id === 'a.floor').files[0].sha256).toBe('sha-of:// the drawing, without the web');
+    expect(rows.find((r) => r.id === 'a.floor').ended).toBeUndefined();
+    expect(got.register.counts).toEqual({ [standIn]: 1, [built]: 0, [fallback]: 0, [ended]: 1 });
+    expect(got.register.row.ended).toContain(ended);
+    // Written again on top of itself, the register reads the same: the hashes froze at the last writing before the mark.
+    const again = gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }, { [drawOf(sceneUnit)]: '// the drawing, without the web' }), before: got.register });
+    expect(registerText(again.register)).toBe(registerText(got.register));
+  });
+
+  it('fails on an ended row that never stood in the register, and on one that is not as it last stood', () => {
+    const never = gatherParts({ settings, repo: withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }), before: null });
+    expect(never.faults.join('\n')).toMatch(new RegExp(`part \\(a\\.web\\): it carries the mark \`${ended}\` and never stood in the register`));
+    expect(after(web({ name: 'the a.web of the test, renamed' })).faults.join('\n')).toMatch(/its name is not as the register last had it/);
+    expect(after(web({ madeOf: { by: staging, files: [drawOf(sceneUnit)] } })).faults.join('\n')).toMatch(/its madeOf\.by is not as the register last had it/);
+    expect(after(web({ method: 'Hero things', name: 'the a.web' })).faults.join('\n')).toMatch(/its name, method are not as the register last had them/);
+  });
+
+  it('lets the mark stand only when the addendum lies in the kit and ends the part by name under the rule named', () => {
+    expect(after().faults).toEqual([]);
+    expect(after(web(), { [`${ADDENDA}/${addendum}`]: null }).faults.join('\n')).toMatch(new RegExp(`the addendum it names, ${ADDENDA}/${addendum}, is not there`));
+    expect(after(web({ ended: { ...three, rule: 9 } })).faults.join('\n')).toMatch(/has no rule 9/);
+    // Rule 6 quotes another name, and so does the text under the next heading: neither ends the web.
+    expect(after(web({ ended: { ...three, rule: 6 } })).faults.join('\n')).toMatch(/rule 6 of .* holds no name in double quotes that the name of this part is or begins with/);
+    expect(after(web(), { [`${ADDENDA}/${addendum}`]: rules.replace('"the a.web"', 'the a.web').replace('"the a.wall"', '"the a.web"') }).faults.join('\n')).toMatch(/does not end it by name/);
+    expect(ruleText(rules, 7)).toBe('Rule 7. A part that an addendum ends.\n\n- This rule ends the rows whose names begin "the a.web".\n');
+    expect(ruleText(rules, 70)).toBeNull();
+  });
+
+  it('lets the mark stand only when its commit is one git knows and lies behind the head', () => {
+    expect(after(web(), {}, { behind: [] }).faults.join('\n')).toMatch(/the commit abc1234 is not one git knows that lies behind the head of the tree/);
+    const silent = after(web(), {}, { git: false }).faults.join('\n');
+    expect(silent).toMatch(/git gave no answer on the commit abc1234/);
+    expect(silent).toMatch(new RegExp(`git gave no answer on the files it tracks under ${sourceFolder(settings)}`));
+    expect(after(web(), {}, { tracked: false }).faults.join('\n')).toMatch(/git gave no answer on the files it tracks/);
+  });
+
+  it('fails where the id of the ended part still stands in a tracked file of the source that is not its folder\'s list', () => {
+    const drawing = { [drawOf(sceneUnit)]: "// the drawing\nthings.push({ part: 'a.web' });" };
+    expect(after(web(), drawing).faults.join('\n')).toMatch(new RegExp(`its id still stands in 1 file\\(s\\) under ${sourceFolder(settings)}, the first: ${drawOf(sceneUnit)}`));
+    // Its own list holds the id, and so may a file outside the source.
+    expect(after(web(), { 'kit/PROGRESS.md': 'the row a.web is ended' }).faults).toEqual([]);
+  });
+
+  it('reads the newest kept record of a still of the unit: fails where the part is among its stand-ins, and says UNKNOWN where none says', () => {
+    const [keptFolder] = settings.keptFolders;
+    const none = after();
+    expect(none.faults).toEqual([]);
+    expect(none.ended).toEqual({ rows: 1, unknown: [{ id: 'a.web', unit: sceneUnit, why: expect.stringContaining('no record of a still') }] });
+    const old = { [`${keptFolder}/keep/old.json`]: record('2026-12-03T10:00:00.000Z', ['a.floor', 'a.web']) };
+    expect(after(web(), old).faults.join('\n')).toMatch(/the newest kept record of a still of .* holds the part among the stand-ins of the list it was drawn from/);
+    const newer = { ...old, [`${keptFolder}/keep/new.json`]: record('2026-12-03T19:00:00.000Z', ['a.floor']) };
+    const clean = after(web(), newer);
+    expect(clean.faults).toEqual([]);
+    expect(clean.ended).toEqual({ rows: 1, unknown: [] });
+    // A record that lists no stand-ins, one of another unit's view and one that is no record of a still say nothing.
+    const mute = after(web(), { [`${keptFolder}/keep/mute.json`]: record('2026-12-03T20:00:00.000Z', null), [`${keptFolder}/keep/other.json`]: record('2026-12-03T21:00:00.000Z', ['a.web'], { view: { id: 'no.view' } }), [`${keptFolder}/keep/list.json`]: '[1, 2]' });
+    expect(mute.faults).toEqual([]);
+    expect(mute.ended.unknown).toEqual([{ id: 'a.web', unit: sceneUnit, why: expect.stringContaining('lists no stand-ins') }]);
+  });
+
+  it('reads the mark from the config, and refuses one that is also a mark or a state', () => {
+    const { endedMark: _gone, ...rest } = config.tools.parts;
+    expect(() => partsSettings({ ...config, tools: { ...config.tools, parts: rest } })).toThrow(/tools\.parts\.endedMark/);
+    for (const taken of [settings.marks[0], standIn]) expect(() => partsSettings({ ...config, tools: { ...config.tools, parts: { ...config.tools.parts, endedMark: taken } } })).toThrow(/is also a mark of tools\.parts\.marks or a state/);
+  });
+
+  it('asks git itself whether a commit lies behind the head, and gives no answer where git gives none', () => {
+    const asked = [];
+    expect(commitBehindHead(commit, (args) => { asked.push(args); return { status: 0 }; })).toBe(true);
+    expect(asked).toEqual([['merge-base', '--is-ancestor', `${commit}^{commit}`, 'HEAD']]);
+    expect(commitBehindHead(commit, () => ({ status: 1 }))).toBe(false);
+    expect(commitBehindHead(commit, () => ({ status: 128 }))).toBe(false);
+    expect(commitBehindHead(commit, () => ({ status: null }))).toBeNull();
+    expect(commitBehindHead(commit, () => { throw new Error('no git'); })).toBeNull();
+    // The real git: the head lies behind itself; a commit git does not know does not.
+    expect(repoOnDisk().behindHead('HEAD')).toBe(true);
+    expect(repoOnDisk().behindHead('0000000000000000000000000000000000000000')).toBe(false);
+    expect(repoOnDisk().trackedUnder(sourceFolder(settings)).length).toBeGreaterThan(0);
   });
 });
 

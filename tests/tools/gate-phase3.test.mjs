@@ -316,6 +316,14 @@ describe('the REVIEW block of the stop, with no stand-in', () => {
     expect(lineOf(ctx, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.water`) });
     expect(lineOf(ctx, block)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('never shows a stand-in') });
   });
+  it('passes over a row that carries the mark of an ended part, in the look sample and among the other units (addendum 012, rule 7)', () => {
+    const gone = { state: standIn, mark: parts.endedMark, ended: { addendum: '012-an-ended-part.md', rule: 7, commit: 'abc1234' } };
+    const ctx = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, ...gone }], others: [partRow('another', { mark }), { id: 'another.web', ...gone }] }) } });
+    expect(lineOf(ctx, none)).toMatchObject({ status: PASS, evidence: expect.stringContaining(`none of the 1 parts of \`${unit}\``) });
+    // The same row without the mark is a stand-in that still stands, and fails.
+    const still = repo({ more: { [parts.register]: register({ own: [partRow(unit), { id: `${unit}.web`, state: standIn, mark: null }] }) } });
+    expect(lineOf(still, none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${unit}.web`) });
+  });
   it('fails on a stand-in among the parts of other units built for the frames of the stop, and waits while none carries the mark', () => {
     expect(lineOf(repo({ more: { [parts.register]: register({ others: [partRow('another', { mark, state: standIn })] }) } }), none)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('another.body') });
     expect(lineOf(repo({ more: { [parts.register]: register({ others: [partRow('another', { state: standIn })] }) } }), none)).toMatchObject({ status: NOT_THERE, evidence: expect.stringContaining(`\`${mark}\``) });

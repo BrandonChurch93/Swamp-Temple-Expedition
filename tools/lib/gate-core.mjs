@@ -16,7 +16,7 @@
 import { thingsOf } from './things.mjs';
 import { pngSize } from './png.mjs';
 import { checkCut, cuesText, gridMap, keptListText } from './cut-core.mjs';
-import { gatherParts, partsSettings, registerText, standInState, statesOf } from './parts-core.mjs';
+import { ADDENDA, gatherParts, isEnded, partsSettings, registerText, standInState, statesOf } from './parts-core.mjs';
 import { judgedCheck, judgedList } from './judged-core.mjs';
 import { besideNone } from './judge-core.mjs';
 import { WORLD_ADDRESS } from './preset-core.mjs';
@@ -553,6 +553,8 @@ export function worldDeterminismLine(ctx) {
 // 005 and passes its rule 56, and every `fallback` row is one by the fallback chain." "It fails on a part without a row
 // and on a `built` row that fails rule 56." What a row must hold is read by parts-core.mjs, the same check as npm run
 // parts; here git is asked which files it tracks, once and only where a built row stands, and no answer is a fault.
+// A row that carries the mark of an ended part (addendum 012, rule 7) is counted apart and in no state's count; the
+// same check as npm run parts says whether its mark may stand, and what no kept record can say is written as UNKNOWN.
 export function partsLine(ctx) {
   const settings = partsSettings(ctx.config);
   const under = (path) => ctx.list(path);
@@ -567,6 +569,13 @@ export function partsLine(ctx) {
   };
   const repo = {
     tracked,
+    trackedUnder: (folder) => (tracked(folder) === null ? null : [...known].filter((path) => path.startsWith(`${folder}/`)).sort()),
+    behindHead: (commit) => {
+      let got = null;
+      try { got = ctx.run('git', ['merge-base', '--is-ancestor', `${commit}^{commit}`, 'HEAD']); } catch { got = null; }
+      if (!got || typeof got.code !== 'number') return null;
+      return got.code === 0;
+    },
     exists: (path) => ctx.read(path) !== null,
     isFolder: (path) => under(path).length > 0,
     read: (path) => ctx.read(path),
@@ -584,8 +593,12 @@ export function partsLine(ctx) {
   const rows = Object.entries(got.register.units).flatMap(([unit, body]) => body.parts.map((row) => ({ unit, ...row })));
   const empty = settings.units.filter((unit) => !rows.some((row) => row.unit === unit));
   if (empty.length) return fail(`a unit lists no part: ${empty.join(', ')}`);
-  const counts = statesOf(settings).map((state) => `${rows.filter((row) => row.state === state).length} \`${state}\``).join(', ');
-  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand`);
+  const live = rows.filter((row) => !isEnded(settings, row));
+  const counts = statesOf(settings).map((state) => `${live.filter((row) => row.state === state).length} \`${state}\``).join(', ');
+  const ended = rows.length - live.length;
+  const unknown = got.ended?.unknown ?? [];
+  const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart: each is ended by name in the addendum it gives, its commit lies behind the head, and its id stands in no tracked file of the source but its own list (addendum 012, rule 7)${unknown.length ? `; what the \`standins\` view would flag is UNKNOWN for ${unknown.length} of them (${short(unknown[0].why, 120)})` : '; the newest kept record of a still of its unit holds none of them among the stand-ins it was drawn from'}`;
+  return pass(`${rows.length} parts of ${settings.units.length} units in ${settings.register}: ${counts}; every row holds what its state asks (addendum 005, rules 54 to 56), git holds the files of every built row, and the register is as the folders' lists stand${endedSays}`);
 }
 
 export function judgedLine(ctx) {
@@ -676,8 +689,8 @@ const phase2 = [
 // says what it waits for; one that is there and wrong reads FAIL.
 
 const PROGRESS = 'kit/PROGRESS.md';
-/** Where the addenda lie (kit/00-README.md, Which file wins). A path of the kit, like the build order's own: no key of the config holds it. */
-export const ADDENDA = 'kit/addenda';
+/** Where the addenda lie (kit/00-README.md, Which file wins): parts-core.mjs holds the path, a path of the kit that no key of the config holds. */
+export { ADDENDA };
 /** The two words of the kit's sentence on the Look lock that every such section holds: "settings, what worked and its cost". */
 const LOOK_LOCK_WORDS = ['settings', 'cost'];
 /** A number with its word, as kit/PROGRESS.md, Units, writes one: "6, clear". */
@@ -945,7 +958,8 @@ function stopStandIns(ctx, stop) {
   const unit = lookSampleUnit(ctx.config);
   let register;
   try { register = JSON.parse(ctx.read(settings.register)); } catch { return fail(`${settings.register} is missing or cannot be read as JSON`); }
-  const rows = Object.entries(register?.units ?? {}).flatMap(([of, body]) => (body.parts ?? []).map((row) => ({ ...row, unit: of })));
+  // A row that carries the mark of an ended part is passed over here (addendum 012, rule 7): the line "every part registered" holds its mark to the rule.
+  const rows = Object.entries(register?.units ?? {}).flatMap(([of, body]) => (body.parts ?? []).map((row) => ({ ...row, unit: of }))).filter((row) => !isEnded(settings, row));
   const standIn = standInState(settings);
   const own = rows.filter((row) => row.unit === unit);
   if (own.length === 0) return fail(`${settings.register} lists no part of \`${unit}\``);
