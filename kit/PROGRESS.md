@@ -12,13 +12,13 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 4:08 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 4:29 AM MT). The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 2, 2026, 11:35 PM MT, from commit `ebecfcc`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 21 on `agent/tools-batch21` `9afde6d7`, every named head laid: the ends of its five lines are awaited from `tools_builder`; the lead merges it once green.
+- Open step: batch 21 runs again at `tools_builder` (`agent/tools-batch21a` `55ae5b3e`: near's page `b576019f` in, the engine's `8063d5e9` out), ends about 5:07 AM MT; merged once green; then near's judged frames go to fresh reviewers.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19 in `tools_builder`'s run. Not there: the blockout played at the Live address, the publish owed. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: the log owed since `84a1c36`: the manager's mails of Dec 3, 12:20 to 1:42 AM MT; Phase 2's statuses, briefs and reports in short lines.
@@ -27,8 +27,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the quality team's looks go to Brandon unopened tonight; the lead opens each and names its faults once Brandon is up.
-- Open step: the boardwalk's built things draw on the page head `b576019f` (in batch 21, with the hands' mend); then its judged frames go to fresh reviewers.
-- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind.
+- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the lantern at rest; the head's far side.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -498,6 +497,8 @@ none
 - Dec 4, 2026, 4:20 AM MT, the lead, on addendum 009, rule 9, by note n2350: the two of the escape are taken as `creatures_builder` built them in scratch: at rest until the boat is beyond 10.5 m (tick 38,506 of today's take, MEASURED by it), under by boat metre 14.4, C05 once at the big one's nose at that start; they follow the boat one tick behind (0.022 m), and that stands. The key `creatures.alligator.build.scatterSpeedMps` leaves with that commit. Why: the rule leaves the start to the builder, logged; the timetable's metres move the two now, and a number that moves nothing says what is not so (addendum 005, rule 23). What is drawn of the wake the rule names is asked in the hand-in.
 - Dec 4, 2026, 4:20 AM MT, the lead, on addendum 005, rule 23, by note n2350: the key `inside.shaftFromMByFire` is named (how far behind its opening a shaft's light starts, by the layout's name: the hole above the webs 1 m, every other shaft 30 m; STATED by `look_builder`). Why: a key enters `config/showcase.json` only where a note of the lead names it.
 - Dec 4, 2026, 4:20 AM MT, the lead, by notes n2340 and n2350: `views["landing.test"].state` is the preset `start`, tick 600, with its note (on `agent/core` `f1e01a2e`, its lines running). Why, MEASURED by `engine_builder`: the boat lies at its rest from tick 600 (its middle at z 67.2), the things on the mooring post stand at every tick with no inputs, and nothing moves from tick 600 to 1800; no tick has both the boat at rest and the wake that picture 01 shows.
+- Dec 4, 2026, 4:28 AM MT, the lead, by note n2360: batch 21 runs again without the engine's `8063d5e9`; near's page `b576019f` stays in; no head of `agent/core` goes into a batch until its page test is mended. Why, MEASURED by `tools_builder` on `agent/tools-batch21` `9afde6d7` (four lines green, the test line red by this one test, red alone too): `tests/core/page.test.mjs`, line 2007, picks a one-box stand-in of the unit whose `lookSample` is true (boardwalk) before the camera of `boardwalk.test`; near's page builds the boardwalk (the register's boardwalk: 13 stand-in to 1 stand-in and 18 built), so none is left; each head was green without the other. A test may not rest on a unit staying unbuilt, since every unit's stand-ins leave as the build goes: the test changes, and the boardwalk's built things reach `main` first. With `8063d5e9` wait the ten keys of `views["causeway.head"].place` and the states of three views (MEASURED by `tools_builder`).
+- Dec 4, 2026, 4:30 AM MT, the lead, a correction to the record of 4:20 AM MT on `inside.shaftFromMByFire`: the key stands in `config/look.json`, the look's file, not in `config/showcase.json` (MEASURED by git on `agent/look` `84ca749c`: 2 lines of `config/look.json` hold it, none of `config/showcase.json`). The naming stands and changes nothing.
 
 ## Calls by the manager
 
@@ -696,16 +697,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:19 AM MT, Dec 4 | `agent/core` | Notes n2340, n2350: `landing.test` at tick 600; `causeway.head`'s place, the page's camera | working; `c74a3b58` on `main`; `8063d5e9` in batch 21; `df65856d` green; `f1e01a2e` runs |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:19 AM MT, Dec 4 | `agent/core` | Notes n2350, n2360: its page test mended on near's built boardwalk; then `causeway.head`'s place | working; `c74a3b58` on `main`; `8063d5e9`, `df65856d`, `f1e01a2e` wait for the mend |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:19 AM MT, Dec 4 | `agent/walk` | Notes n2340, n2350: sight from the boat; C13 leaves the step back's row; lift stopped | working; `e0b32cc9` on `main`; `e50f01a4`, `9adb4c91` in batch 21; `03116d4b` green |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 5:18 AM MT, Dec 4 | `agent/tools` | Notes n2310, n2320: batch 21's five lines on `9afde6d7`, to about 4:13 AM MT | working; batch 20 on `main` at `e7a95046` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:27 AM MT, Dec 4 | `agent/tools` | Note n2360: batch 21 again without the engine's `8063d5e9`; then batch 22, as named | working; batch 20 on `main` at `e7a95046`; `agent/tools-batch21a` `55ae5b3e` runs |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call of any kind, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 5:18 AM MT, Dec 4 | `agent/scenes-near` | Notes n2310, n2340: the head in the causeway's draw; far wall open; roof tree | working; `486891cb` on `main`; page `b576019f` in batch 21; `39669eed` runs |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:18 AM MT, Dec 4 | `agent/scenes-far` | Notes n2310, n2330: the hall's take 28, the webs' cover as baked; take 29, the threads | working; `309fca6a` on `main`; `cb72e53d` in batch 21; `8fa3f4bd` green |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 5:18 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2310, n2340: take 36, the hand turned on the ring; the wrist | working; `a80f1949` on `main`; `a0cf2297` in batch 21; `3ac7a794` green |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:18 AM MT, Dec 4 | `agent/scenes-far` | Notes n2310, n2330: the hall's take 28, the webs' cover; take 29, curved threads | working; `309fca6a` on `main`; `cb72e53d` in batch 21; `8fa3f4bd` green; `d093116b` runs |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 5:18 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2310, n2340: takes 37 and 39, the wrist, the knuckles' hollows | working; `a80f1949` on `main`; `a0cf2297` in batch 21; `3ac7a794` green; `755f2301` runs |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:19 AM MT, Dec 4 | `agent/creatures` | Notes n2310, n2350: the arrival's animal, the escape's two, after batch 21; the spider sends C13 | working; `ecfeb841` on `main`; `cb68c951` in batch 21; `58eb608c` green |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 5:18 AM MT, Dec 4 | `agent/perform` | Notes n2310, n2340: nine keys named; looks checked along their span, then beyond the boardwalk | working; `71026bdf` on `main`; `ef2c9eaa` in batch 21; `44ca735d` green |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:19 AM MT, Dec 4 | `agent/look` | Quality team, notes n2340, n2350: the far end's veil, the webs' cover; then the weed | working; `eb4a1ec5` on `main`; `5cfb9c6c` in batch 21; `11b2201b` next |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:19 AM MT, Dec 4 | `agent/look` | Quality team, notes n2340, n2350: the far end's veil, the webs' cover; then the weed | working; `eb4a1ec5` on `main`; `5cfb9c6c` in batch 21; `84ca749c` green |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 5:18 AM MT, Dec 4 | `agent/hero` | Quality team, notes n2310, n2340: unseen faces measured, then thinned; ruled-camera frames | working; v84 on `main`; v85 `8b43ebe5` in batch 21; v87 `b2d9fcf7` green |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -1487,6 +1488,12 @@ none
 - Dec 4, 2026, 4:22 AM MT: green by their builders' fours, for batch 22: `agent/core` `df65856d`, `agent/creatures` `58eb608c`, `agent/scenes-far` `8fa3f4bd` (take 28). `agent/core` `f1e01a2e` sets `landing.test` to the start, tick 600; its lines run.
 - Dec 4, 2026, 4:22 AM MT: the two of the escape are built in `creatures_builder`'s scratch tree by the walk's timetable: one cue, C05, moves 485 ticks later (MEASURED by it); laid after batch 21.
 - Dec 4, 2026, 4:22 AM MT: status s2200: four pictures, none opened by the lead: the head on near's page, `landing.test` at tick 600, the hall's takes 27 and 28 on the page.
+- Dec 4, 2026, 4:27 AM MT: compaction, the hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: s2200's edit pushed, two mails logged, n2360 written unsent; nothing taken back.
+- Dec 4, 2026, 4:31 AM MT: batch 21's test line red by one test (the engine's page test on near's built boardwalk); four lines green. Ruled, note n2360: it runs again without `8063d5e9`; the engine mends the test.
+- Dec 4, 2026, 4:31 AM MT: batch 22 named to `tools_builder` in n2360: walk `03116d4b`, perform `44ca735d`, hands `3ac7a794`, hero `b2d9fcf7`, creatures `58eb608c`, far `8fa3f4bd` or take 29's `d093116b`; no head of `agent/core` until its test is mended.
+- Dec 4, 2026, 4:31 AM MT: `agent/tools-batch21a` `55ae5b3e` runs since 4:28 AM MT, ends about 5:07. Green by its four: `agent/look` `84ca749c`. Running: `agent/hands` `755f2301` (takes 37, 39), `agent/scenes-far` `d093116b` (take 29).
+- Dec 4, 2026, 4:31 AM MT: `hero_builder` measured the head's stone from 9,156 eye places: 12.4 percent of its triangles are seen from none; nothing thinned. Its far side is seen, against its earlier line. Two ruled-camera frames sent.
+- Dec 4, 2026, 4:35 AM MT: compaction, the hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: a note in the lead's file, status s2200 sent; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
