@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -405,5 +405,91 @@ describe("the carried light's least distance", () => {
       expect(Object.keys(shader.uniforms)).toEqual(Object.keys(none.shader.uniforms));
       expect(key).toBe(none.key);
     }
+  });
+});
+
+describe('the soft light from all round, by place', () => {
+  // The lead's note n2440 of Dec 4, 2026: the table softLightByPlace, a place's name to the share, 0 to 1, of the
+  // soft light from all round that reaches a thing there; its first row the vine curtain's place.
+  const layout = read(config.world.layout.path) as { areas: { solids?: { name: string; centre: number[]; size: number[]; moves?: boolean }[]; cameras?: { hidden?: string[] }[] }[] };
+  const file = read(config.look.file).surround.softLightByPlace as Record<string, { share01: number; share01Note: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const places = softPlacesOf(layout, look.surround.softLightByPlace);
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file: every row a solid of the layout with its box, a share from 0 to 1 and its note, the first row the curtain that hangs across the boardwalk', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    expect(Object.keys(look.surround.softLightByPlace)).toEqual(rows);
+    const solids = layout.areas.flatMap((a) => a.solids ?? []);
+    for (const [i, name] of rows.entries()) {
+      const row = file[name] as { share01: number; share01Note: string };
+      const solid = solids.find((s) => s.name === name)!;
+      expect(solid, name).toBeDefined();
+      expect(row.share01).toBeGreaterThanOrEqual(0);
+      expect(row.share01).toBeLessThanOrEqual(1);
+      expect(row.share01Note).toContain('The build\'s starting number');
+      expect(places[i]).toEqual({ name, at: solid.centre, half: solid.size.map((n) => n / 2), reachM: Math.max(...solid.size) / 2, share01: row.share01 });
+    }
+    // The first row: the one solid that the walker cuts, which the layout's cameras leave out of the grey view of its area.
+    const hidden = layout.areas.flatMap((a) => (a.cameras ?? []).flatMap((c) => c.hidden ?? []));
+    expect(hidden).toContain(rows[0]);
+    expect(solids.find((s) => s.name === rows[0])!.moves).toBe(true);
+    // A name the layout lacks, and a share that is none, fail loudly.
+    expect(() => softPlacesOf(layout, { 'a place the layout lacks': 0.5 })).toThrow(/names "a place the layout lacks"/);
+    expect(() => softPlacesOf(layout, { [rows[0]]: 1.5 })).toThrow(/a share is 0 to 1/);
+    expect(() => softPlacesOf(layout, { [rows[0]]: -0.1 })).toThrow(/a share is 0 to 1/);
+    expect(softPlacesOf(layout, {})).toEqual([]);
+  });
+
+  it('gives a thing in the place its share, eases back to the whole light over the box\'s own largest half size, and leaves every other place whole', () => {
+    const place = places[0];
+    const out = (m: number): [number, number, number] => [place.at[0], place.at[1], place.at[2] + place.half[2] + m];
+    expect(softLightAt(places, place.at)).toBeCloseTo(places.reduce((s, p) => s * (p.name === place.name ? p.share01 : 1), 1), 9);
+    expect(softLightAt([place], out(0))).toBeCloseTo(place.share01, 9);
+    expect(softLightAt([place], out(place.reachM / 2))).toBeCloseTo((1 + place.share01) / 2, 9);
+    expect(softLightAt([place], out(place.reachM))).toBe(1);
+    expect(softLightAt([place], out(place.reachM * 5))).toBe(1);
+    let before = place.share01;
+    for (let m = 0.05; m <= place.reachM; m += 0.05) {
+      const now = softLightAt([place], out(m));
+      expect(now).toBeGreaterThanOrEqual(before);
+      before = now;
+    }
+    // Two places that meet take both shares; no place, the whole light.
+    expect(softLightAt([place, place], place.at)).toBeCloseTo(place.share01 * place.share01, 9);
+    expect(softLightAt([], place.at)).toBe(1);
+  });
+
+  it('lays the share onto the light the surroundings and the dome give a surface, and onto no other light; a look with no place draws as before, letter for letter', () => {
+    const plain = surfaceMaterial(names[0], look, facts, 'attribute');
+    const placed = surfaceMaterial(names[0], look, { ...facts, soft: places }, 'attribute');
+    const [a, b] = [compile(plain), compile(placed)];
+    expect(a.fragmentShader).not.toContain('LOOK_SOFT_PLACES');
+    expect(Object.keys(a.uniforms).filter((k) => k.startsWith('uSfSoft'))).toEqual([]);
+    expect(plain.customProgramCacheKey()).not.toBe(placed.customProgramCacheKey());
+    expect(surfaceMaterial(names[0], look, { ...facts, soft: [] }, 'attribute').customProgramCacheKey()).toBe(plain.customProgramCacheKey());
+    // The lines stand once, before three.js hands the light from all round to the surface.
+    const f = b.fragmentShader;
+    expect(f).toContain(`#define LOOK_SOFT_PLACES ${places.length}\n`);
+    expect(f.match(/sfSoft \*= mix\(uSfSoftShare\[i\]\.x, 1\.0, smoothstep\(0\.0, uSfSoftShare\[i\]\.y, sfOff\)\);/g)).toHaveLength(1);
+    expect(f.match(/float sfOff = length\(max\(abs\(vLookWorld - uSfSoftAt\[i\]\) - uSfSoftHalf\[i\], 0\.0\)\);/g)).toHaveLength(1);
+    for (const line of ['irradiance *= sfSoft;', 'iblIrradiance *= sfSoft;', 'radiance *= sfSoft;']) expect(f.split(`    ${line}`).length, line).toBe(2);
+    expect(f.lastIndexOf('radiance *= sfSoft;')).toBeLessThan(f.indexOf('#include <lights_fragment_end>'));
+    expect(f.indexOf('#include <lights_fragment_maps>')).toBeLessThan(f.indexOf('float sfSoft = 1.0;'));
+    expect(f).not.toMatch(/(directLight|reflectedLight)[^;\n]*sfSoft/);
+    // With the lines out, the text is the plain one's.
+    const cut = f.slice(0, f.indexOf('\n#ifdef LOOK_SOFT_PLACES')) + f.slice(f.indexOf('#include <lights_fragment_end>'));
+    expect(cut.replace(/#define LOOK_SOFT_PLACES \d+\nuniform vec3 uSfSoftAt\[LOOK_SOFT_PLACES\];\nuniform vec3 uSfSoftHalf\[LOOK_SOFT_PLACES\];\nuniform vec2 uSfSoftShare\[LOOK_SOFT_PLACES\];\n/, '')).toBe(a.fragmentShader);
+    // The numbers the lines read are the places' own.
+    const share = b.uniforms.uSfSoftShare.value as THREE.Vector2[];
+    const at = b.uniforms.uSfSoftAt.value as THREE.Vector3[];
+    const half = b.uniforms.uSfSoftHalf.value as THREE.Vector3[];
+    expect(share.map((v) => [v.x, v.y])).toEqual(places.map((p) => [p.share01, p.reachM]));
+    expect(at.map((v) => v.toArray())).toEqual(places.map((p) => p.at));
+    expect(half.map((v) => v.toArray())).toEqual(places.map((p) => p.half));
   });
 });
