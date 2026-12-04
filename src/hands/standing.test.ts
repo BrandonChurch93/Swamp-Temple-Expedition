@@ -50,7 +50,7 @@ describe('the hands on a walker who stands at a place in plan', () => {
         if (floor === null) { expect(JSON.stringify(list)).toBe(JSON.stringify(own)); expect(drawing.stand(slot, w.world, standing)).toBeNull(); continue; }
         expect(faultsOf(list, units)).toEqual([]);
         expect(list.map((t) => (t.is === 'words' ? t.id : t.part))).toEqual(own.map((t) => (t.is === 'words' ? t.id : t.part)));
-        const body: Body = { feet: [x, floor, z], yawDeg };
+        const body: Body = { feet: [x, floor, z], yawDeg, eyesUpM: eye };
         const stands = drawing.stand(slot, w.world, standing);
         if (!stands) throw new Error(`${camera.scene}: a floor lies under the camera and no walker stands there.`);
         expect(stands.body).toEqual(body);
@@ -98,5 +98,49 @@ describe('the hands on a walker who stands at a place in plan', () => {
     }
     expect(stood).toBeGreaterThan(PLACES.length);
     console.log(`the hands on a walker who stands at each camera of the layout, both things in a hand: ${JSON.stringify(measured)}`);
+  });
+
+  it('names what is not on him: a thing that waits or lies where the state has it, and the hook on the post; never a hand, a thing in a hand, a thing that rides, the sheath or the hook on the belt', () => {
+    const w = new Walk();
+    const onHim = [...HAND_NAMES.map((h) => partOf(h)), partOf('sheath'), partOf('beltHook')];
+    const seen: Record<string, readonly string[]> = {};
+    // Before the walker acts every thing waits where it is found: the two carried things and the hook on the post are named.
+    const first = drawing.waiting(w.hands, 0, w.world);
+    const light = lightTool(w.world);
+    const blade = w.world.table.tools.find((t) => kindOf(w.world, t.id) === 'blade');
+    if (!light || !blade) throw new Error('The table has no light or no blade.');
+    for (const id of [partOf(light.id), partOf(blade.id), partOf('postHook')]) expect(first).toContain(id);
+    for (const place of PLACES) {
+      // Both things that ride, in the same place of the table; every other thing as the table has it.
+      const table = { ...w.table, tools: { ...w.table.tools, [light.id]: place, [blade.id]: place } };
+      const slot = settle(w.world, w.hands, w.state.walker, table, true);
+      const before = JSON.stringify(slot);
+      const waits = drawing.waiting(slot, 0, w.world);
+      // Pure, and each id once.
+      expect(drawing.waiting(slot, 0, w.world)).toEqual(waits);
+      expect(JSON.stringify(slot)).toBe(before);
+      expect(new Set(waits).size).toBe(waits.length);
+      // Each id is the part of a thing of the list at the same state.
+      const drawn = drawing.draw(slot, 0, w.world).flatMap((t) => (t.is === 'words' ? [] : [t.part]));
+      for (const id of waits) expect(drawn).toContain(id);
+      // Nothing that is on him.
+      for (const id of onHim) expect(waits).not.toContain(id);
+      // The hook on the post stays on its post whatever hangs there.
+      expect(waits.includes(partOf('postHook'))).toBe(drawn.includes(partOf('postHook')));
+      // A thing is named where it waits or lies and has a place in the world, and nowhere else.
+      for (const tool of w.world.table.tools) {
+        const off = (slot.things[tool.id].place === 'found' || slot.things[tool.id].place === 'down') && slot.things[tool.id].pose !== null;
+        expect([place, tool.id, waits.includes(partOf(tool.id))]).toEqual([place, tool.id, off]);
+      }
+      seen[place] = waits;
+    }
+    // The guard bites: in a hand and riding neither carried thing is named and the post's hook is, and waiting the two carried things are.
+    for (const on of ['hand', 'rides'] as const) {
+      expect(seen[on]).toContain(partOf('postHook'));
+      expect(seen[on].includes(partOf(light.id)) || seen[on].includes(partOf(blade.id))).toBe(false);
+    }
+    expect(seen.found).toContain(partOf(light.id));
+    expect(seen.found).toContain(partOf(blade.id));
+    console.log(`what is not on the walker, both things that ride in the same place of the table: ${JSON.stringify(seen)}`);
   });
 });
