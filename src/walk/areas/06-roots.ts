@@ -68,7 +68,11 @@ export function roots(b: AreaBuilder): void {
   b.sound(b.beat(spider, 'strikes', stepBack), 'Spider strikes');
   // After the strike the spider stands off, low and still, until it rears again (addendum 006, rule 11): the walker has stepped back, and the
   // table's state for it is come to by this act only. The beat is the config's own line of `does` and lasts the config's seconds for it.
-  b.sound(b.beat(spider, 'stands off', stepBack, undefined, b.standOffSeconds(spider)), 'Spider at rest');
+  // The cue of the stand-off has one sender, the spider's own code, from its body, once as each stand-off begins (the lead's ruling of
+  // Dec 4, 2026, 4:19 AM MT, on addendum 006, line 47): a stand-off may begin before the step back, and the act gives the cue no more.
+  const standsOff = b.beat(spider, 'stands off', stepBack, undefined, b.standOffSeconds(spider));
+  standsOff.cuesLater = true;
+  b.sound(standsOff, 'Spider at rest');
   b.sound(b.beat(spider, 'flinches from lantern light', flinch), 'Spider flinches from the lantern');
   b.sound(b.beat(spider, 'falls after the last hit', fallen), 'Spider falls', 'Last twitches');
 
