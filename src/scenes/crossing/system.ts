@@ -3,11 +3,19 @@
 // The stone disc that lies in the shallows is the hands' in every state: the hands draw it and take it by their
 // own measure, and the scene keeps nothing of it and hands over no shape for it (the lead's rulings of Dec 3,
 // 2026, 6:01 and 7:25 AM MT). It keeps no state of its own, and it imports no drawing.
-import type { System, World } from '../../walk/contract.ts';
+import type { GroundKind, System, World } from '../../walk/contract.ts';
 import { allSetBacks, allStates } from '../../walk/table.ts';
 import { groundOf } from '../area.ts';
+import { named, stepIds } from '../named.ts';
 
 export const UNIT = 'crossing';
+
+/**
+ * What the steps of the way down off the broken end are made of: the boardwalk's own broken boards, which slant into the
+ * water there (the lead's note n2260 of Dec 4, 2026, 2:11 AM MT, point 2; kit/12-SOUND.md, Footsteps by surface: "Old planks.
+ * Steps on wet boards. Dock and boardwalk."). The bed names no kind: he wades on it, and the depth of the water picks the row.
+ */
+export const STEPS: GroundKind = 'planks';
 
 /** What the scene says to the walk when it asks for the set-back. */
 export const FALL = 'a fall off the broken end';
@@ -27,7 +35,10 @@ export function statesOfTheFall(world: World): Set<string> {
 
 export const system: System<null> = {
   name: UNIT,
-  ground: (sources) => groundOf(sources, UNIT),
+  ground: (sources) => {
+    const steps = stepIds(sources, UNIT);
+    return named(groundOf(sources, UNIT), (floor) => (steps.has(floor.id) ? STEPS : undefined));
+  },
   make: () => null,
   step: (slot, tick) => {
     // A drop of more than a step is a fall: off the broken end, or off the side of the way down.
