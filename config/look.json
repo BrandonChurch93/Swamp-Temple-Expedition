@@ -275,7 +275,19 @@
     "domeRadiusM": 300,
     "domeRadiusMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The radius of the dome the sky is drawn on, in metres: beyond everything that stands in the world.",
     "domeSides": 48,
-    "domeSidesNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The count of sides round the dome of the sky; half as many from top to bottom."
+    "domeSidesNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The count of sides round the dome of the sky; half as many from top to bottom.",
+    "domePicture": "public/models/scenes/painted-dome.png",
+    "domePictureNote": "The build's starting number (a path here, not a number), set by the quality team on Dec 3, 2026, for a trial of the painted dome (the lead's note of 9:48 PM MT, Dec 3, 2026, point 4); it is tuned by measuring, and every change is logged. A TRIAL: the path of scenes_near_builder's painted dome (its branch agent/scenes-near-dome, 6872a5a1, its fourth take; sha256 013777546c543d59ea45b99fa7146800a712bcacd3024f4addc5349aedc892ed): one channel, 4096 by 1024, how much of the sky the far trunks, their crowns and a roof of leaf masses cover. The key belongs in config/showcase.json, where I change nothing: it stands here for the trial by the lead's word.",
+    "domeTopUp01": 0.8,
+    "domeTopUp01Note": "The build's starting number, set by the quality team on Dec 3, 2026, for a trial of the painted dome (the lead's note of 9:48 PM MT, Dec 3, 2026, point 4); it is tuned by measuring, and every change is logged. The upward part of the eye ray at the picture's first row (painted-dome.json of scenes_near_builder: topUp01); the last row lies at the water's line.",
+    "domeColour": [
+      0.03,
+      0.034,
+      0.026
+    ],
+    "domeColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, for a trial of the painted dome (the lead's note of 9:48 PM MT, Dec 3, 2026, point 4); it is tuned by measuring, and every change is logged. The colour of what the picture covers, before the fog: the far trunks and the leaves against the light, near black and a little green.",
+    "domeCover01": 1,
+    "domeCover01Note": "The build's starting number, set by the quality team on Dec 3, 2026, for a trial of the painted dome (the lead's note of 9:48 PM MT, Dec 3, 2026, point 4); it is tuned by measuring, and every change is logged. How much of the picture's cover is laid on the sky: 0 none, 1 all of it."
   },
   "surround": {
     "note": "What stands around a surface and comes back from it where it is wet, metal or glass: the sunlit fog bank at eye height, the dark canopy above, the black water below. It belongs to the light group of the sky and is made from the fog bank's own colour, so it is no light of its own.",

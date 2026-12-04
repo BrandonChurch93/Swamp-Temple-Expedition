@@ -41,7 +41,7 @@ export interface LookNumbers {
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
-  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; domePicture: string; domeTopUp01: number; domeColour: Triple; domeCover01: number };
   water: {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
@@ -257,6 +257,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
+      domePicture: seen.text('domePicture'), domeTopUp01: seen.number('domeTopUp01'), domeColour: seen.triple('domeColour'), domeCover01: seen.number('domeCover01'),
     },
     water: {
       deepColour: water.triple('deepColour'), deepSun01: water.number('deepSun01'), weedSlant: water.pair('weedSlant'), weedFleck: water.triple('weedFleck'), weedFlecksPerLength: water.number('weedFlecksPerLength'),

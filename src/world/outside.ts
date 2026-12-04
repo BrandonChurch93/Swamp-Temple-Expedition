@@ -71,12 +71,23 @@ uniform vec3 uHorizon;
 uniform vec3 uZenith;
 uniform float uZenithAt;
 uniform vec3 uGlow[3];
+uniform sampler2D uDome;
+uniform vec3 uDomeOn;
+uniform vec3 uDomeColour;
 varying vec3 vDir;
 void main() {
   vec3 d = normalize(vDir);
   vec3 c = mix(uHorizon, uZenith, smoothstep(0.0, uZenithAt, abs(d.y)));
   float s = max(dot(d, uSunDir), 0.0);
   for (int i = 0; i < 3; i++) c += uSunColor * (uGlow[i].x * pow(s, uGlow[i].y));
+  // A trial: the painted dome. One channel says how much of the sky the far trunks and the roof of leaves cover:
+  // round the horizon by the turn of the ray (the picture's middle looks along -z, u grows toward +x), up by the
+  // upward part of the ray, the last row at the water's line. What it covers stands dark before the sky and the sun's glow.
+  if (uDomeOn.x > 0.5) {
+    float u = atan(d.x, -d.z) / 6.283185307179586 + 0.5;
+    float v = clamp(d.y / uDomeOn.y, 0.0, 1.0);
+    c = mix(c, uDomeColour, texture2D(uDome, vec2(u, v)).r * uDomeOn.z);
+  }
   gl_FragColor = vec4(c, 1.0);
 }
 `;
@@ -769,6 +780,7 @@ export class OutsideLook implements DrawableScene {
         uSunDir: { value: this.sunDir.clone() }, uSunColor: { value: vec(sun.colour) }, uHorizon: { value: vec(seen.horizonColour, seen.strength) },
         uZenith: { value: vec(seen.zenithColour, seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
         uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
+        uDome: { value: null }, uDomeOn: { value: new THREE.Vector3(0, seen.domeTopUp01, seen.domeCover01) }, uDomeColour: { value: vec(seen.domeColour) },
       },
     });
     // The upper half alone, from the water's line up: under the water there is no sky, and the water's mirror turns this half over.
@@ -941,6 +953,22 @@ export class OutsideLook implements DrawableScene {
   setView(view: ViewCamera): void {
     this.view = view;
     this.place();
+  }
+
+  /** A trial: lays the painted dome's picture on the sky (one channel: how much of the sky the far shapes cover), or takes it off with null. */
+  setDome(picture: THREE.Texture | null): void {
+    if (picture) {
+      // Round the horizon the picture closes on itself; up it ends. No smaller copies: the seam of the turn would draw a line through them.
+      picture.wrapS = THREE.RepeatWrapping;
+      picture.wrapT = THREE.ClampToEdgeWrapping;
+      picture.minFilter = THREE.LinearFilter;
+      picture.magFilter = THREE.LinearFilter;
+      picture.generateMipmaps = false;
+      picture.colorSpace = THREE.NoColorSpace;
+      picture.needsUpdate = true;
+    }
+    this.skyMaterial.uniforms.uDome.value = picture;
+    this.skyMaterial.uniforms.uDomeOn.value.x = picture ? 1 : 0;
   }
 
   /** Says where the carried light is now, or that nobody carries one (null). */

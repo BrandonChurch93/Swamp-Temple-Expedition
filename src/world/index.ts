@@ -157,6 +157,15 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const unitTables = unitTablesOf(facts.config);
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
 
+  // A trial: the painted dome's picture on the sky, read where the look stands on a page. Its place on the page is the
+  // path without its first folder (the folder the page's files are copied from); a picture that cannot be read is
+  // named in `without` and the sky stays its own.
+  const lost: { file: string; why: string }[] = [];
+  const domeAt = look.skySeen.domePicture;
+  const dome: Promise<void> = sheetLoader
+    ? sheetLoader.picture(domeAt.slice(domeAt.indexOf('/') + 1)).then((picture) => outside.setDome(picture), (e: unknown) => { lost.push({ file: domeAt, why: String((e as Error)?.message ?? e).split('\n')[0] }); })
+    : Promise.resolve();
+
   let area: AreaIn | null = null;
   let thingsKey = '';
   const lights: Readonly<Record<string, GroupLightOut>> = {
@@ -235,10 +244,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       outside.dressModel(object, sheets && file !== null ? { dress: (material) => sheets.dress(file, material) } : null);
     },
     settled(): Promise<void> {
-      return sheets ? sheets.settled() : Promise.resolve();
+      return dome.then(() => (sheets ? sheets.settled() : undefined));
     },
     get without() {
-      return sheets ? sheets.without : [];
+      return [...lost, ...(sheets ? sheets.without : [])];
     },
   };
 }
