@@ -22,21 +22,28 @@
 //                     and differ with the loads left free hang on how the loads overlap. It writes beside the run's
 //                     folder, into <folder>-one-by-one/.
 //
+// The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
+// does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
+//
 // Process 1 draws the frames in a run, in order, then again out of order. Then every frame is drawn
 // alone, each in a fresh browser process of its own, first thing after the load: once, and in the world
 // twice, each time in a process of its own. All must be the same bytes.
 import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { drawFrame, loadTake, openShowcase, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
+import { drawFrame, loadTake, openShowcase as openSite, recordOf, sha256, standInTake, writeOut } from './lib/capture.mjs';
 import { WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readToolState } from './lib/record.mjs';
+import { ofHead } from './lib/site-head.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
 import { ALONE_PLAIN, MODEL_FILES, ONE_BY_ONE_GAP_MS, ONE_BY_ONE_SETTLE_MS, oneByOne, planOf, readAlone, verdictOf } from './lib/determinism-core.mjs';
 import { KEPT_TAKE_FILE, compareKept, isWholeTake, readKept, sumOf } from './lib/kept-take-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
+// The page is opened through the door of the head (tools/lib/site-head.mjs): a site built from another commit is closed,
+// nothing is drawn and the two commits are named.
+const openShowcase = ofHead(openSite);
 // What the probe's folder adds to the name of the run's.
 const ONE_BY_ONE_FOLDER = '-one-by-one';
 
