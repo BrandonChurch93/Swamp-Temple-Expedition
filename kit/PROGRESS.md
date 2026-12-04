@@ -1424,6 +1424,7 @@ none
 - Dec 4, 2026, 2:21 AM MT: `agent/creatures` `ecfeb841` and `agent/hero` `6c7c0430` (v84) are green, laid in batch 20 by note n2270; `agent/perform` `c7f6ebea` is green, its head over `main` runs (MEASURED by their builders).
 - Dec 4, 2026, 2:21 AM MT: the world's take on batch 19's tree: 39,416 ticks, 189 cues, 77 of 77 acts (MEASURED by `tools_builder`); two cues fewer than batch 18's, cause UNKNOWN: note n2270 has it traced.
 - Dec 4, 2026, 2:21 AM MT: status s2150 goes with eleven pictures, none opened by the lead: six of the walker's view at the vine curtain and walking up, five of the far end, a trial.
+- Dec 4, 2026, 2:25 AM MT: compaction, the hundred-and-forty-seventh. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: status s2150 sent.
 
 ## From planning (Dec 1, 2026)
 
