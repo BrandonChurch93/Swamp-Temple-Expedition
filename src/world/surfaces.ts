@@ -51,6 +51,7 @@ uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
+uniform vec2 uSfLichenOwn;
 uniform vec4 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -156,6 +157,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // It gathers: a second, wider field moves the specks' own, so that they stand as blotches in a few stretches and
   // leave most of the surface bare (the field takes away more than it gives), and the pale tone far off goes with the same field.
   float sfGather = uSfCluster.y * (2.0 * sfFbm(sfP / uSfCluster.x + 43.0) - 1.35);
+  // More of it on this surface than on others, and more where a face looks up (lichenLift below is the same line).
+  sfGather += uSfLichenOwn.x + uSfLichenOwn.y * max(sfN.y, 0.0);
   float sfLichen = mix(smoothstep(0.6, 0.7, sfFbm(sfP / uSfPatch.z + 17.0) + sfGather), uSfLichen.w * clamp(1.0 + 4.0 * sfGather, 0.0, 2.0), smoothstep(0.1, 0.6, sfWide / uSfPatch.z)) * uSfMore.z;
   sfAlbedo = mix(sfAlbedo, uSfLichen.rgb * (0.7 + 0.6 * sfFine), sfLichen);
   // Moss: where a face looks up, near the water, and where the model's own mask (red) says so.
@@ -282,6 +285,15 @@ export function clearOpacity(clear01: number): number {
  * The name, on the page, of the attribute that holds a built shape's tone (agreed with the maker of the creatures,
  * Dec 3, 2026): the file has it as `_TONE`, one float a point, and the reader of the file hands it on in small letters.
  */
+/**
+ * What is added to the field the lichen grows from at one point: the surface's own more (`more`, 0 as everywhere)
+ * and the look's more for a face that looks up (`up`), times how far the face looks up (`normalY`, the world's up
+ * part of its normal; a face that looks down adds nothing). The surface's shader has the same line.
+ */
+export function lichenLift(more: number, up: number, normalY: number): number {
+  return more + up * Math.max(normalY, 0);
+}
+
 export const TONE_ATTRIBUTE = '_tone';
 
 /**
@@ -357,12 +369,13 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfLichen: { value: new THREE.Vector4(...s.lichenColour, s.lichenFarShare01) },
     uSfSheet: { value: new THREE.Vector4(...(n ? n.sheetTint : [1, 1, 1]), n ? n.through01 : 0) },
     // The model's moss mask weighs by the look's one number, times the surface's own: a stone asks for more of it than a plank.
-    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM, s.fineM) },
+    uSfPatch: { value: new THREE.Vector4(s.mossPatchM, s.mossMask01 * (n ? n.mossMaskTimes : 1), s.lichenM * (n ? n.lichenSizeTimes : 1), s.fineM) },
     uSfMossWhere: { value: new THREE.Vector4(s.mossUp, s.mossLow, s.mossLowM, s.mossEdge) },
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
+    uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
   // The grain of a shape that moves goes with the shape.
