@@ -1244,6 +1244,7 @@ none
 - Dec 3, 2026, 7:41 PM MT: a tenth picture goes with the status: the hall of roots, take 9 (`scenes_far_builder`), opened first; over the rough budget, take 8 stays the hand-in. Seven mails are logged with the lead's calls.
 - Dec 3, 2026, 7:48 PM MT: three more pictures go with the status (thirteen), each opened first: the boardwalk look with gold reeds, the causeway head's face before and after a lighter stone (`look_builder`). Note n1945 to `walk_builder`.
 - Dec 3, 2026, 7:51 PM MT: compaction, the hundred-and-eleventh. The check of the approved pictures passed, 26 of 26. Status s1900 with thirteen files and one logged mail follow its summary, under guard 110: made before it.
+- Dec 3, 2026, 8:01 PM MT: compaction, the hundred-and-twelfth. The check of the approved pictures passed, 26 of 26. Addendum 013's reading and edits of note n2000's parts, unsent, follow its summary, under guard 111: made before it.
 
 ## From planning (Dec 1, 2026)
 
