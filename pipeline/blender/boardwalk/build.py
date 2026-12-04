@@ -1285,8 +1285,9 @@ def snapped_post(s, part, rng):
 def dock_post(s, part, rng):
     """A post of a dock that stands whole (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: the landing's posts; its picture shows squared timbers, each taller
     than the deck, mossy, their tops worn): one squared timber of the deck's wood from under the bed to its top in the layout, never plumb and never square to the
-    dock, its top a little torn. A post whose name says it leans, leans more."""
-    P = SH['dockPost']; sh = planks(part); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth'])
+    dock, its top a little torn. A post whose name says it leans, leans more. A post the shapes name (byName) has its own numbers over those of all of them: the near
+    mooring post is made to the post of the landing's picture, measured there by code (the lead's note n2570, Dec 4, 2026, 4:38 PM MT, point 1)."""
+    P = {**SH['dockPost'], **(SH['dockPost'].get('byName') or {}).get(s['name'], {})}; sh = planks(part); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth']); thin = P['thinOfWide']
     y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM'])
     a = rng.uniform(0, 2 * math.pi); lean = math.tan(math.radians(rng.uniform(*(P['leaningDeg'] if 'leaning' in s['name'].lower() else P['leanDeg']))))
     way = Vector((math.cos(a), 0, math.sin(a))); along = (Vector((0, 1, 0)) + way * lean).normalized()
@@ -1294,7 +1295,7 @@ def dock_post(s, part, rng):
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - DECK_Y))
-    plank(sh, mid + thick * (d * g / 2.3), along, across, (y1 - y0) / along.y, w * g, d * g / 1.15, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), nu=P['cuts'], nv=3)
+    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), nu=P['cuts'], nv=3)
 
 def flat_boat(s, part, rng, floor_y):
     """The flat boat at its rest in the layout (the same note; its picture shows grey boards along its floor, sides that lean out, a square bow with a board across it
