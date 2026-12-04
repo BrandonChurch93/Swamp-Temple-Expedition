@@ -169,9 +169,9 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null, view,
+      drawnBy: readToolState(),
       // The count of what the still holds, stand-in and built, from the page's list; left out where the world is not drawn.
       ...(drawsWorld ? { things } : {}),
-      drawnBy: readToolState(),
       world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
