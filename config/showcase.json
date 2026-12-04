@@ -1893,7 +1893,7 @@
         "fallCurlUpM": 0.5,
         "fallCurlUpMNote": "How high above the middle of the body the curled feet lie, in metres: 0.5 (0.3 before) draws the feet up over the body, so that the legs lie 1.455 m wide and not 1.88 m. The build's starting number (addendum 005, rule 23); the number allowed by the lead's note n2185 of Dec 4, 2026.",
         "fallAsideM": 1.4,
-        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.364 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
+        "fallAsideMNote": "How far to its own right the body goes over as it falls, in metres: 1.4 lays it between the walker's way through the hall and the piers, no part of it nearer to the performer's middle line than half of walk.bodyWidthM and 0.1 m more (0.327 m, MEASURED over his whole take) and none in a solid (0.33 m from the pier's face); tests/creatures/spider-falls-aside.test.ts holds it. The build's starting number (addendum 005, rule 23); allowed by the lead's notes n2170 and n2185 of Dec 4, 2026.",
         "tremorM": 0.004,
         "tremorMNote": "How far the body shakes up and down while it holds a pose (reared, standing off, flinching), in metres: a hold is never only a slow sway (kit/03-METHOD.md, The creatures, point 2 of the list). The build's starting number (addendum 005, rule 23), free to tune.",
         "tremorDegrees": 0.5,
