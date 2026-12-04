@@ -295,10 +295,42 @@ function inWorld(pose: Pose, rig: WalkerPart['rig']): Pose {
   return { p: [rig.p[0] + x, rig.p[1] + pose.p[1], rig.p[2] + z], q: quatTimes(quatOfYaw(rig.yawDeg), pose.q) };
 }
 
-/** The moving shapes and waters of every system, as they stand in a state. */
+/** What each system's `moving` gave of a slot at a tick, kept by the world, the system and the slot. */
+const movingKept = new WeakMap<World, Map<string, WeakMap<object, { tick: number; moving: Moving }>>>();
+
+/**
+ * The moving shapes and waters of every system, as they stand in a state. A system's `moving` is given its own
+ * slot, the tick and the world, and nothing else: what it gave of a slot at a tick is kept by that slot and handed
+ * again where the same slot is asked of at the same tick in the same world (the step asks of a state as the one
+ * before and as the one after; the rooms, the performer and the lists ask of the same state again). A slot that is
+ * no object is asked of each time. What is handed back is read and not written.
+ */
 export function movingOf(world: World, state: WorldState): { system: string; moving: Moving }[] {
   const out: { system: string; moving: Moving }[] = [];
-  for (const s of world.systems) if (s.moving) out.push({ system: s.name, moving: s.moving(state.slots[s.name], state.tick, world) });
+  let bySystem = movingKept.get(world);
+  if (!bySystem) {
+    bySystem = new Map();
+    movingKept.set(world, bySystem);
+  }
+  for (const s of world.systems) {
+    if (!s.moving) continue;
+    const slot: unknown = state.slots[s.name];
+    if (typeof slot !== 'object' || slot === null) {
+      out.push({ system: s.name, moving: s.moving(state.slots[s.name], state.tick, world) });
+      continue;
+    }
+    let bySlot = bySystem.get(s.name);
+    if (!bySlot) {
+      bySlot = new WeakMap();
+      bySystem.set(s.name, bySlot);
+    }
+    let kept = bySlot.get(slot);
+    if (!kept || kept.tick !== state.tick) {
+      kept = { tick: state.tick, moving: s.moving(state.slots[s.name], state.tick, world) };
+      bySlot.set(slot, kept);
+    }
+    out.push({ system: s.name, moving: kept.moving });
+  }
   return out;
 }
 

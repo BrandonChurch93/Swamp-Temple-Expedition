@@ -569,7 +569,39 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
 
 /** Every row of one kind, in route order. */
 export const allStates = (t: WalkTable) => t.areas.flatMap((a) => a.states);
-export const allActs = (t: WalkTable) => t.areas.flatMap((a) => a.acts);
+
+/** The acts of a table laid end to end, kept by the table. */
+const actsKept = new WeakMap<WalkTable, ActRow[]>();
+
+/**
+ * Every act of a table, in route order. The step of the world and the folders ask for it many times a tick: it is
+ * laid end to end once for a table and kept, and laid again where a row of an area's list is no longer the row
+ * that was kept in its place (a test that pushes a row onto a copy, hands an area a new list, takes a row out or
+ * puts another in its place): every row is looked at, each time, and no list is made where none changed. What is
+ * handed back is read and not written.
+ */
+export function allActs(t: WalkTable): ActRow[] {
+  const kept = actsKept.get(t);
+  if (kept) {
+    let n = 0;
+    let same = true;
+    for (const a of t.areas) {
+      const acts = a.acts;
+      for (let i = 0; i < acts.length; i += 1) {
+        if (kept[n] !== acts[i]) {
+          same = false;
+          break;
+        }
+        n += 1;
+      }
+      if (!same) break;
+    }
+    if (same && n === kept.length) return kept;
+  }
+  const all = t.areas.flatMap((a) => a.acts);
+  actsKept.set(t, all);
+  return all;
+}
 export const allMechanisms = (t: WalkTable) => t.areas.flatMap((a) => a.mechanisms);
 export const allSetBacks = (t: WalkTable) => t.areas.flatMap((a) => a.setBacks);
 export const allMessages = (t: WalkTable) => t.areas.flatMap((a) => a.messages);
