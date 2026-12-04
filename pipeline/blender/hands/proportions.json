@@ -77,7 +77,7 @@
     "markTone": 0.8
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
-   "marks": {
+   "marks": {"between": {"share": 0.8, "tint": [0.7, 0.6, 0.56]}, 
     "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already. Take 27 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the veins): the veins read faint, so they are laid on fuller, cooler, wider and higher, and more of each is drawn (share 0.5 to 0.9, wide01 0.1 to 0.15, rise 0.35 to 0.6, breakFrom and breakTo 0.42 and 0.58 to 0.38 and 0.52).",
     "crease": {
      "deep": 0.55,
@@ -854,6 +854,7 @@
    "smoothTimes": 3,
    "note": " Take 26 (the lead's note n2100, point 1): inCrease 0.45 to 0.72, with the tone's crease: a crease read as a dark stroke drawn on."
   },
+  "between": {"from01": 0.5, "to01": 0.95, "fade": 0.02, "depth": 0.005, "note": "Hand take 40 (the lead's note n2370 of Dec 4, 2026, 4:39 AM MT, point 4: the groove between the fingers below the knuckles): the side of a finger that faces the finger beside it, along its first two bones, from from01 to to01 of its half width out from its middle, is drawn in by depth (in hands) and is darker in the tone (detail.tone.between) and in the sheet (skin.sheet.marks.between); fade is how far before and behind the last joint it fades out. The thumb, the forefinger's side toward the thumb and the little finger's outer side keep their skin."},
   "knuckle": {
    "height": 0.019,
    "wideAcross": 0.036,
@@ -912,7 +913,7 @@
     "wide": 0.014
    }
   },
-  "tone": {
+  "tone": {"between": 0.2, 
    "note": "The skin's own tone, one number a point of the skin, in the file as the attribute named here (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a); the look multiplies it onto the surface's own colour: 1 leaves it, less is darker, more is paler). Each is a share of that colour, the builder's starting number by eye: how much darker the bottom of a crease, a hollow and the wrinkled skin over a knuckle are, how much paler the nail's plate and the palm's side are; palmFrom and palmTo are how far a point's normal leans to the palm's side where the paler skin starts and where it is whole; least and most bound the number. Take 26 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1): crease 0.38 to 0.14, since at the walker's eye the creases at the base of the thumb, across the thumb's knuckles and at the wrist read as dark strokes drawn on; the relief and the sheet darken a crease already.",
    "attribute": "_TONE",
    "crease": 0.14,

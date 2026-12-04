@@ -206,12 +206,16 @@ def detail(hand, CH):
     D = P['detail']; me = hand.data; n = len(me.vertices)
     co = np.empty(n * 3); me.vertices.foreach_get('co', co); co = co.reshape(n, 3)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
-    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n)
+    move = np.zeros(n); crease = np.zeros(n); nail = np.zeros(n); knuckle = np.zeros(n); between = np.zeros(n)
     for name, c in CH.items():
         rel = co - np.array(c.base); s = rel @ np.array(c.dir); a = rel @ np.array(c.side); u = rel @ np.array(c.up)
         sc = np.clip(s, 0, c.long); hw = c.half_width(sc); ht = c.half_thick(sc)
         inside = (s > -hw * 0.2) & (s < c.long + c.cap * 0.2) & (np.abs(a) < hw * 1.35) & (np.abs(u) < ht * 1.5)
         back = sstep(0.0, 0.5, u / ht); front = sstep(0.0, 0.5, -u / ht)
+        if name != 'thumb':                                     # the side of a finger that faces the finger beside it, along its first two bones: drawn in a little, and darker
+            G = D['between']; faces = (a > 0) if name == 'index' else (a < 0) if name == 'little' else np.ones(n, dtype=bool)
+            k = inside * faces * sstep(G['from01'], G['to01'], np.abs(a) / hw) * (1 - sstep(c.joints[2] - m(G['fade']), c.joints[2] + m(G['fade']), s))
+            move -= m(G['depth']) * k; between = np.maximum(between, k)
         # the folds on the palm's side of each joint
         F = D['flexCrease']
         for j in c.joints[1:]:
@@ -307,7 +311,7 @@ def detail(hand, CH):
         for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
         k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
-    return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1)
+    return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1), np.clip(between, 0, 1)
 
 def masks(hand, crease):
     """COLOR_0 as the look reads it: red moss, green wet, blue open. A hand: no moss, not wet, open; less open in a crease and in a hollow."""
@@ -330,7 +334,7 @@ def masks(hand, crease):
     me.color_attributes.active_color = att; me.color_attributes.render_color_index = 0
     return float(blue.min()), float(blue.mean()), hollow
 
-def tone(hand, crease, nail, knuckle, hollow):
+def tone(hand, crease, nail, knuckle, hollow, between):
     """The skin's own tone, one number a point, as the look reads it (`_TONE`: 1 leaves the surface's colour as it is,
     less is darker, more is paler): darker down a crease, in a hollow and over the wrinkled skin of a knuckle, paler
     on the nail's plate and on the palm's side of the hand and the arm. Made here from what the relief was pressed
@@ -338,7 +342,7 @@ def tone(hand, crease, nail, knuckle, hollow):
     T = P['detail']['tone']; me = hand.data; n = len(me.vertices)
     no = np.empty(n * 3); me.vertices.foreach_get('normal', no); no = no.reshape(n, 3)
     under = sstep(T['palmFrom'], T['palmTo'], -no[:, 2])
-    skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle + T['palm'] * under * (1 - crease)
+    skin = 1 - T['crease'] * crease - T['hollow'] * hollow - T['knuckle'] * knuckle - T['between'] * between + T['palm'] * under * (1 - crease)
     value = np.clip(skin * (1 - nail) + (1 + T['nail']) * nail, T['least'], T['most'])
     att = me.attributes.new(T['attribute'], 'FLOAT', 'POINT'); att.data.foreach_set('value', value.astype(np.float32))
     return {'attribute': T['attribute'], 'least': float(value.min()), 'most': float(value.max()), 'mean': float(value.mean())}
@@ -487,6 +491,7 @@ def sheet(hand, folder, pressed):
     colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(wideTone, M['mottle']['from'], M['mottle']['to']), M['mottle']['darker'], M['mottle']['paler']))
     colour = mix('MULTIPLY', calc('MULTIPLY', under, M['under']['share']), colour, M['under']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', hollow, M['hollow']['share']), colour, M['hollow']['tint'])
+    colour = mix('MULTIPLY', calc('MULTIPLY', of('between'), M['between']['share']), colour, M['between']['tint'])          # the sides of two fingers that face each other
     colour = mix('MULTIPLY', calc('MULTIPLY', knuckle, M['knuckle']['share']), colour, M['knuckle']['tint'])
     colour = mix('MULTIPLY', calc('MULTIPLY', vein, V['share']), colour, V['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
@@ -745,12 +750,12 @@ def export(hand, skeleton, folder, record):
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     CH = chains(); hand = build_skin(CH); bones = bone_list(CH)
-    crease, nail, knuckle = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow)
+    crease, nail, knuckle, between = detail(hand, CH); low, mean_blue, hollow = masks(hand, crease); made_tone = tone(hand, crease, nail, knuckle, hollow, between)
     fine = None
     if flag('normal-map') and flag('out'):       # a trial until the take is chosen: asked for by name, not made otherwise
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow, 'between': between}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
