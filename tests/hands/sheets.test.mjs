@@ -8,14 +8,18 @@
 // Found on Dec 3, 2026, 4:18 PM MT, in a still from the walker's eye under the look of batch 13: the tin of
 // the lantern was drawn in black blots.
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { rootPath } from '../../tools/lib/config.mjs';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { decodePng } from '../../tools/lib/png.mjs';
 
 const record = JSON.parse(readFileSync(rootPath('src', 'hands', 'model.json'), 'utf8'));
 const folder = dirname(rootPath(...record.tools.table.file.split('/')));
 const table = JSON.parse(readFileSync(rootPath(...record.tools.table.file.split('/')), 'utf8'));
+// The hands' own files, the full and the lighter, lie in the folder of that table (src/hands/rig.test.ts holds
+// that): the sheet of their skin is a row of the same table and is read here the same way.
+const build = readConfig().hands.build;
+const handFiles = [build.models, ...Object.values(build.lighterModels)].flatMap((files) => Object.values(files)).map((path) => basename(path));
 
 /** The corners of a .glb's faces by the name of the material they wear: each [u, v] of TEXCOORD_0. */
 function cornersByMaterial(path) {
@@ -83,7 +87,7 @@ describe('the colour sheets of the built things the hands hold', () => {
       return [material, { picture, ground: groundOf(picture) }];
     }));
     const worn = new Set();
-    for (const part of table.parts) {
+    for (const part of [...table.parts, ...handFiles.map((file) => ({ file }))]) {
       const corners = cornersByMaterial(resolve(folder, part.file));
       for (const [material, list] of Object.entries(corners)) {
         const sheet = read[material];
@@ -97,7 +101,7 @@ describe('the colour sheets of the built things the hands hold', () => {
         expect(asTheLookReads, `${part.file}: ${material}`).toBeLessThan(1 - asTheLookReads);
       }
     }
-    // Every sheet of the table is worn by a file of the table, so none goes unread here.
+    // Every sheet of the table is worn by a file of the table or by a hand's file, so none goes unread here.
     expect([...worn].sort()).toEqual(sheets.map(([material]) => material).sort());
   });
 });

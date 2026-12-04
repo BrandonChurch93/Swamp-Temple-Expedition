@@ -205,6 +205,8 @@ describe('the built models of the boardwalk', () => {
     // The look's two working names for the curtain's leaf and for the bare wood of a cut end (the lead's note of 10:04 AM MT, Dec 3).
     names.add('vine-leaf');
     names.add('cut-vine-wood');
+    // The reeds' own name, so that the look can tint them apart from the ferns (the lead's ruling of 7:19 PM MT, Dec 3, 2026, point 2).
+    names.add('reed');
     things.forEach((thing, i) => {
       const glb = readGlb(resolve(ROOT, thing.file));
       const inFile = [...new Set((glb.json.materials ?? []).map((m) => m.name))].sort();

@@ -3,12 +3,15 @@
 //   --columns N   --cell <px> (the side a still is fitted into)   --name <name>   --names a,b,c   --no-names   --font <file>
 // The stills stand side by side on a plain ground, each fitted whole and unmarked. No line, number, cell or ruler
 // is drawn on or across a picture; a still's name stands in the plain band under it, never on it.
+//   npm run sheet -- --unit <unit> [--check]   makes the unit's sheet of words again (kit/sheets/<unit>.md) from the config, the layout and
+//   the kit's lines it copies; it is no picture. With --check nothing is written and the command ends 1 where the sheet would move.
 import { existsSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256Of, sha256OfFile, writeJson } from './lib/record.mjs';
 import { fittedSize, holdsUnmarked, scaled } from './lib/picture-core.mjs';
 import { picturesSettings, readPicture, sheetWithNames, writePicture } from './lib/picture-run.mjs';
+import { runUnitSheet } from './lib/unit-sheet-run.mjs';
 
 export function runSheet(config, { stills, columns, cell, name = 'sheet', names, font }) {
   const settings = picturesSettings(config);
@@ -34,6 +37,11 @@ export function runSheet(config, { stills, columns, cell, name = 'sheet', names,
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const { flags } = readFlags();
+    if (flags.unit !== undefined) {
+      const got = runUnitSheet({ unit: flags.unit, check: flags.check === true });
+      for (const line of got.lines) (got.code === 0 ? console.log : console.error)(`sheet: ${line}`);
+      process.exit(got.code);
+    }
     let stills = typeof flags.stills === 'string' ? flags.stills.split(',') : [];
     if (typeof flags.dir === 'string') stills = stills.concat(readdirSync(rootPath(flags.dir)).filter((f) => /\.png$/i.test(f)).sort().map((f) => join(flags.dir, f)));
     if (!stills.length) throw new Error('Give --stills a.png,b.png or --dir <folder>.');

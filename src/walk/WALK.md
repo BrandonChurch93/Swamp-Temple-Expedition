@@ -136,12 +136,12 @@ The outline here: `climb down` (`boardwalk.end:climb down`); `wade` (`crossing.c
 
 Mechanisms:
 
-- Flash and set-back. Set off by `caught` (`crossing.climb:caught`). It changes: the picture flashes; the walker stands at the broken end again.
+- Flash and set-back. Set off by `caught` (`crossing.climb:caught`), `caught` (`crossing.water:caught`) and `caught` (`crossing.shallows:caught`). It changes: the picture flashes; the walker stands at the broken end again.
 - Stone disc, socket and round door. Set off by `take disc` (`crossing.shallows:take:disc`). It changes: the disc is lifted out of the shallows, in two hands.
 
 Set-backs:
 
-- The crossing (the alligator; falling in off the path). The cause: a fall off the broken end into the water beside the path. Cues: U04 "Set-back, water" at the flash, U05 "Return" on the return. It gets the walker in `crossing.climb` and puts the walker in `boardwalk.end`, at the point [0, -0.7, 40.6] of `boardwalk`.
+- The crossing (the alligator; falling in off the path). The cause: a fall off the broken end into the water beside the path. Cues: U04 "Set-back, water" at the flash, U05 "Return" on the return. It gets the walker in `crossing.climb`, `crossing.water` and `crossing.shallows` and puts the walker in `boardwalk.end`, at the point [0, -0.7, 40.6] of `boardwalk`.
 
 Pick-up messages:
 
