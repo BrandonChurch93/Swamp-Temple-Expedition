@@ -684,6 +684,10 @@ def render(mats, png, view):
             # and its grain, a working stand-in for the sheet's normal map: small pits and ridges, so that a face does not read as poured
             gz = nt.nodes.new('ShaderNodeTexNoise'); bump = nt.nodes.new('ShaderNodeBump'); gz.inputs['Scale'].default_value = 1.0 / look['grainM']; gz.inputs['Detail'].default_value = 10.0; gz.inputs['Roughness'].default_value = 0.7
             bump.inputs['Strength'].default_value = look['grain01']; bump.inputs['Distance'].default_value = look['grainDeepM']
+            if look.get('masks') and 'wetGrain01' in look['masks']:
+                # standing water lies flat over the stone's grain: where the wet mask is full only wetGrain01 of the grain is left, so that a pool mirrors what is lit beyond it
+                flat = nt.nodes.new('ShaderNodeMapRange'); flat.inputs['To Min'].default_value = look['grain01']; flat.inputs['To Max'].default_value = look['grain01'] * look['masks']['wetGrain01']
+                nt.links.new(times(sep.outputs['Green'], look['masks']['wet01']), flat.inputs['Value']); nt.links.new(flat.outputs['Result'], bump.inputs['Strength'])
             nt.links.new(co.outputs['Object'], gz.inputs['Vector']); nt.links.new(gz.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
             if look.get('fibre'):
                 # bark, as a working stand-in for the sheet: the grain runs along the root (by the file's own UV: round it and along it), ridges and dark furrows
