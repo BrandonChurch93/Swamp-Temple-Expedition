@@ -131,19 +131,19 @@
     "taller01": [
       [
         0,
-        1.15
+        1.12
       ],
       [
         0.03,
-        1.1
+        1.06
       ],
       [
         0.06,
-        1.12
+        1.0
       ],
       [
         0.09,
-        1.12
+        0.98
       ],
       [
         0.118,
@@ -177,8 +177,8 @@
     "note": "The bumps of the head that show over the water: the two eyes and the nostrils. Places as shares of the half width there; sizes as shares of the body's height. brow*: the raised ridge each eye sits on, running forward along the skull. The table of the skull: on the sheet the top edge of the head is the eyes on their ridges, so the skin between them lies tableUnder01 of the body's height under that edge, eased in over tableFrom01 and out over tableTo01 (shares of the length), and the head's top is flat across (tableRound, eased into the trunk's round over tableEase01 behind the skull). STATED: read off the sheet by eye; the sheet shows one side only.",
     "eyeOut01": 0.55,
     "nostrilAt01": 0.03,
-    "nostrilOut01": 0.22,
-    "nostrilLong01": 0.036,
+    "nostrilOut01": 0.2,
+    "nostrilLong01": 0.046,
     "nostrilWide01": 0.5,
     "nostrilTall01": 0.036,
     "bumpRings": 5,

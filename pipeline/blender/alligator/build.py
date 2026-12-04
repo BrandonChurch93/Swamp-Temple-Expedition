@@ -362,7 +362,7 @@ def bump(sh, s, across01, long_m, wide_m, tall_m, tag):
     for j in range(A): sh.face([rings[-1][j], rings[-1][(j + 1) % A], tip], inside)
 
 def ridge(sh, s, across01, long_m, wide_m, tall_m, tag):
-    """A low ridge that lies on the skin and follows it: the bony brow over an eye. Its rim stands on the skin all round, so it nowhere hangs over it."""
+    """A low ridge that lies on the skin and follows it: the bony brow over an eye, the mound of a nostril. Its rim stands on the skin all round, so it nowhere hangs over it."""
     sh.tag = tag
     sh.bind = spine_weights(s)  # held whole as the skin under its middle is: it does not shear
     w = max(half_width(s), 1e-6)
@@ -615,7 +615,8 @@ def build():
         # The raised ridge over the eye, running along the skull, and the lidded eye under its top, on its outer flank.
         eye(sh, eye_at, side)
         w_nose = half_width(HD['nostrilAt01']) * nose_wide(HD['nostrilAt01'])
-        bump(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
+        # The nostril's mound lies on the skin and follows it, as the brow does: it hangs nowhere over the tip of the snout.
+        ridge(sh, HD['nostrilAt01'], side * HD['nostrilOut01'], HD['nostrilLong01'] * LONG, HD['nostrilWide01'] * w_nose * 2, HD['nostrilTall01'] * TALL, 'nostril')
     step = (SC['to01'] - SC['from01']) / SC['alongCount']
     for i in range(SC['alongCount']):
         s = SC['from01'] + (i + 0.5) * step
