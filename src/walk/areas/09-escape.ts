@@ -86,6 +86,10 @@ export function escape(b: AreaBuilder): void {
   const reaches = b.mechanism('Collapse, sinking and the wave', [board], 'the wave\'s front reaches the temple-side end of the boat: the hull lifts and knocks');
   const settles = b.mechanism('Collapse, sinking and the wave', [board], 'the wave has passed the boat: the last bubbles rise as the water settles');
   b.later(born, reaches, settles);
+  // What falls: none of its cues sounds at the tick a run begins. The escape's system gives each at the tick and the place of
+  // its own event, as it gives the wave's three (the lead's ruling of Dec 4, 2026, 5:00 AM MT, on addendum 009, rule 8).
+  // The mark is its own, not the wave's: a cue of the wave is a moment the route waits for, and a block that falls is not.
+  b.atEvents(falls);
   b.mechanism('Flash and set-back', caught, 'the picture flashes; the walker stands at the point of the room furthest toward the way out that he has come into, the idol in the hand; that room\'s water starts again; what he did stays done');
 
   b.message(idol, 'dropped', 'let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM', 'picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds');

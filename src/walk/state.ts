@@ -8,6 +8,7 @@ import type {
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
+import { floorUnder, headOf, headUnder, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
@@ -123,7 +124,7 @@ function goingOf(world: World, table: Walker, feet: Vec3, stoodAt: Vec3 | undefi
     }
     if (act.head !== undefined) {
       // The two states are one place: only his eyes tell whether his head is under the water he stands in.
-      const under = head.waterYM !== null && head.eyesYM < head.waterYM;
+      const under = headUnder(head);
       if (act.head === 'under' ? under : !under) return act;
       continue;
     }
@@ -163,6 +164,9 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   const table = buildWalkTable(sources);
   // A step of the feet (types.ts, ActRow.step) is measured against the ground of one step: with no such length the act would never be.
   if (allActs(table).some((a) => a.step !== undefined) && !(sources.config.walk.stepLengthM > 0)) throw new Error('The walk: walk.stepLengthM is no length, and the table has a step of the feet.');
+  // The walk's own cues (./steps.ts): a step is counted against one step's length, and the head has come up over a band of the config.
+  if (!(sources.config.walk.stepLengthM > 0)) throw new Error('The walk: walk.stepLengthM is no length, and a step of the walker is counted by it.');
+  if (!(sources.config.walk.headUnderBandM >= 0)) throw new Error('The walk: walk.headUnderBandM is no length, and the head has come up from a water by it.');
   return { sources, table, systems, ground, tickSeconds: 1 / hz };
 }
 
@@ -623,8 +627,9 @@ function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from:
     if (e.kind === 'mechanism') {
       const at = setOff.findIndex((m) => m.id === e.id && m.area === e.area);
       // A row marked `cuesLater` gives nothing here: its change comes after the act, and its unit's system gives its cues then.
+      // Nor does one marked `cuesAtEvents`: its unit's system gives each at an event of its own.
       const m = at >= 0 ? setOff.splice(at, 1)[0] : undefined;
-      if (m && !m.cuesLater) for (const cue of m.cues ?? []) out.push({ cue, from: e.id });
+      if (m && !m.cuesLater && !m.cuesAtEvents) for (const cue of m.cues ?? []) out.push({ cue, from: e.id });
     }
     if (e.kind === 'setBack') { out.push({ cue: e.cue, from: e.id }); out.push({ cue: e.returnCue, from: e.id }); }
     if (e.kind === 'free') {
@@ -694,6 +699,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes);
   const to = went?.to ?? from;
   const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes) ?? y0;
+  // The ground his own moving covered in this tick, and the floor it ended on: his steps are counted from them (./steps.ts).
+  const coveredM = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const underFoot = floorUnder(floors, to[0], to[1], y, EPS_M);
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
@@ -818,6 +826,16 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // 5. Where a step of the table is counted from, as he stands now.
   const stoodAt = stoodAtOf(world, before.walker, state.walker, walkedIn);
   if (stoodAt) state = { ...state, walker: { ...state.walker, stoodAt } };
+  // 6. His steps and his head against the water: the walk's own cues, from his body as he stands now (./steps.ts).
+  // A set-back gives neither and begins both anew: its own cues sound, and he stands on the point.
+  if (!events.some((e) => e.kind === 'setBack')) {
+    const at = state.walker;
+    const trod = stepOf(world, before.walker.trodM ?? 0, coveredM, { ground: underFoot?.ground, depthM: at.depthM, gait, at: at.table.at });
+    if (trod.cue) events.push({ kind: 'cue', ...trod.cue, p: [at.feet[0], at.feet[1], at.feet[2]] });
+    const head = headOf(world, before.walker.headUnder === true, at);
+    if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
+    state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
+  }
   return { state, events };
 }
 

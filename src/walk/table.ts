@@ -264,6 +264,11 @@ export class AreaBuilder {
     for (const r of rows) r.cuesLater = true;
   }
 
+  /** Marks rows of a mechanism whose cues are the unit's system's to give, each at the tick and the place of an event of its own, as often as it happens. */
+  atEvents(...rows: MechanismRow[]): void {
+    for (const r of rows) r.cuesAtEvents = true;
+  }
+
   /** The seconds a change of this area's unit takes, as the unit's own numbers in the config have them, by their key there. */
   unitSeconds(key: (typeof UNIT_SECONDS)[number]): number {
     const found = this.t.times().takes.find((x) => x.unit === this.rows.unit && x.key === key);

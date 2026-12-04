@@ -1563,6 +1563,8 @@
     "wadeSpeedMps": 0.7,
     "runSpeedMps": 2.6,
     "stepLengthM": 0.7,
+    "headUnderBandM": 0.1,
+    "headUnderBandNote": "How far over the surface of the water he stands in the walker's eyes stand before his head has come up, in metres. His head is under from the tick his eyes are below the surface; the cue of the head coming up (F16) falls when they stand this far over it, or when he stands in no water, so that a head that hovers at the surface gives one pair of cues and not one at every ripple. Read by src/walk/steps.ts. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune (the lead's ruling of Dec 4, 2026, 5:00 AM MT).",
     "turn": {
       "desktop": "the mouse turns the view freely",
       "headset": "snap",
