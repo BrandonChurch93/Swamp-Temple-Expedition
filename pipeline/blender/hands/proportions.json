@@ -237,74 +237,74 @@
    },
    {
     "along": -0.14,
-    "halfWidth": 0.15,
+    "halfWidth": 0.149,
     "halfThick": 0.097,
-    "across": 0.0,
-    "up": 0.0,
+    "across": 0.001,
+    "up": -0.001,
     "square": 2.3
    },
    {
     "along": -0.26,
-    "halfWidth": 0.146,
-    "halfThick": 0.1,
-    "across": 0.0,
-    "up": -0.002,
+    "halfWidth": 0.145,
+    "halfThick": 0.101,
+    "across": 0.003,
+    "up": -0.005,
     "square": 2.25
    },
    {
     "along": -0.45,
-    "halfWidth": 0.16,
-    "halfThick": 0.12,
-    "across": -0.002,
-    "up": -0.006,
+    "halfWidth": 0.159,
+    "halfThick": 0.123,
+    "across": 0.009,
+    "up": -0.017,
     "square": 2.2
    },
    {
     "along": -0.67,
-    "halfWidth": 0.192,
-    "halfThick": 0.152,
-    "across": -0.006,
-    "up": -0.014,
+    "halfWidth": 0.1975,
+    "halfThick": 0.16,
+    "across": 0.0075,
+    "up": -0.03,
     "square": 2.12
    },
    {
     "along": -0.89,
-    "halfWidth": 0.228,
-    "halfThick": 0.188,
-    "across": -0.011,
-    "up": -0.022,
+    "halfWidth": 0.24,
+    "halfThick": 0.1985,
+    "across": -0.01,
+    "up": -0.0335,
     "square": 2.06
    },
    {
     "along": -1.09,
-    "halfWidth": 0.25,
-    "halfThick": 0.212,
-    "across": -0.014,
+    "halfWidth": 0.262,
+    "halfThick": 0.219,
+    "across": -0.03,
     "up": -0.027,
     "square": 2.0
    },
    {
     "along": -1.28,
-    "halfWidth": 0.246,
-    "halfThick": 0.21,
-    "across": -0.012,
-    "up": -0.025,
-    "square": 2.0
-   },
-   {
-    "along": -1.47,
-    "halfWidth": 0.228,
-    "halfThick": 0.196,
-    "across": -0.006,
+    "halfWidth": 0.259,
+    "halfThick": 0.214,
+    "across": -0.041,
     "up": -0.018,
     "square": 2.0
    },
    {
+    "along": -1.47,
+    "halfWidth": 0.2375,
+    "halfThick": 0.1935,
+    "across": -0.0375,
+    "up": -0.0115,
+    "square": 2.0
+   },
+   {
     "along": -1.67,
-    "halfWidth": 0.236,
-    "halfThick": 0.202,
-    "across": -0.002,
-    "up": -0.012,
+    "halfWidth": 0.2325,
+    "halfThick": 0.199,
+    "across": -0.0175,
+    "up": -0.011,
     "square": 2.0
    },
    {
@@ -340,7 +340,8 @@
     "square": 2.0
    }
   ],
-  "step": 0.04
+  "step": 0.04,
+  "outlineNote": "Hand take 29 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the fourth fault: the forearm read as one straight shape from the elbow). The bone stays one straight bone; the forearm's four outlines are now drawn each for itself and no two alike, and the stations hold their halves and their middles. The thumb's side stays slim for the first third behind the wrist, then swells late and far (fullest about 1.25 hands behind the wrist) and stays full into the elbow; the little finger's side swells sooner (fullest about 0.95 behind) and draws in to the elbow's point; the palm's side fills soonest and deepest (fullest about 1.05 behind); the back stays flat longest and rises only near the elbow. So the arm's middle line bows, and no outline of it is a straight line from the elbow to the wrist. The builder's numbers, by eye."
  },
  "fingers": {
   "thick01": 0.88,
