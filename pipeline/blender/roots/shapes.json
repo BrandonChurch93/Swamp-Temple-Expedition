@@ -128,9 +128,9 @@
    "shut01": 0.85,
    "stainM": 1.1,
    "stainLong": 2.5,
-   "stainFrom01": 0.42,
-   "stainWet01": 0.8,
-   "stainMoss01": 0.55
+   "stainFrom01": 0.25,
+   "stainWet01": 1.0,
+   "stainMoss01": 1.0
   },
   "masksNote": "The look's masks, written at every corner of a stone as its vertex colour (src/core/draw.ts: red where moss gathers, green where wet gathers, blue how open the skin is), by kit/03-METHOD.md, The places (\"Dirt, wear and damp go where water, feet and growth would put them\") and kit/04-LOOK.md, 2. Moss (red): full in a joint near the floor, falling to jointHigh01 of it lowOverM metres up, a share of wornLine01 on the line where a stone's worn edge begins, broken into patches of patchM; on a stone's open face only low down (faceLow01) and where it looks up (faceUp01), in patches. Wet (green): on what looks up, floorWet01 with pools of poolM (poolTimes how sharply a pool stands off); on a wall, wallLowWet01 at the floor falling to none lowOverM up, and runs down it of runM across and runLong times that long (run01). Open (blue): one on a face, less by shut01 in a joint. All the build's own starting numbers, by eye beside S07.",
   "take11Note": "Take 11 (the lead's note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; then the stone's joints, worn edges and what grows in the joints): a face that lies in a joint of a wall or of the floor keeps along the stone's depth only its seen edge, the line where the worn edge begins and its far end, and the top of a vault stone, on which the step above lies, is not made; the triangles that saves go to round thick trunks. The joints are wider (jointM was [0.012, 0.035]) and the edges more worn (edgeM was [0.008, 0.03]), a stone stands back or proud less (proudM was [-0.07, 0.03]) and leans less (leanM was 0.035): in take 10 the wall read as tilted smooth slabs with no joint between them.",
@@ -154,7 +154,8 @@
   "masksTake14Note": "Take 14: wornLine01 was 0.55. The masks stand at a stone's corners and run evenly between them, and the next line of corners inside the worn edge lies up to cellM (0.4 m) in: with any moss on the worn line the green ran that far into the open face and the whole paving read olive. Now the moss runs out over the worn edge alone.",
   "growthTake15Note": "Take 15: bigger cushions (radiusM was [0.025, 0.065]) and a few more (perM was 2.6): from S07's camera take 14's were too small to read.",
   "masksTake20Note": "Take 20 (the lead's note n2100, point 3: the walls clean; its note n2040, point 1 (iv): the walls are pale and soft, S07's are dark and green-stained): a wall, a pier and a vault are stained at every height, not only low down. stainM is how broad a stain is across the wall and stainLong how many times longer it runs down it; where the stain's field stands over stainFrom01 the wet mask rises by stainWet01 (dark and damp on the page), and in a stain's middle the moss mask rises on the open face by stainMoss01, in the moss's own patches. The runs are stronger (run01 was 0.6). Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
-  "masksTake21Note": "Take 21 (the lead's note n2100, point 3: the floor dry; its note n2040, point 1 (v): no wet shine on the paving): the paving is wetter all over (floorWet01 was 0.55) and its pools stand off more sharply (poolTimes was 2.2), so that more of it carries the full wet mask. Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07."
+  "masksTake21Note": "Take 21 (the lead's note n2100, point 3: the floor dry; its note n2040, point 1 (v): no wet shine on the paving): the paving is wetter all over (floorWet01 was 0.55) and its pools stand off more sharply (poolTimes was 2.2), so that more of it carries the full wet mask. Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
+  "masksTake24Note": "Take 24 (the lead's note n2100, point 3, the walls clean, a second step: take 20's stain showed only faintly beside S07): the stain is broader and stronger. Where the stain's field stands over stainFrom01 (was 0.42) the wet mask rises by stainWet01 (was 0.8), and in a stain's middle the moss mask rises on the open face by stainMoss01 (was 0.55). Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07."
  },
  "render": {
   "note": "The working look: the hall's stone and uncut roots, lit by the daylight of each opening the layout names in `fires` (a light outside each hole, aimed as its note says, the hole's own stone cutting its edges), in mist that shows the shafts, with one small warm lamp beside and over the eye, where a walker's hand would hold a lantern (lampFromEyeM; S07's key note: the orange light on the near wall is the walker's lantern) and a weak working lamp in the hall's middle; dark ground and dark mass stand where the layout has other rooms or nothing, and each way in or on is a dark threshold. The colours are working stand-ins for the materials' sheets, which are the look's. No webs, no murals, no mushrooms, no puddles: those are other rows. Never the world's own frame.",
@@ -180,14 +181,14 @@
   ],
   "colours": {
    "wet-wall-block-stone": [
-    0.07,
-    0.071,
-    0.062
+    0.05,
+    0.052,
+    0.045
    ],
    "ripple-ring-carved-stone": [
-    0.085,
-    0.082,
-    0.068
+    0.06,
+    0.058,
+    0.048
    ],
    "hanging-root-curtain": [
     0.105,
@@ -361,7 +362,8 @@
   "take12Note": "Take 12: the stone's second working colour is a damp dark stain (it was a green, [0.03, 0.06, 0.016], which with the masks' moss made the whole hall olive); the green now comes from the moss mask alone. The leaves are darker (they were [0.2, 0.11, 0.035]).",
   "take13Note": "Take 13: wet stone is darker (wetDark01 was 0.45) and a little less of a mirror (wetRoughness was 0.06: the paving mirrored the mist and read pale); the leaves a little lighter than take 12's, which read as holes.",
   "take15Note": "Take 15: fibre, on the roots' working surface: a stand-in for the bark of the material's sheet, which is the look's (kit/04-LOOK.md, 2, line 6: woody stems with bark; smooth tubes give it away). The grain runs along the root by the file's own UV: `round` ridges round it, `along` how many a tile of its length, dark01 how dark a furrow, deepM how deep the working bump. Nothing of it is exported.",
-  "take21Note": "Take 21: in the working look wet stone is smoother (wetRoughness was 0.12) and standing water lies flat over the stone's grain (wetGrain01: the share of the grain left where the wet mask is full), so that a pool mirrors the light of the far end, of the gap's patch and of the lamp at the eye. Take 13 had raised wetRoughness from 0.06 because the paving mirrored the mist and read pale; with wetDark01 at 0.32 and the pools sharper it is tried again. The working look's own numbers; nothing of them is exported."
+  "take21Note": "Take 21: in the working look wet stone is smoother (wetRoughness was 0.12) and standing water lies flat over the stone's grain (wetGrain01: the share of the grain left where the wet mask is full), so that a pool mirrors the light of the far end, of the gap's patch and of the lamp at the eye. Take 13 had raised wetRoughness from 0.06 because the paving mirrored the mist and read pale; with wetDark01 at 0.32 and the pools sharper it is tried again. The working look's own numbers; nothing of them is exported.",
+  "take24Note": "Take 24, the working look of the stone: a darker ground (wet-wall-block-stone was [0.07, 0.071, 0.062], ripple-ring-carved-stone [0.085, 0.082, 0.068]), since S07's walls are dark where no light meets them. Render only; nothing of it is in the hall's files."
  },
  "roots": {
   "note": "How a root solid of the layout is filled with roots, as they stand uncut. Counts and thicknesses lean on world/inventory.json, area 6, Hanging roots (about 40 thick strands at the near left, about 60 thin ones across the hall, 5 thick at the right; 0.01 to 0.15 thick, 3 to 6 long) and Roots sprawling over the floor (about 12; 0.03 to 0.12 thick, 1 to 4 long), by eye beside S07. A hanging root stays inside its solid's box; a lying one keeps the solid's height and its run along it, turned as the layout turns the solid, and wanders across it past the edge (fanM), as dressing. Among the strands the inventory counts hang fine ones (finePerSquareM), by eye beside S07.",
