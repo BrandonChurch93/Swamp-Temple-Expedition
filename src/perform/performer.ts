@@ -26,6 +26,8 @@ interface HandMove { from: Vec3; bow: Vec3; end: HandAim; ticks: number; of: num
 interface Hand {
   p: Vec3; v: Vec3; yawDeg: number; yawV: number; pitchDeg: number; pitchV: number;
   move: HandMove | null; at: HandAim; closed: boolean; settleSeconds: number;
+  /** Where what the hand holds points to, and how soon it has turned there; null: the hand turns as the arm does. */
+  point: Vec3 | (() => Vec3) | null; pointSeconds: number;
   drift: ((s: number) => number)[];
 }
 
@@ -110,7 +112,7 @@ export class Performer {
       const rest = handAtRest(name, this.headPose(), this.engine());
       const s = this.stream(`idle/${name}`);
       return {
-        p: [...rest.p], v: [0, 0, 0], yawDeg: 0, yawV: 0, pitchDeg: 0, pitchV: 0, move: null, at: null, closed: false, settleSeconds: this.n.handSettleSeconds,
+        p: [...rest.p], v: [0, 0, 0], yawDeg: 0, yawV: 0, pitchDeg: 0, pitchV: 0, move: null, at: null, closed: false, settleSeconds: this.n.handSettleSeconds, point: null, pointSeconds: this.n.handSettleSeconds,
         drift: [0, 1, 2, 3].map((i) => driftOf(s, this.n.breathSeconds * (1.1 + 0.37 * i))),
       };
     };
@@ -293,6 +295,15 @@ export class Performer {
     const bow: Vec3 = ask.bow ?? [across[0] * Math.sin(lean) * size, Math.cos(lean) * size, across[2] * Math.sin(lean) * size];
     h.move = { from: [...h.p], bow, end, ticks: 0, of: Math.max(2, Math.round(seconds / this.dt)), settleSeconds: ask.settleSeconds ?? this.n.handSettleSeconds };
     this.reaches.push({ hand, tick: this.state.tick, ticks: h.move.of, lengthM: far, bow: [...bow] });
+  }
+
+  /**
+   * Turns a hand so that what it holds points to a place of the world, tick by tick as the place and the hand move,
+   * within `seconds`; null lets the hand turn as the arm does again.
+   */
+  pointTo(hand: HandName, to: Vec3 | (() => Vec3) | null, seconds = this.n.handSettleSeconds): void {
+    this.hands[hand].point = to;
+    this.hands[hand].pointSeconds = seconds;
   }
 
   /** Closes or opens a hand from the next tick on. */
@@ -545,8 +556,17 @@ export class Performer {
       } else aim = this.aimOf(name, h.at, turnDeg);
       for (let i = 0; i < 3; i += 1) [h.p[i], h.v[i]] = eased(h.p[i], h.v[i], aim[i], h.settleSeconds, dt);
       // The hand turns as the arm does: after the head's look, later than it, each hand with a tilt of its own.
-      [h.yawDeg, h.yawV] = eased(h.yawDeg, h.yawV, this.headYaw / 2 + 3 * n.idleHeadDeg * h.drift[1](t), n.handSettleSeconds * 2, dt);
-      [h.pitchDeg, h.pitchV] = eased(h.pitchDeg, h.pitchV, this.headPitch / 2 + 3 * n.idleHeadDeg * h.drift[2](t), n.handSettleSeconds * 2, dt);
+      if (h.point) {
+        // What it holds points to a place: the hand turns to it from where it is, in the body's frame.
+        const to = less(typeof h.point === 'function' ? h.point() : h.point, this.state.walker.hands[name].p);
+        const flat = Math.hypot(to[0], to[2]);
+        const yaw = flat > 1e-6 ? h.yawDeg + wrap(headingOf(to[0], to[2]) - (w.rig.yawDeg + turnDeg) - h.yawDeg) : h.yawDeg;
+        [h.yawDeg, h.yawV] = eased(h.yawDeg, h.yawV, yaw, h.pointSeconds, dt);
+        [h.pitchDeg, h.pitchV] = eased(h.pitchDeg, h.pitchV, Math.atan2(to[1], flat) / RAD, h.pointSeconds, dt);
+      } else {
+        [h.yawDeg, h.yawV] = eased(h.yawDeg, h.yawV, this.headYaw / 2 + 3 * n.idleHeadDeg * h.drift[1](t), n.handSettleSeconds * 2, dt);
+        [h.pitchDeg, h.pitchV] = eased(h.pitchDeg, h.pitchV, this.headPitch / 2 + 3 * n.idleHeadDeg * h.drift[2](t), n.handSettleSeconds * 2, dt);
+      }
       hands[name] = { p: [this.round(h.p[0]), this.round(h.p[1]), this.round(h.p[2])], q: turnOf(this.round(h.yawDeg), this.round(h.pitchDeg)) };
     }
     const inputs: TickInputs = { head, hands: { main: hands.main, other: hands.other }, grip: { main: this.hands.main.closed, other: this.hands.other.closed }, move, turnDeg };

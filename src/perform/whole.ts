@@ -4,7 +4,7 @@
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
 import { movingOf, slotOf } from '../walk/state.ts';
-import { facing, gapTo, headingOf, inside } from '../walk/geometry.ts';
+import { facing, gapTo, headingOf, inside, turned } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
@@ -533,24 +533,16 @@ function pickUp(p: Performer, thing: string): void {
  * before and than he stands, and none inside it, are walked first and are behind him from then. Without this the way's
  * next point stays one he has come past on a straight line to the thing, and he walks back to it when he goes on.
  */
-function alongTo(p: Performer, r: Route, shape: Shape): void {
+function alongTo(p: Performer, r: Route, shape: Shape, standM = 0): void {
   const gap = (at: readonly number[]): number => gapTo(shape, at[0], at[2]);
   let last = r.next - 1;
   let nearest = gap(p.feet);
-  while (last + 1 < r.points.length && gap(r.points[last + 1]) > 0 && gap(r.points[last + 1]) < nearest) { last += 1; nearest = gap(r.points[last]); }
+  while (last + 1 < r.points.length && gap(r.points[last + 1]) > standM && gap(r.points[last + 1]) < nearest) { last += 1; nearest = gap(r.points[last]); }
   if (last < r.next) return;
   p.walk(r.points.slice(r.next, last + 1), { stop: false });
   r.goal = r.points[last];
   r.next = last + 1;
   p.until(() => !p.walking, p.n.comeSeconds);
-}
-
-/** Comes to within `gapM` of a shape, seen from above, toward its middle. */
-function comeTo(p: Performer, shape: Shape, gapM: number): void {
-  if (gapTo(shape, p.feet[0], p.feet[2]) <= gapM) return;
-  p.walk([[shape.centre[0], shape.centre[2]]], { stop: false, share: 0.5 });
-  p.until(() => gapTo(shape, p.feet[0], p.feet[2]) <= gapM || !p.walking, 30);
-  halt(p);
 }
 
 /**
@@ -682,17 +674,17 @@ function bowToHim(p: Performer, hand: HandName, to: Vec3 | null, s: { next: () =
   return [hx * Math.sin(lean) * far, up * Math.cos(lean) * far, hz * Math.sin(lean) * far];
 }
 
-/** Cuts with the blade: swings across what is to be cut, each swing a curve of its own, until the table has the act. */
-function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: number; dropM: number; look: Vec3 }, away = false): void {
+/**
+ * Cuts with the blade where he may not come up to what is cut (the rope of a log, from the sill): from where he
+ * stands, with the arm out, swings across it, each swing a curve of its own, until the table has the act.
+ */
+function cut(p: Performer, act: Input, done: () => boolean, from: { aheadM: number; dropM: number; look: Vec3 }): void {
   const found = (): Shape | null => reachAt(p.world, p.state).find((r) => r.verb === act.verb && r.thing === act.thing)?.shape ?? null;
   const shape = found();
   if (!shape) throw new Missed('the scene hands in nothing to reach for it');
   const blade = handsOf(p).blade?.hand;
   if (!blade) throw new Missed('no hand holds the blade');
-  // Where he may not come up to it (`from`), he cuts from where he stands, with the arm out.
-  if (!from) comeTo(p, shape, 0.05);
-  const mid: Vec3 = from?.look ?? [shape.centre[0], p.state.walker.head.p[1] - 0.25, shape.centre[2]];
-  lookAt(p, mid, 0.6);
+  lookAt(p, from.look, 0.6);
   const s = p.stream('swing');
   const toward = headingOf(shape.centre[0] - p.feet[0], shape.centre[2] - p.feet[2]);
   const [fx, fz] = facing(toward);
@@ -702,16 +694,7 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
   let side = blade === 'main' ? 1 : -1;
   // A swing: how far ahead of him the hand goes and how much further as the seed draws, and how far under his eyes
   // it begins and ends, and how much lower as the seed draws.
-  const [aheadM, aheadMoreM, highM, lowM, lowerM] = [from?.aheadM ?? 0.38, 0.06, 0.1, from?.dropM ?? 0.62, 0.12];
-  // Too near it for a swing with the hand out (handOut), he steps back from it first, as far as the swing asks.
-  if (!from) {
-    const tight = [highM, lowM + lowerM].map((down) => { const far: Vec3 = [p.feet[0] + fx * (aheadM + aheadMoreM), eye - down, p.feet[2] + fz * (aheadM + aheadMoreM)]; return apart(far, handOut(p, far)); });
-    const back = Math.max(...tight);
-    if (back > 0) {
-      p.walk([[p.feet[0] - fx * back, p.feet[2] - fz * back]], { look: false, back: true });
-      p.arrive(p.n.comeSeconds);
-    }
-  }
+  const [aheadM, aheadMoreM, highM, lowM, lowerM] = [from.aheadM, 0.06, 0.1, from.dropM, 0.12];
   const point = (to: number): Vec3 => {
     const ahead = aheadM + aheadMoreM * s.next();
     const across = to * half * (0.85 + 0.3 * s.next());
@@ -730,11 +713,130 @@ function cut(p: Performer, act: Input, done: () => boolean, from?: { aheadM: num
     // The fastest of a glide is 1.875 times its mean speed.
     p.reach(blade, to, { seconds: (1.875 * far) / (p.n.swingSpeedTimes * swingMps), settleSeconds: p.n.swingSettleSeconds, bow: bowOf(to) });
     p.settled(blade, 4);
-    if (away && done()) break;
     p.wait(0.25 + 0.3 * s.next());
   }
   if (!done()) throw new Missed('the swings did not cut it');
   p.reach(blade, null, { slow: 1.2, bow: bowOf(null) });
+  p.wait(0.6);
+  p.gaze = null;
+}
+
+/**
+ * A swing through what is cut, as the blade draws it across the face of the thing: from where to where (metres to
+ * the side of the hand with the blade from the point of the face straight before him, and metres over his eyes),
+ * how the hand's way bows beside the straight one (to that side, and up), and how fast it is beside the build's swing.
+ */
+interface Swing { from: [number, number]; to: [number, number]; bow: [number, number]; times: number }
+
+/** The swings, in their order: down across from his own side, back across and up, and a chop down the middle. No two alike. */
+const SWINGS: readonly Swing[] = [
+  { from: [0.3, -0.06], to: [-0.26, -0.38], bow: [0.05, 0.1], times: 1 },
+  { from: [-0.3, -0.34], to: [0.26, -0.16], bow: [0.02, -0.08], times: 0.56 },
+  { from: [0.1, -0.04], to: [-0.06, -0.42], bow: [0.09, 0.02], times: 1.2 },
+];
+
+/**
+ * How far from the face of the vines he stands to cut them, in metres: so far that the arm, out as far as it goes
+ * (performer.build.armReachM), still brings the outer third of the blade to them at the far end of a swing, and
+ * that the hand stays within the scene's reach of them through each swing (measured at 0.8, 0.9, 1.0 and 1.1 m).
+ */
+const CUT_STAND_M = 0.9;
+
+/**
+ * Cuts through the vines of a unit (`units.<unit>.build.cut`): he stands back from them so far that the outer
+ * third of the blade meets them, and swings through them, each swing a line of its own across their face. His
+ * eyes go ahead to where the swing ends and stay on the place where the blade meets the vines; the blade is
+ * turned in the hand so that it lies across his view, drawn back before a swing and through after it; the other
+ * hand is drawn aside out of the blade's way and gives with each swing.
+ */
+function cutThrough(p: Performer, act: Input, done: () => boolean, away: boolean): void {
+  const reach = reachAt(p.world, p.state).find((r) => r.verb === act.verb && r.thing === act.thing);
+  if (!reach) throw new Missed('the scene hands in nothing to reach for it');
+  const blade = handsOf(p).blade?.hand;
+  if (!blade) throw new Missed('no hand holds the blade');
+  const other: HandName = blade === 'main' ? 'other' : 'main';
+  const build = (p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { swingMps?: number; reachM?: number } } }>)[reach.unit]?.build?.cut;
+  const hands = handsBuild(p.world);
+  // The scene's shape is the vines grown by how far beyond them the blade still cuts: their own face lies that much further in.
+  const grownM = build?.reachM ?? 0;
+  const swingMps = build?.swingMps ?? hands.swingMinSpeedMps;
+  // The blade from the hand: its tip, and where it meets the vines as it is deepest in them, a fifth of the blade short of the tip.
+  const tipM = hands.macheteGripM[2] / 2 + hands.macheteBladeM[2];
+  const meetM = tipM - hands.macheteBladeM[2] / 5;
+  // He walks up to his stand before it and stops there: straight before the point of it nearest to him.
+  const first = pointIn(p, reach.shape, 0);
+  const off = p.flatTo(first);
+  const stand = CUT_STAND_M - grownM;
+  if (off > stand) {
+    p.walk([[first[0] + ((p.feet[0] - first[0]) / off) * stand, first[2] + ((p.feet[2] - first[2]) / off) * stand]], { share: 0.5 });
+    p.arrive(p.n.comeSeconds);
+  }
+  const near = pointIn(p, reach.shape, 0);
+  const toward = headingOf(near[0] - p.feet[0], near[2] - p.feet[2]);
+  const [fx, fz] = facing(toward);
+  const [rx, rz] = facing(toward - 90);
+  const side = blade === 'main' ? 1 : -1;
+  const eye = p.state.walker.head.p[1];
+  const [x0, z0] = [p.feet[0], p.feet[2]];
+  const faceM = p.flatTo(near) + grownM;
+  const s = p.stream('swing');
+  /** A point of the face: `x` to the blade's side of the point straight before him, `y` over his eyes. */
+  const face = (x: number, y: number): Vec3 => [x0 + fx * faceM + rx * x * side, eye + y, z0 + fz * faceM + rz * x * side];
+  /** Where the hand is as the middle of the blade's outer third meets a point of the face: to its own side of it, under it, as far out as the arm goes. */
+  const hand = (x: number, y: number, backM: number): Vec3 => {
+    const [xh, yh] = [x * 0.45 + 0.17, y - 0.17];
+    const short = Math.sqrt(Math.max(0, meetM * meetM - (x - xh) * (x - xh) - (y - yh) * (y - yh)));
+    const ahead = Math.min(faceM - short, p.n.armReachM) - backM;
+    return [x0 + fx * ahead + rx * xh * side, eye + yh, z0 + fz * ahead + rz * xh * side];
+  };
+  /** A swing of the list as the seed draws it: its ends a little off, its speed a little off. */
+  const drawn = (i: number): Swing => {
+    const of = SWINGS[i % SWINGS.length];
+    const off = (): number => 0.04 * (2 * s.next() - 1);
+    return { from: [of.from[0] + off(), of.from[1] + off()], to: [of.to[0] + off(), of.to[1] + off()], bow: of.bow, times: of.times * (1 + 0.5 * p.n.reachVary01 * (2 * s.next() - 1)) };
+  };
+  const along = (w: Swing, u: number): [number, number] => [w.from[0] + (w.to[0] - w.from[0]) * u, w.from[1] + (w.to[1] - w.from[1]) * u];
+  /** Where his eyes rest through a swing: on its line, nearer its end, so that the whole of it lies in his view. */
+  const eyesOn = (w: Swing): Vec3 => face(...along(w, 0.7));
+  /** Where the blade points at a share of a swing: behind the line's start before it, along the line through it, past its end after it. */
+  const points = (w: Swing, u: number): Vec3 => face(...along(w, -0.2 + 1.45 * u));
+  // At the ends of a swing the hand is drawn back from the vines, before it and more after it, so that the blade goes into them and comes out of them.
+  const [drawM, throughM] = [0.1, 0.18];
+  /** The other hand: drawn aside and back out of the blade's way, and giving against each swing. */
+  const aside = (x: number, y: number): Vec3 => [x0 + fx * (0.3 - 0.04 * Math.abs(x)) - rx * side * (0.34 + 0.05 * x), eye - 0.36 + 0.04 * y, z0 + fz * (0.3 - 0.04 * Math.abs(x)) - rz * side * (0.34 + 0.05 * x)];
+  let next = drawn(0);
+  p.gaze = eyesOn(next);
+  p.reach(other, aside(0, 0), { slow: 1.1 });
+  for (let i = 0; i < 12 && !done(); i += 1) {
+    const w = next;
+    // The blade is drawn back to where this swing begins, turned back behind its line.
+    p.pointTo(blade, points(w, 0), 3 * p.n.swingSettleSeconds);
+    const start = hand(...w.from, drawM);
+    // Slower than a swing counts from: the fastest of a glide is 1.875 times its mean speed.
+    p.reach(blade, start, i === 0 ? { slow: 1.2 } : { seconds: Math.max(0.16, (1.875 * apart(p.handAt(blade), start)) / (0.8 * swingMps)), settleSeconds: p.n.swingSettleSeconds });
+    p.until(() => !p.handBusy(blade), 4);
+    p.wait(i === 0 ? 0.25 : 0.1 + 0.2 * s.next());
+    // The swing: the hand along its own bowed way, the blade turning through the line as it goes.
+    const end = hand(...w.to, throughM);
+    const far = apart(p.handAt(blade), end);
+    // The fastest of a glide is 1.875 times its mean speed.
+    const seconds = (1.875 * far) / (p.n.swingSpeedTimes * swingMps * w.times);
+    const [from, ticks] = [p.state.tick, Math.max(2, Math.round(seconds / p.world.tickSeconds))];
+    const [bx, bz] = turned(rx * w.bow[0] * side + fx * (drawM + throughM + 0.05), rz * w.bow[0] * side + fz * (drawM + throughM + 0.05), -p.state.walker.rig.yawDeg);
+    p.pointTo(blade, () => points(w, glide((p.state.tick - from) / ticks)), p.n.swingSettleSeconds);
+    p.reach(blade, end, { seconds, settleSeconds: p.n.swingSettleSeconds, bow: [bx, w.bow[1], bz] });
+    p.reach(other, aside(Math.sign(w.to[0] - w.from[0]), Math.sign(w.to[1] - w.from[1])), { seconds: 2 * seconds });
+    p.until(() => !p.handBusy(blade), 4);
+    if (away && done()) break;
+    // His eyes go ahead to where the next swing ends, while the blade comes to rest.
+    next = drawn(i + 1);
+    p.gaze = eyesOn(next);
+    p.wait(0.04 + 0.1 * s.next());
+  }
+  if (!done()) throw new Missed('the swings did not cut it');
+  p.pointTo(blade, null);
+  p.reach(blade, null, { slow: 1.2 });
+  p.reach(other, null, { slow: 1.3 });
   if (!away) p.wait(0.6);
   p.gaze = null;
 }
@@ -1277,9 +1379,9 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   if (act.verb === HAND_VERBS[3]) { pickUp(p, thing); return; }
   const found = shapesFor(p, act)[0];
   if (!found) { onward(p, r, done, run); return; }
-  const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string } } }>;
+  const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string; reachM?: number } } }>;
   const near = units[found.unit]?.build?.cut;
-  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { alongTo(p, r, found.shape); cut(p, act, done, undefined, backsAway(p, r, found.shape)); return; }
+  if (near && near.verb === act.verb && near.thing === thing && handsOf(p).blade) { alongTo(p, r, found.shape, CUT_STAND_M - (near.reachM ?? 0)); cutThrough(p, act, done, backsAway(p, r, found.shape)); return; }
   const disc = discRows(p.world);
   if (disc.fit.verb === act.verb && disc.fit.thing === thing) { fit(c, act, done); return; }
   if (disc.turn.verb === act.verb && disc.turn.thing === thing) { turn(c, act, done); return; }
