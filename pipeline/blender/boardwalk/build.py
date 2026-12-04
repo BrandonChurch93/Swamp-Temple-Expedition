@@ -767,13 +767,23 @@ def curtain(s, part, rng, trees):
         if piece == 'cut':
             # Chips of the cut stems on the boards under the cut.
             r5 = rng_for(s['name'] + ':chips')
+            # The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 4: chips with each swing. Each chip is a node of its own, of the strand it was struck from
+            # (`chip-<strand>-<word>`): until that strand is cut it sits inside the strand's cut end, and with the swing that takes the strand it flies to where it lies.
+            # Its strand: of the stems that keep a stub, the nearest across to where the chip lies among those thick enough at the cut to hold it unseen.
+            hung = [(k_, st_, max(i_ for i_, p_ in enumerate(st_['pts']) if p_.y >= st_['cutY'])) for k_, st_ in enumerate(stems) if sum(1 for p_ in st_['pts'] if p_.y >= st_['cutY']) >= 3]
+            words = {}
             for k in range(Cu['chips']):
                 o = Vector((c.x + r5.uniform(-0.6, 0.6), DECK_Y + 0.004, c.z - r5.uniform(0.0, Cu['chipsUpToM']))); ya = r5.uniform(0, math.pi); ca = Vector((math.cos(ya), 0, math.sin(ya))); cb = Vector((-ca.z, 0, ca.x))
                 ln = r5.uniform(*Cu['chipM']); wd = ln * r5.uniform(0.35, 0.6); th = ln * r5.uniform(*Cu['chipThickShare']); tip = r5.uniform(0.2, 0.8)
                 def chip(u, v, w, o=o, ca=ca, cb=cb, ln=ln, wd=wd, th=th, tip=tip):
                     taper = 1 - tip * u
                     return tuple(o + ca * ((u - 0.5) * ln) + cb * ((v - 0.5) * wd * taper) + Vector((0, w * th * taper, 0)))
-                box(shape(own, Cu['cutEndMaterial']), chip, nu=1, nv=1, nw=1, tile=Cu['chipTileM'], size=(ln, wd, th))  # a chip is bare wood all round
+                fit = [h for h in hung if h[1]['rad'][h[2]] >= ln / 2] or [max(hung, key=lambda h: h[1]['rad'][h[2]])]
+                k_, st_, at_ = min(fit, key=lambda h: abs((h[1]['pts'][h[2]] - o).dot(ax)))
+                w_ = words[k_] = words.get(k_, -1) + 1; word = chr(97 + w_ // 26) + chr(97 + w_ % 26); mine = f'{part}#cut@chip-{k_:02d}-{word}'; struck = [round(v, 4) for v in st_['pts'][at_]]
+                NODES[mine] = {'node': f'chip-{k_:02d}-{word}', 'pivot': o.copy(), 'p': o.copy(), 'q': Quaternion(), 'moves': {'kind': 'fall', 'startShare': 0.0, 'dropShare': 0.0, 'from': struck, 'drop': struck}}
+                print('CHIP', mine, 'cls', st_['cls'], 'r', round(st_['rad'][at_], 3), 'len', round(ln, 3), 'cutOverDeck', round(st_['pts'][at_].y - DECK_Y, 2))
+                box(shape(mine, Cu['cutEndMaterial']), chip, nu=1, nv=1, nw=1, tile=Cu['chipTileM'], size=(ln, wd, th))  # a chip is bare wood all round
         if piece == 'whole':
             ends = shape(own, Cu['cutEndMaterial']); lsh = shape(own, Cu['leafMaterial'])
             for st in stems:

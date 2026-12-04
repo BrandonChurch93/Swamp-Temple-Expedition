@@ -799,7 +799,8 @@
   "cutEndMaterial": "cut-vine-wood",
   "materialNote": "leafMaterial: the surface of the leaf cards (the look's name for a vine's leaf; the sheet of sprigs lies beside the models under it). cutEndMaterial: the torn face of a cut stem and the chips (kit/04-LOOK.md, 6: pale, fibrous and splintered), the look's name for bare wood. chipTileM: the side of wood one tile of that sheet covers on a chip. Both names are the look's working names (the lead's note of Dec 3, 10:04 AM MT); before the look knew them the leaves wore canopy-leaf as small shapes and the cut ends wore the stem's surface (the bake at b656c2e).",
   "moves": {
-   "startShare": 0.3,
+   "startShare": 0,
+   "startShareNote": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 4: no wait before a strand's fall; before it up to 0.3 of the fall's time.",
    "swingYawDeg": 35.0,
    "swingDeg": [
     4.0,
