@@ -7,7 +7,7 @@ Written Dec 4, 2026, 12:20 PM MT (clock). The lead reads here what the mail's on
 What the head holds, over `4d544c61` (four green, alone, 11:37:55 AM to 12:12:11 PM MT: built in 35.24s; tsc 0 bytes; 181 files and 1932 tests passed, 1 expected fail, 2 skipped, 1 todo; determinism PASS, take hash `03a35478…dd81`):
 - `7e4ae179`: main merged (batches 23a and 24); `37ceb2ca`: `agent/hero-groundtext` `a2910d61` merged (n2460, point 2). I touched neither of its files.
 - `22f8f3fc`: the ground and the cues. `5a4c7a38`: take 36 of the hall of roots, the mushrooms.
-- The four on the head that holds this file: in the lines at the end of this section, added after the run in a commit that changes this file only.
+- `597ef1d5` (these and main `ac3f4a60`): FOUR GREEN, alone, 12:25:56 PM to 1:01:07 PM MT (MEASURED): built in 6.25s; tsc 0 bytes; 190 files and 2042 tests passed, 1 expected fail, 2 skipped (2045); duration 2044.90s; determinism PASS, 9 draws in 4 fresh browser processes; take hash `03a35478…dd81`, as on `4d544c61`. Logs: `out/work/gates/597ef1d5/` (not in git). This line was added after the run, in a commit that changes this file only; the four ran on `597ef1d5`, not on that commit.
 
 ### The floors' ground (point 4)
 
