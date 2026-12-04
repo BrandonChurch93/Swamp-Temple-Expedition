@@ -516,7 +516,7 @@ def sheet(hand, folder, pressed):
                 calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(R['fadeAt'][0]), m(R['fadeAt'][1]))), calc('SUBTRACT', 1.0, under)))          # short hairs along the arm, on its back and its sides, none on the palm's side
     colour = mix('MULTIPLY', calc('MULTIPLY', hair, R['share']), colour, R['tint'])
     colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
-    colour = mix('MULTIPLY', 1.0, colour, K['colour']['level'])          # the sheet's mean colour held where it was before the marks changed
+    colour = mix('MULTIPLY', 1.0, colour, K['colour']['overAll'])          # the sheet's mean colour held where it was before the marks changed
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
     os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}

@@ -75,8 +75,8 @@
     "markShare": 0.1,
     "markSize": 0.22,
     "markTone": 0.8,
-    "level": [0.9495, 1.0319, 1.0812],
-    "levelNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
+    "overAll": [0.9495, 1.0319, 1.0812],
+    "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
    "marks": {"between": {"share": 0.8, "tint": [0.7, 0.6, 0.56]}, 
@@ -640,15 +640,15 @@
     }
    },
    "thumb": {
-    "yawDeg": 34.0,
-    "pitchDeg": 24.0,
-    "rollDeg": 62.0,
+    "yawDeg": 45.0,
+    "pitchDeg": 20.0,
+    "rollDeg": 90.0,
     "flexDeg": [
-     8.0,
-     31.0
+     55.0,
+     45.0
     ]
    },
-   "thumbNote": "The thumb of the hand that carries the ring: laid forward beside the hooked forefinger as the open hand has it, its end bent as the shut hand has it. Under the fist, where the shut hand has it, it stood in the cap of the lantern, which lies 28 mm under the wire in the hook. With these bends of the forefinger and this thumb no part of the hand stands in the cap (measured on the skin of the full file as the page carries it: the lowest skin over the cap 6 mm over its top, the nearest skin 9 mm from the lantern but for its ring, the nearest skin of another finger 3.7 mm from the middle of the wire, which is 1.76 mm thick from its middle).",
+   "thumbNote": "The thumb of the hand that carries the ring (hand take 45; the lead's note n2450 of Dec 4, 2026, 11:46 AM MT, points 2 and 4): bent at both its joints and closed on the hooked forefinger from the thumb's side, its end against the flank of that finger just over the place where the wire leaves it, so that the eye finds a hand that holds the ring. In takes 43 and 44 it lay forward beside the fist, nearly straight (34, 24 and 62 degrees, bent 8 and 31), 11 mm from the forefinger, and hid the hook. Under the fist, where the shut hand has it, it stood in the cap of the lantern, which lies 28 mm under the wire in the hook. The five numbers were found by a search over them on the skin of the full file as the page carries it (kept in RECIPE.md in words), and MEASURED there: the thumb's end 0.5 mm from the forefinger's skin, the thumb's skin 3.0 mm from the middle of the wire, which is 1.76 mm thick from its middle, the lowest skin over the cap 6 mm over its top as before.",
    "note": "The shut hand with the forefinger bent to a hook that carries the lantern by its ring of wire (the lead's notes n2390 of Dec 4, 2026, 5:20 AM MT, point 2b, and n2430 of 7:35 AM MT, point 3): every other finger and the thumb as the pose `as` has them; the forefinger drawn 12 degrees toward the thumb's side, away from the middle finger, and bent at its three joints so that its far bone comes back up under the first one and the wire lies in the hollow of its last joint, clear of the middle finger's flank. hook names the finger; handin.py finds the hollow on the skin of the full file in this pose and writes it for the rig (src/hands/skin.json, grip.hook)."
   }
  },
