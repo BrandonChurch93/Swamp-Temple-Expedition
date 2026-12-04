@@ -26,11 +26,19 @@ export interface PerformBuild {
   comeSeconds: number; wayOnSeconds: number; headActSeconds: number; bendBelowM: number;
   stepBackStepTimes: [number, number]; logSlacksM: number[];
   curtainStandBackM: number; curtainPasses: PassRow[];
+  curtainHandUnderM: number; curtainEyesLowShare01: number; curtainEyesAsideM: number; curtainPassSmoothTimes: number;
+  wayLookFirstSeconds: [number, number]; wayLookSeconds: [number, number]; wayLookFootingSeconds: [number, number]; wayLookGapSeconds: [number, number];
+  wayLookAsidePaceTimes: [number, number]; wayLookFootingPaceTimes: [number, number]; wayAfterLookPaceTimes: [number, number];
+  wayTrunkOffDeg: [number, number]; wayTrunkFarM: [number, number]; wayTrunkTallTimes: number; wayTrunkMostShare01: number; wayTrunkOverEyesM: [number, number];
+  wayWaterAheadM: [number, number]; wayWaterAsideM: [number, number]; wayFootingAheadM: [number, number]; wayLookSolidMostShare01: number;
   takesFolder: string; landingTake: string; wholeTake: string;
 }
 
 const TEXTS = ['takesFolder', 'landingTake', 'wholeTake'] as const;
-const PAIRS = ['lookSeconds', 'stepBackStepTimes'] as const;
+const PAIRS = [
+  'lookSeconds', 'stepBackStepTimes', 'wayLookFirstSeconds', 'wayLookSeconds', 'wayLookFootingSeconds', 'wayLookGapSeconds', 'wayLookAsidePaceTimes', 'wayLookFootingPaceTimes',
+  'wayAfterLookPaceTimes', 'wayTrunkOffDeg', 'wayTrunkFarM', 'wayTrunkOverEyesM', 'wayWaterAheadM', 'wayWaterAsideM', 'wayFootingAheadM',
+] as const;
 const LISTS = ['logSlacksM'] as const;
 const NUMBERS = [
   'headSettleSeconds', 'headMaxYawDeg', 'headMaxPitchDeg', 'aimEaseSeconds', 'bodyFollowsBeyondDeg', 'bodyTurnPerSecond', 'bodyTurnMaxDegPerSecond',
@@ -39,6 +47,7 @@ const NUMBERS = [
   'armReachM', 'standOffM', 'gripWithin01', 'liftM', 'duckM', 'swingSpeedTimes', 'swingLengthM', 'walkLookDownDeg', 'clearHeadHandM', 'clearHandsM', 'clearWorldM',
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
   'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'curtainStandBackM',
+  'curtainHandUnderM', 'curtainEyesLowShare01', 'curtainEyesAsideM', 'curtainPassSmoothTimes', 'wayTrunkTallTimes', 'wayTrunkMostShare01', 'wayLookSolidMostShare01',
 ] as const;
 
 const cache = new WeakMap<object, PerformBuild>();
