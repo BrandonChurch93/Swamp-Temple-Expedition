@@ -452,8 +452,9 @@ def eye(sh, s, side):
     for up, tall in ((HD['lidUp01'], HD['lidTall01']), (-HD['lidUp01'], HD['lowerLidTall01'])):
         orb(sh, middle + Vector((-side * r * HD['lidIn01'], r * up, 0)), (r * HD['lidWide'], r * tall, r * HD['eyeLong'] * HD['lidWide']), 'eye', bind, uv)
 
-def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None):
-    """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's."""
+def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=None, outward=False):
+    """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's.
+    outward: the scute stands out of the skin where it lies (a knob of the flank), not straight up as a plate of the back does."""
     knob = front_tall01 is not None  # a plate of the back; the crest of the tail keeps its leaning ridge
     if front_tall01 is None: front_tall01 = SC['ridgeFrontTall01']
     if pad_up01 is None: pad_up01 = SC['padUp01']
@@ -462,23 +463,28 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     s0, s1 = clamp(s - long01 / 2), clamp(s + long01 / 2)
     corners = [top_at(s0, across01 - wide01 / 2), top_at(s0, across01 + wide01 / 2), top_at(s1, across01 + wide01 / 2), top_at(s1, across01 - wide01 / 2)]
     middle = sum(corners, Vector()) / 4
-    sink = Vector((0, -tall_m * SC['sink01'], 0))
+    up = Vector((0, 1, 0))
+    if outward:
+        _, lo, _, hi = section(s)
+        up = (corners[1] - corners[0]).cross(corners[3] - corners[0]).normalized()
+        if up.dot(middle - Vector((0, (lo + hi) / 2, middle.z))) < 0: up = -up
+    sink = up * (-tall_m * SC['sink01'])
     theta = lambda a: math.pi - a * math.pi / 2
     uvs = [body_uv(s0, theta(across01 - wide01 / 2)), body_uv(s0, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 - wide01 / 2))]
     base = [sh.point(c + sink, uv) for c, uv in zip(corners, uvs)]
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
-    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + Vector((0, tall_m * front_tall01, 0)), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
-    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + Vector((0, tall_m * (front_tall01 if knob else 1), 0)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
+    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
+    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
-    rise = Vector((0, tall_m * pad_up01, 0))
+    rise = up * (tall_m * pad_up01)
     pad = [sh.point(lerp(c, middle, SC['padIn01']) + rise, uv) for c, uv in zip(corners, uvs)]
     for j in range(len(base)): sh.face([base[j], base[(j + 1) % len(base)], pad[(j + 1) % len(base)], pad[j]], inside)
     sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
     if knob:
         # A plate of the back is a low knob with a ridge: the keel is highest at plateMidAt01 of its run and falls to both ends.
         at = SC['plateMidAt01']
-        mid = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), at) + Vector((0, tall_m, 0)), body_uv(lerp(s0, s1, at), theta(across01)))
+        mid = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), at) + up * tall_m, body_uv(lerp(s0, s1, at), theta(across01)))
         for a, b in ((pad[1], pad[2]), (pad[3], pad[0])):
             first, last = (front, back) if a is pad[1] else (back, front)
             sh.face([a, b, mid], inside); sh.face([b, last, mid], inside); sh.face([a, mid, first], inside)
@@ -691,6 +697,21 @@ def build():
         per = SC.get('crestPerStep', 1)
         for j in range(per):
             for across in rows: scute(sh, s + step * ((j + 0.5) / per - 0.5), across, step * SC['long01'] / per, wide, tall, None, SC.get('crestPadUp01'))
+    # The knobs of the flank: under the plates of the back the skin of the flank carries rows of small low knobs, smaller row by row toward the belly,
+    # each row set off against the one above it, here and there one missing. They stand out of the skin where they lie.
+    FK = SC.get('flank')
+    if FK:
+        fstep = (FK['to01'] - FK['from01']) / FK['alongCount']
+        for i in range(FK['alongCount']):
+            for r, across in enumerate(FK['rows01']):
+                s = FK['from01'] + (i + 0.5 + FK['stagger01'] * (r % 2)) * fstep
+                k = clamp((s - FK['from01']) / (FK['to01'] - FK['from01']))
+                down = lerp(1, FK['lowest01'], r / max(len(FK['rows01']) - 1, 1))
+                for side in SIDES:
+                    salt = 5 if side < 0 else 8
+                    if chance(i, r, salt) < FK['gaps01']: continue
+                    size = lerp(FK['smallest01'], 1, math.sin(math.pi * k) ** FK['growEase']) * down * (1 + FK['differ01'] * (2 * chance(i, r, salt + 1) - 1))
+                    scute(sh, s, side * across, fstep * FK['long01'] * size, FK['wide01'] * size, FK['tall01'] * TALL * size, FK['frontTall01'], FK['padUp01'], True)
     jaw_piece(sh)
     teeth(sh)
     # The skeleton: the spine and the tail as one chain along the spine's line, from the nose to the tip of the tail; the lower jaw on the head; a leg of three bones on the bone of the spine at its shoulder or its hip.
