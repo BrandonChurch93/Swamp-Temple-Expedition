@@ -860,24 +860,30 @@ def to_blender():
     return made, mats
 
 def export(objects, out, facts):
-    os.makedirs(out, exist_ok=True); table = []
+    """The set's files and its table. A part with a material that the look file holds no surface for is HELD: the page fails loudly on such a name
+    (tests/world/tables.test.ts), so its file is written into `held/` beside the set and not among the set's files, and its row stands under `held` in the
+    table, not under `parts`. Once the look holds the surface, the same script writes the file into the set (the lead's note n2380, point 2: pale-fungus)."""
+    os.makedirs(out, exist_ok=True); table = []; held = []
+    look = set(json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))['surfaces']['byName'])
     for part in sorted({o['part'] for o in objects}):
         bpy.ops.object.select_all(action='DESELECT'); mine = [o for o in objects if o['part'] == part]
         for o in mine: o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]
-        file = os.path.join(out, part.split('.', 1)[1] + '.glb')
+        waits = sorted({o.data.materials[0].name for o in mine} - look); into = os.path.join(out, 'held') if waits else out; os.makedirs(into, exist_ok=True)
+        file = os.path.join(into, part.split('.', 1)[1] + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
                                   export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
-        table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
+        (held if waits else table).append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
-                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
+                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {})})
     dressing = []                                                                                              # where each dressing part lies as built: its box, in the layout's frame
     for d in DRESSING:
         V = [v for sh in PARTS[d['part']].values() for v in sh.v]
         dressing.append({**d, 'min': [round(min(v[a] for v in V), 4) for a in range(3)], 'max': [round(max(v[a] for v in V), 4) for a in range(3)]})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'parts': table, 'maps': {}, 'triangles': sum(r['triangles'] for r in table), 'dressing': dressing, 'stone': facts},
+               'parts': table, 'held': held, 'maps': {}, 'triangles': sum(r['triangles'] for r in table), 'dressing': dressing, 'stone': facts},
               open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    for r in held: print('HELD', r['file'], r['triangles'], 'triangles', r['bytes'], 'bytes', 'waits for', r['waitsFor'])
     return table
 
 def render(mats, png, view):
