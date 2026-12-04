@@ -148,10 +148,12 @@ def tube(sh, rows, around, row, across):
         for j in range(around): sh.face([ring[j], ring[j + 1], c], lerp(at[0], inward[0], LG['capInside01']))
 
 def limb(sh, joints, names, thick, row, outlines):
-    """A limb of two or three parts as one run of skin: no seam at a joint. A ring in the middle of a part is held by that part's bone alone;
-    toward a joint it is shared with the bone of the part beyond it, half and half at the joint itself. names: a bone for each part, or one for all.
+    """A limb of two or three parts as one run of skin: no seam at a joint. Each part is hard: its rings are held by that part's bone alone, but for
+    a short band at a joint (legs.bandRadii of the limb's radius there, to each side of it), where a ring is shared with the bone of the part beyond it,
+    half and half at the joint itself: the skin bends there and nowhere else (addendum 015; kit/04-LOOK.md, "joints that work"). The band has rings of
+    its own, so that the bend is round and no ring of a part's middle is drawn into it. names: a bone for each part, or one for all.
     outlines: for each part its radius along it."""
-    M, h, parts = LG['rings'], LG['blend01'], len(joints) - 1
+    M, parts = LG['rings'], len(joints) - 1
     hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the joints fold about
     # The last part of a limb of two parts (a feeler) is bowed a little away from the body; a leg has its own third part instead.
     last = joints[-1] - joints[-2]
@@ -160,11 +162,16 @@ def limb(sh, joints, names, thick, row, outlines):
     bowed = LG['shinBow01'] * last.length if parts == 2 else 0.0
     rows = []
     for i in range(parts):
-        for m in range(M + (1 if i == parts - 1 else 0)):
-            u = m / M
+        long_m = (joints[i + 1] - joints[i]).length
+        # The band at each end of the part, as a share of its length: none where the part beyond is held by the same bone, or where the limb ends.
+        band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and names[other] != names[i] else 0.0
+        b0, b1 = band(0, i - 1), band(1, i + 1)
+        inner = M - (1 if b0 else 0) - (1 if b1 else 0)
+        us = ([0.0, b0 / 2] if b0 else []) + [lerp(b0, 1 - b1, m / inner) for m in range(inner + (1 if b1 else 0))] + ([1 - b1 / 2] if b1 else []) + ([1.0] if i == parts - 1 else [])
+        for u in us:
             bind = {names[i]: 1.0}
-            if i > 0 and u < h and names[i] != names[i - 1]: k = (1 + u / h) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
-            elif i < parts - 1 and u > 1 - h and names[i] != names[i + 1]: k = (1 + (1 - u) / h) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
+            if b0 and u < b0: k = (1 + u / b0) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
+            elif b1 and u > 1 - b1: k = (1 + (1 - u) / b1) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
             rows.append((lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u)), eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
 
