@@ -30,6 +30,9 @@
 //                                  start. The boat's metres are read from the part of the state that keeps them,
 //                                  as it stood the tick before: this tick's are not made yet. In a world with no
 //                                  such part no boat has gone a metre: the two stay at their rests.
+// Its wake: the water's own surface draws it, and the alligator draws none (the lead's ruling n2410, Dec 4, 2026).
+// What it gives is in its part of the state: in every tick in which an animal goes on along its line, how far its
+// nose went (`wentM`); ./rig.ts, `wakeOf`, reads the mark from that: where, heading, speed, and how strong.
 // A beat plays once, in the order of the route. Between beats the animal glides on to where its beat takes it and
 // stays. It is never fought, it touches nobody and it stops nobody: no shape is handed to the walk for it.
 //
@@ -205,7 +208,26 @@ function timed(a: Animal, plain: Animal, beat: AlligatorBeat, n: AlligatorNumber
   return deepM > plain.deepM ? { ...plain, deepM, gave: a.gave } : plain;
 }
 
+/**
+ * The slot of a tick with each animal's way in that tick written beside it (`wentM`): how far its nose went on
+ * along its line since the slot before. None where it lay still, and none where it lies on another line than
+ * before (the arrival's animal as it comes to its rest; the two of the escape as their beat begins).
+ */
+function withWent(before: AlligatorSlot, after: AlligatorSlot): AlligatorSlot {
+  const animals = after.animals.map((a, k): Animal => {
+    const plain: Animal = a.gave === undefined ? { line: a.line, alongM: a.alongM, deepM: a.deepM } : { line: a.line, alongM: a.alongM, deepM: a.deepM, gave: a.gave };
+    const was = before.animals[k];
+    const wentM = was !== undefined && was.line === a.line ? a.alongM - was.alongM : 0;
+    return wentM > 0 ? { ...plain, wentM } : plain;
+  });
+  return { ...after, animals };
+}
+
 function stepWith(cause: Cause, slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
+  return withWent(slot, stepped(cause, slot, ctx));
+}
+
+function stepped(cause: Cause, slot: AlligatorSlot, ctx: TickContext): AlligatorSlot {
   const { world } = ctx;
   const n = alligatorNumbers(world);
   const at = ctx.table().at;

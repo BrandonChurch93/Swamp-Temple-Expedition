@@ -29,8 +29,11 @@ export interface WaterLine { points: Vec3[]; at: number[]; lengthM: number }
  * One animal: which line it is on, how far along it its nose is, and how deep below its gliding height it lies.
  * `gave` is there only while it gives way to a walker (kit/addenda/013, rule 1): the ticks since it last had cause
  * to, 0 while it has. An animal that has never given way, or has come up again, carries no such mark.
+ * `wentM` is there only in a tick in which it went on along its line: the metres its nose went in that tick. An
+ * animal that lay still in the tick, or lies on another line than the tick before, carries none. It is what the
+ * water's surface needs for a wake behind it (`wakeOf`; the lead's ruling n2410, Dec 4, 2026).
  */
-export interface Animal { line: number; alongM: number; deepM: number; gave?: number }
+export interface Animal { line: number; alongM: number; deepM: number; gave?: number; wentM?: number }
 
 /** The alligator's part of the state. Plain data. `beat` is the last beat begun, -1 before the first. */
 export interface AlligatorSlot {
@@ -83,6 +86,8 @@ export interface AlligatorNumbers {
   beats: Record<AlligatorBeat, BeatRow>;
   states: Record<AlligatorBeat, string>;
   toM: Record<AlligatorBeat, number>;
+  /** The length of a tick in seconds. */
+  tickSeconds: number;
   glideTickM: number;
   sinkTickM: number;
   /** The giving way (kit/addenda/013, rule 1): how near a walker in the water or on the way down may come before it starts, how far it goes under in a tick then, and how many ticks it stays under after its cause is gone. */
@@ -244,6 +249,7 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     beats,
     states,
     toM: { wake: way.at[1], pass: pastPass, eyes: way.lengthM, scatter: 0 },
+    tickSeconds: world.tickSeconds,
     glideTickM: n('glideSpeedMps') * world.tickSeconds,
     sinkTickM: n('sinkMps') * world.tickSeconds,
     giveWayM: n('giveWayM'),
@@ -303,6 +309,22 @@ export function eyesOf(animal: Animal, n: AlligatorNumbers): PiecePose[] {
     q: head.q,
     size: [n.eyeM, n.eyeM, n.eyeM],
   }));
+}
+
+/**
+ * The mark an animal gives the water for a wake (kit/03-METHOD.md, Water; the lead's ruling n2410, Dec 4, 2026):
+ * the water's own surface draws the wake, and the animal draws none. `p` is where its nose parts the water, on its
+ * line and at the line's height, which is the water's; `yawDeg` the way it heads there; `speedMps` how fast its
+ * nose goes along its line in this tick; `strong01` how much of it is above the water: 1 afloat, less as it lies
+ * deeper, 0 as it goes wholly under.
+ */
+export interface WakeMark { p: Vec3; yawDeg: number; speedMps: number; strong01: number }
+
+/** The mark of an animal's wake at a tick: none where it lay still in the tick, and none where it is wholly under and not drawn. No clock is read. */
+export function wakeOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
+  if (animal.wentM === undefined || !(animal.wentM > 0) || !shows(animal, n)) return null;
+  const on = onLine(n.lines[animal.line], animal.alongM);
+  return { p: on.p, yawDeg: on.yawDeg, speedMps: animal.wentM / n.tickSeconds, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
 }
 
 /** Where an animal's nose is. */

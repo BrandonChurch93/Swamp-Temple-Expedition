@@ -385,7 +385,11 @@ describe('the alligator: every line of its `does` is played, each started by the
     const there = run.ticks.findIndex((t) => t.slot.animals[0].alongM === n.toM.wake);
     expect(there).toBe(FIRST_ACT - 1 + glideTicks - 1);
     expect(MAX_TICKS).toBeGreaterThan(FIRST_ACT + glideTicks);
-    for (const t of run.ticks.slice(there)) expect(t.slot).toEqual(corner);
+    // In the tick it comes to the corner the state still says how far its nose went in that tick (its mark for the water's wake, tests/creatures/alligator-wake.test.ts); from the next tick on it lies still and says none.
+    const came = run.ticks[there].slot.animals[0];
+    expect(came.wentM).toBeCloseTo(n.toM.wake - run.ticks[there - 1].slot.animals[0].alongM, 12);
+    expect({ ...run.ticks[there].slot, animals: [{ line: came.line, alongM: came.alongM, deepM: came.deepM }] }).toEqual(corner);
+    for (const t of run.ticks.slice(there + 1)) expect(t.slot).toEqual(corner);
     expect(run.ticks.flatMap((t) => cuesFrom(t, ALLIGATOR))).toEqual([]);
     for (const t of run.ticks) expect(drawing.draw(t.slot, t.tick, world).length).toBeGreaterThan(0);
     expect(clockFaults(run, first)).toEqual([]);
