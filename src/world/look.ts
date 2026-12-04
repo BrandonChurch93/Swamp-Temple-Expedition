@@ -24,7 +24,7 @@ export interface LookNumbers {
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
-    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelow01: number;
+    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number;
   };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
@@ -38,7 +38,8 @@ export interface LookNumbers {
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
-  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number };
+  /** `softLightByPlace`: the share of the soft light from all round that reaches a thing at a place, by the name of the place's solid in world/layout.json. */
+  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
@@ -193,6 +194,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const seen = top.child('sky');
   const water = top.child('water');
   const surround = top.child('surround');
+  const softByPlace = surround.child('softLightByPlace');
   const far = top.child('farTrunks');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
@@ -233,7 +235,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
-      bounce01: inside.number('bounce01'), bounceBelow01: inside.number('bounceBelow01'),
+      bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -254,6 +256,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     surround: {
       strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
       bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
+      softLightByPlace: Object.fromEntries(softByPlace.names().map((name) => [name, softByPlace.child(name).number('share01')])),
     },
     farTrunks: {
       count: whole(far, 'count', 0), nearM: far.number('nearM'), farM: far.number('farM'), girthM: far.pair('girthM'), heightM: far.number('heightM'), flare: far.number('flare'),
