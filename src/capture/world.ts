@@ -64,7 +64,9 @@ export interface WrittenInput {
   [key: string]: unknown;
 }
 
-const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts'], { eager: true });
+// The walk's own drawing lies at src/walk/draw.ts: it draws nothing of the walker's body and hands the walker's own
+// marks on the water, through the member every folder's drawing may have (src/core/draw.ts, `marks`).
+const found = import.meta.glob<{ drawing?: FolderDrawing }>(['../scenes/*/draw.ts', '../creatures/*/draw.ts', '../hands/draw.ts', '../walk/draw.ts'], { eager: true });
 
 /** The two scenes a page can stand on: the world, and the heavy test scene. */
 export type SceneName = 'world' | 'testscene';
@@ -99,6 +101,42 @@ export function gatherHandsSlots(files: Record<string, { drawing?: FolderDrawing
   return Object.keys(files).sort().filter((path) => HANDS_FOLDER.test(path)).flatMap((path) => (typeof files[path].drawing?.slot === 'string' ? [files[path].drawing!.slot] : []));
 }
 
+/**
+ * A list that a folder's drawing handed over and the drawing contract refused. Its words are the refusal as it
+ * was always said; beside them it carries what a reader of the state is told (state() of the frame interface):
+ * the slot of the folder, the tick, and the names of the parts the faults were found in, in the list's order.
+ */
+export class DrawingRefused extends Error {
+  readonly slot: string;
+  readonly tick: number;
+  readonly parts: readonly string[];
+  constructor(words: string, slot: string, tick: number, parts: readonly string[]) {
+    super(words);
+    this.name = 'DrawingRefused';
+    this.slot = slot;
+    this.tick = tick;
+    this.parts = parts;
+  }
+}
+
+/**
+ * The names of the things of a list that the contract's faults name, each once, in the list's order. A fault
+ * begins with the place of its thing in the list (src/core/draw.ts: `thing 3 (...)`, `Mark 3 ...`); the name is
+ * the thing's part, or the id of its words. A fault of the list as a whole names no thing.
+ */
+export function partsAtFault(list: unknown, faults: readonly string[]): string[] {
+  if (!Array.isArray(list)) return [];
+  const parts: string[] = [];
+  for (const fault of faults) {
+    const at = /^(?:thing|Mark) (\d+)\b/.exec(fault);
+    if (!at) continue;
+    const thing = list[Number(at[1])] as { part?: unknown; id?: unknown } | null | undefined;
+    const name = thing && typeof thing === 'object' ? (typeof thing.part === 'string' && thing.part !== '' ? thing.part : typeof thing.id === 'string' && thing.id !== '' ? thing.id : null) : null;
+    if (name !== null && !parts.includes(name)) parts.push(name);
+  }
+  return parts;
+}
+
 /** Every folder's drawing, in the order of their paths, which is the same on every machine. */
 export function gatherDrawings(files: Record<string, { drawing?: FolderDrawing }> = found): FolderDrawing[] {
   const out: FolderDrawing[] = [];
@@ -130,7 +168,7 @@ export function drawEach(drawings: readonly FolderDrawing[], slots: Record<strin
     const list = d.draw(slots[d.slot], tick, world);
     if (units) {
       const faults = faultsOf(list, units);
-      if (faults.length) throw new Error(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`);
+      if (faults.length) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`, d.slot, tick, partsAtFault(list, faults));
     }
     out.push({ slot: d.slot, list });
   }
