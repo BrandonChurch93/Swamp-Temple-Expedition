@@ -1185,8 +1185,9 @@ describe('the world on the page', () => {
     // As the helper opens it: capture, the part, and the mark of a look.
     const given = await look({ part, look: '1' });
     const { ownPixels, ofPixels, ...listed } = given.record.part;
-    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: true });
-    expect(listed.pieces).toBeGreaterThan(0);
+    // The row may be a stand-in's or a built thing's, as the register has it today: the list holds it either way.
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
+    expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
     // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
     expect(given.part).toEqual(listed);
     // The part's own pixels in this picture, counted by code: some of it shows from where its unit starts, and not the whole picture is it.
@@ -1206,7 +1207,7 @@ describe('the world on the page', () => {
     const unknown = await look({ part: `${part}-no-such-part`, look: '1' });
     expect(unknown.record.scene).toBe(given.scene);
     expect(unknown.record.part).toMatchObject({ id: `${part}-no-such-part`, inList: false });
-    expect(unknown.record.part.why).toMatch(/holds no stand-in of this part/);
+    expect(unknown.record.part.why).toMatch(/holds no stand-in and no built model of this part/);
     // Counted all the same, from the same list: no pixel is a thing's that the list does not hold.
     expect(unknown.record.part).toMatchObject({ ownPixels: 0, ofPixels });
     // The address may still ask for the test scene, which holds no part of the world.
@@ -1368,8 +1369,23 @@ describe('the world on the page', () => {
     expect(again.rgb.equals(lit.rgb)).toBe(true);
     // A look of the model's part counts its own pixels: about as many as the picture changed by (one sample against the tier's).
     const looked = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, part: SMALL_MODEL.part });
-    expect(looked.record.part).toMatchObject({ id: SMALL_MODEL.part, inList: false });
+    // A built part is in the list as a stand-in is: the record names it, with no stand-in piece and its one model.
+    expect(looked.record.part).toMatchObject({ id: SMALL_MODEL.part, inList: true, pieces: 0, standIn: false, models: 1 });
+    expect(looked.record.look).toBeUndefined();
     expect(Math.abs(looked.record.part.ownPixels - changed.length)).toBeLessThan(changed.length / 10);
+    // And a look is of a built part as of a stand-in: with the mark of a look the camera is turned to the middle of the
+    // model as it is drawn, which is the place the list gives the sheet, and brought to where its ball fills the picture.
+    const turnedTo = await drawn({ [MODEL_WORD.key]: file('straight'), [MODEL_WORD.far]: far, [PART_WORD]: SMALL_MODEL.part, [LOOK_WORD]: LOOK_MARK });
+    expect(turnedTo.record.part).toMatchObject({ id: SMALL_MODEL.part, inList: true, standIn: false, models: 1 });
+    expect(turnedTo.record.look).toMatchObject({ part: SMALL_MODEL.part, drawn: true, turned: true, moved: true });
+    for (const i of [0, 1, 2]) expect(turnedTo.record.look.middle[i]).toBeCloseTo(SMALL_MODEL.at[i], 6);
+    const lookLine = turnedTo.record.look.middle.map((v, i) => v - turnedTo.record.drawnFrom.p[i]);
+    const [qx, qy, qz, qw] = turnedTo.record.drawnFrom.q;
+    const ahead = [-2 * (qx * qz + qw * qy), -2 * (qy * qz - qw * qx), -(1 - 2 * (qx * qx + qy * qy))];
+    expect((ahead[0] * lookLine[0] + ahead[1] * lookLine[1] + ahead[2] * lookLine[2]) / Math.hypot(...lookLine)).toBeCloseTo(1, 9);
+    expect(Math.hypot(...lookLine)).toBeCloseTo(turnedTo.record.look.radiusM / Math.sin((turnedTo.record.drawnFrom.viewHeightDegrees * Math.PI) / 360), 6);
+    expect(turnedTo.record.part.ownPixels).toBeGreaterThan(looked.record.part.ownPixels);
+    expect(turnedTo.record.part.ownPixels).toBeLessThan(turnedTo.record.part.ofPixels);
     // A file that is not there, and a path that is no model's: said, with the reason, and the world is drawn without it.
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
@@ -2011,7 +2027,7 @@ describe('the world on the page', () => {
       const { page, said } = await worldPage(query, 'shipped');
       const got = await page.evaluate(async (v) => {
         const record = await window.showcase.still(v);
-        return { record, things: window.showcase.testscene.pieces().things };
+        return { record, parts: window.showcase.testscene.parts() };
       }, view);
       return { ...got, said };
     };
@@ -2024,48 +2040,69 @@ describe('the world on the page', () => {
     const bare = await draw({});
     expect(bare.record.look).toBeUndefined();
     expect(bare.record.part).toBeUndefined();
-    // The part, taken by code and not by a name: of the unit's stand-ins that are one box and do not move with the
-    // state, the one that stands before the view's camera and farthest off its axis without leaving the picture's
-    // height: a camera that is turned to it is plainly turned.
+    // The parts, taken by code and not by a name, from the list as it stands at the view's state: a unit's stand-ins
+    // leave as it is built, so the test rests on neither kind. Of the unit's parts, stand-in or built, those whose
+    // ball as it is drawn (src/core/standins.ts, partsOfList) lies before the view's camera, off its axis and far
+    // enough to be brought nearer: a camera that is turned to such a part is plainly turned.
     const axis = unit(camera.lookAt.map((v, i) => v - camera.p[i]));
-    const half = (camera.vfovDeg * Math.PI) / 360;
-    const boxes = bare.things
-      .filter((t) => t.is === 'standin' && t.unit === sample && t.shape.kind === 'box' && bare.things.filter((o) => o.part === t.part).length === 1)
-      .map((t) => ({ part: t.part, middle: t.pose.p, off: Math.acos(Math.min(1, along(axis, unit(t.pose.p.map((v, i) => v - camera.p[i]))))), awayM: Math.hypot(...t.pose.p.map((v, i) => v - camera.p[i])), radiusM: Math.hypot(...t.shape.size) / 2 }))
-      .filter((b) => b.off < half && b.awayM > b.radiusM / Math.sin(half))
+    const halfHeight = (camera.vfovDeg * Math.PI) / 360;
+    const half = Math.min(halfHeight, Math.atan(Math.tan(halfHeight) * (bare.record.width / bare.record.height)));
+    const before = bare.parts
+      .filter((p) => p.unit === sample && p.ball !== null && p.ball.radiusM > 0)
+      .map((p) => ({ ...p, off: Math.acos(Math.min(1, along(axis, unit(p.ball.middle.map((v, i) => v - camera.p[i]))))), awayM: Math.hypot(...p.ball.middle.map((v, i) => v - camera.p[i])) }))
+      .filter((p) => p.off > 0.02 && p.off < half && p.awayM > p.ball.radiusM / Math.sin(half))
       .sort((a, b) => b.off - a.off);
-    expect(boxes.length, `the stand-ins of ${sample} that are one box before the camera of ${view}`).toBeGreaterThan(0);
-    const [thing] = boxes;
-    expect(thing.off).toBeGreaterThan(0.02);
+    expect(before.length, `the parts of ${sample}, stand-in or built, whose ball lies before the camera of ${view} and off its axis`).toBeGreaterThan(0);
+    // One of each kind the unit has there today, the farthest off the axis that shows in the whole view: the part alone
+    // in the address draws the view whole, from the view's own camera, and counts the part's own pixels.
+    const kinds = { 'a stand-in': (p) => p.pieces > 0 && p.models === 0, built: (p) => p.models > 0 };
+    const held = [];
+    for (const [kind, is] of Object.entries(kinds)) {
+      const hidden = [];
+      for (const thing of before.filter(is)) {
+        const whole = await draw({ [PART_WORD]: thing.part });
+        expect(whole.record.look).toBeUndefined();
+        expect(whole.record.drawnFrom).toEqual(bare.record.drawnFrom);
+        expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, pieces: thing.pieces, standIn: thing.pieces > 0, ...(thing.models > 0 ? { models: thing.models } : {}) });
+        if (whole.record.part.ownPixels > 0) {
+          held.push({ kind, thing, whole, hidden });
+          break;
+        }
+        hidden.push(thing.part);
+      }
+    }
+    expect(held.length, `the parts of ${sample} before the camera of ${view} that show in the whole view: ${before.map((p) => p.part).join(', ')}`).toBeGreaterThan(0);
 
-    // The part alone: the view whole, from the view's own camera.
-    const whole = await draw({ [PART_WORD]: thing.part });
-    expect(whole.record.look).toBeUndefined();
-    expect(whole.record.drawnFrom).toEqual(bare.record.drawnFrom);
-    expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample });
-    for (const i of [0, 1, 2]) expect(whole.record.drawnFrom.p[i]).toBeCloseTo(camera.p[i], 6);
-    expect(along(turned(whole.record.drawnFrom.q, [0, 0, -1]), axis)).toBeCloseTo(1, 6);
+    for (const { kind, thing, whole, hidden } of held) {
+      for (const i of [0, 1, 2]) expect(whole.record.drawnFrom.p[i]).toBeCloseTo(camera.p[i], 6);
+      expect(along(turned(whole.record.drawnFrom.q, [0, 0, -1]), axis)).toBeCloseTo(1, 6);
 
-    // The part and the mark of a look: the same view, state and tick, the camera turned to the part.
-    const look = await draw({ [PART_WORD]: thing.part, [LOOK_WORD]: LOOK_MARK });
-    expect(look.record.look).toMatchObject({ part: thing.part, drawn: true, turned: true, from: `the camera of ${camera.key}` });
-    expect(look.record.view).toBe(view);
-    expect(look.record.state).toEqual(whole.record.state);
-    expect(look.record.tick).toBe(whole.record.tick);
-    const from = look.record.drawnFrom;
-    const line = unit(look.record.look.middle.map((v, i) => v - from.p[i]));
-    expect(along(turned(from.q, [0, 0, -1]), line)).toBeCloseTo(1, 9);
-    expect(along(turned(from.q, [0, 0, -1]), axis)).toBeLessThan(Math.cos(0.02));
-    expect(from.viewHeightDegrees).toBeCloseTo(camera.vfovDeg, 9);
-    // On the line from the view's camera to the part, no farther from it than that camera stands.
-    const toPart = unit(look.record.look.middle.map((v, i) => v - camera.p[i]));
-    expect(along(line, toPart)).toBeCloseTo(1, 6);
-    expect(Math.hypot(...look.record.look.middle.map((v, i) => v - from.p[i]))).toBeLessThanOrEqual(Math.hypot(...look.record.look.middle.map((v, i) => v - camera.p[i])) + 1e-6);
-    // More of the picture is the part's own than in the whole view, and not all of it.
-    expect(look.record.part.ownPixels).toBeGreaterThan(whole.record.part.ownPixels);
-    expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
-    console.log(`The look of ${thing.part} at ${view} on the site as it ships: ${look.record.part.ownPixels} of ${look.record.part.ofPixels} pixels are the part's own (${whole.record.part.ownPixels} in the whole view); moved ${look.record.look.moved}, turned ${look.record.look.turned}.`);
-    for (const got of [bare, whole, look]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      // The part and the mark of a look: the same view, state and tick, the camera turned to the part's middle as the list draws it.
+      const look = await draw({ [PART_WORD]: thing.part, [LOOK_WORD]: LOOK_MARK });
+      expect(look.record.look).toMatchObject({ part: thing.part, drawn: true, turned: true, from: `the camera of ${camera.key}` });
+      expect(look.record.view).toBe(view);
+      expect(look.record.state).toEqual(whole.record.state);
+      expect(look.record.tick).toBe(whole.record.tick);
+      for (const i of [0, 1, 2]) expect(look.record.look.middle[i], `${thing.part}: the middle of its ball`).toBeCloseTo(thing.ball.middle[i], 6);
+      expect(look.record.look.radiusM).toBeCloseTo(thing.ball.radiusM, 6);
+      const from = look.record.drawnFrom;
+      const line = unit(look.record.look.middle.map((v, i) => v - from.p[i]));
+      expect(along(turned(from.q, [0, 0, -1]), line)).toBeCloseTo(1, 9);
+      expect(along(turned(from.q, [0, 0, -1]), axis)).toBeLessThan(Math.cos(0.02));
+      expect(from.viewHeightDegrees).toBeCloseTo(camera.vfovDeg, 9);
+      // On the line from the view's camera to the part, no farther from it than that camera stands.
+      const toPart = unit(look.record.look.middle.map((v, i) => v - camera.p[i]));
+      expect(along(line, toPart)).toBeCloseTo(1, 6);
+      expect(Math.hypot(...look.record.look.middle.map((v, i) => v - from.p[i]))).toBeLessThanOrEqual(Math.hypot(...look.record.look.middle.map((v, i) => v - camera.p[i])) + 1e-6);
+      // More of the picture is the part's own than in the whole view, and not all of it.
+      expect(look.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, standIn: thing.pieces > 0 });
+      expect(look.record.part.ownPixels, `${thing.part}, ${kind}: its own pixels in the look, over the whole view's ${whole.record.part.ownPixels}`).toBeGreaterThan(whole.record.part.ownPixels);
+      expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
+      console.log(`The look of ${thing.part} (${kind}: ${thing.pieces} stand-in, ${thing.models} built) at ${view} on the site as it ships: ${look.record.part.ownPixels} of ${look.record.part.ofPixels} pixels are the part's own (${whole.record.part.ownPixels} in the whole view); moved ${look.record.look.moved}, turned ${look.record.look.turned}.${hidden.length ? ` Passed over, hidden in the whole view: ${hidden.join(', ')}.` : ''}`);
+      for (const got of [whole, look]) expect(got.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    console.log(`The parts of ${sample} before the camera of ${view} as the list stands: ${before.filter(kinds['a stand-in']).length} stand-in, ${before.filter(kinds.built).length} built; a look held of ${held.map((h) => h.kind).join(' and of ')}.`);
+    expect(bare.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
   });
 
   test('the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer\'s group, draws the sample and its own views, dresses a model and grades the frame', async () => {
