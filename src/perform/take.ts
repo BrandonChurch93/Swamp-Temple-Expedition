@@ -34,11 +34,13 @@ export function takeNames(world: World): string[] {
 }
 
 /** Plays a take by its name and gives the list, the take and the walk's report of it. */
-export function perform(world: World, name: string, seed: number = world.sources.config.seed, watch: Performer['watch'] = null): Performed {
+export function perform(world: World, name: string, seed: number = world.sources.config.seed, watch: Performer['watch'] = null, made: ((performer: Performer) => void) | null = null): Performed {
   const n = buildOf(world);
   if (!takeNames(world).includes(name)) throw new Error(`The performer: no take is named \`${name}\`. The takes: ${takeNames(world).join(', ')}.`);
   const performer = new Performer(world, seed, START_PRESET);
   performer.watch = watch;
+  // For a check that ends a play early from its watch: the performer, handed over before the first tick.
+  made?.(performer);
   let what: string;
   let told: Told | null = null;
   if (name === n.landingTake) { landingClip(performer); what = 'The performer: the short take of the first motion clip, at the landing.'; }

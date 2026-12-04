@@ -8,7 +8,12 @@
 // the place where it rides.
 // A third does it in the headset emulator (iwer, a dev dependency, put into the page by the browser's driver before
 // the page's own code runs, as tests/core/page.test.mjs does): the stick walks, each controller is held at its
-// tool, a squeeze closes the hand, and let go at the riding place it opens.
+// tool, a squeeze closes the hand, and let go at the riding place it opens. A session draws the world into each
+// eye at every frame of the display, and on a machine that draws by its processor alone such a frame takes long
+// and holds every question to the page back behind it. So this test hands the frames out itself, as the others
+// hand out the ticks: the page's display frames wait until the test asks for one, and the test asks for one
+// after each change of the emulator and reads from the page that the device read it. It waits for that frame
+// itself, never for a time, and it draws no frame that it does not read.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -354,10 +359,32 @@ describe('the hands on the built page', () => {
     const state = () => page.evaluate(() => window.showcase.state());
     const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
     const device = async () => (await page.evaluate(() => window.showcase.info())).world.device;
-    // The emulator's next frames, read by the page: asked of the page, never slept for.
+    // From here on the test hands out the page's display frames: a frame that the page or the emulator asks for
+    // waits in a list, and `frame()` runs the list once, as the display would. Nothing is in flight when the
+    // emulator is changed, so the one frame asked after a change is a frame that holds the change.
+    await page.evaluate(() => {
+      const waiting = new Map();
+      let handle = Number.MAX_SAFE_INTEGER;
+      window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+      window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+      window.frame = () => {
+        const asked = [...waiting.values()];
+        waiting.clear();
+        const now = performance.now();
+        for (const each of asked) each(now);
+        return asked.length;
+      };
+    });
+    // The emulator's next frame, read by the page: asked of the page and counted by the page, never slept for.
+    // The device says how many frames of the session it has read; the frame asked here is one more.
     const seen = async () => {
-      const from = (await device()).frames;
-      await page.waitForFunction((count) => window.showcase.info().world.device.frames >= count + 2, from);
+      const read = await page.evaluate(() => {
+        const from = window.showcase.info().world.device.frames;
+        const ran = window.frame();
+        return { from, ran, now: window.showcase.info().world.device.frames };
+      });
+      expect(read.ran, 'a frame of the session waited to be run').toBeGreaterThan(0);
+      expect(read.now, 'the device read the frame the test asked for').toBe(read.from + 1);
     };
     const placeOf = (s, tool) => s.walker.table.tools[tool.id];
     expect(await device()).toMatchObject({ name: 'headset', used: false, inSession: false });
