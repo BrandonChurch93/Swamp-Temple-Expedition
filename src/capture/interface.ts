@@ -335,6 +335,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const models = (scene.describe().modelsDrawn ?? null) as { failed: { file: string; node?: string; why: string }[] } | null;
     return models ? models.failed : [];
   };
+  /** What the look could not load for itself for the picture as it stands (a sheet it binds to a model), each with its file and the look's words. */
+  const lookLeftOut = (): { file: string; why: string }[] => {
+    const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: { file: string; why: string }[] } | null;
+    return models?.lookWithout ? [...models.lookWithout] : [];
+  };
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
@@ -363,7 +368,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // Each built model the list names that this picture of the world does not hold, with the reason: a file that
       // failed, a node, a skin or a bone its file lacks, a surface the look does not dress (ModelsDrawer.describe, `failed`).
       // In the record of a still and of a frame of a take: a page that follows a clock, and the probe, are not asked each frame.
-      ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut() } : {}),
+      ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut(), lookLeftOut: lookLeftOut() } : {}),
     };
     return lastRecord;
   };
@@ -761,7 +766,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
      * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
      * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
-     * names none. A still of the look sample (a view of the unit `units.<unit>.lookSample` marks) is drawn without
+     * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why }): the
+     * model that wears it is drawn, in what the look gave it first. A still of the look sample (a view of the unit `units.<unit>.lookSample` marks) is drawn without
      * the walker's hands and tools, and its record names in `handsLeftOut` the parts left out, how many lines of
      * words, and why; every other still carries null there.
      */

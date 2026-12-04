@@ -1868,9 +1868,13 @@ describe('the world on the page', () => {
     const late = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.late });
     expect(late.rgb.equals(painted.rgb)).toBe(true);
     expect(late.scene.modelsDrawn.lookWithout).toEqual([]);
+    expect(late.record.lookLeftOut).toEqual([]);
     // A load of the look's that fails: the page shows what the look says it lacks, and the model wears what the look gave it first.
     const lost = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.lost });
     expect(lost.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 1, failed: [], lookWithout: [LOST] });
+    // The still's own record names it too, beside the models left out: the model is drawn, so it is none of those.
+    expect(lost.record.lookLeftOut).toEqual([LOST]);
+    expect(lost.record.modelsLeftOut).toEqual([]);
     const [lr, lg] = mean(lost.rgb, sheet);
     expect(lr).toBeGreaterThan(lg + 100);
     // A light from one place, by its group: the flame in front of the sheet lights it.
