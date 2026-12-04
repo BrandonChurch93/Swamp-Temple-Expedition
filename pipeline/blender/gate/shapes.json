@@ -1,0 +1,271 @@
+{
+ "note": "Every shape number of pipeline/blender/gate/build.py. Each is a working number of the bake, the build's starting number (addendum 005, rule 23), set by eye beside the far end of LOOK in the view boardwalk.look (the lead's ruling of 4:52 PM MT, Dec 3, 2026, note n1700, point 2). Nothing here moves a point or a solid of world/layout.json.",
+ "parts": {
+  "note": "The ids of the parts the script makes, each after the unit's name and a dot; the file of a part is named after it.",
+  "roots": "roots-over-the-temple-top",
+  "doorRoots": "thin-roots-beside-the-door",
+  "fogTrunks": "more-trunks-in-the-fog",
+  "limbs": "thin-bare-limbs",
+  "moss": "hanging-moss",
+  "farCanopy": "far-canopy"
+ },
+ "roots": {
+  "note": "The roof tree's roots. A root leaves the layout's trunk at startOfRadius of its radius, comes down by `fall` metres a metre like a leg, lies on the stone it meets (the layout's walls, read as boxes; bridgeM: a gap between two blocks narrower than twice this is bridged), sinks sunkOfRadius of its radius into it, and may hang down a front face at its end. world/layout.json, the note of the roof tree: roots up to 0.4 thick pour over the lintel and both sides.",
+  "material": "pale-root-bark-of-the-temple-tree",
+  "bridgeM": 0.2,
+  "stepM": 0.06,
+  "wanderM": 0.25,
+  "sunkOfRadius": 0.25,
+  "smooth": 3,
+  "around": 8,
+  "uvTileM": 0.5,
+  "lump": 0.3,
+  "moss": 0.15,
+  "startOfRadius": 0.8,
+  "endAboveFloorM": 0.1,
+  "side": {
+   "note": "The thick ones, over the temple top and down both sides. endOnTopM: a side root ends on a block whose top stands this high over the floor (the second tier), or pastEdgeM past its front edge.",
+   "endOnTopM": [
+    2.0,
+    2.6
+   ],
+   "perSide": [
+    7,
+    9
+   ],
+   "pastEdgeM": 0.5,
+   "startSpreadRad": 0.7,
+   "radiusM": [
+    0.14,
+    0.2
+   ],
+   "leaveTrunkM": [
+    0.9,
+    2.6
+   ],
+   "tipOfRadius": 0.3,
+   "fall": [
+    0.9,
+    2.2
+   ],
+   "hangM": [
+    0.4,
+    1.2
+   ],
+   "hangShare": 0.6,
+   "forkShare": 0.8,
+   "forkTurnRad": [
+    0.35,
+    0.8
+   ],
+   "bowM": [
+    0.2,
+    0.9
+   ],
+   "forkOfRadius": 0.6
+  },
+  "door": {
+   "note": "The thin ones beside the door frame: over the wall above the door and the lintel, then down the front, besideDoorM out from the edge of the door (the thing units.gate.build.things.door of the config names).",
+   "perSide": [
+    2,
+    3
+   ],
+   "besideDoorM": [
+    0.3,
+    1.0
+   ],
+   "radiusM": [
+    0.035,
+    0.06
+   ],
+   "underFootM": 0.3,
+   "startRad": [
+    0.2,
+    1.0
+   ],
+   "leaveTrunkM": [
+    0.4,
+    1.3
+   ],
+   "tipOfRadius": 0.45,
+   "fall": [
+    3.0,
+    6.0
+   ],
+   "hangM": [
+    1.6,
+    3.2
+   ],
+   "bowM": [
+    0.05,
+    0.3
+   ],
+   "wanderM": 0.12
+  }
+ },
+ "fogTrunks": {
+  "note": "More trunks in the fog than the two rows of the layout: acrossM from the middle line (beyond the water of the area, which ends 9 m out), from behindM behind the area to beforeM before it, clearOfRoomsM off every room, apartM from each other and from every tree of the layout. They stop nobody: the walker has no floor there.",
+  "material": "far-trunk-bark",
+  "count": 16,
+  "acrossM": [
+   10.5,
+   30.0
+  ],
+  "behindM": 40.0,
+  "beforeM": 2.0,
+  "radiusM": [
+   0.5,
+   1.0
+  ],
+  "clearOfRoomsM": 2.0,
+  "apartM": 4.5,
+  "heightM": [
+   17.0,
+   23.0
+  ],
+  "leanM": [
+   0.0,
+   1.2
+  ],
+  "rings": 16,
+  "around": 12,
+  "aboveFootOfWidth": 0.45,
+  "footHeightM": 3.0,
+  "footFlare": 0.5,
+  "uvTileM": 2.0,
+  "lump": 0.12
+ },
+ "limbs": {
+  "note": "Thin bare limbs on the layout's two trunks in the fog and on the extraTrunks nearest the roof tree, heightM over the floor (the view boardwalk.look sees the temple's place up to about 8.7 m), reaching in towards the middle line.",
+  "material": "far-trunk-bark",
+  "extraTrunks": 6,
+  "perTrunk": [
+   2,
+   3
+  ],
+  "heightM": [
+   5.2,
+   8.4
+  ],
+  "aimBeforeM": [
+   -2.0,
+   8.0
+  ],
+  "spreadRad": 0.5,
+  "lengthM": [
+   3.0,
+   6.0
+  ],
+  "riseM": [
+   0.2,
+   0.9
+  ],
+  "droopM": [
+   0.3,
+   1.2
+  ],
+  "steps": 14,
+  "radiusM": [
+   0.09,
+   0.02
+  ],
+  "around": 6,
+  "uvTileM": 1.0,
+  "twigs": [
+   1,
+   3
+  ],
+  "twigLengthM": [
+   0.5,
+   1.2
+  ],
+  "clearOfRoomsM": 0.5
+ },
+ "moss": {
+  "note": "Hanging moss on the limbs: cards that wear the tresses of the boardwalk's moss sheet (pipeline/generated/boardwalk), as the boardwalk's own moss does. endAboveWaterM: no tress ends lower than this over the water line, so that none hangs into the walker's way on the forecourt.",
+  "material": "hanging-moss",
+  "fromOfLength": 0.3,
+  "tresses": [
+   3,
+   6
+  ],
+  "lengthM": [
+   1.0,
+   3.0
+  ],
+  "tressWide": [
+   0.45,
+   0.75
+  ],
+  "tressRows": 4,
+  "tressBowM": 0.12,
+  "clumpEveryM": [
+   0.3,
+   0.7
+  ],
+  "endAboveWaterM": 3.8
+ },
+ "farCanopy": {
+  "note": "The far canopy: leaf masses behind the temple (behindShare of them, behindM behind the area) and beside it (acrossM from the middle line), heightM over the floor, each a lumpy round flattened by squash, clear of every room.",
+  "material": "canopy-leaf",
+  "count": 44,
+  "icoSteps": 4,
+  "behindShare": 0.6,
+  "acrossM": [
+   12.0,
+   36.0
+  ],
+  "behindM": [
+   6.0,
+   36.0
+  ],
+  "beforeM": 0.0,
+  "radiusM": [
+   3.5,
+   7.0
+  ],
+  "heightM": [
+   4.0,
+   11.0
+  ],
+  "squash": 0.6,
+  "flatUnder": 0.5,
+  "lump": 0.45,
+  "ragged": 0.2,
+  "clearOfRoomsM": 1.0
+ },
+ "render": {
+  "note": "The working look only (never the world's own frame): the grey of the layout's plain solids, the colours of this unit's surfaces, the box of the frame that --far renders (x from, x to, y from, y to, as shares of the frame from its lower left), and the air laid in by depth: none nearer than airFromM, airMost of it at airToM and beyond.",
+  "standIn": [
+   0.42,
+   0.42,
+   0.42
+  ],
+  "colours": {
+   "pale-root-bark-of-the-temple-tree": [
+    0.42,
+    0.36,
+    0.27
+   ],
+   "far-trunk-bark": [
+    0.2,
+    0.17,
+    0.13
+   ]
+  },
+  "farBox": [
+   0.25,
+   0.75,
+   0.38,
+   1.0
+  ],
+  "airFromM": 8.0,
+  "airToM": 120.0,
+  "airMost": 0.9,
+  "air": [
+   0.74,
+   0.73,
+   0.68
+  ]
+ }
+}

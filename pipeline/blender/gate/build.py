@@ -1,0 +1,257 @@
+# The dressing of the gate, built by script as the boardwalk's models are (the lead's ruling of 4:52 PM MT, Dec 3, 2026,
+# note n1700, point 2): the roof tree's roots over the temple top and down both sides to the second tier, thinner ones
+# beside the door frame, thin bare limbs with hanging moss, more trunks in the fog than the two rows of the layout, and a
+# far canopy behind and beside the temple. It moves no point and no solid of world/layout.json: every shape lies on or
+# beyond the layout's own solids, read by code. The roof tree's foot and fork are not built here (with the manager).
+#
+#   blender -b --python pipeline/blender/gate/build.py -- --out <folder> --maps 1 --sheets <sheets> [--render <png> --view <view> --far 1 --with-boardwalk 1]
+#
+# The shapes' helpers (the sweep of a tube, the masks, the writer of a file, the working render) are the boardwalk's own
+# script, read as a module: nothing of it is built unless --with-boardwalk asks for it, for a working look only.
+import bpy, json, math, os, random, sys, importlib.util
+from mathutils import Vector, noise
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UNIT = os.path.basename(HERE)
+_spec = importlib.util.spec_from_file_location('near_bake', os.path.join(HERE, '..', 'boardwalk', 'build.py'))
+B = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(B)
+flag, CFG, LAY, SEED, clamp, nz, fbm = B.flag, B.CFG, B.LAY, B.SEED, B.clamp, B.nz, B.fbm
+G = json.load(open(flag('gate-shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
+AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
+FLOOR_Y, WATER_Y, BED_Y = AREA['floor_y'], AREA['water_level_y'], AREA['bed_y']
+def rng_for(name): return random.Random(f'{SEED}:{UNIT}:{name}')
+def part_of(key): return f"{UNIT}.{G['parts'][key]}"
+
+# The layout's own things of the area, by their kinds: the stone of the temple front, and the trees. The roof tree is
+# the tree whose foot stands highest (on the stone); the others are the trunks in the fog.
+WALLS = [s for s in AREA['solids'] if s['kind'] == 'wall']
+TREES = sorted([s for s in AREA['solids'] if s['kind'] == 'tree'], key=lambda s: s['centre'][1] - s['size'][1] / 2)
+ROOF_TREE, FOG_ROWS = TREES[-1], TREES[:-1]
+for s in WALLS:
+    if s.get('turn_y_deg'): raise SystemExit(f"{s['name']} is turned: the drape of the roots reads the stone as boxes along the layout's axes")
+BLOCKS = [{'x0': s['centre'][0] - s['size'][0] / 2, 'x1': s['centre'][0] + s['size'][0] / 2, 'y0': s['centre'][1] - s['size'][1] / 2, 'y1': s['centre'][1] + s['size'][1] / 2,
+           'z0': s['centre'][2] - s['size'][2] / 2, 'z1': s['centre'][2] + s['size'][2] / 2} for s in WALLS]
+OUTSIDE = [a for a in LAY['areas'] if a.get('fog_end_m')]
+SPAN = max(a['bounds']['max'][0] for a in OUTSIDE) - min(a['bounds']['min'][0] for a in OUTSIDE)
+ROOMS = [a['bounds'] for a in LAY['areas'] if not a.get('fog_end_m') and a['bounds']['max'][0] - a['bounds']['min'][0] < SPAN]
+ALL_TREES = [s for a in LAY['areas'] for s in a['solids'] if s['kind'] == 'tree']
+
+def top_at(x, z, r):
+    """The height of a root's middle line where it lies on the stone at a place seen from above: the highest top of the
+    blocks it reaches, rounded over each block's edge. Off the stone it is the floor of the area."""
+    reach = max(r, G['roots']['bridgeM']); best = FLOOR_Y + r
+    for b in BLOCKS:
+        d = math.hypot(max(b['x0'] - x, 0, x - b['x1']), max(b['z0'] - z, 0, z - b['z1']))
+        if d < reach: best = max(best, b['y1'] + r * math.sqrt(1 - (d / reach) ** 2))
+    return best
+
+def front_at(x, y, r):
+    """The front face of the stone at a place across and a height: the z of the foremost block there."""
+    zs = [b['z1'] for b in BLOCKS if b['x0'] - r < x < b['x1'] + r and b['y0'] - r < y < b['y1'] + r]
+    return max(zs) if zs else None
+
+def in_a_room(x, y, z, margin):
+    return any(b['min'][0] - margin < x < b['max'][0] + margin and b['min'][1] - margin < y < b['max'][1] + margin and b['min'][2] - margin < z < b['max'][2] + margin for b in ROOMS)
+
+def root(sh, rng, S, T, r0, r1, fall, hang, R_, key):
+    """One root: from the trunk it comes down like a leg, lies over the stone it meets, and may hang down a front face at its end."""
+    ds = R_['stepM']; S, T = Vector(S), Vector(T); flat = Vector((T.x - S.x, 0, T.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized()
+    bow = rng.uniform(*R_['bowM']) * rng.choice((-1, 1)); kk = rng.random() * 99; n = max(8, int(L / ds))
+    pts, rad = [], []; y = S.y
+    for i in range(n + 1):
+        t = i / n; p = S.lerp(T, t) + side * (bow * 4 * t * (1 - t) + R_['wanderM'] * nz(kk, t * L * 0.9, 0) * math.sin(math.pi * t))
+        r = r0 + (r1 - r0) * t ** 0.8
+        ground = top_at(p.x, p.z, r) - R_['sunkOfRadius'] * r
+        y = S.y if i == 0 else max(ground, y - fall * (Vector((p.x, 0, p.z)) - Vector((pts[-1].x, 0, pts[-1].z))).length)
+        pts.append(Vector((p.x, y, p.z))); rad.append(r)
+    # The end hangs down the front face it has come to, close on the stone, and stops above the floor.
+    if hang > 0:
+        x, z = pts[-1].x, pts[-1].z; down = 0.0
+        while down < hang and y - ds > FLOOR_Y + R_['endAboveFloorM']:
+            y -= ds; down += ds; q = down / hang; r = r1 * (1 - 0.6 * q)
+            f = front_at(x, y, r)
+            x += ds * 0.5 * nz(kk, down * 1.3, 7)
+            z = max(z - ds * 0.8, (f + r * (1 - R_['sunkOfRadius'])) if f is not None else z)
+            pts.append(Vector((x, y, z))); rad.append(r)
+    for _ in range(R_['smooth']):
+        pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
+    B.tube(sh, pts, [r * (1 + 0.18 * nz(kk, i * 0.21, 3)) for i, r in enumerate(rad)], segs=R_['around'], tile=R_['uvTileM'], lump=R_['lump'], moss=R_['moss'])
+    return pts
+
+def roots():
+    """The roof tree's roots: thick ones over the temple top and down both sides to the second tier, thin ones beside the door frame."""
+    Rz = G['roots']; c = ROOF_TREE['centre']; Rt = ROOF_TREE['size'][0] / 2; foot = c[1] - ROOF_TREE['size'][1] / 2
+    # The tops a side root ends on: the blocks whose top stands in endOnTopM over the floor (the second tier), where no higher block covers them.
+    ends = [b for b in BLOCKS if Rz['side']['endOnTopM'][0] <= b['y1'] - FLOOR_Y <= Rz['side']['endOnTopM'][1]]
+    if not ends: raise SystemExit('no block of the temple front has its top where roots.side.endOnTopM says the side roots end')
+    S_ = Rz['side']; sh = B.shape(part_of('roots'), Rz['material'])
+    for b in ends:
+        rng = rng_for(f"side roots:{round(b['x0'], 3)}"); sign = 1 if (b['x0'] + b['x1']) / 2 > c[0] else -1
+        for i in range(rng.randint(*S_['perSide'])):
+            for _ in range(200):
+                tx, tz = rng.uniform(b['x0'], b['x1']), rng.uniform(b['z0'], b['z1'] + S_['pastEdgeM'])
+                if top_at(tx, tz, 0) <= b['y1'] + 1e-6: break
+            a = math.atan2(tz - c[2], tx - c[0]) + rng.uniform(-S_['startSpreadRad'], S_['startSpreadRad'])
+            r0 = rng.uniform(*S_['radiusM']); h0 = rng.uniform(*S_['leaveTrunkM'])
+            # A root that leaves the trunk behind the top blocks leaves it high enough to pass over them.
+            start = Vector((c[0] + Rt * Rz['startOfRadius'] * math.cos(a), foot + h0, c[2] + Rt * Rz['startOfRadius'] * math.sin(a)))
+            over = max([bb['y1'] for bb in BLOCKS if bb['y1'] > foot and min(start.x, tx) < bb['x1'] and max(start.x, tx) > bb['x0'] and min(start.z, tz) - 0.3 < bb['z1'] and max(start.z, tz) + 0.3 > bb['z0']] + [foot])
+            start.y = max(start.y, over + r0 * 2)
+            pts = root(sh, rng, start, (tx, 0, tz), r0, r0 * S_['tipOfRadius'], rng.uniform(*S_['fall']), rng.uniform(*S_['hangM']) if rng.random() < S_['hangShare'] else 0.0, {**Rz, **S_}, f'side:{sign}:{i}')
+            # A thinner root leaves it part of the way along and goes its own way down.
+            if rng.random() < S_['forkShare']:
+                j = int(len(pts) * rng.uniform(0.3, 0.6)); at = pts[j]; turn = rng.uniform(*S_['forkTurnRad']) * rng.choice((-1, 1)); d = Vector((tx - at.x, 0, tz - at.z)); ln = d.length * rng.uniform(0.8, 1.3)
+                d = Vector((d.x * math.cos(turn) - d.z * math.sin(turn), 0, d.x * math.sin(turn) + d.z * math.cos(turn))).normalized() * ln
+                root(sh, rng, at, (at.x + d.x, 0, at.z + d.z), r0 * S_['forkOfRadius'], r0 * S_['forkOfRadius'] * S_['tipOfRadius'], rng.uniform(*S_['fall']) * 1.5, rng.uniform(*S_['hangM']), {**Rz, **S_}, f'fork:{sign}:{i}')
+    # Thin roots beside the door frame: over the wall above the door and the lintel, then down the front beside the door.
+    D_ = Rz['door']; door = [s for s in AREA['solids'] if s['name'] == CFG['units'][UNIT]['build']['things']['door']][0]; half = door['size'][0] / 2
+    dsh = B.shape(part_of('doorRoots'), Rz['material'])
+    for sign in (-1, 1):
+        rng = rng_for(f'door roots:{sign}')
+        for i in range(rng.randint(*D_['perSide'])):
+            tx = door['centre'][0] + sign * (half + rng.uniform(*D_['besideDoorM'])); r0 = rng.uniform(*D_['radiusM'])
+            f = front_at(tx, foot - D_['underFootM'], r0)
+            if f is None: continue
+            a = math.pi / 2 - sign * rng.uniform(*D_['startRad'])
+            start = Vector((c[0] + Rt * Rz['startOfRadius'] * math.cos(a), foot + rng.uniform(*D_['leaveTrunkM']), c[2] + Rt * Rz['startOfRadius'] * math.sin(a)))
+            root(dsh, rng, start, (tx, 0, f + r0), r0, r0 * D_['tipOfRadius'], rng.uniform(*D_['fall']), rng.uniform(*D_['hangM']), {**Rz, **D_}, f'door:{sign}:{i}')
+
+def fog_trunks():
+    """More trunks in the fog than the two rows of the layout: beside and behind the temple, off every room and off the water the walker can reach."""
+    F = G['fogTrunks']; sh = B.shape(part_of('fogTrunks'), F['material']); rng = rng_for('fog trunks'); b = AREA['bounds']; made = []
+    tries = 0
+    while len(made) < F['count'] and tries < 4000:
+        tries += 1
+        x = rng.choice((-1, 1)) * rng.uniform(*F['acrossM']); z = rng.uniform(b['min'][2] - F['behindM'], b['max'][2] + F['beforeM']); R = rng.uniform(*F['radiusM'])
+        if in_a_room(x, FLOOR_Y, z, F['clearOfRoomsM']): continue
+        if any(math.hypot(x - t['centre'][0], z - t['centre'][2]) < F['apartM'] for t in ALL_TREES): continue
+        if any(math.hypot(x - m[0], z - m[1]) < F['apartM'] for m in made): continue
+        made.append((x, z, R)); H = rng.uniform(*F['heightM']); la = rng.uniform(0, 2 * math.pi); lean = rng.uniform(*F['leanM']); kk = rng.random() * 99; n = F['rings']
+        pts, rad = [], []
+        for i in range(n + 1):
+            q = (i / n) ** 1.6; y = BED_Y - 0.3 + (H - BED_Y + 0.3) * q
+            pts.append(Vector((x + math.cos(la) * lean * q * q + 0.25 * nz(kk, y * 0.15, 0), y, z + math.sin(la) * lean * q * q + 0.25 * nz(0, y * 0.15, kk))))
+            rad.append(R * (F['aboveFootOfWidth'] + (1 - F['aboveFootOfWidth']) * math.exp(-max(y - WATER_Y, 0) / F['footHeightM'])) * (1 + F['footFlare'] * math.exp(-max(y - BED_Y, 0) / 0.8)))
+        B.tube(sh, pts, rad, segs=F['around'], tile=F['uvTileM'], lump=F['lump'], moss=0.2)
+    if len(made) < F['count']: raise SystemExit(f"only {len(made)} of {F['count']} trunks in the fog found a place")
+    print('FOG TRUNKS', [(round(x, 1), round(z, 1), round(R, 2)) for x, z, R in made])
+    return made
+
+def limbs_and_moss(extra):
+    """Thin bare limbs on the trunks that stand nearest the temple front, reaching in over the water, with hanging moss."""
+    Lm, M = G['limbs'], G['moss']; lsh = B.shape(part_of('limbs'), Lm['material']); msh = B.shape(part_of('moss'), M['material'])
+    cards = B.SHEETS['cards'].get(M['material'], {}).get('cards')
+    if not cards: raise SystemExit(f"no sheet of cards is given for {M['material']} (--sheets)")
+    rows = [(t['centre'][0], t['centre'][2], t['size'][0] / 2) for t in FOG_ROWS]
+    near = sorted(extra, key=lambda m: math.hypot(m[0] - ROOF_TREE['centre'][0], m[1] - ROOF_TREE['centre'][2]))[:Lm['extraTrunks']]
+    for x, z, R in rows + near:
+        rng = rng_for(f'limbs:{round(x, 2)}:{round(z, 2)}')
+        for li in range(rng.randint(*Lm['perTrunk'])):
+            y0 = FLOOR_Y + rng.uniform(*Lm['heightM']); a = math.atan2(AREA['bounds']['max'][2] - z + rng.uniform(*Lm['aimBeforeM']), ROOF_TREE['centre'][0] - x) + rng.uniform(-Lm['spreadRad'], Lm['spreadRad'])
+            ln = rng.uniform(*Lm['lengthM']); rise = rng.uniform(*Lm['riseM']); droop = rng.uniform(*Lm['droopM']); kk = rng.random() * 99; n = Lm['steps']
+            pts = [Vector((x + math.cos(a) * ln * q + 0.3 * nz(kk, q * 3, 0) * q, y0 + rise * math.sin(math.pi * min(q * 1.4, 1) / 2) - droop * q * q + 0.15 * nz(kk, q * 5, 4) * q, z + math.sin(a) * ln * q + 0.3 * nz(0, q * 3, kk) * q)) for q in [i / n for i in range(n + 1)]]
+            rad = [Lm['radiusM'][0] + (Lm['radiusM'][1] - Lm['radiusM'][0]) * (i / n) ** 0.7 for i in range(n + 1)]
+            if any(in_a_room(p.x, p.y, p.z, Lm['clearOfRoomsM']) for p in pts): continue
+            B.tube(lsh, pts, rad, segs=Lm['around'], tile=Lm['uvTileM'], lump=0.15, moss=0.3)
+            # A twig or two off the limb, bare.
+            for ti in range(rng.randint(*Lm['twigs'])):
+                j = rng.randint(n // 3, n - 2); ta = a + rng.uniform(0.5, 1.1) * rng.choice((-1, 1)); tl = rng.uniform(*Lm['twigLengthM'])
+                B.tube(lsh, [pts[j] + Vector((math.cos(ta) * tl * q, (0.25 * q - 0.5 * q * q) * tl, math.sin(ta) * tl * q)) for q in (0, 0.25, 0.5, 0.75, 1)], [rad[j] * 0.6 * (1 - 0.7 * q) for q in (0, 0.25, 0.5, 0.75, 1)], segs=5, tile=Lm['uvTileM'])
+            # Moss along the limb from mossFrom of its length: tresses of the sheet's cards, their tops inside the limb.
+            run = ln * M['fromOfLength']
+            while run < ln:
+                i = min(n, int(run / ln * n)); base = pts[i]; r = rng_for(f'moss:{round(x, 2)}:{round(z, 2)}:{li}:{round(run, 3)}')
+                for ti in range(r.randint(*M['tresses'])):
+                    card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']
+                    Hc = min(r.uniform(*M['lengthM']), base.y - WATER_Y - M['endAboveWaterM']); Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+                    if Hc <= 0.2: continue
+                    if r.random() < 0.5: u0, u1 = u1, u0
+                    ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); k2 = r.random() * 99
+                    o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))
+                    Pm, UVm, Cm = [], [], []
+                    for st in range(M['tressRows'] + 1):
+                        g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(k2, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, k2))
+                        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+                    msh.grid(Pm, UVm, Cm, tuple(o + across))
+                run += r.uniform(*M['clumpEveryM'])
+
+def far_canopy():
+    """A far canopy: leaf masses behind and beside the temple, beyond what the walker reaches, over or off every room."""
+    Cn = G['farCanopy']; sh = B.shape(part_of('farCanopy'), Cn['material']); rng = rng_for('far canopy'); b = AREA['bounds']; V0, F0 = B.ico(Cn['icoSteps']); made = 0; tries = 0
+    while made < Cn['count'] and tries < 4000:
+        tries += 1
+        behind = rng.random() < Cn['behindShare']
+        if behind: x = rng.uniform(-Cn['acrossM'][1], Cn['acrossM'][1]); z = b['min'][2] - rng.uniform(*Cn['behindM'])
+        else: x = rng.choice((-1, 1)) * rng.uniform(*Cn['acrossM']); z = rng.uniform(b['min'][2] - Cn['behindM'][0], b['max'][2] + Cn['beforeM'])
+        R = rng.uniform(*Cn['radiusM']); y = FLOOR_Y + rng.uniform(*Cn['heightM']); sq = Cn['squash']
+        if in_a_room(x, y - R * sq, z, R + Cn['clearOfRoomsM']) or in_a_room(x, y, z, R + Cn['clearOfRoomsM']): continue
+        if not behind and abs(x) - R < Cn['acrossM'][0] - 1: continue
+        made += 1; kk = rng.random() * 99; turn = rng.uniform(0, 2 * math.pi)
+        V = []
+        for v in V0:
+            d = Vector(v); lump = 1 + Cn['lump'] * fbm(d.x * 1.3 + kk, d.y * 1.3, d.z * 1.3) + Cn['ragged'] * nz(d.x * 5 + kk, d.y * 5, d.z * 5)
+            V.append((x + d.x * R * lump, y + d.y * R * sq * lump * (1.0 if d.y > 0 else Cn['flatUnder']), z + d.z * R * lump))
+        sh.tris(V, F0, [(0.5 + math.atan2(v[2], v[0]) / (2 * math.pi), 0.5 + v[1] * 0.5) for v in V0], [(0, 0, 0)] * len(V))
+    if made < Cn['count']: raise SystemExit(f"only {made} of {Cn['count']} masses of the far canopy found a place")
+
+def export(objects, out):
+    """One file a part, in the frame of the layout, and the table beside them: as the boardwalk's bake writes its own."""
+    os.makedirs(out, exist_ok=True); table = []
+    for part in sorted({o['part'] for o in objects if o['part'].startswith(UNIT + '.')}):
+        bpy.ops.object.select_all(action='DESELECT'); mine = [o for o in objects if o['part'] == part]
+        for o in mine: o.select_set(True)
+        bpy.context.view_layer.objects.active = mine[0]
+        file = os.path.join(out, part.split('.', 1)[1] + '.glb')
+        bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True,
+                                  export_normals=True, export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True,
+                                  export_active_vertex_color_when_no_material=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+        table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
+                      'triangles': sum(len(p.vertices) - 2 for o in mine if o.type == 'MESH' for p in o.data.polygons), 'bytes': os.path.getsize(file)})
+    # Only what a shape of this unit wears is laid beside its files.
+    keep = {p: by for p, by in B.PARTS.items() if p.startswith(UNIT + '.')}; all_parts = dict(B.PARTS); B.PARTS.clear(); B.PARTS.update(keep)
+    made_maps = B.maps(out) if flag('maps') else {}
+    B.PARTS.clear(); B.PARTS.update(all_parts)
+    json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
+               'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 on every shape of this unit)', 'parts': table, 'maps': made_maps},
+              open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+    return table
+
+def stand_ins():
+    """For the working look only: the plain solids of the outside areas that no script builds, as grey boxes, so that the dressing is seen on its stone."""
+    V, F = [], []
+    # Not the boardwalk's own things (its script builds them, and its curtain hangs before the camera), and not the vines a unit names as cut: they would hide the far end from here.
+    built = {s['name'] for a in LAY['areas'] if a.get('unit') == B.UNIT for s in a['solids']} | {u['build']['things']['cut'] for u in CFG['units'].values() if isinstance(u, dict) and u.get('build', {}).get('things', {}).get('cut')}
+    for a in OUTSIDE:
+        for s in a['solids']:
+            if s['kind'] in ('water', 'void') or s['name'] in built: continue
+            c, ax, az = B.frame_of(s); hx, hy, hz = [v / 2 for v in s['size']]; base = len(V)
+            for dx in (-1, 1):
+                for dy in (-1, 1):
+                    for dz in (-1, 1): p = c + ax * (dx * hx) + Vector((0, dy * hy, 0)) + az * (dz * hz); V.append((p.x, -p.z, p.y))
+            F += [[base + i for i in f] for f in ([0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3])]
+    me = bpy.data.meshes.new('stand-ins'); me.from_pydata(V, [], F); me.update()
+    m = bpy.data.materials.new('stand-in-grey'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*G['render']['standIn'], 1); me.materials.append(m)
+    ob = bpy.data.objects.new('stand-ins', me); ob['part'] = ''; bpy.context.scene.collection.objects.link(ob)
+
+def working_look(mats, png, view):
+    """The boardwalk's working render with the far end's air laid in by depth, and, with --far, the far end of the frame alone. A working look at shapes only, never the world's own frame."""
+    Rr = G['render']; sc = bpy.context.scene
+    for name, cc in Rr['colours'].items(): B.SH['render']['colours'].setdefault(name, cc)
+    stand_ins()
+    if flag('far'):
+        x0, x1, y0, y1 = Rr['farBox']; sc.render.use_border = True; sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = x0, x1, y0, y1
+    bpy.context.view_layer.use_pass_z = True; sc.use_nodes = True; nt = sc.node_tree
+    for n_ in list(nt.nodes): nt.nodes.remove(n_)
+    rl = nt.nodes.new('CompositorNodeRLayers'); mr = nt.nodes.new('CompositorNodeMapRange'); mix = nt.nodes.new('CompositorNodeMixRGB'); out = nt.nodes.new('CompositorNodeComposite')
+    mr.inputs['From Min'].default_value = Rr['airFromM']; mr.inputs['From Max'].default_value = Rr['airToM']; mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = Rr['airMost']; mr.use_clamp = True
+    mix.inputs[2].default_value = (*Rr['air'], 1)
+    nt.links.new(rl.outputs['Depth'], mr.inputs['Value']); nt.links.new(mr.outputs['Value'], mix.inputs[0]); nt.links.new(rl.outputs['Image'], mix.inputs[1]); nt.links.new(mix.outputs['Image'], out.inputs['Image'])
+    B.render(mats, png, view)
+
+if flag('with-boardwalk'): B.build()
+roots(); extra = fog_trunks(); limbs_and_moss(extra); far_canopy()
+objects, mats = B.to_blender()
+if flag('out'):
+    for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
+if flag('render'): working_look(mats, flag('render'), flag('view', f'{B.UNIT}.look'))

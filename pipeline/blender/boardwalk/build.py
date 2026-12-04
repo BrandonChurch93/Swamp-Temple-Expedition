@@ -1134,9 +1134,11 @@ def sun_check(objects):
     GAPS['check'] = {'points': n, 'seeTheSun': seen, 'ofThoseOutsideEveryShaft': stray, 'note': 'points by the seed between the water and 6 m over the outside areas; rays against the shapes of this script and the plain solids of the other outside things of world/layout.json; outside means more than a shaft radius and 1.5 m from every axis'}
     print('SUNCHECK', GAPS['check']); print('STRAYS', strays)
 
-build()
-objects, mats = to_blender()
-sun_check(objects)
-if flag('out'):
-    for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
-if flag('render'): render(mats, flag('render'), flag('view', f'{UNIT}.look'))
+# Run as the script it is, it bakes; read as a module by another unit's script (pipeline/blender/gate/build.py), it only lends its helpers.
+if __name__ == '__main__':
+    build()
+    objects, mats = to_blender()
+    sun_check(objects)
+    if flag('out'):
+        for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
+    if flag('render'): render(mats, flag('render'), flag('view', f'{UNIT}.look'))
