@@ -5,11 +5,12 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { FALL_LINE, FALL_LINE_WITH_LEAST, clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames, withLeastDistance } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -257,5 +258,51 @@ describe('a clear surface', () => {
     expect(clearOpacity(0.8)).toBeCloseTo(0.2, 12);
     expect(clearOpacity(1)).toBe(0);
     expect(clearOpacity(3)).toBe(0);
+  });
+});
+
+describe("the carried light's least distance", () => {
+  it("is laid into the fall of a point light on the look's own surfaces, from the look file, and a look without one keeps the shader's own text", () => {
+    const chunk = THREE.ShaderChunk.lights_pars_begin;
+    const declared = 'uniform float uSfLampLeast;\n';
+    // The shader's own line stands once; with the least distance it takes the larger of the distance and the look's number.
+    expect(chunk.split(FALL_LINE)).toHaveLength(2);
+    expect(FALL_LINE_WITH_LEAST).toBe(FALL_LINE.replace('lightDistance', 'max( lightDistance, uSfLampLeast )'));
+    const laid = withLeastDistance(chunk);
+    expect(laid.split(FALL_LINE)).toHaveLength(1);
+    expect(laid.split(FALL_LINE_WITH_LEAST)).toHaveLength(2);
+    expect(laid.startsWith(declared)).toBe(true);
+    expect(laid.length).toBe(chunk.length + declared.length + FALL_LINE_WITH_LEAST.length - FALL_LINE.length);
+    // The reach still fades by the true distance.
+    expect(laid).toContain('pow4( lightDistance / cutoffDistance )');
+    // A text without the line, or with two of them, is a loud failure.
+    expect(() => withLeastDistance('no such line')).toThrow(/least distance/);
+    expect(() => withLeastDistance(`${FALL_LINE} ${FALL_LINE}`)).toThrow(/least distance/);
+    // The number is the look file's own, and it lies inside the reach.
+    const [, , , lantern] = config.look.lightGroups;
+    expect(look.lantern.leastM).toBe(read(config.look.file).lightGroups[lantern].leastM);
+    expect(look.lantern.leastM).toBeGreaterThanOrEqual(0);
+    expect(look.lantern.leastM).toBeLessThan(look.lantern.reachM);
+    const drawn = (leastM: number) => {
+      const material = surfaceMaterial(names[0], { ...look, lantern: { ...look.lantern, leastM } }, facts, 'attribute');
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+      material.onBeforeCompile(shader as never, null as never);
+      return { shader, key: material.customProgramCacheKey() };
+    };
+    expect(THREE.ShaderLib.standard.fragmentShader.split('#include <lights_pars_begin>')).toHaveLength(2);
+    for (const leastM of [look.lantern.leastM, 0.7, 2]) {
+      const { shader, key } = drawn(leastM);
+      const on = leastM > 0;
+      expect(shader.fragmentShader.includes(FALL_LINE_WITH_LEAST)).toBe(on);
+      expect(shader.fragmentShader.includes('#include <lights_pars_begin>')).toBe(!on);
+      expect(shader.uniforms.uSfLampLeast?.value).toBe(on ? leastM : undefined);
+      expect(key.endsWith('-least')).toBe(on);
+    }
+    // No least distance: the shader keeps its own text for the light, no number is handed, and the program is the one of before.
+    const none = drawn(0);
+    expect(none.shader.fragmentShader).not.toContain('uSfLampLeast');
+    expect(none.shader.fragmentShader.split('#include <lights_pars_begin>')).toHaveLength(2);
+    expect(Object.hasOwn(none.shader.uniforms, 'uSfLampLeast')).toBe(false);
+    expect(none.key).toBe(drawn(0.7).key.slice(0, -'-least'.length));
   });
 });
