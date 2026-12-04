@@ -313,8 +313,8 @@
    "note": "Starting number."
   },
   "chipEdgeM": {
-   "v": 0.02,
-   "note": "Starting number."
+   "v": 0.012,
+   "note": "Starting number.  How soft the edge of a spall and of a bite out of the band is, in metres. Since v85 harder, so that a bite's edge reads as broken stone, no dent; it holds for the spalls of the whole stone as well (before: 0.02)."
   },
   "chipOut": {
    "v": [
@@ -1022,14 +1022,14 @@
   },
   "bandChips": {
    "v": [
-    11,
+    12,
     0.95,
     -0.004,
-    0.05,
-    0.07,
-    0.2
+    0.06,
+    0.12,
+    0.3
    ],
-   "note": "Starting number. The bites out of the headband's lower edge: how many, how far across the face they may lie (share of the half width), how far under and over the edge (shares of the height), and their radius in metres, least and most. Since v82 for the lead's note n2150, point 4(c), the band's bitten lower edge, STATED by eye beside T-G: more bites, further across the face, further up the band, of more unlike sizes (before: [6, 0.9, -0.004, 0.03, 0.09, 0.17])."
+   "note": "Starting number. The bites out of the headband's lower edge: how many, how far across the face they may lie (share of the half width), how far under and over the edge (shares of the height), and their radius in metres, least and most. Since v82 for the lead's note n2150, point 4(c), the band's bitten lower edge, STATED by eye beside T-G: more bites, further across the face, further up the band, of more unlike sizes (before: [6, 0.9, -0.004, 0.03, 0.09, 0.17]).  Since v85 for the same point, STATED by eye from the same trial look: one bite more, further up the band and larger, so that the edge reads as broken from the front (before: [11, 0.95, -0.004, 0.05, 0.07, 0.2]). STATED: the bites are still round where T-G's are angular steps."
   },
   "bandSecondStep": {
    "v": [
@@ -1040,14 +1040,14 @@
   },
   "bandBreak": {
    "v": [
-    0.42,
-    -0.01,
-    0.2,
-    0.75,
-    2.2,
-    0.9
+    0.3,
+    0.01,
+    0.34,
+    0.62,
+    2.6,
+    1.1
    ],
-   "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size). Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: on the sheet the band's lower edge is broken off over the eye on the ear's side, a third of the face wide and near half the band tall (before: [0.66, -0.03, 0.17, 0.85, 1.7, 1.0])."
+   "note": "Starting number, STATED from the sheet (the lower edge of the band is broken off at one place). Where across the face (share of half the width), how far over the lower edge of the band (share of the height), how large in metres, how far out of the skin its middle lies (share of its size), and how wide and how tall it is (shares of its size). Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: on the sheet the band's lower edge is broken off over the eye on the ear's side, a third of the face wide and near half the band tall (before: [0.66, -0.03, 0.17, 0.85, 1.7, 1.0]).  Since v85 for the lead's note n2150, point 4(c), the band's bitten lower edge, STATED by eye from a trial look held beside T-G, unmarked: the break is larger, nearer the middle of the face and reaches further up the band, so that the lower edge no longer runs as one line over the eye on the ear's side (before: [0.42, -0.01, 0.2, 0.75, 2.2, 0.9])."
   },
   "rootForks": {
    "v": [

@@ -33,7 +33,10 @@ type Draw = (unit: string, slot: Seen, tick: number, of: World) => DrawList;
 const own: Draw = (unit, slot, at, of) => drawingOf(unit).draw(slot, at, of);
 const without = (slot: Seen): Seen => { const { sink: _was, ...rest } = slot; return rest; };
 
-/** What is wrong with how a state's folders draw the temple down: each stand-in of a room lower by the metres, nothing else moved. */
+/** The things of a room that stand at a place: its stand-ins and its made files alike. A room whose things are all made files has no stand-in left to ask. */
+const placedOf = (list: DrawList): Extract<DrawList[number], { is: 'standin' | 'model' }>[] => list.flatMap((t) => (t.is === 'standin' || t.is === 'model' ? [t] : []));
+
+/** What is wrong with how a state's folders draw the temple down: each stand-in and each made file of a room lower by the metres, nothing else moved. */
 function drawnFaults(state: WorldState, of: World, draw: Draw = own): string[] {
   const faults: string[] = [];
   const where = goesDown(of);
@@ -41,8 +44,8 @@ function drawnFaults(state: WorldState, of: World, draw: Draw = own): string[] {
     const sink = sinkOf(state, unit);
     const slot = state.slots[unit] as Seen;
     // The swamp over the sunk rooms is the escape's own and is drawn only once the temple is down: it has its own test below.
-    const [stood, now] = [standInsOf(own(unit, without(slot), state.tick, of)), standInsOf(draw(unit, slot, state.tick, of)).filter((t) => t.part !== swamp.part)];
-    if (stood.length === 0 || stood.length !== now.length) { faults.push(`${unit}: ${now.length} stand-ins drawn, ${stood.length} with the temple standing`); continue; }
+    const [stood, now] = [placedOf(own(unit, without(slot), state.tick, of)), placedOf(draw(unit, slot, state.tick, of)).filter((t) => t.part !== swamp.part)];
+    if (stood.length === 0 || stood.length !== now.length) { faults.push(`${unit}: ${now.length} things drawn, ${stood.length} with the temple standing`); continue; }
     let lower = 0;
     stood.forEach((s, i) => {
       const want = unit === UNIT && !where(s.pose.p) ? 0 : sink?.downM ?? 0;
