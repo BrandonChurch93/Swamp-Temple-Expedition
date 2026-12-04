@@ -40,11 +40,20 @@ export interface WorldSeam<S = unknown, I = unknown> {
   read(written: Record<string, unknown>, state: S): I;
   /**
    * What stands in the world with this state: the things of every folder, the walker's eyes, and what the views show.
-   * With `leave.hands` nothing of the hands' folder is in the list, and the picture names what was left out
+   * With `leave.hands` nothing that the hands' folder hands in and that is on the walker is in the list, and the
+   * picture names what was left out and what of that folder stays because it waits in the world
    * (`handsLeftOut`): the stills that sit beside a picture (kit/04-LOOK.md, 4. The lens and camera). With
-   * `leave.standing` the carried light is asked for a walker who stands there, in place of where the state has it.
+   * `leave.standing` the carried light is asked for a walker who stands there, in place of where the state has it:
+   * where the lantern is on the walker, and with `eyesY` for a walker whose eyes are at that height (the camera
+   * taken as his eyes), whatever floor lies under the place; where the lantern hangs or lies in the world, the
+   * light stays at the lantern, and the picture says which (`carriedBy`).
+   * With `leave.stood` the whole picture is of a walker who stands there in place of the state's own (a still
+   * beside no picture whose view names a place): the eyes are his, at the config's eye height over the floor
+   * under the place, looking straight ahead; what the hands' folder hands in is on him (the contract's `stand`), and the
+   * carried light is where that folder has it on him, so that the still is lit by the lantern that is seen.
+   * It throws, in words, where no floor lies under the place.
    */
-  picture(state: S, leave?: { hands?: boolean; standing?: Standing }): WorldPicture;
+  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
 }
