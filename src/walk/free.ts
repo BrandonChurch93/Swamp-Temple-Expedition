@@ -115,7 +115,7 @@ export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 
 export interface FreeList {
   /** Said in a failing test: the group, the kind, the side where there is one, the gait and the tick of his first step down after the pass's start. */
   name: string;
-  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape' | 'corner';
+  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape' | 'corner' | 'edges';
   kind: FreeKind;
   gait: FreeGait;
   seed: number;
