@@ -158,7 +158,7 @@
     "saturation": 1.06,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
     "contrast": 1,
-    "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
+    "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it. Kept at 1 on Dec 4, 2026, 12:26 AM MT, with the last pass's curve on main (batch 16), by the measures beside LOOK at boardwalk.look (preview tier, batch 16's world, the carried light at the hands' place): at 1, 1.06, 1.12 and 1.2 the span from the darkest to the brightest patch is 0.2972, 0.3021, 0.3064 and 0.3113 (LOOK 0.3119), the mean unsigned difference of light 0.03034, 0.0304, 0.03052 and 0.03075, the mean distance of colour 24.31, 24.19, 24.18 and 24.41; with the light off, 1 against 1.12 (the 1.12 frame drawn with a paler stone on the far head as well): light 0.02989 against 0.03014, colour 23.61 against 24.13. The span comes nearer and nothing else does: the frame is darker than LOOK in the mean (-0.022), and a deeper curve darkens it further. It goes over 1 when the far end is as bright as LOOK's.",
     "vignette": 0.18,
     "vignetteNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the corners fall, 0 to 1.",
     "grain01": 0.012,
@@ -930,15 +930,15 @@
       "causeway-head-stone-pitted-with-lichen": {
         "note": "Causeway head stone, pitted with lichen.",
         "colour": [
-          0.14,
-          0.146,
-          0.138
+          0.162,
+          0.168,
+          0.163
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132).",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. Blue raised at 11:52 PM MT, Dec 3, 2026 ([0.14, 0.146, 0.13] and [0.04, 0.042, 0.037] before): hero_builder MEASURED the cheek from its candidate camera at blue 24 against 30 in S04; MEASURED here in batch 15's world, preview tier: the cheek in shade (35, 35, 26) -> (35, 35, 27), blue to green 0.77 as S04's (38, 39, 30); roots to stone 1.41 and 1.21; the sunlit stone (190, 171, 128) -> (190, 171, 132). Raised and greyer at 12:26 AM MT, Dec 4, 2026 ([0.14, 0.146, 0.138] and [0.04, 0.042, 0.0395] before), the lead's note of 11:53 PM MT, point 6 (\"olive-brown and darker than the grey of S04 and of T-G\"): MEASURED on batch 16's world under the curve, the light off; the numbers are in the commit's message and the lead's mail.",
         "darkColour": [
-          0.04,
-          0.042,
-          0.0395
+          0.046,
+          0.048,
+          0.0465
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.97,
@@ -1186,11 +1186,11 @@
       "pale-root-bark-of-the-temple-tree": {
         "note": "Pale root bark of the temple tree.",
         "colour": [
-          0.195,
-          0.188,
-          0.172
+          0.215,
+          0.207,
+          0.19
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. [0.215, 0.207, 0.19] since 12:26 AM MT, Dec 4, 2026 ([0.195, 0.188, 0.172] before): raised with the head's stone, so that the roots stay paler than the stone they lie on.",
         "darkColour": [
           0.058,
           0.056,
