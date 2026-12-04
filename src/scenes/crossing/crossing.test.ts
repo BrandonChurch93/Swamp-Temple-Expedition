@@ -1,13 +1,16 @@
 // The crossing (src/scenes/crossing/): what it draws against world/layout.json, its floors from the broken end
 // down into the water and along the wade, the stone disc at every state of the table, the fall off the broken
 // end that sets the walker back, and the same frame from the same tick.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../core/draw.ts';
+import { standInsOf, type BuiltModel } from '../../core/draw.ts';
 import { allSetBacks } from '../../walk/table.ts';
 import { partOf, pointAt, thingOf } from '../area.ts';
 import { reachAt } from '../reach.ts';
+import { ownParts } from '../standins.ts';
 import { makeState, stillInputs } from '../../walk/state.ts';
-import { actsIn, drawn, farFrom, foundIn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, drawn, farFrom, foundIn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { UNIT, statesOfTheFall } from './system.ts';
 
@@ -17,12 +20,34 @@ const setBack = allSetBacks(world.table).find((row) => row.obstacle.some((s) => 
 const before = pointAt(sources, UNIT, -1);
 
 describe('the crossing', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, makeState(world, SEED, UNIT)))).toEqual([]);
+  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them only the built way of steps', () => {
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    expect(layoutFaults(UNIT, standInsOf(list))).toEqual([]);
+    // What is no stand-in is a built way of steps of the unit (./models.test.ts holds it to the walk's footing).
+    expect(list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)).sort()).toEqual(ownParts(sources, UNIT).sort());
   });
 
-  it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
-    expect(partsFaults(UNIT, wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s))))).toEqual([]);
+  it('lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest as stand-ins', () => {
+    const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
+    const models = lists.flatMap((list) => list.filter((t): t is BuiltModel => t.is === 'model'));
+    // The stand-ins, and every other row of the file, are held as they were: the check reads the rows of the parts no model stands for.
+    const others = partsFaults(UNIT, lists).filter((fault) => !models.some((m) => fault.startsWith(`${m.part} `) || fault.startsWith(`${m.part}:`)));
+    expect(others).toEqual([]);
+    expect(models.length).toBeGreaterThan(0);
+    const partsOf = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }).tools.parts;
+    const rows = (JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', UNIT, partsOf.file), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
+    for (const part of new Set(models.map((m) => m.part))) {
+      const row = rows.find((r) => r.id === part);
+      expect(row, `${part} is drawn and is not in parts.json`).toBeDefined();
+      expect(row!.madeOf.by, part).toBe(partsOf.scriptMade);
+      expect(partsOf.madeBy[row!.state], `${part}: ${row!.state}`).toContain(row!.madeOf.by);
+      expect(models.filter((m) => m.part === part).map((m) => m.file).filter((f) => !row!.madeOf.files.includes(f)), part).toEqual([]);
+      expect(row!.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), part).toEqual([]);
+      expect(row!.madeOf.script?.branch, part).toBeTruthy();
+      expect(row!.madeOf.script?.path, part).toBeTruthy();
+      expect(row!.madeOf.script?.commit ?? '', part).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(lists.flatMap((list) => standInsOf(list)).some((t) => t.part === part), `${part} is a model and a stand-in`).toBe(false);
+    }
   });
 
   it('holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit', () => {
