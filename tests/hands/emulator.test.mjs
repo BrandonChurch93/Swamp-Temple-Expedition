@@ -31,6 +31,7 @@ import { serveDist } from '../../tools/lib/serve.mjs';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { HANDS, HAND_NAMES } from '../../src/hands/numbers.ts';
+import { glideTicks } from './glide.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
@@ -119,7 +120,7 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
     const takeId = `${first.thing}.take`;
     const read = config.messages.readDistanceM;
     const aTick = config.walk.walkSpeedMps / config.clock.tickHz;
-    const bound = config.clock.tickHz * config.messages.returnSeconds;
+    const bound = glideTicks(config) + config.clock.tickHz * config.messages.returnSeconds;
     const said = [];
 
     /** One page of the site in a session of the emulator, walked in to reading distance and read back twice at the same tick: with the floating words, then without them. */
@@ -155,6 +156,9 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
       await seen();
       await step(1);
       let s = await state();
+
+      // He stands in the boat until it lies at the dock (no tick where no glide is built).
+      if (glideTicks(config) > 0) { await step(glideTicks(config)); s = await state(); }
 
       // The stick of the other hand, pushed away, walks ahead until the words of the first thing are at reading
       // distance: in runs of as many ticks as he is sure to be short of it by, then tick by tick.

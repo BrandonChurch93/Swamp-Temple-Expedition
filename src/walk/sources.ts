@@ -9,6 +9,8 @@ export interface LayoutSolid {
   shape?: string; size?: number[]; turn_y_deg?: number;
   /** A thing that swings: the axis it lies along, its length along it, and how far it travels to each side. */
   axis?: string; length?: number; travel?: number[];
+  /** A thing that comes in before the walk's first act: the line its centre comes along, from where it starts to where it lies (the flat boat of the landing). */
+  line_in?: number[][];
 }
 export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
 export interface WorldLayout { areas: LayoutArea[] }
@@ -49,6 +51,8 @@ export interface WalkBuild {
   escapeWaterHeldBelowEyesM: number;
   /** The depth of water at the feet at which the wading speed is full; from dry feet to it the speed comes in with the depth. */
   wadeFullDepthM: number;
+  /** The figures of rule 4 of addendum 013 for the lists of free walkers (./free.ts). */
+  freeWalkers: { startsApartSeconds: number; standSeconds: number; pressSeconds: number; headBelowM: number; atLeastLists: number };
 }
 
 /** The config as the table reads it. */
