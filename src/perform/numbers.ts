@@ -2,6 +2,13 @@
 // performer is written here. Each of them is the build's starting number (addendum 005, rule 23).
 import type { World } from '../walk/contract.ts';
 
+/**
+ * A pass of the blade through vines that are cut, as it is drawn across their face: from where to where (metres to
+ * the side of the hand with the blade from the point of the face straight before him, and metres over his eyes),
+ * how the hand's way bows beside the straight one (to that side, and up), and how fast it is beside the scene's pass.
+ */
+export interface PassRow { from: [number, number]; to: [number, number]; bow: [number, number]; times: number }
+
 /** performer.build of the config, as the performer reads it. */
 export interface PerformBuild {
   headSettleSeconds: number; headMaxYawDeg: number; headMaxPitchDeg: number; aimEaseSeconds: number;
@@ -18,6 +25,7 @@ export interface PerformBuild {
   feelVeerMostDeg: number; brakeWayShare01: number; stepBackMostSteps: number; cutRopeShortOfReachM: number; cutRopeDropM: number;
   comeSeconds: number; wayOnSeconds: number; headActSeconds: number; bendBelowM: number;
   stepBackStepTimes: [number, number]; logSlacksM: number[];
+  curtainStandBackM: number; curtainPasses: PassRow[];
   takesFolder: string; landingTake: string; wholeTake: string;
 }
 
@@ -30,7 +38,7 @@ const NUMBERS = [
   'idleHeadDeg', 'idleHandM', 'armSwingM', 'handSettleSeconds', 'swingSettleSeconds', 'reachSecondsPerM', 'reachLeastSeconds', 'reachBulge01', 'reachVary01',
   'armReachM', 'standOffM', 'gripWithin01', 'liftM', 'duckM', 'swingSpeedTimes', 'swingLengthM', 'walkLookDownDeg', 'clearHeadHandM', 'clearHandsM', 'clearWorldM',
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
-  'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM',
+  'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'curtainStandBackM',
 ] as const;
 
 const cache = new WeakMap<object, PerformBuild>();
@@ -51,6 +59,11 @@ export function buildOf(world: Pick<World, 'sources'>): PerformBuild {
   for (const key of LISTS) {
     const list = build[key];
     if (!Array.isArray(list) || list.length === 0 || !list.every((x) => typeof x === 'number' && Number.isFinite(x))) throw new Error(`The performer: performer.build.${key} is no list of numbers.`);
+  }
+  const pairOf = (x: unknown): boolean => Array.isArray(x) && x.length === 2 && x.every((v) => typeof v === 'number' && Number.isFinite(v));
+  const passes = build.curtainPasses;
+  if (!Array.isArray(passes) || passes.length === 0 || !passes.every((row: Partial<PassRow> | null) => row !== null && typeof row === 'object' && pairOf(row.from) && pairOf(row.to) && pairOf(row.bow) && typeof row.times === 'number' && row.times > 0)) {
+    throw new Error('The performer: performer.build.curtainPasses is no list of passes (from, to and bow: pairs of numbers; times: a number over 0).');
   }
   const out = build as unknown as PerformBuild;
   cache.set(config, out);

@@ -29,6 +29,20 @@ export interface ViewState {
 }
 
 /**
+ * Where the still of a view beside no picture is taken from (`views.<view>.place` of the config; the lead's note
+ * n2160, Dec 4, 2026, 12:30 AM MT, point 1b): a walker's eyes, at the config's eye height over the floor.
+ */
+export interface ViewPlace {
+  /** x and z of where he stands, in metres; null: where the view's state has the walker. */
+  at: [number, number] | null;
+  /**
+   * How he looks: straight ahead, along a direction in plan (x, z); or at a point of the world; null: straight ahead, as the
+   * walker of the view's state faces.
+   */
+  look: { along: [number, number] } | { point: [number, number, number] } | null;
+}
+
+/**
  * The cameras of the views that have one in the layout, by the view's name; and, for a view that names a key and
  * has none, why. With them, the states of the views that name one; and, for a view whose `state` cannot be read, why.
  */
@@ -43,6 +57,39 @@ export interface ViewCameras {
    * the config. Left out where there is none.
    */
   handsLeftOut?: readonly string[];
+  /** The places of the views that name one, and for a view whose `place` cannot be read, why. Left out where there is none. */
+  places?: Record<string, ViewPlace>;
+  placesWithout?: Record<string, string>;
+  /**
+   * The pairs: a view that sits beside a picture, and the walker's still whose place is that view's camera in plan
+   * (its `place.ofView`): the view beside the picture -> the walker's still. In such a view the camera is not the
+   * walker's eyes: the light he carries stands where the walker's still of the pair has it (the lead's note
+   * n2205, Dec 4, 2026, 1:08 AM MT, point 4). Left out where there is none.
+   */
+  pairs?: Record<string, string>;
+}
+
+/**
+ * The walker whose eyes a camera is taken as, for the light of a still that sits beside a picture: where he
+ * stands in plan, the way he faces (`yawDeg`, as the walk's `yawOf` reads the camera's turn) and how high his
+ * eyes are: the camera's own height.
+ */
+export function walkerAtCamera(eyes: Pose, yawDeg: number): { x: number; z: number; yawDeg: number; eyesY: number } {
+  return { x: eyes.p[0], z: eyes.p[2], yawDeg, eyesY: eyes.p[1] };
+}
+
+/**
+ * The walker by whom the still of a view that sits beside a picture is lit. The camera is taken as his eyes
+ * (walkerAtCamera), but for a view that is one of a pair with a walker's still (`pairs`): there the camera is not
+ * his eyes, and he is the walker of that still, standing on the floor at its place and facing as it has him: no
+ * height of the eyes is handed on, and the light is where it is on him there. `headingOf` is the walk's reading
+ * of a direction in plan (x, z) as a heading.
+ */
+export function lightWalkerOf(views: ViewCameras | null | undefined, view: string, eyes: Pose, yawDeg: number, headingOf: (x: number, z: number) => number): { x: number; z: number; yawDeg: number; eyesY?: number } {
+  const pair = views?.pairs?.[view];
+  const place = pair === undefined ? undefined : views?.places?.[pair];
+  if (place && place.at !== null && place.look !== null && 'along' in place.look) return { x: place.at[0], z: place.at[1], yawDeg: headingOf(place.look.along[0], place.look.along[1]) };
+  return walkerAtCamera(eyes, yawDeg);
 }
 
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
