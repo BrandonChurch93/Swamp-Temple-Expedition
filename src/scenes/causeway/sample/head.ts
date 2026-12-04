@@ -77,10 +77,13 @@ export function sampleHeadSolid(sources: WalkSources): LayoutSolid {
 }
 
 /**
- * The sample head as a thing to draw at a tier (by the tier's name; left out, the heaviest): the tier's
- * file, standing with the middle of its foot on the middle of the foot of the layout's box, turned as the
- * layout turns it. A tier changes how heavy the file is, never where the head stands. The model is in true
- * metres and the pose never scales it.
+ * The sample head as a thing to draw: standing with the middle of its foot on the middle of the foot of the
+ * layout's box, turned as the layout turns it. A tier changes how heavy the file is, never where the head
+ * stands. The model is in true metres and the pose never scales it.
+ *
+ * With no tier named it is the thing a scene hands in at every tier: `file` is the heaviest and `files` names
+ * the file of each tier, from the table of the made models, so that the drawer draws the one of the page's
+ * tier (src/core/draw.ts, `BuiltModel.files`). With a tier named it is that tier's file alone, and no list.
  */
 export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
   const solid = sampleHeadSolid(sources);
@@ -93,6 +96,24 @@ export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
     unit: UNIT,
     standIn: false,
     file: headRecord(sources, tier).file,
+    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((name) => [name, headRecord(sources, name).file])) } : {}),
     pose: { p: [x, y - tall / 2, z], q: turnAboutY(solid.turn_y_deg ?? 0) },
   };
+}
+
+/**
+ * What is wrong with the list of files by tier a thing hands in for the sample head: nothing where it names
+ * every tier of the config, each under the file the table of the made models has for that tier, and no other name.
+ */
+export function filesFaults(thing: BuiltModel, sources: WalkSources): string[] {
+  const faults: string[] = [];
+  const tiers = tierNames(sources);
+  if (thing.files === undefined) return [`"${thing.part}" hands in no list of files by tier.`];
+  for (const tier of tiers) {
+    const want = headRecord(sources, tier).file;
+    if (!Object.hasOwn(thing.files, tier)) faults.push(`"${thing.part}" names no file for the tier "${tier}".`);
+    else if (thing.files[tier] !== want) faults.push(`"${thing.part}" names "${thing.files[tier]}" for the tier "${tier}": not the file the table has, "${want}".`);
+  }
+  for (const name of Object.keys(thing.files)) if (!tiers.includes(name)) faults.push(`"${thing.part}" names a file under "${name}", which is no tier of the config.`);
+  return faults;
 }
