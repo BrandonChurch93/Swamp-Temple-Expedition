@@ -9,6 +9,10 @@
   "moss": "hanging-moss",
   "farCanopy": "far-canopy"
  },
+ "sheetsLaid": [
+  "hanging-moss"
+ ],
+ "sheetsLaidNote": "The surface kinds whose sheets are laid beside this unit's files, by the material's name: the moss's cards, whose colour sheet cuts their shape. The bark of the trunks and limbs wears the name of the kit's swamp trunk bark and no sheet of its own here: they stand in the fog or high beside the temple, and the boardwalk's three bark sheets (12.6 MB) are not laid in the repo a second time. The build's choice, to be judged under the look.",
  "roots": {
   "note": "The roof tree's roots. A root leaves the layout's trunk at startOfRadius of its radius, comes down by `fall` metres a metre like a leg, lies on the stone it meets (the layout's walls, read as boxes; bridgeM: a gap between two blocks narrower than twice this is bridged), sinks sunkOfRadius of its radius into it, and may hang down a front face at its end. world/layout.json, the note of the roof tree: roots up to 0.4 thick pour over the lintel and both sides.",
   "material": "pale-root-bark-of-the-temple-tree",
@@ -105,7 +109,7 @@
  },
  "fogTrunks": {
   "note": "More trunks in the fog than the two rows of the layout: acrossM from the middle line (beyond the water of the area, which ends 9 m out), from behindM behind the area to beforeM before it, clearOfRoomsM off every room, apartM from each other and from every tree of the layout. They stop nobody: the walker has no floor there.",
-  "material": "far-trunk-bark",
+  "material": "swamp-trunk-bark",
   "count": 16,
   "acrossM": [
    10.5,
@@ -137,7 +141,7 @@
  },
  "limbs": {
   "note": "Thin bare limbs on the layout's two trunks in the fog and on the extraTrunks nearest the roof tree, heightM over the floor (the view boardwalk.look sees the temple's place up to about 8.7 m), reaching in towards the middle line.",
-  "material": "far-trunk-bark",
+  "material": "swamp-trunk-bark",
   "extraTrunks": 6,
   "perTrunk": [
    2,
@@ -247,7 +251,7 @@
     0.36,
     0.27
    ],
-   "far-trunk-bark": [
+   "swamp-trunk-bark": [
     0.2,
     0.17,
     0.13

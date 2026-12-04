@@ -208,7 +208,8 @@ def export(objects, out):
         table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine if o.type == 'MESH' for p in o.data.polygons), 'bytes': os.path.getsize(file)})
     # Only what a shape of this unit wears is laid beside its files.
-    keep = {p: by for p, by in B.PARTS.items() if p.startswith(UNIT + '.')}; all_parts = dict(B.PARTS); B.PARTS.clear(); B.PARTS.update(keep)
+    # And of that only the kinds the shapes file names (sheetsLaid): a sheet that lies beside another unit's files is not laid twice.
+    keep = {p: {m: s for m, s in by.items() if m in G['sheetsLaid']} for p, by in B.PARTS.items() if p.startswith(UNIT + '.')}; all_parts = dict(B.PARTS); B.PARTS.clear(); B.PARTS.update(keep)
     made_maps = B.maps(out) if flag('maps') else {}
     B.PARTS.clear(); B.PARTS.update(all_parts)
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
