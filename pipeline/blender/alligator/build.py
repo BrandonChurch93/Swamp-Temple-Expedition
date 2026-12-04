@@ -207,7 +207,13 @@ def tone_of(p, tag):
     if 'bandsEase01' in HIDE: band = lerp(1.0, band, ease(clamp((s - HIDE['bandsFrom01']) / HIDE['bandsEase01'])))
     lift = lerp(HIDE['paleLift01'], TL.get('paleLift01', HIDE['paleLift01']), t) if TL else HIDE['paleLift01']
     if HD: lift = lerp(lift, HD.get('paleLift01', lift), h)
-    return dark * (1 + lift * pale * band)
+    tone = dark * (1 + lift * pale * band)
+    # The back is not one dark grey (hide.back): slow patches, the same at every run, lift and lower the tone, most where the hide is darkest.
+    BK = HIDE.get('back')
+    if BK:
+        field = sum(math.sin(TWO_PI * BK['scale'] * (a * p[2] + b_ * p[0] + c * p[1]) + shift + BK['shift']) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
+        tone *= 1 + BK['mottle01'] * field * clamp((1 - dark) / (1 - HIDE['darkest01']))
+    return tone
 
 def tint_of(p, tag):
     """How far the hide's colour goes toward the look's second tint at a point (hide.tint; 0 the hide's own colour, 1 the tint: the grey goes tan):
@@ -347,10 +353,11 @@ def top_at(s, across01):
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind, self.m, self.mat = [], [], [], [], [], tag, None, [], None
+    def __init__(self, tag='skin'): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind, self.m, self.mat, self.l, self.lift = [], [], [], [], [], tag, None, [], None, [], 0.0
     def point(self, p, uv):
         # Each point keeps the name of what it is a point of (the skin, an eye bump, a nostril, a scute, a tooth, the jaw, a leg): the proof of what shows over the water reads it.
-        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); return len(self.v) - 1
+        # lift: the share by which the point's tone stands over its place's (a plate's own tone, a keel's worn ridge): 0 where nothing is said.
+        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.l.append(self.lift); return len(self.v) - 1
     def face(self, idx, inside):
         a, b, c = (self.v[i] for i in idx[:3])
         n = (b - a).cross(c - a)
@@ -596,7 +603,13 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     sink = up * (-tall_m * SC['sink01'])
     theta = lambda a: math.pi - a * math.pi / 2
     uvs = [body_uv(s0, theta(across01 - wide01 / 2)), body_uv(s0, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 - wide01 / 2))]
+    # A plate has a tone of its own, and its ridge is worn paler than its foot (hide.back): the rows read as plates, not as one dark sheet.
+    BK = HIDE.get('back')
+    own = BK['plate01'] * (2 * chance(round(s * 1000), round(across01 * 100), 9) - 1) if BK else 0.0
+    keel = BK['keelLift01'] if BK else 0.0
+    sh.lift = own
     base = [sh.point(c + sink, uv) for c, uv in zip(corners, uvs)]
+    sh.lift = own + keel
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
     # A blade of the tail's crest has places of its own for the two ends of its ridge (crestFrontAt01, crestBackAt01): its top end may stand past its foot's rear end, so that it leans.
     front_at, back_at = (SC['ridgeFrontAt01'], SC['ridgeBackAt01']) if knob else (SC.get('crestFrontAt01', SC['ridgeFrontAt01']), SC.get('crestBackAt01', SC['ridgeBackAt01']))
@@ -605,7 +618,9 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
     rise = up * (tall_m * pad_up01)
+    sh.lift = own + keel * (BK['padLift01'] if BK else 0.0)
     pad = [sh.point(lerp(c, middle, SC['padIn01']) + rise, uv) for c, uv in zip(corners, uvs)]
+    sh.lift = own + keel
     for j in range(len(base)): sh.face([base[j], base[(j + 1) % len(base)], pad[(j + 1) % len(base)], pad[j]], inside)
     sh.face([pad[0], pad[1], front], inside); sh.face([pad[2], pad[3], back], inside)
     if knob:
@@ -617,6 +632,7 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
             sh.face([a, b, mid], inside); sh.face([b, last, mid], inside); sh.face([a, mid, first], inside)
     else:
         sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
+    sh.lift = 0.0
 
 def tube(sh, joints, radii, flats, row, v_from, wide_last=None):
     """A tube through its joints, closed at both ends: a toe. Its UVs lie in the leg's row of the strip beside the body's skin, from v_from metres on."""
@@ -923,7 +939,7 @@ def make_objects(sh, bones):
     tone, masks = me.attributes[HIDE['attribute']], me.color_attributes[HIDE['masks']]
     if tint: tint = me.attributes[HIDE['tint']['attribute']]
     for i, (p, tag) in enumerate(zip(sh.v, sh.t)):
-        tone.data[i].value = tone_of(p, tag)
+        tone.data[i].value = tone_of(p, tag) * (1 + sh.l[i])
         if tint: tint.data[i].value = tint_of(p, tag)
         masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
     me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0

@@ -760,6 +760,15 @@
       ]
     },
     "flecksNote": "The green flecks of T-F (the lead, Dec 3, 2026, 9:48 PM MT, point 2: by red of COLOR_0, 0 on the hide, up to 1 in the flecks; look_builder, 9:41 PM MT: red adds moss). A point is a fleck where a share that is its own (mix, no dice) falls under share01 times twice the drift at its place (the wet's waves, begun driftShift on), so the flecks lie in drifts; its red is from least01 to 1. Only on points that lie higher than from01 of the body's height at their place: the back, the head's top, the upper flank. None on a tooth or an eye. The builder's starting numbers, by eye beside T-F.",
+    "back": {
+      "scale": 2.6,
+      "shift": 2.1,
+      "mottle01": 0.55,
+      "plate01": 0.3,
+      "keelLift01": 1.1,
+      "padLift01": 0.35,
+      "note": "The lead's note of Dec 3, 2026, 11:00 PM MT, point 3 (e): the back is not one dark grey. Three things lift and lower the tone on it: slow patches (the hide's waves, scale times as fine, shifted by shift), up to mottle01 of the tone to each side, most where the hide is darkest; each plate's own tone, up to plate01 to each side, the same at every run; and a plate's ridge, worn paler than its foot by keelLift01 (its slab by padLift01 of that). The builder's starting numbers, by the pair beside T-F; how they read in the page is the look's."
+    },
     "wetMost01": 0.8,
     "wetFrom01": 0.55,
     "wetTo01": 0.8,
