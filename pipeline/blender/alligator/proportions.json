@@ -384,7 +384,7 @@
       "dip01": 0.35
     },
     "webNote": "The lead's note of Dec 3, 2026, 9:32 PM MT: the toes thicker at the root with a web between them. toeRootThick01: a toe's thickness where it leaves the foot, as a multiple of its thickness at the knuckle. web: between each two toes a skin from the foot out to to01 of the way from knuckle to toe end, its free edge drawn back in the middle by sag01 of that way, its middle dip01 of a toe's thickness lower than the toes. The builder's starting numbers, by eye beside T-F.",
-    "clawThick01": 0.12,
+    "clawThick01": 0.2,
     "frontStance": {
       "upper": [
         0.5,
@@ -425,7 +425,7 @@
     "knuckleUp01": 0.22,
     "knuckleThick01": 1.0,
     "toeEnd01": 0.75,
-    "clawLong01": 0.022,
+    "clawLong01": 0.034,
     "shapeNote": "The lead's note of Dec 3, 2026, 10:04 AM MT: round thighs, a wrist, toes with claws. around is the points round a leg; swell01 is how much thicker each part (upper, lower, foot) is in its middle than its joints give, the round of the thigh and the forearm; radii01 are the radii at the root, the elbow or knee, the wrist or ankle (the leanest) and the pad of the foot. A toe has three joints: it rises to its knuckle (knuckleAt01 of its length along, knuckleUp01 of its length up), comes down to the ground at its end (toeEnd01 of its thickness) and ends in a claw clawLong01 of the animal's length long, down to a point on the ground. bendRound01: the share of a part, on each side of a joint, over which the leg's middle runs round the joint in a bow. steepLeast: under this length of the cross of a part's way with straight up, the part counts as running straight up or down and a ring keeps the side of the ring before it.",
     "bendRound01": 0.4,
     "steepLeast": 0.2,
@@ -716,7 +716,8 @@
         "ball",
         "pupil",
         "lid",
-        "leg"
+        "leg",
+        "claw"
       ],
       "note": "The lead's notes of Dec 3, 2026, 9:32 and 9:48 PM MT (T-F: tan on the lower jaw and the belly), and look_builder's mail of Dec 3, 2026, 10:11 PM MT: _TINT is one float a point, 0 the hide's own colour, 1 the colour times the look's second tint (the grey goes tan). Here: most01 at and under from01 of the body's height at the point's place along the length, eased to 0 at to01 of it, so the belly, the underside of the jaw and the lower flank are tan and the back is not. None on the kinds of noneOn. The builder's starting numbers, by eye beside T-F; how it reads in the page is the look's."
     },
@@ -733,6 +734,8 @@
     "bandLow01": 0.3,
     "byKind": {
       "leg": 0.4,
+      "claw": 2.2,
+      "clawNote": "The lead's note of Dec 3, 2026, 11:00 PM MT, point 3 (f): the toes end in pale claws. A claw is a kind of its own from the toe's end on: its tone is the sheet's colour times this, where the leg's is times 0.4. With it legs.clawLong01 0.034 (was 0.022) and legs.clawThick01 0.2 (was 0.12), so that a claw is seen at the sheet's size. The builder's starting numbers, by the pair beside T-F.",
       "tooth": 2.3,
       "ball": 0.35,
       "pupil": 0.06,
@@ -756,7 +759,8 @@
         "tooth",
         "ball",
         "pupil",
-        "lid"
+        "lid",
+        "claw"
       ]
     },
     "flecksNote": "The green flecks of T-F (the lead, Dec 3, 2026, 9:48 PM MT, point 2: by red of COLOR_0, 0 on the hide, up to 1 in the flecks; look_builder, 9:41 PM MT: red adds moss). A point is a fleck where a share that is its own (mix, no dice) falls under share01 times twice the drift at its place (the wet's waves, begun driftShift on), so the flecks lie in drifts; its red is from least01 to 1. Only on points that lie higher than from01 of the body's height at their place: the back, the head's top, the upper flank. None on a tooth or an eye. The builder's starting numbers, by eye beside T-F.",

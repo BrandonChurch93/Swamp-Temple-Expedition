@@ -634,8 +634,11 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
         sh.face([pad[1], pad[2], back, front], inside); sh.face([pad[3], pad[0], front, back], inside)
     sh.lift = 0.0
 
-def tube(sh, joints, radii, flats, row, v_from, wide_last=None):
-    """A tube through its joints, closed at both ends: a toe. Its UVs lie in the leg's row of the strip beside the body's skin, from v_from metres on."""
+def tube(sh, joints, radii, flats, row, v_from, wide_last=None, claw_from=None):
+    """A tube through its joints, closed at both ends: a toe. Its UVs lie in the leg's row of the strip beside the body's skin, from v_from metres on.
+    claw_from: the joint from which on the tube is the toe's claw, a kind of its own (hide.byKind.claw: pale): the ring there stands twice, once as
+    the toe's end and once as the claw's root, so that the claw is pale from its root on and the toe is not paler toward it."""
+    kind = sh.tag
     A = LG['around']
     rings = []
     # Its UVs count by its own size: how far each ring lies along it, and its girth in the mean.
@@ -647,13 +650,20 @@ def tube(sh, joints, radii, flats, row, v_from, wide_last=None):
         sidev = along.cross(Vector((0, 1, 0))).normalized()
         upv = sidev.cross(along).normalized()
         wide = wide_last if (wide_last is not None and i == len(joints) - 1) else radii[i]
-        rings.append([sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], uv_metres(row, v_from + runs[i], j / A, girth)) for j in range(A + 1)])
-    for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
-        inside = (joints[i] + joints[i + 1]) / 2
+        ring = lambda: [sh.point(p + sidev * math.cos(TWO_PI * j / A) * wide + upv * math.sin(TWO_PI * j / A) * radii[i] * flats[i], uv_metres(row, v_from + runs[i], j / A, girth)) for j in range(A + 1)]
+        rings.append((i, ring()))
+        if claw_from is not None and i == claw_from:
+            sh.tag = 'claw'
+            rings.append((i, ring()))
+    for (ia, ra), (ib, rb) in zip(rings, rings[1:]):
+        if ia == ib: continue  # the toe's end and the claw's root stand at one place: no face lies between them
+        inside = (joints[ia] + joints[ib]) / 2
         for j in range(A): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
-    for ring, p, inward, run in ((rings[0], joints[0], joints[1], runs[0]), (rings[-1], joints[-1], joints[-2], runs[-1])):
+    for ring, p, inward, run, of in ((rings[0][1], joints[0], joints[1], runs[0], kind), (rings[-1][1], joints[-1], joints[-2], runs[-1], sh.tag)):
+        sh.tag = of
         c = sh.point(p, uv_metres(row, v_from + run, 1 / 2, girth))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], lerp(p, inward, LG['capInside01']))
+    sh.tag = kind
 
 def limb(sh, joints, radii, flats, wides, row, cuts, names):
     """One run of rings through the joints of a leg, closed at both ends: no seam at the elbow or the wrist. A ring in the middle
@@ -737,7 +747,7 @@ def leg(sh, bones, name, at01, side, long01, row, toes, stance):
         claw = pad_end + reach.normalized() * LG['clawLong01'] * LONG
         claw.y = GROUND
         # A toe is thicker at its root, where it leaves the foot, than at its knuckle (toeRootThick01).
-        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'] * LG.get('toeRootThick01', 1.0), r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, (i + 1) * LG['toeLong01'] * LONG * UVS['toeApart'])
+        tube(sh, [base, knuckle, pad_end, claw], [r[3] * LG['toeThick01'] * LG.get('toeRootThick01', 1.0), r[3] * LG['toeThick01'] * LG['knuckleThick01'], r[3] * LG['toeThick01'] * LG['toeEnd01'], r[3] * LG['clawThick01']], [1, 1, 1, 1], row, (i + 1) * LG['toeLong01'] * LONG * UVS['toeApart'], claw_from=2 if 'claw' in HIDE['byKind'] else None)
         lines.append((root, knuckle, pad_end))
     # The web: between each two toes a skin from the foot out to web.to01 of the way from knuckle to toe end, its free edge drawn back in the middle (sag01)
     # and its middle lying a little lower than the toes (dip01 of a toe's thickness); closed down to the ground at its free edge.
