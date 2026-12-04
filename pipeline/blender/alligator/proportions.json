@@ -53,7 +53,7 @@
     "tailTipWidth01": 0.05,
     "scuteRoom01": 0.09,
     "noseRound01": 0.07,
-    "noseSmall01": 0.18,
+    "noseSmall01": 0.55,
     "tailTipTop01": 0.13,
     "tailEase": 1.9,
     "thinnest01": 0.02,
@@ -160,11 +160,11 @@
       0.33
     ],
     "neckEvenNote": "The neck rises evenly behind the skull (the lead's note of Dec 3, 2026, 1:10 PM MT): between these two shares of the length the top edge runs straight from the back of the skull to the shoulder. The builder's starting number, by eye beside the sheet.",
-    "noseBlunt": 2.1,
+    "noseBlunt": 3.0,
     "noseWide": {
       "round01": 0.06,
-      "small01": 0.34,
-      "blunt": 2.5
+      "small01": 0.56,
+      "blunt": 3.2
     },
     "noseRings": 7,
     "noseNote": "The snout's tip (the lead's eye of Dec 3, 2026, 4:21 PM MT: cut square beside T-F, where the sheet's is broad, blunt and round with the nostril mound on top). The section closes toward the tip by its height (noseRound01 of the length, to noseSmall01 of itself, by noseBlunt: 2 a circle's arc, more a blunter end) and by its breadth with numbers of its own (noseWide), so that the tip is round from the side and broad and blunt from above; noseRings more rings stand where it closes, closer toward the tip. The builder's starting numbers, by eye beside the sheet."
@@ -176,7 +176,7 @@
     "nostrilOut01": 0.2,
     "nostrilLong01": 0.046,
     "nostrilWide01": 0.5,
-    "nostrilTall01": 0.036,
+    "nostrilTall01": 0.04,
     "bumpRings": 5,
     "bumpAround": 10,
     "bumpSink01": 0.3,
@@ -184,10 +184,10 @@
     "browAhead01": 0.0,
     "browLong01": 0.11,
     "browWide01": 0.26,
-    "browTall01": 0.066,
-    "tableRound": 6,
+    "browTall01": 0.118,
+    "tableRound": 3.2,
     "tableEase01": 0.08,
-    "tableUnder01": 0.05,
+    "tableUnder01": 0.07,
     "tableFrom01": [
       0.06,
       0.14
@@ -196,7 +196,7 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.046,
+    "eyeBall01": 0.062,
     "eyeSide01": 0.2,
     "eyeUp01": 0.6,
     "eyeLong": 1.5,
@@ -217,7 +217,7 @@
       0.165,
       0.31
     ],
-    "snoutRound": 2.6,
+    "snoutRound": 2.1,
     "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet."
   },
   "scutes": {
@@ -511,22 +511,22 @@
     "narrow01": 0.94,
     "from01": 0.02,
     "rings": 18,
-    "teeth": 10,
+    "teeth": 14,
     "teethFrom01": 0.05,
     "teethTo01": 0.8,
-    "teethOut01": 0.97,
-    "toothTall01": 0.045,
+    "teethOut01": 1.0,
+    "toothTall01": 0.085,
     "toothBackTall01": 0.4,
-    "toothWide01": 0.025,
+    "toothWide01": 0.034,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
     "mouthEase": 1.6,
-    "tuck01": 0.03,
+    "tuck01": 0.055,
     "tuckShrink01": 0.985,
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
-    "toothGaps01": 0.25,
+    "toothGaps01": 0.12,
     "toothDiffer01": 0.55,
     "toothMix": [
       5,
@@ -534,7 +534,7 @@
     ],
     "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet.",
     "mouthWave": {
-      "tall01": 0.06,
+      "tall01": 0.13,
       "waves": 1.5,
       "shift": 0.55,
       "ease": 0.6
