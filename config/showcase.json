@@ -1578,6 +1578,8 @@
     "stepLengthM": 0.7,
     "headUnderBandM": 0.1,
     "headUnderBandNote": "How far over the surface of the water he stands in the walker's eyes stand before his head has come up, in metres. His head is under from the tick his eyes are below the surface; the cue of the head coming up (F16) falls when they stand this far over it, or when he stands in no water, so that a head that hovers at the surface gives one pair of cues and not one at every ripple. Read by src/walk/steps.ts. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune (the lead's ruling of Dec 4, 2026, 5:00 AM MT).",
+    "ringKeepSeconds": 18,
+    "ringKeepNote": "How long the walk keeps a ring the walker has left on the water, in seconds: a ring leaves the walk's list in the state when it is older than this. 18 is the starting number of the lead's note of Dec 4, 2026, 12:15 PM MT: three times the 6 seconds in which the look's ring fades to a third (config/look.json, water.ringLifeSeconds, as it stood then), so that a ring that leaves has under a twentieth of its strength. The walk reads this key and never the look's file, so that the look's tuning does not move the state. It is tuned by measuring.",
     "turn": {
       "desktop": "the mouse turns the view freely",
       "headset": "snap",
