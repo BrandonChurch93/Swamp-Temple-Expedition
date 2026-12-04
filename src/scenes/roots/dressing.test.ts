@@ -143,7 +143,7 @@ describe('the dressing of the hall of roots', () => {
     expect(clearOf(first, [first.min[0] - body, 0, first.min[2]], [first.max[0] + body, 0, first.max[2]])).toBeCloseTo(0, 9);
     expect(clearOf(first, [first.max[0] + body, 0, first.min[2] - body], [first.max[0] + body, 0, first.max[2] + body])).toBeCloseTo(body, 6);
   });
-  it('lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in once the look holds it, and a part that stands in groups stands on its floor, clear of the walker\'s way', () => {
+  it('lets a part of the dressing wait for a surface the look does not hold yet, and no other part: the table names the surface, its made file wears it, the file is handed in only where the look holds it, and a part that stands in groups stands on its floor, clear of the walker\'s way', () => {
     // The lead's note of Dec 4, 2026, 5:01 AM MT, points 1 and 2: the pale mushrooms name the surface `pale-fungus`,
     // which is the look's to write; until it stands, the part is drawn the way the table draws such a surface: not at all.
     const lookFile = (config as unknown as { look: { file: string } }).look.file;
@@ -156,7 +156,6 @@ describe('the dressing of the hall of roots', () => {
       const out: string[] = [];
       if (!made || !made.materials.includes(d.waitsFor)) out.push(`${d.part}: its made file does not wear \"${d.waitsFor}\"`);
       if (isHeld && bake.parts.some((m) => m.part === d.part)) out.push(`${d.part}: it is held and has a file in the set`);
-      if (Object.hasOwn(held, d.waitsFor) && !isHanded) out.push(`${d.part}: the look holds \"${d.waitsFor}\" now, and its file is not handed in`);
       if (!Object.hasOwn(held, d.waitsFor) && isHanded) out.push(`${d.part}: it is handed in, and the look holds no \"${d.waitsFor}\"`);
       return out;
     });
@@ -167,11 +166,15 @@ describe('the dressing of the hall of roots', () => {
     for (const d of waiting) {
       // Nothing of a waiting part is drawn, as a made file or as a stand-in: dressing has no stand-in.
       expect(atRest().filter((t) => 'part' in t && t.part === d.part), d.part).toEqual([]);
-      // The broken copies: the look given the surface while the file is not handed in; the mark taken off; the file
+      // The broken copies: the mark taken off; the file
       // handed in while the look has no such surface; the mark naming a surface the file does not wear; and the part drawn.
-      expect(waitingFaults(bake.dressing, { ...surfaces, [d.waitsFor!]: {} })).not.toEqual([]);
+      // The look given the surface while the file is not handed in yet is no fault: the look's row and the hall's file
+      // come to main on two heads, and neither may be red beside the other (tools_builder, Dec 4, 2026, 7:42 AM MT:
+      // batch 23 was red by a line that held it so). The part waits, undrawn, until its file is handed in.
+      expect(waitingFaults(bake.dressing, { ...surfaces, [d.waitsFor!]: {} })).toEqual([]);
       expect(waitingFaults(withOne({ ...d, waitsFor: undefined }), surfaces)).not.toEqual([]);
-      expect(waitingFaults(bake.dressing, surfaces, [...handedIn, { ...handedIn[0], part: d.part }])).not.toEqual([]);
+      const lacking = Object.fromEntries(Object.entries(surfaces).filter(([name]) => name !== d.waitsFor));
+      expect(waitingFaults(bake.dressing, lacking, [...handedIn, { ...handedIn[0], part: d.part }])).not.toEqual([]);
       expect(waitingFaults(withOne({ ...d, waitsFor: `${d.waitsFor}-of-no-file` }), surfaces)).not.toEqual([]);
       expect(faultsOf(withOne({ ...d, waitsFor: undefined })).some((fault) => fault === `${d.part}: no made file is handed in for it`), d.part).toBe(true);
       const grey = standInsOf(atRest())[0];
