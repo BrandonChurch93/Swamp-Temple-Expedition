@@ -1,5 +1,6 @@
 // The causeway (src/scenes/causeway/): what it draws against world/layout.json (the sample head as its built
-// model, the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 2; every other thing as a stand-in), its floors
+// model, the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 2; the other upright heads as variants of it, the
+// lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2; every other thing as a stand-in), its floors
 // along the path, the thick vines at every state of the table, and the same frame from the same tick.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,37 +11,43 @@ import { standInOf } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { filesFaults, sampleHead, sampleHeadSolid } from './sample/head.ts';
+import { builtHeads, filesFaults, otherHeadSolids, sampleHeadSolid } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 const vinesOf = (slot: unknown) => (slot as CausewaySlot).vines;
 
 describe('the causeway', () => {
-  it('draws every thing of its area of the layout once: the sample head as its built model where the layout has its thing, with a file for every tier, and every other thing as a stand-in at its size and place', () => {
+  it('draws every thing of its area of the layout once: every head that has a built form as its model where the layout has its thing, with a file for every tier, and every other thing as a stand-in at its size and place', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing): thing is BuiltModel => thing.is === 'model');
-    const head = sampleHead(sources);
-    const solid = sampleHeadSolid(sources);
-    // One built model, and it is the head as hero_builder's folder hands it in with no tier named: the drawer takes the file of the page's tier from its list.
-    expect(models).toEqual([head]);
-    expect(filesFaults(models[0], sources)).toEqual([]);
+    const heads = builtHeads(sources);
+    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources)];
+    // The built models are the heads as hero_builder's folder hands them in with no tier named (the sample head, and
+    // the other upright heads as variants of it: the lead's note n2500, Dec 4, 2026, point 2): the drawer takes the
+    // file of the page's tier from each one's list.
+    expect(models).toEqual(heads);
+    expect(heads.length).toBe(solids.length);
+    for (const model of models) expect(filesFaults(model, sources), model.part).toEqual([]);
     expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual([]);
-    expect(standInsOf(list).filter((s) => s.part === head.part)).toEqual([]);
-    // It is held to its solid in ./sample/head.test.ts. Here the layout's own stand-in of the head takes the model's
-    // place, so that the one check of the layout reads the whole area.
-    expect(layoutFaults(UNIT, [...standInsOf(list), standInOf(UNIT, solid)])).toEqual([]);
-    // The broken copies: the head left out is missed by name, and the head drawn as a model and as a stand-in is found.
-    expect(layoutFaults(UNIT, standInsOf(list)).some((fault) => fault.includes(solid.name))).toBe(true);
-    expect(layoutFaults(UNIT, [...standInsOf(list), standInOf(UNIT, solid), standInOf(UNIT, solid)]).some((fault) => fault.includes(solid.name))).toBe(true);
+    expect(standInsOf(list).filter((s) => heads.some((head) => head.part === s.part))).toEqual([]);
+    // Each is held to its solid in ./sample/head.test.ts and ./sample/others.test.ts. Here the layout's own stand-in
+    // of each head takes the model's place, so that the one check of the layout reads the whole area.
+    const stood = solids.map((solid) => standInOf(UNIT, solid));
+    expect(layoutFaults(UNIT, [...standInsOf(list), ...stood])).toEqual([]);
+    // The broken copies: a head left out is missed by name, each in turn, and a head drawn as a model and as a stand-in is found.
+    for (const solid of solids) {
+      expect(layoutFaults(UNIT, [...standInsOf(list), ...stood.filter((s) => s.part !== standInOf(UNIT, solid).part)]).some((fault) => fault.includes(solid.name)), solid.name).toBe(true);
+      expect(layoutFaults(UNIT, [...standInsOf(list), ...stood, standInOf(UNIT, solid)]).some((fault) => fault.includes(solid.name)), solid.name).toBe(true);
+    }
   });
 
-  it('lists in parts.json every part it draws under a heading of the kit: the sample head as made by the script of its bake, with its files; the rest as stand-ins', () => {
+  it('lists in parts.json every part it draws under a heading of the kit: each built head as made by the script of its bake, with its files; the rest as stand-ins', () => {
     const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
     const models = lists.flatMap((list) => list.filter((t): t is BuiltModel => t.is === 'model'));
     // The stand-ins, and every other row of the file, are held as they were: the check reads the rows of the parts no model stands for.
     const others = partsFaults(UNIT, lists).filter((fault) => !models.some((m) => fault.startsWith(`${m.part} `) || fault.startsWith(`${m.part}:`)));
     expect(others).toEqual([]);
-    expect([...new Set(models.map((m) => m.part))]).toEqual([sampleHead(sources).part]);
+    expect([...new Set(models.map((m) => m.part))]).toEqual(builtHeads(sources).map((head) => head.part));
     const partsOf = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }).tools.parts;
     const rows = (JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', UNIT, partsOf.file), 'utf8')) as { parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] }).parts;
     for (const part of new Set(models.map((m) => m.part))) {

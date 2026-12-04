@@ -1834,6 +1834,58 @@
     68
    ],
    "note": "Starting number, STATED by eye from the eye of T-G and of S04 held beside the page's frame from the ruled close place, unmarked. Since v93 (the lead's note n2450, point 4, Dec 4, 2026: the eye's shade under the brow): the shade of what stands over a point of the stone, written into the hollow measure (the blue of the point colours) alone: the reach of a way in metres, the steps of a way, how dark a point is whose every way is shut (0.6: the blue falls to 0.4 of its number), the lift off the skin in metres, then the angles of the ways, in degrees up from the skin's own outward lean. A way that meets stone is shut. The moss and the wet do not know it. A first trial at the preview tier with a reach of 0.3 m and ways at 45, 65 and 80 degrees darkened the whole face (the part's median 38, 34, 23 against 55, 50, 35): the reach is short and the ways lean out so that the shade stays under what overhangs. (before: no such number; the eye sunk under the brow read fainter in the page than v92's, with no shade.)"
+  },
+  "variantSeedMost": {
+   "v": 99999,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). The most that is added to the config's seed for another head; what is added is drawn from that head's own chance stream, so its wear, spalls, cracks and roots are its own."
+  },
+  "variantRootKeep": {
+   "v": 0.8,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). The share of the roots another head keeps: each root but the first of its list is taken out with the chance left over."
+  },
+  "variantRootTurnDeg": {
+   "v": 9,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). By how many degrees at most a root of the side or the back is turned about the head, either way."
+  },
+  "variantRootSideDeg": {
+   "v": 60,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). From which angle off the face's middle a root counts as one of the side or the back: only those are turned, so the face stays as open as the sample head's."
+  },
+  "variantRootThick": {
+   "v": [
+    0.8,
+    1.3
+   ],
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). Between which shares of its own thickness a root of another head is drawn."
+  },
+  "variantRootLeastM": {
+   "v": 0.011,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). The least radius of a root after that draw, in metres: the thinnest the sample head's own lists hold."
+  },
+  "variantLeanDeg": {
+   "v": [
+    1.0,
+    3.0
+   ],
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). Between how many degrees another head leans; toward where, about its own axis, is drawn from the whole circle. The bake moves every point above the foot sideways by its height: the foot, and what lies on the plinth and under it, stay."
+  },
+  "variantBandBreakAt": {
+   "v": [
+    -0.6,
+    0.6
+   ],
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). Between which places across the face (share of half the width, the first number of bandBreak) the band's broken place lies on another head."
+  },
+  "variantChips": {
+   "v": [
+    10,
+    22
+   ],
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). Between how many spalls (chipCount) another head has."
+  },
+  "variantKeptTriangles": {
+   "v": 100000,
+   "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). A count: the triangles of the stone of another head at the heaviest tier, under the sample head's keptTriangles, for room under stonePointsUnder: another seed splits other points."
   }
  },
  "sheet": {
