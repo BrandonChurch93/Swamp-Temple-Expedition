@@ -1720,6 +1720,7 @@ none
 - Dec 4, 2026, 2:34 PM MT: `scenes_far_builder`: its turn failed at 2:31 PM MT, "Response blocked by safety filter"; that step is stopped for it (Blocked turns). `look_builder` (2:30 PM MT): `f4d0e7d1` green by its four.
 - Dec 4, 2026, 2:39 PM MT: notes n2500 (2:38 PM MT) to eight helpers: Brandon's words whole; look work on every area, breadth first; new limits 4:38 PM MT for seven; areas and rulings: Decisions.
 - Dec 4, 2026, 2:39 PM MT: `scenes_near_builder` (2:37 PM MT): `b1003ca3` red by one test of the hands, a closed browser, cause UNKNOWN; it runs its four again after a trial pair.
+- Dec 4, 2026, 2:40 PM MT: compaction, the two-hundred-and-seventh. The check of the approved pictures passed, 26 of 26. After the summary stand notes n2500 sent and one edit of this file, committed; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
