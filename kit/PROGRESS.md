@@ -1561,6 +1561,7 @@ none
 - Dec 4, 2026, 5:58 AM MT: the manager, 5:52 AM MT, asks what holds the publish of the blockout at the working address: nothing but the lead's order of steps; it is made next turn, after its whole reading.
 - Dec 4, 2026, 5:58 AM MT: status s2240: fourteen pictures, none opened by the lead: the curtain's three passes, the hall's litter, main's boardwalk and crossing views, the hand's three, the causeway head's two, the limbs' three.
 - Dec 4, 2026, 5:59 AM MT: compaction, the hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: three mails logged, status s2240's edit of this file made, uncommitted; nothing taken back.
+- Dec 4, 2026, 6:06 AM MT: compaction, the hundred-and-sixty-ninth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: one mail logged, the addenda's names listed; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
