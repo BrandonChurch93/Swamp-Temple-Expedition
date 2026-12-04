@@ -9,7 +9,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { grainOffset, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
+import { clearOpacity, grainOffset, mossShare, rimShare, rimUnderShadow, surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -21,6 +21,104 @@ const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { val
 const facts = { seed: config.seed, waterY: 0, pass };
 
 const thing = (part: string, shape: StandIn['shape'], turnDeg = 0): StandIn => ({ is: 'standin', part, unit: 'a unit of the test', standIn: true, shape, pose: { p: [0, 0, 0], q: turnDeg === 0 ? NO_TURN : turnAboutY(turnDeg) } });
+
+describe('the moss\'s edge', () => {
+  const { mossEdge: edge, mossSoft: soft, mossBreak: breakBy, mossThin01: thin } = look.surfaces;
+
+  it('is soft and broken by the fine grain, and the moss is thin: the skin under it shows through, more where the grain is dark', () => {
+    // None below the edge, the full share above it, and in between it grows.
+    expect(mossShare(edge - breakBy, 0.5, edge, soft, breakBy, thin)).toBe(0);
+    expect(mossShare(edge + soft, 1, edge, soft, breakBy, thin)).toBe(1);
+    expect(mossShare(edge + soft / 2, 0.5, edge, soft, breakBy, thin)).toBeCloseTo(0.5 * (1 - thin / 2), 12);
+    // The fine grain breaks the edge: at one place of the field a bright grain has moss and a dark one has none.
+    expect(mossShare(edge, 1, edge, soft, breakBy, thin)).toBeGreaterThan(0);
+    expect(mossShare(edge, 0, edge, soft, breakBy, thin)).toBe(0);
+    // Deep in the moss a dark grain still shows the skin: never a closed mat, never bare either.
+    const deep = mossShare(edge + soft + breakBy, 0, edge, soft, breakBy, thin);
+    expect(deep).toBeCloseTo(1 - thin, 12);
+    expect(deep).toBeGreaterThan(0.2);
+    expect(deep).toBeLessThan(0.8);
+    // Far off, where the fine grain is filtered to one half, the moss is thinned evenly and its edge is the field's own.
+    expect(mossShare(edge + soft + breakBy, 0.5, edge, soft, breakBy, thin)).toBeCloseTo(1 - thin / 2, 12);
+    // The edge is a fringe, not a line: wider than the hard edge the look began with.
+    expect(soft).toBeGreaterThan(0.2);
+    expect(breakBy).toBeGreaterThan(0);
+  });
+
+  it('stands in the shader as the same two lines, once, and reads the look file\'s three numbers', () => {
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    expect(source.split('- 1.0 + uSfMossEdge.y * (sfFine - 0.5);')).toHaveLength(2);
+    expect(source.split('float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);')).toHaveLength(2);
+    expect(source.split('uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },')).toHaveLength(2);
+    expect(source.match(/float sfMoss\b/g)).toHaveLength(1);
+  });
+});
+
+describe('the rim of sunlight', () => {
+  it('lies at the edge of a surface seen against the sun, on the side the sun falls on and a little way round it, and nowhere else', () => {
+    const power = look.surfaces.rimPower;
+    const wrap = look.surfaces.rimWrap;
+    // The very edge, looking straight at the sun, the face turned to it: the whole share.
+    expect(rimShare(0, 1, 0.3, power, wrap)).toBe(1);
+    // A face that looks at the eye has none, and the rim narrows toward the edge.
+    expect(rimShare(1, 1, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0.5, 1, 0.3, power, wrap)).toBeCloseTo(Math.pow(0.5, power), 12);
+    expect(rimShare(0.5, 1, 0.3, power, wrap)).toBeLessThan(rimShare(0.2, 1, 0.3, power, wrap));
+    // With the sun behind the eye there is none.
+    expect(rimShare(0, -0.4, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0, 0, 0.3, power, wrap)).toBe(0);
+    expect(rimShare(0, 0.5, 0.3, power, wrap)).toBeCloseTo(0.5, 12);
+    // The sun in haze is a wide lamp: the rim reaches round a shape as far as the look file says, falling evenly,
+    // and never to the face turned straight from the sun; with no reach a face turned from the sun has none.
+    expect(wrap).toBeGreaterThanOrEqual(0);
+    expect(wrap).toBeLessThan(1);
+    expect(rimShare(0, 1, 0, power, wrap)).toBeCloseTo(wrap > 0 ? 1 : 0, 3);
+    expect(rimShare(0, 1, -wrap / 2, power, wrap)).toBeCloseTo(wrap > 0 ? 0.5 : 0, 3);
+    expect(rimShare(0, 1, -wrap, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -wrap - 0.01, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -1, power, wrap)).toBe(0);
+    expect(rimShare(0, 1, -0.2, power, 0)).toBe(0);
+    expect(rimShare(0, 1, 0.2, power, 0)).toBe(1);
+    expect(power).toBeGreaterThan(1);
+    expect(look.surfaces.rimGain).toBeGreaterThan(0);
+  });
+
+  it('is the sun\'s light in the surface\'s shader, by the look file\'s numbers: the sun\'s own share goes out under the sun\'s shadow, the lit air\'s share stands, and each surface takes its own share', () => {
+    const source = readFileSync(resolve(root, 'src/world/surfaces.ts'), 'utf8');
+    expect(source.match(/float sfRim = pow\(1\.0 - clamp\(dot\(geometryNormal, geometryViewDir\), 0\.0, 1\.0\), uSfRim\.y\) \* max\(-dot\(directionalLights\[0\]\.direction, geometryViewDir\), 0\.0\) \* clamp\(\(dot\(geometryNormal, directionalLights\[0\]\.direction\) \+ uSfRim\.w\) \/ max\(uSfRim\.w, 0\.0001\), 0\.0, 1\.0\);/g)).toHaveLength(1);
+    expect(source.match(/if \(receiveShadow\) sfRim \*= uSfRim\.z \+ \(1\.0 - uSfRim\.z\) \* getShadow\(directionalShadowMap\[0\]/g)).toHaveLength(1);
+    expect(source.match(/sfRim \*=/g)).toHaveLength(1);
+    // In the sun the whole rim; in full shade the lit air's share alone; between them by how much sun arrives.
+    const air = look.surfaces.rimAir01;
+    expect(air).toBeGreaterThanOrEqual(0);
+    expect(air).toBeLessThanOrEqual(1);
+    expect(rimUnderShadow(1, air)).toBe(1);
+    expect(rimUnderShadow(0, air)).toBe(air);
+    expect(rimUnderShadow(0.5, air)).toBeCloseTo((1 + air) / 2, 12);
+    expect(rimUnderShadow(0, 0)).toBe(0);
+    expect(rimUnderShadow(0, 1)).toBe(1);
+    expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
+    expect(source.match(/\$\{THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
+    let withRim = 0;
+    for (const name of names) {
+      const m = surfaceMaterial(name, look, facts, 'attribute');
+      const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>\n#include <opaque_fragment>' };
+      m.onBeforeCompile(shader as never, null as never);
+      const rim = shader.uniforms.uSfRim.value as { x: number; y: number; z: number; w: number };
+      expect(rim.x).toBeCloseTo(look.surfaces.rimGain * look.surfaces.byName[name].rim01, 12);
+      expect(rim.y).toBe(look.surfaces.rimPower);
+      expect(rim.z).toBe(look.surfaces.rimAir01);
+      expect(rim.w).toBe(look.surfaces.rimWrap);
+      expect(shader.fragmentShader).toContain('uSfRim.x * sfRim');
+      expect(look.surfaces.byName[name].rim01).toBeGreaterThanOrEqual(0);
+      expect(look.surfaces.byName[name].rim01).toBeLessThanOrEqual(1);
+      if (rim.x > 0) withRim++;
+    }
+    // Bark takes it; a surface that gives light by itself (the flame) and bare metal take none.
+    expect(withRim).toBeGreaterThan(0);
+    for (const name of names) if (look.surfaces.byName[name].glow > 0 || look.surfaces.byName[name].metal01 === 1) expect(look.surfaces.byName[name].rim01).toBe(0);
+  });
+});
 
 describe('a surface of the look', () => {
   it('is found by the name of its material in the look file, and a name the file lacks is a loud failure', () => {
@@ -109,5 +207,39 @@ describe('the runs of stand-ins by the surface they wear', () => {
     near(grainOf(second, 0), [1, 0, 0]);
     // The rail is long in z and turned a quarter about y: its grain runs along x.
     near(grainOf(second, 36), [1, 0, 0]);
+  });
+});
+
+describe('a clear surface', () => {
+  it('lets what is behind it be seen by its share: it is drawn after the others, over them, and writes no depth; a flame is never clear, so it stands before the glass is laid', () => {
+    const clear = names.filter((name) => look.surfaces.byName[name].clear01 > 0);
+    // The lantern's glass is one, by the name its file gives it, and more of the flame is seen than of the glass.
+    const glass = names.find((name) => /glass/.test(name));
+    expect(glass).toBeDefined();
+    expect(clear).toContain(glass);
+    expect(look.surfaces.byName[glass as string].clear01).toBeGreaterThan(0.5);
+    for (const name of names) {
+      const n = look.surfaces.byName[name];
+      const m = surfaceMaterial(name, look, facts, 'up');
+      expect(n.clear01).toBeGreaterThanOrEqual(0);
+      expect(n.clear01).toBeLessThan(1);
+      if (n.clear01 > 0) {
+        expect(m.transparent).toBe(true);
+        expect(m.depthWrite).toBe(false);
+        expect(m.opacity).toBeCloseTo(1 - n.clear01, 12);
+        // Glass gives no light by itself.
+        expect(n.glow).toBe(0);
+      } else {
+        expect(m.transparent).toBe(false);
+        expect(m.depthWrite).toBe(true);
+        expect(m.opacity).toBe(1);
+      }
+      // What gives light by itself is solid: the drawer lays it with the solid things, before any clear one.
+      if (n.glow > 0) expect(n.clear01).toBe(0);
+    }
+    expect(clearOpacity(0)).toBe(1);
+    expect(clearOpacity(0.8)).toBeCloseTo(0.2, 12);
+    expect(clearOpacity(1)).toBe(0);
+    expect(clearOpacity(3)).toBe(0);
   });
 });

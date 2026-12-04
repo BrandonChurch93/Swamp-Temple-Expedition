@@ -432,15 +432,28 @@ describe('the alligator: what it hands the walk and the drawing', () => {
     expect(sameFrameFaults(draw, run.ticks, limits.sameFrameDraws)).toEqual([]);
     const units = Object.keys(sources.config.units);
     const parts = new Set<string>();
+    const built = new Set<string>();
     for (const t of run.ticks) {
       const list = draw(t.slot, t.tick);
       expect(faultsOf(list, units)).toEqual([]);
-      for (const thing of list) if ('part' in thing) parts.add(thing.part);
+      for (const thing of list) if ('part' in thing) { parts.add(thing.part); if ((thing as { standIn?: boolean }).standIn === false) built.add(thing.part); }
     }
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/creatures', ALLIGATOR, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string }[] };
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/creatures', ALLIGATOR, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: unknown } }[] };
     expect(file.unit).toBe((sources.config.creatures[ALLIGATOR] as { unit: string }).unit);
     expect(file.parts.map((p) => p.id).sort()).toEqual([...parts].sort());
-    expect(new Set(file.parts.map((p) => p.state))).toEqual(new Set(['stand-in']));
+    // A row follows what is handed in (the lead's note of Dec 3, 2026, 3:06 PM MT, point 6): the row of a part whose things are a built file
+    // reads as built, made by the script that the folder's record of the file names, and holds the file; any other row reads as a stand-in.
+    const register = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
+    const [standInState, builtState] = Object.keys(register.madeBy);
+    const record = JSON.parse(readFileSync(resolve(ROOT, 'src/creatures', ALLIGATOR, 'model.json'), 'utf8')) as { script: { branch: string; commit: string; path: string } };
+    const modelFile = `public/${(sources.config.creatures[ALLIGATOR] as unknown as { build: { model: string } }).build.model}`;
+    expect(built.size).toBeGreaterThan(0);
+    for (const row of file.parts) {
+      if (!built.has(row.id)) { expect(row.state).toBe(standInState); continue; }
+      expect([row.id, row.state, row.madeOf.by]).toEqual([row.id, builtState, register.scriptMade]);
+      expect(row.madeOf.script).toEqual(record.script);
+      expect(row.madeOf.files).toContain(modelFile);
+    }
     // Broken: a drawing that reads something besides the part, the tick and the world.
     let calls = 0;
     const drifting = (slot: AlligatorSlot, tick: number) => { calls += 1; return draw({ ...slot, animals: slot.animals.map((a) => ({ ...a, alongM: a.alongM + calls })) }, tick); };

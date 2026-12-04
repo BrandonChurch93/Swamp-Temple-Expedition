@@ -1,16 +1,21 @@
 // The landing (src/scenes/landing/): what it draws against world/layout.json, its floors from the boat to the
 // first run, the machete and the lantern at every state of the table (the hands draw them and take them), the cue of
-// the start of the walk set off once at the bow, and the same frame from the same tick.
+// the start of the walk set off once at the bow, the one flat boat (here on the way in, gone in the tick the
+// escape's folder has it at the foot of the flight, and neither place in sight from the walker's eyes at that
+// tick), and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
 import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
-import { gapTo } from '../../walk/geometry.ts';
-import { makeState, stillInputs } from '../../walk/state.ts';
+import { bottomOf, gapTo, topOf, turned } from '../../walk/geometry.ts';
+import { floorAt, makeState, stillInputs } from '../../walk/state.ts';
 import { step } from '../../walk/step.ts';
 import { actsIn, drawn, foundIn, handAt, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, SEED, sources, stateIn, tableIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, WorldState } from '../../walk/contract.ts';
-import { UNIT, boatFloor, bowPoint, type LandingBuild } from './system.ts';
+import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
+import { allStates } from '../../walk/table.ts';
+import type { Shape } from '../../walk/contract.ts';
+import { UNIT, boatFloor, boatHere, bowPoint, type LandingBuild, type LandingSlot } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
 /** The things the table has found here, each with the act that takes it and where a hand grips it (the hands' own measure). */
@@ -39,8 +44,8 @@ describe('the landing', () => {
     expect(tools.length).toBeGreaterThan(0);
     for (const stateId of wayStates()) {
       const state = stateIn(UNIT, stateId);
-      // The scene keeps nothing of them (the lead's ruling of 7:25 AM MT): its slot is the same in every state.
-      expect(state.slots[UNIT], stateId).toBeNull();
+      // The scene keeps nothing of them (the lead's ruling of 7:25 AM MT): its slot holds the table's state and no more.
+      expect(state.slots[UNIT], stateId).toEqual({ at: stateId });
       // The tools are the hands' to draw in every state (the lead's ruling 5): the scene draws neither.
       expect(toolsDrawn(state), stateId).toEqual([]);
       // The taking is the hands' act, by the hands' own measure (the lead's ruling of 6:01 AM MT): the scene hands over no shape for it.
@@ -53,7 +58,7 @@ describe('the landing', () => {
       expect(taken.ok, tool.id).toBe(true);
       const before = stateIn(UNIT, dock.at);
       const after = tick({ ...before, walker: { ...before.walker, table: taken.walker } }, stillInputs(world));
-      expect(after.slots[UNIT], tool.id).toBeNull();
+      expect(after.slots[UNIT], tool.id).toEqual({ at: taken.walker.at });
       expect(toolsDrawn(before)).toEqual([]);
       expect(toolsDrawn(after)).toEqual([]);
     }
@@ -98,6 +103,97 @@ describe('the landing', () => {
       tick(stateIn(UNIT, stateId), stillInputs(world), later);
       expect(mine(later), stateId).toEqual([]);
     }
+  });
+
+  // The one flat boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 12).
+  const boat = partOf(UNIT, thingOf(sources, UNIT, 'boat').name);
+  const waiting = waitingBoatOf(sources);
+  const here = (state: WorldState): number => standInsOf(drawn(UNIT, state)).filter((t) => t.part === boat).length;
+  const there = (state: WorldState): number => standInsOf(drawn(ESCAPE, state)).filter((t) => t.part === waiting.part).length;
+  const unitOfState = new Map(allStates(world.table).map((s) => [s.id, s.unit]));
+  /** The moment the boat leaves the landing, by the landing's own word: the first state of the route in which it is not here, and the state before it. */
+  const trigger = (() => {
+    const way = wayStates();
+    const to = way.findIndex((s) => !boatHere({ at: s }, world));
+    return { from: way[to - 1], to: way[to] };
+  })();
+
+  it('has the one flat boat in every state of the way in and none from the state the escape begins in: in each state one boat is drawn, here or at the foot of the flight, and the two switch in one tick', () => {
+    // The table's own moment (addendum 009, rule 12): the row that leads into the escape's area from outside it.
+    expect(unitOfState.get(trigger.from)).not.toBe(ESCAPE);
+    expect(unitOfState.get(trigger.to)).toBe(ESCAPE);
+    const way = wayStates();
+    for (const stateId of way) {
+      const state = stateIn(UNIT, stateId);
+      const left = way.indexOf(stateId) >= way.indexOf(trigger.to);
+      // A walk made at a state, at a preset or behind a set-back, has the boat where that state has it.
+      expect([here(state), there(state)], stateId).toEqual(left ? [0, 1] : [1, 0]);
+    }
+    // The tick the table takes the row: the tick before, the boat is here and not there; in that tick's own state, there and not here.
+    const before = stateIn(UNIT, trigger.from);
+    expect([here(before), there(before)]).toEqual([1, 0]);
+    const after = tick({ ...before, walker: { ...before.walker, table: tableIn(trigger.to) } }, stillInputs(world));
+    expect(after.tick).toBe(before.tick + 1);
+    expect((after.slots[UNIT] as LandingSlot).at).toBe(trigger.to);
+    expect([here(after), there(after)]).toEqual([0, 1]);
+  });
+
+  it('switches the boat out of the walker\'s sight: from his eyes wherever he can stand in the place he is in at that tick, every line to either boat is shut by a wall or a floor of the ground (the state the row is taken from has no place of its own: the test takes the altar\'s point, where that state is entered)', () => {
+    // Where he stands when the row is taken: the place of the state it is taken from, or, where that state has none
+    // of its own, the place of the last state before it on the way that has one (src/walk/WALK.md gives such a
+    // state "the same place" as the one before). His eyes: over every floor of that place, on a net of points across it.
+    const way = wayStates();
+    const stood = way.slice(0, way.indexOf(trigger.from) + 1).reverse().find((s) => world.ground.places.some((p) => p.state === s));
+    const places = world.ground.places.filter((p) => p.state === stood);
+    expect(places.length).toBeGreaterThan(0);
+    const eyeM = sources.config.walk.eyeHeightM;
+    const NET = 6;
+    const corners = (s: Shape, y: number[]): number[][] => {
+      const half = s.kind === 'box' ? [s.size[0] / 2, s.size[2] / 2] : [s.radiusM, s.radiusM];
+      const out: number[][] = y.map((h) => [s.centre[0], h, s.centre[2]]);
+      for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) for (const h of y) {
+        const [dx, dz] = turned(a * half[0], b * half[1], s.kind === 'box' ? s.turnYDeg : 0);
+        out.push([s.centre[0] + dx, h, s.centre[2] + dz]);
+      }
+      return out;
+    };
+    /** Whether the straight line from a to b passes through a box of the ground. */
+    const shutBy = (s: Shape, a: number[], b: number[]): boolean => {
+      if (s.kind !== 'box') return false;
+      const local = (p: number[]): number[] => { const [x, z] = turned(p[0] - s.centre[0], p[2] - s.centre[2], -s.turnYDeg); return [x, p[1] - s.centre[1], z]; };
+      const p = local(a); const q = local(b); let t0 = 0; let t1 = 1;
+      for (const i of [0, 1, 2]) {
+        const d = q[i] - p[i]; const h = s.size[i] / 2;
+        if (Math.abs(d) < 1e-12) { if (Math.abs(p[i]) > h) return false; continue; }
+        const u = (-h - p[i]) / d; const v = (h - p[i]) / d;
+        t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v));
+        if (t0 > t1) return false;
+      }
+      return true;
+    };
+    // What shuts a line of sight: the solids of the ground and its floors (a deck, a flight of steps, the slabs of a room), all but the boat's own floor.
+    const walls = [...world.ground.solids, ...world.ground.floors.filter((floor) => floor.id !== boat)].map((body) => body.shape);
+    const boats = [shapeOf(thingOf(sources, UNIT, 'boat')), shapeOf(waiting.solid)];
+    let lines = 0;
+    for (const place of places) {
+      if (place.shape.kind !== 'box') throw new Error('the place is no box');
+      const eyes: number[][] = [];
+      for (let i = 0; i <= NET; i++) for (let k = 0; k <= NET; k++) {
+        const [dx, dz] = turned((i / NET - 0.5) * place.shape.size[0], (k / NET - 0.5) * place.shape.size[2], place.shape.turnYDeg);
+        const x = place.shape.centre[0] + dx; const z = place.shape.centre[2] + dz; const floorY = floorAt(world.ground, x, z);
+        if (floorY !== null) eyes.push([x, floorY + eyeM, z]);
+      }
+      expect(eyes.length).toBeGreaterThan(NET);
+      for (const eye of eyes) {
+        for (const hull of boats) {
+          for (const point of corners(hull, [bottomOf(hull), topOf(hull)])) {
+            lines += 1;
+            expect(walls.some((wall) => shutBy(wall, eye, point)), `from ${eye.map((v) => v.toFixed(2))} to ${point.map((v) => v.toFixed(2))}`).toBe(true);
+          }
+        }
+      }
+    }
+    expect(lines).toBeGreaterThan(0);
   });
 
   it('draws the same frame from the same tick', () => {

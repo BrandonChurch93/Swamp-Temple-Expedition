@@ -31,7 +31,9 @@
 // A row reads as built only when the part is made by the method the kit plans for it (addendum 005, rule 54);
 // shapes and surfaces written in code that stand in a scene are staging, and their row reads as a stand-in
 // (rule 55). The register gives for each row what it is made of, so that a gate reads that and not the
-// mark alone (rule 56).
+// mark alone (rule 56). A built part rests on files that are on `main`: where the repo handed in says what
+// git tracks (`tracked`), a file of a built part that lies on the disk and is not tracked is a fault, and so
+// is a built part of which git gives no answer.
 
 const named = (v) => typeof v === 'string' && v.trim().length > 0;
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -68,6 +70,11 @@ export function statesOf(settings) {
 /** The state in which a part is a stand-in: the first of the config's (kit/03-METHOD.md gives it first). */
 export function standInState(settings) {
   return statesOf(settings)[0];
+}
+
+/** The state in which a part is built: the one whose ways of making hold the script's. */
+export function builtState(settings) {
+  return statesOf(settings).find((state) => settings.madeBy[state].includes(settings.scriptMade));
 }
 
 /** The folder of a unit, from the root of the repo, as the drawing contract has the three kinds. */
@@ -160,7 +167,8 @@ export function rowsOfRegister(register) {
 /**
  * Gathers every folder's list into the register.
  * `repo` gives the files: exists(path), isFolder(path), read(path) (text or null), sha256(path), folders(path)
- * (the names of the folders in a folder). `before` is the register as it stands (parsed), or null.
+ * (the names of the folders in a folder), and, where it can, tracked(path): true where git tracks the file,
+ * false where it does not, null where git gave no answer. `before` is the register as it stands (parsed), or null.
  * Returns { register, faults, waits }: `faults` fail the command, `waits` are units whose folder is not there yet.
  */
 export function gatherParts({ settings, repo, before = null, head = {} }) {
@@ -188,6 +196,13 @@ export function gatherParts({ settings, repo, before = null, head = {} }) {
       owner.set(row.id, file);
       const missing = row.madeOf.files.filter((path) => !repo.exists(path));
       if (missing.length) { faults.push(`${file}: part (${row.id}): its file is not in the repo: ${missing.join(', ')}`); continue; }
+      if (row.state === builtState(settings) && typeof repo.tracked === 'function') {
+        const answers = row.madeOf.files.map((path) => [path, repo.tracked(path)]);
+        const unknown = answers.filter(([, tracked]) => tracked !== true && tracked !== false).map(([path]) => path);
+        const loose = answers.filter(([, tracked]) => tracked === false).map(([path]) => path);
+        if (unknown.length) { faults.push(`${file}: part (${row.id}): it reads \`${row.state}\`, and git gave no answer on whether its files are tracked (addendum 005, rule 56): ${unknown.join(', ')}`); continue; }
+        if (loose.length) { faults.push(`${file}: part (${row.id}): it reads \`${row.state}\` and its file lies on the disk but is not tracked by git, so it is not on main (addendum 005, rule 56): ${loose.join(', ')}`); continue; }
+      }
       units[unit].parts.push(registerRow(row, unit, settings, repo, was.get(row.id)));
     }
   }
