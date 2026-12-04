@@ -490,7 +490,7 @@
     "mouthBack01": 0.58,
     "mouthEase": 1.6,
     "tuck01": 0.03,
-    "tuckShrink01": 0.8,
+    "tuckShrink01": 0.985,
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
     "toothGaps01": 0.25,
