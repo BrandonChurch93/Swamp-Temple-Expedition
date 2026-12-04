@@ -50,7 +50,7 @@ describe('the hands on a walker who stands at a place in plan', () => {
         if (floor === null) { expect(JSON.stringify(list)).toBe(JSON.stringify(own)); expect(drawing.stand(slot, w.world, standing)).toBeNull(); continue; }
         expect(faultsOf(list, units)).toEqual([]);
         expect(list.map((t) => (t.is === 'words' ? t.id : t.part))).toEqual(own.map((t) => (t.is === 'words' ? t.id : t.part)));
-        const body: Body = { feet: [x, floor, z], yawDeg };
+        const body: Body = { feet: [x, floor, z], yawDeg, eyesUpM: eye };
         const stands = drawing.stand(slot, w.world, standing);
         if (!stands) throw new Error(`${camera.scene}: a floor lies under the camera and no walker stands there.`);
         expect(stands.body).toEqual(body);

@@ -27,7 +27,7 @@ export function standingSlot(world: World, slot: HandsSlot, standing: Standing):
   const floor = floorAt(world.ground, standing.x, standing.z);
   if (floor === null) return null;
   const yawDeg = standing.yawDeg ?? 0;
-  const body: Body = { feet: [standing.x, floor, standing.z], yawDeg };
+  const body: Body = { feet: [standing.x, floor, standing.z], yawDeg, eyesUpM: world.sources.config.walk.eyeHeightM };
   const head: Pose = { p: [standing.x, floor + world.sources.config.walk.eyeHeightM, standing.z], q: quatOfYaw(yawDeg) };
   const engine = world.sources.config.engine;
   const hands = Object.fromEntries(HAND_NAMES.map((h) => [h, { ...slot.hands[h], pose: handAtRest(h, head, engine) }])) as HandsSlot['hands'];
