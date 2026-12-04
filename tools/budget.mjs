@@ -10,6 +10,9 @@
 //   --frame 45     the frame measured (default 45)
 // Its lines also go to out/work/budget/budget.log.
 //
+// The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
+// does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
+//
 // The page is handed in (`capture`: tools/lib/capture.mjs where it runs as a command), so that a test can stand a
 // page of its own behind the tool and see that the door of tools/lib/preset-core.mjs is taken at the load and behind
 // every frame: a page that draws the world at a preset that is not built, or with a hand at the head, measures nothing.
@@ -21,6 +24,7 @@ import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { readCodeHashes, readToolState } from './lib/record.mjs';
 import { budgetKey } from './lib/budget-core.mjs';
+import { captureOfHead } from './lib/site-head.mjs';
 
 const SIZES = [[1280, 720], [2720, 1530], [3840, 2160]];
 const TIERS = ['rough', 'preview', 'film'];
@@ -135,7 +139,7 @@ export async function runBudget({ flags, config = readConfig(), capture, say: te
 // Run as a command (not where a test imports it).
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   import('./lib/capture.mjs')
-    .then((capture) => runBudget({ flags: readFlags().flags, capture }))
+    .then((capture) => runBudget({ flags: readFlags().flags, capture: captureOfHead(capture) }))
     .catch((e) => {
       console.error(`budget: ${e.message}`);
       process.exit(1);

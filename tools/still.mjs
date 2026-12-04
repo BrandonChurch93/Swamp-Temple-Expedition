@@ -28,6 +28,9 @@
 // (`ofState`); where it is not, the record, the file's name and the printed line all say that it is a working still.
 // `npm run compare` puts no such still beside a picture (tools/lib/judge-core.mjs, stillSays).
 //
+// The site is drawn only where dist/ was built from the tree's head: where the page names another commit than git
+// does, nothing is drawn and the two commits are named (tools/lib/site-head.mjs).
+//
 // With no --tier a still is drawn at the film tier and a frame at the preview tier; with no size, a still
 // at formats.sceneStill and a frame at formats.preview (kit/05-ARCHITECTURE.md, Recording and rendering).
 import { readFileSync } from 'node:fs';
@@ -38,6 +41,7 @@ import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { cameraLine, standInLine, thingsOf } from './lib/still-says.mjs';
 import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
+import { captureOfHead } from './lib/site-head.mjs';
 
 /** Every flag the tool reads. One that is not here is refused, never passed over. */
 export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
@@ -196,7 +200,7 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
 // Run as a command (not where a test imports it).
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   import('./lib/capture.mjs')
-    .then((capture) => runStill({ flags: readFlags().flags, capture }))
+    .then((capture) => runStill({ flags: readFlags().flags, capture: captureOfHead(capture) }))
     .catch((e) => {
       console.error(`still: ${e.message}`);
       process.exit(1);
