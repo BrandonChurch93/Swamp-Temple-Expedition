@@ -14,7 +14,7 @@
 import type { Floor, Shape, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { gapTo, inside, topOf } from './geometry.ts';
-import { makeState, setBackPresets, stepState, stillInputs } from './state.ts';
+import { makeState, setBackPresets, stepState, stillInputs, type Put } from './state.ts';
 import { allStates } from './table.ts';
 
 /** A hair, in metres, for the sums of the floats. */
@@ -109,17 +109,19 @@ export interface Animal {
 }
 
 export type FreeGait = 'walk' | 'run';
-export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 'press';
+export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 'press' | 'off';
 
 /** One free walker's list: where he is made, and his inputs tick by tick from there. */
 export interface FreeList {
   /** Said in a failing test: the group, the kind, the side where there is one, the gait and the tick of his first step down after the pass's start. */
   name: string;
-  group: 'pass' | 'crossing' | 'drop' | 'behind';
+  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape';
   kind: FreeKind;
   gait: FreeGait;
   seed: number;
   preset: string;
+  /** Where he is made, where that is not the preset's place (./state.ts, makeState: the lists of the escape, ./boats.ts). */
+  put?: Put;
   inputs: TickInputs[];
   /** The tick his feet first stand on a dry tread of the way down, as the list was made; none where he never did. */
   firstDownTick: number | null;
@@ -254,7 +256,7 @@ function siteOf(world: World): Site {
 }
 
 /** A walker who is driven: every input he is given is kept. */
-class Driven {
+export class Driven {
   readonly inputs: TickInputs[] = [];
   firstDownTick: number | null = null;
   firstWetTick: number | null = null;
@@ -671,7 +673,7 @@ export function behindLists(world: World, of: Animal): FreeList[] {
 
 /** Plays a list in a world, from its preset and seed: the state after every tick is handed to `each`. */
 export function playFree(world: World, list: FreeList, each: (state: WorldState) => void): WorldState {
-  let state = makeState(world, list.seed, list.preset);
+  let state = makeState(world, list.seed, list.preset, list.put);
   each(state);
   for (const inputs of list.inputs) {
     state = stepState(world, state, inputs).state;
