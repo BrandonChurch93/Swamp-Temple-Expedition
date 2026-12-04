@@ -237,64 +237,64 @@
    },
    {
     "along": -0.14,
-    "halfWidth": 0.149,
-    "halfThick": 0.097,
+    "halfWidth": 0.145,
+    "halfThick": 0.094,
     "across": 0.001,
     "up": -0.001,
     "square": 2.3
    },
    {
     "along": -0.26,
-    "halfWidth": 0.145,
-    "halfThick": 0.101,
+    "halfWidth": 0.138,
+    "halfThick": 0.094,
     "across": 0.003,
     "up": -0.005,
     "square": 2.25
    },
    {
     "along": -0.45,
-    "halfWidth": 0.159,
-    "halfThick": 0.123,
+    "halfWidth": 0.146,
+    "halfThick": 0.108,
     "across": 0.009,
     "up": -0.017,
     "square": 2.2
    },
    {
     "along": -0.67,
-    "halfWidth": 0.1975,
-    "halfThick": 0.16,
+    "halfWidth": 0.178,
+    "halfThick": 0.138,
     "across": 0.0075,
     "up": -0.03,
     "square": 2.12
    },
    {
     "along": -0.89,
-    "halfWidth": 0.24,
-    "halfThick": 0.1985,
+    "halfWidth": 0.236,
+    "halfThick": 0.19,
     "across": -0.01,
     "up": -0.0335,
     "square": 2.06
    },
    {
     "along": -1.09,
-    "halfWidth": 0.262,
-    "halfThick": 0.219,
+    "halfWidth": 0.278,
+    "halfThick": 0.228,
     "across": -0.03,
     "up": -0.027,
     "square": 2.0
    },
    {
     "along": -1.28,
-    "halfWidth": 0.259,
-    "halfThick": 0.214,
+    "halfWidth": 0.275,
+    "halfThick": 0.222,
     "across": -0.041,
     "up": -0.018,
     "square": 2.0
    },
    {
     "along": -1.47,
-    "halfWidth": 0.2375,
-    "halfThick": 0.1935,
+    "halfWidth": 0.232,
+    "halfThick": 0.19,
     "across": -0.0375,
     "up": -0.0115,
     "square": 2.0
@@ -346,7 +346,8 @@
    "along": -1.55,
    "blend": 0.32,
    "note": "The elbow (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2): how far behind the wrist the joint between the forearm's bone and the upper arm's bone lies, on the arm's own middle line, in hand lengths (the arm's narrow place between its stations at -1.47 and -1.67; 0.279 m), and half the length over which the skin goes over from the one bone to the other. The builder's starting numbers. The skin and its stations are as they were: only the bones and the shares of the skin between them change. No action is in the file: the rig in code (src/hands/rig.ts) turns both bones from the state at each tick."
-  }
+  },
+  "shapeNote": "Hand take 34 (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3 (a): a wrist clearly narrower than the forearm's belly, the bone's edge along the outer side). The stations from 0.14 to 0.67 of a hand behind the wrist are narrower and thinner (the wrist's narrowest half width 0.138 where it was 0.145; at 0.45 behind 0.146 where it was 0.159; at 0.67 behind 0.178 where it was 0.1975), and the belly at 1.09 and 1.28 behind is fuller (half width 0.278 and 0.275 where they were 0.262 and 0.259): the belly is twice the wrist where it was 1.8 times. In detail.arm the bone's line down the little finger's side stands out as an edge (height 0.008) where it was a furrow, the end of that bone at the wrist is a form of its own, and the two bellies of muscle stand higher (0.028 and 0.024 where they were 0.02 and 0.018). The builder's numbers, by eye from the walker's eyes."
  },
  "fingers": {
   "thick01": 0.88,
@@ -435,7 +436,7 @@
   "thick01": 0.98,
   "square": 2.2,
   "rootInside": 0.03,
-  "bulge01": 0.07,
+  "bulge01": 0.035,
   "bulgeLong": 0.05,
   "capOfWidth01": 1.0,
   "blendOfWidth01": 0.9,
@@ -453,7 +454,7 @@
    0.2
   ],
   "rootAlongNote": "From where to where along the thumb's first bone, from its base (shares of the hand's length; behind the base is less than 0), the skin goes over from the palm to the thumb: long enough that the ball of the thumb turns with the thumb and the skin is not wrung in a short ring when the hand shuts (the lead's note n2000, point 2 (c)). The builder's number, by eye from the working renders.",
-  "knuckleNote": "Hand take 30 (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 1: the thumb's outer knuckle read pinched and lumpy where the thumb bends round the grip). The thumb's two outer joints swelled by 0.18 of its width over 0.028 of a hand, a knob; they now swell by bulge01 over bulgeLong, low and long. The skin went over from one bone to the next within half the thumb's width to each side of a joint, so a bend of 45 degrees wrung it; it now goes over within blendOfWidth01 of the width, as the fingers' skin does within theirs. The shut thumb's two bends are 38 and 31 degrees where they were 26 and 45: the bend is shared more evenly, so the outer joint is not the one sharp turn; the end still lies over the fingers round the grip."
+  "knuckleNote": "Hand take 30 (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 1: the thumb's outer knuckle read pinched and lumpy where the thumb bends round the grip). The thumb's two outer joints swelled by 0.18 of its width over 0.028 of a hand, a knob; they now swell by bulge01 over bulgeLong, low and long. The skin went over from one bone to the next within half the thumb's width to each side of a joint, so a bend of 45 degrees wrung it; it now goes over within blendOfWidth01 of the width, as the fingers' skin does within theirs. The shut thumb's two bends are 38 and 31 degrees where they were 26 and 45: the bend is shared more evenly, so the outer joint is not the one sharp turn; the end still lies over the fingers round the grip. Hand take 34 (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 5): bulge01 from 0.07 to 0.035, for the small rise that stood on top of the outer joint in take 33."
  },
  "blobs": [
   {
@@ -997,6 +998,19 @@
      "wide": 0.05
     },
     {
+     "name": "the end of the bone on the little finger's side",
+     "behind": [
+      0.1,
+      0.1
+     ],
+     "roundDeg": [
+      40,
+      40
+     ],
+     "height": 0.014,
+     "wide": 0.045
+    },
+    {
      "name": "the bone's line down the little finger's side, from the wrist to the elbow's point",
      "behind": [
       0.2,
@@ -1006,8 +1020,8 @@
       35,
       -25
      ],
-     "height": -0.005,
-     "wide": 0.035,
+     "height": 0.008,
+     "wide": 0.028,
      "fade01": 0.15
     },
     {
@@ -1034,7 +1048,7 @@
       150,
       125
      ],
-     "height": 0.02,
+     "height": 0.028,
      "wide": 0.14,
      "fade01": 0.3
     },
@@ -1048,7 +1062,7 @@
       290,
       280
      ],
-     "height": 0.018,
+     "height": 0.024,
      "wide": 0.15,
      "fade01": 0.3
     },
