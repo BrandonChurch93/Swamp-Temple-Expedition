@@ -581,7 +581,7 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     """One keeled scute: its base on the skin, its ridge along the body. front_tall01: how high the ridge's front end stands, of its rear end; left out, it is the crest's.
     outward: the scute stands out of the skin where it lies (a knob of the flank), not straight up as a plate of the back does."""
     knob = front_tall01 is not None  # a plate of the back; the crest of the tail keeps its leaning ridge
-    if front_tall01 is None: front_tall01 = SC['ridgeFrontTall01']
+    if front_tall01 is None: front_tall01 = SC.get('crestFrontTall01', SC['ridgeFrontTall01'])
     if pad_up01 is None: pad_up01 = SC['padUp01']
     sh.tag = 'scute'
     sh.bind = spine_weights(s)  # a plate is held whole as the skin under its middle is
@@ -598,8 +598,10 @@ def scute(sh, s, across01, long01, wide01, tall_m, front_tall01=None, pad_up01=N
     uvs = [body_uv(s0, theta(across01 - wide01 / 2)), body_uv(s0, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 + wide01 / 2)), body_uv(s1, theta(across01 - wide01 / 2))]
     base = [sh.point(c + sink, uv) for c, uv in zip(corners, uvs)]
     # The ridge leans back: low at the front, highest near the rear end, as a scute stands.
-    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeFrontAt01']) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, SC['ridgeFrontAt01']), theta(across01)))
-    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), SC['ridgeBackAt01']) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, SC['ridgeBackAt01']), theta(across01)))
+    # A blade of the tail's crest has places of its own for the two ends of its ridge (crestFrontAt01, crestBackAt01): its top end may stand past its foot's rear end, so that it leans.
+    front_at, back_at = (SC['ridgeFrontAt01'], SC['ridgeBackAt01']) if knob else (SC.get('crestFrontAt01', SC['ridgeFrontAt01']), SC.get('crestBackAt01', SC['ridgeBackAt01']))
+    front = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), front_at) + up * (tall_m * front_tall01), body_uv(lerp(s0, s1, front_at), theta(across01)))
+    back = sh.point(lerp(top_at(s0, across01), top_at(s1, across01), back_at) + up * (tall_m * (front_tall01 if knob else 1)), body_uv(lerp(s0, s1, back_at), theta(across01)))
     inside = middle + sink
     # The plate itself: a low slab on the skin, drawn in a little from its foot, and the keel stands on that.
     rise = up * (tall_m * pad_up01)
