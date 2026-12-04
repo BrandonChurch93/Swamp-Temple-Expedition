@@ -6,7 +6,7 @@ import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { gateOf, runGate, lastStateOf, worldDeterminismLine, WORLD_DETERMINISM_LINE, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
 import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
-import { folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
+import { ADDENDA, folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { judgedList, judgedSettings, judgedText } from '../../tools/lib/judged-core.mjs';
 import { sizeOfKey } from '../../tools/judged.mjs';
 
@@ -340,6 +340,63 @@ describe('every part registered', () => {
     const file = `${folderOfUnit(parts, unit)}/${parts.file}`;
     expect(lineOf(repo({ more: { [file]: JSON.stringify({ unit, parts: [partsRow(unit, { state: 'done' })] }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
     expect(lineOf(repo({ without: [file] }), line).status).toBe(FAIL);
+  });
+
+  // Addendum 012, rule 7: a row that carries the mark of an ended part is counted apart, and its mark is held to the rule.
+  describe('with a part that an addendum ended', () => {
+    const unit = parts.units[0];
+    const commit = 'abc1234';
+    const addendum = `${ADDENDA}/012-an-ended-part.md`;
+    const rule = 'Rule 7. A part that an addendum ends.\n\n- It ends the rows whose names begin "the web".\n';
+    const list = `${folderOfUnit(parts, unit)}/${parts.file}`;
+    const web = (more = {}) => partsRow(unit, { id: `${unit}.web`, name: `the web of ${unit}`, ...more });
+    const view = Object.keys(parts.views).find((id) => parts.views[id] === unit);
+    const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
+    const kept = `${parts.keptFolders[0]}/keep/${view}.json`;
+    const layout = JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [] }] });
+    /** The files of a repo whose first unit had a body and a web, and whose web is then ended; `git` answers as git would. */
+    function endedRepo({ more = {}, behind = [commit], three = { addendum: addendum.slice(ADDENDA.length + 1), rule: 7, commit } } = {}) {
+      const was = repo({ more: { [list]: JSON.stringify({ unit, parts: [partsRow(unit), web()] }) } });
+      const { [parts.register]: _first, ...before } = was.files;
+      const under = (files, path) => Object.keys(files).filter((f) => f.startsWith(`${path}/`));
+      const asRepo = (files) => ({
+        exists: (path) => typeof files[path] === 'string', isFolder: (path) => under(files, path).length > 0, read: (path) => files[path] ?? null, sha256: (path) => `sha-of:${files[path]}`,
+        folders: (path) => [...new Set(under(files, path).map((f) => f.slice(path.length + 1)).filter((f) => f.includes('/')).map((f) => f.split('/')[0]))].sort(),
+        trackedUnder: (folder) => under(files, folder), behindHead: (c) => behind.includes(c),
+      });
+      const first = gatherParts({ settings: parts, repo: asRepo(before), before: null }).register;
+      const now = { ...before, [addendum]: rule, [list]: JSON.stringify({ unit, parts: [partsRow(unit), web({ mark: parts.endedMark, ended: three })] }), [parts.layout]: layout, [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`]), ...more };
+      const register = registerText(gatherParts({ settings: parts, repo: asRepo(now), before: first }).register);
+      const gone = Object.keys(now).filter((f) => now[f] === undefined);
+      const ctx = repo({ more: Object.fromEntries(Object.entries({ ...now, [parts.register]: register }).filter(([, text]) => text !== undefined)), without: gone });
+      const tracked = Object.keys(ctx.files);
+      return { ...ctx, run: (cmd, args) => {
+        if (cmd !== 'git') return ctx.run(cmd, args);
+        ctx.ran.push([cmd, ...args].join(' '));
+        if (args[0] === 'ls-files') return { code: 0, out: tracked.map((f) => `${f}\0`).join('') };
+        if (args[0] === 'merge-base') return { code: behind.some((c) => args.includes(`${c}^{commit}`)) ? 0 : 1, out: '' };
+        return { code: 0, out: '' };
+      } };
+    }
+
+    it('passes and counts the ended row apart where a kept record of a still of its unit lists the stand-ins without it, and fails where none does', () => {
+      const got = lineOf(endedRepo(), line);
+      expect(got.status).toBe(PASS);
+      expect(got.evidence).toContain(`${parts.units.length} \`${standIn}\`, 0 \`${built}\`, 0 \`${fallback}\``);
+      expect(got.evidence).toContain(`1 row(s) carry the mark \`${parts.endedMark}\` and are counted apart`);
+      expect(got.evidence).toMatch(/holds none of them among the stand-ins it was drawn from \(addendum 012, rule 7\); the first: ended by rule 7 of /);
+      // UNKNOWN does not let the mark stand (the lead's rulings of Dec 3, 2026, 7:16 and 7:19 PM MT): no kept record, or a working still alone.
+      expect(lineOf(endedRepo({ more: { [kept]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: a record is missing: no kept record lists the stand-ins of/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.body`], { tick: 100, tickAsked: 100, ofState: false }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/a record is missing/) });
+      expect(lineOf(endedRepo({ more: { [kept]: record('2026-12-03T19:00:00.000Z', [`${unit}.web`]) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the newest kept record that lists the stand-ins of/) });
+    });
+
+    it('fails where the mark does not stand: no addendum, a commit not behind the head, the id still in the drawing', () => {
+      expect(lineOf(endedRepo({ more: { [addendum]: undefined } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/the mark `\w+` does not stand: the addendum it names/) });
+      expect(lineOf(endedRepo({ behind: [] }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the commit abc1234 is not one git knows/) });
+      expect(lineOf(endedRepo({ more: { [drawOf(unit)]: `things.push({ part: '${unit}.web' })` } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: its id still stands in 1 file/) });
+      expect(lineOf(endedRepo({ more: { [parts.layout]: JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [{ name: `the web of ${unit}`, shape: 'box', centre: [0, 1, 0], size: [1, 2, 1], turn_y_deg: 0 }] }] }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not stand: the layout still holds a solid of its name/) });
+    });
   });
 
   // The manager's ruling of Dec 3, 2026, 5:49 PM MT: a built row that holds by rule 54 and passes rule 56 may stand.

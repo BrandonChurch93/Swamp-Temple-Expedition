@@ -13,12 +13,20 @@
 //   npm run still -- --scene world --view boardwalk.look    a judged view of the world, one by one: the page draws it from
 //                                                           the view's camera in the state the view names (views.<view>.state
 //                                                           of the config); nothing is passed and nothing is loaded for it
+//   npm run still -- --scene world --view boardwalk.look --tick 479
+//                                                           the same view with the world stepped to that tick of the view's
+//                                                           own preset, in place of the tick its state names: a working still
+//                                                           for choosing a tick, never the judged one. Its record says so
+//                                                           (`tickAsked`, `ofState`) and its file's name carries the tick
 //
 // A place that is asked for (--preset, or the take of --take) is drawn only where the page says its preset is
 // built. Where it is not, no still is made: the tool prints the page's line of what the preset lacks and exits 1
 // (tools/lib/preset-core.mjs). --view and --frame alone draw the heavy test scene, flagged as the stand-in it is.
 // A view of the world is written only where the page's own record says the state it was drawn in: a view that
 // names no state, or a page built before the key, gives no still, the line of why, and exit 1.
+// A still with --tick is written only where the page's record says the tick asked for and whether it is the state's
+// (`ofState`); where it is not, the record, the file's name and the printed line all say that it is a working still.
+// `npm run compare` puts no such still beside a picture (tools/lib/judge-core.mjs, stillSays).
 //
 // With no --tier a still is drawn at the film tier and a frame at the preview tier; with no size, a still
 // at formats.sceneStill and a frame at formats.preview (kit/05-ARCHITECTURE.md, Recording and rendering).
@@ -27,10 +35,18 @@ import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
+import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
 
 /** Every flag the tool reads. One that is not here is refused, never passed over. */
-export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed'];
+export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
+
+/** The tick of --tick: a whole number of 0 or more, as a number (the page refuses a string). Throws on anything else. */
+function tickOf(word) {
+  const whole = typeof word === 'number' ? Number.isSafeInteger(word) && word >= 0 : typeof word === 'string' && /^\d+$/.test(word) && Number.isSafeInteger(Number(word));
+  if (!whole) throw new Error(`--tick takes a whole number of 0 or more, and was given ${word === true ? 'none' : JSON.stringify(word)}. Example: npm run still -- --scene world --view boardwalk.look --tick 479. Nothing was drawn.`);
+  return Number(word);
+}
 
 function sizeOf(config, flags, isFrame) {
   const named = {
@@ -56,18 +72,21 @@ function sizeOf(config, flags, isFrame) {
 export async function runStill({ flags, config = readConfig(), capture, say = console.log }) {
   const { drawFrame, drawStill, loadTake, openShowcase, recordOf, standInTake, writeOut } = capture;
   // A flag the tool does not know is refused before anything is drawn: a still is never made of something
-  // other than what was asked for. --tick is the one most likely asked: a view's tick is the config's alone.
+  // other than what was asked for.
   const unknown = Object.keys(flags).filter((name) => !FLAGS.includes(name));
-  if (unknown.length > 0) {
-    const tick = unknown.includes('tick') ? ' A view of the world is drawn at the tick its state names (views.<view>.state of the config), and a frame of a take at --frame: no still takes a tick.' : '';
-    throw new Error(`still does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${FLAGS.map((name) => `--${name}`).join(', ')}.${tick} Nothing was drawn.`);
-  }
+  if (unknown.length > 0) throw new Error(`still does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${FLAGS.map((name) => `--${name}`).join(', ')}. Nothing was drawn.`);
   const scene = typeof flags.scene === 'string' ? flags.scene : null;
   const preset = typeof flags.preset === 'string' ? flags.preset : null;
   if (flags.scene !== undefined && scene === null) throw new Error('--scene takes the name of a scene. Example: npm run still -- --scene world --preset landing');
   if (flags.preset !== undefined && preset === null) throw new Error('--preset takes the name of a preset. Example: npm run still -- --scene world --preset landing');
   if (preset !== null && typeof flags.take === 'string') throw new Error('--preset and --take are two ways to name a place: a take names its own preset. Give one of them.');
   if (preset !== null && flags.view) throw new Error('--preset and --view are two stills: the walker at a preset, or one view. Give one of them.');
+  // --tick: a view of the world at another tick of its own preset than the one its state names (the lead's
+  // rulings of 3:21 and 3:37 PM MT, Dec 3, 2026). The judged still is the one drawn without it.
+  const tickAsked = flags.tick !== undefined ? tickOf(flags.tick) : null;
+  if (tickAsked !== null && (typeof flags.view !== 'string' || preset !== null || flags.frame !== undefined || typeof flags.take === 'string')) {
+    throw new Error('--tick steps the world of a view to a tick: give it with --scene <scene> --view <view> alone. A frame of a take is named by --frame, and the walker at a preset by --preset with --frame. Nothing was drawn.');
+  }
   // A preset is drawn through a take: the walker put there, at rest. Without --frame it is the take's first frame.
   const isFrame = flags.frame !== undefined || preset !== null;
   if (!isFrame && !flags.view && !flags.pieces) throw new Error('Give --view <view>, --frame <index> or --scene <scene> --preset <preset> (or --pieces). Example: npm run still -- --view testscene --tier rough');
@@ -102,6 +121,10 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
         throw new Error(`--preset ${preset} puts the walker in the world, and the page ${scene !== null ? `draws the scene "${scene}", which no preset changes` : 'was not asked for the world'}. ${world?.state === false ? 'The page has no state of the world yet.' : how.length ? `Give --scene with it: the page reaches its scenes by ${how.join(', ')}.` : 'The page names no scene (info().world.reachedBy): its build is older than the drawing of the world.'}`);
       }
     }
+    if (tickAsked !== null && !drawsWorld) {
+      const how = Object.entries(world?.reachedBy ?? {}).map(([name, by]) => `${by} (${name})`);
+      throw new Error(`--tick ${tickAsked} steps the state of the world, and the page ${scene !== null ? `draws the scene "${scene}", which has no such state` : 'was not asked for the world'}. ${how.length ? `Give --scene with it: the page reaches its scenes by ${how.join(', ')}.` : 'The page names no scene (info().world.reachedBy): its build is older than the drawing of the world.'} Nothing was drawn.`);
+    }
     if (flags.pieces) {
       const doc = await session.page.evaluate(() => window.showcase.testscene.pieces());
       const piecesFile = writeOut(rootPath('out', 'work', 'testscene', 'pieces.json'), JSON.stringify(doc, null, 1) + '\n');
@@ -126,16 +149,19 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       drawn.take = loaded;
       name = preset !== null ? `${scene ?? loaded.scene ?? 'scene'}-${preset.replace(/[^\w.-]+/g, '-')}${index ? `-frame-${String(index).padStart(5, '0')}` : ''}` : `frame-${String(index).padStart(5, '0')}`;
     } else {
-      drawn = await drawStill(session, { view: flags.view, tier, width, height, diagnostic });
-      // Of the world, a view is kept only in the state it names: read from the page's record before anything is written.
-      if (drawsWorld) view = viewStill(drawn.record, flags.view);
-      name = `view-${flags.view}`;
+      // The tick is handed on only where one was asked: without it the page is asked exactly as before.
+      drawn = await drawStill(session, { view: flags.view, tier, width, height, diagnostic, ...(tickAsked !== null ? { tick: tickAsked } : {}) });
+      // Of the world, a view is kept only in the state it names, or at the tick asked for and said so: read from
+      // the page's record before anything is written.
+      if (drawsWorld) view = viewStill(drawn.record, flags.view, { tickAsked });
+      // A still with a tick asked never takes the name of the judged one.
+      name = `view-${flags.view}${tickAsked !== null ? tickWord(tickAsked) : ''}`;
     }
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
     const record = recordOf(session, {
-      what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? 'one view of the world, in the state the view names' : 'one view',
+      what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? (view.ofState ? 'one view of the world, in the state the view names' : 'one view of the world at a tick asked for, NOT the state the view names: a working still, never the judged one') : 'one view',
       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null, view,
@@ -145,7 +171,9 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
     say(`still: ${relative(rootPath(), to)}`);
     const handed = `${world?.drawings?.length ?? 0} drawings handed in${(world?.drawings?.length ?? 0) ? `: ${world.drawings.join(', ')}` : ''}`;
-    if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}; ${view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)'}; ${handed}`);
+    const cameraSays = view ? (view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)') : '';
+    if (view && !view.ofState) say(`  the world, the view ${view.id} at tick ${view.tick}, the tick asked for: NOT the state the view names, which is the preset ${view.state.preset} at tick ${view.state.tick}. A working still, never the judged one: compare puts it beside no picture. The preset ${view.state.preset} with the config's seed and no inputs; ${cameraSays}; ${handed}`);
+    else if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}${view.tickAsked !== null ? ', which is the tick asked for' : ''}; ${view.camera ? `from the camera of ${view.camera.key} in area ${view.camera.area}` : 'from the walker\'s eyes (the page has no camera for this view)'}; ${handed}`);
     else if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${handed}`);
     say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
     say(`  sha256 ${drawn.sha256}`);
