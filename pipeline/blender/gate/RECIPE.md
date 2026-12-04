@@ -77,4 +77,5 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 - Script `pipeline/blender/gate/stone.py` with `pipeline/blender/gate/stone-shapes.json` on the branch `agent/scenes-far-bake` at `71a31a40`; it runs the hall of roots' script (`pipeline/blender/roots/build.py`) as the unit `gate` with the gate's shapes file. Run: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder>`; it writes one file a thing and a `models.json`, and the same under `rough/`.
 - It reads `world/layout.json` and `config/showcase.json` by code and no picture. Each thing the shapes file names (`only`) is laid of blocks inside its own box; the hall's files come out of the same script byte for byte as before (MEASURED: 46 of 46 hashes of each set).
 - The files lie under `public/models/gate/stone/`, apart from the dressing's table, and are read by `src/scenes/gate/stone.ts` through `units.gate.build.stone`.
-- Not made yet: ring reliefs, cap slabs, the round door, the vines, the water.
+- Ripple rings are cut into the base tier and the second tier, one set each side (`stone.faces`, `of.rings`).
+- Not made yet: cap slabs, the round door, the vines, the water.
