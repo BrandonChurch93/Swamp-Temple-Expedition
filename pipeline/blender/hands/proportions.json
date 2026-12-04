@@ -23,7 +23,60 @@
     "keep01": 0.02
    }
   },
-  "lighterNote": "The same hand as a lighter file for a tier of the page, by the tier's name (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 7): build.py --tier <name> folds the same skin down to this share of its triangles in place of keep01 and changes nothing else, so the bones, their turns open and shut and the grip are the full file's own (handin.py stops where they are not). A tier not named here is drawn from the full file. The build's starting number, set so that a page that is drawn by the processor alone draws the two hands at a tenth of the full file's triangles."
+  "lighterNote": "The same hand as a lighter file for a tier of the page, by the tier's name (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 7): build.py --tier <name> folds the same skin down to this share of its triangles in place of keep01 and changes nothing else, so the bones, their turns open and shut and the grip are the full file's own (handin.py stops where they are not). A tier not named here is drawn from the full file. The build's starting number, set so that a page that is drawn by the processor alone draws the two hands at a tenth of the full file's triangles.",
+  "unwrap": {
+   "note": "How the skin is laid out on its one sheet (build.py, unwrap): by angle on the fine skin, before the triangles are folded away, so every file of the hand lies on the same places. angleDeg is the angle past which two faces go to two islands; gap01 the room between islands, a share of the square; pack is how the islands are packed (by their own outlines); rimPx how far every place is drawn in from the sheet's rim, in the sheet's pixels. The arm behind fullTo (a share of the hand's length, behind the wrist) is drawn smaller for the laying out, down to less of its size from lessFrom on: the walker sees the hand and the forearm, so the square goes to them. cuts: where the skin is cut across for the laying out, each a share of the hand's length (behind the wrist is less than 0): the hand, then the arm length by length, so that no island is much longer than the hand and the square fills. The builder's numbers.",
+   "angleDeg": 66,
+   "gap01": 0.002,
+   "pack": "CONCAVE",
+   "rimPx": 4,
+   "fullTo": -2.0,
+   "lessFrom": -2.3,
+   "less": 0.35,
+   "cuts": [
+    -0.05,
+    -1.0,
+    -2.0,
+    -3.5
+   ]
+  },
+  "sheet": {
+   "note": "The skin's own sheet (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py alone (sheet) and read by the look by the material's name. Every length is in metres on the skin. height: the net of fine furrows (cells cellM wide, their furrows cellSoft of a cell wide, cell01 of the height), the wider lines (lineM, lineSoft, line01), the rest a fine unevenness grainM wide; bendM and bendByM bend the net so that no cell is regular. colour: the look's own two colours of the surface, the darker by furrow01 where the height is 0; patches patchM wide lean cooler or warmer by the two multipliers; marks markM apart, markShare of them drawn, each markSize of that wide, darken to markTone. The builder's starting numbers, by eye from the working renders.",
+   "sizePx": 1024,
+   "marginPx": 6,
+   "bendM": 0.004,
+   "bendByM": 0.0012,
+   "height": {
+    "cellM": 0.0022,
+    "cellSoft": 0.3,
+    "cell01": 0.4,
+    "lineM": 0.0065,
+    "lineSoft": 0.1,
+    "line01": 0.25,
+    "grainM": 0.0009
+   },
+   "colour": {
+    "furrow01": 0.25,
+    "patchM": 0.03,
+    "patchFrom": 0.3,
+    "patchTo": 0.7,
+    "cooler": [
+     0.97,
+     1.0,
+     1.0
+    ],
+    "warmer": [
+     1.08,
+     0.97,
+     0.93
+    ],
+    "markM": 0.006,
+    "markShare": 0.1,
+    "markSize": 0.22,
+    "markTone": 0.8
+   },
+   "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json"
+  }
  },
  "palm": {
   "end": 0.578,

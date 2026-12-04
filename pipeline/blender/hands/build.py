@@ -352,12 +352,120 @@ def thin(hand):
     bpy.ops.object.modifier_apply(modifier=d.name)
     for p in hand.data.polygons: p.use_smooth = True
 
+def filled(me):
+    """The share of the sheet's square the skin's faces fill, read from the mesh's own TEXCOORD_0."""
+    uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2)
+    me.calc_loop_triangles(); tri = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('loops', tri); tri = tri.reshape(-1, 3)
+    a, b, c = uv[tri[:, 0]], uv[tri[:, 1]], uv[tri[:, 2]]
+    return float(np.abs((b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])).sum() / 2), float(uv.min()), float(uv.max())
+
 def unwrap(hand):
-    """One TEXCOORD_0: the skin laid out by angle, each island whole."""
+    """One TEXCOORD_0: the skin laid out by angle, each island whole, on the fine skin before its triangles are
+    folded away, so that the full file and every lighter one lie on the same places of the one sheet. The arm
+    behind what the walker sees of it is drawn small for the laying out and set back after, so the square goes to
+    the hand and the forearm; the islands are then packed by their own outlines and drawn in from the rim."""
+    U = P['skin']['unwrap']; me = hand.data; n = len(me.vertices)
+    co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(n, 3); was = co.copy()
+    y0 = m(U['fullTo']); w = y0 - m(U['lessFrom']); a = U['less']; t = np.clip(y0 - co[:, 1], 0, None)
+    s = np.where(t < w, 1 - (1 - a) * t / w, a)
+    back = np.where(t < w, t - (1 - a) * t * t / (2 * w), w - (1 - a) * w / 2 + a * (t - w))
+    c = co[np.abs(co[:, 1] - y0) < w].mean(axis=0)
+    co[:, 0] = c[0] + (co[:, 0] - c[0]) * s; co[:, 2] = c[2] + (co[:, 2] - c[2]) * s; co[:, 1] = np.where(t > 0, y0 - back, co[:, 1])
+    me.vertices.foreach_set('co', co.ravel()); me.update()
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
+    if not me.uv_layers: me.uv_layers.new(name='UVMap')
+    # The skin is laid out length by length (the hand, then the arm in the lengths cuts names), so that no island is much longer than the hand.
+    faces = len(me.polygons); mid = np.empty(faces * 3, np.float32); me.polygons.foreach_get('center', mid); along = mid.reshape(faces, 3)[:, 1]
+    total = np.empty(faces, np.int32); me.polygons.foreach_get('loop_total', total); corner = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', corner)
+    ends = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', ends); ends = ends.reshape(-1, 2)
+    edge = [float('inf')] + [float(was[:, 1].min()) - 1 if k is None else float(k) for k in [m(c) for c in U['cuts']] + [None]]
+    # the faces of a length are found by where they lie on the skin itself, not where the far arm is drawn small
+    real = np.empty(faces * 3, np.float32)
+    me.vertices.foreach_set('co', was.ravel()); me.update(); me.polygons.foreach_get('center', real); real = real.reshape(faces, 3)[:, 1]
+    me.vertices.foreach_set('co', co.ravel()); me.update()
+    for hi, lo in zip(edge[:-1], edge[1:]):
+        pick = (real <= hi) & (real > lo)
+        if not pick.any(): continue
+        on = np.zeros(n, bool); on[corner[np.repeat(pick, total)]] = True
+        me.polygons.foreach_set('select', pick); me.vertices.foreach_set('select', on); me.edges.foreach_set('select', on[ends[:, 0]] & on[ends[:, 1]])
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE')
+        bpy.ops.uv.smart_project(angle_limit=rad(U['angleDeg']), island_margin=U['gap01'])
+        bpy.ops.object.mode_set(mode='OBJECT')
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=rad(P['skin'].get('unwrapAngleDeg', 66)), island_margin=0.003)
+    bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=U['gap01'], shape_method=U['pack'])
     bpy.ops.object.mode_set(mode='OBJECT')
+    me.vertices.foreach_set('co', was.ravel()); me.update()
+    rim = U['rimPx'] / P['skin']['sheet']['sizePx']        # every place is drawn in from the sheet's rim: a sheet is read with its far rim beside its near one
+    uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv)
+    me.uv_layers.active.data.foreach_set('uv', rim + uv * (1 - 2 * rim))
+    fill, lo, hi = filled(me)
+    return {'fill01': fill, 'least': lo, 'most': hi}
+
+def sheet(hand, folder):
+    """The skin's own sheet, made by rule and by this script alone: the colour of the skin and its height, each a
+    picture of the fine skin's own places (its TEXCOORD_0). Every mark is read at the place a point of the skin
+    has in the hand's own frame, in metres, so it runs on unbroken where two islands of the unwrapping meet. The
+    height: the fine net of furrows of bare skin, the wider lines across it, and a fine unevenness. The colour:
+    the look's own two colours of this surface (config/look.json, by the material's name), the darker in the
+    furrows, warmer and cooler in patches, with a few small darker marks."""
+    K = P['skin']['sheet']; px = int(flag('sheet-px', K['sizePx'])); sc = bpy.context.scene
+    own = json.load(open(os.path.join(ROOT, 'config', 'look.json')))['surfaces']['byName'][P['material']]
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.seed = 0
+    sc.render.threads_mode = 'FIXED'; sc.render.threads = 1
+    sc.render.bake.margin = K['marginPx']; sc.render.bake.use_clear = False
+    nt = hand.data.materials[0].node_tree; N = nt.nodes; link = nt.links.new; made = []
+    outn = N['Material Output']; was = outn.inputs['Surface'].links[0].from_socket
+    def node(kind, **kw):
+        n = N.new(kind); made.append(n)
+        for k, v in kw.items(): setattr(n, k, v)
+        return n
+    def put(sock, x):
+        if hasattr(x, 'is_output'): link(x, sock)
+        elif isinstance(x, (int, float)): sock.default_value = x
+        else: sock.default_value = (*x, 1)
+    def calc(op, *xs):
+        n = node('ShaderNodeMath', operation=op)
+        for i, x in enumerate(xs): put(n.inputs[i], x)
+        return n.outputs[0]
+    def step(x, lo, hi):                                    # 0 up to lo, 1 from hi on, smooth between
+        n = node('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); put(n.inputs['Value'], x); n.inputs['From Min'].default_value = lo; n.inputs['From Max'].default_value = hi
+        return n.outputs['Result']
+    def mix(kind, f, a, b):
+        n = node('ShaderNodeMixRGB', blend_type=kind); put(n.inputs['Fac'], f); put(n.inputs['Color1'], a); put(n.inputs['Color2'], b)
+        return n.outputs[0]
+    def noise(sizeM, detail):
+        n = node('ShaderNodeTexNoise'); link(place, n.inputs['Vector']); n.inputs['Scale'].default_value = 1 / sizeM; n.inputs['Detail'].default_value = detail
+        return n
+    place = node('ShaderNodeTexCoord').outputs['Object']
+    bent = node('ShaderNodeVectorMath', operation='SCALE'); link(noise(K['bendM'], 2).outputs['Color'], bent.inputs[0]); bent.inputs['Scale'].default_value = K['bendByM']
+    moved = node('ShaderNodeVectorMath', operation='ADD'); link(place, moved.inputs[0]); link(bent.outputs[0], moved.inputs[1])
+    def net(cellM, soft):                                   # 0 in the furrows between cells this wide, 1 on the cells
+        v = node('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); link(moved.outputs[0], v.inputs['Vector']); v.inputs['Scale'].default_value = 1 / cellM
+        return step(v.outputs['Distance'], 0.0, soft)
+    H = K['height']
+    fine = net(H['cellM'], H['cellSoft']); wide = net(H['lineM'], H['lineSoft']); grain = noise(H['grainM'], 3).outputs[0]
+    height = calc('ADD', calc('ADD', calc('MULTIPLY', fine, H['cell01']), calc('MULTIPLY', wide, H['line01'])), calc('MULTIPLY', grain, 1 - H['cell01'] - H['line01']))
+    C = K['colour']
+    base = mix('MIX', calc('ADD', C['furrow01'], calc('MULTIPLY', height, 1 - C['furrow01'])), own['darkColour'], own['colour'])
+    patch = step(noise(C['patchM'], 2).outputs[0], C['patchFrom'], C['patchTo'])
+    toned = mix('MULTIPLY', 1.0, base, mix('MIX', patch, C['cooler'], C['warmer']))
+    spots = node('ShaderNodeTexVoronoi', feature='F1'); link(place, spots.inputs['Vector']); spots.inputs['Scale'].default_value = 1 / C['markM']
+    red = node('ShaderNodeSeparateColor'); link(spots.outputs['Color'], red.inputs[0])
+    mark = calc('MULTIPLY', calc('SUBTRACT', 1.0, step(spots.outputs['Distance'], C['markSize'] * 0.5, C['markSize'])), calc('GREATER_THAN', red.outputs[0], 1 - C['markShare']))
+    colour = mix('MULTIPLY', calc('MULTIPLY', mark, 1 - C['markTone']), toned, (C['markTone'],) * 3)
+    glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
+    bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
+    os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}
+    for kind, sock, space in (('colour', colour, 'sRGB'), ('height', height, 'Non-Color')):
+        img = bpy.data.images.new(P['material'] + '.' + kind, px, px, alpha=False); img.colorspace_settings.name = space
+        t = node('ShaderNodeTexImage'); t.image = img; N.active = t
+        link(sock, glow.inputs['Color']); bpy.ops.object.bake(type='EMIT')
+        file = '%s.%s.png' % (P['material'], kind); img.filepath_raw = os.path.join(os.path.abspath(folder), file); img.file_format = 'PNG'; img.save()
+        row[kind] = file; row['bytes'][kind] = os.path.getsize(img.filepath_raw)
+    link(was, outn.inputs['Surface'])
+    for n in made: N.remove(n)
+    return row
 
 def normal_map(hand, fine, folder):
     """The relief that folding the triangles away takes out of the skin, kept as a normal map inside the file: the
@@ -597,7 +705,9 @@ def main():
     fine = None
     if flag('normal-map') and flag('out'):       # a trial until the take is chosen: asked for by name, not made otherwise
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
-    thin(hand); unwrap(hand)
+    laid = unwrap(hand)
+    made_sheet = sheet(hand, flag('out')) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)
     mod = hand.modifiers.new('skeleton', 'ARMATURE'); mod.object = skeleton; hand.parent = skeleton
@@ -614,8 +724,10 @@ def main():
                       'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
     record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
     if made_normal: record['normalMap'] = made_normal
+    record['unwrap'] = dict(laid, note='TEXCOORD_0 as this file holds it: the share of the sheet\'s square its faces fill, and the least and the most of its places before the triangles were folded away.')
+    if made_sheet: record['sheet'] = made_sheet
     record['tone'] = dict(made_tone, note='As the bake made it on the fine skin, before its triangles were folded away; handin.py reads it back out of each file.')
-    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks', 'tone')}))
+    print('HAND', json.dumps({k: record[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks', 'tone', 'unwrap')}))
     print('POSES', json.dumps(record['poses']))
     shots = flag('render')
     if shots:

@@ -122,7 +122,38 @@ def lighter_in(hand, under, lighter):
         out[tier] = rows
     return out
 
-def hand_in(hand, root, under, models, lighter, branch, commit, was):
+SKIN_SHEETS = ('colour', 'height')     # the pictures of the skin's one sheet, as build.py names them in its record and as the look reads them
+OF_HAND = 'hand'                       # how a row of the folder's table says that it is the hands' own, so that a hand-in of the things keeps it
+
+def skin_sheet(hand, root, under, models, lighter, config):
+    """The skin's own sheet: its pictures to the folder of the hands' files, its row into that folder's table under
+    `maps` by the material's name, as the look reads sheets (src/world/maps.ts), and what the record says of it:
+    each picture's bytes and sha256, and how much of the sheet's square the faces of every file of the hand fill."""
+    right = json.load(open(os.path.join(hand, 'hand-right.nodes.json'))); row = right.get('sheet')
+    if not row: raise SystemExit('%s: the take of the hand holds no sheet of the skin (build.py writes it with the full file)' % hand)
+    folder = os.path.join(under, os.path.dirname(models['handRight']))
+    named = ((config.get('units', {}).get(right['unit']) or {}).get('build') or {}).get('models')
+    if not isinstance(named, str) or os.path.normpath(os.path.dirname(os.path.join(root, named))) != os.path.normpath(folder):
+        raise SystemExit('units.%s.build.models names %s, which is not a table in the folder of the hands\' files (%s)' % (right['unit'], named, folder))
+    if row['material'] not in json.load(open(os.path.join(root, 'config', 'look.json')))['surfaces']['byName']:
+        raise SystemExit('the skin is named %s, which config/look.json (surfaces.byName) does not hold' % row['material'])
+    path = os.path.join(root, named)
+    if not os.path.exists(path): raise SystemExit('%s: the table of the folder does not stand yet; the hand-in of the things writes it' % path)
+    files = {k: dict(put_sheet(os.path.join(hand, row[k]), os.path.join(folder, row[k])), file=row[k]) for k in SKIN_SHEETS}
+    fills = {}
+    for tier, under_take in [(None, hand)] + [(t, os.path.join(hand, t)) for t in lighter]:
+        for side, key in (('right', 'handRight'), ('left', 'handLeft')):
+            rec = json.load(open(os.path.join(under_take, 'hand-%s.nodes.json' % side)))
+            if 'unwrap' not in rec: raise SystemExit('%s: the record of the %s hand says nothing of its unwrapping' % (under_take, side))
+            (fills if tier is None else fills.setdefault(tier, {}))[key] = rec['unwrap']['fill01']
+    table = json.load(open(path))
+    table['maps'][row['material']] = dict({k: row[k] for k in SKIN_SHEETS}, sizePx=row['sizePx'], bytes={k: files[k]['bytes'] for k in SKIN_SHEETS},
+                                         wornBy=read_glb(os.path.join(hand, 'hand-right.glb'))['nodes'], of=OF_HAND, reads=row['reads'])
+    dump(table, path)
+    return {'material': row['material'], 'sizePx': row['sizePx'], 'files': files, 'fill01': fills,
+            'note': 'The skin\'s own sheet (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (b)): its colour and its height, made by rule by build.py with the full file, one sheet for every file of the two hands, which all lie on the same places of it. files: each picture as it lies in the folder of the hands\' files; its row stands in that folder\'s table under maps, by the material\'s name, and the look reads it there. fill01: the share of the sheet\'s square the faces of each file fill, as the bake measured it.'}
+
+def hand_in(hand, root, under, models, lighter, branch, commit, was, config):
     made = {'handRight': os.path.join(hand, 'hand-right.glb'), 'handLeft': os.path.join(hand, 'hand-left.glb')}
     files = {key: put(src, os.path.join(under, models[key])) for key, src in made.items() if key in models}
     r6 = lambda v: [round(float(x), 6) for x in v]
@@ -148,6 +179,7 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was):
             'tone': dict({key: tone_of(src, right['tone']['attribute']) for key, src in made.items() if key in models},
                          note='The skin\'s own tone as each full file holds it (the lead\'s ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file\'s bytes by the hand-in script. 1 leaves the surface\'s own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail\'s plate, the palm\'s side). The lighter files hold theirs under lighter.'),
             'hand': {k: right[k] for k in ('vertices', 'triangles', 'boxM', 'handBoxM', 'masks')}, 'bones': [b['name'] for b in right['bones']],
+            'skinSheet': skin_sheet(hand, root, under, models, lighter, config),
             'tools': was.get('tools', {})}
 
 def tools_in(tools, root, under, served, config, branch, commit):
@@ -172,13 +204,14 @@ def tools_in(tools, root, under, served, config, branch, commit):
         things[key] = seen
         rows.append({'thing': key, 'file': os.path.basename(models[key]), 'nodes': seen['nodes'], 'materials': seen['materials'],
                      'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
-    maps = {}; sheets = {}
+    maps = {}; sheets = {}; path = os.path.join(folder, table_name)
+    if os.path.exists(path): maps = {material: row for material, row in json.load(open(path)).get('maps', {}).items() if row.get('of') == OF_HAND}     # the hands' own row stays
     for material, row in rec['maps'].items():
         sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
         row = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']))
         maps[material] = row
     table = {'unit': rec['unit'],
-             'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too and wear no sheet.',
+             'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too: the row of their skin's sheet (of: hand) is written by the hand-in of the hands and kept by the hand-in of the things.',
              'frame': 'metres, +y up. The machete: its length along -z (the hand\'s forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file.',
              'parts': rows, 'maps': maps}
     dump(table, os.path.join(folder, table_name))
@@ -195,11 +228,13 @@ def main(hand, tools, root, served, branch, commit):
     hand = None if hand == '-' else hand; tools = None if tools == '-' else tools
     config = json.load(open(os.path.join(root, 'config', 'showcase.json'))); under = os.path.join(root, served)
     path = os.path.join(root, 'src', 'hands', 'model.json'); was = json.load(open(path)) if os.path.exists(path) else {}
-    record = hand_in(hand, root, under, config['hands']['build']['models'], config['hands']['build'].get('lighterModels', {}), branch, commit, was) if hand else was
+    record = hand_in(hand, root, under, config['hands']['build']['models'], config['hands']['build'].get('lighterModels', {}), branch, commit, was, config) if hand else was
     if not record: raise SystemExit('no record of the hands stands at %s, and no take of the hand was given' % path)
     record['note'] = NOTE
     if tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
+    elif record.get('tools', {}).get('table'):       # the table as it lies now, with the hands' row in it
+        record['tools']['table'].update(facts(os.path.join(root, record['tools']['table']['file'])))
     dump(record, path)
-    print('HANDIN', json.dumps({'files': record['files'], 'lighter': record.get('lighter', {}), 'tools': {k: record['tools'].get(k) for k in ('files', 'sheets', 'table')} if record.get('tools') else {}}))
+    print('HANDIN', json.dumps({'files': record['files'], 'lighter': record.get('lighter', {}), 'skinSheet': record.get('skinSheet', {}), 'tools': {k: record['tools'].get(k) for k in ('files', 'sheets', 'table')} if record.get('tools') else {}}))
 
 main(*sys.argv[1:7])
