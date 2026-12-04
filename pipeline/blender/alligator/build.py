@@ -797,7 +797,10 @@ def build():
         # The crest's teeth are smaller and more than the plates of the back: crestPerStep of them stand in one step of the back's rows.
         per = SC.get('crestPerStep', 1)
         for j in range(per):
-            for across in rows: scute(sh, s + step * ((j + 0.5) / per - 0.5), across, step * SC['long01'] / per, wide, tall, None, SC.get('crestPadUp01'))
+            # No comb of even triangles: each tooth of the crest is up to crestDiffer01 lower than its place gives, and as much shorter along.
+            for a, across in enumerate(rows):
+                less = 1 - SC.get('crestDiffer01', 0.0) * chance(i, a + 2 * j, 7)
+                scute(sh, s + step * ((j + 0.5) / per - 0.5), across, step * SC['long01'] / per * lerp(1, less, 0.5), wide, tall * less, None, SC.get('crestPadUp01'))
     # The knobs of the flank: under the plates of the back the skin of the flank carries rows of small low knobs, smaller row by row toward the belly,
     # each row set off against the one above it, here and there one missing. They stand out of the skin where they lie.
     FK = SC.get('flank')

@@ -54,8 +54,8 @@
     "scuteRoom01": 0.09,
     "noseRound01": 0.07,
     "noseSmall01": 0.55,
-    "tailTipTop01": 0.13,
-    "tailEase": 1.9,
+    "tailTipTop01": 0.09,
+    "tailEase": 1.1,
     "thinnest01": 0.02,
     "under01": [
       [
@@ -249,6 +249,8 @@
     "wide01": 0.92,
     "tall01": 0.052,
     "crestTall01": 0.1,
+    "crestDiffer01": 0.45,
+    "crestDifferNote": "The lead's eye of Dec 3, 2026, 9:48 PM MT: the tail was a long straight deep blade with a comb of even triangles; in T-F it tapers and curls. Each tooth of the crest is up to crestDiffer01 lower than its place gives. With it: body.tailEase 1.1 (was 1.9) and body.tailTipTop01 0.09 (was 0.13), so the tail's top falls evenly from the hips to the tip; and the tail's curve in the sheet's view (render.views.sheet.tailYawDeg) is stronger toward the tip. The builder's numbers, by eye beside T-F.",
     "crestPerStep": 1,
     "crestPerStepNote": "How many teeth of the tail's crest stand in one step of the back's rows: the sheet's crest is of many small teeth, smaller than the plates of the back. The build's starting number, by eye beside T-F.",
     "tipCrestTall01": 0.05,
@@ -483,9 +485,9 @@
         "backM": 12,
         "tailYawDeg": [
           -9,
-          -14,
-          -16,
-          -11
+          -15,
+          -20,
+          -22
         ],
         "tailYawNote": "The tail's curve in the sheet's view (the lead's note of Dec 3, 2026, 1:10 PM MT): each bone of the tail turned by so many degrees on the one before it, toward the eye of the view. A pose for the picture only: the file's tail lies straight on the solid's middle line, and the rig bends it in the world.",
         "headYawDeg": 14,
