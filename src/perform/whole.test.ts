@@ -12,6 +12,7 @@
 // Through each strike of the spider its body and its eyes stay in his frame (the lead's note of Dec 3, 2026, 10:04 AM MT).
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
 import { SPIDER } from '../creatures/spider/rig.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
@@ -248,13 +249,84 @@ function poolFaults(of: typeof world, watch: ReturnType<typeof poolWatch>): stri
 }
 const pool = poolWatch(world);
 
+/** The lead's note n2450 of Dec 4, 2026, 11:46 AM MT, point 3, in its own numbers: "it stands in the middle third of his view for 30 ticks at least before it goes under"; "His turn stays under 103.5 degrees a second". */
+const GLANCE_LEAST_TICKS = 30;
+const GLANCE_TURN_UNDER_DPS = 103.5;
+/**
+ * The watch of his glance from the boat (the lead's note n2450, point 3; addendum 009, rule 9: the two make off).
+ * In the states in which the boat carries him, from the first tick at which an alligator of the state has left its
+ * rest along its line and still shows: the nearer of those to his eyes at that tick is the one watched. At each
+ * tick from then to the end: whether it still makes off (it shows), whether it has begun to go under (it lies
+ * deeper than at its rest), whether its nose stands within the middle third of the frame drawn from his head, how
+ * fast his head turns, and whether what the last stop names stands in his frame.
+ */
+function glanceWatch(of: typeof world) {
+  type Row = { tick: number; shows: boolean; sinks: boolean; mid: boolean; dps: number; back: boolean };
+  const rows: Row[] = [];
+  const numbers = alligatorNumbers(of);
+  const carried = boarding(of.sources, of.table).carried;
+  let before: number[] | null = null;
+  let nearer = -1;
+  let restDeepM = 0;
+  return {
+    rows,
+    get line() { return nearer; },
+    see(_was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      const [qx, qy, qz, qw] = w.head.q;
+      const ahead = [-2 * (qx * qz + qw * qy), -2 * (qy * qz - qw * qx), -(1 - 2 * (qx * qx + qy * qy))];
+      const was = before;
+      before = ahead;
+      if (!carried.includes(w.table.at)) return;
+      const animals = (state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
+      if (nearer < 0) {
+        animals.forEach((animal, k) => {
+          if (!(animal.alongM > 0) || !shows(animal, numbers)) return;
+          const far = (one: typeof animal): number => Math.hypot(...noseOf(one, numbers).map((v, i) => v - w.head.p[i]));
+          if (nearer < 0 || far(animal) < far(animals[nearer])) nearer = k;
+        });
+        if (nearer < 0) return;
+        restDeepM = Math.min(...animals.map((animal) => animal.deepM));
+      }
+      const animal = animals[nearer];
+      const f = animal === undefined ? null : framed(of, w.head, noseOf(animal, numbers));
+      const dot = was === null ? 1 : Math.max(-1, Math.min(1, ahead[0] * was[0] + ahead[1] * was[1] + ahead[2] * was[2]));
+      rows.push({
+        tick: state.tick,
+        shows: animal !== undefined && shows(animal, numbers),
+        sinks: animal !== undefined && animal.deepM > restDeepM,
+        mid: f !== null && f.ahead && Math.abs(f.x) <= 1 / 3 && Math.abs(f.y) <= 1 / 3,
+        dps: (Math.acos(dot) * 180) / Math.PI / of.tickSeconds,
+        back: lookBack.at !== null && inFrame(framed(of, w.head, lookBack.at)),
+      });
+    },
+  };
+}
+/** What the watch of his glance holds against him, one line for each. */
+function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
+  const rows = watch.rows;
+  if (rows.length === 0) return ['no alligator makes off while the boat carries him'];
+  const out: string[] = [];
+  const off = rows.filter((row) => row.shows);
+  const mid = off.filter((row) => row.mid);
+  if (mid.length < GLANCE_LEAST_TICKS) out.push(`the nearer of the two stands in the middle third of his view at ${mid.length} of the ${off.length} ticks it makes off (from tick ${rows[0].tick}): under ${GLANCE_LEAST_TICKS}`);
+  const most = rows.reduce((a, b) => (b.dps > a.dps ? b : a));
+  const fast = rows.filter((row) => !(row.dps < GLANCE_TURN_UNDER_DPS));
+  if (fast.length > 0) out.push(`his head turns ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}: not under ${GLANCE_TURN_UNDER_DPS}, at ${fast.length} ticks`);
+  const after = rows.filter((row) => !row.shows);
+  if (after.length === 0) out.push('the take ends before the nearer of the two is under');
+  else if (!rows[rows.length - 1].back || after.filter((row) => row.back).length < GLANCE_LEAST_TICKS) out.push(`once it is under (tick ${after[0].tick}) he does not look back: what the last stop names stands in his view at ${after.filter((row) => row.back).length} of the ${after.length} ticks that follow${rows[rows.length - 1].back ? '' : ', and not at the last'}`);
+  return out;
+}
+const glance = glanceWatch(world);
+
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -606,6 +678,31 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('does not stand in the middle third of his view before his hand closes'))).toBe(true);
     expect(faults.some((line) => line.includes('degrees a second at tick'))).toBe(true);
     expect(faults.some((line) => line.includes('stands outside the middle third of his view'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('glances at the nearer of the two as they make off, from the boat (the lead\'s note n2450, point 3): while it makes off its nose stands within the middle third of his view for 30 ticks at least; his head turns under 103.5 degrees a second, to it and back; and once it is under he looks back at what the last stop names', () => {
+    const off = glance.rows.filter((row) => row.shows);
+    const mid = off.filter((row) => row.mid);
+    const most = glance.rows.reduce((a, b) => (b.dps > a.dps ? b : a));
+    const under = glance.rows.find((row) => !row.shows);
+    console.info(`the whole take: the two make off from tick ${glance.rows[0]?.tick}; the nearer (animal ${glance.line} of the state) is under at tick ${under?.tick}; its nose within the middle third of his view at ${mid.length} of ${off.length} ticks, ${mid[0]?.tick} to ${mid[mid.length - 1]?.tick}, ${mid.filter((row) => !row.sinks).length} of them before it begins to go under (tick ${off.find((row) => row.sinks)?.tick}); his fastest head turn from tick ${glance.rows[0]?.tick} on, ${most.dps.toFixed(1)} degrees a second at tick ${most.tick}; what the last stop names is back in his view from tick ${glance.rows.filter((row) => !row.shows && !row.back).pop()?.tick ?? under?.tick} on, to the last tick ${glance.rows[glance.rows.length - 1]?.tick}.`);
+    expect(glanceFaults(glance)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {
+    class Enough extends Error {}
+    const watch = glanceWatch(world);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (watch.rows.filter((row) => !row.shows && row.back).length >= GLANCE_LEAST_TICKS) throw new Enough();
+      }, (performer) => { performer.alligators = () => []; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = glanceFaults(watch);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('stands in the middle third of his view at 0 of the'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
