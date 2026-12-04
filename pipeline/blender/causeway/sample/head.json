@@ -1479,7 +1479,7 @@
    "v": [
     [
      46,
-     0.43,
+     0.355,
      6,
      0.27,
      12,
@@ -1494,7 +1494,7 @@
      0.05
     ]
    ],
-   "note": "Starting number, STATED: read from the sheet by eye and held beside it. The ferns, a clump each: where round the head in degrees (as rootsOpen counts them: 0 the middle of the face, toward the left of the head), where up the head (a share of its height), how many fronds, the length of a frond in metres, the pairs of leaflets on a frond at the heaviest tier, the longest leaflet in metres. On T-G one clump hangs at the cheek beside the thick root and a smaller one above it toward the ear. Since v73 the clumps are the sheet's size, MEASURED on the sheet by code (its green pixels gathered in clusters, the stone's 1064 rows taken as the layout's height): the clump at the cheek 0.38 m wide and 0.32 m tall, the smaller one 0.27 m by 0.18 m; the model's of v72, MEASURED in its file: 0.47 m wide, 0.24 m tall and standing 0.31 m out of the skin, 0.30 m by 0.17 m the smaller one. A frond is about half a clump's width (before: [[54, 0.43, 7, 0.33, 14, 0.09], [70, 0.53, 5, 0.22, 10, 0.065]]). Since v74 the fronds are 0.27 m and 0.17 m and the clump at the cheek roots at 46 degrees, on the stone before the thick root, as on the sheet: v73's clumps, MEASURED in its file, were under the sheet's (0.31 m wide and 0.22 m tall; 0.27 m by 0.15 m), and at 54 degrees the clump rooted on the thick root down the temple and stood half behind it (before: [[54, 0.43, 6, 0.21, 12, 0.06], [70, 0.53, 4, 0.15, 9, 0.045]])."
+   "note": "Starting number, STATED: read from the sheet by eye and held beside it. The ferns, a clump each: where round the head in degrees (as rootsOpen counts them: 0 the middle of the face, toward the left of the head), where up the head (a share of its height), how many fronds, the length of a frond in metres, the pairs of leaflets on a frond at the heaviest tier, the longest leaflet in metres. On T-G one clump hangs at the cheek beside the thick root and a smaller one above it toward the ear. Since v73 the clumps are the sheet's size, MEASURED on the sheet by code (its green pixels gathered in clusters, the stone's 1064 rows taken as the layout's height): the clump at the cheek 0.38 m wide and 0.32 m tall, the smaller one 0.27 m by 0.18 m; the model's of v72, MEASURED in its file: 0.47 m wide, 0.24 m tall and standing 0.31 m out of the skin, 0.30 m by 0.17 m the smaller one. A frond is about half a clump's width (before: [[54, 0.43, 7, 0.33, 14, 0.09], [70, 0.53, 5, 0.22, 10, 0.065]]). Since v74 the fronds are 0.27 m and 0.17 m and the clump at the cheek roots at 46 degrees, on the stone before the thick root, as on the sheet: v73's clumps, MEASURED in its file, were under the sheet's (0.31 m wide and 0.22 m tall; 0.27 m by 0.15 m), and at 54 degrees the clump rooted on the thick root down the temple and stood half behind it (before: [[54, 0.43, 6, 0.21, 12, 0.06], [70, 0.53, 4, 0.15, 9, 0.045]]). Since v76 the clump at the cheek begins lower (0.355 of the height; before: 0.43): MEASURED on the sheet by code, its clump spans 0.33 to 0.45 of the stone's height, and v75's, MEASURED in its file, 0.41 to 0.52."
   },
   "fernFanDeg": {
    "v": 80,
