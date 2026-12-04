@@ -6,16 +6,18 @@
 // boards, the boat's edge is shut to the water on every side, for the whole ride out."
 //
 // A list of the landing is made at the preset of the table's first unit, as every walk begins. A list of the
-// escape is made where the way out leaves the land for the boat, with the table in the state he boards it from
-// and every system made to fit that state (./state.ts, makeState, `put`): following the performer's list there
-// would give each list his whole walk to play first. Whose the boarding is, and the boat's line, are the escape's
+// escape follows the performer's list to a tick and leaves it there (rule 4; the lead's ruling of Dec 4, 2026,
+// 12:39 AM MT): the last tick at which he stands on the land in the state he boards the boat from, before he
+// goes down the flight (`leavesHere`). No free walker comes there from a preset: the logs of the way out are in
+// his way. The following is one, shared: the caller follows his list once and hands in the state at that tick,
+// and each list names the tick. Whose the boarding is, and the boat's line, are the escape's
 // folder's: both are handed in (Ride), and nothing here reads a slot of another folder.
 //
 // Every number is read from the config, the layout and the state.
 import type { Floor, Shape, World, WorldState } from './contract.ts';
 import { Driven, freeFigures, type FreeList } from './free.ts';
 import { inside, topOf, turned } from './geometry.ts';
-import { makeState, movingOf, type Put } from './state.ts';
+import { makeState, movingOf } from './state.ts';
 import { allStates } from './table.ts';
 
 /** A hair, in metres, for the sums of the floats. */
@@ -44,8 +46,8 @@ export function waysOff(ahead: Plan): { name: string; way: Plan }[] {
   ];
 }
 
-function listOf(d: Driven, group: FreeList['group'], kind: FreeList['kind'], what: string, seed: number, preset: string, put?: Put): FreeList {
-  return { name: `${group}/${kind}/${what}`, group, kind, gait: 'walk', seed, preset, ...(put ? { put } : {}), inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick };
+function listOf(d: Driven, group: FreeList['group'], kind: FreeList['kind'], what: string, seed: number, preset: string, leavesAtTick?: number): FreeList {
+  return { name: `${group}/${kind}/${what}`, group, kind, gait: 'walk', seed, preset, ...(leavesAtTick === undefined ? {} : { leavesAtTick }), inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick };
 }
 
 /** How far a walker comes in the ticks he presses, at any gait: a place that far off is one he presses toward for the whole of them. */
@@ -127,6 +129,9 @@ export function boatLists(world: World): FreeList[] {
   return out;
 }
 
+/** The unit the performer's list begins in: the table's first. A list that leaves his list names it as its preset. */
+const firstUnit = (world: World): string => allStates(world.table).find((s) => s.id === world.table.first)?.unit ?? world.table.first;
+
 /** What the escape's folder hands in: the state he boards the boat from, the states in which it carries him, and the boat's line (world/layout.json). */
 export interface Ride {
   from: string;
@@ -134,8 +139,8 @@ export interface Ride {
   line: readonly (readonly number[])[];
 }
 
-/** Where a list of the escape is made, and the boat as it waits there. */
-export interface RideSite { unit: string; seed: number; put: Put; boat: Extract<Shape, { kind: 'box' }>; centre: Plan; ahead: Plan; endBy: Plan }
+/** Where the way out leaves the land for the boat (`land`, the last point of the path before it, and `onto`, the next, in it), and the boat as it waits there. */
+export interface RideSite { unit: string; seed: number; land: readonly number[]; onto: readonly number[]; boat: Extract<Shape, { kind: 'box' }>; centre: Plan; ahead: Plan; endBy: Plan }
 
 export function rideSite(world: World, ride: Ride): RideSite {
   const row = allStates(world.table).find((s) => s.id === ride.from);
@@ -149,32 +154,51 @@ export function rideSite(world: World, ride: Ride): RideSite {
     if (at < 1) throw new Error(`The boats' lists: no point of the path of \`${row.unit}\` lies in "${boat.name}" with a point before it.`);
     const [p, faces] = [area.path[at - 1].p, area.path[at].p];
     return {
-      unit: row.unit, seed: world.sources.config.seed, put: { state: ride.from, p: [p[0], p[1], p[2]], faces: [faces[0], faces[1], faces[2]] },
+      unit: row.unit, seed: world.sources.config.seed, land: [p[0], p[1], p[2]], onto: [faces[0], faces[1], faces[2]],
       boat: shape, centre: [boat.centre[0], boat.centre[2]], ahead: [next[0] - start[0], next[2] - start[2]], endBy: [end[0] - start[0], end[2] - start[2]],
     };
   }
   throw new Error(`The boats' lists: no solid of \`${row.unit}\` in world/layout.json moves along the line handed in.`);
 }
 
-/** A walker made at the way's last point on land who has walked onto the boat: at the tick the table took the boarding. */
-function boarded(world: World, ride: Ride, site: RideSite): Driven {
-  const d = new Driven(world, makeState(world, site.seed, site.unit, site.put));
+/**
+ * Whether a list of the escape may leave the performer's list at a state of it: the table stands in the state he
+ * boards the boat from, and his feet stand on the ground no lower than the last point of the way on land. The
+ * lists leave at the last such tick of his list: the caller keeps the latest state for which this holds.
+ */
+export function leavesHere(world: World, ride: Ride, state: WorldState): boolean {
+  const [x, y, z] = state.walker.feet;
+  return state.walker.table.at === ride.from && y >= rideSite(world, ride).land[1] - EPS_M && deckUnder(world, state) === undefined
+    && world.ground.floors.some((f) => inside(f.shape, x, z) && Math.abs(topOf(f.shape) - y) <= EPS_M);
+}
+
+/** The state handed in, held to what a list of the escape leaves the performer's list at. */
+function left(world: World, ride: Ride, from: WorldState): WorldState {
+  if (!leavesHere(world, ride, from)) throw new Error(`The boats' lists: the state handed in (tick ${from.tick}, \`${from.walker.table.at}\`) is none a list of the escape leaves the performer's list at: the table in \`${ride.from}\`, his feet on the land before the flight.`);
+  return from;
+}
+
+/** A walker who leaves the performer's list on the land and has walked onto the boat: at the tick the table took the boarding. */
+function boarded(world: World, ride: Ride, site: RideSite, from: WorldState): Driven {
+  const d = new Driven(world, left(world, ride, from));
   const on = (x: Driven): boolean => ride.carried.includes(x.state.walker.table.at);
-  if (!d.to(site.centre, false, on) || !on(d)) throw new Error(`The boats' lists: a walker made in \`${ride.from}\` who walks to the middle of the boat does not board it (he stands in \`${d.state.walker.table.at}\` at tick ${d.state.tick}).`);
+  if (!d.to(site.centre, false, on) || !on(d)) throw new Error(`The boats' lists: a walker in \`${ride.from}\` who walks to the middle of the boat does not board it (he stands in \`${d.state.walker.table.at}\` at tick ${d.state.tick}).`);
   return d;
 }
 
 /**
  * The lists on the boat in the escape (rule 4): "lists that press off the boat on every side from the tick he
  * boards to the end of its `line`, with one that holds him in each corner for the whole ride." Each presses on
- * for the press of rule 4 once the boat lies at the end of its line.
+ * for the press of rule 4 once the boat lies at the end of its line. `from`: the state of the performer's list
+ * they leave it at (`leavesHere`).
  */
-export function rideLists(world: World, ride: Ride): FreeList[] {
+export function rideLists(world: World, ride: Ride, from: WorldState): FreeList[] {
   const figures = freeFigures(world);
   const site = rideSite(world, ride);
+  const first = firstUnit(world);
   const out: FreeList[] = [];
   for (const { name, way } of waysOff(site.ahead)) {
-    const d = boarded(world, ride, site);
+    const d = boarded(world, ride, site, from);
     let was: readonly number[] | null = null;
     // As long as the boat goes: until its floor lies where it lay a tick before.
     const most = figures.standTicks * figures.atLeast;
@@ -185,7 +209,7 @@ export function rideLists(world: World, ride: Ride): FreeList[] {
       return still || now === null;
     });
     pressWay(world, d, way, figures.pressTicks);
-    out.push(listOf(d, 'escape', 'press', `ride/${name}`, site.seed, site.unit, site.put));
+    out.push(listOf(d, 'escape', 'press', `ride/${name}`, site.seed, first, from.tick));
   }
   return out;
 }
@@ -195,12 +219,14 @@ export function rideLists(world: World, ride: Ride): FreeList[] {
  * boards, down to its last step." Each steps to one side of the way, a body's width clear of the boat's side,
  * goes down the flight beside the boat until something stops him, and presses on from there for the press of
  * rule 4: one of each side on down the flight, one of each side on to that side, away from the boat. None boards.
+ * `from`: the state of the performer's list they leave it at (`leavesHere`).
  */
-export function flightLists(world: World, ride: Ride): FreeList[] {
+export function flightLists(world: World, ride: Ride, from: WorldState): FreeList[] {
   const figures = freeFigures(world);
   const site = rideSite(world, ride);
   const far = farOf(world);
-  const [wx, wz] = [site.put.faces[0] - site.put.p[0], site.put.faces[2] - site.put.p[2]];
+  const [wx, wz] = [site.onto[0] - site.land[0], site.onto[2] - site.land[2]];
+  const first = firstUnit(world);
   const length = Math.hypot(wx, wz);
   const down: Plan = [wx / length, wz / length];
   const out: FreeList[] = [];
@@ -211,13 +237,13 @@ export function flightLists(world: World, ride: Ride): FreeList[] {
     const halfM = (Math.abs(side[0] * ux[0] + side[1] * ux[1]) * site.boat.size[0] + Math.abs(side[0] * uz[0] + side[1] * uz[1]) * site.boat.size[2]) / 2;
     const besideM = halfM + world.sources.config.walk.bodyWidthM;
     for (const [last, way] of [['down', down], ['side', side]] as const) {
-      const d = new Driven(world, makeState(world, site.seed, site.unit, site.put));
-      const beside: Plan = [site.put.p[0] + side[0] * besideM, site.put.p[2] + side[1] * besideM];
+      const d = new Driven(world, left(world, ride, from));
+      const beside: Plan = [site.land[0] + side[0] * besideM, site.land[2] + side[1] * besideM];
       if (!d.to(beside, false)) throw new Error(`The boats' lists: at the head of the flight a walker does not come ${besideM} m to the ${name} of the way (he stands at x ${d.state.walker.feet[0]}, z ${d.state.walker.feet[2]}).`);
       d.to([beside[0] + down[0] * far, beside[1] + down[1] * far], false);
       pressWay(world, d, way, figures.pressTicks);
       if (ride.carried.includes(d.state.walker.table.at)) throw new Error(`The boats' lists: a walker who goes down the flight on the ${name} of the boat boards it (tick ${d.state.tick}).`);
-      out.push(listOf(d, 'escape', 'press', `flight/${name}/${last}`, site.seed, site.unit, site.put));
+      out.push(listOf(d, 'escape', 'press', `flight/${name}/${last}`, site.seed, first, from.tick));
     }
   }
   return out;
