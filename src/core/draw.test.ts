@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import type { Pose as WalkPose, World } from '../walk/contract.ts';
-import { faultsOf, NO_TURN, standInsOf, turnAboutY, type DrawList, type FolderDrawing, type StandIn } from './draw.ts';
+import { faultsOf, NO_TURN, standInsOf, turnAboutY, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const units = Object.keys((readRawConfig(ROOT) as { units: Record<string, unknown> }).units);
@@ -97,6 +97,18 @@ describe('the drawing contract', () => {
       'thing 6 (small.idol): its model names no file',
       'thing 7: "sprite" is not a kind of thing of the contract',
     ]);
+  });
+
+  it('takes a line of words that says how long it has stood and in how many ticks it is gone, in whole ticks, and names one that says it otherwise', () => {
+    const line: DrawThing = { is: 'words', id: 'small.take', unit, text: 'Take the machete.', at: [0.5, 1.6, -1], letterHeightM: 0.05 };
+    expect(faultsOf([line], units)).toEqual([]);
+    expect(faultsOf([{ ...line, shownTicks: 0, goesInTicks: 0 }], units)).toEqual([]);
+    expect(faultsOf([{ ...line, shownTicks: 31, goesInTicks: 240 }], units)).toEqual([]);
+    for (const [name, ticks] of [['shownTicks', -1], ['shownTicks', 2.5], ['goesInTicks', Number.NaN], ['goesInTicks', '3']] as const) {
+      const faults = faultsOf([{ ...line, [name]: ticks } as never], units);
+      expect(faults.length).toBe(1);
+      expect(faults[0]).toContain(`its ${name} is not a whole number of ticks, 0 or more`);
+    }
   });
 
   it('takes a built model with a file for a tier beside its file, and names one whose files by tier are not a path under each name', () => {
