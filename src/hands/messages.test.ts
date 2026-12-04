@@ -13,7 +13,7 @@ import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
-import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsOf, type FarWords, type Message } from './messages.ts';
+import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsMade, wordsMadeTimes, wordsOf, type FarWords, type Message } from './messages.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import { before, foundRound, insideSolid, readPlace } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
@@ -970,5 +970,93 @@ describe('the words at the way forward that is shut', () => {
     for (const m of shutLines(w)) { clearOfSolids(w, m); expect(nearestOn(solid, m.at as Vec3).awayM).toBeGreaterThan(0); }
     const [low, high] = shutLines(w);
     apartInView(w, low, high);
+  });
+});
+
+describe('the words are made on a change only', () => {
+  // The lead's note n2550, point 3 (Dec 4, 2026): the words were made at every tick, a sixth of a step. They are
+  // made where something they hang on has changed, and handed back as they stood where nothing has; and what is
+  // handed back is, value for value, what making them anew gives.
+  it('are handed back as they stood while nothing they hang on changes, and are made anew when his eyes, a thing\'s place, a thing where it lies, a line of the tick before or the far words change', () => {
+    const w = dock(new Walk());
+    const tool = carried(w)[0];
+    letDown(w, 'main', tool.id);
+    w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
+    const numbers = w.world.table.numbers;
+    const lies = (w.hands.things[tool.id].pose as Pose).p;
+    // Far from the thing, so that its words show once more at reading distance: a line with a count of ticks.
+    const eyes: Vec3 = [lies[0], w.state.walker.head.p[1], lies[2] + numbers.dropFarM + numbers.readDistanceM];
+    const first = wordsOf(w.world, w.table, w.hands.things, eyes, [], {});
+    expect(first.far[tool.id]?.state).toBe('showing');
+    const made = (): number => wordsMadeTimes(w.world);
+    // The same once more: the same words, the very same, and nothing made.
+    let count = made();
+    expect(wordsOf(w.world, w.table, w.hands.things, eyes, [], {})).toBe(first);
+    expect(wordsOf(w.world, w.table, w.hands.things, [eyes[0], eyes[1], eyes[2]], [], {})).toBe(first);
+    expect(made()).toBe(count);
+    // Asked a second time in a tick is another asking: made, and kept beside the first.
+    const second = wordsOf(w.world, w.table, w.hands.things, eyes, first.messages, first.far, true);
+    expect(made()).toBe(count + 1);
+    expect(wordsOf(w.world, w.table, w.hands.things, eyes, first.messages, first.far, true)).toBe(second);
+    expect(wordsOf(w.world, w.table, w.hands.things, eyes, [], {})).toBe(first);
+    expect(made()).toBe(count + 1);
+    // Each thing they hang on, changed alone: made anew, and what comes is what making them gives.
+    const moved: Vec3 = [eyes[0] + numbers.readDistanceM / 100, eyes[1], eyes[2]];
+    const thingMoved = { ...w.hands.things, [tool.id]: { ...w.hands.things[tool.id], pose: { ...(w.hands.things[tool.id].pose as Pose), p: [lies[0] + numbers.readDistanceM / 100, lies[1], lies[2]] as Vec3 } } };
+    const taken = { ...w.table, tools: { ...w.table.tools, [tool.id]: 'hand' as const } };
+    const lineMoved = first.messages.map((m) => (m.id === `${tool.id}.dropped.far` ? { ...m, at: [(m.at as Vec3)[0], (m.at as Vec3)[1] + numbers.readDistanceM / 100, (m.at as Vec3)[2]] as Vec3 } : m));
+    const lineGone = first.messages.map((m) => (m.showing ? { ...m, showing: false } : m));
+    const farOn = { [tool.id]: { ...first.far[tool.id], ticksLeft: first.far[tool.id].ticksLeft - 1 } };
+    const changes: [string, Parameters<typeof wordsOf>][] = [
+      ['his eyes', [w.world, w.table, w.hands.things, moved, first.messages, first.far]],
+      ['where the thing lies', [w.world, w.table, thingMoved, eyes, first.messages, first.far]],
+      ['the thing in a hand', [w.world, taken, w.hands.things, eyes, first.messages, first.far]],
+      ['a line of the tick before, moved', [w.world, w.table, w.hands.things, eyes, lineMoved, first.far]],
+      ['the lines of the tick before, none showing', [w.world, w.table, w.hands.things, eyes, lineGone, first.far]],
+      ['the far words a tick on', [w.world, w.table, w.hands.things, eyes, first.messages, farOn]],
+    ];
+    for (const [what, args] of changes) {
+      // From the unchanged asking each time, so that the one change alone lies between the two.
+      const base = wordsOf(w.world, w.table, w.hands.things, eyes, first.messages, first.far);
+      expect(wordsOf(w.world, w.table, w.hands.things, eyes, first.messages, first.far), what).toBe(base);
+      count = made();
+      const got = wordsOf(...args);
+      expect(made(), `${what}: made anew`).toBe(count + 1);
+      expect(got, what).not.toBe(base);
+      expect(got, what).toEqual(wordsMade(...args));
+    }
+  });
+
+  it('are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives', () => {
+    const w = dock(new Walk());
+    const tool = carried(w)[0];
+    const sameAsMade = (was: Walk['hands'], what: string): void => {
+      // The tick's own asking once more, from the hands of the tick before: what the state holds is what making gives.
+      const made = wordsMade(w.world, w.table, w.hands.things, w.state.walker.head.p, was.messages, was.far);
+      expect(w.hands.messages, what).toEqual(made.messages);
+      expect(w.hands.far, what).toEqual(made.far);
+    };
+    // He stands: after the first tick of standing nothing changes, and nothing is made.
+    w.wait(2);
+    let count = wordsMadeTimes(w.world);
+    for (let i = 0; i < 20; i += 1) { const was = w.hands; w.tick(); sameAsMade(was, `standing, tick ${i}`); }
+    // sameAsMade makes them itself once a tick, in this test: beyond that, none.
+    expect(wordsMadeTimes(w.world) - count).toBe(20);
+    // A thing let down, its words due after messages.dropSeconds: he stands through it, then walks away from it.
+    letDown(w, 'main', tool.id);
+    for (let i = 0; i < ticksUntil(w.world, w.world.table.numbers.dropSeconds) + 2; i += 1) { const was = w.hands; w.tick(); sameAsMade(was, `the thing down, tick ${i}`); }
+    expect(message(w, `${tool.id}.dropped`).showing).toBe(true);
+    const feet = w.state.walker.feet;
+    const lies = (w.hands.things[tool.id].pose as Pose).p;
+    const far = w.world.table.numbers.dropFarM + w.world.table.numbers.readDistanceM;
+    const out = Math.hypot(feet[0] - lies[0], feet[2] - lies[2]) || 1;
+    const to: Vec3 = [lies[0] + ((feet[0] - lies[0]) / out) * far, feet[1], lies[2] + ((feet[2] - lies[2]) / out) * far];
+    count = wordsMadeTimes(w.world);
+    let ticks = 0;
+    let was = w.hands;
+    w.walkTo(to, (now) => { if (ticks > 0) sameAsMade(was, `walking, tick ${ticks}`); was = now.hands; ticks += 1; return ticks > 600; });
+    expect(ticks).toBeGreaterThan(20);
+    // As he walks his eyes move at every tick: the words are made at every tick, at the least (and once more by this test).
+    expect(wordsMadeTimes(w.world) - count).toBeGreaterThanOrEqual(2 * (ticks - 2));
   });
 });
