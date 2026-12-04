@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 226,
-    "built": 89,
+    "stand-in": 224,
+    "built": 91,
     "fallback": 0,
     "ended": 2
   },
@@ -2601,11 +2601,11 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
@@ -2664,11 +2664,11 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
@@ -2775,11 +2775,11 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
@@ -2830,11 +2830,11 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
@@ -2854,25 +2854,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "9210b685a45d166c449888a25380904f263f15d1",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
+              "path": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
+              "sha256": "a6fbf66f7490f1abcd47bfacf26cf483882e9fc8b1e433417163a86e5fce32ba"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
+              "sha256": "fd9a4b7d0df79cb96edcd505bd712f8e450c1b762925cb0787175157d3b6f27f"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
+              "sha256": "479ae14d6e0b58423aeeaf58b68b12fdc71e01173c637cc63c51fe47b238303c"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
+              "sha256": "2ef63f149b3b4f795f29b8fa3578592028d6c92b74911531256766ef0a4d8834"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2882,25 +2909,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "9210b685a45d166c449888a25380904f263f15d1",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
+              "path": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
+              "sha256": "2bed575d887002c33ef5bd923e1fcd08dd1a674d7d1c028ebba3d2380724218b"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
+              "sha256": "41c408081cf37c67d2894f786f503a6337162cbb07fb4183534314bc8c4234cc"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
+              "sha256": "cde2c5321c0978d62794e525e99b75312d32ebbe9557242a9d1b5b033d64ae80"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
+              "sha256": "653c93f6d1923ea2929291f743e71f02a800cbb5b22e48a30bc541515ec239f2"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "f1ceeda422da441d3bc56f92891bb010fd60226e1390c45a8ae71e0f1acda1b1"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "66f24b9df2117d8dd32405a049bf70e53395fc49ea5ce1dc1244621f1609c7c4"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },

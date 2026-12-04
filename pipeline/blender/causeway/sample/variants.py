@@ -4,10 +4,12 @@ of its own"). For every thing of world/layout.json that is of the sample head's 
 the sample head, this writes a data file: the sample head's own (head.json) with a few numbers drawn anew
 from a chance stream of that head's own, which is the config's seed and the head's name in the layout. How
 far each number may move stands in head.json under `numbers`, each with its name and its note. A thing the
-layout turns is left out and named (the bake's footing is not worked out for a turned head).
+layout turns is a fallen head: it gets a data file too, marked `lying`, with no lean (the bake makes its stone
+alone, by --lying: its footing is not worked out for a turned head).
 
 Run from the root of the repo: python3 pipeline/blender/causeway/sample/variants.py <folder for the data files>
-It prints, for each head, the file it wrote and the head's name in the layout, a tab between them.
+It prints, for each head, the file it wrote and the head's name in the layout, a tab between them, and
+`lying` after a third tab for a fallen head.
 Imports nothing of Blender."""
 import copy
 import hashlib
@@ -95,7 +97,14 @@ def main():
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"])
     for s in turned:
-        print("LEFT OUT, turned in the layout\t" + s["name"], file=sys.stderr)
+        d, said = variant(data, config["seed"], s["name"])
+        for of in (d, said):
+            of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
+        d["lying"] = said["lying"] = True
+        path = os.path.join(out, slug(s["name"]) + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print(path + "\t" + s["name"] + "\tlying")
 
 
 if __name__ == "__main__":

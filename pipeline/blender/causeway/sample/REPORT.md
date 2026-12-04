@@ -144,3 +144,56 @@ Written 2:46 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2
 - The plinth is a stand-in box; the band is not seen from the ruled place.
 - A second bake is not the same bytes (said in the recipe); the rough tier's texture total is UNKNOWN.
 - Disk: 1.3 GB free (95 percent used) on this machine, MEASURED 1:47 PM MT.
+
+## n2500 and n2510: the row of heads (Dec 4, 2:38 PM to 4:38 PM MT)
+
+What n2500 asked (point 2): "every head and plinth of the causeway gets a first built form from the one you have ... each with a break, lean and root run of its own, so that no two read as copies in the causeway's judged views. Their places come from world/layout.json, by code; the far ones may be lighter files." Point 3: "Then the plinths and the edges of the steps." n2510: v95 `a53ee1d8` is taken for batch 28 as it stands; build first in every four; the eye, the roots' wax and the band's courses wait for the pass after the row.
+
+### What stands
+
+- The three other upright heads, each a variant of the sample head by `variants.py` (its own seed, roots left out, turned and thickened, break of the band, spalls, lean), baked by the same script (`agent/hero-bake` `6f2fbf43`), placed by code on the foot of its own thing of the layout. Green by its four on `agent/hero` `71b10875` (four #43, alone, build first, 15:08:51 to 15:36:58 MT: 195 files; 2111 passed, 1 expected fail, 2 skipped; TEST, TSC, BUILD, DETERMINISM EXIT 0; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; hostcheck green). MEASURED from the files:
+- `Far left head (wrapped in roots)`, the tier `rough`: `public/models/causeway/far-left-head-wrapped-in-roots.rough.glb`, 2,018,252 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 10,737 triangles, pale-root-bark-of-the-temple-tree 8,204 triangles, fern 816 triangles.
+- `Far left head (wrapped in roots)`, the tier `preview`: `public/models/causeway/far-left-head-wrapped-in-roots.preview.glb`, 5,467,388 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 32,931 triangles, pale-root-bark-of-the-temple-tree 25,646 triangles, fern 1,184 triangles.
+- `Far right head (plain, brow band)`, the tier `rough`: `public/models/causeway/far-right-head-plain-brow-band.rough.glb`, 1,970,128 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 10,742 triangles, pale-root-bark-of-the-temple-tree 8,232 triangles, fern 816 triangles.
+- `Far right head (plain, brow band)`, the tier `preview`: `public/models/causeway/far-right-head-plain-brow-band.preview.glb`, 5,381,392 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 32,936 triangles, pale-root-bark-of-the-temple-tree 25,663 triangles, fern 1,184 triangles.
+- `Near right head (flat disc and fringe)`, the tier `rough`: `public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb`, 1,986,412 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 10,736 triangles, pale-root-bark-of-the-temple-tree 8,309 triangles, fern 816 triangles.
+- `Near right head (flat disc and fringe)`, the tier `preview`: `public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb`, 5,340,148 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 32,931 triangles, pale-root-bark-of-the-temple-tree 25,749 triangles, fern 1,184 triangles.
+- `Near right head (flat disc and fringe)`, the tier `film`: `public/models/causeway/near-right-head-flat-disc-and-fringe.glb`, 9,268,528 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 99,996 triangles, pale-root-bark-of-the-temple-tree 65,878 triangles, fern 1,184 triangles.
+- The two fallen heads: built as the stone alone, baked upright by the same script with `--lying` (`agent/hero-bake` `9210b685`), laid on its side by code in the layout's own box (turned as the layout turns it, the crown away from the path), never scaled; a rough and a preview file each, film draws the preview file. NOT green by a four when this file was written: the four on the commit that brings it is named in the mail.
+- `Fallen head in the water, left`, the tier `rough`: `public/models/causeway/fallen-head-in-the-water-left.rough.glb`, 753,868 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 10,735 triangles.
+- `Fallen head in the water, left`, the tier `preview`: `public/models/causeway/fallen-head-in-the-water-left.preview.glb`, 2,295,524 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 32,931 triangles.
+- `Fallen head in the water, right`, the tier `rough`: `public/models/causeway/fallen-head-in-the-water-right.rough.glb`, 764,516 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 10,739 triangles.
+- `Fallen head in the water, right`, the tier `preview`: `public/models/causeway/fallen-head-in-the-water-right.preview.glb`, 2,337,816 bytes (of 10,485,760); causeway-head-stone-pitted-with-lichen 32,934 triangles.
+- The plinths and the edges of the steps: NOT begun. They are stand-in boxes. This is the largest open piece of n2500.
+
+### The pictures (the page's own frames of the judged view `causeway.test`, preset causeway, tick 0; unmarked, beside `S04`)
+
+- `out/work/hero/mail/causeway-row-of-heads-take1-rough-beside-S04.jpg` (rough tier, drawn from `71b10875`; mailed 3:09 and 3:38 PM MT). Seen: two dark rooted heads at the frame's edges on grey plinth boxes, two small dark far heads with a trunk spike each, grey steps, deck and block. Against `S04`: its right head is `T-H`'s (flat disc and fringe); its far heads are pale in fog; it has two fallen heads in the water and wet dark steps with running water.
+- `out/work/hero/mail/causeway-row-of-heads-take2-fallen-rough-beside-S04.jpg` (rough tier, drawn from the working tree that this commit holds, 3:41 PM MT). Seen: as take 1; the two fallen heads lie low in the water behind the near plinths and are hidden or nearly hidden from this eye place by the steps and the plinth boxes. Against `S04`: its fallen heads lie in open water in the middle distance, tilted, half under, pale in fog. Mend next: the plinths and step edges, then how the fallen heads tilt.
+
+### The three largest gaps, by my own eye
+
+1. Every head is `T-G`'s form: the near right is not `T-H`'s disc and fringe, and the far right, which the layout names plain, has roots.
+2. Plinths and steps are grey boxes; the heads read as set on boxes, and the far heads as dark posts with a spike.
+3. The lean (1.2 to 2.1 degrees) barely reads and no head is mirrored, so the left pair and the right pair read alike in the judged view.
+
+### Two lines that read against each other
+
+- The brief: "the rest of `src/scenes/causeway/` and of `pipeline/blender/causeway/` is the build team's: touch nothing there". n2500, point 2: "From now the causeway is yours whole". I took n2500 (the newer word of the lead) and changed `src/scenes/causeway/draw.ts`, `causeway.test.ts` and rows of `parts.json` there. Named to the lead at 3:09 and 3:38 PM MT. Ruled by the lead in n2530, point 1: n2500 point 2 holds; the folder `src/scenes/causeway/` is this builder's to change.
+
+### Slips of this round, each mine
+
+23. After the memory cut of about 2:50 PM MT, three commands before the brief was read whole again.
+24. After the memory cut of about 2:59 PM MT, nine commands before the brief was read whole again (read 3:00 PM MT).
+25. `out/work/hero/row/bake_row.sh` was edited while two bakes ran under it: the logs of the near right head's rough bake and the far right head's preview bake were overwritten. Both files' sha256 equal their records (MEASURED), so the files are the ones recorded; their bake logs are lost.
+26. After the memory cut of about 3:11 PM MT, four read-only commands and one scratch file before the brief was read whole again (3:13 PM MT). The tenth time in two days.
+27. No push of `agent/hero` from 3:07 PM MT to the push that brings this file: four #43 ran until 3:37 PM MT and the head could not move under it.
+28. After the memory cut of about 3:40 PM MT, four steps (the wait for the bakes, the shipping and joining, the register with the folder's tests, the docs with a build and a rough still) before the brief was read whole again (3:42 PM MT). The eleventh time.
+
+### Open points, mine unless named
+
+- Every upright head has `T-G`'s form; none is carved from `T-H`. The far heads have no film file (film draws their preview file); no `--floors` thinning for the other heads.
+- The fallen heads: the stone alone; the moss and the wet are placed as for a head that stands (the bake does not know the water's line or which side is up); no root lies over them; the face looks flat along the causeway, not up; no film file.
+- The plinths (the layout: near 2.0 by 0.6 by 2.0 m, far 2.0 by 1.1 by 2.0 m) and the step edges: not begun.
+- The lead's three on v95 from the ruled close camera (n2510, point 3): the eye a dark shut hollow without carved lids and rings; the roots pale and smooth as wax; the band without courses, cracks and drips. For the pass after the row, the eye first.
+- No film frame of the judged view was drawn in this round unless named above.
