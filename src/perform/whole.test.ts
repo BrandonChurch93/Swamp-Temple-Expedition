@@ -24,7 +24,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { framed, inFrame, passFaults, passWatch, viewWatch, wayFaults, wayWatch } from './view.ts';
+import { framed, inFrame, passFaults, passWatch, viewWatch, wayFaults, waySpanFaults, wayWatch } from './view.ts';
 import { owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -338,6 +338,30 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('the water to his left'))).toBe(true);
     expect(faults.some((line) => line.includes('the water to his right'))).toBe(true);
     expect(faults.some((line) => line.includes('up at a trunk'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('holds no look beside the way on a near plain face, along the whole span of the look, on the walk up to the first vines he cuts (the lead\'s note n2340, point 4): where one comes into his view the look ends early or he turns to the next thing', () => {
+    for (const look of ways.looks.filter((l) => l.tick < cuts.passes[0].tick)) console.info(`the whole take: the look beside the way from tick ${look.tick} (${look.ticks} ticks, to his ${look.side}): a near plain face in his view at ${look.faceTicks} of its ticks.`);
+    expect(waySpanFaults(world, ways, cuts.passes[0].state, cuts.passes[0].tick)).toEqual([]);
+  });
+
+  it('a broken copy fails: where he takes no face beside the way for near and plain (performer.build.wayLookSolidMostShare01 at 1), a look that has one in his view is named, judged by the number of the config', () => {
+    class Enough extends Error {}
+    const config = world.sources.config as unknown as { performer: { build: Record<string, unknown> } };
+    const copy = { ...world, sources: { ...world.sources, config: { ...config, performer: { ...config.performer, build: { ...config.performer.build, wayLookSolidMostShare01: 1 } } } } } as unknown as typeof world;
+    // He walks by the copy; the watch judges by the world as it is.
+    const [passes, watch] = [passWatch(copy), wayWatch(world)];
+    try {
+      perform(copy, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        passes.see(was, inputs, state);
+        watch.see(was, inputs, state);
+        if (passes.passes.length > 0) throw new Enough();
+      });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = waySpanFaults(world, watch, passes.passes[0].state, passes.passes[0].tick);
+    expect(faults.some((line) => line.includes('has a near plain face in his view for'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
