@@ -6,8 +6,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2117156,
-   "sha256": "4159da78b1742dd531af1d164d7a54529f1deb1cb5b085503a0bb8346a8d7836",
+   "bytes": 2094284,
+   "sha256": "40d83a5988c15b63f3ab8238b2be946627ea2698522f0805d9497e28f354dd87",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -18,8 +18,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7984,
-     "points": 3851
+     "triangles": 7985,
+     "points": 3855
     },
     {
      "material": "fern",
@@ -34,8 +34,8 @@
      0.923
     ],
     [
-     0.8964,
-     -0.1822,
+     0.8961,
+     -0.1821,
      1.378
     ]
    ],
@@ -44,7 +44,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0,
+    -1.0052,
     -0.8725,
     -0.0
    ],
@@ -59,8 +59,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5884280,
-   "sha256": "746a7b40a69198bbf9b782884f9d44601d6aa36b439d33d7260afc04afb5a245",
+   "bytes": 5906664,
+   "sha256": "63458c04ee1ec1ee3223eeb7eed00dbccb2a8c41cf8b589d080384b6ddf6db48",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -72,7 +72,7 @@
     {
      "material": "pale-root-bark-of-the-temple-tree",
      "triangles": 24658,
-     "points": 12187
+     "points": 12191
     },
     {
      "material": "fern",
@@ -97,7 +97,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0,
+    -1.0052,
     -0.8725,
     -0.0
    ],
@@ -112,8 +112,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9824100,
-   "sha256": "3c0c9eff51ccae0dc4772e691436e1b1a60c070d2d81a32af85dfee45161b13a",
+   "bytes": 9809476,
+   "sha256": "3cf6e5d5e4364bfcb22bfe95f7dd84a3c966fccbde9d2aed2c0c82aeb0cbe053",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -124,8 +124,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 60916,
-     "points": 30316
+     "triangles": 60915,
+     "points": 30320
     },
     {
      "material": "fern",
@@ -150,7 +150,7 @@
    "voxelM": 0.007,
    "seed": 1936,
    "boxMin": [
-    -1.0,
+    -1.0052,
     -0.8725,
     -0.0
    ],

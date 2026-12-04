@@ -650,16 +650,16 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.1,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085)."
+   "v": 0.12,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1)."
   },
   "socketLowZ": {
    "v": 0.52,
    "note": "Starting number, STATED from the sheet by eye, held beside it. The height at which the eye's hollow has run out into the cheek."
   },
   "socketDepthM": {
-   "v": 0.195,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17)."
+   "v": 0.27,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The depth of the eye's hollow under the brow's edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the eye deeper under the brow (before: 0.17). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.195)."
   },
   "socketInnerSlope": {
    "v": 1.2,
@@ -701,10 +701,10 @@
   },
   "lidBallM": {
    "v": [
-    -0.03,
-    0.07
+    -0.06,
+    0.085
    ],
-   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the ball fuller between the lids (before: [-0.03, 0.04]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [-0.03, 0.055])."
+   "note": "Starting number, STATED from the sheet by eye, held beside it. The ball: its height at its rim, and how far its middle swells from there. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the ball fuller between the lids (before: [-0.03, 0.04]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [-0.03, 0.055]). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: [-0.03, 0.07])."
   },
   "noseRootDz": {
    "v": -0.03,
@@ -975,10 +975,10 @@
   },
   "lidRidgeM": {
    "v": [
-    0.07,
-    0.03
+    0.09,
+    0.04
    ],
-   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lids heavier (before: [0.046, 0.022]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.06, 0.03])."
+   "note": "Starting number. How far the fold of the lid stands out, in metres: over the eye, under the eye. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet: the lids heavier (before: [0.046, 0.022]). Since v79 for the lids (the lead's note of 9:48 PM MT, Dec 3, point 4), STATED by eye from the eye of T-G and of S04 held beside the page's frame from the candidate camera, unmarked: there the eye is a rounder, shorter mound under one heavy upper fold, about a quarter of the face's width across; v78's was a long flat almond, about a third of it (before: [0.06, 0.03]). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: [0.07, 0.03])."
   },
   "lidTurnM": {
    "v": 0.04,
@@ -993,9 +993,9 @@
     0.9,
     0.06,
     0.0,
-    0.03
+    0.05
    ],
-   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres."
+   "note": "Starting number. The deep inner corner of the eye: where it lies across the lid's half width (share), its radius in metres, its height over the eye's line in metres, its depth in metres. Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: [0.9, 0.06, 0.0, 0.03])."
   },
   "cheekFold": {
    "v": [
