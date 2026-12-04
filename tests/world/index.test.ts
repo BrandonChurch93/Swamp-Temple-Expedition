@@ -119,7 +119,11 @@ describe('the look\'s hook', () => {
     const at: [number, number, number] = [0.3, 1.1, 41.2];
     const lit = hook.lights(0, null, at);
     expect(Object.keys(lit)).toEqual([sun, sky, lantern]);
-    expect(lit[lantern]).toEqual({ kind: 'point', at, colour: lookFile.lightGroups[lantern].colour, strength: lookFile.lightGroups[lantern].strength, reachM: lookFile.lightGroups[lantern].reachM });
+    const leastM: number = lookFile.lightGroups[lantern].leastM;
+    expect(lit[lantern]).toEqual({ kind: 'point', at, colour: lookFile.lightGroups[lantern].colour, strength: lookFile.lightGroups[lantern].strength, reachM: lookFile.lightGroups[lantern].reachM, ...(leastM > 0 ? { leastM } : {}) });
+    // The least distance goes with it where the look file has one; with none the light is the one of before, with no key more.
+    expect(Object.keys(carriedLightOf({ ...look, lantern: { ...look.lantern, leastM: 0 } }, at))).toEqual(['kind', 'at', 'colour', 'strength', 'reachM']);
+    expect(carriedLightOf({ ...look, lantern: { ...look.lantern, leastM: 0.7 } }, at)).toEqual({ ...carriedLightOf({ ...look, lantern: { ...look.lantern, leastM: 0 } }, at), leastM: 0.7 });
     expect(lit[sun]).toBe(plain[sun]);
     expect(carriedLightOf(look, at)).toEqual(lit[lantern]);
     // The picture's field: a place of three numbers, or none.
@@ -418,6 +422,8 @@ describe('the masks of a surface', () => {
       m.onBeforeCompile(got as never, null as never);
       return got;
     };
+    // A look file with a least distance of the carried light compiles its own program: the key says so.
+    const least = look.lantern.leastM > 0 ? '-least' : '';
     const facts = { seed: config.seed, waterY: 0, pass };
     const carried = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 > 0);
     const standing = surfaceNames(look).filter((n) => look.surfaces.byName[n].carried01 === 0);
@@ -429,7 +435,7 @@ describe('the masks of a surface', () => {
       expect(got.vertexShader, n).toMatch(/vLookOwn = position \* vec3\(length\(modelMatrix\[0\]\.xyz\), length\(modelMatrix\[1\]\.xyz\), length\(modelMatrix\[2\]\.xyz\)\);/);
       expect(got.vertexShader, n).toMatch(/vLookGrain = normalize\(tangent\.xyz\);/);
       expect(got.fragmentShader, n).toMatch(/#define LOOK_OWN_SPACE/);
-      expect(m.customProgramCacheKey()).toBe('look-surface-tangent-own');
+      expect(m.customProgramCacheKey()).toBe(`look-surface-tangent-own${least}`);
     }
     // A standing shape: by the world. The same surface on a mesh that a skeleton bends: by the shape.
     const still = surfaceMaterial(standing[0], look, facts, 'tangent');
@@ -437,10 +443,10 @@ describe('the masks of a surface', () => {
     expect(stillGot.vertexShader).not.toMatch(/vLookOwn/);
     expect(stillGot.vertexShader).toMatch(/vLookGrain = normalize\(mat3\(modelMatrix\) \* tangent\.xyz\);/);
     expect(stillGot.fragmentShader).not.toMatch(/#define LOOK_OWN_SPACE/);
-    expect(still.customProgramCacheKey()).toBe('look-surface-tangent');
+    expect(still.customProgramCacheKey()).toBe(`look-surface-tangent${least}`);
     const bent = surfaceMaterial(standing[0], look, facts, 'tangent', null, true);
     expect(compiled(bent).fragmentShader).toMatch(/#define LOOK_OWN_SPACE/);
-    expect(bent.customProgramCacheKey()).toBe('look-surface-tangent-own');
+    expect(bent.customProgramCacheKey()).toBe(`look-surface-tangent-own${least}`);
     // The grain alone goes with the shape: the water line is still found by the place in the world, before the swap.
     const body = stillGot.fragmentShader;
     expect(body).toMatch(/#ifdef LOOK_OWN_SPACE\s*(\/\/[^\n]*\n\s*)*sfP = vLookOwn;\s*#endif/);
