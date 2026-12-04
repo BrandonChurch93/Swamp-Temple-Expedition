@@ -1282,6 +1282,7 @@ none
 - Dec 3, 2026, 9:29 PM MT: the manager, 9:24 PM MT (Calls by the manager): `LOOK` goes first for the roof tree's fork, the first split at y 6.85 to 7.0; built with the tree's next take.
 - Dec 3, 2026, 9:29 PM MT: seventeen pictures go with the status, each opened first (Latest pictures). Named from them: grey gaps in the hall's page trial, the alligator's head in large plates, the head's roots an even net.
 - Dec 3, 2026, 9:35 PM MT: compaction, the hundred-and-twenty-first. The check of the approved pictures passed, 26 of 26. Before this reading, a fault: note n2095 and status s2030 with seventeen files, sent 9:34 PM MT under guard 120.
+- Dec 3, 2026, 9:44 PM MT: compaction, the hundred-and-twenty-second. The check of the approved pictures passed, 26 of 26. Before this reading, a fault: one look at the code's log, and note n2100's script written, not run; nothing sent.
 
 ## From planning (Dec 1, 2026)
 
