@@ -252,10 +252,12 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const plant = name === limits.materials.plant;
       const row = record.meshes.find((m) => m.material === name);
       if (!row) { faults.push(`the record has no mesh of the material "${name}".`); continue; }
-      // the stone and the roots each carry a normal map baked to their own unwrap (the stone's marks, the roots' bark), so each needs tangents; the ferns carry none
-      const need = plant ? ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'] : ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', 'TANGENT'];
+      // the stone and the roots each carry a normal map baked to their own unwrap (the stone's marks, the roots' bark); the ferns carry none.
+      // No mesh carries TANGENT since run head.v89: the page draws a normal sheet from the unwrap and the normal alone (the recipe has the pair of frames that proves it), and its bytes went to the stone
+      const need = ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'];
       const missing = need.filter((k) => prim.attributes[k] === undefined);
       if (missing.length > 0) { faults.push(`the mesh of "${name}" has no ${missing.join(', ')}.`); continue; }
+      if (prim.attributes.TANGENT !== undefined) faults.push(`the mesh of "${name}" carries TANGENT: the page reads none, and the file holds none.`);
       if (!plant && material?.normalTexture === undefined) faults.push(`the mesh of "${name}" has no normal map bound in the file.`);
       const triangles = (json.accessors?.[prim.indices ?? -1]?.count ?? 0) / 3;
       if (triangles !== row.triangles) faults.push(`the mesh of "${name}" has ${triangles} triangles, its record ${row.triangles}.`);
@@ -379,9 +381,12 @@ export function tierFaults(
   keys: { solid: string; file: string; triangles: Record<string, number>; mapSide: Record<string, number> },
   tiers: readonly string[],
   full: string,
+  /** The split of a lighter tier is its own: of the config's triangles for the tier, less its ferns, its roots hold at least `leastShare` (head.json, `lighterRootShare`). */
+  split?: { roots: string; plant: string; leastShare: number },
 ): string[] {
   const faults: string[] = [];
   const count = (r: TierRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const of = (r: TierRecord, material: string): number => r.meshes.filter((m) => m.material === material).reduce((sum, m) => sum + m.triangles, 0);
   const files = new Set<string>();
   for (const tier of tiers) {
     const r = table.tiers[tier];
@@ -399,6 +404,10 @@ export function tierFaults(
     if (!(count(r) <= most)) faults.push(`the model of "${tier}" has ${count(r)} triangles, over the config's ${most}.`);
     const heaviest = table.tiers[full];
     if (heaviest && !(count(r) < count(heaviest))) faults.push(`the model of "${tier}" is no lighter than that of "${full}".`);
+    if (split) {
+      const least = Math.round((most - of(r, split.plant)) * split.leastShare);
+      if (!(of(r, split.roots) >= least)) faults.push(`the roots of "${tier}" have ${of(r, split.roots)} triangles, under their share of the tier (${least}).`);
+    }
   }
   for (const tier of Object.keys(table.tiers)) if (!tiers.includes(tier)) faults.push(`the table has a record for "${tier}", which is no tier of the config.`);
   return faults;
@@ -466,4 +475,55 @@ export function dataFaults(data: HeadData, unit: string, heightsInOrder: readonl
 /** The files, of those handed in by name and text, that import Blender's own module: none may lie on this branch. */
 export function blenderFaults(files: readonly { name: string; text: string }[]): string[] {
   return files.filter((f) => /^\s*(import|from)\s+bpy\b/m.test(f.text)).map((f) => `${f.name} imports bpy: such a file lives only on the bake branch.`);
+}
+
+/** What the bake recorded of thinning the triangles of the stone that no eye of the walker sees (the heaviest tier alone). */
+export interface UnseenRecord {
+  /** The sha256 of the table of the walk's ground that the bake read. */
+  floorsSha256: string;
+  eyePlaces: number; trianglesBefore: number; unseen: number;
+  /** The unseen triangles that share a point with a seen one (the ring, kept as it is), and those inside it that hold a point that may move. */
+  ringKept: number; thinnedFrom: number; gone: number;
+  nearestEyePlaceM: number;
+  /** Triangles in sight that the thinning moved, triangles of the ring that it moved, and triangles it brought into sight: the bake stops unless all are 0. */
+  seenTrianglesMoved: number; ringTrianglesMoved: number; cameIntoSight: number;
+}
+
+/**
+ * The walk's own ground as the bake reads it, as one line of text: the floors and the solids the walk makes of
+ * the layout, the height of the walker's eyes and the width of his body. The copy that lies beside the data
+ * file is this text; the bake names the copy it read by its sha256.
+ */
+export function groundText(ground: { floors: unknown; solids: unknown }, walk: { eyeHeightM: number; bodyWidthM: number }): string {
+  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors: ground.floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
+}
+
+/**
+ * What is wrong with the thinning of what no eye sees, as the table of the made models records it: the
+ * heaviest tier alone was thinned so; the bake read the table of the walk's ground that lies beside the data
+ * file (`committed`, with its sha256 `committedSha256`), and that table is what the walk makes of the layout
+ * today (`today`); no triangle in sight moved, none of the ring round them moved and none came into sight;
+ * what went lay inside the ring; and the stone of the file has the triangles that were left.
+ */
+export function unseenFaults(
+  table: { tiers: Record<string, (TierRecord & { unseen?: UnseenRecord }) | undefined> },
+  full: string, stone: string, committed: string, committedSha256: string, today: string,
+): string[] {
+  const faults: string[] = [];
+  if (committed.trim() !== today) faults.push("the table of the walk's ground beside the data file is not what the walk makes of the layout today: the bake has to run again.");
+  for (const [tier, r] of Object.entries(table.tiers)) {
+    if (tier !== full && r?.unseen !== undefined) faults.push(`the tier "${tier}" was thinned by what no eye sees: the heaviest tier alone is.`);
+  }
+  const u = table.tiers[full]?.unseen;
+  if (!u) { faults.push(`the record of "${full}" does not say what was thinned out of sight.`); return faults; }
+  if (u.floorsSha256 !== committedSha256) faults.push("the bake read another table of the walk's ground than the one that lies beside the data file.");
+  if (u.seenTrianglesMoved !== 0) faults.push(`the thinning moved ${u.seenTrianglesMoved} triangles that an eye sees.`);
+  if (u.ringTrianglesMoved !== 0) faults.push(`the thinning moved ${u.ringTrianglesMoved} triangles of the ring round what is seen.`);
+  if (u.cameIntoSight !== 0) faults.push(`the thinning brought ${u.cameIntoSight} new triangles into sight.`);
+  if (!(u.eyePlaces > 0)) faults.push('the bake had no eye place.');
+  if (!(u.gone > 0 && u.gone <= u.thinnedFrom && u.ringKept > 0 && u.thinnedFrom + u.ringKept <= u.unseen && u.unseen < u.trianglesBefore)) faults.push(`the counts do not hold: ${u.gone} went of ${u.thinnedFrom} thinned inside a ring of ${u.ringKept}, ${u.unseen} unseen of ${u.trianglesBefore}.`);
+  if (!(u.nearestEyePlaceM > 0)) faults.push('the nearest eye place to a thinned triangle is not said.');
+  const left = table.tiers[full]?.meshes.find((m) => m.material === stone)?.triangles;
+  if (left !== u.trianglesBefore - u.gone) faults.push(`the stone has ${left} triangles, the thinning left ${u.trianglesBefore - u.gone}.`);
+  return faults;
 }

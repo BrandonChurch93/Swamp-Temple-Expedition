@@ -15,8 +15,14 @@ import { gripPoint, kindOf, onBody, type ThingKind } from './places.ts';
 import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
+import { thingBox, thingRing } from './built.ts';
 
-interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; grip: { centre: number[]; axis: number[] }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number; upper?: string; elbow?: number[] } }
+/** How far over its file's origin (its top, where the hold has it) the light's highest point stands: the top of the ring of wire it hangs by (./things.json, the box of its file). */
+const RING_TOP_M = thingBox('light').max[1];
+/** How thick the wire of that ring is (./things.json, as the bake made it). */
+const RING_WIRE_M = thingRing('light').wireM;
+
+interface SkinOfSide { open: Record<string, number[]>; closed: Record<string, number[]>; hook: Record<string, number[]>; grip: { centre: number[]; axis: number[]; radiusM: number; hook: { at: number[]; into: number[]; across: number[] } }; arm: { bones: string[]; rest: Record<string, number[]>; end: number[][]; lengthM: number; upper?: string; elbow?: number[] } }
 const SKINS = skin.hands as Record<Side, SkinOfSide>;
 
 /** The side of the body a hand is on. */
@@ -59,12 +65,26 @@ export function curlOf(world: World, slot: HandsSlot, hand: HandName): number {
   return part.closed ? 1 : 0;
 }
 
-/** Every bone of a hand's skin at a curl: each turned from its open turn to its shut one by that share, in its parent's frame as the file holds it. */
-export function bonesOf(side: Side, curl01: number): Record<string, BoneSet> {
+/** Whether a hand carries the light, and so holds its forefinger bent to a hook through the ring of wire the light hangs by. */
+export function hooksRing(world: World, slot: HandsSlot, hand: HandName): boolean {
+  const holds = slot.hands[hand].holds;
+  return holds !== null && kindOf(world, holds) === 'light';
+}
+
+/**
+ * Every bone of a hand's skin at a curl: each turned from its open turn to its shut one by that share, in its
+ * parent's frame as the file holds it. A hand that carries a ring of wire (`hooked`) is shut as the others are but
+ * for the bones ./skin.json names under `hook`: the forefinger's, bent to a hook that stands clear of the next finger,
+ * and the thumb's, laid beside it and out from under the fist, where it would stand in the cap of the light.
+ */
+export function bonesOf(side: Side, curl01: number, hooked = false): Record<string, BoneSet> {
   const of = SKINS[side];
   const share = Math.min(1, Math.max(0, curl01));
   const bones: Record<string, BoneSet> = {};
-  for (const name of Object.keys(of.open)) bones[name] = { q: between(of.open[name] as unknown as Quat, of.closed[name] as unknown as Quat, share) };
+  for (const name of Object.keys(of.open)) {
+    const shut = hooked && of.hook[name] !== undefined ? of.hook[name] : of.closed[name];
+    bones[name] = { q: between(of.open[name] as unknown as Quat, shut as unknown as Quat, share) };
+  }
   return bones;
 }
 
@@ -97,6 +117,44 @@ export function gripTurn(side: Side): Quat {
   return turnOfRows([-n[0], -n[1], -n[2]], f, a);
 }
 
+/**
+ * How the skin of a hand is turned to the hold while it carries the light by its ring: about the rod of its own
+ * grip, along which the ring's top lies in the crook of the forefinger, by hands.build.lanternHoldTurnDeg, the
+ * fingers up. The fist stays over the ring; the back of the hand comes to stand along the forearm that rises to it.
+ * (onRing then turns the hand about the light's upright, so that the wire lies straight across the finger.)
+ */
+export function ringTurn(world: World, side: Side): Quat {
+  const a = toUnit(SKINS[side].grip.axis as unknown as Vec3);
+  if (!a) return [0, 0, 0, 1];
+  // The rod runs toward the little finger's side: on the right hand a turn about it lifts the fingers, on the left one lowers them.
+  const half = ((a[0] >= 0 ? 1 : -1) * buildOf(world).lanternHoldTurnDeg * Math.PI) / 360;
+  const s = Math.sin(half);
+  return [a[0] * s, a[1] * s, a[2] * s, Math.cos(half)];
+}
+
+/**
+ * Where the skin of a hand stands that carries the light by its ring (the lead's notes n2390 of Dec 4, 2026,
+ * 5:20 AM MT, point 2b, and n2430 of 7:35 AM MT, point 3): the forefinger is bent to a hook through the ring, the
+ * others are shut beside it. `hook` is the hollow of that finger's last joint on the skin (./skin.json,
+ * grip.hook), `q` the turn of the skin as the hold has it, `top` the top of the light, where its file's origin
+ * is, and `lamp` the turn of the light.
+ *   Straight: the hand is turned about the light's own upright until the way across the finger lies in the plane
+ *   of the ring (the file's x and y), so that the wire runs straight across the finger and not askew through the fist.
+ *   In the hook: the middle of the wire at the ring's top lies half the wire's thickness off the skin of the
+ *   hollow, so the wire rests on the finger and stands in no flesh; the ring and the cap show under the fist.
+ */
+export function onRing(hook: { at: number[]; into: number[]; across: number[] }, q: Quat, top: Vec3, lamp: Quat): Pose {
+  const inLamp = turnedBy(turnedBy(hook.across as unknown as Vec3, q), back(lamp));
+  let yaw = Math.atan2(inLamp[2], inLamp[0]);
+  if (Math.abs(yaw) > Math.PI / 2) yaw -= Math.sign(yaw) * Math.PI;       // the nearer of the two ways along the ring's plane
+  const about: Quat = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
+  const turned = unit(quatTimes(quatTimes(quatTimes(lamp, about), back(lamp)), q));
+  const up = turnedBy([0, 1, 0], lamp);
+  const wire = RING_TOP_M - RING_WIRE_M / 2;
+  const lies = turnedBy([0, 1, 2].map((i) => hook.at[i] + hook.into[i] * (RING_WIRE_M / 2)) as unknown as Vec3, turned);
+  return { p: [top[0] + up[0] * wire - lies[0], top[1] + up[1] * wire - lies[1], top[2] + up[2] * wire - lies[2]], q: turned };
+}
+
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
@@ -106,10 +164,12 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const thing = held ? slot.things[held.id] : undefined;
   const kind: ThingKind | null = held ? kindOf(world, held.id) : null;
   if (held && thing?.pose && kind !== 'plain') {
-    // Shut round the grip of a blade or the top of a light: the grip of the file lies on the point of the thing a hand closes on.
-    const q = kind === 'blade' ? quatTimes(part.pose.q, gripTurn(side)) : part.pose.q;
+    // Shut round the grip of a blade: the grip of the file lies on the point of the thing a hand closes on. On the ring of a light: onRing.
+    const q = quatTimes(part.pose.q, kind === 'blade' ? gripTurn(side) : ringTurn(world, side));
     const on = gripPoint(world, held, thing.pose);
-    const off = turnedBy(SKINS[side].grip.centre as unknown as Vec3, q);
+    const of = SKINS[side].grip;
+    if (kind === 'light') return onRing(of.hook, q, on, thing.pose.q as Quat);
+    const off = turnedBy(of.centre as unknown as Vec3, q);
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
   }
   // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
@@ -275,7 +335,7 @@ function armTurns(world: World, slot: HandsSlot, hand: HandName, pose: Pose): { 
 export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pose = skinPose(world, slot, hand)): Record<string, BoneSet> {
   const side = sideOfHand(hand);
   const arm = SKINS[side].arm;
-  const bones = bonesOf(side, curlOf(world, slot, hand));
+  const bones = bonesOf(side, curlOf(world, slot, hand), hooksRing(world, slot, hand));
   const turns = armTurns(world, slot, hand, pose);
   if (turns === null) return bones;
   const last = arm.bones[arm.bones.length - 1];

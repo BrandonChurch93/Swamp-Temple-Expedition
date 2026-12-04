@@ -1,19 +1,19 @@
 {
   "tool": "keep",
-  "when": "Dec 4, 2026, 3:15 AM MT",
+  "when": "Dec 4, 2026, 8:07 AM MT",
   "code": {
-    "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
-    "short": "3837fe4",
+    "commit": "84724bd8b84bf6211f75dc9f96172545955818c7",
+    "short": "84724bd",
     "branch": "agent/look",
-    "changed": true,
+    "changed": false,
     "hashes": {
       "tools": {
         "files": 66,
-        "sha256": "06418bf98f2f7ec2b2392531600d99fef668603bb15cf7b8b97e8d68146ab03f"
+        "sha256": "016d03648b8abda1d538af666580dac6deb0a9a5be241e91ab4d12ab441a1c1b"
       },
       "src": {
-        "files": 306,
-        "sha256": "07afbe9d8be29c767052eaf439fd749c1e5f4b5904d0df117949efa278170234"
+        "files": 312,
+        "sha256": "deb9df8ead593ec975f54b81ace63a27882128ffdc07762680f1bdb9765d870a"
       }
     }
   },
@@ -24,10 +24,10 @@
     "memoryMb": 7957,
     "node": "v20.20.2"
   },
-  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-3837fe4e.png",
+  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-84724bd8.png",
   "from": "out/work/stills/view-roots.test-film-2720x1530.png",
-  "sha256": "deaf4c4cbf4869a462778b1f6cb132f8724682b7b1755d4da87f1ffdeb439ec7",
-  "bytes": 3759593,
+  "sha256": "d8b796371bf3b40324a1c6249fcb01d917418edcc89042f1e43bc48855828912",
+  "bytes": 5285569,
   "view": {
     "id": "roots.test",
     "tick": 0,
@@ -37,11 +37,11 @@
   "madeWith": {
     "file": "out/work/stills/view-roots.test-film-2720x1530.json",
     "record": {
-      "made": "2026-12-04T10:15:30.151Z",
+      "made": "2026-12-04T15:07:01.258Z",
       "code": {
-        "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
-        "commitDirty": false,
-        "config": "77bfd09ee60c9a81ae2b44449b83372be652490b2580b1ea6b614c04cd649691",
+        "commit": "3be7989f6ef2e291a55748a8e444ae3dd3d3c8f7",
+        "commitDirty": true,
+        "config": "e0c40bb9101437d7e37309444fcde0830652ed0e3332bedcfe496f23e262b607",
         "layout": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
         "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
       },
@@ -78,7 +78,7 @@
         "cpus": 4,
         "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
         "memoryGb": 8.3,
-        "freeMemoryGb": 6.7,
+        "freeMemoryGb": 6.5,
         "node": "v20.20.2"
       },
       "seed": 1936,
@@ -128,78 +128,6 @@
         },
         {
           "part": "boardwalk.swamp-water-boardwalk",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.bed-under-the-boardwalk",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.boardwalk-bend-1",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.boardwalk-bend-2",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.boardwalk-last-run-to-the-break",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.fallen-branch-across-the-planks",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.loose-plank-standing-on-end-at-the-break",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.snapped-posts-at-the-break",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.near-trunk-left-of-the-break",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.near-trunk-right-of-the-break",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.trunk-boardwalk-left",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.trunk-boardwalk-right",
-          "unit": "boardwalk",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "boardwalk.vine-curtain-across-the-boardwalk",
           "unit": "boardwalk",
           "pieces": 1,
           "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
@@ -484,12 +412,6 @@
           "part": "crossing.trunk-behind-the-platform-left",
           "unit": "crossing",
           "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.climb",
-          "unit": "crossing",
-          "pieces": 7,
           "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
         },
         {
@@ -1387,24 +1309,6 @@
           "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
         },
         {
-          "part": "roots.murals-on-the-right-wall",
-          "unit": "roots",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "roots.webs-across-the-far-end",
-          "unit": "roots",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "roots.web-sheets-on-the-left-wall",
-          "unit": "roots",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
           "part": "sideroom.side-passage-step-up-1",
           "unit": "sideroom",
           "pieces": 1,
@@ -1563,14 +1467,14 @@
       ],
       "what": "one view of the world, in the state the view names",
       "file": "out/work/stills/view-roots.test-film-2720x1530.png",
-      "sha256": "deaf4c4cbf4869a462778b1f6cb132f8724682b7b1755d4da87f1ffdeb439ec7",
-      "pixelSha256": "c6579f516923ebba5d291e2b5ea14c37892c7f8d286cf157b6c7e0dba15a2277",
+      "sha256": "d8b796371bf3b40324a1c6249fcb01d917418edcc89042f1e43bc48855828912",
+      "pixelSha256": "6730d0f2ae80dd3f2c94861cab1bd45befc44289127a8b31b7793391c0a0fad2",
       "width": 2720,
       "height": 1530,
       "tier": "film",
       "diagnostic": null,
-      "seconds": 255.497,
-      "loadSeconds": 1.344,
+      "seconds": 293.259,
+      "loadSeconds": 1.368,
       "drawn": {
         "kind": "still",
         "view": "roots.test",
@@ -1602,15 +1506,17 @@
         "handsLeftOut": {
           "parts": [
             "hands.beltHook",
-            "hands.idol",
             "hands.lantern",
             "hands.machete",
             "hands.main",
             "hands.other",
-            "hands.postHook",
             "hands.sheath"
           ],
           "words": 0,
+          "waiting": [
+            "hands.idol",
+            "hands.postHook"
+          ],
           "why": "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views)."
         },
         "carriedLight": {
@@ -1619,12 +1525,13 @@
             1.1356999999999997,
             -15.377524823414205
           ],
-          "from": "a walker standing at the camera's place in plan, facing as the camera looks",
+          "from": "a walker standing on the floor at the camera's place in plan, facing as the camera looks: the place the walker's still of the pair has it",
           "standing": {
             "x": 0.075,
             "z": -15.086,
             "yawDeg": 2.1526074091352423
-          }
+          },
+          "by": "stands"
         },
         "seconds": 0,
         "width": 2720,
@@ -1636,8 +1543,8 @@
         "seed": 1936,
         "preset": "start",
         "scene": "world",
-        "drawCalls": 3042,
-        "triangles": 5459730,
+        "drawCalls": 3122,
+        "triangles": 7183410,
         "modelsLeftOut": [],
         "lookLeftOut": [],
         "drawnFrom": {
@@ -1672,11 +1579,11 @@
         "ofState": true
       },
       "drawnBy": {
-        "commit": "3837fe4e94ff6dc267dec8a1395f95a72aba8d97",
+        "commit": "84724bd8b84bf6211f75dc9f96172545955818c7",
         "changed": false,
         "tools": {
           "files": 66,
-          "sha256": "06418bf98f2f7ec2b2392531600d99fef668603bb15cf7b8b97e8d68146ab03f"
+          "sha256": "016d03648b8abda1d538af666580dac6deb0a9a5be241e91ab4d12ab441a1c1b"
         }
       },
       "world": {
