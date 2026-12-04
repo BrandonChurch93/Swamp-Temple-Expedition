@@ -653,7 +653,7 @@
     "bandsFrom01": 0.2,
     "bandLow01": 0.3,
     "byKind": {
-      "leg": 0.62,
+      "leg": 0.4,
       "tooth": 1.0
     },
     "dryKinds": [
