@@ -195,10 +195,16 @@ def tone_of(p, tag):
     t = ease(clamp((s - TAIL_FROM) / TL['over01'])) if TL else 0.0
     dark_from, dark_to = (lerp(HIDE[k], TL[k], t) if TL else HIDE[k] for k in ('darkFrom01', 'darkTo01'))
     pale_to = lerp(HIDE['paleTo01'], TL['paleTo01'], t) if TL else HIDE['paleTo01']
+    # On the head the dark keeps to the skull's top and the snout's top (hide.head): the sides of both jaws are pale down from there.
+    HD = HIDE.get('head')
+    h = 1 - ease(clamp((s - HD['to01']) / HD['over01'])) if HD else 0.0
+    if HD:
+        dark_from, dark_to, pale_to = (lerp(v, HD[k], h) for v, k in ((dark_from, 'darkFrom01'), (dark_to, 'darkTo01'), (pale_to, 'paleTo01')))
     dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - dark_from) / (dark_to - dark_from))))
     pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (pale_to - HIDE['paleFrom01'])))
     band = 1.0 if s <= HIDE['bandsFrom01'] else lerp(HIDE['bandLow01'], 1.0, 0.5 + 0.5 * math.cos(TWO_PI * HIDE['bands'] * (s - HIDE['bandsFrom01']) / (1 - HIDE['bandsFrom01'])))
     lift = lerp(HIDE['paleLift01'], TL.get('paleLift01', HIDE['paleLift01']), t) if TL else HIDE['paleLift01']
+    if HD: lift = lerp(lift, HD.get('paleLift01', lift), h)
     return dark * (1 + lift * pale * band)
 
 def wet_of(p):
