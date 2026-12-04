@@ -15,7 +15,7 @@ import { finalSize, type PageConfig, type PageData } from '../core/page-config.t
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
 import { ModelsDrawer } from '../core/models.ts';
-import { eyesLookingAt, lookCamera, type ViewCamera } from '../core/view-camera.ts';
+import { eyesLookingAt, lookCamera, walkerAtCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -26,8 +26,8 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
-import { yawOf } from '../walk/geometry.ts';
-import type { Standing } from '../core/draw.ts';
+import { headingOf, yawOf } from '../walk/geometry.ts';
+import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
 import { checkWritten, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
 
@@ -228,10 +228,32 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * where it rides on a walker standing at the camera's place in plan"). Null at every other time: the light is
    * where the state has it.
    */
-  let standing: Standing | null = null;
-  const carriedLightOf = (at: readonly number[] | null | undefined): Record<string, unknown> =>
-    at === undefined ? {} : { carriedLight: { at, from: standing ? "a walker standing at the camera's place in plan, facing as the camera looks" : "the hands' part of the state", ...(standing ? { standing } : {}) } };
-  const leaves = (): { hands: boolean; standing?: Standing } | undefined => (handsOut ? { hands: true, ...(standing ? { standing } : {}) } : undefined);
+  let standing: (Standing & { eyesY?: number }) | null = null;
+  /**
+   * While a still beside no picture is drawn whose view names a place (`views.<view>.place`; the lead's notes
+   * n2145, point 6, and n2160, point 1b): where the walker stands whose eyes, hands, tools and light the still
+   * shows, in place of the state's own. Null at every other time. `placeLook` is the point he looks at, where the
+   * place names one; null where he looks straight ahead.
+   */
+  let stood: Standing | null = null;
+  let placeLook: Vec3 | null = null;
+  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes'): Record<string, unknown> =>
+    at === undefined
+      ? {}
+      : {
+          carriedLight: {
+            at,
+            from: standing
+              ? by === 'state'
+                ? "the hands' part of the state: the lantern is not on the walker, and the light is at the lantern where it hangs or lies"
+                : "a walker whose eyes are at the camera, facing as the camera looks"
+              : stood
+                ? "the hands' part of a walker standing at the view's place: the lantern that is seen"
+                : "the hands' part of the state",
+            ...(standing ? { standing, by: by ?? null } : {}),
+          },
+        };
+  const leaves = (): { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing } | undefined => (handsOut ? { hands: true, ...(standing ? { standing } : {}) } : stood ? { stood } : undefined);
   /**
    * The look of the part the address named, for the still that is being drawn: where its camera stands. It starts
    * at the camera of the view, or at the walker's eyes where the view has none, and is turned and brought to the
@@ -243,7 +265,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const ball = grey!.ballOfPart(partAsked!);
     if (!ball) return { camera: null, says: { part: partAsked, drawn: false, why: 'The list the picture is drawn from draws nothing of this part at this tick: the view is drawn whole.' } };
     const aspect = renderer!.width / renderer!.height;
-    const eyes = seam!.picture(run!.state).eyes;
+    const eyes = seam!.picture(run!.state, leaves()).eyes;
     const from = camera ? camera.p : (eyes.p as [number, number, number]);
     const vfovDeg = camera ? camera.vfovDeg : viewHeightDegrees(config.formats.captureFovDegrees, aspect);
     const at = lookCamera(from, vfovDeg, aspect, ball);
@@ -254,7 +276,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   const showWorld = (): void => {
     const picture = seam!.picture(run!.state, leaves());
-    grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : picture);
+    // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
+    grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
   };
   /**
    * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
@@ -817,6 +840,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (why !== null) throw new Error(`The view "${view}" names the preset "${state.preset}" for its state, which is not built: ${why}`);
         }
         if (asked !== null && !state) throw new Error(`The view "${view}" names no state: a tick is taken from the preset of a view's state, and this view has none.`);
+        // A still beside no picture may name the place it is taken from (`views.<view>.place`): a walker stands
+        // there, and the still is his eyes, his hands and tools and his light. Like the state, only where the page draws on request.
+        const placeUnread = seam!.viewCameras?.placesWithout?.[view] ?? null;
+        if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }).`);
+        const place = mode === 'capture' ? seam!.viewCameras?.places?.[view] ?? null : null;
         const pageRun = run;
         viewCamera = camera;
         // A still that sits beside a picture is drawn without the walker's hands, tools and messages, and its record names them.
@@ -829,14 +857,26 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (handsOut) {
             // The walker whose light the still is lit by stands at the still's own camera, and faces as it looks.
             const eyes = camera ? eyesLookingAt(camera.p, camera.lookAt) : seam!.picture(run!.state).eyes;
-            standing = { x: eyes.p[0], z: eyes.p[2], yawDeg: yawOf(eyes.q) };
+            standing = walkerAtCamera(eyes, yawOf(eyes.q));
+          } else if (place) {
+            // Where the place leaves the spot or the look to the state, the state's own walker gives it.
+            const own = seam!.picture(run!.state);
+            const [x, z] = place.at ?? [(own.walker?.feet ?? own.eyes.p)[0], (own.walker?.feet ?? own.eyes.p)[2]];
+            const yawDeg = place.look === null ? yawOf(own.eyes.q) : 'along' in place.look ? headingOf(place.look.along[0], place.look.along[1]) : headingOf(place.look.point[0] - x, place.look.point[2] - z);
+            stood = { x, z, yawDeg };
+            placeLook = place.look !== null && 'point' in place.look ? place.look.point : null;
           }
           await modelsSettled();
           // A look of a part (the address has the part and the mark of a look): the camera is turned to the part
           // and brought to where the part fills the picture. The state of the world is the view's, untouched.
           const lookOf = lookAsked ? lookOfPart(camera) : undefined;
           if (lookOf && lookOf.camera) viewCamera = lookOf.camera;
-          const where = camera ? `From the camera of ${camera.key} in area ${camera.area} of the layout.` : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
+          const feet = stood ? seam!.picture(run!.state, leaves()).stoodAt : undefined;
+          const where = camera
+            ? `From the camera of ${camera.key} in area ${camera.area} of the layout.`
+            : stood
+              ? `From the eyes of a walker who stands at the view's place (x ${stood.x}, z ${stood.z}, facing ${stood.yawDeg} degrees), ${config.walk.eyeHeightM} m over the floor there${placeLook ? `, looking at the point ${JSON.stringify(placeLook)}` : ', looking straight ahead'}; the hands, the tools and the light are his.`
+              : `The camera of the view "${view}" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
           const record = drawAt(secondsNow(), {
             kind: 'still',
             view,
@@ -854,10 +894,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
                 : `${where} NOT the state the view names: the preset "${state.preset}" with the config's seed and no inputs, at tick ${asked}, the tick asked for; the view's state is at tick ${state.tick}. A working still, never the view's judged one.`
               : `${where} The view "${view}" names no state: this is the world at the tick it stands at.`,
             ...(lookOf === undefined ? {} : { look: lookOf.says }),
+            // The place the still is taken from, where the view names one: the walker who stands there, his feet, and the point he looks at.
+            ...(stood ? { place: { ...place, standing: stood, feet, lookAt: placeLook } } : {}),
             // What of the hands' folder the still does not hold, with the reason; null where the view draws them.
             handsLeftOut: handsOut ? { ...seam!.picture(run!.state, leaves()).handsLeftOut, why: HANDS_OUT } : null,
             // Where the carried light stands in the still, and how its place was found; left out where no folder hands one in.
-            ...carriedLightOf(seam!.picture(run!.state, leaves()).carriedLight),
+            ...carriedLightOf(seam!.picture(run!.state, leaves()).carriedLight, seam!.picture(run!.state, leaves()).carriedBy),
           });
           // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
           return Object.assign(record, { drawnFrom: grey!.cameraNow() });
@@ -865,6 +907,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           viewCamera = null;
           handsOut = false;
           standing = null;
+          stood = null;
+          placeLook = null;
           // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
           if (state) {
             run = pageRun;

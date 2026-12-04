@@ -298,6 +298,15 @@ export interface FolderDrawing<Part = unknown> {
    * member: nothing of its list is kept in such a still. Pure, like `draw`.
    */
   waiting?(part: Part, tick: number, world: World): readonly string[];
+  /**
+   * Left out by every folder but the hands'. The part of the state of a walker who stands at a place in plan and
+   * faces that way, the rest as this part has it: `draw` and `light` of it are his things and his flame. Null
+   * where he could not stand there (no floor). A still beside no picture whose view names a place away from the
+   * walker of its state is drawn with it (`views.<view>.place`; the lead's notes n2145, point 6, and n2160,
+   * point 1c: such a still is lit by the lantern that is seen). A folder without it draws its list as the state
+   * has it.
+   */
+  stand?(part: Part, world: World, standing: Standing): Part | null;
 }
 
 /** Every stand-in of a list: the one place the `standins` view, info() and the checks take them from. */

@@ -1590,6 +1590,70 @@ describe('the world on the page', () => {
     expect(waits.record.handsLeftOut).toMatchObject({ parts: [], words: 0, waiting: [SMALL_RIG.part] });
   });
 
+  test('a still beside no picture whose view names a place is the eyes of a walker who stands there, with the hands\' things and the light as they are on him; every other still and a frame of a take stay as they were', async () => {
+    const { CARRIED_WORD, CARRIED_AT, carriedBy, STANDS_WORD, VIEW_PLACE } = await import('./small-world/small-world.ts');
+    const { headingOf } = await import('../../src/walk/geometry.ts');
+    const [view, other] = Object.keys(CONFIG.views);
+    const drawn = async (query, views = [view, other, view]) => {
+      const { page } = await worldPage(query);
+      return page.evaluate(async ({ views, preset }) => {
+        const s = window.showcase;
+        const out = [];
+        for (const view of views) {
+          const record = await s.still(view);
+          out.push({ record, base64: s.pixels().base64 });
+        }
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const record = await s.frame(0);
+        out.push({ record, base64: s.pixels().base64 });
+        return out;
+      }, { views, preset: START_PRESET });
+    };
+    // The small rig stands in for the hands' folder: it knows `stand`, and hands in the place of a light.
+    const rig = { [RIG_WORD.key]: RIG_WORD.untold, [CARRIED_WORD.key]: CARRIED_WORD.lit, [STANDS_WORD]: '1' };
+    const at = [1, -1];
+    const [placed, others, again, frame] = await drawn({ ...rig, [VIEW_PLACE]: `${view}:${at.join(':')}` });
+    const [held, othersHeld, , frameHeld] = await drawn(rig);
+    // Without a place the still is the walker's own eyes, and its record names no place.
+    expect('place' in held.record).toBe(false);
+    expect(held.record.carriedLight.at).toEqual(CARRIED_AT);
+    // With it, the eyes are a walker's at the place: at the config's eye height over the floor there, facing as the state's walker does.
+    const { standing, feet } = placed.record.place;
+    expect([standing.x, standing.z]).toEqual(at);
+    expect(feet[0]).toBe(at[0]);
+    expect(feet[2]).toBe(at[1]);
+    expect(placed.record.drawnFrom.p[0]).toBeCloseTo(at[0], 9);
+    expect(placed.record.drawnFrom.p[1]).toBeCloseTo(feet[1] + CONFIG.walk.eyeHeightM, 9);
+    expect(placed.record.drawnFrom.p[2]).toBeCloseTo(at[1], 9);
+    expect(placed.record.note).toMatch(/From the eyes of a walker who stands at the view's place[\s\S]*the hands, the tools and the light are his/);
+    expect(placed.base64).not.toBe(held.base64);
+    // The hands' light is where their part has it on him: the lantern that is seen, not where the state has it.
+    expect(placed.record.carriedLight).toEqual({ at: carriedBy(standing), from: expect.stringMatching(/walker standing at the view's place/) });
+    // And their things are on him: a page whose rig knows no `stand` keeps its box where the state has it, and draws other bytes from the same place.
+    const { [STANDS_WORD]: _, ...knowsNone } = rig;
+    const [unmoved] = await drawn({ ...knowsNone, [VIEW_PLACE]: `${view}:${at.join(':')}` }, [view]);
+    expect(unmoved.record.place.standing).toEqual(standing);
+    expect(unmoved.record.carriedLight.at).toEqual(CARRIED_AT);
+    expect(unmoved.base64).not.toBe(placed.base64);
+    // The same still twice is the same bytes; every other view and the frames of a take are as they were, right after it too.
+    expect(again.base64).toBe(placed.base64);
+    expect(again.record.place).toEqual(placed.record.place);
+    expect(others.base64).toBe(othersHeld.base64);
+    expect('place' in others.record).toBe(false);
+    expect(frame.base64).toBe(frameHeld.base64);
+    expect('place' in frame.record).toBe(false);
+    // A place may name a point to look at: he faces it in plan, and the eyes are turned to it.
+    const point = [-0.9, 0.45, -3];
+    const [looking] = await drawn({ ...rig, [VIEW_PLACE]: `${view}:${at.join(':')}:${point.join(':')}` }, [view]);
+    expect(looking.record.place.lookAt).toEqual(point);
+    expect(looking.record.place.standing.yawDeg).toBeCloseTo(headingOf(point[0] - at[0], point[2] - at[1]), 9);
+    expect(looking.record.drawnFrom.p[1]).toBeCloseTo(feet[1] + CONFIG.walk.eyeHeightM, 9);
+    expect(looking.base64).not.toBe(placed.base64);
+    // No still is taken from where nobody could stand.
+    const { page } = await worldPage({ ...rig, [VIEW_PLACE]: `${view}:30:30` });
+    await expect(page.evaluate((v) => window.showcase.still(v), view)).rejects.toThrow(/No floor lies under the place the still is taken from \(x 30, z 30\)/);
+  });
+
   test('the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera\'s place in plan', async () => {
     const { sheetGlb } = await import('./small-world/glb.mjs');
     const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
@@ -1646,12 +1710,14 @@ describe('the world on the page', () => {
     });
     expect(carried[0].record.carriedLight).toEqual({ at: CARRIED_AT, from: expect.stringMatching(/state/) });
     expect(carried[1].record.carriedLight).toEqual(carried[0].record.carriedLight);
-    // In the still beside a picture it rides on a walker standing where the still is drawn from: here the walker's own eyes.
+    // In the still beside a picture it rides on a walker whose eyes are where the still is drawn from: here the walker's own eyes.
     const [out, othersOut, frameOut] = await drawn({ [CARRIED_WORD.key]: CARRIED_WORD.lit, [HANDS_OUT_OF]: view });
     const { standing } = out.record.carriedLight;
-    expect(standing).toEqual({ x: out.record.drawnFrom.p[0], z: out.record.drawnFrom.p[2], yawDeg: expect.any(Number) });
-    expect(out.record.carriedLight).toEqual({ at: carriedOn(standing), from: expect.stringMatching(/standing at the camera's place in plan/), standing });
-    expect(out.seen.carried).toEqual(carriedOn(standing));
+    expect(standing).toEqual({ x: out.record.drawnFrom.p[0], z: out.record.drawnFrom.p[2], yawDeg: expect.any(Number), eyesY: out.record.drawnFrom.p[1] });
+    expect(out.record.carriedLight).toEqual({ at: expect.any(Array), from: expect.stringMatching(/a walker whose eyes are at the camera/), standing, by: 'eyes' });
+    // His eyes are at the walk's eye height over the floor he stands on: the place is the one the rig gives for a walker standing there.
+    carriedOn(standing).forEach((n, i) => expect(out.record.carriedLight.at[i]).toBeCloseTo(n, 9));
+    expect(out.seen.carried).toEqual(out.record.carriedLight.at);
     expect(out.record.carriedLight.at).not.toEqual(CARRIED_AT);
     // The sheet is lit from there and no longer from before it: where the two stills differ, the flame before the sheet was the brighter.
     const [near, far] = [rgb(asTodayOut[0]), rgb(out)];
@@ -1681,8 +1747,15 @@ describe('the world on the page', () => {
     expect([stands.x, stands.z]).toEqual([camera.p[0], camera.p[2]]);
     // The heading is worked out on the page: the same as here but for the last place of the number.
     expect(stands.yawDeg).toBeCloseTo(yawOf(eyesLookingAt(camera.p, camera.lookAt).q), 9);
-    expect(Object.keys(stands).sort()).toEqual(['x', 'yawDeg', 'z']);
-    expect(record.carriedLight.at).toEqual(carriedOn(stands));
+    expect(Object.keys(stands).sort()).toEqual(['eyesY', 'x', 'yawDeg', 'z']);
+    expect(stands.eyesY).toBe(camera.p[1]);
+    // The camera is taken as his eyes: the light is as far under the camera as the rig holds it under the eyes of
+    // a walker on a floor, whatever lies under the camera in plan (here no floor of the small world at all).
+    const underEyes = out.record.drawnFrom.p[1] - carriedOn(standing)[1];
+    expect(record.carriedLight.by).toBe('eyes');
+    expect(record.carriedLight.at[0]).toBeCloseTo(camera.p[0], 9);
+    expect(record.carriedLight.at[1]).toBeCloseTo(camera.p[1] - underEyes + (carriedOn(stands)[1] - carriedOn(standing)[1]), 9);
+    expect(record.carriedLight.at[2]).toBeCloseTo(camera.p[2], 9);
     expect(record.handsLeftOut.parts).toEqual([SMALL_RIG.part]);
   });
 

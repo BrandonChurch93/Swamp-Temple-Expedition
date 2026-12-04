@@ -29,6 +29,20 @@ export interface ViewState {
 }
 
 /**
+ * Where the still of a view beside no picture is taken from (`views.<view>.place` of the config; the lead's note
+ * n2160, Dec 4, 2026, 12:30 AM MT, point 1b): a walker's eyes, at the config's eye height over the floor.
+ */
+export interface ViewPlace {
+  /** x and z of where he stands, in metres; null: where the view's state has the walker. */
+  at: [number, number] | null;
+  /**
+   * How he looks: straight ahead, along a direction in plan (x, z); or at a point of the world; null: straight ahead, as the
+   * walker of the view's state faces.
+   */
+  look: { along: [number, number] } | { point: [number, number, number] } | null;
+}
+
+/**
  * The cameras of the views that have one in the layout, by the view's name; and, for a view that names a key and
  * has none, why. With them, the states of the views that name one; and, for a view whose `state` cannot be read, why.
  */
@@ -43,6 +57,18 @@ export interface ViewCameras {
    * the config. Left out where there is none.
    */
   handsLeftOut?: readonly string[];
+  /** The places of the views that name one, and for a view whose `place` cannot be read, why. Left out where there is none. */
+  places?: Record<string, ViewPlace>;
+  placesWithout?: Record<string, string>;
+}
+
+/**
+ * The walker whose eyes a camera is taken as, for the light of a still that sits beside a picture: where he
+ * stands in plan, the way he faces (`yawDeg`, as the walk's `yawOf` reads the camera's turn) and how high his
+ * eyes are: the camera's own height.
+ */
+export function walkerAtCamera(eyes: Pose, yawDeg: number): { x: number; z: number; yawDeg: number; eyesY: number } {
+  return { x: eyes.p[0], z: eyes.p[2], yawDeg, eyesY: eyes.p[1] };
 }
 
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

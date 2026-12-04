@@ -96,15 +96,17 @@ export const WAITS_WORD = 'waits';
  * A rig that moves by itself, as the tests have one: a box on the floor that turns with the tick, handed in by a
  * drawing of its own, as a creature's folder hands in its rig. It has no part in the state: the tick alone moves it.
  */
-export function smallRig(unit: string, carried: string | null = null, waits = false): FolderDrawing<undefined> {
+export function smallRig(unit: string, carried: string | null = null, waits = false, stands = false): FolderDrawing<Standing | undefined> {
   return {
+    // With `stands` the rig knows the contract's `stand`: its part on a walker who stands at a place is that place, and its box is then 2 m in front of him, its light over him.
+    ...(stands ? { stand: (_part: Standing | undefined, _world: World, standing: Standing) => standing } : {}),
     // With `waits` the rig says its one part is not on the walker: it waits in the world, as a tool on its post does.
     ...(waits ? { waiting: () => [SMALL_RIG.part] } : {}),
     slot: SMALL_RIG.slot,
-    draw(_part, tick) {
-      return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: SMALL_RIG.at, q: turnAboutY(90 * tick) } }];
+    draw(part, tick) {
+      return [{ is: 'standin', part: SMALL_RIG.part, piece: 'body', unit, standIn: true, shape: { kind: 'box', size: SMALL_RIG.size }, pose: { p: part ? rigBefore(part) : SMALL_RIG.at, q: turnAboutY(90 * tick) } }];
     },
-    ...(carried === null ? {} : { light: (_part: undefined, _tick: number, _world: World, standing?: Standing) => (carried === CARRIED_WORD.out ? null : standing ? carriedOn(standing) : CARRIED_AT) }),
+    ...(carried === null ? {} : { light: (part: Standing | undefined, _tick: number, _world: World, standing?: Standing) => (carried === CARRIED_WORD.out ? null : standing ? carriedOn(standing) : part ? carriedBy(part) : CARRIED_AT) }),
   };
 }
 
@@ -118,6 +120,17 @@ export const CARRIED_WORD = { key: 'carried', lit: 'lit', out: 'out' } as const;
 export const CARRIED_AT: Vec3 = [-0.7, 1.3, -2.5];
 /** Where it rides on a walker who stands at a place in plan: over that place, and higher the further he is turned, so that the place tells that x, z and the heading all arrived. The tests' own numbers. */
 export const carriedOn = (standing: Standing): Vec3 => [standing.x, 1 + Math.abs(standing.yawDeg) / 360, standing.z];
+/** The word of the address by which the small rig knows the contract's `stand`, as the hands' folder does. */
+export const STANDS_WORD = 'stands';
+/** Where the rig's box is on a walker who stands at a place: 2 m in front of him, at the height it has at its own place. */
+export const rigBefore = (standing: Standing): Vec3 => [standing.x - 2 * Math.sin((standing.yawDeg * Math.PI) / 180), SMALL_RIG.at[1], standing.z - 2 * Math.cos((standing.yawDeg * Math.PI) / 180)];
+/** Where the rig's light is by the part of such a walker: over him, a metre higher than `carriedOn` has it, so that the place tells which way it was asked. */
+export const carriedBy = (standing: Standing): Vec3 => [standing.x, 2 + Math.abs(standing.yawDeg) / 360, standing.z];
+/**
+ * The word of the address by which a test gives a view of the config a place, as the config's `views.<view>.place`
+ * does on the site: `<view>:<x>:<z>` and, for a point to look at, `:<x>:<y>:<z>` after it; or `<view>:of:<other view>`.
+ */
+export const VIEW_PLACE = 'place';
 
 /** What stops the walker in the small world, as the `colliders` view is handed it. */
 /**

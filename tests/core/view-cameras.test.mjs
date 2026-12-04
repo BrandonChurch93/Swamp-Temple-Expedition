@@ -163,6 +163,75 @@ describe('the states of the judged views', () => {
   });
 });
 
+describe('the places of the stills beside no picture', () => {
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+  const none = Object.entries(CONFIG.views).filter(([, v]) => v.beside === 'none').map(([name]) => name);
+
+  it('are read from `views.<view>.place`: the plan and the heading of another view\'s camera, or x and z and a point to look at; a config without one hands on nothing', () => {
+    const bare = copy(CONFIG);
+    for (const described of Object.values(bare.views)) delete described.place;
+    const without = viewCameras(bare, LAYOUT);
+    expect('places' in without).toBe(false);
+    expect('placesWithout' in without).toBe(false);
+    const [view, second, third] = none;
+    const [beside] = Object.keys(without.cameras);
+    const camera = without.cameras[beside];
+    bare.views[view].place = { ofView: beside, note: 'a note is not read' };
+    bare.views[second].place = { p: [1.5, -2], lookAt: [0, 1, -9] };
+    bare.views[third].place = { lookAt: [0, 1, -9] };
+    const { places, placesWithout } = viewCameras(bare, LAYOUT);
+    expect(placesWithout).toEqual({});
+    expect(places).toEqual({
+      [view]: { at: [camera.p[0], camera.p[2]], look: { along: [camera.lookAt[0] - camera.p[0], camera.lookAt[2] - camera.p[2]] } },
+      [second]: { at: [1.5, -2], look: { point: [0, 1, -9] } },
+      [third]: { at: null, look: { point: [0, 1, -9] } },
+    });
+  });
+
+  it('say why a place cannot be read: on a view beside a picture, of a view without a camera, with both ways at once, with numbers that are none, with nothing in it', () => {
+    const odd = copy(CONFIG);
+    for (const described of Object.values(odd.views)) delete described.place;
+    const [beside] = Object.keys(viewCameras(odd, LAYOUT).cameras);
+    const [a, b, c, d, e, f] = none;
+    odd.views[beside].place = { p: [0, 0] };
+    odd.views[a].place = { ofView: b };
+    odd.views[b].place = { ofView: beside, p: [0, 0] };
+    odd.views[c].place = { p: [0, 0, 0] };
+    odd.views[d].place = { lookAt: [0, 0] };
+    odd.views[e].place = {};
+    odd.views[f].place = 'here';
+    const { places, placesWithout } = viewCameras(odd, LAYOUT);
+    expect(places).toEqual({});
+    expect(placesWithout[beside]).toMatch(/drawn from a camera of the layout, beside its picture/);
+    expect(placesWithout[a]).toMatch(/has no camera of the layout/);
+    expect(placesWithout[b]).toMatch(/`ofView` together with `p` or `lookAt`/);
+    expect(placesWithout[c]).toMatch(/not two numbers, x and z/);
+    expect(placesWithout[d]).toMatch(/not three numbers/);
+    expect(placesWithout[e]).toMatch(/names neither/);
+    expect(placesWithout[f]).toMatch(/no object/);
+  });
+
+  it('of the config are all readable; every view beside no picture names a state, each with a note, and no view beside a picture names a place', () => {
+    const { places, placesWithout, states, handsLeftOut } = viewCameras(CONFIG, LAYOUT);
+    expect(placesWithout).toEqual({});
+    expect(none.length).toBeGreaterThan(0);
+    for (const view of none) {
+      expect(states[view], view).toBeDefined();
+      expect(CONFIG.views[view].state.note, view).toEqual(expect.stringMatching(/\S/));
+      if (CONFIG.views[view].place) expect(CONFIG.views[view].place.note, view).toEqual(expect.stringMatching(/\S/));
+    }
+    for (const view of Object.keys(places)) {
+      expect(none).toContain(view);
+      expect(handsLeftOut).not.toContain(view);
+    }
+    // A view whose words name the place of another view's camera reads that camera, by code.
+    for (const [view, described] of Object.entries(CONFIG.views)) {
+      const named = /^the place in plan, the heading, the state and the tick of (\S+),/.exec(described.camera);
+      if (named) expect(described.place?.ofView, view).toBe(named[1]);
+    }
+  });
+});
+
 describe('the eyes of a camera that looks at a point', () => {
   it('stand at the camera\'s place, look straight at its point and are upright, for every camera of the judged views', () => {
     const { cameras } = viewCameras(CONFIG, LAYOUT);
