@@ -1,14 +1,14 @@
 # The stone and the roots of the hall of roots: how its files are made again
 
-Written Dec 3, 2026, 6:55 PM MT, by `scenes_far_builder`; brought to take 15 and its two sets on Dec 3, 2026, 9:14 PM MT. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
+Written Dec 3, 2026, 6:55 PM MT, by `scenes_far_builder`; brought to take 15 and its two sets on Dec 3, 2026, 9:14 PM MT, and to take 24 on Dec 4, 2026, 12:17 AM MT. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
 
-Stand-ins until the lead has judged them. The made files lie in `public/models/roots/` with their table `models.json` (the config's `units.roots.build.models`), with a row in `ASSETS.md`, on the lead's word of Dec 3, 2026, 6:45 PM MT (note n1845, point 2). They are take 15 of the hall, in two sets from one run (the lead's note of Dec 3, 2026, 8:44 PM MT, point 3): the full set in that folder, and a smaller one for the tier `rough` in `public/models/roots/rough/` with its own `models.json` (the config's `units.roots.build.files`). The page loads none of them yet: it draws the layout's things as grey stand-ins, and each part of the dressing as one grey box where the script built it (`src/scenes/roots/dressing.ts`).
+The made files lie in `public/models/roots/` with their table `models.json` (the config's `units.roots.build.models`), with a row in `ASSETS.md`. They are take 24 of the hall, in two sets from one run (the lead's note of Dec 3, 2026, 8:44 PM MT, point 3): the full set in that folder, and a smaller one for the tier `rough` in `public/models/roots/rough/` with its own `models.json` (the config's `units.roots.build.files`). The page draws them, on the lead's word of Dec 3, 2026, 11:53 PM MT (note n2150, point 1): `src/scenes/roots/draw.ts` hands in each thing of the layout that has a made file as that file, in the place of its grey stand-ins, and each part of the dressing as its file (`src/scenes/roots/dressing.ts`). A thing with no made file (the murals, the web sheets on the left wall) stays a grey stand-in.
 
 ## Where the script lies
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-far-bake`, which is never merged into `main`:
 
-- branch `agent/scenes-far-bake`, commit `077503b` (take 15: the two sets, the lying roots by addendum 014, rule 5, the gap's light cut at the wall's inner face; its last change keeps the kit's material names in a set made after another)
+- branch `agent/scenes-far-bake`, commit `718e6625` (take 24: the two sets; the webs across the far end; an arched head and broken jambs at the way on behind them, broken edges round the two roof holes and roots hanging through them, as dressing)
 - `pipeline/blender/roots/build.py`: the script
 - `pipeline/blender/roots/shapes.json`: every shape number the script uses, each the build's starting number; no key of the config holds them
 
@@ -28,14 +28,14 @@ blender -b --python pipeline/blender/roots/build.py -- --out <folder>
 
 One run writes both sets: the full set into `<folder>`, the smaller one into `<folder>/rough`, each with its table. The tiers and what each thins (sides, segments, the thin strands merged) stand in `shapes.json` under `tiers`.
 
-MEASURED (Dec 3, 2026, 9:04 PM MT): two runs on one machine wrote the same bytes of all 34 models of the smaller set. The full set was made once since the script's last change and is UNKNOWN on that. Each table holds each file's sha256.
+MEASURED for take 15 (Dec 3, 2026, 9:04 PM MT): two runs on one machine wrote the same bytes of all 34 models of its smaller set. Take 24 was made once: whether a second run writes the same bytes is UNKNOWN. Each table holds each file's sha256.
 
 ## What it writes
 
 - `models.json`: the table. Each file with its part, its material names, its triangles, its bytes and its sha256; `maps`, empty (no file has a map); `triangles`, their sum; `dressing`, for each part of the dressing the layout's solid it lies against and its box as built, in the frame of `world/layout.json`; `stone`, how many blocks, roots, strands and pieces of litter were laid.
-- 29 files for things of the layout, one for each: the walls, the vault's courses, the piers and the floor's slabs, each laid up of blocks inside its own box, a hole of the layout left open; the three curtains of hanging roots as they hang uncut, each inside its own solid; the roots that sprawl over the floor, laid by addendum 014, rule 5, from the foot of the left wall's roots to about x -0.1 at z -16.2, outside the layout's box in part (the box stays in the layout, and the walk reads the layout's box as before); the litter on the floor's slabs.
-- 5 files for the hall's dressing, which are no things of the layout (the manager's ruling of Dec 3, 2026, 6:21 PM MT): strands down the left and the right wall face, strands twisting into one trunk at the pier, clinging roots on the left wall, loose strands before the pier. They carry no state, are never cut and stop nobody.
-- The smaller set holds the same 34 files under the same names, each thing in the same place.
+- 30 files for things of the layout, one for each: the webs across the far end, whole; the walls, the vault's courses, the piers and the floor's slabs, each laid up of blocks inside its own box, a hole of the layout left open; the three curtains of hanging roots as they hang uncut, each inside its own solid; the roots that sprawl over the floor, laid by addendum 014, rule 5, from the foot of the left wall's roots to about x -0.1 at z -16.2, outside the layout's box in part (the box stays in the layout, and the walk reads the layout's box as before); the litter on the floor's slabs.
+- 12 files for the hall's dressing, which are no things of the layout. Seven on the lead's ruling of Dec 3, 2026, 9:48 PM MT (note n2100, point 1): an arched head and two broken jambs at the way on behind the webs, a broken edge round each of the two roof holes, roots hanging through each hole; they stand past the hall's bounds in part, in and about the openings the table names for them. Five on the manager's ruling of Dec 3, 2026, 6:21 PM MT: strands down the left and the right wall face, strands twisting into one trunk at the pier, clinging roots on the left wall, loose strands before the pier. They carry no state, are never cut and stop nobody.
+- The smaller set holds the same 42 files under the same names, each thing in the same place.
 - Every file is binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose.
 
 ## What these files are not
