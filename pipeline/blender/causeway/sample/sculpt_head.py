@@ -30,11 +30,18 @@ def args():
     p.add_argument("--roots", action="store_true", help="a working look with the roots laid on")
     p.add_argument("--record", default=None, help="where the table of the made model is written")
     p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
+    p.add_argument("--solid", default=None, help="another head of the sample head's kind in the layout, by its name there (the driver reads the names from world/layout.json by code): the model is that head's, its file named from that name, made from the data file given by --data (a variant written by variants.py)")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
-def from_config(repo, N, tier):
+def slug(name):
+    """A layout name as a file's name: lower case, a hyphen for every run of other signs."""
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def from_config(repo, N, tier, other=None):
     """What the config holds of the sample head (`units.<unit>.build.sampleHead`, the unit being the folder
     this script lies under): the layout's solid, the model's file, and for a lighter tier its triangles and
     the side of its maps. They are laid into the data so that every later line reads them from one place.
@@ -51,8 +58,10 @@ def from_config(repo, N, tier):
     if tier not in head["mapSide"]:
         raise SystemExit("no such tier in the config's sampleHead.mapSide: " + tier)
     stem, ending = os.path.splitext(head["file"])
-    N.j["layoutSolid"] = head["solid"]
-    N.j["modelFile"] = head["file"] if tier == full[0] else stem + "." + tier + ending
+    if other is not None and other != head["solid"]:  # another head of the unit: its file lies beside the sample head's, named from its name in the layout
+        stem = os.path.join(os.path.dirname(head["file"]), slug(other))
+    N.j["layoutSolid"] = head["solid"] if other is None else other
+    N.j["modelFile"] = stem + ending if tier == full[0] else stem + "." + tier + ending
     for name in ("mapSize", "rootMapSize"):
         N.n[name] = {"v": head["mapSide"][tier], "note": "From the config."}
     N.j["tierTriangles"] = None  # the heaviest tier: the data file's own counts stand, the ferns with every leaflet
@@ -292,14 +301,14 @@ def main():
     a = args()
     data_path = a.data or os.path.join(a.repo, "pipeline", "blender", "causeway", "sample", "head.json")
     N = form.Data(data_path)
-    tier = from_config(a.repo, N, a.tier)
+    tier = from_config(a.repo, N, a.tier, a.solid)
     solid = layout_solid(a.repo, N.j["layoutSolid"])
     W, H, D = solid["size"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     t = time.time()
     vox = N("voxelFineM") if a.fine else N("voxelM")
     with open(os.path.join(a.repo, "config", "showcase.json")) as f:
-        seed = json.load(f)["seed"]
+        seed = json.load(f)["seed"] + int(N.j.get("seedAdd", 0))  # a variant's data file names what is added to the config's seed for that head (variants.py); the sample head adds nothing
     g = form.build(N, (W, H, D), vox, upto=a.upto, seed=seed)
     print("FIELD cells %s in %.1fs" % (g.n, time.time() - t))
     t = time.time()
@@ -334,6 +343,21 @@ def main():
             import unseen
             said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
             print("UNSEEN " + said)
+        lean = N.j.get("lean")  # a variant's lean (variants.py): [degrees, toward which direction about the head's axis in degrees]
+        if lean:
+            import math
+            k = math.tan(math.radians(lean[0]))
+            kx, ky = k * math.cos(math.radians(lean[1])), k * math.sin(math.radians(lean[1]))
+            for part in (lo, rt, fn):  # every point above the foot moves sideways by its height: the head leans, its foot and what lies on the plinth and under it stay
+                pts = np.empty(len(part.data.vertices) * 3, np.float32)
+                part.data.vertices.foreach_get("co", pts)
+                pts = pts.reshape(-1, 3)
+                up = np.clip(pts[:, 2], 0.0, None)
+                pts[:, 0] += kx * up
+                pts[:, 1] += ky * up
+                part.data.vertices.foreach_set("co", pts.ravel())
+                part.data.update()
+            print("LEAN %.2f degrees toward %.0f: the top moves %.3f m" % (lean[0], lean[1], k * H))
         glb = os.path.join(a.out, a.name + ".glb")
         bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
@@ -369,6 +393,8 @@ def main():
                 "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
                 "blender": bpy.app.version_string,
             }
+            if N.j.get("variant"):
+                rec["variant"] = N.j["variant"]
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:
