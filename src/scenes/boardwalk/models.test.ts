@@ -269,16 +269,18 @@ describe('the built models of the boardwalk', () => {
         for (const key of ['colour', 'normal', 'height', 'sizePx', 'reliefSizePx', 'tileM', 'reliefM', 'bytes'] as const) {
           if (JSON.stringify(row[key]) !== JSON.stringify(of[key])) out.push(`${name}: ${key} is not that of ${row.sheetsOf}`);
         }
-        // It is the second surface of a thing of that wood, never a thing's only one; and a model that is of that wood alone has its ends on it.
+        // It is the second surface of a thing, never a thing's only one; and a model that is of that wood alone has its ends on it.
+        // A thing of another body may wear it on its broken ends beside that body (the fallen branch's, on its bark: the lead's note n2150 of Dec 3, 2026, point 5).
         if (!t.parts.some((part) => part.materials.includes(name))) out.push(`${name}: no model wears it`);
         for (const part of t.parts) {
           const body = part.materials.includes(row.sheetsOf); const ends = part.materials.includes(name);
           const alone = body && part.materials.every((m) => m === row.sheetsOf || m === name);
-          if (ends && !body) { out.push(`${part.file}: wears ${name} without ${row.sheetsOf}`); continue; }
+          if (ends && part.materials.every((m) => m === name)) { out.push(`${part.file}: wears ${name} and nothing else`); continue; }
           if (alone && !ends) { out.push(`${part.file}: is of ${row.sheetsOf} alone and wears no ${name}`); continue; }
           if (!ends) continue;
-          const [e, b] = [tris(part.file, name), tris(part.file, row.sheetsOf)];
-          if (!(e > 0 && b > 0)) out.push(`${part.file}: ${e} triangles of ${name} beside ${b} of ${row.sheetsOf}`);
+          const others = part.materials.filter((m) => m !== name);
+          const [e, b] = [tris(part.file, name), others.reduce((sum, m) => sum + tris(part.file, m), 0)];
+          if (!(e > 0 && b > 0)) out.push(`${part.file}: ${e} triangles of ${name} beside ${b} of ${others.join(', ')}`);
         }
       }
       return out;
@@ -294,7 +296,8 @@ describe('the built models of the boardwalk', () => {
     expect(faults(otherSheet, count).length).toBeGreaterThan(0);
     const chained = copy(); chained.maps[owner].sheetsOf = name;
     expect(faults(chained, count).length).toBeGreaterThan(0);
-    const worn = table.parts.findIndex((part) => part.materials.includes(name));
+    const worn = table.parts.findIndex((part) => part.materials.includes(name) && part.materials.includes(owner));
+    expect(worn).toBeGreaterThanOrEqual(0);
     const noEnds = copy(); noEnds.parts[worn].materials = noEnds.parts[worn].materials.filter((m) => m !== name);
     expect(faults(noEnds, count).length).toBeGreaterThan(0);
     // The ends back on the wood's own surface: no triangle wears the second name.

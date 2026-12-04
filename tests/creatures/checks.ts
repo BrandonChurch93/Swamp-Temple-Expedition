@@ -171,6 +171,64 @@ export function wallFaults(world: World, ticks: readonly SpiderTick[], limits: L
   return out;
 }
 
+/** How far a place lies from a bone, both seen from above, in metres. */
+function flatToBone(at: Vec3, a: Vec3, b: Vec3): number {
+  const [dx, dz] = [b[0] - a[0], b[2] - a[2]];
+  const long = dx * dx + dz * dz;
+  const k = long === 0 ? 0 : Math.min(1, Math.max(0, ((at[0] - a[0]) * dx + (at[2] - a[2]) * dz) / long));
+  return Math.hypot(at[0] - (a[0] + dx * k), at[2] - (a[2] + dz * k));
+}
+
+/** The twelve edges of a box, as pairs of its corners: two corners that differ along one axis only. */
+const EDGES = CORNERS.flatMap((a, i) => CORNERS.flatMap((b, j) => (i < j && a.filter((x, axis) => x !== b[axis]).length === 1 ? [[i, j] as const] : [])));
+
+/**
+ * How near the spider lies to the walker's middle line (the upright line through his feet), seen from above, in
+ * metres, and which part of it is the nearest: the bones of its legs less half their thickness, and the boxes of
+ * its body and fangs as they are drawn at that tick. Nought where the line goes through a box.
+ */
+export function wayClearM(world: World, t: SpiderTick, feet: Vec3): { clearM: number; what: string } {
+  const n = spiderNumbers(world);
+  let best = { clearM: Infinity, what: '' };
+  const take = (clearM: number, what: string): void => { if (clearM < best.clearM) best = { clearM: Math.max(0, clearM), what }; };
+  spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
+    take(flatToBone(feet, leg.hip, leg.knee) - n.legThickM / 2, `the upper leg ${k}`);
+    take(flatToBone(feet, leg.knee, leg.tip) - n.legThickM / 2, `the lower leg ${k}`);
+  });
+  for (const thing of spiderDrawing.draw(t.spider, t.tick, world)) {
+    if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_PARTS.body && thing.part !== SPIDER_PARTS.fangs)) continue;
+    const size = thing.shape.size;
+    const [x, y, z, w] = thing.pose.q;
+    const back: Quat = [-x, -y, -z, w];
+    const from = turned(back, sub([feet[0], thing.pose.p[1], feet[2]], thing.pose.p));
+    const along = turned(back, [0, 1, 0]);
+    let [enter, leave] = [-Infinity, Infinity];
+    for (let axis = 0; axis < size.length; axis += 1) {
+      const half = size[axis] / 2;
+      if (along[axis] === 0) { if (Math.abs(from[axis]) > half) [enter, leave] = [Infinity, -Infinity]; continue; }
+      const [a, b] = [(-half - from[axis]) / along[axis], (half - from[axis]) / along[axis]];
+      [enter, leave] = [Math.max(enter, Math.min(a, b)), Math.min(leave, Math.max(a, b))];
+    }
+    if (enter <= leave) { take(0, `the ${thing.piece}`); continue; }
+    const corners = CORNERS.map((c) => add(thing.pose.p, turned(thing.pose.q, [c[0] * size[0], c[1] * size[1], c[2] * size[2]])));
+    for (const [i, j] of EDGES) take(flatToBone(feet, corners[i], corners[j]), `the ${thing.piece}`);
+  }
+  return best;
+}
+
+/**
+ * The fallen spider lies beside the walker's way and never on it (the lead's note n2170 of Dec 4, 2026): at no tick
+ * is a part of it nearer to the walker's middle line than `leastM`. One line for the nearest tick, or none.
+ */
+export function wayFaults(world: World, ticks: readonly (SpiderTick & { feet: Vec3 })[], leastM: number): string[] {
+  let worst: { clearM: number; what: string; tick: number } | null = null;
+  for (const t of ticks) {
+    const at = wayClearM(world, t, t.feet);
+    if (worst === null || at.clearM < worst.clearM) worst = { ...at, tick: t.tick };
+  }
+  return worst !== null && worst.clearM < leastM ? [`tick ${worst.tick}: ${worst.what} lies ${worst.clearM.toFixed(3)} m from the walker's middle line, nearer than ${leastM.toFixed(3)} m`] : [];
+}
+
 /**
  * The alligator never goes into the bed: no corner of a piece of its body or of an eye bump lies under the bed
  * below it. The bed at a place is the lowest floor there that lies under the animal as it rests on the water.
