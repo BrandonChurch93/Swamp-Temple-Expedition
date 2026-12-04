@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 229,
-    "built": 86,
+    "stand-in": 226,
+    "built": 89,
     "fallback": 0,
     "ended": 2
   },
@@ -1957,7 +1957,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -1985,7 +1985,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2013,7 +2013,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2041,7 +2041,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2069,7 +2069,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2097,7 +2097,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2125,7 +2125,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2153,7 +2153,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2181,7 +2181,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2209,7 +2209,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2237,7 +2237,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2265,7 +2265,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2293,7 +2293,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2321,7 +2321,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2349,7 +2349,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2377,7 +2377,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2405,7 +2405,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2433,7 +2433,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2461,7 +2461,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2489,7 +2489,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2517,7 +2517,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2545,7 +2545,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2601,15 +2601,15 @@
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "94c5380ba1172cf24c937a67b7e7fb0172b1fc1807e5ea58c339c08ffc9d9c38"
+              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "95e1f58c56d578cf5286e09977ff12f557fc0656813150309ed44cba094056dc"
+              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
           "standInSha256": {
@@ -2625,25 +2625,60 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "6f2fbf43",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
+              "sha256": "3d76f8149ae8f7901c46c638d2594466d88e4238cc2e66d68ab96660bfd92322"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
+              "sha256": "ccc1e00d18ffe279836a318f44fade4bdd40f8a49402173199b48b67ba423151"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
+              "sha256": "f02beedfda786cdcdfe687e60141d69c71fefe76a2e32e028f449ede46d06ffe"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
+              "sha256": "3209ad1867bcc6f4fb6082eb0d80d4830ab9c56881a689adc5426ed9cd961316"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
+              "sha256": "f39cd7660cfd8730ddaa2aa5ddd4197058b957c2299f58c729362fe80cf1342b"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
+              "sha256": "fc70b0c9ba189b43ecce0d77d424f9c944812a76160861e55658afaee5c01d42"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2664,7 +2699,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2692,7 +2727,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2709,25 +2744,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "6f2fbf43",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
+              "sha256": "b4060df46cbe9c1f1d1abf3bafc480183dc7bb317857c3fc58f6abe68e78e6d5"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png",
+              "sha256": "82bcf6308feff3c5a9e59700136ecb3e5a955e21451316e9fd172fa18ff64baa"
+            },
+            {
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
+              "sha256": "c14b8b86667414c2ea23888810885e476a4518045330a04b3ce918853df49321"
+            },
+            {
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
+              "sha256": "94b231c743229cf9731dbab1555ba13bb9a46baf41179f8779cbfe7602e78cce"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2737,25 +2799,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "6f2fbf43",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
+              "sha256": "b982170c38652f17ec13926858d34472d38793bcecfbcbfd5007dfc8588cc4ea"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/far-right-head-plain-brow-band.rough.stone-height.png",
+              "sha256": "46e27c945e597d6d4d677aa30de0bc2231efde46f2d4d422da9d7b69c294179f"
+            },
+            {
+              "path": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
+              "sha256": "864b6fe71170160b3c17732e4d90afc618c6ad411c1136ed918c723eb871122e"
+            },
+            {
+              "path": "public/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png",
+              "sha256": "cc75c228c258cafa6868a05d1ccab1b45aa0822096277c08340a54b10e3ba340"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "66d38bf5f2c7ba68a512df5856fd4ed21809e68eac537f828065cb32a8ab0ff0"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "5bcaa7cba82a115b301187a86de48085aecd0d16f65224b6e377e86e0b34d20e"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2776,7 +2865,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2804,7 +2893,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2832,7 +2921,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c"
             },
             {
               "path": "src/scenes/standins.ts",

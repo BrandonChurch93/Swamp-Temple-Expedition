@@ -20,7 +20,14 @@ export interface HeadRecord {
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
-export const headTable = table as unknown as { maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord> };
+export const headTable = table as unknown as {
+  maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord>;
+  /**
+   * The other heads of the causeway (the lead's note n2500, Dec 4, 2026, point 2), by their names in the layout:
+   * for each, the record of the file drawn at each tier. A far head may name a lighter tier's file at a heavier tier.
+   */
+  others?: Record<string, { tiers: Record<string, HeadRecord> }>;
+};
 
 /** What the config holds of the sample head. */
 export interface SampleHeadKeys {
@@ -86,7 +93,11 @@ export function sampleHeadSolid(sources: WalkSources): LayoutSolid {
  * tier (src/core/draw.ts, `BuiltModel.files`). With a tier named it is that tier's file alone, and no list.
  */
 export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
-  const solid = sampleHeadSolid(sources);
+  return headAt(sources, sampleHeadSolid(sources), (name) => headRecord(sources, name), tier);
+}
+
+/** A head as a thing to draw at its thing of the layout, its files those of `record`, tier by tier. */
+function headAt(sources: WalkSources, solid: LayoutSolid, record: (tier?: string) => HeadRecord, tier?: string): BuiltModel {
   const [x, y, z] = solid.centre;
   const tall = solid.size?.[1];
   if (tall === undefined) return fail(`"${solid.name}" of world/layout.json has no size.`);
@@ -95,22 +106,56 @@ export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
     part: partOf(UNIT, solid.name),
     unit: UNIT,
     standIn: false,
-    file: headRecord(sources, tier).file,
-    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((name) => [name, headRecord(sources, name).file])) } : {}),
+    file: record(tier).file,
+    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((name) => [name, record(name).file])) } : {}),
     pose: { p: [x, y - tall / 2, z], q: turnAboutY(solid.turn_y_deg ?? 0) },
   };
 }
 
 /**
- * What is wrong with the list of files by tier a thing hands in for the sample head: nothing where it names
- * every tier of the config, each under the file the table of the made models has for that tier, and no other name.
+ * The other heads of the causeway that have a built form (the lead's note n2500, Dec 4, 2026, point 2): the
+ * things of the layout the table of the made models names under `others`, in the table's order. Each is a
+ * variant of the sample head, baked by the same script from a data file of its own
+ * (pipeline/blender/causeway/sample/variants.py). A name the layout does not hold stops the build.
+ */
+export function otherHeadSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.others ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for another head at a tier; left out, the heaviest tier's. */
+export function otherHeadRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.others?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of "${name}" for the tier "${tier}".`);
+}
+
+/** Another head as a thing to draw, placed as the sample head is: the middle of its foot on the middle of the foot of its own box of the layout. */
+export function otherHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => otherHeadRecord(sources, name, t), tier);
+}
+
+/** Every head of the causeway that has a built form, the sample head first: what the causeway's drawing hands in. */
+export function builtHeads(sources: WalkSources, tier?: string): BuiltModel[] {
+  return [sampleHead(sources, tier), ...otherHeadSolids(sources).map((solid) => otherHead(sources, solid.name, tier))];
+}
+
+/** The record of the file a built head draws at a tier, by the head's part: the sample head's, or another head's. */
+function recordOfPart(sources: WalkSources, part: string, tier: string): HeadRecord {
+  const other = otherHeadSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  return other ? otherHeadRecord(sources, other.name, tier) : headRecord(sources, tier);
+}
+
+/**
+ * What is wrong with the list of files by tier a thing hands in for a built head (the sample head, or another
+ * head by its part): nothing where it names every tier of the config, each under the file the table of the
+ * made models has for that head at that tier, and no other name.
  */
 export function filesFaults(thing: BuiltModel, sources: WalkSources): string[] {
   const faults: string[] = [];
   const tiers = tierNames(sources);
   if (thing.files === undefined) return [`"${thing.part}" hands in no list of files by tier.`];
   for (const tier of tiers) {
-    const want = headRecord(sources, tier).file;
+    const want = recordOfPart(sources, thing.part, tier).file;
     if (!Object.hasOwn(thing.files, tier)) faults.push(`"${thing.part}" names no file for the tier "${tier}".`);
     else if (thing.files[tier] !== want) faults.push(`"${thing.part}" names "${thing.files[tier]}" for the tier "${tier}": not the file the table has, "${want}".`);
   }

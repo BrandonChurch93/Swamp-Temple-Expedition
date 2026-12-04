@@ -1,0 +1,175 @@
+// The other heads of the causeway (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: every head gets a
+// first built form from the sample head, "each with a break, lean and root run of its own, so that no two read
+// as copies"). Each is a variant of the sample head, baked by the same script from a data file that
+// pipeline/blender/causeway/sample/variants.py wrote, and stands where world/layout.json has its thing. Held
+// here: the table against the layout and the config, each file against its record and its own box of the
+// layout, each head's place, its height sheets, and what the drawing hands in. Each guard is shown to fail on a
+// broken copy.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { areaOf, partOf, solidOf } from '../../area.ts';
+import { UNIT } from '../system.ts';
+import { modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
+
+const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
+const keys = sampleHeadKeys(sources);
+const TIERS = tierNames(sources);
+const FULL = fullTier(sources);
+const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string; plant: string }; heightSheet: { ending: string } };
+const numberOf = <T = number>(name: string): T => data.numbers[name].v as T;
+const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
+const area = areaOf(sources, UNIT);
+const others = (headTable.others ?? {}) as unknown as Record<string, { tiers: Record<string, OtherRecord> }>;
+const names = Object.keys(others);
+const ranges = { lean: numberOf<[number, number]>('variantLeanDeg'), chips: numberOf<[number, number]>('variantChips'), bandBreakAt: numberOf<[number, number]>('variantBandBreakAt'), seedMost: numberOf('variantSeedMost') };
+const faultsOfTable = (table = others): string[] => othersFaults(table, area.solids, keys, TIERS, FULL, ranges);
+const fresh = (): typeof others => JSON.parse(JSON.stringify(others)) as typeof others;
+const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
+const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
+const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
+/** Each file an other head draws, once, with the head's name. */
+const made = names.flatMap((name) => [...new Map(TIERS.map((t) => [others[name].tiers[t].file, others[name].tiers[t]])).values()].map((record) => ({ name, record })));
+/** The thing of the layout a head stands on: its top meets the head's foot and the head's middle lies over it. */
+const standsOn = (head: { name: string; centre: number[]; size?: number[] }): { name: string; centre: number[]; size?: number[] } => {
+  const foot = head.centre[1] - head.size![1] / 2;
+  const off = (s: { centre: number[] }): number => Math.hypot(s.centre[0] - head.centre[0], s.centre[2] - head.centre[2]);
+  // of the things whose top meets its foot (a sheet of water may lie at that height too), the one whose middle is nearest
+  const found = area.solids.filter((s) => s.name !== head.name && s.size !== undefined && Math.abs(s.centre[1] + s.size[1] / 2 - foot) < numberOf<number>('fitToleranceM')
+    && Math.abs(s.centre[0] - head.centre[0]) < s.size[0] / 2 && Math.abs(s.centre[2] - head.centre[2]) < s.size[2] / 2).sort((a, b) => off(a) - off(b));
+  if (found.length === 0) throw new Error(`"${head.name}" stands on nothing of the layout.`);
+  return found[0];
+};
+/** The limits of a model's file for a head that leans: its top may stand out of the layout's box by its lean over its height. */
+const limitsOf = (record: OtherRecord): ModelLimits => {
+  const tall = solidOf(area, record.layoutSolid).size![1];
+  const out = Math.tan((record.variant!.lean[0] * Math.PI) / 180) * tall;
+  // The roots run down over what the head stands on and dive under its foot: a head on a taller thing may reach
+  // further below its own foot by what that thing is taller than the sample head's (both read from the layout).
+  const [side, below, over] = numberOf<number[]>('rootsReachM');
+  const deeper = standsOn(solidOf(area, record.layoutSolid)).size![1] - standsOn(sampleHeadSolid(sources)).size![1];
+  return {
+    hostedFileMaxMb: (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb,
+    fitToleranceM: numberOf('fitToleranceM') + out,
+    fillToleranceM: numberOf('fillToleranceM') + out,
+    rootsReachM: [side, below + Math.max(0, deeper), over],
+    walked: walkedGround(area, (sources.config.walk as { bodyWidthM: number }).bodyWidthM),
+    materials: { stone: data.materials.stone, roots: data.materials.roots, plant: data.materials.plant },
+    plantFootM: numberOf<[number, number]>('fernFootReachM'),
+    plantLeanMost: numberOf('fernLeanMost'),
+    noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
+    noAreaM: numberOf('meshNoAreaM'),
+  };
+};
+
+describe('the other heads of the causeway: the table', () => {
+  it('names every unturned thing of the layout that is of the sample head\'s kind, and no other, each with a record a tier and draws of its own', () => {
+    expect(names.length).toBeGreaterThan(0);
+    expect(faultsOfTable()).toEqual([]);
+    const sample = sampleHeadSolid(sources);
+    expect(otherHeadSolids(sources).map((s) => s.name).sort()).toEqual(area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name).sort());
+  });
+
+  it('is told from a table with a head left out, a thing that is no such head, a tier missing, a heavier file at a lighter tier, a record of another head, and two heads that are copies', () => {
+    const [first, second] = names;
+    let c = fresh();
+    delete c[first];
+    expect(has(faultsOfTable(c), /has no built form in the table/)).toBe(true);
+    c = fresh();
+    c[keys.solid] = c[first];
+    expect(has(faultsOfTable(c), /or is the sample head/)).toBe(true);
+    c = fresh();
+    c[area.solids.find((s) => s.kind !== sampleHeadSolid(sources).kind)!.name] = c[first];
+    expect(has(faultsOfTable(c), /is no unturned thing of the sample head's kind/)).toBe(true);
+    c = fresh();
+    delete (c[first].tiers as Record<string, unknown>)[TIERS[0]];
+    expect(has(faultsOfTable(c), /has no record for the tier/)).toBe(true);
+    c = fresh();
+    const lightest = TIERS.find((t) => keys.triangles[t] === Math.min(...Object.values(keys.triangles)))!;
+    c[first].tiers[lightest] = c[first].tiers[FULL].tier === lightest ? { ...c[first].tiers[FULL], tier: FULL } : c[first].tiers[FULL];
+    expect(has(faultsOfTable(c), /is of the heavier tier/)).toBe(true);
+    c = fresh();
+    c[first].tiers[lightest] = { ...c[first].tiers[lightest], layoutSolid: second };
+    expect(has(faultsOfTable(c), /was made for/)).toBe(true);
+    c = fresh();
+    c[first].tiers[lightest] = { ...c[first].tiers[lightest], meshes: c[first].tiers[lightest].meshes.map((m) => ({ ...m, triangles: m.triangles * 3 })) };
+    expect(has(faultsOfTable(c), /triangles, over the config's/)).toBe(true);
+    c = fresh();
+    c[first].tiers[lightest] = { ...c[second].tiers[lightest], layoutSolid: first, variant: { ...c[second].tiers[lightest].variant!, head: first } };
+    const copies = faultsOfTable(c);
+    for (const what of [/the same file/, /the same sha256/, /the same added seed/, /the same lean/]) expect(has(copies, what), String(what)).toBe(true);
+    c = fresh();
+    c[first].tiers[lightest] = { ...c[first].tiers[lightest], variant: { ...c[first].tiers[lightest].variant!, lean: [ranges.lean[1] + 1, 0], chipCount: ranges.chips[1] + 1, head: second } };
+    const out = faultsOfTable(c);
+    for (const what of [/leans .* outside/, /spalls, outside/, /are those of/]) expect(has(out, what), String(what)).toBe(true);
+    c = fresh();
+    delete (c[first].tiers[lightest] as { variant?: unknown }).variant;
+    expect(has(faultsOfTable(c), /does not say what was drawn/)).toBe(true);
+  });
+});
+
+describe('the other heads of the causeway: their files', () => {
+  it('has each file as its record has it, in the agreed form, inside its own box of the layout by no more than its lean, its roots off the walked ground, its stone under the count of points; told from a copy of another length and from the box of another head', () => {
+    expect(made.length).toBeGreaterThanOrEqual(names.length);
+    for (const { name, record } of made) {
+      const bytes = new Uint8Array(readFileSync(join(ROOT, record.file)));
+      const solid = solidOf(area, name);
+      expect(modelFaults(bytes, sha(bytes), record, solid, limitsOf(record)), record.file).toEqual([]);
+      expect(pointCountFaults(bytes, data.materials.stone, numberOf('stonePointsUnder')), record.file).toEqual([]);
+      expect(has(modelFaults(bytes.slice(0, bytes.length - 4), sha(bytes), record, solid, limitsOf(record)), /bytes, its record/), record.file).toBe(true);
+      // a box 0.3 m lower: the model stands out of it, lean or no lean
+      const lower = { ...solid, size: [solid.size![0], solid.size![1] - 0.3, solid.size![2]] as [number, number, number] };
+      expect(modelFaults(bytes, sha(bytes), record, lower, limitsOf(record)).length, record.file).toBeGreaterThan(0);
+    }
+  });
+
+  it('has beside each file the height sheet of its stone, named by the table under the file\'s own name; told from a table without the row and from a sheet that is not there', () => {
+    type SheetTable = Parameters<typeof sheetFaults>[0];
+    const read = (file: string): { bytes: Uint8Array; sha256: string } | null => {
+      if (!existsSync(join(ROOT, file))) return null;
+      const b = new Uint8Array(readFileSync(join(ROOT, file)));
+      return { bytes: b, sha256: sha(b) };
+    };
+    const all = [...Object.values(headTable.tiers).map((r) => last(r.file)), ...made.map((m) => last(m.record.file))];
+    for (const name of names) {
+      const mine = TIERS.map((t) => last(others[name].tiers[t].file));
+      const table = (): SheetTable => JSON.parse(JSON.stringify({ maps: headTable.maps, mapsByFile: headTable.mapsByFile, tiers: others[name].tiers })) as SheetTable;
+      const faults = (t: SheetTable, reader = read): string[] => sheetFaults(t, TIERS, data.materials.stone, data.heightSheet.ending, (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb, reader, all.filter((f) => !mine.includes(f)));
+      expect(faults(table()), name).toEqual([]);
+      const c = table();
+      delete (c.mapsByFile as Record<string, unknown>)[mine[0]];
+      expect(has(faults(c), /names no height sheet for the stone/), name).toBe(true);
+      expect(has(faults(table(), () => null), /does not lie at/), name).toBe(true);
+    }
+  });
+});
+
+describe('the other heads of the causeway: their places', () => {
+  it('stands each as a built model on the foot of its own thing of the layout, under the unit\'s part id, with the file of every tier; told from a head moved or on another head\'s thing', () => {
+    for (const name of names) {
+      const solid = solidOf(area, name);
+      const thing = otherHead(sources, name);
+      const file = otherHeadRecord(sources, name).file;
+      expect(placeFaults(thing, solid, UNIT, file), name).toEqual([]);
+      expect(filesFaults(thing, sources), name).toEqual([]);
+      expect(thing.part, name).toBe(partOf(UNIT, name));
+      const p = thing.pose.p;
+      expect(has(placeFaults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.01, p[1], p[2]] } }, solid, UNIT, file), /foot stands at/), name).toBe(true);
+      expect(has(placeFaults(thing, sampleHeadSolid(sources), UNIT, file), /./), name).toBe(true);
+      expect(has(filesFaults({ ...thing, files: { ...thing.files, [TIERS[0]]: sampleHead(sources).file } }, sources), /not the file the table has/), name).toBe(true);
+      for (const t of TIERS) expect(otherHead(sources, name, t).file, `${name} ${t}`).toBe(others[name].tiers[t].file);
+    }
+    expect(() => otherHead(sources, 'no such head')).toThrow();
+    expect(() => otherHeadRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
+  });
+
+  it('hands in the sample head and every other head, each once, no two at one place and no two with one file', () => {
+    const heads = builtHeads(sources);
+    expect(heads.map((h) => h.part)).toEqual([sampleHead(sources).part, ...names.map((name) => partOf(UNIT, name))]);
+    expect(new Set(heads.map((h) => h.pose.p.join(' '))).size).toBe(heads.length);
+    expect(new Set(heads.flatMap((h) => Object.values(h.files ?? {}))).size).toBe(new Set([...Object.values(headTable.tiers).map((r) => r.file), ...made.map((m) => m.record.file)]).size);
+  });
+});

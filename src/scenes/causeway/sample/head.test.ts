@@ -511,13 +511,17 @@ describe('the sample causeway head: a file for each tier', () => {
       const b = new Uint8Array(readFileSync(join(ROOT, file)));
       return { bytes: b, sha256: sha(b) };
     };
-    const faults = (table: SheetTable = whole, reader = read): string[] => sheetFaults(table, TIERS, stone, ending, limits.hostedFileMaxMb, reader);
+    // the files of the other heads of the table (./others.test.ts holds their sheets): their rows stand beside the sample head's
+    const ofOthers = [...new Set(Object.values(headTable.others ?? {}).flatMap((o) => Object.values(o.tiers).map((r) => last(r.file))))];
+    const faults = (table: SheetTable = whole, reader = read): string[] => sheetFaults(table, TIERS, stone, ending, limits.hostedFileMaxMb, reader, ofOthers);
     const fresh = (): SheetTable => JSON.parse(JSON.stringify(headTable)) as SheetTable;
     const rowsOfTable = (table: SheetTable) => table.mapsByFile as Record<string, Record<string, { height: string; sizePx: number }>>;
     expect(faults()).toEqual([]);
     // the look reads a file's own row first and `maps` for every file alike: `maps` stays empty, and every tier's file has its row
     expect(headTable.maps).toEqual({});
-    expect(Object.keys(rowsOfTable(whole)).sort()).toEqual(TIERS.map((t) => last(headRecord(sources, t).file)).sort());
+    expect(Object.keys(rowsOfTable(whole)).sort()).toEqual([...TIERS.map((t) => last(headRecord(sources, t).file)), ...ofOthers].sort());
+    // a row for a file that is neither a tier's nor another head's is still found
+    expect(has(sheetFaults(whole, TIERS, stone, ending, limits.hostedFileMaxMb, read, ofOthers.slice(1)), /which is no file of a tier/)).toBe(ofOthers.length > 0);
     for (const t of TIERS) {
       const model = headRecord(sources, t).file;
       const sheet = whole.tiers[t]!.heightSheet!;

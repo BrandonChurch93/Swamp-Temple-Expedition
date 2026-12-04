@@ -579,6 +579,8 @@ export function sheetFaults(
   hostedFileMaxMb: number,
   /** The bytes of a file of the repo by its path from the root, with their sha256, or null where none lies there. */
   read: (file: string) => { bytes: Uint8Array; sha256: string } | null,
+  /** The files of the table's other heads, by their last names: their rows of `mapsByFile` are no fault here, each head's sheets being held on their own. */
+  ofOtherHeads: readonly string[] = [],
 ): string[] {
   const faults: string[] = [];
   const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
@@ -620,6 +622,77 @@ export function sheetFaults(
     if (typeof row.reads !== 'string' || row.reads.length === 0) faults.push(`the table's row for the height sheet of ${last(r.file)} does not say how it reads.`);
     for (const material of Object.keys(rows[last(r.file)] ?? {})) if (material !== stone) faults.push(`the table names sheets for "${material}" of ${last(r.file)}: the stone alone has one.`);
   }
-  for (const file of Object.keys(rows)) if (!named.has(file)) faults.push(`the table names sheets for ${file}, which is no file of a tier.`);
+  for (const file of Object.keys(rows)) if (!named.has(file) && !ofOtherHeads.includes(file)) faults.push(`the table names sheets for ${file}, which is no file of a tier.`);
+  return faults;
+}
+
+/** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
+export interface OtherRecord extends TierRecord {
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number };
+}
+
+/**
+ * What is wrong with the other heads of the table of the made models (`others`, by the head's name in the
+ * layout; the lead's note n2500 of Dec 4, 2026, point 2) against the layout and the config. Nothing where:
+ * every thing of the area that is of the sample head's kind, stands unturned and is not the sample head has an
+ * entry, and no other name has one; each entry holds a record for every tier, made for that thing, of the
+ * tier it stands under or of a lighter one (a far head may be a lighter file), no heavier than the config's
+ * count for the record's own tier and with that tier's side of maps; the heaviest record of an entry is no
+ * lighter at a lighter tier; and no two heads are copies: no file, no sha256, no added seed and no lean stands
+ * under two heads, each head's draws are its own by name, and each lean and count lies where the data file's
+ * ranges have it (`ranges`: its `variantLeanDeg`, `variantChips`, `variantBandBreakAt`, `variantSeedMost`).
+ */
+export function othersFaults(
+  others: Record<string, { tiers: Record<string, OtherRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  ranges: { lean: [number, number]; chips: [number, number]; bandBreakAt: [number, number]; seedMost: number },
+): string[] {
+  const faults: string[] = [];
+  const sample = solids.find((s) => s.name === keys.solid);
+  if (!sample) return [`the layout has no thing "${keys.solid}".`];
+  const due = solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+  for (const name of due) if (!Object.hasOwn(others, name)) faults.push(`"${name}" stands in the layout as the sample head does and has no built form in the table.`);
+  // The tiers from the heaviest to the lightest: the one without a count first, then by the config's counts.
+  const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
+  const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
+  const count = (r: OtherRecord): number => r.meshes.reduce((sum, m) => sum + m.triangles, 0);
+  const seen = { file: new Map<string, string>(), sha: new Map<string, string>(), seed: new Map<number, string>(), lean: new Map<string, string>() };
+  const once = <K>(map: Map<K, string>, key: K, name: string, what: string): void => {
+    const before = map.get(key);
+    if (before !== undefined && before !== name) faults.push(`"${name}" and "${before}" have the same ${what}: one is a copy of the other.`);
+    map.set(key, name);
+  };
+  const within = (v: number, [lo, hi]: [number, number]): boolean => v >= lo && v <= hi;
+  for (const [name, entry] of Object.entries(others)) {
+    if (!due.includes(name)) { faults.push(`"${name}" has a built form in the table and is no unturned thing of the sample head's kind in the layout, or is the sample head.`); continue; }
+    let lightest = -1;
+    for (const tier of heavyFirst) {
+      const r = entry.tiers[tier];
+      if (!r) { faults.push(`"${name}" has no record for the tier "${tier}".`); continue; }
+      const own = heavyFirst.indexOf(r.tier);
+      if (own < 0) { faults.push(`the record of "${name}" under "${tier}" says it is of "${r.tier}", which is no tier of the config.`); continue; }
+      if (own < heavyFirst.indexOf(tier)) faults.push(`the record of "${name}" under "${tier}" is of the heavier tier "${r.tier}".`);
+      if (own < lightest) faults.push(`"${name}" draws a heavier file at "${tier}" than at a heavier tier.`);
+      lightest = Math.max(lightest, own);
+      if (r.layoutSolid !== name) faults.push(`the record of "${name}" under "${tier}" was made for "${r.layoutSolid}".`);
+      if (r.tier !== full && !(count(r) <= keys.triangles[r.tier])) faults.push(`the model of "${name}" under "${tier}" has ${count(r)} triangles, over the config's ${keys.triangles[r.tier]} for "${r.tier}".`);
+      if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
+      once(seen.file, r.file, name, 'file');
+      once(seen.sha, r.sha256, name, 'sha256');
+      const v = r.variant;
+      if (!v) { faults.push(`the record of "${name}" under "${tier}" does not say what was drawn for it.`); continue; }
+      if (v.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${v.head}".`);
+      if (!(Number.isInteger(v.seedAdd) && v.seedAdd >= 1 && v.seedAdd <= ranges.seedMost)) faults.push(`"${name}" adds ${v.seedAdd} to the seed, outside 1 to ${ranges.seedMost}.`);
+      if (!within(v.lean[0], ranges.lean)) faults.push(`"${name}" leans ${v.lean[0]} degrees, outside ${ranges.lean[0]} to ${ranges.lean[1]}.`);
+      if (!within(v.chipCount, ranges.chips)) faults.push(`"${name}" has ${v.chipCount} spalls, outside ${ranges.chips[0]} to ${ranges.chips[1]}.`);
+      if (!within(v.bandBreakAt, ranges.bandBreakAt)) faults.push(`the band of "${name}" breaks at ${v.bandBreakAt}, outside ${ranges.bandBreakAt[0]} to ${ranges.bandBreakAt[1]}.`);
+      once(seen.seed, v.seedAdd, name, 'added seed');
+      once(seen.lean, v.lean.join(' toward '), name, 'lean');
+    }
+    for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
+  }
   return faults;
 }
