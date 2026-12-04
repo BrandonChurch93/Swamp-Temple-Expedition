@@ -433,7 +433,7 @@
    ],
    "triangles": 2825,
    "bytes": 142704,
-   "sha256": "f685e2441e8fe7b3b9f5e0b86641f5cbfc54a3301ef15f1cd44d471afde1f722"
+   "sha256": "aac38c321084e0535e512692aaf2f3c039713fd12faa3818de5370d11605b542"
   },
   {
    "part": "roots.web-sheets-on-the-left-wall",
@@ -441,9 +441,9 @@
    "materials": [
     "spider-web"
    ],
-   "triangles": 9538,
-   "bytes": 443300,
-   "sha256": "9c5915ff7365ee5a4929d623f3aacd36abd1bdc5aeba39cccd903fda905998ae"
+   "triangles": 7504,
+   "bytes": 327216,
+   "sha256": "d2dec37f6d7acf55787df097dac92754e0c0d66c137896934b18b35fd1c09d57"
   },
   {
    "part": "roots.webs-across-the-far-end",
@@ -452,13 +452,13 @@
     "leaf-litter",
     "spider-web"
    ],
-   "triangles": 20960,
-   "bytes": 934224,
-   "sha256": "99997b46b1706168cbf9cfbcbb543a2095e53a881b60c2d9a96025d3f81ada8c"
+   "triangles": 16814,
+   "bytes": 700632,
+   "sha256": "122438c57236d9ec387b74352f59cc7b4fb59bd577f5c04f87b6a063b37bf8ac"
   }
  ],
  "maps": {},
- "triangles": 282919,
+ "triangles": 276739,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -541,11 +541,11 @@
    "at": "Hole in the roof above the webs",
    "min": [
     -1.15,
-    4.9943,
+    4.9959,
     -27.2485
    ],
    "max": [
-    1.1274,
+    1.1254,
     6.7744,
     -26.2502
    ]
@@ -678,7 +678,7 @@
   "webs": {
    "cells": 9063,
    "cut": 1845,
-   "threads": 110,
+   "threads": 56,
    "leaves": 20,
    "coverMean": 0.348
   },
