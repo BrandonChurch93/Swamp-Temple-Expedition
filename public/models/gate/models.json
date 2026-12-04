@@ -22,8 +22,8 @@
     "canopy-leaf",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 40046,
-   "bytes": 3630728
+   "triangles": 40006,
+   "bytes": 3627688
   },
   {
    "part": "gate.hanging-moss",
@@ -31,8 +31,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 5456,
-   "bytes": 416256
+   "triangles": 5576,
+   "bytes": 425380
   },
   {
    "part": "gate.more-trunks-in-the-fog",
