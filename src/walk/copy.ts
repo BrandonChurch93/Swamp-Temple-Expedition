@@ -183,7 +183,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${b.then === undefined ? '' : ` In that state it begins later: ${end(b.then)}`}${cuesOf(b.cues, table)}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }

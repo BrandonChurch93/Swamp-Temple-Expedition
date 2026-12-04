@@ -34,6 +34,8 @@ const UNREAD: Record<string, string> = {
   'WalkTable.last': 'perform',
   'AreaRows.optional': 'perform',
   'BeatRow.words': 'creatures',
+  // The words of a beat that begins later than its state is come to: the copy prints them; the creature's code goes by the timetable itself (./scatter.ts).
+  'BeatRow.then': 'creatures',
   // The cues that no act carries: the beds, and those no event sets off.
   'WalkTable.beds': 'sound',
   'BedRow.starts': 'sound',

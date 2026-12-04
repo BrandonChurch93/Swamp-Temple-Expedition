@@ -24,6 +24,7 @@ export const configPaths: readonly string[] = [
   'units.escape.area',
   'units.flooded.build.doorSinkSeconds',
   'units.escape.build.blockFallSeconds',
+  'units.escape.build.boatSpeedMps',
   'walk.build.logSwingSeconds',
   'walk.build.logSwingPhaseTurns',
   'walk.build.logSpikeReachM',
