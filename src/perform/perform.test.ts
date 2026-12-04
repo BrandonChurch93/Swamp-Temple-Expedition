@@ -4,9 +4,14 @@
 // and the checks that need no eyes hold at every tick. Each check is shown to fail on a broken copy.
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { TickInputs } from '../walk/contract.ts';
+import type { Shape, System, TickInputs, Vec3 } from '../walk/contract.ts';
 import { playList, takeOf, TAKE_FORMAT } from '../walk/play.ts';
-import { quatOfYaw } from '../walk/geometry.ts';
+import { quatOfYaw, topOf, yawOf } from '../walk/geometry.ts';
+import { makeWorld, presetPlace } from '../walk/state.ts';
+import { flatFloor } from '../walk/testworld.ts';
+import { START_PRESET } from '../capture/presets.ts';
+import { Performer } from './performer.ts';
+import { floorUnder, ridesIn } from './route.ts';
 import { motionOf, motionWatch, reachFaults, type Played } from './checks.ts';
 import { configPaths } from './config-paths.ts';
 import { buildOf } from './numbers.ts';
@@ -142,6 +147,69 @@ describe('each check fails on a broken copy', () => {
     const inRig: [number, number, number] = [dx * Math.cos(rad) + dz * Math.sin(rad), c[1] - rig.p[1], -dx * Math.sin(rad) + dz * Math.cos(rad)];
     const inPost = motionOf(world, broken((x, i) => (i === last ? { ...x, hands: { ...x.hands, main: { p: inRig, q: x.hands.main.q } } } : x)), 400);
     expect(some(inPost.faults, `from \`${post.id}\``)).toBe(true);
+  });
+});
+
+describe('the ride in', () => {
+  // A world of the test's own: a flat bed, and over it the one solid the layout brings in along a line (the flat
+  // boat of the landing, `line_in` of world/layout.json; addendum 009, rule 6), handed in as a moving floor by a
+  // system of the test's, which says where it is at a tick. The time of its glide is the test's own, none of the site's.
+  const sources = world.sources;
+  const place = presetPlace(sources, START_PRESET);
+  type Comer = { centre: number[]; size?: number[]; turn_y_deg?: number; line_in?: number[][] };
+  const comer = sources.layout.areas.flatMap((a) => a.solids as Comer[]).find((s) => s.line_in !== undefined && s.line_in.length > 1 && s.size !== undefined);
+  const GLIDE_TICKS = 6 * sources.config.clock.tickHz;
+  const BED_UNDER_M = 1;
+  const ground = flatFloor({ x: place.p[0], y: place.p[1] - BED_UNDER_M, z: place.p[2] }, 200);
+  /** The solid's box, its top at the place's height, a share of the way along its line: 0 at the start, 1 where the layout lays it. */
+  const boatAt = (share: number): Shape => {
+    const line = comer?.line_in ?? [place.p, place.p];
+    const [a, b] = [line[0], line[line.length - 1]];
+    const size = comer?.size ?? [1, 1, 1];
+    const centre = comer?.centre ?? place.p;
+    const k = 1 - Math.min(1, Math.max(0, share));
+    return { kind: 'box', centre: [centre[0] + (a[0] - b[0]) * k, place.p[1] - size[1] / 2, centre[2] + (a[2] - b[2]) * k], size: [size[0], size[1], size[2]], turnYDeg: comer?.turn_y_deg ?? 0 };
+  };
+  const boat = (share: (tick: number) => number): System<{ idle: true }> => ({
+    name: 'boat', ground: () => ground, make: () => ({ idle: true }), step: (slot) => slot,
+    moving: (_slot, tick) => ({ shapes: [], waters: [], floors: [{ id: 'boat', shape: boatAt(share(tick)) }] }),
+  });
+  /** It comes in slowing, and lies from the last tick of its glide on. */
+  const gliding = makeWorld(sources, [boat((tick) => 1 - (1 - Math.min(1, tick / GLIDE_TICKS)) ** 2)]);
+  const lying = makeWorld(sources, [boat(() => 1)]);
+  const ahead: Vec3 = [place.p[0], place.p[1] + sources.config.walk.eyeHeightM, place.p[2] - 2 * (comer?.size?.[2] ?? 1)];
+  const offPlace = (p: Performer): number => Math.hypot(p.feet[0] - place.p[0], p.feet[2] - place.p[2]);
+  /** Whether the walk makes him on the boat at the start of its line (src/walk/state.ts, the ride): where it does not, there is no ride to play. */
+  const made = comer !== undefined && offPlace(new Performer(gliding, sources.config.seed, START_PRESET)) > n.arriveWithinM;
+
+  it.skipIf(!made)('he is carried in standing: no step is asked until the boat lies still, his look goes to both sides and is never frozen, and he stands at his place when it ends', () => {
+    const p = new Performer(gliding, sources.config.seed, START_PRESET);
+    const was = floorUnder(p);
+    p.wait(1);
+    const ticks = ridesIn(p, was, ahead);
+    console.info(`the ride in: carried ${offPlace(new Performer(gliding, sources.config.seed, START_PRESET)).toFixed(2)} m in ${p.state.tick} ticks, ${ticks} of them in the ride; ${offPlace(p).toFixed(4)} m from his place at its end.`);
+    expect(ticks).toBeGreaterThan(0);
+    expect(p.state.tick).toBeGreaterThanOrEqual(GLIDE_TICKS);
+    expect(offPlace(p)).toBeLessThan(1e-6);
+    expect(p.feet[1]).toBe(topOf(boatAt(1)));
+    expect(floorUnder(p)?.centre).toEqual(boatAt(1).centre);
+    expect(p.inputs.filter((x) => x.move.forward !== 0 || x.move.right !== 0)).toHaveLength(0);
+    const yaws = p.inputs.map((x) => yawOf(x.head.q));
+    // To both sides by more than a head at rest sways (performer.build.idleHeadDeg).
+    expect(Math.max(...yaws)).toBeGreaterThan(n.idleHeadDeg);
+    expect(Math.min(...yaws)).toBeLessThan(-n.idleHeadDeg);
+    expect(p.inputs.filter((x, i) => i > 0 && JSON.stringify(x.head) === JSON.stringify(p.inputs[i - 1].head))).toHaveLength(0);
+  });
+
+  it('plays nothing where no floor carries him: a boat that lies where the layout lays it', () => {
+    const p = new Performer(lying, sources.config.seed, START_PRESET);
+    const was = floorUnder(p);
+    expect(was).not.toBeNull();
+    p.wait(1);
+    const before = p.inputs.length;
+    expect(ridesIn(p, was, ahead)).toBe(0);
+    expect(p.inputs.length).toBe(before);
+    expect(offPlace(p)).toBeLessThan(n.arriveWithinM);
   });
 });
 
