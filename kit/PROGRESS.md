@@ -1466,6 +1466,8 @@ none
 - Dec 4, 2026, 3:45 AM MT: note n2330 to `scenes_far_builder`: take 28 carries the webs' cover as the alpha of COLOR_0, no new surface name; its table under `rough` stays. `agent/look` `5cfb9c6c` green by its four, in batch 21.
 - Dec 4, 2026, 3:45 AM MT: `agent/hero` `b2d9fcf7` (v87): two more roots on the near side; its film file 10,244,124 bytes, 2.3 percent under the hosted bound, which stops more roots there (MEASURED by its builder); its four run.
 - Dec 4, 2026, 3:45 AM MT: `agent/hands` `3ac7a794`: take 36 (take 35, red on its own test, never handed in); the hand turned 30 degrees on the lantern's ring, key `hands.build.lanternHoldTurnDeg`; its four run.
+- Dec 4, 2026, 3:52 AM MT: compaction, the hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: six notes n2340 written, none sent; nothing taken back.
+- Dec 4, 2026, 4:00 AM MT: compaction, the hundred-and-fifty-sixth. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: eleven pictures copied for status s2190, none shared; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
