@@ -2,13 +2,18 @@
 // Every helper command that draws goes through these three calls. The contract is fixed:
 //
 //   openShowcase({ mode = 'capture', width, height, tier, query = {} })  ->  { page, info, close() }
-//   drawStill(session, { view, tier, width, height, diagnostic = null })  ->  { png, sha256, seconds }
+//   drawStill(session, { view, tier, width, height, diagnostic = null, tick = null })  ->  { png, sha256, seconds }
 //   drawFrame(session, index)                                             ->  { png, sha256, seconds }
 //
 // `png` is a Buffer. A frame is read from the page as raw 8-bit pixels and written as a PNG here, with
 // fixed settings, so the same pixels give the same file. Beside the contract each result also carries
 // `pixelSha256` (the hash of the raw pixels), `width`, `height` and `record` (what the page says it drew:
 // tier, samples, seed, stand-in or not).
+//
+// `tick` of drawStill is for choosing a tick: absent or null, the page is asked for `still(view)` exactly as
+// before; a whole number of 0 or more asks for `still(view, { tick })`, the view's own state at that tick in
+// place of the state's. The page's record then carries `tickAsked` and `ofState`: a still whose `ofState` is
+// not true is a working one, never the view's judged one.
 import { createHash } from 'node:crypto';
 import { cpus, freemem, hostname, platform, release, totalmem } from 'node:os';
 import { statfsSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -177,30 +182,35 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
   }
 }
 
-async function readDrawn(session, draw, arg) {
+async function readDrawn(session, draw, arg, at = null) {
   const started = process.hrtime.bigint();
-  const got = await session.page.evaluate(async ({ draw, arg }) => {
+  const got = await session.page.evaluate(async ({ draw, arg, at }) => {
     const s = window.showcase;
     if (draw === 'frame') await s.frame(arg);
-    else await s.still(arg);
+    else if (at === null) await s.still(arg);
+    else await s.still(arg, at);
     return s.pixels();
-  }, { draw, arg });
+  }, { draw, arg, at });
   const seconds = Number(process.hrtime.bigint() - started) / 1e9;
   const rgb = Buffer.from(got.base64, 'base64');
   const png = encodePng(rgb, got.width, got.height);
   return { png, sha256: sha256(png), seconds, pixelSha256: sha256(rgb), width: got.width, height: got.height, record: got.record };
 }
 
-/** Draws the still of a view. Resolves to { png, sha256, seconds }; `seconds` is the drawing and the read-back, not the PNG. */
-export async function drawStill(session, { view, tier, width, height, diagnostic = null } = {}) {
+/**
+ * Draws the still of a view. Resolves to { png, sha256, seconds }; `seconds` is the drawing and the read-back, not the PNG.
+ * With `tick`, a whole number of 0 or more, the still is of the view's own state at that tick in place of the state's.
+ */
+export async function drawStill(session, { view, tier, width, height, diagnostic = null, tick = null } = {}) {
   if (!view) throw new Error('drawStill needs a view.');
+  if (tick !== null && tick !== undefined && !(Number.isInteger(tick) && tick >= 0)) throw new Error(`drawStill takes a whole number of 0 or more for \`tick\`, or none, and was given ${String(tick)}.`);
   await session.page.evaluate(({ tier, width, height, diagnostic }) => {
     const s = window.showcase;
     if (width && height) s.setFormat({ width, height });
     if (tier) s.setTier(tier);
     s.setDiagnostic(diagnostic);
   }, { tier: tier ?? null, width: width ?? null, height: height ?? null, diagnostic });
-  return readDrawn(session, 'still', view);
+  return readDrawn(session, 'still', view, tick === null || tick === undefined ? null : { tick });
 }
 
 /** Draws one frame of the loaded take (window.showcase.loadTake). Resolves to { png, sha256, seconds }. */
