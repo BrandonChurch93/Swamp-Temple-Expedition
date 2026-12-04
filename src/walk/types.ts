@@ -189,6 +189,12 @@ export interface BeatRow {
   area: string;
   /** What sets it off: an act, or the walker coming to a state. */
   on: { act: string } | { state: string };
+  /**
+   * Where a beat on a state begins later than the coming to it: what it waits for in that state and how it then
+   * goes, in words. Its cues fall then, given by the creature's own code (the two alligators of the escape, which
+   * lie at their rests until the wave is in sight from the boat: ./scatter.ts).
+   */
+  then?: string;
   /** The cues of the sound list that the beat sets off, by their ids there. */
   cues?: string[];
   /** How long the beat lasts, in seconds, where the config gives it a length (addendum 006, rule 11). */
