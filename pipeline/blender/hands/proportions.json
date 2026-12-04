@@ -261,64 +261,64 @@
    },
    {
     "along": -0.67,
-    "halfWidth": 0.178,
-    "halfThick": 0.138,
+    "halfWidth": 0.17,
+    "halfThick": 0.13,
     "across": 0.0075,
     "up": -0.03,
     "square": 2.12
    },
    {
     "along": -0.89,
-    "halfWidth": 0.236,
-    "halfThick": 0.19,
+    "halfWidth": 0.212,
+    "halfThick": 0.168,
     "across": -0.01,
     "up": -0.0335,
     "square": 2.06
    },
    {
     "along": -1.09,
-    "halfWidth": 0.278,
-    "halfThick": 0.228,
+    "halfWidth": 0.245,
+    "halfThick": 0.198,
     "across": -0.03,
     "up": -0.027,
     "square": 2.0
    },
    {
     "along": -1.28,
-    "halfWidth": 0.275,
-    "halfThick": 0.222,
+    "halfWidth": 0.243,
+    "halfThick": 0.194,
     "across": -0.041,
     "up": -0.018,
     "square": 2.0
    },
    {
     "along": -1.47,
-    "halfWidth": 0.232,
-    "halfThick": 0.19,
+    "halfWidth": 0.218,
+    "halfThick": 0.178,
     "across": -0.0375,
     "up": -0.0115,
     "square": 2.0
    },
    {
     "along": -1.67,
-    "halfWidth": 0.2325,
-    "halfThick": 0.199,
+    "halfWidth": 0.22,
+    "halfThick": 0.186,
     "across": -0.0175,
     "up": -0.011,
     "square": 2.0
    },
    {
     "along": -2.11,
-    "halfWidth": 0.266,
-    "halfThick": 0.226,
+    "halfWidth": 0.25,
+    "halfThick": 0.21,
     "across": 0.0,
     "up": -0.005,
     "square": 2.0
    },
    {
     "along": -2.56,
-    "halfWidth": 0.258,
-    "halfThick": 0.22,
+    "halfWidth": 0.25,
+    "halfThick": 0.21,
     "across": 0.0,
     "up": 0.0,
     "square": 2.0
@@ -347,6 +347,7 @@
    "blend": 0.32,
    "note": "The elbow (the lead's note n2130 of Dec 3, 2026, 10:45 PM MT, point 2): how far behind the wrist the joint between the forearm's bone and the upper arm's bone lies, on the arm's own middle line, in hand lengths (the arm's narrow place between its stations at -1.47 and -1.67; 0.279 m), and half the length over which the skin goes over from the one bone to the other. The builder's starting numbers. The skin and its stations are as they were: only the bones and the shares of the skin between them change. No action is in the file: the rig in code (src/hands/rig.ts) turns both bones from the state at each tick."
   },
+  "leanNote": "Hand take 35 (the lead's note n2290 of Dec 4, 2026, 2:31 AM MT, point 1: the fault ranked first from the walker's eyes with the lantern held near, the forearm still broad where it leaves the picture's edge). The arm is a leaner man's from a third of the way behind the wrist on: its belly is 0.49 of a hand wide and 0.396 thick (halves 0.245 and 0.198 where they were 0.278 and 0.228), a twentieth wider than the palm (palm.halfWidth 0.233) where it was a fifth wider; the stations before and behind it, the elbow and the upper arm follow (0.67 to 2.56 behind the wrist), and the upper arm is as wide as the end's own two stations. The wrist and the three stations next to it stay as take 34 left them, so the belly is 1.78 times the wrist (0.138) where it was twice. The builder's numbers, by eye from the walker's eyes.",
   "shapeNote": "Hand take 34 (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3 (a): a wrist clearly narrower than the forearm's belly, the bone's edge along the outer side). The stations from 0.14 to 0.67 of a hand behind the wrist are narrower and thinner (the wrist's narrowest half width 0.138 where it was 0.145; at 0.45 behind 0.146 where it was 0.159; at 0.67 behind 0.178 where it was 0.1975), and the belly at 1.09 and 1.28 behind is fuller (half width 0.278 and 0.275 where they were 0.262 and 0.259): the belly is twice the wrist where it was 1.8 times. In detail.arm the bone's line down the little finger's side stands out as an edge (height 0.008) where it was a furrow, the end of that bone at the wrist is a form of its own, and the two bellies of muscle stand higher (0.028 and 0.024 where they were 0.02 and 0.018). The builder's numbers, by eye from the walker's eyes."
  },
  "fingers": {
