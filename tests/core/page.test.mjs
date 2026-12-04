@@ -1374,6 +1374,16 @@ describe('the world on the page', () => {
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    // The record of that still names the model left out, with the reason; and so does the record of a frame of a take.
+    expect(missing.record.modelsLeftOut).toEqual([{ file: file('none'), why: expect.stringMatching(/404/) }]);
+    expect(lit.record.modelsLeftOut).toEqual([]);
+    const framed = await worldPage({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    const frame = await framed.page.evaluate(async (take) => {
+      await window.showcase.loadTake(take);
+      return window.showcase.frame(0);
+    }, TAKE);
+    expect(frame.kind).toBe('frame');
+    expect(frame.modelsLeftOut).toEqual(missing.record.modelsLeftOut);
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
@@ -1808,6 +1818,10 @@ describe('the world on the page', () => {
     // A surface the look has no material for: the model is not drawn, and the look's own words say why.
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
+    // The still's own record names each model left out of its picture, with the reason; a picture that holds them all names none.
+    expect(undressed.record.modelsLeftOut).toEqual([{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }]);
+    expect(painted.record.modelsLeftOut).toEqual([]);
+    expect(bare.record.modelsLeftOut).toEqual([]);
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
     // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
     // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
