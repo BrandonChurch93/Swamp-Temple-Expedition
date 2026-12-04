@@ -402,13 +402,18 @@ def unwrap(hand):
     fill, lo, hi = filled(me)
     return {'fill01': fill, 'least': lo, 'most': hi}
 
-def sheet(hand, folder):
+def sheet(hand, folder, pressed):
     """The skin's own sheet, made by rule and by this script alone: the colour of the skin and its height, each a
     picture of the fine skin's own places (its TEXCOORD_0). Every mark is read at the place a point of the skin
     has in the hand's own frame, in metres, so it runs on unbroken where two islands of the unwrapping meet. The
     height: the fine net of furrows of bare skin, the wider lines across it, and a fine unevenness. The colour:
     the look's own two colours of this surface (config/look.json, by the material's name), the darker in the
-    furrows, warmer and cooler in patches, with a few small darker marks."""
+    furrows, warmer and cooler in patches, with a few small darker marks. Over both lie the larger, uneven marks
+    (skin.sheet.marks; the lead's note n2040, point 1 (i)): what the relief was pressed in by (`pressed`: a crease,
+    a knuckle, a hollow, one number a point of the fine skin) is drawn darker and deeper, with fine wrinkles across
+    each knuckle; the hollows between the tendons of the back of the hand are darker; the palm's side of the hand
+    and of the arm is paler; veins run under the skin of the back of the hand and of the arm; wide patches of
+    paler and darker lie over all of it."""
     K = P['skin']['sheet']; px = int(flag('sheet-px', K['sizePx'])); sc = bpy.context.scene
     own = json.load(open(os.path.join(ROOT, 'config', 'look.json')))['surfaces']['byName'][P['material']]
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.seed = 0
@@ -437,7 +442,10 @@ def sheet(hand, folder):
     def noise(sizeM, detail):
         n = node('ShaderNodeTexNoise'); link(place, n.inputs['Vector']); n.inputs['Scale'].default_value = 1 / sizeM; n.inputs['Detail'].default_value = detail
         return n
-    place = node('ShaderNodeTexCoord').outputs['Object']
+    lies = node('ShaderNodeTexCoord'); place = lies.outputs['Object']
+    for name, values in pressed.items():                    # what the relief was pressed in by, a point of the fine skin: read here, taken off again below
+        hand.data.attributes.new('sheet_' + name, 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(values, dtype=np.float32))
+    def of(name): return node('ShaderNodeAttribute', attribute_name='sheet_' + name).outputs['Fac']
     bent = node('ShaderNodeVectorMath', operation='SCALE'); link(noise(K['bendM'], 2).outputs['Color'], bent.inputs[0]); bent.inputs['Scale'].default_value = K['bendByM']
     moved = node('ShaderNodeVectorMath', operation='ADD'); link(place, moved.inputs[0]); link(bent.outputs[0], moved.inputs[1])
     def net(cellM, soft):                                   # 0 in the furrows between cells this wide, 1 on the cells
@@ -446,6 +454,16 @@ def sheet(hand, folder):
     H = K['height']
     fine = net(H['cellM'], H['cellSoft']); wide = net(H['lineM'], H['lineSoft']); grain = noise(H['grainM'], 3).outputs[0]
     height = calc('ADD', calc('ADD', calc('MULTIPLY', fine, H['cell01']), calc('MULTIPLY', wide, H['line01'])), calc('MULTIPLY', grain, 1 - H['cell01'] - H['line01']))
+    M = K['marks']; crease, knuckle, hollow = of('crease'), of('knuckle'), of('hollow')
+    faces = node('ShaderNodeSeparateXYZ'); link(lies.outputs['Normal'], faces.inputs[0]); at = node('ShaderNodeSeparateXYZ'); link(place, at.inputs[0])
+    under = step(calc('MULTIPLY', faces.outputs['Z'], -1.0), M['under']['from'], M['under']['to'])          # the palm's side of the hand and of the arm
+    bands = node('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y'); link(moved.outputs[0], bands.inputs['Vector']); bands.inputs['Scale'].default_value = math.pi / 10 / M['wrinkle']['stepM']
+    wrinkle = calc('MULTIPLY', calc('SUBTRACT', 1.0, step(bands.outputs['Fac'], 0.0, M['wrinkle']['wide01'])), knuckle)          # fine lines across a finger, on its knuckles
+    V = M['vein']; drawn = node('ShaderNodeVectorMath', operation='MULTIPLY'); link(moved.outputs[0], drawn.inputs[0]); drawn.inputs[1].default_value = (1.0, V['along'], 1.0)
+    ways = node('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); link(drawn.outputs[0], ways.inputs['Vector']); ways.inputs['Scale'].default_value = 1 / V['cellM']
+    vein = calc('MULTIPLY', calc('MULTIPLY', calc('SUBTRACT', 1.0, step(ways.outputs['Distance'], 0.0, V['wide01'])), step(noise(V['breakM'], 1).outputs[0], V['breakFrom'], V['breakTo'])),
+                calc('MULTIPLY', calc('SUBTRACT', 1.0, step(at.outputs['Y'], m(V['fadeAt'][0]), m(V['fadeAt'][1]))), calc('SUBTRACT', 1.0, calc('MULTIPLY', under, V['lessUnder']))))
+    height = calc('MINIMUM', 1.0, calc('MAXIMUM', 0.0, calc('ADD', calc('SUBTRACT', calc('SUBTRACT', height, calc('MULTIPLY', crease, M['crease']['deep'])), calc('MULTIPLY', wrinkle, M['wrinkle']['deep'])), calc('MULTIPLY', vein, V['rise']))))
     relief = calc('ADD', 1 - H['depth01'], calc('MULTIPLY', height, H['depth01']))       # the picture's height: the whole relief in the upper part of its range, so the look's bump stays a skin's
     C = K['colour']
     base = mix('MIX', calc('ADD', C['furrow01'], calc('MULTIPLY', height, 1 - C['furrow01'])), own['darkColour'], own['colour'])
@@ -455,6 +473,13 @@ def sheet(hand, folder):
     red = node('ShaderNodeSeparateColor'); link(spots.outputs['Color'], red.inputs[0])
     mark = calc('MULTIPLY', calc('SUBTRACT', 1.0, step(spots.outputs['Distance'], C['markSize'] * 0.5, C['markSize'])), calc('GREATER_THAN', red.outputs[0], 1 - C['markShare']))
     colour = mix('MULTIPLY', calc('MULTIPLY', mark, 1 - C['markTone']), toned, (C['markTone'],) * 3)
+    wideTone = noise(M['mottle']['sizeM'], 1).outputs[0]
+    colour = mix('MULTIPLY', 1.0, colour, mix('MIX', step(wideTone, M['mottle']['from'], M['mottle']['to']), M['mottle']['darker'], M['mottle']['paler']))
+    colour = mix('MULTIPLY', calc('MULTIPLY', under, M['under']['share']), colour, M['under']['tint'])
+    colour = mix('MULTIPLY', calc('MULTIPLY', hollow, M['hollow']['share']), colour, M['hollow']['tint'])
+    colour = mix('MULTIPLY', calc('MULTIPLY', knuckle, M['knuckle']['share']), colour, M['knuckle']['tint'])
+    colour = mix('MULTIPLY', calc('MULTIPLY', vein, V['share']), colour, V['tint'])
+    colour = mix('MULTIPLY', calc('MINIMUM', 1.0, calc('ADD', calc('MULTIPLY', crease, M['crease']['share']), calc('MULTIPLY', wrinkle, M['wrinkle']['share']))), colour, M['crease']['tint'])
     glow = node('ShaderNodeEmission'); link(glow.outputs[0], outn.inputs['Surface'])
     bpy.ops.object.select_all(action='DESELECT'); hand.select_set(True); bpy.context.view_layer.objects.active = hand
     os.makedirs(folder, exist_ok=True); row = {'material': P['material'], 'sizePx': px, 'bytes': {}, 'reads': K['reads']}
@@ -466,6 +491,7 @@ def sheet(hand, folder):
         row[kind] = file; row['bytes'][kind] = os.path.getsize(img.filepath_raw)
     link(was, outn.inputs['Surface'])
     for n in made: N.remove(n)
+    for name in pressed: hand.data.attributes.remove(hand.data.attributes['sheet_' + name])
     return row
 
 def normal_map(hand, fine, folder):
@@ -708,7 +734,7 @@ def main():
     if flag('normal-map') and flag('out'):       # a trial until the take is chosen: asked for by name, not made otherwise
         fine = bpy.data.objects.new('hand-fine', hand.data.copy()); bpy.context.scene.collection.objects.link(fine)
     laid = unwrap(hand)
-    made_sheet = sheet(hand, flag('out')) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
+    made_sheet = sheet(hand, flag('out'), {'crease': crease, 'knuckle': knuckle, 'hollow': hollow}) if flag('out') and not flag('tier') and flag('sheet', '1') != '0' else None    # one sheet for every file of the hand: the full take makes it
     thin(hand); laid['fill01'] = filled(hand.data)[0]
     made_normal = normal_map(hand, fine, flag('out')) if fine else None
     skeleton = build_skeleton(bones); co = weigh(hand, CH, bones)

@@ -76,7 +76,86 @@
     "markSize": 0.22,
     "markTone": 0.8
    },
-   "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json"
+   "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
+   "marks": {
+    "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against.",
+    "crease": {
+     "deep": 0.55,
+     "share": 0.6,
+     "tint": [
+      0.58,
+      0.45,
+      0.42
+     ]
+    },
+    "knuckle": {
+     "share": 0.55,
+     "tint": [
+      0.86,
+      0.68,
+      0.66
+     ]
+    },
+    "wrinkle": {
+     "stepM": 0.0022,
+     "wide01": 0.3,
+     "deep": 0.5,
+     "share": 0.55
+    },
+    "hollow": {
+     "share": 0.7,
+     "tint": [
+      0.8,
+      0.74,
+      0.72
+     ]
+    },
+    "under": {
+     "from": 0.15,
+     "to": 0.85,
+     "share": 1.0,
+     "tint": [
+      1.2,
+      1.24,
+      1.26
+     ]
+    },
+    "vein": {
+     "cellM": 0.03,
+     "along": 0.42,
+     "wide01": 0.1,
+     "breakM": 0.05,
+     "breakFrom": 0.42,
+     "breakTo": 0.58,
+     "fadeAt": [
+      0.42,
+      0.56
+     ],
+     "lessUnder": 0.35,
+     "rise": 0.35,
+     "share": 0.5,
+     "tint": [
+      0.8,
+      0.9,
+      0.97
+     ]
+    },
+    "mottle": {
+     "sizeM": 0.045,
+     "from": 0.35,
+     "to": 0.65,
+     "darker": [
+      0.88,
+      0.86,
+      0.85
+     ],
+     "paler": [
+      1.08,
+      1.07,
+      1.05
+     ]
+    }
+   }
   }
  },
  "palm": {
