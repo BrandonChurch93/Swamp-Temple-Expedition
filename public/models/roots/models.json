@@ -186,6 +186,16 @@
    "sha256": "7ecb08f8237fdb244b392b06cbe549be46f193cfab00d40cefa8d3ac2fcb3066"
   },
   {
+   "part": "roots.murals-on-the-right-wall",
+   "file": "murals-on-the-right-wall.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 11690,
+   "bytes": 435920,
+   "sha256": "ad95cc751b2706949c494b2c3a3e6c778a3fde6c44eb6e3f728831a31eaf5396"
+  },
+  {
    "part": "roots.right-wall-lower",
    "file": "right-wall-lower.glb",
    "materials": [
@@ -416,6 +426,16 @@
    "sha256": "79307197ff49a03a5ff939d6c0e61bc6265f489376faf38198e9b83616323f12"
   },
   {
+   "part": "roots.web-sheets-on-the-left-wall",
+   "file": "web-sheets-on-the-left-wall.glb",
+   "materials": [
+    "spider-web"
+   ],
+   "triangles": 8772,
+   "bytes": 416920,
+   "sha256": "99a924eeaf86c49df20473582f97af6597b802c10412b75d62c9b16fad97dda8"
+  },
+  {
    "part": "roots.webs-across-the-far-end",
    "file": "webs-across-the-far-end.glb",
    "materials": [
@@ -428,7 +448,7 @@
   }
  ],
  "maps": {},
- "triangles": 256894,
+ "triangles": 277356,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -631,9 +651,13 @@
    "pieces": 702
   },
   "webs": {
-   "cells": 5785,
-   "threads": 70,
+   "cells": 8002,
+   "threads": 110,
    "leaves": 20
+  },
+  "murals": {
+   "stones": 3,
+   "paint": "not made: no surface in the look file for \"Mural paint, red and white on stone\""
   },
   "farEnd": {
    "archStones": 11,
