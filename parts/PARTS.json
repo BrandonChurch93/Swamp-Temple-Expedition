@@ -2502,7 +2502,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hero-bake",
-              "commit": "7bff5bbb",
+              "commit": "73c65d23",
               "path": "pipeline/blender/causeway/sample/sculpt_head.py"
             },
             "planned": null,
@@ -2520,6 +2520,18 @@
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
               "sha256": "949678c630b87511134f48201d20cb46f2522310ee133d3b94eac34fe3dd496d"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
+              "sha256": "b2d0bb1519efee15c45fb96abe3c5b7501b681ade06660098a0e35d052e320e4"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
+              "sha256": "594fc8a336b9c79978be235937d6628d4332c0d542c3d5cd24c49d8369c66a1d"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
+              "sha256": "daf3d85e94da1d877e73d969a2e49b432059cb6539d2a5797b7938145efeeaad"
             },
             {
               "path": "public/models/causeway/models.json",
