@@ -1405,6 +1405,7 @@ none
 - Dec 4, 2026, 1:34 AM MT: the manager ruled (1:31 AM MT): the causeway's kerbs stay as laid, the walk is right; `roots.test` keeps the layout's camera; addendum 016 by day. Its newest still and record land under `out/`.
 - Dec 4, 2026, 1:34 AM MT: status s2130 goes with thirty-seven pictures; eighteen more came after its list was closed and go with the next (Decisions).
 - Dec 4, 2026, 1:36 AM MT: note n2250: `walk_builder` plans the hull's lift at E15 (addendum 009, rule 8), builds none of it, and reads what the take hash is taken over; its limit is 3:36 AM MT.
+- Dec 4, 2026, 1:38 AM MT: compaction, the hundred-and-forty-third. The check of the approved pictures passed, 26 of 26. After its summary, before its reading, a fault: this file committed twice, note n2250 sent, one mail logged.
 
 ## From planning (Dec 1, 2026)
 
