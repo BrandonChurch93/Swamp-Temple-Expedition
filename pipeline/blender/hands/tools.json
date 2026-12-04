@@ -23,38 +23,38 @@
  "swatches": {
   "steel": {
    "colour": [
-    0.33,
-    0.34,
-    0.35
+    0.2,
+    0.205,
+    0.215
    ],
    "metal": 1.0,
    "rough": 0.42,
    "wear": [
     {
-     "note": "dark patina over most of the blade",
+     "note": "dark stains in patches, as T-A has them: worn steel shows between (the lead's note n2040, point 1 (iii): the blade was dark and evenly speckled)",
      "colour": [
-      0.04,
-      0.045,
-      0.055
+      0.05,
+      0.053,
+      0.06
      ],
      "rough": 0.6,
      "metal": 0.8,
-     "perMetre": 14.0,
-     "from": 0.2,
-     "to": 0.44
+     "perMetre": 11.0,
+     "from": 0.43,
+     "to": 0.57
     },
     {
-     "note": "grey mottling in the patina",
+     "note": "paler worn patches in the grey",
      "colour": [
-      0.13,
-      0.135,
-      0.145
+      0.33,
+      0.335,
+      0.345
      ],
-     "rough": 0.5,
-     "perMetre": 48.0,
+     "rough": 0.4,
+     "perMetre": 26.0,
      "detail": 8.0,
-     "from": 0.54,
-     "to": 0.76
+     "from": 0.56,
+     "to": 0.72
     },
     {
      "note": "fine scratches run along the blade",
@@ -83,8 +83,8 @@
      "rough": 0.85,
      "metal": 0.5,
      "perMetre": 280.0,
-     "from": 0.62,
-     "to": 0.7
+     "from": 0.7,
+     "to": 0.78
     },
     {
      "note": "rust in patches",
@@ -95,10 +95,10 @@
      ],
      "rough": 0.9,
      "metal": 0.15,
-     "perMetre": 38.0,
+     "perMetre": 22.0,
      "detail": 9.0,
-     "from": 0.64,
-     "to": 0.74
+     "from": 0.62,
+     "to": 0.72
     },
     {
      "note": "specks of rust",
@@ -110,8 +110,8 @@
      "rough": 0.9,
      "metal": 0.15,
      "perMetre": 110.0,
-     "from": 0.62,
-     "to": 0.7
+     "from": 0.7,
+     "to": 0.78
     },
     {
      "note": "the cutting edge worn bare and bright",
@@ -139,7 +139,7 @@
      "perMetre": 170.0,
      "detail": 9.0,
      "from": 0.6,
-     "to": 0.7
+     "to": 0.72
     },
     {
      "note": "specks of rust over the bare edge too",
@@ -153,7 +153,7 @@
      "perMetre": 75.0,
      "detail": 9.0,
      "from": 0.66,
-     "to": 0.74
+     "to": 0.76
     }
    ]
   },
