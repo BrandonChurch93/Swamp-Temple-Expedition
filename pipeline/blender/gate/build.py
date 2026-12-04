@@ -186,6 +186,19 @@ def roof_tree():
         azim = 2 * math.pi * (i + 0.5 + rng.uniform(-0.2, 0.2)) / count; far = R * rng.uniform(*T['limbReach01']); rho = far / R
         start = Vector((ax + math.cos(azim) * rf * 0.35, yf - T['limbRootUnderForkM'], az + math.sin(azim) * rf * 0.35))
         limb(start, azim, far, lerp(under(rho), over(rho), rng.uniform(0.3, 0.6)), rf * rng.uniform(*T['limbRadiusOfFork']))
+    # The low crown (the lead's note n2380, Dec 4, 2026, 5:00 AM MT, point 1: "the crown begins lower: leafy boughs on the fork's limbs from where the
+    # limbs part, and hanging moss from them"): where the config names the height (`units.gate.build.crownFromM`), each limb of the fork carries a
+    # leaf mass at steps along it from that height up to where its own masses begin. Draws of its own; the masses are made last, so the crown above is the same.
+    CF = CFG['units'][UNIT]['build'].get('crownFromM'); LC = T.get('lowCrown'); low = []
+    if CF is not None and LC:
+        lr = rng_for('roof tree low crown')
+        for pts, radii in mains:
+            run = 0.0; due = 0.0; n = len(pts) - 1
+            for i in range(1, n + 1):
+                run += (pts[i] - pts[i - 1]).length
+                if pts[i].y < CF or i / n > LC['toOfLimb'] or run < due: continue
+                due = run + lr.uniform(*LC['everyM']); low.append((pts[i].copy(), radii[i], lr.uniform(*LC['massOfCrowns'])))
+        if not low: raise SystemExit(f'crownFromM {CF}: no limb of the fork stands that high below the masses of the crown')
     for i in range(rng.randint(*T['topMasses'])):
         a = rng.uniform(0, 2 * math.pi); rho = rng.uniform(0.0, 0.5)
         ends.append((Vector((ax + math.cos(a) * rho * R, lerp(under(rho), over(rho), rng.uniform(0.6, 0.85)), az + math.sin(a) * rho * R)), 1.15))
@@ -194,10 +207,12 @@ def roof_tree():
         for i in range(n):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.3, 0.3)) / n; q = min(1.0, max(0.0, rho + rng.uniform(-0.4, 0.4) / T['shellRings']))
             ends.append((Vector((ax + math.cos(a) * q * R, lerp(under(q), over(q), rng.uniform(*T['shellHeight01'])), az + math.sin(a) * q * R)), rng.uniform(0.7, 1.0)))
-    pieces = 0; sq = T['massSquash']
-    for cen, wgt in ends:
+    pieces = 0; sq = T['massSquash']; high = len(ends); ends.extend((cen, wgt) for cen, _, wgt in low)
+    for ei, (cen, wgt) in enumerate(ends):
+        is_low = ei >= high
         r = rng.uniform(*T['massRadiusM']) * wgt; rho = math.hypot(cen.x - ax, cen.z - az) / R; tall = r * sq
-        cy = max(min(max(cen.y + tall * 0.35, under(rho) + tall * 0.5), yt - tall), yl - T['rimDroopM'] * min(rho, 1.0) ** 2 + tall)
+        # A mass of the low crown hangs on its limb, a little under it; the others keep clear of the crown's underside.
+        cy = cen.y - tall * LC['hangOfHeight'] if is_low else max(min(max(cen.y + tall * 0.35, under(rho) + tall * 0.5), yt - tall), yl - T['rimDroopM'] * min(rho, 1.0) ** 2 + tall)
         far = math.hypot(cen.x - ax, cen.z - az); most = R - r
         if far > most > 0: cen = Vector((ax + (cen.x - ax) * most / far, cen.y, az + (cen.z - az) * most / far))
         cen = Vector((cen.x, cy, cen.z))
@@ -210,7 +225,7 @@ def roof_tree():
             B.tube(bark, [cen, cen.lerp(end, 0.5) + Vector((0, 0.06 * r, 0)), end], [T['twigRadiusM'][0], T['twigRadiusM'][0] * 0.7, T['twigRadiusM'][0] * 0.35], segs=3, tile=tile)
             arms.append((d, end))
         # Fewer pieces toward the rim: dense over the fork (LOOK), the sky through its edge (S04).
-        for q in range(round(rng.uniform(*T['leafPiecesPerM2']) * r * r * lerp(1.0, T['rimLeaves01'], min(rho, 1.0) ** 2))):
+        for q in range(round(rng.uniform(*T['leafPiecesPerM2']) * r * r * (LC['leavesOf'] if is_low else lerp(1.0, T['rimLeaves01'], min(rho, 1.0) ** 2)))):
             d, end = rng.choice(arms); t = rng.uniform(0.25, 1.05) ** 0.7
             at = cen.lerp(end, t) + Vector((rng.gauss(0, 1), rng.gauss(0, 0.5), rng.gauss(0, 1))) * (T['leafScatterOfRadius'] * r * (0.4 + 0.6 * t))
             tilt = math.radians(T['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
@@ -237,6 +252,13 @@ def roof_tree():
                     hang = min(base.y - under(rho) + r.uniform(*T['mossBelowCrownM']), T['mossLongestM'])
                     tresses += tress(msh, cards, r, base, radii[i], base.y - least, (hang, hang))
             run += r.uniform(*T['mossClumpEveryM'])
+    # Moss from the boughs of the low crown: tresses from the limb at each of its masses, each ending over the stone it hangs above.
+    low_tresses = 0
+    for bi, (at, rad, _) in enumerate(low):
+        r = rng_for(f'roof tree low moss:{bi}'); least = max(top_at(at.x, at.z, T['mossOverStoneM']), WATER_Y + M['endAboveWaterM'])
+        if in_a_room(at.x, least, at.z, T['mossOverStoneM']): continue
+        for ti in range(r.randint(*LC['tresses'])): low_tresses += tress(msh, cards, r, at, rad, at.y - least, LC['mossLengthM'])
+    if low: print('ROOF TREE LOW CROWN', json.dumps({'fromM': CF, 'boughs': len(low), 'lowestBoughM': round(min(p.y for p, _, _ in low), 3), 'highestBoughM': round(max(p.y for p, _, _ in low), 3), 'tresses': low_tresses}))
     # Where the limbs are parted, MEASURED from the shapes: the lowest height from which every limb's skin stands clear of both its neighbours' and of the trunk's closing shoulder.
     def at_height(pts, radii, y):
         for i in range(1, len(pts)):

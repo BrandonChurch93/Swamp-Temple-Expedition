@@ -415,7 +415,17 @@
   "mossBelowCrownM": [
    0.4,
    1.8
-  ]
+  ],
+  "lowCrown": {
+   "note": "The low crown, take 1 (the lead's note n2380 of Dec 4, 2026, 5:00 AM MT, point 1: 'the crown begins lower: leafy boughs on the fork's limbs from where the limbs part, and hanging moss from them, reaching down into the frame's top band over the temple's middle. Soft masses'). The height it begins at is the config's (units.gate.build.crownFromM). All numbers here are the build's working numbers, CHOSEN: toOfLimb, how far along a limb of the fork the low masses go (its own masses begin after that); everyM, the step between two masses along a limb; massOfCrowns, a low mass's size as a share of a mass of the crown; hangOfHeight, how far under its limb a mass's middle hangs, in its own heights; leavesOf, how many leaf pieces it bears for its size against a mass at the crown's middle (more, so that it reads as one soft mass and not as single pieces); tresses and mossLengthM, the moss that hangs from the limb at each mass.",
+   "toOfLimb": 0.6,
+   "everyM": [0.6, 1.0],
+   "massOfCrowns": [0.5, 0.75],
+   "hangOfHeight": 0.2,
+   "leavesOf": 1.6,
+   "tresses": [2, 4],
+   "mossLengthM": [0.9, 2.4]
+  }
  },
  "render": {
   "note": "The working look only (never the world's own frame): the grey of the layout's plain solids, the colours of this unit's surfaces, the box of the frame that --far renders (x from, x to, y from, y to, as shares of the frame from its lower left), and the air laid in by depth: none nearer than airFromM, airMost of it at airToM and beyond.",

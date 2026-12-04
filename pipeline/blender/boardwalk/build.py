@@ -13,7 +13,8 @@ ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def flag(name, default=None):
     return ARGS[ARGS.index('--' + name) + 1] if '--' + name in ARGS else default
 
-CFG = json.load(open(os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
+# --config: the config of the tree the files are laid in, where that tree holds a key of this unit that this branch does not (a trial).
+CFG = json.load(open(flag('config') or os.path.join(ROOT, 'config', 'showcase.json'), encoding='utf8'))
 LAY = json.load(open(os.path.join(ROOT, CFG['world']['layout']['path']), encoding='utf8'))
 SH = json.load(open(flag('shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
 # The sheets made out of generated pictures (pipeline/generated/<unit>/sheets.py on agent/scenes-near), where a folder of them is named.
@@ -375,6 +376,8 @@ def trunk(s, part, rng):
                         Pm.append([tuple(cen - side * half), tuple(cen + side * half)]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
                     msh.grid(Pm, UVm, Cm, tuple(o + across))
             run += rng.uniform(*M['clumpEveryM'])
+    # The look limb, where this trunk stands nearest ahead of the look camera on its side: after the trunk's own limbs, with draws of its own, and no liana hangs from it.
+    if LL and s['name'] in LOOK_TRUNKS.values(): look_limb(s, part, sh, msh, mcards, centre, Rt * 0.7)
     # Lianas: one or two wind up the trunk, others hang from the limbs to the water.
     Lz = SH['liana']; vsh = shape(part.rsplit('.', 1)[0] + '.lianas', 'leafy-door-vines')
     for vi in range(rng.randint(*Lz['wraps'])):
@@ -436,6 +439,80 @@ def hangs_from_nothing(top, low):
     """A tress that shows in a judged frame while the point of the limb it hangs from lies outside that frame: there it would hang from nothing that is seen."""
     return any(not in_frame(cam, top) and any(in_frame(cam, top.lerp(low, t)) for t in (0.25, 0.5, 0.75, 1.0)) for cam in JUDGED)
 JUDGED = judged_cameras(); MOSS = {'laid': 0, 'left': 0}
+
+# The look limbs (the lead's note n2340, Dec 4, 2026, 3:55 AM MT, point 4: thin limbs with moss at the top edge of the look picture's frame).
+# Read from `units.<unit>.build.lookLimbs` of the config; where the key is not there, nothing of this is built.
+LL = ((CFG['units'][UNIT].get('build') or {}).get('lookLimbs')) if isinstance(CFG['units'].get(UNIT), dict) else None
+def look_camera():
+    """The layout's camera of the view the key names, as judged_cameras gives one."""
+    view = CFG['views'][LL['view']]
+    for a in LAY['areas']:
+        if a.get('unit') != view['unit']: continue
+        for c in a.get('cameras') or []:
+            if c['picture'] != CFG['keys'][view['beside']]['now']: continue
+            ahead = (Vector(c['look_at']) - Vector(c['p'])).normalized(); right = ahead.cross(Vector((0, 1, 0))).normalized()
+            return (Vector(c['p']), ahead, right, right.cross(ahead), math.tan(math.radians(c['vfov_deg']) / 2), c['picture_size'][0] / c['picture_size'][1])
+    raise SystemExit(f"the view {LL['view']} has no camera in the layout")
+LOOK = look_camera() if LL else None
+def look_from(s):
+    """How far ahead of the look camera a solid's middle stands, and how far to its right."""
+    v = Vector(s['centre']) - LOOK[0]; return v.dot(LOOK[1]), v.dot(LOOK[2])
+def look_point(across, down, depth):
+    """The point the look camera sees at a place of its frame (each from 0 to 1), that far ahead."""
+    at, ahead, right, up, tv, aspect = LOOK
+    return at + (ahead + right * ((across - 0.5) * 2 * tv * aspect) + up * ((0.5 - down) * 2 * tv)) * depth
+def look_seen(p):
+    """Where the look camera sees a point: across and down its frame, each from 0 to 1 inside it."""
+    at, ahead, right, up, tv, aspect = LOOK; v = Vector(p) - at; depth = v.dot(ahead)
+    return 0.5 + v.dot(right) / (depth * tv * aspect) / 2, 0.5 - v.dot(up) / (depth * tv) / 2
+def look_trunks():
+    """The trunk of this unit that stands nearest ahead of the look camera on each side of its line: its name by the side (-1 left, 1 right)."""
+    out = {}
+    for side in (-1, 1):
+        there = [s for s in AREA['solids'] if s['kind'] == 'tree' and look_from(s)[0] > 0 and look_from(s)[1] * side > 0]
+        if there: out[side] = min(there, key=lambda s: look_from(s)[0])['name']
+    return out
+LOOK_TRUNKS = look_trunks() if LL else {}
+def look_limb(s, part, sh, msh, mcards, root_at, bark_out):
+    """One thin bare limb from a trunk beside the look camera's line to a place just under the top edge of its frame, and moss hung from the length of it that the camera sees.
+    root_at(y): the trunk's middle at a height; bark_out: how far from it the limb leaves the trunk. Its own draws: nothing else of the trunk changes."""
+    side = [k for k, v in LOOK_TRUNKS.items() if v == s['name']][0]; r = rng_for(f'{part}:look limb'); M = SH['moss']
+    across = LL['ends01'][0 if side < 0 else 1]; cx, _, cz = s['centre']
+    # The end: on the camera's line through that place of the frame, where it stands lengthM from the trunk's bark.
+    depth = look_from(s)[0]; E = look_point(across, LL['endDown01'], depth)
+    while math.hypot(E.x - cx, E.z - cz) < bark_out + LL['lengthM']:
+        depth += 0.02; E = look_point(across, LL['endDown01'], depth)
+        if depth > look_from(s)[0] + 4 * LL['lengthM']: raise SystemExit(f'the look limb of {part} finds no end')
+    y0 = E.y + LL['rootOverEndM']; c0 = root_at(y0); out = Vector((E.x - c0.x, 0, E.z - c0.z)).normalized(); A = c0 + out * bark_out; A.y = y0
+    n = 22; kk = r.random() * 99; pts, rad = [], []
+    for i in range(n + 1):
+        q = i / n; p = A.lerp(E, q); p.y += LL['bowM'] * math.sin(math.pi * q)
+        p += Vector((-out.z, 0, out.x)) * (LL['wanderM'] * math.sin(math.pi * q) * nz(kk, q * 3, 0)) + Vector((0, LL['wanderM'] * 0.5 * math.sin(math.pi * q) * nz(0, q * 4, kk), 0))
+        pts.append(p); rad.append(LL['radiusM'][0] + (LL['radiusM'][1] - LL['radiusM'][0]) * q ** 0.7)
+    tube(sh, pts, rad, segs=8, tile=SH['trunk']['uvTileM'], moss=0.35)
+    L = sum((pts[i + 1] - pts[i]).length for i in range(n)); seen = [in_frame(LOOK, p) for p in pts]; laid = 0; lowest = None
+    run = L * LL['mossFromOfLength']
+    while mcards and run < L:
+        q = run / L; i = min(n - 1, int(q * n)); base = pts[i].lerp(pts[i + 1], q * n - i); run += r.uniform(*LL['clumpEveryM'])
+        if not in_frame(LOOK, base) or in_the_way(base.x, base.z): continue  # moss only where the camera sees the limb it hangs from, and none over the walker's way
+        for ti in range(r.randint(*LL['tresses'])):
+            card = mcards[r.randrange(len(mcards))]; u0, v0, u1, v1 = card['uv']
+            Hc = min(r.uniform(*LL['mossLengthM']), base.y - (WATER_Y + LL['endAboveWaterM']))
+            Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+            if r.random() < 0.5: u0, u1 = u1, u0
+            ya = r.uniform(0, math.pi); sd = Vector((math.cos(ya), 0, math.sin(ya))); ac = Vector((-sd.z, 0, sd.x)); k2 = r.random() * 99
+            o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))
+            if Hc < LL['mossLengthM'][0] / 2 or hangs_from_nothing(o, o + Vector((0, -Hc, 0))): continue
+            tip = M.get('tressTip01', 1.0); Pm, UVm, Cm = [], [], []
+            for st in range(M['tressRows'] + 1):
+                g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + ac * (M['tressBowM'] * g * nz(k2, g * 2, 0)) + sd * (M['tressBowM'] * g * nz(0, g * 2, k2))
+                half = Wc / 2 * (1 - (1 - tip) * g ** 1.5)
+                Pm.append([tuple(cen - sd * half), tuple(cen + sd * half)]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+            msh.grid(Pm, UVm, Cm, tuple(o + ac)); laid += 1; lowest = o.y - Hc if lowest is None else min(lowest, o.y - Hc)
+    print('LOOK LIMB', json.dumps({'part': part, 'trunk': s['name'], 'side': side, 'from': [round(v, 3) for v in pts[0]], 'to': [round(v, 3) for v in pts[-1]], 'lengthM': round(L, 3),
+                                   'endSeenAt': [round(v, 4) for v in look_seen(pts[-1])], 'pointsSeenOf': [sum(seen), len(seen)], 'tresses': laid,
+                                   'lowestTressOverWaterM': None if lowest is None else round(lowest - WATER_Y, 3)}))
+    if laid == 0 and mcards: raise SystemExit(f'the look limb of {part} carries no moss: the camera sees none of it')
 LIMB_ENDS = []
 DOOR = AREA['doors'][0]['p'] if AREA.get('doors') else None
 def in_the_way(x, z, clear=1.3):
