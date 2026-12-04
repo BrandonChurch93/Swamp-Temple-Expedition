@@ -25,8 +25,8 @@
     "fallback": "for a part in state `fallback`: which named fallback of the kit was taken, and where it is logged; else null"
   },
   "counts": {
-    "stand-in": 285,
-    "built": 5,
+    "stand-in": 284,
+    "built": 13,
     "fallback": 0
   },
   "waiting": [],
@@ -52,7 +52,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -80,7 +80,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -108,7 +108,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -136,7 +136,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -164,7 +164,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -192,7 +192,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -220,7 +220,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -248,7 +248,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -276,7 +276,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -304,7 +304,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -332,7 +332,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -360,7 +360,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -388,7 +388,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -416,7 +416,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -444,7 +444,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -472,7 +472,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -500,7 +500,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -528,7 +528,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -556,7 +556,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -584,7 +584,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -612,7 +612,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -640,7 +640,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "1543ad838daf5e18b30351b2df743777a07a6b4677ad756d9b6ef37df7701e76"
+              "sha256": "f8b763e2022dd28cfc05a2ecd613a7392e78bfa6fa8b859894117cd26ec027ae"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2400,7 +2400,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2428,7 +2428,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2456,7 +2456,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2484,7 +2484,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2512,7 +2512,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2540,7 +2540,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2568,7 +2568,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2596,7 +2596,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2624,7 +2624,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2652,7 +2652,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2680,7 +2680,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2708,7 +2708,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2736,7 +2736,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2764,7 +2764,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2792,7 +2792,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2820,7 +2820,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2848,7 +2848,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2876,7 +2876,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2904,7 +2904,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2932,7 +2932,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2960,11 +2960,227 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "6789692c3aff8f42264a1c5f9a4c48f97f022e048463df1a9292157464b00e41"
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             },
             {
               "path": "src/scenes/standins.ts",
               "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.far-canopy",
+          "name": "Far canopy: a pale wall of leaves behind and beside the temple",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/far-canopy.glb",
+              "sha256": "4c6ae1ee7a01d9720989b8bf5589a72909ff5388b8a68b4c3cf5d5930b9597a6"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.hanging-moss",
+          "name": "Hanging moss on the bare limbs beside the temple",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/hanging-moss.glb",
+              "sha256": "11afbd2d175df4f9cce2b2181f090b92b52720bb16d3275c44d6ab58577ee13f"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.more-trunks-in-the-fog",
+          "name": "More trunks in the fog beside and behind the temple",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/more-trunks-in-the-fog.glb",
+              "sha256": "c435fa4a409824057517272e30ecc331850317ae91f5b1e52359558de9ced7b4"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.roots-over-the-temple-top",
+          "name": "The roof tree's roots over the temple top and down both sides to the second tier",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/roots-over-the-temple-top.glb",
+              "sha256": "0f9bd14803ebeb3f4c49fc12a33abed201abaa36e7624b9a711ebe4c66de9eb6"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.thin-bare-limbs",
+          "name": "Thin bare limbs beside the temple, which the moss hangs from",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/thin-bare-limbs.glb",
+              "sha256": "4b78600b760240eb70eff74a1b1de263a0dfc434e37a0d7c2694066e17193887"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "gate.thin-roots-beside-the-door",
+          "name": "Thinner roots beside the door frame",
+          "unit": "gate",
+          "usedBy": [],
+          "method": "The places",
+          "state": "built",
+          "mark": null,
+          "madeOf": {
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "65d0dec",
+              "path": "pipeline/blender/gate/build.py"
+            },
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "public/models/gate/thin-roots-beside-the-door.glb",
+              "sha256": "1d5aedc9c783db218a3a93ff28a228112b8272285e92eb9795554b79df6e8e91"
+            },
+            {
+              "path": "public/models/gate/models.json",
+              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+            },
+            {
+              "path": "src/scenes/gate/draw.ts",
+              "sha256": "592a7279158f229bd496a9a9c1307ec44725fd0dbba0f41f72d645451d975a9f"
             }
           ],
           "standInSha256": null,
@@ -6090,7 +6306,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6114,7 +6330,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6138,7 +6354,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6162,7 +6378,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6186,7 +6402,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6210,7 +6426,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6234,7 +6450,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6258,7 +6474,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6282,7 +6498,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6306,7 +6522,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6330,7 +6546,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6354,7 +6570,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6378,7 +6594,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6402,7 +6618,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6426,7 +6642,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6450,7 +6666,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6474,7 +6690,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6498,7 +6714,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6522,7 +6738,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6546,7 +6762,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6570,7 +6786,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6594,7 +6810,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6618,7 +6834,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6642,7 +6858,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6666,7 +6882,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6690,7 +6906,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6714,7 +6930,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6738,7 +6954,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6762,7 +6978,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6786,7 +7002,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6810,7 +7026,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6834,7 +7050,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6858,7 +7074,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6882,7 +7098,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6906,7 +7122,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6930,7 +7146,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6954,7 +7170,7 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -6978,7 +7194,31 @@
           "files": [
             {
               "path": "src/scenes/heart/draw.ts",
-              "sha256": "d9e06b0f1b346e1cde07b8469a099a9f3a93c209b06fe1b72360f200d0d1b81f"
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
+            }
+          ],
+          "standInSha256": null,
+          "light": null,
+          "fallback": null
+        },
+        {
+          "id": "heart.giant-tree-of-the-heart-crown",
+          "name": "Giant tree of the heart, crown",
+          "unit": "heart",
+          "usedBy": [],
+          "method": "The places",
+          "state": "stand-in",
+          "mark": null,
+          "madeOf": {
+            "by": "stand-in",
+            "script": null,
+            "planned": null,
+            "assets": []
+          },
+          "files": [
+            {
+              "path": "src/scenes/heart/draw.ts",
+              "sha256": "90cccdd947bfb7402533ddfa3256c41e257f7659e484a9e67a9512746aa8ef61"
             }
           ],
           "standInSha256": null,
@@ -7008,7 +7248,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
+              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
             }
           ],
           "standInSha256": null,
@@ -7032,7 +7272,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
+              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
             }
           ],
           "standInSha256": null,
@@ -7056,7 +7296,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
+              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
             }
           ],
           "standInSha256": null,
@@ -7080,7 +7320,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
+              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
             }
           ],
           "standInSha256": null,
@@ -7104,7 +7344,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "acae711d8c5e40d91143424010eb9fe107523cdb5073a79b804694555734322c"
+              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
             }
           ],
           "standInSha256": null,
@@ -7123,11 +7363,15 @@
           "unit": "alligator",
           "usedBy": [],
           "method": "The creatures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/creatures-bake",
+              "commit": "830cca5c7cddc0bfc13ce818314cb1ce17e1d023",
+              "path": "pipeline/blender/alligator/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -7146,14 +7390,24 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a"
+              "sha256": "101124f1c920054b1c0e1ccafa302cba93350dbb3584c75a22cf2404fd7ce6fd"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
+              "sha256": "d9ec43d6dab7425451ab6b504615f38a9549646af3449acb01f908300a2513c8"
+            },
+            {
+              "path": "public/models/alligator/alligator.glb",
+              "sha256": "095686bd323e7e141c7ae51f7f1553e9b8ee5b3bd997cecfe70653232995f683"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/creatures/alligator/draw.ts": "6d20bb22576f2b69a8b627490cdba581245d63e4c279eb15b4177504b6985f88",
+            "src/creatures/alligator/rig.ts": "8dc865fd03ebe62a71a23c1a83da8bb729e2d1f23dd307f8f226156a63bbaaa6",
+            "src/creatures/alligator/skin.ts": "8b28364be06d6d6a0109457fd683aa0fb5c998bad638f9d9e6cd764ba2a03c9a",
+            "src/creatures/alligator/body.json": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a",
+            "src/creatures/alligator/model.json": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
+          },
           "light": null,
           "fallback": null
         },
@@ -7163,11 +7417,15 @@
           "unit": "alligator",
           "usedBy": [],
           "method": "The creatures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/creatures-bake",
+              "commit": "830cca5c7cddc0bfc13ce818314cb1ce17e1d023",
+              "path": "pipeline/blender/alligator/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -7186,14 +7444,24 @@
             },
             {
               "path": "src/creatures/alligator/body.json",
-              "sha256": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a"
+              "sha256": "101124f1c920054b1c0e1ccafa302cba93350dbb3584c75a22cf2404fd7ce6fd"
             },
             {
               "path": "src/creatures/alligator/model.json",
-              "sha256": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
+              "sha256": "d9ec43d6dab7425451ab6b504615f38a9549646af3449acb01f908300a2513c8"
+            },
+            {
+              "path": "public/models/alligator/alligator.glb",
+              "sha256": "095686bd323e7e141c7ae51f7f1553e9b8ee5b3bd997cecfe70653232995f683"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/creatures/alligator/draw.ts": "6d20bb22576f2b69a8b627490cdba581245d63e4c279eb15b4177504b6985f88",
+            "src/creatures/alligator/rig.ts": "8dc865fd03ebe62a71a23c1a83da8bb729e2d1f23dd307f8f226156a63bbaaa6",
+            "src/creatures/alligator/skin.ts": "8b28364be06d6d6a0109457fd683aa0fb5c998bad638f9d9e6cd764ba2a03c9a",
+            "src/creatures/alligator/body.json": "71e94ac6f7c0c5c257c868c9e498e8531d5d8199ab91a127e9b06ed890d41a3a",
+            "src/creatures/alligator/model.json": "00ea1ea84875ba241dbcab8467f80c12d182c40a8b55c076c0ec1a07d6933025"
+          },
           "light": null,
           "fallback": null
         }
@@ -7305,7 +7573,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05b89d0",
+              "commit": "8994717",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -7318,19 +7586,19 @@
             },
             {
               "path": "src/hands/rig.ts",
-              "sha256": "c50eb99fbbb52e5f936a9a52ae93070248b2ab11e70622972e2f486df4295adc"
+              "sha256": "551b08344f60ed788c52bb8205d729efd59c56e903f65b8a00b6edc293850129"
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "d7639a1577c9c9096050273185ec0527d60060e9369f88b469ed4737e171ebe9"
+              "sha256": "8e77b9fc76b4bf7c491d473f19f4bc4558c5dfe1315f84172b856ae6b71aa416"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+              "sha256": "ce253017b3d3f2bb3f166b6ae8bf1a724c89d26dd4ae8164be6972495ee19f5c"
             },
             {
               "path": "public/models/hands/hand-right.glb",
-              "sha256": "f1d882cee5e42d424dacb54251d2f5a6312802b0cd46e04cd59aa60624c75293"
+              "sha256": "bbe0dd952bb4c52e1a9199a128b897c2af845a8969c81dd00050039c3593185d"
             }
           ],
           "standInSha256": {
@@ -7351,7 +7619,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05b89d0",
+              "commit": "8994717",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -7364,19 +7632,19 @@
             },
             {
               "path": "src/hands/rig.ts",
-              "sha256": "c50eb99fbbb52e5f936a9a52ae93070248b2ab11e70622972e2f486df4295adc"
+              "sha256": "551b08344f60ed788c52bb8205d729efd59c56e903f65b8a00b6edc293850129"
             },
             {
               "path": "src/hands/skin.json",
-              "sha256": "d7639a1577c9c9096050273185ec0527d60060e9369f88b469ed4737e171ebe9"
+              "sha256": "8e77b9fc76b4bf7c491d473f19f4bc4558c5dfe1315f84172b856ae6b71aa416"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+              "sha256": "ce253017b3d3f2bb3f166b6ae8bf1a724c89d26dd4ae8164be6972495ee19f5c"
             },
             {
               "path": "public/models/hands/hand-left.glb",
-              "sha256": "6d056b290a960e068e1854976b1ecbdb67e35d62fb9aec89e36dc5c9301f2364"
+              "sha256": "043bc38118ce297d2299fa0076d66edcea4d166d9745ced64e26e27636ed7d19"
             }
           ],
           "standInSha256": {
@@ -7418,7 +7686,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+              "sha256": "ce253017b3d3f2bb3f166b6ae8bf1a724c89d26dd4ae8164be6972495ee19f5c"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -7465,7 +7733,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+              "sha256": "ce253017b3d3f2bb3f166b6ae8bf1a724c89d26dd4ae8164be6972495ee19f5c"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -7512,7 +7780,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5c163be70cc9c5691d15f0f3773a23336465d57560299e0076902077efae011d"
+              "sha256": "ce253017b3d3f2bb3f166b6ae8bf1a724c89d26dd4ae8164be6972495ee19f5c"
             },
             {
               "path": "public/models/hands/lantern.glb",
