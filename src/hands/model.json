@@ -152,15 +152,15 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "e008f6d",
+  "commit": "68316d2",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
   ],
   "files": {
    "blade": {
-    "bytes": 1063340,
-    "sha256": "385403ff7e25b4de11c561ba4d09e5af7b95a6e201379b9aa5d74862b864f7e2"
+    "bytes": 1063328,
+    "sha256": "b1d59a6a7384315fd9a5fe1bec2678ad89c71bef2b49434db16bfed6624555f7"
    },
    "sheath": {
     "bytes": 605840,
@@ -173,8 +173,8 @@
   },
   "sheets": {
    "machete-steel.colour.png": {
-    "bytes": 316025,
-    "sha256": "6cd1cddcfdcd7c5a387ed20bbee3d4b6a75d3c9be0eb99fbf95e7a4ed1611380"
+    "bytes": 300645,
+    "sha256": "60e3539ca4941be840d9eeef0b9dd78d574362cedde50258708162eee675ccc6"
    },
    "tool-grip-wood.colour.png": {
     "bytes": 371339,
@@ -203,7 +203,7 @@
   },
   "table": {
    "bytes": 5383,
-   "sha256": "b457415096984af0730fd72164273f628833ebbe2124c1ca66007db94f6dd90a",
+   "sha256": "0085e96efe7e399bec84c924a9daee80f6ddf7a0437209870f9b83fb000595d4",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -221,7 +221,7 @@
      "tool-copper",
      "sheath-leather"
     ],
-    "bytes": 1063340
+    "bytes": 1063328
    },
    "sheath": {
     "triangles": 8432,
@@ -267,7 +267,7 @@
      "colour": "machete-steel.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 385702
+      "colour": 366892
      },
      "wornBy": [
       "machete"
