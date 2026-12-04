@@ -12,7 +12,7 @@ import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { blenderFaults, dataFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
-import { closeWorkingCamera, heightOfView, nearestOnPath } from './working-frame.ts';
+import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -232,6 +232,21 @@ describe('the sample causeway head: the camera of its close working frame', () =
     expect(() => other((a) => ({ ...a, path: [] }))).toThrow(/no nearest point/);
     // a point between two points of a path is found, not only its ends
     expect(nearestOnPath([{ p: [0, 0, 0] }, { p: [0, 2, 10] }], 3, 5)).toEqual([0, 1, 5]);
+  });
+
+  it("spares in the bake the side of the head that the layout's path passes: the far side is thinned first", () => {
+    const [spared] = data.numbers.thinAway.v as number[];
+    expect(sideThePathPasses(solid, area.path)).toBeCloseTo(spared, 9);
+    // a head the layout turned, or one that stood across the path, would be thinned on the walker's side: told
+    const half = sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [0, 0, -1] }, { p: [0, 0, -2] }]);
+    expect(sideThePathPasses({ ...solid, turn_y_deg: (solid.turn_y_deg ?? 0) + half }, area.path)).not.toBeCloseTo(spared, 9);
+    const on = nearestOnPath(area.path, solid.centre[0], solid.centre[2]);
+    const across = { ...solid, centre: [2 * on[0] - solid.centre[0], solid.centre[1], 2 * on[2] - solid.centre[2]] };
+    expect(sideThePathPasses(across, [{ p: on }, { p: [on[0] + (solid.centre[2] - on[2]), on[1], on[2] + (on[0] - solid.centre[0])] }])).not.toBeCloseTo(spared, 9);
+    // the four sides, each in the block's own space; a path through the middle passes none
+    expect([[0, 1], [1, 0], [0, -1], [-1, 0]].map(([x, z]) => sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [x, 0, z] }]) / half)).toEqual([0, 0.5, 1, 1.5]);
+    expect(sideThePathPasses({ centre: [0, 0, 0], turn_y_deg: half / 2 }, [{ p: [1, 0, 0] }])).toBeCloseTo(0, 9);
+    expect(() => sideThePathPasses({ centre: [1, 0, 1] }, [{ p: [1, 0, 1] }])).toThrow(/passes no side/);
   });
 });
 
