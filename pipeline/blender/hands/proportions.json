@@ -619,12 +619,22 @@
     "index": {
      "splayDeg": -19.0,
      "flexDeg": [
-      70.0,
-      108.0,
-      70.0
+      80.0,
+      80.0,
+      65.0
      ]
     }
    },
+   "thumb": {
+    "yawDeg": 34.0,
+    "pitchDeg": 24.0,
+    "rollDeg": 62.0,
+    "flexDeg": [
+     8.0,
+     31.0
+    ]
+   },
+   "thumbNote": "The thumb of the hand that carries the ring: laid forward beside the hooked forefinger as the open hand has it, its end bent as the shut hand has it. Under the fist, where the shut hand has it, it stood in the cap of the lantern, which lies 28 mm under the wire in the hook. With these bends of the forefinger and this thumb no part of the hand stands in the cap (measured on the skin of the full file as the page carries it: the lowest skin over the cap 6 mm over its top, the nearest skin 9 mm from the lantern but for its ring, the nearest skin of another finger 3.7 mm from the middle of the wire, which is 1.76 mm thick from its middle).",
    "note": "The shut hand with the forefinger bent to a hook that carries the lantern by its ring of wire (the lead's notes n2390 of Dec 4, 2026, 5:20 AM MT, point 2b, and n2430 of 7:35 AM MT, point 3): every other finger and the thumb as the pose `as` has them; the forefinger drawn 12 degrees toward the thumb's side, away from the middle finger, and bent at its three joints so that its far bone comes back up under the first one and the wire lies in the hollow of its last joint, clear of the middle finger's flank. hook names the finger; handin.py finds the hollow on the skin of the full file in this pose and writes it for the rig (src/hands/skin.json, grip.hook)."
   }
  },

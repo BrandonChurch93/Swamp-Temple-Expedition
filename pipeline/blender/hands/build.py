@@ -656,7 +656,9 @@ def close_on(c, splay, centre, axis, radius, C, rest=None, first=0):
 def pose_angles(CH, name):
     C = P['poses'][name]
     if C.get('as'):       # a pose that is another one but for the fingers it states itself (the hook: the shut hand with the forefinger bent to carry a ring of wire)
-        out = pose_angles(CH, C['as']); out['fingers'].update({k: dict(f) for k, f in C['fingers'].items()}); return out
+        out = pose_angles(CH, C['as']); out['fingers'].update({k: dict(f) for k, f in C['fingers'].items()})
+        if C.get('thumb'): out['thumb'] = dict(C['thumb'])      # and but for the thumb, where it states it: laid beside the hooked finger, out from under the fist
+        return out
     out = {'fingers': {}, 'thumb': dict(C['thumb']), 'wrist': C['wrist']}
     if C.get('round') == 'grip':
         centre, axis, radius = rod(CH)
