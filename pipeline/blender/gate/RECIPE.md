@@ -13,6 +13,7 @@ The dressing stands for no thing of `world/layout.json`. It is drawn (`src/scene
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/scenes-near-bake`, which is never merged into `main`:
 
 - branch `agent/scenes-near-bake`, commit `65d0dec`
+- `far-canopy.glb` alone is of a later commit of the same branch, `677feee` (Dec 3, 2026, 6:44 PM MT; take 5 of the canopy, the lead's ruling of 6:55 PM MT, note n1850, point 3). That script bakes the roof tree too, which is not on this branch; the five other files here are those of `65d0dec`.
 - `pipeline/blender/gate/build.py`: the script. It reads the boardwalk's script (`pipeline/blender/boardwalk/build.py`, which bakes only when it is run as the script) as a module, for the shapes, the tubes, the cards and the writer of sheets.
 - `pipeline/blender/gate/shapes.json`: every shape number the script uses, each the build's starting number, set by eye beside `LOOK`.
 
@@ -36,7 +37,7 @@ MEASURED (Dec 3, 2026, 5:25 PM MT): two runs at `65d0dec` on one machine wrote t
 ## What it writes (all in `public/models/gate/`)
 
 - `models.json`: the table, as the boardwalk's: for each file its `part`, its material names, its triangles and its bytes; under `maps` the one sheet.
-- `far-canopy.glb`: part `gate.far-canopy`, 56,320 triangles, 2,032,276 bytes, sha256 `4c6ae1ee7a01d9720989b8bf5589a72909ff5388b8a68b4c3cf5d5930b9597a6`; it wears `canopy-leaf`.
+- `far-canopy.glb`: part `gate.far-canopy`, 56,320 triangles, 2,032,280 bytes, sha256 `6b84d9fcbb31dd922c032b496fe9032aba2be48dcadabd1e4b5bd6fd7aa19f84`; it wears `canopy-leaf`. Take 5, at `677feee`; two runs wrote the same bytes (MEASURED, 6:45 PM MT). The take before (at `65d0dec`): 2,032,276 bytes, sha256 `4c6ae1ee7a01d9720989b8bf5589a72909ff5388b8a68b4c3cf5d5930b9597a6`.
 - `hanging-moss.glb`: part `gate.hanging-moss`, 4,528 triangles, 345,728 bytes, sha256 `11afbd2d175df4f9cce2b2181f090b92b52720bb16d3275c44d6ab58577ee13f`; it wears `hanging-moss`.
 - `more-trunks-in-the-fog.glb`: part `gate.more-trunks-in-the-fog`, 6,912 triangles, 462,416 bytes, sha256 `c435fa4a409824057517272e30ecc331850317ae91f5b1e52359558de9ced7b4`; it wears `swamp-trunk-bark`.
 - `roots-over-the-temple-top.glb`: part `gate.roots-over-the-temple-top`, 22,496 triangles, 1,553,908 bytes, sha256 `0f9bd14803ebeb3f4c49fc12a33abed201abaa36e7624b9a711ebe4c66de9eb6`; it wears `pale-root-bark-of-the-temple-tree`.
@@ -49,7 +50,7 @@ Each `.glb` is binary glTF 2.0, not packed, no map inside, in the frame of `worl
 - The roots: tubes that leave the layout's trunk above its foot, come down like legs, lie over the blocks of the temple front and end on the second tier or down its front. A thick root comes no lower than the walker's eyes and his body's width over the floor; no root lies where the round door stands or rolls. The thin ones go over the lintel and down the jambs beside the door.
 - The limbs and the moss: thin bare limbs from trunks beside the temple, with tresses of moss as cards, ending above the walker.
 - More trunks in the fog: beside and behind the temple, off every room and beyond the bounds of the area.
-- The far canopy: pale lumpy masses of leaf behind and beside the temple, shells without leaf cards (a first take).
+- The far canopy: pale lumpy masses of leaf behind and beside the temple, shells without leaf cards. Open to the sun since take 5: no mass is laid where it would shade the low air (from the water up to 6.5 m over the floor; `farCanopy.clearAirM`, `openToSun01` and `sunSamples` in `shapes.json`) of the outside areas from the gate out to the look sample's, on the way to the layout's sun on arrival. Why: `look_builder` MEASURED (6:22 and 6:47 PM MT) that the take before put the far end of `boardwalk.look` in shade (colour distance beside `LOOK` 45.04; 31.26 with take 5). MEASURED by rays against the file's triangles, 12 x 12 places an area at six heights from 1.3 to 14.7 m: every ray from the gate, the causeway, the crossing and the boardwalk passes (the take before: 0.42 open at 1.3 m and 0.58 at 4.0 m over the gate).
 - The trunks and limbs wear `swamp-trunk-bark` by name and no sheet of their own here: the boardwalk's three bark sheets are not laid in the repo twice (`shapes.json`, `sheetsLaid`).
 
 ## What these files are not

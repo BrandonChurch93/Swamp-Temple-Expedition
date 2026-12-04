@@ -2985,7 +2985,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "65d0dec",
+              "commit": "677feee",
               "path": "pipeline/blender/gate/build.py"
             },
             "planned": null,
@@ -2994,11 +2994,11 @@
           "files": [
             {
               "path": "public/models/gate/far-canopy.glb",
-              "sha256": "4c6ae1ee7a01d9720989b8bf5589a72909ff5388b8a68b4c3cf5d5930b9597a6"
+              "sha256": "6b84d9fcbb31dd922c032b496fe9032aba2be48dcadabd1e4b5bd6fd7aa19f84"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -3034,7 +3034,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -3070,7 +3070,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -3106,7 +3106,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -3142,7 +3142,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -3178,7 +3178,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "c22d305ea726960c9701ef228131268b6224c97a141e3aaab5fa5819d5b2cff4"
+              "sha256": "ae7fab576a6c72d366a0b5b1756ff28f1118a75b30eebf7b2698a141941f2558"
             },
             {
               "path": "src/scenes/gate/draw.ts",
