@@ -1635,6 +1635,10 @@
   "grainRowOffSkinMost": {
    "v": 0.3,
    "note": "Starting number. The most the rows of the wood's run may stand out of the skin, as the mean over a mesh of |row · normal| (0: all in the skin; MEASURED 0.150 at the film tier and 0.174 at preview in run head.v71: a root's end and a fork stand out), in the test of the made files."
+  },
+  "viewLatticeStepM": {
+   "v": 0.05,
+   "note": "Starting number. How far apart, in metres, the places lie at which the candidate camera of the close view of the head is tried (src/scenes/causeway/sample/head-view.ts): a lattice over the ground the walker walks."
   }
  },
  "sheet": {

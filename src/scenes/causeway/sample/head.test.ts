@@ -12,6 +12,7 @@ import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { blenderFaults, dataFaults, grainFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
+import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
 const HERE = resolve(__dirname);
@@ -268,6 +269,106 @@ describe('the sample causeway head: the camera of its close working frame', () =
     expect([[0, 1], [1, 0], [0, -1], [-1, 0]].map(([x, z]) => sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [x, 0, z] }]) / half)).toEqual([0, 0.5, 1, 1.5]);
     expect(sideThePathPasses({ centre: [0, 0, 0], turn_y_deg: half / 2 }, [{ p: [1, 0, 0] }])).toBeCloseTo(0, 9);
     expect(() => sideThePathPasses({ centre: [1, 0, 1] }, [{ p: [1, 0, 1] }])).toThrow(/passes no side/);
+  });
+});
+
+describe('the sample causeway head: a candidate for the camera of its close view', () => {
+  const area = areaOf(sources, UNIT);
+  const still = (sources.config.formats as unknown as { sceneStill: { width: number; height: number } }).sceneStill;
+  const { eyeHeightM } = sources.config.walk as { eyeHeightM: number };
+  const step = numberOf('viewLatticeStepM');
+  const candidate = headViewCandidate(sources, still.width, still.height, step);
+  const places = standingPlaces(area, BODY, step);
+
+  it("follows the view's own words in the config: the one view of the unit whose look targets name the head's sheet, and its most distance", () => {
+    const views = sources.config.views as unknown as Record<string, { unit: string; camera: string; lookTargets?: string[]; tier?: string }>;
+    const words = headViewWords(sources);
+    expect(candidate.view).toBe(words.view);
+    expect(views[words.view].unit).toBe(UNIT);
+    expect(views[words.view].tier).toBe(FULL);
+    expect(views[words.view].camera).toContain(`no further than ${words.mostM} m`);
+    expect(views[words.view].camera).toContain('walk.eyeHeightM');
+    expect(candidate.mostM).toBe(words.mostM);
+    // told from a config whose view says nothing of a distance, or that has no such view
+    const without = (change: (v: { camera: string; lookTargets?: string[] }) => void) => {
+      const copy = JSON.parse(JSON.stringify(sources.config)) as typeof sources.config;
+      change((copy.views as unknown as Record<string, { camera: string; lookTargets?: string[] }>)[words.view]);
+      return () => headViewWords({ ...sources, config: copy });
+    };
+    expect(without((v) => { v.camera = 'somewhere near the head'; })).toThrow(/name no most distance/);
+    expect(without((v) => { v.lookTargets = []; })).toThrow(/0 views of the unit/);
+  });
+
+  it("stands at the walker's eye height on a thing of the layout his path runs over, his whole body on such ground, in front of the face and within the view's distance, looking at the middle of the face", () => {
+    const under = area.solids.find((s) => s.name === candidate.standsOn)!;
+    const size = under.size as number[];
+    expect(candidate.floorY).toBeCloseTo(under.centre[1] + size[1] / 2, 9);
+    expect(candidate.p[1]).toBeCloseTo(candidate.floorY + eyeHeightM, 9);
+    expect(Math.abs(candidate.p[0] - under.centre[0])).toBeLessThanOrEqual(size[0] / 2 + 1e-9);
+    expect(Math.abs(candidate.p[2] - under.centre[2])).toBeLessThanOrEqual(size[2] / 2 + 1e-9);
+    // his body's four sides lie on walked ground: inside the plans widened by nothing
+    const walked = walkedGround(area, 0);
+    expect(walked.some((b) => b.name === candidate.standsOn)).toBe(true);
+    for (const [dx, dz] of [[BODY / 2, 0], [-BODY / 2, 0], [0, BODY / 2], [0, -BODY / 2]]) {
+      const [x, z] = [candidate.p[0] + dx, candidate.p[2] + dz];
+      expect(walked.some((b) => x >= b.x[0] - 1e-9 && x <= b.x[1] + 1e-9 && z >= b.z[0] - 1e-9 && z <= b.z[1] + 1e-9)).toBe(true);
+    }
+    // the face: the middle of the block's own +z side, turned as the layout turns it
+    const face = faceMiddle(solid);
+    const size0 = solid.size as number[];
+    expect(Math.hypot(face[0] - solid.centre[0], face[2] - solid.centre[2])).toBeCloseTo(size0[2] / 2, 9);
+    expect(face[1]).toBe(solid.centre[1]);
+    expect(candidate.lookAt).toEqual(face);
+    const [lx, lz] = faceLooks(solid);
+    const [dx, dy, dz] = [candidate.p[0] - face[0], candidate.p[1] - face[1], candidate.p[2] - face[2]];
+    expect(dx * lx + dz * lz).toBeGreaterThan(0);
+    expect(candidate.distanceM).toBeCloseTo(Math.hypot(dx, dy, dz), 9);
+    expect(candidate.distanceM).toBeLessThanOrEqual(candidate.mostM);
+    expect(candidate.offFrontDeg).toBeCloseTo((Math.atan2(Math.abs(dx * lz - dz * lx), dx * lx + dz * lz) * 180) / Math.PI, 9);
+    expect(candidate.upDeg).toBeCloseTo((Math.asin(-dy / candidate.distanceM) * 180) / Math.PI, 9);
+    expect(candidate.vfovDeg).toBeCloseTo(heightOfView((sources.config.formats as { captureFovDegrees: number }).captureFovDegrees, still.width, still.height), 9);
+  });
+
+  it('is the squarest of them: no place where the walker can stand within that distance looks at the face more squarely', () => {
+    expect(places.length).toBeGreaterThan(0);
+    const face = faceMiddle(solid);
+    const [lx, lz] = faceLooks(solid);
+    let within = 0;
+    for (const place of places) {
+      const [dx, dy, dz] = [place.x - face[0], place.floorY + eyeHeightM - face[1], place.z - face[2]];
+      const ahead = dx * lx + dz * lz;
+      if (!(ahead > 0) || Math.hypot(dx, dy, dz) > candidate.mostM) continue;
+      within += 1;
+      expect((Math.atan2(Math.abs(dx * lz - dz * lx), ahead) * 180) / Math.PI).toBeGreaterThanOrEqual(candidate.offFrontDeg - 1e-9);
+    }
+    expect(within).toBeGreaterThan(1);
+    // no place on the head's own block, its plinth or the platform it stands on: the path runs over none of them
+    for (const place of places) expect(Math.hypot(place.x - solid.centre[0], place.z - solid.centre[2])).toBeGreaterThan((solid.size as number[])[0] / 2);
+  });
+
+  it('follows the layout and the config: another turn of the head, another eye height, a shorter reach, another candidate; out of reach, none', () => {
+    const at = (s: typeof solid, eye = eyeHeightM, most = candidate.mostM) => squarest(places, s, eye, most);
+    const same = at(solid)!;
+    expect([same.x, same.floorY + eyeHeightM, same.z]).toEqual(candidate.p);
+    // the head turned half round looks away from every place that was in front of it
+    const half = sideThePathPasses({ centre: [0, 0, 0] }, [{ p: [0, 0, -1] }, { p: [0, 0, -2] }]);
+    const turnedHead = at({ ...solid, turn_y_deg: (solid.turn_y_deg ?? 0) + half });
+    expect(turnedHead === undefined || turnedHead.x !== same.x || turnedHead.z !== same.z).toBe(true);
+    // the eye higher or lower: another distance to the same face
+    expect(at(solid, eyeHeightM + 0.1)!.distanceM).not.toBeCloseTo(same.distanceM, 6);
+    // a shorter reach than the nearest place: none; a reach just under the candidate's: a less square place
+    const nearest = Math.min(...places.map((p) => Math.hypot(p.x - faceMiddle(solid)[0], p.floorY + eyeHeightM - faceMiddle(solid)[1], p.z - faceMiddle(solid)[2])));
+    expect(at(solid, eyeHeightM, nearest / 2)).toBeUndefined();
+    const shorter = at(solid, eyeHeightM, same.distanceM - 1e-6);
+    expect(shorter === undefined || shorter.offFrontDeg > same.offFrontDeg).toBe(true);
+    // a head set square before a place: the angle is 0 there
+    const before = places[0];
+    const square = squarest([before], { ...solid, centre: [before.x, before.floorY + eyeHeightM, before.z - 2], turn_y_deg: 0 }, eyeHeightM, 5)!;
+    expect(square.offFrontDeg).toBeCloseTo(0, 9);
+    expect(square.distanceM).toBeCloseTo(2 - (solid.size as number[])[2] / 2, 9);
+    expect(() => standingPlaces(area, BODY, 0)).toThrow(/step above zero/);
+    // an area whose path runs over nothing has no standing place
+    expect(standingPlaces({ ...area, path: area.path.map((q) => ({ ...q, p: [q.p[0], q.p[1] + 50, q.p[2]] })) }, BODY, step)).toEqual([]);
   });
 });
 
