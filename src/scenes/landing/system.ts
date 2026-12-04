@@ -5,16 +5,30 @@
 // keeps nothing of them and hands over no shape for them (the lead's rulings of Dec 3, 2026, 6:01 and 7:25 AM
 // MT). The scene draws the boat, so it sets off the cue of the start of the walk, the bow against the dock, at
 // the bow (the lead's ruling of Dec 3, 2026, 5:08 AM MT: a cue is set off by the one who draws its source, at
-// the source's place). It keeps no state of its own, and it imports no drawing.
-import type { Floor, System, Vec3 } from '../../walk/contract.ts';
+// the source's place). There is one flat boat (kit/addenda/009-the-layouts-seventh-pass.md, rule 12): it lies here
+// on the way in, and from the moment the escape's folder has it at the foot of the flight the landing draws
+// none. Both folders ask the same function of the escape's, so the two switch in one tick. The boat's floor
+// stays a floor of the ground: the walk stands the walker at a preset by the ground's floors alone
+// (src/walk/state.ts), and the walk begins in the boat. The scene keeps of its own only the table's state it
+// stands in, to ask that; it imports no drawing.
+import type { Floor, System, Vec3, World } from '../../walk/contract.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
+import { boatLeftLanding } from '../escape/system.ts';
 
 export const UNIT = 'landing';
 
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number }
+
+/** What the landing keeps: the state of the table it stands in, and nothing else. */
+export interface LandingSlot { at: string }
+
+/** Whether the boat lies at the landing: until the escape's folder has it at the foot of the flight, and never after. */
+export function boatHere(slot: LandingSlot, world: Pick<World, 'sources' | 'table'>): boolean {
+  return !boatLeftLanding(slot, world);
+}
 
 const build = (sources: WalkSources) => buildOf<LandingBuild>(sources, UNIT);
 
@@ -42,14 +56,16 @@ export function bowPoint(sources: WalkSources): Vec3 {
   return far(ends[0]) <= far(ends[1]) ? ends[0] : ends[1];
 }
 
-export const system: System<null> = {
+export const system: System<LandingSlot> = {
   name: UNIT,
   ground: (sources) => {
     const ground = groundOf(sources, UNIT);
     return { ...ground, floors: [...ground.floors, boatFloor(sources)] };
   },
-  make: () => null,
-  step: (slot, tick) => {
+  make: (at) => ({ at: at.table.at }),
+  step: (before, tick) => {
+    const at = tick.table().at;
+    const slot = before.at === at ? before : { at };
     // The boat stands at its rest from the first tick (its drifting in is not built): the bow meets the dock at
     // the one tick that begins the walk (src/walk/timing.ts), and at no other.
     if (beginsWalk(tick.world, tick.before)) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(tick.world.sources));

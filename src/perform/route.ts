@@ -1,9 +1,9 @@
 // What the performer does along the route, in the words of the walk's table: each act of the outline is played
 // by the head, the feet and the hands, and is done when the walk's own state says so. The things, the hands they
 // ride in, the places and the acts come from the table, the layout and the config, read by code; no id is written here.
-import type { HandName, Vec3 } from '../walk/contract.ts';
-import { slotOf } from '../walk/state.ts';
-import { facing } from '../walk/geometry.ts';
+import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
+import { movingOf, slotOf } from '../walk/state.ts';
+import { facing, inside } from '../walk/geometry.ts';
 import type { Input } from '../walk/types.ts';
 import { gripPoint } from '../hands/places.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
@@ -51,18 +51,71 @@ export function lookAt(p: Performer, at: Vec3 | (() => Vec3), share = 1): void {
   p.wait((least + (most - least) * p.stream('look').next()) * share);
 }
 
+/** A point to one side of the way he faces, a little up or down, as far off and as far round as the stream draws. */
+function aside(p: Performer, s: { next(): number }, side: number): Vec3 {
+  const yaw = p.state.walker.rig.yawDeg + side * (35 + 55 * s.next());
+  const far = 6 + 10 * s.next();
+  const [fx, fz] = facing(yaw);
+  const eye = p.state.walker.head.p;
+  return [eye[0] + fx * far, eye[1] + far * (0.35 * s.next() - 0.12), eye[2] + fz * far];
+}
+
 /** Looks around: to one side, to the other, and up, each as far and as long as the seed draws, never the same twice. */
 export function lookAround(p: Performer, looks: number): void {
   const s = p.stream('around');
   let side = s.next() < 0.5 ? 1 : -1;
   for (let i = 0; i < looks; i += 1) {
-    const yaw = p.state.walker.rig.yawDeg + side * (35 + 55 * s.next());
-    const far = 6 + 10 * s.next();
-    const [fx, fz] = facing(yaw);
-    const eye = p.state.walker.head.p;
-    lookAt(p, [eye[0] + fx * far, eye[1] + far * (0.35 * s.next() - 0.12), eye[2] + fz * far]);
+    lookAt(p, aside(p, s, side));
     side = -side;
   }
+}
+
+/** The floor that moves and lies under his feet (a boat that carries him), or null. */
+export function floorUnder(p: Performer): Shape | null {
+  return movingOf(p.world, p.state).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, p.feet[0], p.feet[2]))?.shape ?? null;
+}
+
+/** The longest he waits for a floor that carries him to come to rest, in seconds, before the play is a fault. */
+const RIDE_WAIT_SECONDS = 60;
+
+/**
+ * The ride in (addendum 009, rule 6: the flat boat glides in along its line and slows to nudge the dock). Where the
+ * floor under his feet has carried him since `was`, he stays standing on it until it lies still: his inputs ask no
+ * step, and his look goes about as at any stop, to one side and to the other, and between them back to what lies
+ * `ahead`, each look as long as the seed draws and cut short at the tick the floor rests; then a breath, the eyes
+ * ahead. Its draws come from a stream of its own, so that a take without a ride draws as before. Where no floor has
+ * carried him nothing is played. Says how many ticks the ride took.
+ */
+export function ridesIn(p: Performer, was: Shape | null, ahead: Vec3 | (() => Vec3)): number {
+  const from = p.state.tick;
+  const lies = (a: Shape | null, b: Shape | null): boolean => a === null || b === null || (a.centre[0] === b.centre[0] && a.centre[1] === b.centre[1] && a.centre[2] === b.centre[2]);
+  let seen = { tick: p.state.tick, floor: floorUnder(p) };
+  let carried = !lies(was, seen.floor);
+  const rests = (): boolean => {
+    if (p.state.tick !== seen.tick) {
+      const now = floorUnder(p);
+      carried = !lies(seen.floor, now);
+      seen = { tick: p.state.tick, floor: now };
+    }
+    return !carried;
+  };
+  if (rests()) return 0;
+  const [least, most] = p.n.lookSeconds;
+  const s = p.stream('ride');
+  const look = (): number => least + (most - least) * s.next();
+  let side = s.next() < 0.5 ? 1 : -1;
+  while (!rests()) {
+    if ((p.state.tick - from) * p.dt > RIDE_WAIT_SECONDS) throw new Missed(`The performer: the floor that carries him in has not come to rest by tick ${p.state.tick}.`);
+    p.gaze = aside(p, s, side);
+    p.until(rests, look());
+    if (rests()) break;
+    p.gaze = ahead;
+    p.until(rests, look());
+    side = -side;
+  }
+  p.gaze = ahead;
+  p.wait(look());
+  return p.state.tick - from;
 }
 
 /** Walks to where a point is within the arm's reach: toward it from where he is, stopping short of it. */
@@ -121,8 +174,10 @@ export function landingClip(p: Performer): void {
   const things = firstActs(p).filter((a) => a.thing !== undefined && p.state.walker.table.tools[a.thing] === 'found').map((a) => a.thing as string);
   if (things.length === 0) throw new Missed('The performer: the outline of the first area takes nothing.');
   const path = p.world.sources.layout.areas.find((a) => a.unit === p.world.table.areas[0].unit && a.path.length > 1)?.path ?? [];
-  // In the boat: a breath, the eyes on what stands on the post.
+  // In the boat: a breath, the eyes on what stands on the post; and where the boat still glides in, the ride on it.
+  const boat = floorUnder(p);
   lookAt(p, () => gripOf(p, things[0]), 0.8);
+  ridesIn(p, boat, () => gripOf(p, things[0]));
   // Off the boat and to the post, the eyes on the way first and on the post as he comes near.
   p.gaze = null;
   const first = gripOf(p, things[0]);
