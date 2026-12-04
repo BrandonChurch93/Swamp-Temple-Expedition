@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type Words } from './draw.ts';
+import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { countWhite } from './count-white.ts';
 import type { LookHook } from './look-hook.ts';
@@ -83,6 +83,12 @@ export interface WorldPicture extends Carried {
   readDistanceM?: number;
   /** The tick of the state this picture is of, where the seam says it. */
   tick?: number;
+  /**
+   * The marks on the water at this tick, as the folders hand them in (./draw.ts, WaterMark and FolderDrawing.marks):
+   * the look draws them in the water's own surface, and the drawer draws nothing of them. Left out where no folder
+   * has the member: the picture is then the same bytes as before the field.
+   */
+  waterMarks?: readonly WaterMark[];
   /** The light at this tick, by group, where the look hands it in (./draw.ts, WorldLook): the built models stand under it. */
   lights?: Lights;
   /**
