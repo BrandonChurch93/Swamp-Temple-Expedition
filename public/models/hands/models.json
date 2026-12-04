@@ -54,10 +54,10 @@
   "walker-skin": {
    "colour": "walker-skin.colour.png",
    "height": "walker-skin.height.png",
-   "sizePx": 1024,
+   "sizePx": 2048,
    "bytes": {
-    "colour": 919600,
-    "height": 651293
+    "colour": 3104457,
+    "height": 2104349
    },
    "wornBy": [
     "hand"
@@ -144,6 +144,32 @@
     "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
+  }
+ },
+ "mapsByFile": {
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1002498,
+     "height": 611649
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1002498,
+     "height": 611649
+    },
+    "of": "hand"
+   }
   }
  }
 }
