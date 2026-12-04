@@ -15,15 +15,17 @@ import { readParts } from './lib/parts-run.mjs';
 const { flags } = readFlags();
 let got;
 try { got = readParts(readConfig()); } catch (error) { console.error(`parts: ${error.message}`); process.exit(1); }
-const { settings, register, faults, waits, text, same } = got;
+const { settings, register, faults, waits, text, same, ended } = got;
 for (const fault of faults) console.log(`FAIL  ${fault}`);
 for (const [unit, body] of Object.entries(register.units)) {
   if (waits.includes(unit)) console.log(`wait  ${unit}: its folder (${body.folder}) is not there yet; no part of it is registered`);
   else if (body.file) console.log(`pass  ${unit}: ${body.parts.length} part(s) from ${body.file}`);
 }
 const counts = Object.entries(register.counts).map(([state, n]) => `${n} ${state}`).join(', ');
+// A part that an addendum ended (addendum 012, rule 7): where its mark stands, the line says what was measured.
+for (const row of ended?.lines ?? []) console.log(`pass  \`${settings.endedMark}\` ${row.id}: ${row.says}`);
 writeJson(rootPath('out', 'work', 'parts', 'record.json'), makeRecord('parts', {
-  register: settings.register, registerSha256: sha256Of(text), counts: register.counts, waiting: waits, faults, check: Boolean(flags.check), sameAsOnDisk: same,
+  register: settings.register, registerSha256: sha256Of(text), counts: register.counts, waiting: waits, faults, check: Boolean(flags.check), sameAsOnDisk: same, ended,
 }));
 if (faults.length) {
   console.log(`parts: ${faults.length} fault(s). The register is not written.`);
