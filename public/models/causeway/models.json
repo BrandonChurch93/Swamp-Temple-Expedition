@@ -6,20 +6,20 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 2202832,
-   "sha256": "bf695c6bbbc08d3eb69b188a645a55849d6edfcd46c052111eed6859c3b89e55",
+   "bytes": 2255872,
+   "sha256": "81093559d1c4e53c084242a2eacc14db1a108fd89b84e592f23c2af39958a154",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 11111,
-     "points": 5558
+     "triangles": 11303,
+     "points": 5654
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 7839,
-     "points": 3686
+     "triangles": 7649,
+     "points": 3591
     },
     {
      "material": "fern",
@@ -29,13 +29,13 @@
    ],
    "plantFeet": [
     [
-     0.7344,
-     -0.5652,
+     0.7339,
+     -0.5647,
      0.923
     ],
     [
-     0.8962,
-     -0.1822,
+     0.8966,
+     -0.1823,
      1.378
     ]
    ],
@@ -59,20 +59,20 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 6115108,
-   "sha256": "7c8cd449421dd4770c5e2d1bf4f2f8317f11318265d9088515eb6571e65d269f",
+   "bytes": 6175712,
+   "sha256": "407301d6c1f67dedf36ec6a5899e4dba5e1e4e6eca55c6e34b8c9759c514fb4d",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 34071,
-     "points": 17038
+     "triangles": 34655,
+     "points": 17330
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 24513,
-     "points": 12022
+     "triangles": 23931,
+     "points": 11731
     },
     {
      "material": "fern",
@@ -87,8 +87,8 @@
      0.923
     ],
     [
-     0.8977,
-     -0.1827,
+     0.8973,
+     -0.1826,
      1.378
     ]
    ],
@@ -112,15 +112,15 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10244124,
-   "sha256": "003cb74e042e46a0c25f2828f442a9a1c218bdb0dc4a19c0f9adf1a5e11f532e",
+   "bytes": 10358580,
+   "sha256": "1e6ad284f149f537551fff04a19f3d3a62130852f68e790b4b42069b8f445489",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 83999,
-     "points": 42002
+     "triangles": 84034,
+     "points": 42019
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
@@ -160,7 +160,23 @@
     2.5899
    ],
    "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
-   "blender": "4.5.17 LTS"
+   "blender": "4.5.17 LTS",
+   "unseen": {
+    "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
+    "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
+    "eyePlaces": 10108,
+    "eyePlacesLeftOutInsideASolid": 2116,
+    "trianglesBefore": 87499,
+    "unseen": 10309,
+    "thinnedFrom": 4620,
+    "gone": 3465,
+    "turns": 1,
+    "ringKept": 5215,
+    "nearestEyePlaceM": 0.443,
+    "seenTrianglesMoved": 0,
+    "ringTrianglesMoved": 0,
+    "cameIntoSight": 0
+   }
   }
  }
 }

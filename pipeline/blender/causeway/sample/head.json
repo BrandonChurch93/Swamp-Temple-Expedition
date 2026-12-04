@@ -324,8 +324,8 @@
    "note": "Starting number. How far before the skin the middle of a spall stands, as a part of its radius (near 1 a shallow spall)."
   },
   "keptTriangles": {
-   "v": 84000,
-   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69)."
+   "v": 87500,
+   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69). Since v88 87500 (84000 from v71 to v87): the far side is thinned less (thinAwayFactor), and what no eye of the walker sees is thinned after the maps are made (unseenThin), which pays for it under the bound of a file the site ships."
   },
   "uvAngleDeg": {
    "v": 72,
@@ -361,18 +361,18 @@
     ],
     [
      22,
-     0.24,
-     0.4,
-     0.008
+     0.34,
+     0.6,
+     0.014
     ],
     [
      7,
-     0.22,
      0.3,
-     0.016
+     0.5,
+     0.03
     ]
    ],
-   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]."
+   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88."
   },
   "toolSlantDeg": {
    "v": 28,
@@ -393,11 +393,11 @@
   "cracks": {
    "v": [
     2.6,
-    0.014,
+    0.03,
     0.55,
-    0.009
+    0.022
    ],
-   "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]."
+   "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]. Until v87 [2.6, 0.014, 0.55, 0.009]: one faint crack read from the close view's place; wider and deeper since v88, over the same part of the head."
   },
   "crackWobble": {
    "v": 0.06,
@@ -1614,10 +1614,10 @@
   },
   "thinAwayFactor": {
    "v": [
-    0.006,
+    0.003,
     0.15
    ],
-   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more)."
+   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more). Since v88 the stone's is 0.003 (0.006 from v70 to v87): eye places of the walk see the far side, so it keeps only as much of this thinning as the file's bound forces; MEASURED at 94000 triangles and 0.0013: 0.731 on the walker's side. The roots' stays as it was: not measured against the eye places yet."
   },
   "rootUvMargin": {
    "v": 0.0008,
@@ -1673,6 +1673,31 @@
   "rootOffWalkedM": {
    "v": 0.1,
    "note": "Starting number. How far a root's line stays off the ground the walker walks beside the head, in metres (that ground as the test beside the scene code has it: the plans his path runs over, widened by half of walk.bodyWidthM; the bake works it out from the layout and the config by the same rule). A root that comes to this line goes into the ground there. Set wider than a root's own half width at its foot, so that no point of a root stands over the walked ground: the test beside the scene code holds the made files to that. New in v84 for the lead's note n2150, point 4(c), the plinth's net: the roots may now run down the plinth's front face."
+  },
+  "pitFloor": {
+   "v": 0.55,
+   "note": "Starting number. A pit has a floor and a wall: the part of its radius that the floor reaches (0 a round bowl, as until v87; nearer 1 a steeper wall, which a normal map shows better in shade)."
+  },
+  "unseenEyes": {
+   "v": [
+    6.0,
+    15.0,
+    0.25,
+    0.5,
+    1.5,
+    0.5
+   ],
+   "note": "Starting number. Where the walker's eyes can be, for the thinning of what no eye sees (the heaviest tier alone): within how many metres of the head the lattice of eye places is finest, within how many it is middling, the lattice's three steps in metres, and the step along a boat's line in metres."
+  },
+  "unseenThin": {
+   "v": [
+    0.25,
+    0.001,
+    -0.3,
+    0.2,
+    4
+   ],
+   "note": "Starting number. The thinning of the triangles of the stone that no eye place sees, after the maps are made (an unseen triangle that shares a point with a seen one, the ring, stays as it is): the share of them that is kept, how far off the skin a sight line starts in metres, the least cosine between the skin's normal and a sight line for which the line is cast, how far round a new triangle that came into sight the stone stays as it was in metres, and how many times it is thinned anew at most."
   }
  },
  "sheet": {
