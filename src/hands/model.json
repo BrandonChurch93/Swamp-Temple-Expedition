@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "3fd87d6",
+ "commit": "3efb659",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -130,8 +130,8 @@
   "sizePx": 1024,
   "files": {
    "colour": {
-    "bytes": 961768,
-    "sha256": "04b34aed600c70e3ae03ce5fa14303e4305b621bab45214aca18f86460138f84",
+    "bytes": 956152,
+    "sha256": "25efde3a3586403f77486d3dae3f3fc9b8b2ebf93144544b18c84456f30a5eae",
     "file": "walker-skin.colour.png"
    },
    "height": {
@@ -203,7 +203,7 @@
   },
   "table": {
    "bytes": 5383,
-   "sha256": "01fcc1c3c6c5637edd135ce2a379beb0691f164f0683318e41869fa56bef8832",
+   "sha256": "5f40274bcbd49a9b904dda290fe726413a3b7f128a6d990fb92360aced3f58e7",
    "file": "public/models/hands/models.json"
   },
   "record": {
