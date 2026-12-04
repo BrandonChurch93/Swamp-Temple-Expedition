@@ -13,13 +13,13 @@
   },
   "jaws": {
     "note": "The two heavy jaws under the front of the carapace (chelicerae), each a lump held by the body, and under each its fang, a curved horn on a bone of its own. at: the middle of a jaw as shares of the solid (across, up, along); half: its half sizes. The fang hangs from the jaw's lower end and is fangLong01 of the length creatures.spider.build.fangM gives (that length is the stand-in's box); curlLong01 is how far its tip curls back, thick01 its thickness at the root as a share of the config's.",
-    "atWide01": 0.09, "atTall01": -0.13, "atLong01": -0.385, "halfWide01": 0.075, "halfTall01": 0.21, "halfLong01": 0.075,
+    "atWide01": 0.09, "atTall01": -0.13, "atLong01": -0.385, "halfWide01": 0.055, "halfTall01": 0.17, "halfLong01": 0.055,
     "fangLong01": 0.6, "fangCurlLong01": 0.06, "fangThick01": 0.5, "fangRings": 8, "tip01": 0.08
   },
   "eyes": { "note": "The knot of eyes on the front of the carapace: small bumps in two rows.", "atLong01": -0.27, "rows": [[-0.035, 0.0], [0.035, 0.0], [-0.07, 0.03], [0.07, 0.03], [-0.02, 0.045], [0.02, 0.045], [-0.055, -0.03], [0.055, -0.03]], "radiusWide01": 0.016, "rings": 4, "around": 8 },
   "palps": {
     "note": "The two feelers beside the jaws: short legs of two parts, held by the body (the rig does not move them yet). Each row: across, up, along as shares of the solid, for its root, its elbow and its tip.",
-    "joints01": [[0.2, -0.02, -0.3], [0.25, 0.14, -0.46], [0.19, -0.5, -0.5]], "thick01": 1.11
+    "joints01": [[0.2, -0.02, -0.3], [0.25, 0.14, -0.46], [0.19, -0.5, -0.5]], "thick01": 0.8
   },
   "legs": {
     "note": "A leg is one run of skin over three bones: the upper (the thigh, creatures.spider.build.upperLegM long), the lower (the shin) and the foot's part; the shin and the foot's part together are the config's lowerLegM long. At rest it stands as the rig stands it: the hip on the circle of hipRadiusM, the foot at its home on the circle of legSpanM, the knee up and out. radiusThick: the leg's radius at its thickest as a multiple of the config's legThickM (the stand-in's thickness). upper01 and lower01: the radius along each part as [share of the part, share of the thickest], eased: the thick thigh, the swell of the knee, the shin with its joints, the thin foot. shinBow01: how far the middle of the lower part bows away from the body, as a share of its length; its bone runs straight. bandRadii: each part of a leg is hard, held by its own bone alone, but for a short band at a joint where the skin bends: so many of the leg's radii at that joint long, to each side of it, and never more than bandMost01 of the part (addendum 015 and the lead's note of Dec 3, 2026, 9:32 PM MT; kit/04-LOOK.md: joints that work). The builder's starting numbers, by the bent still beside T-E.",
