@@ -14,7 +14,7 @@
 import type { Floor, Shape, TickInputs, WalkerPart, World, WorldState } from './contract.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { gapTo, inside, topOf } from './geometry.ts';
-import { makeState, setBackPresets, stepState, stillInputs, type Put } from './state.ts';
+import { floorsIn, makeState, noFloorBoxes, setBackPresets, stepState, stillInputs, type Put } from './state.ts';
 import { allStates } from './table.ts';
 
 /** A hair, in metres, for the sums of the floats. */
@@ -115,7 +115,7 @@ export type FreeKind = 'middle' | 'edge' | 'stand' | 'ahead' | 'end' | 'drop' | 
 export interface FreeList {
   /** Said in a failing test: the group, the kind, the side where there is one, the gait and the tick of his first step down after the pass's start. */
   name: string;
-  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape';
+  group: 'pass' | 'crossing' | 'drop' | 'behind' | 'boat' | 'escape' | 'corner';
   kind: FreeKind;
   gait: FreeGait;
   seed: number;
@@ -615,7 +615,7 @@ export function dropList(world: World, of: Animal): FreeList {
  * `under`, one list, on the left: "One goes at the deck's end with his head lower than 1.40 m over his feet". He
  * comes along the bed's edge from beside the deck, lowers his head under the bound of rule 4 by the rise of a
  * step, goes in under the deck's side, between the way and the side, and presses back from there.
- * The lists of the two corners of the bed with no water over them are not here yet.
+ * The lists of the two corners of the bed with no water over them are `cornerLists`, below.
  */
 export function behindLists(world: World, of: Animal): FreeList[] {
   const site = siteOf(world);
@@ -701,3 +701,37 @@ export function playFree(world: World, list: FreeList, each: (state: WorldState)
   }
   return state;
 }
+
+/**
+ * The lists of the corners of a bed with no water over them (`noFloorBoxesM` under a unit's `build`; the lead's
+ * ruling of Dec 3, 2026, 8:44 PM MT, point 6: "A list presses into each corner for 10 s"). One for each box: a
+ * walker made in the first state of the box's unit, a body's width off one of its sides, where a floor of his
+ * lies under a water of the ground, who presses toward the middle of the box for the press of rule 4.
+ */
+export function cornerLists(world: World): FreeList[] {
+  const figures = freeFigures(world);
+  const body = world.sources.config.walk.bodyWidthM;
+  const seed = world.sources.config.seed;
+  const boxes = noFloorBoxes(world);
+  const out: FreeList[] = [];
+  for (const [i, box] of boxes.entries()) {
+    const row = allStates(world.table).find((s) => s.unit === box.unit);
+    if (!row) throw new Error(`The free walkers: the table has no state of the unit \`${box.unit}\`, whose key \`noFloorBoxesM\` holds a box.`);
+    const floors = floorsIn(world, row.id);
+    const [cx, , cz] = box.shape.centre;
+    const [sx, , sz] = box.shape.size;
+    const sides: Plan[] = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+    const from = sides.map((s): Plan => [cx + s[0] * (sx / 2 + body), cz + s[1] * (sz / 2 + body)]).find((p) => {
+      if (boxes.some((b) => inside(b.shape, p[0], p[1]))) return false;
+      const tops = floors.filter((f) => inside(f.shape, p[0], p[1])).map((f) => topOf(f.shape));
+      return tops.length > 0 && world.ground.waters.some((w) => inside(w.shape, p[0], p[1]) && topOf(w.shape) > Math.max(...tops));
+    });
+    if (!from) throw new Error(`The free walkers: beside the box ${i} of \`units.${box.unit}.build.noFloorBoxesM\` no floor of the walk lies under a water of the ground.`);
+    const put: Put = { state: row.id, p: [from[0], 0, from[1]], faces: [cx, 0, cz] };
+    const d = new Driven(world, makeState(world, seed, box.unit, put));
+    d.press([cx, cz], figures.pressTicks);
+    out.push({ name: `corner/press/${box.unit}/${i}`, group: 'corner', kind: 'press', gait: 'walk', seed, preset: box.unit, put, inputs: d.inputs, firstDownTick: d.firstDownTick, firstWetTick: d.firstWetTick, setBackTick: d.setBackTick });
+  }
+  return out;
+}
+

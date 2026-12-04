@@ -9,8 +9,12 @@
 // The beds, a part of the Sixth test of rule 4: "In no list of this file ... do a walker's feet stand on a bed at
 // z over 40, at z 4 to under 20, or in the strips of rule 3." Its two broken copies stand in this file: "a bed
 // behind the broken end that is his floor; the bed beside the causeway as his floor", each a world in which the
-// key `noFloor` of that unit names nothing. The lists of the boat, of the escape and of the
-// two corners with no water are not built yet, and this file says nothing of them.
+// key `noFloor` of that unit names nothing. The lists of the boats and of the escape are
+// ./boats.test.ts's.
+//
+// The two corners of the crossing's bed with no water over them (the ruling's point 6: "off the walk too, as boxes
+// in a key under `units.crossing.build` ... A list presses into each corner for 10 s"). Its broken copy stands in
+// this file: a world in which the key holds no box.
 //
 // The bed under the landing (the lead's note of Dec 3, 2026, 9:48 PM MT, point 1: the key comes back with a test):
 // it is no floor of the ground, and the walk still begins on the boat over it, a floor that moves, and stays on
@@ -22,10 +26,10 @@ import { passNow } from '../creatures/alligator/pass.ts';
 import { alligatorNumbers } from '../creatures/alligator/rig.ts';
 import type { Shape, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
-import { bedsOff, behindLists, dropList, freeFigures, playFree, waysDown, wetOf, type Animal, type BedOff, type FreeList } from './free.ts';
+import { bedsOff, behindLists, cornerLists, dropList, freeFigures, playFree, waysDown, wetOf, type Animal, type BedOff, type FreeList } from './free.ts';
 import { inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from './state.ts';
+import { floorAt, makeState, makeWorld, movingOf, noFloorBoxes, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { SLOW_TEST_MS } from './testworld.ts';
 
@@ -183,3 +187,53 @@ describe('the bed under the landing', () => {
     throw new Error('The walker of the landing never came over its bed.');
   });
 });
+
+describe('the corners of the crossing\'s bed with no water over them', () => {
+  const boxes = noFloorBoxes(world);
+  const corners = cornerLists(world);
+  const inCorner = (s: WorldState): boolean => boxes.some((b) => inside(b.shape, s.walker.feet[0], s.walker.feet[2]));
+  const awayOf = (s: WorldState, i: number): number => Math.hypot(s.walker.feet[0] - boxes[i].shape.centre[0], s.walker.feet[2] - boxes[i].shape.centre[2]);
+
+  it('are boxes of the config, one on each side: a floor of the ground lies under each, and no water of the ground over it', () => {
+    expect(boxes.length).toBeGreaterThan(1);
+    expect(boxes.some((b) => b.shape.centre[0] < 0) && boxes.some((b) => b.shape.centre[0] > 0)).toBe(true);
+    for (const b of boxes) {
+      const [x, , z] = b.shape.centre;
+      expect(floorAt(world.ground, x, z), b.unit).not.toBeNull();
+      expect(world.ground.waters.some((w) => inside(w.shape, x, z)), b.unit).toBe(false);
+    }
+  });
+
+  it('hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner', () => {
+    expect(corners.length).toBe(boxes.length);
+    for (const [i, list] of corners.entries()) {
+      expect(list.inputs.length, list.name).toBe(figures.pressTicks);
+      expect(list.inputs.every((x) => Math.hypot(x.move.forward, x.move.right) > 0), list.name).toBe(true);
+      const states: WorldState[] = [];
+      playFree(world, list, (s) => states.push(s));
+      expect(states.every((s) => wetOf(world, s.walker).inWater), list.name).toBe(true);
+      expect(states.some(inCorner), list.name).toBe(false);
+      const last = states[states.length - 1];
+      expect(awayOf(last, i), list.name).toBeLessThan(awayOf(states[0], i));
+      expect(last.walker.feet, list.name).toEqual(states[states.length - 2].walker.feet);
+      // Held at its edge: no further from the box than a tick's wading.
+      const [gx, gz] = [Math.abs(last.walker.feet[0] - boxes[i].shape.centre[0]) - boxes[i].shape.size[0] / 2, Math.abs(last.walker.feet[2] - boxes[i].shape.centre[2]) - boxes[i].shape.size[2] / 2];
+      expect(Math.max(gx, gz), list.name).toBeGreaterThanOrEqual(0);
+      expect(Math.max(gx, gz), list.name).toBeLessThanOrEqual(sources.config.walk.runSpeedMps * world.tickSeconds);
+      expect(list.setBackTick, list.name).toBeNull();
+    }
+  });
+
+  it('fail on the broken copy with no box in the key: there each list stands in its corner', () => {
+    const config = structuredClone(sources.config);
+    for (const unit of Object.values(config.units as unknown as Record<string, { build?: { noFloorBoxesM?: unknown[] } }>)) if (unit.build?.noFloorBoxesM !== undefined) unit.build.noFloorBoxesM = [];
+    const broken = makeWorld({ ...sources, config }, gatherSystems());
+    expect(noFloorBoxes(broken).length).toBe(0);
+    for (const list of corners) {
+      let stood = false;
+      playFree(broken, list, (s) => { if (inCorner(s)) stood = true; });
+      expect(stood, list.name).toBe(true);
+    }
+  });
+});
+

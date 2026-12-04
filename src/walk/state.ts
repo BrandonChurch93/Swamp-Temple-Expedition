@@ -194,7 +194,9 @@ interface Body { halfM: number; riseM: number; headM: number }
  * stops him like a wall. One that lies more than a step below him is stood on only where it is marked as a
  * fall. Null where he cannot go.
  */
-export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>): number | null {
+export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>, holes: readonly Shape[] = []): number | null {
+  // A box of the plan in which nothing is a floor of the walk (noFloorBoxes, below).
+  for (const h of holes) if (inside(h, x, z)) return null;
   let best: Floor | null = null;
   for (const f of floors) {
     if (!inside(f.shape, x, z)) continue;
@@ -242,10 +244,10 @@ function along(shape: Shape, from: readonly [number, number], dx: number, dz: nu
  * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
  * wall and along an edge. Null where no part of it is free.
  */
-function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body): { to: [number, number]; y: number } | null {
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = []): { to: [number, number]; y: number } | null {
   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
     const to: [number, number] = [from[0] + mx, from[1] + mz];
-    const y = standAt(floors, to[0], to[1], y0, body);
+    const y = standAt(floors, to[0], to[1], y0, body, holes);
     if (y === null) return { stop: null, to: null };
     const stop = stopOf(stops, from, to, y, body);
     return stop ? { stop, to: null } : { to, y, stop: null };
@@ -429,6 +431,39 @@ export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: 
     return { from: [p[0] + start[0] - end[0], p[1], p[2] + start[2] - end[2]], to: [p[0], p[1], p[2]] };
   }
   return null;
+}
+
+/** A box of the plan in which nothing is a floor of the walk, and the unit whose key holds it. */
+export interface NoFloorBox { unit: string; shape: Extract<Shape, { kind: 'box' }> }
+
+const boxesBy = new WeakMap<World, { boxes: readonly NoFloorBox[]; shapes: readonly Shape[] }>();
+
+/**
+ * The boxes of the plan in which nothing is a floor of the walk, in any state: `noFloorBoxesM` under a unit's
+ * `build` in the config, each from x to x and from z to z in metres of world/layout.json (the two corners of the
+ * crossing's bed that no water lies over: kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md,
+ * rule 3; the lead's ruling of Dec 3, 2026, 8:44 PM MT, point 6). The step leaves them out where he stands and
+ * where he goes; the ground is handed in and drawn as ever, and a floor that carries him is not cut by them.
+ */
+export function noFloorBoxes(world: World): readonly NoFloorBox[] {
+  return boxesOf(world).boxes;
+}
+
+function boxesOf(world: World): { boxes: readonly NoFloorBox[]; shapes: readonly Shape[] } {
+  const known = boxesBy.get(world);
+  if (known) return known;
+  const units = world.sources.config.units as unknown as Record<string, { build?: { noFloorBoxesM?: { xM?: number[]; zM?: number[] }[] } } | undefined>;
+  const boxes: NoFloorBox[] = [];
+  for (const [unit, u] of Object.entries(units)) {
+    for (const [i, b] of (u?.build?.noFloorBoxesM ?? []).entries()) {
+      const [x, z] = [b.xM ?? [], b.zM ?? []];
+      if (!(x.length === 2 && z.length === 2 && x[0] < x[1] && z[0] < z[1])) throw new Error(`\`units.${unit}.build.noFloorBoxesM\`, box ${i}: \`xM\` and \`zM\` are wanted, each from a lesser to a greater number.`);
+      boxes.push({ unit, shape: { kind: 'box', centre: [(x[0] + x[1]) / 2, 0, (z[0] + z[1]) / 2], size: [x[1] - x[0], 0, z[1] - z[0]], turnYDeg: 0 } });
+    }
+  }
+  const made = { boxes, shapes: boxes.map((b) => b.shape) };
+  boxesBy.set(world, made);
+  return made;
 }
 
 const floorsBy = new WeakMap<World, Map<string, readonly Floor[]>>();
@@ -636,6 +671,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // him off from the tick it has left its place: its edge is shut on every side.
   const deck = comingIn(world, before, was) ?? goingOut(world, before, was);
   const floors = deck ? [deck] : [...floorsIn(world, before.walker.table.at), ...was.flatMap((m) => m.moving.floors)];
+  const holes = deck ? [] : boxesOf(world).shapes;
 
   // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
   const y0 = before.walker.feet[1];
@@ -665,9 +701,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // is no step.
   const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
-  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body);
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes);
   const to = went?.to ?? from;
-  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body) ?? y0;
+  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes) ?? y0;
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
