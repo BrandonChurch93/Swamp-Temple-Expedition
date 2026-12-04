@@ -817,6 +817,25 @@ export class StandInWorld implements DrawableScene {
     return { name: this.name, standIn: this.standIn, seed: this.seed, things: this.picture.things };
   }
 
+  /**
+   * The parts the list the picture is drawn from holds, each once with its unit: how many stand-in pieces and how
+   * many built models of it the list names, and the ball it fills as it is drawn now (ballOfPart; null where
+   * nothing of it is drawn). A part is a stand-in's, a built model's, or both while a folder hands in the two:
+   * a look of a part, and the record of a still, read a built part here as they read a stand-in.
+   */
+  partsOfList(): { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }>();
+    for (const thing of this.picture.things) {
+      if (thing.is !== 'standin' && thing.is !== 'model') continue;
+      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, ball: null };
+      if (thing.is === 'standin') have.pieces += 1;
+      else have.models += 1;
+      out.set(thing.part, have);
+    }
+    for (const have of out.values()) have.ball = this.ballOfPart(have.part);
+    return [...out.values()];
+  }
+
   /** The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from. */
   standInParts(): { part: string; unit: string; pieces: number }[] {
     const out = new Map<string, { part: string; unit: string; pieces: number }>();
