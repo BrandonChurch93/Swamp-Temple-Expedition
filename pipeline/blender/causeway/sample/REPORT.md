@@ -1,14 +1,35 @@
 # The sample causeway head: report of hero_builder
 
-Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2450 (limit 1:46 PM MT). Labels: MEASURED (by code or a run on this machine), STATED (by my eye or by another's word), UNKNOWN.
+Written 2:13 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2480 (limit 3:21 PM MT); the round of n2450 stands under it. Labels: MEASURED (by code or a run on this machine), STATED (by my eye or by another's word), UNKNOWN.
 
 ## Heads
 
-- `agent/hero` the commit that brings this file (named in my mail): v93, with `main` 9df8f3db or newer merged. The four have not run on it when this is written: their printed ends come in my mail.
-- `agent/hero-bake` `0b237d9cbb26377ee4e4734defd57922ebb908fc`: the scripts that made v93's files (run `head.v93c`); never merged into `main`.
+- `agent/hero`: the commit that brings this file is v95 (data alone; the scripts are `agent/hero-bake` `0b237d9c`, unchanged; run `head.v95`). NOT GREEN when this is written: its four start after this push and run alone; their ends are added here in a later commit. My folder's tests, the register's check and `tsc` ran (under What ran). A push between runs of the four.
+- `agent/hero` `3d073427e71db8a4f951bdd36f597e420d387141`: v94 (commit `8a7420bd` with `main` merged), pushed 1:46 PM MT. No four ran on it: v95 followed inside the half hour a four takes, and one four runs on the head that is offered.
+- `agent/hero` `54eec4a5c85718ee8f3e0557f6e996df76cfc5e4`: v93, the newest GREEN head (four #41 alone, 12:42:42 to 1:11:57 PM MT, MEASURED, as printed: `Test Files  191 passed (191)`; `Tests  2072 passed | 1 expected fail | 2 skipped (2075)`; `Duration  1695.93s`; TEST, TSC, BUILD, DETERMINISM EXIT 0; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npm run hostcheck` green, `xr.live` UNKNOWN). In batch 26's trial tree with the look's `a4d55ced` (the lead's n2480).
+- `agent/hero-bake` `0b237d9cbb26377ee4e4734defd57922ebb908fc`: the scripts that made v93's files (run `head.v93c`), v94's (run `head.v94`) and v95's (run `head.v95`); never merged into `main`.
 - `agent/hero-groundtext` `a2910d61c083e12d1234b1070c58abfbceb3d4bc`, cut from `main` 610c1239 (the lead's note n2460): the text of the walk's ground leaves a floor's ground kind out; merged into `agent/hero` at `3787ecbc`. MEASURED: today's text is byte for byte `floors.json`; the new test red once on the old text; `src/scenes/causeway` 41 passed on it, `tsc` 0; no four, by the note. The bake reads of a floor its shape alone.
 - `agent/hero-v90-row` `398020d5f7acb67bb71065250bb52b2541e10be9`: v90 `e8fcac07` + `main` `ba79424d` + the register's row (script commit `73c65d23`, the three stone-height sheets); for batch 25. MEASURED: `npm run parts -- --check` exit 0; `src/scenes/causeway` 41 passed; `tests/tools/parts.test.mjs` 35 passed; `tsc` 0. No four ran on it (data alone, the lead's word).
 - v92 `e56d5645` (green by four #40, 11:15:29 to 11:43:24 AM MT) and its row commit `a4709b30` (row `d2603a61`, `parts/PARTS.json`, one sentence of `units.causeway.build.modelsNote`; no four, the lead's word) stand under v93.
+
+## n2480, point by point
+
+- Point 2, the import line of `src/scenes/causeway/sample/head.test.ts`: it keeps both names (`GROUND_KINDS` and `sheetFaults`) on this branch since the merge of `main` 1246925d; nothing else changed there.
+- Point 3, v94, the lids' relief inside the sunk socket. One bake a tier, data alone, no script change:
+  - `lidRidgeM` [0.075, 0.05] (v93: [0.05, 0.028]): the folds of the lids stand further out.
+  - `lidBallM` [-0.125, 0.055] (v93: [-0.1, 0.05]) and `lidBandM` -0.125 (v93: -0.12): the ball and the band lie deeper, so a crease opens under each lid.
+  - `lidLeanM` -0.06 (v93: -0.10): the upper lid leans back less, so its fold is not swallowed by the socket's roof.
+  - MEASURED before the bake, from the form's own planes (`form.py`, no picture): the upper lid's crest stands 58 mm over its crease (v93: 5 mm over the ball), the lower lid's 69 mm, the ball's middle 30 mm over the lower crease; the upper lid lies 113 mm off the socket's floor.
+  - `keptTriangles` 105,800 (v93: 106,500), for room under `stonePointsUnder`: the deeper creases split more points. What it cost, MEASURED: the film's stone has 101,930 triangles and 64,493 points (v93: 102,694 and 64,531), 764 triangles fewer, 0.7 percent of the stone; 1,043 points to spare.
+  - Judged on a scratch of this branch with the look's `a4d55ced` (pictures 5 and 6). STATED by my eye: the lids now read as two rounded folds with a dark slit between them, where v93 had two faint lines; the eye reads as shut or narrowed, not as the pictures' open almond with a ring inside it.
+- Point 3, then: v95, thinner and more roots. Data alone, no script change; its bakes (run `head.v95`, one a tier) ran 1:53 to 2:07 PM MT; its files are in this commit.
+  - Thinner: eight roots of `roots` and the main root of `rootsNotHeldOff` at about 0.75 of their radii; the thickest 0.04 m at the trunk (0.08 m across, the width of the window `sheet.rootWindow` on the sheet's thick root; v94: 0.058 m).
+  - More: eleven thin roots (radii 0.012 to 0.016 m) at the end of `roots`, each with a chance stream of its own, so every root before them lies as it lay.
+  - MEASURED before the bake, from the lines laid by the bake branch's own `roots.py` (`ground`, `lay`; numpy alone, no bake, no picture): 38 lines on the head (v94: 27), 98 on the ground alone (v94: 77); 95 of their points in the open face and 10 in the open ear, as in v94; the nearest new root passes the near eye 0.71 m from the middle line, outside its outer corner.
+  - Left out on that measure: a root from the brow toward the temple (it ran over the near eye's outer part); two chance forks a root in place of one (forks of the front root ran over the far eye).
+  - `rootTriangles` stays 66,000 and `keptTriangles` 105,800: the more roots share the same count of triangles, so each root has fewer. What it cost, MEASURED: the film file grew by 152,424 bytes (the roots' points 62,651, v94: 59,762); the stone holds 64,578 points, 958 to spare under 65,536 (v94: 1,043).
+  - Judged on the same scratch with the look's `a4d55ced` (pictures 7 and 8). STATED by my eye: v95 holds. The thick temple root is slimmer and parts into two strands under the brow; thin roots run down the side by the ear; eyes, nose and mouth stay free. Beside the two pictures the roots are still fewer, thicker and smoother.
+- Point 4, `browShade`: unchanged in v94 and v95 ([0.16, 8, 0.6, 0.02, 50, 68]); written by the bake into the blue of the point colours; no key of the look moves.
 
 ## n2450, point by point
 
@@ -21,12 +42,13 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
   4. Harder edges at lids, nose and lips. `edgeWornM` 0.005 (0.012), `edgeSoftM` 0.025 (0.05), `edgeNoseM` 0.045 (0.09), `wearRoundM` 0.005 (0.009).
   5. The stone's points under 65,536. `keptTriangles` 106,500 (v92: 114,000) and the new `stonePointsUnder` 65,536: the bake counts the points of the file it wrote, by material, and stops at that count or more. What it cost, MEASURED: the film's stone has 102,694 triangles and 64,531 points (v92: 109,964 and 65,319), 7,270 triangles fewer, 6.6 percent of the stone. A first bake at 111,000 wrote 66,981 points and was stopped by the count: the harder edges and the sunk eye split more points along their seams (0.63 points a triangle against v92's 0.59). The film file is 9,189,688 bytes (v92: 9,464,148).
 
-## v93's files (MEASURED from the files and the table)
+## v95's files (MEASURED from the files and the table)
 
-- `public/models/causeway/head-wrapped-in-roots.rough.glb` (rough): 1,875,016 bytes; causeway-head-stone-pitted-with-lichen 10,741 triangles / 8,262 points, pale-root-bark-of-the-temple-tree 8,264 triangles / 11,036 points, fern 816 triangles / 2,448 points; 19,821 triangles in all; its sheet `head-wrapped-in-roots.rough.stone-height.png` 490,561 bytes.
-- `public/models/causeway/head-wrapped-in-roots.preview.glb` (preview): 5,229,732 bytes; causeway-head-stone-pitted-with-lichen 32,934 triangles / 22,173 points, pale-root-bark-of-the-temple-tree 25,701 triangles / 27,942 points, fern 1,184 triangles / 3,552 points; 59,819 triangles in all; its sheet `head-wrapped-in-roots.preview.stone-height.png` 1,422,594 bytes.
-- `public/models/causeway/head-wrapped-in-roots.glb` (film): 9,189,688 bytes of the bound's 10,485,760 (12.4 percent under); causeway-head-stone-pitted-with-lichen 102,694 triangles / 64,531 points, pale-root-bark-of-the-temple-tree 65,838 triangles / 59,998 points, fern 1,184 triangles / 3,552 points; 169,716 triangles in all; its sheet `head-wrapped-in-roots.stone-height.png` 1,369,398 bytes.
-- The lighter tiers' roots hold 25,701 and 8,264 triangles, over v87's 24,513 and 7,839 (n2410, point 2). No file is over the bound of 10,485,760 bytes; the rough tier holds 19,821 triangles of 20,000.
+- `public/models/causeway/head-wrapped-in-roots.rough.glb` (rough): 1,948,172 bytes; causeway-head-stone-pitted-with-lichen 10,741 triangles / 8,278 points, pale-root-bark-of-the-temple-tree 8,325 triangles / 11,827 points, fern 816 triangles / 2,448 points; 19,882 triangles in all; its sheet `head-wrapped-in-roots.rough.stone-height.png` 491,744 bytes.
+- `public/models/causeway/head-wrapped-in-roots.preview.glb` (preview): 5,335,676 bytes of the bound's 10,485,760 (49.1 percent under); causeway-head-stone-pitted-with-lichen 32,934 triangles / 22,282 points, pale-root-bark-of-the-temple-tree 25,762 triangles / 29,318 points, fern 1,184 triangles / 3,552 points; 59,880 triangles in all; its sheet `head-wrapped-in-roots.preview.stone-height.png` 1,425,137 bytes.
+- `public/models/causeway/head-wrapped-in-roots.glb` (film): 9,334,132 bytes of the bound's 10,485,760 (11.0 percent under); causeway-head-stone-pitted-with-lichen 102,234 triangles / 64,578 points, pale-root-bark-of-the-temple-tree 65,901 triangles / 62,651 points, fern 1,184 triangles / 3,552 points; 169,319 triangles in all; its sheet `head-wrapped-in-roots.stone-height.png` 1,373,013 bytes.
+- The three height sheets are byte for byte v94's (their sha256 unchanged in the table). The lighter tiers' roots hold 25,762 and 8,325 triangles, over v87's 24,513 and 7,839 (n2410, point 2). No file is over the bound of 10,485,760 bytes; the rough tier holds 19,882 triangles of 20,000. The register's row names `0b237d9c` and the same seven files; `npm run parts` rewrote `parts/PARTS.json`.
+- v94's, for the pair: film 9,181,708 bytes, stone 101,930 triangles / 64,493 points, roots 65,812 / 59,762; preview 5,235,988 bytes; rough 1,866,432 bytes.
 
 ## The pictures (working frames from a scratch tree, never pushed; unmarked)
 
@@ -38,12 +60,39 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
    - Seen: in v93 a darker band lies under the brow over the eye; the eye lies flat in it with thin lids; the thick root passes the eye's corner in one stem where v92's knot stood; the small pits are fewer.
    - Differs from the aim: the eye itself reads fainter than v92's almond; the clusters of pits are hard to tell from an even scatter; the lids' edges are thin, not hard.
    - Next: as above, the lids.
+3. `pipeline/blender/causeway/sample/looks/head-v93-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place-beside-S04-and-T-G.jpg` (drawn 1:19 PM MT, after the four, on a scratch of this branch with look_builder's green head `a4d55ced` merged): v93 at the film tier from the ruled close camera, beside `S04` and `T-G`.
+   - Seen: a dark grey-olive head from below and the side; a darker band of shade under the brow; under it the eye as two faint lines; the nose, the lips, a pale lichen patch, a fern; cream roots that now stand off the stone.
+   - Differs: both pictures show a clear almond eye with a rim, a ring inside it and its own shade; many thin grey roots over the face; crusts, runs and moss on the band. Here the eye is nearly lost in the dark, the roots are few, thick and smooth, and the stone is even.
+   - Next: the lids' relief inside the sunk socket; then thinner and more roots toward `T-G`.
+4. `pipeline/blender/causeway/sample/looks/head-v93-working-frame-of-the-page-film-on-agent-look-ea10bf98-beside-a4d55ced-from-the-ruled-place.jpg`: v93 on the look `ea10bf98` (left) beside v93 on `a4d55ced` (right), the same part of the film frame. MEASURED: 80.9 percent of the part's pixels differ by more than 4 of 255; the part's median 53, 49, 34 against 37, 38, 27.
+   - Seen: the same shape; on the right the stone is darker and greyer, the roots and the lichen keep their value, the pits and the shade band still read.
+   - Differs from the aim: on the darker stone the eye's thin lids read fainter still; the pits read as round dots, few of them as clusters.
+   - Next: the lids, judged on `a4d55ced` or newer, not on `ea10bf98`.
+
+5. `pipeline/blender/causeway/sample/looks/head-v94-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place-beside-S04-and-T-G.jpg` (drawn 1:45 PM MT): v94 at the film tier from the ruled close camera on the look `a4d55ced`, beside `S04` and `T-G`.
+   - Seen: a dark grey-olive head from below and the side; under the brow's shade the eye as two rounded lids with a dark slit between them; the nose, the lips, a pale lichen patch, a fern; cream roots down the temple and the side.
+   - Differs: both pictures show an open almond eye with a rim and a ring inside it, many thin grey roots over the whole face, crusts, runs and moss on the band. Here the eye reads shut and stays dark, the roots are few, thick, smooth and paler than the pictures', and the stone is even.
+   - Next: thinner and more roots toward `T-G` (the lead's order); the eye's ball as an open almond after that.
+6. `pipeline/blender/causeway/sample/looks/head-v93-beside-v94-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place.jpg`: v93 (left) beside v94 (right), the same part of the film frame. MEASURED: 8.9 percent of the part's pixels differ by more than 4 of 255; the part's median 37, 38, 27 on both.
+   - Seen: on the right the upper lid stands as a rounded band with a crease under it and the lower lid as a second band; on the left the same place holds two faint lines. Nothing else moves.
+   - Differs from the aim: the lids are found, but they lie in the socket's shade and the ball between them is a dark slit, no ball with a ring; the lids' edges are round, not cut.
+   - Next: as above.
+7. `pipeline/blender/causeway/sample/looks/head-v95-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place-beside-S04-and-T-G.jpg` (drawn 2:12 PM MT): v95 at the film tier from the ruled close camera on the look `a4d55ced`, beside `S04` and `T-G`.
+   - Seen: the dark grey-olive head from below and the side; the eye as two lids under the brow's shade, the nose, the lips, the lichen patch and the fern all free of roots; a cream root down the temple that parts into two strands; a thin root down the far edge; many thin cream roots down the side by the ear.
+   - Differs: both pictures hang a dozen and more grey-tan roots of unlike thickness over the brow and down the whole face to a net on the plinth, with bark that shows rings and knots. Here the front of the face holds three, they are paler and smoother than the pictures', with flat facets where they turn; the eye reads shut; the stone is even, without crusts or runs.
+   - Next: the roots' surface (rings and knots in place of facets) and two or three thin roots over the brow that pass beside the eye; then the eye's ball as an open almond.
+8. `pipeline/blender/causeway/sample/looks/head-v94-beside-v95-working-frame-of-the-page-film-on-agent-look-a4d55ced-from-the-ruled-place.jpg`: v94 (left) beside v95 (right), the same part of the film frame. MEASURED: 12.2 percent of the part's pixels differ by more than 4 of 255; the part's median 37, 38, 27 (left) and 38, 38, 27 (right).
+   - Seen: on the right the temple root is narrower and parts into a thick and a thin strand that run down past the fern; the root at the far edge is thinner; lids, cheek, lichen, pits and nose are the same on both halves.
+   - Differs from the aim: more roots do not show in this part: the eleven new ones lie on the side, the back and the plinth, kept off the open face by the measure. The root's knot above the eye is still a smooth swelling with facets.
+   - Next: as above.
 
 ## What ran
 
+- v95, before its commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs`, `npm run parts -- --check`, `npx tsc --noEmit -p .`: their ends stand in the commit's message. The bakes of run `head.v95` ran 1:53 to 2:07 PM MT (rough, preview, film; one a tier). The four on v95: after this push, alone.
+- v94, before its commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs`, `npm run parts -- --check`, `npx tsc --noEmit -p .`: their ends stand in the commit's message. The bakes of run `head.v94` ran 1:26 to 1:40 PM MT (rough, preview, film; one a tier). No four ran on v94.
 - Before the commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs` (3 files, 78 passed), `npm run parts -- --check` (exit 0), `npx tsc --noEmit -p .` (exit 0). MEASURED.
 - New tests, each red once on a broken copy: the stone's points (`stonePointsUnder` set to 60000: "holds 65319 points in the file, not under 60000"); the ground text (on the text as it was, a floor written whole: 1 failed, 2 passed).
-- The four on this head run alone after the push; their logs are copied to `out/work/hero/four-logs/kept/` (git ignores it) before any later run.
+- The four on `54eec4a5` ran alone after the push (their ends stand under Heads); their logs are copied to `out/work/hero/four-logs/kept/` (git ignores it).
 
 ## Two lines that read against each other
 
@@ -65,16 +114,27 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
 9. Two trial frames (12:16 and 12:23 PM MT) were drawn with the bake's raw height picture in the place of the shipped sheet: the stone read dark and without pits. I took the first for the shade's doing and changed its numbers on that wrong reading. Found by measuring the point colours of the files by code; the frame was drawn again with the right sheet.
 10. More than "one take" was baked: run `head.v93` at the film tier was stopped by the count of points; two trials of the shade at the preview tier; then the take, run `head.v93c`.
 11. The pushed head a68799da (12:00 PM MT, a push between runs) held a data file whose note of `stonePointsUnder` did not begin as the check of the notes asks (STATED from the check's words; not run on that commit). Mended in 758fc6a4.
+12. `f90d5762` (v93) was pushed at 12:41 PM MT without the newest `main` merged: the merge of `0f826b62` stood in conflict on the head's row of the register. Mended by `54eec4a5` a minute later (my row kept, `parts/PARTS.json` written anew by `npm run parts`).
+13. After the memory cut of about 12:42 PM MT I started the four, wrote my state note and sent the mail of 12:43 PM MT before reading the brief whole again (read 12:47 to 12:48 PM MT, beside the running four: seven reads of one text file).
+14. No push of `agent/hero` from 12:42 to after 1:13 PM MT while the four ran (the head could not move under them).
+15. My mail of 12:43 PM MT was longer than n2450's short form (it carried the three lines of each of two pictures, as n2160 asks).
+16. After the memory cut of about 1:36 PM MT I started one command (a wait on the film bake's end line) before reading the brief whole again; it was read whole at 1:39 PM MT, before any ship, commit or mail. The sixth time today.
+17. While v94's film bake ran, a trial frame of the preview tier was drawn on the scratch (v93 beside v94): a working frame, no second bake; it is not kept in the repo.
+18. No push of `agent/hero` from 1:20 PM MT to the push that brings this file (the bakes ran 14 minutes, the frame 4).
+19. After the memory cut of about 2:08 PM MT I started one command (a wait on the frame's end line, then the two side-by-side pictures made by script) before reading the brief whole again; it was read whole at 2:12 PM MT, before any picture was opened and before any commit, push or mail. The seventh time today.
+20. No push of `agent/hero` from 1:54 PM MT to the push that brings this file (the film bake ran to 2:07, the frame to 2:12), and none while the four run after it.
+21. No four ran on v94 (pushed 1:46 PM MT): it stands as a pushed take, not as a green head.
 
 ## Open points, mine unless named
 
-- The eye: the shade under the brow is there; the lids inside it are thin lines and the eye reads fainter than v92's. Next take: the lids' relief inside the sunk socket.
+- The eye: since v94 the lids read as two folds in the socket's shade; the ball between them is a dark slit, so the eye reads shut. A later take: the ball as an open almond with its ring, and whether `browShade` is too dark for the lids on the look's darker stone (the look's `a4d55ced`).
+- The roots: since v95 thinner and more (38 lines on the head), but the front of the face holds three where `T-G` hangs a dozen over it; n2100, point 2 ("eyes, nose and mouth left free") and `T-G`'s roots over the brow pull against each other there: the lead's word on how many may cross the brow beside the eyes. The first three roots run together at azimuth 53 to 56 degrees at mid height (MEASURED from the laid lines): they read as one strap that parts in two.
 - `browShade` darkens what lies under any overhang of the stone (under the nose, the lower lip, the cheek's fold), not the eye alone: STATED by eye from the pair; not measured apart. The roots throw no such shade (the field is the stone's alone).
 - A chance fork of the thick first root still stands at z 1.06; the pits' clusters read faintly.
-- `stonePointsUnder` holds with 1,005 points to spare; a later form may split more points and stop the bake again.
+- `stonePointsUnder` holds with 958 points to spare (v95); a later form may split more points and stop the bake again.
 - The roots: flat facets and speckle in the page (cause UNKNOWN); near the stone's colour in the page (the look's share).
-- On `main` alone no pits are drawn until the look's mend (`mapsByFile`) lands with batch 25; the frames here were drawn on `agent/look` ea10bf98, not on its green head 00c435d9 (STATED by look_builder: the same mend).
+- On `main` alone no pits are drawn until the look's mend (`mapsByFile`) lands with batch 25; the frames here were drawn on `agent/look` ea10bf98, not on its green head 00c435d9 (STATED by look_builder: the same mend). Since 1:19 PM MT one frame of v93 stands on `a4d55ced` (pictures 3 and 4); the four ran on `54eec4a5` without that look. v94's and v95's frames stand on `a4d55ced` alone.
 - No test on the bake branch for `height_sheet`, `fine_hollow`, `pitFloor`, `pitCluster`, `unseen.py`, the lean or the stop on the points; literals stand in `unseen.py`, `roots.py`, `fern.py` and `checks.ts`.
 - The plinth is a stand-in box; the band is not seen from the ruled place.
 - A second bake is not the same bytes (said in the recipe); the rough tier's texture total is UNKNOWN.
-- Disk: 1.6 GB (94 percent used) free on this machine.
+- Disk: 1.3 GB free (95 percent used) on this machine, MEASURED 1:47 PM MT.
