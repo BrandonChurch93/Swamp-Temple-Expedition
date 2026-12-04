@@ -72,8 +72,9 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         wl, wh = skin['wet']; wet = max(wet, wl + (wh - wl) * clamp(0.5 + 0.9 * fbm(p[0] * 1.7, p[1] * 0.8 + 5, p[2] * 1.7)))
     return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02):
-    """A round sweep along points, closed at both ends; a broken end is torn, not cut square."""
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None):
+    """A round sweep along points, closed at both ends; a broken end is torn, not cut square.
+    heart: a broken end with a hollow heart (LOOK's cut stubs): a rim of bare wood round a hole that narrows up into the stem, darker the deeper."""
     pts = [Vector(p) for p in pts]
     n = len(pts)
     tang = [((pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized()) for i in range(n)]
@@ -82,7 +83,12 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     P, UV, C = [], [], []
     run = 0.0
     rings = [(-1, shut)] + [(i, 1.0) for i in range(n)] + [(n, shut)]
-    for k, (i, scale) in enumerate(rings):
+    if heart and broken_end:
+        # rim, mouth of the hole, its wall, its floor: each ring as (place, part of the girth, how far back into the stem in girths, how deep in the hollow)
+        rings = rings[:-1] + [(n, heart['rimOfRadius'], 0.0, heart['rimDeep']), (n, heart['rimOfRadius'] * heart['mouthOfRim'], heart['mouthBackOfRadius'], heart['mouthDeep']),
+                              (n, heart['floorOfRadius'], heart['backOfRadius'], 1.0), (n, shut, heart['backOfRadius'] * heart['floorBack'], 1.0)]
+    for k, ring in enumerate(rings):
+        i, scale = ring[0], ring[1]
         ii = clamp(i, 0, n - 1)
         if 0 < i < n: run += (pts[i] - pts[i - 1]).length
         side = (side - tang[ii] * side.dot(tang[ii])).normalized()
@@ -94,6 +100,12 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             r = radii[ii] * scale
             if lump: r *= 1 + lump * nz(pts[ii].x * 2.3 + dirn.x * 1.7, pts[ii].y * 2.3 + dirn.y * 1.7, pts[ii].z * 2.3 + dirn.z * 1.7)  # no true round: knots and flats
             p = pts[ii] + dirn * r
+            if len(ring) > 2:
+                # The hollow heart: the rim keeps the torn edge's own line, the hole goes back into the stem from it.
+                q = pts[ii] + dirn * radii[ii]; edge = broken_end * (0.5 + nz(q.x * 40, q.y * 40, q.z * 40))
+                p += tang[ii] * (edge * (1 - heart['evenBack'] * clamp(ring[2] / max(1e-6, heart['backOfRadius']))) - ring[2] * radii[ii])
+                uv_ = (j / segs * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + ring[2] * radii[ii]) / (tile or 1.0))
+                row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], ring[3])); continue
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
@@ -107,7 +119,9 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     for k in range(len(P) - 1):
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
         torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
-        (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5)))
+        inner = tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5))
+        if len(rings[k + 1]) > 2: inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # the rim and the hole's wall face out of the end, toward who looks into it
+        (end_sh if torn else sh).grid(P[k:k + 2], UV[k:k + 2], C[k:k + 2], inner)
 
 def box(sh, f, nu=8, nv=2, nw=1, tile=1.0, size=(1, 1, 1), moss=0.0, dry_top=0.0, face_moss=1.0, top_skin=None):
     """A bent box: f(u, v, w) gives the point for u, v, w in 0..1 (length, width, thickness). Six sides, hard edges between them."""
@@ -412,12 +426,27 @@ def sweep_line(s, side, trees):
     P0 = tc + inward * (t['size'][0] * Sw['intoTrunk']); P0.y = WATER_Y + rs.uniform(*Sw['onTrunkM'])
     ctrl = [P0, at(side * rs.uniform(*Sw['lowXM']), rs.uniform(*Sw['lowOverDeckM'])), at(side * (Sw['hangBySideM'][0 if side < 0 else 1][0] if Sw.get('hangBySideM') else Sw['hangXM']), Sw['hangBySideM'][0 if side < 0 else 1][1] if Sw.get('hangBySideM') else Sw['hangOverDeckM']),
             at(-side * rs.uniform(*Sw['overWayXM']), rs.uniform(*Sw['overWayM'])), at(-side * w / 2, c.y + h / 2 - DECK_Y, 0.3)]
+    print('SWEEP', json.dumps({'side': side, 'through': [[round(v, 3) for v in p] for p in ctrl]}))
     ext = [ctrl[0]] + ctrl + [ctrl[-1]]; line = []
     for k in range(1, len(ext) - 2):
         p0, p1, p2, p3 = ext[k - 1], ext[k], ext[k + 1], ext[k + 2]; steps = max(Sw['steps'], int((p2 - p1).length / Sw['stepM']))
         for j in range(steps + (1 if k == len(ext) - 3 else 0)):
             u = j / steps
             line.append(0.5 * ((2 * p1) + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3))
+    if Sw.get('even'):
+        # LOOK's lianas run in long curves: the line is laid at even steps and eased (each point toward the middle of its neighbours, the two ends held), then it wanders a little, so that no length of it is straight and none turns at a point.
+        Ev = Sw['even']; runs = [0.0]
+        for i in range(1, len(line)): runs.append(runs[-1] + (line[i] - line[i - 1]).length)
+        m = max(8, int(runs[-1] / Ev['stepM'])); even = []; k = 0
+        for j in range(m + 1):
+            d = runs[-1] * j / m
+            while k < len(line) - 2 and runs[k + 1] < d: k += 1
+            even.append(line[k].lerp(line[k + 1], clamp((d - runs[k]) / max(1e-9, runs[k + 1] - runs[k]))))
+        for _ in range(Ev['passes']): even = [even[0]] + [even[i] * 0.5 + (even[i - 1] + even[i + 1]) * 0.25 for i in range(1, m)] + [even[m]]
+        kk = rs.random() * 60; line = []
+        for j, p_ in enumerate(even):
+            d = runs[-1] * j / m; ease = clamp(d / Ev['wanderEaseM']) * clamp((runs[-1] - d) / Ev['wanderEaseM'])
+            line.append(p_ + Vector((nz(kk, d / Ev['wanderEveryM'], 0), nz(0, d / Ev['wanderEveryM'], kk), nz(kk, 7, d / Ev['wanderEveryM']))) * (Ev['wanderM'] * ease))
     return {'line': line, 'r': rs.uniform(*Sw['strandRadiusM']), 'turnsPerM': rs.uniform(*Sw['turnsPerM']), 'k': rs.random() * 50}
 
 def sweep(vsh, sw):
@@ -472,6 +501,7 @@ def curtain(s, part, rng, trees):
             if bend is not None:
                 # Under the stroke of the blade it hangs plumb again: its lean is the stub's, and the length that falls starts on its own side of the way.
                 yc = DECK_Y + cls['cutM'][0] - cls.get('plumbUnderCutM', 0.0); C = bend.lerp(B, clamp((bend.y - yc) / max(1e-6, bend.y - end_y))); B = Vector((C.x, end_y, C.z)); way = [A, bend, C, B]
+            if bend is not None: print('STEM', json.dumps({'x': round(x, 3), 'way': [[round(v, 3) for v in p] for p in way]}))
             runs = [0.0]
             for j in range(1, len(way)): runs.append(runs[-1] + (way[j] - way[j - 1]).length)
             ln = runs[-1]; qb = None if bend is None else runs[1] / ln
@@ -505,7 +535,7 @@ def curtain(s, part, rng, trees):
                         for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
                         lie = b_ - a_
             stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
-                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
+                          'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'heart': cls.get('heart'), 'skinOf': cls.get('skin'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
     for piece in ('whole', 'cut'):
         # The whole curtain is one shape. The cut one is a file of nodes: what stays still, each stub that hangs and swings, each length that falls.
         own = f'{part}#{piece}' if piece == 'whole' else f'{part}#{piece}@still'
@@ -699,14 +729,14 @@ def splinters(ends, centre, along, radius, key, of=None):
 
 def woody(vsh, pts, rad, st, ends, torn=0.0, torn_start=0.0, only=None):
     """One stem of the curtain, and the strand that winds round it where it has one. `only` names the first and last point of the length that is made."""
-    a, b = only or (0, len(pts) - 1); skin = SH['curtain']['stemSkin'] if st.get('bark') else None; more = {}
+    a, b = only or (0, len(pts) - 1); skin = (dict(SH['curtain']['stemSkin'], **st['skinOf']) if st.get('skinOf') else SH['curtain']['stemSkin']) if st.get('bark') else None; more = {}
     if skin:
         # Where it leaves the limb: moss thick, the skin deep in the fork. Measured along the whole stem, so a length of it wears what the stem wore there.
         run = [0.0]
         for i in range(1, len(pts)): run.append(run[-1] + (pts[i] - pts[i - 1]).length)
         top = [math.exp(-d / skin['topM']) for d in run]
-        more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [skin['hollowAtTop'] * t for t in top[a:b + 1]]}
-    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], **more)
+        more = {'skin': skin, 'moss': [skin['topMoss'] * t for t in top[a:b + 1]], 'hollow': [max(skin.get('dark', 0.0), skin['hollowAtTop'] * t) for t in top[a:b + 1]]}
+    tube(vsh, pts[a:b + 1], rad[a:b + 1], segs=st['segs'], tile=0.5, broken_end=torn, torn_start=torn_start, end_sh=ends, core=SH['curtain']['endCore'] if st.get('endCore') is None else st['endCore'], shut=SH['curtain']['endShut'], heart=st.get('heart') if torn else None, **more)
     if torn: splinters(ends, pts[b], (pts[b] - pts[b - 1]).normalized(), rad[b], f"{st['key']}:splinters:end:{a}:{b}", of=st.get('fibres'))
     if torn_start: splinters(ends, pts[a], (pts[a] - pts[a + 1]).normalized(), rad[a], f"{st['key']}:splinters:start:{a}:{b}", of=st.get('fibres'))
     if st['twin']:
@@ -1109,6 +1139,16 @@ def render(mats, png, view):
             cimg = bpy.data.images.load(colour); ctex = m.node_tree.nodes.new('ShaderNodeTexImage'); ctex.image = cimg
             m.node_tree.links.new(ctex.outputs['Color'], bsdf.inputs['Base Color'])
             if name in SHEETS['cards']: m.node_tree.links.new(ctex.outputs['Alpha'], bsdf.inputs['Alpha'])
+            elif Rr.get('masks'):
+                # The shapes' own masks, shown in the working look as the look reads them on the page, roughly: moss where the red says (the look's moss colour, by a share),
+                # darker where the blue says the skin lies deep in a hollow (by the look's own hollowDarken01). The numbers of the look are read from its file, none is written here.
+                Lk = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))['surfaces']; nt = m.node_tree
+                vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Color'; sep = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(vc.outputs['Color'], sep.inputs['Color'])
+                moss = nt.nodes.new('ShaderNodeMath'); moss.operation = 'MULTIPLY'; moss.inputs[1].default_value = Rr['masks']['mossShown01']; nt.links.new(sep.outputs['Red'], moss.inputs[0])
+                mix = nt.nodes.new('ShaderNodeMixRGB'); mix.blend_type = 'MIX'; mix.inputs['Color2'].default_value = (*Lk['mossColour'], 1); nt.links.new(moss.outputs[0], mix.inputs['Fac']); nt.links.new(ctex.outputs['Color'], mix.inputs['Color1'])
+                deep = nt.nodes.new('ShaderNodeMath'); deep.operation = 'MULTIPLY_ADD'; deep.inputs[1].default_value = Lk['hollowDarken01']; deep.inputs[2].default_value = 1 - Lk['hollowDarken01']; nt.links.new(sep.outputs['Blue'], deep.inputs[0])
+                dark = nt.nodes.new('ShaderNodeVectorMath'); dark.operation = 'SCALE'; nt.links.new(mix.outputs['Color'], dark.inputs[0]); nt.links.new(deep.outputs[0], dark.inputs['Scale'])
+                nt.links.new(dark.outputs['Vector'], bsdf.inputs['Base Color'])
         relief = os.path.join(flag('out') or '', f'{name}.normal.png')
         if os.path.exists(relief):
             # The shapes carry their own relief maps in this look, nothing else.
