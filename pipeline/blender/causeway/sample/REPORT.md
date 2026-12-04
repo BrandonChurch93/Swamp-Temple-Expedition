@@ -4,7 +4,7 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
 
 ## Heads
 
-- `agent/hero` the commit that brings this file (named in my mail): v93, with `main` 9df8f3db or newer merged. The four have not run on it when this is written: their printed ends come in my mail.
+- `agent/hero` `54eec4a5c85718ee8f3e0557f6e996df76cfc5e4`: v93 (`f90d5762`) with `main` `0f826b62` merged. GREEN by four #41, run alone on it, 12:42:42 to 1:11:57 PM MT, MEASURED, as printed: `Test Files  191 passed (191)`; `Tests  2072 passed | 1 expected fail | 2 skipped (2075)`; `Duration  1695.93s`; TEST EXIT 0, TSC EXIT 0, BUILD EXIT 0, DETERMINISM EXIT 0 (`determinism: PASS: 9 draws in 4 fresh browser processes`), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npm run hostcheck` alone after it: green, exit 0, `xr.live` UNKNOWN. No red, none by time. The commit that brings this line changes this file alone and has no four of its own.
 - `agent/hero-bake` `0b237d9cbb26377ee4e4734defd57922ebb908fc`: the scripts that made v93's files (run `head.v93c`); never merged into `main`.
 - `agent/hero-groundtext` `a2910d61c083e12d1234b1070c58abfbceb3d4bc`, cut from `main` 610c1239 (the lead's note n2460): the text of the walk's ground leaves a floor's ground kind out; merged into `agent/hero` at `3787ecbc`. MEASURED: today's text is byte for byte `floors.json`; the new test red once on the old text; `src/scenes/causeway` 41 passed on it, `tsc` 0; no four, by the note. The bake reads of a floor its shape alone.
 - `agent/hero-v90-row` `398020d5f7acb67bb71065250bb52b2541e10be9`: v90 `e8fcac07` + `main` `ba79424d` + the register's row (script commit `73c65d23`, the three stone-height sheets); for batch 25. MEASURED: `npm run parts -- --check` exit 0; `src/scenes/causeway` 41 passed; `tests/tools/parts.test.mjs` 35 passed; `tsc` 0. No four ran on it (data alone, the lead's word).
@@ -43,7 +43,7 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
 
 - Before the commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs` (3 files, 78 passed), `npm run parts -- --check` (exit 0), `npx tsc --noEmit -p .` (exit 0). MEASURED.
 - New tests, each red once on a broken copy: the stone's points (`stonePointsUnder` set to 60000: "holds 65319 points in the file, not under 60000"); the ground text (on the text as it was, a floor written whole: 1 failed, 2 passed).
-- The four on this head run alone after the push; their logs are copied to `out/work/hero/four-logs/kept/` (git ignores it) before any later run.
+- The four on `54eec4a5` ran alone after the push (their ends stand under Heads); their logs are copied to `out/work/hero/four-logs/kept/` (git ignores it).
 
 ## Two lines that read against each other
 
@@ -65,6 +65,10 @@ Written 12:40 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n
 9. Two trial frames (12:16 and 12:23 PM MT) were drawn with the bake's raw height picture in the place of the shipped sheet: the stone read dark and without pits. I took the first for the shade's doing and changed its numbers on that wrong reading. Found by measuring the point colours of the files by code; the frame was drawn again with the right sheet.
 10. More than "one take" was baked: run `head.v93` at the film tier was stopped by the count of points; two trials of the shade at the preview tier; then the take, run `head.v93c`.
 11. The pushed head a68799da (12:00 PM MT, a push between runs) held a data file whose note of `stonePointsUnder` did not begin as the check of the notes asks (STATED from the check's words; not run on that commit). Mended in 758fc6a4.
+12. `f90d5762` (v93) was pushed at 12:41 PM MT without the newest `main` merged: the merge of `0f826b62` stood in conflict on the head's row of the register. Mended by `54eec4a5` a minute later (my row kept, `parts/PARTS.json` written anew by `npm run parts`).
+13. After the memory cut of about 12:42 PM MT I started the four, wrote my state note and sent the mail of 12:43 PM MT before reading the brief whole again (read 12:47 to 12:48 PM MT, beside the running four: seven reads of one text file).
+14. No push of `agent/hero` from 12:42 to after 1:13 PM MT while the four ran (the head could not move under them).
+15. My mail of 12:43 PM MT was longer than n2450's short form (it carried the three lines of each of two pictures, as n2160 asks).
 
 ## Open points, mine unless named
 
