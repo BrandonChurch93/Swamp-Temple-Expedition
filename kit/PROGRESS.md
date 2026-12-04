@@ -12,7 +12,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 6:03 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 6:35 AM MT). The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
@@ -739,7 +739,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-near` | Note n2400: every swing at the vine curtain shows its cut, no key | working; page `b576019f` on `main`; `da9f0b98`, window `253f575e` in batch 22; trial `e4741f20` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/scenes-far` | Notes n2400, n2410: take 33, the murals' paint; the litter heaped; no falls before batch 23 | working; `cb72e53d` on `main`; `e1f68110` in batch 22; `7d1be388` green |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:47 AM MT, Dec 4 | `agent/hands`; bake `agent/hands-bake` | Notes n2390, n2400: the lantern's larger ring, a forefinger through it; the forearm's surface | working; `a0cf2297` on `main`; take 40 `b14f7bf0` in batch 22 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:20 AM MT, Dec 4 | `agent/creatures` | Notes n2390, n2410: C13 with the walk's head; the wake's mark, undrawn; stills | working; `cb68c951` on `main`; `58eb608c` in batch 22; `88554187` green, for batch 23 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:20 AM MT, Dec 4 | `agent/creatures` | Notes n2390, n2410: C13 with the walk's head; the wake's mark, undrawn; stills | working; `cb68c951` on `main`; `58eb608c` in batch 22; `63285021` green, for batch 23 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:11 AM MT, Dec 4 | `agent/perform` | Note n2410: no look down while both hands carry the disc; tick 10308's look goes; then ring 1 | working; `ef2c9eaa` on `main`; `e3b5f53e` in batch 22 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 7:20 AM MT, Dec 4 | `agent/look` | Quality team, notes n2400, n2410: the hall's light; the water's wake; the weed | working; `5cfb9c6c` on `main`; `544be975` in batch 22; `60c9c690` green, batch 23 |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 8:11 AM MT, Dec 4 | `agent/hero` | Quality team, n2410: TANGENT out; the far side level; deeper pits; lighter tiers' roots | working; v85 `8b43ebe5` on `main`; v87 in batch 22; v88 `b66492de` green |
@@ -1579,6 +1579,7 @@ none
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, MEASURED: the hall's fall with batch 21 (a) is one commit, the two webs' rows read built; stand-in boards left; mean grey 51.9 to 27.6; the dark is in walls and floor.
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, from the code: by a normal sheet a pit hardly reads in shade; a height sheet named in the unit's table darkens hollows in any light; shipping it awaits the lead's ruling.
 - Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
+- Dec 4, 2026, 6:37 AM MT: compaction, the hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the manager's mail sent, s2250's four pictures shared, its tick pushed; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
