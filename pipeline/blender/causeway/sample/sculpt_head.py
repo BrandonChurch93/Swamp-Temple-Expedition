@@ -31,6 +31,7 @@ def args():
     p.add_argument("--record", default=None, help="where the table of the made model is written")
     p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
     p.add_argument("--solid", default=None, help="another head of the sample head's kind in the layout, by its name there (the driver reads the names from world/layout.json by code): the model is that head's, its file named from that name, made from the data file given by --data (a variant written by variants.py)")
+    p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone alone is made, upright in its file, its height the long side of the layout's box; the scene lays it on its side. No roots, no ferns, no working look (the footing is not worked out for a turned head)")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -304,6 +305,9 @@ def main():
     tier = from_config(a.repo, N, a.tier, a.solid)
     solid = layout_solid(a.repo, N.j["layoutSolid"])
     W, H, D = solid["size"]
+    if a.lying:  # a fallen head: the long side of its box (the layout's x) is the head's height, the box's height its width, the box's depth its depth
+        long, tall, deep = solid["size"]
+        W, H, D = tall, long, deep
     bpy.ops.wm.read_factory_settings(use_empty=True)
     t = time.time()
     vox = N("voxelFineM") if a.fine else N("voxelM")
@@ -329,37 +333,40 @@ def main():
         mat, paths = bake.bake(N, ob, lo, a.out, a.name)
         print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
         ob.hide_render = True
-        gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
-        foot = footing(a.repo, solid, body_width(a.repo))
-        t = time.time()
-        rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
-        print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
-        import fern
-        t = time.time()
-        fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
-        print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
-        unseen_facts = None
-        if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
-            import unseen
-            said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
-            print("UNSEEN " + said)
-        lean = N.j.get("lean")  # a variant's lean (variants.py): [degrees, toward which direction about the head's axis in degrees]
-        if lean:
-            import math
-            k = math.tan(math.radians(lean[0]))
-            kx, ky = k * math.cos(math.radians(lean[1])), k * math.sin(math.radians(lean[1]))
-            for part in (lo, rt, fn):  # every point above the foot moves sideways by its height: the head leans, its foot and what lies on the plinth and under it stay
-                pts = np.empty(len(part.data.vertices) * 3, np.float32)
-                part.data.vertices.foreach_get("co", pts)
-                pts = pts.reshape(-1, 3)
-                up = np.clip(pts[:, 2], 0.0, None)
-                pts[:, 0] += kx * up
-                pts[:, 1] += ky * up
-                part.data.vertices.foreach_set("co", pts.ravel())
-                part.data.update()
-            print("LEAN %.2f degrees toward %.0f: the top moves %.3f m" % (lean[0], lean[1], k * H))
+        parts, fern_feet, unseen_facts = [lo], [], None
+        if not a.lying:
+            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
+            foot = footing(a.repo, solid, body_width(a.repo))
+            t = time.time()
+            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
+            print("ROOTS %d lines, triangles %d in %.1fs; on the walker's side, in front and behind: %.3f of them" % (nroots, len(rt.data.polygons), time.time() - t, bake.share_near(N, rt, g.y0)))
+            import fern
+            t = time.time()
+            fn, fern_feet = fern.build(N, [lo, rt], (W, H, D), g.y0, seed, N.j["tierTriangles"])
+            print("FERNS %d clumps, triangles %d (counted before: %d) in %.1fs, feet %s" % (len(fern_feet), len(fn.data.polygons), fern.count(N, N.j["tierTriangles"]), time.time() - t, fern_feet))
+            unseen_facts = None
+            if a.floors and "unseenThin" in N.n and N.j["tierTriangles"] is None:  # the heaviest tier alone: the lighter ones keep what they have
+                import unseen
+                said, unseen_facts = unseen.thin(N, a.repo, solid, lo, [rt], a.floors)
+                print("UNSEEN " + said)
+            lean = N.j.get("lean")  # a variant's lean (variants.py): [degrees, toward which direction about the head's axis in degrees]
+            if lean:
+                import math
+                k = math.tan(math.radians(lean[0]))
+                kx, ky = k * math.cos(math.radians(lean[1])), k * math.sin(math.radians(lean[1]))
+                for part in (lo, rt, fn):  # every point above the foot moves sideways by its height: the head leans, its foot and what lies on the plinth and under it stay
+                    pts = np.empty(len(part.data.vertices) * 3, np.float32)
+                    part.data.vertices.foreach_get("co", pts)
+                    pts = pts.reshape(-1, 3)
+                    up = np.clip(pts[:, 2], 0.0, None)
+                    pts[:, 0] += kx * up
+                    pts[:, 1] += ky * up
+                    part.data.vertices.foreach_set("co", pts.ravel())
+                    part.data.update()
+                print("LEAN %.2f degrees toward %.0f: the top moves %.3f m" % (lean[0], lean[1], k * H))
+            parts = [lo, rt, fn]
         glb = os.path.join(a.out, a.name + ".glb")
-        bake.export_glb([lo, rt, fn], glb, N("fileMapQuality"))
+        bake.export_glb(parts, glb, N("fileMapQuality"))
         print("GLB %s %d bytes" % (glb, os.path.getsize(glb)))
         # the points of each mesh as the file holds them (more than the mesh's own: a point on a seam of the sheet stands twice)
         import struct
@@ -383,9 +390,7 @@ def main():
                 "what": "The table of the made model of the sample causeway head, written by the bake (sculpt_head.py --export --record). Read by code by src/scenes/causeway/sample/ and its test.",
                 "tier": tier, "file": N.j["modelFile"], "bytes": os.path.getsize(glb), "sha256": sha,
                 "layoutSolid": N.j["layoutSolid"], "sheetKey": N.j["sheetKey"],
-                "meshes": [{"material": lo.data.materials[0].name, "triangles": len(lo.data.polygons), "points": len(lo.data.vertices)},
-                           {"material": rt.data.materials[0].name, "triangles": len(rt.data.polygons), "points": len(rt.data.vertices)},
-                           {"material": fn.data.materials[0].name, "triangles": len(fn.data.polygons), "points": len(fn.data.vertices)}],
+                "meshes": [{"material": part.data.materials[0].name, "triangles": len(part.data.polygons), "points": len(part.data.vertices)} for part in parts],
                 "plantFeet": fern_feet,
                 "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
                 "mapSize": N("mapSize"), "voxelM": vox, "seed": seed,
@@ -395,6 +400,8 @@ def main():
             }
             if N.j.get("variant"):
                 rec["variant"] = N.j["variant"]
+            if a.lying:
+                rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."}
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:
@@ -406,7 +413,7 @@ def main():
             with open(a.record, "w") as f:
                 json.dump(rec, f, indent=1)
                 f.write("\n")
-        if a.looks:
+        if a.looks and not a.lying:
             stand_ins(N, foot)
             plain_look(N, lo, (W, H, D), a.out, a.name + ".kept", a.looks.split(","), keep_material=True, walker=walker_eye(a.repo, solid), foot=foot)
     elif a.looks:
