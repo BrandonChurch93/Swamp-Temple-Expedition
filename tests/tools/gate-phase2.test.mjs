@@ -445,6 +445,24 @@ describe('every part registered', () => {
     expect(good.evidence).toContain(`1 \`${fallback}\``);
     expect(lineOf(withRow(() => fell({})), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not say which fallback was taken/) });
   });
+
+  // Addendum 014, rule 6: "A mark stands beside a row's state and is no state", and a row that carries one "does not fail for its mark".
+  it('fails no row for the mark of the stop\'s frames: the row is counted in its own state and held to what that state asks; a mark is no state', () => {
+    const mark = parts.marks[0];
+    const plain = lineOf(withRow(() => partsRow(first, { mark })), line);
+    expect(plain.status).toBe(PASS);
+    expect(plain.evidence).toContain(`${parts.units.length} \`${standIn}\`, 0 \`${built}\`, 0 \`${fallback}\``);
+    expect(plain.evidence).toContain(`1 row(s) carry the mark \`${mark}\` beside their state, which fails no row`);
+    const made = lineOf(git(withRow(() => builtRow({ mark })), [drawOf(first), model]), line);
+    expect(made.status).toBe(PASS);
+    expect(made.evidence).toContain(`${parts.units.length - 1} \`${standIn}\`, 1 \`${built}\`, 0 \`${fallback}\``);
+    expect(lineOf(repo(), line).evidence).not.toContain('beside their state');
+    // The mark carries no row past what its state asks, a word that is no mark of the register fails, and neither mark is a state.
+    const unnamed = lineOf(git(withRow(() => partsRow(first, { state: built, mark, madeOf: { by: parts.scriptMade, files: [drawOf(first)] } })), [drawOf(first)]), line);
+    expect(unnamed).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/does not name the script's branch, commit and path/) });
+    expect(lineOf(withRow(() => partsRow(first, { mark: 'finished' })), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/is not a mark of the register/) });
+    for (const word of [mark, parts.endedMark]) expect(lineOf(withRow(() => partsRow(first, { state: word })), line)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/is not a state of the kit/) });
+  });
 });
 
 describe('judged list written', () => {

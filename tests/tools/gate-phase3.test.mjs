@@ -75,7 +75,8 @@ const register = ({ own = [partRow(unit)], others = [partRow('another', { mark }
 const sheet = (sections = sheetSections) => ['# The sheet', '', ...sections.flatMap((s) => [`## ${s}`, '', 'a line with its file and heading', ''])].join('\n');
 const addendum = { [`${ADDENDA}/001-a-pass.md`]: `It moves a post of \`${unit}\`.`, [`${ADDENDA}/002-other.md`]: 'It names another unit.', [`${ADDENDA}/README.md`]: `The addenda; one names \`${unit}\`.` };
 
-function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = true, config: cfg = config } = {}) {
+const sheetCommit = 'abcdef1234567';
+function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = true, config: cfg = config, then = null } = {}) {
   const base = whole ? {
     [progressFile]: progress(), [faultsFile]: faultsText(judged), [sheetFile]: sheet(), [cfg.look.file]: real(config.look.file),
     [parts.register]: register(), ...keptFiles(), ...addendum,
@@ -94,6 +95,8 @@ function repo({ more = {}, without = [], uncommitted = [], times = {}, whole = t
     run: (cmd, args) => {
       if (cmd === 'npx') return { code: 0, out: '\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n' };
       if (cmd === 'git' && args[0] === 'ls-tree') return { code: 0, out: Object.keys(files).filter((f) => cfg.tools.keep.folders.some((folder) => f.startsWith(`${folder}/`)) && !uncommitted.includes(f)).join('\0') };
+      if (cmd === 'git' && args[0] === 'rev-list') return { code: 0, out: then === null ? '' : `${sheetCommit}\n` };
+      if (cmd === 'git' && args[0] === 'show') { const path = args[1].slice(sheetCommit.length + 1); const was = then && path in then ? then[path] : files[path]; return was === null || was === undefined ? { code: 128, out: 'fatal: no such path' } : { code: 0, out: was }; }
       if (cmd === 'git' && args[0] === 'log') { const path = args[args.length - 1]; return { code: 0, out: path in files && when[path] !== null ? `${when[path] ?? 10}\n` : '' }; }
       return { code: 0, out: '' };
     },
@@ -283,6 +286,68 @@ describe('the sheet of the look-sample unit', () => {
     const byName = { [`${ADDENDA}/003-by-name.md`]: `A trunk moves, left of ${config.units[unit].name.toLowerCase()}.` };
     expect(lineOf(repo({ more: byName, times: { [`${ADDENDA}/003-by-name.md`]: 150 } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('003-by-name.md') });
     expect(lineOf(repo({ more: byName, times: { [`${ADDENDA}/003-by-name.md`]: 60 } }), line)).toMatchObject({ status: PASS, evidence: expect.stringContaining('after the 2 addenda that name') });
+  });
+});
+
+describe('a sheet that is older than an addendum which changes nothing of it', () => {
+  // The lead's note n2000 of Dec 3, 2026, 8:03 PM MT, point 2(d): a sheet whose bytes an addendum does not change passes.
+  const line = 'the sheet of the look-sample unit written';
+  // The files a sheet is made from are the ones it cites at the head of a line: the made-up sheet cites the ones the real sheet cites.
+  const cited = [...new Set(real(sheetFile).split('\n').map((r) => (r.match(/^`([^`\s]+\.[a-z]+)`[,:]/) || [])[1]).filter(Boolean))];
+  const layoutFile = config.world.layout.path;
+  const configFile = cited.find((f) => /\.json$/.test(f) && f !== layoutFile);
+  const words = cited.filter((f) => !/\.json$/.test(f));
+  const citing = (files = cited) => [sheet(), ...files.map((f) => `\`${f}\`, a heading, line 1:`), `\`views["${unit}.test"]\`:`].join('\n');
+  const sources = Object.fromEntries(cited.map((f) => [f, real(f)]));
+  const newer = { [`${ADDENDA}/001-a-pass.md`]: 150 };
+  const tree = (o = {}) => repo({ more: { [sheetFile]: citing(), ...sources, ...(o.more ?? {}) }, times: newer, then: o.then ?? {} });
+  const changedConfig = (change) => { const doc = JSON.parse(real(configFile)); change(doc); return JSON.stringify(doc); };
+  const changedLayout = (change) => { const doc = JSON.parse(real(layoutFile)); change(doc); return JSON.stringify(doc); };
+  const area = config.units[unit].area;
+
+  it('cites the config, the layout and at least one file of words in the real sheet', () => {
+    expect(configFile).toBeTruthy();
+    expect(cited).toContain(layoutFile);
+    expect(words.length).toBeGreaterThan(0);
+  });
+  it('passes where nothing the sheet is made from has changed since the sheet\'s last commit, and says what it read', () => {
+    const got = lineOf(tree(), line);
+    expect(got).toMatchObject({ status: PASS, evidence: expect.stringContaining('001-a-pass.md') });
+    expect(got.evidence).toContain(`since its last commit ${sheetCommit.slice(0, 7)}`);
+    for (const f of cited) expect(got.evidence).toContain(f);
+  });
+  it('passes where the unit\'s own build numbers alone, a view of another unit or another area of the layout have changed', () => {
+    const other = Object.keys(config.views).find((id) => config.views[id].unit !== unit && !real(sheetFile).includes(`views["${id}"]`));
+    const then = {
+      [configFile]: changedConfig((doc) => { doc.units[unit].build = { changed: true }; doc.views[other].note = 'another note'; }),
+      [layoutFile]: changedLayout((doc) => { doc.areas.find((x) => String(x.id) !== String(area)).name = 'another name'; }),
+    };
+    expect(lineOf(tree({ then }), line)).toMatchObject({ status: PASS });
+  });
+  it('fails where a file of words the sheet cites has changed, and names it', () => {
+    expect(lineOf(tree({ then: { [words[0]]: `${real(words[0])}\none line more` } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${words[0]} (its bytes differ)`) });
+  });
+  it('fails where a view of the unit, the unit\'s words, a key of the unit or a settled point has changed in the config', () => {
+    const cases = [
+      [(doc) => { doc.views[`${unit}.test`].camera = 'another camera'; }, 'views'],
+      [(doc) => { delete doc.views[`${unit}.test`]; }, 'views'],
+      [(doc) => { doc.units[unit].what = 'another thing'; }, `units.${unit} without build`],
+      [(doc) => { doc.keys[config.units[unit].keys[0]].shows = 'another picture'; }, 'keys'],
+      [(doc) => { doc.settled = []; }, 'settled'],
+    ];
+    for (const [change, name] of cases) {
+      const got = lineOf(tree({ then: { [configFile]: changedConfig(change) } }), line);
+      expect(got, name).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${configFile}: ${name}`) });
+    }
+  });
+  it('fails where the unit\'s area or the differences of the layout have changed', () => {
+    expect(lineOf(tree({ then: { [layoutFile]: changedLayout((doc) => { doc.areas.find((x) => String(x.id) === String(area)).name = 'another name'; }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`area ${area}`) });
+    expect(lineOf(tree({ then: { [layoutFile]: changedLayout((doc) => { doc.differences = []; }) } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('differences') });
+  });
+  it('fails where it cannot read what the sheet is made from: no commit, a file that was not there, a sheet that cites nothing', () => {
+    expect(lineOf(repo({ more: { [sheetFile]: citing(), ...sources }, times: newer }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('git does not give the last commit') });
+    expect(lineOf(tree({ then: { [words[0]]: null } }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`${words[0]} cannot be read`) });
+    expect(lineOf(repo({ times: newer, then: {} }), line)).toMatchObject({ status: FAIL, evidence: expect.stringContaining('cites no file') });
   });
 });
 
