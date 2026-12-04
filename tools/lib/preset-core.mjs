@@ -20,6 +20,8 @@
 // that frame's tick, and a take whose inputs bring a hand to exactly the head's point at that tick is refused
 // there, before the frame is kept, written or compared. So the fact is read at the load and at each frame drawn.
 
+import { placeOf } from './still-says.mjs';
+
 /** The refusal of a tool: the preset the take names is not built. `lacks` is the page's own line. */
 export class PresetNotBuilt extends Error {
   constructor({ preset, lacks }) {
@@ -159,7 +161,9 @@ export function viewStill(record, view, { tickAsked = null } = {}) {
     throw new ViewWithoutState(`The page's record of the still of "${view}" holds a state that is no { preset, tick }: ${JSON.stringify(state)}. No still is written.`);
   }
   const camera = record.camera && typeof record.camera === 'object' ? { key: record.camera.key ?? null, area: record.camera.area ?? null } : null;
-  const said = { id: view, state: { preset: state.preset, tick: state.tick }, camera, note: typeof record.note === 'string' ? record.note : null };
+  // The place the view names, where the page's record has one: the still is then from a walker's eyes there (tools/lib/still-says.mjs).
+  const place = placeOf(record);
+  const said = { id: view, state: { preset: state.preset, tick: state.tick }, camera, ...(place ? { place } : {}), note: typeof record.note === 'string' ? record.note : null };
   if (tickAsked === null) {
     if (record.tickAsked !== undefined && record.tickAsked !== null) throw new ViewWithoutState(`The page says a tick was asked for the still of "${view}" (tick ${String(record.tickAsked)}), and none was. No still is written.`);
     if (record.ofState !== undefined && record.ofState !== true) throw new ViewWithoutState(`The page says the still of "${view}" is not of the state the view names (ofState ${String(record.ofState)}), and no tick was asked. No still is written.`);

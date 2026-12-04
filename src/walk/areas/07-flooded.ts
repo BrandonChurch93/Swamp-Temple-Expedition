@@ -65,12 +65,12 @@ export function flooded(b: AreaBuilder): void {
   }, b.unitSeconds('doorSinkSeconds'));
 
   // The cues. A pull is the hand's: the ring is grabbed, pulled and let go; the wall answers with a catch or with all of them.
-  b.sound(down, 'Wading, waist-deep');
-  b.sound(duck, 'Head goes under', 'Bubbles');
-  b.sound([up, rise], 'Head comes up');
+  // The way down into the water has no cue of its own: its steps are the walk's, picked by the water's depth at his feet (../steps.ts).
+  // The two cues of the head are the walk's own, at every water (../steps.ts): the rows here keep the change of state.
+  b.sound(duck, 'Bubbles');
   for (const r of [...pulls, ...wrong]) {
-    // The ring under the surface is pulled under the water. Pulled out of its turn with the head up, the pull stands for the duck and the rise as well.
-    if (r.thing === ring(0)) b.sound(r, ...(r.from === under || r.from === under1 ? [] : ['Head goes under']), 'Ring grabbed', 'Ring pulled under water', 'Ring let go', ...(r.from === under || r.from === under1 ? [] : ['Head comes up']));
+    // The ring under the surface is pulled under the water. Whether his head is under as he pulls is told by his eyes, and its cues are the walk's.
+    if (r.thing === ring(0)) b.sound(r, 'Ring grabbed', 'Ring pulled under water', 'Ring let go');
     else b.sound(r, 'Ring grabbed', 'Ring pulled', 'Ring let go');
   }
   b.sound(catches, 'Right ring');
