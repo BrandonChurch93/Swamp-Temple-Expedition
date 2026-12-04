@@ -1,10 +1,15 @@
 # The sample causeway head: report of hero_builder
 
-Written 2:13 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2480 (limit 3:21 PM MT); the round of n2450 stands under it. Labels: MEASURED (by code or a run on this machine), STATED (by my eye or by another's word), UNKNOWN.
+Written 2:46 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2480; note n2500 (2:38 PM MT, limit 4:38 PM MT) opens the next round: the whole causeway, not yet in this file; the round of n2450 stands under it. Labels: MEASURED (by code or a run on this machine), STATED (by my eye or by another's word), UNKNOWN.
 
 ## Heads
 
-- `agent/hero`: the commit that brings this file is v95 (data alone; the scripts are `agent/hero-bake` `0b237d9c`, unchanged; run `head.v95`). NOT GREEN when this is written: its four start after this push and run alone; their ends are added here in a later commit. My folder's tests, the register's check and `tsc` ran (under What ran). A push between runs of the four.
+- `agent/hero` `a53ee1d825335b6d6760960e9732fd6bce37e375`: v95 (commit `468451e1`, data alone; scripts `agent/hero-bake` `0b237d9c`, run `head.v95`) with `main` 6ba73118 (batch 26) merged. NOT GREEN AS PRINTED; every test green on it in two runs; the lead's ruling is asked (mail of 2:45 PM MT). MEASURED:
+  - Four #42, alone, 2:14:46 to 2:40:50 PM MT, as printed: `Test Files  3 failed | 191 passed (194)`; `Tests  9 failed | 2096 passed | 1 expected fail | 2 skipped (2108)`; `Duration  1509.09s`; TEST EXIT 1; TSC EXIT 0; BUILD EXIT 0; DETERMINISM EXIT 0; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+  - The nine reds: `tests/tools/determinism.test.mjs` (2), `tests/tools/preset.test.mjs` (4), `tests/tools/seq.test.mjs` (3), each with the same printed cause: "nothing was drawn: dist/ was built from the commit 54eec4a5c85718ee8f3e0557f6e996df76cfc5e4, and the tree's head is the commit a53ee1d825335b6d6760960e9732fd6bce37e375. Build the site from the head (npm run build) and run this again." That is the tools' door (`tools/lib/site-head.mjs`, on `main` since batch 26). My four ran the test before the build, so the test met the `dist/` four #41 had built from v93. No file of mine is in it.
+  - With the site built from this head by the four's own build step, the three files once alone, 2:41:36 to 2:44:27 PM MT: `Test Files  3 passed (3)`; `Tests  54 passed (54)`; `Duration  169.95s`; exit 0.
+  - `npm run hostcheck`, alone after it: exit 0, green; the largest shipped file is the film head, 9,334,132 bytes; `xr.live` UNKNOWN. Before the run: 1.2 G free under `/tmp` (96 percent used), 0 folders `sound-test-*`.
+  - Mended for every later four of mine: the site is built from the head first, then the test, `tsc`, the build and the determinism run.
 - `agent/hero` `3d073427e71db8a4f951bdd36f597e420d387141`: v94 (commit `8a7420bd` with `main` merged), pushed 1:46 PM MT. No four ran on it: v95 followed inside the half hour a four takes, and one four runs on the head that is offered.
 - `agent/hero` `54eec4a5c85718ee8f3e0557f6e996df76cfc5e4`: v93, the newest GREEN head (four #41 alone, 12:42:42 to 1:11:57 PM MT, MEASURED, as printed: `Test Files  191 passed (191)`; `Tests  2072 passed | 1 expected fail | 2 skipped (2075)`; `Duration  1695.93s`; TEST, TSC, BUILD, DETERMINISM EXIT 0; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `npm run hostcheck` green, `xr.live` UNKNOWN). In batch 26's trial tree with the look's `a4d55ced` (the lead's n2480).
 - `agent/hero-bake` `0b237d9cbb26377ee4e4734defd57922ebb908fc`: the scripts that made v93's files (run `head.v93c`), v94's (run `head.v94`) and v95's (run `head.v95`); never merged into `main`.
@@ -88,7 +93,7 @@ Written 2:13 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2
 
 ## What ran
 
-- v95, before its commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs`, `npm run parts -- --check`, `npx tsc --noEmit -p .`: their ends stand in the commit's message. The bakes of run `head.v95` ran 1:53 to 2:07 PM MT (rough, preview, film; one a tier). The four on v95: after this push, alone.
+- v95, before its commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs`, `npm run parts -- --check`, `npx tsc --noEmit -p .`: their ends stand in the commit's message. The bakes of run `head.v95` ran 1:53 to 2:07 PM MT (rough, preview, film; one a tier). The four on v95 ran alone after that push (their ends stand under Heads); logs in `out/work/hero/four-logs/kept/` (git ignores it).
 - v94, before its commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs`, `npm run parts -- --check`, `npx tsc --noEmit -p .`: their ends stand in the commit's message. The bakes of run `head.v94` ran 1:26 to 1:40 PM MT (rough, preview, film; one a tier). No four ran on v94.
 - Before the commit: `npx vitest run src/scenes/causeway tests/tools/parts.test.mjs` (3 files, 78 passed), `npm run parts -- --check` (exit 0), `npx tsc --noEmit -p .` (exit 0). MEASURED.
 - New tests, each red once on a broken copy: the stone's points (`stonePointsUnder` set to 60000: "holds 65319 points in the file, not under 60000"); the ground text (on the text as it was, a floor written whole: 1 failed, 2 passed).
@@ -124,6 +129,7 @@ Written 2:13 PM MT, Dec 4, 2026, from the clock. The round of the lead's note n2
 19. After the memory cut of about 2:08 PM MT I started one command (a wait on the frame's end line, then the two side-by-side pictures made by script) before reading the brief whole again; it was read whole at 2:12 PM MT, before any picture was opened and before any commit, push or mail. The seventh time today.
 20. No push of `agent/hero` from 1:54 PM MT to the push that brings this file (the film bake ran to 2:07, the frame to 2:12), and none while the four run after it.
 21. No four ran on v94 (pushed 1:46 PM MT): it stands as a pushed take, not as a green head.
+22. Four #42 ran the test before the build on a `dist/` left by four #41: nine reds of the tools' door, none of v95 (under Heads). My run's order; mended.
 
 ## Open points, mine unless named
 
