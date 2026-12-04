@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "a3fc3d2a",
+ "commit": "48d20a10",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -21,11 +21,11 @@
  "files": {
   "handRight": {
    "bytes": 3832668,
-   "sha256": "ae92ad06efc3e9155cdf3f87d75b815051f66d099ce40aa8318d58e68282dc69"
+   "sha256": "25a5a534228492e3f3788b305f98a958007edc023df7372defd1f409625ee56b"
   },
   "handLeft": {
    "bytes": 3832672,
-   "sha256": "0abe979202d54fb076efc7379674648eaa38044286a6c9cce733eca43bd2043f"
+   "sha256": "d7995e39c13fa988bdc463df304fc222e236eef6d29b0cd1f665b51821591a6c"
   }
  },
  "lighter": {
@@ -131,8 +131,8 @@
   "sizePx": 1024,
   "files": {
    "colour": {
-    "bytes": 972778,
-    "sha256": "5efdab46f82bdb42ab33634b8de2c6997227306e1b0d95f3a685689a798111dc",
+    "bytes": 919600,
+    "sha256": "5b50753ee81b83f4e71dac5204e5818d917c351f7e9123b063716c8423d2a470",
     "file": "walker-skin.colour.png"
    },
    "height": {
@@ -204,7 +204,7 @@
   },
   "table": {
    "bytes": 5383,
-   "sha256": "85e8c0474f58a9f599fee2d41272b54862aa65f5c0f8c17706f1267cd90a574b",
+   "sha256": "892cb09934782f8772a7857c32feed4e13228f262d209f02ee3d1a630e7039fb",
    "file": "public/models/hands/models.json"
   },
   "record": {
