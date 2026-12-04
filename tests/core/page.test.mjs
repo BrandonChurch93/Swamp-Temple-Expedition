@@ -1374,6 +1374,16 @@ describe('the world on the page', () => {
     const missing = await drawn({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
     expect(missing.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, loading: 0, failed: [{ file: file('none'), why: expect.stringMatching(/404/) }] });
     expect(missing.rgb.equals(bare.rgb)).toBe(true);
+    // The record of that still names the model left out, with the reason; and so does the record of a frame of a take.
+    expect(missing.record.modelsLeftOut).toEqual([{ file: file('none'), why: expect.stringMatching(/404/) }]);
+    expect(lit.record.modelsLeftOut).toEqual([]);
+    const framed = await worldPage({ [MODEL_WORD.key]: file('none'), [MODEL_WORD.far]: far });
+    const frame = await framed.page.evaluate(async (take) => {
+      await window.showcase.loadTake(take);
+      return window.showcase.frame(0);
+    }, TAKE);
+    expect(frame.kind).toBe('frame');
+    expect(frame.modelsLeftOut).toEqual(missing.record.modelsLeftOut);
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
@@ -1808,6 +1818,10 @@ describe('the world on the page', () => {
     // A surface the look has no material for: the model is not drawn, and the look's own words say why.
     const undressed = await drawn({ [MODEL_WORD.key]: file, [LOOK_WORD.dress]: DRESS.none });
     expect(undressed.scene.modelsDrawn).toMatchObject({ named: 1, drawn: 0, failed: [{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }] });
+    // The still's own record names each model left out of its picture, with the reason; a picture that holds them all names none.
+    expect(undressed.record.modelsLeftOut).toEqual([{ file, why: 'the look does not dress it: no recipe for the material "sheet"' }]);
+    expect(painted.record.modelsLeftOut).toEqual([]);
+    expect(bare.record.modelsLeftOut).toEqual([]);
     expect(undressed.rgb.equals(bare.rgb)).toBe(true);
     // What the look loads for itself (a sheet it binds to a model) is waited for: a still asked for while such a
     // load is on its way is drawn when it has ended, and is the still of the look that paints at once.
@@ -1941,6 +1955,85 @@ describe('the world on the page', () => {
     expect(missing.frames[0].rgb.equals(bare.frames[0].rgb)).toBe(true);
     expect(missing.frames[1].drawn).toMatchObject({ named: 1, drawn: 1, loading: 0, failed: [] });
     expect(sheetOf(missing.frames[1].rgb, bare.frames[1].rgb).most).toBe('red');
+  });
+
+  test('built models are drawn in the order of the list, whichever file was read first: two sheets that lie in one plane give the same frame with the first file held back and with the second, and the later of the list shows', async () => {
+    const { sheetGlb } = await import('./small-world/glb.mjs');
+    const { PUBLIC_DIR, MODEL_ENDING } = await import('../../src/core/models.ts');
+    const { MODEL_WORD } = await import('./small-world/small-world.ts');
+    const folder = 'models-of-the-tests';
+    mkdirSync(join(dirs.light, folder), { recursive: true });
+    // Two files of one sheet, told apart by their colour, handed in at one place: the first of the list warm, the second blue.
+    const sheets = { first: [0.9, 0.5, 0.1], second: [0.1, 0.3, 0.9] };
+    for (const [name, colour] of Object.entries(sheets)) writeFileSync(join(dirs.light, folder, `order-${name}${MODEL_ENDING}`), sheetGlb({ colour, normal: [0, 0, 1] }));
+    const file = (name) => `${PUBLIC_DIR}/${folder}/order-${name}${MODEL_ENDING}`;
+    const [far, dome] = CONFIG.look.lightGroups;
+    const query = { mode: 'capture', tier: 'rough', scene: 'world', [MODEL_WORD.key]: file('first'), [MODEL_WORD.also]: file('second'), [MODEL_WORD.far]: far, [MODEL_WORD.dome]: dome };
+    // Runs in the page before its own code: the file whose name ends as told is asked of the site only after the
+    // other model's file has come in and has had time to be read through. The page keeps the order they came in.
+    const holdBack = (held, ending, waitMs) => {
+      const ask = window.fetch.bind(window);
+      const came = [];
+      let otherIsIn = () => {};
+      const other = new Promise((done) => { otherIsIn = done; });
+      window.modelsCame = came;
+      window.fetch = async (what, ...more) => {
+        const address = String(typeof what === 'string' ? what : what.url ?? what);
+        if (!address.endsWith(ending)) return ask(what, ...more);
+        if (address.endsWith(held)) {
+          await other;
+          await new Promise((done) => setTimeout(done, waitMs));
+        }
+        const answer = await ask(what, ...more);
+        came.push(address.slice(address.lastIndexOf('/') + 1));
+        if (!address.endsWith(held)) otherIsIn();
+        return answer;
+      };
+    };
+    const view = Object.keys(CONFIG.views)[0];
+    const drawn = async (held) => {
+      const init = held === null ? undefined : `(${holdBack.toString()})(${JSON.stringify(`order-${held}${MODEL_ENDING}`)}, ${JSON.stringify(MODEL_ENDING)}, 400)`;
+      const { page, said } = await openAt(query, init, SIZE, 'light');
+      const got = await page.evaluate(async ({ view, size }) => {
+        await window.showcase.ready;
+        window.showcase.setFormat(size);
+        await window.showcase.still(view);
+        return { base64: window.showcase.pixels().base64, scene: window.showcase.info().scene, came: window.modelsCame ?? null };
+      }, { view, size: SIZE });
+      return { ...got, rgb: Buffer.from(got.base64, 'base64'), said };
+    };
+    const { page: barePage } = await worldPage({});
+    const bare = Buffer.from(await barePage.evaluate(async (view) => {
+      await window.showcase.still(view);
+      return window.showcase.pixels().base64;
+    }, view), 'base64');
+    // The largest of the three channels over the pixels the models change: which sheet shows.
+    const sheetOf = (rgb) => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let i = 0; i < rgb.length; i += 3) {
+        if (rgb[i] === bare[i] && rgb[i + 1] === bare[i + 1] && rgb[i + 2] === bare[i + 2]) continue;
+        count += 1;
+        for (let c = 0; c < 3; c += 1) sum[c] += rgb[i + c];
+      }
+      return { count, most: count === 0 ? null : ['red', 'green', 'blue'][sum.indexOf(Math.max(...sum))] };
+    };
+    const firstLate = await drawn('first');
+    const secondLate = await drawn('second');
+    const free = await drawn(null);
+    // The holding back held: the files came in the two orders.
+    expect(firstLate.came).toEqual([`order-second${MODEL_ENDING}`, `order-first${MODEL_ENDING}`]);
+    expect(secondLate.came).toEqual([`order-first${MODEL_ENDING}`, `order-second${MODEL_ENDING}`]);
+    for (const one of [firstLate, secondLate, free]) {
+      expect(one.scene.modelsDrawn).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+      expect(one.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    }
+    // The second of the list is drawn later and shows, whichever file came first; and the frames are the same bytes.
+    expect(sheetOf(firstLate.rgb), 'with the first file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(secondLate.rgb), 'with the second file held back').toMatchObject({ most: 'blue' });
+    expect(sheetOf(firstLate.rgb).count).toBeGreaterThan(100);
+    expect(firstLate.rgb.equals(secondLate.rgb), 'the frame with the first file held back is the frame with the second held back').toBe(true);
+    expect(free.rgb.equals(secondLate.rgb), 'the frame with the files left free is the same frame').toBe(true);
   });
 
   test('the look is told the tier by its name before every frame: the page\'s tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count', async () => {

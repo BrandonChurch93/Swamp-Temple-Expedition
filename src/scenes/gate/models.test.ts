@@ -47,6 +47,11 @@ const door = thingOf(sources, UNIT, 'door') as Solid;
 const walls = area.solids.filter((solid) => roleIn(UNIT, solid) === 'solids' && solid.kind !== 'tree' && solid.size !== undefined);
 const trees = area.solids.filter((solid) => solid.kind === 'tree');
 const roofTree = [...trees].sort((a, b) => (b.centre[1] - (b.size as number[])[1] / 2) - (a.centre[1] - (a.size as number[])[1] / 2))[0];
+/** The roof tree's model: under the part id of the layout's thing. */
+const treePart = `${UNIT}.${slug(roofTree.name)}`;
+/** A millimetre, for two heights that are one; and a tenth, for a thickness that is the layout's within the bark's own flutes. */
+const MM = 1e-3;
+const TENTH = 0.1;
 const rootsOf = [...points.keys()].filter((part) => table.parts.filter((row) => row.part === part)[0].materials.every((name) => name.includes('root')));
 /** The areas under the sky, where the fog stands, and the rooms: an area with a floor of its own and no fog. */
 const outside = layout.areas.filter((a) => a.fog_end_m !== undefined && a.unit !== undefined);
@@ -90,8 +95,8 @@ describe('the built dressing of the gate', () => {
       }
       expect(thing.pose).toEqual({ p: [0, 0, 0], q: [0, 0, 0, 1] });
     });
-    // No part of the dressing is a thing of the layout: a model of it stands in for no stand-in.
-    for (const solid of area.solids) expect(seen.has(`${UNIT}.${slug(solid.name)}`), solid.name).toBe(false);
+    // One model is a thing of the layout, the roof tree, under that thing's own part id; no other part of the dressing is one.
+    expect(area.solids.filter((solid) => seen.has(`${UNIT}.${slug(solid.name)}`)).map((solid) => solid.name)).toEqual([roofTree.name]);
     // The same models at every state the route stands in: the dressing moves with nothing.
     const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model');
     const states = wayStates();
@@ -173,16 +178,46 @@ describe('the built dressing of the gate', () => {
     expect(seen).toBeGreaterThan(0);
   });
 
-  it('lays every root on the stone of the temple front or on the trunk of the roof tree: no point of a root lies farther from them than half that trunk is wide, and the roots reach from the trunk down to the tier below the top', () => {
+  it('stands the roof tree where the layout has its cylinder: its foot on the cylinder\'s foot and its top under the cylinder\'s top, round the cylinder\'s axis; as thick as the cylinder at the roof line between its flanges, and no flange longer than the cylinder is wide', () => {
+    const list = points.get(treePart) as number[][];
+    const size = roofTree.size as number[];
+    const [foot, top, radius] = [roofTree.centre[1] - size[1] / 2, roofTree.centre[1] + size[1] / 2, size[0] / 2];
+    const ys = list.map((p) => p[1]);
+    const lowest = ys.reduce((a, b) => Math.min(a, b), Infinity);
+    const highest = ys.reduce((a, b) => Math.max(a, b), -Infinity);
+    expect(Math.abs(lowest - foot)).toBeLessThan(MM);
+    expect(highest).toBeLessThanOrEqual(top + MM);
+    // The crown ends in the upper half of the cylinder: the tree ends near where the layout ends it.
+    expect(highest).toBeGreaterThan(roofTree.centre[1]);
+    const fromAxis = (p: number[]): number => Math.hypot(p[0] - roofTree.centre[0], p[2] - roofTree.centre[2]);
+    // The ring of the bark at the roof line: every point at the foot's height.
+    const ring = list.filter((p) => p[1] - lowest < MM).map(fromAxis);
+    expect(ring.length).toBeGreaterThan(8);
+    const [least, most] = [Math.min(...ring), Math.max(...ring)];
+    expect(Math.abs(least - radius) / radius).toBeLessThan(TENTH);
+    expect(most).toBeGreaterThan(radius * (1 + TENTH));
+    expect(most).toBeLessThanOrEqual(size[0]);
+    // The axis stands inside the foot: the ring goes round it on every side.
+    for (const i of [0, 2]) for (const side of [-1, 1]) expect(list.some((p) => p[1] - lowest < MM && Math.sign(p[i] - roofTree.centre[i]) === side), `axis ${i}, side ${side}`).toBe(true);
+  });
+
+  it('lays every root on the stone of the temple front or on the roof tree as it is built: no point of a root lies farther from the stone and from the tree\'s model than half the layout\'s trunk is wide, and the roots reach from the tree\'s foot down to the tier below the top', () => {
     expect(rootsOf.length).toBeGreaterThan(1);
     const reach = (roofTree.size as number[])[0] / 2;
     const foot = roofTree.centre[1] - (roofTree.size as number[])[1] / 2;
+    // The tree as it is built: the points of its model. Only those no higher than the roots come can be the nearest to one.
+    const high = Math.max(...rootsOf.flatMap((part) => (points.get(part) as number[][]).map((p) => p[1]))) + reach;
+    const tree = (points.get(treePart) as number[][]).filter((p) => p[1] <= high);
+    expect(tree.length).toBeGreaterThan(0);
+    const farFromTree = (p: number[]): number => Math.sqrt(tree.reduce((least, q) => Math.min(least, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2), Infinity));
     for (const part of rootsOf) {
       const list = points.get(part) as number[][];
-      const far = list.map((p) => Math.min(...[...walls, roofTree].map((solid) => farFromBox(p, solid))));
-      expect(Math.max(...far), part).toBeLessThan(reach);
-      // It comes from the trunk, above its foot, and comes down lower than the foot: over the top and down a side or beside the door.
-      expect(list.some((p) => farFromBox(p, roofTree) <= 0 && p[1] > foot), part).toBe(true);
+      const offStone = list.filter((p) => Math.min(...walls.map((solid) => farFromBox(p, solid))) >= reach);
+      const far = offStone.map(farFromTree);
+      expect(far.reduce((a, b) => Math.max(a, b), 0), part).toBeLessThan(reach);
+      // It comes out of the tree's foot, above the roof line: a point of it lies inside the foot's own outline there, nearer the axis than the foot's bark is at its thinnest.
+      const inFoot = tree.filter((q) => q[1] - foot < MM).reduce((least, q) => Math.min(least, Math.hypot(q[0] - roofTree.centre[0], q[2] - roofTree.centre[2])), Infinity);
+      expect(list.some((p) => p[1] > foot && Math.hypot(p[0] - roofTree.centre[0], p[2] - roofTree.centre[2]) < inFoot), part).toBe(true);
       expect(Math.min(...list.map((p) => p[1])), part).toBeLessThan(foot - (walls.reduce((least, wall) => Math.min(least, (wall.size as number[])[1]), Infinity)));
       // Both sides of the door wear it.
       for (const side of [-1, 1]) expect(list.some((p) => Math.sign(p[0] - door.centre[0]) === side && p[1] < foot), `${part}: side ${side}`).toBe(true);
@@ -212,7 +247,7 @@ describe('the built dressing of the gate', () => {
     }
   });
 
-  it('shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, points of each part lie', () => {
+  it('shows every part of the dressing from where the pictures look at the temple from afar: in the frame of each camera of another outside area that holds the round door, of a picture a view is judged beside, a tenth of the points of each part lie, and points of the roof tree', () => {
     const pictures = new Set(Object.values(config.views).filter((view) => view.beside !== undefined && config.keys[view.beside] !== undefined).map((view) => config.keys[view.beside as string].now));
     const sub = (a: number[], b: number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
     const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -228,7 +263,8 @@ describe('the built dressing of the gate', () => {
     expect(cameras.length).toBeGreaterThan(1);
     for (const far of cameras) for (const [part, list] of points) {
       const inFrame = list.filter((p) => holds(far, p)).length;
-      expect(inFrame / list.length, `${part}: ${inFrame} of ${list.length} points in the frame of ${far.picture}`).toBeGreaterThan(0.1);
+      // The roof tree is a thing of the layout: its place is the layout's and is held by the test of its cylinder above, and most of its crown stands over the top of a frame that holds the door. It is asked to be in the frame; the dressing, whose places the bake chooses, is asked for a tenth of its points there.
+      expect(inFrame / list.length, `${part}: ${inFrame} of ${list.length} points in the frame of ${far.picture}`).toBeGreaterThan(part === treePart ? 0 : TENTH);
     }
   });
 });
