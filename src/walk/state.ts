@@ -5,10 +5,11 @@ import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
+import { walkerOnWater, WALKER_SLOT } from './marks.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
-import { floorUnder, headOf, headUnder, stepOf } from './steps.ts';
+import { floorUnder, headOf, headUnder, isStepCue, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
@@ -150,6 +151,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
     if (names.has(s.name)) throw new Error(`The walk: two systems are named \`${s.name}\`.`);
     names.add(s.name);
   }
+  if (names.has(WALKER_SLOT)) throw new Error(`The walk: a system is named \`${WALKER_SLOT}\`, which is the walk's own slot (./marks.ts).`);
   const ground: Ground = { floors: [], solids: [], waters: [], places: [] };
   for (const s of systems) {
     const g = s.ground?.(sources);
@@ -603,13 +605,21 @@ export function makeState(world: World, seed: number, preset: string): WorldStat
     walker = walkerAt({ p: at, yawDeg: rig.yawDeg });
     slots = slotsWith(walker);
   }
+  // His mark on the water, where he is made standing in one (./marks.ts): he was put there, and moved nowhere.
+  const mark = walker.waterYM === null ? null : walkerOnWater(world, walker, movingOf(world, { tick: 0, seed, preset, walker, slots }).flatMap((m) => m.moving.floors), null, EPS_M);
+  if (mark) slots = { ...slots, [WALKER_SLOT]: mark };
   return { tick: 0, seed, preset, walker, slots };
 }
 
 /** The cues that a step of the table sets off, each with the row that names it (./rowcues.test.ts reads it). */
-export const cuesOfStep = (world: World, r: StepResult, met?: string): { cue: string; from: string }[] => cuesOf(world, r, met);
+export const cuesOfStep = (world: World, r: StepResult, met?: string, onNamedGround = false): { cue: string; from: string }[] => cuesOf(world, r, met, onNamedGround);
 
-function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from: string }[] {
+/**
+ * `onNamedGround`: the floor under his feet names its ground kind (./contract.ts, Floor.ground). Then the act
+ * gives no step cue of its own: the walk gives his steps on such a floor (./steps.ts), and a step sounds once.
+ * On a floor that names no kind the act's step cue is the one there is, and it is given.
+ */
+function cuesOf(world: World, r: StepResult, met?: string, onNamedGround = false): { cue: string; from: string }[] {
   const ix = indexOf(world);
   const out: { cue: string; from: string }[] = [];
   const row = r.act === undefined ? undefined : ix.acts.get(r.act);
@@ -619,7 +629,7 @@ function cuesOf(world: World, r: StepResult, met?: string): { cue: string; from:
   // among those the act set off, and never a row of that name that another act sets off.
   const setOff = row ? [...(ix.mechanismsBy.get(row.id) ?? [])] : [];
   if (r.ok && row) {
-    for (const cue of row.cues ?? []) out.push({ cue, from: row.id });
+    for (const cue of row.cues ?? []) if (!(onNamedGround && isStepCue(world, cue))) out.push({ cue, from: row.id });
     // A beat marked `cuesLater` gives nothing here: it begins at a moment of the creature's, and the creature's own code gives its cues then.
     for (const b of ix.beatsByAct.get(row.id) ?? []) if (!b.cuesLater) for (const cue of b.cues ?? []) out.push({ cue, from: `${b.creature}/${b.does}` });
   }
@@ -702,6 +712,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // The ground his own moving covered in this tick, and the floor it ended on: his steps are counted from them (./steps.ts).
   const coveredM = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const underFoot = floorUnder(floors, to[0], to[1], y, EPS_M);
+  // Whether that floor names its ground kind: an act of this tick gives its step cue only where it names none (cuesOf).
+  const named = underFoot?.ground !== undefined;
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
@@ -713,7 +725,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       table = r.walker;
       walkedIn = true;
       for (const event of r.events) events.push({ kind: 'table', act: going.id, event });
-      for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
+      for (const c of cuesOf(world, r, undefined, named)) events.push({ kind: 'cue', ...c, p: [to[0], y, to[1]] });
     } else if (!goingOf(world, table, before.walker.feet, before.walker.stoodAt, { eyesYM: before.walker.head.p[1], waterYM: before.walker.waterYM })) {
       // Said once, as he comes there: the table holds the way shut (a thing he must carry is not with him).
       events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
@@ -736,7 +748,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
         if (r.ok) table = r.walker;
         else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
         for (const event of r.events) events.push({ kind: 'table', ...(r.act === undefined ? {} : { act: r.act }), event });
-        for (const c of cuesOf(world, r, where?.met)) events.push({ kind: 'cue', ...c, ...(where?.p ? { p: where.p } : {}) });
+        for (const c of cuesOf(world, r, where?.met, named)) events.push({ kind: 'cue', ...c, ...(where?.p ? { p: where.p } : {}) });
         return r;
       },
       setBack(by: string): boolean {
@@ -800,7 +812,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
         if (r && danger) {
           table = r.walker;
           for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
-          for (const c of cuesOf(world, r)) events.push({ kind: 'cue', ...c, p: point });
+          for (const c of cuesOf(world, r, undefined, named)) events.push({ kind: 'cue', ...c, p: point });
         } else {
           for (const cue of row.cues) events.push({ kind: 'cue', cue, from: row.id, p: point });
         }
@@ -835,6 +847,13 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     const head = headOf(world, before.walker.headUnder === true, at);
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
+  }
+  // 7. His mark on the water (./marks.ts): the walk's own slot, there only while his body cuts a water's surface.
+  // It is read from him as he stands now and from his own moving in this tick; a set-back put him where he stands.
+  if (state.walker.waterYM !== null) {
+    const putBack = events.some((e) => e.kind === 'setBack');
+    const mark = walkerOnWater(world, state.walker, (putBack ? movingOf(world, state) : now).flatMap((m) => m.moving.floors), putBack ? null : [to[0] - from[0], to[1] - from[1]], EPS_M);
+    if (mark) state = { ...state, slots: { ...state.slots, [WALKER_SLOT]: mark } };
   }
   return { state, events };
 }

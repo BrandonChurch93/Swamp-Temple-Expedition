@@ -534,3 +534,68 @@ export function unseenFaults(
   if (left !== u.trianglesBefore - u.gone) faults.push(`the stone has ${left} triangles, the thinning left ${u.trianglesBefore - u.gone}.`);
   return faults;
 }
+
+/** What the bake recorded of the height sheet that lies beside a tier's file (`heightSheet` of the tier's record). */
+export interface SheetRecord { file: string; material: string; sizePx: number; bytes: number; sha256: string; depthM: number; pitShadeUnder: number }
+
+/**
+ * What is wrong with the height sheets of the stone that lie beside the files. Every tier's record names one,
+ * beside its model's file and under the model file's name with `ending` in place of the model's own ending, of
+ * the stone's material, as many pixels a side as the tier's maps. The file is the one recorded (length and
+ * sha256), no larger than the site may ship, and a PNG of one grey channel of 8 bits of that side. The table
+ * names it under `mapsByFile`, by the model file's last name and the stone's material name, with its side and
+ * its bytes, and names no sheet under `maps`: a sheet named there is drawn on the files of every tier, and
+ * each tier has an unwrap of its own.
+ */
+export function sheetFaults(
+  table: { maps?: unknown; mapsByFile?: unknown; tiers: Record<string, (TierRecord & { heightSheet?: SheetRecord }) | undefined> },
+  tiers: readonly string[],
+  stone: string,
+  ending: string,
+  hostedFileMaxMb: number,
+  /** The bytes of a file of the repo by its path from the root, with their sha256, or null where none lies there. */
+  read: (file: string) => { bytes: Uint8Array; sha256: string } | null,
+): string[] {
+  const faults: string[] = [];
+  const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
+  const folder = (file: string): string => file.slice(0, file.lastIndexOf('/') + 1);
+  const rows = (typeof table.mapsByFile === 'object' && table.mapsByFile !== null ? table.mapsByFile : {}) as Record<string, Record<string, { height?: unknown; sizePx?: unknown; bytes?: { height?: unknown }; reads?: unknown } | undefined> | undefined>;
+  if (typeof table.maps !== 'object' || table.maps === null || Object.keys(table.maps).length > 0) faults.push('the table names a sheet under `maps`: it would be drawn on the files of every tier, and each has an unwrap of its own.');
+  const named = new Set<string>();
+  for (const tier of tiers) {
+    const r = table.tiers[tier];
+    if (!r) continue;
+    const sheet = r.heightSheet;
+    if (!sheet) { faults.push(`the record of "${tier}" names no height sheet.`); continue; }
+    named.add(last(r.file));
+    const stem = r.file.slice(0, r.file.lastIndexOf('.'));
+    if (sheet.file !== stem + ending) faults.push(`the height sheet of "${tier}" is ${sheet.file}, not its model's name with ${ending}.`);
+    if (folder(sheet.file) !== folder(r.file)) faults.push(`the height sheet of "${tier}" does not lie beside its model.`);
+    if (sheet.material !== stone) faults.push(`the height sheet of "${tier}" is of "${sheet.material}", not of the stone.`);
+    if (sheet.sizePx !== r.mapSize) faults.push(`the height sheet of "${tier}" is recorded ${sheet.sizePx} px a side, the tier's maps are ${r.mapSize}.`);
+    if (!(sheet.depthM > 0)) faults.push(`the height sheet of "${tier}" records no depth for its 0.`);
+    const got = read(sheet.file);
+    if (!got) faults.push(`the height sheet of "${tier}" does not lie at ${sheet.file}.`);
+    else {
+      const b = got.bytes;
+      if (b.length !== sheet.bytes) faults.push(`the height sheet of "${tier}" has ${b.length} bytes, its record ${sheet.bytes}.`);
+      if (got.sha256 !== sheet.sha256) faults.push(`the height sheet of "${tier}" is not the file of its record (sha256).`);
+      if (b.length > hostedFileMaxMb * 1024 * 1024) faults.push(`the height sheet of "${tier}" is over the size the site ships.`);
+      const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+      const png = b.length > 26 && view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a && view.getUint32(12) === 0x49484452;
+      if (!png) faults.push(`the height sheet of "${tier}" is no PNG.`);
+      else {
+        if (view.getUint32(16) !== sheet.sizePx || view.getUint32(20) !== sheet.sizePx) faults.push(`the height sheet of "${tier}" is ${view.getUint32(16)} by ${view.getUint32(20)} px, its record says ${sheet.sizePx} a side.`);
+        if (view.getUint8(24) !== 8 || view.getUint8(25) !== 0) faults.push(`the height sheet of "${tier}" is not one grey channel of 8 bits.`);
+      }
+    }
+    const row = rows[last(r.file)]?.[stone];
+    if (!row) { faults.push(`the table names no height sheet for the stone of ${last(r.file)} under \`mapsByFile\`.`); continue; }
+    if (row.height !== last(sheet.file)) faults.push(`the table names ${JSON.stringify(row.height)} as the height sheet of ${last(r.file)}, its record ${last(sheet.file)}.`);
+    if (row.sizePx !== sheet.sizePx || row.bytes?.height !== sheet.bytes) faults.push(`the table's row for the height sheet of ${last(r.file)} has another side or other bytes than its record.`);
+    if (typeof row.reads !== 'string' || row.reads.length === 0) faults.push(`the table's row for the height sheet of ${last(r.file)} does not say how it reads.`);
+    for (const material of Object.keys(rows[last(r.file)] ?? {})) if (material !== stone) faults.push(`the table names sheets for "${material}" of ${last(r.file)}: the stone alone has one.`);
+  }
+  for (const file of Object.keys(rows)) if (!named.has(file)) faults.push(`the table names sheets for ${file}, which is no file of a tier.`);
+  return faults;
+}
