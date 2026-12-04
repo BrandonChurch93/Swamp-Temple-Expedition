@@ -10,8 +10,8 @@
  "topUp01": 0.8,
  "trunks": 220,
  "seed": 1936,
- "coverMean01": 0.2536,
- "coverMax01": 0.9116,
- "bytes": 674288,
- "sha256": "bfed3e80495979610a9a1c201124c6667fcac0c7a4d640dc3cde390550cea8ec"
+ "coverMean01": 0.191,
+ "coverMax01": 0.9982,
+ "bytes": 1714522,
+ "sha256": "3a30a9b72962c5339a1064ad3946ec2cb8d41315a787323c418f5af7de3b25f3"
 }
