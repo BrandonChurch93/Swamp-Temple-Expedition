@@ -229,8 +229,8 @@ else {
 #endif
 `;
 
-// A thin surface (a leaf) lets through a share of the light that falls on its far face: the sun where no shadow lies on
-// it, and the soft light of what stands around. Nothing is added that no light gives.
+// A thin surface (a leaf, a web) lets through a share of the light that falls on its far face: the sun where no shadow
+// lies on it, the cone of each opening of the inside, and the soft light of what stands around. Nothing is added that no light gives.
 const THROUGH = /* glsl */ `
 if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
   vec3 sfBack = -geometryNormal;
@@ -241,11 +241,22 @@ if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfSheet.w > 0.0) {
     #endif
     reflectedLight.directDiffuse += uSfSheet.w * sfLit * directionalLights[0].color * BRDF_Lambert(material.diffuseColor);
   #endif
+  #if NUM_SPOT_LIGHTS > 0
+    // Inside, the light of an opening falls as a cone: a thin sheet between the cone and the eye lets its share through too.
+    IncidentLight sfCone;
+    for (int sfI = 0; sfI < NUM_SPOT_LIGHTS; sfI++) {
+      getSpotLightInfo(spotLights[sfI], geometryPosition, sfCone);
+      if (sfCone.visible) reflectedLight.directDiffuse += uSfSheet.w * max(dot(sfBack, sfCone.direction), 0.0) * sfCone.color * BRDF_Lambert(material.diffuseColor);
+    }
+  #endif
   #if defined(USE_ENVMAP) && defined(STANDARD)
     reflectedLight.indirectDiffuse += uSfSheet.w * getIBLIrradiance(sfBack) * RECIPROCAL_PI * material.diffuseColor;
   #endif
 }
 `;
+
+/** The lines of the shader that let light through a thin sheet: the sun, the cones of the inside's openings, and what stands around. */
+export const throughLines: string = THROUGH;
 
 // The rim: where a surface with a fuzz (bark, moss, a vine) is seen against the sun, the sunlight that falls on it
 // catches its edge. It is the sun's own light, under the sun's own shadow: where no sun falls there is no rim.

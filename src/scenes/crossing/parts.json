@@ -213,13 +213,19 @@
       "id": "crossing.climb",
       "name": "The way of steps down off the broken end into the water (not in the layout: the walk needs it)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-climb.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "2351142f",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     }
   ]

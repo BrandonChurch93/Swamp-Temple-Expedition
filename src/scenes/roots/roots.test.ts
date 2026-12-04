@@ -59,7 +59,7 @@ const greyAt = (w: World = world, slot?: GoneSlot): DrawList => greyOf(drawing.d
 /** The made things of the layout that a state has taken away: those the grey drawing of that state no longer holds. */
 const takenAt = (w: World = world, slot?: GoneSlot): string[] => madeThings.filter((part) => !standInsOf(grey.draw(slot, 0, w)).some((u) => u.part === part));
 /** A drawing as a list of parts reads it: each made shape as one grey thing under its part's id. */
-const asParts = (list: DrawList): DrawList => { const one = standInsOf(list)[0]; return list.map((t) => (t.is === 'model' ? { ...one, part: t.part } : t)); };
+const asParts = (list: DrawList): DrawList => { const one = standInsOf(list)[0] ?? standInsOf(grey.draw(undefined, 0, world))[0]; return list.map((t) => (t.is === 'model' ? { ...one, part: t.part } : t)); };
 
 // THE WEBS UNDER EITHER WIDTH. A stand-in to the wall stands only where world/layout.json leaves a gap between the
 // held webs and the wall beside them: the gap is read from the layout by code, and where the webs reach from wall
@@ -189,8 +189,13 @@ describe('the hall of roots, drawn', () => {
     expect(builtFaults(withBuilt((row) => ({ ...row, state: asked.parts[0].state })))).not.toEqual([]);
     expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), files: [drawFile] } })))).not.toEqual([]);
     expect(builtFaults(withBuilt((row) => ({ ...row, madeOf: { ...(row.madeOf as object), script: {} } })))).not.toEqual([]);
+    // A broken copy: a row that reads built and the bake made no file of it. While a row of the file is still a
+    // stand-in's, that row read as built; once every row is a made file's, a row more, of a part no bake made.
     const greyRow = sifted.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
-    expect(builtFaults(sifted.parts.map((row, i) => (i === greyRow ? { ...row, state: partsConfig.states.built } : row)))).not.toEqual([]);
+    const readBuilt = greyRow >= 0
+      ? sifted.parts.map((row, i) => (i === greyRow ? { ...row, state: partsConfig.states.built } : row))
+      : [...sifted.parts, { ...sifted.parts[firstBuilt], id: `${sifted.parts[firstBuilt].id}-never-made`, state: partsConfig.states.built }];
+    expect(builtFaults(readBuilt)).not.toEqual([]);
     // The rows as they began: a built row with the state and the making of the row the layout asks for.
     sifted.parts = sifted.parts.map((row) => { const began = asked.parts.find((r) => r.id === row.id); return began && handedIn.some((r) => r.part === row.id) ? { ...row, state: began.state, madeOf: began.madeOf } as typeof row : row; });
     expect(partsFaults(sources, UNIT, sifted, list, own)).toEqual([]);
@@ -240,7 +245,8 @@ describe('the hall of roots, drawn', () => {
       expect(naming(listFaults(UNIT, [[]]), ended)).toEqual([]);
       expect(naming(listFaults(UNIT, [[]]), live)).toEqual(live);
       // A broken copy: the drawing with a stand-in that carries an ended part's id. Ended and drawn is the fault.
-      const one = list.find((thing) => thing.is === 'standin');
+      // The stand-in is the page's own where it draws one, and else one of the drawing with no made file.
+      const one = list.find((thing) => thing.is === 'standin') ?? grey.draw(undefined, 0, world).find((thing) => thing.is === 'standin');
       expect(one).toBeDefined();
       for (const id of ended) expect(naming(listFaults(UNIT, [[...list, { ...one!, part: id } as DrawList[number]]]), ended), id).toEqual([id]);
     }
