@@ -299,13 +299,16 @@
           "public/models/causeway/head-wrapped-in-roots.glb",
           "public/models/causeway/head-wrapped-in-roots.rough.glb",
           "public/models/causeway/head-wrapped-in-roots.preview.glb",
+          "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
+          "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
+          "public/models/causeway/head-wrapped-in-roots.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "7bff5bbb",
+          "commit": "d2603a61",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }

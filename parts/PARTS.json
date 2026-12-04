@@ -2502,7 +2502,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hero-bake",
-              "commit": "7bff5bbb",
+              "commit": "d2603a61",
               "path": "pipeline/blender/causeway/sample/sculpt_head.py"
             },
             "planned": null,
@@ -2511,23 +2511,35 @@
           "files": [
             {
               "path": "public/models/causeway/head-wrapped-in-roots.glb",
-              "sha256": "3e2431801a717951ffe5772e6e5d78188103fa16c5cea4a12bcfdb466a4ff602"
+              "sha256": "62a8167a74c50ca48627b2c9af0d8d775fe5f449e215d0e86cb74966c5ce0f7e"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-              "sha256": "be2c3adead3781210f8bf1b4e2596bff26a54c418a7c84eef117b08434f54fdf"
+              "sha256": "ed1b1325ff608dbc3129492d0d2c984708da7186b156f1840c739d9d8325ac37"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-              "sha256": "3de5646ce2508e849feb0054480cf859bbbd950a618c447599a704ef8da5ee49"
+              "sha256": "e3c8e72ac9ed7194eed419889840337651729b8a47132301e5151cf24e4eb102"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
+              "sha256": "e46733347e44294d4df1c558f419d71c322626987c32c7b6fd30566befac1ad4"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
+              "sha256": "552050717494209959cd52374db8ec4103d43b04047b7065d6a6c10d1664a383"
+            },
+            {
+              "path": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
+              "sha256": "7efedf160fd449fd7da7a7195f87f8a40f385331ca0a03902f358169e5daf963"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "b50917f0f157d6e217e8484a8d9fc1b4539b9b0d15b13adb7ba743e7acc20ea6"
+              "sha256": "d95778780efc0043b6e8a95288769acdb2860d945f797222ca7075542ef224ba"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "47c875ddaf5278e281363bad1cdc993e1c2a49dca85f29746706527fcf07546b"
+              "sha256": "95e1f58c56d578cf5286e09977ff12f557fc0656813150309ed44cba094056dc"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
