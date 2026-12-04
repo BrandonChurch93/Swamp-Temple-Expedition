@@ -989,7 +989,7 @@ def file_hide(file):
             if MASKS_IN_FILE in prim['attributes']:
                 acc, v = numbers(prim['attributes'][MASKS_IN_FILE])
                 row['masks'] = {'type': acc['type'], 'component': acc['componentType'], 'normalized': bool(acc.get('normalized')), 'count': acc['count'],
-                                'redMost': max(x[0] for x in v), 'greenLeast': min(x[1] for x in v), 'greenMost': max(x[1] for x in v), 'blueLeast': min(x[2] for x in v)}
+                                'redMost': max(x[0] for x in v), 'redOver': sum(1 for x in v if x[0] > 0), 'greenLeast': min(x[1] for x in v), 'greenMost': max(x[1] for x in v), 'blueLeast': min(x[2] for x in v)}
             rows.append(row)
     return rows
 
@@ -1271,7 +1271,7 @@ if out:
     json.dump({'skin': UNIT, 'skeleton': SK['name'], 'material': HELD['materials'],
                # The hide as the file holds it, read back from it: the attribute of the tone and that of the look's masks by their names in the file,
                # and for each material the tone's least and most and the most of the wet.
-               'hide': {'tone': HIDE['attribute'], 'masks': MASKS_IN_FILE, 'by': [{'material': row['material'], 'toneFrom': round(row['tone']['least'], 4), 'toneTo': round(row['tone']['most'], 4), 'wetMost': round(row['masks']['greenMost'], 4)} for row in HIDE_HELD]},
+               'hide': {'tone': HIDE['attribute'], 'masks': MASKS_IN_FILE, 'by': [{'material': row['material'], 'toneFrom': round(row['tone']['least'], 4), 'toneTo': round(row['tone']['most'], 4), 'wetMost': round(row['masks']['greenMost'], 4), 'mossShare': math.ceil(1e4 * row['masks']['redOver'] / row['points']) / 1e4} for row in HIDE_HELD]},
                'bones': [{'name': name, 'on': parent, 'head': rnd(head), 'tail': rnd(tail), 'rest': {'p': HELD['bones'][name]['p'], 'q': HELD['bones'][name]['q']}} for name, head, tail, parent in BONES],
                'afloat': {'noseUpM': round(REST['noseUp'], 4), 'pitchDeg': {name: round(math.degrees(a), 3) for name, a in zip(SPINE, REST['pitches'])}, 'jointsUpM': [round(u, 4) for u in REST['joints']], 'bones': bones_for_the_page(HELD['bones'], REST['pose']),
                           'waterOverMiddleM': round(MEET['waterY'], 4), 'dry': REST['byBone'], 'skinFollowsWithinM': round(apart, 6)}},
