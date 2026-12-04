@@ -10,7 +10,7 @@ import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { areaOf, buildOf, pointAt, stairsOf, type UnitBuild } from '../area.ts';
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
-import { ownParts, stairPart } from '../standins.ts';
+import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -54,22 +54,43 @@ function against(way: Way, points: ArrayLike<number>): { over: number; aside: nu
   return { over, aside };
 }
 
+/** What is wrong with the parts of a table: a way of steps it lacks, a part it names twice, a part that is neither a way of steps nor a thing the layout lays here. */
+function tableFaults(parts: string[], own: string[], laid: string[]): string[] {
+  return [
+    ...own.filter((part) => !parts.includes(part)).map((part) => `${part}: not in the table`),
+    ...parts.filter((part, i) => parts.indexOf(part) !== i).map((part) => `${part}: twice`),
+    ...parts.filter((part) => !own.includes(part) && !laid.includes(part)).map((part) => `${part}: no thing of this area`),
+  ];
+}
+
 describe('the built way down off the broken end', () => {
-  it('hands to the page the table the config names: every way of steps of the unit as a built file, and no stand-in of it', () => {
+  it('hands to the page the table the config names: every way of steps of the unit and the built things of its area as files, and no stand-in of them', () => {
     const drawTs = resolve(ROOT, 'src', 'scenes', UNIT, 'draw.ts');
     const tables = [...readFileSync(drawTs, 'utf8').matchAll(/from '([^']+\.json)'/g)].map((m) => resolve(drawTs, '..', m[1]));
     expect(tables).toEqual([resolve(ROOT, tablePath)]);
     expect(table.unit).toBe(UNIT);
-    expect(things.map((thing) => thing.part).sort()).toEqual(ownParts(sources, UNIT).sort());
+    // The table holds every way of steps, and beside them only things the layout lays in this area (the lead's note
+    // n2430, Dec 4, 2026, 7:35 AM MT, point 5: the grey stand-ins become built files one by one), each part once.
+    const parts = things.map((thing) => thing.part).sort();
+    const laid = stillStandIns(sources, UNIT).map((thing) => thing.part);
+    expect(tableFaults(parts, ownParts(sources, UNIT), laid)).toEqual([]);
+    // The broken copies: a table without a way of steps, one with a part twice, one with a part this area does not lay.
+    expect(tableFaults(parts.filter((part) => !ownParts(sources, UNIT).includes(part)), ownParts(sources, UNIT), laid)).not.toEqual([]);
+    expect(tableFaults([...parts, parts[0]], ownParts(sources, UNIT), laid)).not.toEqual([]);
+    expect(tableFaults([...parts, `${UNIT}.no-thing-of-the-layout`], ownParts(sources, UNIT), laid)).not.toEqual([]);
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing) => thing.is === 'model');
-    expect(models.map((thing) => thing.part).sort()).toEqual(ownParts(sources, UNIT).sort());
+    expect(models.map((thing) => thing.part).sort()).toEqual(parts);
     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
     expect(standInsOf(list).filter((thing) => models.some((model) => model.part === thing.part))).toEqual([]);
     // The sheets of a file are those of the table a unit names for the file's folder (src/world/maps.ts): the other table beside this one.
     const beside = Object.values(config.units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && unit.build.models !== tablePath && modelsFolder(unit.build.models) === modelsFolder(tablePath) ? [unit.build.models] : []));
     expect(beside.length).toBe(1);
     const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
+    // A material that wears no sheet (the bracket fungus: its colour is in its points) is one a part of that table wears too.
+    const bare = json<ModelTable>(beside[0]).parts.flatMap((part) => part.materials).filter((name) => !sheets.includes(name));
+    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name));
+    expect(unknown([...sheets, ...bare, 'a material of no table'])).toEqual(['a material of no table']);
     things.forEach((thing, i) => {
       const row = table.parts[i];
       expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
@@ -88,7 +109,7 @@ describe('the built way down off the broken end', () => {
       }
       const materials = (glb.json.materials ?? []).map((material) => material.name);
       expect(materials.sort(), thing.file).toEqual([...row.materials].sort());
-      expect(materials.filter((name) => !sheets.includes(name)), thing.file).toEqual([]);
+      expect(unknown(materials), thing.file).toEqual([]);
       expect(trianglesOf(glb).length / 9, thing.file).toBe(row.triangles);
     });
   });

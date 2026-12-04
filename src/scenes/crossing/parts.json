@@ -200,13 +200,19 @@
       "id": "crossing.trunk-behind-the-platform-left",
       "name": "Trunk behind the platform, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "d328ceec",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {

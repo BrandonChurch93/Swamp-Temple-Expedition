@@ -15,6 +15,18 @@
    ],
    "triangles": 612,
    "bytes": 35488
+  },
+  {
+   "part": "crossing.trunk-behind-the-platform-left",
+   "file": "crossing-trunk-behind-the-platform-left.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 54912,
+   "bytes": 3540392
   }
  ],
  "maps": {}
