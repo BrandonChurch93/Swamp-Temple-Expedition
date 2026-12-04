@@ -306,20 +306,22 @@ def limbs_and_moss(extra):
 def far_canopy():
     """A far canopy: leaf masses behind and beside the temple, beyond what the walker reaches, over or off every room."""
     Cn = G['farCanopy']; sh = B.shape(part_of('farCanopy'), Cn['material']); rng = rng_for('far canopy'); b = AREA['bounds']; V0, F0 = B.ico(Cn['icoSteps']); made = 0; tries = 0
-    # Open to the sun (look_builder's finding of Dec 3, 2026, 6:22 PM MT: one mass of leaf with no gap between the low
-    # sun behind the temple and the far end left the temple, the heads' place and the fog before them in shade, where
-    # LOOK's far end is its palest part). Rays go from places before the temple front, over this area and the area
-    # that lies before it, toward the layout's sun; a mass is laid only while the share of them that reach the sun
-    # past every mass stays at openToSun01 or more. Each mass counts as its plain round, without its lumps.
+    # Open to the sun (look_builder's finding of Dec 3, 2026, 6:22 and 6:32 PM MT: the look casts this file's shade by
+    # its triangles, and the low masses between the low sun behind the temple and the far end took about half of the
+    # far end's glow, where LOOK's far end is its palest part). Rays go from the low air (from the water up to
+    # clearAirM over the floor) of every outside area from this one out to the look sample's, toward the layout's sun;
+    # a mass is laid only while the share of them that pass every mass stays at openToSun01 or more. Each mass counts
+    # as a round as wide as its lumps can make it.
     sun = Vector(LAY['sun']['on_arrival']['direction_to_sun']).normalized(); nx, ny, nz_ = Cn['sunSamples']
-    lit = [AREA] + [a for a in OUTSIDE if a['bounds']['min'][2] == b['max'][2]]
-    z0, z1 = max(k['z1'] for k in BLOCKS), max(a['bounds']['max'][2] for a in lit); y0, y1 = WATER_Y, max(k['y1'] for k in BLOCKS)
-    rays = [Vector((b['min'][0] + (b['max'][0] - b['min'][0]) * (i + 0.5) / nx, y0 + (y1 - y0) * (j + 0.5) / ny, z0 + (z1 - z0) * (k + 0.5) / nz_)) for i in range(nx) for j in range(ny) for k in range(nz_)]
+    sample = [a for a in LAY['areas'] if CFG['units'].get(a.get('unit'), {}).get('lookSample')][0]
+    lit = [a for a in OUTSIDE if a['bounds']['max'][2] <= sample['bounds']['max'][2]]
+    rays = [(a['bounds']['min'][0] + (a['bounds']['max'][0] - a['bounds']['min'][0]) * (i + 0.5) / nx, WATER_Y + (FLOOR_Y + Cn['clearAirM'] - WATER_Y) * (j + 0.5) / ny,
+             a['bounds']['min'][2] + (a['bounds']['max'][2] - a['bounds']['min'][2]) * (k + 0.5) / nz_) for a in lit for i in range(nx) for j in range(ny) for k in range(nz_)]
     def shades(x, y, z, R, sq):
-        hit = set()
+        hit = set(); R = R * (1 + Cn['lump'] + Cn['ragged']); dx, dy, dz = sun.x / R, sun.y / (R * sq), sun.z / R; dd = dx * dx + dy * dy + dz * dz
         for n, p in enumerate(rays):
-            o = Vector(((p.x - x) / R, (p.y - y) / (R * sq), (p.z - z) / R)); d = Vector((sun.x / R, sun.y / (R * sq), sun.z / R))
-            bq = o.dot(d); disc = bq * bq - d.dot(d) * (o.dot(o) - 1)
+            ox, oy, oz = (p[0] - x) / R, (p[1] - y) / (R * sq), (p[2] - z) / R
+            bq = ox * dx + oy * dy + oz * dz; disc = bq * bq - dd * (ox * ox + oy * oy + oz * oz - 1)
             if disc > 0 and -bq + math.sqrt(disc) > 0: hit.add(n)
         return hit
     shaded = set(); most = (1 - Cn['openToSun01']) * len(rays)
