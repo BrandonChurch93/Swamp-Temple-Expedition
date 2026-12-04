@@ -589,7 +589,7 @@
   "note": "Leaves and twigs on the floor, by eye beside S07: so many flat pieces a square metre of the floor at the walls, a share of that on the middle line, each a lozenge of two triangles lying a little over the slabs, two edges curled up. The material name is a working name of the build, not ruled.",
   "material": "Leaf litter",
   "perSquareM": 30,
-  "middleShare01": 0.1,
+  "middleShare01": 0.2,
   "pieceM": [
    0.05,
    0.13
@@ -604,7 +604,51 @@
   ],
   "curlM": 0.006,
   "gatherPower": 1.6,
-  "take12Note": "Take 12 (the lead's eye, note n2000: the flecks read as paper scraps): a piece is a leaf of six corners, pointed at both ends, smaller (pieceM was [0.08, 0.2]), lying whole on one stone of the paving as that stone is laid (before: over the floor's box, so that it hung in the air over a stone that stood back), flatter (overFloorM was [0.004, 0.012], curlM 0.012), and gathered at the walls (middleShare01 was 0.25; gatherPower how sharply the count falls toward the middle line)."
+  "take12Note": "Take 12 (the lead's eye, note n2000: the flecks read as paper scraps): a piece is a leaf of six corners, pointed at both ends, smaller (pieceM was [0.08, 0.2]), lying whole on one stone of the paving as that stone is laid (before: over the floor's box, so that it hung in the air over a stone that stood back), flatter (overFloorM was [0.004, 0.012], curlM 0.012), and gathered at the walls (middleShare01 was 0.25; gatherPower how sharply the count falls toward the middle line).",
+  "take32Note": "Take 32 (the lead's ruling of note n2380, Dec 4, 2026, 5:01 AM MT, point 3; the inventory's floor row reads \"Floor of wet slabs with puddles, leaves and twigs\"): more litter at the roots' feet, where the paving of take 30 was nearly clean beside S07 (`feet`: so many more leaves a square metre at the foot of the thick hanging roots and of the strands down the walls, thinning over reachM from where they stand; the places are the layout's root solids and the strands' own runs, so both sets lie the same); twigs (`twigs`: thin bent sticks of a few sides lying on one stone each, some forked, gathered as the leaves are); a little more on the middle line (middleShare01 was 0.1); and the floor under the gap's patch kept bare (`bare`: addendum 014, rule 1, x -0.1 to 0.8, z -17.2 to -16.7; no piece reaches into it). The wet and the shine of the floor are the look's and the light's.",
+  "feet": {
+   "roots": [
+    "Hanging roots, thick, near left",
+    "Hanging roots, thick, right (over the murals)"
+   ],
+   "strandDepthM": 0.6,
+   "perSquareM": 70,
+   "reachM": 0.5
+  },
+  "twigs": {
+   "perSquareM": 5,
+   "lengthM": [
+    0.1,
+    0.36
+   ],
+   "radiusM": [
+    0.0025,
+    0.006
+   ],
+   "tip01": 0.55,
+   "bendOfLength": 0.12,
+   "sides": 4,
+   "forkShare01": 0.4,
+   "forkOfLength": [
+    0.3,
+    0.55
+   ],
+   "forkTurn": [
+    0.5,
+    0.95
+   ]
+  },
+  "bare": {
+   "min": [
+    -0.1,
+    -17.2
+   ],
+   "max": [
+    0.8,
+    -16.7
+   ],
+   "marginM": 0.03
+  }
  },
  "webs": {
   "note": "The webs of the hall (world/inventory.json, area 6: one mass across the far end with about 20 dead leaves caught in it, grey-white; addendum 009, rule 4: the thick sheet in the middle stays 3 to 4 m wide, thinner sheets and anchor strands run from its edges to both walls). By eye beside S07: gauze in layers, torn, and threads from its rim to the walls, up and to the floor. Every number is the build's own starting number, tuned by the still beside S07. The mass is built whole, as it hangs before any hand has cut it; the cut is the unit's system's.",
@@ -1229,7 +1273,8 @@
    "cushionSides": 3,
    "webCellTimes": 2,
    "mushroomSides": 6,
-   "mushroomRings": 1
+   "mushroomRings": 1,
+   "twigSides": 3
   },
   "film": {
    "sidesByRadiusM": [

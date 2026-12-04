@@ -450,25 +450,87 @@ def build_wall_strands():
             strand(rng.uniform(*G.get('clingRadiusM', W['thinRadiusM'])), W['thinSides'] if 'clingRadiusM' not in G else 5, rng.uniform(min(z0, z1), max(z0, z1)), foot, 0.0, rng.uniform(0.05, 0.3) if 'endsUpM' in G else None)
     return facts
 
+def feet_boxes():
+    """Where the roots' feet stand on the floor, seen from above, by the layout and the shapes' own numbers alone (so every set has the same):
+    the thick hanging roots' solids that reach the floor, and the runs of the strands down the walls and at the piers, so deep from the face they hang on."""
+    K = SH['litter']['feet']; solids = {s['name']: s for s in AREA['solids']}; out = []
+    for name in K['roots']: lo, hi = box_of(solids[name]); out.append((lo[0], lo[2], hi[0], hi[2]))
+    for G in SH.get('wallStrands', {}).get('groups', []):
+        s = solids[G['at']]; lo, hi = box_of(s); inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]
+        z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2])
+        out.append((min(face, face + inward * K['strandDepthM']), min(z0, z1), max(face, face + inward * K['strandDepthM']), max(z0, z1)))
+    return out
+
 def build_litter():
     """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): leaves of six corners
-    lying on the floor, thicker toward the walls and thin on the middle line the walker takes. They stop nobody and are no solid of the layout."""
-    K = SH['litter']; n = 0
+    and thin bent twigs lying on the floor, thicker toward the walls, thickest at the roots' feet, thin on the middle line the walker takes, and none
+    under the gap's patch (addendum 014, rule 1). They stop nobody and are no solid of the layout."""
+    K = SH['litter']; n = 0; at_feet = 0; twigs = 0; feet = feet_boxes() if 'feet' in K else []; bare = K.get('bare')
+    def lies(x, z, half):
+        """The stone of the paving a piece lies whole on, as that stone is laid; none where it would reach under the gap's patch."""
+        if bare and bare['min'][0] - half - bare['marginM'] < x < bare['max'][0] + half + bare['marginM'] and bare['min'][1] - half - bare['marginM'] < z < bare['max'][1] + half + bare['marginM']: return None
+        return next((b for b in PAVING if b[0][0] + half < x < b[1][0] - half and b[0][2] + half < z < b[1][2] - half), None)
+    def near_feet(x, z):
+        d = min((math.hypot(max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1)) for x0, z0, x1, z1 in feet), default=None)
+        return 0.0 if d is None else math.exp(-(d / K['feet']['reachM']) ** 2)
     for s in AREA['solids']:
         if s['kind'] != 'floor': continue
         lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
-        for _ in range(round(K['perSquareM'] * (hi[0] - lo[0]) * (hi[2] - lo[2]))):
-            x, z = rng.uniform(lo[0], hi[0]), rng.uniform(lo[2], hi[2])
-            if rng.random() > lerp(K['middleShare01'], 1.0, (abs(x - mid) / half) ** K['gatherPower']): continue
+        area = (hi[0] - lo[0]) * (hi[2] - lo[2]); spread = lambda x: lerp(K['middleShare01'], 1.0, (abs(x - mid) / half) ** K['gatherPower'])
+        def leaf(x, z, rng):
             L = rng.uniform(*K['pieceM']); W = L * rng.uniform(*K['widthOfLength']); t = rng.uniform(0, 2 * math.pi); curl = rng.uniform(0, K['curlM']); over = rng.uniform(*K['overFloorM'])
-            on = next((b for b in PAVING if b[0][0] + L / 2 < x < b[1][0] - L / 2 and b[0][2] + L / 2 < z < b[1][2] - L / 2), None)   # it lies whole on one stone of the paving, as that stone is laid
-            if on is None: continue
+            on = lies(x, z, L / 2)
+            if on is None: return 0
             y = on[1][1] + over; ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2
             # a leaf: pointed at both ends, widest before its middle, its rim curled up a little; a fan of four triangles round its stalk end
             sh.add([(x - ux, y, z - uz), (x - ux * 0.25 + vx, y + curl, z - uz * 0.25 + vz), (x + ux * 0.45 + vx * 0.7, y + curl, z + uz * 0.45 + vz * 0.7), (x + ux, y + curl * 0.5, z + uz),
                     (x + ux * 0.45 - vx * 0.7, y + curl, z + uz * 0.45 - vz * 0.7), (x - ux * 0.25 - vx, y + curl, z - uz * 0.25 - vz)],
-                   [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); n += 1
-    return {'pieces': n}
+                   [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], [(0.0, 0.5), (0.4, 0.0), (0.7, 0.15), (1.0, 0.5), (0.7, 0.85), (0.4, 1.0)]); return 1
+        for _ in range(round(K['perSquareM'] * area)):
+            x, z = rng.uniform(lo[0], hi[0]), rng.uniform(lo[2], hi[2])
+            if rng.random() > spread(x): continue
+            n += leaf(x, z, rng)
+        if feet:
+            f_rng = rng_for(s['name'] + ':litter:feet')
+            for _ in range(round(K['feet']['perSquareM'] * area)):
+                x, z = f_rng.uniform(lo[0], hi[0]), f_rng.uniform(lo[2], hi[2])
+                if f_rng.random() > near_feet(x, z): continue
+                made = leaf(x, z, f_rng); n += made; at_feet += made
+        if 'twigs' in K:
+            T = K['twigs']; t_rng = rng_for(s['name'] + ':litter:twigs'); S = TIER.get('twigSides', T['sides']); piers = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]
+            def stick(pts, r0, r1):
+                """A thin stick along its points, closed at both ends, lying on the floor."""
+                V, F, UV = [], [], []
+                for i, p in enumerate(pts):
+                    p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized(); u = d.cross(Vector((0, 1, 0))).normalized(); v = u.cross(d); r = lerp(r0, r1, i / (len(pts) - 1))
+                    for k in range(S):
+                        a = 2 * math.pi * (k + 0.5) / S; V.append(tuple(p + (u * math.cos(a) + v * math.sin(a)) * r)); UV.append((k / S, i / (len(pts) - 1)))
+                for i in range(len(pts) - 1):
+                    for k in range(S):
+                        a, b = i * S + k, i * S + (k + 1) % S; F.append([a, a + S, b + S, b])
+                last = (len(pts) - 1) * S
+                V.append(tuple(pts[0])); UV.append((0.5, 0.0)); F += [[(k + 1) % S, len(V) - 1, k] for k in range(S)]
+                V.append(tuple(pts[-1])); UV.append((0.5, 1.0)); F += [[last + k, len(V) - 1, last + (k + 1) % S] for k in range(S)]
+                sh.add(V, F, UV)
+            for _ in range(round(T['perSquareM'] * area)):
+                x, z = t_rng.uniform(lo[0], hi[0]), t_rng.uniform(lo[2], hi[2]); keep = t_rng.random()
+                L = t_rng.uniform(*T['lengthM']); r = t_rng.uniform(*T['radiusM']); t = t_rng.uniform(0, 2 * math.pi); bend = t_rng.uniform(-1, 1) * T['bendOfLength'] * L
+                fork = t_rng.random() < T['forkShare01']; fl = L * t_rng.uniform(*T['forkOfLength']); ft = t + t_rng.choice((-1, 1)) * t_rng.uniform(*T['forkTurn']); fa = t_rng.uniform(0.35, 0.65)
+                if keep > max(spread(x), near_feet(x, z)): continue
+                # a twig may lie across a joint: it rests on the highest stone under it, and stays clear of the gap's patch, the walls and the piers
+                ux, uz = math.cos(t), math.sin(t); flat = [(x - ux * L / 2, z - uz * L / 2), (x - uz * bend, z + ux * bend), (x + ux * L / 2, z + uz * L / 2)]
+                fx, fz = lerp(flat[1][0], flat[2][0], fa), lerp(flat[1][1], flat[2][1], fa); tip = (fx + math.cos(ft) * fl, fz + math.sin(ft) * fl)
+                ends = flat + ([tip] if fork else [])
+                if any(not (lo[0] + r < px < hi[0] - r and lo[2] + r < pz < hi[2] - r) or any(b0[0] < px < b1[0] and b0[2] < pz < b1[2] for b0, b1 in piers) for px, pz in ends): continue
+                if bare and any(bare['min'][0] - bare['marginM'] < px < bare['max'][0] + bare['marginM'] and bare['min'][1] - bare['marginM'] < pz < bare['max'][1] + bare['marginM']
+                                for e0, e1 in zip(ends, ends[1:] + [ends[1]]) for k in range(9) for px, pz in [(lerp(e0[0], e1[0], k / 8), lerp(e0[1], e1[1], k / 8))]): continue
+                tops = [b[1][1] for px, pz in ends for b in PAVING if b[0][0] <= px <= b[1][0] and b[0][2] <= pz <= b[1][2]]
+                if not tops: continue
+                y = max(tops) + r * 0.85; pts = [(px, y, pz) for px, pz in flat]
+                stick(pts, r, r * T['tip01']); twigs += 1
+                if fork:
+                    fr = r * lerp(1.0, T['tip01'], 0.5 + fa / 2); stick([(fx, y, fz), (tip[0], y, tip[1])], fr * 0.8, fr * 0.45)
+    return {'pieces': n, 'leavesAtTheFeet': at_feet, 'twigs': twigs, 'feet': [[round(v, 3) for v in f] for f in feet]}
 
 def gauze(nu, nv, over, place):
     """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
