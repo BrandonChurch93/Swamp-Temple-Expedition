@@ -66,24 +66,50 @@ describe('the cameras of the judged views', () => {
   });
 });
 
-describe('the stills of the look sample', () => {
+describe('the stills that sit beside a picture', () => {
   const copy = (value) => JSON.parse(JSON.stringify(value));
+  const names = Object.keys(CONFIG.views);
+  const besideOf = (view) => CONFIG.views[view].beside;
 
-  it('are the views of the unit the config marks as the look sample, and no other: their stills draw no hands and no tools', () => {
-    const marked = Object.keys(CONFIG.units).filter((unit) => CONFIG.units[unit].lookSample === true);
-    expect(marked.length).toBe(1);
+  it('are the views whose `beside` names a key of the config, and no other: their stills draw no hands, no tools and no messages; a view beside none and the film keep them', () => {
     const { handsLeftOut } = viewCameras(CONFIG, LAYOUT);
-    // kit/04-LOOK.md, 4. The lens and camera: the unit's test view and its view beside the look pick, taken at one tick.
-    expect(handsLeftOut).toEqual([`${marked[0]}.test`, `${marked[0]}.look`]);
-    for (const view of handsLeftOut) expect(CONFIG.views[view].unit).toBe(marked[0]);
-    // The mark alone decides: with no unit marked there is none, and with another unit marked its views are the ones.
-    const none = copy(CONFIG);
-    none.units[marked[0]].lookSample = false;
-    expect(viewCameras(none, LAYOUT).handsLeftOut).toEqual([]);
-    const other = Object.keys(CONFIG.units).find((unit) => unit !== marked[0] && Object.values(CONFIG.views).some((view) => view.unit === unit));
-    none.units[other].lookSample = true;
-    expect(viewCameras(none, LAYOUT).handsLeftOut).toEqual(Object.keys(CONFIG.views).filter((view) => CONFIG.views[view].unit === other));
-    expect(viewCameras(none, LAYOUT).handsLeftOut.length).toBeGreaterThan(0);
+    const beside = names.filter((view) => typeof besideOf(view) === 'string' && CONFIG.keys[besideOf(view)] !== undefined);
+    expect(handsLeftOut).toEqual(beside);
+    // The manager's words of Dec 3, 2026, 11:00 PM MT: the `<unit>.test` views whose beside names a picture, and
+    // the look sample's view beside the look pick; the stills beside none and the film are not among them.
+    const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
+    expect(handsLeftOut).toContain(`${sample}.look`);
+    expect(handsLeftOut.filter((view) => view !== `${sample}.look`).every((view) => view.endsWith('.test'))).toBe(true);
+    const none = names.filter((view) => besideOf(view) === 'none');
+    const film = names.filter((view) => besideOf(view) === undefined);
+    expect(none.length).toBeGreaterThan(0);
+    expect(film.length).toBeGreaterThan(0);
+    expect([...handsLeftOut, ...none, ...film].sort()).toEqual([...names].sort());
+    // Every one of them has its camera in the layout: the still is drawn from where its picture was.
+    const { cameras } = viewCameras(CONFIG, LAYOUT);
+    for (const view of handsLeftOut) expect(cameras[view], view).toBeDefined();
+    for (const view of none) expect(cameras[view], view).toBeUndefined();
+  });
+
+  it('are found by the view\'s own `beside` alone: no mark of a unit and no name of a view decides', () => {
+    const { handsLeftOut } = viewCameras(CONFIG, LAYOUT);
+    // The mark of the look sample decides nothing: with no unit marked, and with another one marked, the list is the same.
+    const unmarked = copy(CONFIG);
+    for (const unit of Object.values(unmarked.units)) unit.lookSample = false;
+    expect(viewCameras(unmarked, LAYOUT).handsLeftOut).toEqual(handsLeftOut);
+    // A view set beside none leaves the list, and a view beside none that is set beside a key joins it, whatever its name.
+    const [first] = handsLeftOut;
+    const lone = names.find((view) => besideOf(view) === 'none');
+    const turned = copy(CONFIG);
+    turned.views[lone].beside = besideOf(first);
+    turned.views[first].beside = 'none';
+    expect(viewCameras(turned, LAYOUT).handsLeftOut).toEqual(names.filter((view) => view === lone || (view !== first && handsLeftOut.includes(view))));
+    // A `beside` that names no key of the config, and a view with none, are not among them.
+    const unnamed = copy(CONFIG);
+    unnamed.views[first].beside = 'no key of the config';
+    delete unnamed.views[handsLeftOut[1]].beside;
+    expect(viewCameras(unnamed, LAYOUT).handsLeftOut).toEqual(handsLeftOut.slice(2));
+    expect(viewCameras({ ...copy(CONFIG), keys: {} }, LAYOUT).handsLeftOut).toEqual([]);
   });
 });
 

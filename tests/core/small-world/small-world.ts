@@ -79,7 +79,7 @@ export const VIEW_STATE = 'state';
 /**
  * The word of the address by which a test tells the seam that the small rig's slot is the slot of the walker's
  * hands and tools, as the site tells it of the hands' folder, and names the view whose still leaves them out, as
- * the build names the views of the look sample: `<view>`.
+ * the build names the views that sit beside a picture: `<view>`.
  */
 export const HANDS_OUT_OF = 'handsOutOf';
 

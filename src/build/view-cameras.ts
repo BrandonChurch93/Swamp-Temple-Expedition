@@ -21,7 +21,8 @@ const plain = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$
  * The cameras of the views that have one in the layout, by the view's name, and for each view whose words name
  * a key and that has none, why. A view whose camera is no camera of the layout (the walker's own stills, the
  * film) is in neither list. And the states of the views that name one, with why for a `state` that cannot be read.
- * And the views of the look-sample unit (`units.<unit>.lookSample` of the config), whose stills draw no hands.
+ * And the views whose still sits beside a picture (`views.<view>.beside` names a key of the config): their stills
+ * draw no hands, no tools and no messages. A view beside none, and a view with no `beside`, keeps them.
  */
 export function viewCameras(config: unknown, layout: unknown): ViewCameras {
   const cameras: Record<string, ViewCamera> = {};
@@ -31,11 +32,14 @@ export function viewCameras(config: unknown, layout: unknown): ViewCameras {
   const handsLeftOut: string[] = [];
   if (!isRecord(config)) return { cameras, without, states, statesWithout, handsLeftOut };
   const views = isRecord(config.views) ? config.views : {};
-  // The stills of the look sample draw no hands and no tools: the views of the unit that is the look sample.
-  const units = isRecord(config.units) ? config.units : {};
+  // A still that sits beside a picture is made as the picture was made (kit/04-LOOK.md, 4. The lens and camera;
+  // kit/02-SUBJECT.md, "The walker's hands, the tools and the messages are not drawn in a still that sits beside
+  // a scene picture, since the pictures have none"). The view's own `beside` decides, by the keys of the config:
+  // no name of a view or of a unit stands here.
+  const pictures = isRecord(config.keys) ? config.keys : {};
   for (const [view, described] of Object.entries(views)) {
-    const unit = isRecord(described) && typeof described.unit === 'string' ? units[described.unit] : undefined;
-    if (isRecord(unit) && unit.lookSample === true) handsLeftOut.push(view);
+    const beside = isRecord(described) ? described.beside : undefined;
+    if (typeof beside === 'string' && Object.hasOwn(pictures, beside) && isRecord(pictures[beside])) handsLeftOut.push(view);
   }
   for (const [view, described] of Object.entries(views)) {
     if (!isRecord(described) || described.state === undefined) continue;
