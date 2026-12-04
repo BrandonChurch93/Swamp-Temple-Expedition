@@ -6,11 +6,11 @@ One causeway head (`Near left head (wrapped in roots)` of `world/layout.json`, u
 
 | File | What it is | Bytes | sha256 |
 |---|---|---|---|
-| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships for the tier `film`: the stone and the roots (with the trunk) as two meshes, each with its own tangent normal map inside (WebP, 2048 px a side, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies); and the ferns as a third mesh of the material `fern`, plain triangles with no map, each leaf with a back of its own, blue less toward a frond's foot | 9661824 | `d282bc4bbb91c4d5bfa01d16e3f945f94024798dbba8b663447b9baf46daf6fe` |
-| `public/models/causeway/head-wrapped-in-roots.rough.glb` | the same head for the tier `rough`, lighter, by the same script from the same sculpt: 19935 triangles (the config allows 20000), maps 1024 px a side | 2079104 | `4650d0a8e5d54976f9aa7c4a377d7d799189d79489cac45876f1b26dca1c4f7c` |
-| `public/models/causeway/head-wrapped-in-roots.preview.glb` | the same head for the tier `preview`, lighter, by the same script from the same sculpt: 59936 triangles (the config allows 60000), maps 2048 px a side | 5795332 | `825a31f2ff60957cb8a67f7183ac78718f1a4ad973435796c513caf9de632b24` |
+| `public/models/causeway/head-wrapped-in-roots.glb` | the model the site ships for the tier `film`: the stone and the roots (with the trunk) as two meshes, each with its own tangent normal map inside (WebP, 2048 px a side, OpenGL, green up), one UV set, tangents, vertex colour (red moss, green wet, blue how open a point lies); and the ferns as a third mesh of the material `fern`, plain triangles with no map, each leaf with a back of its own, blue less toward a frond's foot | 9982068 | `25add2d133ff2ccc8e369ce197983644d4c5ebb36c5bbbd57f7d91e1fc0539cb` |
+| `public/models/causeway/head-wrapped-in-roots.rough.glb` | the same head for the tier `rough`, lighter, by the same script from the same sculpt: 19928 triangles (the config allows 20000), maps 1024 px a side | 2181820 | `4b5388b1c6a1fb97c2023b174aca813a9db1ef44f7f6ec6c5377b98b1d58a9af` |
+| `public/models/causeway/head-wrapped-in-roots.preview.glb` | the same head for the tier `preview`, lighter, by the same script from the same sculpt: 59927 triangles (the config allows 60000), maps 2048 px a side | 5987408 | `ff1c5f228a5e720142e24c4824827dd30946edd84f5f34a28d0b407cc4cda4af` |
 | `pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png` | the stone's height map of the tier `film`, 2048 px, 16 bit grey: beside the scripts, not shipped, read by nothing today (the lead's word of Dec 3, 2026, 3:50 PM MT: it stays beside the recipe) | 3345713 | `520b32d2939d39a24547ce7efad94766c0a9166add3a3519e0afe0f981cdc7df` |
-| `public/models/causeway/models.json` | the table of the made models, a record a tier, written by the bake and joined by `join_records.py`, read by the scene's code and its test | 3973 | `f90ce5aab8fc0dfd956e99eb90d251793338d1094aee68b80910e31d5f644f9f` |
+| `public/models/causeway/models.json` | the table of the made models, a record a tier, written by the bake and joined by `join_records.py`, read by the scene's code and its test | 3973 | `8ca449f99a618db48d4e9fbb1b5af0788798a4f33fd9b94fff440708e6bb2050` |
 
 ## The tool
 
@@ -18,7 +18,7 @@ Blender 4.5.17 LTS for Linux, headless, unpacked under `.tools/` (git ignores it
 
 ## The scripts
 
-The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `6fb5f186`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copies, their UV, the stone's normal and height maps baked from the fine form, the bark's normal map baked from the full roots, the vertex colour, the `.glb`), `fern.py` (the ferns: each clump rooted where a line from outside first meets the stone or a root, at the place the data file names; fronds fanned out and hanging, leaflets in pairs; fewer pairs at a lighter tier, counted before the tier's triangles are shared out).
+The scripts import Blender's module, so they are not on this branch. They live on the branch `agent/hero-bake`, which is never merged into `main`, at the commit `3ee849b9`, under `pipeline/blender/causeway/sample/`: `sculpt_head.py` (the run), `form.py` (the stone as a field of distances: the block, the band, the face cut in planes, the ears, the joints, the wear), `roots.py` (the trunk on the crown and the roots as one field of distances: each root begins on the trunk and is laid by the seed down over the stone, out over the plinth, down its side and on over the platform, where it goes in; they taper, fork, fuse where they meet and lie flattened on what they grip; kept off one eye, the nose and the mouth), `bake.py` (the lighter copies, their UV, the stone's normal and height maps baked from the fine form, the bark's normal map baked from the full roots, the vertex colour, the `.glb`), `fern.py` (the ferns: each clump rooted where a line from outside first meets the stone or a root, at the place the data file names; fronds fanned out and hanging, leaflets in pairs; fewer pairs at a lighter tier, counted before the tier's triangles are shared out).
 
 ## The inputs
 
@@ -34,26 +34,26 @@ From the root of this branch's tree, with the bake branch checked out beside it 
 ```
 python3 pipeline/blender/causeway/sample/measure_sheet.py
 python3 pipeline/blender/causeway/sample/measure_root_colour.py
-.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v74.film --fine --roots --export --tier film --record out/work/hero/looks/head.v74.film.model.json
-cp out/work/hero/looks/head.v74.film.glb public/models/causeway/head-wrapped-in-roots.glb
-.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v74.rough --fine --roots --export --tier rough --record out/work/hero/looks/head.v74.rough.model.json
-cp out/work/hero/looks/head.v74.rough.glb public/models/causeway/head-wrapped-in-roots.rough.glb
-.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v74.preview --fine --roots --export --tier preview --record out/work/hero/looks/head.v74.preview.model.json
-cp out/work/hero/looks/head.v74.preview.glb public/models/causeway/head-wrapped-in-roots.preview.glb
-cp out/work/hero/looks/head.v74.film.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
-python3 pipeline/blender/causeway/sample/join_records.py out/work/hero/looks/head.v74.film.model.json out/work/hero/looks/head.v74.rough.model.json out/work/hero/looks/head.v74.preview.model.json
+.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v75.film --fine --roots --export --tier film --record out/work/hero/looks/head.v75.film.model.json
+cp out/work/hero/looks/head.v75.film.glb public/models/causeway/head-wrapped-in-roots.glb
+.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v75.rough --fine --roots --export --tier rough --record out/work/hero/looks/head.v75.rough.model.json
+cp out/work/hero/looks/head.v75.rough.glb public/models/causeway/head-wrapped-in-roots.rough.glb
+.tools/blender-4.5.17-linux-x64/blender -b --python ../ste-bake/pipeline/blender/causeway/sample/sculpt_head.py -- --repo "$PWD" --out out/work/hero/looks --name head.v75.preview --fine --roots --export --tier preview --record out/work/hero/looks/head.v75.preview.model.json
+cp out/work/hero/looks/head.v75.preview.glb public/models/causeway/head-wrapped-in-roots.preview.glb
+cp out/work/hero/looks/head.v75.film.height.png pipeline/blender/causeway/sample/maps/head-wrapped-in-roots.height.png
+python3 pipeline/blender/causeway/sample/join_records.py out/work/hero/looks/head.v75.film.model.json out/work/hero/looks/head.v75.rough.model.json out/work/hero/looks/head.v75.preview.model.json
 ```
 
 The tier's name, the file's name, the triangles of a lighter tier and the side of the maps are read from `units.causeway.build.sampleHead` of the config; the working looks under `looks/` were drawn in the run of the tier `film` (`--looks front,threequarter,walker,whole`).
 
-The fine form is cut at 0.007 m a cell; at the tier `film` the stone ships as 83999 triangles, the roots as 60939, the ferns as 1184.
-At the tier `rough` the stone ships as 11111 triangles, the roots as 8008, the ferns as 816.
-At the tier `preview` the stone ships as 34071 triangles, the roots as 24681, the ferns as 1184.
+The fine form is cut at 0.007 m a cell; at the tier `film` the stone ships as 83999 triangles, the roots as 60927, the ferns as 1184.
+At the tier `rough` the stone ships as 11111 triangles, the roots as 8001, the ferns as 816.
+At the tier `preview` the stone ships as 34071 triangles, the roots as 24672, the ferns as 1184.
 The lighter copies are thinned on the far side of the head first (`thinAway`, `thinAwayFactor` of the data file): the side the walker's path passes is read from `world/layout.json` by `sideThePathPasses` (`src/scenes/causeway/sample/working-frame.ts`) and held to the data file's number by a test, so the triangles go where he sees the outline near. The maps are written into each file as WebP at the quality `fileMapQuality` of the data file. The roots' sheet has a gap of its own between islands (`rootUvMargin`), since the roots are thin tubes whose sheet is thousands of narrow islands. The roots' mesh also carries, a point, the way the wood runs there: the row the data file names (`attributes.along`), three floats of length 1 in the file's own space, along the nearest root and upright on the trunk; the page lays the bark's grain along it, and the test holds it at every tier (there, of length 1, in the skin).
 
 ## Takes, and why this one is kept
 
-Each run of the script is a take; this is run `head.v74`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
+Each run of the script is a take; this is run `head.v75`. It is kept because it is the newest: each earlier run was looked at beside the sheet, unmarked, and its differences were mended in the script or in the numbers. The looks under `looks/` are working looks at shapes from Blender, never the world's own frame.
 
 Eleven takes were looked at and not kept, and none was shipped: run `head.v43` (the roots tapering harder to the foot: the thick root down the temple became two thin ones and a net of thin roots lay over the face again), run `head.v48` (one fork a root at most: the seed then laid the roots anew, and more thin roots crossed the face than in `head.v47`), run `head.v52` (the buttresses under the trunk as fins: they read as flat-cut stubs), run `head.v57` (deeper bark on 64000 triangles of wood: the file came out at 10,760,776 bytes, over the size the site may ship), run `head.v59` (the broader block with more air round the field: the bake then took the field's top for the head's height and the band lost half its high moss; mended on the bake branch in `0cfe98b`), run `head.v60` (the same numbers with that mend: the outline three quarters on was 0.797 of the height against the sheet's 0.851), run `head.v61` (a squarer and deeper block: its back stood 0.11 m past the layout's box and past the plinth's edge), run `head.v62`, stopped before its end (in v59 to v62 the ears, which were set to the side of the layout's box, lay buried in the broader block; mended on the bake branch for `head.v63`), run `head.v64` (the first take of the deeper carving and of the sure fork: the flap behind the ear stood 0.028 m proud and brought the stone's side to the plinth's edge, two roots left the trunk at the same 55 degrees and fused into one broad strap down the temple, a chance fork's joint still stood under the band, and the file was 10,019,192 bytes), run `head.v65` (the second root 6 degrees further round: the two made a loop over the band and joined in a knot under it) and run `head.v73` (the first take of the ferns at the sheet's size: its clumps came out under the sheet's, 0.31 m wide and 0.22 m tall where the sheet's is 0.38 m by 0.32 m, and the clump at the cheek rooted on the thick root and stood half behind it; its film and rough files were made, its preview file was not).
 
@@ -63,4 +63,4 @@ No. MEASURED once, on Dec 3, 2026: run `head.v66` and the film tier of run `head
 
 ## The date
 
-Dec 3, 2026, 8:43 PM MT, by the clock of the machine that baked it.
+Dec 3, 2026, 8:58 PM MT, by the clock of the machine that baked it.
