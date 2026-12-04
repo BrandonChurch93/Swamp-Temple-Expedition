@@ -3,7 +3,7 @@ import { readWalkSources } from '../walk/sources-node.ts';
 import { makeWorld } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import type { World } from '../walk/contract.ts';
-import { skinWatch, type SkinRows } from './checks.ts';
+import { bodyWatch, skinWatch, type SkinRows } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { perform, takeNames, type Performed } from './take.ts';
 
@@ -27,11 +27,13 @@ export function skinRowsOf(world: World, root: string): SkinRows | null {
   return null;
 }
 
-/** A take as it is played from the disk, with what the skins of the dressed creatures came to: its lines for the
- *  report and whether one of them met him. */
-export function runPerform(root: string, name: string, seed?: number): Performed & { skin: { measured: boolean; lines: string[]; faults: string[] } } {
+/** A take as it is played from the disk, with what the skins of the dressed creatures came to (its lines for the
+ *  report and whether one of them met him) and the lines of the hands inside his own body, which fail nothing. */
+export function runPerform(root: string, name: string, seed?: number): Performed & { skin: { measured: boolean; lines: string[]; faults: string[] }; body: { lines: string[] } } {
   const world = worldOf(root);
   const skin = skinWatch(skinRowsOf(world, root));
-  const run = perform(world, name, seed ?? world.sources.config.seed, skin.see);
-  return { ...run, skin: { measured: skin.measured, lines: skin.lines(), faults: skin.faults() } };
+  const body = bodyWatch(world);
+  const run = perform(world, name, seed ?? world.sources.config.seed, (was, inputs, state) => { skin.see(was, inputs, state); body.see(was, inputs, state); });
+  body.end();
+  return { ...run, skin: { measured: skin.measured, lines: skin.lines(), faults: skin.faults() }, body: { lines: body.lines() } };
 }
