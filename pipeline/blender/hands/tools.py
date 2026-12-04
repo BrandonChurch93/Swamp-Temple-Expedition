@@ -371,7 +371,7 @@ def post_hook():
     E = N['eye']; er = E['radius01'] * bx; ze = zc + N['shank01'] * bz     # the eye at the shank's top
     r = N['crook01'] * bz; rise = N['rise01'] * bz; lift = N['lift01'] * bz; span = yc - ys
     pts = [(ys, ze - er), (ys, zc + lift), (ys + N['footFrom01'] * span, zc + N['dip01'] * lift), (yc - 0.4 * r, zc), (yc + 0.4 * r, zc), (yc + r, zc + 0.35 * rise), (yc + 0.9 * r, zc + rise)]
-    path = smooth_path([Vector((0, y, z)) for y, z in pts], N['smooth'])    # the middle of the short level stretch stays where it is: the crook's lowest point
+    path = smooth_path([Vector((0, y, z)) for y, z in pts], N['smooth'])    # the middle of the short flat stretch stays where it is: the crook's lowest point
     sh.tube(path, 'rust', thick, across, N['sides'], up=X, square=N['square'])
     ring = [Vector((er * math.cos(a), ys, ze + er * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
     sh.tube(ring, 'rust', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
