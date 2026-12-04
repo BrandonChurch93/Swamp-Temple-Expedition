@@ -19,7 +19,7 @@ import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
-import { motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
+import { bodyWatch, motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
@@ -35,6 +35,8 @@ const view = viewWatch(world);
 const touch = touchWatch(world);
 /** The skins of the dressed creatures against his body, by the creatures' own measure, where this tree has it. */
 const skin = skinWatch(skinRowsOf(world, root));
+/** The hands against his own body: the ticks a hand's own point lies inside the walk's column, by run. A measure. */
+const body = bodyWatch(world);
 let run: Performed;
 /**
  * No limit by the clock on the wall for a play of the take (the lead's note of Dec 3, 2026, 11:18 AM MT: a red by time
@@ -126,7 +128,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -176,6 +178,7 @@ beforeAll(() => {
     inGap.mostOffM = Math.max(inGap.mostOffM, Math.abs(dx * uz - dz * ux));
   });
   touch.end();
+  body.end();
 }, NO_CLOCK);
 
 describe('the first whole take', () => {
@@ -336,6 +339,20 @@ describe('the first whole take', () => {
     expect(skin.measured ? skin.least.length > 0 : /NOT MEASURED/.test(skin.lines()[0] as string)).toBe(true);
   });
 
+  it('says the ticks at which a hand\'s own point lies inside the walk\'s column, by run, and fails on none of them: every tick of the take is seen, and the runs hold every tick counted', () => {
+    // The lead's ruling of Dec 3, 2026, 9:48 PM MT: "the measure only, as a check that fails nothing". What holds
+    // here is the measure itself: it saw the whole take, and its runs and its counts say the same.
+    for (const line of body.lines()) console.info(`the whole take: ${line.trim()}`);
+    expect(body.seen()).toBe(watch.measures.ticks);
+    for (const hand of ['main', 'other'] as const) expect(body.runs.filter((r) => r.hand === hand).reduce((sum, r) => sum + r.ticks, 0)).toBe(body.ticks[hand]);
+    for (const r of body.runs) {
+      expect(r.leastM).toBeLessThanOrEqual(world.sources.config.walk.bodyWidthM / 2);
+      expect(r.leastTick).toBeGreaterThanOrEqual(r.from);
+      expect(r.leastTick).toBeLessThan(r.from + r.ticks);
+    }
+    expect(body.lines()).toHaveLength(body.runs.length + 1);
+  });
+
   it('goes through the gap of the round door on its line: within half a body\'s width of the gap\'s middle his feet stand no further than performer.build.arriveWithinM beside the line', () => {
     console.info(`the whole take: in the gap of the round door for ${inGap.ticks} ticks, ${inGap.mostOffM.toFixed(3)} m beside its line at the most.`);
     expect(inGap.ticks).toBeGreaterThan(0);
@@ -435,5 +452,46 @@ describe('the watch of the skins', () => {
     expect(none.lines()[0]).toMatch(/NOT MEASURED/);
     expect(none.faults()).toEqual([]);
     expect(played(() => []).lines()[0]).toMatch(/no dressed creature is drawn/);
+  });
+});
+
+describe('the watch of the hands against his own body', () => {
+  const half = world.sources.config.walk.bodyWidthM / 2;
+  const eyes = world.sources.config.walk.eyeHeightM;
+  const far: Vec3 = [half * 3, eyes / 2, 0];
+  /** A made-up state: his feet at the middle of the floor, his head over them, each hand at the point given. */
+  const at = (tick: number, main: Vec3, other: Vec3 = far, headM = eyes): WorldState =>
+    ({ tick, slots: {}, walker: { feet: [0, 0, 0], head: { p: [0, headM, 0] }, hands: { main: { p: main }, other: { p: other } }, table: { at: `made-up.${tick}` } } }) as unknown as WorldState;
+  const played = (states: WorldState[]): ReturnType<typeof bodyWatch> => {
+    const w = bodyWatch(world);
+    states.forEach((state, i) => w.see(states[Math.max(0, i - 1)], null, state));
+    w.end();
+    return w;
+  };
+
+  it('counts a hand\'s own point inside the column by run: each run with its first tick, its ticks, and its least from the axis with the tick, the height and the state of that least', () => {
+    const w = played([
+      at(1, far), at(2, [half / 2, eyes / 2, 0]), at(3, [0, eyes / 4, half / 4]), at(4, [half, eyes / 2, 0]), at(5, far),
+      at(6, [0, eyes / 2, half / 2], [half / 2, eyes / 2, 0]), at(7, far, [half / 2, eyes / 2, 0]),
+    ]);
+    expect(w.seen()).toBe(7);
+    expect(w.ticks).toEqual({ main: 4, other: 2 });
+    expect(w.runs).toEqual([
+      { hand: 'main', from: 2, ticks: 3, leastM: half / 4, leastTick: 3, overFeetM: eyes / 4, at: 'made-up.3', holds: null },
+      { hand: 'main', from: 6, ticks: 1, leastM: half / 2, leastTick: 6, overFeetM: eyes / 2, at: 'made-up.6', holds: null },
+      { hand: 'other', from: 6, ticks: 2, leastM: half / 2, leastTick: 6, overFeetM: eyes / 2, at: 'made-up.6', holds: null },
+    ]);
+    expect(w.lines()).toHaveLength(4);
+    expect(w.lines()[0]).toMatch(/the main hand at 4 ticks, the other at 2, in 3 runs, of 7 ticks; a measure, no fault/);
+    expect(w.lines()[1]).toMatch(/the main hand, ticks 2 to 4 \(3\)/);
+  });
+
+  it('counts no hand that is outside the column: beside it by a hair, over his head, under his feet; and his head lowered lowers the column with it', () => {
+    const hair = 1e-6;
+    expect(played([at(1, [half + hair, eyes / 2, 0]), at(2, [0, eyes + hair, 0]), at(3, [0, -hair, 0]), at(4, far)]).runs).toEqual([]);
+    // A hand at half his height: inside while he stands, over his head when he has ducked under it.
+    expect(played([at(1, [0, eyes / 2, 0])]).ticks.main).toBe(1);
+    expect(played([at(1, [0, eyes / 2, 0], far, eyes / 2 - hair)]).ticks.main).toBe(0);
+    expect(played([at(1, far)]).lines()).toHaveLength(1);
   });
 });
