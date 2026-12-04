@@ -106,6 +106,36 @@ export function packFolder(config, unit, round) {
  * Where `npm run keep` copies a file: { to, record }. Throws when the folder is none of tools.keep.folders, when it
  * is one git ignores (`ignored` is a list of path prefixes), or when the file is over repo.maxFileMb.
  */
+/** The word a still's name carries for a tick that was asked for, as `npm run still` writes it. */
+export const tickWord = (tick) => `-tick-${tick}`;
+
+/** Where the record of an output may lie beside it: "<file>.json", "<file without its ending>.json" (as `npm run still` writes it), or "record.json" in its folder. */
+export function recordsBeside(file) {
+  const folder = file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '.';
+  return [...new Set([`${file}.json`, `${file.replace(/\.[^./]+$/, '')}.json`, `${folder}/record.json`])].filter((path) => path !== file);
+}
+
+/**
+ * What the record of a still says of its view, as { id, tick, tickAsked, ofState, working }; null where the record
+ * is of no view. `working` is true where the record itself says the still was not drawn in the state its view
+ * names (the lead's ruling of Dec 3, 2026, 7:19 PM MT): such a still is kept and packed as what it is.
+ */
+export function stillViewOf(record) {
+  const view = record && typeof record === 'object' && record.view && typeof record.view === 'object' ? record.view : null;
+  if (!view) return null;
+  const ofState = typeof view.ofState === 'boolean' ? view.ofState : null;
+  return { id: typeof view.id === 'string' ? view.id : null, tick: Number.isInteger(view.tick) ? view.tick : null, tickAsked: Number.isInteger(view.tickAsked) ? view.tickAsked : null, ofState, working: ofState === false };
+}
+
+/**
+ * Why `npm run keep` refuses a name, or null: a still whose record does not say that it was drawn in the state its
+ * view names keeps the tick it was asked for in its name, so a working still never lies under the name of a judged one.
+ */
+export function keptNameFault(view, name) {
+  if (!view || view.ofState === true || view.tickAsked === null || String(name).includes(tickWord(view.tickAsked))) return null;
+  return `the name ${name} drops the tick: the still is of the view ${view.id ?? '(not named)'} at tick ${view.tickAsked}, the tick asked for, and its record does not say that this is the state the view names (view.ofState is ${view.ofState === null ? 'not there' : 'false'}). A working still never lies under the name of a judged one: keep it under a name that holds "${tickWord(view.tickAsked)}", or give no --name`;
+}
+
 export function keepPlan(config, { file, to, name, bytes, ignored = [] }) {
   const folders = config.tools?.keep?.folders;
   if (!Array.isArray(folders) || folders.length === 0) throw new Error('config/showcase.json does not hold tools.keep.folders');

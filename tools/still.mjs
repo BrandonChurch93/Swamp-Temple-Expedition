@@ -35,6 +35,7 @@ import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
+import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
 
 /** Every flag the tool reads. One that is not here is refused, never passed over. */
@@ -154,7 +155,7 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       // the page's record before anything is written.
       if (drawsWorld) view = viewStill(drawn.record, flags.view, { tickAsked });
       // A still with a tick asked never takes the name of the judged one.
-      name = `view-${flags.view}${tickAsked !== null ? `-tick-${tickAsked}` : ''}`;
+      name = `view-${flags.view}${tickAsked !== null ? tickWord(tickAsked) : ''}`;
     }
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);

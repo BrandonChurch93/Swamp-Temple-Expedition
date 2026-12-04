@@ -327,7 +327,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
           const view = isObject(record.view) ? record.view.id : null;
           if (named(view)) {
             if (named(settings.views[view]) && record.view.ofState === true) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });
-          } else if (record.view === undefined && record.drawn.scene === WORLD_ADDRESS.scene && settings.units.includes(record.drawn.preset) && (record.drawn.tick ?? 0) === 0 && (record.drawn.index ?? 0) === 0) {
+          } else if ((record.view === undefined || record.view === null) && record.drawn.scene === WORLD_ADDRESS.scene && settings.units.includes(record.drawn.preset) && (record.drawn.tick ?? 0) === 0 && (record.drawn.index ?? 0) === 0) {
             kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, made: record.made, standIns: record.standIns, drawnAt });
           }
         }

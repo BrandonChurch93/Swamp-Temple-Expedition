@@ -332,6 +332,9 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     expect(clean.faults).toEqual([]);
     expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them`));
     expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'])).faults.join('\n')).toMatch(new RegExp(`\\(${world}, a still of the world at the preset ${sceneUnit}, no tick asked for\\) holds the part among the stand-ins`));
+    // The still's own record writes `view: null` where no view was asked for: taken as well.
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: null })).faults).toEqual([]);
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: { id: 'no.view.of.the.config', ofState: true } })).faults.join('\n')).toMatch(/a record is missing/);
     // Not such a record: another scene, another unit's preset, a preset that is no unit's own, a frame of a take, a tick.
     for (const drawn of [{ scene: 'testscene' }, { preset: settings.units.find((u) => u !== sceneUnit) }, { preset: `setback.${sceneUnit}.end` }, { index: 3 }, { tick: 90 }]) {
       expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], drawn)).faults.join('\n'), JSON.stringify(drawn)).toMatch(/a record is missing/);

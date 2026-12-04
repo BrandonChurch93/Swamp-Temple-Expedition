@@ -799,6 +799,8 @@ export function comparisonLine(ctx) {
       const got = made.still?.state ?? null;
       if (made.still?.view !== id || !got) return `${record.kept}: the record of its still does not say that it is of ${id} and in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes both)`;
       if (got.preset !== want.preset || got.tick !== want.tick) return `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}`;
+      // Only a still whose own record says it was drawn in the state its view names is judged (the lead's ruling of Dec 3, 2026, 7:19 PM MT).
+      if (made.still.ofState !== true) return `${record.kept}: the record of its still does not say that it was drawn in the state its view names (still.ofState is ${made.still.ofState === false ? 'false: a working still, never the judged one' : 'not there: the still was drawn before that word'}); draw it again (npm run still -- --scene <scene> --view ${id})`;
       return null;
     });
     const good = why.indexOf(null);
