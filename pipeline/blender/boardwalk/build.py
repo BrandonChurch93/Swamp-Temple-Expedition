@@ -1347,7 +1347,7 @@ def maps(out):
 
 GAPS = None
 def build():
-    global GAPS
+    global GAPS, AREA, DOOR
     GAPS = canopy(f'{UNIT}.canopy')
     solids = AREA['solids']; trees = [s for s in solids if s['kind'] == 'tree']; door = AREA['doors'][0]['p'] if AREA.get('doors') else None
     for s in solids:
@@ -1362,8 +1362,7 @@ def build():
     if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
     # The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the grey stand-ins of another unit whose table lies in this folder, beginning with one trunk.
     # A trunk of that unit is the trunk of this one, stood where the layout has it: its water and its bed are that area's, and its widest root runs toward that area's walk.
-    # Its first limb reaches toward that area's door. What hangs from it (its moss, its lianas) is laid into the trunk's own file, since that unit's table has no row for them.
-    global AREA, DOOR
+    # Its first limb reaches toward that area's door. What hangs from it or grows on it (its moss, its lianas, its bracket fungus) is laid into the trunk's own file, since that unit's table has no row for them.
     for unit_, names in (SH.get('trunksOfOtherUnits') or {}).items():
         if unit_ == 'note': continue
         there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
@@ -1373,7 +1372,7 @@ def build():
             for s in there['solids']:
                 if s['kind'] != 'tree' or s['name'] not in names: continue
                 part_ = f"{unit_}.{slug(s['name'])}"; trunk(s, part_, rng_for(s['name']))
-                for hung in ('hanging-moss', 'lianas'):
+                for hung in ('hanging-moss', 'lianas', 'bracket-fungus'):
                     for material, sh_ in (PARTS.pop(f'{unit_}.{hung}', None) or {}).items():
                         if not sh_.f: continue
                         if material in PARTS[part_]: raise SystemExit(f'{part_} wears {material} already')
