@@ -9,8 +9,11 @@ export function rootPath(...parts) {
   return resolve(ROOT, ...parts);
 }
 
+/** Where the config lies: the one path that cannot be read from the config itself. */
+export const CONFIG_FILE = 'config/showcase.json';
+
 export function readConfig() {
-  return JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
+  return JSON.parse(readFileSync(rootPath(CONFIG_FILE), 'utf8'));
 }
 
 // Reads the flags of a helper command: --name value, --name=value, or a bare --name (true).

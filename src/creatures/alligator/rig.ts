@@ -25,8 +25,12 @@ export const BEATS = Object.keys(ALLIGATOR_DOES) as AlligatorBeat[];
 /** A line through the water: its corners, and how far along it each corner lies. */
 export interface WaterLine { points: Vec3[]; at: number[]; lengthM: number }
 
-/** One animal: which line it is on, how far along it its nose is, and how deep below its gliding height it lies. */
-export interface Animal { line: number; alongM: number; deepM: number }
+/**
+ * One animal: which line it is on, how far along it its nose is, and how deep below its gliding height it lies.
+ * `gave` is there only while it gives way to a walker (kit/addenda/013, rule 1): the ticks since it last had cause
+ * to, 0 while it has. An animal that has never given way, or has come up again, carries no such mark.
+ */
+export interface Animal { line: number; alongM: number; deepM: number; gave?: number }
 
 /** The alligator's part of the state. Plain data. `beat` is the last beat begun, -1 before the first. */
 export interface AlligatorSlot {
@@ -60,6 +64,10 @@ export interface AlligatorNumbers {
   glideTickM: number;
   scatterTickM: number;
   sinkTickM: number;
+  /** The giving way (kit/addenda/013, rule 1): how near a walker in the water or on the way down may come before it starts, how far it goes under in a tick then, and how many ticks it stays under after its cause is gone. */
+  giveWayM: number;
+  giveTickM: number;
+  stayTicks: number;
   widths01: number[];
   waveLengthM: number;
   waveReachM: number;
@@ -199,6 +207,9 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     glideTickM: n('glideSpeedMps') * world.tickSeconds,
     scatterTickM: n('scatterSpeedMps') * world.tickSeconds,
     sinkTickM: n('sinkMps') * world.tickSeconds,
+    giveWayM: n('giveWayM'),
+    giveTickM: n('giveWaySinkMps') * world.tickSeconds,
+    stayTicks: Math.round(n('giveWayStaySeconds') / world.tickSeconds),
     widths01,
     model,
     waveLengthM: n('waveLengthM'),
@@ -208,6 +219,9 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     underDepthM,
     eyesDepthM: n('eyesDepthM'),
   };
+  if (!(out.giveWayM > 0)) fail('creatures.alligator.build.giveWayM is not over 0.');
+  if (!(out.giveTickM >= out.sinkTickM)) fail('creatures.alligator.build.giveWaySinkMps is under creatures.alligator.build.sinkMps: it would give way more slowly than it slides under.');
+  if (!(out.stayTicks >= 0)) fail('creatures.alligator.build.giveWayStaySeconds is under 0.');
   if (!(out.waveLengthM > 0)) fail('creatures.alligator.build.waveLengthM is not over 0.');
   made.set(world, out);
   return out;
