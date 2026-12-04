@@ -216,7 +216,7 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.062,
+    "eyeBall01": 0.085,
     "eyeSide01": 0.2,
     "eyeUp01": 0.6,
     "eyeLong": 1.5,
@@ -236,8 +236,8 @@
     "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet.",
     "lidEdgeIn": 0.97,
     "lidEdgeTurn": 0.5,
-    "lidOpenUpDeg": 30,
-    "lidOpenDownDeg": 20,
+    "lidOpenUpDeg": 34,
+    "lidOpenDownDeg": 24,
     "lidCornerDeg": 62,
     "lidPoint": 1.5,
     "lidAround": 20,
@@ -730,9 +730,9 @@
     "byKind": {
       "leg": 0.4,
       "tooth": 2.3,
-      "ball": 1.05,
+      "ball": 0.35,
       "pupil": 0.06,
-      "lid": 0.9
+      "lid": 1.7
     },
     "dryKinds": [
       "tooth"
