@@ -11,11 +11,23 @@
 //
 // Nothing here is a number of its own: how strong the mark is, is the share of him that stands under the water,
 // from his soles (none) to his eyes (all), read from the state.
+//
+// The rings he leaves behind (the lead's note of Dec 4, 2026, 12:15 PM MT): a mark that only travels with his legs
+// leaves the water still behind him, so the walk keeps a list of his rings in the same slot, beside the mark. A
+// ring is born where he has a mark, with that mark's unit, place and strength, and with no heading and no speed:
+// - at each step of his that falls in water;
+// - at the tick he comes to a stand in water after moving;
+// - at the tick his mark begins: his first cutting of a surface, his head coming up, his stepping off a floor that
+//   moves into the water;
+// - at the tick he is put into water: the state as it is made, and a set-back.
+// One ring a tick at most. A ring leaves the list when it is older than walk.ringKeepSeconds, wherever he is by
+// then, and a set-back takes none away. The list is made from the ticks alone. The slot is there while he has a
+// mark or a ring is left: a state in which he has never stood in water holds no such slot.
 import type { Floor, Vec3, WalkerPart, World } from './contract.ts';
 import { headingOf, inside, topOf } from './geometry.ts';
 import { headUnder } from './steps.ts';
 
-/** The walk's own slot in `state.slots`: the walker's mark on the water at this tick. No system may take the name. */
+/** The walk's own slot in `state.slots`: the walker's mark on the water at this tick, and the rings he has left. No system may take the name. */
 export const WALKER_SLOT = 'walker on water';
 /** The name of the giver in a mark: the walker's body. */
 export const WALKER_PART = 'walker';
@@ -34,6 +46,20 @@ export interface WalkerOnWater {
   headingDeg?: number;
   /** How fast his own moving went, in metres a second. Left out: he did not move. */
   speedMps?: number;
+}
+
+/** A ring he has left on the water: where it was born, at which tick, and how strong his mark was then. It does not move. */
+export interface WalkerRing {
+  unit: string;
+  at: Vec3;
+  bornTick: number;
+  strength: number;
+}
+
+/** What the walk's own slot holds: his mark of this tick, while he has one, and the rings he has left, while any is kept. */
+export interface WalkerWater {
+  mark?: WalkerOnWater;
+  rings?: readonly WalkerRing[];
 }
 
 /** A mark as the engine's member takes it (src/core/draw.ts, WaterMark): these keys and no other. */
@@ -75,19 +101,51 @@ export function walkerOnWater(world: World, walker: Pick<WalkerPart, 'feet' | 'h
   };
 }
 
+/** How many ticks a ring is kept: walk.ringKeepSeconds on the fixed clock. */
+export function ringKeepTicks(world: World): number {
+  return Math.round(world.sources.config.walk.ringKeepSeconds / world.tickSeconds);
+}
+
 /**
- * The marks of a slot at a tick, for the engine's member: one while he stands in water, none where the slot is
- * not there. A walker who moves hands his mark anew at every tick, born at that tick, with his heading and speed;
- * one who stands hands it without the two.
+ * Whether a ring is born at a tick. `mark` is his mark of the tick (none: no ring); `was` his mark of the tick
+ * before; `stepFell` whether a step of his fell in the tick; `put` whether he was put where he stands (the state
+ * as it is made; a set-back).
  */
-export function marksOf(slot: WalkerOnWater | undefined, tick: number): WalkerWaterMark[] {
+export function ringBorn(mark: WalkerOnWater | null, was: WalkerOnWater | undefined, stepFell: boolean, put: boolean): boolean {
+  if (mark === null) return false;
+  // He is put into the water, or his mark begins: his first cutting of the surface, or his head coming up.
+  if (put || was === undefined) return true;
+  // A step of his falls in the water.
+  if (stepFell) return true;
+  // He comes to a stand after moving.
+  return was.speedMps !== undefined && mark.speedMps === undefined;
+}
+
+/** The list of his rings at a tick: those of the tick before that are not older than the config keeps them, and the one born now. */
+export function ringsOf(world: World, before: readonly WalkerRing[] | undefined, tick: number, mark: WalkerOnWater | null, born: boolean): WalkerRing[] {
+  const keep = ringKeepTicks(world);
+  const kept = (before ?? []).filter((r) => tick - r.bornTick <= keep);
+  if (!born || mark === null) return kept;
+  return [...kept, { unit: mark.unit, at: [mark.at[0], mark.at[1], mark.at[2]], bornTick: tick, strength: mark.strength }];
+}
+
+/**
+ * The marks of the slot at a tick, for the engine's member: his mark of the tick first, while he stands in water,
+ * and after it the rings he has left, oldest first; none where the slot is not there. A walker who moves hands
+ * his mark anew at every tick, born at that tick, with his heading and speed; one who stands hands it without the
+ * two. A ring keeps the tick it was born at, and has neither.
+ */
+export function marksOf(slot: WalkerWater | undefined, tick: number): WalkerWaterMark[] {
   if (slot === undefined) return [];
-  return [{
+  const mark = slot.mark;
+  const now: WalkerWaterMark[] = mark === undefined ? [] : [{
     part: WALKER_PART,
-    unit: slot.unit,
-    at: [slot.at[0], slot.at[1], slot.at[2]],
+    unit: mark.unit,
+    at: [mark.at[0], mark.at[1], mark.at[2]],
     bornTick: tick,
-    strength: slot.strength,
-    ...(slot.headingDeg === undefined || slot.speedMps === undefined ? {} : { headingDeg: slot.headingDeg, speedMps: slot.speedMps }),
+    strength: mark.strength,
+    ...(mark.headingDeg === undefined || mark.speedMps === undefined ? {} : { headingDeg: mark.headingDeg, speedMps: mark.speedMps }),
   }];
+  const rings = (slot.rings ?? []).map((r): WalkerWaterMark => ({ part: WALKER_PART, unit: r.unit, at: [r.at[0], r.at[1], r.at[2]], bornTick: r.bornTick, strength: r.strength }));
+  return [...now, ...rings];
 }
