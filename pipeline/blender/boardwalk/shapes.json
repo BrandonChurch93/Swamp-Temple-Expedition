@@ -652,8 +652,9 @@
      "ragged": 0.22,
      "mouthOfRim": 0.93,
      "mouthBackOfRadius": 0.08,
-     "backOfRadius": 2.2,
-     "floorOfRadius": 0.3,
+     "backOfRadius": 3.0,
+     "floorOfRadius": 0.2,
+     "wallOfSkin": true,
      "floorBack": 1.05,
      "rimDeep": 0.3,
      "mouthDeep": 0.9,
@@ -680,6 +681,7 @@
      "tileM": 0.22
     },
     "grainNote": "The stubs' sixth run, first mend (the lead's note n2100, Dec 3, 2026, 9:48 PM MT, point 3: the bark stood in straight even ribs). grain: the sheet's ribs turn round the stem by turnsPerM for each metre down it and wander by up to wander of a turn, changing every everyM; lump: the stem is no true round, its girth changes by this share in knots and flats; tileM: the length of stem one sheet covers (0.5 without the key): the sheet lay once round a stem this thin and twice as long down it, which drew its ridges out into straight ribs; at about the stem's own girth the ridges keep their own bends. Working numbers of the bake, set by eye beside LOOK.",
+    "cupNote": "The stubs' sixth run, fourth mend (the lead's note n2100, point 3: the stub seen from below a cup with one lit wall). wallOfSkin: the hole's wall and floor wear the stem's own dark surface and not the rim's bare wood, so that the sun on one wall no longer shows it as the inside of a cup; backOfRadius 2.2 to 3.0 and floorOfRadius 0.3 to 0.2: the hole goes further back and narrows more, so that less of its wall faces who looks up into it. Working numbers of the build.",
     "rimNote": "The stubs' sixth run, second mend (the lead's note n2100, point 3: the cut's rim thin and bright). rimOfRadius 0.7 to 0.55: the rim of bare wood is nearly half the girth wide, as LOOK's is; ragged: its inner edge and the hole's mouth change their width round the end by up to this share, torn and not turned; rimDeep 0 to 0.3: the rim counts as lying a little deep, so the look darkens it by its own number and it no longer stands brighter than the wood round it. Working numbers of the build.",
     "heartNote": "The stubs' fifth run (the lead's note n2040, Dec 3, 2026, 8:44 PM MT, point 2(i) and (iii)). heart: LOOK's cut end has a dark hollow heart inside a pale splintered rim; the fourth run's was a flat face, at the right a fan of flat facets. The end is a rim of bare wood from the skin in to rimOfRadius of the girth, then a hole: its mouth at mouthOfRim of that, mouthBackOfRadius girths back, the hole's floor floorOfRadius of the girth wide and backOfRadius girths back inside the stem; rimDeep and mouthDeep are how deep in a hollow the look reads the rim and the mouth (the floor reads wholly deep); evenBack: how much of the torn edge's raggedness the hole loses toward its floor; wet: how wet the bare wood inside reads. With it endCore is not read for this class. skin: the two logs' own masks over curtain.stemSkin: LOOK's bark is darker than the fourth run's, with moss on the upper side: more moss, more of it on the side that faces up, wetter, and dark: the whole skin reads this deep in a hollow, which the look darkens. Working numbers of the bake, by eye beside the picture.",
     "plumbUnderCutM": 0.08,
@@ -887,6 +889,14 @@
    "topMoss": 1.0,
    "topM": 0.35,
    "hollowAtTop": 0.6,
+   "grain": {
+    "turnsPerM": 0.7,
+    "wander": 0.5,
+    "everyM": 0.2
+   },
+   "lump": 0.1,
+   "tileM": 0.45,
+   "grainNote": "The stubs' sixth run, the first mend carried to the thick stems (the lead's note n2100, point 3: the bark in straight even ribs; the thick stem at the left tree stood so too after take 1, which had keyed the two beside the way alone). The same three keys as on the class beside, read by the same code: the ribs turn and wander, the girth changes in knots, one sheet covers tileM of stem (0.5 without the key). Working numbers of the build.",
    "note": "The masks on the stems that wear bark (the thick ones and the two beside the way), as look_builder asked on Dec 3, 2026, 3:10 PM MT, on the lead's go of 3:08 PM MT: red (moss) between the two numbers of moss on the upper and north sides, falling to nothing underneath (upGain and northGain weigh the two); green (wet) between the two numbers of wet along the whole stem; topMoss: moss added where the stem leaves the limb, falling over topM of stem; hollowAtTop: how deep in a hollow the skin counts there (blue is one less it). The mask is the shape's; how it reads in light is the look's."
   },
   "endCore": 0.5,
@@ -947,7 +957,12 @@
    },
    "evenNote": "The stubs' fifth run (the lead's note n2040, Dec 3, 2026, 8:44 PM MT, point 2(ii): LOOK's lianas are two or three strands wound round each other like rope, in long curves; the fourth run's ran straight with kinks, and one was a pole). strands: three (before two); windOfRadius 1.15 (before 1.0), so that three lie skin to skin; turnsPerM 4.5 to 6 (before 1.6 to 2.4), a rope's lay; segs 5 (before 8). even: the middle line is laid again at a point every stepM (before the strands had a point every 0.12 m and stood as straight pieces), eased by so many passes of each point toward the middle of its neighbours, and wanders by wanderM about every wanderEveryM, eased in over wanderEaseM at its two ends. Working numbers of the bake, by eye beside the picture.",
    "swell": 0.18,
-   "lump": 0.12,
+   "lump": 0.3,
+   "radiusBySide": [
+    1.0,
+    0.55
+   ],
+   "ropeNote": "The stubs' sixth run, third mend (the lead's note n2100, point 3: the rope liana twice too thick at the upper right, its strands smooth). radiusBySide: the girth of each strand by the side its liana comes from, as a share of strandRadiusM (left of the way, right of the way); the right one passes about 1.4 m before LOOK's camera, where it stood twice LOOK's width. lump 0.12 to 0.3: each strand's girth changes in knots and flats; skin.grain: the sheet's ribs turn round each strand and wander, as on the stems beside the way. Working numbers of the build.",
    "segs": 5,
    "steps": 10,
    "stepM": 0.12,
@@ -962,7 +977,12 @@
     "wet": [
      0.4,
      0.8
-    ]
+    ],
+    "grain": {
+     "turnsPerM": 2.0,
+     "wander": 0.3,
+     "everyM": 0.15
+    }
    },
    "note": "The two heavy twisted lianas that sweep across the top of the view (LOOK; the lead, Dec 3, 2026, 3:08 PM MT, 3(b)): each comes from the trunk nearest on its side, low beside the planks (lowXM from the middle of the way, lowOverDeckM over the planks), rises through the place its thick stem hangs from (hangXM from the middle of the way, hangOverDeckM over the planks: lower than the top edge of the view boardwalk.look, so that liana and stub show in it), crosses over the walker's way (overWayXM past the middle, overWayM over the planks, higher than a walker's head) and ends at the far top corner of the curtain. onTrunkM: how high over the water it leaves its trunk; intoTrunk: how deep it starts inside the trunk, as a share of its width; apartM: how far before and behind the curtain's plane the two run, so that they cross without meeting. strands, strandRadiusM, windOfRadius, turnsPerM: how many strands wind round each other, how thick each is, how far from the middle line and how many turns a metre; swell and lump: how its girth changes along it and round it; steps and stepM: how finely its line is cut; hangsUnder: how far under its middle line a stem that hangs from it starts, in strand radii; stubLean: how far that stem leans in towards the walker's way for each metre it hangs (LOOK's two stubs hang aslant); skin: its masks (as stemSkin). Working numbers of the bake, set by eye beside LOOK. Take 45: strands 0.007 to 0.009 m thick (take 43: 0.02 to 0.026), lighter, as the lead's eye has LOOK's.",
    "stubLean": 0.15

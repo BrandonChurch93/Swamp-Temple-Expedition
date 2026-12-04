@@ -162,7 +162,7 @@ def roof_tree():
     def under(rho): return yl + (yt - yl) * T['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5
     def over(rho): return yl + (yt - yl) * math.sqrt(max(0.0, 1 - min(rho, 1.0) ** 2.2))
     def lerp(a, b, t): return a + (b - a) * t
-    ends, bones, mossy = [], [], []
+    ends, bones, mossy, mains = [], [], [], []
     def limb(start, azim, far, rise_to, rad0, depth=0):
         n = 14 if depth == 0 else 9; pts, radii = [], []; k = rng.random() * 50
         for i in range(n + 1):
@@ -171,6 +171,7 @@ def roof_tree():
             radii.append(lerp(rad0, T['limbEndRadiusM'], t ** 0.8))
         B.tube(bark, pts, radii, segs=10 if depth == 0 else 7, tile=tile, lump=T['lump'], moss=T['moss'])
         bones.extend(pts[2:]); mossy.append((pts, radii, far))
+        if depth == 0: mains.append((pts, radii))
         for t, wgt in ((0.62, 0.8), (0.82, 1.0), (1.0, 0.9)) if depth == 0 else ((0.7, 0.75), (1.0, 0.85)): ends.append((pts[round(t * n)], wgt))
         if depth == 0:
             for q in range(rng.randint(*T['twigs'])):
@@ -234,6 +235,20 @@ def roof_tree():
                     hang = min(base.y - under(rho) + r.uniform(*T['mossBelowCrownM']), T['mossLongestM'])
                     tresses += tress(msh, cards, r, base, radii[i], base.y - least, (hang, hang))
             run += r.uniform(*T['mossClumpEveryM'])
+    # Where the limbs are parted, MEASURED from the shapes: the lowest height from which every limb's skin stands clear of both its neighbours' and of the trunk's closing shoulder.
+    def at_height(pts, radii, y):
+        for i in range(1, len(pts)):
+            if pts[i - 1].y <= y <= pts[i].y:
+                t = (y - pts[i - 1].y) / max(1e-9, pts[i].y - pts[i - 1].y); return pts[i - 1].lerp(pts[i], t), radii[i - 1] + (radii[i] - radii[i - 1]) * t
+        return None
+    def parted(y):
+        got = [at_height(pts, radii, y) for pts, radii in mains]
+        if any(g is None for g in got): return y > max(pts[-1].y for pts, _ in mains)
+        q = (y - yf) / T['shoulderM']; shoulder = (math.sqrt(max(1 - q * q, 0)) if q > 0 else 1.0) * rf
+        order = sorted(got, key=lambda g: math.atan2(g[0].z - az, g[0].x - ax))
+        return all(math.hypot(a[0].x - b[0].x, a[0].z - b[0].z) > a[1] + b[1] for a, b in zip(order, order[1:] + order[:1])) and (q >= 1 or all(math.hypot(g[0].x - ax, g[0].z - az) - g[1] > shoulder for g in got))
+    hs = [yf - T['limbRootUnderForkM'] + 0.01 * k for k in range(400)]; clear = next((round(y, 2) for i, y in enumerate(hs) if all(parted(v) for v in hs[i:i + 30])), None)
+    print('ROOF TREE FORK', json.dumps({'firstSplitM': round(yf, 3), 'overFootM': round(yf - foot, 3), 'shoulderClosedM': round(yf + T['shoulderM'], 3), 'limbsPartedFromM': clear, 'limbRootsM': round(yf - T['limbRootUnderForkM'], 3)}))
     print('ROOF TREE', json.dumps({'mossTresses': tresses, 'footM': foot, 'forkM': yf, 'topM': yt, 'leavesFromM': yl, 'crownRadiusM': R, 'flanges': N, 'limbs': count, 'sprays': len(ends), 'leafPieces': pieces}))
 
 def fog_trunks():

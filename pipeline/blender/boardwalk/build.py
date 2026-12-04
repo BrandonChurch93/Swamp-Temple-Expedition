@@ -86,6 +86,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
     # The sheet's ribs do not run straight down a stem (LOOK): they turn slowly round it and wander, by the skin's own key.
     def turn(at): return (grain['turnsPerM'] * at + grain['wander'] * nz(at / grain['everyM'] + 3.1, pts[0].x * 0.7, pts[0].z * 0.7)) if grain else 0.0
     rings = [(-1, shut)] + [(i, 1.0) for i in range(n)] + [(n, shut)]
+    ef = (heart or {}).get('edgePerM', 40.0) if broken_end else 40.0  # how fast the torn edge's rise changes round the end: slower on an end with a heart, so that it does not step from side to side
     if heart and broken_end:
         # rim, mouth of the hole, its wall, its floor: each ring as (place, part of the girth, how far back into the stem in girths, how deep in the hollow)
         rings = rings[:-1] + [(n, heart['rimOfRadius'], 0.0, heart['rimDeep']), (n, heart['rimOfRadius'] * heart['mouthOfRim'], heart['mouthBackOfRadius'], heart['mouthDeep']),
@@ -108,14 +109,14 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             p = pts[ii] + dirn * r
             if len(ring) > 2:
                 # The hollow heart: the rim keeps the torn edge's own line, the hole goes back into the stem from it.
-                q = pts[ii] + dirn * radii[ii]; edge = broken_end * (0.5 + nz(q.x * 40, q.y * 40, q.z * 40))
+                q = pts[ii] + dirn * radii[ii]; edge = broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef))
                 p += tang[ii] * (edge * (1 - heart['evenBack'] * clamp(ring[2] / max(1e-6, heart['backOfRadius']))) - ring[2] * radii[ii])
                 uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + ring[2] * radii[ii]) / (tile or 1.0))
                 row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], ring[3])); continue
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
             if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
             if broken_end and i >= n - 1:
-                p += tang[ii] * (broken_end * (0.5 + nz(p.x * 40, p.y * 40, p.z * 40)) * (1.0 if i == n - 1 else core))
+                q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 else core))
             if torn_start and i <= 0:
                 p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else core))
             uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))

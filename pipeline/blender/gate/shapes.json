@@ -296,9 +296,10 @@
   "around": 72,
   "rings": 14,
   "uvTileM": 2.0,
-  "forkOverRoofM": 2.4,
+  "forkOverRoofM": 3.15,
+  "forkNote": "Take 5 (the manager's ruling of Dec 3, 2026, 9:24 PM MT, in the lead's note n2100, point 4: LOOK goes first; the first split at y 6.85 to 7.0, which is 3.1 to 3.25 m over the cylinder's foot; the limbs parted by y 7.3 to 7.7). forkOverRoofM 2.4 to 3.15 puts the split at y 6.9; shoulderM 0.7 to 0.5 closes the trunk over the fork at y 7.4. The script prints where the limbs stand parted, measured from the shapes (ROOF TREE FORK). The height is the ruling's; the shoulder is the build's working number.",
   "forkOfTrunk": 0.82,
-  "shoulderM": 0.7,
+  "shoulderM": 0.5,
   "limbs": 5,
   "limbRootUnderForkM": 0.5,
   "limbRadiusOfFork": [
