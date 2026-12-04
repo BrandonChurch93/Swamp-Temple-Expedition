@@ -210,7 +210,7 @@ def build_roots():
                     z = z0 + lean * (t - 0.5) + noise.noise(Vector((x / K['swayScaleM'], off, 0))) * K['swayM']; y = lo[1] + r + (hi[1] - lo[1] - 2 * r) * (0.5 + 0.5 * noise.noise(Vector((x / K['swayScaleM'], off, 7.7))))
                     q = keep([x, y, z], r); q[2] = z; pts.append(placed(q)); radii.append(r)
             else:
-                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / K['stepM']))
+                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
                 for i in range(m + 1):
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
                     x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
@@ -221,6 +221,21 @@ def build_roots():
         for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else K['count']): one(K, how)
         for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
     return facts
+
+def build_litter():
+    """Leaves and twigs on the floor's slabs (world/inventory.json, area 6: "Floor of wet slabs with puddles, leaves and twigs"): flat pieces of two
+    triangles lying on the floor, thicker toward the walls and thin on the middle line the walker takes. They stop nobody and are no solid of the layout."""
+    K = SH['litter']; n = 0
+    for s in AREA['solids']:
+        if s['kind'] != 'floor': continue
+        lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
+        for _ in range(round(K['perSquareM'] * (hi[0] - lo[0]) * (hi[2] - lo[2]))):
+            x, z = rng.uniform(lo[0], hi[0]), rng.uniform(lo[2], hi[2])
+            if rng.random() > lerp(K['middleShare01'], 1.0, abs(x - mid) / half): continue
+            L = rng.uniform(*K['pieceM']); W = L * rng.uniform(*K['widthOfLength']); t = rng.uniform(0, 2 * math.pi); y = hi[1] + rng.uniform(*K['overFloorM'])
+            ux, uz = math.cos(t) * L / 2, math.sin(t) * L / 2; vx, vz = -math.sin(t) * W / 2, math.cos(t) * W / 2; curl = rng.uniform(0, K['curlM'])
+            sh.add([(x - ux, y, z - uz), (x + vx, y + curl, z + vz), (x + ux, y, z + uz), (x - vx, y + curl, z - vz)], [[0, 1, 2, 3]], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)]); n += 1
+    return {'pieces': n}
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
@@ -270,6 +285,11 @@ def render(mats, png, view):
         ramp.color_ramp.elements[0].position = 0.5 - look['share01'] * 0.25; ramp.color_ramp.elements[1].position = 0.5 + (1 - look['share01']) * 0.25
         mix.inputs['Color1'].default_value = (*Rr['colours'][name], 1); mix.inputs['Color2'].default_value = (*look['second'], 1)
         nt.links.new(co.outputs['Object'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], mix.inputs['Fac']); nt.links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
+        if look.get('grainM'):
+            # and its grain, a working stand-in for the sheet's normal map: small pits and ridges, so that a face does not read as poured
+            gz = nt.nodes.new('ShaderNodeTexNoise'); bump = nt.nodes.new('ShaderNodeBump'); gz.inputs['Scale'].default_value = 1.0 / look['grainM']; gz.inputs['Detail'].default_value = 10.0; gz.inputs['Roughness'].default_value = 0.7
+            bump.inputs['Strength'].default_value = look['grain01']; bump.inputs['Distance'].default_value = look['grainDeepM']
+            nt.links.new(co.outputs['Object'], gz.inputs['Vector']); nt.links.new(gz.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     cam = bpy.data.cameras.new('view'); ob = bpy.data.objects.new('view', cam); sc.collection.objects.link(ob); sc.camera = ob
     ob.location = (p[0], -p[2], p[1])
     d = Vector((la[0] - p[0], -(la[2] - p[2]), la[1] - p[1])); ob.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
@@ -300,6 +320,7 @@ def render(mats, png, view):
         hole = min(holes, key=lambda s: (Vector(s['centre']) - Vector(f['p'])).length); c = Vector(hole['centre']); thin = min(range(3), key=lambda a: hole['size'][a])
         said = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', f['note'].split('(')[-1])] if '(' in f['note'] else None    # a patch the note gives as a point
         to = Vector(said[:3]) if said and len(said) >= 3 else Vector((c.x, AREA['floor_y'], c.z)) if thin == 1 else None
+        if f['name'] in Sh.get('lands', {}): to = Vector(Sh['lands'][f['name']]['at'])                                       # a reading newer than the fire's note
         if to is None: continue
         d = (to - c).normalized(); at = c - d * Sh['behindM']
         sp = bpy.data.lights.new('daylight: ' + f['name'], 'SPOT'); sp.energy = Sh['watts']; sp.color = Sh['colour']; sp.shadow_soft_size = Sh['softM']
@@ -326,6 +347,7 @@ def render(mats, png, view):
 facts = build()
 print('STONE', json.dumps(facts))
 if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', json.dumps(facts['roots']))
+if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', json.dumps(facts['litter']))
 objects, mats = to_blender()
 if flag('out'):
     for row in export(objects, flag('out'), facts): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])

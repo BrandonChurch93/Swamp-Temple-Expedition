@@ -62,11 +62,11 @@
   ],
   "proudNote": "How far a block's face stands before or behind its neighbours'.",
   "edgeM": [
-   0.015,
-   0.05
+   0.008,
+   0.03
   ],
   "edgeNote": "The radius of a block's worn edge.",
-  "cellM": 0.22,
+  "cellM": 0.4,
   "cellNote": "The spacing of a face's points, for the wear.",
   "wearM": 0.03,
   "wearScaleM": 0.35,
@@ -90,9 +90,9 @@
   "scale": 0.5,
   "sun": 3.0,
   "skyStrength": 0.6,
-  "lampW": 110.0,
+  "lampW": 60.0,
   "beyondM": 1.2,
-  "fillW": 18.0,
+  "fillW": 10.0,
   "fillHeight01": 0.45,
   "earthBelowFloorM": 0.09,
   "lampColour": [
@@ -112,14 +112,19 @@
     0.048
    ],
    "hanging-root-curtain": [
-    0.2,
-    0.09,
-    0.035
+    0.12,
+    0.055,
+    0.024
    ],
    "core": [
     0.012,
     0.012,
     0.01
+   ],
+   "leaf-litter": [
+    0.2,
+    0.11,
+    0.035
    ]
   },
   "surfaces": {
@@ -131,7 +136,10 @@
     ],
     "patchM": 0.6,
     "share01": 0.45,
-    "roughness": 0.38
+    "roughness": 0.38,
+    "grainM": 0.12,
+    "grain01": 0.8,
+    "grainDeepM": 0.02
    },
    "ripple-ring-carved-stone": {
     "second": [
@@ -141,17 +149,33 @@
     ],
     "patchM": 0.7,
     "share01": 0.3,
-    "roughness": 0.42
+    "roughness": 0.42,
+    "grainM": 0.12,
+    "grain01": 0.8,
+    "grainDeepM": 0.02
    },
    "hanging-root-curtain": {
     "second": [
-     0.085,
-     0.045,
-     0.022
+     0.05,
+     0.028,
+     0.015
     ],
     "patchM": 0.25,
     "share01": 0.5,
-    "roughness": 0.7
+    "roughness": 0.7,
+    "grainM": 0.03,
+    "grain01": 0.6,
+    "grainDeepM": 0.004
+   },
+   "leaf-litter": {
+    "second": [
+     0.09,
+     0.05,
+     0.02
+    ],
+    "patchM": 0.3,
+    "share01": 0.5,
+    "roughness": 0.6
    }
   },
   "shafts": {
@@ -165,8 +189,18 @@
    ],
    "softM": 0.25,
    "coneTimes": 1.6,
-   "mistPerM": 0.035,
-   "mistForward01": 0.55
+   "mistPerM": 0.02,
+   "mistForward01": 0.55,
+   "lands": {
+    "Gap high in the right wall": {
+     "at": [
+      0.35,
+      0.0,
+      -16.95
+     ],
+     "note": "Where the shaft of this opening lands, for the working look: the middle of the patch of the manager's reading of Dec 3, 2026, 5:49 PM MT, in the lead's note of 5:54 PM MT (ESTIMATED by his reader on S07: on the floor at x -0.1 to 0.8, z -17.2 to -16.7). The shaft comes in through the void of that name; the layout's entries are mended in its ninth pass."
+    }
+   }
   }
  },
  "roots": {
@@ -186,19 +220,20 @@
     1.0
    ],
    "tip01": 0.45,
-   "sides": 6,
-   "stepM": 0.18,
+   "sides": 5,
+   "stepM": 0.25,
    "swayM": 0.26,
    "swayScaleM": 1.1,
    "swayAfterM": 1.2,
    "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout.",
    "wobbleM": 0.035,
    "wobbleScaleM": 0.35,
-   "finePerSquareM": 38,
+   "finePerSquareM": 70,
    "fineRadiusM": [
     0.003,
     0.008
-   ]
+   ],
+   "fineStepTimes": 3
   },
   "thin": {
    "sheetBelowM": 0.5,
@@ -213,37 +248,57 @@
    ],
    "tip01": 0.5,
    "sides": 3,
-   "stepM": 0.2,
+   "stepM": 0.26,
    "swayM": 0.16,
    "swayScaleM": 1.4,
    "swayAfterM": 1.5,
    "note": "A sheet of thin roots across the hall: a root solid thinner than sheetBelowM along the hall (the layout's sheet, 1.32 square metres, gives about 60).",
    "wobbleM": 0.025,
    "wobbleScaleM": 0.4,
-   "finePerSquareM": 30,
+   "finePerSquareM": 50,
    "fineRadiusM": [
     0.0025,
     0.005
-   ]
+   ],
+   "fineStepTimes": 3
   },
   "lying": {
    "flatBelowM": 0.2,
    "count": 12,
    "radiusM": [
     0.015,
-    0.045
+    0.03
    ],
    "lengthM": [
     1.0,
     3.0
    ],
-   "tip01": 0.35,
+   "tip01": 0.25,
    "sides": 5,
    "stepM": 0.2,
-   "swayM": 0.3,
-   "swayScaleM": 0.9,
+   "swayM": 0.45,
+   "swayScaleM": 0.6,
    "note": "Roots that lie over the floor: a root solid lower than flatBelowM. Half their thickness is the most the solid's height lets them have.",
    "fanM": 1.5
   }
+ },
+ "litter": {
+  "note": "Leaves and twigs on the floor, by eye beside S07: so many flat pieces a square metre of the floor at the walls, a share of that on the middle line, each a lozenge of two triangles lying a little over the slabs, two edges curled up. The material name is a working name of the build, not ruled.",
+  "material": "Leaf litter",
+  "perSquareM": 30,
+  "middleShare01": 0.25,
+  "pieceM": [
+   0.08,
+   0.2
+  ],
+  "widthOfLength": [
+   0.35,
+   0.6
+  ],
+  "overFloorM": [
+   0.004,
+   0.012
+  ],
+  "curlM": 0.012
  }
 }
