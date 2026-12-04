@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../../tests/scenes/checks.ts';
+import { farEndOf } from '../../../tests/scenes/far-end.ts';
 import { boundsOf, pointsOf, rayMeets, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { builtModels, fallingModels, modelsFolder, PIECES, standingModels, type ModelTable } from './models.ts';
 import { poseOfNode } from './moves.ts';
@@ -27,6 +28,7 @@ const things = builtModels(table, tablePath);
 const slug = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sun = layout.sun.on_arrival.direction_to_sun;
 const unitSun = sun.map((v) => v / Math.hypot(...sun));
+const farEnd = farEndOf(UNIT);
 
 describe('the built models of the boardwalk', () => {
   it('hands to the page the table the config names, and of a part in pieces the one piece its state says', () => {
@@ -211,6 +213,8 @@ describe('the built models of the boardwalk', () => {
       const glb = readGlb(resolve(ROOT, folder, row.file));
       for (const node of (row.nodes ?? []).filter((n) => n.moves?.kind === 'fall')) {
         if (Math.abs(boundsOf(glb, node.node).min[1] - area.floor_y) >= 0.08) continue;
+        // A chip is no length: it does not drop on a foot but flies from the cut to where it lies (its drop is its start), and chips lie as they fell, some on others.
+        const moves = node.moves; if (moves?.kind === 'fall' && moves.drop.every((v, i) => v === moves.from[i])) continue;
         lying.push({ node: node.node, points: pointsOf(glb, node.node, wood) });
       }
     }
@@ -447,10 +451,11 @@ describe('the built models of the boardwalk', () => {
       const glb = readGlb(resolve(ROOT, folder, row.file));
       const curtain = area.solids.filter((solid) => `${UNIT}.${slug(solid.name)}` === row.part)[0];
       const stubs = (row.nodes ?? []).filter((n) => n.moves?.kind === 'swing')
-        .map((n) => ({ node: n.node, points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
+        .map((n) => ({ node: n.node, hangsFrom: n.at.p[1], points: pointsOf(glb, n.node, (material) => material === bark) })).filter((s) => s.points.length > 0)
         .map((s) => ({ ...s, x: s.points.reduce((sum, p) => sum + p[0], 0) / s.points.length - curtain.centre[0] }));
-      // The one nearest the walker's way at each side: the stub LOOK shows there.
-      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0]);
+      // The one its liana holds at each side, the stub LOOK shows there: it hangs from the place where it is held, lower than every other stub of its side, which
+      // hang from the curtain's top (the thin and the middle stems wear the bark too since the lead's note n2430, so the bark alone no longer tells it).
+      const two = [-1, 1].map((side) => stubs.filter((s) => Math.sign(s.x) === side).sort((a, b) => a.hangsFrom - b.hangsFrom)[0]);
       for (const stub of two) expect(stub, `${row.file}: a stub that wears bark at each side`).not.toBeUndefined();
       const left = cameras.map((camera) => two.map((stub) => `${stub.node}: ${outside(camera, stub.points)} of ${stub.points.length} points outside`).join('; '));
       expect(cameras.some((camera) => two.every((stub) => outside(camera, stub.points) === 0)), `${row.file}: no camera holds both stubs whole (${left.join(' | ')})`).toBe(true);
@@ -609,7 +614,11 @@ describe('the built models of the boardwalk', () => {
           const o = [beside[0] - other.lands[0], 0, beside[2] - other.lands[1]]; const a = o[0] * unitSun[0] + o[2] * unitSun[2];
           return Math.hypot(o[0] - a * unitSun[0], -a * unitSun[1], o[2] - a * unitSun[2]) > other.radiusM * 2 + 1;
         });
-        if (clear) { besides += 1; expect(rayMeets(tris, beside, unitSun), `${shaft.name}: beside it`).toBe(true); }
+        // Not where the ray leaves through the window the canopy keeps open to the far end of the look picture (./far-end.test.ts), nor through its ragged rim.
+        const reach = (gaps.bounds.z[0] - beside[2]) / unitSun[2];
+        const at = reach > 0 ? farEnd.seen(beside.map((v, i) => v + unitSun[i] * reach)) : undefined;
+        const open = at !== undefined && farEnd.outside(at) < farEnd.open.ragged01;
+        if (clear && !open) { besides += 1; expect(rayMeets(tris, beside, unitSun), `${shaft.name}: beside it`).toBe(true); }
       }
     }
     expect(besides).toBeGreaterThan(0);

@@ -144,6 +144,8 @@ export function swampHeight(world: Seeing): number {
 /**
  * The swamp where the temple has gone down: over each room that goes down whole, one sheet at the height the swamp
  * holds, as deep as the room is down. None while the temple stands: inside, the water is the rooms' own.
+ * The sheets are the pieces of one part, each named by its room's unit: the drawing contract takes a part and piece
+ * once in a list.
  */
 export function swampOver(world: Seeing, sink: Sink | undefined): StandIn[] {
   const m = sink?.downM ?? 0;
@@ -153,6 +155,6 @@ export function swampOver(world: Seeing, sink: Sink | undefined): StandIn[] {
     const b = boundsOf(areaOf(world.sources, unit));
     const [hx, hz] = [(b.max[0] - b.min[0]) / 2, (b.max[2] - b.min[2]) / 2];
     const outline: PlanPoint[] = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]];
-    return { is: 'standin', part: swamp.part, unit: UNIT, standIn: true, shape: { kind: 'water', outline, depthM: m }, pose: { p: [(b.min[0] + b.max[0]) / 2, y, (b.min[2] + b.max[2]) / 2], q: [...NO_TURN] } };
+    return { is: 'standin', part: swamp.part, piece: unit, unit: UNIT, standIn: true, shape: { kind: 'water', outline, depthM: m }, pose: { p: [(b.min[0] + b.max[0]) / 2, y, (b.min[2] + b.max[2]) / 2], q: [...NO_TURN] } };
   });
 }

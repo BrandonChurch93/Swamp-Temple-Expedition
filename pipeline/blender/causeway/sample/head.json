@@ -324,8 +324,8 @@
    "note": "Starting number. How far before the skin the middle of a spall stands, as a part of its radius (near 1 a shallow spall)."
   },
   "keptTriangles": {
-   "v": 84000,
-   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69)."
+   "v": 114000,
+   "note": "Starting number. Triangles of the kept model's stone (90000 until v70; fewer since v71, when the roots' row `_ALONG` came into the file with 12 bytes a point: the far side is thinned first, so the walker's side still has more than in v69). Since v88 87500 (84000 from v71 to v87): the far side is thinned less (thinAwayFactor), and what no eye of the walker sees is thinned after the maps are made (unseenThin), which pays for it under the bound of a file the site ships. Since v89 114000: the file holds no TANGENT any more, and its bytes go first to the far side, which is thinned no harder than the near one (thinAwayFactor)."
   },
   "uvAngleDeg": {
    "v": 72,
@@ -361,18 +361,18 @@
     ],
     [
      22,
-     0.24,
-     0.4,
-     0.008
+     0.36,
+     0.6,
+     0.02
     ],
     [
-     7,
-     0.22,
+     9,
      0.3,
-     0.016
+     0.45,
+     0.03
     ]
    ],
-   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]."
+   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88. Since v89 the middle size is deeper and wider and the large one smaller and more ([22, 0.34, 0.6, 0.014] and [7, 0.3, 0.5, 0.03] in v88): in v88 they read only at the frame's own size."
   },
   "toolSlantDeg": {
    "v": 28,
@@ -392,20 +392,20 @@
   },
   "cracks": {
    "v": [
-    2.6,
-    0.014,
-    0.55,
-    0.009
+    1.5,
+    0.012,
+    0.5,
+    0.03
    ],
-   "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]."
+   "note": "Starting number: [cells a metre, half width as a part of a cell, part of the head that cracks, depth in metres]. Until v87 [2.6, 0.014, 0.55, 0.009]: one faint crack read from the close view's place; wider and deeper since v88, over the same part of the head. Since v89 [1.5, 0.012, 0.5, 0.03] ([2.6, 0.03, 0.55, 0.022] in v88): larger cells, so fewer and longer cracks, narrower and deeper; v88's read as a thin even net."
   },
   "crackWobble": {
    "v": 0.06,
    "note": "Starting number."
   },
   "heightRangeM": {
-   "v": 0.02,
-   "note": "Starting number. The height map's range from black to white in metres; 0.5 is the sculpt's own skin."
+   "v": 0.06,
+   "note": "Starting number. The height map's range from black to white in metres; 0.5 is the sculpt's own skin. Since v89 0.06 (0.02 until v88): the deeper pits and cracks no longer fall under the map's black."
   },
   "fileStoneColour": {
    "v": [
@@ -477,7 +477,13 @@
      0.04,
      0.12
     ],
-    null,
+    [
+     68,
+     76,
+     0.03,
+     0.02,
+     0.16
+    ],
     [
      42,
      66,
@@ -506,7 +512,13 @@
      0.02,
      0.18
     ],
-    null,
+    [
+     108,
+     114,
+     0.022,
+     0.015,
+     0.2
+    ],
     [
      124,
      132,
@@ -543,7 +555,7 @@
      0.25
     ]
    ],
-   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream."
+   "note": "Starting number, STATED from the sheet (a thick root down the temple between the eye and the ear, one slanting over the brow to the side of the nose, thin ones slanting over the cheek and the side, thick ones behind the ear). Each root: [where round the head it leaves the trunk in degrees from the front toward the head's left, where round the head it reaches the foot, its radius at the trunk in metres, its radius at the foot, how much it wanders]. The count is the length of the list. Since v65 the second root leaves the trunk 6 degrees further toward the ear: in v64 it left at the same 55 degrees as the first (the jitter) and the two fused into one broad strap down the temple (before: [[52, 56, 0.065, 0.045, 0.12], [60, 64, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v66 the second root runs down behind the ear, where the side was bare: beside the first it joined it under the band (v64 as one strap, v65 as a loop over the band with a knot under it), where the sheet has one thick root that forks at the cheek (before: [[52, 56, 0.065, 0.045, 0.12], [66, 70, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v72 every radius is 0.62 of what it was, none under the thinnest there was (0.011 m): from the candidate camera in the page the roots read as thick fingers beside the sheet and `S04`, where they are slender cords; MEASURED on the sheet by code (pale ridges that run on over rows, the stone's 1064 rows taken as the layout's height): middle 0.012 to 0.015 m across, nine in ten under 0.03 m, the widest 0.068 m, and the window sheet.rootWindow on the thick root is 0.08 m wide (before: [[52, 56, 0.065, 0.045, 0.12], [108, 114, 0.05, 0.036, 0.16], [42, 66, 0.042, 0.03, 0.18], [12, -24, 0.06, 0.04, 0.14], [-22, -44, 0.03, 0.02, 0.2], [-72, -84, 0.07, 0.05, 0.15], [-112, -128, 0.045, 0.032, 0.18], [92, 104, 0.03, 0.022, 0.18], [124, 132, 0.075, 0.05, 0.14], [176, 158, 0.05, 0.036, 0.16], [-152, -168, 0.06, 0.04, 0.2], [-60, -100, 0.022, 0.012, 0.3], [150, 142, 0.018, 0.011, 0.25]]). Since v77 (the lead on v75, 9:48 PM MT, Dec 3: thin roots fork as an even net across eyes and mouth; fewer roots, thick main roots that frame an open face, eyes, nose and mouth left free) the thick root that slanted over the brow to the side of the nose runs down the far temple and frames the face there, and the thin one beside it is gone (before: [[52, 56, 0.04, 0.028, 0.12], [108, 114, 0.031, 0.022, 0.16], [42, 66, 0.026, 0.019, 0.18], [12, -24, 0.037, 0.025, 0.14], [-22, -44, 0.019, 0.012, 0.2], [-72, -84, 0.043, 0.031, 0.15], [-112, -128, 0.028, 0.02, 0.18], [92, 104, 0.019, 0.014, 0.18], [124, 132, 0.046, 0.031, 0.14], [176, 158, 0.031, 0.022, 0.16], [-152, -168, 0.037, 0.025, 0.2], [-60, -100, 0.014, 0.011, 0.3], [150, 142, 0.011, 0.011, 0.25]]). Since v82 for the lead's note n2150, point 4(c), the near side's bundle (few roots of unlike thickness, as T-G has): the first root thicker (before: [52, 56, 0.04, 0.028, 0.12]), the third thinner (before: [42, 66, 0.026, 0.019, 0.18]), the second and the seventh taken out (before: [108, 114, 0.031, 0.022, 0.16] and [92, 104, 0.019, 0.014, 0.18]). A place that reads null is a root taken out: its place stays empty so that every other root keeps its place and with it its chance stream. Since v87 for the lead's note n2290, point 3 (the near side's bundle, few roots of unlike thickness): the two empty places of the list are filled, a root of middle thickness between the thick one down the temple and the ear, and a thinner one behind the ear, so that the side the walker passes carries a thick, a middle and thin roots beside each other as T-G's does; each root has a chance stream of its own, so the others lie as before (before: both null)."
   },
   "rootAngleJitterDeg": {
    "v": 5,
@@ -638,8 +650,8 @@
    "note": "Starting number, STATED from the sheet by eye, held beside it. The brow's edge as [metres from the middle, height over the measured edge of the brow as a part of the head's height]."
   },
   "browOutM": {
-   "v": 0.12,
-   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1)."
+   "v": 0.0,
+   "note": "Starting number, STATED from the sheet by eye, held beside it. How far the brow's shelf stands out at its edge. Since v64 for the lead's point (b) of 3:06 PM MT, Dec 3, the carving plainer than the sheet (before: 0.085). Since v81 for the eyes (the lead's note n2150, point 4(b): the eyes lie flat; deepen the socket under the brow and the lids' line so that each eye throws its own shade), STATED by eye beside T-G, unmarked (before: 0.1). Since v86 for the lead's note n2290, point 2 (the brim): no shelf: the forehead under the band lies in the face's own plane, so that the band alone stands over the brow as T-G's does; with the shelf the band and the forehead under it stood over the eyes and the cheeks as one cap's brim (trial looks at 0.07, 0.03 and 0; before: 0.12)."
   },
   "socketLowZ": {
    "v": 0.52,
@@ -1170,10 +1182,10 @@
   "trunkBreak": {
    "v": [
     0.5,
-    0.25,
+    0.15,
     0.03
    ],
-   "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres."
+   "note": "Starting number. The broken top of the trunk: how far the break slants over the radius, how tall its splinters, how wide one fibre, in metres. Since v87 the splinters are 0.15 m tall: in v87's first bake the thinned mesh of the preview tier stood 5.062 m over the head's foot at the trunk's top, 0.012 m over the reach the test holds (rootsReachM, 2.45 m over the box's top), where the film tier's stood at 5.008 m: the thinning had thrown one point of a splinter upward. That bake was not shipped (before: [0.5, 0.25, 0.03])."
   },
   "trunkJoinM": {
    "v": 0.1,
@@ -1196,8 +1208,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 61000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`."
+   "v": 63000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`. Since v89 63000 (61000 until v88): smoother roots from the bytes that TANGENT left, after the far side and the pits."
   },
   "rootDive": {
    "v": [
@@ -1602,10 +1614,10 @@
   },
   "thinAwayFactor": {
    "v": [
-    0.006,
+    0.0,
     0.15
    ],
-   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more)."
+   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more). Since v88 the stone's is 0.003 (0.006 from v70 to v87): eye places of the walk see the far side, so it keeps only as much of this thinning as the file's bound forces; MEASURED at 94000 triangles and 0.0013: 0.731 on the walker's side. The roots' stays as it was: not measured against the eye places yet. Since v89 the stone's is 0: the far side is level with the near one (the lead's note n2370, point 2: only what no eye place sees is thinned harder than the rest). The roots' stands as it was."
   },
   "rootUvMargin": {
    "v": 0.0008,
@@ -1661,6 +1673,46 @@
   "rootOffWalkedM": {
    "v": 0.1,
    "note": "Starting number. How far a root's line stays off the ground the walker walks beside the head, in metres (that ground as the test beside the scene code has it: the plans his path runs over, widened by half of walk.bodyWidthM; the bake works it out from the layout and the config by the same rule). A root that comes to this line goes into the ground there. Set wider than a root's own half width at its foot, so that no point of a root stands over the walked ground: the test beside the scene code holds the made files to that. New in v84 for the lead's note n2150, point 4(c), the plinth's net: the roots may now run down the plinth's front face."
+  },
+  "pitFloor": {
+   "v": 0.4,
+   "note": "Starting number. A pit has a floor and a wall: the part of its radius that the floor reaches (0 a round bowl, as until v87; nearer 1 a steeper wall, which a normal map shows better in shade). Since v89 0.4 (0.55 in v88): a broader wall."
+  },
+  "unseenEyes": {
+   "v": [
+    6.0,
+    15.0,
+    0.25,
+    0.5,
+    1.5,
+    0.5
+   ],
+   "note": "Starting number. Where the walker's eyes can be, for the thinning of what no eye sees (the heaviest tier alone): within how many metres of the head the lattice of eye places is finest, within how many it is middling, the lattice's three steps in metres, and the step along a boat's line in metres."
+  },
+  "unseenThin": {
+   "v": [
+    0.25,
+    0.001,
+    -0.3,
+    0.2,
+    4
+   ],
+   "note": "Starting number. The thinning of the triangles of the stone that no eye place sees, after the maps are made (an unseen triangle that shares a point with a seen one, the ring, stays as it is): the share of them that is kept, how far off the skin a sight line starts in metres, the least cosine between the skin's normal and a sight line for which the line is cast, how far round a new triangle that came into sight the stone stays as it was in metres, and how many times it is thinned anew at most."
+  },
+  "lighterRootShare": {
+   "v": [
+    0.44,
+    0.4168
+   ],
+   "note": "Starting number. The split of a lighter tier is its own and does not follow the heaviest tier's counts (the lead's note n2410, point 2): [the share of the tier's triangles, less its ferns, that the bake aims its roots at; the least share the made roots must hold, which the test of the tiers asks of the table]. The least is set so that the roots of both lighter tiers keep at least what run head.v87 gave them (24,513 and 7,839 triangles: 0.4168 of the preview tier's 58,816 is 24,515); the aim stands over it because the thinning of the roots ends under its aim (MEASURED in a trial of head.v89 at the rough tier: 7,797 made of 8,029 aimed at)."
+  },
+  "pitShade": {
+   "v": [
+    0.012,
+    0.85,
+    2
+   ],
+   "note": "Starting number. The pits and cracks of the fine surface in the hollow measure (the blue of the point colours, which the look darkens): [the depth in metres at which a mark counts as a full hollow, how much of the open measure it takes there, half the side in texels of the box of the height map read at a point]. Until v88 the blue knew the shape's hollows alone, and a pit in the shade of the face did not read (MEASURED on v88's normal sheet: 0.118 of its texels tilted over 40 degrees, 0.033 in v87's, and the frame hardly differed)."
   }
  },
  "sheet": {
