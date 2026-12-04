@@ -635,7 +635,7 @@ def pose_angles(CH, name):
             out['fingers'][k] = {'splayDeg': splay, 'flexDeg': close_on(c, splay, centre, axis, radius, C)}
         c = CH['thumb']; d, up = thumb_frame(C['thumb'])       # the thumb lies over the fingers that lie on the rod
         bends = close_on(c, 0.0, centre, axis, radius + m(C['thumbOverFingers']), C, Matrix((d.cross(up), d, up)).transposed(), 1)
-        out['thumb']['flexDeg'] = [min(bends[1], C['thumbLimitsDeg'][0]), min(bends[2], C['thumbLimitsDeg'][1])]
+        if not C.get('thumbStated'): out['thumb']['flexDeg'] = [min(bends[1], C['thumbLimitsDeg'][0]), min(bends[2], C['thumbLimitsDeg'][1])]
     else: out['fingers'] = C['fingers']
     return out
 

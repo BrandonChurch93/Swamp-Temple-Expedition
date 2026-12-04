@@ -569,19 +569,21 @@
     75.0
    ],
    "thumb": {
-    "yawDeg": 20.0,
-    "pitchDeg": 45.0,
-    "rollDeg": 100.0,
+    "yawDeg": 29.3,
+    "pitchDeg": 60.2,
+    "rollDeg": 100.5,
     "flexDeg": [
-     0.0,
-     0.0
+     26.0,
+     45.0
     ]
    },
    "wrist": [
     0.0,
     0.0,
     0.0
-   ]
+   ],
+   "thumbStated": true,
+   "thumbStatedNote": "The thumb goes round the grip (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the third fault). Its three angles and its two bends are stated here and the bake bends it no further. They were found by a search over the five (kept in RECIPE.md in words): every part of its two outer bones lies outside the rod by `thumbOverFingers` and its own half thickness less `press`, as near that as they come; its first bone clears the bare rod; its end lies between the index and the middle finger. Before, the thumb touched the rod with its middle at no bend and stood straight past the grip."
   }
  },
  "grip": {
