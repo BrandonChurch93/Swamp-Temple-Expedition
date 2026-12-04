@@ -12,7 +12,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 5:07 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active (MEASURED 5:28 AM MT). The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
@@ -1538,6 +1538,7 @@ none
 - Dec 4, 2026, 5:27 AM MT: green by its four: `agent/scenes-far` `e1f68110` (take 30, the paving), for batch 22 in `d093116b`'s place; its line on the escape's system is in: E06, E07 have events, E09 to E11 none.
 - Dec 4, 2026, 5:27 AM MT: green by its four: `agent/perform` `e3b5f53e` (the look at the carved head; the span check held by a test), for batch 23; the take 39,238 ticks.
 - Dec 4, 2026, 5:27 AM MT: status s2230: eight pictures, none opened by the lead: the causeway head's close view, the lantern's top in the fist, the hall's golden gap light, five looks of the performer beyond the boardwalk.
+- Dec 4, 2026, 5:31 AM MT: compaction, the hundred-and-sixty-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: two pushes to `bb9dabd8`, the manager's mail, s2230's eight shares, the tick; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
