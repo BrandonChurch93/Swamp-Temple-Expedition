@@ -42,8 +42,13 @@ export interface LookHook extends WorldLook {
   readonly grade?: GradeNumbers;
   /** The picture of the tick, before each frame: the same one the drawer lays out. */
   setPicture?(picture: WorldPicture): void;
-  /** Once a frame, before its samples (shadow maps and the like). */
-  beginFrame?(frame: FrameRenderer, seconds: number, tierSamples: number): void;
+  /**
+   * Once a frame, before its samples (shadow maps and the like). `tier` is the name of the tier the frame is
+   * drawn at, as `tiers` of the config has it: in the flat view the page's tier, in a session of a device the
+   * page's tier too, each eye one sample. `tierSamples` is the count of samples of this frame, 1 for a
+   * diagnostic view at any tier; a number the look keeps by tier is read by the name.
+   */
+  beginFrame?(frame: FrameRenderer, seconds: number, tierSamples: number, tier: string): void;
   /**
    * The diagnostic views the look draws (kit/04-LOOK.md, 9), by their fixed names: those that show a surface
    * or a light, which the drawer has none of. A view of the drawer's own stays the drawer's.

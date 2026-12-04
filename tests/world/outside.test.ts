@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { readLook } from '../../src/world/look.ts';
-import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace } from '../../src/world/outside.ts';
+import { marchStepsOf, readLook } from '../../src/world/look.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -202,7 +202,7 @@ describe('the air round the eye', () => {
   });
 
   it('is the same line in the fog\'s pass: the density of every step of the march is taken by it, by the step\'s distance from the eye', () => {
-    const frag = fogFrag(fog.marchSteps);
+    const frag = fogFrag(marchStepsOf(fog));
     expect(frag).toMatch(/uniform vec3 uNear;/);
     expect(frag).toMatch(/float t = \(float\(i\) \+ jitter\) \* stepLen;/);
     expect(frag).toMatch(/float nearAir = uNear\.z \+ \(1\.0 - uNear\.z\) \* smoothstep\(uNear\.x, uNear\.y, t\);/);
@@ -248,7 +248,7 @@ describe('the sun\'s light as the fog gives it back', () => {
 
 describe('what the fog\'s pass reads of the frame', () => {
   it('is the picture and its depth through the two uniforms tColor and tDepth and nothing else: the drawer hands a line of words to the same pass by those names (src/core/look-hook.ts)', () => {
-    const frag = fogFrag(look.fog.marchSteps);
+    const frag = fogFrag(marchStepsOf(look.fog));
     const samplers = [...frag.matchAll(/uniform\s+(?:highp\s+)?sampler\w+\s+(\w+);/g)].map((m) => m[1]).sort();
     expect(samplers).toEqual(['tColor', 'tDepth', 'tNoise', 'tShadow']);
     // Each is read at the pixel itself, so a pass cut to a rectangle of the picture reads what a whole pass reads there.
@@ -318,8 +318,71 @@ describe('the duckweed on the water', () => {
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
     expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.x\)\)\.r;/g)).toHaveLength(1);
     expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedShape\.y\)\)\.r;/g)).toHaveLength(1);
-    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r\)/g)).toHaveLength(1);
+    expect(source.match(/\+ dot\(vWorld\.xz, uWeedSlant\) \* uWeedSpeck\.y\)\)\.r;/g)).toHaveLength(1);
     expect(source.match(/texture\(tNoise, vec3\(vWorld\.xz \* uWeed/g)).toHaveLength(3);
     expect(source.match(/uWeedSlant: \{ value: new THREE\.Vector2\(\.\.\.w\.weedSlant\) \}/g)).toHaveLength(1);
+  });
+  it('lies as small separate flecks: none where there is no drift, a few in a thin drift, a mat with gaps in a thick one', () => {
+    const water = look.water;
+    const [open, thick, soft] = water.weedFleck;
+    expect(soft).toBeGreaterThan(0);
+    // Where there is no drift no value of the noise makes a fleck.
+    expect(open - soft).toBeGreaterThanOrEqual(1);
+    for (let i = 0; i <= 20; i++) expect(weedFleck(0, i / 20, water.weedFleck)).toBe(0);
+    // The share of the water the flecks cover, over the cube's own values: it grows with the drift, a thin drift
+    // is mostly open water, and the thickest keeps gaps.
+    const covered = (drift01: number) => cube.reduce((t, v) => t + weedFleck(drift01, v / 255, water.weedFleck), 0) / cube.length;
+    const thin = covered(0.3);
+    const half = covered(0.6);
+    const full = covered(1);
+    expect(thin).toBeGreaterThan(0);
+    expect(thin).toBeLessThan(0.2);
+    expect(half).toBeGreaterThan(thin);
+    expect(full).toBeGreaterThan(half);
+    expect(full).toBeGreaterThan(0.5);
+    expect(full).toBeLessThan(0.97);
+    expect(thick).toBeLessThan(open);
+    // A fleck is a fleck: between open water and a covered place the rim is narrow in the noise's measure.
+    expect(soft).toBeLessThan(0.1);
+    // The water's shader has the same lines, and reads the three numbers of the look file.
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    expect(source.match(/float edge = uWeedFleck\.x \+ \(uWeedFleck\.y - uWeedFleck\.x\) \* drift;/g)).toHaveLength(1);
+    expect(source.match(/float fleck = smoothstep\(edge - uWeedFleck\.z, edge \+ uWeedFleck\.z, speck\);/g)).toHaveLength(1);
+    // Flecks finer than the picture go over into the drift's share: by how many flecks one pixel holds.
+    expect(water.weedFlecksPerLength).toBeGreaterThan(1);
+    expect(source.match(/float flecks = \(abs\(dx\.x\) \+ abs\(dx\.y\) \+ abs\(dy\.x\) \+ abs\(dy\.y\)\) \* uWeedSpeck\.y \* uWeedFleck\.w;/g)).toHaveLength(1);
+    expect(source.match(/float weed = mix\(fleck, drift \* uWeedSpeck\.z, smoothstep\(uFade\.x, uFade\.y, flecks\)\);/g)).toHaveLength(1);
+    expect(source.match(/uWeedFleck: \{ value: new THREE\.Vector4\(\.\.\.w\.weedFleck, w\.weedFlecksPerLength\) \}/g)).toHaveLength(1);
+  });
+});
+
+describe('the fog\'s march by tier', () => {
+  const names = Object.keys(look.fog.marchStepsByTier);
+  const best = names.reduce((a, b) => (look.fog.marchStepsByTier[b] > look.fog.marchStepsByTier[a] ? b : a));
+
+  it('keeps the film tier\'s shader as it is with no tier named, letter for letter, and changes one line of it at another tier: the count of steps', () => {
+    const film = fogFrag(marchStepsOf(look.fog, best));
+    expect(film).toBe(fogFrag(marchStepsOf(look.fog)));
+    expect(film.match(/^const int STEPS = \d+;$/gm)).toHaveLength(1);
+    for (const name of names) {
+      const steps = marchStepsOf(look.fog, name);
+      const frag = fogFrag(steps);
+      expect(frag).toContain(`const int STEPS = ${steps};`);
+      if (name !== best) expect(frag).not.toBe(film);
+      // Put the film's count back in that one line and the text is the film's.
+      expect(frag.replace(/^const int STEPS = \d+;$/m, `const int STEPS = ${marchStepsOf(look.fog, best)};`)).toBe(film);
+    }
+  });
+
+  it('is the one thing the tier\'s name reaches in the look: the name is read once, for the steps, and no target, map or number else is sized by it', () => {
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    const start = source.indexOf('  beginFrame(frame: FrameRenderer, _seconds: number, _tierSamples: number, tier?: string): void {');
+    expect(start).toBeGreaterThan(0);
+    const body = source.slice(start, source.indexOf('\n  }\n', start));
+    expect(body.match(/\btier\b/g)).toHaveLength(2);
+    expect(body).toContain('const steps = marchStepsOf(this.facts.look.fog, tier);');
+    // Outside beginFrame the class knows no tier at all, and the count of samples sizes nothing.
+    expect((source.slice(0, start) + source.slice(start + body.length)).match(/\btier\b/g)).toBeNull();
+    expect(source.match(/_tierSamples\b/g)).toHaveLength(1);
   });
 });
