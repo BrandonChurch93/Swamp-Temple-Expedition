@@ -19,6 +19,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
+import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
 
 export { PUBLIC_DIR };
@@ -52,6 +53,8 @@ interface Placed {
   root: THREE.Object3D;
   /** The material each mesh came with, to put back after a flat draw. */
   own: Map<THREE.Mesh, THREE.Material | THREE.Material[]>;
+  /** Every shape of the thing that is drawn (meshes, lines, points), in the order of its file: what is ranked for the draw (./draw-order.ts). */
+  shapes: THREE.Object3D[];
   flat: THREE.MeshBasicMaterial;
   /** The bones of the thing's own skeleton, by the names the file gives them, each with its rest in the file. Empty where the file carries no skin. */
   bones: Map<string, { bone: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion }>;
@@ -125,6 +128,8 @@ export class ModelsDrawer {
   private readonly without = new Map<string, { file: string; node?: string; why: string }>();
   /** The look's own dressing of a model as it is placed (./look-hook.ts, dressModel), where one was handed in. */
   private readonly dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null;
+  /** The rank of each material that a placed shape wears, made again each time a list is laid. */
+  private readonly worn = new Map<THREE.Material, number>();
   private lightsKey = '';
   private readonly loader = new GLTFLoader();
   private readonly read: ModelReader;
@@ -207,6 +212,7 @@ export class ModelsDrawer {
     const was = this.placed.get(key);
     if (!was) return;
     this.group.remove(was.root);
+    for (const shape of was.shapes) unrank(shape);
     was.flat.dispose();
     this.placed.delete(key);
   }
@@ -247,13 +253,15 @@ export class ModelsDrawer {
         }
         const own = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
         const bones: Placed['bones'] = new Map();
+        const shapes: THREE.Object3D[] = [];
         root.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh || (o as THREE.Line).isLine || (o as THREE.Points).isPoints) shapes.push(o);
           if ((o as THREE.Mesh).isMesh) own.set(o as THREE.Mesh, (o as THREE.Mesh).material);
           // A bent mesh is not where its rest shape lies: it is never left out of a draw by where that shape is.
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
           if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: drawn, thing, root, own, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
+        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones };
         this.placed.set(key, placed);
         this.group.add(root);
       }
@@ -268,7 +276,30 @@ export class ModelsDrawer {
       }
     }
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);
+    this.order(models);
     this.light(lights);
+  }
+
+  /**
+   * Ranks the shapes that are placed for the draw, from the list alone (./draw-order.ts): the things in the order
+   * of the list, the shapes of a thing in the order of its file, and a material by the first shape that wears it.
+   * When a file was read, and which was read first, tells nothing here: the same list is drawn in the same order.
+   */
+  private order(models: readonly BuiltModel[]): void {
+    let next = 0;
+    const worn = this.worn;
+    worn.clear();
+    for (const thing of models) {
+      const placed = this.placed.get(keyOf(thing));
+      if (!placed) continue;
+      for (const shape of placed.shapes) {
+        const has = (shape as THREE.Mesh).material;
+        const material = Array.isArray(has) ? has[0] : has;
+        if (material && !worn.has(material)) worn.set(material, next);
+        rank(shape, next, material ? worn.get(material)! : next);
+        next += 1;
+      }
+    }
   }
 
   /** The lights of the picture, by group: made again only where they changed. */
