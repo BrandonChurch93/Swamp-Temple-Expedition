@@ -1,8 +1,8 @@
-// Every folder of built models that the page dresses holds its table (the lead's ruling of Dec 3, 2026, 4:21 PM MT).
+// Every folder of built models that the page dresses has its table (the lead's ruling of Dec 3, 2026, 4:21 PM MT).
 // The look asks, for each built model it dresses, for the table beside it (src/world/maps.ts, Sheets.dress): the
-// one its unit names (`units.<unit>.build.models`), else the look file's `surfaces.sheets.tableFile`. A folder
-// without it answers 404, and the browser writes that to the console of the page. This test stands until every
-// unit with models names its table and the fallback is taken out.
+// one its unit names in the config (`units.<unit>.build.models`). The look file names no table of its own any
+// more. A folder for which no unit names one gets no sheets at all, and a named table that does not lie there
+// answers 404, which the browser writes to the console of the page: both are faults this test names.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,7 @@ const models = resolve(root, dirname(dirname(unitTables[0])));
 const site = dirname(models);
 
 describe('the tables beside the built models', () => {
-  it('stand in every folder that holds a built model: the look asks for one beside each model it dresses, and a folder without it is a 404 on the page', () => {
+  it('are named by a unit and stand in every folder that holds a built model: the look asks for the one its unit names beside each model it dresses', () => {
     const sheets = new Sheets({ table: async () => null, picture: async () => { throw new Error('not read'); } }, look.surfaces.sheets, unitTables);
     const folders = readdirSync(models, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
     expect(folders.length).toBeGreaterThan(0);
@@ -32,7 +32,8 @@ describe('the tables beside the built models', () => {
       if (built.length === 0) continue;
       const address = `${models.slice(site.length + 1)}/${folder}/${built[0]}`;
       const table = sheets.tableNameOf(address.startsWith('public/') ? address : `public/${address}`);
-      if (!existsSync(resolve(models, folder, table))) without.push(`${folder}/${table}`);
+      if (table === null) without.push(`${folder}/: no unit names a table`);
+      else if (!existsSync(resolve(models, folder, table))) without.push(`${folder}/${table}`);
     }
     expect(without).toEqual([]);
   });

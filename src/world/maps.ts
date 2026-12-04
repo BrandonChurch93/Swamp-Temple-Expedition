@@ -2,8 +2,8 @@
 // height maps and normal maps are made by the builder whose shapes wear them; the look says which it reads).
 //
 // Where: beside the models, in the folder of the model's own file, listed in that folder's table (the file the
-// unit names, `units.<unit>.build.models` of the config; where a unit names none, the file the look file names,
-// `surfaces.sheets.tableFile`) under `maps[<the name of the mesh's material>]`:
+// unit names, `units.<unit>.build.models` of the config; a folder for which no unit names one has no table, no
+// file is asked for it, and it is named in `Sheets.without`) under `maps[<the name of the mesh's material>]`:
 //   colour   a PNG, sRGB: the surface's own colour, with no light, shadow, moss or wet in it; where the entry
 //            says `"alpha": true` its alpha cuts the shape (a card of leaves), at `surfaces.sheets.alphaCut01`;
 //   normal   a PNG, linear: +y up in the map, in the tangent frame of the mesh;
@@ -43,7 +43,6 @@ export interface SheetLoader {
 
 /** The numbers of the look file for the sheets. */
 export interface SheetNumbers {
-  tableFile: string;
   alphaCut01: number;
   anisotropy: number;
 }
@@ -143,6 +142,9 @@ export function laySheets(material: THREE.MeshStandardMaterial, entry: SheetEntr
   material.needsUpdate = true;
 }
 
+/** Why a folder of models stands in `Sheets.without` when no unit of the config names a table for it. */
+export const NO_TABLE = 'no unit names a table of models for this folder';
+
 /** Finds, loads and lays the sheets of the surfaces of built models, each file once. */
 export class Sheets {
   /** Every sheet or table that could not be read or was named wrongly, with why: its surface keeps the look's own made grain. */
@@ -153,9 +155,9 @@ export class Sheets {
 
   /**
    * `unitTables` are the tables the units themselves name (`units.<unit>.build.models` of the config), each a path
-   * from the root of the repo: a model in the folder of one is read by that table. A model in any other folder is
-   * read by the table the look file names (`surfaces.sheets.tableFile`), which stays only until every unit with
-   * models names its own.
+   * from the root of the repo: a model in the folder of one is read by that table. A model in any other folder has
+   * no table: nothing is asked for it, its surfaces keep the look's own made grain, and its folder stands in
+   * `without` once (the lead's ruling of Dec 3, 2026, 4:21 PM MT: the look file names no table of its own).
    */
   constructor(private readonly loader: SheetLoader, private readonly numbers: SheetNumbers, private readonly unitTables: readonly string[] = []) {
     for (const table of unitTables) {
@@ -163,11 +165,11 @@ export class Sheets {
     }
   }
 
-  /** The name of the table that holds the sheets of the model `file`: the one a unit names in the file's own folder, else the look file's. */
-  tableNameOf(file: string): string {
+  /** The name of the table that holds the sheets of the model `file`: the one a unit names in the file's own folder; null where no unit names one. */
+  tableNameOf(file: string): string | null {
     const within = file.slice(0, file.lastIndexOf('/') + 1);
     const own = this.unitTables.find((table) => table.slice(0, table.lastIndexOf('/') + 1) === within);
-    return own === undefined ? this.numbers.tableFile : own.slice(own.lastIndexOf('/') + 1);
+    return own === undefined ? null : own.slice(own.lastIndexOf('/') + 1);
   }
 
   private table(folder: string, name: string): Promise<unknown> {
@@ -200,6 +202,10 @@ export class Sheets {
     const folder = folderOfModel(file);
     if (folder === null) return;
     const tableName = this.tableNameOf(file);
+    if (tableName === null) {
+      if (!this.without.some((w) => w.file === folder)) this.without.push({ file: folder, why: NO_TABLE });
+      return;
+    }
     const work = this.table(folder, tableName)
       .then(async (table) => {
         const entry = sheetsOf(table, material.name);

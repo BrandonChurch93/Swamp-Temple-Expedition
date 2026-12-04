@@ -501,9 +501,7 @@
     "seamFaceSin": 0.3,
     "seamFaceSinNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The least sine of the angle between the grain and a face for the face to show seams.",
     "sheets": {
-      "note": "The sheets a maker lays beside a unit's models (colour and normal maps as PNG), found by the name of a mesh's material in the table of the model's own folder (src/world/maps.ts).",
-      "tableFile": "models.json",
-      "tableFileNote": "A name, not a number, kept here so that code holds no file name; like the build's starting number of every key of this file it was set by the quality team on Dec 3, 2026. The name of the table in a unit's folder of models that lists the sheets under maps, by material name: the name its makers gave it.",
+      "note": "The sheets a maker lays beside a unit's models (colour and normal maps as PNG), found by the name of a mesh's material in the table of the model's own folder, which the model's unit names in the config as units.<unit>.build.models (src/world/maps.ts); this file names no table.",
       "alphaCut01": 0.5,
       "alphaCut01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The alpha of a colour sheet under which a card is cut away.",
       "anisotropy": 8,
