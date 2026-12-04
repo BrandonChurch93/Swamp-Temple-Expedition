@@ -1032,19 +1032,21 @@ def build_hole_roots():
         if made: DRESSING.append({'part': part, 'name': name, 'at': s['name']}); facts['holes'] += 1; facts['roots'] += made
     return facts
 
-def build_tree():
+def build_tree(T, seed_of='tree'):
     """A standing tree of the layout as one skin up its two round solids, the root flare and the trunk (a unit's shapes name them: `tree`): rings laid round the
     solids' own middle from the flare's foot to the trunk's top, as wide as each solid is at its foot, with ribs that stand out and furrows cut in between them,
     deepest in the flare (its roots) and shallow up the trunk. Each solid is a part of its own, cut at the ring both share. No point leaves a solid's box by more
     than the skin's own bumps. The same rings in every set; a smaller set has fewer sides and takes every second ring."""
-    T = SH['tree']; solids = {s['name']: s for s in AREA['solids']}; mat = slug(T['material']); fl, tr = solids[T['flare']], solids[T['trunk']]; f_lo, f_hi = box_of(fl); t_lo, t_hi = box_of(tr)
-    cx, cz = tr['centre'][0], tr['centre'][2]; Rf, Rt = fl['size'][0] / 2, tr['size'][0] / 2; rng = rng_for('tree'); seed = rng.uniform(0, 1000); turn0 = rng.uniform(0, 2 * math.pi)
-    sides = max(8, round(T['sides'] * TIER.get('treeSides01', 1))); every = TIER.get('treeEveryRing', 1); H = t_hi[1] - t_lo[1]; smooth = lambda v: v * v * (3 - 2 * v)
+    solids = {s['name']: s for s in AREA['solids']}; mat = slug(T['material']); tr = solids[T['trunk']]; t_lo, t_hi = box_of(tr)
+    if 'flare' in T: fl = solids[T['flare']]; f_lo, f_hi = box_of(fl); Rf, Rt = fl['size'][0] / 2, tr['size'][0] / 2
+    else: fl = None; f_lo = list(t_lo); f_hi = [t_hi[0], t_lo[1] + T['buttressM'], t_hi[2]]; Rf = tr['size'][0] / 2; Rt = Rf * T['buttressTop01']   # a trunk with no flare of its own in the layout: its own lowest part is its buttress, as wide as the solid at its foot
+    cx, cz = tr['centre'][0], tr['centre'][2]; rng = rng_for(seed_of); seed = rng.uniform(0, 1000); turn0 = rng.uniform(0, 2 * math.pi); t_foot = f_hi[1]
+    sides = max(8, round(T['sides'] * TIER.get('treeSides01', 1))); every = TIER.get('treeEveryRing', 1); H = t_hi[1] - t_foot; smooth = lambda v: v * v * (3 - 2 * v)
     def ring(y):
         if y < f_hi[1] - 1e-9:
             s = (y - f_lo[1]) / (f_hi[1] - f_lo[1]); R = lerp(Rf, Rt, 1 - (1 - s) ** T['flarePower']); A = lerp(T['skirtCut01'], T['flareCut01'], s / T['deepestAt01']) if s < T['deepestAt01'] else lerp(T['flareCut01'], T['trunkCut01'], (s - T['deepestAt01']) / (1 - T['deepestAt01']))
         else:
-            h = y - t_lo[1]; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
+            h = y - t_foot; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
         V, UV, C = [], [], []
         for k in range(sides + 1):
             a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
@@ -1063,7 +1065,8 @@ def build_tree():
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
-    facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    if fl: facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    else: facts = {'sides': sides, 'rings': loft(f'{UNIT}.{slug(tr["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']) + heights(f_hi[1], t_hi[1], T['trunkStepM'])[1:], True)}
     for name, K in T.get('lying', {}).items():                                                                  # a root of the tree that lies along its own box of the layout: strands side by side, humped where the shapes say
         s = solids[name]; lo, hi = box_of(s); sh = shape(f'{UNIT}.{slug(name)}', mat); rl = rng_for('tree:' + name); zc = s['centre'][2]; half = (hi[2] - lo[2]) / 2; L = hi[0] - lo[0]
         for n, (share, lift) in enumerate(K['strands']):
@@ -1386,7 +1389,8 @@ def build_set(tier):
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
     if 'farEnd' in SH: facts = {**facts, 'farEnd': build_far_end()}; print('FAR END', tier, json.dumps(facts['farEnd']))
     if 'holeRoots' in SH: facts = {**facts, 'holeRoots': build_hole_roots()}; print('HOLE ROOTS', tier, json.dumps(facts['holeRoots']))
-    if 'tree' in SH: facts = {**facts, 'tree': build_tree()}; print('TREE', tier, json.dumps(facts['tree']))
+    if 'tree' in SH: facts = {**facts, 'tree': build_tree(SH['tree'])}; print('TREE', tier, json.dumps(facts['tree']))
+    if 'trees' in SH: facts = {**facts, 'trees': [build_tree({**SH['trees']['each'], 'trunk': name}, 'tree:' + name) for name in SH['trees']['trunks']]}; print('TREES', tier, json.dumps(facts['trees']))
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))

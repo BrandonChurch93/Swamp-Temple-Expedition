@@ -352,12 +352,54 @@
    "folder": "rough",
    "cellM": 0.8,
    "ringCellM": 0.05,
-   "cushionSides": 3
+   "cushionSides": 3,
+   "treeSides01": 0.5,
+   "treeEveryRing": 2
   },
   "film": {
    "cellM": 0.3,
    "ringCellM": 0.024
   }
  },
- "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser.",
+ "trees": {
+  "note": "The two trunks in the fog beside the temple front, a first built pass in the place of their grey stand-ins (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT: every area gets a first built look in place of its grey stand-ins). Each is one skin up its own round solid of the layout, read by code (`trunks` names them): as wide as the solid at its foot, narrowing over its lowest buttressM (its buttress, ribbed and furrowed as the heart's tree is: pipeline/blender/heart/stone-shapes.json, `tree`) to buttressTop01 of that width, and on to above01 of that over thinsOverM (the layout's note: the trunk narrows to about 0.4 of its width above the buttress), then to top01 at its top. The surface is the look's `swamp-trunk-bark`; the colour is the look's. A smaller set: treeSides01 of the sides, every treeEveryRing-th ring (tiers). The build's own starting numbers, by eye beside S05; metres. Nothing here is judged.",
+  "trunks": [
+   "Trunk in the fog, left of the front",
+   "Trunk in the fog, right of the front"
+  ],
+  "each": {
+   "material": "Swamp trunk bark",
+   "buttressM": 5.0,
+   "buttressTop01": 0.52,
+   "sides": 40,
+   "ribs": 7,
+   "furrowPower": 1.6,
+   "skirtCut01": 0.1,
+   "flareCut01": 0.45,
+   "deepestAt01": 0.35,
+   "trunkCut01": 0.12,
+   "highCut01": 0.05,
+   "ribsFadeOverM": 5.0,
+   "twistPerM": 0.15,
+   "wander": 0.5,
+   "wanderScaleM": 1.6,
+   "flarePower": 2.2,
+   "above01": 0.8,
+   "thinsOverM": 3.0,
+   "top01": 0.85,
+   "bump01": 0.045,
+   "bumpScaleM": 0.35,
+   "flareStepM": 0.25,
+   "trunkStepM": 0.45,
+   "tileM": 1.0,
+   "tilesRound": 3,
+   "mossLow01": 0.7,
+   "mossOverM": 4.0,
+   "moss01": 0.35,
+   "mossScaleM": 0.6,
+   "wetLow01": 0.8,
+   "wetOverM": 3.2
+  }
+ }
 }
