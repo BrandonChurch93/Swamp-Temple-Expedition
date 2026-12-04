@@ -516,10 +516,17 @@ export interface UnseenRecord {
 /**
  * The walk's own ground as the bake reads it, as one line of text: the floors and the solids the walk makes of
  * the layout, the height of the walker's eyes and the width of his body. The copy that lies beside the data
- * file is this text; the bake names the copy it read by its sha256.
+ * file is this text; the bake names the copy it read by its sha256. Of a floor the text holds what tells where
+ * his eyes can be: its id, its shape, whether he can fall onto it and the units in whose states it is no floor.
+ * What the floor is made of (its ground kind, for the sound of his steps) moves no eye and is left out, so that
+ * no bake runs again for it (the lead's note n2460, Dec 4, 2026).
  */
-export function groundText(ground: { floors: unknown; solids: unknown }, walk: { eyeHeightM: number; bodyWidthM: number }): string {
-  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors: ground.floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
+export function groundText(
+  ground: { floors: readonly { id: string; shape: unknown; fall?: boolean; notIn?: readonly string[] }[]; solids: unknown },
+  walk: { eyeHeightM: number; bodyWidthM: number },
+): string {
+  const floors = ground.floors.map((f) => ({ id: f.id, shape: f.shape, fall: f.fall, notIn: f.notIn }));
+  return JSON.stringify({ eyeHeightM: walk.eyeHeightM, floors, solids: ground.solids, bodyWidthM: walk.bodyWidthM });
 }
 
 /**
