@@ -6,6 +6,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../../build/page-cut.ts';
+import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { blenderFaults, dataFaults, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
@@ -294,6 +296,24 @@ describe('the sample causeway head: a file for each tier', () => {
     }
     expect(new Set(TIERS.map((t) => sampleHead(sources, t).file)).size).toBe(TIERS.length);
     expect(() => sampleHead(sources, 'no-such-tier')).toThrow(/not a tier of the config/);
+  });
+});
+
+describe('the sample causeway head: in the page', () => {
+  it('names the tiers as the whole config has them', () => {
+    const whole = (sources.config as unknown as { tiers: Record<string, unknown> }).tiers;
+    expect([...TIERS].sort()).toEqual(Object.keys(whole).filter((name) => typeof whole[name] === 'object' && whole[name] !== null).sort());
+  });
+
+  it('is the same thing from the cut of the config that the page carries as from the whole config, at every tier', async () => {
+    const paths = pathsForFolders(await gatherConfigPaths(ROOT));
+    const page = { ...sources, config: cutToPaths(readRawConfig(ROOT), paths) } as unknown as typeof sources;
+    expect((page.config as unknown as { tiers?: unknown }).tiers, 'the page carries the tiers of the config now: this test may read them').toBeUndefined();
+    expect(sampleHead(page)).toEqual(sampleHead(sources));
+    for (const t of TIERS) expect(sampleHead(page, t), t).toEqual(sampleHead(sources, t));
+    const { sceneStill } = sources.config.formats;
+    const [W, H] = [sceneStill.width ?? 0, sceneStill.height ?? 0];
+    expect(closeWorkingCamera(page, W, H)).toEqual(closeWorkingCamera(sources, W, H));
   });
 });
 
