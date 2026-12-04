@@ -5,7 +5,7 @@
 # The frame of world/layout.json is +y up, -z into the site; Blender's is +z up: a point (x, y, z) stands at (x, -z, y).
 # Every solid of the layout keeps its box: the blocks fill it and none stands outside it. A hole of the layout (kind void) is left open.
 # A root solid of the layout is filled with roots as they stand uncut; what a hand does to them is the unit's system's, not this file's.
-import bpy, json, math, os, random, re, sys
+import bpy, hashlib, json, math, os, random, re, sys
 from mathutils import Vector, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +38,7 @@ class Shape:
         self.f += [[base + i for i in f] for f in F]
 
 PARTS = {}  # part id -> material name -> Shape
+DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
 def box_of(s): return [s['centre'][i] - s['size'][i] / 2 for i in range(3)], [s['centre'][i] + s['size'][i] / 2 for i in range(3)]
@@ -239,6 +240,7 @@ def build_wall_strands():
     W = SH['wallStrands']; solids = {s['name']: s for s in AREA['solids']}; facts = {'groups': 0, 'strands': 0}; floor = AREA['floor_y']
     for G in W['groups']:
         s = solids[G['at']]; lo, hi = box_of(s); rng = rng_for('strands:' + G['name']); part = f'{UNIT}.{slug(G["name"])}'; sh = shape(part, slug(W['material'])); facts['groups'] += 1
+        DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']})
         inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
         def strand(r0, sides, z, foot, flare=0.0, off=None):
@@ -325,9 +327,15 @@ def export(objects, out, facts):
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
                                   export_texcoords=True, export_materials='EXPORT', export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
         table.append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
-                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file)})
+                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
+                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
+    dressing = []                                                                                              # where each dressing part lies as built: its box, in the layout's frame
+    for d in DRESSING:
+        V = [v for sh in PARTS[d['part']].values() for v in sh.v]
+        dressing.append({**d, 'min': [round(min(v[a] for v in V), 4) for a in range(3)], 'max': [round(max(v[a] for v in V), 4) for a in range(3)]})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'parts': table, 'stone': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               'parts': table, 'maps': {}, 'triangles': sum(r['triangles'] for r in table), 'dressing': dressing, 'stone': facts},
+              open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def render(mats, png, view):
