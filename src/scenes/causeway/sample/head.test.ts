@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { blenderFaults, dataFaults, grainFaults, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
-import { fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
+import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
 
@@ -436,14 +436,25 @@ describe('the sample causeway head: a file for each tier', () => {
     }
   });
 
-  it('hands in the tier\'s file at the same place, the heaviest where no tier is named, and stops on a name that is no tier', () => {
+  it('hands in the file of every tier where no tier is named, the tier\'s file alone where one is, at the same place, and stops on a name that is no tier', () => {
     const whole = sampleHead(sources);
     expect(whole.file).toBe(headRecord(sources, FULL).file);
+    // the list the drawer reads (src/core/draw.ts, `BuiltModel.files`): every tier of the config, each with its own file of the table
+    expect(Object.keys(whole.files ?? {}).sort()).toEqual([...TIERS].sort());
     for (const t of TIERS) {
+      expect(whole.files?.[t], t).toBe(headRecord(sources, t).file);
       const thing = sampleHead(sources, t);
       expect(thing.file).toBe(headRecord(sources, t).file);
-      expect({ ...thing, file: whole.file }).toEqual(whole);
+      expect(thing.files, t).toBeUndefined();
+      expect({ ...thing, file: whole.file, files: whole.files }).toEqual(whole);
     }
+    expect(filesFaults(whole, sources)).toEqual([]);
+    // broken copies: a tier left out, a tier under another tier's file, a name that is no tier, no list at all
+    const { [TIERS[0]]: _gone, ...fewer } = whole.files ?? {};
+    expect(has(filesFaults({ ...whole, files: fewer }, sources), /names no file for the tier/)).toBe(true);
+    expect(has(filesFaults({ ...whole, files: { ...whole.files, [TIERS[0]]: headRecord(sources, FULL).file } }, sources), /not the file the table has/)).toBe(TIERS[0] !== FULL);
+    expect(has(filesFaults({ ...whole, files: { ...whole.files, 'no-such-tier': whole.file } }, sources), /is no tier of the config/)).toBe(true);
+    expect(has(filesFaults({ ...whole, files: undefined }, sources), /hands in no list of files by tier/)).toBe(true);
     expect(new Set(TIERS.map((t) => sampleHead(sources, t).file)).size).toBe(TIERS.length);
     expect(() => sampleHead(sources, 'no-such-tier')).toThrow(/not a tier of the config/);
   });
