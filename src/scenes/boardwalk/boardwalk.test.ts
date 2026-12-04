@@ -1,23 +1,109 @@
 // The boardwalk (src/scenes/boardwalk/): what it draws against world/layout.json, its floors along the path,
 // the vine curtain at every state of the table, and the same frame from the same tick.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { areaOf, buildOf, groundOf, partOf, roleOf, solidOf } from '../area.ts';
+import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import { cutStandIns, stillStandIns } from '../standins.ts';
+import { PIECES } from './models.ts';
+import { areaOf, buildOf, groundOf, partOf, roleOf, solidOf, type UnitBuild } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { makeState } from '../../walk/state.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, layoutFaults, partsFaults, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 
 const curtainOf = (slot: unknown) => (slot as BoardwalkSlot).curtain;
 const rise = sources.config.walk.build.stepRiseM;
+const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model');
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
+const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
+const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
 
 describe('the boardwalk', () => {
-  it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id', () => {
-    expect(layoutFaults(UNIT, drawn(UNIT, makeState(world, SEED, UNIT)))).toEqual([]);
+  it('draws every thing of its area of the layout once: as the built model of its part, or as a stand-in at its size and place where no model stands for it', () => {
+    const state = makeState(world, SEED, UNIT);
+    const list = drawn(UNIT, state);
+    const models = modelsOf(list);
+    const standIns = standInsOf(list);
+    expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
+    expect(models.length).toBeGreaterThan(0);
+    expect(models.every((m) => m.unit === UNIT && m.standIn === false)).toBe(true);
+    expect(standIns.filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part)).toEqual([]);
+    // A model is held to the solid of its thing in models.test.ts. Here the layout's own stand-in of each part that
+    // a model stands for takes the model's place, so that the one check of the layout reads the whole area.
+    const replaced = [...stillStandIns(sources, UNIT), ...cutStandIns(curtainOf(state.slots[UNIT]), world, UNIT)].filter((t) => models.some((m) => m.part === t.part));
+    expect(layoutFaults(UNIT, [...standIns, ...replaced])).toEqual([]);
   });
 
-  it('lists in parts.json every part it draws, each a stand-in under a heading of the kit', () => {
-    expect(partsFaults(UNIT, wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s))))).toEqual([]);
+  it('lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins', () => {
+    const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
+    const models = lists.flatMap(modelsOf);
+    const standIns = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+    const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
+    const ids = partsFile.parts.map((p) => p.id);
+    expect(partsFile.unit).toBe(UNIT);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const row of partsFile.parts) {
+      const files = [...new Set(models.filter((m) => m.part === row.id).map((m) => m.file))];
+      expect(row.id.startsWith(`${UNIT}.`) && !/\s/.test(row.id), row.id).toBe(true);
+      expect(headings.has(row.method), `${row.id}: ${row.method}`).toBe(true);
+      expect(row.name, row.id).toBeTruthy();
+      expect(row.madeOf.files.length, row.id).toBeGreaterThan(0);
+      expect(row.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), row.id).toEqual([]);
+      expect(partsOf.madeBy[row.state], `${row.id}: ${row.state}`).toContain(row.madeOf.by);
+      if (files.length) {
+        expect(row.madeOf.by, row.id).toBe(partsOf.scriptMade);
+        expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
+        expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
+        expect(row.madeOf.script?.branch, row.id).toBeTruthy();
+        expect(row.madeOf.script?.path, row.id).toBeTruthy();
+        expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
+      } else {
+        expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
+        expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+        expect(row.madeOf.script, row.id).toBeUndefined();
+      }
+    }
+    expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => !ids.includes(part))).toEqual([]);
+  });
+
+  it('draws in both states of the curtain the built files of its table by name, leaves no stand-in for a thing that has a built file, and hands in the same bytes on a second run', () => {
+    // The lead's note n2200 of Dec 4, 2026, point 2. The table is the one the config names; a part in two pieces
+    // (the curtain, whole and cut) is drawn as the piece its state says and as no other.
+    interface TableRow { part: string; piece?: string; file: string }
+    const tablePath = buildOf<UnitBuild & { models: string }>(sources, UNIT).models;
+    const rows = json<{ parts: TableRow[] }>(tablePath).parts;
+    const folder = tablePath.slice(0, tablePath.lastIndexOf('/'));
+    const { row } = cutRow(world, UNIT);
+    const faults = (list: DrawList, cut: boolean): string[] => {
+      const out: string[] = [];
+      const standing = cut ? PIECES.cut : PIECES.whole;
+      const wanted = rows.filter((r) => r.piece === undefined || r.piece === standing).map((r) => `${folder}/${r.file}`).sort();
+      const files = modelsOf(list).map((m) => m.file).sort();
+      if (JSON.stringify(files) !== JSON.stringify(wanted)) out.push(`the files drawn are not those of the table for the ${standing} curtain: ${files.filter((f) => !wanted.includes(f)).concat(wanted.filter((f) => !files.includes(f))).join(', ')}`);
+      for (const file of files) if (!existsSync(resolve(ROOT, file))) out.push(`${file} is not in the repo`);
+      for (const model of modelsOf(list)) if (model.node !== undefined) out.push(`${model.file}: the node ${model.node} alone is drawn at rest`);
+      for (const thing of standInsOf(list)) if (rows.some((r) => r.part === thing.part)) out.push(`${thing.part} has a built file and is drawn as a stand-in`);
+      return out;
+    };
+    const states: [boolean, ReturnType<typeof stateIn>][] = [[false, stateIn(UNIT, tableBefore(row.id))], [true, stateIn(UNIT, row.to)]];
+    const noFile: string[][] = [];
+    for (const [cut, state] of states) {
+      const list = drawn(UNIT, state);
+      expect(faults(list, cut), cut ? 'cut' : 'whole').toEqual([]);
+      expect(JSON.stringify(drawn(UNIT, state))).toBe(JSON.stringify(list));
+      noFile.push([...new Set(standInsOf(list).map((t) => t.part))].sort());
+      // Broken copies: the other state's piece; one model gone; the layout's stand-in beside its model.
+      expect(faults(list, !cut).length, 'the other piece').toBeGreaterThan(0);
+      expect(faults(list.filter((t) => t !== modelsOf(list)[0]), cut).length, 'a model gone').toBeGreaterThan(0);
+      expect(faults([...list, ...stillStandIns(sources, UNIT)], cut).length, 'a stand-in beside its model').toBeGreaterThan(0);
+      expect(faults(list.map((t) => (t.is === 'model' && t === modelsOf(list)[0] ? { ...t, file: `${t.file}.gone` } : t)), cut).length, 'a file that is not there').toBeGreaterThan(0);
+    }
+    // What still has no built file is the same before the cut and after it, and is some thing of the layout's.
+    expect(noFile[1]).toEqual(noFile[0]);
+    expect(noFile[0].every((part) => !rows.some((r) => r.part === part))).toBe(true);
   });
 
   it('holds the walker on its floors along the path of the layout, from its entry to its exit', () => {
@@ -59,8 +145,9 @@ describe('the boardwalk', () => {
     expect(farFrom(state, path[path.length - 1].p)).toBeGreaterThan(3);
   });
 
-  it('has the curtain whole before the cut and cut from it on, at every state the route stands in', () => {
-    expect(cutFaults(UNIT, curtainOf)).toEqual([]);
+  it('has the curtain whole before the cut and cut from it on, at every state the route stands in, and draws the piece of it that the state names', () => {
+    const standing = (things: DrawList, cut: boolean) => things.length === 1 && things[0].is === 'model' && things[0].piece === (cut ? PIECES.cut : PIECES.whole);
+    expect(cutFaults(UNIT, curtainOf, standing)).toEqual([]);
   });
 
   it('is cut by the swings of the hand that holds the machete, and reports the cut to the table once', () => {
@@ -81,21 +168,40 @@ describe('the boardwalk', () => {
     expect(actsIn(events)).toEqual([row.id]);
   });
 
-  it('draws the same frame from the same tick, and the cut pieces fall by the ticks of the slot', () => {
+  it('draws the same frame from the same tick: the whole curtain before the cut, its pieces one by one while they fall, the cut one at rest', () => {
     const { row } = cutRow(world, UNIT);
+    const total = fallTicks(world, UNIT);
+    const before = JSON.stringify(drawn(UNIT, stateIn(UNIT, tableBefore(row.id))));
+    const vines = (frame: string) => (JSON.parse(frame) as DrawList).filter((thing) => thing.is === 'model' && thing.piece !== undefined);
     const run = () => {
       let state = swing(stateIn(UNIT, tableBefore(row.id)), UNIT, bladeHand(UNIT), cutBuildOf(sources, UNIT).swings);
-      const frames = [JSON.stringify(drawn(UNIT, state))];
-      for (let i = 0; i < fallTicks(world, UNIT) + 2; i++) {
+      const frames = [{ fallen: curtainOf(state.slots[UNIT]).fallenTicks, frame: JSON.stringify(drawn(UNIT, state)) }];
+      for (let i = 0; i < total + 2; i++) {
         state = swing(state, UNIT, bladeHand(UNIT), 1);
-        frames.push(JSON.stringify(drawn(UNIT, state)));
+        frames.push({ fallen: curtainOf(state.slots[UNIT]).fallenTicks, frame: JSON.stringify(drawn(UNIT, state)) });
       }
       return frames;
     };
     const a = run();
     expect(run()).toEqual(a);
-    expect(a[1]).not.toEqual(a[0]);
-    // Once the ticks of the fall are over, nothing moves any more.
-    expect(a[a.length - 1]).toEqual(a[a.length - 2]);
+    expect(a[0].frame).not.toEqual(before);
+    const moving = a.filter((f) => f.fallen < total);
+    const atRest = a.filter((f) => f.fallen >= total);
+    expect(moving.length).toBeGreaterThan(0);
+    expect(atRest.length).toBeGreaterThan(1);
+    // While the pieces fall each is a model of its own, a node of the cut file, and no two ticks draw alike.
+    for (const f of moving) {
+      const pieces = vines(f.frame);
+      expect(pieces.length, `tick ${f.fallen} of the fall`).toBeGreaterThan(1);
+      expect(pieces.every((thing) => thing.is === 'model' && thing.node !== undefined && thing.piece?.startsWith(`${PIECES.cut}:`))).toBe(true);
+      expect(new Set(pieces.map((thing) => (thing.is === 'model' ? thing.node : undefined))).size).toBe(pieces.length);
+    }
+    expect(new Set(moving.map((f) => f.frame)).size).toBe(moving.length);
+    // At rest the cut file stands whole, as the state made after the cut has it, and nothing of it moves again.
+    expect(new Set(atRest.map((f) => f.frame)).size).toBe(1);
+    const rest = vines(atRest[0].frame);
+    expect(rest.length).toBe(1);
+    expect(rest[0].is === 'model' && rest[0].piece === PIECES.cut && rest[0].node === undefined).toBe(true);
+    expect(atRest[0].frame).toEqual(JSON.stringify(drawn(UNIT, stateIn(UNIT, row.to))));
   });
 });
