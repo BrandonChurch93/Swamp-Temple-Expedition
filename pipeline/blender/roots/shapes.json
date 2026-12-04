@@ -112,9 +112,9 @@
     0.068
    ],
    "hanging-root-curtain": [
-    0.105,
-    0.05,
-    0.022
+    0.15,
+    0.06,
+    0.02
    ],
    "core": [
     0.012,
@@ -162,10 +162,11 @@
     ],
     "patchM": 0.25,
     "share01": 0.5,
-    "roughness": 0.7,
-    "grainM": 0.03,
-    "grain01": 0.6,
-    "grainDeepM": 0.004
+    "roughness": 0.82,
+    "grainM": 0.014,
+    "grain01": 1.0,
+    "grainDeepM": 0.012,
+    "take10Note": "Take 10, a working stand-in for the bark the look's sheet will bring (the lead's eye, note n1920: smooth putty tubes): a finer, deeper grain, a rougher face and a warmer ground colour. Render only; nothing of it is in the hall's files."
    },
    "leaf-litter": {
     "second": [
@@ -193,17 +194,18 @@
    "mistForward01": 0.55,
    "dust": {
     "note": "Dust in the shaft, for the working look only (the lead's note of 6:45 PM MT, point 5: after take 8): how many pale flecks hang between the opening and where its light lands, how far from the shaft's middle line at most, a fleck's half length from and to, and its colour. A fleck shows where the daylight meets it. Nothing of it is a file of the hall.",
-    "count": 420,
+    "count": 1500,
     "acrossM": 0.55,
     "sizeM": [
-     0.006,
-     0.016
+     0.0012,
+     0.0035
     ],
     "colour": [
      0.8,
      0.74,
      0.6
-    ]
+    ],
+    "take10Note": "Take 10: the flecks of take 9 (0.006 to 0.016 m) read as scraps of paper by the builder's own eye; they are a quarter of that and more."
    },
    "lands": {
     "Gap high in the right wall": {
@@ -343,14 +345,14 @@
   "material": "Hanging root curtain",
   "thickRadiusM": [
    0.014,
-   0.055
+   0.046
   ],
   "thinRadiusM": [
    0.006,
    0.018
   ],
   "tip01": 0.55,
-  "thickSides": 7,
+  "thickSides": 6,
   "thinSides": 3,
   "stepM": 0.22,
   "offWallM": [
@@ -377,8 +379,8 @@
      11
     ],
     "thin": [
-     55,
-     70
+     38,
+     48
     ],
     "flareM": [
      0.3,
@@ -396,8 +398,8 @@
      4
     ],
     "thin": [
-     18,
-     24
+     14,
+     18
     ],
     "flareM": [
      0.1,
@@ -473,6 +475,7 @@
   "gnarlScaleM": 0.16,
   "kinkM": 0.035,
   "kinkScaleM": 0.28,
-  "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920, Dec 3, 2026, 7:16 PM MT: smooth putty tubes of one thickness; the left wall's trunks too few and too fat at the foot): a thick trunk's radius is drawn from thickRadiusM with the draw raised to thickRadiusPower, so that most are slim and a few are stout; every strand swells and narrows along its length by gnarl01 of its radius over gnarlScaleM and kinks sideways by kinkM over kinkScaleM. The counts of the two wall groups are raised over the manager's reader's (ESTIMATED) counts on the same word; the places stay his."
+  "take9Note": "Take 9, by the lead's eye on take 8 beside S07 (note n1920, Dec 3, 2026, 7:16 PM MT: smooth putty tubes of one thickness; the left wall's trunks too few and too fat at the foot): a thick trunk's radius is drawn from thickRadiusM with the draw raised to thickRadiusPower, so that most are slim and a few are stout; every strand swells and narrows along its length by gnarl01 of its radius over gnarlScaleM and kinks sideways by kinkM over kinkScaleM. The counts of the two wall groups are raised over the manager's reader's (ESTIMATED) counts on the same word; the places stay his.",
+  "take10Note": "Take 10: take 9 came to 203,125 triangles, over budgets.rough; the thin strands of the two wall groups are fewer again and a thick trunk has thickSides 6, and the stoutest trunk is slimmer (the lead's eye, note n1920: too fat at the foot)."
  }
 }
