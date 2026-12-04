@@ -49,6 +49,8 @@ export function lookSampleFacts(): Record<string, unknown> {
     directionToSun: Object.values(layout.sun as Record<string, any>)[0].direction_to_sun,
     waterY: sampleArea.water_level_y,
     covers: { min, max },
+    // The solids of the outside's areas, for the shore of the water (src/world/shore.ts reads them as it reads the layout).
+    shoreLayout: { areas: outside.map((a: any) => ({ fog_end_m: a.fog_end_m, water_level_y: a.water_level_y, solids: a.solids })) },
     // The box every area fills, the inside's too: the far trunks stand beyond it.
     around: { min: [0, 1, 2].map((i) => Math.min(...layout.areas.map((a: any) => a.bounds.min[i]))), max: [0, 1, 2].map((i) => Math.max(...layout.areas.map((a: any) => a.bounds.max[i]))) },
     sampleUnit,
