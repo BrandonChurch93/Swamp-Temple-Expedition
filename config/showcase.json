@@ -249,6 +249,10 @@
         "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs (a rise over walk.build.stepRiseM is no step): the bow of the boat as one step between the boat's floor and the platform, 0.4 m higher and 0.55 m away. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none at the landing. The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "noFloor": [
+          "Bed under the landing"
+        ],
+        "noFloorNote": "Floors of world/layout.json that are no floor of the walk, by the solid's name (addendum 013, rule 3: the water at the landing, behind the broken end, beside the boardwalk and beside the causeway is not walked; the lead's ruling of Dec 3, 2026, 8:44 PM MT). The solid keeps its kind in the layout and is drawn, as the bottom that is seen through the water; the walk gets no floor from it (groundOf in src/scenes/area.ts), so that the edge of the crossing's bed stops the walker. The floor a fall ends on is still read off the unit's bed (falls): nothing of the fall changes. The build's starting choice (addendum 005, rule 23), set by the builder of src/walk/.",
         "noStop": [],
         "noStopNote": "Things of the layout that are drawn and do not stop the body. None since the layout's sixth pass (addendum 008, rule 2): the third point of the landing's path (index 2) moved to (3.28, -0.7, 60.4), and the walker's body clears \"Dock post, leaning, left\" by 0.11 m (MEASURED by the manager, Dec 3, 2026). Before that pass the list held that post, because the path ran into it. The post stays drawn where the layout has it. The build's starting choice (addendum 005, rule 23), set in Phase 2.",
         "joinM": 0.05,
