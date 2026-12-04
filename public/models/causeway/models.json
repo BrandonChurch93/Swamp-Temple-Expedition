@@ -6,8 +6,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1910844,
-   "sha256": "be2c3adead3781210f8bf1b4e2596bff26a54c418a7c84eef117b08434f54fdf",
+   "bytes": 1928968,
+   "sha256": "e9df53a1072c9455dcc431ab7052e22d0680d417a9108f86a4e428c6f497aabe",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -59,8 +59,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5317440,
-   "sha256": "3de5646ce2508e849feb0054480cf859bbbd950a618c447599a704ef8da5ee49",
+   "bytes": 5385420,
+   "sha256": "c98eff08351c1075ad831343a778a55ac92fe3e2bcd62913afa5d98911fb9c18",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -112,20 +112,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 10035844,
-   "sha256": "3e2431801a717951ffe5772e6e5d78188103fa16c5cea4a12bcfdb466a4ff602",
+   "bytes": 10160700,
+   "sha256": "ac23f057436927350998271644e24bc98a181100432bdf2ecae035ab3d633ae4",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 109810,
-     "points": 54907
+     "triangles": 109804,
+     "points": 54904
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 62782,
-     "points": 31151
+     "triangles": 65782,
+     "points": 32651
     },
     {
      "material": "fern",
@@ -167,11 +167,11 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 113999,
-    "unseen": 12720,
-    "thinnedFrom": 5583,
-    "gone": 4189,
+    "unseen": 12733,
+    "thinnedFrom": 5592,
+    "gone": 4195,
     "turns": 1,
-    "ringKept": 6481,
+    "ringKept": 6478,
     "nearestEyePlaceM": 0.445,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,

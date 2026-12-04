@@ -360,19 +360,25 @@
      0.004
     ],
     [
+     38,
+     0.3,
+     0.5,
+     0.01
+    ],
+    [
      22,
      0.36,
-     0.6,
+     0.45,
      0.02
     ],
     [
      9,
      0.3,
-     0.45,
+     0.3,
      0.03
     ]
    ],
-   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88. Since v89 the middle size is deeper and wider and the large one smaller and more ([22, 0.34, 0.6, 0.014] and [7, 0.3, 0.5, 0.03] in v88): in v88 they read only at the frame's own size."
+   "note": "Starting number, STATED from the sheet (pitted stone): each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Until v87 the two larger sizes were [22, 0.24, 0.4, 0.008] and [7, 0.22, 0.3, 0.016]: from the close view's place they did not read; wider, more of them and deeper since v88. Since v89 the middle size is deeper and wider and the large one smaller and more ([22, 0.34, 0.6, 0.014] and [7, 0.3, 0.5, 0.03] in v88): in v88 they read only at the frame's own size. Since v91 four sizes in place of three, a size of about 8 mm between the fine and the middle one, fewer of the middle and of the large (the lead's note n2421, point 3: more unlike sizes); in v89 the pits that read were of nearly one size."
   },
   "toolSlantDeg": {
    "v": 28,
@@ -1208,8 +1214,8 @@
    "note": "Starting number. The cell of the field of the wood for the kept model, in metres."
   },
   "rootTriangles": {
-   "v": 63000,
-   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`. Since v89 63000 (61000 until v88): smoother roots from the bytes that TANGENT left, after the far side and the pits."
+   "v": 66000,
+   "note": "Starting number. A count: triangles of the kept mesh of the trunk and the roots (64000 until v56; 56000, then 53000 from v65 to v69, for the file's weight). Since v70 as many as keep the mesh under 65,536 points in the file, seams counted (a root is a thin tube and nearly every point of it lies on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that count every corner of every triangle is written in four bytes instead of two. 64500 in v70; 61000 since v71, for the weight of the row `_ALONG`. Since v89 63000 (61000 until v88): smoother roots from the bytes that TANGENT left, after the far side and the pits. Since v91 66000 (63000 in v89): the bytes left under the bound of a file the site ships go to the roots (n2421, point 3); the count stays where the roots' points still fit 16-bit corner numbers."
   },
   "rootDive": {
    "v": [
