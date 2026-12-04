@@ -103,9 +103,11 @@ export interface CauseAt {
 export type Cause = (at: CauseAt) => boolean;
 
 /**
- * How far an animal is from a walker's body along the ground, in metres, and never more than is true: from his
- * feet to the middle of the nearest piece of its rig, less the half of that piece from corner to corner and less
- * half his own breadth. The skin as built is measured point by point in ./touch.ts; this is the tick's own sum.
+ * How far an animal is from a walker's body along the ground, in metres, by the rough pieces of its rig: from his
+ * feet to the middle of the nearest piece, less the half of that piece from corner to corner and less half his own
+ * breadth. This is the tick's own cheap sum, and it is what creatures.alligator.build.giveWayM is held against. The
+ * skin as built, which is wider than the rough pieces where the legs lie, is measured point by point in ./touch.ts
+ * and by the tests.
  */
 export function clearOf(world: World, walker: Pick<WalkerPart, 'feet'>, animal: Animal, n: AlligatorNumbers): number {
   const halfM = world.sources.config.walk.bodyWidthM / 2;
