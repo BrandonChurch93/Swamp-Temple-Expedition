@@ -142,8 +142,16 @@
         1.03
       ],
       [
-        0.1,
+        0.095,
         1.0
+      ],
+      [
+        0.111,
+        0.93
+      ],
+      [
+        0.127,
+        0.9
       ],
       [
         0.143,
@@ -182,10 +190,10 @@
     "bumpSink01": 0.3,
     "bumpRise01": 1.15,
     "browAhead01": 0.0,
-    "browLong01": 0.11,
+    "browLong01": 0.085,
     "browWide01": 0.26,
     "browTall01": 0.118,
-    "tableRound": 3.2,
+    "tableRound": 2.6,
     "tableEase01": 0.08,
     "tableUnder01": 0.07,
     "tableFrom01": [
