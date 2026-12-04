@@ -200,7 +200,8 @@ def cushion(sh, at, axis, sgn, r, rng):
     V.append(pt(0.0, 0.0, r * G['bulge01']))
     for k in range(n):
         k1 = (k + 1) % n; F.append([k, k1, n + k] if sgn > 0 else [k, n + k, k1]); F.append([k1, n + k1, n + k] if sgn > 0 else [k1, n + k, n + k1]); F.append([n + k, n + k1, 2 * n] if sgn > 0 else [n + k, 2 * n, n + k1])
-    for v in V: UV.append((v[b] / SH['roots']['tileM'], v[d] / SH['roots']['tileM']))
+    tile = SH['roots']['tileM'] if 'roots' in SH else G['tileM']   # a unit whose shapes name no roots gives the cushions' tile with the growth
+    for v in V: UV.append((v[b] / tile, v[d] / tile))
     sh.add(V, F, UV, [(1.0, G['wet01'], G['open01'])] * len(V))
 
 def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
@@ -222,20 +223,35 @@ def grown(sh, kind, l2, h2, j, thin, sgn, lo, hi, rng):
         for _ in range(int(G['floorPerM'] * (h2[2] - l2[2]) * near + rng.random())):
             r = rng.uniform(*G['radiusM']); side = rng.choice((0, 1)); cushion(sh, [(l2[0] - j, h2[0] + j)[side], h2[1] - r * 0.2, rng.uniform(l2[2], h2[2])], 1, 1, r, rng)
 
+def facing(s):
+    """What a unit's shapes say of one solid of the layout by its name (`stone.faces`, a list; the first row whose `match` finds the name holds): the kind it is laid as (`as`),
+    its thin way and the side of it that looks away (`thin`, `away`), the faces that are seen and those not made (`seen`, `unseen`, `deep`), the ways its courses and its blocks run and
+    their ranges (`course`, `run`, `courseM`, `blockM`; null: one stone that way), and numbers of its own over those of its kind (`of`). The hall of roots names none: {} for every solid."""
+    for row in ST.get('faces', ()):
+        if re.search(row['match'], s['name']): return row
+    return {}
+
+def turned(p, about, deg):
+    """A point turned about the upright through `about` by the layout's `turn_y_deg` (src/core/draw.ts, turnAboutY: +y up, right-handed)."""
+    t = math.radians(deg); x, z = p[0] - about[0], p[2] - about[2]
+    return (about[0] + x * math.cos(t) + z * math.sin(t), p[1], about[2] - x * math.sin(t) + z * math.cos(t))
+
 def build():
     facts = {'solids': 0, 'blocks': 0, 'leftOpen': [s['name'] for s in AREA['solids'] if s['kind'] == 'void']}
     shift = 0   # take 30: what grows in the joints is drawn by the count of stones laid before it; the paving counts as it did (seedStones), so that the walls' files stay the same bytes
     only, pl = SH.get('only'), ST.get('plain')   # a unit may name the solids this script builds (`only`), and those it lays as one plain box of the wall's stone (`stone.plain`): the hall of roots names neither
     for s in AREA['solids']:
         if only is not None and s['name'] not in only: continue
-        how = laid(s)
+        ov = facing(s); how = laid({**s, 'kind': ov['as']}) if ov.get('as') else laid(s)
         if pl and (s['kind'] in pl.get('kinds', ()) or s['name'] in pl.get('names', ()) or (how and min(s['size']) < pl['thinnerThanM'])):
             p_lo, p_hi = box_of(s); plain(shape(f'{UNIT}.{slug(s["name"])}', slug(ST['wall']['material'])), p_lo, p_hi, pl.get('masks', ST['behind']['masks']))
             facts['solids'] += 1; facts['plain'] = facts.get('plain', 0) + 1; continue
         if not how: continue
         before = facts['blocks']
         kind, course, run, course_r, run_r = how; part = f'{UNIT}.{slug(s["name"])}'; rng = rng_for(s['name']); lo, hi = box_of(s)
-        sh = shape(part, slug(ST[kind]['material'])); facts['solids'] += 1
+        K = {**ST[kind], **ov.get('of', {})} if ov else ST[kind]   # the numbers of the solid's kind, with its own over them where the unit gives some
+        if ov: course, run, course_r, run_r = ov.get('course', course), ov.get('run', run), ov.get('courseM', course_r), ov.get('blockM', run_r)
+        sh = shape(part, slug(K['material'])); facts['solids'] += 1; first_point = len(sh.v)
         boxes = []
         for s_lo, s_hi in steps_of(s) if kind == 'vault' else [(lo, hi)]:
             rows = cuts(s_lo[course], s_hi[course], course_r, rng) if course_r else [s_lo[course], s_hi[course]]
@@ -246,21 +262,33 @@ def build():
                     if run is not None: b_lo[run], b_hi[run] = runs[j], runs[j + 1]
                     boxes.append((b_lo, b_hi))
         for v in VOIDS: boxes = [piece for b in boxes for piece in without(b[0], b[1], v[0], v[1])]
-        if kind == 'floor' and ST['floor'].get('crackShare01'):   # take 30: a share of the paving's stones lies cracked in two, off its middle, across its longer way
+        if kind == 'floor' and K.get('crackShare01'):   # take 30: a share of the paving's stones lies cracked in two, off its middle, across its longer way
             whole, boxes = boxes, []
             for b_lo, b_hi in whole:
-                if rng.random() >= ST['floor']['crackShare01']: boxes.append((b_lo, b_hi)); continue
-                a = 0 if b_hi[0] - b_lo[0] >= b_hi[2] - b_lo[2] else 2; at = lerp(b_lo[a], b_hi[a], rng.uniform(*ST['floor']['crackAt01']))
+                if rng.random() >= K['crackShare01']: boxes.append((b_lo, b_hi)); continue
+                a = 0 if b_hi[0] - b_lo[0] >= b_hi[2] - b_lo[2] else 2; at = lerp(b_lo[a], b_hi[a], rng.uniform(*K['crackAt01']))
                 one_hi, two_lo = list(b_hi), list(b_lo); one_hi[a] = at; two_lo[a] = at; boxes += [(list(b_lo), one_hi), (two_lo, list(b_hi))]
+        round_r = s['size'][0] / 2 if s.get('shape') == 'cylinder' and s.get('axis', 'y') == 'y' else None
+        if round_r is not None:   # a round floor of the layout: a stone that would pass the round is drawn in along its longer way from the middle until it lies inside it, or left out
+            whole, boxes = boxes, []
+            for b_lo, b_hi in whole:
+                far = lambda a: max(abs(b_lo[a] - s['centre'][a]), abs(b_hi[a] - s['centre'][a]))
+                if math.hypot(far(0), far(2)) <= round_r: boxes.append((b_lo, b_hi)); continue
+                a = 0 if far(0) >= far(2) else 2; o = 2 - a
+                if far(o) >= round_r: continue
+                reach = math.sqrt(round_r ** 2 - far(o) ** 2); n_lo, n_hi = list(b_lo), list(b_hi)
+                if (b_lo[a] + b_hi[a]) / 2 >= s['centre'][a]: n_hi[a] = min(b_hi[a], s['centre'][a] + reach)
+                else: n_lo[a] = max(b_lo[a], s['centre'][a] - reach)
+                if n_hi[a] - n_lo[a] > 0: boxes.append((n_lo, n_hi))
         for b_lo, b_hi in boxes:
-            if min(b_hi[a] - b_lo[a] for a in range(3)) < ST['sliverM']: continue
-            j = rng.uniform(*ST[kind].get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*ST[kind].get('proudM', ST['proudM']))
-            thin = min(range(3), key=lambda a: hi[a] - lo[a])       # the solid's thin way: its face. A block stands back from it or up to it, never past the solid's box
+            if min(b_hi[a] - b_lo[a] for a in range(3)) < K.get('sliverM', ST['sliverM']): continue
+            j = rng.uniform(*K.get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*K.get('proudM', ST['proudM']))
+            thin = ov.get('thin', min(range(3), key=lambda a: hi[a] - lo[a]))       # the solid's thin way: its face. A block stands back from it or up to it, never past the solid's box
             l2, h2 = list(b_lo), list(b_hi)
             for a in range(3):
                 if a == thin: l2[a] += max(0.0, -proud) ; h2[a] -= max(0.0, -proud)
                 else: l2[a] += j; h2[a] -= j
-            away = 1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else -1          # the side of the solid that looks away from the hall's middle
+            away = ov.get('away', 1 if (lo[thin] + hi[thin]) / 2 > MID[thin] else -1)          # the side of the solid that looks away from the hall's middle
             inner = -1 if (lo[0] + hi[0]) / 2 > MID[0] else 1                   # the side that looks across the hall, toward its middle line
             if kind in ('wall', 'floor'): faces = dict(unseen=((thin, away),), seen=((thin, -away),), deep=(thin, -away))
             elif kind == 'vault': faces = dict(unseen=((1, 1),), seen=((1, -1), (0, inner)))        # a stone of the vault shows its underside and the riser toward the middle; the step above lies on its top
@@ -270,10 +298,16 @@ def build():
                 back = hi[0] if inner < 0 else lo[0]                                                # but not the one a wall of the layout stands against
                 if any(o['kind'] == 'wall' and abs((box_of(o)[0][0] if inner < 0 else box_of(o)[1][0]) - back) < 1e-6 and box_of(o)[0][2] <= lo[2] and box_of(o)[1][2] >= hi[2] and box_of(o)[0][1] <= lo[1] for o in AREA['solids']):
                     faces = dict(unseen=((0, -inner),), seen=((0, inner), (2, -1), (2, 1)))
-            RG = ST[kind].get('rings')
-            if RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
+            if ov.get('seen') is not None:   # a unit names the faces of this solid that are seen and those that are not made
+                faces = dict(unseen=tuple(tuple(f) for f in ov.get('unseen', ())), seen=tuple(tuple(f) for f in ov['seen']))
+                if ov.get('deep'): faces['deep'] = tuple(ov['deep'])
+            RG = K.get('rings')
+            if RG and 'centres' in RG:   # ripple rings on a face the unit names (`axis`, `sgn`), about the nearest of the points it names on that face: they run on over the joints
+                mid = [(l2[a] + h2[a]) / 2 for a in range(3)]; b_ax, d_ax = (RG['axis'] + 1) % 3, (RG['axis'] + 2) % 3
+                faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'centre': list(min(RG['centres'], key=lambda c: math.hypot(c[b_ax] - mid[b_ax], c[d_ax] - mid[d_ax])))}
+            elif RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
-            block(sh, l2, h2, rng, of=ST[kind], **faces); facts['blocks'] += 1
+            block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
         if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
@@ -281,7 +315,12 @@ def build():
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
-            if all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
+            if round_r is not None:   # under a round floor's stones: a round of the same stone, its top where a box's core would have it
+                n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+                if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
+            elif all(h2[a] > l2[a] for a in range(3)): plain(sh, l2, h2, ST['behind']['masks'])       # what is seen between the blocks is the same stone, deep in its joints: shut, wet and bare
+        if s.get('turn_y_deg'):   # a solid the layout turns about its own upright is laid up square and then turned with all that lies in its joints
+            sh.v[first_point:] = [turned(v, s['centre'], s['turn_y_deg']) for v in sh.v[first_point:]]
     return facts
 
 def sides_for(r):
