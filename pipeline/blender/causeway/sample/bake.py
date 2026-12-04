@@ -485,7 +485,43 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
         if out_dir:
             bake_bark(N, hi, ob, mat, out_dir, stem)
         bpy.data.objects.remove(hi)
+    if kept:
+        # the way the wood runs at each point, for the look's grain: in the file's own space (its y up), as the file's other rows stand
+        run, trunk = along_the_roots(N, lines, points_of(ob), size[1])
+        at = me.attributes.new(N.j["attributes"]["along"], "FLOAT_VECTOR", "POINT")
+        at.data.foreach_set("vector", np.stack([run[:, 0], run[:, 2], -run[:, 1]], 1).astype(np.float32).ravel())
+        print("ALONG %d points, %d of them on the trunk (upright)" % (len(run), trunk))
     return ob, len(lines)
+
+
+def along_the_roots(N, lines, co, top):
+    """For each point of the wood, the way the wood runs there, a line of length 1: along the nearest root, and upright on
+    the trunk (a point that lies farther from every root's line than a root is thick, and over the stone's top)."""
+    P = np.concatenate([pts for pts, rad, lie in lines]).astype(np.float32)
+    D = []
+    R = []
+    for pts, rad, lie in lines:
+        d = np.empty_like(pts)
+        d[1:-1] = pts[2:] - pts[:-2]
+        d[0], d[-1] = pts[1] - pts[0], pts[-1] - pts[-2]
+        D.append(d / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None])
+        R.append(rad)
+    D = np.concatenate(D).astype(np.float32)
+    R = np.concatenate(R).astype(np.float32)
+    out = np.empty((len(co), 3), np.float32)
+    reach = max(N("rootFlat")) * (1.0 + N("rootRidges")[1])  # a root's widest reach from its line, as a share of its radius: the numbers its field is made with
+    fuse = N("rootFuseM")
+    part = 2048
+    trunk = 0
+    for i in range(0, len(co), part):
+        c = co[i:i + part].astype(np.float32)
+        d2 = ((c[:, None, :] - P[None, :, :]) ** 2).sum(2)
+        j = d2.argmin(1)
+        far = np.sqrt(d2[np.arange(len(c)), j]) > R[j] * reach + fuse
+        up = far & (c[:, 2] > top)
+        out[i:i + part] = np.where(up[:, None], np.array([0.0, 0.0, 1.0], np.float32), D[j])
+        trunk += int(up.sum())
+    return out, trunk
 
 
 def export_glb(obs, path, quality):
@@ -497,5 +533,6 @@ def export_glb(obs, path, quality):
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
         export_tangents=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False,
         export_image_format="WEBP", export_image_quality=int(quality), export_apply=True,
+        export_attributes=True,  # the roots' `_ALONG` (an attribute whose name begins with an underscore goes into the file as it stands)
         export_draco_mesh_compression_enable=False, export_animations=False, export_cameras=False, export_lights=False,
     )
