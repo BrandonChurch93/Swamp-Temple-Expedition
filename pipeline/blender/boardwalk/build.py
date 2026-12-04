@@ -723,8 +723,27 @@ def curtain(s, part, rng, trees):
             # The lead's note n2440 (Dec 4, 2026, 10:24 AM MT), point 3: a strand in the way is cut inside the band the carried tool's tip crosses at the swing
             # that takes it (`cutByTake`: measured from the performer's take), unlike from strand to strand. The same one draw of the stream as before.
             in_way = abs(x) < Cu['wayHalfM'] or any(lo < x < hi for lo, hi in stub_clear); by_take = Cu.get('cutByTake'); took = (by_take or {}).get('takenBy', {}).get(f'{len(stems):02d}')
-            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*(by_take['bandM'][took] if took is not None else Cu['cutHighM'])) if in_way else r.uniform(*Cu['cutLowM']))
-            if in_way and not cls.get('cutM'): print('CUT', json.dumps({'strand': len(stems), 'x': round(x, 3), 'swing': took, 'overPlanksM': round(cut_y - DECK_Y, 3), 'cls': cls['name']}))
+            # One draw of the stream either way (as `uniform` takes one). A strand whose stub, cut inside the band, would hang wood lower than the walker's eyes nearer to the
+            # middle line of his path than half his body, at rest or anywhere in the widest swing the table may give it, stays cut over his eyes (the lead's note of
+            # Dec 3, 2026, 12:56 PM MT, point 3(a), and `models.test.ts`): `cutHighM`, as before take 61.
+            u = r.random(); span = lambda b_: b_[0] + (b_[1] - b_[0]) * u; kept_high = False
+            if cls.get('cutM'): cut_y = DECK_Y + span(cls['cutM'])
+            elif not in_way: cut_y = DECK_Y + span(Cu['cutLowM'])
+            elif took is None: cut_y = DECK_Y + span(Cu['cutHighM'])
+            else:
+                cut_y = DECK_Y + span(by_take['bandM'][took]); eyes = DECK_Y + CFG['walk']['eyeHeightM']; Mv_ = Cu['moves']
+                reach = math.sin(math.radians(max(abs(v) for v in Mv_['swingDeg']))) * math.sin(math.radians(Mv_['swingYawDeg'])); line = [(q_['p'][0], q_['p'][2]) for q_ in AREA['path']]
+                def off_line(px, pz):
+                    least = float('inf')
+                    for j_ in range(len(line) - 1):
+                        dx_, dz_ = line[j_ + 1][0] - line[j_][0], line[j_ + 1][1] - line[j_][1]; t_ = clamp(((px - line[j_][0]) * dx_ + (pz - line[j_][1]) * dz_) / (dx_ * dx_ + dz_ * dz_))
+                        least = min(least, math.hypot(px - line[j_][0] - t_ * dx_, pz - line[j_][1] - t_ * dz_))
+                    return least
+                for p_, rd_ in zip(pts, rad):
+                    if p_.y < cut_y - by_take['clearBelowCutM'] or p_.y > eyes + by_take['clearOverEyesM']: continue
+                    if off_line(p_.x, p_.z) - rd_ * by_take['clearOfRadius'] - (pts[0].y - p_.y) * reach - by_take['clearMarginM'] <= CFG['walk']['bodyWidthM'] / 2: kept_high = True; break
+                if kept_high: cut_y = DECK_Y + span(Cu['cutHighM'])
+            if in_way and not cls.get('cutM'): print('CUT', json.dumps({'strand': len(stems), 'x': round(x, 3), 'swing': took, 'overPlanksM': round(cut_y - DECK_Y, 3), 'cls': cls['name'], 'keptHigh': kept_high}))
             if cls.get('stubTaper'):
                 # A stub that tapers to its cut end (LOOK): from its full girth where it hangs to a part of it where the blade parts it; below the cut it keeps that girth.
                 for j in range(len(pts)): rad[j] *= 1 - cls['stubTaper'] * clamp((pts[0].y - pts[j].y) / max(1e-6, pts[0].y - cut_y))
