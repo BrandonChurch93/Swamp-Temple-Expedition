@@ -1360,6 +1360,26 @@ def build():
         elif kind == 'prop' and 'plank' in name: standing_plank(s, part, rng)
         # The water's sheet is look_builder's.
     if door: torn_planks(f'{UNIT}.torn-planks-at-the-break', door, rng_for('torn planks'))
+    # The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the grey stand-ins of another unit whose table lies in this folder, beginning with one trunk.
+    # A trunk of that unit is the trunk of this one, stood where the layout has it: its water and its bed are that area's, and its widest root runs toward that area's walk.
+    # Its first limb reaches toward that area's door. What hangs from it (its moss, its lianas) is laid into the trunk's own file, since that unit's table has no row for them.
+    global AREA, DOOR
+    for unit_, names in (SH.get('trunksOfOtherUnits') or {}).items():
+        if unit_ == 'note': continue
+        there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
+        if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y: raise SystemExit(f'the water or the bed of {unit_} is not this unit\'s: its trunks need their own heights')
+        here, AREA, door_here, DOOR = AREA, there, DOOR, (there['doors'][0]['p'] if there.get('doors') else None)
+        try:
+            for s in there['solids']:
+                if s['kind'] != 'tree' or s['name'] not in names: continue
+                part_ = f"{unit_}.{slug(s['name'])}"; trunk(s, part_, rng_for(s['name']))
+                for hung in ('hanging-moss', 'lianas'):
+                    for material, sh_ in (PARTS.pop(f'{unit_}.{hung}', None) or {}).items():
+                        if not sh_.f: continue
+                        if material in PARTS[part_]: raise SystemExit(f'{part_} wears {material} already')
+                        PARTS[part_][material] = sh_
+                print('TRUNK OF', unit_, s['name'], sorted(PARTS[part_]))
+        finally: AREA, DOOR = here, door_here
     if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
     for s in solids:

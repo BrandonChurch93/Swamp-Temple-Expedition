@@ -1,5 +1,9 @@
 {
  "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
+ "trunksOfOtherUnits": {
+  "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
+  "crossing": ["Trunk behind the platform, left"]
+ },
  "trunk": {
   "aboveButtressOfWidth": 0.4,
   "aboveButtressNote": "world/layout.json, the note of every tree: the trunk narrows to about 0.4 of its width at the water line above the buttress",
