@@ -18,7 +18,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake",
-          "commit": "ca76a739f526cf6bc98d6576c5de64df5becf5ba",
+          "commit": "830cca5c7cddc0bfc13ce818314cb1ce17e1d023",
           "path": "pipeline/blender/alligator/build.py"
         }
       }
@@ -40,7 +40,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake",
-          "commit": "ca76a739f526cf6bc98d6576c5de64df5becf5ba",
+          "commit": "830cca5c7cddc0bfc13ce818314cb1ce17e1d023",
           "path": "pipeline/blender/alligator/build.py"
         }
       }

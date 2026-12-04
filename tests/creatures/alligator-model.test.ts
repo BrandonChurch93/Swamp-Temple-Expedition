@@ -23,7 +23,7 @@ import record from '../../src/creatures/alligator/model.json';
 import body from '../../src/creatures/alligator/body.json';
 import { ROOT, sources } from './hall.ts';
 import sheets from '../../src/creatures/alligator/sheets.json';
-import { bent, modelFaults, pack, passesM, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, type Gltf, type ModelBar, type ModelRecord, type SheetRow } from './model.ts';
+import { bent, hideFaults, modelFaults, pack, passesM, sharesOf, sheetFaults, spanOf, standing, unpack, SHEET_KINDS, WHOLE_BYTE, WHOLE_SHORT, type Gltf, type HideRecord, type ModelBar, type ModelRecord, type SheetRow } from './model.ts';
 
 const world = makeWorld(sources, systems);
 const n = alligatorNumbers(world);
@@ -280,5 +280,59 @@ describe('the drawing of the built body', () => {
     expect(handFaults([{ ...one, bones: { wing: { q: [0, 0, 0, 1] } } }], 1).join(' ')).toMatch(/a bone "wing"/);
     expect(handFaults(things, 1).join(' ')).toMatch(/2 things are handed in for 1/);
     expect(faultsOf([...things, { ...one }], units).join(' ')).toMatch(/stand twice/);
+  });
+});
+
+describe('the hide the built body carries in its own points', () => {
+  // The lead's ruling of Dec 3, 2026, 4:52 PM MT: the hide's tone is one number a point in an attribute of its own beside the
+  // look's masks, made by the bake's script, and the look multiplies it onto the sheet; the wet is the masks' green. The names
+  // are the record's, which the bake wrote from the file itself.
+  const hide: HideRecord = body.hide;
+  const skinOfHide = hide.by.find((row) => row.material === kept.material[0])!;
+  /** A copy of the file with its text part changed: what the hide's check says of it. */
+  const hideOf = (change: (json: Gltf) => void): string => { const { json, bin } = unpack(bytes); change(json); return hideFaults(pack(json, bin), hide).join(' '); };
+  /** A copy of the file with one number of one attribute of its first primitive changed: a float as it is, a share held as a whole number as that share of its most. */
+  const numberOf = (attribute: string, at: number, value: number): string => {
+    const { json, bin } = unpack(bytes);
+    const acc = json.accessors![json.meshes![0].primitives[0].attributes[attribute]];
+    const view = json.bufferViews![acc.bufferView];
+    const numbers = bin.slice();
+    const data = new DataView(numbers.buffer, numbers.byteOffset);
+    const start = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    if (acc.componentType === WHOLE_SHORT.type) data.setUint16(start + at * WHOLE_SHORT.bytes, Math.round(value * WHOLE_SHORT.most), true);
+    else if (acc.componentType === WHOLE_BYTE.type) data.setUint8(start + at * WHOLE_BYTE.bytes, Math.round(value * WHOLE_BYTE.most));
+    else data.setFloat32(start + at * Float32Array.BYTES_PER_ELEMENT, value, true);
+    return hideFaults(pack(json, numbers), hide).join(' ');
+  };
+  /** Where the masks of the first point stand in their row: red, the wet, the sky, and where the file holds a fourth number, that. */
+  const [RED, WET, OPEN, FOURTH] = [0, 1, 2, 3];
+
+  it('holds, on every point of every material, the tone as one float and the look\'s masks with the wet in their green, as its record says', () => {
+    expect(hideFaults(bytes, hide)).toEqual([]);
+    // The hide is no one tone: darker than its sheet on the back and paler than it low on the flank and under the jaw; and wet in places only.
+    expect(skinOfHide.toneFrom).toBeLessThan(1);
+    expect(skinOfHide.toneTo).toBeGreaterThan(1);
+    expect(skinOfHide.wetMost).toBeGreaterThan(0);
+    const first = file.json.meshes![0].primitives[0];
+    const wet = sharesOf(file.json, file.bin, first.attributes[hide.masks]).map((row) => row[1]);
+    expect(wet.some((share) => share === 0)).toBe(true);
+    expect(wet.some((share) => share > 0)).toBe(true);
+  });
+
+  it('fails on broken copies: no tone, a tone under another name, a tone held as shares of a whole number, a tone of nought, no masks, moss, a hide that is not open, a wet its record does not say, a hide that shows through, and a record of another tone', () => {
+    const first = (json: Gltf) => json.meshes![0].primitives[0].attributes;
+    expect(hideOf((json) => { delete first(json)[hide.tone]; })).toMatch(/carry no /);
+    expect(hideOf((json) => { const at = first(json)[hide.tone]; delete first(json)[hide.tone]; first(json)[`${hide.tone}_2`] = at; })).toMatch(/carry no /);
+    expect(hideOf((json) => { json.accessors![first(json)[hide.tone]].normalized = true; })).toMatch(/is not one float/);
+    expect(hideOf((json) => { json.accessors![first(json)[hide.tone]].type = 'VEC2'; })).toMatch(/is not one float/);
+    expect(numberOf(hide.tone, 0, 0)).toMatch(/not over nought/);
+    expect(hideOf((json) => { delete first(json)[hide.masks]; })).toMatch(/the masks: the points of .* carry no /);
+    expect(numberOf(hide.masks, RED, 1)).toMatch(/holds moss/);
+    expect(numberOf(hide.masks, OPEN, 0)).toMatch(/is not open everywhere/);
+    expect(numberOf(hide.masks, WET, 1)).toMatch(/the wet of .* reaches/);
+    if (file.json.accessors![first(file.json)[hide.masks]].type === 'VEC4') expect(numberOf(hide.masks, FOURTH, 0)).toMatch(/a fourth number that is not one/);
+    expect(hideFaults(bytes, { ...hide, by: hide.by.map((row) => ({ ...row, toneFrom: row.toneFrom / 2 })) }).join(' ')).toMatch(/its record says/);
+    expect(hideFaults(bytes, { ...hide, by: hide.by.slice(1) }).join(' ')).toMatch(/says nothing of the hide/);
+    expect(hideFaults(bytes, { ...hide, by: [...hide.by, { ...hide.by[0], material: 'other' }] }).join(' ')).toMatch(/which the file lacks/);
   });
 });

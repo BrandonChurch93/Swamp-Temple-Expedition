@@ -29,7 +29,7 @@ export interface ModelRecord {
 /** What a model is held against: its unit, the solid of world/layout.json it stands for, and the size no shipped file passes. */
 export interface ModelBar { unit: string; size: readonly [number, number, number]; maxMb: number; mainBranch: string }
 
-interface Accessor { bufferView: number; byteOffset?: number; count: number; type: string; componentType: number; min?: number[]; max?: number[] }
+interface Accessor { bufferView: number; byteOffset?: number; count: number; type: string; componentType: number; normalized?: boolean; min?: number[]; max?: number[] }
 interface GltfNode { name?: string; mesh?: number; skin?: number; children?: number[]; translation?: number[]; rotation?: number[]; scale?: number[] }
 export interface Gltf {
   nodes?: GltfNode[];
@@ -355,5 +355,78 @@ export function sheetFaults(folder: string, table: unknown, record: Record<strin
     if (!from) faults.push(`${material}: the picture its sheets were made out of, ${row.from}, is not in the repo.`);
     else if (createHash('sha256').update(from).digest('hex') !== row.fromSha256) faults.push(`${material}: the picture its sheets were made out of is not the bytes the record names: it was changed.`);
   }
+  return faults;
+}
+
+/** The hide as the file's record names it: the attribute that holds the tone of each point and the one that holds the look's masks, by their names in the file, and what each material's points hold of them. */
+export interface HideRecord { tone: string; masks: string; by: readonly { material: string; toneFrom: number; toneTo: number; wetMost: number }[] }
+
+/** The whole numbers a file may hold a share in, with the most of each (the Khronos glTF 2.0 text, Accessor data types): the format's, not the build's. */
+export const WHOLE_BYTE = { type: 5121, bytes: 1, most: 255 } as const;
+export const WHOLE_SHORT = { type: 5123, bytes: 2, most: 65535 } as const;
+const WHOLE: Record<number, { bytes: number; most: number; read: (view: DataView, at: number) => number }> = {
+  [WHOLE_BYTE.type]: { ...WHOLE_BYTE, read: (view, at) => view.getUint8(at) },
+  [WHOLE_SHORT.type]: { ...WHOLE_SHORT, read: (view, at) => view.getUint16(at, true) },
+};
+/** The coarsest step a mask may be held in, a byte's: how far a mask may stand from the number it means. The tests' own. */
+const NEAR_MASK = 1 / 255;
+
+/** The numbers of an accessor as rows: floats as they are, whole numbers the file marks as shares as shares of their most. Anything else gives none. */
+export function sharesOf(json: Gltf, bin: Uint8Array, index: number): number[][] {
+  const acc = json.accessors?.[index];
+  const bv = acc ? json.bufferViews?.[acc.bufferView] : undefined;
+  if (!acc || !bv) return [];
+  if (acc.componentType === GLB.float) return rowsOf(json, bin, index);
+  const whole = WHOLE[acc.componentType];
+  if (!whole || !acc.normalized) return [];
+  const width = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[acc.type] ?? 0;
+  const stride = bv.byteStride ?? width * whole.bytes;
+  const view = new DataView(bin.buffer, bin.byteOffset + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0));
+  return Array.from({ length: acc.count }, (_, i) => Array.from({ length: width }, (_, c) => whole.read(view, i * stride + c * whole.bytes) / whole.most));
+}
+
+/**
+ * What is wrong with the hide a file holds, against its record (the lead's ruling of Dec 3, 2026, 4:52 PM MT: "the hide's tone
+ * goes into the file as one number a point, an attribute of its own beside COLOR_0 ... the look multiplies it onto the sheet.
+ * The wet goes into the wet mask of COLOR_0"). Every point of every material carries the tone, one float that is no share of a
+ * whole number (so that it may pass 1), over nought; and the look's masks, never a colour: no moss (red nought), open to the
+ * sky (blue one), the wet in the green, and where a fourth number stands it is one (the page multiplies it into how much shows
+ * through). Each material's tones and its most of the wet are its record's.
+ */
+export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
+  const faults: string[] = [];
+  const { json, bin } = unpack(bytes);
+  const seen = new Set<string>();
+  for (const mesh of json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      const name = json.materials?.[prim.material ?? -1]?.name ?? '';
+      seen.add(name);
+      const said = hide.by.find((row) => row.material === name);
+      if (!said) faults.push(`the record: it says nothing of the hide of ${name}.`);
+      const points = json.accessors?.[prim.attributes.POSITION ?? -1]?.count ?? 0;
+      const toneAt = prim.attributes[hide.tone];
+      const tone = json.accessors?.[toneAt ?? -1];
+      if (!tone) faults.push(`the tone: the points of ${name} carry no ${hide.tone}.`);
+      else if (tone.type !== 'SCALAR' || tone.componentType !== GLB.float || tone.normalized || tone.count !== points) faults.push(`the tone: ${hide.tone} of ${name} is not one float for each of its ${points} points.`);
+      else {
+        const values = rowsOf(json, bin, toneAt).map((row) => row[0]);
+        if (!values.every((v) => Number.isFinite(v) && v > 0)) faults.push(`the tone: ${hide.tone} of ${name} holds a number that is not over nought.`);
+        const [least, most] = [Math.min(...values), Math.max(...values)];
+        if (said && (Math.abs(least - said.toneFrom) > NEAR_M || Math.abs(most - said.toneTo) > NEAR_M)) faults.push(`the tone: ${hide.tone} of ${name} runs from ${least.toFixed(4)} to ${most.toFixed(4)}, its record says ${said.toneFrom} to ${said.toneTo}.`);
+      }
+      const masksAt = prim.attributes[hide.masks];
+      const masks = json.accessors?.[masksAt ?? -1];
+      if (!masks) { faults.push(`the masks: the points of ${name} carry no ${hide.masks}.`); continue; }
+      const rows = sharesOf(json, bin, masksAt);
+      if (masks.count !== points || rows.length !== points || !rows.every((row) => row.length >= 3)) { faults.push(`the masks: ${hide.masks} of ${name} is not three or four shares for each of its ${points} points.`); continue; }
+      if (rows.some((row) => Math.abs(row[0]) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds moss (its red is not nought): a creature's hide grows none.`);
+      if (rows.some((row) => Math.abs(row[2] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} is not open everywhere (its blue is not one).`);
+      if (rows.some((row) => row.length > 3 && Math.abs(row[3] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds a fourth number that is not one: the page would let the hide show through.`);
+      if (rows.some((row) => row[1] < -NEAR_MASK || row[1] > 1 + NEAR_MASK)) faults.push(`the masks: the wet of ${name} leaves nought to one.`);
+      const wettest = Math.max(...rows.map((row) => row[1]));
+      if (said && Math.abs(wettest - said.wetMost) > NEAR_MASK) faults.push(`the masks: the wet of ${name} reaches ${wettest.toFixed(4)}, its record says ${said.wetMost}.`);
+    }
+  }
+  for (const row of hide.by) if (!seen.has(row.material)) faults.push(`the record: it names the hide of ${row.material}, which the file lacks.`);
   return faults;
 }

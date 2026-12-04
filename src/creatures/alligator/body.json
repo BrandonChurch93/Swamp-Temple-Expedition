@@ -1,13 +1,13 @@
 {
-  "note": "What the page and the tests read of the alligator's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/alligator/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.alligator.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file. nose: the first joint of the spine at rest, in the body's frame (metres, +y up, the nose toward -z, the origin at the middle of the solid of world/layout.json). spine: the chain from the nose to the tip of the tail, each bone with its length in metres and its turn at rest in the frame of the bone it hangs on. legs: the four legs, each with the bone of the spine it hangs on and its bones one after another from the body outward, each bone with its turn at rest in the frame of the bone it hangs on; the rig lays them back along the flank while the body glides. jointsUpM: how far each joint of the chain lies over its rest height in the rest pose afloat, in which the bake found only the eye bumps, the nostrils and tips of scutes over the water (the lead's ruling of Dec 3, 2026, 9:00 AM MT). restSpanM: the lowest and the highest of the mesh's points at rest on each axis. waterOverMiddleM: how far the water of world/layout.json lies over the middle of the solid, as the bake read it.",
+  "note": "What the page and the tests read of the alligator's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/alligator/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.alligator.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file. nose: the first joint of the spine at rest, in the body's frame (metres, +y up, the nose toward -z, the origin at the middle of the solid of world/layout.json). spine: the chain from the nose to the tip of the tail, each bone with its length in metres and its turn at rest in the frame of the bone it hangs on. legs: the four legs, each with the bone of the spine it hangs on and its bones one after another from the body outward, each bone with its turn at rest in the frame of the bone it hangs on; the rig lays them back along the flank while the body glides. jointsUpM: how far each joint of the chain lies over its rest height in the rest pose afloat, in which the bake found only the eye bumps, the nostrils and tips of scutes over the water (the lead's ruling of Dec 3, 2026, 9:00 AM MT). restSpanM: the lowest and the highest of the mesh's points at rest on each axis. waterOverMiddleM: how far the water of world/layout.json lies over the middle of the solid, as the bake read it. hide: what the file's own points carry of the hide (the lead's ruling of Dec 3, 2026, 4:52 PM MT): tone, the name of the attribute that holds one number a point, which the look multiplies onto the sheet (1 the sheet as it is); masks, the name of the attribute that holds the look's masks, never a colour, the wet in its green; by, for each material the least and the most of its tones and the most of its wet, as the bake read them back out of the file.",
   "under": "public",
   "skin": "alligator",
   "skeleton": "alligator-skeleton",
   "material": [
     "alligator-hide"
   ],
-  "bytes": 795040,
-  "sha256": "93c83b5a691d5164bc9d51765cd6594677927394b01001804d5dd22360fa6aa2",
+  "bytes": 990524,
+  "sha256": "095686bd323e7e141c7ae51f7f1553e9b8ee5b3bd997cecfe70653232995f683",
   "bones": [
     "head",
     "trunk-1",
@@ -119,15 +119,15 @@
     }
   ],
   "jointsUpM": [
-    0.2754,
-    0.0241,
-    -0.0602,
-    -0.1444,
-    -0.2287,
-    -0.2981,
-    -0.3676,
-    -0.437,
-    -0.5065
+    0.2672,
+    0.008,
+    -0.0623,
+    -0.1326,
+    -0.2029,
+    -0.2608,
+    -0.3188,
+    -0.3767,
+    -0.4347
   ],
   "legs": [
     {
@@ -267,9 +267,21 @@
     ],
     "high": [
       1.09911,
-      0.26641,
+      0.25723,
       1.9
     ]
   },
-  "waterOverMiddleM": 0.15
+  "waterOverMiddleM": 0.15,
+  "hide": {
+    "tone": "_TONE",
+    "masks": "COLOR_0",
+    "by": [
+      {
+        "material": "alligator-hide",
+        "toneFrom": 0.32,
+        "toneTo": 1.7,
+        "wetMost": 0.8
+      }
+    ]
+  }
 }
