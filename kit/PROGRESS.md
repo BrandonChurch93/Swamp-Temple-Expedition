@@ -1579,6 +1579,7 @@ none
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, MEASURED: the hall's fall with batch 21 (a) is one commit, the two webs' rows read built; stand-in boards left; mean grey 51.9 to 27.6; the dark is in walls and floor.
 - Dec 4, 2026, 6:32 AM MT: `look_builder`, from the code: by a normal sheet a pit hardly reads in shade; a height sheet named in the unit's table darkens hollows in any light; shipping it awaits the lead's ruling.
 - Dec 4, 2026, 6:32 AM MT: status s2250: four pictures of the causeway head's v88, none opened by the lead: film and rough tiers beside its pictures, v87 before, the eye and cheek at the frame's own size.
+- Dec 4, 2026, 6:37 AM MT: compaction, the hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the manager's mail sent, s2250's four pictures shared, its tick pushed; nothing taken back.
 
 ## From planning (Dec 1, 2026)
 
