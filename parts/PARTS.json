@@ -712,7 +712,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -751,7 +751,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -790,7 +790,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -829,7 +829,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -855,7 +855,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "82d3e24c",
+              "commit": "6485eca3",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -864,15 +864,15 @@
           "files": [
             {
               "path": "public/models/boardwalk/vine-curtain-across-the-boardwalk.cut.glb",
-              "sha256": "7d17f9f78d84606be4b12463fe24ec0c140f11c893131940da2594ec70481ef6"
+              "sha256": "aa4c94ad6a790e9febbb01b3c1a1df5a636fd7bd4c4d49bbbacf979157396cef"
             },
             {
               "path": "public/models/boardwalk/vine-curtain-across-the-boardwalk.whole.glb",
-              "sha256": "a9009ef61a066194e7459452acfbcd789fdb6a6b4e29d2fe908837a534ee8607"
+              "sha256": "d2cdd9bbf5417a7cfdfd550970c925d35f465fdeac96fb24ac88817778f0876e"
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -911,7 +911,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -950,7 +950,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -989,7 +989,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1028,7 +1028,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1067,7 +1067,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1106,7 +1106,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1145,7 +1145,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1184,7 +1184,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1220,7 +1220,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1256,7 +1256,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1292,7 +1292,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1328,7 +1328,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -1364,7 +1364,7 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "88c2656237e5816526f3eee21a6f1356f81369f09539c145f9387a0ef984634d"
+              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
@@ -2511,23 +2511,23 @@
           "files": [
             {
               "path": "public/models/causeway/head-wrapped-in-roots.glb",
-              "sha256": "3e2431801a717951ffe5772e6e5d78188103fa16c5cea4a12bcfdb466a4ff602"
+              "sha256": "9d8d04c71dd38e086f949c2ab8038f34331a5f5bbcb6fc8b57bfd4ed12fd9ffa"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-              "sha256": "be2c3adead3781210f8bf1b4e2596bff26a54c418a7c84eef117b08434f54fdf"
+              "sha256": "8bc96f56efbd1e02331b2614eae7b57e827f7e2766d047db5bf0650bec199a05"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-              "sha256": "3de5646ce2508e849feb0054480cf859bbbd950a618c447599a704ef8da5ee49"
+              "sha256": "949678c630b87511134f48201d20cb46f2522310ee133d3b94eac34fe3dd496d"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "b50917f0f157d6e217e8484a8d9fc1b4539b9b0d15b13adb7ba743e7acc20ea6"
+              "sha256": "7ecc40b3d336093b9d03e9e38e90f628f2409a2a137e98894ac0cc86054f4f65"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "47c875ddaf5278e281363bad1cdc993e1c2a49dca85f29746706527fcf07546b"
+              "sha256": "95e1f58c56d578cf5286e09977ff12f557fc0656813150309ed44cba094056dc"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
@@ -8908,7 +8908,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "a3fc3d2a",
+              "commit": "48d20a10",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -8929,11 +8929,11 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "a3c7d52436416a833f566b05f875a4db75d80c539af025c8a0e83845c788da13"
+              "sha256": "dcde6f4b4d84e9dda92879fc2c3677eb175173df9600bcade939592a1e1d0247"
             },
             {
               "path": "public/models/hands/hand-right.glb",
-              "sha256": "ae92ad06efc3e9155cdf3f87d75b815051f66d099ce40aa8318d58e68282dc69"
+              "sha256": "25a5a534228492e3f3788b305f98a958007edc023df7372defd1f409625ee56b"
             },
             {
               "path": "public/models/hands/hand-right.rough.glb",
@@ -8958,7 +8958,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "a3fc3d2a",
+              "commit": "48d20a10",
               "path": "pipeline/blender/hands/build.py"
             },
             "planned": null,
@@ -8979,11 +8979,11 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "a3c7d52436416a833f566b05f875a4db75d80c539af025c8a0e83845c788da13"
+              "sha256": "dcde6f4b4d84e9dda92879fc2c3677eb175173df9600bcade939592a1e1d0247"
             },
             {
               "path": "public/models/hands/hand-left.glb",
-              "sha256": "0abe979202d54fb076efc7379674648eaa38044286a6c9cce733eca43bd2043f"
+              "sha256": "d7995e39c13fa988bdc463df304fc222e236eef6d29b0cd1f665b51821591a6c"
             },
             {
               "path": "public/models/hands/hand-left.rough.glb",
@@ -9029,7 +9029,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "a3c7d52436416a833f566b05f875a4db75d80c539af025c8a0e83845c788da13"
+              "sha256": "dcde6f4b4d84e9dda92879fc2c3677eb175173df9600bcade939592a1e1d0247"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -9076,7 +9076,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "a3c7d52436416a833f566b05f875a4db75d80c539af025c8a0e83845c788da13"
+              "sha256": "dcde6f4b4d84e9dda92879fc2c3677eb175173df9600bcade939592a1e1d0247"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -9123,7 +9123,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "a3c7d52436416a833f566b05f875a4db75d80c539af025c8a0e83845c788da13"
+              "sha256": "dcde6f4b4d84e9dda92879fc2c3677eb175173df9600bcade939592a1e1d0247"
             },
             {
               "path": "public/models/hands/lantern.glb",
