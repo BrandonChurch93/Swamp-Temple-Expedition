@@ -123,8 +123,51 @@ def tone_of(path, name):
     if len(values) != points: raise SystemExit('%s: %d numbers of %s for %d points' % (path, len(values), name, points))
     return {'attribute': name, 'points': points, 'least': min(values), 'most': max(values), 'mean': sum(values) / len(values)}
 
-HOOK_FINGER = 'index_1'       # the bone at whose head the finger begins that hooks a ring of wire (the lantern's): the forefinger
-LIGHTER_SAME = ('unit', 'side', 'bones', 'poses', 'turns', 'rest', 'grip')     # what the record of a lighter file must hold exactly as the full file's record does
+LIGHTER_SAME = ('unit', 'side', 'bones', 'poses', 'turns', 'rest', 'grip', 'hook')     # what the record of a lighter file must hold exactly as the full file's record does
+
+def hook_of(path, turns, finger, reach=0.003):
+    """The hollow of a finger's last joint on the skin of a hand's file in a pose, in the frame of the file: the
+    place on the skin where the two outer bones of the finger meet on the palm's side (`at`), the way out of the
+    skin there (`into`: midway between the two bones' palm sides) and the way across the finger there (`across`).
+    The skin is carried by its bones as the page carries it, each point by the bones and weights the file gives it."""
+    import numpy as np
+    raw = open(path, 'rb').read(); size = struct.unpack('<I', raw[12:16])[0]; doc = json.loads(raw[20:20 + size]); body = raw[20 + size + 8:]
+    def numbers(i, kind, per):
+        acc = doc['accessors'][i]; view = doc['bufferViews'][acc['bufferView']]
+        if 'byteStride' in view and view['byteStride'] != np.dtype(kind).itemsize * per: raise SystemExit('%s: accessor %d lies in strides this script does not read' % (path, i))
+        return np.frombuffer(body, dtype=kind, count=acc['count'] * per, offset=view.get('byteOffset', 0) + acc.get('byteOffset', 0)).reshape(acc['count'], per).astype(float)
+    kinds = {5126: '<f4', 5123: '<u2', 5121: 'u1'}
+    skin = doc['skins'][0]; joints = skin['joints']; names = [doc['nodes'][i]['name'] for i in joints]
+    bind = numbers(skin['inverseBindMatrices'], '<f4', 16).reshape(-1, 4, 4).transpose(0, 2, 1)
+    parent = {c: i for i, n in enumerate(doc['nodes']) for c in n.get('children', [])}
+    def turn(q):
+        x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+    def stands(posed):
+        seen = {}
+        def of(i):
+            if i not in seen:
+                n = doc['nodes'][i]; own = np.eye(4); own[:3, :3] = turn(posed.get(n.get('name'), n.get('rotation', [0, 0, 0, 1])) if posed is not None else n.get('rotation', [0, 0, 0, 1])) * np.array(n.get('scale', [1, 1, 1]))[None, :]; own[:3, 3] = n.get('translation', [0, 0, 0])
+                seen[i] = (of(parent[i]) if i in parent else np.eye(4)) @ own
+            return seen[i]
+        return [of(i) for i in joints]
+    rest = stands(None); now = stands(turns)
+    places = []; bones = []; weights = []
+    for mesh in doc['meshes']:
+        for part in mesh['primitives']:
+            a = part['attributes']
+            places.append(numbers(a['POSITION'], '<f4', 3)); bones.append(numbers(a['JOINTS_0'], kinds[doc['accessors'][a['JOINTS_0']]['componentType']], 4).astype(int)); weights.append(numbers(a['WEIGHTS_0'], kinds[doc['accessors'][a['WEIGHTS_0']]['componentType']], 4))
+    places = np.concatenate(places); bones = np.concatenate(bones); weights = np.concatenate(weights); weights = weights / weights.sum(1)[:, None]
+    two = [names.index(finger + '_2'), names.index(finger + '_3')]
+    of_finger = np.isin(bones[np.arange(len(places)), weights.argmax(1)], two)
+    carry = np.stack([now[k] @ bind[k] for k in range(len(joints))]); whole = np.c_[places[of_finger], np.ones(of_finger.sum())]; skinned = np.zeros((of_finger.sum(), 3))
+    for c in range(4): skinned += weights[of_finger, c:c + 1] * np.einsum('nij,nj->ni', carry[bones[of_finger, c]], whole)[:, :3]
+    palm_side = lambda k: now[k][:3, :3] @ np.linalg.inv(rest[k][:3, :3]) @ np.array([0.0, -1.0, 0.0])       # at rest the back of the hand is up, so the palm's side of a bone is down
+    joint = now[two[1]][:3, 3]; into = palm_side(two[0]) + palm_side(two[1]); into = into / np.linalg.norm(into)
+    across = now[two[1]][:3, :3] @ np.linalg.inv(rest[two[1]][:3, :3]) @ np.array([1.0, 0.0, 0.0])
+    rel = skinned - joint; along = rel @ into; beside = np.linalg.norm(rel - np.outer(along, into), axis=1); near = (beside < reach) & (along > 0)
+    if not near.any(): raise SystemExit('%s: no skin of the finger %s stands over its last joint on the palm\'s side' % (path, finger))
+    r6 = lambda v: [round(float(x), 6) for x in v]
+    return {'at': r6(joint + into * along[near].max()), 'into': r6(into), 'across': r6(across)}
 
 def lighter_in(hand, under, lighter):
     """The lighter files of the two hands for each tier the config names: copied to where the config names them, each
@@ -187,13 +230,15 @@ def hand_in(hand, root, under, models, lighter, branch, commit, was, config):
     for side in ('right', 'left'):
         rec = json.load(open(os.path.join(hand, 'hand-%s.nodes.json' % side)))
         hands[side] = {'open': {k: r6(q) for k, q in rec['turns']['open'].items()}, 'closed': {k: r6(q) for k, q in rec['turns']['closed'].items()},
+                       'hook': {k: r6(q) for k, q in rec['turns'][rec['hook']['pose']].items() if q != rec['turns'][rec['hook']['as']][k]},
                        'grip': {'centre': r6(rec['grip']['centre']), 'axis': r6(rec['grip']['axis']), 'radiusM': rec['grip']['radiusM'],
-                                'hookAlongM': round(sum((h - c) * a for h, c, a in zip(next(b['head'] for b in rec['bones'] if b['name'] == HOOK_FINGER), rec['grip']['centre'], rec['grip']['axis'])), 6)},
+                                'hook': hook_of(os.path.join(hand, 'hand-%s.glb' % side), rec['turns'][rec['hook']['pose']], rec['hook']['finger'])},
                        'arm': arm_end(os.path.join(hand, 'hand-%s.glb' % side))}
     right = json.load(open(os.path.join(hand, 'hand-right.nodes.json')))
     skin = {'note': 'What the rig (./rig.ts) reads of the two built hands, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from what the bake wrote beside each file (hand-right.nodes.json, hand-left.nodes.json); ./model.json names the scripts and their commit. No path of a file stands here: the paths are the config\'s, hands.build.models.',
             'turnsNote': 'For each hand, the turn of every bone of its skin with the hand open and with the hand shut round a grip of hands.build.macheteGripM, each as [x, y, z, w] in the frame of the bone\'s parent, as the file holds a node (the turn at rest is inside it). The left hand is the right one mirrored: a file of its own, with its own turns.',
-            'gripNote': right['grip']['note'] + ' hookAlongM: how far along that rod from its middle, toward the little finger\'s side (so less than nothing toward the thumb\'s), the root of the forefinger stands: there the finger lies that hooks a ring of wire, and the rig lays the ring\'s top under it.',
+            'gripNote': right['grip']['note'] + ' hook: the hollow of the last joint of the finger that carries a ring of wire, on the skin of the full file with the hand in the pose `hook` of the bake\'s table: `at`, the place on the skin there, on the palm\'s side; `into`, the way out of the skin there; `across`, the way across the finger there, along which the wire lies. The rig lays the wire of the lantern\'s ring there.',
+            'hookNote': 'For each hand under `hook`: the turn of each bone that the hand carrying a ring of wire holds otherwise than the shut hand does (the forefinger\'s three), as the turns of `closed` are written; every other bone is as `closed` has it.',
             'armNote': 'In the frame of the file: the far end of the forearm, as the points of the skin round it and its middle last; the two bones that carry the forearm, the second hanging from the first, both turning about the wrist; `upper`, the bone of the upper arm, which hangs from the forearm\'s and turns about the elbow, whose place is `elbow`; and the turn of each at rest, as [x, y, z, w] in its parent\'s frame. The rig says from these where the end of the arm stands at a tick, and tests/hands holds it outside the walker\'s view.',
             'hands': hands}
     dump(skin, os.path.join(root, 'src', 'hands', 'skin.json'))
@@ -228,6 +273,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
         seen = read_glb(os.path.join(under, models[key]))
         strange = [m for m in seen['materials'] if m not in known]
         if strange: raise SystemExit('%s wears %s, which config/look.json (surfaces.byName) does not hold: the look draws nothing for a name it does not know' % (name, strange))
+        if 'ring' in rec.get(name, {}): seen = dict(seen, ring=rec[name]['ring'])       # the ring of wire a thing hangs by, as tools.py made it: the rig lays its wire in the hook of the forefinger
         things[key] = seen
         rows.append({'thing': key, 'file': os.path.basename(models[key]), 'nodes': seen['nodes'], 'materials': seen['materials'],
                      'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
@@ -243,7 +289,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
              'parts': rows, 'maps': maps}
     dump(table, os.path.join(folder, table_name))
     dump({'note': 'What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file\'s own bytes. No path of a file stands here: the paths are the config\'s, hands.build.toolModels.',
-          'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z]. flame, where a file has one, names the shape that wears the flame\'s material and gives the middle of its box in that frame: where the thing\'s light is.',
+          'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z]. flame, where a file has one, names the shape that wears the flame\'s material and gives the middle of its box in that frame: where the thing\'s light is. ring, where a file has one, is the ring of wire the thing hangs by, as the bake made it: how thick its wire is and how wide the ring is outside and inside; it stands in the plane of the file\'s x and y, its top the top of the box.',
           'things': things}, os.path.join(root, 'src', 'hands', 'things.json'))
     return {'branch': branch, 'commit': commit,
             'commands': ['sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model',

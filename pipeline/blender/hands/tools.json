@@ -348,7 +348,8 @@
      "perMetre": 26.0,
      "detail": 9.0,
      "from": 0.46,
-     "to": 0.62
+     "to": 0.62,
+     "notOn": "worn"
     },
     {
      "note": "specks of rust",
@@ -361,7 +362,8 @@
      "metal": 0.05,
      "perMetre": 140.0,
      "from": 0.6,
-     "to": 0.7
+     "to": 0.7,
+     "notOn": "worn"
     },
     {
      "note": "rust along the seam at the foot",
@@ -441,7 +443,8 @@
      ],
      "least01": 0.6
     }
-   ]
+   ],
+   "notOnNote": "Tools take 23 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 3: the ring's tone the cap's own metal): a layer with notOn is held off the points a shape marked by that name. The lantern's ring marks its points (lantern.ring.handled), so the rust in patches and the specks of rust do not lie on its wire; every other layer of the tin lies on it as on the cap. Before, the wire stood in a patch of rust and read dark and brown beside the cap."
   },
   "rust": {
    "colour": [
@@ -975,7 +978,8 @@
    "at01": 0.955,
    "sides": 8,
    "around": 32,
-   "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it."
+   "handled": 1.0,
+   "note": "The ring of wire the lantern hangs by, standing up from the cap, as shares of the lantern's radius: the radius of the wire's middle line and the radius of the wire. On a lantern 0.16 m across that is a ring 35 mm across outside and 28 mm inside, as the lantern's picture has it against its cap (about 0.41 of the cap's width), so that one finger passes through it (the lead's note n2390 of Dec 4, 2026, 5:20 AM MT, point 2a). Before it stood 20.8 mm outside and 14.4 mm inside, and no finger passed it. handled: how far the wire is marked for the layers of wear as a thing the hand rubs (0 to 1; swatches.tin.notOnNote)."
   },
   "tubes": {
    "wide01": 0.2,

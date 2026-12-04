@@ -309,7 +309,7 @@ def detail(hand, CH):
     for line in C['lines']:
         pts = [np.array([m(x), m(y)]) for x, y in line]; best = np.full(n, 9.0)
         for a0, b0 in zip(pts, pts[1:]): best = np.minimum(best, seg_dist(p2, a0, b0)[0])
-        k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(k, 0, 1))
+        k = bump(best, m(C['wide'])) * under; move -= m(C['depth']) * k; crease = np.maximum(crease, np.clip(C['fold'] * k, 0, 1))
     co += no * move[:, None]; me.vertices.foreach_set('co', co.ravel()); me.update()
     return np.clip(crease, 0, 1), np.clip(nail, 0, 1), np.clip(knuckle, 0, 1), np.clip(between, 0, 1)
 
@@ -654,7 +654,10 @@ def close_on(c, splay, centre, axis, radius, C, rest=None, first=0):
     return flex
 
 def pose_angles(CH, name):
-    C = P['poses'][name]; out = {'fingers': {}, 'thumb': dict(C['thumb']), 'wrist': C['wrist']}
+    C = P['poses'][name]
+    if C.get('as'):       # a pose that is another one but for the fingers it states itself (the hook: the shut hand with the forefinger bent to carry a ring of wire)
+        out = pose_angles(CH, C['as']); out['fingers'].update({k: dict(f) for k, f in C['fingers'].items()}); return out
+    out = {'fingers': {}, 'thumb': dict(C['thumb']), 'wrist': C['wrist']}
     if C.get('round') == 'grip':
         centre, axis, radius = rod(CH)
         for k, c in CH.items():
@@ -778,6 +781,8 @@ def main():
     gc, ga, gr = rod(CH)
     record['grip'] = {'centre': [gc.x, gc.z, -gc.y], 'axis': [ga.x, ga.z, -ga.y], 'radiusM': gr,
                       'note': 'In the frame of the file (the wrist at its origin, the fingers toward -z, the back of the hand up): the middle of the rod the closed pose is shut round, the way it runs toward the little finger\'s side, and its radius.'}
+    hooks = [k for k, C in P['poses'].items() if C.get('hook')]       # the pose in which one finger is bent to a hook that carries a ring of wire: handin.py finds the hollow of that finger on the skin
+    if hooks: record['hook'] = {'pose': hooks[0], 'as': P['poses'][hooks[0]]['as'], 'finger': P['poses'][hooks[0]]['hook']}
     record['masks'] = {'attribute': 'COLOR_0', 'red': 'moss, 0', 'green': 'wet, 0', 'blue': 'open', 'blueLeast': low, 'blueMean': mean_blue}
     if made_normal: record['normalMap'] = made_normal
     record['unwrap'] = dict(laid, note='TEXCOORD_0 as this file holds it: the share of the sheet\'s square its faces fill, and the least and the most of its places before the triangles were folded away.')

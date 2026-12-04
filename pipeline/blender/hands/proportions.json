@@ -611,6 +611,21 @@
    ],
    "thumbStated": true,
    "thumbStatedNote": "The thumb goes round the grip (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the third fault). Its three angles and its two bends are stated here and the bake bends it no further. They were found by a search over the five (kept in RECIPE.md in words): every part of its two outer bones lies outside the rod by `thumbOverFingers` and its own half thickness less `press`, as near that as they come; its first bone clears the bare rod; its end lies between the index and the middle finger. Before, the thumb touched the rod with its middle at no bend and stood straight past the grip."
+  },
+  "hook": {
+   "as": "closed",
+   "hook": "index",
+   "fingers": {
+    "index": {
+     "splayDeg": -19.0,
+     "flexDeg": [
+      70.0,
+      108.0,
+      70.0
+     ]
+    }
+   },
+   "note": "The shut hand with the forefinger bent to a hook that carries the lantern by its ring of wire (the lead's notes n2390 of Dec 4, 2026, 5:20 AM MT, point 2b, and n2430 of 7:35 AM MT, point 3): every other finger and the thumb as the pose `as` has them; the forefinger drawn 12 degrees toward the thumb's side, away from the middle finger, and bent at its three joints so that its far bone comes back up under the first one and the wire lies in the hollow of its last joint, clear of the middle finger's flank. hook names the finger; handin.py finds the hollow on the skin of the full file in this pose and writes it for the rig (src/hands/skin.json, grip.hook)."
   }
  },
  "grip": {
@@ -816,6 +831,8 @@
    }
   },
   "palmCrease": {
+   "fold": 0.3,
+   "foldNote": "Take 42 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 2): fold is how deep the tone, the look's mask and the sheet take a line of the palm for a crease (1 as a finger's fold, 0 not at all); the line is pressed into the skin as before. From the walker's eyes, at the vine curtain, two of the palm's lines crossed on the heel of the hand that holds the blade as two dark strokes, drawn rather than grown; at 1 they stood so. With them the two folds of the wrist on the palm's side went from 0.8 and 0.6 to 0.3 and 0.25, and the fold across the back of the wrist from 0.45 to 0.3 (detail.arm.forms).",
    "depth": 0.003,
    "wide": 0.012,
    "lines": [
@@ -974,7 +991,7 @@
      ],
      "height": -0.004,
      "wide": 0.012,
-     "fold": 0.8
+     "fold": 0.3
     },
     {
      "name": "the second fold of the wrist",
@@ -988,7 +1005,7 @@
      ],
      "height": -0.003,
      "wide": 0.011,
-     "fold": 0.6
+     "fold": 0.25
     },
     {
      "name": "the fold across the back of the wrist",
@@ -1002,7 +1019,7 @@
      ],
      "height": -0.0025,
      "wide": 0.012,
-     "fold": 0.45
+     "fold": 0.3
     },
     {
      "name": "the end of the bone on the thumb's side",

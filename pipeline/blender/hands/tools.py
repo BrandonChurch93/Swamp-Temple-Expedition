@@ -55,8 +55,9 @@ class Shape:
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
         self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False))
-    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0):
-        """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius)."""
+    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None):
+        """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
+        `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does."""
         rings = []; n = len(path)
         for i, p in enumerate(path):
             a = path[(i - 1) % n] if (closed_path or i > 0) else p; b = path[(i + 1) % n] if (closed_path or i < n - 1) else p
@@ -67,7 +68,7 @@ class Shape:
                 e = 2.0 / square; ring.append(p + s * (wide * math.copysign(abs(c) ** e, c)) + u * (deep * math.copysign(abs(sn) ** e, sn)))
             rings.append(ring)
         if closed_path: rings.append(rings[0])
-        self.loft(rings, kind, True, (not closed_path, not closed_path))
+        self.loft(rings, kind, True, (not closed_path, not closed_path), worn=[worn] * sides if worn else None)
     def mesh(self, name):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-6)
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
@@ -128,6 +129,10 @@ def wear(kind):
                 g.inputs['To Min'].default_value = t0; g.inputs['To Max'].default_value = t1; link(sep.outputs['Z'], g.inputs['Value']); ends.append(g.outputs[0])
             for e in ends:
                 mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(e, mu.inputs[1]); mask = mu.outputs[0]
+        if 'notOn' in w:       # held off the points a shape marked by this name (the lantern's ring: a wire the hand rubs holds no rust)
+            an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['notOn']
+            off = nt.nodes.new('ShaderNodeMath'); off.operation = 'SUBTRACT'; off.inputs[0].default_value = 1.0; link(an.outputs['Fac'], off.inputs[1])
+            mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; link(mask, mu.inputs[0]); link(off.outputs[0], mu.inputs[1]); mask = mu.outputs[0]
         masks.append((w, mask))
     for name, kind_of, key in (('Base Color', 'RGBA', 'colour'), ('Roughness', 'FLOAT', 'rough'), ('Metallic', 'FLOAT', 'metal')):
         last = None
@@ -295,7 +300,7 @@ def lantern():
             rot = Quaternion(Z, a).to_matrix() @ Matrix.Rotation(math.pi / 2, 3, 'Y')
             sh.lathe([(0, -0.004 * R), (Ho['radius01'] * R, -0.004 * R), (Ho['radius01'] * R, 0.012 * R), (0, 0.012 * R)], 'rust', 8, base + d * (Ho['at01'] * R) + Z * (z * H), rot)
     Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
-    sh.tube([c + Vector((math.cos(a) * Rg['radius01'] * R, 0, math.sin(a) * Rg['radius01'] * R)) for a in [k / Rg['around'] * 2 * math.pi for k in range(Rg['around'])]], 'tin', Rg['wire01'] * R, Rg['wire01'] * R, Rg['sides'], up=Y, closed_path=True)
+    sh.tube([c + Vector((math.cos(a) * Rg['radius01'] * R, 0, math.sin(a) * Rg['radius01'] * R)) for a in [k / Rg['around'] * 2 * math.pi for k in range(Rg['around'])]], 'tin', Rg['wire01'] * R, Rg['wire01'] * R, Rg['sides'], up=Y, closed_path=True, worn=Rg['handled'])
     Tu = N['tubes']
     for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
         path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])
@@ -444,6 +449,8 @@ def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     mach = machete(); she = sheath(); lan, flame = lantern()
     record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
+    Rg = T['lantern']['ring']; Rl = at(T['config']['lantern'])[0] / 2       # the ring of wire the lantern hangs by, as it was made: the rig lays the wire in the hook of the forefinger
+    record['lantern']['ring'] = {'wireM': round(2 * Rg['wire01'] * Rl, 6), 'outerM': round(2 * (Rg['radius01'] + Rg['wire01']) * Rl, 6), 'innerM': round(2 * (Rg['radius01'] - Rg['wire01']) * Rl, 6)}
     out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
     if sheet: unwrap([mach, she, lan])
     if out:
