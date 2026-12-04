@@ -1,6 +1,7 @@
 # The things the walker's hands hold: the machete, its sheath and the lantern, made by this script. The script is the recipe.
 #
 #   blender -b --python pipeline/blender/hands/tools.py -- --out <folder> [--render <folder>] [--samples n]
+#   blender -b --python pipeline/blender/hands/tools.py -- --things more --out <folder>       the things beside those three alone: the two hooks (the belt's and the mooring post's) and the stone disc
 #
 # Shape numbers: tools.json beside this file. Sizes: config/showcase.json, by the paths that file names.
 # Frames (Blender X, Y, Z; the exporter turns them into the model file's x, -z, y):
@@ -336,6 +337,93 @@ def lantern():
     fl.lathe(prof('flame'), 'flame', 16, base)
     return sh.mesh('lantern'), fl.mesh('lantern-flame')
 
+# ---- the hooks -----------------------------------------------------------------------------------------------
+
+def belt_hook():
+    """The hook on the walker's belt, where the lantern rides: a strap of leather looped over the belt, a rivet on
+    each of its faces, a hook of brass wire under it. Inside the box the config gives it, its origin the box's middle."""
+    N = T['beltHook']; bx, by, bz = at(T['config']['beltHook']); sh = Shape()
+    S = N['strap']; top = S['top01'] * by / 2; bottom = S['bottom01'] * by / 2; mid = (top + bottom) / 2; half = (top - bottom) / 2; deep = S['deep01'] * bz / 2; e = 2.0 / S['square']
+    bend = lambda v: math.copysign(abs(v) ** e, v)
+    loop = [Vector((0, deep * bend(math.cos(a)), mid + half * bend(math.sin(a)))) for a in [k / S['around'] * 2 * math.pi for k in range(S['around'])]]
+    sh.tube(loop, 'leather', S['thick01'] * bx / 2, S['wide01'] * bx / 2, S['sides'], up=X, closed_path=True, square=6.0)
+    Rv = N['rivet']; r = Rv['radius01'] * bx; h = Rv['high01'] * bx
+    for side in (1, -1):                                                  # a rivet on each face of the strap
+        rot = Matrix.Rotation(-side * math.pi / 2, 3, 'X')
+        sh.lathe([(0, 0), (r, 0), (r * 0.7, h * 0.8), (0, h)], 'brass', Rv['around'], Vector((0, side * (deep + S['thick01'] * bx / 2), Rv['at01'] * by / 2)), rot)
+    W = N['wire']; wr = W['radius01'] * bx / 2
+    sh.tube(smooth_path([Vector((x * bx / 2, 0, z * by / 2)) for x, z in W['path']], W['smooth']), 'brass', wr, wr, W['sides'], up=Y)
+    return sh.mesh('belt-hook')
+
+def post_hook():
+    """The hook on the mooring post, where the lantern hangs: a forged bar of rusted iron out of the post, its outer
+    end turned up, a square plate where it enters the wood. The bar runs out along +Y (the file's -z) and lies as
+    high as the hole of the lantern's ring, so that the ring hangs on it at the outer end of the box."""
+    N = T['postHook']; bx, by, bz = at(T['config']['postHook']); sh = Shape()
+    box = at(T['config']['lantern']); R = box[0] / 2; H = box[1]; Rg = T['lantern']['ring']
+    rod = N['rod01'] * bx / 2
+    hole = (Rg['at01'] - 1) * H + (1.8 * Rg['radius01'] - Rg['wire01']) * R       # the top of the hole of the lantern's ring over the lantern's own top, as lantern() makes the ring
+    z = hole - rod - by / 2                                                # the box's underside is the lantern's top
+    y0 = -bz / 2 - N['into01'] * bz; y1 = bz / 2 + N['past01'] * bz; out = N['out01'] * bz; rise = N['rise01'] * by
+    path = smooth_path([Vector((0, y0, z)), Vector((0, bz / 2, z)), Vector((0, y1, z)), Vector((0, y1 + out, z + rise * 0.3)), Vector((0, y1 + out * 0.9, z + rise))], N['smooth'])       # straight as far as the box's outer end, where the ring hangs
+    sh.tube(path, 'rust', rod, rod, N['sides'], up=X, square=N['square'])
+    Pl = N['plate']; half = Pl['half01'] * bx
+    sh.tube([Vector((0, -bz / 2, z)), Vector((0, -bz / 2 + Pl['thick01'] * bz, z))], 'rust', half, half, 8, up=X, square=8.0)
+    return sh.mesh('post-hook'), {'ringHoleTopM': round(hole, 6), 'barAxisM': round(z, 6), 'barHalfM': round(rod, 6)}
+
+# ---- the stone disc ------------------------------------------------------------------------------------------
+
+def disc_size():
+    """The size of the stone disc: that of its solid in world/layout.json, found by the name the config gives the thing."""
+    name = at(T['config']['discName']).lower()
+    for area in json.load(open(os.path.join(ROOT, 'world', 'layout.json')))['areas']:
+        for solid in area.get('solids', []):
+            if solid['name'].lower().startswith(name): return solid['size']
+    raise SystemExit('world/layout.json holds no solid whose name begins with "%s"' % name)
+
+def disc():
+    """The stone disc the walker carries in two hands and fits into the round door: a round slab, on its upper face a
+    boss in the middle, ripple rings round it and pits between them, on its edge the lugs that go into the door's
+    keyways. One skin: the upper face is a field of heights over rings of points, so the rings and the pits are cut
+    into the stone and not laid on it. +Z up, its origin at its middle; it fills the box of its solid in the layout."""
+    N = T['disc']; sx, H, sz = disc_size(); R = min(sx, sz) / 2; sh = Shape(); A = N['around']
+    L = N['lug']; Rb = L['body01'] * R; half = rad(L['halfDeg']); n = L['count']
+    def step(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+    def lug(a):                                                           # 0 to 1: how far a lug stands out of the edge at this angle
+        d = abs((a * n / (2 * math.pi) + 0.5) % 1.0 - 0.5) * 2 * math.pi / n
+        return step((half - d) / (half * L['soft01']) if L['soft01'] > 0 else float(d < half))
+    def edge(a): return Rb + (R - Rb) * lug(a)
+    F = N['face']; Bo = N['boss']; Rg = N['rings']; P = N['pits']; face = H / 2 - F['under01'] * H
+    def top(r01, a):                                                      # how high the upper face is at a share of the body's radius and an angle
+        z = face + (H / 2 - face) * step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01']))
+        for at01 in Rg['at01']: z -= Rg['deep01'] * H * math.exp(-((r01 - at01) / Rg['wide01']) ** 2)
+        for k in range(P['count']):
+            b = rad(P['turnDeg']) + k * 2 * math.pi / P['count']
+            d = math.hypot(r01 * math.cos(a) - P['at01'] * math.cos(b), r01 * math.sin(a) - P['at01'] * math.sin(b))
+            z -= P['deep01'] * H * math.exp(-(d / P['radius01']) ** 2)
+        return z + (H / 2 - face) * F['rim01'] * step((r01 - F['rimFrom01']) / (1 - F['rimFrom01']))       # a raised rim round the face
+    angles = [k / A * 2 * math.pi for k in range(A)]; bev = F['bevel01'] * H
+    ring = lambda radius, z: [Vector((radius(a) * math.cos(a), radius(a) * math.sin(a), z(a))) for a in angles]
+    rings = [ring((lambda a, r=r: r * Rb), (lambda a, r=r: top(r, a))) for r in [(k + 0.25) / N['across'] for k in range(N['across'])]]
+    high = max(v.z for r in rings for v in r)
+    if high > H / 2 + 1e-9: raise SystemExit('the disc stands %.5f over its box' % (high - H / 2))
+    edge_top = top(1.0, 0.0)
+    rings += [ring(lambda a: edge(a) - bev, lambda a: edge_top), ring(edge, lambda a: edge_top - bev), ring(edge, lambda a: -H / 2 + bev), ring(lambda a: edge(a) - bev, lambda a: -H / 2)]
+    rings += [ring((lambda a, r=r: r * Rb), lambda a: -H / 2) for r in N['under01']]
+    sh.loft(rings, 'stone', True, (True, True))
+    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(Rb, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6)}
+
+def more(out):
+    """The things beside the machete, its sheath and the lantern, each a file of its own beside one record: --things
+    more. The three are not made again by it, and no sheet is: each of these wears the look's own surface by its
+    material's name."""
+    bh = belt_hook(); ph, bar = post_hook(); di, carved = disc()
+    record = {'unit': 'hands', 'belt-hook': count(bh), 'post-hook': dict(count(ph), bar=bar), 'disc': dict(count(di), carved=carved)}
+    os.makedirs(out, exist_ok=True)
+    for name, ob in (('belt-hook', bh), ('post-hook', ph), ('disc', di)): record[name]['bytes'] = write([ob], os.path.join(out, name + '.glb'))
+    json.dump(record, open(os.path.join(out, 'more.nodes.json'), 'w'), indent=1)
+    print('MORE', json.dumps(record))
+
 # ---- files and working renders ---------------------------------------------------------------------------------
 
 def unwrap(objs):
@@ -447,6 +535,7 @@ def shoot(co, v, png):
 
 def main():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    if flag('things') == 'more': return more(flag('out'))
     mach = machete(); she = sheath(); lan, flame = lantern()
     record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
     Rg = T['lantern']['ring']; Rl = at(T['config']['lantern'])[0] / 2       # the ring of wire the lantern hangs by, as it was made: the rig lays the wire in the hook of the forefinger

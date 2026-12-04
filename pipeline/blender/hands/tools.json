@@ -7,7 +7,10 @@
   "lantern": "hands.build.lanternBodyM",
   "keys": "keys",
   "machetePicture": "hands.items.machete.picture",
-  "lanternPicture": "hands.items.lantern.picture"
+  "lanternPicture": "hands.items.lantern.picture",
+  "beltHook": "hands.build.beltHookM",
+  "postHook": "hands.build.postHookM",
+  "discName": "hands.items.disc.name"
  },
  "materials": {
   "steel": "machete-steel",
@@ -18,7 +21,8 @@
   "glass": "lantern-glass",
   "flame": "lantern-flame",
   "brass": "tool-brass",
-  "copper": "tool-copper"
+  "copper": "tool-copper",
+  "stone": "ripple-ring-carved-stone"
  },
  "swatches": {
   "steel": {
@@ -542,7 +546,16 @@
     }
    ]
   },
-  "note": "wear: layers laid over a swatch for the working renders (tools.py, wear): each a patch of noise in the thing's own space, perMetre features to a metre, stretch per axis, drawn in between the noise's from and to, with its colour, roughness and share of metal; height01 holds a layer to a band of the lantern's height from its foot, least01 is the least of it inside the band; band01 holds a layer to a band with both its ends (in over the first pair of heights, out over the second): a seam or a rim. A model file carries none of it yet."
+  "note": "wear: layers laid over a swatch for the working renders (tools.py, wear): each a patch of noise in the thing's own space, perMetre features to a metre, stretch per axis, drawn in between the noise's from and to, with its colour, roughness and share of metal; height01 holds a layer to a band of the lantern's height from its foot, least01 is the least of it inside the band; band01 holds a layer to a band with both its ends (in over the first pair of heights, out over the second): a seam or a rim. A model file carries none of it yet.",
+  "stone": {
+   "colour": [
+    0.2,
+    0.195,
+    0.175
+   ],
+   "rough": 0.85,
+   "note": "A swatch for the working render alone: on the page the look draws its own surface of this name."
+  }
  },
  "machete": {
   "blade": {
@@ -1305,5 +1318,128 @@
   "bitsAChannel": 8,
   "handInMostBytes": 10000000,
   "handInMostBytesNote": "The lead's ruling of 9:07 AM MT, Dec 3, 2026: no file over 10 MB comes to agent/hands from the bake."
+ },
+ "beltHook": {
+  "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",
+  "strap": {
+   "wide01": 0.7,
+   "thick01": 0.07,
+   "deep01": 0.55,
+   "top01": 0.94,
+   "bottom01": -0.2,
+   "square": 5.0,
+   "around": 28,
+   "sides": 8,
+   "note": "wide01 and thick01: the strap's width and thickness, of the box across. deep01: how deep the loop is, of the box deep. top01 and bottom01: the loop's top and bottom, of half the box up. square: how square the loop's corners are. around: points round the loop; sides: points round the strap."
+  },
+  "rivet": {
+   "radius01": 0.16,
+   "high01": 0.06,
+   "at01": 0.0,
+   "around": 10,
+   "note": "radius01 and high01 of the box across; at01 where it sits, of half the box up."
+  },
+  "wire": {
+   "radius01": 0.085,
+   "sides": 8,
+   "smooth": 3,
+   "path": [
+    [
+     0.0,
+     -0.1
+    ],
+    [
+     0.0,
+     -0.5
+    ],
+    [
+     0.1,
+     -0.8
+    ],
+    [
+     0.42,
+     -0.93
+    ],
+    [
+     0.74,
+     -0.8
+    ],
+    [
+     0.8,
+     -0.52
+    ],
+    [
+     0.66,
+     -0.34
+    ]
+   ],
+   "note": "radius01 of half the box across. path: the middle line of the wire as [across, up], shares of half the box across and of half the box up: down out of the strap, round, and up again at its open end."
+  }
+ },
+ "postHook": {
+  "note": "The hook on the mooring post, where the lantern hangs when the walker finds it (the same notes): a forged bar of rusted iron driven into the post, its outer end turned up, with a square plate where it enters the wood. Lengths are shares of the box the config gives the hook (hands.build.postHookM: across, up, out from the post's side); the file's origin is the box's middle and the bar runs out along the file's -z. The bar lies as high as the hole of the lantern's ring (read from the lantern's own numbers here: the box's underside is the lantern's top), so that the ring hangs on it at the box's outer end. The builder's starting numbers.",
+  "rod01": 0.4,
+  "square": 4.0,
+  "sides": 8,
+  "smooth": 3,
+  "into01": 0.1,
+  "past01": 0.12,
+  "out01": 0.1,
+  "rise01": 1.6,
+  "plate": {
+   "half01": 1.3,
+   "thick01": 0.02
+  },
+  "numbersNote": "rod01: half the bar's thickness, of half the box across. square: how square its section is. into01: how far the bar runs into the post, past01: how far it runs on past the box's outer end before it turns up, out01: how far the turned end reaches on, each of the box out. rise01: how high the end turns up, of the box up. plate: half its side, of the box across, and its thickness, of the box out."
+ },
+ "disc": {
+  "note": "The stone disc (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey round). The thing's words in the plan: a carved stone disc with a centre boss, ripple rings and four pits; four lugs go into the four keyways of the round door. Its size is its solid's in world/layout.json, found by the name the config gives the thing; lengths here are shares of the body's radius (01 of a radius), of the disc's height (01 of a height) or degrees. It wears the look's surface of carved stone with rings, the nearest the look file holds: a surface of the disc's own would be the look's to add. The builder's starting numbers.",
+  "around": 160,
+  "across": 96,
+  "under01": [
+   0.97,
+   0.6,
+   0.2,
+   0.02
+  ],
+  "underNote": "around: points round the disc. across: rings of points across the upper face, from the middle to the body's edge. under01: the rings of points of the flat underside, shares of the body's radius, from the edge in.",
+  "face": {
+   "under01": 0.2,
+   "rim01": 0.6,
+   "rimFrom01": 0.9,
+   "bevel01": 0.08,
+   "note": "under01: how far the upper face lies under the top of the box, of the height. rim01: how far the rim round the face rises back toward the top, of that drop; rimFrom01: from which share of the radius it rises. bevel01: the worn edge, of the height."
+  },
+  "boss": {
+   "radius01": 0.2,
+   "soft01": 0.55,
+   "note": "radius01: how wide the boss in the middle is; it rises to the top of the box. soft01: how much of its radius its shoulder takes."
+  },
+  "rings": {
+   "at01": [
+    0.34,
+    0.5,
+    0.66,
+    0.82
+   ],
+   "wide01": 0.03,
+   "deep01": 0.09,
+   "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height."
+  },
+  "pits": {
+   "count": 4,
+   "at01": 0.58,
+   "turnDeg": 45,
+   "radius01": 0.09,
+   "deep01": 0.16,
+   "note": "count pits, each at01 of the radius from the middle, the first turnDeg round from the first lug; radius01: half its width; deep01: how deep, of the height."
+  },
+  "lug": {
+   "count": 4,
+   "body01": 0.93,
+   "halfDeg": 9,
+   "soft01": 0.35,
+   "note": "count lugs stand out of the edge, the first along +X. body01: the body's radius, of half the box across; a lug reaches the box. halfDeg: half the angle a lug takes; soft01: how much of that its flanks take."
+  }
  }
 }

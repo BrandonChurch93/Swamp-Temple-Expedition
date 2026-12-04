@@ -299,6 +299,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
                      'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
     maps = {}; sheets = {}; path = os.path.join(folder, table_name)
     if os.path.exists(path): maps = {material: row for material, row in json.load(open(path)).get('maps', {}).items() if row.get('of') == OF_HAND}     # the hands' own row stays
+    by_file = json.load(open(path)).get('mapsByFile') if os.path.exists(path) else None       # the rows a file has of its own (the smaller sheet of a tier's hands, a hook's none) stay too
     for material, row in rec['maps'].items():
         sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
         row = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']))
@@ -307,6 +308,7 @@ def tools_in(tools, root, under, served, config, branch, commit):
              'note': 'The table of the things the walker\'s hands hold: the files of this folder that pipeline/blender/hands/tools.py wrote on its bake branch (src/hands/model.json names the branch and its commit), and under maps the colour sheet of each material, by the material\'s name, as the look reads sheets (src/world/maps.ts). The two hands lie in this folder too: the row of the sheet of their skin (of: hand) is written by the hand-in of the hands and kept by the hand-in of the things.',
              'frame': 'metres, +y up. The machete: its length along -z (the hand\'s forward), its edge toward -y, its origin at the middle of the grip, where it is held. The sheath: the same axes, its origin at its mouth. The lantern: its origin at its top, where it hangs; its flame is a node of its own in the same file.',
              'parts': rows, 'maps': maps}
+    if by_file: table['mapsByFile'] = by_file
     dump(table, os.path.join(folder, table_name))
     dump({'note': 'What the drawing (./built.ts) reads of the built things the hands hold, and nothing else: this file goes onto the page, its record ./model.json does not. Written by the hand-in script from each file\'s own bytes. No path of a file stands here: the paths are the config\'s, hands.build.toolModels.',
           'frameNote': table['frame'] + ' boxM is the box of a file in that frame: its least and its greatest [x, y, z]. flame, where a file has one, names the shape that wears the flame\'s material and gives the middle of its box in that frame: where the thing\'s light is. ring, where a file has one, is the ring of wire the thing hangs by, as the bake made it: how thick its wire is and how wide the ring is outside and inside; it stands in the plane of the file\'s x and y, its top the top of the box.',
@@ -317,6 +319,43 @@ def tools_in(tools, root, under, served, config, branch, commit):
             'files': files, 'sheets': sheets, 'table': dict(facts(os.path.join(folder, table_name)), file=os.path.join(served, os.path.relpath(os.path.join(folder, table_name), under)).replace(os.sep, '/')),
             'record': {k: v for k, v in rec.items() if k != 'unit'}}
 
+MORE_FILES = {'beltHook': 'belt-hook', 'postHook': 'post-hook', 'disc': 'disc'}       # the key of hands.build.toolModels, and the name tools.py --things more gives the thing's file and its row of the record
+
+def more_in(tools, root, under, served, config, branch, commit, was):
+    """The things beside the three (tools.py --things more: the two hooks, the stone disc): their files to where
+    hands.build.toolModels names them, their rows into the folder's table and into src/hands/things.json. A thing
+    the config names no file for is left out, and said. The other things, their sheets and their rows stay as the
+    tree has them. None of these has a sheet of its own: under mapsByFile its file names none for each material it
+    wears, so the look draws its own surface on it by the material's name and lays no other thing's sheet on it."""
+    models = config['hands']['build'].get('toolModels') or {}
+    given = {k: name for k, name in MORE_FILES.items() if k in models}
+    for k in MORE_FILES:
+        if k not in given: print('hands.build.toolModels names no file for %s: left out' % k)
+    if not given: raise SystemExit('hands.build.toolModels names no file for any of %s' % list(MORE_FILES))
+    if not was.get('table'): raise SystemExit('the things are not handed in yet: these go into their table')
+    known = json.load(open(os.path.join(root, 'config', 'look.json')))['surfaces']['byName']
+    rec = json.load(open(os.path.join(tools, 'more.nodes.json')))
+    table_path = os.path.join(root, was['table']['file']); table = json.load(open(table_path))
+    things_path = os.path.join(root, 'src', 'hands', 'things.json'); things = json.load(open(things_path))
+    files = dict(was['files']); record = dict(was['record']); by_file = dict(table.get('mapsByFile', {}))
+    rows = [row for row in table['parts'] if row['thing'] not in MORE_FILES]
+    for key in MORE_FILES:
+        things['things'].pop(key, None); files.pop(key, None); record.pop(MORE_FILES[key], None); by_file.pop(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), None)
+    for key, name in given.items():
+        dst = os.path.join(under, models[key])
+        if os.path.dirname(dst) != os.path.dirname(table_path): raise SystemExit('%s does not lie in the folder of the table %s' % (models[key], was['table']['file']))
+        files[key] = put(os.path.join(tools, name + '.glb'), dst); seen = read_glb(dst)
+        strange = [m for m in seen['materials'] if m not in known]
+        if strange: raise SystemExit('%s wears %s, which config/look.json (surfaces.byName) does not hold: the look draws nothing for a name it does not know' % (name, strange))
+        things['things'][key] = seen; record[name] = rec[name]
+        rows.append({'thing': key, 'file': os.path.basename(models[key]), 'nodes': seen['nodes'], 'materials': seen['materials'], 'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
+        by_file[os.path.basename(models[key])] = {m: {'of': key} for m in seen['materials']}
+    table['parts'] = rows; table['mapsByFile'] = by_file
+    dump(table, table_path); dump(things, things_path)
+    return dict(was, files=files, record=record, table=dict(facts(table_path), file=was['table']['file']),
+                more={'branch': branch, 'commit': commit, 'things': list(given), 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
+                      'note': 'The things named here (the two hooks, the stone disc) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'})
+
 def main(hand, tools, root, served, branch, commit):
     hand = None if hand == '-' else hand; tools = None if tools == '-' else tools
     config = json.load(open(os.path.join(root, 'config', 'showcase.json'))); under = os.path.join(root, served)
@@ -324,7 +363,8 @@ def main(hand, tools, root, served, branch, commit):
     record = hand_in(hand, root, under, config['hands']['build']['models'], config['hands']['build'].get('lighterModels', {}), branch, commit, was, config) if hand else was
     if not record: raise SystemExit('no record of the hands stands at %s, and no take of the hand was given' % path)
     record['note'] = NOTE
-    if tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
+    if tools and os.path.exists(os.path.join(tools, 'more.nodes.json')): record['tools'] = more_in(tools, root, under, served, config, branch, commit, record.get('tools', {}))
+    elif tools: record['tools'] = tools_in(tools, root, under, served, config, branch, commit)
     elif record.get('tools', {}).get('table'):       # the table as it lies now, with the hands' row in it
         record['tools']['table'].update(facts(os.path.join(root, record['tools']['table']['file'])))
     dump(record, path)
