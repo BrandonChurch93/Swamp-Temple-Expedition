@@ -135,7 +135,7 @@ describe('the page in capture mode', () => {
   test('answers with every call of the frame interface, and says what stands in', async () => {
     const { page, said } = await capturePage();
     const got = await page.evaluate(() => ({ keys: Object.keys(window.showcase), info: window.showcase.info(), film: window.showcase.film(), filmState: window.showcase.filmState(0), events: window.showcase.events() }));
-    for (const name of ['ready', 'info', 'setFormat', 'setTier', 'setDiagnostic', 'loadTake', 'frame', 'still', 'step', 'state', 'inputs', 'events', 'film', 'filmState']) expect(got.keys).toContain(name);
+    for (const name of ['ready', 'info', 'setFormat', 'setTier', 'setDiagnostic', 'setWords', 'loadTake', 'frame', 'still', 'step', 'state', 'inputs', 'events', 'film', 'filmState']) expect(got.keys).toContain(name);
     expect(got.info.mode).toBe('capture');
     expect(got.info.frameRate).toEqual({ film: 30, preview: 30, capture: 30 });
     expect(got.info.tickHz).toBe(60);
@@ -612,6 +612,64 @@ describe('the world on the page', () => {
     // Outside a capture the word does nothing but a note.
     const live = await openAt({ mode: 'live', tier: 'rough', [WORDS_WORD]: WORDS_OFF }, undefined, SIZE, 'light');
     expect(live.said.filter((line) => line.includes(WORDS_WORD)).length).toBe(1);
+  });
+
+  test('a capture turns the floating words off and on at a call: with the call off the picture is the bytes of the page opened without them, and on again the bytes of the page with them, on either page; the state is the same; outside a capture and on the test scene the call is refused', async () => {
+    const bytes = (px) => Buffer.from(px.base64, 'base64');
+    // One tick of the take while its line is in the list, drawn as the page stands, then with the call off, on, and off again.
+    const draw = async (query) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async (take) => {
+        const s = window.showcase;
+        await s.loadTake(take);
+        const one = async () => {
+          await s.frame(0);
+          return { px: s.pixels(), scene: s.info().scene, drawn: s.info().words.drawn, state: s.state() };
+        };
+        const asOpened = await one();
+        const saidOff = s.setWords(false);
+        const off = await one();
+        const saidOn = s.setWords(true);
+        const on = await one();
+        s.setWords(false);
+        const offAgain = await one();
+        let refused = null;
+        try { s.setWords('off'); } catch (e) { refused = e.message; }
+        return { asOpened, saidOff, off, saidOn, on, offAgain, refused };
+      }, WALK_TAKE);
+      return { got, said: said.filter((line) => !line.includes('silent-world')) };
+    };
+    const withWords = await draw({});
+    const without = await draw({ [WORDS_WORD]: WORDS_OFF });
+    expect(withWords.said).toEqual([]);
+    expect(without.said).toEqual([]);
+    const [shown, hidden] = [bytes(withWords.got.asOpened.px), bytes(without.got.asOpened.px)];
+    // The two pages as opened differ: the line is in the list at this tick, or the test would tell nothing.
+    expect(withWords.got.asOpened.scene.wordsDrawn.map((w) => w.id)).toEqual(['small.take']);
+    expect(shown.equals(hidden)).toBe(false);
+    expect([withWords.got.asOpened.drawn, without.got.asOpened.drawn]).toEqual([true, false]);
+    for (const [name, { got }] of [['opened with the words', withWords], ['opened without them', without]]) {
+      expect(got.saidOff, name).toEqual({ words: false });
+      expect(got.saidOn, name).toEqual({ words: true });
+      // Off: the bytes of the page opened with `words=off`; the line is counted and not drawn.
+      expect(bytes(got.off.px).equals(hidden), `${name}: off`).toBe(true);
+      expect(bytes(got.offAgain.px).equals(hidden), `${name}: off again`).toBe(true);
+      expect([got.off.drawn, got.off.scene.words, got.off.scene.wordsDrawn], name).toEqual([false, 1, []]);
+      // On: the bytes of the page opened with the words.
+      expect(bytes(got.on.px).equals(shown), `${name}: on`).toBe(true);
+      expect([got.on.drawn, got.on.scene.wordsDrawn.map((w) => w.id)], name).toEqual([true, ['small.take']]);
+      // The call changes the picture, never the world.
+      for (const at of [got.off, got.on, got.offAgain]) expect(at.state, name).toEqual(withWords.got.asOpened.state);
+      expect(got.refused, name).toMatch(/setWords takes true/);
+    }
+    // Outside a capture, and on the test scene, the call is refused and says why.
+    const live = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, undefined, SIZE, 'light');
+    const inLive = await live.page.evaluate(() => { try { return window.showcase.setWords(false); } catch (e) { return e.message; } });
+    expect(inLive).toMatch(/holds in capture mode only/);
+    await done(live.page);
+    const heavy = await openAt({ mode: 'capture', tier: 'rough', scene: 'testscene' }, undefined, SIZE, 'light');
+    const onTestScene = await heavy.page.evaluate(() => { try { return window.showcase.setWords(false); } catch (e) { return e.message; } });
+    expect(onTestScene).toMatch(/test scene, which has none/);
   });
 
   test('the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world', async () => {

@@ -625,6 +625,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           readDistanceM: config.messages.readDistanceM,
           capitalPxAtReadDistance: (config.engine.wordsLetterHeightM * format.width) / (2 * config.messages.readDistanceM * Math.tan((config.formats.captureFovDegrees * Math.PI) / 360)),
           fixedToScreen: false,
+          // Whether the floating words are drawn now: not where the address or `setWords` turned them off.
+          drawn: drawsWorld ? grey!.wordsShown : false,
         },
         graphics: renderer!.describe(),
         take: take ? { id: take.id, preset: take.preset ?? preset, seed: take.seed ?? scene.seed, inputs: take.inputs?.length ?? 0, frames: take.frames ?? null } : null,
@@ -663,6 +665,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     },
 
     setDiagnostic,
+
+    /**
+     * Turns the floating words off or on in the page, in capture mode: what `words=off` of the address does, at a
+     * call. Off, a line of the list is counted and not drawn; the state is the same. The frames drawn after it
+     * are without the words, or with them.
+     */
+    setWords(on: boolean): { words: boolean } {
+      if (typeof on !== 'boolean') throw new Error('setWords takes true (the floating words are drawn) or false (they are not).');
+      if (mode !== 'capture') throw new Error(`setWords holds in capture mode only; this page is in ${mode} mode, and the floating words are drawn.`);
+      if (!drawsWorld) throw new Error('setWords turns the floating words of the world off and on; this page draws the test scene, which has none.');
+      return { words: grey!.setWords(on, wordsNumbers(config.engine)) };
+    },
 
     /** A take is a preset, a seed and a list of inputs. Loads everything its frames need before one is drawn. */
     async loadTake(t: Take): Promise<Record<string, unknown>> {

@@ -306,8 +306,14 @@ export class StandInWorld implements DrawableScene {
   private marksStale = true;
   /** How many shapes were built since the start: a thing that only moves builds none. */
   private builtCount = 0;
-  /** The drawer of the words that float, where the look of the words was handed in. */
-  private readonly words: WordsDrawer | null;
+  /** The drawer of the words that float, where the look of the words was handed in, or once they were turned on (`setWords`). */
+  private wordsMade: WordsDrawer | null;
+  /** Whether the words that float are drawn. The page may turn them off and on (`setWords`). */
+  private wordsOn = true;
+  /** The drawer of the words while they are drawn. None while they are turned off: the same as where no look of the words was handed in. */
+  private get words(): WordsDrawer | null {
+    return this.wordsOn ? this.wordsMade : null;
+  }
   /** One for every material of the drawer: 1 only while a session's draw runs, 0 for every draw of the flat view. */
   private readonly display = { value: 0 };
   /** The drawer of the built models, where the page handed one in (./models.ts). */
@@ -326,8 +332,31 @@ export class StandInWorld implements DrawableScene {
     this.sessionCamera = new THREE.PerspectiveCamera(40, 1, numbers.nearM, numbers.farM);
     this.sessionRig.add(this.sessionCamera);
     this.scene.add(this.sessionRig);
-    this.words = numbers.words ? new WordsDrawer(numbers.words, wordsFont) : null;
-    if (this.words) this.scene.add(this.words.group);
+    this.wordsMade = numbers.words ? new WordsDrawer(numbers.words, wordsFont) : null;
+    if (this.wordsMade) this.scene.add(this.wordsMade.group);
+  }
+
+  /**
+   * Turns the words that float off or on. Off, the words of the list are counted and not drawn, and every draw is
+   * the one of a drawer that was handed no look of the words. On, they are drawn with `look`: by the drawer made
+   * at the start, or by one made now where none was.
+   */
+  setWords(on: boolean, look: WordsNumbers): boolean {
+    if (on && !this.wordsMade) {
+      this.wordsMade = new WordsDrawer(look, wordsFont);
+      this.scene.add(this.wordsMade.group);
+    }
+    this.wordsOn = on;
+    if (this.wordsMade) this.wordsMade.group.visible = on;
+    // The marks of a view of the words are sized by the letters while they are drawn.
+    this.marksStale = true;
+    this.words?.show(this.picture.things.filter((t): t is Words => t.is === 'words'), this.picture.eyes.p);
+    return on;
+  }
+
+  /** Whether the words that float are drawn now. */
+  get wordsShown(): boolean {
+    return this.words !== null;
   }
 
   /** True while the list holds a stand-in: the flag is read from the list the picture is drawn from. */
