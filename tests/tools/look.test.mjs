@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, utimesSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { runLook, LOOK_LOG } from '../../tools/lib/look-run.mjs';
+import { runLook, lookOfPart, LOOK_LOG } from '../../tools/lib/look-run.mjs';
 import { parseLooks, looksDrawn, lookAllowed, unitOfPart, roundOfUnit, lookFile, csvLine, LOOK_COLUMNS } from '../../tools/lib/look-core.mjs';
 import { pngSize, decodePng, encodePng } from '../../tools/lib/png.mjs';
 import { siteAge, siteFilesOfConfig, newerWords, SITE_PAGE, SITE_FOLDERS, SITE_FILES } from '../../tools/lib/site-age.mjs';
@@ -132,6 +132,44 @@ describe('look: what stops it', () => {
     expect((await run({ part: 'plank', unit: 'gate', round: '0' })).code).toBe(1);
     expect((await run({ part: 'plank', unit: 'gate', size: '4000x2000' })).lines[0]).toContain('low-tier');
     expect((await run({ part: 'plank', unit: 'heart' })).lines[0]).toContain('--round');
+  });
+});
+
+describe('look: whether it is of the part asked for', () => {
+  const withLook = (look) => ({ ...standIn, drawStill: async (session, what) => ({ ...(await standIn.drawStill(session, what)), record: look === undefined ? { standIn: false } : { standIn: false, look } }) });
+  const lineOf = (got) => got.lines.filter((line) => /the part asked for|NOT a look of the part|UNKNOWN whether/.test(line));
+  const ask = (look) => run({ part: 'plank', unit: 'boardwalk' }, { capture: { module: withLook(look), path: 'tools/lib/capture.mjs', standIn: false } });
+
+  it('says yes in one line where the engine drew the part and turned the camera to it', async () => {
+    const got = await ask({ part: 'plank', drawn: true, from: "the walker's eyes", lookAt: [1, 0.5, 40], awayM: 2.25 });
+    expect(got.code).toBe(0);
+    expect(lineOf(got)).toEqual(["look: of the part asked for, plank: the camera is turned to it, from the walker's eyes, 2.25 m away."]);
+    expect(got.record.ofPart).toBe(true);
+  });
+
+  it('says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned', async () => {
+    const none = await ask({ part: 'plank', drawn: false, why: 'The list draws nothing of this part at this tick: the view is drawn whole.' });
+    expect(lineOf(none)).toHaveLength(1);
+    expect(lineOf(none)[0]).toContain('NOT a look of the part plank');
+    expect(lineOf(none)[0]).toContain('The list draws nothing of this part at this tick');
+    expect(none.record.ofPart).toBe(false);
+    const inside = await ask({ part: 'plank', drawn: true, lookAt: null, why: "The camera stands inside the part's ball." });
+    expect(lineOf(inside)[0]).toContain("NOT a look of the part plank, the view is drawn as it is: The camera stands inside the part's ball.");
+    expect(inside.record.ofPart).toBe(false);
+    const other = await ask({ part: 'post', drawn: true, lookAt: [0, 0, 0] });
+    expect(lineOf(other)[0]).toBe('look: NOT a look of the part plank: the engine\'s record names the part "post".');
+    expect(other.record.ofPart).toBe(false);
+  });
+
+  it('never reads silence as a yes: a record with no word of the part is UNKNOWN', async () => {
+    const got = await ask(undefined);
+    expect(lineOf(got)).toHaveLength(1);
+    expect(lineOf(got)[0]).toContain('UNKNOWN whether this is a look of the part plank');
+    expect(got.record.ofPart).toBe(null);
+    expect(lookOfPart('plank', null)).toMatchObject({ ofPart: null });
+    expect(lookOfPart('plank', { look: { part: 'plank', drawn: true } })).toMatchObject({ ofPart: false });
+    // A look drawn by the stand-in of these tests names no part either, and its line says so.
+    expect(lineOf(await run({ part: 'plank', unit: 'boardwalk' }))[0]).toContain('UNKNOWN');
   });
 });
 
