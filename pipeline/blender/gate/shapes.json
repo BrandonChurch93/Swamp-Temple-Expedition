@@ -211,7 +211,7 @@
   "endAboveWaterM": 3.8
  },
  "farCanopy": {
-  "note": "The far canopy: leaf masses behind the temple (behindShare of them, behindM behind the area) and beside it (acrossM from the middle line), heightM over the floor, each a lumpy round flattened by squash, clear of every room.",
+  "note": "The far canopy: leaf masses behind the temple (behindShare of them, behindM behind the area) and beside it (acrossM from the middle line), heightM over the floor, each a lumpy round flattened by squash, clear of every room. Open to the sun (take 5 of the canopy, on look_builder's finding of 6:22 PM MT that the canopy as one mass shaded the whole far end): openToSun01 is the least share of the rays from before the temple front toward the layout's sun on arrival that pass every mass (look_builder's trial: about 0.6 open gives separate rays over the temple); sunSamples is how many places the rays start from, across, up and along, over this area and the one before it, between the water and the top of the stone. A mass that would shade more is not laid there.",
   "material": "canopy-leaf",
   "count": 44,
   "icoSteps": 4,
@@ -237,10 +237,16 @@
   "flatUnder": 0.5,
   "lump": 0.45,
   "ragged": 0.2,
-  "clearOfRoomsM": 1.0
+  "clearOfRoomsM": 1.0,
+  "openToSun01": 0.6,
+  "sunSamples": [
+   9,
+   4,
+   9
+  ]
  },
  "roofTree": {
-  "note": "The roof tree itself (the lead's note of Dec 3, 2026, 5:28 PM MT; the manager's ruling of 5:04 PM MT). Its place, its thickness at the roof line and its top are the layout's, read by code. flanges (the manager: 4 to 6, from S05), forkOverRoofM (the manager: about 1.6 to 2.4 m over the roof line, from LOOK and S04) and limbs (3 to 6) are CHOSEN inside what he gives. footBroadOfTrunk: how far the longest flange reaches at the roof line, in the trunk's radii (the lead's note of 4:21 PM MT: the foot twice as broad). The crown: crownRadiusM, leavesOverForkM and the dome's top are CHOSEN: no picture shows a top; crownRadiusM is ESTIMATED by eye from LOOK, unmarked (the crown about nine tenths as wide as the temple's base tier). By the layout's own sum nothing above y 8.8 is bare trunk: underDomeRise01 keeps the leaves' underside under that at the trunk. The leaf pieces, the sprays, the twigs and their numbers are those of the heart tree's crown (pipeline/blender/heart/shapes.json on agent/scenes-far-bake, at c58d7b0, take 6, as scenes_far_builder sent it at 5:34 PM MT), so that both crowns are of one kind. The crown is fuller low down than the heart's: LOOK has it dense and dark from the fork up, so the rings of sprays stand from the underside up (shellHeight01) and closer (shellSpacingM).",
+  "note": "The roof tree itself (the lead's note of Dec 3, 2026, 5:28 PM MT; the manager's ruling of 5:04 PM MT). Its place, its thickness at the roof line and its top are the layout's, read by code. flanges (the manager: 4 to 6, from S05), forkOverRoofM (the manager: about 1.6 to 2.4 m over the roof line, from LOOK and S04) and limbs (3 to 6) are CHOSEN inside what he gives. footBroadOfTrunk: how far the longest flange reaches at the roof line, in the trunk's radii (the lead's note of 4:21 PM MT: the foot twice as broad). The crown: crownRadiusM, leavesOverForkM and the dome's top are CHOSEN: no picture shows a top; crownRadiusM is ESTIMATED by eye from LOOK, unmarked (the crown about nine tenths as wide as the temple's base tier). By the layout's own sum nothing above y 8.8 is bare trunk: underDomeRise01 keeps the leaves' underside under that at the trunk. The leaf pieces, the sprays, the twigs and their numbers are those of the heart tree's crown (pipeline/blender/heart/shapes.json on agent/scenes-far-bake, at c58d7b0, take 6, as scenes_far_builder sent it at 5:34 PM MT), so that both crowns are of one kind. The crown is fuller low down than the heart's: LOOK has it dense and dark from the fork up, so the rings of sprays stand from the underside up (shellHeight01) and closer (shellSpacingM). The moss on its own limbs (take 3): tresses of the same cards as the other limbs' moss (moss), from mossFromOfLimb of each limb's and bough's length, a clump every mossClumpEveryM, each coming out mossBelowCrownM under the leaves' underside where it hangs, mossLongestM long at most (a limb too high in the crown for that carries none), and ending mossOverStoneM over the stone it hangs above and never lower than moss.endAboveWaterM over the water line. They go into the part of the hanging moss. Set by eye beside LOOK. rimLeaves01 (take 3): the share of a spray's leaf pieces that is left at the crown's rim, falling from all of them over the fork: one crown, dense in LOOK and lacy at its edge in S04.",
   "barkMaterial": "pale-root-bark-of-the-temple-tree",
   "leafMaterial": "canopy-leaf",
   "flanges": 5,
@@ -327,6 +333,18 @@
   "shellHeight01": [
    0.02,
    0.7
+  ],
+  "mossFromOfLimb": 0.3,
+  "mossClumpEveryM": [
+   0.45,
+   1.0
+  ],
+  "mossOverStoneM": 0.6,
+  "rimLeaves01": 0.7,
+  "mossLongestM": 5.0,
+  "mossBelowCrownM": [
+   0.4,
+   1.8
   ]
  },
  "render": {

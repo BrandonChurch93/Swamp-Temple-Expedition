@@ -162,7 +162,7 @@ def roof_tree():
     def under(rho): return yl + (yt - yl) * T['underDomeRise01'] * (1 - min(rho, 1.0)) ** 1.5
     def over(rho): return yl + (yt - yl) * math.sqrt(max(0.0, 1 - min(rho, 1.0) ** 2.2))
     def lerp(a, b, t): return a + (b - a) * t
-    ends, bones = [], []
+    ends, bones, mossy = [], [], []
     def limb(start, azim, far, rise_to, rad0, depth=0):
         n = 14 if depth == 0 else 9; pts, radii = [], []; k = rng.random() * 50
         for i in range(n + 1):
@@ -170,7 +170,7 @@ def roof_tree():
             pts.append(Vector((start.x + math.cos(azim) * d + w * nz(k, t * 2.3, 0), lerp(start.y, rise_to, t ** T['limbRise']) + w * 0.6 * nz(k, 0, t * 2.1), start.z + math.sin(azim) * d + w * nz(0, k, t * 2.3))))
             radii.append(lerp(rad0, T['limbEndRadiusM'], t ** 0.8))
         B.tube(bark, pts, radii, segs=10 if depth == 0 else 7, tile=tile, lump=T['lump'], moss=T['moss'])
-        bones.extend(pts[2:])
+        bones.extend(pts[2:]); mossy.append((pts, radii, far))
         for t, wgt in ((0.62, 0.8), (0.82, 1.0), (1.0, 0.9)) if depth == 0 else ((0.7, 0.75), (1.0, 0.85)): ends.append((pts[round(t * n)], wgt))
         if depth == 0:
             for q in range(rng.randint(*T['twigs'])):
@@ -206,7 +206,8 @@ def roof_tree():
             d = Vector((rng.gauss(0, 1), rng.gauss(0.15, 0.45), rng.gauss(0, 1))).normalized(); end = cen + Vector((d.x * r, d.y * r * sq, d.z * r)) * rng.uniform(0.7, 1.0)
             B.tube(bark, [cen, cen.lerp(end, 0.5) + Vector((0, 0.06 * r, 0)), end], [T['twigRadiusM'][0], T['twigRadiusM'][0] * 0.7, T['twigRadiusM'][0] * 0.35], segs=3, tile=tile)
             arms.append((d, end))
-        for q in range(round(rng.uniform(*T['leafPiecesPerM2']) * r * r)):
+        # Fewer pieces toward the rim: dense over the fork (LOOK), the sky through its edge (S04).
+        for q in range(round(rng.uniform(*T['leafPiecesPerM2']) * r * r * lerp(1.0, T['rimLeaves01'], min(rho, 1.0) ** 2))):
             d, end = rng.choice(arms); t = rng.uniform(0.25, 1.05) ** 0.7
             at = cen.lerp(end, t) + Vector((rng.gauss(0, 1), rng.gauss(0, 0.5), rng.gauss(0, 1))) * (T['leafScatterOfRadius'] * r * (0.4 + 0.6 * t))
             tilt = math.radians(T['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
@@ -217,7 +218,23 @@ def roof_tree():
             side = out.cross(up).normalized(); tip = out * length / 2
             V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
             leaf.tris([(v.x, max(v.y, yl), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)], [(0, 0, 0)] * 4); pieces += 1
-    print('ROOF TREE', json.dumps({'footM': foot, 'forkM': yf, 'topM': yt, 'leavesFromM': yl, 'crownRadiusM': R, 'flanges': N, 'limbs': count, 'sprays': len(ends), 'leafPieces': pieces}))
+    # Hanging moss on the tree's own limbs (the lead's note of 5:28 PM MT: "What LOOK shows over the front hangs on
+    # this trunk's limbs."): tresses of the sheet's cards under each limb and bough, from a way out from the fork,
+    # each ending over the stone it hangs above and no lower than the moss of the other limbs.
+    M = G['moss']; msh = B.shape(part_of('moss'), M['material']); cards = moss_cards(); tresses = 0
+    for li, (pts, radii, ln) in enumerate(mossy):
+        r = rng_for(f'roof tree moss:{li}'); n = len(pts) - 1; run = ln * T['mossFromOfLimb']
+        while run < ln:
+            i = min(n, int(run / ln * n)); base = pts[i]
+            least = max(top_at(base.x, base.z, T['mossOverStoneM']), WATER_Y + M['endAboveWaterM'])
+            # Seen from below: each tress comes out under the leaves' underside there; a limb too high in the crown for that carries none.
+            rho = math.hypot(base.x - ax, base.z - az) / R
+            if base.y - under(rho) + T['mossBelowCrownM'][0] <= T['mossLongestM'] and not in_a_room(base.x, least, base.z, T['mossOverStoneM']):
+                for ti in range(r.randint(*M['tresses'])):
+                    hang = min(base.y - under(rho) + r.uniform(*T['mossBelowCrownM']), T['mossLongestM'])
+                    tresses += tress(msh, cards, r, base, radii[i], base.y - least, (hang, hang))
+            run += r.uniform(*T['mossClumpEveryM'])
+    print('ROOF TREE', json.dumps({'mossTresses': tresses, 'footM': foot, 'forkM': yf, 'topM': yt, 'leavesFromM': yl, 'crownRadiusM': R, 'flanges': N, 'limbs': count, 'sprays': len(ends), 'leafPieces': pieces}))
 
 def fog_trunks():
     """More trunks in the fog than the two rows of the layout: beside and behind the temple, off every room and off the water the walker can reach."""
@@ -240,11 +257,30 @@ def fog_trunks():
     print('FOG TRUNKS', [(round(x, 1), round(z, 1), round(R, 2)) for x, z, R in made])
     return made
 
+def tress(msh, cards, r, base, rad, most, lengths):
+    """One tress of hanging moss: a card of the sheet that hangs from a point of a limb, its top inside the limb, no longer than `most`."""
+    M = G['moss']; card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']
+    Hc = min(r.uniform(*lengths), most); Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
+    if Hc <= 0.2: return 0
+    if r.random() < 0.5: u0, u1 = u1, u0
+    ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); k2 = r.random() * 99
+    o = base + Vector((r.uniform(-0.5, 0.5) * rad, 0, r.uniform(-0.5, 0.5) * rad))
+    Pm, UVm, Cm = [], [], []
+    for st in range(M['tressRows'] + 1):
+        g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(k2, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, k2))
+        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
+    msh.grid(Pm, UVm, Cm, tuple(o + across))
+    return 1
+
+def moss_cards():
+    cards = B.SHEETS['cards'].get(G['moss']['material'], {}).get('cards')
+    if not cards: raise SystemExit(f"no sheet of cards is given for {G['moss']['material']} (--sheets)")
+    return cards
+
 def limbs_and_moss(extra):
     """Thin bare limbs on the trunks that stand nearest the temple front, reaching in over the water, with hanging moss."""
     Lm, M = G['limbs'], G['moss']; lsh = B.shape(part_of('limbs'), Lm['material']); msh = B.shape(part_of('moss'), M['material'])
-    cards = B.SHEETS['cards'].get(M['material'], {}).get('cards')
-    if not cards: raise SystemExit(f"no sheet of cards is given for {M['material']} (--sheets)")
+    cards = moss_cards()
     rows = [(t['centre'][0], t['centre'][2], t['size'][0] / 2) for t in FOG_ROWS]
     near = sorted(extra, key=lambda m: math.hypot(m[0] - ROOF_TREE['centre'][0], m[1] - ROOF_TREE['centre'][2]))[:Lm['extraTrunks']]
     for x, z, R in rows + near:
@@ -264,23 +300,29 @@ def limbs_and_moss(extra):
             run = ln * M['fromOfLength']
             while run < ln:
                 i = min(n, int(run / ln * n)); base = pts[i]; r = rng_for(f'moss:{round(x, 2)}:{round(z, 2)}:{li}:{round(run, 3)}')
-                for ti in range(r.randint(*M['tresses'])):
-                    card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']
-                    Hc = min(r.uniform(*M['lengthM']), base.y - WATER_Y - M['endAboveWaterM']); Wc = Hc * card['px'][0] / card['px'][1] * r.uniform(*M['tressWide'])
-                    if Hc <= 0.2: continue
-                    if r.random() < 0.5: u0, u1 = u1, u0
-                    ya = r.uniform(0, math.pi); side = Vector((math.cos(ya), 0, math.sin(ya))); across = Vector((-side.z, 0, side.x)); k2 = r.random() * 99
-                    o = base + Vector((r.uniform(-0.5, 0.5) * rad[i], 0, r.uniform(-0.5, 0.5) * rad[i]))
-                    Pm, UVm, Cm = [], [], []
-                    for st in range(M['tressRows'] + 1):
-                        g = st / M['tressRows']; cen = o + Vector((0, -Hc * g, 0)) + across * (M['tressBowM'] * g * nz(k2, g * 2, 0)) + side * (M['tressBowM'] * g * nz(0, g * 2, k2))
-                        Pm.append([tuple(cen - side * (Wc / 2)), tuple(cen + side * (Wc / 2))]); UVm.append([(u0, v1 + (v0 - v1) * g), (u1, v1 + (v0 - v1) * g)]); Cm.append([(1, 0, 0), (1, 0, 0)])
-                    msh.grid(Pm, UVm, Cm, tuple(o + across))
+                for ti in range(r.randint(*M['tresses'])): tress(msh, cards, r, base, rad[i], base.y - WATER_Y - M['endAboveWaterM'], M['lengthM'])
                 run += r.uniform(*M['clumpEveryM'])
 
 def far_canopy():
     """A far canopy: leaf masses behind and beside the temple, beyond what the walker reaches, over or off every room."""
     Cn = G['farCanopy']; sh = B.shape(part_of('farCanopy'), Cn['material']); rng = rng_for('far canopy'); b = AREA['bounds']; V0, F0 = B.ico(Cn['icoSteps']); made = 0; tries = 0
+    # Open to the sun (look_builder's finding of Dec 3, 2026, 6:22 PM MT: one mass of leaf with no gap between the low
+    # sun behind the temple and the far end left the temple, the heads' place and the fog before them in shade, where
+    # LOOK's far end is its palest part). Rays go from places before the temple front, over this area and the area
+    # that lies before it, toward the layout's sun; a mass is laid only while the share of them that reach the sun
+    # past every mass stays at openToSun01 or more. Each mass counts as its plain round, without its lumps.
+    sun = Vector(LAY['sun']['on_arrival']['direction_to_sun']).normalized(); nx, ny, nz_ = Cn['sunSamples']
+    lit = [AREA] + [a for a in OUTSIDE if a['bounds']['min'][2] == b['max'][2]]
+    z0, z1 = max(k['z1'] for k in BLOCKS), max(a['bounds']['max'][2] for a in lit); y0, y1 = WATER_Y, max(k['y1'] for k in BLOCKS)
+    rays = [Vector((b['min'][0] + (b['max'][0] - b['min'][0]) * (i + 0.5) / nx, y0 + (y1 - y0) * (j + 0.5) / ny, z0 + (z1 - z0) * (k + 0.5) / nz_)) for i in range(nx) for j in range(ny) for k in range(nz_)]
+    def shades(x, y, z, R, sq):
+        hit = set()
+        for n, p in enumerate(rays):
+            o = Vector(((p.x - x) / R, (p.y - y) / (R * sq), (p.z - z) / R)); d = Vector((sun.x / R, sun.y / (R * sq), sun.z / R))
+            bq = o.dot(d); disc = bq * bq - d.dot(d) * (o.dot(o) - 1)
+            if disc > 0 and -bq + math.sqrt(disc) > 0: hit.add(n)
+        return hit
+    shaded = set(); most = (1 - Cn['openToSun01']) * len(rays)
     while made < Cn['count'] and tries < 4000:
         tries += 1
         behind = rng.random() < Cn['behindShare']
@@ -289,6 +331,9 @@ def far_canopy():
         R = rng.uniform(*Cn['radiusM']); y = FLOOR_Y + rng.uniform(*Cn['heightM']); sq = Cn['squash']
         if in_a_room(x, y - R * sq, z, R + Cn['clearOfRoomsM']) or in_a_room(x, y, z, R + Cn['clearOfRoomsM']): continue
         if not behind and abs(x) - R < Cn['acrossM'][0] - 1: continue
+        hit = shades(x, y, z, R, sq)
+        if len(shaded | hit) > most: continue
+        shaded |= hit
         made += 1; kk = rng.random() * 99; turn = rng.uniform(0, 2 * math.pi)
         V = []
         for v in V0:
@@ -296,6 +341,7 @@ def far_canopy():
             V.append((x + d.x * R * lump, y + d.y * R * sq * lump * (1.0 if d.y > 0 else Cn['flatUnder']), z + d.z * R * lump))
         sh.tris(V, F0, [(0.5 + math.atan2(v[2], v[0]) / (2 * math.pi), 0.5 + v[1] * 0.5) for v in V0], [(0, 0, 0)] * len(V))
     if made < Cn['count']: raise SystemExit(f"only {made} of {Cn['count']} masses of the far canopy found a place")
+    print('FAR CANOPY', json.dumps({'masses': made, 'rays': len(rays), 'openToSun': round(1 - len(shaded) / len(rays), 4), 'tries': tries}))
 
 def export(objects, out):
     """One file a part, in the frame of the layout, and the table beside them: as the boardwalk's bake writes its own."""
