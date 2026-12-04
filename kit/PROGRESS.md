@@ -18,7 +18,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 6:52 AM MT, from commit `c5a79803`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
-- Open step: batch 23a pushed as `agent/tools-batch23a` `c868a309`, five green: its merge is the lead's next step, then a new publish; near's frames to fresh reviewers.
+- Open step: batch 23a `c868a309`, five green: merged next; then a new publish; near's frames to fresh reviewers.
 - Open step: owed: note n2450 to all ten (short mails; four looks' faults; rulings); Blocked turns' last three things; a fresh helper on another model for E15's plan.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; published 6:52 AM MT, check off; `engine_builder` measures it. Preview 04 is drawn.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
@@ -1621,6 +1621,9 @@ none
 - Dec 4, 2026, 10:45 AM MT: `engine_builder` (10:39 AM MT): after a refused drawing state() names the fault; on `c5a79803` the canvas keeps the last whole picture, tick 36,784, under the page's notice; `agent/core-state` `46bc3c98` runs its five.
 - Dec 4, 2026, 10:45 AM MT: four looks opened by the lead: v89's eye a raised ring, no brow's shade; v90's stone sand-brown with dots for pits, also under the look's mend; hand take 43 grips no ring.
 - Dec 4, 2026, 10:45 AM MT: the status of this turn follows this commit, with fifty-four files (Latest pictures), four opened by the lead; the clock ticked once; a mail to the manager goes before it.
+- Dec 4, 2026, 11:14 AM MT: compaction, the hundred-and-eighty-fifth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: one mail logged, four pictures copied unopened, the status's text sent to Brandon.
+- Dec 4, 2026, 11:22 AM MT: compaction, the hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: the staged merge's type check and build run, the record read; nothing sent.
+- Dec 4, 2026, 11:28 AM MT: compaction, the hundred-and-eighty-seventh. The check of the approved pictures passed, 26 of 26. Before its reading, a fault: a mail logged, the merge's texts read, batch 23a staged, checked, taken back; nothing sent.
 
 ## From planning (Dec 1, 2026)
 
