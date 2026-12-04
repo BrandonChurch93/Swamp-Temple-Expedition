@@ -21,6 +21,8 @@ export interface Shaft {
   through: Triple;
   along: Triple;
   halfWidthM: number;
+  /** How far behind its opening the light starts: far for the sun's own beam, whose sides run side by side; near for the daylight of a hole, which spreads below it. */
+  fromM: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -35,7 +37,8 @@ function unit(v: Triple, what: string): Triple {
 /**
  * The shafts of daylight of the inside, from world/layout.json: for each area without a fog, each entry of its
  * `fires` whose `state` is `inside.shaftState`. The direction is the look file's for that name
- * (`inside.shaftAlongByFire`), or `inside.shaftAlong` where it names none. The opening is the solid of the kind
+ * (`inside.shaftAlongByFire`), or `inside.shaftAlong` where it names none; so is the length behind its opening
+ * the light starts at (`inside.shaftFromMByFire`, or `inside.shaftFromM`). The opening is the solid of the kind
  * `inside.openingKind` whose box holds the place: the light's middle passes the middle of that box, and the shaft
  * is as wide as the opening's face (the face across the box's thinnest side, the wall's or the roof's: half the
  * mean of its two sides). What cuts the light to the opening's own edge is the shapes' shadow, which is not drawn yet. Where no opening holds the place the light passes the
@@ -55,6 +58,8 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       const holds = openings.find((s) => (s.centre as Triple).every((c, i) => Math.abs(p[i] - c) <= (s.size as Triple)[i] / 2));
       const named = inside.shaftAlongByFire[fire.name];
       const along = unit(named ?? inside.shaftAlong, named ? `\`inside.shaftAlongByFire.${fire.name}.along\` of the look file` : '`inside.shaftAlong` of the look file');
+      const fromM = inside.shaftFromMByFire[fire.name] ?? inside.shaftFromM;
+      if (!(fromM > 0)) throw new Error(`The shaft "${fire.name}" starts ${fromM} m behind its opening in the look file: a light starts behind the opening it comes in by.`);
       let through: Triple = p;
       let halfWidthM = inside.shaftHalfWidthM;
       if (holds) {
@@ -68,11 +73,14 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
         through = [centre[0], centre[1], centre[2]];
         halfWidthM = [0, 1, 2].filter((i) => i !== out).reduce((sum, i) => sum + size[i], 0) / 4;
       }
-      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM });
+      shafts.push({ area: String(area.id), name: fire.name, at: p, through, along, halfWidthM, fromM });
     }
   }
   for (const name of Object.keys(inside.shaftAlongByFire)) {
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftAlongByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
+  }
+  for (const name of Object.keys(inside.shaftFromMByFire)) {
+    if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftFromMByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
   }
   return shafts;
 }
@@ -99,11 +107,13 @@ export class InsideLook {
     this.shafts = shaftsOf(layout, n);
     this.rig.name = 'the light of the inside';
     this.cones = this.shafts.map((shaft) => {
-      // The cone starts `shaftFromM` behind the opening and is as wide as the opening where it passes it.
-      const cone = new THREE.SpotLight(colour, light.strength, 0, Math.atan2(shaft.halfWidthM, n.shaftFromM), n.shaftSoft01, 0);
+      // The cone starts behind the opening and is as wide as the opening where it passes it. From far behind
+      // (`shaftFromM`) its sides run side by side, a beam of the sun; from near behind (the look file's own length for
+      // that opening, `shaftFromMByFire`) it spreads below the opening, the soft daylight of a hole.
+      const cone = new THREE.SpotLight(colour, light.strength, 0, Math.atan2(shaft.halfWidthM, shaft.fromM), n.shaftSoft01, 0);
       cone.name = shaft.name;
       const t = shaft.through;
-      cone.position.set(t[0] - shaft.along[0] * n.shaftFromM, t[1] - shaft.along[1] * n.shaftFromM, t[2] - shaft.along[2] * n.shaftFromM);
+      cone.position.set(t[0] - shaft.along[0] * shaft.fromM, t[1] - shaft.along[1] * shaft.fromM, t[2] - shaft.along[2] * shaft.fromM);
       cone.target.position.set(t[0] + shaft.along[0], t[1] + shaft.along[1], t[2] + shaft.along[2]);
       this.rig.add(cone, cone.target);
       return cone;

@@ -310,6 +310,37 @@ describe('a clear surface', () => {
     expect(clearOpacity(1)).toBe(0);
     expect(clearOpacity(3)).toBe(0);
   });
+
+  it('draws a thin sheet by its own cover where its file carries one: the fourth value of a point\'s colour thins what the sheet lays over the things behind it, so a web is thread and gaps and no pane (scenes_far_builder\'s bake of Dec 4, 2026, 3:40 AM MT)', () => {
+    const web = look.surfaces.byName['spider-web'];
+    expect(web.clear01).toBeGreaterThan(0);
+    // The file's own material says that its points carry a colour; the look's material keeps that word, or the drawer hands the shader no fourth value at all.
+    const own = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const material = surfaceMaterial('spider-web', look, facts, 'attribute', own);
+    expect(material.vertexColors).toBe(true);
+    expect(material.transparent).toBe(true);
+    expect(material.opacity).toBeCloseTo(clearOpacity(web.clear01), 12);
+    // The drawer's own lines lay the point's four values over the surface's colour and its share, before the look's lines.
+    expect(THREE.ShaderChunk.color_pars_fragment).toContain('varying vec4 vColor;');
+    expect(THREE.ShaderChunk.color_vertex).toContain('vColor *= color;');
+    expect(THREE.ShaderChunk.color_fragment).toContain('diffuseColor *= vColor;');
+    const plain = THREE.ShaderLib.standard.fragmentShader;
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: plain };
+    material.onBeforeCompile(shader as never, null as never);
+    expect(shader.fragmentShader.indexOf('#include <color_fragment>')).toBeGreaterThan(-1);
+    expect(shader.fragmentShader.indexOf('#include <color_fragment>')).toBeLessThan(shader.fragmentShader.indexOf('diffuseColor.rgb = sfAlbedo;'));
+    // The look's lines set the three values of the colour and never the fourth: the cover, times the surface's own share, reaches the frame as it was baked.
+    let own3 = 0;
+    for (const line of shader.fragmentShader.split('\n')) {
+      if (plain.includes(line)) continue;
+      for (const laid of line.matchAll(/diffuseColor(\.[a-z]+)?\s*[-+*/]?=(?!=)/g)) {
+        expect(laid[1]).toBe('.rgb');
+        own3 += 1;
+      }
+      expect(line).not.toMatch(/gl_FragColor(\.a|\.w|\.rgba)?\s*[-+*/]?=(?!=)/);
+    }
+    expect(own3).toBeGreaterThan(0);
+  });
 });
 
 describe("the carried light's least distance", () => {

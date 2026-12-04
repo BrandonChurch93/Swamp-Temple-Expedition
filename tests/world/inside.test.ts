@@ -95,11 +95,12 @@ describe('the lights of the inside', () => {
       const s = inside.shafts[i];
       const from = cone.position.toArray();
       const to = cone.target.position.toArray();
-      // The opening's place lies on the cone's axis, `shaftFromM` from where the cone starts.
-      expect(length([s.through[0] - from[0], s.through[1] - from[1], s.through[2] - from[2]])).toBeCloseTo(n.shaftFromM, 6);
+      // The opening's place lies on the cone's axis, the shaft's own length from where the cone starts.
+      expect(s.fromM).toBe(n.shaftFromMByFire[s.name] ?? n.shaftFromM);
+      expect(length([s.through[0] - from[0], s.through[1] - from[1], s.through[2] - from[2]])).toBeCloseTo(s.fromM, 6);
       const axis = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
       for (const k of [0, 1, 2]) expect(axis[k] / length(axis)).toBeCloseTo(s.along[k], 6);
-      expect(Math.tan(cone.angle) * n.shaftFromM).toBeCloseTo(s.halfWidthM, 6);
+      expect(Math.tan(cone.angle) * s.fromM).toBeCloseTo(s.halfWidthM, 6);
       expect(cone.penumbra).toBe(n.shaftSoft01);
       expect(cone.decay).toBe(0);
       expect(cone.distance).toBe(0);
@@ -109,6 +110,40 @@ describe('the lights of the inside', () => {
       expect(cone.parent).toBe(inside.rig);
       expect(cone.target.parent).toBe(inside.rig);
     }
+  });
+
+  it('spreads the daylight of a hole the look file names below it: its light starts near behind the opening, so its sides part, where the sun\'s own beam starts far behind and keeps its width (the far end\'s soft glow, the lead\'s note n2290, point 3)', () => {
+    const named = Object.keys(n.shaftFromMByFire);
+    expect(named.length).toBeGreaterThan(0);
+    // Each name is a shaft the layout carries, and its light starts nearer than the common length: it spreads.
+    for (const name of named) {
+      expect(fires.map((f) => f.fire.name)).toContain(name);
+      expect(n.shaftFromMByFire[name]).toBeGreaterThan(0);
+      expect(n.shaftFromMByFire[name]).toBeLessThan(n.shaftFromM);
+    }
+    const inside = new InsideLook({ look, layout, openings });
+    const wide = (name: string) => Math.tan(inside.cones[inside.shafts.findIndex((s) => s.name === name)].angle);
+    for (const s of inside.shafts) {
+      // As wide as the opening where it passes it, whatever the length; a length's width below that grows by the length's own slope.
+      expect(wide(s.name)).toBeCloseTo(s.halfWidthM / (n.shaftFromMByFire[s.name] ?? n.shaftFromM), 9);
+    }
+    // The same hole with the common length in the place of its own is the narrow beam again; with its own, wider.
+    const plain = new InsideLook({ look: { ...look, inside: { ...n, shaftFromMByFire: {} } }, layout, openings });
+    for (const name of named) {
+      const i = inside.shafts.findIndex((s) => s.name === name);
+      expect(plain.shafts[i].fromM).toBe(n.shaftFromM);
+      expect(inside.shafts[i].fromM).toBe(n.shaftFromMByFire[name]);
+      expect(inside.cones[i].angle).toBeGreaterThan(plain.cones[i].angle);
+      // Both pass the middle of the opening.
+      for (const rig of [inside, plain]) {
+        const from = rig.cones[i].position.toArray();
+        const s = rig.shafts[i];
+        for (const k of [0, 1, 2]) expect(from[k] + s.along[k] * s.fromM).toBeCloseTo(s.through[k], 6);
+      }
+    }
+    // A name the layout does not carry, and a light that starts in or before its opening, are loud failures.
+    expect(() => shaftsOf(layout, { ...n, shaftFromMByFire: { ...n.shaftFromMByFire, 'a hole nobody cut': 2 } })).toThrow(/a hole nobody cut/);
+    expect(() => shaftsOf(layout, { ...n, shaftFromMByFire: { [named[0]]: 0 } })).toThrow(/starts 0 m behind/);
   });
 
   it('throws back a small share of the daylight from all round, less from below, and nothing else lights', () => {
