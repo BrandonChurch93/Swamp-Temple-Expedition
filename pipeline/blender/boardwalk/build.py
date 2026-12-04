@@ -1125,8 +1125,10 @@ def branch(s, part, rng):
     for t in range(rng.randint(*Br['twigs'])):
         i = min(n - 2, max(2, int(n * (knots[t] if t < len(knots) else rng.uniform(0.15, 0.92))))); a = rng.uniform(-1.3, 1.3); ln = rng.uniform(*Br['twigM']); rt = rad[i] * rng.uniform(*Br['twigOfRadius'])
         d = (ax * rng.uniform(-0.5, 0.5) + az * math.sin(a) + Vector((0, max(0.25, math.cos(a)), 0))).normalized()
-        tw = [pts[i] + d * (rad[i] * 0.6 + ln * q / 4) + az * (0.02 * q * q * rng.uniform(-1, 1)) for q in range(5)]
-        tube(sh, tw, [rt * (1 - 0.1 * q) for q in range(5)], segs=7, tile=0.5, broken_end=rt * Br['tornOfRadius'], end_sh=wood, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
+        # A twig, not a peg (the lead's note n2380, point 4): thin, bent aside and a little down along its length, drawn out to a fine tip that wears the bark; no bare broken end.
+        Tw = Br['twigShape']; m = Tw['rings']; aside = rng.uniform(-1, 1)
+        tw = [pts[i] + d * (rad[i] * 0.6 + ln * q / m) + az * (Tw['bendOfLength'] * ln * aside * (q / m) ** 2) - Vector((0, Tw['sagOfLength'] * ln * (q / m) ** 2, 0)) for q in range(m + 1)]
+        tube(sh, tw, [rt * (1 - (1 - Tw['tipOfRoot']) * (q / m) ** Tw['taperPow']) for q in range(m + 1)], segs=Tw['segs'], tile=0.5, lump=Br['lump'], skin=Br['skin'], core=Br['endCore'], shut=Br['endShut'])
 
 def standing_plank(s, part, rng):
     sh = planks(part); c, ax, az = frame_of(s); w, hgt, th = s['size']

@@ -631,9 +631,10 @@
     "name": "beside",
     "count": 2,
     "radiusM": [
-     0.036,
-     0.042
+     0.039,
+     0.0455
     ],
+    "radiusNote": "A TRIAL (the lead's note n2380 of Dec 4, 2026, 5:00 AM MT, point 4: the stubs are thinner than the look picture's): 0.039 to 0.0455 m; before 0.036 to 0.042, which stood a little thinner than LOOK's two beside it; a first take of 0.044 to 0.05 stood a little thicker. A working number of the bake, set by eye beside LOOK.",
     "segs": 14,
     "twin": 0.0,
     "leaves": 0.0,
@@ -1256,17 +1257,19 @@
   "turnM": 0.05,
   "knotSwell": 0.35,
   "twigs": [
-   5,
-   7
+   3,
+   5
   ],
   "twigM": [
-   0.06,
-   0.2
+   0.14,
+   0.34
   ],
   "twigOfRadius": [
-   0.25,
-   0.45
+   0.1,
+   0.18
   ],
+  "twigShape": {"rings": 6, "segs": 6, "tipOfRoot": 0.12, "taperPow": 1.3, "bendOfLength": 0.5, "sagOfLength": 0.22},
+  "twigNote": "A TRIAL (the lead's note n2380 of Dec 4, 2026, 5:00 AM MT, point 4: the fallen branch's twigs read like pegs). Before: 5 to 7 twigs, 0.06 to 0.2 m long, 0.25 to 0.45 of the branch's girth, hardly drawn in, each with a bare broken end. Now fewer, longer (a first take of 0.22 to 0.5 m stood up like needles) and thin, each drawn out to a fine tip that wears the bark, bent aside and a little down along its length. twigShape: rings and segs: how finely a twig is cut along and round; tipOfRoot: the tip's girth as a part of the root's; taperPow: how late along its length it thins (1 evenly); bendOfLength and sagOfLength: how far its tip stands aside and lower than a straight twig's, as parts of its length. Working numbers of the bake, set by eye beside the picture of the broken end.",
   "endCore": 0.3,
   "endShut": 0.001,
   "skin": {
