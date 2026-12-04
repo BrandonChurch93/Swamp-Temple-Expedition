@@ -31,7 +31,7 @@ export interface LookFactsIn {
 export type GroupLightOut =
   | { kind: 'far'; to: Triple; colour: Triple; strength: number }
   | { kind: 'dome'; above: Triple; below: Triple; strength: number }
-  | { kind: 'point'; at: Triple; colour: Triple; strength: number; reachM: number };
+  | { kind: 'point'; at: Triple; colour: Triple; strength: number; reachM: number; leastM?: number };
 
 /** What the look is handed to draw a sample from. */
 export interface LookSceneIn {
@@ -46,9 +46,14 @@ export function carriedPlaceOf(picture: WorldPicture): Triple | null {
   return Array.isArray(at) && at.length === 3 && at.every((n) => Number.isFinite(n)) ? [at[0], at[1], at[2]] : null;
 }
 
-/** The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from the look's file. */
+/**
+ * The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from
+ * the look's file, and its least distance where the file has one (a surface nearer the flame than `leastM` metres is
+ * lit as if it stood that far away). With no least distance the light is handed as it was before the key stood.
+ */
 export function carriedLightOf(look: LookNumbers, at: Triple): GroupLightOut {
-  return { kind: 'point', at, colour: look.lantern.colour, strength: look.lantern.strength, reachM: look.lantern.reachM };
+  const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength, reachM: look.lantern.reachM };
+  return look.lantern.leastM > 0 ? { ...light, leastM: look.lantern.leastM } : light;
 }
 
 /** The hook the page is handed. */

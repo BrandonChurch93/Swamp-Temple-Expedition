@@ -207,12 +207,16 @@ describe('the corners of the crossing\'s bed with no water over them', () => {
   it('hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner', () => {
     expect(corners.length).toBe(boxes.length);
     for (const [i, list] of corners.entries()) {
-      expect(list.inputs.length, list.name).toBe(figures.pressTicks);
-      expect(list.inputs.every((x) => Math.hypot(x.move.forward, x.move.right) > 0), list.name).toBe(true);
-      const states: WorldState[] = [];
-      playFree(world, list, (s) => states.push(s));
+      // Made at the unit's preset and waded there.
+      expect(list.leavesAtTick, list.name).toBeUndefined();
+      expect(list.inputs.length, list.name).toBeGreaterThan(figures.pressTicks);
+      expect(list.inputs.slice(-figures.pressTicks).every((x) => Math.hypot(x.move.forward, x.move.right) > 0), list.name).toBe(true);
+      const all: WorldState[] = [];
+      playFree(world, list, (s) => all.push(s));
+      // The press: from the state it begins in to the list's end.
+      const states = all.slice(-(figures.pressTicks + 1));
       expect(states.every((s) => wetOf(world, s.walker).inWater), list.name).toBe(true);
-      expect(states.some(inCorner), list.name).toBe(false);
+      expect(all.some(inCorner), list.name).toBe(false);
       const last = states[states.length - 1];
       expect(awayOf(last, i), list.name).toBeLessThan(awayOf(states[0], i));
       expect(last.walker.feet, list.name).toEqual(states[states.length - 2].walker.feet);

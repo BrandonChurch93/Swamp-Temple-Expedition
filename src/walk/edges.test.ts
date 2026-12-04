@@ -17,7 +17,7 @@ import type { World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
 import { edgeFloors, edgeLists, type EdgeList } from './edges.ts';
 import { bedsOff, freeFigures } from './free.ts';
-import { inside, topOf } from './geometry.ts';
+import { bottomOf, inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, stepState } from './state.ts';
 import { gatherSystems } from './systems.ts';
@@ -68,6 +68,15 @@ function pressed(w: World, list: EdgeList): Pressed {
     if (beds.some((b) => inside(b.shape, x, z) && Math.abs(topOf(b.shape) - y) <= REACHED_M)) onBed.push(state.tick);
   });
   return { before, last, end: state, off, onBed, setBack };
+}
+
+const played = new Map<string, Pressed>();
+
+/** A list played once on the site. */
+function onSite(list: EdgeList): Pressed {
+  let p = played.get(list.name);
+  if (!p) played.set(list.name, (p = pressed(world, list)));
+  return p;
 }
 
 const dot = (a: readonly [number, number], b: readonly [number, number]): number => a[0] * b[0] + a[1] * b[1];
@@ -122,7 +131,7 @@ describe('the lists off the edges of the dry ways', () => {
 
   it('are made at a preset of the table and walked to their place, and press on for the press of rule 4', () => {
     for (const list of lists) {
-      expect(list.put, list.name).toBeUndefined();
+      expect(list.leavesAtTick, list.name).toBeUndefined();
       expect(list.inputs.length, list.name).toBeGreaterThanOrEqual(figures.pressTicks);
       expect(list.inputs.slice(-figures.pressTicks).every((i) => Math.hypot(i.move.forward, i.move.right) > 0), list.name).toBe(true);
       expect(list.setBackTick, list.name).toBeNull();
@@ -131,7 +140,7 @@ describe('the lists off the edges of the dry ways', () => {
 
   it('hold him on the floor he pressed from, at its edge: at no tick on a bed that is off the walk, and nothing sets him back', () => {
     for (const list of lists) {
-      const p = pressed(world, list);
+      const p = onSite(list);
       const at = (s: WorldState): [number, number] => [s.walker.feet[0], s.walker.feet[2]];
       // He pressed from the place of the list.
       expect(Math.hypot(at(p.before)[0] - list.place[0], at(p.before)[1] - list.place[1]), list.name).toBeLessThanOrEqual(REACHED_M);
@@ -144,6 +153,22 @@ describe('the lists off the edges of the dry ways', () => {
       expect(inside(list.floor.shape, x + list.way[0] * body, z + list.way[1] * body), list.name).toBe(false);
       expect(p.end.walker.feet, list.name).toEqual(p.last.walker.feet);
     }
+  });
+
+  // WAITING for a ruling of the manager's (the lead's note of Dec 4, 2026, 12:30 AM MT, point 2; the finding mailed
+  // to the lead at 12:34 AM MT). MEASURED that day: on the paved way he ends each list with his feet inside a
+  // kerb, a solid of the ground whose top is a step's rise over his floor and no more; the step stops him only at
+  // a solid higher than a step (./state.ts), and what holds him is the floor's edge. This test says what is
+  // wanted and is marked as failing: it goes red the day it holds, and the mark leaves then.
+  it.fails('WAITING for the ruling on the kerbs: at the end of a list his feet stand inside no solid of the ground', () => {
+    const inSolid: string[] = [];
+    for (const list of lists) {
+      const [x, y, z] = onSite(list).end.walker.feet;
+      for (const solid of world.ground.solids) {
+        if (inside(solid.shape, x, z) && bottomOf(solid.shape) <= y + REACHED_M && topOf(solid.shape) > y + REACHED_M) inSolid.push(`${list.name}: in "${solid.id}"`);
+      }
+    }
+    expect(inSolid).toEqual([]);
   });
 
   it('fail where the sides are open, the beds floors a fall ends on: each list leaves its floor or is set back (the broken copy)', () => {
