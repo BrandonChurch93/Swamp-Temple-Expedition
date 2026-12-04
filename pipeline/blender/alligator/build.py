@@ -190,8 +190,13 @@ def tone_of(p, tag):
     s = clamp((p[2] + LONG / 2) / LONG)
     _, lo, _, hi = section(s)
     up = clamp((p[1] - lo) / (hi - lo))
-    dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - HIDE['darkFrom01']) / (HIDE['darkTo01'] - HIDE['darkFrom01']))))
-    pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (HIDE['paleTo01'] - HIDE['paleFrom01'])))
+    # On the tail the pale bands climb its flat sides nearly to the crest (hide.tail): the dark of the back narrows to the crest's foot there.
+    TL = HIDE.get('tail')
+    t = ease(clamp((s - TAIL_FROM) / TL['over01'])) if TL else 0.0
+    dark_from, dark_to = (lerp(HIDE[k], TL[k], t) if TL else HIDE[k] for k in ('darkFrom01', 'darkTo01'))
+    pale_to = lerp(HIDE['paleTo01'], TL['paleTo01'], t) if TL else HIDE['paleTo01']
+    dark = lerp(1.0, HIDE['darkest01'], ease(clamp((up - dark_from) / (dark_to - dark_from))))
+    pale = 1 - ease(clamp((up - HIDE['paleFrom01']) / (pale_to - HIDE['paleFrom01'])))
     band = 1.0 if s <= HIDE['bandsFrom01'] else lerp(HIDE['bandLow01'], 1.0, 0.5 + 0.5 * math.cos(TWO_PI * HIDE['bands'] * (s - HIDE['bandsFrom01']) / (1 - HIDE['bandsFrom01'])))
     return dark * (1 + HIDE['paleLift01'] * pale * band)
 
@@ -232,11 +237,12 @@ def fold(s, theta):
     """How far the skin stands out in a fold, as a share of its distance from the body's line: rolls of skin round the neck behind the skull, and down the flank between the legs.
     Under the plates of the back there is none: a fold fades out from the widest line of the body to its top."""
     cs = -math.cos(theta)
-    low = 1.0 if cs <= 0 else clamp(1 - cs / FD['fadeUp01'])
     out = 0.0
     for row in FD['rows']:
         a, b = row['from01'], row['to01']
         if not a < s < b: continue
+        # A row may fade out above the widest line by a share of its own (the rings of the tail climb its flat sides to the crest's foot).
+        low = 1.0 if cs <= 0 else clamp(1 - cs / row.get('fadeUp01', FD['fadeUp01']))
         k = (s - a) / (b - a)
         window = math.sin(math.pi * k) ** row['ease']
         # lean: the folds do not run straight round the body but lean back as they climb, by this many folds from the belly's middle to the top.

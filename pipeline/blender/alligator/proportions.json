@@ -234,7 +234,7 @@
     "tipCrestTall01": 0.05,
     "sink01": 0.25,
     "ridgeFrontAt01": 0.15,
-    "ridgeFrontTall01": 0.65,
+    "ridgeFrontTall01": 0.4,
     "ridgeBackAt01": 0.85,
     "crestOff01": 0.12,
     "crestWide01": 0.3,
@@ -276,7 +276,7 @@
     ],
     "stagger01": 0.5,
     "footDiffer01": 0.15,
-    "crestPadUp01": 0.45,
+    "crestPadUp01": 0.3,
     "platesNote": "After the lead's note of Dec 3, 2026, 1:10 PM MT (plates broad and of many sizes lying over the back, not a row of even blocks on its top line): the rows have breadths of their own (rowWide01, the middle rows broad), every second row is set off by stagger01 of a step, a plate's foot differs by footDiffer01 from the next, the slab is low (padUp01) and the keel rises from a low front (plateFrontTall01) to its rear; the crest of the tail stands on a lower slab (crestPadUp01) so that its plates read as teeth. The builder's starting numbers, by eye beside the sheet.",
     "plateMidAt01": 0.6,
     "knobNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet has rows of low ridged knobs across the back, not one row of sawteeth. A plate of the back is a low slab whose keel is highest at plateMidAt01 of its run and falls to plateFrontTall01 of that at both ends; the crest of the tail keeps its leaning ridge. The builder's starting numbers, by eye beside the sheet.",
@@ -611,6 +611,19 @@
         "flank": 0,
         "lean": 0.9,
         "hang": 1.8
+      },
+      {
+        "what": "the rings of the tail",
+        "from01": 0.6,
+        "to01": 0.985,
+        "count": 15.8,
+        "deep01": 0.11,
+        "ease": 0.25,
+        "sharp": 2.0,
+        "lowOnly": false,
+        "flank": 0.4,
+        "cutIn": true,
+        "fadeUp01": 1.5
       }
     ],
     "sagNote": "The sag of loose skin behind the foreleg (the lead's note of Dec 3, 2026, 1:10 PM MT): creases cut into the skin of the lower flank and the belly there (cutIn), leaning back as they climb (lean), so that the skin between them reads as hanging rolls and the body's breadth does not grow. The builder's starting numbers.",
@@ -619,7 +632,8 @@
       1.7,
       2.3
     ],
-    "unevenNote": "uneven01 of a row (the lead's eye of Dec 3, 2026, 4:21 PM MT: the flank is still even ribs): each fold of the row stands at its own distance from the next and is of its own depth, by that share; unevenWaves says how many times along a row the spacing and the depth swing. The builder's starting numbers, by eye beside the sheet."
+    "unevenNote": "uneven01 of a row (the lead's eye of Dec 3, 2026, 4:21 PM MT: the flank is still even ribs): each fold of the row stands at its own distance from the next and is of its own depth, by that share; unevenWaves says how many times along a row the spacing and the depth swing. The builder's starting numbers, by eye beside the sheet.",
+    "tailRingsNote": "The rings of the tail (the lead's eye of Dec 3, 2026, 4:21 PM MT, the tail after the flank; T-F shows the tail's flat sides in upright bands of scales, one to a scute of the crest): narrow creases cut into the skin round the tail (cutIn, so that its breadth does not grow), count of them over the row, climbing the sides to the crest's foot by the row's own fadeUp01. STATED, read off the sheet by eye: starting numbers."
   },
   "hide": {
     "note": "The hide's tone and its wet, written into the file (the lead, Dec 3, 2026, 4:52 PM MT, point 4; the name agreed with look_builder the same day, 4:57 PM MT). TONE: one number a point in an attribute of its own (attribute), which the look multiplies onto the sheet's colour: 1 is the sheet as it is, under 1 darker, over 1 lighter. After the sheet (T-F): near black on the back, paler bands on flank and tail, pale under the jaw. By how high a point lies in the body's own section at its place along the length (0 the underside, 1 the top): from darkFrom01 up to darkTo01 the tone falls to darkest01; from paleTo01 down to paleFrom01 it rises by up to paleLift01, in so many bands along the body from bandsFrom01 of the length to the tail's tip, a band's gap keeping bandLow01 of the rise; before bandsFrom01 (the head and the throat) the rise is whole. A kind named in byKind has one tone on all its points; a kind named in dryKinds is never wet. WET: the green of the look's masks (masks: the colour attribute's name in Blender, written as COLOR_0; red no moss, blue open): patches of wetMost01 where a field of three waves over the skin (waves: turns a metre along, across and up, and a shift, each) stands over wetFrom01, eased in up to wetTo01. The builder's starting numbers, by eye beside the sheet.",
@@ -663,6 +677,13 @@
         -4.0,
         4.2
       ]
-    ]
+    ],
+    "tail": {
+      "over01": 0.12,
+      "darkFrom01": 0.3,
+      "darkTo01": 0.85,
+      "paleTo01": 0.42
+    },
+    "tailNote": "The tail (the lead's eye of Dec 3, 2026, 3:06 PM MT: near black on the back with paler bands on flank and tail): over over01 of the length behind the trunk the tone's heights ease to these, so that the pale bands climb the tail's flat sides nearly to the crest and the dark of the back narrows to the crest's foot. STATED, read off the sheet by eye: starting numbers."
   }
 }
