@@ -9,6 +9,7 @@ import type {
 import type { BigCreature, LayoutArea, LayoutSolid, MessageItem, WalkSources } from './sources.ts';
 import { AREAS } from './areas/index.ts';
 import { everywhere } from './everywhere.ts';
+import { lineLengthM } from './geometry.ts';
 
 /**
  * The times the config gives a row of the table (addendum 006, rule 11), each with the thing or the creature it
@@ -263,6 +264,11 @@ export class AreaBuilder {
     for (const r of rows) r.cuesLater = true;
   }
 
+  /** Marks rows of a mechanism whose cues are the unit's system's to give, each at the tick and the place of an event of its own, as often as it happens. */
+  atEvents(...rows: MechanismRow[]): void {
+    for (const r of rows) r.cuesAtEvents = true;
+  }
+
   /** The seconds a change of this area's unit takes, as the unit's own numbers in the config have them, by their key there. */
   unitSeconds(key: (typeof UNIT_SECONDS)[number]): number {
     const found = this.t.times().takes.find((x) => x.unit === this.rows.unit && x.key === key);
@@ -358,6 +364,21 @@ export class AreaBuilder {
       creature: c.name, does: -1, words: c.does, ...(sentence === undefined ? {} : { part: sentence }),
       area: this.rows.area, on: typeof on === 'string' ? { state: on } : { act: on.id }, ...(open ? { open } : {}),
     });
+  }
+
+  /**
+   * The walk's timetable of the two alligators of the escape (./scatter.ts) as the config and the layout have it,
+   * for the words of their beat: the boat's metre at which the two make off (`walk.build.scatter.startBoatM`), the
+   * unit's own boat speed, and how fast each then makes off at that speed: its line's length over the boat's
+   * metres of the run, times the boat's speed.
+   */
+  scatterTold(): { unit: string; startBoatM: number; boatSpeedMps: number; speedsMps: number[] } {
+    const keys = this.t.src.config.walk.build.scatter;
+    const boatSpeedMps = this.t.src.config.units[this.rows.unit].build?.boatSpeedMps;
+    if (typeof boatSpeedMps !== 'number' || !(boatSpeedMps > 0)) return fail(`\`units.${this.rows.unit}.build.boatSpeedMps\` of the config is ${JSON.stringify(boatSpeedMps)}, no speed above zero.`);
+    const solids = this.layoutArea.solids.filter((x) => x.moves && x.line !== undefined && x.line_2 !== undefined);
+    if (solids.length !== 1) return fail(`${solids.length} solids of area ${this.rows.area} move and have a \`line\` and a \`line_2\` in world/layout.json; the two alligators are the one.`);
+    return { unit: this.rows.unit, startBoatM: keys.startBoatM, boatSpeedMps, speedsMps: [solids[0].line!, solids[0].line_2!].map((line) => (lineLengthM(line) / keys.runBoatM) * boatSpeedMps) };
   }
 
   private pushBeat(row: BeatRow): BeatRow {

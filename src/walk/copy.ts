@@ -151,7 +151,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
     out.push('', 'Mechanisms:', '');
     for (const m of a.mechanisms) {
       const by = [...m.setOffBy.map((id) => { const r = told.acts.get(id); return r ? actName(r) : code(id); }), ...(m.hands ?? []).map((v) => `the hand input ${code(v)}`)];
-      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}${m.cuesLater ? ' Given when it happens, after the act, by the unit\'s system.' : ''}`);
+      out.push(`- ${m.id}. Set off by ${list(by)}. It changes: ${end(m.changes)}${m.lastsSeconds === undefined ? '' : ` It takes ${m.lastsSeconds} s.`}${cuesOf(m.cues, table)}${m.cuesLater ? ' Given when it happens, after the act, by the unit\'s system.' : ''}${m.cuesAtEvents ? ' Given by the unit\'s system, each at the tick and the place of an event of its own, as often as it happens; the act gives none.' : ''}`);
       mark(`The mechanism "${m.id}"`, m.open);
     }
   }
@@ -183,7 +183,7 @@ function areaSection(a: AreaRows, subject: string, table: WalkTable, told: Told)
       const atStates = beats.flatMap((x) => ('state' in x.on ? [x.on.state] : [])).map(code);
       const on = [atActs.length ? `at ${list(atActs)}` : '', atStates.length ? `as the walker comes to ${list(atStates)}` : ''].filter(Boolean).join(', and ');
       const first = told.words.get(key);
-      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${cuesOf(b.cues, table)}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
+      out.push(`- The ${b.creature}, ${on}: ${first === undefined ? end(b.part ?? b.words) : `the same words as in area ${first}.`}${b.lastsSeconds === undefined ? '' : ` It lasts ${b.lastsSeconds} s.`}${b.then === undefined ? '' : ` In that state it begins later: ${end(b.then)}`}${cuesOf(b.cues, table)}${beats.some((x) => x.cuesLater) ? ` Given by the ${b.creature}'s own code, from its body, once each time this begins, which may be before the act or after it; the act gives no cue of it.` : ''}${beats.some((x) => x.open?.ruled) ? ' The words are the config\'s; a ruling reads them, under the open points below.' : ''}`);
       if (first === undefined) told.words.set(key, a.area);
       mark(`The beats of the ${b.creature}`, b.open);
     }

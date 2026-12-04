@@ -355,7 +355,15 @@
           "fallSeconds": 1.2,
           "pieces": 6
         },
-        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/."
+        "cutNote": "The vines that are cut (src/scenes/cut.ts): verb and thing are the table's row; swings is how many swings of the machete cut them through; swingMps is how fast the hand with the blade moves in a swing, in metres a second; reachM is how far beyond the vines the blade still cuts, in metres; fallSeconds is how long the cut pieces fall; pieces is how many pieces the grey stand-in falls in. world/layout.json gives 5 s for the cutting. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "openFarEnd": {
+          "note": "The canopy opened to the far end of the look picture (the lead's note n2260, Dec 4, 2026, 2:11 AM MT, point 3). MEASURED on Dec 4, 2026, by frames of the view at film with each part hidden in turn, compared by code: the dark pixels in the upper left of the far end are the far wall of this unit's canopy, the upright sheet behind the temple, seen through the fog. No triangle of the part has its middle inside this window of the view's frame, where the picture is pale fog; pipeline/blender/boardwalk/open_far_end.py on the bake branch leaves them out of the built file, and src/scenes/boardwalk/far-end.test.ts holds the file to it. view: the view whose camera sees the window (a name of views). part: the part id of the canopy. across01 and down01: the window, in parts of the frame from its left edge and from its top (CHOSEN beside the picture: from where its dark trees on the left end, to the right of the roof tree's fork; from the top down past the temple's top). ragged01: the rim outside the window, in parts of the frame, over which triangles are left out more and more rarely, so the opening has no straight edge. No point of the file and nothing of world/layout.json moves. Added in Phase 3 by the builder of src/scenes/boardwalk/.",
+          "view": "boardwalk.look",
+          "part": "boardwalk.canopy",
+          "across01": [0.3, 0.58],
+          "down01": [0.0, 0.4],
+          "ragged01": 0.04
+        }
       }
     },
     "crossing": {
@@ -886,7 +894,12 @@
     "landing.test": {
       "unit": "landing",
       "camera": "world/layout.json, the camera of S01",
-      "beside": "S01"
+      "beside": "S01",
+      "state": {
+        "preset": "start",
+        "tick": 600,
+        "note": "The build's own reading, on the lead's note n2340 of Dec 4, 2026, 3:55 AM MT, point 2, which names these keys: the world made anew from the preset `start`, the one this view stood at before, at tick 600, with the config's seed and no inputs. Why 600: it is the first tick at which the boat lies at its rest (MEASURED by code: its middle at z 75.2 at tick 0, 69.2 at tick 300, 67.2 from tick 600 on), and its rest is where world/layout.json has the solid `Flat boat` (centre [3.1, -1.125, 67.2]), the place the camera of S01 was fitted to: the camera stands over the boat's deck. At tick 0 the boat lay 8 m behind that and the still held none of it (0 pixels of 921,600 at rough; 13,022 at tick 600). The things on the mooring post stand as S01 has them at this tick: with no inputs the walker has not acted, so the machete is in the post's top and the lantern on its hook (1,236 and 2,533 pixels), and the still's light is at the lantern on the hook. No later tick is taken: from tick 600 to tick 1800 the boat, the post's things and the animal stand at the same places (MEASURED by code). Said, not mended here: the big alligator of this head has ended its line by tick 300 and lies out of the frame at tick 600 (0 pixels; 151 at tick 0), so no tick of this state has both the boat at rest and the wake that S01 shows ahead and to the left (kit/02-SUBJECT.md, the landing wake); the animal's line is the creatures' folder's. To be checked beside its picture (S01). Added 4:10 AM MT."
+      }
     },
     "boardwalk.test": {
       "unit": "boardwalk",
@@ -939,19 +952,19 @@
       "state": {
         "preset": "causeway",
         "tick": 0,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `causeway` is where the performer's path comes out of the water onto the flight (world/layout.json, area 3, path point 0): the thick vines are uncut and the snake still lies on the near left head, so the head and its roots stand as the walker first comes to them. In the performer's whole take the walker enters the causeway at tick 7755 (MEASURED from out/work/walk/whole.inputs.take.json). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `causeway` is where the performer's path comes out of the water onto the flight (world/layout.json, area 3, path point 0): the thick vines are uncut and the snake still lies on the near left head, so the head and its roots stand as the walker first comes to them. In the performer's whole take the walker enters the causeway at tick 7192 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 7755 in the take before it; the lead's note n2300, D). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
       },
       "place": {
         "p": [
-          -1.2,
-          20
+          -1.8,
+          21.05
         ],
         "lookAt": [
           -3.4,
           1.9,
           19.5
         ],
-        "note": "`p` is x and z of a place at the top of the flight, beside the left wing of the head platform, where the walker can stand; `lookAt` is the middle of the front of the solid `Near left head (wrapped in roots)` of world/layout.json (centre [-3.4, 1.9, 18.6], 1.8 deep), the head made from T-G. In plan the place lies 2.2 m from that point, under the 2.5 m the view's `camera` allows. STATED, not seen in a still yet: that the head's face is its front towards the flight. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "note": "`p` is x and z of a place on the flight's left edge where the walker can stand; `lookAt` is the middle of the front of the solid `Near left head (wrapped in roots)` of world/layout.json (centre [-3.4, 1.9, 18.6], 1.8 deep), the head made from T-G; the front is the box's own +z side, which looks to the flight. The place is the candidate of src/scenes/causeway/sample/head-view.ts (headViewCandidate, held by the test beside it): of the places a walker can stand within 2.5 m of the face's middle, the one that looks at the face most squarely, 45.9 degrees off its front. Ruled by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (C), on kit/addenda/014, rule 7: on the flight's left edge, within 2.5 m of the face, where the face shows most from the front; the close still need not hold the whole head. Written 2:53 AM MT. Before it, since the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT), the place was x -1.2, z 20, at the top of the flight: 77 degrees off the face's front (MEASURED)."
       },
       "lookTargets": [
         "S04",
@@ -975,8 +988,8 @@
       "beside": "S06",
       "state": {
         "preset": "logrun",
-        "tick": 0,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT."
+        "tick": 135,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: tick 135 in place of tick 0. At tick 0 the first log hangs on the corridor's axis, 0.45 m before this camera, and is all the view sees. At tick 135 the three logs are at the far ends of their swing: the first, the nearest, 0.8 m to the left, as S06 has it; the second to the right and the third to the left, each opposite to the one before it, where S06 has the second in the middle and the third to the right. The corridor shows between them (MEASURED by rays from the camera against the stand-ins, and seen in the still). Kept as the trial has it by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (A): tick 135 or tick 45 is judged by day beside S06 (written 2:53 AM MT)."
       }
     },
     "roots.test": {
@@ -1000,7 +1013,7 @@
       "state": {
         "preset": "roots",
         "tick": 0,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `roots` puts the walker at the mouth of the root hall (world/layout.json, the first path point of its area): the webs hang whole and the spider sits in them at the far end, so the hall shows as the walker first sees it. In the performer's whole take the walker enters the root hall at tick 16732 (MEASURED from out/work/walk/whole.inputs.take.json). roots.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `roots` puts the walker at the mouth of the root hall (world/layout.json, the first path point of its area): the webs hang whole and the spider sits in them at the far end, so the hall shows as the walker first sees it. In the performer's whole take the walker enters the root hall at tick 16035 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 16732 in the take before it; the lead's note n2300, D). roots.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
       },
       "place": {
         "ofView": "roots.test",
@@ -1047,9 +1060,9 @@
       "camera": "world/layout.json, the camera of S13",
       "beside": "S13",
       "state": {
-        "preset": "setback.escape.hallDoor",
-        "tick": 0,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT."
+        "preset": "escape",
+        "tick": 900,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: the preset `escape` at tick 900 in place of `setback.escape.hallDoor` at tick 0, in both views of the pair. At the set-back point the water's top stands at y 0.5, which is 0.225 m over this camera (y 0.275): the camera is under the water. From the preset `escape`, with no inputs, the water's top reaches the hall's floor (y 0) at tick 773 and this camera's height at tick 950; at tick 900 it stands at y 0.197 (MEASURED). Kept as a trial for both views of the pair by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (B), until the manager's word on kit/02-SUBJECT.md, lines 85 and 509: the camera is the layout's, 0.28 m over the floor, and is not moved, so the judged state is one where the water stands under it. Three limits of this trial: in this state the walker of the state stands at the altar, not in the hall; the block of the hall hangs in the roof, since it falls only as the walker runs the hall, so no state without inputs has it in the air; the escape's rows hold no torrents. No tick of a take with inputs is named and no key is added (written 2:53 AM MT)."
       },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; escape.walker is judged by every other critic."
     },
@@ -1061,9 +1074,9 @@
       "format": "formats.sceneStill",
       "beside": "none",
       "state": {
-        "preset": "setback.escape.hallDoor",
-        "tick": 0,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the escape at the door of the root hall: the idol is in the walker's hand, the tools ride, and the water rises behind him, so the hall shows as it is on the way out. In the performer's whole take the escape begins at tick 33123 (MEASURED from out/work/walk/whole.inputs.take.json); UNKNOWN: the tick at which he reaches this door. escape.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "preset": "escape",
+        "tick": 900,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the escape at the door of the root hall: the idol is in the walker's hand, the tools ride, and the water rises behind him, so the hall shows as it is on the way out. In the performer's whole take the escape begins at tick 32413 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 33123 in the take before it; the lead's note n2300, D); UNKNOWN: the tick at which he reaches this door. escape.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: the preset `escape` at tick 900, as escape.test of its pair; why is told in that view's note. In that state the walker of the state stands at the altar, not at this door. Kept as a trial for both views of the pair by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (B); the three limits of the trial stand in the note of escape.test's state (written 2:53 AM MT)."
       },
       "place": {
         "ofView": "escape.test",
@@ -1144,7 +1157,7 @@
       "state": {
         "preset": "boardwalk",
         "tick": 0,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2503 (MEASURED from out/work/walk/whole.inputs.take.json). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2573 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 2503 in the take before it; the lead's note n2300, D). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
       },
       "lookTargets": [
         "T-A",
@@ -1555,7 +1568,7 @@
         "runBoatM": 3.9,
         "sinkBoatM": 1.3
       },
-      "scatterNote": "The walk's timetable of the two alligators of the escape (kit/addenda/009-the-layouts-seventh-pass.md, rule 9; src/walk/scatter.ts), in metres the boat has gone along its line of world/layout.json and in no seconds: the wave stands by the boat's metres too (rule 2 of that addendum), so the two are under before the front whatever the boat's speed is tuned to; the animal's own code lays the two by it. startBoatM: THE START IN THE WINDOW (the builder's, rule 9): up to this metre of the boat's both lie at their rests, beyond it each makes off along its line and draws a wake. The window opens when the wave is in the scene (there is no wave before the boat leaves the flight) and shuts where an animal that makes off would no longer be under before the front stands at the end of its line (boat metres 19.7 and 20.1). 10.5 is the moment of picture 14 as the layout's note on the wave has it: the front at z 20.5, 12.0 m off the boat's temple-side end; that picture has the wave and both pairs of eyes at once, so at that metre the two still lie at their rests and the wave is in sight from the boat. From which metre a walker on the boat first has the wave in sight is not measured: UNKNOWN; the start is laid late enough for either reading. runBoatM: the metres of the boat's over which each makes off from its rest to its line's end, both over the same metres: 3.9 m, which is 3.0 s at units.escape.build.boatSpeedMps, 2.67 m/s on the second animal's 8.02 m and 2.85 m/s on the big one's 8.54 m, beside creatures.alligator.build.scatterSpeedMps. sinkBoatM: the last metres of that run over which each goes under while it still makes off, so that it is wholly under and not drawn as its nose comes to its line's end, as walk.build.arrival has the animal of the landing: 1.3 m, the last second. With these both are under at boat metre 14.4, 5.3 and 5.7 boat metres before the front stands at the ends of their lines; src/walk/scatter.test.ts holds that against the escape's own wave at every stretch of the boat's line. Each is the build's starting number (addendum 005, rule 23), set by the builder of src/walk/ on Dec 4, 2026, free to tune within what that test holds."
+      "scatterNote": "The walk's timetable of the two alligators of the escape (kit/addenda/009-the-layouts-seventh-pass.md, rule 9; src/walk/scatter.ts), in metres the boat has gone along its line of world/layout.json and in no seconds: the wave stands by the boat's metres too (rule 2 of that addendum), so the two are under before the front whatever the boat's speed is tuned to; the animal's own code lays the two by it. startBoatM: THE START IN THE WINDOW (the builder's, rule 9): up to this metre of the boat's both lie at their rests, beyond it each makes off along its line and draws a wake. The window opens when the wave is in sight from the boat (the lead's ruling of Dec 4, 2026, 3:55 AM MT: a straight line from his eyes in the boat to the top of the wave's front at its middle crosses no solid of world/layout.json) and shuts where an animal that makes off would no longer be under before the front stands at the end of its line (boat metres 19.7 and 20.1). 10.5 is the moment of picture 14 as the layout's note on the wave has it: the front at z 20.5, 12.0 m off the boat's temple-side end; that picture has the wave and both pairs of eyes at once, so at that metre the two still lie at their rests and the wave is in sight from the boat. MEASURED by code on Dec 4, 2026 (src/walk/scatter.ts, `sightAt`; src/walk/scatter.test.ts): the wave is first in sight at boat metre 8.50 from the eyes over the point he boards at and at boat metre 8.51 from the performer's eyes in the whole take, and stays in sight until its front has come to the boat; before that the line crosses one solid, the thick vines of the causeway, counted where the layout lays them. The start lies 2.0 boat metres after it, so 10.5 stands; src/walk/scatter.ts refuses a start that lies before it. runBoatM: the metres of the boat's over which each makes off from its rest to its line's end, both over the same metres: 3.9 m, which is 3.0 s at units.escape.build.boatSpeedMps, 2.67 m/s on the second animal's 8.02 m and 2.85 m/s on the big one's 8.54 m. sinkBoatM: the last metres of that run over which each goes under while it still makes off, so that it is wholly under and not drawn as its nose comes to its line's end, as walk.build.arrival has the animal of the landing: 1.3 m, the last second. With these both are under at boat metre 14.4, 5.3 and 5.7 boat metres before the front stands at the ends of their lines; src/walk/scatter.test.ts holds that against the escape's own wave at every stretch of the boat's line. Each is the build's starting number (addendum 005, rule 23), set by the builder of src/walk/ on Dec 4, 2026, free to tune within what that test holds."
     },
     "eyeHeightM": 1.65,
     "bodyWidthM": 0.4,
@@ -1563,6 +1576,8 @@
     "wadeSpeedMps": 0.7,
     "runSpeedMps": 2.6,
     "stepLengthM": 0.7,
+    "headUnderBandM": 0.1,
+    "headUnderBandNote": "How far over the surface of the water he stands in the walker's eyes stand before his head has come up, in metres. His head is under from the tick his eyes are below the surface; the cue of the head coming up (F16) falls when they stand this far over it, or when he stands in no water, so that a head that hovers at the surface gives one pair of cues and not one at every ripple. Read by src/walk/steps.ts. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune (the lead's ruling of Dec 4, 2026, 5:00 AM MT).",
     "turn": {
       "desktop": "the mouse turns the view freely",
       "headset": "snap",
@@ -1810,6 +1825,8 @@
         "plain": 0.35
       },
       "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune.",
+      "lanternHoldTurnDeg": 30,
+      "lanternHoldTurnDegNote": "How far the hand that holds the lantern is turned about the ring's wire it is shut round, fingers up, in degrees, from the level of its hold: the fist stays on the ring, and the back of the hand comes to stand along the forearm that rises to it, so that the wrist is not bent sharply down as he holds the light up (the lead's note n2290, Dec 4, 2026, 2:31 AM MT, point 1: the hand on the lantern's ring). Read by src/hands/rig.ts. The build's starting number (addendum 005, rule 23), free to tune.",
       "arm": {
         "elbowBelowEyesM": 0.7,
         "elbowToSideM": 0.45,
@@ -2074,8 +2091,8 @@
         "note": "The alligator's own numbers (src/creatures/alligator/), each the build's starting number, set in Phase 2 where the kit leaves the number to the builder (addendum 005, rule 23): its grey body and its glide. Each key carries its unit in its name and a note beside it.",
         "glideSpeedMps": 2.2,
         "glideSpeedMpsNote": "The speed of the glide along its line through the water (world/layout.json), in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
-        "scatterSpeedMps": 3,
-        "scatterSpeedMpsNote": "The speed at which the two alligators of the escape move off from the wave, in metres a second. The build's starting number (addendum 005, rule 23), free to tune.",
+        "leaveRest": "boardwalk.curtain",
+        "leaveRestNote": "Where the walk's table stands when the alligator of the way in leaves its rest: the name of a state of the table. As the table comes to that state (boardwalk.curtain: the walker has left the landing for the boardwalk), or stands past it, the animal glides along its line from its rest to the line's first corner at glideSpeedMps, and waits there for the pass, which begins from the corner as before; until then it lies afloat at its rest, where the arrival leaves it (kit/addenda/009, rule 6). The build's starting number (addendum 005, rule 23); the key allowed by the lead's note n2300 of Dec 4, 2026.",
         "widths01": [0.5, 0.8, 1, 1, 0.8, 0.5, 0.3, 0.18],
         "widths01Note": "The pieces of the grey body from the nose to the tip of the tail, each the same length, and how wide each is as a share of the width of world/layout.json. The build's starting number (addendum 005, rule 23), free to tune.",
         "waveLengthM": 3,

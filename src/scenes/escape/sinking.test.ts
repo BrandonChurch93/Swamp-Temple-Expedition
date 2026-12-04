@@ -3,7 +3,7 @@
 // he has made; never back up; and every folder of a room that goes down draws its room lower by the same metres.
 // Where it has gone down the swamp stands over its rooms, at the height it holds outside.
 import { describe, expect, it } from 'vitest';
-import { standInsOf, type DrawList } from '../../core/draw.ts';
+import { faultsOf, standInsOf, type DrawList } from '../../core/draw.ts';
 import type { System, TickContext, World, WorldState } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
@@ -210,6 +210,19 @@ describe('the swamp over the temple that has gone down', () => {
       expect(swampFaults(drawn(down(m)), down(m)), `${m} m down`).toEqual([]);
       expect(standInsOf(drawn(down(m))).filter((t) => t.part === swamp.part).length).toBe(rule.whole.length);
       for (const unit of rule.whole) expect(standInsOf(own(unit, { ...(last.slots[unit] as Seen), sink: down(m) }, last.tick, world)).some((t) => t.part === swamp.part), unit).toBe(false);
+    }
+  });
+  it('hands its sheets over as the pieces of one part, each named by its room, so that the drawing contract finds no fault in the list', () => {
+    // Found by creatures_builder on Dec 4, 2026, 6:47 AM MT: the world's page refused the take at ticks 38,160 and 38,520,
+    // since the sheets stood under one part with no piece ("stand twice in the list").
+    const units = Object.keys(sources.config.units);
+    for (const m of [0.01, picture.m, settled]) {
+      const list = drawn(down(m));
+      expect(faultsOf(list, units), `${m} m down`).toEqual([]);
+      expect(standInsOf(list).filter((t) => t.part === swamp.part).map((t) => t.piece).sort(), `${m} m down`).toEqual([...rule.whole].sort());
+      // A broken copy: the sheets with no piece, as they were.
+      const bare = list.map((t) => (t.is === 'standin' && t.part === swamp.part ? { ...t, piece: undefined } : t));
+      expect(faultsOf(bare, units).some((f) => f.includes('stand twice in the list')), `${m} m down, a broken copy`).toBe(true);
     }
   });
   it('is not drawn while the temple stands: at rest, in every state inside, and outside before the first metre', () => {
