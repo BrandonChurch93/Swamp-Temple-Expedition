@@ -323,6 +323,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const shutter = () => shutterSeconds(config.film.fps, config.film.shutterDegrees);
 
   /** Draws the scene at a time and keeps the pixels. The one way a picture is made, in every mode. */
+  /** The built models the drawer left out of the picture as it stands, each with its file, its node where it names one, and why. */
+  const modelsLeftOut = (): { file: string; node?: string; why: string }[] => {
+    const models = (scene.describe().modelsDrawn ?? null) as { failed: { file: string; node?: string; why: string }[] } | null;
+    return models ? models.failed : [];
+  };
   const drawAt = (seconds: number, what: Record<string, unknown>): Record<string, unknown> => {
     // The world is drawn from the state at the tick the run stands at, and from nothing else.
     if (drawsWorld) showWorld();
@@ -348,6 +353,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       triangles: renderer!.lastFrame.triangles,
       // The part the look is of, where the address named one: what the picture's list holds of it, and its own pixels in this picture.
       ...(partAsked === null ? {} : { part: partNow(true) }),
+      // Each built model the list names that this picture of the world does not hold, with the reason: a file that
+      // failed, a node, a skin or a bone its file lacks, a surface the look does not dress (ModelsDrawer.describe, `failed`).
+      // In the record of a still and of a frame of a take: a page that follows a clock, and the probe, are not asked each frame.
+      ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut() } : {}),
     };
     return lastRecord;
   };
@@ -743,6 +752,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * `at.tick` takes another tick of the view's own state in capture mode: the world made anew from the state's
      * preset, at the tick given in place of the state's. For choosing a tick; the record says which was asked for
      * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
+     * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
+     * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
+     * names none.
      */
     async still(view: string, at: { tick?: number } = {}): Promise<Record<string, unknown>> {
       if (!viewNames().includes(view)) throw new Error(`"${String(view)}" is not a view. The views are: ${viewNames().join(', ')}.`);
