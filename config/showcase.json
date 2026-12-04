@@ -943,15 +943,15 @@
       },
       "place": {
         "p": [
-          -1.2,
-          20
+          -1.8,
+          21.05
         ],
         "lookAt": [
           -3.4,
           1.9,
           19.5
         ],
-        "note": "`p` is x and z of a place at the top of the flight, beside the left wing of the head platform, where the walker can stand; `lookAt` is the middle of the front of the solid `Near left head (wrapped in roots)` of world/layout.json (centre [-3.4, 1.9, 18.6], 1.8 deep), the head made from T-G. In plan the place lies 2.2 m from that point, under the 2.5 m the view's `camera` allows. STATED, not seen in a still yet: that the head's face is its front towards the flight. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "note": "`p` is x and z of a place on the flight's left edge where the walker can stand; `lookAt` is the middle of the front of the solid `Near left head (wrapped in roots)` of world/layout.json (centre [-3.4, 1.9, 18.6], 1.8 deep), the head made from T-G; the front is the box's own +z side, which looks to the flight. The place is the candidate of src/scenes/causeway/sample/head-view.ts (headViewCandidate, held by the test beside it): of the places a walker can stand within 2.5 m of the face's middle, the one that looks at the face most squarely, 45.9 degrees off its front. Ruled by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (C), on kit/addenda/014, rule 7: on the flight's left edge, within 2.5 m of the face, where the face shows most from the front; the close still need not hold the whole head. Written 2:53 AM MT. Before it, since the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT), the place was x -1.2, z 20, at the top of the flight: 77 degrees off the face's front (MEASURED)."
       },
       "lookTargets": [
         "S04",
@@ -975,8 +975,8 @@
       "beside": "S06",
       "state": {
         "preset": "logrun",
-        "tick": 0,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT."
+        "tick": 135,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: tick 135 in place of tick 0. At tick 0 the first log hangs on the corridor's axis, 0.45 m before this camera, and is all the view sees. At tick 135 the three logs are at the far ends of their swing: the first, the nearest, 0.8 m to the left, as S06 has it; the second to the right and the third to the left, each opposite to the one before it, where S06 has the second in the middle and the third to the right. The corridor shows between them (MEASURED by rays from the camera against the stand-ins, and seen in the still). Kept as the trial has it by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (A): tick 135 or tick 45 is judged by day beside S06 (written 2:53 AM MT)."
       }
     },
     "roots.test": {
@@ -1047,9 +1047,9 @@
       "camera": "world/layout.json, the camera of S13",
       "beside": "S13",
       "state": {
-        "preset": "setback.escape.hallDoor",
-        "tick": 0,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT."
+        "preset": "escape",
+        "tick": 900,
+        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.escape.hallDoor` at tick 0, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.escape.walker.state), not the preset `escape`. To be checked beside its picture (S13). Added Dec 4, 2026, 1:13 AM MT. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: the preset `escape` at tick 900 in place of `setback.escape.hallDoor` at tick 0, in both views of the pair. At the set-back point the water's top stands at y 0.5, which is 0.225 m over this camera (y 0.275): the camera is under the water. From the preset `escape`, with no inputs, the water's top reaches the hall's floor (y 0) at tick 773 and this camera's height at tick 950; at tick 900 it stands at y 0.197 (MEASURED). Kept as a trial for both views of the pair by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (B), until the manager's word on kit/02-SUBJECT.md, lines 85 and 509: the camera is the layout's, 0.28 m over the floor, and is not moved, so the judged state is one where the water stands under it. Three limits of this trial: in this state the walker of the state stands at the altar, not in the hall; the block of the hall hangs in the roof, since it falls only as the walker runs the hall, so no state without inputs has it in the air; the escape's rows hold no torrents. No tick of a take with inputs is named and no key is added (written 2:53 AM MT)."
       },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; escape.walker is judged by every other critic."
     },
@@ -1061,9 +1061,9 @@
       "format": "formats.sceneStill",
       "beside": "none",
       "state": {
-        "preset": "setback.escape.hallDoor",
-        "tick": 0,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the escape at the door of the root hall: the idol is in the walker's hand, the tools ride, and the water rises behind him, so the hall shows as it is on the way out. In the performer's whole take the escape begins at tick 33123 (MEASURED from out/work/walk/whole.inputs.take.json); UNKNOWN: the tick at which he reaches this door. escape.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "preset": "escape",
+        "tick": 900,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the escape at the door of the root hall: the idol is in the walker's hand, the tools ride, and the water rises behind him, so the hall shows as it is on the way out. In the performer's whole take the escape begins at tick 33123 (MEASURED from out/work/walk/whole.inputs.take.json); UNKNOWN: the tick at which he reaches this door. escape.test names no state of its own. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: the preset `escape` at tick 900, as escape.test of its pair; why is told in that view's note. In that state the walker of the state stands at the altar, not at this door. Kept as a trial for both views of the pair by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (B); the three limits of the trial stand in the note of escape.test's state (written 2:53 AM MT)."
       },
       "place": {
         "ofView": "escape.test",
