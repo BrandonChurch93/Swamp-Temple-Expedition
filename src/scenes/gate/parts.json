@@ -239,13 +239,19 @@
       "id": "gate.giant-tree-on-the-roof-front-trunk",
       "name": "Giant tree on the roof (front trunk)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/gate/giant-tree-on-the-roof-front-trunk.glb",
+          "public/models/gate/models.json",
+          "src/scenes/gate/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "e0cdbef",
+          "path": "pipeline/blender/gate/build.py"
+        }
       }
     },
     {
@@ -295,7 +301,7 @@
     },
     {
       "id": "gate.hanging-moss",
-      "name": "Hanging moss on the bare limbs beside the temple",
+      "name": "Hanging moss on the bare limbs beside the temple and on the roof tree's limbs",
       "method": "The places",
       "state": "built",
       "madeOf": {
@@ -307,7 +313,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "65d0dec",
+          "commit": "e0cdbef",
           "path": "pipeline/blender/gate/build.py"
         }
       }
