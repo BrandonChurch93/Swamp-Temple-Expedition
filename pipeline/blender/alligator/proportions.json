@@ -506,7 +506,24 @@
       5,
       9
     ],
-    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet."
+    "toothNote": "The lead's note of Dec 3, 2026, 3:50 PM MT: the sheet shows few and uneven teeth, not an even row. toothGaps01 of the places of a row stand empty and each tooth is up to toothDiffer01 shorter than its place gives; which, by the share of scutes.mix with the two numbers of toothMix (the same at every run; no dice are thrown). The builder's starting numbers, by eye beside the sheet.",
+    "mouthWave": {
+      "tall01": 0.06,
+      "waves": 1.5,
+      "shift": 0.55,
+      "ease": 0.6
+    },
+    "mouthWaveNote": "The line of the mouth waves, as the sheet has it: tall01 of the head height up and down, waves times between the nose and the hinge, begun shift of a wave on; it is the plain line at both ends (ease shapes how soon the wave is whole). The builder's starting numbers, by eye beside T-F.",
+    "tipBack01": 0.011,
+    "tipBackNote": "The lower jaw ends this share of the length behind the snout's tip, under the upper jaw's overhang, as on the sheet. The builder's starting number, by eye beside T-F.",
+    "jowl": {
+      "from01": 0.62,
+      "to01": 1.22,
+      "ease": 1.0,
+      "deep01": 0.3,
+      "out01": 0.1
+    },
+    "jowlNote": "The jowl behind the corner of the mouth: from from01 to to01 of the way from the nose to the hinge (over 1: behind the hinge) the section under the widest line hangs deep01 deeper and stands out01 further between that line and the belly's middle; at the widest line itself the breadth does not grow, so the pass keeps its room. The builder's starting numbers, by eye beside T-F."
   },
   "afloat": {
     "note": "The rest pose in the water, found by the script and set in the skeleton: the head's bone pitched, the nose up, until an eye and a nostril stand at one height, the nose lifted until the water stands at awash01 of their height; the bones of the trunk and the tail pitched from the neck on until the highest point of the skin of the back lies skinUnderM under the water; each bone of the tail in turn pitched tailPitchDeg more. mostPitchDeg bounds the search for a pitch, halvings is how often it is halved. The script names what is dry then, by kind of point and by the bone that holds it.",

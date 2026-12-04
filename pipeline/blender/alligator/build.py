@@ -207,8 +207,26 @@ def mouth(s):
     r = nose_round(s)
     lo_r, hi_r = mid - (mid - lo) * r, mid + (hi - mid) * r
     # The line of the mouth rises from the nose to the back of the skull.
-    share = lerp(JW['mouth01'], JW['mouthBack01'], clamp(s / HINGE) ** JW['mouthEase'])
+    k = clamp(s / HINGE)
+    share = lerp(JW['mouth01'], JW['mouthBack01'], k ** JW['mouthEase'])
+    # The line is no straight cut: it waves between the nose and the hinge (mouthWave), and is the plain line at both ends.
+    if 'mouthWave' in JW:
+        W = JW['mouthWave']
+        share += W['tall01'] * math.sin(TWO_PI * (W['waves'] * k + W['shift'])) * (4 * k * (1 - k)) ** W['ease']
     return lo_r + share * (hi_r - lo_r), lo_r, hi_r
+
+def jaw_s(s):
+    """Where the lower jaw's own tip closes: the lower jaw ends tipBack01 of the length behind the snout's tip, under the upper jaw's overhang,
+    and closes there as the snout does at its own tip. Gives the share of the length at which the snout has the jaw's closing."""
+    back = JW.get('tipBack01', 0.0)
+    return s if s >= HINGE or back <= 0 else max(0.0, (s - back) * HINGE / (HINGE - back))
+
+def jowl(s):
+    """How far the jowl stands at a share of the length, 0 to 1: the heavy muscle of the jaw behind the corner of the mouth, which hangs under the line of the jaws
+    from before the hinge to the neck behind it."""
+    if 'jowl' not in JW: return 0.0
+    a, b = JW['jowl']['from01'] * HINGE, JW['jowl']['to01'] * HINGE
+    return math.sin(math.pi * (s - a) / (b - a)) ** JW['jowl']['ease'] if a < s < b else 0.0
 
 def fold(s, theta):
     """How far the skin stands out in a fold, as a share of its distance from the body's line: rolls of skin round the neck behind the skull, and down the flank between the legs.
@@ -242,11 +260,17 @@ def fold(s, theta):
 def skin(s, theta, shrink=1.0, part='upper'):
     """A point of the skin: at a share of the length, and round the spine from the belly's middle (0) over the right side to the top (pi) and on."""
     w, lo, mid, hi = section(s)
-    r, rw = nose_round(s) * shrink, nose_wide(s) * shrink
+    sc = jaw_s(s) if part == 'jaw' else s
+    r, rw = nose_round(sc) * shrink, nose_wide(sc) * shrink
     sn, cs = math.sin(theta), -math.cos(theta)
     top_round, belly_round = rounds(s)
     x = w * spow(sn, 2 / (top_round if cs > 0 else belly_round))
     y = mid + (hi - mid) * abs(cs) ** (2 / top_round) if cs > 0 else mid - (mid - lo) * abs(cs) ** (2 / belly_round)
+    # The jowl: under the widest line the section hangs deeper and stands out a little between that line and the belly's middle; at the widest line itself the breadth does not grow.
+    jw = jowl(s) if cs <= 0 else 0.0
+    if jw > 0:
+        y = mid - (mid - lo) * (1 + JW['jowl']['deep01'] * jw) * abs(cs) ** (2 / belly_round)
+        x *= 1 + JW['jowl']['out01'] * jw * 4 * abs(cs) * (1 - abs(cs))
     if cs > 0 and part == 'upper' and hi > mid: x *= roof_narrow(s, (y - mid) / (hi - mid))
     f = 1 + fold(s, theta)
     p = Vector((x * rw * f, mid + (y - mid) * r * (f if cs <= 0 else 1), z_of(s)))
@@ -582,6 +606,9 @@ def jaw_piece(sh):
     A = B['around']
     uv = lambda s, j: uv_body(j / A, s)  # the jaw wears the sheet as the skull over it does
     stations = with_nose([lerp(JW['from01'], 1, i / JW['rings']) * HINGE for i in range(JW['rings'] + 1)])
+    # The lower jaw's tip lies tipBack01 of the length behind the snout's: its stations are those of the snout, drawn together behind that place.
+    back = JW.get('tipBack01', 0.0)
+    stations = [back + s * (HINGE - back) / HINGE for s in stations]
     shrinks = [1.0] * len(stations)
     # Behind the hinge the jaw runs on a little way inside the throat, so that no gap opens between its end and the skin of the neck.
     stations.append(HINGE + JW['tuck01']); shrinks.append(JW['tuckShrink01'])
@@ -614,7 +641,9 @@ def teeth(sh):
             sh.bind = spine_weights(s)
             tooth(sh, Vector((side * x * JW['teethOut01'], mouth(s)[0], z_of(s))), -tall, JW['toothWide01'] * TALL, body_uv(s, math.pi + side * math.pi / 2))
             s2 = lerp(JW['teethFrom01'], JW['teethTo01'], (i + 1) / n) * HINGE
-            x2 = half_width(s2) * nose_wide(s2) * JW['narrow01']
+            # No lower tooth stands before the lower jaw's own first ring.
+            if s2 < JW.get('tipBack01', 0.0) + JW['from01'] * HINGE: continue
+            x2 = half_width(s2) * nose_wide(jaw_s(s2)) * JW['narrow01']
             sh.bind = {JAW: 1.0}
             tooth(sh, Vector((side * x2 * JW['teethOut01'], mouth(s2)[0] - JW['gap01'] * TALL, z_of(s2))), tall * JW['lowerToothTall01'], JW['toothWide01'] * TALL,
                   body_uv(HINGE / 2, 0))
