@@ -363,11 +363,11 @@
     "rippleBend": 0.1,
     "rippleBendNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far a ripple bends the mirror, as a share of the picture.",
     "weedColour": [
-      0.34,
-      0.21,
-      0.06
+      0.4,
+      0.15,
+      0.03
     ],
-    "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold.",
+    "weedColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The duckweed, green-gold. Dec 4, 2026, 1:33 AM MT: from [0.34, 0.21, 0.06] to [0.4, 0.15, 0.03], redder and less green, by the lower left patch of boardwalk.look beside LOOK (0.1 across, 0.833 down; LOOK (114, 58, 16)), which is the flecks on the water and not the deck: MEASURED at the preview tier, batch 16's world, the lamp at the hands' place: the patch (99, 71, 34) before, (102, 66, 31) after, its distance of colour 26.9 before, 19.9 after; the patch beside it (0.3 across) 18.6 before, 16.0 after; all fifteen patches' colour 24.37 before, 23.77 after, their light 0.02909 before, 0.02884 after. [0.46, 0.14, 0.022] measured nearer still (the patch 17.0, all patches 23.73) and was not taken: by eye its flecks stand out as bright orange dots, which LOOK's dull rust leaves do not.",
     "weedCover01": 0.36,
     "weedCover01Note": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. About how much of the surface the duckweed and the scum cover.",
     "weedPatchM": 9,
