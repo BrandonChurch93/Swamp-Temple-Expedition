@@ -3,7 +3,7 @@
   "lightGroups": {
     "note": "One entry for each name of look.lightGroups in config/showcase.json, and no other: strength and colour. There is no fill group.",
     "sun": {
-      "strength": 11,
+      "strength": 12,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sun: the direct low sun outside, as the light a face turned to it takes, before the exposure.",
       "colour": [
         1,
@@ -13,7 +13,7 @@
       "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the group sun, in linear light."
     },
     "sky": {
-      "strength": 1.6,
+      "strength": 1.1,
       "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The strength of the group sky: the soft light of the fog and the open sky outside, from above.",
       "colour": [
         0.49,
@@ -110,9 +110,9 @@
   "grade": {
     "note": "The one grade of the project, locked later on the look-sample unit (kit/04-LOOK.md, 5 to 7). The names are those of GradeNumbers in src/core/renderer.ts.",
     "shadowTint": [
-      0.99,
-      1.0,
-      1.075
+      1,
+      1,
+      1
     ],
     "shadowTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the darks are multiplied by, in linear light: a little green-blue, so that the one warm source stays the sun.",
     "highlightTint": [
@@ -121,9 +121,9 @@
       0.99
     ],
     "highlightTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. What the lights are multiplied by: warm.",
-    "saturation": 0.92,
+    "saturation": 1.06,
     "saturationNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the colours; under 1 mutes them (muted greens and one warm source).",
-    "contrast": 1.04,
+    "contrast": 1,
     "contrastNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. 1 leaves the curve; over 1 deepens it.",
     "vignette": 0.18,
     "vignetteNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far the corners fall, 0 to 1.",
@@ -164,7 +164,7 @@
     "maxDistanceMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How far along an eye ray the fog is marched, in metres.",
     "sunScatter": 0.285,
     "sunScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sun group the fog turns toward the eye: the brightness of a shaft against the fog.",
-    "skyScatter": 0.04,
+    "skyScatter": 0.028,
     "skyScatterNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How much of the sky group the fog turns toward the eye: the glow of the fog itself.",
     "forwardG": 0.82,
     "forwardGNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How narrowly the fog throws the sun forward (0 even, 1 a point).",
@@ -193,7 +193,7 @@
     "nearFullMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. From this distance from the eye on, in metres, the air holds the whole fog; between the two it eases.",
     "nearShare01": 0.08,
     "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far.",
-    "sunPale01": 0.5,
+    "sunPale01": 0.72,
     "sunPale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share by which the fog gives the sun's light back paler than the sun's own colour, toward a grey of the same brightness: 0 is the sun's colour, 1 a grey."
   },
   "shadow": {
@@ -245,7 +245,7 @@
   },
   "surround": {
     "note": "What stands around a surface and comes back from it where it is wet, metal or glass: the sunlit fog bank at eye height, the dark canopy above, the black water below. It belongs to the light group of the sky and is made from the fog bank's own colour, so it is no light of its own.",
-    "strength": 5.5,
+    "strength": 4,
     "strengthNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How strongly the surroundings come back, as a factor on the fog bank's light.",
     "aboveColour": [
       0.035,
@@ -465,9 +465,9 @@
     ],
     "mossColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of moss in full light.",
     "lichenColour": [
-      0.4,
-      0.42,
-      0.36
+      0.19,
+      0.205,
+      0.165
     ],
     "lichenColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of a lichen speck.",
     "mossPatchM": 0.9,
@@ -560,7 +560,7 @@
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
         "clear01": 0,
         "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
-        "lichenSizeTimes": 3,
+        "lichenSizeTimes": 1.5,
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0.03,
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01."
@@ -792,15 +792,15 @@
       "causeway-head-stone-pitted-with-lichen": {
         "note": "Causeway head stone, pitted with lichen.",
         "colour": [
-          0.16,
-          0.16,
-          0.145
+          0.115,
+          0.115,
+          0.105
         ],
         "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
         "darkColour": [
-          0.05,
-          0.05,
-          0.044
+          0.033,
+          0.033,
+          0.03
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
         "roughness01": 0.97,
@@ -818,7 +818,7 @@
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
         "moss01": 0.5,
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
-        "lichen01": 0.75,
+        "lichen01": 0.6,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
         "metal01": 0,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
@@ -840,7 +840,7 @@
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
         "clear01": 0,
         "clear01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of what lies behind this surface is seen through it: 0 for everything that is not clear; a lantern's glass lets the flame inside it be seen. A clear surface is drawn after the others, over them, and hides nothing behind it from the fog.",
-        "lichenSizeTimes": 1.3,
+        "lichenSizeTimes": 0.55,
         "lichenSizeTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: 1 as everywhere, more for larger flecks on a stone that has stood long.",
         "lichenMore": 0.02,
         "lichenMoreNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, more for more flecks and wider blotches, less than 0 for fewer. It changes how much of the surface the lichen covers; how pale a fleck stands is lichen01."
