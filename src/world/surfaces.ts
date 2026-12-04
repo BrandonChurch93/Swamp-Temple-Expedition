@@ -53,6 +53,17 @@ uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
+uniform vec3 uSfSecondTint;
+#ifdef LOOK_TINT
+  varying float vLookTint;
+#endif
+#ifdef LOOK_FIELD
+  varying float vLookField;
+  uniform sampler2D uSfSecondMap;
+  uniform sampler2D uSfSecondNormal;
+  uniform sampler2D uSfSecondHeight;
+  uniform vec3 uSfSecondHas;
+#endif
 uniform vec4 uSfRim;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -94,6 +105,16 @@ const SURFACE_BODY = /* glsl */ `
 if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The place in the world itself: in the water's mirror the world is drawn turned over, and the grain must not turn with it.
   vec3 sfP = vLookWorld;
+  #ifdef LOOK_FIELD
+    // The maker's field, one number a point of the mesh (fieldOf): 0 the first set of the surface's sheets, 1 the second,
+    // each kind of sheet (colour, normal, height) by itself and only where the second set has it.
+    vec3 sfSecond = clamp(vLookField, 0.0, 1.0) * uSfSecondHas;
+    #ifdef USE_NORMALMAP_TANGENTSPACE
+      vec3 sfSecondN = texture2D(uSfSecondNormal, vNormalMapUv).xyz * 2.0 - 1.0;
+      sfSecondN.xy *= normalScale;
+      normal = normalize(mix(normal, normalize(tbn * sfSecondN), sfSecond.y));
+    #endif
+  #endif
   vec3 sfN = inverseTransformDirection(normal, viewMatrix);
   if (uLookOn < 0.5) { sfP.y = 2.0 * uLookWaterY - sfP.y; sfN.y = -sfN.y; }
   float sfOverWater = sfP.y - uLookWaterY;
@@ -143,14 +164,28 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     sfAlbedo = mix(uSfDark, uSfColour, sfH * sfH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5));
     sfSeam = 0.0;
   #endif
+  #if defined(LOOK_FIELD) && defined(USE_BUMPMAP)
+    // The second set's height where the field says so: the same two lines as the first set's.
+    float sfSecondH = texture2D(uSfSecondHeight, vBumpMapUv).r;
+    sfAlbedo = mix(sfAlbedo, mix(uSfDark, uSfColour, sfSecondH * sfSecondH) * (1.0 + uSfTone.y * (sfFbm(sfP / uSfPatch.x + 5.0) - 0.5)), sfSecond.z);
+    sfH = mix(sfH, sfSecondH, sfSecond.z);
+  #endif
   #ifdef USE_MAP
     // A colour sheet of the maker's: the surface's own colour is the sheet's, and so are its seams.
     sfAlbedo = texture2D(map, vMapUv).rgb * uSfSheet.rgb;
     sfSeam = 0.0;
   #endif
+  #if defined(LOOK_FIELD) && defined(USE_MAP)
+    // The second set's colour where the field says so, under the same tint of the look (fieldOf below is the same line).
+    sfAlbedo = mix(sfAlbedo, texture2D(uSfSecondMap, vMapUv).rgb * uSfSheet.rgb, sfSecond.x);
+  #endif
   #ifdef LOOK_TONE
     // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
     sfAlbedo *= vLookTone;
+  #endif
+  #ifdef LOOK_TINT
+    // The maker's tint, one number a point of the mesh (tintOf): 0 the surface's own colour, 1 that colour times the surface's second tint.
+    sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));
   #endif
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
@@ -309,6 +344,57 @@ export function lichenLift(more: number, up: number, normalY: number): number {
 export const TONE_ATTRIBUTE = '_tone';
 
 /**
+ * The name, on the page, of the attribute that says which of a surface's two sets of sheets lies at a point (agreed
+ * with the maker of the creatures, Dec 3, 2026): the file has it as `_FIELD`, one float a point, 0 the first set (the
+ * table's `maps.<material>`), 1 the second (`maps.<material>.second`), and the maker eases between them.
+ */
+export const FIELD_ATTRIBUTE = '_field';
+
+/**
+ * The name, on the page, of the attribute that says how far a point wears the surface's second tint (agreed with the
+ * maker of the creatures, Dec 3, 2026): the file has it as `_TINT`, one float a point, 0 the surface's own colour, 1
+ * that colour times `surfaces.byName.<name>.secondTint` of the look file.
+ */
+export const TINT_ATTRIBUTE = '_tint';
+
+const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
+
+/**
+ * One kind of sheet (a colour, or a height) at a point of a surface that has two sets: the same line as the shader's.
+ * `field` is the mesh's own number there, held between 0 and 1; `has` says the second set has this kind of sheet (1) or
+ * not (0): without it the first set stands whatever the field says.
+ */
+export function fieldOf(first: Triple, second: Triple, field: number, has: number): Triple {
+  const share = clamp01(field) * has;
+  return [first[0] + (second[0] - first[0]) * share, first[1] + (second[1] - first[1]) * share, first[2] + (second[2] - first[2]) * share];
+}
+
+/**
+ * A surface's own colour under the maker's tint: the same line as the shader's. 0 leaves the colour as it is, 1
+ * multiplies it by the surface's second tint (red, green, blue), and the number is held between 0 and 1. It is laid
+ * in linear light after the maker's tone and before lichen, moss, wet and the light.
+ */
+export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple {
+  const share = clamp01(tint);
+  return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
+}
+
+/** The key under which a surface of the look keeps the holders of its second set of sheets (laySecond in ./maps.ts fills them). */
+export const SECOND_SHEETS = 'lookSecondSheets';
+
+/** The holders of a surface's second set of sheets: the pictures, and which of the three kinds are there (1) or not (0). */
+export interface SecondSheets {
+  colour: { value: THREE.Texture };
+  normal: { value: THREE.Texture };
+  height: { value: THREE.Texture };
+  has: { value: THREE.Vector3 };
+}
+
+// What a second sheet's holder holds until a sheet is laid: one pale pixel, never read while its share of `has` is 0.
+const NO_SHEET = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+NO_SHEET.needsUpdate = true;
+
+/**
  * The maker's direction of the grain: a built model's own attribute `_ALONG` (three numbers a point, in the
  * mesh's own space: the way a root, a limb or a plank runs there), as the reader of the file hands it on. Where a
  * mesh has it, the grain runs along it and the tangents of the mesh's unwrap are not asked (see grainFrom).
@@ -339,8 +425,10 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * its maps (colour, normal) are kept under the recipe. `moves` says the mesh is bent by a skeleton: its grain is
  * then laid in the shape's own space at rest, as it is for every surface the look file calls carried. `tone` says
  * the mesh has the attribute `${TONE_ATTRIBUTE}` (see toneOf): one number a point, laid onto the surface's own colour.
+ * `field` says it has `${FIELD_ATTRIBUTE}` (see fieldOf: which of two sets of sheets lies at a point), and `tint` that it
+ * has `${TINT_ATTRIBUTE}` (see tintOf: how far a point wears the surface's second tint).
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -389,24 +477,31 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
+    uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
   };
+  if (field) {
+    // The second set of sheets: none until the table's are read and laid (./maps.ts, laySecond).
+    const second: SecondSheets = { colour: { value: NO_SHEET }, normal: { value: NO_SHEET }, height: { value: NO_SHEET }, has: { value: new THREE.Vector3(0, 0, 0) } };
+    Object.assign(uniforms, { uSfSecondMap: second.colour, uSfSecondNormal: second.normal, uSfSecondHeight: second.height, uSfSecondHas: second.has });
+    material.userData[SECOND_SHEETS] = second;
+  }
   // The grain of a shape that moves goes with the shape.
   const ownSpace = moves || (n !== null && n.carried01 > 0);
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}`;
   material.name = name ?? '';
   return material;
 }

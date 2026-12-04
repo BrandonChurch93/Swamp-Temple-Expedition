@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { makeLook, unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
-import { cutCards, cutOfSample, folderOfModel, NO_TABLE, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
+import { cutCards, cutOfSample, folderOfModel, laySecond, NO_TABLE, secondOf, Sheets, sheetsOf, type SheetLoader } from '../../src/world/maps.ts';
 import { OutsideLook } from '../../src/world/outside.ts';
 import { surfaceMaterial, surfaceNames } from '../../src/world/surfaces.ts';
 
@@ -289,5 +289,82 @@ describe('the alpha of a card', () => {
     // The look of the outside does so for each sample it draws: after the shadow's map, around its own three passes.
     const drawn = OutsideLook.prototype.drawSample.toString();
     expect(drawn).toMatch(/castShadows\(r\);[\s\S]*cutCards\)?\(this\.world, [\s\S]*cutOfSample\)?\(ctx\.sample\.index, ctx\.sample\.count, this\.facts\.look\.surfaces\.sheets\.alphaCut01\)\);[\s\S]*try \{[\s\S]*this\.drawCut\(ctx\);[\s\S]*finally \{[\s\S]*uncut\(\);/);
+  });
+});
+
+describe('a second set of sheets for one surface', () => {
+  const fielded = (name: string) => surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass }, 'up', null, false, false, true);
+  const hasOf = (material: THREE.MeshStandardMaterial) => {
+    const has = secondOf(material)!.has.value;
+    return [has.x, has.y, has.z];
+  };
+
+  it('is read from the table under `second` of the material\'s entry: the same three kinds, each only where the first set has that kind, and the cut of a card is the first set\'s alone', () => {
+    const first = { colour: 'hide.colour.png', normal: 'hide.normal.png', height: 'hide.height.png' };
+    expect(sheetsOf({ maps: { [bark]: { ...first, second: { colour: 'flank.colour.png', normal: 'flank.normal.png', height: 'flank.height.png' } } } }, bark)).toEqual({ ...first, alpha: false, second: { colour: 'flank.colour.png', normal: 'flank.normal.png', height: 'flank.height.png' } });
+    expect(sheetsOf({ maps: { [bark]: { ...first, second: { normal: 'flank.normal.png' } } } }, bark)).toEqual({ ...first, alpha: false, second: { colour: null, normal: 'flank.normal.png', height: null } });
+    // No second set, or one that names no sheet: the entry is as it ever was, with no word of a second.
+    expect(sheetsOf({ maps: { [bark]: first } }, bark)).toEqual({ ...first, alpha: false });
+    expect(Object.hasOwn(sheetsOf({ maps: { [bark]: { ...first, second: {} } } }, bark)!, 'second')).toBe(false);
+    expect(Object.hasOwn(sheetsOf({ maps: { [bark]: { ...first, second: null } } }, bark)!, 'second')).toBe(false);
+    expect(() => sheetsOf({ maps: { [bark]: { ...first, second: { colour: '../flank.png' } } } }, bark)).toThrow(/second colour sheet[^]*no plain file name/);
+    expect(() => sheetsOf({ maps: { [bark]: { colour: 'hide.colour.png', second: { normal: 'flank.normal.png' } } } }, bark)).toThrow(/names a normal sheet and the first set names none/);
+    expect(() => sheetsOf({ maps: { [bark]: { ...first, second: { colour: 'flank.colour.png', alpha: true } } } }, bark)).toThrow(/the cut of a card is the first set's alone/);
+    expect(() => sheetsOf({ maps: { [bark]: { ...first, second: 'flank.colour.png' } } }, bark)).toThrow(/`second`[^]*no object/);
+  });
+
+  it('is laid once it is read on a surface whose mesh has the field: each kind as the first set\'s is, and counted only from then on; a surface whose mesh has no field asks for none of it', async () => {
+    const table = { maps: { [bark]: { colour: 'hide.colour.png', normal: 'hide.normal.png', height: 'hide.height.png', second: { colour: 'flank.colour.png', normal: 'flank.normal.png', height: 'flank.height.png' } } } };
+    const loader = memory(table);
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    const hide = fielded(bark);
+    sheets.dress(file, hide);
+    // Nothing of it counts before it is read.
+    expect(hasOf(hide)).toEqual([0, 0, 0]);
+    await sheets.settled();
+    const second = secondOf(hide)!;
+    expect(second.colour.value).toBe(loader.sheets.get(`${folder}flank.colour.png`));
+    expect(second.normal.value).toBe(loader.sheets.get(`${folder}flank.normal.png`));
+    expect(second.height.value).toBe(loader.sheets.get(`${folder}flank.height.png`));
+    expect(hasOf(hide)).toEqual([1, 1, 1]);
+    expect(second.colour.value.colorSpace).toBe(THREE.SRGBColorSpace);
+    expect(second.normal.value.colorSpace).toBe(THREE.NoColorSpace);
+    expect(second.height.value.colorSpace).toBe(THREE.NoColorSpace);
+    for (const sheet of [second.colour.value, second.normal.value, second.height.value]) {
+      expect([sheet.wrapS, sheet.wrapT]).toEqual([THREE.RepeatWrapping, THREE.RepeatWrapping]);
+      expect(sheet.anisotropy).toBe(numbers.anisotropy);
+    }
+    // The first set lies as ever, and the holders are the ones the surface's program reads.
+    expect(hide.map).toBe(loader.sheets.get(`${folder}hide.colour.png`));
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: '#include <common>\n#include <project_vertex>', fragmentShader: '#include <common>\n#include <normal_fragment_maps>\n#include <opaque_fragment>' };
+    hide.onBeforeCompile(shader as never, null as never);
+    expect(shader.uniforms.uSfSecondMap).toBe(second.colour);
+    expect(shader.uniforms.uSfSecondNormal).toBe(second.normal);
+    expect(shader.uniforms.uSfSecondHeight).toBe(second.height);
+    expect(shader.uniforms.uSfSecondHas).toBe(second.has);
+    expect(sheets.without).toEqual([]);
+    // A surface whose mesh has no field: the first set alone is asked for and laid.
+    const other = memory(table);
+    const plainSheets = new Sheets(other, numbers, [unitTable]);
+    const plain = surface(bark);
+    expect(secondOf(plain)).toBeNull();
+    plainSheets.dress(file, plain);
+    await plainSheets.settled();
+    expect(plain.map).toBe(other.sheets.get(`${folder}hide.colour.png`));
+    expect(other.asked.filter((a) => a.includes('flank'))).toEqual([]);
+    laySecond(plain, { colour: new THREE.Texture(), normal: null, height: null }, numbers);
+    expect(secondOf(plain)).toBeNull();
+  });
+
+  it('that cannot be read is listed with why, never thrown: that kind stays the first set\'s, the others lie', async () => {
+    const loader = memory({ maps: { [bark]: { colour: 'hide.colour.png', normal: 'hide.normal.png', second: { colour: 'flank.colour.png', normal: 'flank.normal.png' } } } }, [`${folder}flank.normal.png`]);
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    const hide = fielded(bark);
+    sheets.dress(file, hide);
+    await expect(sheets.settled()).resolves.toBeUndefined();
+    expect(hasOf(hide)).toEqual([1, 0, 0]);
+    expect(secondOf(hide)!.colour.value).toBe(loader.sheets.get(`${folder}flank.colour.png`));
+    expect(sheets.without.map((w) => w.file)).toEqual([`${folder}flank.normal.png`]);
+    expect(hide.normalMap).toBe(loader.sheets.get(`${folder}hide.normal.png`));
   });
 });

@@ -19,6 +19,7 @@
 // by where a face stands; where a normal or a height sheet is bound the look's own made grain is left out.
 import * as THREE from 'three';
 import { addressOfModel } from '../core/models.ts';
+import { SECOND_SHEETS, type SecondSheets } from './surfaces.ts';
 
 /** What the site answers where a file is not there. */
 const NOT_FOUND = 404;
@@ -32,6 +33,19 @@ export interface SheetEntry {
   normal: string | null;
   height: string | null;
   alpha: boolean;
+  /**
+   * A second set of sheets for the same surface (the table's `maps.<material>.second`), laid where the mesh's own
+   * field (`_FIELD`, ./surfaces.ts) says so; absent where the table names none. It lies by the same `TEXCOORD_0` as
+   * the first, and holds a kind of sheet only where the first set holds that kind.
+   */
+  second?: SecondEntry;
+}
+
+/** The second set of a surface's sheets: the same three kinds as the first; the cut of a card is the first set's alone. */
+export interface SecondEntry {
+  colour: string | null;
+  normal: string | null;
+  height: string | null;
 }
 
 /** How a table and a sheet are read: on the page from the site's own address, in a test from memory. */
@@ -70,8 +84,22 @@ export function sheetsOf(table: unknown, material: string): SheetEntry | null {
   };
   const alpha = (entry as Record<string, unknown>).alpha;
   if (alpha !== undefined && typeof alpha !== 'boolean') throw new Error(`\`alpha\` of the sheets of "${material}" is neither true nor false.`);
-  const found = { colour: name('colour'), normal: name('normal'), height: name('height'), alpha: alpha === true };
+  const found: SheetEntry = { colour: name('colour'), normal: name('normal'), height: name('height'), alpha: alpha === true };
   if (found.alpha && found.colour === null) throw new Error(`The sheets of "${material}" say \`alpha\` and name no colour sheet to carry it.`);
+  const second = (entry as Record<string, unknown>).second;
+  if (second !== undefined && second !== null) {
+    if (typeof second !== 'object') throw new Error(`\`second\` of the sheets of "${material}" is no object.`);
+    if ((second as Record<string, unknown>).alpha !== undefined) throw new Error(`The second set of the sheets of "${material}" says \`alpha\`: the cut of a card is the first set's alone.`);
+    const other = (key: 'colour' | 'normal' | 'height'): string | null => {
+      const value = (second as Record<string, unknown>)[key];
+      if (value === undefined || value === null) return null;
+      if (typeof value !== 'string' || !PLAIN_NAME.test(value)) throw new Error(`The table names the second ${key} sheet of "${material}" as ${JSON.stringify(value)}: it is no plain file name of the table's own folder.`);
+      if (found[key] === null) throw new Error(`The second set of the sheets of "${material}" names a ${key} sheet and the first set names none: a second sheet lies only where a first one of its kind lies.`);
+      return value;
+    };
+    const set: SecondEntry = { colour: other('colour'), normal: other('normal'), height: other('height') };
+    if (set.colour !== null || set.normal !== null || set.height !== null) found.second = set;
+  }
   return found.colour === null && found.normal === null && found.height === null ? null : found;
 }
 
@@ -140,6 +168,33 @@ export function laySheets(material: THREE.MeshStandardMaterial, entry: SheetEntr
     material.bumpMap = height;
   }
   material.needsUpdate = true;
+}
+
+/** The holders of a surface's second set of sheets, where the surface was made for a mesh that has the field: else null. */
+export function secondOf(material: THREE.MeshStandardMaterial): SecondSheets | null {
+  return (material.userData[SECOND_SHEETS] as SecondSheets | undefined) ?? null;
+}
+
+/**
+ * Puts the read sheets of the second set on a surface of the look that was made for a mesh with the field: each kind
+ * that was read is laid as the first set's is (the colour as sRGB, the normal and the height as they are, each
+ * tiling) and counts from then on; a kind that was not read stays out, and the first set stands there. A surface made
+ * for a mesh without the field takes none.
+ */
+export function laySecond(material: THREE.MeshStandardMaterial, read: ReadSheets, numbers: SheetNumbers): void {
+  const second = secondOf(material);
+  if (second === null) return;
+  const lay = (sheet: THREE.Texture | null, space: THREE.ColorSpace, holder: { value: THREE.Texture }): number => {
+    if (!sheet) return 0;
+    sheet.wrapS = THREE.RepeatWrapping;
+    sheet.wrapT = THREE.RepeatWrapping;
+    sheet.anisotropy = numbers.anisotropy;
+    sheet.colorSpace = space;
+    sheet.needsUpdate = true;
+    holder.value = sheet;
+    return 1;
+  };
+  second.has.value.set(lay(read.colour, THREE.SRGBColorSpace, second.colour), lay(read.normal, THREE.NoColorSpace, second.normal), lay(read.height, THREE.NoColorSpace, second.height));
 }
 
 /** Why a folder of models stands in `Sheets.without` when no unit of the config names a table for it. */
@@ -211,8 +266,11 @@ export class Sheets {
         const entry = sheetsOf(table, material.name);
         if (entry === null) return;
         const one = (name: string | null) => (name === null ? null : this.picture(folder + name));
-        const [colour, normal, height] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height)]);
+        // The second set is read only for a surface whose mesh has the field: no other reads it.
+        const other = entry.second && secondOf(material) !== null ? entry.second : null;
+        const [colour, normal, height, colour2, normal2, height2] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height), one(other?.colour ?? null), one(other?.normal ?? null), one(other?.height ?? null)]);
         laySheets(material, entry, { colour, normal, height }, this.numbers);
+        if (other) laySecond(material, { colour: colour2, normal: normal2, height: height2 }, this.numbers);
       })
       .catch((e: unknown) => {
         this.without.push({ file: folder + tableName, why: String((e as Error)?.message ?? e).split('\n')[0] });

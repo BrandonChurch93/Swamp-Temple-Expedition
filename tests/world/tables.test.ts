@@ -3,7 +3,7 @@
 // one its unit names in the config (`units.<unit>.build.models`). The look file names no table of its own any
 // more. A folder for which no unit names one gets no sheets at all, and a named table that does not lie there
 // answers 404, which the browser writes to the console of the page: both are faults this test names.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -11,6 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { unitTablesOf } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
 import { Sheets } from '../../src/world/maps.ts';
+import { surfaceNames } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -35,6 +36,27 @@ describe('the tables beside the built models', () => {
       if (table === null) without.push(`${folder}/: no unit names a table`);
       else if (!existsSync(resolve(models, folder, table))) without.push(`${folder}/${table}`);
     }
+    expect(without).toEqual([]);
+  });
+  it('hold no material the look file has no surface for: the look dresses a built model by the names of its materials, and a name it lacks is a loud failure on the page', () => {
+    const have = new Set(surfaceNames(look));
+    const without: string[] = [];
+    let files = 0;
+    for (const folder of readdirSync(models, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      for (const name of readdirSync(resolve(models, folder)).filter((n) => n.endsWith('.glb'))) {
+        // The first chunk of a binary glTF is its JSON: twelve bytes of header, then the chunk's length and kind.
+        const file = openSync(resolve(models, folder, name), 'r');
+        const head = Buffer.alloc(20);
+        readSync(file, head, 0, head.length, 0);
+        const json = Buffer.alloc(head.readUInt32LE(12));
+        readSync(file, json, 0, json.length, head.length);
+        closeSync(file);
+        files += 1;
+        const materials = (JSON.parse(json.toString('utf8')) as { materials?: { name?: string }[] }).materials ?? [];
+        for (const material of materials) if (!have.has(String(material.name))) without.push(`${folder}/${name}: ${String(material.name)}`);
+      }
+    }
+    expect(files).toBeGreaterThan(0);
     expect(without).toEqual([]);
   });
 });
