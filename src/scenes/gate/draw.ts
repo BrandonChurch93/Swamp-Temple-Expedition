@@ -4,6 +4,8 @@
 // temple front, built by script (the lead's ruling of Dec 3, 2026, 4:52 PM MT): roots over the temple top and
 // beside the door, bare limbs with hanging moss, more trunks in the fog and a far canopy. The dressing stands for
 // no thing of the layout, moves with no state and stops nobody: it is drawn, and it is no floor and no solid.
+// And the roof tree itself (the lead's note of 5:28 PM MT): a foot of flanges, a low fork, limbs and leaves of its
+// own, drawn in the place of the layout's cylinder. The cylinder stays the walk's solid (src/scenes/area.ts).
 import { NO_TURN, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.gate.build.models`).
@@ -26,6 +28,9 @@ export const drawing: FolderDrawing<GateSlot> = {
       pose: { p: [door.centre[0] + by[0], door.centre[1] + by[1], door.centre[2] + (door.size?.[2] ?? 0) / 2 + by[2]], q: NO_TURN },
     }];
     const dressing = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
-    return [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.vines, world, UNIT), standInOf(UNIT, door, { by }), ...disc, ...dressing];
+    // A thing of the layout that a model is built for (the roof tree: its cylinder is its solid, not its shape) is
+    // drawn as that model, under the thing's own part id, and its grey stand-in is not drawn beside it.
+    const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part));
+    return [...still, ...cutStandIns(slot.vines, world, UNIT), standInOf(UNIT, door, { by }), ...disc, ...dressing];
   },
 };

@@ -5,7 +5,7 @@
 // tick), and the same frame from the same tick.
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
-import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
+import { buildOf, groundOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { bottomOf, gapTo, topOf, turned } from '../../walk/geometry.ts';
 import { floorAt, makeState, stillInputs } from '../../walk/state.ts';
@@ -15,7 +15,7 @@ import type { TickEvent, WorldState } from '../../walk/contract.ts';
 import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
 import { allStates } from '../../walk/table.ts';
 import type { Shape } from '../../walk/contract.ts';
-import { UNIT, boatFloor, boatHere, bowPoint, type LandingBuild, type LandingSlot } from './system.ts';
+import { UNIT, boatFloor, boatHere, bowPoint, system, underWater, type LandingBuild, type LandingSlot } from './system.ts';
 
 const build = buildOf<LandingBuild>(sources, UNIT);
 /** The things the table has found here, each with the act that takes it and where a hand grips it (the hands' own measure). */
@@ -38,6 +38,24 @@ describe('the landing', () => {
     const floor = boatFloor(sources);
     expect(floor.shape.centre[1] + (floor.shape.kind === 'box' ? floor.shape.size[1] : 0) / 2).toBeCloseTo(pathOf(UNIT)[build.boatFloorPoint][1], 9);
     expect(pathFaults(stateIn(UNIT, lastStateOf(UNIT)), pathOf(UNIT))).toEqual([]);
+  });
+
+  it('hands in no floor under its water: the bed under the landing is drawn and holds nobody, and every other floor stays', () => {
+    // The landing's water is no floor of the walk (the manager's mail of Dec 3, 2026, 5:49 PM MT; the lead's note of 7:19 PM MT, point 4).
+    const ground = system.ground?.(sources);
+    if (ground === undefined) throw new Error('the landing hands in no ground');
+    expect(ground.floors.filter((floor) => underWater(floor, ground.waters)).map((floor) => floor.id)).toEqual([]);
+    // The layout has such a floor here, and it is drawn as before.
+    const all = groundOf(sources, UNIT).floors;
+    const beds = all.filter((floor) => underWater(floor, ground.waters));
+    expect(beds.length).toBeGreaterThan(0);
+    const parts = new Set(standInsOf(drawn(UNIT, makeState(world, SEED, UNIT))).map((t) => t.part));
+    for (const bed of beds.filter((floor) => !floor.id.includes('/'))) expect(parts.has(bed.id), bed.id).toBe(true);
+    // Every floor over the water stays, and the boat's with them.
+    const kept = new Set(ground.floors.map((floor) => floor.id));
+    for (const floor of all.filter((f) => !beds.includes(f))) expect(kept.has(floor.id), floor.id).toBe(true);
+    expect(kept.has(boatFloor(sources).id)).toBe(true);
+    expect(ground.floors.length).toBe(all.length - beds.length + 1);
   });
 
   it('keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in', () => {

@@ -7,6 +7,7 @@ import { join, relative } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROOT, rootPath } from '../../tools/lib/config.mjs';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../src/build/page-cut.ts';
+import runner from '../../vitest.config.ts';
 
 const dir = rootPath('out', 'work', 'test-site', 'dist');
 // Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
@@ -53,9 +54,16 @@ function withoutCarried(f) {
 /** The licence texts of the packages, word for word as installed: they name addresses, and nothing reads them. */
 const NOTICES = 'THIRD-PARTY-NOTICES.txt';
 
+// How long the build before the tests may take: the runner's own bound of one test (vitest.config.ts), read from
+// it. A constant of the tests, not a setting of the world. Left to itself the runner gives a hook 10 seconds, and
+// the build copies every file of public/ beside the other files of a whole run: MEASURED Dec 3, 2026, it took
+// 3.9 seconds beside a whole run on 4 processors, and more than the 10 in a whole run on the tree of the glide
+// (walk_builder's run of 7:19 PM MT: "Hook timed out in 10000ms").
+const BUILD_MS = runner.test.testTimeout;
+
 beforeAll(() => {
   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error', ...ALONGSIDE], { cwd: ROOT, stdio: 'pipe' });
-});
+}, BUILD_MS);
 
 describe('a decoder that ships as a file (addendum 005, rule 12)', () => {
   it('gets its entry and its package\'s text in the notices of the site it ships in, from the bundle\'s own list of files', () => {

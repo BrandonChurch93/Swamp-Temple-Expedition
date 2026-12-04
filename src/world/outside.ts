@@ -17,7 +17,7 @@ import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { TONE_ATTRIBUTE, surfaceMaterial } from './surfaces.ts';
+import { TONE_ATTRIBUTE, grainFrom, surfaceMaterial } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
 export interface OutsideFacts {
@@ -905,8 +905,8 @@ export class OutsideLook implements DrawableScene {
    */
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
-    // The grain runs along a mesh's tangents; a mesh that has none takes it upward.
-    const dressed = (own: THREE.Material, grain: 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean): THREE.MeshStandardMaterial => {
+    // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
+    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean): THREE.MeshStandardMaterial => {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone}`;
       let have = made.get(key);
       if (!have) {
@@ -921,7 +921,7 @@ export class OutsideLook implements DrawableScene {
     object.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      const grain = mesh.geometry.getAttribute('tangent') ? 'tangent' : 'up';
+      const grain = grainFrom((attribute) => Boolean(mesh.geometry.getAttribute(attribute)));
       // The masks are the mesh's own vertex colour (red moss, green wet, blue open), whatever its file's material does with it.
       const masks = Boolean(mesh.geometry.getAttribute('color'));
       // A mesh a skeleton bends (a hand, a creature) carries its grain with it.
