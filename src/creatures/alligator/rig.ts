@@ -328,20 +328,17 @@ export function wakeOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
 }
 
 /**
- * The mark of an animal that lies at its rest at the landing: where its middle lies on the water, and `strong01`
- * as a wake has it (1 afloat, less as it lies deeper). It does not move, so it has no heading and no speed.
- */
-export interface RestMark { p: Vec3; strong01: number }
-
-/**
  * The mark of an animal at its rest at the landing (the lead's ruling n2483, Dec 4, 2026): there while it is at its
  * rest on the way in, the first of the lines, drawn, and lay still in the tick, so as it comes up there and while it
- * lies there. None for an animal anywhere else, for one that went on along its line in the tick (`wakeOf` has that
- * one) and for one wholly under. No clock is read.
+ * lies there. It has the fields of a wake's mark: `p` is where its middle lies on the water, `yawDeg` the way its
+ * body heads, `speedMps` 0, since it does not go on, and `strong01` as a wake has it. None for an animal anywhere
+ * else, for one that went on along its line in the tick (`wakeOf` has that one) and for one wholly under. No clock
+ * is read.
  */
-export function restMarkOf(animal: Animal, n: AlligatorNumbers): RestMark | null {
+export function restMarkOf(animal: Animal, n: AlligatorNumbers): WakeMark | null {
   if (animal.line !== 0 || animal.alongM !== n.restM || (animal.wentM !== undefined && animal.wentM > 0) || !shows(animal, n)) return null;
-  return { p: onLine(n.lines[0], n.restM - n.size[2] / 2).p, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
+  const on = onLine(n.lines[0], n.restM - n.size[2] / 2);
+  return { p: on.p, yawDeg: on.yawDeg, speedMps: 0, strong01: Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM)) };
 }
 
 /** Where an animal's nose is. */

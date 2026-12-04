@@ -1,7 +1,7 @@
 // The alligator hands the water its marks through the drawing's member `marks` (src/core/draw.ts, WaterMark; the
 // lead's ruling n2410, Dec 4, 2026): one mark for each animal that went on along its line in the tick and is drawn,
 // at that tick, with its place, heading, speed and strength as `wakeOf` reads them from the state of the tick; one
-// that does not move (no heading, no speed) for the animal that lies at its rest at the landing, where its middle
+// with its body's heading and the speed 0 for the animal that lies at its rest at the landing, where its middle
 // lies, as it comes up there and while it lies there (`restMarkOf`; the lead's ruling n2483, Dec 4, 2026); and none
 // for an animal that lies still anywhere else or is wholly under. The mark at its rest lies in the frame of the
 // camera of picture S01 (world/layout.json), where the marks of its crossing lie behind that camera. The contract's
@@ -44,8 +44,8 @@ function played(world: World, preset: string, ticks: number): MTick[] {
  * What is wrong with the marks handed in over a walk. At every tick: the contract finds no fault in the list; there
  * is one mark for each animal that `wakeOf` or `restMarkOf` gives one for, in the animals' order, and no other; each
  * names its animal's part and the alligator's unit and was born at the tick; one that goes on has the place,
- * heading, speed and strength of `wakeOf`; one at its rest has the place and strength of `restMarkOf` and neither a
- * heading nor a speed; and the same state asked twice gives the same list.
+ * heading, speed and strength of `wakeOf`; one at its rest has the place, heading and strength of `restMarkOf` and
+ * the speed 0; and the same state asked twice gives the same list.
  */
 function markFaults(ticks: MTick[], marks: Marks, world: World, n: AlligatorNumbers): string[] {
   const faults: string[] = [];
@@ -70,7 +70,8 @@ function markFaults(ticks: MTick[], marks: Marks, world: World, n: AlligatorNumb
         if (Math.abs(m.strength - w.strong01) > NEAR) faults.push(`tick ${t.tick}, animal ${k}: the mark is ${m.strength} strong and the animal's wake ${w.strong01}.`);
       } else if (rest !== null) {
         if (Math.hypot(m.at[0] - rest.p[0], m.at[1] - rest.p[1], m.at[2] - rest.p[2]) > NEAR) faults.push(`tick ${t.tick}, animal ${k}: the mark stands off its middle at its rest.`);
-        if (m.headingDeg !== undefined || m.speedMps !== undefined) faults.push(`tick ${t.tick}, animal ${k}: the mark at its rest moves (heading ${m.headingDeg}, ${m.speedMps} m/s) and the animal lies still.`);
+        if (m.speedMps !== 0) faults.push(`tick ${t.tick}, animal ${k}: the mark at its rest moves (${m.speedMps} m/s) and the animal lies still.`);
+        if (m.headingDeg === undefined || Math.abs(m.headingDeg - rest.yawDeg) > NEAR) faults.push(`tick ${t.tick}, animal ${k}: the mark at its rest heads ${m.headingDeg} and the animal ${rest.yawDeg}.`);
         if (Math.abs(m.strength - rest.strong01) > NEAR) faults.push(`tick ${t.tick}, animal ${k}: the mark is ${m.strength} strong and the animal at its rest ${rest.strong01}.`);
       }
     });
@@ -123,11 +124,11 @@ describe('the alligator hands the water its marks through the drawing', () => {
   const a = arrivalOf(world);
   const own: Marks = (slot, tick, w) => drawing.marks!(slot, tick, w);
 
-  it('Arrival: a mark at every tick of its crossing behind the boat, heading as the walk reads a heading; none while it lies under; and one that does not move from the tick it comes up at its rest and while it lies there', () => {
+  it('Arrival: a mark at every tick of its crossing behind the boat, heading as the walk reads a heading; none while it lies under; and one with the speed 0 from the tick it comes up at its rest and while it lies there', () => {
     const ticks = played(world, 'start', a.afloatTick + 60);
     expect(markFaults(ticks, own, world, n)).toEqual([]);
     const lists = ticks.map((t) => own(t.slot, t.tick, world));
-    const moving = ticks.filter((_, i) => lists[i].some((m) => m.speedMps !== undefined)).map((t) => t.tick);
+    const moving = ticks.filter((_, i) => lists[i].some((m) => (m.speedMps as number) > 0)).map((t) => t.tick);
     expect(moving[0]).toBe(1);
     expect(moving.at(-1)).toBe(a.underTick - 1);
     expect(moving.length).toBe(a.underTick - 1);
@@ -144,7 +145,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
     expect(none.length).toBe(a.upFromTick - a.underTick + 1);
     // At its rest: one mark at every tick from the first it is drawn there, at the middle of its solid on the water,
     // stronger as it comes up and whole from the tick it lies afloat.
-    const still = ticks.filter((_, i) => lists[i].some((m) => m.speedMps === undefined)).map((t) => t.tick);
+    const still = ticks.filter((_, i) => lists[i].some((m) => m.speedMps === 0)).map((t) => t.tick);
     expect(still[0]).toBe(a.upFromTick + 1);
     expect(still.at(-1)).toBe(ticks.at(-1)!.tick);
     expect(still.length).toBe(ticks.at(-1)!.tick - a.upFromTick);
@@ -157,6 +158,9 @@ describe('the alligator hands the water its marks through the drawing', () => {
     expect(last.strength).toBe(1);
     expect(Math.hypot(rising.at[0] - a.rest[0], rising.at[2] - a.rest[2])).toBeLessThan(1e-6);
     expect(last.at).toEqual(rising.at);
+    // It heads as its line heads at its rest: the way it glides off when the walker leaves the landing.
+    expect(last.headingDeg).toBe(rising.headingDeg);
+    expect(last.headingDeg).toBeCloseTo(headingOf(n.lines[0].points[1][0] - n.lines[0].points[0][0], n.lines[0].points[1][2] - n.lines[0].points[0][2]), 6);
     expect(last.part).toBe(ALLIGATOR_PARTS[0]);
     seen.firstRestTick = still[0];
   });
@@ -174,7 +178,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
     const rest = inPicture(camera, own(ticks.at(-1)!.slot, ticks.at(-1)!.tick, world)[0].at);
     Object.assign(seen, { restAcross01: rest.across01, restDown01: rest.down01, restAheadM: rest.aheadM, crossingBehindM: [-Math.max(...crossing), -Math.min(...crossing)] });
     // Broken: with the marks as they were (none for an animal that lies still) no mark of the walk lies in the frame.
-    const old: Marks = (slot, tick, w) => own(slot, tick, w).filter((m) => m.speedMps !== undefined);
+    const old: Marks = (slot, tick, w) => own(slot, tick, w).filter((m) => (m.speedMps as number) > 0);
     expect(framed(old)).toEqual([]);
   });
 
@@ -192,8 +196,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
     const atRest = ticks.at(-1)!;
     expect(mine(atRest).length).toBe(1);
     expect(mine(atRest)).toEqual([...own(atRest.slot, atRest.tick, whole)]);
-    expect(mine(atRest)[0].speedMps).toBeUndefined();
-    expect(mine(atRest)[0].headingDeg).toBeUndefined();
+    expect(mine(atRest)[0].speedMps).toBe(0);
   });
 
   it('Pass: no mark while it waits at the corner, a mark at every tick of its glide past the broken end, and none once it lies under', () => {
@@ -202,7 +205,7 @@ describe('the alligator hands the water its marks through the drawing', () => {
     const lists = ticks.map((t) => own(t.slot, t.tick, world));
     expect(lists.filter((l) => l.length > 0).length).toBeGreaterThan(100);
     // Away from its rest it hands none that stands still.
-    expect(lists.some((l) => l.some((m) => m.speedMps === undefined))).toBe(false);
+    expect(lists.some((l) => l.some((m) => m.speedMps === 0))).toBe(false);
     expect(lists.at(-1)).toEqual([]);
   });
 
@@ -212,14 +215,15 @@ describe('the alligator hands the water its marks through the drawing', () => {
     expect(markFaults(ticks, late, world, n).join(' ')).toMatch(/was born at tick/);
     const under: Marks = (slot, tick, w) => (tick === a.underTick + 30 ? [{ part: ALLIGATOR_PARTS[0], unit: n.unit, at: [0, 0, 0], bornTick: tick, strength: 1, headingDeg: 0, speedMps: 1 }] : own(slot, tick, w));
     expect(markFaults(ticks, under, world, n).join(' ')).toMatch(/1 marks are handed in and 0 animals went on/);
-    const noRest: Marks = (slot, tick, w) => own(slot, tick, w).filter((m) => m.speedMps !== undefined);
+    const noRest: Marks = (slot, tick, w) => own(slot, tick, w).filter((m) => (m.speedMps as number) > 0);
     expect(markFaults(ticks, noRest, world, n).join(' ')).toMatch(/0 marks are handed in and 1 animals went on, drawn, or lie at the rest/);
-    const restMoves: Marks = (slot, tick, w) => own(slot, tick, w).map((m) => (m.speedMps === undefined ? { ...m, headingDeg: 0, speedMps: 1 } : m));
+    const restMoves: Marks = (slot, tick, w) => own(slot, tick, w).map((m) => (m.speedMps === 0 ? { ...m, speedMps: 1 } : m));
     expect(markFaults(ticks, restMoves, world, n).join(' ')).toMatch(/the mark at its rest moves/);
-    const aside: Marks = (slot, tick, w) => own(slot, tick, w).map((m) => (m.speedMps === undefined ? { ...m, at: [m.at[0] + 1, m.at[1], m.at[2]] as [number, number, number] } : m));
+    const aside: Marks = (slot, tick, w) => own(slot, tick, w).map((m) => (m.speedMps === 0 ? { ...m, at: [m.at[0] + 1, m.at[1], m.at[2]] as [number, number, number] } : m));
     expect(markFaults(ticks, aside, world, n).join(' ')).toMatch(/stands off its middle at its rest/);
     const blind: Marks = (slot, tick, w) => own(slot, tick, w).map(({ headingDeg: _heading, ...m }) => m);
     expect(markFaults(ticks, blind, world, n).join(' ')).toMatch(/the mark heads undefined/);
+    expect(markFaults(ticks, blind, world, n).join(' ')).toMatch(/the mark at its rest heads undefined/);
     const none: Marks = () => [];
     expect(markFaults(ticks, none, world, n).length).toBeGreaterThan(a.underTick - 2);
   });
