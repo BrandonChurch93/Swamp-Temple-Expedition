@@ -19,6 +19,8 @@ UNIT = os.path.basename(HERE)
 _spec = importlib.util.spec_from_file_location('near_bake', os.path.join(HERE, '..', 'boardwalk', 'build.py'))
 B = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(B)
 flag, CFG, LAY, SEED, clamp, nz, fbm = B.flag, B.CFG, B.LAY, B.SEED, B.clamp, B.nz, B.fbm
+sys.path.insert(0, os.path.join(HERE, '..', 'scenes'))
+import trunks  # the shape of a giant buttressed trunk: plain Python, shared with pipeline/blender/scenes/far_trunks.py
 G = json.load(open(flag('gate-shapes') or os.path.join(HERE, 'shapes.json'), encoding='utf8'))
 AREA = [a for a in LAY['areas'] if a.get('unit') == UNIT][0]
 FLOOR_Y, WATER_Y, BED_Y = AREA['floor_y'], AREA['water_level_y'], AREA['bed_y']
@@ -272,6 +274,39 @@ def fog_trunks():
     print('FOG TRUNKS', [(round(x, 1), round(z, 1), round(R, 2)) for x, z, R in made])
     return made
 
+def fog_rows(made):
+    """Rows of giant buttressed trunks at stepped distances behind and beside the temple and all round (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3;
+    kit/02-SUBJECT.md, line 43), their tops over every view, so that the fog itself makes each row paler and flatter. They stand where world/layout.json leaves room,
+    measured here: inside the box its areas fill and up to the reach of look_builder's far trunks beyond it (which begin there), outside every outside area's own box and
+    off every room by the reach of their own feet, apart from every tree of the layout and from each other. They move no point and no solid; nobody walks there."""
+    Rw = G['fogRows']; sh = B.shape(part_of('fogTrunks'), Rw['material']); T = json.load(open(os.path.join(HERE, '..', 'scenes', Rw['shapeFile']), encoding='utf8'))['shape']
+    look = os.path.join(B.ROOT, CFG['look']['file']) if isinstance(CFG.get('look'), dict) and CFG['look'].get('file') else None
+    far = json.load(open(look, encoding='utf8')).get('farTrunks') if look and os.path.exists(look) else None; beyond = far['nearM'] if far else Rw['beyondBoxM']
+    x0 = min(a['bounds']['min'][0] for a in LAY['areas']) - beyond; x1 = max(a['bounds']['max'][0] for a in LAY['areas']) + beyond
+    z0 = min(a['bounds']['min'][2] for a in LAY['areas']) - beyond; z1 = max(a['bounds']['max'][2] for a in LAY['areas']) + beyond; front = AREA['bounds']['max'][2]
+    view = CFG['views'][Rw['namedFrom']]; va = [a for a in LAY['areas'] if a.get('unit') == view['unit']][0]; eye = [c for c in va['cameras'] if c['picture'] == CFG['keys'][view['beside']]['now']][0]
+    ex, ez = eye['p'][0], eye['p'][2]; fx, fz = eye['look_at'][0] - ex, eye['look_at'][2] - ez; fl = math.hypot(fx, fz); fx, fz = fx / fl, fz / fl
+    stand = [(x, z, Rw['apartM']) for x, z, _ in made] + [(t['centre'][0], t['centre'][2], Rw['apartM']) for t in ALL_TREES]; rows = []
+    for k, d in enumerate(Rw['rowsBehindTheFrontM']):
+        zr = front - d
+        if not z0 <= zr <= z1: raise SystemExit(f'a row {d} m behind the front lies outside the room the layout leaves')
+        rng = rng_for(f'fog rows:{k}'); n = int((x1 - x0) / Rw['acrossEveryM']); placed = []
+        for i in range(n + 1):
+            r = rng_for(f'fog rows:{k}:{i}'); x = x0 + (i + (0.5 if k % 2 else 0.0)) * Rw['acrossEveryM'] + r.uniform(-1, 1) * Rw['strayAcrossM']; z = zr + r.uniform(-1, 1) * Rw['strayAlongM']
+            R = r.uniform(*Rw['radiusM']); H = r.uniform(*Rw['heightM']); t = trunks.trunk(r, T, R, H, WATER_Y - BED_Y + Rw['underBedM']); reach = t['reach'] * Rw['clearOfReach']
+            if not (x0 <= x <= x1 and z0 <= z <= z1): continue
+            if any(a['bounds']['min'][0] - reach < x < a['bounds']['max'][0] + reach and a['bounds']['min'][2] - reach < z < a['bounds']['max'][2] + reach for a in OUTSIDE): continue
+            if in_a_room(x, FLOOR_Y, z, reach) or any(b['min'][0] - reach < x < b['max'][0] + reach and b['min'][2] - reach < z < b['max'][2] + reach for b in ROOMS): continue
+            if any(math.hypot(x - sx, z - sz) < ap for sx, sz, ap in stand): continue
+            stand.append((x, z, Rw['apartM'])); placed.append((round(x, 1), round(z, 1), round(R, 2), round(H, 1)))
+            P = [[(x + p[0], WATER_Y + p[1], z + p[2]) for p in row] for row in t['rows']]
+            C = [[B.mask(P[i][j], t['normals'][i][j]) for j in range(len(P[i]))] for i in range(len(P))]
+            sh.grid(P, t['uv'], C, (x, WATER_Y + H / 2, z))
+        rows.append({'behindTheFrontM': d, 'z': zr, 'fromTheEyeM': round((zr - ez) * fz + (0 - ex) * fx, 1), 'trunks': len(placed), 'at': placed})
+        print('FOG ROW', json.dumps(rows[-1]))
+    print('FOG ROWS', sum(r_['trunks'] for r_ in rows), 'trunks in', len(rows), 'rows; room x', x0, x1, 'z', z0, z1, '; beyond the box', beyond, 'm', '(config/look.json)' if far else '(the shapes file)')
+    return rows
+
 def tress(msh, cards, r, base, rad, most, lengths):
     """One tress of hanging moss: a card of the sheet that hangs from a point of a limb, its top inside the limb, no longer than `most`."""
     M = G['moss']; card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']
@@ -442,7 +477,7 @@ def working_look(mats, png, view):
     B.render(mats, png, view)
 
 if flag('with-boardwalk'): B.build()
-roots(); roof_tree(); extra = fog_trunks(); limbs_and_moss(extra); far_canopy()
+roots(); roof_tree(); extra = fog_trunks(); limbs_and_moss(extra); fog_rows(extra); far_canopy()
 objects, mats = B.to_blender()
 if flag('out'):
     for row in export(objects, flag('out')): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])

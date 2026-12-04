@@ -1,0 +1,33 @@
+{
+ "note": "The numbers of the giant buttressed trunks that stand in the fog (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3; look_builder's word of 12:00 AM MT, Dec 4). Read by pipeline/blender/scenes/trunks.py through its two callers. Every number here is the build's starting number.",
+ "shape": {
+  "note": "ofHeightM: the height over the water for which ringsOverWaterM and finHeightM are given; a trunk of another height draws them out with it. ringsOverWaterM: the heights of the rings of points, close together where the fins are; the last is the top. around: points round a ring. fins: how many buttress fins, least and most; finStray: how far each strays from an even share of the round, as a part of that share; finStrength: how far each reaches, as a part of the widest; finHeightM: the height over the water at which a fin has shrunk to 0.37 of its reach at the water; finWide: the widest fin's reach at the water, as a part of the trunk's half-width above its foot (2 reads: the foot is three half-widths out); finSharp: how thin the fins are (the power of the cosine); finTwist: how far round the trunk a fin turns as it rises, in radians, to either side; finUnderWater: how much farther the fins reach at the foot's lowest ring than at the water; topOfWidth, taperPow: the half-width at the top as a part of that above the foot, and the curve of the taper; leanOfWidth: how far the top stands off the foot, as a part of the half-width; wanderOfWidth: how far the middle line wanders, as a part of the half-width; lump: how uneven the round is; sheetAround, sheetUpPerM: how often the bark's sheet runs round the trunk and how often up each metre of it.",
+  "ofHeightM": 46.0,
+  "ringsOverWaterM": [0.0, 0.45, 1.1, 2.0, 3.2, 4.8, 7.0, 10.5, 16.0, 26.0, 46.0],
+  "around": 28,
+  "fins": [5, 8],
+  "finStray": 0.3,
+  "finStrength": [0.55, 1.0],
+  "finHeightM": [2.2, 4.2],
+  "finWide": [1.2, 1.9],
+  "finSharp": 5.0,
+  "finTwist": 0.5,
+  "finUnderWater": 0.25,
+  "topOfWidth": 0.72,
+  "taperPow": 0.8,
+  "leanOfWidth": [0.0, 1.2],
+  "wanderOfWidth": 0.12,
+  "lump": 0.05,
+  "sheetAround": 4.0,
+  "sheetUpPerM": 0.5
+ },
+ "file": {
+  "note": "The one file of shapes for look_builder's far trunks beyond the areas (its src/world/outside.ts keeps the code; agreed by mail, Dec 3, 2026, 11:56 PM MT and Dec 4, 12:00 AM MT). name: the file. nodes: how many shapes it holds, each a node named nodeName and its number, each a mesh of its own with no pose: its middle line at x 0, z 0, y 0 at the water, half-width 1 above its foot, height 1 over the water, its foot underOfHeight under it; look_builder's code draws each out by its own girthM, heightM and sinkM. material: the one surface every node wears (a name of the kit's materials). The file carries POSITION, NORMAL and TEXCOORD_0 and no picture.",
+  "name": "far-trunks.glb",
+  "nodes": 4,
+  "nodeName": "far-trunk-",
+  "material": "swamp-trunk-bark",
+  "underOfHeight": 0.1,
+  "mostTrianglesANode": 700
+ }
+}

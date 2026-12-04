@@ -533,9 +533,12 @@ def winds(sw, side, hold, s):
         hE, aE, dE = polar(line[i0]); hX, aX, dX = polar(line[i1]); da = (aX - aE + math.pi) % (2 * math.pi) - math.pi; total = da + (1.0 if da >= 0 else -1.0) * 2 * math.pi * Wd['stubTurns']
         rad = hold['r'] * (1 + Wd['stubLumpShare']) + girth * Wd['onBarkOfGirth']; m = max(12, int(abs(total) * rad / Wd['stepM'])); loop = []
         for j in range(m + 1):
-            q = j / m; w = clamp(min(q, 1 - q) / Wd['blend']); w = w * w * (3 - 2 * w); d = rad * w + (dE + (dX - dE) * q) * (1 - w); a = aE + total * q; h = hE + (hX - hE) * q
+            q = j / m; w = clamp(min(q, 1 - q) / Wd['blend']); w = w * w * (3 - 2 * w); d = rad * w + (dE + (dX - dE) * q) * (1 - w); a = aE + total * q; h = hE + (hX - hE) * q - Wd['stubUpM'] * w  # the loop lies up the stem from where it is held, clear of the cut end
             loop.append(O + ax_ * h + (e1 * math.cos(a) + e2 * math.sin(a)) * d)
         line = line[:i0] + loop + line[i1 + 1:]
+        for at_ in (i0, i0 + len(loop) - 1):  # it comes into its loop and leaves it in a curve
+            lo, hi = max(1, at_ - Wd['loopJoinPoints']), min(len(line) - 2, at_ + Wd['loopJoinPoints'])
+            for _ in range(Wd['loopJoinPasses']): line = line[:lo] + [line[i] * 0.5 + (line[i - 1] + line[i + 1]) * 0.25 for i in range(lo, hi + 1)] + line[hi + 1:]
         print('LOOP', json.dumps({'side': side, 'roundM': round(rad, 3), 'turns': round(total / (2 * math.pi), 2), 'alongM': [round(hE, 3), round(hX, 3)]}))
     sw['line'] = line
 
@@ -564,14 +567,27 @@ def curtain(s, part, rng, trees):
     # The stems of the curtain, made once: a few thick ones beside the walker's way, more of middle girth, many thin ones with leaves.
     # Each hangs from the carrier, wanders, turns at its knots and ends at its own height; none is like its neighbour.
     stems = []
+    # Where the two stubs hang, across the curtain: each one's foot beside the way (LOOK: beside a stub hangs its liana and nothing else).
+    stub_bands = []; stub_clear = []  # and round each, the stretch across in which every other stem is parted high, over the view, as those over the way are
+    for cls in Cu['classes']:
+        if cls.get('fromTopThroughSweep') and cls.get('wayXBySideM') and cls.get('leanBySide'):
+            for k_, side in enumerate((-1, 1)):
+                near, far = min(cls['wayXBySideM'][k_]), max(cls['wayXBySideM'][k_]); stub_bands.append((min(side * near, side * far), max(side * near, side * far)))
+                near, far = near - Cu['stubClearM'], far + Cu['stubClearM'] + cls['leanBySide'][k_] * Cu['stubShowsM']; stub_clear.append((min(side * near, side * far), max(side * near, side * far)))
+    print('STUB BANDS', [[round(v, 2) for v in b_] for b_ in stub_bands], 'of a curtain', round(w, 2), 'm wide')
     for cls in Cu['classes']:
         for i in range(cls['count']):
             key = f"{s['name']}:stem:{cls['name']}:{i}"; r = rng_for(key)
             u = (i + r.uniform(0.1, 0.9)) / cls['count']; x = (u - 0.5) * w
+            if cls.get('apartM'):
+                # Parted (the lead's note n2150, point 2(d)): no stem of this class hangs side by side with a stem as thick as it or thicker; its place across is drawn again until it stands apart.
+                for _ in range(cls['apartTries']):
+                    if all(abs(x - st_['x']) >= cls['apartM'] for st_ in stems if st_['r'] >= cls['apartFromRadiusM']) and not any(lo - cls['apartM'] < x < hi + cls['apartM'] for lo, hi in stub_bands): break
+                    x = (r.uniform(0.0, 1.0) - 0.5) * w
             if cls.get('besideWay'): side = -1 if i % 2 == 0 else 1; x = side * r.uniform(*((cls['wayXBySideM'][0 if side < 0 else 1] if cls.get('wayXBySideM') else cls.get('wayXM')) or (Cu['wayHalfM'] + 0.08, w / 2)))
             rr = r.uniform(*cls['radiusM']) * (cls['girthBySide'][0 if x < 0 else 1] if cls.get('girthBySide') else 1.0); zz = r.uniform(-1, 1) * s['size'][2] / 2
             A = c + ax * (x + (math.copysign(r.uniform(*Cu['slantM']), x) if cls.get('besideWay') else 0.0)) + az * zz; A.y = top - 0.12 * 4 * clamp(u) * (1 - clamp(u))
-            end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-0.08, 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
+            end_y = bottom + r.uniform(*cls['overDeckM']); B = c + ax * (x + r.uniform(-1, 1) * cls.get('leanM', 0.08)) + az * (zz + r.uniform(-0.08, 0.08)); B.y = end_y
             bend = None
             if cls.get('hangsFromSweep') and sweeps:
                 # It hangs from the heavy liana that sweeps across on its side, where that passes over its place.
@@ -605,7 +621,7 @@ def curtain(s, part, rng, trees):
                 ox = a_[1] + (b_[1] - a_[1]) * f + 0.35 * nz(kk, q * ln * 1.6, 0); oz = a_[2] + (b_[2] - a_[2]) * f + 0.35 * nz(0, q * ln * 1.6, kk)
                 pts.append(on_way(q) + (ax * ox + az * (oz * 0.5)) * (cls['wanderM'] * min(1.0, q * 4)))
                 rad.append(rr * (1 - (1 - cls['tipOfRadius']) * q ** 1.5) * (0.88 + 0.3 * abs(nz(kk, q * ln * 2.2, 3))))
-            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] else r.uniform(*Cu['cutLowM']))
+            cut_y = DECK_Y + (r.uniform(*cls['cutM']) if cls.get('cutM') else r.uniform(*Cu['cutHighM']) if abs(x) < Cu['wayHalfM'] or any(lo < x < hi for lo, hi in stub_clear) else r.uniform(*Cu['cutLowM']))
             if cls.get('stubTaper'):
                 # A stub that tapers to its cut end (LOOK): from its full girth where it hangs to a part of it where the blade parts it; below the cut it keeps that girth.
                 for j in range(len(pts)): rad[j] *= 1 - cls['stubTaper'] * clamp((pts[0].y - pts[j].y) / max(1e-6, pts[0].y - cut_y))
@@ -624,6 +640,7 @@ def curtain(s, part, rng, trees):
                         ln_ = sum((pts[j + 1] - pts[j]).length for j in range(a_, b_))
                         for j in range(a_, b_ + 1): pts[j] = pts[j] + bow * (amp * ln_ * math.sin(math.pi * ((j - a_) / (b_ - a_)) ** skew) ** 2)
                         lie = b_ - a_
+            if cls.get('apartM'): print('PARTED', cls['name'], i, 'x', round(x, 2), 'r', round(rr, 3))
             stems.append({'lie': lie, 'bark': 'material' in cls, 'key': key, 'pts': pts, 'rad': rad, 'r': rr, 'segs': cls['segs'], 'twin': (r.uniform(0.45, 0.8) if r.random() < cls['twin'] else 0.0), 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(0.5, 1.4),
                           'leafy': cls['leaves'] * (1.0 if r.random() < cls['leafyShare'] else 0.0), 'cutY': cut_y, 'material': cls.get('material', 'leafy-door-vines'), 'outward': bool(cls.get('fallsOutward')), 'cls': cls['name'], 'x': x, 'step': cls['stepM'], 'short': cls.get('shortM'), 'fibres': cls.get('fibres'), 'endCore': cls.get('endCore'), 'heart': cls.get('heart'), 'faceFibres': cls.get('faceFibres'), 'sweepSide': ((1 if x > 0 else -1) if cls.get('hangsFromSweep') and sweeps else 0), 'skinOf': cls.get('skin'), 'holdAt': 0 if bend is None else next(j for j in range(n + 1) if j / n >= qb)})
     if sweeps and Cu['sweep'].get('winds'):

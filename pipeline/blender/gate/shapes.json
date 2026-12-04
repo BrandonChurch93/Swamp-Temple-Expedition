@@ -140,6 +140,45 @@
   "uvTileM": 2.0,
   "lump": 0.12
  },
+ "fogRows": {
+  "note": "Rows of giant buttressed trunks at stepped distances behind and beside the temple and all round (the lead's note n2150 of Dec 3, 2026, 11:53 PM MT, point 3: 'rows of giant buttressed trunks at stepped distances behind and beside the temple and all round, their crowns out of sight, so that the fog itself makes each row paler and flatter'). They are shapes of the part the trunks in the fog already are. rowsBehindTheFrontM: where each row stands, in metres behind the front edge of the gate's own box in world/layout.json (a number below 0: before it, beside the route); acrossEveryM: one trunk every so far across a row, every other row set off by half of it; strayAcrossM, strayAlongM: how far each strays from its place in the row; radiusM: the half-width above the foot; heightM: the height over the water (its top stands over every view: no crown, no branch); underBedM: how far the foot goes under the bed; clearOfReach: a trunk stands off every outside area's box and every room by this many times the reach of its widest fin at the water; apartM: and this far from every tree of the layout, every trunk in the fog and every other of its kind; beyondBoxM: how far beyond the box the areas fill a row may reach when the tree holds no farTrunks.nearM in config/look.json (it is that key's number on agent/look, where look_builder's far trunks begin); namedFrom: the view from whose eye the script prints each row's distance; shapeFile: the numbers of the shape, beside pipeline/blender/scenes/trunks.py. The build's starting numbers.",
+  "material": "swamp-trunk-bark",
+  "rowsBehindTheFrontM": [
+   -88.0,
+   -76.0,
+   -64.0,
+   -52.0,
+   -41.0,
+   -31.0,
+   -22.0,
+   -13.0,
+   -4.0,
+   5.0,
+   14.0,
+   23.0,
+   33.0,
+   43.0,
+   53.0,
+   60.5
+  ],
+  "acrossEveryM": 5.2,
+  "strayAcrossM": 1.4,
+  "strayAlongM": 2.2,
+  "radiusM": [
+   0.9,
+   1.7
+  ],
+  "heightM": [
+   32.0,
+   44.0
+  ],
+  "underBedM": 0.3,
+  "clearOfReach": 1.0,
+  "apartM": 4.6,
+  "beyondBoxM": 5.0,
+  "namedFrom": "boardwalk.look",
+  "shapeFile": "far-trunks.json"
+ },
  "limbs": {
   "note": "Thin bare limbs on the layout's two trunks in the fog and on the extraTrunks nearest the roof tree, heightM over the floor (the view boardwalk.look sees the temple's place up to about 8.7 m), reaching in towards the middle line.",
   "material": "swamp-trunk-bark",

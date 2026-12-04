@@ -511,6 +511,9 @@
    1.6
   ],
   "fellUpToM": 3.4,
+  "stubClearM": 0.22,
+  "stubShowsM": 0.5,
+  "stubClearNote": "The stubs' seventh run, fourth mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(d)); LOOK: beside a stub hangs its liana and nothing else. Every other stem that hangs within stubClearM across of a stub's foot, or over the stretch the stub leans across in the stubShowsM of it that a view from the boardwalk shows, is parted as high as the stems over the way (cutHighM), so that its end hangs over the view and not before the stub's cut end. The build's starting numbers.",
   "aheadStems": 2,
   "aheadOnTrunkM": [
    2.4,
@@ -565,16 +568,21 @@
    },
    {
     "name": "middle",
+    "leanM": 0.24,
+    "apartM": 0.09,
+    "apartFromRadiusM": 0.013,
+    "apartTries": 60,
+    "partedNote": "The stubs' seventh run, fourth mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(d): 'Part the curtain's thin standing stems and let them wander, unlike in girth and lean'; the ribbed length before the left trunk was a stem of the class middle, hang-05, with two thin ones beside it, found by a ray from the camera of LOOK). leanM: how far across its foot may hang from under its top, to either side (0.08 before, for every class); apartM, apartFromRadiusM, apartTries: it hangs no nearer across than apartM to any stem already hung whose radius is at least apartFromRadiusM, its place drawn again up to apartTries times, and never within apartM of where a stub's foot hangs beside the way (LOOK: beside a stub hangs its liana and nothing else); \"wanderM\": 0.2 before; radiusM 0.027 to 0.04 before. The build's starting numbers.",
     "count": 9,
     "radiusM": [
-     0.027,
+     0.013,
      0.04
     ],
     "segs": 8,
     "twin": 0.45,
     "leaves": 0.6,
     "leafyShare": 0.7,
-    "wanderM": 0.2,
+    "wanderM": 0.34,
     "kinks": [
      2,
      4
@@ -590,6 +598,11 @@
    },
    {
     "name": "thin",
+    "leanM": 0.3,
+    "apartM": 0.05,
+    "apartFromRadiusM": 0.013,
+    "apartTries": 60,
+    "partedNote": "The stubs' seventh run, fourth mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(d): 'Part the curtain's thin standing stems and let them wander, unlike in girth and lean'; the ribbed length before the left trunk was a stem of the class middle, hang-05, with two thin ones beside it, found by a ray from the camera of LOOK). leanM: how far across its foot may hang from under its top, to either side (0.08 before, for every class); apartM, apartFromRadiusM, apartTries: it hangs no nearer across than apartM to any stem already hung whose radius is at least apartFromRadiusM, its place drawn again up to apartTries times, and never within apartM of where a stub's foot hangs beside the way (LOOK: beside a stub hangs its liana and nothing else); \"wanderM\": 0.13 before; The build's starting numbers.",
     "count": 24,
     "radiusM": [
      0.004,
@@ -599,7 +612,7 @@
     "twin": 0.15,
     "leaves": 1.0,
     "leafyShare": 1.0,
-    "wanderM": 0.13,
+    "wanderM": 0.26,
     "kinks": [
      2,
      5
@@ -726,8 +739,9 @@
     ],
     "leanBySide": [
      0.38,
-     0.09
+     0.34
     ],
+    "leanNote": "The stubs' seventh run, third mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(c): the right stub hung plumb; LOOK's both hang aslant): the right one's lean 0.09 to 0.34. The build's starting number.",
     "endCore": -4.0,
     "besideLookNote": "Beside LOOK's upper corners (the lead's note n1935, Dec 3, 2026, 7:31 PM MT, point 2(c)); every number here is a working number of the bake, read by eye from the picture's corners beside a working render, unmarked. fromTopThroughSweep: the stub is the lower end of a thick stem that comes down from the curtain's top, out of the top of the view, in the curtain's own plane to the place where its liana passes, and turns there toward the walker; what is over the liana stays still with the curtain, and only the stub under it hangs and swings, about the place where the liana holds it (before: it hung from the liana and its top showed in the frame as a neck). behindSweep: the log stands behind its liana, skin to skin, so that the liana passes in front of it as in the picture (the lead's note n2000, Dec 3, 2026, 8:03 PM MT, point 2(c)); with it the fibres of the two faces are more, longer, finer and nearer the rim (before: 26 to 36 of them, 0.25 to 0.8 of the girth long, 0.05 to 0.12 wide, from 0.7 of the radius out), and the lianas' strands are thinner (curtain.sweep.strandRadiusM, before 0.007 to 0.009 m). The step back in depth carries each face 0.02 of the frame's height down in LOOK's camera; cutM (before 1.35 to 1.37 m) and the two heights of curtain.sweep.hangBySideM (before 1.5 and 1.45 m) are 0.015 m higher for it. plumbUnderCutM: this far under the lower stroke of the blade the stem hangs plumb again, so that its lean is the stub's alone and the length that falls starts on its own side of the way. wayXBySideM: how far from the middle of the way each of the two hangs, the left one first; the right one stands nearer the way than before, as in the picture, and stays clear of the walker's body (walk.bodyWidthM / 2) by its girth and more. girthBySide: the left one's girth is this many times the class's, the right one's too. leanBySide: how far each leans, its lower end toward the way, as a part of its height (before: curtain.sweep.stubLean for both). endCore: the middle of the cut face stands back inside the stem by this part of how deep the end is torn, a dark hollow heart inside a ragged rim (the curtain's own endCore stands proud and closes the end).",
     "fibres": {
@@ -1030,13 +1044,17 @@
     "blend": 0.25,
     "joinPoints": 14,
     "joinPasses": 40,
-    "bendM": 0.11,
+    "bendM": 0.17,
     "bendUpShare": 0.6,
     "bendEveryM": 0.55,
     "bendEaseM": 0.4,
     "stubTurns": 1.0,
     "stubReachM": 0.2,
-    "stubLumpShare": 0.14
+    "stubLumpShare": 0.14,
+    "stubUpM": 0.11,
+    "loopJoinPoints": 7,
+    "loopJoinPasses": 14,
+    "loopNote": "The stubs' seventh run, second mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(b)), after its first bake, in which the loop lay over the cut end: stubUpM: the loop lies this far up the stem from where the stem is held, clear of the cut end; loopJoinPoints, loopJoinPasses: the liana comes into its loop and leaves it in a curve, its line smoothed over this many points to each side this many times; bendM 0.11 to 0.17. The build's starting numbers."
    },
    "windsNote": "The stubs' seventh run, second mend (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 2(b): the lianas ran straight as poles; LOOK's wind in bends round the stub and on round the trunk). trunkTurns and trunkRiseM: how many times a heavy liana climbs round its trunk before it leaves it, and how far it climbs in one turn; it lies on the bark as the trunk is built (onBarkOfGirth of its own girth out of the bark, evened trunkEven times), its start sunk trunkSinkM into the bark, never lower than overWaterM over the water; trunkWithinOfWidth: the trunk's points farther from its middle than this many widths of the layout's cylinder are limbs and do not count as bark; clearM: how far clear of the bark the line is taken up again; stepM: the step of the wound line; blend: the part of a winding over which it eases in and out; joinPoints and joinPasses: how the place where it leaves the bark is rounded; bendM, bendEveryM, bendUpShare: how far and how often the line bends between the trunk and the curtain's top, less up and down than sideways; bendEaseM: the length over which the bends die out at the bark, at the stub's place and at the far end, so that the stub stays where it hangs; stubTurns, stubReachM, stubLumpShare: one loop round the stub it holds, over this length of line to each side of it, at the stub's girth with its lumps. The build's starting numbers."
   }
@@ -1211,7 +1229,8 @@
   "segs": 12,
   "lump": 0.22,
   "tornOfRadius": 0.9,
-  "endMaterial": "dock-and-boardwalk-wood",
+  "endMaterial": "broken-plank-wood",
+  "endMaterialNote": "The fallen branch's broken ends wear the surface of the deck's break faces (the lead's note n2150, Dec 3, 2026, 11:53 PM MT, point 5; look_builder's word of 11:10 PM MT); dock-and-boardwalk-wood before.",
   "stubAt": [
    0.3,
    0.6
