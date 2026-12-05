@@ -232,8 +232,8 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 1440080,
-    "sha256": "a99f772921e198feb1b92ac3651ad81656765a7cdbb0069616e4ad0998395276"
+    "bytes": 1727088,
+    "sha256": "17a35d856e8f44f9bda6c90cde2215870ad7508da0ca0e95d9158db42ed409c0"
    },
    "idol": {
     "bytes": 368424,
@@ -272,7 +272,7 @@
   },
   "table": {
    "bytes": 6980,
-   "sha256": "7ff5fbfa9e11c1fa77a59f4c0a2a46501d852e87dca399211c959e10d45322ce",
+   "sha256": "d272d7acffa176c8b91cf23c4a4d0002021e2913f3adb6e97c7083a349ad95a1",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -455,7 +455,7 @@
     "bytes": 70172
    },
    "disc": {
-    "triangles": 33276,
+    "triangles": 39932,
     "boxM": [
      0.4,
      0.4,
@@ -469,13 +469,16 @@
      "pits": 4,
      "rings": 4,
      "radiusM": 0.2,
-     "bodyRadiusM": 0.186,
+     "bodyRadiusM": 0.2,
      "highM": 0.1,
-     "faceM": 0.03,
+     "faceM": 0.02,
      "ringDeepM": 0.009,
-     "pitDeepM": 0.016
+     "pitDeepM": 0.016,
+     "lugFromM": 0.148,
+     "lugHighM": 0.03,
+     "lugHalfWideM": 0.02
     },
-    "bytes": 1440080
+    "bytes": 1727088
    },
    "idol": {
     "triangles": 6636,
@@ -512,7 +515,7 @@
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "774f6796",
+   "commit": "69cc84cc",
    "things": [
     "beltHook",
     "postHook",
