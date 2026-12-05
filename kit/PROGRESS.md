@@ -751,6 +751,9 @@ none
 - Dec 5, 2026, 6:09 AM MT: n2940, the near scenes: the plank and the pale roots are judged in the walker's view at the crossing, at the film tier beside `S03`; `crossing.test` stays as it is. The stems wait for the look's row `thick-hanging-vine-bark`.
 - Dec 5, 2026, 6:09 AM MT: n2940, the performer: the spider over the frame 1.2 s at the cut stays as built this round (ruled next from the cue list's line and its frame); `readCarryLowerM` is 0.53 and no room is added; the 8 s above the crossing's foot stay until the lead has judged the stop in a preview of the whole take.
 - Dec 5, 2026, 6:09 AM MT: n2940, the creatures and the batch: `7d52c4b9` is the head laid; the alligator's head take nearest sheet `T-F` goes onto the rig. Batch 40 on `0a084af4`, in order: look, hero, near, far, walk, creatures, engine, hands, perform last; a head that keeps the batch red for 20 minutes is left out and named.
+- Dec 5, 2026, 6:47 AM MT: The lead's call on `hero_second_builder`'s three asks (6:30 AM MT): `scenes_near_builder` lays the crossing's two lines and the part's state from hero's patch; hero may open S03; the layout's head size holds, 1.794 m.
+- Dec 5, 2026, 6:47 AM MT: The lead's call on `scenes_near_builder`'s rule 6 question (6:38 AM MT): the generator is allowed, not required; a sheet by script is allowed on any machine, with its row and recipe; the look decides.
+- Dec 5, 2026, 6:48 AM MT: The lead's call on `engine_builder`'s ask (6:44 AM MT): yes to one key, `engine.wordsSheetSharperSteps`; 0 draws as today; the lead sees the pair before the batch that carries it reaches `main`.
 
 ## Calls by the manager
 
@@ -2259,6 +2262,7 @@ none
 - Dec 5, 2026, 6:40 AM MT: `scenes_near_builder` (6:38 AM MT): log run head `30f7ee21` pushed, its four run until about 7:07; logs take 12; a rule question on script sheets; three pictures.
 - Dec 5, 2026, 6:41 AM MT: 8 working looks of the mails of 6:19 to 6:38 AM MT given to Brandon unopened, as copies.
 - Dec 5, 2026, 6:44 AM MT: compaction, the two-hundred-and-eighty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of two steps: a mail kept, eight looks given; side UNKNOWN.
+- Dec 5, 2026, 6:48 AM MT: `engine_builder` (6:44 AM MT): `agent/core-state` `6eaa8ba1`, four not run; asks one key for a sharper letters' sheet; two pictures.
 
 ## From planning (Dec 1, 2026)
 
