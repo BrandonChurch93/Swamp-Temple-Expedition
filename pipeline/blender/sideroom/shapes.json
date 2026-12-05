@@ -1,5 +1,5 @@
 {
- "note": "The side room (area 7a), take 1: the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3 (\"the side room first: walls, floor and steps in cut stone, the slab with the journal, the bedroll, the skeleton, the lying lantern, as S11 frames them from the top of the steps\"). The stone is laid by the hall's script (pipeline/blender/roots/build.py), run for this unit by build.py beside this file, which adds the cell's things.",
+ "note": "The side room (area 7a), takes 1 and 2: the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3 (\"the side room first: walls, floor and steps in cut stone, the slab with the journal, the bedroll, the skeleton, the lying lantern, as S11 frames them from the top of the steps\"). The stone is laid by the hall's script (pipeline/blender/roots/build.py), run for this unit by build.py beside this file, which adds the cell's things.",
  "onlyNote": "No list: every solid of the area that the script can lay is laid (walls, floors, roofs, and by stone.faces the steps, the landing and the jambs). The water in the passage is not built.",
  "stone": {
   "note": "How a rough solid of the layout is laid up of blocks in the side room (area 7a). The numbers are the flooded room's of Dec 4, 2026 (pipeline/blender/flooded/shapes.json, which are the hall's), so that the stone is one stone through the temple, but for what is named here as the side room's own. Metres. A range is drawn from by the seed. The build's own starting numbers.",
@@ -70,27 +70,27 @@
    "note": "The cell's paving and the passage's. S11 shows broad worn flags."
   },
   "jointM": [
-   0.02,
-   0.05
+   0.008,
+   0.02
   ],
   "jointNote": "The open joint between two blocks.",
   "proudM": [
-   -0.04,
-   0.02
+   -0.012,
+   0.008
   ],
   "proudNote": "How far a block's face stands before or behind its neighbours'.",
   "edgeM": [
-   0.015,
-   0.045
+   0.006,
+   0.016
   ],
   "edgeNote": "The radius of a block's worn edge.",
   "cellM": 0.4,
   "cellNote": "The spacing of a face's points, for the wear.",
-  "wearM": 0.02,
+  "wearM": 0.008,
   "wearScaleM": 0.8,
   "wearNote": "How far a face is worn in and out, and over what length.",
-  "chipM": 0.07,
-  "chipShare01": 0.3,
+  "chipM": 0.03,
+  "chipShare01": 0.18,
   "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
   "backM": 0.06,
   "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
@@ -104,10 +104,10 @@
   },
   "sliverM": 0.08,
   "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
-  "brokenM": 0.2,
-  "brokenShare01": 0.14,
+  "brokenM": 0.07,
+  "brokenShare01": 0.06,
   "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
-  "leanM": 0.02,
+  "leanM": 0.006,
   "leanNote": "How far a face leans in over its length: no face is true.",
   "masks": {
    "wornLine01": 0,
@@ -254,7 +254,8 @@
     "note": "A jamb stands free at the cell's mouth: its four sides are seen, and its top under the roof."
    }
   ],
-  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds."
+  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds.",
+  "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in. The skeleton is not built yet.",
