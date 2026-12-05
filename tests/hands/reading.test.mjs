@@ -18,6 +18,9 @@
 // reading holds on grey stand-ins and under a look alike (the lead's word of Dec 3, 2026, 11:18 AM MT), and one
 // page serves both pictures (the lead's word of Dec 3, 2026, 6:10 PM MT).
 // Not read here: the emulator's view (the page draws nothing into a headset session yet).
+// A run that the machine ended (the browser closed under it, or the graphics context lost while a frame was
+// drawn) is run once more, on pages opened anew, and says so; every other failure stands as it came
+// (tests/hands/once-more.mjs; the lead's note n2770).
 // It fails on a broken copy of what it guards: words handed in at another place or another height of a letter,
 // the words above a dropped thing not handed in, the far words handed in at another distance or not at all,
 // and the lines at the shut way not stacked.
@@ -34,6 +37,7 @@ import { gripPoint } from '../../src/hands/places.ts';
 import { lineLengthM, nearestOn, shutSolid, shutWay } from '../../src/hands/messages.ts';
 import { Walk, inRig, sources } from '../../src/hands/testing.ts';
 import { glideTicks } from './glide.mjs';
+import { onceMore } from './once-more.mjs';
 
 const config = readConfig();
 const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
@@ -84,6 +88,15 @@ afterAll(async () => {
   await server?.close();
 }, TEST_MS);
 
+/**
+ * Makes ready anew for a second run, after the machine ended the first (tests/hands/once-more.mjs): the pages of
+ * the first run are closed, and a browser that is gone is started again.
+ */
+const readyAnew = async () => {
+  for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
+  if (!launched?.browser.isConnected()) launched = await launchBrowser();
+};
+
 /** How bright a pixel is, from 0 to 1: the relative luminance of sRGB. */
 const bright = (r, g, b) => {
   const lin = (v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
@@ -92,7 +105,7 @@ const bright = (r, g, b) => {
 const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
 describe('the pick-up messages read on the built page, in the desktop view', () => {
-  it('stand whole in the frame, the start messages at messages.readDistanceM and the dropped words above their thing, their letters drawn from end to end where the state has them, as high as the engine\'s key gives, and at 4.5 to 1 or more against the shadow round them', async () => {
+  it('stand whole in the frame, the start messages at messages.readDistanceM and the dropped words above their thing, their letters drawn from end to end where the state has them, as high as the engine\'s key gives, and at 4.5 to 1 or more against the shadow round them', () => onceMore(async () => {
     const node = new Walk();
     const n = buildOf(node.world);
     // How many ticks the engine takes to let a line come and go: its two keys, counted as the state counts them.
@@ -295,10 +308,12 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const letters = [];
       const ground = [];
       let [left, right, top, low] = [Infinity, -Infinity, Infinity, -Infinity];
+      // The rows the letters' own faces stand in, without the rim and the shadow round them.
+      let [faceTop, faceLow] = [Infinity, -Infinity];
       for (let y = box.y0; y <= box.y1; y += 1) for (let x = box.x0; x <= box.x1; x += 1) {
         if (anothers(x, y)) continue;
         const [r, g, b] = px(x, y);
-        if (letter(x, y)) letters.push(bright(r, g, b));
+        if (letter(x, y)) { letters.push(bright(r, g, b)); [faceTop, faceLow] = [Math.min(faceTop, y), Math.max(faceLow, y)]; }
         if (ofWords(x, y)) {
           [left, right, top, low] = [Math.min(left, x), Math.max(right, x), Math.min(top, y), Math.max(low, y)];
         } else if (Math.abs(x - cx) > halfPx + capitalPx || Math.abs(y - cy) > 2 * capitalPx) ground.push(bright(r, g, b));
@@ -340,7 +355,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const record = {
         message: name, text, tick: state.tick, eyes: state.walker.head.p, at, distanceM: far, letterHeightM: letterM,
         shownTicks: wordsOf(state).shownTicks, goesInTicks: wordsOf(state).goesInTicks,
-        capitalPx, lettersHighPx: highPx, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre,
+        capitalPx, lettersHighPx: highPx, facesHighPx: faceLow - faceTop + 1, lineFromPx: left, lineToPx: right, lettersBrightness: lettersAre,
         shadowBrightness: shadowIs, contrastToShadow: toShadow, pixelsRoundTheLetters: round.length,
         groundBrightness: groundIs, groundDarkest: Math.min(...ground), groundBrightest: Math.max(...ground), contrast: (lettersAre + 0.05) / (groundIs + 0.05), still: `${name}.png`,
       };
@@ -710,5 +725,5 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
     expect(records.length).toBe(5 * config.messages.items.length);
     writeOut(out('times.json'), `${JSON.stringify(times, null, 2)}\n`);
     expect(said).toEqual([]);
-  }, TEST_MS);
+  }, readyAnew), TEST_MS);
 });
