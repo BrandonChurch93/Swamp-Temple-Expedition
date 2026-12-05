@@ -13,7 +13,7 @@
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
-import { SPIDER } from '../creatures/spider/rig.ts';
+import { SPIDER, spiderNumbers } from '../creatures/spider/rig.ts';
 import { HANDS, HAND_NAMES, buildOf as handsBuildOf } from '../hands/numbers.ts';
 import { sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
@@ -404,6 +404,106 @@ function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
   return out;
 }
 const glance = glanceWatch(world);
+/**
+ * His first look, on the boat (the lead's note n2620 of Dec 4, 2026, point 3): the way the picture of the first
+ * area looks, read here from world/layout.json on its own (from the `p` of the area's camera to its `look_at`),
+ * carried from his own eyes. The watch counts, before his first step, the ticks at which that line stands in the
+ * middle quarter of the frame drawn from his head: the first unbroken run of them while the boat carries him, and
+ * all of them once the boat lies still (his feet where they were the tick before), with the first tick of each.
+ */
+function boatLookWatch(of: typeof world) {
+  const shot = ((of.sources.layout.areas.find((a) => a.unit === of.table.areas[0].unit) as unknown as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? [])[0];
+  const along = shot?.p !== undefined && shot.look_at !== undefined ? ([shot.look_at[0] - shot.p[0], shot.look_at[1] - shot.p[1], shot.look_at[2] - shot.p[2]] as Vec3) : null;
+  let over = false;
+  const watch = {
+    along,
+    ticks: 0,
+    first: -1,
+    restAt: -1,
+    rest: 0,
+    restFirst: -1,
+    stepped: false,
+    see(was: WorldState, inputs: { move: { forward: number; right: number } }, state: WorldState): void {
+      if (inputs.move.forward !== 0 || inputs.move.right !== 0) watch.stepped = true;
+      if (watch.stepped || along === null) return;
+      const h = state.walker.head.p;
+      const mid = inFrame(framed(of, state.walker.head, [h[0] + along[0], h[1] + along[1], h[2] + along[2]]), 3 / 4);
+      const f = state.walker.feet;
+      const g = was.walker.feet;
+      if (watch.restAt < 0 && f[0] === g[0] && f[2] === g[2]) watch.restAt = state.tick;
+      if (watch.restAt < 0) {
+        if (mid && !over) { watch.ticks += 1; if (watch.first < 0) watch.first = state.tick; }
+        else if (watch.first >= 0) over = true;
+      } else if (mid) {
+        watch.rest += 1;
+        if (watch.restFirst < 0) watch.restFirst = state.tick;
+      }
+    },
+  };
+  return watch;
+}
+/** What that watch holds against him. Where the boat lies still from the start, the start is its rest. */
+function boatLookFaults(watch: Pick<ReturnType<typeof boatLookWatch>, 'along' | 'ticks' | 'first' | 'restAt' | 'rest' | 'restFirst'>, tickSeconds: number): string[] {
+  if (watch.along === null) return ['world/layout.json has no camera for the first area'];
+  const out: string[] = [];
+  const by = n.aimEaseSeconds + n.headSettleSeconds;
+  if (watch.restAt < 0 || watch.restAt > 2) {
+    if (watch.ticks * tickSeconds < n.lookSeconds[1]) out.push(`as the boat carries him in, the way the picture of the place looks stands in the middle of his view for ${(watch.ticks * tickSeconds).toFixed(1)} s at first: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
+    if (watch.first < 0 || watch.first * tickSeconds > by) out.push(`the look of the picture of the place is not his first: it comes at ${watch.first < 0 ? 'no tick' : `${(watch.first * tickSeconds).toFixed(1)} s`}, not within ${by.toFixed(1)} s of the start (performer.build.aimEaseSeconds and headSettleSeconds)`);
+  }
+  if (watch.restAt < 0) return [...out, 'the boat does not lie still before his first step'];
+  if (watch.rest * tickSeconds < n.lookSeconds[1]) out.push(`where the boat lies still the way the picture of the place looks stands in the middle of his view for ${(watch.rest * tickSeconds).toFixed(1)} s before his first step: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
+  if (watch.restFirst < 0 || (watch.restFirst - watch.restAt) * tickSeconds > n.lookSeconds[1]) out.push(`the look of the picture of the place is not his first look where the boat lies still: it comes ${watch.restFirst < 0 ? 'at no tick' : `${((watch.restFirst - watch.restAt) * tickSeconds).toFixed(1)} s after`}, not within ${n.lookSeconds[1]} s (a longest look)`);
+  return out;
+}
+const boatLook = boatLookWatch(world);
+/**
+ * The fight (the lead's note n2620 of Dec 4, 2026, point 2), from what the walk told of a take (its events): how
+ * often the table had the lantern's act, the hits, whether the last of them was the one that fells the spider,
+ * whether the table came to where it lies fallen, and the set-backs. The names are the spider's own
+ * (src/creatures/spider/rig.ts, from the config and the table).
+ */
+const LIGHT_ACTS_LEAST = 3;
+const LATE_TICKS = 80;
+function fightOf(of: typeof world, events: readonly unknown[], setBacks: number) {
+  const k = spiderNumbers(of);
+  const table = (events as { kind: string; act?: string; event?: { kind: string; creature?: string; hits?: number; of?: number; to?: string } }[]).filter((e) => e.kind === 'table');
+  const hits = table.filter((e) => e.event?.kind === 'hit' && e.event.creature === SPIDER).map((e) => e.event as { hits: number; of: number });
+  return { lights: table.filter((e) => e.act === k.light.act).length, hits: hits.length, of: hits[hits.length - 1]?.of ?? -1, last: hits[hits.length - 1]?.hits ?? -1, fallen: table.some((e) => e.event?.kind === 'moved' && e.event.to === k.states.fallen), setBacks };
+}
+/** What is held against a fight. */
+function fightFaults(fight: ReturnType<typeof fightOf>): string[] {
+  const out: string[] = [];
+  if (fight.lights < LIGHT_ACTS_LEAST) out.push(`the table has the lantern's act of the fight ${fight.lights} times: not ${LIGHT_ACTS_LEAST} or more`);
+  if (fight.hits < 1 || fight.hits !== fight.of || fight.last !== fight.of) out.push(`the fight has ${fight.hits} hits, the last the ${fight.last} of ${fight.of}: not every hit of the fight, once`);
+  if (!fight.fallen) out.push('the table does not come to where the spider lies fallen');
+  if (fight.setBacks > 0) out.push(`${fight.setBacks} set-backs took him`);
+  return out;
+}
+/** A second performance as far as the end of the fight; `late` has him stand so many ticks more before his first step, and `made` may break him. Gives the fight back. */
+function fightAgain(of: typeof world, late: number, made: ((performer: Performed['performer']) => void) | null = null): ReturnType<typeof fightOf> {
+  class Enough extends Error {}
+  const k = spiderNumbers(of);
+  let his: Performed['performer'] | null = null;
+  let since = -1;
+  try {
+    perform(of, n.wholeTake, of.sources.config.seed, (_was, _inputs, state) => {
+      const at = state.walker.table.at;
+      if (at === k.states.fallen && since < 0) since = state.tick;
+      if ((since >= 0 && at !== k.states.fallen) || state.tick > since + 600 && since >= 0) throw new Enough();
+    }, (performer) => {
+      his = performer;
+      const walk = performer.walk.bind(performer);
+      let waited = late <= 0;
+      performer.walk = (...args: Parameters<typeof walk>): void => { if (!waited) { waited = true; performer.wait(late * performer.dt); } walk(...args); };
+      made?.(performer);
+    });
+  } catch (e) {
+    if (!(e instanceof Enough)) throw e;
+  }
+  const him = his as Performed['performer'] | null;
+  return fightOf(of, him?.events ?? [], him?.setBacks ?? 0);
+}
 
 /**
  * The lantern at his looks (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, point 1): in the areas that
@@ -472,8 +572,11 @@ function lanternWatch(of: typeof world) {
 function lanternRaises(watch: ReturnType<typeof lanternWatch>) {
   const raises: { from: number; ticks: number; unit: string; at: string; low: number; across: number; turnDeg: number; most: number; x: number; y: number; full: number; away: number; rows: (typeof watch.rows)[number][] }[] = [];
   let last = -2;
+  // A raise in the fight is the lantern's act of the fight (the lead's note n2620, point 2): it lasts as long as the
+  // spider's rear leaves him, and the fight's own test holds it. It is no raise at a stop to look.
+  const fight = spiderNumbers(world).states;
   for (const row of watch.rows) {
-    if (!(row.share > 0)) continue;
+    if (!(row.share > 0) || row.at === fight.rears || row.at === fight.opening) continue;
     let raise = raises[raises.length - 1];
     if (raise === undefined || row.tick !== last + 1) { raise = { from: row.tick, ticks: 0, unit: row.unit, at: row.at, low: 0, across: 0, turnDeg: 0, most: 0, x: row.x, y: row.y, full: 0, away: 0, rows: [] }; raises.push(raise); }
     raise.rows.push(row);
@@ -521,7 +624,7 @@ beforeAll(() => {
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); lantern.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -941,6 +1044,56 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('lies over the middle of its body at'))).toBe(true);
     expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks first, on the boat, the way the picture of the landing looks (the lead\'s note n2620, point 3): the line of the first area\'s camera, carried from his own eyes, stands in the middle quarter of his view for no less than a longest look (performer.build.lookSeconds) from the ease and the settling of his head after the start, and again for no less than a longest look where the boat lies still, before his first step, and first there within a longest look', () => {
+    const dt = run.performer.dt;
+    console.info(`the whole take: the way the picture of the landing looks stands in the middle quarter of his view for ${(boatLook.ticks * dt).toFixed(1)} s from tick ${boatLook.first} as the boat carries him in; the boat lies still at tick ${boatLook.restAt}, and it stands there for ${(boatLook.rest * dt).toFixed(1)} s before his first step, first at tick ${boatLook.restFirst}.`);
+    expect(boatLookFaults(boatLook, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: the look of the picture is not held where the boat lies still; and copies of the kept take\'s record (not second performances) whose look comes a tick late are named: at the start, and where the boat lies still', () => {
+    class Enough extends Error {}
+    const watch = boatLookWatch(world);
+    let him: { gaze: unknown } | null = null;
+    try {
+      perform(world, n.landingTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (watch.stepped) throw new Enough();
+        // Broken: his look is held on a point far off to the side of where the picture looks (the picture looks along z; this lies along x).
+        if (him !== null) him.gaze = [state.walker.head.p[0] + LANTERN_LOOK_M, state.walker.head.p[1], state.walker.head.p[2]];
+      }, (performer) => { him = performer; performer.gaze = [performer.state.walker.head.p[0] + LANTERN_LOOK_M, performer.state.walker.head.p[1], performer.state.walker.head.p[2]]; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = boatLookFaults(watch, world.tickSeconds);
+    console.info(`the landing take, broken: ${faults.join('; ')}`);
+    expect(watch.stepped).toBe(true);
+    expect(faults.some((line) => line.includes('before his first step: not'))).toBe(true);
+    // Copies of the record of the kept take: the same ticks, the first of them a tick late.
+    const lateStart = boatLookFaults({ ...boatLook, first: Math.floor((n.aimEaseSeconds + n.headSettleSeconds) / world.tickSeconds) + 1 }, world.tickSeconds);
+    const lateRest = boatLookFaults({ ...boatLook, restFirst: boatLook.restAt + Math.floor(n.lookSeconds[1] / world.tickSeconds) + 1 }, world.tickSeconds);
+    console.info(`the whole take's record, the look a tick late: ${[...lateStart, ...lateRest].join('; ')}`);
+    expect(lateStart.length).toBe(1);
+    expect(lateStart[0].includes('is not his first: it comes')).toBe(true);
+    expect(lateRest.length).toBe(1);
+    expect(lateRest[0].includes('is not his first look where the boat lies still')).toBe(true);
+  }, NO_CLOCK);
+
+  it('plays the fight\'s acts whatever tick he comes to it at (the lead\'s note n2620, point 2): in the kept take and in a second performance that stands 80 ticks more before its first step, the table has the lantern\'s act of the fight 3 times or more, every hit of the fight counts once, the last of them fells the spider, and no set-back takes him', () => {
+    const kept = fightOf(world, run.played.events, run.performer.setBacks);
+    const later = fightAgain(world, LATE_TICKS);
+    console.info(`the whole take, the fight: the lantern's act ${kept.lights} times, ${kept.hits} hits of ${kept.of}, fallen ${kept.fallen}, ${kept.setBacks} set-backs; begun ${LATE_TICKS} ticks later: the lantern's act ${later.lights} times, ${later.hits} hits of ${later.of}, fallen ${later.fallen}, ${later.setBacks} set-backs.`);
+    expect(fightFaults(kept)).toEqual([]);
+    expect(fightFaults(later)).toEqual([]);
+    expect([later.hits, later.of]).toEqual([kept.hits, kept.of]);
+  }, NO_CLOCK);
+
+  it('a broken copy fails: a performer whose hand with the lantern never leaves its rest is named: the table has the lantern\'s act of the fight fewer than 3 times', () => {
+    const broken = fightAgain(world, 0, (performer) => { Object.defineProperty(performer.raised, performer.leftHand, { get: () => 0, set: () => undefined }); });
+    const faults = fightFaults(broken);
+    console.info(`the whole take, the fight, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('the lantern\'s act of the fight'))).toBe(true);
   }, NO_CLOCK);
 
   it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead\'s note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
