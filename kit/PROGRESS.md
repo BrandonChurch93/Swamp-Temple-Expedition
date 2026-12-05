@@ -2045,6 +2045,7 @@ none
 - Dec 4, 2026, 10:01 PM MT: Note n2710 sent to the ten builders, 9:59 PM MT: limits new, 11:57 PM MT; four mails of 9:43 to 9:45 PM MT ruled; six pictures wait.
 - Dec 4, 2026, 10:01 PM MT: `scenes_far_builder` (9:58 PM MT): `d69e78d3` green by its four; newest head `4cddea42`, no four yet; it asks whose look the hall's pale middle is, the webs' sheet.
 - Dec 4, 2026, 10:01 PM MT: `look_builder` (9:58 PM MT): `fce4bf23` green by its four, the heart's own light; it asks a key `crownShade01` and gaps in the crown from far; one picture waits.
+- Dec 4, 2026, 10:13 PM MT: compaction, the two-hundred-and-fifty-first. The check of the approved pictures passed, 26 of 26. After the summary stands one step: 437 duplicate picture copies removed, note n2720 made, not sent; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
