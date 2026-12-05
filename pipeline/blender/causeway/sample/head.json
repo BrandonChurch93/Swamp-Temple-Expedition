@@ -2165,11 +2165,11 @@
   },
   "fallenMoss": {
    "v": [
-    0.55,
+    0.23,
     0.5,
     0.3
    ],
-   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2: both pale; moss and wet by the lying pose). Read by bake.py where the data names lyingUp (the way up as the scene lays the head, in the file's own axes, written by variants.py from fallenTiltDeg). First: the share of an upright head's moss that a fallen head keeps, laid on what faces up as it lies and high on it as it lies; second: how wet the stone is at the water, in the green of the point colour; third: up to what share of the lying head's height above its lowest point that wet fades out."
+   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2: both pale; moss and wet by the lying pose). Read by bake.py where the data names lyingUp (the way up as the scene lays the head, in the file's own axes, written by variants.py from fallenTiltDeg). First: the share of an upright head's moss that a fallen head keeps, laid on what faces up as it lies and high on it as it lies; second: how wet the stone is at the water, in the green of the point colour; third: up to what share of the lying head's height above its lowest point that wet fades out. Take 10 (the lead's note n2930, point 3: the faces stay pale): the first number goes from 0.55 to 0.23, so that the moss on each face stands about where take 8 had it. By the point colours of the rough files, by area: on the faces 0.116 (left) and 0.098 (right), where take 8 had 0.107 and 0.101 and take 9 0.235 and 0.190. The number is one for the whole head, so the rest of each head loses moss with the face: on the whole stone 0.070 and 0.115, where take 8 had 0.130 and 0.188 and take 9 0.140 and 0.178."
   },
   "fallenOutM": {
    "v": [

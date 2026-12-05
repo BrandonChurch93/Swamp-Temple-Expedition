@@ -595,3 +595,34 @@ The four on `9e4f0a6dfe5f2402b1dbb3c80db7e1296562211c` (take 9 with the test of 
 - right: 0.8 m toward the way and 1.0 m along z: 29,741 pixels, 0.313 covered, 0.174 m to the nearest box. The place as set (0.8 and 1.6) reads 28,793 pixels and 0.241: 3 in 100 fewer.
 
 So the places as set stand near the best the bounds allow, and no number is changed: a slide would win a few pixels of a face that the frame does not show for want of light, and would spend most of the bound of a third.
+
+## n2930, point 3: the fallen heads take 10, the faces stay pale (written 3:52 AM MT, Dec 5; by hero_second_builder)
+
+The ruling (the lead's note n2930, point 3, word for word): "the faces stay pale. Of the two lines of n2620 point 2, \"both pale\" holds on the faces, and \"moss by the lying pose\" holds on the rest of each head. Lower the first number of `fallenMoss` until the moss on each face stands about where take 8 had it (0.09 to 0.12 by your measure), bake, and offer it."
+
+What changed: one number of `head.json`, the first of `fallenMoss`, from 0.55 to 0.23. Nothing of the scripts: `agent/hero-bake` stands at `d100ba8de30e45359f62828767f624c57580771e`. Tried at the rough tier first: 0.2 gave 0.101 (left) and 0.089 (right) of the face, the right one under the band; 0.23 is the number kept.
+
+MEASURED by code from the point colours, each face's triangles as `fallenCoverFaceDeg` reads a face, by area, the same at the rough and the preview tier:
+
+| | moss on the face, left | right | moss on the whole stone, left | right |
+|---|---|---|---|---|
+| take 8 | 0.107 | 0.101 | 0.130 | 0.188 |
+| take 9 (0.55) | 0.235 | 0.190 | 0.140 | 0.178 |
+| take 10 (0.23) | 0.116 | 0.098 | 0.070 | 0.115 |
+
+So both faces stand in the band the ruling names. Read against the ruling's second half, named and not settled: the number is one for the whole head, so the rest of each head loses moss with the face. The whole stone holds about half of take 9's moss on the left head and two thirds on the right, less than take 8 on both. "Moss by the lying pose holds on the rest of each head" is kept in its rule (the moss lies on what faces up as the head lies) and not in its amount. To keep 0.55 on the rest and the low share on the face alone the bake would need a second number for the face and a change of `bake.py` on the bake branch: not done, it waits for a word.
+
+Baked one after the other, 3:40 to 3:45 AM MT (MEASURED by the clock): 43 s and 65 s for the rough files, 76 s and 113 s for the preview files, the right head first. MEASURED of the files: left rough `.glb` 1,722,368 bytes (take 9: 1,722,340), left preview 4,974,504, right rough 799,508, right preview 2,249,664, each of the last three the same count as take 9 with other bytes; the four height sheets byte for byte as take 9 had them; `models.json` 198,424 bytes. The rows of `RECIPE.md` and `ASSETS.md` are set from the files by code; `npm run parts -- --check` 0.
+
+MEASURED after the bake (`measure_fallen.py`, `cover_fallen.py` on both tiers), as take 9 had it, since no shape moved: the far face covered from the camera of `S04` 0.242 (left) and 0.241 (right) by the rough files, 0.254 and 0.242 by the preview files, each under `fallenCoverMost`; the least gap 0.164 m (left, to the plinth of the far left head) and 0.774 m (right); the walker's nearest places 2.625 m and 2.956 m off. The sample's tests: 6 files, 63 tests, all pass; `tsc` 0; build 0.
+
+The page's stills from the camera of `S04`, 1280 by 720, drawn alone on the machine: rough tier in 18.62 s (sha256 bcbc1528…b0c188e4), film tier in 129.75 s (sha256 cc2fa064…27c2b23c).
+
+Looks, each unmarked, small copies:
+
+- `looks/fallen-heads-take-10-working-frame-of-the-page-film-from-the-camera-of-S04-beside-S04.jpg`
+- `looks/fallen-heads-take-9-beside-take-10-working-frames-of-the-page-film-close-parts-beside-S04.jpg`: the part of the frame about each fallen head, take 9, take 10, `S04`; top row the left head, bottom row the right.
+
+SEEN, said plainly: in the page's frame take 10 can hardly be told from take 9. Both fallen heads are still dark blocks with no eyes, nose or mouth to read; the right one shows a little less green on its upper side, the left one no change that the eye finds. The faces are pale in the data now and not in the picture: what hides them is the light on them and the stone's colour row, both the look's (n2930, point 4). The bar of `S04` is NOT met.
+
+Open: the four on the head that holds take 10 and `main` as it stands (n2930, point 5); the amount of moss on the rest of each head, as named above.
