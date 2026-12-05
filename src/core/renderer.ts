@@ -59,9 +59,10 @@ export interface SampleLayer {
   /**
    * Draws it alone into the target that is bound and cleared: its plain colour (not multiplied by its cover), its
    * cover as alpha, and its own depth, the way the scene target's depth is written. What stands before it in
-   * `sceneDepth` hides it.
+   * `sceneDepth` hides it. `below` is what lies under it in the picture, as the last pass leaves it at a weight
+   * of one, with every layer further off laid over: the layer may read it and never writes it.
    */
-  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, sceneDepth: THREE.DepthTexture): void;
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, sceneDepth: THREE.DepthTexture, below: THREE.Texture): void;
 }
 
 /** A scene the frame renderer can draw: the world, or until it stands the heavy test scene. */
@@ -446,7 +447,7 @@ export class FrameRenderer {
         renderer.setRenderTarget(t.layer);
         renderer.setClearColor(0x000000, 0);
         renderer.clear(true, true, false);
-        layer.draw(renderer, o.camera, o.scene.depthTexture as THREE.DepthTexture);
+        layer.draw(renderer, o.camera, o.scene.depthTexture as THREE.DepthTexture, t.below.texture);
         let colour = t.layer.texture;
         if (air) {
           const borrowed = { colour: air.uniforms.tColor.value, depth: air.uniforms.tDepth.value };
