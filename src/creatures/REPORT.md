@@ -1,8 +1,25 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:29 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:40 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 4:40 PM MT, Dec 5: the spider's body, two working trials beside S08; slip 121 (the four have not run on this commit)
+
+A heartbeat. The four have not run on this head; it is text alone over `1cc681d3`, whose four are green.
+
+Slip 121, logged: after a cut of my memory at about 4:38 PM MT I went on before the reread. I copied two pairs into the scratch folder, committed the working take on the bake branch and pushed it there, wrote one line of my state, started a short run of near tests in the scratch tree, and viewed one of my own clay pairs. No edit on this branch, no mail. The reread was done at 4:40 PM MT. It is said in the limit mail's file.
+
+In scratch and on the bake branch alone (`agent/creatures-bake` `e73d0209`, a working take, not laid on the rig), MEASURED from the bake's print:
+
+- Trial 6: the fore body narrower (carapace halfWide01 0.46 to 0.40), the legs thicker (radiusThick 1.6 to 2.2), more and longer hairs on the legs. Raw file 10,009,844 bytes, 116,627 points, 93,827 triangles, 27,705 hairs. Seen beside the design sheet in clay: the lower legs read as thick as sausages.
+- Trial 7: trial 6 with the fore body narrower still (0.36), the shin and the foot's part tapered toward the foot, and darker tones (skin 0.3 to 0.22, legs and feelers 0.32 to 0.24, the hairs' roots 0.3 to 0.2). Raw file 9,924,540 bytes, 115,627 points, 93,077 triangles.
+
+Seen in the fight at tick 512, film tier, from a scratch camera set back, with the stepped-down pose (pitch 55, lift 0.34), beside S08, unmarked: with trial 7 the fore body stands narrower and taller over the hind body, the legs are heavy and shaggy and taper to the feet, and the darker roots give the coat depth. The three largest gaps to S08 that remain: the stance is short (the legs reach about half as far beside the body as in S08; the legs' length is bound at legSpanM 3.0 and is the lead's); the standing legs run out and then straight down where S08's arch over a knee; no warm rim light and no dark under the feet (the look's).
+
+With trial 7's file laid in the scratch tree, `tests/creatures/spider.test.ts` and `tests/creatures/world.test.ts` pass (36 tests, 34.49 s). STATED, not measured: the body's file moves no tick of the performer's take (drawing alone).
+
+Free space: 3,840 MB at 4:40 PM MT.
 
 ## 4:29 PM MT, Dec 5: the scratch four on the stepped-down reared pose has ended (the four have not run on this commit)
 
