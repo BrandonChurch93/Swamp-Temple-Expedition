@@ -52,6 +52,13 @@ export function timesOf(config: WalkSources['config'], strict = false): ConfigTi
   return out;
 }
 
+// Where the cue list of addendum 006 reads two ways and no ruling has come yet, a row carries the walk's working pick
+// and says so in these words (the lead's notes n2590 and n2600 of Dec 4, 2026, 5:14 and 5:20 PM MT): words of rows
+// only. No row's cue, state or time goes by a pick, so no tick of a take moves with one.
+const PICK_UNTIL = 'until the ruling on the cue list of kit/addenda/006-a-status-and-its-turn-cue-list.md';
+export const WORKING_PICK = `a working pick, ${PICK_UNTIL}`;
+export const WORKING_PICKS = `working picks, ${PICK_UNTIL}`;
+
 export function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }

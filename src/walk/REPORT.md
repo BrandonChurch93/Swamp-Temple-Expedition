@@ -1,8 +1,8 @@
 # The walk's report
 
-Written by walk_builder for the lead. Dec 4, 2026, 5:15 PM MT, on `agent/walk`. The newest report replaces the one before it; the walk's standing words are in `HANDING-IN.md` and `WALK.md`. The report of note n2510 (the whole test's time, the step's first mend, check 71) is this file as `d43851c1` holds it.
+Written by walk_builder for the lead. Dec 4, 2026, 5:34 PM MT, on `agent/walk`. The newest report replaces the one before it; the walk's standing words are in `HANDING-IN.md` and `WALK.md`. The report of note n2510 (the whole test's time, the step's first mend, check 71) is this file as `d43851c1` holds it.
 
-## Notes n2560 and n2580 (and what n2590 adds)
+## Notes n2560, n2580, n2590 and n2600
 
 Result: point 1 is mailed (check 71's lines, 4:19 PM MT). Point 4a: one more mend of the step in `src/walk/`, exact to the bit, no tick moved; the four on it is green (check 73, mailed 5:04 PM MT). Point 4b: I find no sentence of rules 6 and 9 of addendum 009 unbuilt; three lines were short of whole: the one in my folder is built by n2580's word (the landing's row of `WALK.md` carries rule 6's timetable), the one in `kit/` the lead has logged, the one in `tests/creatures/` is creatures_builder's. Point 4c: the list of ten places went by mail at 4:40 PM MT. Point 5: no further number of mine is needed.
 
@@ -85,7 +85,12 @@ Mailed at 4:40 PM MT: ten places, each with both readings, the one I would take 
 | 9 | M17 under the water: muffled by the head under, or by the ring under | by the head (n2380) |
 | 10 | M20 with the disc not yet turned: no cue, or M20 | no cue |
 
-Where mine differs from the rows as they stand (4, 8) or fills a hole (6), the change is words of rows in `src/walk/everywhere.ts` and `WALK.md` and no tick of the kept take. None of it is built before the lead's note.
+Built as words of rows by notes n2590 (point 2) and n2600 (point 5): the ten stand in the rows as working picks, each marked in the row's own words "a working pick, until the ruling on the cue list of kit/addenda/006-a-status-and-its-turn-cue-list.md". No cue is added to a row or taken from one, no state and no time changes; the lead's ruling replaces the words.
+
+- Where: `src/walk/table.ts` (the mark, `WORKING_PICK`), `src/walk/everywhere.ts` (1, 2 and 3 on `hold lantern`; 2 and 4 on `set down lantern` and `lose lantern`; 5 on the mud's line of the machete and the lantern; 6 on the disc's and the idol's line of stone and wood; 7 on `pick up disc`; 8 on the idol's line), `src/walk/areas/07-flooded.ts` (9, on the rings' letting go), `src/walk/areas/04-gate.ts` (10, on the disc let go), and `WALK.md` made anew from them (12 lines changed).
+- Where mine differed from the rows as they stood (4, 8) or filled a hole (6), the row now says the pick; the other seven said it already or said nothing against it, and now say that it is a pick.
+- `src/walk/picks.test.ts` (2 tests): each of the ten places is said on a row of its cue and marked, no other row is marked, and the copy prints each; broken copies (a row that lost its mark, of the free acts, of the mechanisms, of the hands' lines; a row that lost its reading; a mark on a row of no place) are each caught.
+- What it does to the performer's take: no tick moves. MEASURED: the take's probe prints the same 23 lines as before (`out/work/logs/n2580/tp4-after.txt`).
 
 Beside the list, STATED: the rows of A08 and L09 carry their seconds, but I find no code outside `src/walk/` that gathers the swarm or lays A08 or L09 at a tick.
 
@@ -93,15 +98,51 @@ Beside the list, STATED: the rows of A08 and L09 carry their seconds, but I find
 
 No further number of mine is needed, unless far or near ask. What the boat's place and ride at the landing need was sent to scenes_near_builder at 3:50 PM MT with one row a tick (`out/work/attach/boat-ticks-n2510.csv`): the layout's `line_in`, x 3.1, z 75.2 to 67.2, 8 m in 600 ticks from tick 0; at tick n it has come 8 × (1 − (1 − n/600)²) m; still from tick 600. The walk's floor is 1.2 × 0.25 × 4.5 m with its top at y −1.1, 0.10 m over the water, with no heel and no bob: those are the drawing's alone. The same measure on `d43851c1` gave the same list.
 
+### Note n2590, point 5: the five places where the walker's path, pace or stop differs most
+
+MEASURED by code over the performer's whole take on `af867e30` (38,788 ticks, 646.5 s): the feet and the head at every tick, against the path, the stops (`stop_s`) and the cameras of `world/layout.json`, and against the table's events. No picture was opened. A stand is the feet still for 1 s or more. The take is perform_builder's (`src/perform/`); where a mend falls in `src/walk/` it is said. Nothing of it is built and no tick moved. The probes and what they printed: `out/work/logs/n2590/`.
+
+1. The hall of roots, the near end; the one camera of S07, S08 and S13 at [0.08, 0.28, -15.09].
+   - He stands 38.3 s at [-0.43, 0, -13.45]; the layout has 6 s at [0, 0, -14.6], 1.23 m from there; the camera is 1.71 m further on. The cut is at tick 16,211, 1.7 s into the stand; the other 36.5 s he looks about, much of it behind him (yaw 56 to 143).
+   - At the cut he looks 46 degrees to the left and 25 down, toward the near corner of `Hanging roots, thick, near left`. The layout's stop reads "Cut the hanging roots on the right", and the table's row uncovers the murals, which are on the right wall. Which shape the blade meets: UNKNOWN to me.
+   - On the way in his head is within 1 m of the camera in plan for 1.9 s and never nearer than 35.2 degrees to its line (the camera looks 14.3 degrees up from 0.28 m over the floor; his eyes are 1.37 m higher). The fight (16.3 s) is fought 1.21 to 2.51 m beyond it, feet at z -16.3 to -17.6. On the way out he passes it at 0.06 m, looking 171.9 degrees away: S13 looks into the hall.
+   - Mend (perform): the cut at the roots of the right, from the layout's stop; the looks of the stay from the camera's place in plan, the first along its line. A glance back there in the escape only on the lead's word: the layout has no stop there.
+2. The causeway's vines and the gate, with the disc.
+   - Causeway: the layout has 6 s at [0, 0, 16.9]. He stands 36.1 s in three stands: 4.6 s at z 19.96 (the disc set down, tick 7,550), 27.4 s at z 17.50 (the cut at tick 8,125, and the looks of `performer.build.stays`, 9 there), then walks back 1.45 m and stands 4.0 s at z 18.95 with his back to the temple (yaw 180, pitch -42) to lift the disc (tick 9,862). The unit takes 63.4 s; the layout's path at 1.3 m/s with its stop 19.7 s.
+   - Gate: the layout has 17 s at [0, 0, 1.2]. He stands 38.0 s in four stands: 4.7 s at z 3.65 (disc down), 14.0 s at z 1.35 (the cut), 3.9 s at [0.18, 0, 2.70] turned about (yaw 173) to lift it, 15.4 s at [0.18, 0, 0.53] (fit, turn, the door). 50.6 s against 17.9 s.
+   - The message `disc.dropped` shows twice at each: at the causeway from tick 7,731 to the cut (6.6 s) and from tick 8,305 until the disc is lifted (26.0 s); at the gate from 11,324 (6.9 s) and from 11,917 (11.5 s). STATED from the walk's own row: the cut holds the disc's dropped words while it is done and their count starts anew when it ends (`holdsWords`); but he sets the disc down 9.6 s before the cut, which is longer than `messages.dropSeconds`, so the words show before it as well.
+   - Mend (perform): the disc set down within reach of where he cuts and no sooner before the cut than `messages.dropSeconds`, so that there is no walk back, no turned back and no words before the cut. The looks of the stays are the play's length, the lead's; while he looks about after the cut the words stand over the disc.
+3. The landing's boat against S01's camera at [2.58, 0.49, 67.61].
+   - At the boat's rest his head is at [3.10, 0.55, 66.00]: 1.69 m from the camera in plan (1.61 m further forward, 0.53 m to the right), 0.06 m higher. He passes the camera's z at tick 331, the boat still gliding.
+   - In the 2.6 s he stands at rest he looks yaw 22.8, pitch +4.0; the camera looks yaw 4.4, pitch -9.0. On the whole ride he is never nearer than 11.8 degrees to its line.
+   - The layout's own path point 0, [3.1, -1.1, 66], lies 1.61 m ahead of its camera. The walk starts him on that point.
+   - Mend: in `src/walk/`, and it moves every tick of the take: his place on the deck 1.61 m further back (the deck is 4.5 m long; x stays, since 0.53 m to the left would put a body of 0.4 m 0.13 m over the edge of a deck 1.2 m wide). In perform: one look along the camera's line as the boat comes to rest. Only on the lead's word.
+4. The webs at the hall's far end.
+   - The layout has 4 s at [0, 0, -25.6]. He cuts from [2.19, 0, -26.20], 2.27 m from there, by the right wall (the hall is 3.3 m to a side), his head at its limit (pitch +42, yaw -70), for 3.9 s. He walks back up the hall beside the path's line and meets it only at z -17.
+   - Mend (perform): stand on the path's line to cut; the webs reach from wall to wall.
+5. The crossing: its first stop, and the shallows against S04's camera at [-0.07, 0.95, 24.55].
+   - The first stop of the crossing, 4 s at the foot of the broken end ([0, -2.2, 39.4]): not held at all (0 s; the nearest stand is 11.4 m on).
+   - On the way in his head is never within 1 m of S04's camera in plan (nearest 1.16 m, tick 6,689): he wades at x 0.9 to 1.2 toward the disc and looks down at it (pitch -42, 3.7 s at [1.23, -2.2, 23.56]; the layout has 5 s). His one look ahead there is a stand of 2.5 s at [0.94, -2.2, 25.73], which is no stop of the layout.
+   - Mend (perform): hold the stop of the climb down; after the disc is lifted, one look up the causeway from the path's line near z 24.5.
+
+Beside the five, not counted:
+
+- Heights. A camera is seldom at his eyes: 03 is 1.71 m over his head, 04 1.50 m, 14 4.35 m; 07, 08 and 13 are 1.37 m under it, 06 0.82 m, 05 0.58 m, 02 and LOOK 0.41 m. The height of the eyes is the kit's; the walk has no mend for it.
+- Pace. He walks at 0.74 to 0.89 m/s (the layout 1.3; `performer.build.strollShare01` 0.82 gives 1.07) and wades at 0.46 to 0.56 m/s (0.7). The whole take is 646.5 s; the layout's path at its speeds with its stops 405.0 s. He stands 282.6 s; the layout's stops come to 163 s. STATED from perform's code and the config: the rows of `performer.build.stays` (the play's length) and the looks on the way.
+- The side room: 31.9 s where the layout has 10 s. The idol: 26.7 s where it has 10 s; 0.54 m from S12b's camera, within 15 degrees of its line for 0.4 s. Both have rows of the stays.
+- The escape: its three stops (2 s at the round door, 3 s into the boat, 6 s for the last look back) are not stood; he does not stand once in the escape. He looks back from the boat from about tick 37,800 to the end.
+
 ### Asks
 
 1. `floorAt`'s index: build it with an every-ask check, or leave it?
-2. The ten places of 4c: one note (n2580, point 6, has it so).
+2. The ten places of 4c: one note (n2580, point 6, and n2590, point 2, have it so).
+3. The five places: which of them I mail to perform_builder, if any; and the lead's word on place 3 (the walker's place on the boat's deck, which moves every tick).
 
-### Note n2590 (5:14 PM MT; saved at `out/work/walk-note-143.md`), as it stands at this writing
+### Notes n2590 and n2600 (saved at `out/work/walk-note-143.md` and `walk-note-144.md`), as they stand at this writing
 
-- `f1691e6a` is in batch 31 (STATED by the lead).
-- The ten picks of 4c stand as working picks on this branch, words of rows only, until the lead's ruling. Not yet written into the rows at this commit.
-- The marks of the escape's two: creatures_builder adds the test from the numbers above; its questions are answered directly.
-- Its point 5, the five places where the walker's path, pace or stop differs most from the walk table or from a picture's camera: not yet measured at this commit; it goes by mail as one short list and into this file.
-- E15's plan stays stopped; nothing of it is taken up.
+- `f1691e6a` is in batch 31 (STATED by the lead). `af867e30` was pushed at 5:21 PM MT on the lead's word (n2600, point 1), after the push of 5:16 PM MT was stopped by the notice; the low line and the push are two steps from then on (n2600, point 3).
+- The ten picks of 4c: in the rows as words, above.
+- The marks of the escape's two: creatures_builder adds the test; its question of 5:16 PM MT was answered at 5:17 PM MT with copies of the probe and what it printed.
+- n2590, point 5, the five places: mailed at 5:28 PM MT and written above.
+- E15's plan stays stopped; nothing of it is taken up or planned.
+- No four has run on a head after `f1691e6a` (check 73) at this writing. On this commit, each alone: `npx tsc --noEmit` exit 0; five files of the walk's tests (`picks`, `cues`, `copy`, `unread`, `timing`: 48 passed); the take's probe. The walk's whole suite runs next, inside the four (check 74).
