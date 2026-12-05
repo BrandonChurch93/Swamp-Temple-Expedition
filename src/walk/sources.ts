@@ -76,6 +76,8 @@ export type WalkConfig = ShowcaseConfig & {
     stepLengthM: number;
     /** How far over the water's surface his eyes stand before his head has come up (./steps.ts). */
     headUnderBandM: number;
+    /** How long the walk keeps a ring the walker has left on the water, in seconds (./marks.ts). */
+    ringKeepSeconds: number;
     turn: { snapDegrees: number; smoothDegreesPerSecond: number };
     /** The walk's own numbers, each the build's starting number (config, walk.build). */
     build: WalkBuild;

@@ -18,7 +18,7 @@ import { areaOf, boundsOf, follow, routeAreas, slotAt, statesOf, walkedInto, typ
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing, risingOf } from './draw.ts';
 import { sinkingOf, swamp } from './sinking.ts';
-import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
+import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER, KIND } from '../logrun/words.ts';
 import { moveToward } from '../../walk/drive.ts';
 import { lowestBetween } from './way.ts';
@@ -1123,6 +1123,134 @@ describe('the blocks of the hall', () => {
     };
     expect(startFaults(early).some((f) => f.includes('names no fall'))).toBe(true);
     expect(fallFaults(early)).not.toEqual([]);
+  });
+
+  // What a block meets (the lead's note n2440 of Dec 4, 2026, point 5; the walk's row marked `cuesAtEvents`): the
+  // cue of a block that breaks on the floor, or of one that falls into water, at the tick it lands, from the place of contact.
+  const landCues = fallCues(world);
+  /** One tick of a fall watched in the hall: the escape's slot before and after it, and the cues of a block that lands given in it, each with who gave it. */
+  interface LandFrame { was: EscapeSlot; now: EscapeSlot; cues: { cue: string; from: string; p?: readonly number[] }[] }
+  /** A walker who rests at the hall's point while the blocks fall from a slot, and a second more: every tick of it. */
+  function landing(sys: System<EscapeSlot>, slot: EscapeSlot): LandFrame[] {
+    const w = sys === system ? world : makeWorld(sources, systems.map((s) => (s.name === UNIT ? (sys as System) : s)));
+    const room = rooms[roomAt(world, hall.id)];
+    let s = stateAt(hall.id, room.point, w);
+    s = { ...s, slots: { ...s.slots, [UNIT]: { ...slot, alongM: alongOf(way, room.point) } } } as unknown as WorldState;
+    const frames: LandFrame[] = [];
+    for (let i = 0; i < Math.round(seconds * hz) + hz; i += 1) {
+      const was = slotOf<EscapeSlot>(s, UNIT);
+      const stepped = stepState(w, s, stillInputs(w));
+      s = stepped.state;
+      frames.push({ was, now: slotOf<EscapeSlot>(s, UNIT), cues: stepped.events.flatMap((e) => (e.kind === 'cue' && Object.values(landCues).includes(e.cue) ? [{ cue: e.cue, from: e.from, ...(e.p ? { p: e.p } : {}) }] : [])) });
+    }
+    return frames;
+  }
+  /** The top of the sheet over a block's place with a slot, or nothing where no water stands there. */
+  const sheetOver = (slot: EscapeSlot, b: (typeof blocks)[number]): number => Math.max(-Infinity, ...waterOf(slot, world).filter((w) => w.shape.kind === 'box' && Math.abs(b.thing.solid.centre[0] - w.shape.centre[0]) <= w.shape.size[0] / 2 && Math.abs(b.thing.solid.centre[2] - w.shape.centre[2]) <= w.shape.size[2] / 2).map((w) => topOf(w.shape)));
+  /** Where the layout's travel of a block ends, and how high it stands with a slot. */
+  const endOf = (b: (typeof blocks)[number]): number => holeOver(b) + b.thing.solid.travel![1];
+  const heightOf = (slot: EscapeSlot, b: (typeof blocks)[number]): number => b.thing.solid.centre[1] + travelBy(slot, world, b)[1];
+  /** What is wrong with the cues of a watched fall: a cue of a block given by another than the escape, a block that gives none or more than one, the wrong one of the two, the wrong tick, or the wrong place. */
+  function landFaults(frames: LandFrame[], falling = true): string[] {
+    const faults: string[] = [];
+    const given = frames.flatMap((f, tick) => f.cues.map((c) => ({ ...c, tick })));
+    for (const c of given) if (c.from !== UNIT) faults.push(`${c.cue} was given by ${c.from} at tick ${c.tick}`);
+    const own = given.filter((c) => c.from === UNIT);
+    if (!falling) return own.length === 0 ? faults : [...faults, `${own.length} cues were given, and no block was falling`];
+    if (own.length !== blocks.length) faults.push(`${own.length} cues were given for ${blocks.length} blocks`);
+    for (const b of blocks) {
+      const end = endOf(b);
+      // Into water: the first tick after which it is not over a sheet that stands over the floor under it. On the floor: the tick its fall ends.
+      const wet = frames.findIndex((f) => sheetOver(f.now, b) > end && heightOf(f.now, b) <= sheetOver(f.now, b));
+      const dry = frames.findIndex((f) => f.now.fallen[f.now.fell.indexOf(b.thing.part)] === 1);
+      const want = wet >= 0 && wet <= dry ? { cue: landCues.water, tick: wet, y: sheetOver(frames[wet].now, b) } : { cue: landCues.floor, tick: dry, y: end };
+      const got = own.find((c) => c.tick === want.tick);
+      if (!got) { faults.push(`"${b.thing.name}": no cue at tick ${want.tick}, where it lands`); continue; }
+      if (got.cue !== want.cue) faults.push(`"${b.thing.name}": ${got.cue} at tick ${want.tick}, and it meets ${want.cue === landCues.water ? 'water' : 'the floor'}`);
+      const at = [b.thing.solid.centre[0] + b.thing.solid.travel![0], want.y, b.thing.solid.centre[2] + b.thing.solid.travel![2]];
+      if (got.p === undefined || got.p.some((v, k) => Math.abs(v - at[k]) > 1e-9)) faults.push(`"${b.thing.name}": its cue is heard from ${JSON.stringify(got.p)}, and it lands at ${JSON.stringify(at)}`);
+    }
+    return faults;
+  }
+  /** The slot of a walker who has come into the hall with a sheet standing so far over its floor, neither climbing nor made at once. */
+  const NO_CLIMB = { climbFromYM: 0, climbToYM: 0, climbTicks: 0, climbedTicks: 0 };
+  const flooded = (overM: number): EscapeSlot => ({ ...entered(), water: roomAt(world, hall.id), surfaceYM: rooms[roomAt(world, hall.id)].area.floor_y! + overM, ...NO_CLIMB });
+  const dryHall = (): EscapeSlot => ({ ...entered(), water: -1, surfaceYM: 0, riseMps: 0, ...NO_CLIMB });
+  it('takes the two cues of a block that lands from the sound list by their names, each a cue of the row the walk leaves to the escape at its own events: E06 and E07 of the note', () => {
+    expect(landCues).toEqual({ floor: 'E06', water: 'E07' });
+    const left = world.table.areas.flatMap((a) => a.mechanisms).filter((m) => m.cuesAtEvents);
+    expect(left.length).toBe(1);
+    for (const id of Object.values(landCues)) { expect(sources.cues.map((c) => c.id)).toContain(id); expect(left[0].cues).toContain(id); }
+    expect(sources.cues.find((c) => c.id === landCues.floor)!.name).toMatch(/floor/);
+    expect(sources.cues.find((c) => c.id === landCues.water)!.name).toMatch(/water/);
+  });
+  it('fails on a broken copy: a table whose row no longer leaves its cues to the escape, and a sound list without the cue', () => {
+    const unmarked = { ...world.table, areas: world.table.areas.map((a) => ({ ...a, mechanisms: a.mechanisms.map((m) => { const { cuesAtEvents: _mark, ...rest } = m; return rest; }) })) };
+    expect(() => fallCues({ sources, table: unmarked })).toThrow(/leaves/);
+    expect(() => fallCues({ sources: { ...sources, cues: sources.cues.filter((c) => c.id !== landCues.water) }, table: { ...world.table } })).toThrow(/no cue named/);
+  });
+  it('gives the cue of a block that breaks on the floor once, in the tick its fall ends, from where the layout\'s travel ends on the hall\'s floor, where no water stands over that floor; and none into water', () => {
+    for (const from of [dryHall(), flooded(-0.5)]) {
+      const frames = landing(system, from);
+      expect(landFaults(frames)).toEqual([]);
+      const given = frames.flatMap((f, tick) => f.cues.map((c) => ({ ...c, tick })));
+      expect(given.map((c) => c.cue)).toEqual(blocks.map(() => landCues.floor));
+      expect(given[0].tick).toBe(Math.round(seconds * hz) - 1);
+      expect(given[0].p![1]).toBeCloseTo(rooms[blocks[0].inRoom].area.floor_y!, 9);
+    }
+  });
+  it('gives the cue of a block that falls into water once, in the tick it goes from over the sheet to not over it, from the sheet\'s top there, where water stands over the floor; and none at the floor after it', () => {
+    for (const overM of [0.05, 0.4, 1]) {
+      const frames = landing(system, flooded(overM));
+      expect(landFaults(frames)).toEqual([]);
+      const given = frames.flatMap((f, tick) => f.cues.map((c) => ({ ...c, tick })));
+      expect(given.map((c) => c.cue)).toEqual(blocks.map(() => landCues.water));
+      const at = frames[given[0].tick];
+      expect(heightOf(at.was, blocks[0])).toBeGreaterThan(sheetOver(at.was, blocks[0]));
+      expect(heightOf(at.now, blocks[0])).toBeLessThanOrEqual(sheetOver(at.now, blocks[0]));
+      expect(given[0].p![1]).toBeCloseTo(sheetOver(at.now, blocks[0]), 9);
+      expect(given[0].tick).toBeLessThanOrEqual(Math.round(seconds * hz) - 1);
+    }
+    // A sheet that stands at the floor, or comes up with him as he comes in, is held to the same rule, whichever of the two the block then meets.
+    for (const from of [flooded(0), entered()]) expect(landFaults(landing(system, from))).toEqual([]);
+    // The deeper the water, the sooner it is met.
+    const tickOf = (overM: number): number => landing(system, flooded(overM)).findIndex((f) => f.cues.length > 0);
+    expect(tickOf(1)).toBeLessThan(tickOf(0.05));
+  });
+  it('gives none where the blocks lay fallen before the tick: a slot made at once in the hall, and one behind a set-back', () => {
+    expect(landFaults(landing(system, at(hall.id)), false)).toEqual([]);
+    expect(landFaults(landing(system, { ...flooded(0.4), fallen: entered().fallen.map(() => 1) }), false)).toEqual([]);
+    expect(fallCuesBetween(at(hall.id), at(hall.id), world)).toEqual([]);
+    expect(fallCuesBetween(at(states[0].id), at(states[0].id), world)).toEqual([]);
+  });
+  it('fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor\'s cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker\'s feet', { timeout: 300000 }, () => {
+    type Tick = Parameters<System<EscapeSlot>['step']>[1];
+    type At = Parameters<Tick['cue']>[1];
+    const own = Object.values(landCues);
+    const with_ = (cue: (id: string, p: At | undefined, was: EscapeSlot, now: EscapeSlot, tick: Tick) => void, after?: (was: EscapeSlot, now: EscapeSlot, tick: Tick) => void): System<EscapeSlot> => ({
+      ...system,
+      step(slot, tick) {
+        const held: [string, At | undefined][] = [];
+        const next = system.step(slot, { ...tick, cue: (id: string, p?: At) => { if (own.includes(id)) held.push([id, p]); else tick.cue(id, p); } } as Tick);
+        for (const [id, p] of held) cue(id, p, slot, next, tick);
+        after?.(slot, next, tick);
+        return next;
+      },
+    });
+    const none = with_(() => undefined);
+    expect(landFaults(landing(none, dryHall()))).not.toEqual([]);
+    expect(landFaults(landing(none, flooded(0.4)))).not.toEqual([]);
+    const atStart = with_(() => undefined, (was, _now, tick) => { if (was.fallen.some((f) => f === 0)) tick.cue(landCues.floor, [0, 0, 0]); });
+    expect(landFaults(landing(atStart, dryHall()))).not.toEqual([]);
+    const floorOnly = with_((_id, p, _was, _now, tick) => tick.cue(landCues.floor, p));
+    expect(landFaults(landing(floorOnly, dryHall()))).toEqual([]);
+    expect(landFaults(landing(floorOnly, flooded(0.4))).join()).toContain('and it meets water');
+    const both = with_((id, p, _was, _now, tick) => tick.cue(id, p), (was, now, tick) => { if (was.fallen.some((f) => f < 1) && now.fallen.every((f) => f === 1)) tick.cue(landCues.floor, [0, 0, 0]); });
+    expect(landFaults(landing(both, flooded(0.4))).join()).toContain('2 cues were given');
+    const every = with_((id, p, _was, _now, tick) => tick.cue(id, p), (was, now, tick) => { if (was.fallen.some((f) => f < 1) && now.fallen.some((f) => f < 1)) tick.cue(landCues.floor, [0, 0, 0]); });
+    expect(landFaults(landing(every, dryHall()))).not.toEqual([]);
+    const feet = with_((id, _p, _was, _now, tick) => tick.cue(id, [tick.walker.feet[0], tick.walker.feet[1], tick.walker.feet[2]]));
+    expect(landFaults(landing(feet, dryHall())).join()).toContain('is heard from');
   });
 });
 

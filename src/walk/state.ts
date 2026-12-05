@@ -5,11 +5,11 @@ import { Stream } from '../core/random.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
-import { walkerOnWater, WALKER_SLOT } from './marks.ts';
+import { ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
-import { floorUnder, headOf, headUnder, isStepCue, stepOf } from './steps.ts';
+import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, SetBackRow, StateRow, StepResult, Walker } from './types.ts';
@@ -169,6 +169,8 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   // The walk's own cues (./steps.ts): a step is counted against one step's length, and the head has come up over a band of the config.
   if (!(sources.config.walk.stepLengthM > 0)) throw new Error('The walk: walk.stepLengthM is no length, and a step of the walker is counted by it.');
   if (!(sources.config.walk.headUnderBandM >= 0)) throw new Error('The walk: walk.headUnderBandM is no length, and the head has come up from a water by it.');
+  // The rings he leaves on the water (./marks.ts) are kept for a time of the config.
+  if (!(sources.config.walk.ringKeepSeconds > 0)) throw new Error('The walk: walk.ringKeepSeconds is no time, and a ring of the walker leaves the state by it.');
   return { sources, table, systems, ground, tickSeconds: 1 / hz };
 }
 
@@ -607,7 +609,8 @@ export function makeState(world: World, seed: number, preset: string): WorldStat
   }
   // His mark on the water, where he is made standing in one (./marks.ts): he was put there, and moved nowhere.
   const mark = walker.waterYM === null ? null : walkerOnWater(world, walker, movingOf(world, { tick: 0, seed, preset, walker, slots }).flatMap((m) => m.moving.floors), null, EPS_M);
-  if (mark) slots = { ...slots, [WALKER_SLOT]: mark };
+  // He was put into the water: that is his first ring.
+  if (mark) slots = { ...slots, [WALKER_SLOT]: { mark, rings: ringsOf(world, undefined, 0, mark, ringBorn(mark, undefined, false, true)) } satisfies WalkerWater };
   return { tick: 0, seed, preset, walker, slots };
 }
 
@@ -840,20 +843,29 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   if (stoodAt) state = { ...state, walker: { ...state.walker, stoodAt } };
   // 6. His steps and his head against the water: the walk's own cues, from his body as he stands now (./steps.ts).
   // A set-back gives neither and begins both anew: its own cues sound, and he stands on the point.
+  let stepFell = false;
   if (!events.some((e) => e.kind === 'setBack')) {
     const at = state.walker;
+    stepFell = stepFalls(world, before.walker.trodM ?? 0, coveredM);
     const trod = stepOf(world, before.walker.trodM ?? 0, coveredM, { ground: underFoot?.ground, depthM: at.depthM, gait, at: at.table.at });
     if (trod.cue) events.push({ kind: 'cue', ...trod.cue, p: [at.feet[0], at.feet[1], at.feet[2]] });
     const head = headOf(world, before.walker.headUnder === true, at);
     if (head.cue) events.push({ kind: 'cue', ...head.cue, p: [at.head.p[0], at.head.p[1], at.head.p[2]] });
     state = { ...state, walker: { ...at, ...(trod.trodM > 0 ? { trodM: trod.trodM } : {}), ...(head.under ? { headUnder: true as const } : {}) } };
   }
-  // 7. His mark on the water (./marks.ts): the walk's own slot, there only while his body cuts a water's surface.
-  // It is read from him as he stands now and from his own moving in this tick; a set-back put him where he stands.
-  if (state.walker.waterYM !== null) {
+  // 7. His mark on the water and the rings he leaves behind (./marks.ts): the walk's own slot. The mark is there
+  // only while his body cuts a water's surface: it is read from him as he stands now and from his own moving in
+  // this tick; a set-back put him where he stands. A ring is born with a mark and leaves by its age alone, so the
+  // slot is there while he has a mark or a ring is left, and at no other tick.
+  const wasWater = before.slots[WALKER_SLOT] as WalkerWater | undefined;
+  if (state.walker.waterYM !== null || wasWater?.rings !== undefined) {
     const putBack = events.some((e) => e.kind === 'setBack');
-    const mark = walkerOnWater(world, state.walker, (putBack ? movingOf(world, state) : now).flatMap((m) => m.moving.floors), putBack ? null : [to[0] - from[0], to[1] - from[1]], EPS_M);
-    if (mark) state = { ...state, slots: { ...state.slots, [WALKER_SLOT]: mark } };
+    const mark = state.walker.waterYM === null ? null : walkerOnWater(world, state.walker, (putBack ? movingOf(world, state) : now).flatMap((m) => m.moving.floors), putBack ? null : [to[0] - from[0], to[1] - from[1]], EPS_M);
+    const rings = ringsOf(world, wasWater?.rings, tick, mark, ringBorn(mark, wasWater?.mark, stepFell, putBack));
+    if (mark || rings.length > 0) {
+      const water: WalkerWater = { ...(mark ? { mark } : {}), ...(rings.length > 0 ? { rings } : {}) };
+      state = { ...state, slots: { ...state.slots, [WALKER_SLOT]: water } };
+    }
   }
   return { state, events };
 }
