@@ -1102,6 +1102,16 @@ By the lead's note n2930, point 4 (the pier's broken top). In the pair of take 4
 - The torrents (n2940, point 5, the last of the list): OPEN, nothing built. MEASURED by code: `config/look.json` on `main` holds no surface of water that a made file could wear (its water is the one set of numbers under `water`, which the page draws as a level sheet; the surfaces' rows are stone, wood, bark, leaf and fungus). The round door's ruling (a surface `main` holds) gives a stone for a stone and a leaf for an orchid's leaf; it gives no surface for falling water, and a torrent in a stone's or a leaf's surface would be a wrong picture, not a first pass. Ask in the next mail: which surface a torrent wears.
 - This head has no four yet: the twelfth four is to run on it.
 
+## The gate's front stone: a cap course on each tier (n2940, point 5; n2990; Dec 5, 2026, 7:09 AM MT)
+
+- Why: in the pair of the round door and take 14 beside S05, above, our tiers ended in the same low courses they are built of; each tier of S05 ends in one flat course that stands over the wall under it and catches the light.
+- What changed (bake `ec71dd25`): `build` of `pipeline/blender/roots/build.py` reads a new key `cap` of a solid's numbers (an absent key leaves a solid as it was); the gate's shapes give it to the three tiers of each side, the top blocks and the wall above the lintel: the uppermost course 0.2 m high, up to its solid's face; the stones under it 0.06 m further back. No stone leaves its solid's box; no solid moves.
+- MEASURED: two bakes of the gate gave the same bytes for all 46 files of both sets. Against the set handed in before, 11 files differ in each set, and the tables: the 9 capped files, and the two jambs, in what grows in their joints alone (that growth is drawn by the count of stones laid before it: 295 stones now, 264 before). The growth over the tiers, the vines, the ferns, the leaves and the round door keep their bytes. The heart's set (86 of 86 files) and the hall's (110 of 110) keep theirs. The gate's full set: 227,838 triangles (223,113 before), the smaller 134,066 (133,247).
+- STATED, not yet seen: the roots and the moss over the tiers lie where they lay, by the solids' faces, so under a cap they now stand up to 0.06 m before the stone behind them. The look below is the first of it.
+- Local: the same 12 files, 112 passed (the gate's stone test holds each file to its box); `tsc` 0. No test changed. Handed in by `out/work/gate-stone/handin-cap.py`.
+- PAIR-PENDING-CAP: the pair at `gate.test` beside S05 that is drawn when the eleventh four has ended shows this cap course together with the roots' take 15; this line is replaced then.
+- This head has no four yet: the twelfth four is to run on it.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
