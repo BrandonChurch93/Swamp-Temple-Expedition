@@ -157,6 +157,8 @@
      ]
     ],
     "of": {
+     "cap": {"highM": 0.2, "backM": 0.06, "leastM": 0.12},
+     "capNote": "A cap course on each tier of the front (the lead's notes n2940 of Dec 5, 2026, 6:01 AM MT, point 5: the gate's front stone, and n2990; written 7:06 AM MT; why: in the pair of take 14 beside S05, seen by the builder, our tiers ended in the same low courses they are built of, where each tier of S05 ends in one flat course that stands over the wall under it and catches the light). cap.highM: the height of the uppermost course; cap.backM: how much further the stones under it stand back from the solid's face (the cap itself stands up to the face: no stone leaves its solid's box); cap.leastM: no course under the cap thinner than this. Read by build() of pipeline/blender/roots/build.py; an absent key leaves a solid as it was. The rows of the second tier and of the third tier, the top blocks and the wall above carry the same key. The build's starting numbers; nothing here is judged.",
      "rings": {
       "axis": 2,
       "sgn": 1,
@@ -209,6 +211,7 @@
      ]
     ],
     "of": {
+     "cap": {"highM": 0.2, "backM": 0.06, "leastM": 0.12},
      "rings": {
       "axis": 2,
       "sgn": 1,
@@ -235,6 +238,7 @@
    {
     "match": "^Temple front|^Top blocks|^Wall above",
     "of": {
+     "cap": {"highM": 0.2, "backM": 0.06, "leastM": 0.12},
      "wearM": 0.03,
      "chipShare01": 0.5,
      "brokenShare01": 0.3,

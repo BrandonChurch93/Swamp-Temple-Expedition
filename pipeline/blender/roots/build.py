@@ -292,6 +292,8 @@ def build():
         boxes = []
         for s_lo, s_hi in steps_of(s) if kind == 'vault' else [(lo, hi)]:
             rows = cuts(s_lo[course], s_hi[course], course_r, rng) if course_r else [s_lo[course], s_hi[course]]
+            if K.get('cap') and course == 1 and course_r:   # a cap course: the uppermost course is one of highM, whatever the courses under it came to (an absent key: the courses as they were cut)
+                rows = [r for r in rows[:-1] if r < s_hi[1] - K['cap']['highM'] - K['cap']['leastM']] + [s_hi[1] - K['cap']['highM'], s_hi[1]]
             for i in range(len(rows) - 1):
                 runs = cuts(s_lo[run], s_hi[run], run_r, rng, first=rng.uniform(run_r[0] * 0.5, run_r[1])) if run_r else ([s_lo[run], s_hi[run]] if run is not None else [None, None])
                 for j in range(len(runs) - 1):
@@ -320,6 +322,7 @@ def build():
         for b_lo, b_hi in boxes:
             if min(b_hi[a] - b_lo[a] for a in range(3)) < K.get('sliverM', ST['sliverM']): continue
             j = rng.uniform(*K.get('jointM', ST['jointM'])) / 2; proud = rng.uniform(*K.get('proudM', ST['proudM']))
+            if K.get('cap'): proud = 0.0 if b_hi[1] >= hi[1] - 1e-6 else min(proud, 0.0) - K['cap']['backM']   # the cap's stones stand up to the solid's face, those under it backM further back: the cap stands over them
             thin = ov.get('thin', min(range(3), key=lambda a: hi[a] - lo[a]))       # the solid's thin way: its face. A block stands back from it or up to it, never past the solid's box
             l2, h2 = list(b_lo), list(b_hi)
             for a in range(3):
