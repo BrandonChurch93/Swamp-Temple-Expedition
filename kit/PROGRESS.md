@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon: one status an hour?
-- Open step: batch 39 (`0a084af4`, holds batch 38, green by the tools' five): the lead's check and merge onto `main`; the disk's cure first.
+- Open step: batch 39 (`0a084af4`, holds batch 38, green by the tools' five): the lead's check and merge onto `main`.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -906,7 +906,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 84 MB free (MEASURED Dec 5, 6:06 AM MT), under `work.freeDiskGb`; the lead's to cure, next.
+- Disk: 1,254 MB free (MEASURED Dec 5, 6:22 AM MT), under `work.freeDiskGb`; no Blender on the lead's machine now.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -947,14 +947,14 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 8:05 AM MT, Dec 5 | `agent/core` | Note n2940: names its heads for batch 40; words over bright ground; darker letters; `boardwalk.look` pairs | `3d751fa9` green, for batch 40; `agent/core-state` `19c5cb44` |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 8:05 AM MT, Dec 5 | `agent/core` | Note n2940: names its heads for batch 40; words over bright ground; darker letters; `boardwalk.look` pairs | `3d751fa9` green, for batch 40; `agent/core-state` `ed4c74c9` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 8:05 AM MT, Dec 5 | `agent/walk` | Note n2940: four on side room take 10; ring head's eyes; toppled head; dressing; flooded room, side room | `2058a172` green, for batch 40; head `8ce78b7c` |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 8:05 AM MT, Dec 5 | `agent/tools` | Note n2940: lays batch 40 on `0a084af4`, nine heads in order, perform last | batch 39 green, `0a084af4`: the lead's check, then main; batch 40 laying |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:05 AM MT, Dec 5 | `agent/scenes-near` | Note n2940: plank and roots in the walker's view once batch 40 holds the look; landing; log run's logs | `d823f4cd` green, for batch 40 |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 8:05 AM MT, Dec 5 | `agent/scenes-far` | Note n2940: round door on a stone of main; gate's roots and front stone; pier's top; orchids; torrents | `577fe032` green, for batch 40; head `be89eb4c` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 8:05 AM MT, Dec 5 | `agent/hands` | Note n2940: the two reds the engine names; idol's lean, arm, shin; disc's stone; reach; hook's bail | `32d4e098` for batch 40, after look and engine; head `b18f0e64` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 8:05 AM MT, Dec 5 | `agent/creatures` | Note n2940: the alligator's head take nearest its sheet onto the rig; spider's legs and coat | `7d52c4b9` green, for batch 40; head `d9c55f1c` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 8:05 AM MT, Dec 5 | `agent/creatures` | Note n2940: the alligator's head take nearest its sheet onto the rig; spider's legs and coat | `7d52c4b9` green, for batch 40; head `e84230bd` |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:05 AM MT, Dec 5 | `agent/perform` | Note n2940: three asks ruled; ruling (5); the disc; its four on the head | head `0cfbae29`, last into batch 40; ten reds of other folders to show |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 8:05 AM MT, Dec 5 | `agent/look` | Quality team, note n2940: the vines' bark row; hall's floor patch; wet plank; rings and wakes; area 2a's fog row | `9de8d1ab` green, for batch 40 |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 8:05 AM MT, Dec 5 | `agent/hero` | Quality team, note n2940: the fallen heads wear the look's pale row; the crossing's fallen head; n2800's list | `32ee3cee` green, for batch 40 |
@@ -2249,6 +2249,11 @@ none
 - Dec 5, 2026, 6:12 AM MT: `hands_builder` (6:08 AM MT): head `b18f0e64` unchanged; the engine's two reds mended in it, green with `19c5cb44` merged, each alone; in work: colour sheets for idol and disc; no ask.
 - Dec 5, 2026, 6:17 AM MT: compaction, the two-hundred-and-eighty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of four steps, one mail kept, one commit pushed, the disk measured; side UNKNOWN.
 - Dec 5, 2026, 6:25 AM MT: compaction, the two-hundred-and-eighty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of three steps, one line pushed, the disk looked into, room made; side UNKNOWN.
+- Dec 5, 2026, 6:27 AM MT: `creatures_builder` (6:19 AM MT): alligator head take 14 laid, `e84230bd`; its four run until about 6:42 AM MT, no green head yet; one picture; no ask.
+- Dec 5, 2026, 6:27 AM MT: `engine_builder` (6:20 AM MT): batch 40 takes `agent/core-state` `ed4c74c9`, four not run; branch `3f8c21bd`; batch 39's two stills equal batch 38's, it says; no ask.
+- Dec 5, 2026, 6:27 AM MT: removed for room (004, rule 10): Blender's unpacked download under `.tools`, 1,128 MB; 67 double mail files hard-linked, 66 MB; 1,254 MB free.
+- Dec 5, 2026, 6:30 AM MT: compaction, the two-hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step, two mails kept, the disk line set, one push; side UNKNOWN.
+- Dec 5, 2026, 6:34 AM MT: `hero_second_builder` (6:30 AM MT): take 11 at `086f871a`, its four runs; asks: the crossing's drawing, S03, the head's size; two pictures.
 
 ## From planning (Dec 1, 2026)
 
