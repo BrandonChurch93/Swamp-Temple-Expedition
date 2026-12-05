@@ -2193,6 +2193,7 @@ none
 - Dec 5, 2026, 3:28 AM MT: `perform_builder` (2:44 AM MT): code `c3c2f6cd`, ten reds, others'; five asks: lantern while he reads, grip's end, webs, the crossing's stop, place 2; four pictures.
 - Dec 5, 2026, 3:28 AM MT: `hands_builder` (2:47 AM MT): `99ea395a` red by one test alone, green with the engine's 0.9; open: idol, disc's stone, reach, hook's bail; no ask; four pictures.
 - Dec 5, 2026, 3:28 AM MT: `scenes_far_builder` (2:49 AM MT): `6cf63fa7` green, named to tools; head `e0712fec`, no four; open: round door, gate's roots, pier's top; no ask; three pictures.
+- Dec 5, 2026, 3:31 AM MT: compaction, the two-hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: eighteen mails kept raw and logged, a commit pushed; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
