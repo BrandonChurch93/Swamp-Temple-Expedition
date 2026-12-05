@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 9,204 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 18,092 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 16's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 17's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -262,3 +262,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - He leaves his box by 0.8802 m at the most, as in take 15 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - Seen in a working look in the modelling program only: no frame of the page is drawn of this take yet.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 40,076 triangles and 2,235,448 bytes, the smaller set 25,971 triangles and 1,596,980 bytes.
+
+## Take 17 (Dec 5, 2026, 3:56 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `12d41a2b`; the same command as take 1.
+- On the lead's note n3043 of Dec 5, 2026, 3:31 PM MT (in its order: the skull's sockets and teeth, the open rib cage), for gap 2 of take 16 (`the skull has no sockets and no teeth cut into it, the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`).
+- The skull (`things.skeleton.skull`, see `take17Note`): finer `cuts`; `sharp` (a hollow's floor flat, its wall steep); a rim round each eye (`rim01`, `rimWide`); the eyes' and the nose's hollows each with a width across and a width up; the cheek fallen in under its bone (`hollow01`); the jaw's corners (`more`); `teeth`: each tooth a peg of its own, an upper row and a lower one, the dark line of the bite between.
+- The chest (`things.skeleton.body.cage`): the jacket's faces over the chest are left out (the body has 24 sides now, so that the opening is 45 degrees to each side); inside lie a dark bowl (the look's blue mask shuts its skin), the bones of the back, ten ribs to each side that fall as they go round, the lowest ending free, and the breastbone. The jacket's turned-back fronts and pockets stand further round (`body.front`). The ribs, the breastbone and the dark of `things.skeleton.face` are no longer built.
+- He leaves his box as in take 16 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM`). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 48,964 triangles and 2,571,636 bytes, the smaller set 27,067 triangles and 1,645,952 bytes.
