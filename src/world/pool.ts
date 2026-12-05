@@ -120,6 +120,9 @@ export function poolThrough(water: LookNumbers['water'], depthM: number): [numbe
 }
 
 /** The light that falls on a room's water: the shafts' cones and the daylight the room throws back, as the inside's rig has them at the sample. */
+/** What the surfaces know of how deep an eye sees into water: by it a thing under a water line loses its light on its own. */
+export interface UnderPass { uLookSee: { value: number } }
+
 export interface PoolLights { cones: readonly THREE.SpotLight[]; soft: THREE.HemisphereLight }
 
 /** The water of a room, drawn for one sample of the inside. */
@@ -202,8 +205,10 @@ export class RoomWater {
    * Draws the room's mirror and lays the water's sheets into the group for one sample; hands back what puts the
    * group as it was. The drawer's own sheets of the room's water are hidden for the sample. The group is turned
    * over at the water's line for the mirror alone, its lights with it, and stands as it stood when this returns.
+   * For the picture itself the surfaces lose no light of their own under the water's line (`pass`): the first
+   * sheet lays the water's hue and its loss on what stands under it, and the loss is not to be taken twice.
    */
-  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights): () => void {
+  begin(ctx: SampleContext, group: THREE.Object3D, room: WetRoom, lights: PoolLights, pass: UnderPass): () => void {
     const r = ctx.frame.renderer;
     const w = this.look.water;
     const hidden: THREE.Object3D[] = [];
@@ -270,7 +275,10 @@ export class RoomWater {
     const soft = lights.soft.visible ? lights.soft.intensity : 0;
     (u.uSoft.value as THREE.Vector3).set(lights.soft.color.r * soft, lights.soft.color.g * soft, lights.soft.color.b * soft);
     group.add(this.sheets);
+    const seen = pass.uLookSee.value;
+    pass.uLookSee.value = Number.MAX_SAFE_INTEGER;
     return () => {
+      pass.uLookSee.value = seen;
       group.remove(this.sheets);
       for (const o of hidden) o.visible = true;
     };

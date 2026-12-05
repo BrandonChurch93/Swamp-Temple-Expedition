@@ -843,6 +843,8 @@ export class OutsideLook implements DrawableScene {
   /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
   private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
+  /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
+  get under(): { uLookSee: { value: number } } { return this.into; }
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
   /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */

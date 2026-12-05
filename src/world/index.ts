@@ -300,7 +300,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const pooled = pool && ctx.camera.position.y > pool.waterY && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
         let dry = (): void => undefined;
         try {
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside);
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under);
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
