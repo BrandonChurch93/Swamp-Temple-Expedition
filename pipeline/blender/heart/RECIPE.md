@@ -90,3 +90,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`, `stone.wallRings`), on the branch `agent/scenes-far-bake` at `8d371ae2`. Run as the stone is run; every file but the ferns' and the seven runs' comes out the same bytes.
 - Ferns: `build_ferns` of `pipeline/blender/roots/build.py`: 11 rosettes of fronds, each frond a row of pointed leaflets left and right of its rib, beside the things `ferns.places` names, off the walker's way. One part of the dressing, in the surface `fern`.
 - Rings: five of 0.17 m pitch, 0.06 m deep, less green in them.
+
+## The ferns on the paving, take 2 (Dec 4, 2026, 6:48 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`), on the branch `agent/scenes-far-bake` at `4f7da92f`. Run as the stone is run; only `ferns-on-the-paving.glb` and the table change in each set.

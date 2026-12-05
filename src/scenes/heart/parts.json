@@ -800,7 +800,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8d371ae2",
+          "commit": "4f7da92f",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
