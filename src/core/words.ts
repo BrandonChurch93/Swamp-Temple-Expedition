@@ -18,6 +18,11 @@ export interface WordsNumbers extends LetterNumbers {
   shadowSpreadTimes: number;
   /** How far the stronger shadow comes in where what lies behind a line is as bright as the letters, 0 to 1; none of it where nothing lies behind. */
   strongerShare01: number;
+  /**
+   * At which ground the stronger shadow is in whole: the light behind a line as a share of the letters' own light,
+   * over 0 and up to 1. At 1 it is whole only where the ground is as bright as the letters.
+   */
+  strongerWholeAtGround01: number;
   /** The stronger shadow of the named fallback: how dark, and how many times over it is laid. */
   strongerStrength01: number;
   strongerSpreadTimes: number;
@@ -40,6 +45,7 @@ export interface WordsKeys {
   wordsShadowStrength01: number;
   wordsShadowSpreadTimes: number;
   wordsStrongerShadow01: number;
+  wordsStrongerShadowWholeAtGround01: number;
   wordsStrongerShadowStrength01: number;
   wordsStrongerShadowSpreadTimes: number;
   wordsStrongerShadowReachLetterHeights: number;
@@ -55,7 +61,7 @@ export interface WordsKeys {
 /**
  * The numbers of the words' look, from `engine`. The stronger shadow of the named fallback (messages.lookFallback:
  * the same letters with a stronger shadow, never a card) comes in by what lies behind a line (`strongerShareAt`):
- * its one key says how far, where the ground is as bright as the letters. `tickHz` is the fixed clock's.
+ * one key says how far, and one at which ground it is in whole. `tickHz` is the fixed clock's.
  */
 export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
   return {
@@ -63,6 +69,7 @@ export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
     shadowStrength01: e.wordsShadowStrength01,
     shadowSpreadTimes: e.wordsShadowSpreadTimes,
     strongerShare01: Math.min(1, Math.max(0, e.wordsStrongerShadow01)),
+    strongerWholeAtGround01: Math.min(1, Math.max(LEAST_WHOLE_AT, e.wordsStrongerShadowWholeAtGround01)),
     strongerStrength01: e.wordsStrongerShadowStrength01,
     strongerSpreadTimes: e.wordsStrongerShadowSpreadTimes,
     strongerSoftTimes: Math.max(0, e.wordsStrongerShadowSoftTimes),
@@ -77,19 +84,29 @@ export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
   };
 }
 
+/** A ground at which the stronger shadow is whole is a light, and so over nothing: a key at 0 or under is held to this. */
+const LEAST_WHOLE_AT = 1 / 4096;
+
 /** The eye's weights on the three colours of linear light. */
 const WEIGHTS: Vec3 = [0.2126, 0.7152, 0.0722];
 
+/** The light of a colour of linear light, as the eye weighs it: 0 for black, 1 for white. */
+export function lightOf(c: Vec3): number {
+  return WEIGHTS[0] * c[0] + WEIGHTS[1] * c[1] + WEIGHTS[2] * c[2];
+}
+
 /**
  * How far the stronger shadow is in at one place of a line: by the light of what lies behind it there, against
- * the light of the letters themselves. Nothing behind, none of it, and the shadow is the look's own; as bright
- * as the letters or brighter, all that the key allows. The shader of a line laid over a sample does the same sum.
+ * the light of the letters themselves. Nothing behind, none of it, and the shadow is the look's own; from the
+ * ground at which it is whole (`strongerWholeAtGround01` of the letters' light) upward, all that the key allows;
+ * between the two it grows evenly. The shader of a line laid over a sample does the same sum.
  */
-export function strongerShareAt(behind: Vec3, n: Pick<WordsNumbers, 'colour' | 'strongerShare01'>): number {
-  const light = (c: Vec3): number => WEIGHTS[0] * c[0] + WEIGHTS[1] * c[1] + WEIGHTS[2] * c[2];
-  const letters = light(n.colour);
+export function strongerShareAt(behind: Vec3, n: Pick<WordsNumbers, 'colour' | 'strongerShare01' | 'strongerWholeAtGround01'>): number {
+  const letters = lightOf(n.colour);
   if (!(letters > 0)) return 0;
-  return n.strongerShare01 * Math.min(1, Math.max(0, light(behind) / letters));
+  const whole = letters * n.strongerWholeAtGround01;
+  if (!(whole > 0)) return 0;
+  return n.strongerShare01 * Math.min(1, Math.max(0, lightOf(behind) / whole));
 }
 
 /**
@@ -168,7 +185,8 @@ uniform vec3 uColour;
 uniform vec3 uShadowColour;
 uniform float uShadow;
 uniform float uSpread;
-uniform float uStronger;      // how far the stronger shadow comes in where the ground is as bright as the letters
+uniform float uStronger;      // how far the stronger shadow comes in where it is in whole
+uniform float uStrongerWholeAt; // the ground at which it is whole, as a share of the letters' light
 uniform float uShadowStrong;
 uniform float uSpreadStrong;
 uniform float uSoftStrong;    // how many times over the wide part of the stronger shadow is laid
@@ -187,7 +205,8 @@ void main() {
   if (gl_FragCoord.z > before && (uOverM <= 0.0 || metres(gl_FragCoord.z) - metres(before) > uOverM)) discard;
   const vec3 weights = vec3(0.2126, 0.7152, 0.0722);
   float letters = dot(uColour, weights);
-  float share = letters > 0.0 ? uStronger * clamp(dot(texelFetch(tBelow, px, 0).rgb, weights) / letters, 0.0, 1.0) : 0.0;
+  float whole = letters * uStrongerWholeAt;
+  float share = whole > 0.0 ? uStronger * clamp(dot(texelFetch(tBelow, px, 0).rgb, weights) / whole, 0.0, 1.0) : 0.0;
   float near = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
   // The wide part: the letters softened further. It nears its darkest smoothly and is cut by no cap, so that it
   // falls off outward as a shadow that lies under the letters, and not as a line drawn round them.
@@ -271,6 +290,7 @@ export class WordsDrawer {
         uShadow: { value: numbers.shadowStrength01 },
         uSpread: { value: numbers.shadowSpreadTimes },
         uStronger: { value: numbers.strongerShare01 },
+        uStrongerWholeAt: { value: numbers.strongerWholeAtGround01 },
         uShadowStrong: { value: numbers.strongerStrength01 },
         uSpreadStrong: { value: numbers.strongerSpreadTimes },
         uSoftStrong: { value: numbers.strongerSoftTimes },

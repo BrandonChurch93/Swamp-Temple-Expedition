@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import { finalSize } from './page-config.ts';
 import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
-import { fadeOf, strongerShareAt, wordsNumbers } from './words.ts';
+import { fadeOf, lightOf, strongerShareAt, wordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -305,15 +305,44 @@ describe('the numbers of the words\' look', () => {
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 }, hz).strongerShare01).toBe(1);
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 }, hz).strongerShare01).toBe(0);
     // Before the dark there is none of the stronger shadow; it grows with the light behind the line; and where the
-    // ground is as bright as the letters, or brighter, it is all the key allows.
+    // ground is at the key's own share of the letters' light, or brighter, it is all the key allows.
     const grey = (v: number): [number, number, number] => [v, v, v];
     expect(strongerShareAt(grey(0), look)).toBe(0);
-    const shares = [0.05, 0.2, 0.5, 0.8].map((v) => strongerShareAt(grey(v), look));
+    // The eye's weights add up to one, so a grey's light is its number; the letters' own light is their colour's.
+    expect(lightOf(grey(1))).toBeCloseTo(1, 12);
+    const lettersLight = lightOf(look.colour);
+    // The ground at which the stronger shadow is whole is a key of its own: a share of the letters' light.
+    expect(look.strongerWholeAtGround01).toBe(e.wordsStrongerShadowWholeAtGround01);
+    expect(look.strongerWholeAtGround01).toBeGreaterThan(0);
+    expect(look.strongerWholeAtGround01).toBeLessThanOrEqual(1);
+    const edge = lettersLight * look.strongerWholeAtGround01;
+    const shares = [0.05, 0.2, 0.5, 0.8].map((share) => strongerShareAt(grey(edge * share), look));
     for (let i = 1; i < shares.length; i += 1) expect(shares[i]).toBeGreaterThan(shares[i - 1]);
     expect(shares[0]).toBeGreaterThan(0);
-    expect(strongerShareAt(look.colour, look)).toBeCloseTo(look.strongerShare01, 12);
+    // Under the edge it grows evenly: half the ground of the edge, half of what the key allows.
+    expect(strongerShareAt(grey(edge / 2), look)).toBeCloseTo(look.strongerShare01 / 2, 12);
+    // At the key's edge: a little under that ground the shadow is not yet whole, at it and over it it is.
+    const STEP = 1 / 255;
+    expect(strongerShareAt(grey(edge - STEP), look)).toBeLessThan(look.strongerShare01);
+    expect(strongerShareAt(grey(edge - STEP), look)).toBeGreaterThan(look.strongerShare01 * (1 - 2 * STEP / edge));
+    expect(strongerShareAt(grey(edge), look)).toBeCloseTo(look.strongerShare01, 12);
+    expect(strongerShareAt(grey(edge + STEP), look)).toBe(look.strongerShare01);
+    expect(strongerShareAt(look.colour, look)).toBe(look.strongerShare01);
     expect(strongerShareAt(grey(40), look)).toBe(look.strongerShare01);
-    expect(strongerShareAt(grey(1), { colour: look.colour, strongerShare01: 0 })).toBe(0);
+    // With the key at 1 the shadow is whole only where the ground is as bright as the letters, as before the key.
+    const before = wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 1 }, hz);
+    expect(before.strongerWholeAtGround01).toBe(1);
+    expect(strongerShareAt(look.colour, before)).toBeCloseTo(before.strongerShare01, 12);
+    expect(strongerShareAt(grey(lettersLight / 2), before)).toBeCloseTo(before.strongerShare01 / 2, 12);
+    expect(strongerShareAt(grey(edge), before)).toBeCloseTo(before.strongerShare01 * look.strongerWholeAtGround01, 12);
+    // A key past its ends is held to them: over 1 is 1; at 0 or under, the least ground that is a light.
+    expect(wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 7 }, hz).strongerWholeAtGround01).toBe(1);
+    const least = wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: -1 }, hz);
+    expect(least.strongerWholeAtGround01).toBeGreaterThan(0);
+    expect(least.strongerWholeAtGround01).toBe(wordsNumbers({ ...e, wordsStrongerShadowWholeAtGround01: 0 }, hz).strongerWholeAtGround01);
+    expect(strongerShareAt(grey(0), least)).toBe(0);
+    expect(strongerShareAt(grey(STEP), least)).toBe(least.strongerShare01);
+    expect(strongerShareAt(grey(1), { colour: look.colour, strongerShare01: 0, strongerWholeAtGround01: look.strongerWholeAtGround01 })).toBe(0);
     // An arm's length is the one the engine has for the desktop's hand; the fade's lengths are the keys', in ticks.
     expect(look.overM).toBe(e.desktopHandFarM);
     expect([look.fadeInTicks, look.fadeOutTicks]).toEqual([e.wordsFadeInSeconds * hz, e.wordsFadeOutSeconds * hz]);
