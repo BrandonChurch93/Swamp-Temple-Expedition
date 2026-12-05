@@ -177,7 +177,7 @@ function freePose(world: World, at: Vec3, q: Quat): Pose {
  * thing no more than `hands.build.reachM`, and for a thing of two hands both hands empty and that near. The hand
  * is drawn on its way to the nearest such thing, as far ahead of where the device has it as the device's hand has
  * come inside the taking distance: at the edge it is drawn where the device has it, and it has arrived when the
- * gap is half the reach or less, so that it neither starts nor ends in one tick. Arrived, it lies where it lies
+ * gap is half the reach or less, so that it neither starts nor ends in one tick; its turn runs ahead of its way. Arrived, it lies where it lies
  * at the tick he closes on a grip (a blade, a light), its palm at the grip's surface; at a plain thing its
  * middle stands half a hand's thickness off the nearest point of the thing's solid. Null where the key is off,
  * the hand is shut, holds a thing, or no such thing is that near: it is drawn where the device has it. The
@@ -232,7 +232,10 @@ export function reachOf(world: World, slot: HandsSlot, hand: HandName): Reach | 
   }
   const free = freePose(world, from, own);
   const share01 = gap <= 0 ? 1 : Math.min(1, (n.reachM - gap) / gap);
-  const q = between(free.q as unknown as Quat, arrived.q as unknown as Quat, share01);
+  // The turn runs ahead of the way, by the square of what is left of it: the hand has all but turned to the grip
+  // before it is there, and goes round it rather than past it; like the way, it neither starts nor ends in one tick.
+  const turn01 = 1 - (1 - share01) * (1 - share01);
+  const q = between(free.q as unknown as Quat, arrived.q as unknown as Quat, turn01);
   return {
     tool,
     share01,

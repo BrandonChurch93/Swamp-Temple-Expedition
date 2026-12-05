@@ -26,6 +26,8 @@ function middle(w: Walk, slot: HandsSlot, hand: Hand): Vec3 {
   const skin = skinPose(w.world, slot, hand);
   return less(skin.p, turnedBy([0, 0, buildOf(w.world).handSizeM[2] / 2], skin.q));
 }
+/** The angle of the turn from one turn to another, in radians. */
+const turnBetween = (a: readonly number[], b: readonly number[]): number => 2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3])));
 /** A slot with one hand changed. */
 const with_ = (slot: HandsSlot, hand: Hand, part: Partial<HandsSlot['hands'][Hand]>): HandsSlot => ({ ...slot, hands: { ...slot.hands, [hand]: { ...slot.hands[hand], ...part } } });
 
@@ -67,6 +69,7 @@ describe('the open hand near a thing that waits (a trial behind its key)', () =>
 
   it('with the key on, eases out to the thing by the reach alone, half shut as it arrives, its palm at the surface, while the state keeps the hand where the device has it', () => {
     let seen = 0;
+    let turned = 0;
     const kinds = new Set<string>();
     for (const tool of new Walk().world.table.tools) {
       const w = new Walk({ sources: withReach(true) });
@@ -134,6 +137,12 @@ describe('the open hand near a thing that waits (a trial behind its key)', () =>
           expect(apart(arrived.p, shut.p)).toBeLessThan(1e-9);
           for (const i of [0, 1, 2, 3]) expect(arrived.q[i]).toBeCloseTo(shut.q[i], 9);
           expect(curlOf(w.world, near, hand)).toBeCloseTo(curlOf(w.world, held, hand) / 2, 9);
+          // Half of the way there it has turned more than half of the turn to the grip: the turn runs ahead of the way.
+          const midway = atGap((n.reachM * 2) / 3);
+          expect((reachOf(w.world, midway, hand) as NonNullable<ReturnType<typeof reachOf>>).share01).toBeCloseTo(1 / 2, 9);
+          const whole = turnBetween(slot.hands[hand].pose.q, shut.q);
+          const left = turnBetween(skinPose(w.world, midway, hand).q, shut.q);
+          if (whole > 1e-6) { expect(left).toBeGreaterThan(0); expect(left).toBeLessThan(whole / 2 - 1e-6); turned += 1; }
         }
         // Shut, full, or the thing on him or gone: drawn where the device has it.
         expect(reachOf(w.world, with_(slot, hand, { closed: true }), hand)).toBe(null);
@@ -154,5 +163,6 @@ describe('the open hand near a thing that waits (a trial behind its key)', () =>
     expect(seen).toBeGreaterThan(0);
     expect(kinds.has('plain')).toBe(true);
     expect(kinds.size).toBeGreaterThan(1);
+    expect(turned).toBeGreaterThan(0);
   });
 });
