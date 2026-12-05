@@ -1823,6 +1823,29 @@ def build_door_corners():
         for sx, side in ((-1, 'left'), (1, 'right')):
             if row not in K['make']: facts['notMade'].append(f'{row} {side}'); continue
             rng = rng_for(f'doorCorners:{row}:{side}'); facts['corners'] += 1; facts['made'].append(f'{row} {side}')
+            if row == 'lower' and K.get('lowerClearM'):   # the lower corners held clear of the ways through the opening: no stone nearer the door's middle line than lowerClearM of its side
+                floor_y = ys[-1]; xk = math.sqrt(max(0.0, R * R - (c[1] - edge) ** 2)); x_in = K['lowerClearM'][side]; j = K['jointM'] / 2
+                top_of = lambda q: edge if q >= xk else c[1] - math.sqrt(R * R - q * q)   # under the door's round where the round is lower than lowerToM, level at lowerToM beside it
+                spans = [sp for sp in ((x_in, xk - j), (max(x_in, xk + j), x1)) if sp[1] - sp[0] >= K['lowerLeastM']]
+                for xa, xb in spans:
+                    proud = rng.uniform(*K['backM']); seed = rng.uniform(0, 100); grid = []
+                    for i in range(n + 1):
+                        q = xa + (xb - xa) * i / n; line = []
+                        for m in range(k + 1):
+                            x, y = c[0] + sx * q, floor_y + (top_of(q) - floor_y) * m / k; rim = i in (0, n) or m in (0, k)
+                            z = zf - proud - (K['edgeM'] if rim else 0.0) - K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed))))
+                            low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], OPEN[2])))
+                        grid.append(line)
+                    P = [v for line in grid for v in line]; idx = lambda i, m: i * (k + 1) + m   # the net runs outward from the middle line and up: on the right its faces are wound back so that they look to the walker
+                    F = [[idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)] for i in range(n) for m in range(k)]
+                    sh.add([v[0] for v in P], [f[::-1] for f in F] if sx > 0 else F, [v[1] for v in P], [v[2] for v in P])
+                    ring = [grid[i][0] for i in range(n + 1)] + [grid[n][m] for m in range(1, k + 1)] + [grid[i][k] for i in range(n - 1, -1, -1)] + [grid[0][m] for m in range(k - 1, 0, -1)]
+                    for e in range(len(ring)):
+                        a, b = ring[e], ring[(e + 1) % len(ring)]; back = lambda v: (v[0][0], v[0][1], zf - K['thickM']); far = (M['moss01'], M['wet01'], OPEN[2] * (1 - M['shut01']))
+                        Q = [a[0], b[0], back(b), back(a)]; uv = [a[1], b[1], (b[1][0], b[1][1] + K['thickM'] / K['tileM']), (a[1][0], a[1][1] + K['thickM'] / K['tileM'])]
+                        sh.add(Q, [[0, 1, 2, 3]] if sx < 0 else [[3, 2, 1, 0]], uv, [a[2], b[2], far, far])
+                    facts['stones'] += 1; facts.setdefault('lower', []).append({'side': side, 'fromX': round(sx * xa, 3), 'toX': round(sx * xb, 3), 'topM': [round(top_of(xa) - floor_y, 3), round(top_of(xb) - floor_y, 3)]})
+                continue
             runs = [((a0, aD), ((x1, abs(edge - c[1])), (x1, abs(ys[sy] - c[1])))), ((aD, math.pi / 2), ((x1, abs(ys[sy] - c[1])), (0.0, abs(ys[sy] - c[1]))))]   # in the corner's own quarter: x outward, y away from the door's middle
             for (aa, ab), (pa, pb) in runs:
                 proud = rng.uniform(*K['backM']); j = K['jointM'] / 2; seed = rng.uniform(0, 100); grid = []
@@ -2256,10 +2279,39 @@ def build_torrents():
                     if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)   # past the wall's face, no point comes nearer the way than wayClearM
                     row.append(((x, y, z), (z / K['tileM'], along / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
             top.append(ta); bot.append(ba)
-        for grid, sign in ((top, 1), (bot, -1)):
-            P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (k + 1) + m
-            F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(k)]
-            lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line])
+        TR = K.get('torn')   # take 6: the sheet torn into ribbons (S13 has torn white water): one body at the lip, apart the farther they fall, each on its own arc, thinner and whiter as it falls
+        sheets = [(top, bot, k)]
+        if TR:
+            tr = rng_for('torrents-torn:' + E['wall']); kr = max(2, TR['acrossSteps'] // coarse); nr = TR['ribbons']; sheets = []
+            for r in range(nr):
+                ur = -1 + 2 * (r + 0.5 + tr.uniform(-TR['jitter01'], TR['jitter01'])) / nr; prof_g = max(TR['least01'], max(0.0, 1 - ur * ur) ** K['roundPower'])
+                vr = v * (1 + tr.uniform(-TR['speed01'], TR['speed01'])); yr = y0 + h0 * TR['high01'] * tr.uniform(-1, 1) * prof_g; Tr = math.sqrt(2 * (yr - floor) / g); sd = tr.uniform(0, 100); rt, rb, alr, wasr = [], [], 0.0, None
+                for i in range(n + 1):
+                    s = i / n; tau = Tr * s; cx, cy = x0 + d * vr * tau, yr - 0.5 * g * tau * tau; L = math.hypot(vr, g * tau); nx, ny = d * g * tau / L, vr / L
+                    if wasr: alr += math.hypot(cx - wasr[0], cy - wasr[1])
+                    wasr = (cx, cy); half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; fill = lerp(1.05, TR['fill01'], min(1.0, s / TR['partS']))
+                    zc = z0 + ur * half + TR['wanderM'] * s * noise.noise(Vector((s * TR['wanderAlong'] + sd, sd, 5.0)))
+                    wr = half / nr * fill * (1 - TR['narrower01'] * s) * (1 + TR['uneven01'] * noise.noise(Vector((s * 3.0 + sd, 9.0, sd))))
+                    thin = (1 - TR['thinner01'] * s) * prof_g; up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
+                    for m in range(kr + 1):
+                        ul = -1 + 2 * m / kr; prof = max(0.0, 1 - ul * ul) ** 0.5; ug = ur + ul / nr; z = zc + ul * wr
+                        streak = K['streakM'] * noise.noise(Vector((ug * K['streaks'] + seed, s * K['streakAlong'], seed)))
+                        if RG: streak += RG['lumpM'] * s * noise.noise(Vector((ug * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))
+                        up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
+                        tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], TR['white01'] * s ** TR['whitePower'], (abs(ul) - FT['edge01']) / (1 - FT['edge01']) * min(1.0, s / TR['partS']), FT['crest'] * s * streak / K['streakM'])
+                                                            * (1 + FT['patch01'] * noise.noise(Vector((ug * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))
+                        for row, off in ((ta, up), (ba, -dn)):
+                            x, y = cx + nx * off, max(floor, cy + ny * off)
+                            if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)
+                            row.append(((x, y, z), (z / K['tileM'], alr / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+                    rt.append(ta); rb.append(ba)
+                sheets.append((rt, rb, kr))
+            facts['ribbons'] = facts.get('ribbons', 0) + nr
+        for g_top, g_bot, kk in sheets:
+            for grid, sign in ((g_top, 1), (g_bot, -1)):
+                P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
+                F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk)]
+                lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
             vj, a, vy = rng.uniform(*J['outMps']), math.radians(rng.uniform(-J['fanDeg'], J['fanDeg'])), rng.uniform(0, J['upMps'])
