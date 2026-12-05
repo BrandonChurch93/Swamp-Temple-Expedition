@@ -8,31 +8,31 @@
    "part": "gate.door-jamb-left",
    "file": "door-jamb-left.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 313,
-   "bytes": 19288,
-   "sha256": "b7536a28d0face4d1ebcae982e7fdc8f0b549dbccd2166e31f5fc2da5c18282e"
+   "bytes": 19276,
+   "sha256": "7ec2c189ee52d3aa28502c675f97dbcc67c37d71b7e4b984d754e9018265f061"
   },
   {
    "part": "gate.door-jamb-right",
    "file": "door-jamb-right.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 663,
-   "bytes": 40372,
-   "sha256": "dc67b8c248f039353a07e593aa73d07dea94d3ab7170ed454083d5f303ea75e0"
+   "bytes": 40360,
+   "sha256": "792fb505d4378520f46d2d162c930dfb6423926b15a3f7de3a6d640469c8b9f0"
   },
   {
    "part": "gate.door-lintel",
    "file": "door-lintel.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 256,
-   "bytes": 14784,
-   "sha256": "1c75f4c986b28e274b555612f87c12d9c0e7f34a2967abbf7a0f17e0ca8ca42e"
+   "bytes": 14772,
+   "sha256": "338014db4ca5d183cc10959445d774e311f0f2f3e98dce192cc3717de9b266bf"
   },
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2131,23 +2131,23 @@
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
+    "gate-front-stone",
     "hanging-root-curtain",
-    "pale-root-bark-of-the-temple-tree",
-    "wet-wall-block-stone"
+    "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 14000,
-   "bytes": 766728,
-   "sha256": "5f64adced1b28c15ac719e2eea051f814a83f7c7426d4bf6b27c32127586199d"
+   "bytes": 766724,
+   "sha256": "3000acc3370ca222f409efbbaddc1ffbac9a3a1d61b10d8b312e77c9e9d54af2"
   },
   {
    "part": "gate.round-stone-door",
    "file": "round-stone-door.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "round-door-stone"
    ],
    "triangles": 5120,
-   "bytes": 328792,
-   "sha256": "93729d2a45ed80627f84f7ea3e22ef525cf105892ff15abc69439264465b598a"
+   "bytes": 328780,
+   "sha256": "b16617608667cc606b78d02267663fdd9f13700ec127930b64088a910a4c9b37"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2164,91 +2164,91 @@
    "part": "gate.stone-in-the-corners-of-the-round-door-opening",
    "file": "stone-in-the-corners-of-the-round-door-opening.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 544,
-   "bytes": 42288,
-   "sha256": "c17fff831f72c4c461a1891810cb9af149a4645aed28f1be0d1da3bb8c1c5031"
+   "bytes": 42284,
+   "sha256": "30db5f97f9ad271122e73858c0c50fd62a64495b58fd1421e18891bdc9138cd8"
   },
   {
    "part": "gate.temple-front-base-tier-left",
    "file": "temple-front-base-tier-left.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 4485,
-   "bytes": 230452,
-   "sha256": "b9c4d46e3c6d2e3d8c08756e484fda7e0b437bc55647fafb21f18e5690e9a012"
+   "bytes": 230440,
+   "sha256": "c3bd8ae11d1a57a42a3db67b9f85e82a08018f76dbaaec601d96572241475ce7"
   },
   {
    "part": "gate.temple-front-base-tier-right",
    "file": "temple-front-base-tier-right.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 7571,
-   "bytes": 391152,
-   "sha256": "8294d4db32eba2664701cdc955f2d0507928a06050841936d0cfc783ece20829"
+   "bytes": 391140,
+   "sha256": "1c6dab2cf799b6a78235600aad4052a266b71f6490729a4b59a774dca49eac24"
   },
   {
    "part": "gate.temple-front-second-tier-left",
    "file": "temple-front-second-tier-left.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 4048,
-   "bytes": 199268,
-   "sha256": "c2d6606c39c72d0f330423a1a0d0cac7b00a19c14a3b55673f24ff79204db8e3"
+   "bytes": 199256,
+   "sha256": "31e332d647ad34172cd401b4abbfc3bbac2c549bc75528af52c7a26d8425ca64"
   },
   {
    "part": "gate.temple-front-second-tier-right",
    "file": "temple-front-second-tier-right.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 3413,
-   "bytes": 165728,
-   "sha256": "d494d455756dd78340441af3b32ce463e91a21dca53435a0e5ec9db0d8954cf4"
+   "bytes": 165716,
+   "sha256": "8d13eab75981b42f13735038c40a88d0c1f04f44f0b67920e8cbf00972660b85"
   },
   {
    "part": "gate.temple-front-third-tier-left",
    "file": "temple-front-third-tier-left.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 1818,
-   "bytes": 102612,
-   "sha256": "7c8ebc347231dc3a3a8b34304a6ec804f2a61e0dac6dd31e89fa774f4e057aa3"
+   "bytes": 102600,
+   "sha256": "08208e3d2021de1d17ecbe2b20db4051f0f998ca8621f1bd3a5c8aa2ecb74a67"
   },
   {
    "part": "gate.temple-front-third-tier-right",
    "file": "temple-front-third-tier-right.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 1704,
-   "bytes": 96548,
-   "sha256": "f401869c4cbbbc02b83a9329b883f35da0b2645492a5d95d3a6a49c78bbaa748"
+   "bytes": 96536,
+   "sha256": "6792fc943ead7f209853af2e86744817a6a080d50cf77b8af3fa0e5443d3b3bf"
   },
   {
    "part": "gate.top-blocks-left",
    "file": "top-blocks-left.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 1722,
-   "bytes": 98424,
-   "sha256": "9cf3c68a5c06535e98f1852960de9e711ab3660124574bec1b8dc7e3bc6a47f2"
+   "bytes": 98412,
+   "sha256": "fe6703b97a5bd48d841d031269c245113d112ba46182e0ea3be39f5ea1d9b383"
   },
   {
    "part": "gate.top-blocks-right",
    "file": "top-blocks-right.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 1722,
-   "bytes": 98420,
-   "sha256": "398347ab7268ad25792ba46ea1b64b440bdd1d761f42dd988bad35c14cbef422"
+   "bytes": 98408,
+   "sha256": "9e5dc3cc97571d16b0b94b3f3ba58496431bc75162af251b4139f7a3f28a9261"
   },
   {
    "part": "gate.trunk-in-the-fog-left-of-the-front",
@@ -2274,11 +2274,11 @@
    "part": "gate.wall-above-the-lintel",
    "file": "wall-above-the-lintel.glb",
    "materials": [
-    "wet-wall-block-stone"
+    "gate-front-stone"
    ],
    "triangles": 1236,
-   "bytes": 69532,
-   "sha256": "ce3faefb28cf730ea5618d52f070ffb6be0fe5f854000b055e5b6517219d5cb9"
+   "bytes": 69520,
+   "sha256": "699cd07cdf0c1241e5f5475392814efe89386ae4361f63f01c91b97390a6f84d"
   }
  ],
  "held": [],
