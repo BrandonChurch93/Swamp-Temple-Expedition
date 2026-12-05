@@ -728,8 +728,10 @@ export interface LyingLimits {
   /** The top of the bed under the water and the water's top, in metres, from the layout. */
   bedTop: number;
   water: number;
-  /** How far the stone's lowest point may stand off the bed's top, in metres. */
+  /** How far the stone's lowest point may lie under the bed's top, or miss the depth `underM`, in metres. */
   restM: number;
+  /** How far under the water's top the stone's lowest point lies, in metres: the head stands on the silt over the bed, which the water hides. */
+  underM: number;
   /** The points of the walker's path, and the least distance, seen from above, any point of the stone keeps from that line, in metres. */
   path: readonly (readonly number[])[];
   clearM: number;
@@ -777,7 +779,8 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, 
  * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the
  * head lies over by the data's tilt (the file's own upright line is lifted from flat by that much and no more);
  * the middle of its height stands over the middle of the layout's box, raised by the data's rise; the stone's
- * lowest point rests on the bed within `restM`, and the stone stands half out: its top over the water, its
+ * lowest point lies no lower than the bed's top and no higher than `underM` under the water (each within
+ * `restM`: it stands on the bed or on the silt over it, never over the water), and the stone stands half out: its top over the water, its
  * middle no deeper under it than a quarter of its own height; and no point of the stone comes nearer the
  * line of the walker's path, seen from above, than `clearM`.
  */
@@ -800,7 +803,7 @@ export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutS
   let reach: ReturnType<typeof posedReach>;
   try { reach = posedReach(thing, bytes, stone, limits.path); } catch (e) { return [...faults, (e as Error).message]; }
   if (reach.meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
-  if (Math.abs(reach.low - limits.bedTop) > limits.restM) faults.push(`the stone does not rest on the bed: its lowest point stands at ${reach.low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (reach.low < limits.bedTop - limits.restM || reach.low > limits.water - limits.underM + limits.restM) faults.push(`the stone does not rest on the bed or on the silt over it: its lowest point stands at ${reach.low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m, and the data keeps it ${limits.underM} m under the water.`);
   if (reach.high <= limits.water || (reach.low + reach.high) / 2 < limits.water - (reach.high - reach.low) / 4) faults.push(`the stone does not stand half out of the water: it reaches from ${reach.low.toFixed(3)} to ${reach.high.toFixed(3)} m, the water lies at ${limits.water.toFixed(3)} m.`);
   if (reach.fromPathM < limits.clearM) faults.push(`the stone comes within ${reach.fromPathM.toFixed(3)} m of the line of the walker's path: the data keeps it ${limits.clearM} m off.`);
   return faults;

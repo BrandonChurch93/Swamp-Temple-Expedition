@@ -2067,7 +2067,11 @@
   },
   "fallenRestM": {
    "v": 0.05,
-   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may stand off the top of the bed beside the causeway, in metres, at any tier (the tiers' skins differ by less)."
+   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may lie under the top of the bed beside the causeway, and how far it may miss the depth of fallenUnderM, in metres, at any tier (the tiers' skins differ by less)."
+  },
+  "fallenUnderM": {
+   "v": 0.35,
+   "note": "Starting number. The fallen heads, take 2 (the lead's note n2610 of Dec 4, 2026, point 5: the two fallen heads show as small dark lumps: their form and their size in the judged view). How far under the water's top the lowest point of a fallen head's stone lies, in metres: the head stands on the silt and on its own rubble over the bed, which the water hides and nothing draws (STATED), so that more of it stands out of the water, toward the unit's approved picture, and no gap shows between the stone and the water."
   },
   "fallenClearM": {
    "v": 3.0,
@@ -2075,10 +2079,10 @@
   },
   "fallenRiseM": {
    "v": [
-    0.481,
-    0.234
+    1.131,
+    0.884
    ],
-   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. Set by measure_fallen.py so that, at the tilt of fallenTiltDeg, the lowest point of the heaviest file's stone rests on the top of the bed beside the causeway: the head does not float. Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; a head of the layout's size resting on the bed reaches less (the script prints how much)."
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2; take 2 after the lead's note n2610, point 5). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. The rise that measure_fallen.py prints for the bed's top at the tilt of fallenTiltDeg (0.481 and 0.234), and with it what lifts the lowest point of the stone from the bed's top to fallenUnderM under the water (0.65 where the water lies 1.0 m over the bed). Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; with these numbers the left head's top stands at 0.77 of it and the right head's at 0.65 (0.52 and 0.40 in take 1); higher, the right head would leave the water."
   }
  },
  "sheet": {
