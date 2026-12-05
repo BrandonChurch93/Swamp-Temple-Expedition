@@ -182,3 +182,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - A tree whose shapes have no `mossFullToM` is made as before: the heart's set with the old shapes and the new script gave the same bytes, 82 of 82 files.
 - `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
 - The mask is measured by code from the file, by height over the paving and round the trunk; the numbers stand in the row of `ASSETS.md`.
+
+## The tree's roots, take 13: little moss on the roots (Dec 4, 2026, 10:16 PM MT)
+
+- `tree.roots.moss01` 0.3 (was 0.85) in `pipeline/blender/heart/stone-shapes.json` (see `take13Note`), on `agent/scenes-far-bake` at `a5efbbcd`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.

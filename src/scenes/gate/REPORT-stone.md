@@ -501,7 +501,16 @@ Bake `204b2ce9` on `agent/scenes-far-bake` (the script's `build_tree` and the he
 - How: with `mossFullToM` in the shapes the mask is a cover and no longer a sum of three parts: whole up to 2.5 m over the paving, nothing at 4.2 m, broken from the flare's top on into patches that two noises of 0.55 m and 0.22 m give (three quarters of the mask gone between two patches), green in a furrow only inside the cover. A tree without that key is made as before: MEASURED, the heart's set with the old shapes and the new script gave the same bytes, 82 of 82 files in both sets.
 - MEASURED: the same shape, triangles and lengths (trunk 33,376 triangles, 1,159,584 bytes; flare 5,376, 197,716 bytes); two files change in each set, the other 39 of 41 keep their bytes. Three bakes one after another (`models42`, `models43`, `models44`) gave the same bytes for every file of both sets; the trunk's tangents stay rounded to 2 places. The sums stand in the row of `ASSETS.md`.
 - Local: `npx tsc --noEmit -p .` 0; the heart's, the hall's, the words' and the parts' tests: 8 files, 105 passed.
+- The gate's and the hall's files with this script, MEASURED by a check bake each (`models-check15`, `models-check67`): 18 of 18 and 54 of 54 files the same bytes as handed in, in both sets.
 - PAIR-PENDING-12: the still at `heart.test` is drawn when the four on `69dcf326` has ended; the pair, what is seen, the three largest gaps and what I mend next follow here.
+
+## The heart's tree roots, take 13: little moss on the roots (n2620, point 3; Dec 4, 2026, 10:17 PM MT)
+
+Bake `a5efbbcd` on `agent/scenes-far-bake` (shapes only: `tree.roots.moss01` 0.3, was 0.85), handed in by `out/work/heart-stone/handin18.py`.
+
+- Why: my second gap of take 11's pair was that the roots read as flat bands of the trunk's own colour and not as cords apart from the bark. With take 12 the trunk's moss is a whole cover up to 2.5 m; roots that carry little moss lie over it as bare bark. The colour is the look's.
+- MEASURED in the handed-in file by code (`out/work/bark/moss.py`): the roots' moss mask has a mean of 0.12 to 0.18 at every height (0.43 to 0.51 before). The same shape, triangles (18,898; the smaller set 3,824) and lengths; one file changes in each set, the other 40 of 41 keep their bytes.
+- PAIR-PENDING-13: it is seen in the same still as take 12.
 
 ## Slips of this round
 
