@@ -45,6 +45,10 @@
     "shin01": [[0, 0.9], [0.07, 0.8], [0.5, 0.76], [0.9, 0.68], [0.96, 0.7], [1, 0.74]],
     "foot01": [[0, 0.74], [0.1, 0.66], [0.6, 0.52], [0.86, 0.4], [0.95, 0.26], [1, 0.1]]
   },
+  "thin": {
+    "note": "The thinner coat (a trial on the bake branch; the lead's note n2710, point 2: where a frame's time at the rough tier rises by more than a tenth, a thinner coat for the rough and the preview tier): what the flag --thin of build.py changes of the hairs, for a second file over the same skin, skeleton and material. legsAround and legsBetween: the bristles round a leg and the rounds between two rings, in the place of legs.hair's. bodyApartTimes: how many times further apart the body's bristles stand, along and round. wideTimes: how many times broader each hair is, so that the fewer still cover. The builder's starting numbers, by the time of a rough frame.",
+    "legsAround": 10, "legsBetween": 1, "bodyApartTimes": 2.0, "wideTimes": 1.8
+  },
   "tone": {
     "note": "The tone a point (a trial on the bake branch; T-E and S08: a dark animal whose hairs take the light at their tips): one float a point in an attribute of its own, as the alligator's file has it; the look multiplies it onto the surface's own colour, 1 the colour as it is. byKind: the number by the point's kind (the body's skin, a leg, a feeler, a jaw; the fangs and the eyes keep 1). hairRoot and hairTip: a hair is dark where it stands in the skin and paler at its tip. The builder's starting numbers, by the pair beside S08.",
     "attribute": "_TONE", "byKind": { "skin": 0.3, "leg": 0.32, "palp": 0.32, "jaw": 0.28 }, "hairRoot": 0.3, "hairTip": 0.95

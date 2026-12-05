@@ -35,6 +35,12 @@ HANG = BUILD['standLowerM']
 GROUND = -(STAND - HANG)
 MATERIAL = PR['material']['name']
 BD, JW, EY, PL, LG, SK, UVS, BEND = PR['body'], PR['jaws'], PR['eyes'], PR['palps'], PR['legs'], PR['skeleton'], PR['uv'], PR['bend']
+# --thin: the thinner coat (thin of proportions.json), for a file the rough and the preview tier may draw: fewer and broader hairs over the same skin,
+# the same skeleton and the same material, so that the two files differ in how fine they are and in nothing a tick sets.
+if '--thin' in ARGS:
+    TH = PR['thin']
+    LG['hair'].update(around=TH['legsAround'], between=TH['legsBetween'], wideRadii=LG['hair']['wideRadii'] * TH['wideTimes'])
+    BD['hair'].update(stepM=BD['hair']['stepM'] * TH['bodyApartTimes'], aroundM=BD['hair']['aroundM'] * TH['bodyApartTimes'], wideM=BD['hair']['wideM'] * TH['wideTimes'])
 TWO_PI = 2 * math.pi
 SIDES = (-1, 1)  # the left and the right of the animal, in the order of the rig
 ANGLES = BUILD['legAnglesDegrees']
