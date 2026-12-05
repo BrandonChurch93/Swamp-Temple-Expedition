@@ -923,7 +923,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 809 MB free (MEASURED Dec 5, 4:01 PM MT), under `work.freeDiskGb`.
+- Disk: 777 MB free (MEASURED Dec 5, 4:56 PM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -969,10 +969,10 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 5:30 PM MT, Dec 5 | `agent/tools` | Note n3043: batch 48 on `e21f2bac`; hook's value in a commit of its own | second laying `e21f2bac` green 3:23 PM MT (STATED); batch 47 `84f1e99e` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; bake `d56be9d8` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; pushes nothing that moves the take |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 5:30 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48, last |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 5:30 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 5:30 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48; `a7dcaba9` green (STATED); tip `464339fb` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 5:30 PM MT, Dec 5 | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 5:30 PM MT, Dec 5 | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
 
