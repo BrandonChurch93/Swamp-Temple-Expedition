@@ -489,6 +489,7 @@ def idol():
         lump = [(0, 0)] + [(r * math.cos(k / C['round'] * math.pi / 2), h * math.sin(k / C['round'] * math.pi / 2)) for k in range(C['round'])] + [(0, h)] if C.get('round') else [(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)]       # round: a lump, a dome of that many steps, in the place of a flat plate
         sh.lathe(lump, 'jade', A, Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz)))
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
+    skin = sh; sh = Shape() if N.get('oneStone') else sh                # one stone: the rings on the head's sides are no part of the melted skin; they are laid onto it after
     for side in (1, -1):
         mid = Vector((side * side_x, E['at'][0] * hy, E['at'][1] * hz))
         for r01 in E['radii01']:
@@ -498,8 +499,8 @@ def idol():
         sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'))
         for name in [n for n in ('arm', 'hand', 'thigh', 'shin', 'foot') if n in N]:
             L = N[name]; pts = [Vector((side * x * hx, y * hy, z * hz)) for x, y, z in L['path']]
-            sh.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'], taper=L.get('taper'))
-    ob = sh.mesh('idol'); O = N.get('oneStone')
+            skin.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'], taper=L.get('taper'))
+    ob = skin.mesh('idol'); O = N.get('oneStone')
     if O:                                                                 # one stone: the forms melted into one skin, softened, thinned, and fitted back to the box they stood in
         me = ob.data; was = [(min(v.co[i] for v in me.vertices), max(v.co[i] for v in me.vertices)) for i in range(3)]
         for m in list(ob.modifiers): ob.modifiers.remove(m)
@@ -518,6 +519,10 @@ def idol():
         att = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')   # the look's masks, as every shape's: no moss, not wet, open
         for d in att.data: d.color = (0, 0, 1, 1)
         me.color_attributes.active_color = att
+        cut = sh.mesh('idol-rings')                                      # the rings, laid onto the skin
+        for m in list(cut.modifiers): cut.modifiers.remove(m)
+        bpy.ops.object.select_all(action='DESELECT'); cut.select_set(True); ob.select_set(True); bpy.context.view_layer.objects.active = ob; bpy.ops.object.join()
+        for f in ob.data.polygons: f.use_smooth = True; f.material_index = 0
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=rad(66), island_margin=0.003); bpy.ops.object.mode_set(mode='OBJECT')
     lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):

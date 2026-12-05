@@ -1860,19 +1860,14 @@
   "arm": {
    "path": [
     [
-     0.46,
-     0.36,
+     0.56,
+     0.42,
      0.6
     ],
     [
-     0.68,
-     0.15,
-     0.37
-    ],
-    [
-     0.74,
-     -0.14,
-     0.05
+     0.7,
+     -0.16,
+     0.02
     ],
     [
      0.5,
@@ -1885,7 +1880,7 @@
    "sides": 16,
    "square": 4.0,
    "smooth": 0,
-   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded. After the view of the thirteenth form beside T-D (the picture's upper arm runs as one bar from the shoulder high on the back down and forward to the elbow, the built one dropped straight from under the head): the shoulder farther back and higher, the elbow farther out, so that the bar stands clear of the broader body.",
+   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded. After the view of the thirteenth form beside T-D (the picture's upper arm runs as one bar from the shoulder high on the back down and forward to the elbow, the built one dropped straight from under the head): the shoulder farther back and higher, the elbow farther out, so that the bar stands clear of the broader body. After the first view of the one stone beside T-D (the built arm stood off the side as the arm of a chair: out, down, forward; the picture's upper arm is one slab that slants from the shoulder high on the back straight down and forward to the elbow): the upper arm one straight run from the shoulder to the elbow, without the point between, and the shoulder farther out, so that the slab lies along the body's side.",
    "up": "z",
    "taper": [
     1.3,
@@ -2005,11 +2000,11 @@
    ]
   },
   "oneStone": {
-   "voxel01": 0.016,
-   "smoothTimes": 12,
+   "voxel01": 0.013,
+   "smoothTimes": 6,
    "smoothBy": 0.5,
    "triangles": 14000,
-   "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another."
+   "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another. After the first view of the one stone beside T-D (the seams were gone, but the legs stood as soft lumps and the rings on the head's sides had melted away): finer cells and half the softening, so that a limb keeps its planes; the rings on the head's sides are no part of the skin: they are laid onto it after, as they were."
   }
  }
 }
