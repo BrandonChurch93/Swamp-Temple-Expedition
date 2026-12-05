@@ -584,3 +584,14 @@ By code from the point colours of the rough files, each face's triangles as `fal
 Shown once that it fails on a broken copy: with `fallenTurnDeg` of the left head at 25 in place of 15 in a copy of `head.json` (take 7's turn) the test is red, "the head comes within 0.004 m of the box of \"Plinth of the far left head\": the data keeps it 0.1 m off every other thing's box"; with the data restored, 7 of 7 of the file and 63 of 63 of the sample's six files pass. Inside the test itself, each told apart: a head slid toward the nearest box, a head turned on by two of the scan's steps, a reach half as long, a turn past the scan's and a turn between its steps.
 
 The bound of a third has stood in `cover.test.ts` since `5785969d` (pushed before n2870 said that the test follows the look; named to the lead).
+
+### The four on `9e4f0a6d`, and `cover_fallen.py place` run to its end (written 2:34 AM MT, Dec 5)
+
+The four on `9e4f0a6dfe5f2402b1dbb3c80db7e1296562211c` (take 9 with the test of the gap and the turn's bounds), alone on the machine, clean tree, 1:56:14 to 2:28:18 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2174 tests passed, 1 expected fail, 2 skipped, 1866.06 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as on `7c50cd16`. The line above, \"The four has not run on the head that holds take 9\", is closed by this. This section and what follows it came after that head; the four has not run on them.
+
+`cover_fallen.py rough <measure> place`, an open line since take 6, ran to its end alone on the machine: 2:29:56 to 2:33:28 AM MT, exit 0, MEASURED. It changes no file. Of the places within `fallenReachM` that keep the gaps, at the turn as set, with the far face covered no more than `fallenCoverMost`, the picture's camera sees most of each fallen head's own face at:
+
+- left: 0.8 m toward the way and 1.6 m along z: 25,854 pixels of its own face, 0.313 of the far face covered, 0.463 m to the nearest box. Beside the place as set (0.6 and 1.3; its neighbour 0.6 and 1.4 reads 23,731 pixels and 0.228) that is 9 in 100 more of its face for a far face covered close under the bound.
+- right: 0.8 m toward the way and 1.0 m along z: 29,741 pixels, 0.313 covered, 0.174 m to the nearest box. The place as set (0.8 and 1.6) reads 28,793 pixels and 0.241: 3 in 100 fewer.
+
+So the places as set stand near the best the bounds allow, and no number is changed: a slide would win a few pixels of a face that the frame does not show for want of light, and would spend most of the bound of a third.
