@@ -325,8 +325,10 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     """The things beside the three (tools.py --things more: the two hooks, the stone disc, the idol): their files to where
     hands.build.toolModels names them, their rows into the folder's table and into src/hands/things.json. A thing
     the config names no file for is left out, and said. The other things, their sheets and their rows stay as the
-    tree has them. Under mapsByFile each file has a row for each material it wears. A hook's row names no sheet,
-    so the look draws its own surface on it by the material's name and lays no other thing's sheet on it. Where the
+    tree has them. Under mapsByFile each file has a row for each material it wears. The belt hook's rows name no sheet,
+    so the look draws its own surface on it by the material's name and lays no other thing's sheet on it; the post
+    hook's row names the sheet the bake made for it, under its file's name alone, since the lantern's sheet stands
+    under that material's name in maps. Where the
     bake made a colour sheet for a material (more.nodes.json, maps: the stone disc's, the idol's), the sheet goes
     into the folder, turned as the look reads it, and its row stands under maps and under the file's own name."""
     models = config['hands']['build'].get('toolModels') or {}
@@ -345,6 +347,7 @@ def more_in(tools, root, under, served, config, branch, commit, was):
         sheets.pop(table['maps'][material].get('colour'), None); del table['maps'][material]
     rows = [row for row in table['parts'] if row['thing'] not in MORE_FILES]
     for key in MORE_FILES:
+        for row in by_file.get(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), {}).values(): sheets.pop(row.get('colour'), None)       # a sheet a file had of its own goes with its row
         things['things'].pop(key, None); files.pop(key, None); record.pop(MORE_FILES[key], None); by_file.pop(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), None)
     for key, name in given.items():
         dst = os.path.join(under, models[key])
@@ -358,7 +361,7 @@ def more_in(tools, root, under, served, config, branch, commit, was):
         for m in seen['materials']:
             if m in made:
                 row = made[m]; sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
-                table['maps'][m] = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']), of=key)
+                if m not in table['maps']: table['maps'][m] = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']), of=key)       # a name another thing's sheet stands under keeps that sheet: this one stands under the file's own name alone
                 own[m] = {'colour': row['colour'], 'sizePx': row['sizePx'], 'bytes': {'colour': sheets[row['colour']]['bytes']}, 'of': key}
             else: own[m] = {'of': key}
         by_file[os.path.basename(models[key])] = own

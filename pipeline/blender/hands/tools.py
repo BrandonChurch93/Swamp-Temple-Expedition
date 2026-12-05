@@ -379,7 +379,8 @@ def belt_hook():
 
 def post_hook():
     """The hook on the mooring post, where the lantern hangs (the landing's picture, the lead's note n2560): a short
-    stout forged hook lying flat down the post's face, an eye with a nail at its top, its foot bent out and up. The
+    stout forged hook lying flat down the post's face, an eye with a nail at its top over a forged pad with two
+    rivets, its foot bent out and up as a J. The
     post's face is the box's inner end; out is +Y (the file's -z). The foot's lowest point lies as far out as the
     config hangs the lantern (hands.build.postHookOutM) and as high as the hole of the lantern's ring, so that the
     ring hangs in the crook."""
@@ -394,11 +395,16 @@ def post_hook():
     r = N['crook01'] * bz; rise = N['rise01'] * bz; lift = N['lift01'] * bz; span = yc - ys
     pts = [(ys, ze - er), (ys, zc + lift), (ys + N['footFrom01'] * span, zc + N['dip01'] * lift), (yc - 0.4 * r, zc), (yc + 0.4 * r, zc), (yc + r, zc + 0.35 * rise), (yc + 0.9 * r, zc + rise)]
     path = smooth_path([Vector((0, y, z)) for y, z in pts], N['smooth'])    # the middle of the short flat stretch stays where it is: the crook's lowest point
-    sh.tube(path, 'tin', thick, across, N['sides'], up=X, square=N['square'])
+    sh.tube(path, 'hookIron', thick, across, N['sides'], up=X, square=N['square'])
     ring = [Vector((er * math.cos(a), ys, ze + er * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
-    sh.tube(ring, 'tin', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
+    sh.tube(ring, 'hookIron', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
     nr = E['nail01'] * er; nh = E['nailHigh01'] * thick                    # the nail's head, through the eye into the wood
-    sh.lathe([(0, 0), (nr, 0), (nr, nh * 0.45), (nr * 0.62, nh * 0.9), (0, nh)], 'tin', E['around'], Vector((0, yf, ze)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
+    sh.lathe([(0, 0), (nr, 0), (nr, nh * 0.45), (nr * 0.62, nh * 0.9), (0, nh)], 'hookIron', E['around'], Vector((0, yf, ze)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
+    P = N['pad']; pt = P['thick01'] * thick; zp = ze - P['below01'] * er   # the pad: a forged plate on the post's face behind the eye and the shank's top, as the landing's picture has it
+    sh.tube([Vector((0, yf, zp)), Vector((0, yf + pt, zp))], 'hookIron', P['halfWide01'] * er, P['halfHigh01'] * er, P['sides'], up=Z, square=P['square'])
+    rr = P['rivet01'] * er                                                 # two rivets through the pad's lower corners
+    for side in (-1, 1):
+        sh.lathe([(0, 0), (rr, 0), (rr * 0.8, rr * 0.5), (0, rr * 0.7)], 'hookIron', E['around'], Vector((side * P['rivetAt01'][0] * er, yf + pt, ze - P['rivetAt01'][1] * er)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
     return sh.mesh('post-hook'), {'ringHoleTopM': round(hole, 6), 'barAxisM': round(zc, 6), 'barHalfM': round(thick, 6), 'barAcrossM': round(2 * across, 6), 'crookOutM': round(out_m, 6), 'eyeAtM': round(ze, 6), 'eyeRadiusM': round(er, 6), 'tipRiseM': round(rise, 6), 'crookM': round(r, 6)}
 
 # ---- the stone disc ------------------------------------------------------------------------------------------
@@ -531,16 +537,16 @@ def idol():
 
 def more(out):
     """The things beside the machete, its sheath and the lantern, each a file of its own beside one record: --things
-    more. The three are not made again by it. The two hooks have no sheet: each wears the look's own surface by its
-    material's name. With --sheets <folder> the stone disc and the idol get a colour sheet each, baked from the
+    more. The three are not made again by it. The belt's hook has no sheet: it wears the look's own surfaces by
+    their names. The post's hook wears the lantern's tin by its name and, with --sheets, a dark sheet of its own. With --sheets <folder> the stone disc and the idol get a colour sheet each, baked from the
     layers of wear of their swatches as the three tools' are: the pattern of the stone is the maker's, how dark it
     stands is the look's (the lead's note n2940, point 5: which stone)."""
     bh = belt_hook(); ph, bar = post_hook(); di, carved = disc(); ido, figure = idol()
     record = {'unit': 'hands', 'belt-hook': count(bh), 'post-hook': dict(count(ph), bar=bar), 'disc': dict(count(di), carved=carved), 'idol': dict(count(ido), figure=figure)}
     os.makedirs(out, exist_ok=True); sheet = flag('sheets')
-    if sheet: unwrap([di, ido])
+    if sheet: unwrap([di, ido, ph])
     for name, ob in (('belt-hook', bh), ('post-hook', ph), ('disc', di), ('idol', ido)): record[name]['bytes'] = write([ob], os.path.join(out, name + '.glb'))
-    if sheet: record['maps'] = sheets([di, ido], sheet, worn_only=True)
+    if sheet: record['maps'] = sheets([di, ido, ph], sheet, worn_only=True)       # the post's hook too: a sheet of its own under its material's name (sheets.fileOf)
     json.dump(record, open(os.path.join(out, 'more.nodes.json'), 'w'), indent=1)
     print('MORE', json.dumps(record))
 
@@ -608,7 +614,7 @@ def sheets(objs, folder, worn_only=False):
             for l in list(b.inputs[name].links): nt.links.remove(l)
     for kind, (img, flat) in images.items():
         if flat: continue
-        name = T['materials'][kind]; file = name + '.colour.png'
+        name = T['materials'][kind]; file = S.get('fileOf', {}).get(kind, name) + '.colour.png'       # fileOf: a sheet that is not its material's own (the post's hook)
         img.filepath_raw = os.path.join(os.path.abspath(folder), file); img.file_format = 'PNG'; img.save()
         made[name] = {'colour': file, 'sizePx': img.size[0], 'bytes': {'colour': os.path.getsize(img.filepath_raw)}, 'wornBy': [o.name for o in objs if MATS[kind] in [k.material for k in o.material_slots]],
                       'reads': S['reads']}

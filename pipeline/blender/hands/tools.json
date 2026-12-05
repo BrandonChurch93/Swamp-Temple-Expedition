@@ -25,7 +25,8 @@
   "brass": "tool-brass",
   "copper": "tool-copper",
   "stone": "disc-stone-pitted-grey",
-  "jade": "idol-stone-mottled-green"
+  "jade": "idol-stone-mottled-green",
+  "hookIron": "lantern-tin"
  },
  "swatches": {
   "steel": {
@@ -749,6 +750,59 @@
      "detail": 2.0,
      "from": 0.7,
      "to": 0.76
+    }
+   ]
+  },
+  "hookIron": {
+   "note": "The mooring post's hook (the hands' ask B (b) of Dec 5, 2026, carried on by the lead's note n3030, point B: beside the landing's picture the built hook read pale in the lantern's own light, the picture's is dark forged iron, rust-brown). It wears the look's surface of the lantern's tin by that name and a colour sheet of its own under its file's name, far darker than the lantern's: black forge scale, dull brown rust in patches, a few paler specks. The builder's starting numbers.",
+   "colour": [
+    0.03,
+    0.026,
+    0.023
+   ],
+   "metal": 0.4,
+   "rough": 0.85,
+   "wear": [
+    {
+     "note": "black forge scale",
+     "colour": [
+      0.012,
+      0.011,
+      0.01
+     ],
+     "rough": 0.9,
+     "metal": 0.3,
+     "perMetre": 90.0,
+     "detail": 5.0,
+     "from": 0.5,
+     "to": 0.7
+    },
+    {
+     "note": "dull brown rust in patches",
+     "colour": [
+      0.07,
+      0.036,
+      0.022
+     ],
+     "rough": 0.95,
+     "metal": 0.05,
+     "perMetre": 45.0,
+     "detail": 7.0,
+     "from": 0.46,
+     "to": 0.66
+    },
+    {
+     "note": "paler specks of rust",
+     "colour": [
+      0.1,
+      0.055,
+      0.032
+     ],
+     "rough": 0.95,
+     "metal": 0.05,
+     "perMetre": 240.0,
+     "from": 0.63,
+     "to": 0.72
     }
    ]
   }
@@ -1531,7 +1585,8 @@
    "brass": 256,
    "copper": 256,
    "rust": 512,
-   "leather": 512
+   "leather": 512,
+   "hookIron": 256
   },
   "pxNote": "The side of each sheet in pixels, by the swatch that wears it.",
   "marginPx": 8,
@@ -1545,7 +1600,11 @@
   "plainNameNote": "What the look takes for a sheet's name (src/world/maps.ts, PLAIN_NAME): a plain file name of the table's own folder.",
   "bitsAChannel": 8,
   "handInMostBytes": 10000000,
-  "handInMostBytesNote": "The lead's ruling of 9:07 AM MT, Dec 3, 2026: no file over 10 MB comes to agent/hands from the bake."
+  "handInMostBytesNote": "The lead's ruling of 9:07 AM MT, Dec 3, 2026: no file over 10 MB comes to agent/hands from the bake.",
+  "fileOf": {
+   "hookIron": "post-hook-iron"
+  },
+  "fileOfNote": "A swatch whose sheet is not named by its material: the post's hook wears the name of the lantern's tin and a sheet of its own, so its sheet's file is named here and stands in the page's table under the hook's file alone (mapsByFile), never in the place of the lantern's."
  },
  "beltHook": {
   "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",
@@ -1605,7 +1664,7 @@
   }
  },
  "postHook": {
-  "note": "The hook on the mooring post, where the lantern hangs when the walker finds it (the landing's approved picture; the lead's note n2560 of Dec 4, 2026, 4:13 PM MT, point 2): a short stout forged hook of rusted iron lying flat down the post's face, an eye with a nail through it at its top, its foot bent out and up. The file's origin is the middle of the box the config gives the hook (hands.build.postHookM: across, up, out from the post's side); the post's face is the box's inner end and out is the file's -z. The foot's lowest point lies hands.build.postHookOutM out from the face, where the config hangs the lantern, and as high as the hole of the lantern's ring (read from the lantern's own numbers here: the box's underside is the lantern's top), so that the ring hangs in the crook. Before this take it was a straight bar out of the post, as long as the box. The builder's starting numbers. On Dec 5, 2026 (the lead's notes n3030, point B, and n3040: the hands' ask B (a)): the bar rounder and stouter, as the landing's picture has the forged hook, and the hook wears the lantern's tin, the look's dark sooted grey, in the place of the rusted tin, which read as pale wood in the sun; it has no sheet, as before.",
+  "note": "The hook on the mooring post, where the lantern hangs when the walker finds it (the landing's approved picture; the lead's note n2560 of Dec 4, 2026, 4:13 PM MT, point 2): a short stout forged hook of rusted iron lying flat down the post's face, an eye with a nail through it at its top, its foot bent out and up. The file's origin is the middle of the box the config gives the hook (hands.build.postHookM: across, up, out from the post's side); the post's face is the box's inner end and out is the file's -z. The foot's lowest point lies hands.build.postHookOutM out from the face, where the config hangs the lantern, and as high as the hole of the lantern's ring (read from the lantern's own numbers here: the box's underside is the lantern's top), so that the ring hangs in the crook. Before this take it was a straight bar out of the post, as long as the box. The builder's starting numbers. On Dec 5, 2026 (the lead's notes n3030, point B, and n3040: the hands' ask B (a)): the bar rounder and stouter, as the landing's picture has the forged hook, and the hook wears the lantern's tin, the look's dark sooted grey, in the place of the rusted tin, which read as pale wood in the sun; it has no sheet, as before. The same day (the hands' ask B (b)): a colour sheet of the hook's own, dark forged iron by the swatch hookIron, in the place of the look's flat colour, which stood pale in the lantern's own light. The same day (the lead's note n3043, ask B (b)): a pad behind the eye, with two rivets.",
   "bar": {
    "thick01": 0.44,
    "across01": 0.5
@@ -1626,7 +1685,21 @@
    "nail01": 0.8,
    "nailHigh01": 3.2
   },
-  "numbersNote": "bar: half its thickness (out from the face) and half its breadth across, each of half the box across; on a box 0.02 m across a bar 7 mm thick and 13 mm broad, stout for a hook that carries a lantern. square: how square its section is. shank01: how high the eye's middle stands over the crook's lowest point; lift01: how high over that point the foot leaves the post's face; crook01: how far past that point the foot's end stands out; rise01: how high the foot's end turns up; each of the box out. footFrom01: where the foot's slope ends, of the way from the face to the crook; dip01: how high it is there, of lift01. eye: its radius, of the box across; how flat its wire is, of the bar's thickness; the nail's head: its radius of the eye's, its height of the bar's half thickness."
+  "numbersNote": "bar: half its thickness (out from the face) and half its breadth across, each of half the box across; on a box 0.02 m across a bar 7 mm thick and 13 mm broad, stout for a hook that carries a lantern. square: how square its section is. shank01: how high the eye's middle stands over the crook's lowest point; lift01: how high over that point the foot leaves the post's face; crook01: how far past that point the foot's end stands out; rise01: how high the foot's end turns up; each of the box out. footFrom01: where the foot's slope ends, of the way from the face to the crook; dip01: how high it is there, of lift01. eye: its radius, of the box across; how flat its wire is, of the bar's thickness; the nail's head: its radius of the eye's, its height of the bar's half thickness.",
+  "pad": {
+   "note": "The pad (the lead's note n3043 of Dec 5, 2026, ask B (b): the hook's form as a J crook with a pad): a forged plate on the post's face behind the eye and the top of the shank, with a rivet through each lower corner. halfWide01, halfHigh01: half its breadth and half its height, of the eye's radius; below01: how far its middle lies under the eye's, of that radius; thick01: its thickness, of half the bar's; square: how square its outline is; rivet01: a rivet's radius, of the eye's; rivetAt01: where the rivets stand, [to each side, under the eye's middle], of the eye's radius. The builder's starting numbers.",
+   "halfWide01": 1.5,
+   "halfHigh01": 2.0,
+   "below01": 0.55,
+   "thick01": 0.5,
+   "square": 5,
+   "sides": 16,
+   "rivet01": 0.3,
+   "rivetAt01": [
+    0.95,
+    2.0
+   ]
+  }
  },
  "disc": {
   "note": "The stone disc (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey round). The thing's words in the plan: a carved stone disc with a centre boss, ripple rings and four pits; four lugs go into the four keyways of the round door; the approved picture has them on the face at the rim. Its size is its solid's in world/layout.json, found by the name the config gives the thing; lengths here are shares of the body's radius (01 of a radius), of the disc's height (01 of a height) or degrees. It wears the look's surface of the hall's wall blocks, a grey stone with no tint of its own: the nearest the look file holds to the approved picture's grey stone (the lead's note n2650 of Dec 4, 2026, point 5; before, the hall's carved floor stone, which read olive on the face and brown on the rim; the causeway heads' pitted stone was tried and read black with white patches); a surface of the disc's own, grey and pitted, would be the look's to add. The builder's starting numbers. Later the same night (the gaps named beside the picture T-C: the lugs crisp and tall against worn and low): the face nearer the top of the slab, so that a lug stands lower over it, and each lug broader with longer, softer slopes at its sides and its inner end. From Dec 5, 2026, it wears the look's own row for it, the pitted grey disc stone (the lead's note n2700, point 1; the row came with the look's head that its builder names green), in the place of the wet wall block stone: the name stands in the table of materials above.",
