@@ -411,3 +411,32 @@ The lead's note n2620, point 2: "the left a face in a net of roots". The left fa
 - From the judged camera the left head shows its side and its broken foot, not its face; S04's shows the face in three quarters.
 - Both fallen heads read dark, backlit; S04's are pale and lit. The stone's colour and the light are the look's.
 - The right head's record still holds stale words (not baked again).
+
+## n2680: the fallen heads take 5, slid along so that each covers a third of a far face or less (Dec 4, 9:50 PM MT on)
+
+The lead's note n2680: point 1, "each fallen head lies where the picture has it, as near as the boxes allow. Where the picture does not decide, the seen place holds (0.75 and 0.85)"; point 2, by code, from the picture's camera and from the walker's eyes at the two nearest standing places, "what share of each far head's face and of its plinth the fallen head covers. If one covers more than a third of a far head's face from S04's camera, slide it along until it does not, and say both numbers"; point 3, the offsets in `head.json` are the way and the layout's box stays unmoved.
+
+### What was built
+
+- `cover_fallen.py` (no `bpy`): the measure. It draws the far head, its plinth and the water's top into a frame of depths, the fallen head into a second one from the same camera, and counts the covered pixels. Its three numbers stand in `head.json`: `fallenCoverFaceDeg` 60, `fallenCoverEyeFovDeg` 100, `fallenCoverMost` 0.3333.
+- The place: `fallenAlongM` [0.9, 0.8] -> [1.3, 1.6]; `fallenReachM` 1.2 -> 1.8. `fallenOutM`, `fallenRiseM` and `fallenTiltDeg` stand. No file is baked; no point and no solid of the layout moves.
+
+### Measures
+
+- MEASURED by `cover_fallen.py`, the picture's camera, rough files. Before: left 0.387 of the far left head's face (9,273 of 23,977 pixels), 0.216 of its plinth; right 0.428 of the far right head's face (12,095 of 28,241), 0.566 of its plinth. After: left 0.317 (7,592 of 23,977), plinth 0.217; right 0.326 (9,197 of 28,241), plinth 0.488. With the preview files after: left 0.328 and 0.243; right 0.326 and 0.486.
+- From the walker's eyes (1.65 m over the deck) at the nearest standing place to each fallen head, looking at the far head: 0.000 of each face and of each plinth, before and after: from there the fallen head lies beside the far head, not before it.
+- The slide, left, share by place along z: 0.9: 0.387; 1.0: 0.368; 1.1: 0.351; 1.2: 0.334; 1.3: 0.317. Right: 0.8: 0.428; 1.0: 0.404; 1.2: 0.378; 1.4: 0.351; 1.5: 0.338; 1.6: 0.326. Toward the temple no place keeps 0.1 m from every other box (left from 0.8 m, right from 0.6 m, down to -2.4 m).
+- MEASURED by `measure_fallen.py`, rough tier: the left head stands out of its box by 1.692 m along the box's length, 1.756 m along its height, 1.278 m along its depth; it meets no other thing's box, the three nearest being `Far left head (wrapped in roots)` at 0.484 m, `Plinth of the far left head` at 0.517 m and `Causeway deck (paved way)` at 2.129 m; the nearest place the walker can stand is on the deck at x -0.9, z 7.867, from where it is 2.629 m off seen from above and 3.195 m from his eyes; its nearest point to the line of the path lies 3.529 m off. The right head stands out of its box by 1.686 m along the box's length, 1.357 m along its height, 1.151 m along its depth; it meets no other thing's box, the three nearest being `Plinth of the far right head` at 0.799 m, `Far right head (plain, brow band)` at 0.908 m and `Causeway deck (paved way)` at 2.244 m; the nearest place the walker can stand is on the deck at x 0.9, z 8.268, from where it is 2.744 m off seen from above and 3.230 m from his eyes; its nearest point to the line of the path lies 3.644 m off.
+- STATED: "face" is my own reading (the stone within 60 degrees of the front, below the band); the water counts as shut; nothing else of the area is drawn into the measure (no deck, kerb, near head or vines).
+
+### Lines that read against each other
+
+- n2680 point 1, "the seen place holds (0.75 and 0.85)", against point 2, "slide it along until it does not": at the slid place the picture's camera sees 0.64 of the left head over the water (0.74 before) and 0.66 of the right (0.85 before), since each lies further behind the near plinth and head of its side. Point 2 is taken; both named to the lead.
+
+### Open, said plainly
+
+- No test holds the bound of a third: `cover_fallen.py` is run by hand, and its numbers are set into `head.json` by hand.
+- The right fallen head still covers about half of the far right plinth's strip over the water (0.488).
+- STATED (my arithmetic from the layout's boxes, no script's): between the far head's outer edge and the near plinth's inner edge the picture's camera has a gap of about 1.1 m at the fallen head's depth, and the head is 2.5 m long: it cannot lie whole in sight and clear of the far face at the layout's turn. A turn of the dressed head about the upright (its long axis more toward the camera) is not tried.
+- The face of each fallen head still looks away from the camera (take 4's first gap).
+

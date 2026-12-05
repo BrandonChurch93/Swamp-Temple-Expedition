@@ -2176,7 +2176,7 @@
     -0.6,
     -0.8
    ],
-   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620 of Dec 4, 2026, point 1: the dressed shape may stand out of its box wherever it meets no path, step, plinth or other thing's box). How far the middle of a fallen head's height stands from the middle of its box of the layout along the world's x, in metres, counted outward, away from the middle of the walker's way (a number under 0 is toward the way): the head left of the walker's way, then the head right of it. With fallenAlongM. A standing head's size laid over the middle of the box reaches into the box of the far head and of its plinth on that side. measure_fallen.py tries every place within fallenReachM of the box's middle (steps of fallenOutStepM) at which the stone keeps fallenApartM from every other thing's box and fallenClearM from the line of the path, and prints those of which the camera of the unit's approved picture sees most over the water; the first is set whose least gap, taken with every point of both lighter files, is no less than fallenApartM (the left head: the second, since the first tried with every fallenSearchEvery-th point stood 0.094 m from the far head's box). No point and no solid of the layout moves: the box stays what the walk reads."
+   "note": "Starting number. The fallen heads, take 3 (the lead's note n2620 of Dec 4, 2026, point 1: the dressed shape may stand out of its box wherever it meets no path, step, plinth or other thing's box). How far the middle of a fallen head's height stands from the middle of its box of the layout along the world's x, in metres, counted outward, away from the middle of the walker's way (a number under 0 is toward the way): the head left of the walker's way, then the head right of it. With fallenAlongM. A standing head's size laid over the middle of the box reaches into the box of the far head and of its plinth on that side. measure_fallen.py tries every place within fallenReachM of the box's middle (steps of fallenOutStepM) at which the stone keeps fallenApartM from every other thing's box and fallenClearM from the line of the path, and prints those of which the camera of the unit's approved picture sees most over the water; the first is set whose least gap, taken with every point of both lighter files, is no less than fallenApartM (the left head: the second, since the first tried with every fallenSearchEvery-th point stood 0.094 m from the far head's box). No point and no solid of the layout moves: the box stays what the walk reads. Found so at take 3, with fallenReachM at 1.2; since take 5 fallenAlongM is slid further by cover_fallen.py (see its note), and this number stands."
   },
   "fallenOutStepM": {
    "v": 0.1,
@@ -2188,14 +2188,14 @@
   },
   "fallenAlongM": {
    "v": [
-    0.9,
-    0.8
+    1.3,
+    1.6
    ],
-   "note": "Starting number. The fallen heads, take 3. How far the middle of a fallen head's height stands from the middle of its box of the layout along the world's z, in metres: the head left of the walker's way, then the head right of it. Found with fallenOutM, by measure_fallen.py; see its note."
+   "note": "Starting number. The fallen heads, take 5 (the lead's note n2680 of Dec 4, 2026, points 1 to 3). How far the middle of a fallen head's height stands from the middle of its box of the layout along the world's z, in metres: the head left of the walker's way, then the head right of it. Take 3 found [0.9, 0.8] with fallenOutM, by measure_fallen.py; see its note. At that place the fallen head covered 0.387 (left) and 0.428 (right) of the face of the far head behind it, seen from the camera of the unit's approved picture: MEASURED by code on the rough files, the face being the far head's stone turned within 60 degrees of its front, from its foot to the lower edge of the headband. The lead's bound is a third. Each head is slid along z toward that camera, in steps of fallenOutStepM, to the first place where it covers a third or less: 1.3 (0.317) and 1.6 (0.326); every step keeps fallenApartM from every other thing's box and fallenClearM from the line of the path. No point and no solid of the layout moves."
   },
   "fallenReachM": {
-   "v": 1.2,
-   "note": "Starting number. The fallen heads, take 3. The furthest the middle of a fallen head's height may stand from the middle of its box of the layout, seen from above, in metres: so that the dressed head, larger than its box, still lies over it. measure_fallen.py tries the places within it."
+   "v": 1.8,
+   "note": "Starting number. The fallen heads, take 3; 1.8 since take 5 (1.2 before), so that the slide of fallenAlongM lies within it: the middles then stand 1.43 and 1.79 m from the middles of their boxes. The furthest the middle of a fallen head's height may stand from the middle of its box of the layout, seen from above, in metres. measure_fallen.py tries the places within it."
   },
   "fallenSearchEvery": {
    "v": 4,
@@ -2230,6 +2230,18 @@
     0.85
    ],
    "note": "Starting number. The fallen heads, take 4 (the lead's note n2620 of Dec 4, 2026, point 2: the left a face in a net of roots). The feet of the roots of a fallen head, in the place of rootFoot and its six numbers in their order: a fallen head lies broken off its plinth, so a root that comes to the foot, the break, runs on over nothing (0.0 m), does not swing aside (0 degrees) and does not fork there (a chance of 0.0); it goes in at the sill (fallenRootSillM). With rootFoot itself (0.3 m, 50 degrees, a sure fork) the second bake of this take had a fan of root forks standing out past the foot in the air, up to 0.25 m (seen in the judged view, rough tier). variants.py writes it over rootFoot in the data of a fallen head that lies in roots."
+  },
+  "fallenCoverFaceDeg": {
+   "v": 60.0,
+   "note": "Starting number. The measure of what a fallen head hides (cover_fallen.py; the lead's note n2680 of Dec 4, 2026, point 2). A triangle of a far head's stone counts to its face when its normal lies within this many degrees of the head's front, from the foot up to the lower edge of the headband. STATED: my own reading of 'face'; no line of the kit names one."
+  },
+  "fallenCoverEyeFovDeg": {
+   "v": 100.0,
+   "note": "Starting number. The measure of what a fallen head hides (cover_fallen.py). The upright angle of the frame drawn from the walker's eyes, in degrees: wide, so that the far head and its plinth lie whole in it from the nearest standing place. It is a measuring frame, no camera of the page."
+  },
+  "fallenCoverMost": {
+   "v": 0.3333,
+   "note": "Starting number. The lead's bound (note n2680 of Dec 4, 2026, point 2): the largest share of a far head's face that the fallen head before it may cover, seen from the camera of the unit's approved picture: a third. 'This is my call until I have looked at the pair myself; then it may move once.' cover_fallen.py prints the share; fallenAlongM is set by it."
   }
  },
  "sheet": {
