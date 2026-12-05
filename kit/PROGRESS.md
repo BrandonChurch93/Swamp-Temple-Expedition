@@ -224,7 +224,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2561/`: Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Judged View at the Rough Tier beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Middle Part at Its Own Size, Rough Tier, Its Builder Says, Working Frame, Unreviewed - 1480x600.
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2563/`: Swamp Temple Expedition - Drawn Reach, a Trial, the Landing from the Walker's Eyes at Tick 1340, Before beside with the Reach, Film Tier, Its Builder Says, Working Frame, Unreviewed - 3224x900.
 - Dec 4, 2026, 11:33 PM MT, for that minute's status: 24 working looks from seven builders, given unopened as copies; names in `out/work/share/s2591/shared.txt`; their faults not yet named by the lead.
-- Dec 5, 2026, 1:20 AM MT, for that minute's status: 46 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
+- Dec 5, 2026, 2:13 AM MT, for that minute's status: 23 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
 
 ## Clock
 
@@ -939,7 +939,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:04 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2840: lays batch 36 (perform alone); then look, near, far | `5afc56bb` green by its five on `agent/tools-batch35`: the lead's check, then main |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690 to n2910: the causeway's vines, take 88; plank and roots | `409f8d80` green on `agent/scenes-near-logrun` by its four, named to tools; take 88 bakes |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `e2137be0` green, named to tools; head `514174ea` under its four |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `514174ea` green; head `6cf63fa7` under its four |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2860: the reach trial eased in; the disc's stone; the idol | `8c15fe69` in batch 35; head `fb99f249` under its four |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/creatures` | Notes n2650 to n2900: fur take 7, tone take 2, a thinner rough coat; legs: lead's look | `d695d957` green, in batch 35; head `db8e8076` red, mending |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 3:04 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green; `caaaba02` in batch 36; head `b1d5939c`, ten reds, others' |
@@ -2179,6 +2179,8 @@ none
 - Dec 5, 2026, 2:11 AM MT: `hands_builder` (1:51 AM MT): head `fb99f249` under its four to 2:03; `fd5d437c` red by one test alone, green with the engine's 0.9; no ask; one picture.
 - Dec 5, 2026, 2:11 AM MT: `perform_builder` (1:59 AM MT): head `b1d5939c`, ten reds, others'; the take moved from tick 27,386, sum `4e9b88c5`; asks again: the lantern while he reads; four pictures.
 - Dec 5, 2026, 2:11 AM MT: `scenes_near_builder` (2:02 AM MT): `409f8d80` green by its four on `agent/scenes-near-logrun`, vines take 87, named to tools; take 88 bakes; no ask; two pictures.
+- Dec 5, 2026, 2:13 AM MT: 23 pictures of nine mails (1:23 to 2:02 AM MT) given to Brandon unopened, as copies.
+- Dec 5, 2026, 2:13 AM MT: `scenes_far_builder` (2:12 AM MT): `514174ea` green; head `6cf63fa7` under its four; no ask; three pictures.
 
 ## From planning (Dec 1, 2026)
 
