@@ -1,0 +1,12 @@
+The causeway's thick vines, take 88, two pairs beside S04 (left: the approved picture; right: the still at the film tier), unmarked.
+Written Dec 5, 2026, 2:11 AM MT (clock). Nothing here is called finished: his eye judges.
+
+causeway-test-S04-and-vines-take-88-film.jpg (the judged view, views.causeway.test)
+- Seen: the loops differ now, a narrow deep one beside a wide shallow one; the heavy stems hang in wider curves and two of them cross low at the right.
+- Differs from the picture: the stems still read red-brown; the picture's vines are grey-brown. The band of leaves still ends in a nearly straight lower edge (only its lowest 0.4 m is in the frame). The vines stand as one flat curtain in one plane; the picture's hang at many depths. All about the vines is plain grey solids.
+- Mend next: the look's own row for the stems once main holds it; the row of the causeway's parts.json once main holds agent/hero's head. The stems stay thin (n2690 point 3).
+
+causeway-walkers-eyes-under-the-vines-S04-and-take-88-film.jpg (a working view, units.boardwalk.build.workingViews["causeway.vines.up"]; no judged view)
+- Seen: as in take 87: leaves over the whole view, lit yellow-green; the stems come up into them as dark lines at the lower edge.
+- Differs from the picture: the picture has no such view; it shows vines hanging from a tree's limbs against a bright sky, not a closed roof of leaves.
+- Mend next: nothing in this view before the lead's own look at it.
