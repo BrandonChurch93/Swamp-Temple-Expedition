@@ -5,12 +5,20 @@
       "id": "escape.flat-boat-waiting",
       "name": "Flat boat, waiting",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/escape/draw.ts"
-        ]
+          "public/models/escape/made/flat-boat-waiting.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/draw.ts",
+          "src/scenes/escape/made.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "dcb90899",
+          "path": "pipeline/blender/escape/stone.py"
+        }
       }
     },
     {
@@ -29,12 +37,20 @@
       "id": "escape.falling-blocks-in-the-hall",
       "name": "Falling blocks in the hall",
       "method": "Rooms that break",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/escape/draw.ts"
-        ]
+          "public/models/escape/made/falling-blocks-in-the-hall.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/draw.ts",
+          "src/scenes/escape/made.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "987df671",
+          "path": "pipeline/blender/escape/stone.py"
+        }
       }
     },
     {
