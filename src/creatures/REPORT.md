@@ -1,8 +1,24 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:53 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:11 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 1:11 PM MT, Dec 5: `1cc681d3` (the alligator with three materials) is green by my four, whole
+
+**The four, alone on `1cc681d3`, 12:42 to 1:10 PM MT, MEASURED** (3,033 MB free before them):
+- `npx tsc --noEmit -p .`: exit 0, no output.
+- `npm run build`: exit 0.
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1597.89s". No red by time in this run.
+- `npm run determinism`: exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81.
+
+The performer's whole take does not move by it, MEASURED by `tests/creatures/whole-take.test.ts` inside the four: 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696. This entry is text on top of that head; the four have not run on the commit that holds it.
+
+Mailed to the lead at 1:11 PM MT with three looks (the alligator at the pass beside S02; the spider in the fight from a scratch camera set back and from the walker's eyes, both beside S08) and one ask, the spider's knees; named to tools_builder in the same minute with its branch and the same ends. Slips 114 and 115 are said in that mail's file.
+
+**From engine_builder, 1:06 PM MT (data):** the still of S08's own view shows no spider down with no inputs; the set-back row at the fight is the walk's table; once it is there I name the preset and the tick that show the spider as S08 has it.
+
+**Open, by my own eye, the three largest gaps:** the spider's stance and the legs' joints (squat, one bend, no knee over the body); the spider's coat and feet (one length, a bristly rim, blunt feet); the alligator's head beside T-F (the brow a smooth dark cap, pale creases, the moss as large bars, the snout shorter and deeper) and its size and nearness at the pass beside S02.
 ## 12:53 PM MT, Dec 5: the four on `1cc681d3` still run; the spider's knees as an ask; slip 115
 
 **A heartbeat.** My four run alone on `1cc681d3` (the alligator with three materials) since 12:42:18 PM MT; tsc exit 0 and build exit 0 so far, the tests not ended. This entry is text on top of it, and the four have not run on the commit that holds it. A correction to the entry before this one: the reread after slip 114 was done at 12:37 PM MT by the state file's line, not at 12:38.
