@@ -8,7 +8,7 @@ The four on `b4f0a8d0` is red by `tests/scenes/hands-on-desk.test.ts` alone, as 
 
 ## Branch and commits
 
-- `agent/hands`; the four ran alone on `b4f0a8d0cf15ba4da4afdb5140eaa5139db6a20e`, 9:53:41 to 10:29:24 AM MT; this report's lines alone lie on top of it.
+- `agent/hands`; the four ran alone on `b4f0a8d0cf15ba4da4afdb5140eaa5139db6a20e`, 9:53:41 to 10:29:24 AM MT; this report's lines lie on top of it (`71e0a785`), and over them `3efd919f`, on which the four has not run (see After the four).
 - Over `33e7b3c4` it holds `1bdb212c` (the lantern's wire bail, a first form; the idol's twelfth form), `fce53db0` (the idol's hand lies on the knee; the disc's face lower, its lugs steeper) and a merge of main (`b4f0a8d0`, main `7ad3b2dc`: the kit's progress and clock texts alone).
 - The bake's scripts and tables lie on `agent/hands-bake` (`543c1033`, `bc236d6a`, `2a83f822`). No line of `config/` is changed. No kept frame and no kept sum is changed since `c21b72be`.
 
@@ -18,9 +18,17 @@ The four on `b4f0a8d0` is red by `tests/scenes/hands-on-desk.test.ts` alone, as 
 - `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.90 s, at 10:29 AM MT.
 - The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
 
+## After the four
+
+- `3efd919f` (pushed 10:41 AM MT; the bake's `0e449e3f`): the idol's stone in broader zones. Beside T-D the twelfth form's stone read as one even speckle of pale dots: the pale flecks are fewer and duller, the dark veins broader and stronger, the green in broader patches, the chalky grey skin in broad soft zones on the faces that look up; the hand's block is narrower and thicker. The row `hands.idol` in `src/hands/parts.json` no longer names a form's number in its text.
+- The four has not run on `3efd919f`. Measured on it: the whole take the same, byte for byte (10:40 AM MT); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0; `tests/hands` and `tests/tools/gate.test.mjs` 7 files, 29 tests green, 259.12 s (10:45 AM MT).
+- Its look, `out/look/hands-idol-left-quarter-film.png`, beside T-D: the pale dots are gone, dark veins show. Three largest gaps: (1) the form is still separate blocks, the hands square blocks beside the head, where T-D is one round mass with the forearm and hand as one bar onto the knee; no root holds it; (2) the pale zones lie on the sides as well as the tops and read tan in the heart's warm light, where T-D's chalky skin is grey and lies on the crown and shoulders; the green duller, the veins thinner and fewer, no brown earth in the hollows; (3) soft edges where T-D's planes meet crisply, and the ring on the head is raised where T-D's is cut in. This takes the place of the idol's line under The newest looks below.
+- A new look, `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take): the lantern on the post's hook as he looks down on it, beside the landing's picture. Three largest gaps: (1) the bail's top lies on the cap's top where the picture's stands tall; (2) the hook is a straight pale-brown bar that reads as wood where the picture's is a rusted iron hook bent up at its end, and the post is a pale box (the post is `scenes_near_builder`'s); (3) the tin is rust-orange and green where the picture's is a dark grey steel.
+- STATED by `engine_builder` at 10:42 AM MT: `71e0a785` merged onto its `fd3d85b3` in scratch, the emulator's test and the reading test green with the kept pair as it is.
+
 ## The whole take
 
-- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 9:47 AM MT). No tick moves.
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 10:40 AM MT, on `3efd919f`). No tick moves.
 
 ## What was built
 
