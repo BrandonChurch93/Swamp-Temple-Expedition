@@ -1,0 +1,12 @@
+The log run's stone, take 2, and its logs, take 13 (pipeline/blender/logrun/stone.py with stone-shapes.json; logs.py with logs-shapes.json; bake commit 8f4daa51). Written Dec 5, 2026, 8:31 AM MT (clock). The lead's note n2990 (Dec 5, 2026, 6:49 AM MT), point 4 b and c: "the stone toward S06", "the bark and the rope's turns darker".
+
+What the takes are (MEASURED where a number stands)
+- Stone take 2: numbers only, and the rings' places read from world/layout.json. Wall courses 0.7 to 0.95 m high (take 1: 0.3 to 0.5), blocks 0.8 to 1.5 m long; five ripple rings at four places on each wall, 0.024 m deep; point colours wetter and more open over the whole height. The 8 files 68,537 triangles, 3,042,648 bytes; the walls 28,069 and 28,635 triangles.
+- Logs take 13: numbers only. Bark, turns, knot and loose end fully wet and deep in their point colours. 6,008 triangles a log; the ropes' files unchanged.
+- Laid on agent/scenes-near-logrun at 35eaaf39; the head ff59f3c8 ran the four alone, 7:25:09 to 7:57:46, all 0 (202 files, 2149 tests passed).
+
+The pair: logrun-test-S06-and-stone-take-2-logs-take-13-film.jpg (film tier, 1360 x 765, view logrun.test, beside S06; under out/work/near/mail/, not in the repo).
+Seen: walls in about four courses of large blocks, darker than take 1; the floor dark; the bark dark brown; the rings faint and mostly behind the logs from this camera; the ropes' long run pale tan; a white far end; three white strips at the frame's lower edge.
+Differs from S06: the light is flat and even where S06 has a dark passage with a shaft of light in haze (the look's; on main the look is an older one); the walls carry no moss, stain, fungi or roots and their rings are too faint; the rope is pale where S06's is dark and wet.
+What the white shapes are (the lead's note n2990, point 4 a): the three strips are the cut strips of gate.leafy-vines-and-hanging-roots-over-the-door, a stand-in of the unit gate, lying on the log run's floor under the view's camera in the view's state (MEASURED by a probe that is not in the repo); the white far end is the built file roots.webs-across-the-far-end of the hall of roots (STATED from its box).
+Mend next: stone take 3 and logs take 14, written in the two shapes files and not run (see README.md of pipeline/blender/logrun).
