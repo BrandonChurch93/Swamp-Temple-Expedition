@@ -403,6 +403,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
     q = np.clip(((co - g.lo[None, :]) / g.vox).round().astype(int), 0, np.array(g.n) - 1)
     patch = nz[q[:, 0], q[:, 1], q[:, 2]]
     up = np.clip((no[:, 2] - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0, 1)
+    if N.j.get("stone"):  # a stone floor or wall (variants.py): its top is walked and washed, so the moss keeps to joints, hollows and patches
+        up = up * N("stoneMossTop")
     mh = N("mossHigh")  # patches of moss on every face high on the head: how much, from which share of the height, on which share of the band's upright points
     mb = N("mossBreak")  # the edge of a patch is broken by a finer noise: its size in metres, and how far it moves the slow noise
     fine = noise3(g.F.shape, mb[0] / g.vox, np.random.default_rng(seed + 11))[q[:, 0], q[:, 1], q[:, 2]]
@@ -432,6 +434,8 @@ def skin_colour(N, g, lo, seed, height_name=None, sheet=False):
         along = np.clip((co[:, 2] - (top - run)) / (run * (1.0 - dv[2])), 0.0, 1.0) * (co[:, 2] < top)
         drips = np.maximum(drips, ds * rng.uniform(dv[1][0], dv[1][1]) * np.exp(-(da / w_k) ** 2) * along)
     wet = np.clip((N("wetBase") + streak + drips) * upright + N("wetInHollow") * (1.0 - open_), 0, 1)
+    if N.j.get("stone"):  # water stands and runs on the top of a stone floor or wall
+        wet = np.clip(wet + N("stoneWetTop") * np.clip(no[:, 2], 0.0, 1.0), 0, 1)
     marks = fine_hollow(N, lo, height_name) if height_name and "pitShade" in N.n else np.zeros(nv)  # the moss and the wet keep the shape's own measure; the blue alone knows the marks
     if sheet and "pitShadeUnderSheet" in N.n:
         marks = marks * N("pitShadeUnderSheet")  # where a height sheet goes with the file, the page darkens the marks by the sheet: the blue is turned down so that the two do not double
