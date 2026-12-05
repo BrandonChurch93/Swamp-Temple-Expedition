@@ -50,7 +50,14 @@ describe('npm run determinism -- --scene world, on the built page', () => {
       }
       expect(got.alone).toBe(fresh);
       expect(got.processes).toBe(1 + 3 * fresh);
-      expect(got.takeMade).toBe(1 + 3 * fresh);
+      // A draw made once more after a lost graphics context (the lead's note n2590, point 1; tools/lib/redraw-core.mjs)
+      // opens one process more and loads the take once more: the plan's count stands, each redraw is written down and
+      // names a draw of the plan, and no draw is named twice (a second loss on the same draw is red).
+      expect(Array.isArray(got.redraws)).toBe(true);
+      for (const redraw of got.redraws) expect(got.frames.find((frame) => frame.index === redraw.index).draws.some((d) => d.how === redraw.how && d.process === redraw.process)).toBe(true);
+      expect(new Set(got.redraws.map((redraw) => `${redraw.process} ${redraw.how} ${redraw.index}`)).size).toBe(got.redraws.length);
+      expect(got.processesOpened).toBe(1 + 3 * fresh + got.redraws.length);
+      expect(got.takeMade).toBe(1 + 3 * fresh + got.redraws.length);
       expect(got.take).toMatchObject({ preset: take.preset, seed: take.seed, frames: take.frames, inputs: take.inputs.length });
       expect(got.worldAsked.address).toEqual({ scene: WORLD_ADDRESS.scene });
       expect(got.worldAsked.world.drawn).toBe(true);
