@@ -1397,28 +1397,45 @@ def build_wall_growth():
         rows = [((c2[0] - O[0]) * Lw[0] + (c2[2] - O[2]) * Lw[2], (c2[0] - O[0]) * Tw[0] + (c2[2] - O[2]) * Tw[2] + h2[2], c2[1] + h2[1], c2[1] - h2[1], h2[0]) for c2, h2, l2, t2 in chain]   # each wall: its middle along, its face out, its top, its foot, its half length
         lo = max(a - h for a, d, top, bot, h in rows); hi = min(a + h for a, d, top, bot, h in rows)             # where every wall of the chain stands
         far = (pav['centre'][0] - O[0]) * Tw[0] + (pav['centre'][2] - O[2]) * Tw[2] + pav['size'][2] / 2          # the floor's far edge, out of the front
+        rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0]) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
+        over = G.get('floorOverM')                                                                                 # how far a root may run along the front past the chain's walls once it lies on the floor
         for _ in range(G['count']):
             r0 = rgs.uniform(*G['radiusM']); a0 = rgs.uniform(lo + G['insideM'], hi - G['insideM']); sv = rgs.uniform(0, 1000); drift = rgs.uniform(-G['driftM'], G['driftM']); back = rgs.uniform(*G['fromBackM'])
             ground = min(rgs.uniform(*G['groundM']), far - rows[-1][1] - r0); turn = rgs.uniform(-G['groundTurnM'], G['groundTurnM'])
             corners = [(rows[0][1] - back, rows[0][2])]                                                             # the root's way in the upright plane, out and up: over each top to its edge, down each face
-            for i, (a, d, top, bot, h) in enumerate(rows): corners += [(d, top), (d, rows[i + 1][2] if i + 1 < len(rows) else bot)]
-            corners.append((rows[-1][1] + ground, rows[-1][3])); total = sum(math.dist(p0, p1) for p0, p1 in zip(corners, corners[1:])) - ground; pts, radii = [], []; s = 0.0
+            for i, (a, d, top, bot, h) in enumerate(rows):
+                nxt = rows[i + 1][2] if i + 1 < len(rows) else bot
+                b = min(rgs.uniform(*G['bridgeM']), (top - nxt) * 0.45, ((rows[i + 1][1] - d) if i + 1 < len(rows) else ground) * 0.6) if G.get('bridgeM') else 0.0
+                corners += [(d, top), (d, nxt + b), (d + b, nxt)] if b > 0 else [(d, top), (d, nxt)]              # take 4: a root leaves the face above the step and comes slanting down onto it, as a root bridges an inner corner
+            corners.append((rows[-1][1] + ground, rows[-1][3])); total = sum(math.dist(p0, p1) for p0, p1 in zip(corners, corners[1:])) - ground; pts, radii = [], []; s = 0.0; lies = []; slant = False
             for j, (p0, p1) in enumerate(zip(corners, corners[1:])):
-                seg = math.dist(p0, p1); n = max(2, round(seg / G['stepM'])); flat = p0[1] == p1[1]; last = j == len(corners) - 2
-                for i in range(0 if flat else 1, n + 1):
+                seg = math.dist(p0, p1); n = max(2, round(seg / G['stepM'])); flat = p0[1] == p1[1]; last = j == len(corners) - 2; was = slant; slant = not flat and p0[0] != p1[0]
+                for i in range(0 if flat and not was else 1, n + 1):
                     tt = i / n; sn = s + seg * tt; onfloor = last and flat; tg = tt if onfloor else 0.0
                     r = r0 * (lerp(G['top01'], 1.0, tt) if j == 0 else lerp(1.0, G['foot01'], min(1.0, sn / total)) * lerp(1.0, G['tip01'], tg)); lift = r * G['proud01']
                     a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg
                     if not onfloor: a = max(lo + r, min(hi - r, a))
+                    elif over is not None: a = max(lo - over, min(hi + over, a))
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
-                    if flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7              # round the edge
+                    if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
+                    elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
                     pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r)
+                    if onfloor: lies.append((a, out, r))
                 s += seg
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False); facts['stout'] = facts.get('stout', 0) + 1
             facts['stoutLongestM'] = max(facts.get('stoutLongestM', 0.0), round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
+            for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
+                E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
+                ne = max(3, round(length / G['stepM'])); ep, er = [], []; w0 = noise.noise(Vector((sve, 0.0, 1.3)))
+                for i in range(ne + 1):
+                    t = i / ne; r = re * lerp(1.0, E['tip01'], t); a = a1 + side * t + (noise.noise(Vector((sve, length * t / G['windScaleM'], 1.3))) - w0) * G['windM']
+                    if over is not None: a = max(lo - over, min(hi + over, a))
+                    out = min(o1 + length * t * E['out01'], far - r); ep.append([O[0] + Lw[0] * a + Tw[0] * out, rows[-1][3] + r * G['proud01'], O[2] + Lw[2] * a + Tw[2] * out]); er.append(r)
+                if every > 1: keep = sorted(set(range(0, len(ep), every)) | {len(ep) - 1}); ep = [ep[i] for i in keep]; er = [er[i] for i in keep]
+                tube(sh_s, ep, er, ss, G['tileM'], both=True, tone=False); facts['stoutEnds'] = facts.get('stoutEnds', 0) + 1
     return facts
 
 def build_clasp_roots():
