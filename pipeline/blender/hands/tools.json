@@ -1757,90 +1757,90 @@
      0.1
     ],
     [
-     0.72,
+     0.7,
      0.58,
      0.5,
-     0.04
+     0.05
     ],
     [
-     0.87,
+     0.82,
      0.44,
      0.38,
-     -0.04
+     -0.02
     ],
     [
-     0.95,
+     0.88,
      0.26,
      0.24,
-     -0.12
+     -0.1
     ],
     [
-     0.98,
+     0.9,
      0.1,
      0.1,
      -0.16
     ]
    ],
-   "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round). After the view of the twelfth form beside T-D on Dec 5, 2026 (the lead's note n3030, point 4: the idol's mass; the built figure read as a bundle of bars with hollows between them, the picture's as one stone with its limbs cut on it): the body broader and deeper from the seat to the chest and its middle farther forward, so that it fills the lap between the knees and the hollows under the arms, and the thighs, the shins and the arms lie half sunk in it as a relief. After the second view of the one stone beside T-D (the built seat stood as a block with corners, the picture's is round as an egg): the rings rounder. After the fourth view of the one stone beside T-D (the lead's note n3040 of Dec 5, 2026, point 3; the built figure stood squat and upright, its head as high as its back): the back rises higher and rounder, one hunch that stands over the head and curves forward to it."
+   "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round). After the view of the twelfth form beside T-D on Dec 5, 2026 (the lead's note n3030, point 4: the idol's mass; the built figure read as a bundle of bars with hollows between them, the picture's as one stone with its limbs cut on it): the body broader and deeper from the seat to the chest and its middle farther forward, so that it fills the lap between the knees and the hollows under the arms, and the thighs, the shins and the arms lie half sunk in it as a relief. After the second view of the one stone beside T-D (the built seat stood as a block with corners, the picture's is round as an egg): the rings rounder. After the fourth view of the one stone beside T-D (the lead's note n3040 of Dec 5, 2026, point 3; the built figure stood squat and upright, its head as high as its back): the back rises higher and rounder, one hunch that stands over the head and curves forward to it. After the fifth view (the hunch stood over the head as a second block and buried the ears on the crown; T-D's head is the figure's top, its back as high nearly): the back as high as the crown and no higher."
   },
   "head": {
    "square": 3.2,
    "rings": [
     [
-     -0.14,
+     0.03,
      0.12,
      0.14,
      -0.6
     ],
     [
-     -0.08,
+     0.09,
      0.24,
      0.28,
      -0.62
     ],
     [
-     0.04,
+     0.21,
      0.31,
      0.34,
      -0.6
     ],
     [
-     0.18,
+     0.35,
      0.33,
      0.36,
      -0.58
     ],
     [
-     0.34,
+     0.51,
      0.335,
      0.37,
      -0.55
     ],
     [
-     0.5,
+     0.67,
      0.32,
      0.36,
      -0.48
     ],
     [
-     0.62,
+     0.79,
      0.27,
      0.3,
      -0.42
     ],
     [
-     0.68,
+     0.85,
      0.18,
      0.2,
      -0.38
     ]
    ],
-   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it."
+   "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22."
   },
   "cap": {
    "at": [
     -0.24,
-    0.58
+    0.75
    ],
    "radius01": 0.15,
    "high01": 0.14,
@@ -1851,7 +1851,7 @@
   "ear": {
    "at": [
     -0.52,
-    0.32
+    0.49
    ],
    "radii01": [
     0.15,
