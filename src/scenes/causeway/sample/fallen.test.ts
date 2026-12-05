@@ -131,7 +131,7 @@ describe('the fallen heads of the causeway: their files', () => {
 });
 
 describe('the fallen heads of the causeway: their places', () => {
-  it('lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed, half out of the water and clear of the walker\'s path, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker\'s way and a head in another head\'s box', () => {
+  it('lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker\'s path, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker\'s way and a head in another head\'s box', () => {
     const kinds = (sources.config.units as unknown as Record<string, { build: { kinds: { floors: string[]; waters: string[] } } }>)[UNIT].build.kinds;
     const top = (s: { centre: readonly number[]; size?: readonly number[] }): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
     const water = Math.min(...area.solids.filter((s) => kinds.waters.includes(s.kind)).map(top));
@@ -145,7 +145,7 @@ describe('the fallen heads of the causeway: their places', () => {
       const whole = fallenHead(sources, name);
       const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
       tilts.add(pose.tiltDeg);
-      const lim: LyingLimits = { ...pose, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), path, clearM: numberOf('fallenClearM') };
+      const lim: LyingLimits = { ...pose, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), underM: numberOf('fallenUnderM'), path, clearM: numberOf('fallenClearM') };
       expect(filesFaults(whole, sources), name).toEqual([]);
       expect(whole.part, name).toBe(partOf(UNIT, name));
       expect(has(filesFaults({ ...whole, files: { ...whole.files, [TIERS[0]]: 'no such file' } }, sources), /not the file the table has/), name).toBe(true);
@@ -160,6 +160,8 @@ describe('the fallen heads of the causeway: their places', () => {
         expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, tiltDeg: 0 }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] + 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - (lim.water - lim.underM - lim.bedTop) - 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, underM: lim.underM + 0.5 }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - 2.5, p[2]] } }), /half out of the water/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [way, p[1], p[2]] } }), /of the line of the walker's path/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [thing.pose.q[0] * 2, thing.pose.q[1] * 2, thing.pose.q[2] * 2, thing.pose.q[3] * 2] } }), /would scale/), `${name} ${t}`).toBe(true);

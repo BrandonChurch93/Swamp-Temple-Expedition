@@ -219,6 +219,36 @@
    ],
    "note": "Starting number. The side behind the ear is bare since v68: the lead ruled on Dec 3, 2026, 4:21 PM MT that there is no flap, since the sheet shows nothing there (how far it stands out is 0, which leaves the side bare and draws none of what follows). In v64 to v67 the cloth of the headband hung down behind the ear as a flap in low relief, a choice of the builder. From how many to how many metres behind the block's axis; from which to which share of the head's height; how far it stands out, in metres (0 leaves the side bare); how soft its edge; how far inside its edge a groove runs, the groove's width and depth, in metres; from which share of half the layout's width a side begins; a count of pleats across it. New in v64. Since v65 the flap stands lower and its groove is deeper: at 0.028 m the stone's side reached the plinth's edge (MEASURED on v64: x from -1.000 to 0.998 m) (before: [0.3, 0.64, 0.2, 0.745, 0.028, 0.02, 0.035, 0.022, 0.014, 0.6, 3]). (before v68: [0.3, 0.64, 0.2, 0.745, 0.012, 0.02, 0.035, 0.022, 0.02, 0.6, 3])"
   },
+  "flatDisc": {
+   "v": [
+    0,
+    0.81,
+    1.09,
+    0.95,
+    0.105,
+    2.6,
+    3,
+    0.03,
+    0.06
+   ],
+   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's headdress: a broad flat disc that lies on the band in the place of the upper band and the crown (form.py). Nine numbers: whether the head bears it (0 here: the sample head bears none; variants.py sets it by variantFlatDiscEach); its underside up the head (share of the height; the sheet's disc is about 0.31 of its head's height, here less, since the face's heights are the first sheet's and the band keeps its lower part under the disc); its half width and its half depth (shares of half the box's width and depth; the sheet's disc is about 1.28 times its face's width, here as wide as the box allows within fitToleranceM); its middle front to back (share of half the depth, toward the back); the power of its outline (2 a circle, more toward the block's corners); how many grooves run round its rim (three or four on the sheet); their depth and their width in metres."
+  },
+  "fringe": {
+   "v": [
+    0,
+    0.78,
+    0.24,
+    0.1,
+    0.042,
+    0.012,
+    0.1,
+    6,
+    71,
+    0.012,
+    0.06
+   ],
+   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's fringe: round rods of unlike length that hang from the band's lower edge over the brow, lying on the skin (form.py). Eleven numbers: how many rods (0 here: the sample head has none; variants.py sets it by variantFringeEach; about thirteen across the face on the sheet); how far across they reach (share of half the width); how far under the band's lower edge the longest and the shortest end (shares of the height; on the sheet they hang over brow and eyes to about the nose, of unlike length); a rod's radius in metres; how far its middle lies inside the skin, in metres; the most it steps back from the band's face where the skin under it falls away (the eye's hollow), in metres; into how many lengths a rod is laid along the skin; what is added to the seed for the chance stream of the rods' lengths (a stream of its own, so that no other draw of the head moves); how softly a rod joins the stone, in metres; and the pad of the box it is laid in, in metres."
+  },
   "bandJointWidthM": {
    "v": 0.032,
    "note": "Starting number."
@@ -1919,6 +1949,34 @@
    ],
    "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the size of the break off the band's lower edge (the third number of bandBreak) is multiplied."
   },
+  "variantFlatDiscEach": {
+   "v": [
+    1,
+    0,
+    0
+   ],
+   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. Whether the head bears the flat disc (the first number of flatDisc): the near right head alone, which the layout names for its flat disc and fringe (the lead's note n2610, point 5)."
+  },
+  "variantFringeEach": {
+   "v": [
+    13,
+    0,
+    0
+   ],
+   "note": "Starting number. One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right), as the other lists that end in Each. How many rods the head's fringe has (the first number of fringe): the near right head alone; about thirteen across the face, STATED from the sheet T-H by eye."
+  },
+  "variantDiscKeptTriangles": {
+   "v": 95000,
+   "note": "Starting number. A count: the triangles of the stone, at the heaviest tier, of another head that bears the flat disc or the fringe, in place of variantKeptTriangles. Dec 4, 2026, 7:38 PM MT, MEASURED: with 100000 the first bake of the near right head stopped, its stone holding 66,673 points in the file against stonePointsUnder 65536 (the disc's rim and the rods add seams to the stone's sheet)."
+  },
+  "discSeen": {
+   "v": [
+    0.95,
+    0.95,
+    0.08
+   ],
+   "note": "Starting number of a test (src/scenes/causeway/sample/others.test.ts): where a flat disc is looked for in a head's file and how wide it must stand. Three numbers: the height (share of the box's height), the least width of the stone there for a head that bears a disc (share of the box's width; a head without closes to a dome and stands narrower), and how far above and below that height the stone's points are taken, in metres."
+  },
   "plinthCourseM": {
    "v": 0.3,
    "note": "Starting number. The plinths of the causeway's heads (plinth.py; the lead's note n2500 of Dec 4, 2026, point 3). The height of one course of cut blocks, in metres, counted down from the plinth's top."
@@ -2067,7 +2125,11 @@
   },
   "fallenRestM": {
    "v": 0.05,
-   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may stand off the top of the bed beside the causeway, in metres, at any tier (the tiers' skins differ by less)."
+   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may lie under the top of the bed beside the causeway, and how far it may miss the depth of fallenUnderM, in metres, at any tier (the tiers' skins differ by less)."
+  },
+  "fallenUnderM": {
+   "v": 0.35,
+   "note": "Starting number. The fallen heads, take 2 (the lead's note n2610 of Dec 4, 2026, point 5: the two fallen heads show as small dark lumps: their form and their size in the judged view). How far under the water's top the lowest point of a fallen head's stone lies, in metres: the head stands on the silt and on its own rubble over the bed, which the water hides and nothing draws (STATED), so that more of it stands out of the water, toward the unit's approved picture, and no gap shows between the stone and the water."
   },
   "fallenClearM": {
    "v": 3.0,
@@ -2075,10 +2137,10 @@
   },
   "fallenRiseM": {
    "v": [
-    0.481,
-    0.234
+    1.131,
+    0.884
    ],
-   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. Set by measure_fallen.py so that, at the tilt of fallenTiltDeg, the lowest point of the heaviest file's stone rests on the top of the bed beside the causeway: the head does not float. Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; a head of the layout's size resting on the bed reaches less (the script prints how much)."
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2; take 2 after the lead's note n2610, point 5). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. The rise that measure_fallen.py prints for the bed's top at the tilt of fallenTiltDeg (0.481 and 0.234), and with it what lifts the lowest point of the stone from the bed's top to fallenUnderM under the water (0.65 where the water lies 1.0 m over the bed). Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; with these numbers the left head's top stands at 0.77 of it and the right head's at 0.65 (0.52 and 0.40 in take 1); higher, the right head would leave the water."
   }
  },
  "sheet": {
