@@ -31,3 +31,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
 
 - The torrents wear the look's `torrent-water` in every part (sheets, jets, foam and spray; they wore `bracket-fungus` and `pale-fungus`, stand-ins of main's look), and every point says by `_TINT` how far it is foam: 1 on the foam's domes and the drops, a share along a jet, and on a sheet at its lip, toward its foot, along its torn edges and on the crests of its streaks, in patches (`torrents.foamTint`). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.
+
+## The torrents, take 5 (Dec 5, 2026, 10:02 AM MT)
+
+- Why: in the still at `escape.test` beside S13 under the look's `torrent-water`, seen by the builder, each sheet read as one smooth mound and the drops as few large pale diamonds, where S13 has streaked sheets and fine spray. The streaks are deeper and closer (`streakM` 0.12 to 0.2, `streaks` 7 to 9) on a finer net that can carry them (`alongSteps` 20 to 28, `acrossSteps` 16 to 36); the drops are thinner, longer along their fall and more (`spray.radiusM` 0.006-0.016 to 0.004-0.011, `longer` 1.8 to 3.5; 1,480 drops, 920 before). The nearest drop to the way stays 0.45 m off it, 0.25 m clear of the body. Data only (`torrents` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
