@@ -394,11 +394,11 @@ def post_hook():
     r = N['crook01'] * bz; rise = N['rise01'] * bz; lift = N['lift01'] * bz; span = yc - ys
     pts = [(ys, ze - er), (ys, zc + lift), (ys + N['footFrom01'] * span, zc + N['dip01'] * lift), (yc - 0.4 * r, zc), (yc + 0.4 * r, zc), (yc + r, zc + 0.35 * rise), (yc + 0.9 * r, zc + rise)]
     path = smooth_path([Vector((0, y, z)) for y, z in pts], N['smooth'])    # the middle of the short flat stretch stays where it is: the crook's lowest point
-    sh.tube(path, 'rust', thick, across, N['sides'], up=X, square=N['square'])
+    sh.tube(path, 'tin', thick, across, N['sides'], up=X, square=N['square'])
     ring = [Vector((er * math.cos(a), ys, ze + er * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
-    sh.tube(ring, 'rust', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
+    sh.tube(ring, 'tin', thick, thick * E['flat01'], N['sides'], up=Y, closed_path=True, square=N['square'])       # the eye, flat on the face
     nr = E['nail01'] * er; nh = E['nailHigh01'] * thick                    # the nail's head, through the eye into the wood
-    sh.lathe([(0, 0), (nr, 0), (nr, nh * 0.45), (nr * 0.62, nh * 0.9), (0, nh)], 'rust', E['around'], Vector((0, yf, ze)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
+    sh.lathe([(0, 0), (nr, 0), (nr, nh * 0.45), (nr * 0.62, nh * 0.9), (0, nh)], 'tin', E['around'], Vector((0, yf, ze)), Matrix.Rotation(-math.pi / 2, 3, 'X'))
     return sh.mesh('post-hook'), {'ringHoleTopM': round(hole, 6), 'barAxisM': round(zc, 6), 'barHalfM': round(thick, 6), 'barAcrossM': round(2 * across, 6), 'crookOutM': round(out_m, 6), 'eyeAtM': round(ze, 6), 'eyeRadiusM': round(er, 6), 'tipRiseM': round(rise, 6), 'crookM': round(r, 6)}
 
 # ---- the stone disc ------------------------------------------------------------------------------------------
