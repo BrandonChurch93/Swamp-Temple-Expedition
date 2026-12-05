@@ -13,10 +13,10 @@ import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, partOf, thingOf } from '../area.ts';
-import { ROOT, drawn, sources, stateIn, wayStates } from '../../../tests/scenes/checks.ts';
+import { ROOT, drawn, sources, stateIn, wayStates, world } from '../../../tests/scenes/checks.ts';
 import { boundsOf, pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
 import { bake, carriedBy, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
-import { UNIT } from './system.ts';
+import { UNIT, doorOffset, type GateSlot } from './system.ts';
 import { pieces as vinePieces } from './vines.ts';
 import rows from './parts.json';
 
@@ -160,17 +160,22 @@ describe('the made stone of the gate', () => {
     }
   });
 
-  it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose, and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in', () => {
+  it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose (the round door alone where it has rolled to), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in', () => {
     expect(handedIn.length).toBe(bake.parts.length);
     const models = stoneOf(sources);
     expect(models.map((m) => m.part)).toEqual(handedIn.map((row) => row.part));
     const states = wayStates();
     expect(states.length).toBeGreaterThan(1);
+    // The round door is the one thing of the stone that moves: its file is drawn where the door has rolled to; every other file as it lies.
+    const doorPart = partOf(UNIT, thingOf(sources, UNIT, 'door').name);
     for (const state of states) {
-      const list = drawn(UNIT, stateIn(UNIT, state));
+      const at = stateIn(UNIT, state);
+      const list = drawn(UNIT, at);
       const files = new Set(models.map((m) => m.file));
-      expect(modelsOf(list).filter((m) => files.has(m.file)), state).toEqual(models);
-      expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part), state).toEqual([]);
+      expect(modelsOf(list).filter((m) => files.has(m.file) && m.part !== doorPart), state).toEqual(models.filter((m) => m.part !== doorPart));
+      expect(modelsOf(list).filter((m) => m.part === doorPart), state).toEqual(carriedBy(models, doorPart, doorOffset(at.slots[UNIT] as GateSlot, world)));
+      // No grey stand-in of the whole thing beside its file (the stone disc in the door's seat is a piece under the door's part, and stays a stand-in: it is not this folder's to make).
+      expect(standInsOf(list).filter((s) => s.piece === undefined && models.some((m) => m.part === s.part)).map((s) => s.part), state).toEqual([]);
     }
     for (const m of models) {
       expect(m.unit).toBe(UNIT);
@@ -185,7 +190,7 @@ describe('the made stone of the gate', () => {
     expect(handedInBy({ parts: [] })).toEqual([]);
   });
 
-  it('carries the made file of a thing that moves by the thing\'s own way and leaves every other file where it lies; a list without such a file gives none, so that the thing keeps its stand-in', () => {
+  it('carries the made file of a thing that moves by the thing\'s own way and leaves every other file where it lies; a list without such a file gives none, so that the thing keeps its stand-in; the round door is drawn so at every state', () => {
     const laid = stoneOf(sources);
     expect(laid.length).toBeGreaterThan(1);
     const [first, second] = laid;
@@ -197,14 +202,25 @@ describe('the made stone of the gate', () => {
     expect(first.pose.p).toEqual([0, 0, 0]);
     expect(moved.some((model) => model.part === second.part)).toBe(false);
     expect(carriedBy(laid, `${first.part}-of-no-table`, by)).toEqual([]);
-    // The round door has no made file yet: it is drawn as its stand-in, moved by its own way, at every state.
+    // The round door's made file is handed in (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3): it is drawn once, moved by the door's own way,
+    // at every state, and no grey stand-in of the whole door beside it; a list of parts whose row of the door names no made file hands none in, so that the door keeps its stand-in.
     const doorPart = partOf(UNIT, thingOf(sources, UNIT, 'door').name);
-    expect(laid.some((model) => model.part === doorPart)).toBe(false);
+    expect(laid.filter((model) => model.part === doorPart).length).toBe(1);
+    const ways = new Set<string>();
     for (const stateId of wayStates()) {
-      const things = drawn(UNIT, stateIn(UNIT, stateId));
-      expect(standInsOf(things).filter((t) => t.part === doorPart && t.piece === undefined).length, stateId).toBe(1);
-      expect(modelsOf(things).some((t) => t.part === doorPart), stateId).toBe(false);
+      const at = stateIn(UNIT, stateId);
+      const things = drawn(UNIT, at);
+      const way = doorOffset(at.slots[UNIT] as GateSlot, world);
+      ways.add(way.join(' '));
+      expect(standInsOf(things).filter((t) => t.part === doorPart && t.piece === undefined).length, stateId).toBe(0);
+      expect(modelsOf(things).filter((t) => t.part === doorPart).map((t) => t.pose.p), stateId).toEqual([[...way]]);
     }
+    // The door does move on the route: it is seen at rest and rolled aside.
+    expect(ways.size).toBeGreaterThan(1);
+    expect(ways.has('0 0 0')).toBe(true);
+    const noDoor = { parts: rows.parts.map((row) => (row.id === doorPart ? { ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => !f.endsWith('.glb')) } } : row)) };
+    expect(handedInBy(noDoor).some((row) => row.part === doorPart)).toBe(false);
+    expect(handedInBy(noDoor).length).toBe(handedIn.length - 1);
   });
 
   it('names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set\'s; a set that lacks a thing is caught', () => {

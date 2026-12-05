@@ -39,8 +39,8 @@ export const drawing: FolderDrawing<GateSlot> = {
     // A thing of the layout that a model is built for (the roof tree: its cylinder is its solid, not its shape) is
     // drawn as that model, under the thing's own part id, and its grey stand-in is not drawn beside it.
     // The round door is the one thing of the stone that moves: where the bake's table hands in a file under its part
-    // (none yet: its stone's row is not in the look; the lead's note n2590, point 3), that file is drawn where the
-    // door has rolled to, in the place of its stand-in; until then the door keeps its stand-in.
+    // (it does, on a stone that main's look holds; the lead's note n2940, point 3), that file is drawn where the
+    // door has rolled to, in the place of its stand-in; without such a file the door keeps its stand-in.
     const laid = stoneOf(world.sources);
     const rolled = carriedBy(laid, partOf(UNIT, door.name), by);
     const stone = laid.filter((model) => !rolled.some((moved) => moved.part === model.part));

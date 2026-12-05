@@ -211,9 +211,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 7786,
-   "bytes": 297020,
-   "sha256": "560ac645294f09b6e8db7feed0ddd7d1df5e389e9a48ac2e1cf706a16ec5d734"
+   "triangles": 8290,
+   "bytes": 315280,
+   "sha256": "3c11db625f831b1baa87c77a2f68ffc2da6f6a792e3981b5a5ae480afe3d3eef"
   },
   {
    "part": "heart.giant-tree-of-the-heart-root-flare",
@@ -245,6 +245,17 @@
    "triangles": 34458,
    "bytes": 1586360,
    "sha256": "896a6e0803bdd409ecb8abdd0cbf6d36ffb5698fa01d12f0fc4d62a7e99266aa"
+  },
+  {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "file": "orchids-at-the-foot-of-the-tree.glb",
+   "materials": [
+    "pale-fungus",
+    "vine-leaf"
+   ],
+   "triangles": 3816,
+   "bytes": 322792,
+   "sha256": "478b355fe3a230705f4e75a5c3716179e314314ab399fdc74ad24a799c41e7bc"
   },
   {
    "part": "heart.passage-landing",
@@ -1296,7 +1307,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 353926,
+ "triangles": 358246,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1315,6 +1326,25 @@
     3.7822,
     -0.479,
     -42.568
+   ]
+  },
+  {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "name": "Orchids at the foot of the tree",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.6277,
+    -1.0197,
+    -50.1757
+   ],
+   "max": [
+    1.4985,
+    -0.5914,
+    -45.5346
    ]
   },
   {
@@ -1488,6 +1518,47 @@
     [
      1.178,
      -43.481
+    ]
+   ]
+  },
+  "orchids": {
+   "orchids": 8,
+   "leaves": 34,
+   "stems": 13,
+   "blossoms": 78,
+   "notMade": 0,
+   "feet": [
+    [
+     -2.15,
+     -49.2
+    ],
+    [
+     -2.071,
+     -46.91
+    ],
+    [
+     -2.482,
+     -48.028
+    ],
+    [
+     1.298,
+     -49.444
+    ],
+    [
+     -0.642,
+     -49.986
+    ],
+    [
+     0.676,
+     -45.745
+    ],
+    [
+     -1.057,
+     -45.731
+    ],
+    [
+     1.146,
+     -46.101
     ]
    ]
   },

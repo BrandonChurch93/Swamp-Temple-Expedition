@@ -548,7 +548,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8eb8b9d0",
+          "commit": "ff1c1f5c",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -799,6 +799,21 @@
           "commit": "af8ee45b",
           "path": "pipeline/blender/heart/stone.py"
         }
+      }
+    },
+    {
+      "id": "heart.orchids-at-the-foot-of-the-tree",
+      "name": "Orchids at the foot of the tree",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/heart/stone/orchids-at-the-foot-of-the-tree.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ]
       }
     },
     {
