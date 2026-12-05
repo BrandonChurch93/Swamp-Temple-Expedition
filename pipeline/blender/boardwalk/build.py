@@ -1102,7 +1102,7 @@ def leaves(lsh, pts, rad, st, only=None, keep=None):
             while run >= nxt:
                 nxt += r.uniform(*Cu['sprigEveryM']) / st['leafy']
                 for k in range(r.choice(Cu['sprigsAtOnce'])):
-                    card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']; H = r.uniform(*Cu['sprigM']); W = H * card['px'][0] / card['px'][1]
+                    card = cards[r.randrange(len(cards))]; u0, v0, u1, v1 = card['uv']; H = r.uniform(*Cu['sprigM']) * st.get('sprigScale', 1.0); W = H * card['px'][0] / card['px'][1]
                     a = r.uniform(0, 2 * math.pi); out = Vector((math.cos(a), 0, math.sin(a))); down = (out * r.uniform(*Cu['sprigOut']) - upv).normalized()
                     side = Quaternion(down, r.uniform(-Cu['sprigTwistRad'], Cu['sprigTwistRad'])) @ out.cross(upv).normalized()
                     if r.random() < 0.5: v0, v1 = v1, v0
@@ -1407,7 +1407,7 @@ def way_vines(s, part, rng):
     # a LIMB of the tree the shapes name reaches from its trunk out over the way, over the frame of the unit's test view; the heavy stems come down from it in curves,
     # at uneven places, and cross one another down to the paving; the lesser stems hang from the limb or from a heavy stem that passes over their place, and lean.
     # Under the solid's top every middle line is held inside the solid; over it nothing is held (no solid is there, none is added).
-    lines = []; Sw = V.get('sweeps'); Li = V.get('limb'); smooth = lambda v: v * v * (3 - 2 * v)
+    lines = []; ups = []; Sw = V.get('sweeps'); Li = V.get('limb'); smooth = lambda v: v * v * (3 - 2 * v)
     def dense(pts_, rad_, by=5):
         # The line between its rings too, so that what hangs from it hangs at a place of its own, not at a ring.
         return ([pts_[i_].lerp(pts_[i_ + 1], f_ / by) for i_ in range(len(pts_) - 1) for f_ in range(by)] + [pts_[-1]], [rad_[i_] + (rad_[i_ + 1] - rad_[i_]) * f_ / by for i_ in range(len(pts_) - 1) for f_ in range(by)] + [rad_[-1]])
@@ -1419,8 +1419,17 @@ def way_vines(s, part, rng):
             t = j / Li['cuts']; p = start.lerp(x_end, t); q = smooth(min(1.0, t / Li['turnsInBy']))
             p = p + az * ((c - start).dot(az) * (q - t)); p.y = y0 + (y1 - y0) * q - Li['droopM'] * t * t + Li['wanderM'] * math.sin(math.pi * t) * nz(k, t * Li['bends'], 0.7)
             pts.append(p); rad.append(Li['radiusM'][0] + (Li['radiusM'][1] - Li['radiusM'][0]) * t)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0}, None)
-        limb = dense(pts, rad); made['limb'] = 1
+        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
+        limb = dense(pts, rad); made['limb'] = 1; ups.append((key, pts, rad))
+        for f_ in Li.get('forks') or []:
+            # Take 81 (the lead's note n2720, Dec 4, 2026, 10:06 PM MT, point 2: a grown limb, thick at the trunk, tapering, bent, forked, mossed, its end lost in
+            # the leaves): a fork leaves the limb at a share of its length and rises aside into the leaves, thinner than the limb is there.
+            j0 = round(f_['at'] * Li['cuts']); kf = f"{key}:fork:{j0}"; rf = rng_for(kf); kk = rf.random() * 40; dir_ = (pts[min(j0 + 1, len(pts) - 1)] - pts[j0 - 1]).normalized(); fp, fr = [], []
+            for q_ in range(f_['cuts'] + 1):
+                t = q_ / f_['cuts']; p = pts[j0] + dir_ * (f_['lengthM'] * t * f_['along']) + az * (f_['asideM'] * smooth(t)) + up * (f_['riseM'] * t ** 1.4) + ax * (f_['wanderM'] * math.sin(math.pi * t) * nz(kk, t * 2, 0.4))
+                fp.append(p); fr.append(rad[j0] * f_['girth'] * (1 - 0.75 * t))
+            woody(sh, fp, fr, {'key': kf, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
+            ups.append((kf, fp, fr)); made['fork'] = made.get('fork', 0) + 1
         print('WAY VINES LIMB', json.dumps({'tree': Li['tree'], 'fromY': round(pts[0].y, 3), 'overWayY': [round(min(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3), round(max(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3)], 'lengthM': round(sum((pts[i_ + 1] - pts[i_]).length for i_ in range(len(pts) - 1)), 2), 'solidTopY': top}))
     def on_limb(x):
         pts_, rad_ = limb; j_ = min(range(len(pts_)), key=lambda q: abs((pts_[q] - c).dot(ax) - x)); return pts_[j_] - up * (rad_[j_] * V['hangsUnder'])
@@ -1438,7 +1447,7 @@ def way_vines(s, part, rng):
             p = c + ax * (xs + (xe - xs) * smooth(t) + math.sin(math.pi * t ** Sw.get('bowAt', 1.0)) * bow + env * Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3)) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
             pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
         woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
-        lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1
+        lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1; ups.append((key, pts, rad))
     Sg = V.get('swags') if Li else None
     for i in range(Sg['count'] if Sg else 0):
         # Take 81 (the pair of take 80 beside S04: near-straight leaning stems; the picture's hang in long loose bows): a long loose bow, both its ends on the limb,
@@ -1450,7 +1459,7 @@ def way_vines(s, part, rng):
             p = p + az * ((zb - (p - c).dot(az)) * env) + ax * (Sg['wanderM'] * env * nz(k, t * Sg['bends'], 0.3)); p.y = A.y + (B.y - A.y) * t - sag * env
             pts.append(held(p, r0 + V['skinM']) if p.y <= top else p); rad.append(r0)
         woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0}, None)
-        lines.append(dense(pts, rad)); made['swag'] = made.get('swag', 0) + 1
+        lines.append(dense(pts, rad)); made['swag'] = made.get('swag', 0) + 1; ups.append((key, pts, rad))
     if Li: lines.append(limb)
     for cls in V['classes']:
         for i in range(cls['count']):
@@ -1471,6 +1480,29 @@ def way_vines(s, part, rng):
                 pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
             woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
             made[cls['name']] = made.get(cls['name'], 0) + 1
+    Lv = V.get('leaves') if Li else None
+    if Lv:
+        # Take 81 (the lead's note n2720, point 2: "the leaves, not a 10 m limb. Carry the stems up into leaves over the way: a mass of leaves that also closes the top
+        # of the view there"): crown masses of the canopy's leaf, made as the canopy's crowns are, about the limb over the way and to both its sides, none of them
+        # lower than clearM over the top of the layout's solid (drawn only: no solid is there, none is added); under them and along every stem, fork and limb over
+        # that top, sprigs of the vine's leaf, as the boardwalk curtain's stems wear them.
+        csh = shape(part, Lv['material']); lsh = shape(part, SH['curtain']['leafMaterial']); V2, F2 = ico(2); r = rng_for(f"{part}:way-vine:leaves"); lp, _lr = limb; floor = top + Lv['clearM']; low = 1e9; hi_ = -1e9
+        over = [p_ for p_ in lp if abs((p_ - c).dot(ax)) <= w / 2 + Lv['pastWayM']]; keep = lambda q_: min(v_[1] for v_ in q_) > top + Lv['sprigClearM']
+        for i in range(Lv['count']):
+            a = over[r.randrange(len(over))]; R = r.uniform(*Lv['radiusM']); k = r.random() * 100
+            m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = a.y + r.uniform(*Lv['aboutLimbM']); out = []
+            for v in V2:
+                g = 1 + Lv['rough'] * fbm(v[0] * 1.6 + k, v[1] * 1.6, v[2] * 1.6, 3); x_, z_ = m.x + v[0] * R * g, m.z - v[1] * R * g
+                out.append((x_, max(m.y + v[2] * R * g * Lv['squash'], floor + Lv['floorWanderM'] * (1 + nz(x_ * 1.3, k, z_ * 1.3))), z_))
+            csh.tris(out, [f[::-1] for f in F2], [(0.5 + math.atan2(v[1], v[0]) / (2 * math.pi), 0.5 + v[2] / 2) for v in V2], [(0, 0, 0)] * len(V2)); made['leafMass'] = made.get('leafMass', 0) + 1
+            low = min(low, min(q_[1] for q_ in out)); hi_ = max(hi_, max(q_[1] for q_ in out))
+            for q in range(Lv['fringes']):
+                # A fringe under the mass: a line across its underside, a little under it, in full leaf.
+                ang = r.uniform(0, math.pi); dirf = ax * math.cos(ang) + az * math.sin(ang); yb = max(m.y - R * Lv['squash'] * r.uniform(0.5, 0.95), floor) + r.uniform(0.0, 0.15); zf = r.uniform(-0.6, 0.6) * R
+                fpts = [Vector((m.x, yb, m.z)) + dirf * (R * 0.85 * (2 * j_ / 10 - 1)) + dirf.cross(up) * zf + up * (0.12 * nz(k + q, j_ * 0.4, 0.2)) for j_ in range(11)]
+                leaves(lsh, fpts, [0.0] * 11, {'leafy': Lv['fringeLeafy'], 'sprigScale': Lv['fringeSprigScale'], 'key': f"{part}:way-vine:fringe:{i}:{q}"}, keep=keep)
+        for key_, pts_, rad_ in ups: leaves(lsh, pts_, rad_, {'leafy': Lv['stemLeafy'], 'sprigScale': Lv['stemSprigScale'], 'key': key_}, keep=keep)
+        print('WAY VINES LEAVES', json.dumps({'masses': made.get('leafMass', 0), 'lowestOverPavingM': round(low - (top - h), 3), 'highestOverPavingM': round(hi_ - (top - h), 3), 'solidTopOverPavingM': h, 'sprigTriangles': len(lsh.f)}))
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
 
 def lift_into_sight(part):
