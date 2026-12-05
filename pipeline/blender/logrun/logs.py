@@ -89,7 +89,7 @@ def spiked_log(s):
         for strand in range(Rp['strands']):
             ph = 2 * math.pi * strand / Rp['strands']
             line = [top.lerp(low, t / m) + bow * math.sin(math.pi * t / m) + (across * math.cos(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m) + along * math.sin(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m)) * (rr * Rp['strandOff']) for t in range(m + 1)]
-            B.tube(rope, line, [rr * Rp['strandOfRope']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'))
+            B.tube(rope, line, [rr * Rp['strandOfRope']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[Rp.get('deep', 0.0)] * (m + 1))  # take 14: the long run reads deep too
     PIVOTS[part] = [round(c.x, 4), round(roof, 4), round(c.z, 4)]
     print('LOG', s['name'], {'roofY': roof, 'ropeM': round(D - r, 3), 'pastMiddleM': round(past, 3), 'spikes': Sp['rings'] * Sp['perRing']})
 

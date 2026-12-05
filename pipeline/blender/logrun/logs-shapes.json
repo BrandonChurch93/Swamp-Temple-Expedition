@@ -56,7 +56,9 @@
  "rope": {
   "material": "cracked-grey-root-bark",
   "materialNote": "Take 3: the look's cracked grey root bark, which wears no sheet in the folder the files lie in: grey-brown with dark cracks, the nearest to S06's weathered hemp among the look's surfaces. A working choice, named in the report. Takes 1 and 2 wore the hanging roots' surface, which drew the ropes bright orange in the still. Their note: The look has no surface named for rope; the warm orange-brown strands of the hanging roots, with their grain along the strand, are the nearest to S06's hemp. A working choice, named in the report.",
-  "skin": {"moss": [0.0, 0.0], "upGain": 0.0, "northGain": 0.0, "wet": [0.6, 0.9], "mossGain": 0.0},
+  "skin": {"moss": [0.0, 0.0], "upGain": 0.0, "northGain": 0.0, "wet": [1.0, 1.0], "mossGain": 0.0},
+  "deep": 1.0,
+  "deepTake14Note": "Take 14 (the lead's note n2990 of Dec 5, 2026, point 4c; written NOT RUN): in the still of take 13 beside S06 the ropes' long run from the roof still drew pale tan. So it is wet over the whole of it (skin.wet 1.0 to 1.0, before 0.6 to 0.9) and read deep (deep 1.0, before none), as the turns are since take 13: as dark as the masks can make it. What is left of the paleness is the look's row and the hall's light.",
   "skinNote": "Take 4: the masks of the rope: damp (green) between the two numbers along the whole of it, no moss: so that the look darkens it. In take 3 it wore neither and drew nearly white in the still.",
   "thickM": 0.05,
   "thickNote": "The layout's note on each log: two ropes 0.05 thick.",
