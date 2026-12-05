@@ -708,3 +708,18 @@ The four on `4df7660f0bf15b23dd868f77c6f41ce3c26c0e39` (take 2 of this head), al
 What is offered to scenes_near_builder for the crossing's folder (n2990, i), as a patch in text, not laid on this branch. Tried as scratch on this branch's files at 7:48 AM MT and taken out again, MEASURED:
 - The two lines in `src/scenes/crossing/draw.ts` and the part's state in `src/scenes/crossing/parts.json` alone: `src/scenes/crossing/models.test.ts` turns red in one test, at the line that holds the drawn models equal to the parts of the crossing's own table: the fallen head is one more.
 - With one line of that test taught the head (the table's parts and those `builtBefore` hands in): the tests of `src/scenes/crossing` and `src/scenes/causeway`, 10 files, 86 of 86; `tsc` 0; `npm run parts -- --check` reads 160 stand-ins and 155 built, no fault, and asks for `npm run parts`.
+
+Scratch looks for the lead's ruling, 7:53 to 8:04 AM MT (the numbers were set on this machine only, with the offered lines of the crossing's drawing, the site built, the still taken at the film tier, and all of it taken out again; take 2's files as they are, not baked anew, so the moss and the wet band lie as for take 2; nothing of it is on the branch but these two pictures). The same window of the frame in each, and `S03` last:
+- `looks/crossing-fallen-head-scratch-not-on-the-branch-take-2-lifted-0.35-m-lifted-0.65-m-the-same-window-film-beside-S03.jpg`: take 2 as it is; the same stone lifted 0.35 m off the bed; lifted 0.65 m (its lowest point then 0.35 m under the water, as `fallenUnderM` has the causeway's fallen heads).
+- `looks/crossing-fallen-head-scratch-not-on-the-branch-take-2-tilt-55-on-the-bed-tilt-55-lifted-0.35-m-the-same-window-film-beside-S03.jpg`: take 2 as it is; the crown lifted to 55 degrees, on the bed; the same lifted 0.35 m.
+
+MEASURED by code for each (the stone over the water in the frame; the nose's foremost point over the water; the share of the front quarter's points over the water):
+- take 2: 0.158 wide, 0.146 tall; 0.31 m; 0.57.
+- lifted 0.35 m: 0.159 wide, 0.194 tall; 0.66 m; 0.89.
+- lifted 0.65 m: 0.159 wide, 0.228 tall; 0.96 m; 1.00.
+- 55 degrees on the bed: 0.144 wide, 0.158 tall; 0.23 m; 0.51.
+- 55 degrees lifted 0.35 m: 0.154 wide, 0.205 tall; 0.58 m; 0.85.
+- `S03` (STATED, by eye): about 0.136 wide, 0.169 tall.
+
+SEEN, said plainly: lifted, the stone reads more as a carved head lying: the band, the dark line under the brow and the cut of the mouth show. Eyes and nose still do not read as such in any of them, pale on pale in even shade. 55 degrees on the bed comes nearest to the span of `S03` and shows less of the face than take 2. Lifted 0.65 m the head stands clearly taller in the frame than the one of `S03`. None is offered as a take: a lift breaks this folder's own test that the stone rests on the bed, and against it stands the layout's note of 1.0 m showing; it waits for the lead's word.
+
