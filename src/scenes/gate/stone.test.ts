@@ -15,7 +15,7 @@ import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, partOf, thingOf } from '../area.ts';
 import { ROOT, drawn, sources, stateIn, wayStates } from '../../../tests/scenes/checks.ts';
 import { boundsOf, pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
-import { bake, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
+import { bake, carriedBy, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
 import { UNIT } from './system.ts';
 import { pieces as vinePieces } from './vines.ts';
 import rows from './parts.json';
@@ -183,6 +183,28 @@ describe('the made stone of the gate', () => {
     const without = { parts: rows.parts.map((row) => (row.id === first.part ? { ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => !f.endsWith(`/${first.file}`)) } } : row)) };
     expect(handedInBy(without).map((row) => row.part)).toEqual(handedIn.filter((row) => row.part !== first.part).map((row) => row.part));
     expect(handedInBy({ parts: [] })).toEqual([]);
+  });
+
+  it('carries the made file of a thing that moves by the thing\'s own way and leaves every other file where it lies; a list without such a file gives none, so that the thing keeps its stand-in', () => {
+    const laid = stoneOf(sources);
+    expect(laid.length).toBeGreaterThan(1);
+    const [first, second] = laid;
+    const by = [0.5, -0.25, 2];
+    const moved = carriedBy(laid, first.part, by);
+    expect(moved.map((model) => model.file)).toEqual(laid.filter((model) => model.part === first.part).map((model) => model.file));
+    for (const model of moved) expect(model.pose.p).toEqual([first.pose.p[0] + by[0], first.pose.p[1] + by[1], first.pose.p[2] + by[2]]);
+    // The list itself is not touched: the same file is drawn at its own place at the next tick.
+    expect(first.pose.p).toEqual([0, 0, 0]);
+    expect(moved.some((model) => model.part === second.part)).toBe(false);
+    expect(carriedBy(laid, `${first.part}-of-no-table`, by)).toEqual([]);
+    // The round door has no made file yet: it is drawn as its stand-in, moved by its own way, at every state.
+    const doorPart = partOf(UNIT, thingOf(sources, UNIT, 'door').name);
+    expect(laid.some((model) => model.part === doorPart)).toBe(false);
+    for (const stateId of wayStates()) {
+      const things = drawn(UNIT, stateIn(UNIT, stateId));
+      expect(standInsOf(things).filter((t) => t.part === doorPart && t.piece === undefined).length, stateId).toBe(1);
+      expect(modelsOf(things).some((t) => t.part === doorPart), stateId).toBe(false);
+    }
   });
 
   it('names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set\'s; a set that lacks a thing is caught', () => {

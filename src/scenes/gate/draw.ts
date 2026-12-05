@@ -19,7 +19,7 @@ import table from '../../../public/models/gate/models.json';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
 import { cutStandIns, standInOf, stillStandIns } from '../standins.ts';
-import { stoneOf } from './stone.ts';
+import { carriedBy, stoneOf } from './stone.ts';
 import { UNIT, discSize, doorOffset, type GateSlot } from './system.ts';
 import { vinesModels, vinesOf } from './vines.ts';
 
@@ -38,11 +38,16 @@ export const drawing: FolderDrawing<GateSlot> = {
     const dressing = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
     // A thing of the layout that a model is built for (the roof tree: its cylinder is its solid, not its shape) is
     // drawn as that model, under the thing's own part id, and its grey stand-in is not drawn beside it.
-    const stone = stoneOf(world.sources);
+    // The round door is the one thing of the stone that moves: where the bake's table hands in a file under its part
+    // (none yet: its stone's row is not in the look; the lead's note n2590, point 3), that file is drawn where the
+    // door has rolled to, in the place of its stand-in; until then the door keeps its stand-in.
+    const laid = stoneOf(world.sources);
+    const rolled = carriedBy(laid, partOf(UNIT, door.name), by);
+    const stone = laid.filter((model) => !rolled.some((moved) => moved.part === model.part));
     const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part) && !stone.some((model) => model.part === thing.part));
     // The vines: their made files where the row hands them in, else their grey stand-ins.
     const made = vinesOf(world.sources);
     const vines = made.length > 0 ? vinesModels(made, slot.vines, tick, world) : cutStandIns(slot.vines, world, UNIT);
-    return [...still, ...vines, standInOf(UNIT, door, { by }), ...disc, ...dressing, ...stone];
+    return [...still, ...vines, ...(rolled.length > 0 ? rolled : [standInOf(UNIT, door, { by })]), ...disc, ...dressing, ...stone];
   },
 };
