@@ -1,8 +1,27 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:39 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 3:39 PM MT, Dec 5: slip 119; the pose's steps measured in scratch (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+Slip 119: after a cut of my memory (about 3:36 PM MT) I went on before the reread: I laid trial numbers of the pose in the scratch tree, uncommitted, and ran a scratch probe three times, with one poll. No edit on this branch, no commit, push, mail or picture. The reread is done.
+
+MEASURED in the scratch tree by a probe that is not committed (it plays the performer's whole take and reads, for each of the four strikes, how near the spider's eyes come to the upper edge of his frame; the edge is 1.0):
+
+| pitch, degrees | lift, m | worst of the four strikes | result |
+|---|---|---|---|
+| 52 | 0.5 | 1.064 | out of the frame at one tick |
+| 48 | 0.45 | 1.013 | out of the frame at one tick |
+| 45 | 0.42 | 0.976 | in the frame |
+| 50 | 0.36 | 0.953 | in the frame |
+| 52 | 0.3 | 0.927 | in the frame |
+| 57 | 0.3 | 0.955 | in the frame; one test of the rig red (the hind body's follow-through) |
+
+So the lift costs the frame more than the pitch does. The next steps keep the pitch high and the lift low. Nothing of it is on this branch.
 
 ## 3:32 PM MT, Dec 5: the lead's note n3043; the pose is stepped down in scratch (the four have not run on this commit)
 
