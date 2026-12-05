@@ -1,19 +1,21 @@
 {
-  "note": "The record of the spider's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton of 28 bones, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/spider/RECIPE.md says how the file is made again. The take is the body of 6a8d3101 of the bake branch (the leg lengths 3.0 / 0.9 / 0.85, the legs thicker, and fur in the skin itself: 14,620 hairs of two lengths on the legs, the body and the feelers), laid on the lead's note n2710 of Dec 4, 2026, 9:57 PM MT, point 1; the body was begun in a scratch tree on the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 3. It is a working shape, not yet the spider of its sheet (T-E). Its own points carry how long the look draws the coat, one number a point, in the attribute ./body.json names under coat. No action lies in the file: the page sets every bone at every tick from the rig (./skin.ts).",
+  "note": "The record of the spider's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton of 28 bones, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/spider/RECIPE.md says how the file is made again. The take is the body of b5765db8 of the bake branch (the leg lengths 3.0 / 0.9 / 0.85, the legs thicker, and fur in the skin itself, its take 7: 28,041 finer hairs that lie along the legs, the body and the feelers, down to the feet, 17 in a round of a leg where the take first shown had 19, so that the file stays under the config's repo.hostedFileMaxMb, with a tone a point, its take 2: the skin dark, each hair dark at its root and paler at its tip), laid on the lead's note n2900 of Dec 5, 2026, 12:43 AM MT, points 3 and 4, on a head of its own beside the fur's take 3; beside it lies the thinner file of the same commit, written with the flag --thin (7,881 broader hairs over the same skin and skeleton), which ./draw.ts hands to the tiers that draw fewer (the same note, point 5); the body was begun in a scratch tree on the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 3. It is a working shape, not yet the spider of its sheet (T-E). Its own points carry how long the look draws the coat, one number a point, in the attribute ./body.json names under coat. They carry the tone too, one number a point, in the attribute ./body.json names under tone. No action lies in the file: the page sets every bone at every tick from the rig (./skin.ts).",
   "script": {
     "branch": "agent/creatures-bake",
-    "commit": "6a8d3101dd448f5ace72a4ef55484d1f695de3e3",
+    "commit": "b5765db854acfeca2ce71261baaa0e05b96de9da",
     "path": "pipeline/blender/spider/build.py"
   },
   "recordScript": {
     "branch": "agent/creatures-bake",
-    "commit": "32f894e4e37f5b0cec63ba57df7445d7bc6c8189",
+    "commit": "5107aef6f410f4173d6765a4e0fee3be2e4bbaf4",
     "path": "pipeline/blender/spider/record.py"
   },
   "recipe": "pipeline/blender/spider/RECIPE.md",
   "tool": "Blender 4.5.17 LTS for Linux, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, its sha256 checked against the list of the same folder, unpacked under .tools/",
   "command": [
-    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out out/work/creatures/fur5",
-    "python3 pipeline/blender/spider/record.py out/work/creatures/fur5"
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out out/work/creatures/fur11",
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out out/work/creatures/fur9thin --thin",
+    "python3 pipeline/blender/spider/record.py out/work/creatures/fur9thin",
+    "python3 pipeline/blender/spider/record.py out/work/creatures/fur11 --thin out/work/creatures/fur9thin"
   ]
 }

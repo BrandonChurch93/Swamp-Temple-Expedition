@@ -13,6 +13,7 @@ import { configPaths } from './config-paths.ts';
 import { systems } from './systems.ts';
 import { ALLIGATOR, alligatorNumbers } from './alligator/rig.ts';
 import { SPIDER, spiderNumbers } from './spider/rig.ts';
+import { lighterFiles } from './spider/draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const sources = readWalkSources(ROOT);
@@ -22,10 +23,10 @@ const NOTE = 'Note';
 const builds = (id: string): Record<string, unknown> => (whole.creatures[id] as unknown as { build: Record<string, unknown> }).build;
 const numbersOf = (id: string): string[] => Object.keys(builds(id)).filter((key) => !key.endsWith(NOTE) && key !== 'note');
 
-/** All that the creatures read of a config, as bytes: the numbers of both. */
+/** All that the creatures read of a config, as bytes: the numbers of both, and the files the spider hands by tier. */
 function made(config: WalkConfig): string {
   const world = makeWorld({ ...sources, config }, systems);
-  return JSON.stringify({ spider: spiderNumbers(world), alligator: alligatorNumbers(world) });
+  return JSON.stringify({ spider: spiderNumbers(world), alligator: alligatorNumbers(world), files: lighterFiles(world) });
 }
 
 const cut = (paths: readonly string[]): WalkConfig => cutToPaths(whole, [...new Set([...walkPaths, ...paths])]) as unknown as WalkConfig;
@@ -58,6 +59,23 @@ describe('the keys of the config the creatures read', () => {
 
   it('the creatures read the same from the config cut down to the lists as from the whole config', () => {
     expect(made(cut(configPaths))).toBe(made(whole));
+  });
+
+  it('the spider hands its thinner file from the page\'s cut of the config as from the whole: the cut holds no tiers, and none is read from it', () => {
+    const worldOf = (config: WalkConfig) => makeWorld({ ...sources, config }, systems);
+    const page = cut(configPaths);
+    expect((page as unknown as { tiers?: unknown }).tiers).toBeUndefined();
+    const files = lighterFiles(worldOf(whole));
+    expect(Object.keys(files).length).toBeGreaterThan(0);
+    expect(lighterFiles(worldOf(page))).toEqual(files);
+    // Broken: the old way, which read the tiers from the config. On the whole config it names the same tiers; on the page's cut it stops.
+    const theOldWay = (config: WalkConfig): string[] => {
+      const tiers = Object.entries((config as unknown as { tiers: Record<string, { samples?: number }> }).tiers).filter(([, tier]) => typeof tier === 'object' && typeof tier.samples === 'number');
+      const most = Math.max(...tiers.map(([, tier]) => tier.samples as number));
+      return tiers.filter(([, tier]) => (tier.samples as number) < most).map(([name]) => name);
+    };
+    expect(theOldWay(whole).sort()).toEqual(Object.keys(files).sort());
+    expect(() => theOldWay(page)).toThrow();
   });
 
   it('a list that lacks one of its paths does not: each path of the creatures\' own is read', () => {
