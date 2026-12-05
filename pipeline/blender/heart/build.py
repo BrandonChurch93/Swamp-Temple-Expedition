@@ -37,6 +37,27 @@ class Shape:
         self.f += [[base + i for i in f] for f in F]
 
 PARTS = {}  # part id -> material name -> Shape
+
+def light_gaps():
+    """The openings in the tree's leaves that let the heart's light through in separate rays (the shapes' `lightGaps`): round ways along the light's own line,
+    each a point of the beam's cross cut and a radius. Their own seed: every leaf outside them stays where it was."""
+    G = SH.get('lightGaps')
+    if not G: return []
+    rng = rng_for('lightGaps'); d = Vector(G['along']).normalized(); h = Vector((-d.z, 0.0, d.x)).normalized(); h = h if h.x > 0 else -h
+    w = d.cross(h).normalized(); w = w if w.x > 0 else -w; o = Vector(G['from']); n = rng.randint(*G['count']); out = []
+    for i in range(n):
+        r = rng.uniform(*G['acrossM']) / 2; off = w * lerp(G['spreadM'][0], G['spreadM'][1], (i + rng.uniform(0.15, 0.85)) / n) + h * rng.uniform(-G['deepM'], G['deepM'])
+        if off.length + r > G['halfWideM']: off *= (G['halfWideM'] - r) / off.length     # no opening leaves the beam
+        out.append((o + off, d, r))
+    return out
+GAPS = light_gaps(); LEFT_OUT = {}
+def in_gap(points, part):
+    """Whether one of the points lies in an opening for the light; counted by part."""
+    for p in points:
+        for o, d, r in GAPS:
+            q = Vector(p) - o
+            if (q - d * q.dot(d)).length < r: LEFT_OUT[part] = LEFT_OUT.get(part, 0) + 1; return True
+    return False
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
 def ico(steps):
@@ -137,6 +158,7 @@ def crown(part):
         """One small flat leaf piece: a lozenge that lies along `out`, flat to `up`."""
         side = out.cross(up).normalized(); tip = out.normalized() * length / 2
         V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]
+        if GAPS and in_gap(V + [at] + [(at + v) / 2 for v in V] + [(V[i] + V[(i + 1) % 4]) / 2 for i in range(4)], 'crown'): return   # its corners, its middle and the points between: no opening is half shut by a piece
         leaf.add([(min(max(v.x, fr['leftM']), fr['rightM']), min(max(v.y, yl), yt), v.z) for v in V], [(0, 1, 2), (0, 2, 3)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)])
     for c, wgt in ends:
         r = rng.uniform(*Cn['massRadiusM']) * wgt; sq = Cn['massSquash']
@@ -172,6 +194,7 @@ def crown(part):
             a = rng.uniform(0, 2 * math.pi); d = rng.uniform(0.1, 0.75) * r; length = rng.uniform(*Cn['mossLengthM']) * (0.6 + 0.6 * rho); rad = rng.uniform(*Cn['mossRadiusM']); k = rng.random() * 40
             top = Vector((c.x + math.cos(a) * d, c.y - r * Cn['massSquash'] * 0.55, c.z + math.sin(a) * d))
             pts = [top + Vector((0.12 * nz(k, t * 3, 0) * t, -length * t, 0.12 * nz(0, t * 3, k) * t)) for t in [i / 6 for i in range(7)]]
+            if GAPS and in_gap(pts, 'crown moss'): continue
             tube(moss, pts, [rad * (0.55 + 0.9 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7) * (1 - 0.75 * t ** 3) for t in [i / 6 for i in range(7)]], segs=5, tile=Cn['uvTileM']); strands += 1
     lo = min(v[1] for sh in (leaf, moss) for v in sh.v); hi = max(v[1] for v in leaf.v); xs = [v[0] for v in leaf.v]
     return {**fr, 'limbs': count, 'sprays': len(masses), 'leafPieces': pieces, 'twigs': twigs, 'mossStrands': strands, 'built': {'lowestM': lo, 'highestM': hi, 'leftM': min(xs), 'rightM': max(xs)}}
@@ -193,6 +216,8 @@ def boughs(part):
     def piece(at, out, up, length, width, low):
         side = out.cross(up).normalized(); tip = out.normalized() * length / 2
         V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]; V = [(min(max(v.x, lo_b[0]), hi_b[0]), max(v.y, low), min(max(v.z, lo_b[2]), hi_b[2])) for v in V]   # no leaf under the clear height, none outside the area
+        W = [Vector(v) for v in V]
+        if GAPS and in_gap(W + [at] + [(at + v) / 2 for v in W] + [(W[i] + W[(i + 1) % 4]) / 2 for i in range(4)], 'boughs'): return   # its corners, its middle and the points between: no opening is half shut by a piece
         leaf.add(V, [(0, 1, 2), (0, 2, 3), (2, 1, 0), (3, 2, 0)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)]); facts['leafPieces'] += 1   # both faces: seen from under
         lo = min(v[1] for v in V); facts['lowestM'] = lo if facts['lowestM'] is None else min(facts['lowestM'], lo)
     count = rng.randint(*B['limbs']); a_lo, a_hi = (math.radians(d) for d in B['fanDeg'])
@@ -268,7 +293,8 @@ def export(objects, out, facts):
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'parts': table, 'maps': {}, 'crown': facts[0], 'boughs': facts[1], 'dressing': DRESSING}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               'parts': table, 'maps': {}, 'crown': facts[0], 'boughs': facts[1], 'dressing': DRESSING,
+               **({'lightGaps': {'openings': [{'through': [round(v, 3) for v in o], 'acrossM': round(2 * r, 3)} for o, d, r in GAPS], 'along': [round(v, 4) for v in GAPS[0][1]], 'leftOut': LEFT_OUT}} if GAPS else {})}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def rough_solids(trunk_only=False):
