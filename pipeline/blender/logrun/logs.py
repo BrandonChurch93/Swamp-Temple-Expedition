@@ -43,8 +43,11 @@ def spiked_log(s):
     # The log: bark over a body that is no true round, its two ends cut and a little torn. It ends short of the
     # solid's ends by what its closed ends and their tear stand out, so that none of it lies outside the solid's length.
     torn = r * Lg['tornOfRadius']; inset = r * Lg['endOutOfRadius'] + 2 * torn + Lg['endInsetM']; n = Lg['rings']; k = rng.random() * 30; span = L - 2 * inset
-    pts = [c + along * ((j / n - 0.5) * span) + across * (r * Lg['wanderOfRadius'] * nz(k, j * 0.4, 0)) + UP * (r * Lg['wanderOfRadius'] * nz(0, j * 0.4, k)) for j in range(n + 1)]
-    rad = [r * (1 + Lg['swell'] * nz(k, j * 0.6, 4)) for j in range(n + 1)]
+    # Take 12: a cut close inside each end (endRingOfStep of the step between two cuts), so that the round shading of the edge between bark and cut end
+    # stays a thin line on the bark; without the key the cuts are the even ones, as before.
+    e = Lg.get('endRingOfStep'); cuts = ([0, e] + list(range(1, n)) + [n - e, n]) if e else list(range(n + 1))
+    pts = [c + along * ((j / n - 0.5) * span) + across * (r * Lg['wanderOfRadius'] * nz(k, j * 0.4, 0)) + UP * (r * Lg['wanderOfRadius'] * nz(0, j * 0.4, k)) for j in cuts]
+    rad = [r * (1 + Lg['swell'] * nz(k, j * 0.6, 4)) for j in cuts]
     B.tube(bark, pts, rad, segs=Lg['segs'], tile=Lg['tileM'], torn_start=torn, broken_end=torn, end_sh=wood, lump=Lg['lump'], rough=Lg['rough'], skin=Lg.get('skin'), start_out=Lg['endOutOfRadius'], hollow=[Lg.get('deep', 0.0)] * len(pts), face=Lg.get('endFace'))
     # The spikes: rings of thin stakes driven into the log, each a little out of true, none longer than the walk's reach.
     for ring in range(Sp['rings']):
