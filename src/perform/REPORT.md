@@ -873,7 +873,7 @@ The five places were measured by walk_builder on take af867e30 (38,788 ticks). M
 ### Place 2: a mend tried beside the branch, measured, and not ready (not on the branch)
 
 - What was tried, in a second working copy of the head that git ignores (no file of the branch changed): where the first act of the way after setting a thing down is a cut of a scene's shape, he walks to his stand before that shape first and sets the thing down there. About 28 lines in `src/perform/whole.ts`; no key.
-- MEASURED on the take it gives (77 states to `escape.away`, reached at tick 38,939 where the kept take reaches it at 39,658):
+- MEASURED on the take it gives (77 of 77 acts, ended in `escape.away`, 39,598 ticks where the kept take has 40,316; the table steps into `escape.away` at tick 38,939 for 39,658):
   - Causeway: the disc down at tick 8,191, his feet at z 17.50; the vines cut at tick 8,529, 5.6 s after (9.6 s before); the disc in his hands again at tick 10,025, his feet still at z 17.50: no walk back, no turned back.
   - Gate: the disc down at tick 11,418 at z 1.35; the vines cut at tick 11,793, 6.3 s after (9.9 s before); the disc in his hands at tick 12,594, at z 1.35; fitted at tick 12,964.
   - Both are still longer than `messages.dropSeconds` (3 s): the words over the disc would still show before the cut ends, for a shorter time.
