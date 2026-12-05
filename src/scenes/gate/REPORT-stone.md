@@ -873,8 +873,11 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - MEASURED, heart: `fluted-pier-near-left.glb` 6,078 triangles (5,946 before), 237,044 bytes, sha256 `8f45d88cef023e7106109e87ee84504502bc36a0837cc262dacba838d8a2136c`; the smaller set 4,842, 193,336 bytes (the triangles and the size it had, other bytes). The heart's full set 351,626 triangles (351,494 before), the smaller 153,040. Two bakes one after another gave the same bytes for all 82 files of both sets (the second folder was removed for room after the compare).
 - MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68); `nice -n 19 npx vitest run src/scenes/gate tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 66 passed (66).
 - The rows' words are as they were.
-- PAIR-PENDING-GATE5: the gate's pair beside S05 is not drawn yet (the four run on `6cf63fa7`; no still while they run).
-- PAIR-PENDING-FLUTES2: the pier's pair, the file alone beside S12, is not drawn yet for the same reason.
+- The pair (seen 2:48 AM MT, Dec 5; the still drawn after the four on `6cf63fa7` ended, from the tree of `3dfeafc5`, 266 s, sha256 0a63d650b0fb915d62d7b9b26bd2c3e7fa6d394d7e5b1d417006fd62498e671e): `gate-growth-take9-vines-take5-e4a39798-left-beside-S05-right.png`.
+- What is seen, MEASURED by my eye: each stout root reads as one limb of several cords lying close, no longer as a hand of ribbons with dark gaps; the limbs are still pale grey, smooth and evenly lit, like bundles of pipes, and end on the paving in rows of thin fingers. The leafy curtain left of the door is a thick green block from the lintel down; green now also stands on the upper blocks at the left, but the curtain's upper edge at the lintel is still one straight line. Thin orange strands hang in the door's opening. The door is the pale flat disc of its stand-in. The flat dark pieces at the upper right are the boardwalk's canopy (not mine).
+- The three largest gaps of the gate beside S05: 1. the roots: S05's are warm brown, ridged and grip the stones as they run down; mine are pale, smooth and stand before the front as limbs (their colour is the look's; the smooth pipe-like cords are the shape's); 2. the round door: a flat pale disc where S05 has the carved, mossed stone with its hole (the bake `4666e4d5` is held until the row `round-door-stone` stands on `main`); 3. the front's stone: dark plain courses where S05 has worn, mossed blocks with ring reliefs lit warm from the right, and the leafy curtain a block with a straight upper edge where S05 has a loose tangle.
+- Mend next: the curtain's strands begun at uneven heights among the roots over the lintel, and the stout roots' cords of uneven thickness with a ridge of bark along each.
+- The pier's pair for flutes take 2 alone was not drawn: take 3 of its stones (below) was handed in before the four ended, and the one look of the file alone shows the flutes of take 2 on the stones of take 3. It stands under take 3 below.
 - This head has no four: the four run on `6cf63fa7`.
 - STATED: nothing here is judged.
 
@@ -885,7 +888,10 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 9,072 triangles (8,480 before), 395,804 bytes (371,532), sha256 `a038d642ba64b69bb81b4cbaa1db5ca9be3af2fedfd22d36c4a993103a4c3b61`; the smaller set 1,680 (1,592), 94,628 bytes; 5 roots, 4 strands, 13 thin ends, the longest 5.49 m (4.73). By code in the new file: 1,575 points lie low on the paving farther than 0.5 m from the pier and 352 farther than 1.0 m (60 in take 6), the farthest 1.76 m; the highest point of a root on the paving stands 0.09 m over it. 3 of 6,066 points lie more than 1 cm inside a solid (the pier), the deepest 0.012 m. The heart's full set 352,218 triangles, the smaller 153,128. Two bakes one after another gave the same bytes for all 82 files of both sets; every other file keeps its bytes.
 - MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68).
 - The row's word is as it was: stand-in, naming its file.
-- PAIR-PENDING-PIER7: the pair at `heart.test` beside S12 is not drawn yet (the four run on `6cf63fa7`; no still while they run).
+- The pair (seen 2:48 AM MT, Dec 5; the still drawn after the four on `6cf63fa7` ended, from the tree of `3dfeafc5`, 163 s, sha256 0a8c932fb9fde91f199e7a0de650441b8ec58cb585a5b0ab5fb191fddde53c52): `heart-pier-roots-take7-e01a599c-left-beside-S12-right.png`.
+- What is seen, MEASURED by my eye: the roots wind down the pier at the right as before, orange-brown, one broad and several thin. At the pier's foot no root reads on the paving: the ferns and the dark leaf cover hide what the bake laid there (352 points lie more than 1 m from the pier, MEASURED by code, but the eye does not find them in this frame). UNKNOWN whether they show from the walker's eyes in the chamber.
+- The three largest gaps of the heart beside S12: as under take 6: 1. the roots and the trunk one flat orange where S12's are grey-brown, mossed and lit from the right (the look's); 2. no shafts of light and no lit haze (the light's); 3. at the left edge the passage's wall where S12 has the fluted pier and the carved fallen block (the camera's fit, the lead's to rule, n2690).
+- Mend next: the roots at the pier's foot thicker and raised on knees above the leaves, so that they read on the paving.
 - This head has no four.
 - STATED: nothing here is judged.
 
@@ -896,9 +902,17 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - MEASURED: `fluted-pier-near-left.glb` 6,086 triangles (6,078 before), 237,592 bytes (237,044), sha256 `f4653d4c2f6475d7c5feb8c0c287d26609d5f7e1c4f571446d0f198e7c944943`; the smaller set's file keeps its bytes (4,842 triangles, 193,336 bytes): the knocked-off corners and the broken edges do not reach the smaller set, which is said here and not mended. The heart's full set 352,226 triangles, the smaller 153,128. Two bakes one after another gave the same bytes for all files of both sets; every other file keeps its bytes.
 - MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68); `tsc` 0.
 - UNKNOWN: a broken top as S12 has it (stones missing from the uppermost courses) is not made by these keys; they wear and chip each stone and take none away.
-- PAIR-PENDING-PIERSTONES3: the pair of the file alone beside S12 is not drawn yet (the four run on `6cf63fa7`; no look by Blender while they run).
+- The pair (seen 2:48 AM MT, Dec 5; the file alone by Blender, one grey surface, no marks; sha256 of the look 31548fa7ff60d9d8ab533282487ca648cfd391a1f63f014263a12bac1b984eb7): `heart-fluted-pier-file-alone-take3-e11036db-left-beside-S12-right.png`. The fluted pier is not in the frame of `heart.test` (the passage's wall stands there), so its pair is the file alone.
+- What is seen, MEASURED by my eye: the grooves are now about as wide as the bands between them, with rounded edges; the courses are set off against each other; the bands' ends are chipped at the joints and one corner of a lower course is broken away in steps. The look stands close: the pier's top and foot lie outside it, so its outline as a whole is not judged by this pair.
+- The three largest gaps of the pier beside S12's: 1. S12's flutes are deep, dark and uneven, each block with its own count and width; mine are even and repeat from course to course; 2. S12's pier has a broken, leaning top and blocks that have slipped; mine stands whole and upright; 3. S12's stone is mossed and wet in the grooves (the look's surface; the moss mask of the file is not seen in a grey look).
+- Mend next: a broken top block and flutes of uneven width; the look taken from farther back, so that the whole pier stands in it.
 - This head has no four.
 - STATED: nothing here is judged.
+
+## The four on `6cf63fa7` (Dec 5, 2026, 2:43 AM MT)
+
+- MEASURED, the four whole, alone on a scratch tree, 2:11:53 to 2:42:51 AM MT: built in 1.97s; tsc 0; Test Files 202 passed (202); Tests 2154 passed | 1 expected fail | 2 skipped (2157); determinism PASS (9 draws in 4 fresh browser processes); take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. `6cf63fa7` holds main `3748a33c` and the heads `514174ea`, `ea70e86e`, `5bbd9d98`, `32cf0264` and `9a5e3421`. `tools_builder` was told at 2:43 AM MT.
+- The heads after it (`53918105`, `df2a23c6`, `98f3e00a`, `3dfeafc5` and this one) have no four: no further four can end before the limit of 3:04 AM MT. They stand beside `6cf63fa7`, named as such (n2750, ruling 5), and enter no laying before a four on them is green.
 
 ## Slips of this round
 
