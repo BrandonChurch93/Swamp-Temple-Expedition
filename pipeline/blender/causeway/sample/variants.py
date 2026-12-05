@@ -15,6 +15,7 @@ after the third tab. A stone floor or wall of the area (a step, the paved way, a
 the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
 --stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
 Imports nothing of Blender."""
+import math
 import copy
 import hashlib
 import json
@@ -141,11 +142,25 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"])
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    way = sum(p["p"][0] for p in area["path"]) / len(area["path"])  # the middle of the walker's way, as the scene takes it (src/scenes/causeway/sample/head.ts, fallenHead)
+    standing = [s for s in area["solids"] if s["name"] == config["units"][unit]["build"]["sampleHead"]["solid"]][0]["size"]
     for s in turned:
         d, said = variant(data, config["seed"], s["name"])
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True
+        n = d["numbers"]
+        side = 0 if s["centre"][0] < way else 1
+        if "fallenSizeShare" in n:  # the same carving as a standing head, lying: its own size, larger than its box of the layout
+            d["lyingSizeM"] = said["lyingSizeM"] = [round(v * n["fallenSizeShare"]["v"][side], 4) for v in standing]
+        if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
+            over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
+            d["lyingUp"] = said["lyingUp"] = [round(math.sin(over), 6), 0.0, round(math.cos(over), 6)]
+        if "fallenFlatDiscEach" in n:
+            n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
+            if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
+                said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")

@@ -312,3 +312,72 @@ What I mend next, in the lead's order of n2610: the disc broader and its grooves
 - The stones: rough files alone. The plinths wait for the look's row of their own. The far right head's plain band is not carved. The far heads have no film file.
 - `head.ts` brings `head.json` into the bundle.
 - The lead's three on v95 (the eye, the roots' wax, the band) stand open.
+
+## n2620: the fallen heads take 3, a standing head's size (Dec 4, 7:54 PM MT on)
+
+The lead's note n2620: a fallen head is the same carving as a standing one, lying, about 2.5 m long, as a dressed shape larger than its box; the left a face in a net of roots, the right bearing its ribbed disc, both pale; moss and wet by the lying pose. Bake branch `agent/hero-bake` at `2bf8b8d133fd16b7add0c3eca3f9bd488d22aa74`.
+
+### What was built
+
+- Size (MEASURED from the records): the left head 2.522 m tall, 1.746 m wide and deep; the right 2.444 m, 1.692 m. That is the sample head's box of the layout times `fallenSizeShare` (0.97, 0.94). Before: 2.2 x 1.6 x 1.6 m, the fallen head's own box.
+- The right head bears the flat disc and 13 rods. The left has no net of roots: the bake's footing lays roots over a plinth, not over a head that lies. NOT DONE.
+- Moss and wet by the pose: moss on what faces up as the head lies, wet rising from the water (`lyingUp`, `fallenMoss`). "Pale" is met only by less moss; the stone's colour is the look's.
+- Bytes (MEASURED): left preview 2,307,860, left rough 759,184, right preview 2,251,424, right rough 796,904; height sheets 1,401,910, 488,153, 1,393,083, 509,842. All far under 10,485,760. No film file: the film tier draws the preview file.
+
+### The place: a reading of mine, named plainly
+
+Laid over the middle of its box, a head of this size meets the box of the far head and of its plinth on its side (MEASURED, least gap 0.000 m). n2620 lets the shape stand out of its box "wherever it meets no path, step, plinth or other thing's box". So the middle of the head's height no longer stands over the middle of its box: it stands off it by `fallenOutM` (x) and `fallenAlongM` (z). The layout's box is unmoved and the walk reads it as before.
+
+Which place: `measure_fallen.py` tries every place within `fallenReachM` (1.2 m) of the box's middle, in steps of 0.1 m, that keeps 0.1 m from every other thing's box and 3.0 m from the path's line, and takes the one of which the judged picture's camera sees most of the stone over the water. A sight line counts as hidden when it passes through another thing's box. My first try went straight outward (0.95 m left, 0.75 m right): there the camera sees 0.21 and 0.19 of the stone, the near heads hide the rest. The places set: 0.6 m toward the way and 0.9 m along z (left, 0.75 seen); 0.8 m toward the way and 0.8 m along z (right, 0.85 seen). The cost: from that camera each fallen head now stands in front of the lower part of the far head behind it. `S04` has them outside the far heads, clear of them: the layout's boxes and the near heads' boxes leave no such place within 1.2 m.
+
+The rise keeps take 2's rule (the lowest point 0.35 m under the water's top), not the bed: on the bed the tops would stand at y 0.438 (left) and 0.107 (right).
+
+### The measures asked for (MEASURED by `measure_fallen.py`, every point of each file)
+
+Left:
+-  rough: it is set to -0.6 m outward and 0.9 m along z, where the camera sees 0.75 of it
+-  rough: the stone (1.746 x 2.522 x 1.746 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.256 m along the box's length, 1.686 m along its height, 0.687 m along its depth; boxes of other things it meets: none; the three nearest: Far left head (wrapped in roots) 0.135 m; Plinth of the far left head 0.148 m; Causeway deck (paved way) 2.381 m
+-  rough: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x -0.9, y 0.0, z 7.282 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.881 m off seen from above, and 3.490 m from his eyes through the air
+-  rough: with the rise of 1.287 m the stone stands from y -1.551 to 1.086; its nearest point to the line of the walker's path lies 3.781 m from it, seen from above, and 2.381 m from the edge of the floor he walks there
+-  preview: it is set to -0.6 m outward and 0.9 m along z, where the camera sees 0.75 of it
+-  preview: the stone (1.746 x 2.522 x 1.746 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.257 m along the box's length, 1.685 m along its height, 0.685 m along its depth; boxes of other things it meets: none; the three nearest: Far left head (wrapped in roots) 0.134 m; Plinth of the far left head 0.148 m; Causeway deck (paved way) 2.382 m
+-  preview: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x -0.9, y 0.0, z 7.265 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.882 m off seen from above, and 3.490 m from his eyes through the air
+-  preview: with the rise of 1.287 m the stone stands from y -1.549 to 1.085; its nearest point to the line of the walker's path lies 3.782 m from it, seen from above, and 2.382 m from the edge of the floor he walks there
+
+Right:
+-  rough: it is set to -0.8 m outward and 0.8 m along z, where the camera sees 0.85 of it
+-  rough: the stone (1.692 x 2.444 x 1.692 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.348 m along the box's length, 1.357 m along its height, 0.426 m along its depth; boxes of other things it meets: none; the three nearest: Plinth of the far right head 0.149 m; Far right head (plain, brow band) 0.178 m; Causeway deck (paved way) 2.244 m
+-  rough: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x 0.9, y 0.0, z 7.468 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.744 m off seen from above, and 3.230 m from his eyes through the air
+-  rough: with the rise of 0.957 m the stone stands from y -1.550 to 0.757; its nearest point to the line of the walker's path lies 3.644 m from it, seen from above, and 2.244 m from the edge of the floor he walks there
+-  preview: it is set to -0.8 m outward and 0.8 m along z, where the camera sees 0.85 of it
+-  preview: the stone (1.692 x 2.444 x 1.692 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.348 m along the box's length, 1.357 m along its height, 0.426 m along its depth; boxes of other things it meets: none; the three nearest: Plinth of the far right head 0.143 m; Far right head (plain, brow band) 0.183 m; Causeway deck (paved way) 2.243 m
+-  preview: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x 0.9, y 0.0, z 7.472 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.743 m off seen from above, and 3.231 m from his eyes through the air
+-  preview: with the rise of 0.957 m the stone stands from y -1.549 to 0.757; its nearest point to the line of the walker's path lies 3.643 m from it, seen from above, and 2.243 m from the edge of the floor he walks there
+
+### Tests
+
+`fallen.test.ts` (MEASURED: the folder 68 of 68, `tsc` clean, `npm run parts -- --check` clean): the record's size is the sample box times the share; the place is the data's; the laid stone meets no other thing's box and stands out of its own. Broken copies, each red: the share times 0.7; a record taller than the data; `outXM` 0; `outZM` 0; the head left over the middle of its box (meets the far head or its plinth); the head set on the far plinth of its side.
+
+### Picture
+
+`out/work/hero/mail/causeway-fallen-heads-take3-rough-beside-S04.jpg` (rough tier, the judged view left, `S04` right, unmarked).
+
+Seen: left of the grey slab and right of it, a dark rounded mass lies in the water in front of each far head, about as wide as that head and reaching to its brow; the far heads' crowns show over them. No face and no disc can be read on them at this size and in this shade.
+
+The three largest gaps beside `S04`:
+1. The fallen heads read as dark boulders: `S04`'s are pale, lit from behind, the left's face and net of roots and the right's ribbed disc plain to see. Ours show no carving at this distance at the rough tier, and stand in front of the far heads, not outside them.
+2. The left head has no roots at all.
+3. All stone is dark olive where `S04`'s is pale grey; the vines are a grey slab (scenes_far_builder's).
+
+What I mend next: the fallen heads turned so that face and disc look toward the judged camera (a number of the pose, `fallenTurnDeg`), then roots over the left one; then the upright heads unlike, take 2; then the disc and fringe, take 2. The risers' row `causeway-riser-stone` (look_builder's mail of 8:37 PM MT) is on `agent/look` alone, not on `main`: I lay it on the risers and side walls once a batch brings it, or on the lead's word sooner.
+
+### Slips
+
+- Slip 39 (8:20 to 8:22 PM MT): after a memory cut six reads and one edit of two bake scripts came before `BRIEF.md` was read again; read whole 8:22 to 8:24 PM MT.
+- Slip 40 (8:29 to 8:31 PM MT): after the next cut four steps (the outward number and its code, the folder's tests, the fallen rows of `parts.json`, a build and a still) came before the read; read whole 8:31 PM MT. Nothing in it reads against those steps.
+- A stale note inside the records of the fallen heads ("its height the long side of the layout's box"): the bake's script writes it; mended with the next bake.
+
+### Open points
+
+- ASK: the place. Seen in front of the far heads (as set), or straight outward where the near heads hide four fifths of each?
+- The carried ones stand: disc take 2 and the dark oval (UNKNOWN), upright heads unlike take 2, stones rough-only, plinths wait for the look's row, the far right's plain band, no film file for far and fallen heads, `head.ts` brings `head.json` into the bundle, the lead's three on v95.

@@ -188,15 +188,17 @@ export function turnedBy(q: Quat, v: Vec3): Vec3 {
  * ASK 2: a dressed shape may pass its rough solid while the walker's path stays clear). Numbers of the bake's
  * data file, one for the head left of the walker's way and one for the head right of it: `fallenTiltDeg`, how far
  * the crown is lifted from lying flat, and `fallenRiseM`, how far the middle of the head's height stands over
- * the middle of its box. No point and no solid of the layout moves: the box stays what the walk reads.
+ * the middle of its box; and `fallenOutM` and `fallenAlongM`, how far that middle stands from the box's middle along x
+ * (counted outward of the walker's way in the data; `outXM`, signed in the world's x) and along z (`outZM`). No point and no solid of the layout moves: the box stays what the walk reads.
  */
-export function fallenPose(outward: number): { tiltDeg: number; riseM: number } {
+export function fallenPose(outward: number): { tiltDeg: number; riseM: number; outXM: number; outZM: number } {
   const numbers = headData.numbers as unknown as Record<string, { v: unknown } | undefined>;
   const of = (name: string): number => {
     const v = (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
     return typeof v === 'number' && Number.isFinite(v) ? v : fail(`the bake's data file has no number ${name} for a fallen head on that side.`);
   };
-  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM') };
+  // a standing head's size laid over the middle of its box reaches into the far head's box and its plinth's: the dressed shape stands off the box's middle, by the data's `fallenOutM` along x and `fallenAlongM` along z (the lead's note n2620, point 1); the box does not move
+  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM'), outXM: (outward < 0 ? -1 : 1) * of('fallenOutM'), outZM: of('fallenAlongM') };
 }
 
 /**
@@ -209,12 +211,13 @@ export function fallenPose(outward: number): { tiltDeg: number; riseM: number } 
 export function fallenHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
   const area = areaOf(sources, UNIT);
   const solid = solidOf(area, name);
-  const long = solid.size?.[0];
-  if (long === undefined) return fail(`"${solid.name}" of world/layout.json has no size.`);
+  // the head's own height, upright as its file holds it: a fallen head is a standing head's size, larger than its box (the lead's note n2620)
+  const long = fallenHeadRecord(sources, name, tier).lying?.tall;
+  if (long === undefined) return fail(`the record of the fallen head "${solid.name}" does not say how tall the head is.`);
   if (area.path.length === 0) return fail(`the area of the unit ${UNIT} has no path.`);
   const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
   const outward = solid.centre[0] < way ? -1 : 1;
-  const { tiltDeg, riseM } = fallenPose(outward);
+  const { tiltDeg, riseM, outXM, outZM } = fallenPose(outward);
   const over = (-outward * (Math.PI / 2 - (tiltDeg * Math.PI) / 180)) / 2;
   const lie: Quat = [0, 0, Math.sin(over), Math.cos(over)];
   const q = turnsOf(turnAboutY(solid.turn_y_deg ?? 0), lie);
@@ -226,7 +229,7 @@ export function fallenHead(sources: WalkSources, name: string, tier?: string): B
     standIn: false,
     file: fallenHeadRecord(sources, name, tier).file,
     ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((t) => [t, fallenHeadRecord(sources, name, t).file])) } : {}),
-    pose: { p: [solid.centre[0] - half[0], solid.centre[1] + riseM - half[1], solid.centre[2] - half[2]], q },
+    pose: { p: [solid.centre[0] + outXM - half[0], solid.centre[1] + riseM - half[1], solid.centre[2] + outZM - half[2]], q },
   };
 }
 

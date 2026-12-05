@@ -698,8 +698,11 @@ export interface FallenRecord extends TierRecord {
  * every thing of the area that is of the sample head's kind and that the layout turns has an entry, and no
  * other name has one; each entry holds a record for every tier, made for that thing, of the tier it stands
  * under or of a lighter one, no heavier than the config's count for the record's own tier and with that tier's
- * side of maps; each record says the head lies, its height the long side of the layout's box (the box's x),
- * its width the box's height and its depth the box's depth; and no file and no sha256 stands under two heads.
+ * side of maps; each record says the head lies, and its width, height and depth are those of a standing head
+ * by the data's share for its side of the walker's way (`own`: the data's `fallenSizeShare` and the middle of
+ * the walker's way, with the sample head's box of the layout; the lead's note n2620 of Dec 4, 2026, point 1:
+ * the same carving as a standing one, lying, a dressed shape larger than its box); and no file and no sha256
+ * stands under two heads.
  */
 export function fallenFaults(
   fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
@@ -707,10 +710,12 @@ export function fallenFaults(
   keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
   tiers: readonly string[],
   full: string,
+  own: { share: readonly number[]; way: number },
 ): string[] {
   const faults: string[] = [];
   const sample = solids.find((s) => s.name === keys.solid);
   if (!sample) return [`the layout has no thing "${keys.solid}".`];
+  const standing = sample.size ?? [0, 0, 0];
   const due = solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0);
   for (const s of due) if (!Object.hasOwn(fallen, s.name)) faults.push(`"${s.name}" lies in the layout as a fallen head and has no built form in the table.`);
   const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
@@ -724,7 +729,8 @@ export function fallenFaults(
   for (const [name, entry] of Object.entries(fallen)) {
     const solid = due.find((s) => s.name === name);
     if (!solid) { faults.push(`"${name}" has a built form among the fallen heads and is no turned thing of the sample head's kind in the layout.`); continue; }
-    const size = solid.size ?? [0, 0, 0];
+    const share = own.share[solid.centre[0] < own.way ? 0 : 1];
+    const size = standing.map((v) => Math.round(v * share * 1e4) / 1e4);
     let lightest = -1;
     for (const tier of heavyFirst) {
       const r = entry.tiers[tier];
@@ -742,8 +748,8 @@ export function fallenFaults(
       once(seen.sha, r.sha256, name, 'sha256');
       const l = r.lying;
       if (!l) { faults.push(`the record of "${name}" under "${tier}" does not say that the head lies.`); continue; }
-      if (Math.abs(l.tall - size[0]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.tall} m tall, which is not the long side of its box, ${size[0]} m.`);
-      if (Math.abs(l.wide - size[1]) > 1e-9 || Math.abs(l.deep - size[2]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.wide} by ${l.deep} m across, its box ${size[1]} by ${size[2]} m.`);
+      if (Math.abs(l.tall - size[1]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.tall} m tall, which is not a standing head's height by the data's share, ${size[1]} m.`);
+      if (Math.abs(l.wide - size[0]) > 1e-9 || Math.abs(l.deep - size[2]) > 1e-9) faults.push(`the head of "${name}" under "${tier}" is ${l.wide} by ${l.deep} m across, a standing head's by the data's share ${size[0]} by ${size[2]} m.`);
       if (r.variant && r.variant.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${r.variant.head}".`);
     }
     for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
@@ -760,9 +766,14 @@ function turnedAs(q: readonly number[], v: readonly number[]): number[] {
 
 /** What a fallen head's pose is held to: the data's tilt and rise, the bed it rests on, the water, and the walker's way. */
 export interface LyingLimits {
+  /** The head's own height, upright as its file holds it, in metres (its record's `lying.tall`). */
+  tallM: number;
   /** How far the crown is lifted from flat, in degrees, and how far the head's middle stands over its box's middle, in metres. */
   tiltDeg: number;
   riseM: number;
+  /** How far the head's middle stands from its box's middle along the world's x and z, in metres (signed). */
+  outXM: number;
+  outZM: number;
   /** The top of the bed under the water and the water's top, in metres, from the layout. */
   bedTop: number;
   water: number;
@@ -812,6 +823,42 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, 
 }
 
 /**
+ * Which boxes of the layout the stone of a posed model meets, and how far it stands out of its own (the lead's
+ * note n2620 of Dec 4, 2026, point 1: a fallen head is a dressed shape larger than its box, which may stand out
+ * of it wherever it meets no path, step, plinth or other thing's box). `meets`: the names of the given things
+ * whose box, turned as the layout turns it, holds a point of the stone. `outM`: the furthest any point of the
+ * stone lies outside the model's own box along the box's own width, height and depth, in metres.
+ */
+export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, stone: string, own: LayoutSolid, others: readonly LayoutSolid[]): { meets: string[]; outM: [number, number, number] } {
+  const glb = readGlb(bytes);
+  const inBox = (at: readonly number[], s: LayoutSolid): [number, number, number] => {
+    const a = (-(s.turn_y_deg ?? 0) * Math.PI) / 180;
+    const d = [at[0] - s.centre[0], at[1] - s.centre[1], at[2] - s.centre[2]];
+    const size = s.size ?? [0, 0, 0];
+    return [Math.abs(Math.cos(a) * d[0] + Math.sin(a) * d[2]) - size[0] / 2, Math.abs(d[1]) - size[1] / 2, Math.abs(-Math.sin(a) * d[0] + Math.cos(a) * d[2]) - size[2] / 2];  // the point in the box's own axes: turned back about y
+  };
+  const meets = new Set<string>();
+  const outM: [number, number, number] = [0, 0, 0];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(thing.pose.q, point);
+        const at = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        const out = inBox(at, own);
+        for (let i = 0; i < 3; i += 1) outM[i] = Math.max(outM[i], out[i]);
+        for (const s of others) {
+          if (s.size === undefined || meets.has(s.name)) continue;
+          const o = inBox(at, s);
+          if (o[0] < 0 && o[1] < 0 && o[2] < 0) meets.add(s.name);
+        }
+      }
+    }
+  }
+  return { meets: [...meets], outM };
+}
+
+/**
  * What is wrong with a fallen head as a thing to draw against the layout's thing (the lead's note n2570 of Dec 4,
  * 2026, ASK 2: it may rise and tilt out of its box as a dressed shape while the walker's path stays clear):
  * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the
@@ -824,7 +871,6 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, 
  */
 export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, limits: LyingLimits): string[] {
   const faults: string[] = [];
-  const size = solid.size ?? [0, 0, 0];
   const near = 1e-6;
   if (thing.is !== 'model' || thing.standIn !== false) faults.push('the thing is not a built model.');
   if (thing.unit !== unit || !thing.part.startsWith(`${unit}.`)) faults.push(`the thing is not a part of the unit ${unit}.`);
@@ -833,10 +879,10 @@ export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutS
   if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
   const lift = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 1, 0])[1]))) * 180) / Math.PI;
   if (Math.abs(lift - limits.tiltDeg) > near) faults.push(`the head does not lie as the data has it: its own upright line is lifted ${lift.toFixed(3)} degrees from flat, the data's tilt is ${limits.tiltDeg}.`);
-  const half = turnedAs(q, [0, size[0] / 2, 0]);
+  const half = turnedAs(q, [0, limits.tallM / 2, 0]);
   const mid = [thing.pose.p[0] + half[0], thing.pose.p[1] + half[1], thing.pose.p[2] + half[2]];
-  if (Math.abs(mid[0] - solid.centre[0]) > near || Math.abs(mid[2] - solid.centre[2]) > near || Math.abs(mid[1] - solid.centre[1] - limits.riseM) > near) {
-    faults.push(`the middle of the head's height does not stand over the middle of the layout's box, raised by the data's ${limits.riseM} m: it stands at ${mid.map((v) => v.toFixed(3)).join(', ')}.`);
+  if (Math.abs(mid[0] - solid.centre[0] - limits.outXM) > near || Math.abs(mid[2] - solid.centre[2] - limits.outZM) > near || Math.abs(mid[1] - solid.centre[1] - limits.riseM) > near) {
+    faults.push(`the middle of the head's height does not stand over the middle of the layout's box, raised by the data's ${limits.riseM} m and ${limits.outXM} m along x and ${limits.outZM} m along z off it: it stands at ${mid.map((v) => v.toFixed(3)).join(', ')}.`);
   }
   let reach: ReturnType<typeof posedReach>;
   try { reach = posedReach(thing, bytes, stone, limits.path); } catch (e) { return [...faults, (e as Error).message]; }
