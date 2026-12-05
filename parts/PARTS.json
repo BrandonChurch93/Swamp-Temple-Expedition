@@ -1963,7 +1963,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-sunken-plank-on-the-path.glb",
-              "sha256": "f808b591b962a0cd2ee9cd92846cfb48f78ba40139718396f0ba8208af1e1c69"
+              "sha256": "df14f1c7e333cbcd27ed010816daa75f6b32aa55792e63d6cbb248e93d669248"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
