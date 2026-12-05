@@ -148,7 +148,7 @@
     "height": "plinth-of-the-far-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1602782
+     "height": 1613793
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -158,7 +158,7 @@
     "height": "plinth-of-the-far-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 536361
+     "height": 548665
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -168,7 +168,7 @@
     "height": "plinth-of-the-far-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1538553
+     "height": 1588421
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -178,7 +178,7 @@
     "height": "plinth-of-the-far-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 535241
+     "height": 539957
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -188,7 +188,7 @@
     "height": "plinth-of-the-near-left-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1394501
+     "height": 1501130
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -198,7 +198,7 @@
     "height": "plinth-of-the-near-left-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 497760
+     "height": 512339
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -208,7 +208,7 @@
     "height": "plinth-of-the-near-right-head.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1403943
+     "height": 1487977
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -218,7 +218,7 @@
     "height": "plinth-of-the-near-right-head.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 489920
+     "height": 514469
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -1831,15 +1831,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
-     "bytes": 556768,
-     "sha256": "6b6dc2d0323f092f3b16f2f4074c0b69c9aa468d0b27694f2e1dd334aa3951cd",
+     "bytes": 565420,
+     "sha256": "0b23f9d7204bd17c8bd4aa00cf678e3e92622c8f0c1f4f91d5f1448c75d1665e",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2675,
-       "points": 1355
+       "triangles": 2661,
+       "points": 1331
       }
      ],
      "plantFeet": [],
@@ -1891,8 +1891,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 536361,
-      "sha256": "6d1c5dc59b3310be7f73718a1361e090201e2ab91c1a19b8300fe91dc24daf88",
+      "bytes": 548665,
+      "sha256": "d16f94abcebc851160926e0bcae1d0e0438a37e54e831dac61cae9a7a7535532",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1900,15 +1900,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1620096,
-     "sha256": "4b616625a8c22967b7d40c0fe1d344aa19024a0786282420dedacf9044c222cb",
+     "bytes": 1557144,
+     "sha256": "0a932d6ae6891a195cb5caa146b69fd019214b8a4cfa7625baef1688c28e24ab",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8225,
-       "points": 4129
+       "triangles": 8223,
+       "points": 4105
       }
      ],
      "plantFeet": [],
@@ -1960,8 +1960,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1602782,
-      "sha256": "28b13713d5918b5ea297bce5bc99a530aed3dd877b086e86ff4efe6dd4301efa",
+      "bytes": 1613793,
+      "sha256": "77911a76e6f0dc7492e8343cab461676d95439859b5ed7f1ce2588223633f8ea",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1969,15 +1969,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
-     "bytes": 1620096,
-     "sha256": "4b616625a8c22967b7d40c0fe1d344aa19024a0786282420dedacf9044c222cb",
+     "bytes": 1557144,
+     "sha256": "0a932d6ae6891a195cb5caa146b69fd019214b8a4cfa7625baef1688c28e24ab",
      "layoutSolid": "Plinth of the far left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8225,
-       "points": 4129
+       "triangles": 8223,
+       "points": 4105
       }
      ],
      "plantFeet": [],
@@ -2029,8 +2029,8 @@
       "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1602782,
-      "sha256": "28b13713d5918b5ea297bce5bc99a530aed3dd877b086e86ff4efe6dd4301efa",
+      "bytes": 1613793,
+      "sha256": "77911a76e6f0dc7492e8343cab461676d95439859b5ed7f1ce2588223633f8ea",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2042,15 +2042,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
-     "bytes": 554820,
-     "sha256": "122ca6b78204d0fb01df2d4c82e0fd2aa08f1061b9f0ae8f25dc445df25bc375",
+     "bytes": 559300,
+     "sha256": "1a4bc02ec144ad4cbbf1beb4066b1da784ea429bbd1015e4d63b6fb51bb75717",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2676,
-       "points": 1347
+       "triangles": 2663,
+       "points": 1351
       }
      ],
      "plantFeet": [],
@@ -2106,8 +2106,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 535241,
-      "sha256": "00fd67a12bd5ec1d4a5cf2dfa724ba47e039fde17eadae5c70294827957a5e54",
+      "bytes": 539957,
+      "sha256": "d41c64b43724b4bfe4d6d900bfb070d54c40188e171553153ccc660bcbf45dae",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2115,15 +2115,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1586612,
-     "sha256": "f5abde22c8ad90ba65d933de1eeb5e6e5526ec36a315228fd064e0cb4780aa38",
+     "bytes": 1559228,
+     "sha256": "34ad2ba867dcba70859d4a9511d910b47f978fa488a5114a764db9e78d8cfcca",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8227,
-       "points": 4121
+       "triangles": 8218,
+       "points": 4125
       }
      ],
      "plantFeet": [],
@@ -2179,8 +2179,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1538553,
-      "sha256": "e6713eaf34f858d09ce0e9ea57b63082ac0830b3ddfb782b11a82255a90fd203",
+      "bytes": 1588421,
+      "sha256": "67a628be54c81aff10a1a5748aa1cafd614bbb5c956483a5a7c1b3c9cc961cec",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2188,15 +2188,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
-     "bytes": 1586612,
-     "sha256": "f5abde22c8ad90ba65d933de1eeb5e6e5526ec36a315228fd064e0cb4780aa38",
+     "bytes": 1559228,
+     "sha256": "34ad2ba867dcba70859d4a9511d910b47f978fa488a5114a764db9e78d8cfcca",
      "layoutSolid": "Plinth of the far right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8227,
-       "points": 4121
+       "triangles": 8218,
+       "points": 4125
       }
      ],
      "plantFeet": [],
@@ -2252,8 +2252,8 @@
       "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1538553,
-      "sha256": "e6713eaf34f858d09ce0e9ea57b63082ac0830b3ddfb782b11a82255a90fd203",
+      "bytes": 1588421,
+      "sha256": "67a628be54c81aff10a1a5748aa1cafd614bbb5c956483a5a7c1b3c9cc961cec",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2265,15 +2265,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
-     "bytes": 548360,
-     "sha256": "a2714bd529eef591eb149c753c0fbde2d9178ce464139a2eab30c58d6379d256",
+     "bytes": 568676,
+     "sha256": "c364cb766f3fbf3762d50797f2a9f040dc42ff87d31412016b269483521fbba2",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2685,
-       "points": 1305
+       "triangles": 2663,
+       "points": 1359
       }
      ],
      "plantFeet": [],
@@ -2326,8 +2326,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 497760,
-      "sha256": "8bc835d396815635486c0690957e9805fe4dca6fb39d5f4e862473a38e1e15a7",
+      "bytes": 512339,
+      "sha256": "c53257d5c5a35140f262cda59442bd9d457e371d443f159a1f37fc199f474bdb",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2335,15 +2335,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1598616,
-     "sha256": "86e0ed2311c4a1b15726122f848ea913208d7c77d01ca67754f25282f875229e",
+     "bytes": 1645892,
+     "sha256": "fea4b7778fb6b3524bc1508b790edc274a465dc3c5ad7309d2546d222ec499ce",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8233,
-       "points": 4079
+       "triangles": 8219,
+       "points": 4133
       }
      ],
      "plantFeet": [],
@@ -2396,8 +2396,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1394501,
-      "sha256": "4b2ed0fb0e822f8d5cf12e88964c0ea9b1ce948de8d7bf569010c2750e0ff62a",
+      "bytes": 1501130,
+      "sha256": "556e33022cfaead52d5347390af0ee2d6e66d3f3678268a15b78d5436ef680ae",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2405,15 +2405,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
-     "bytes": 1598616,
-     "sha256": "86e0ed2311c4a1b15726122f848ea913208d7c77d01ca67754f25282f875229e",
+     "bytes": 1645892,
+     "sha256": "fea4b7778fb6b3524bc1508b790edc274a465dc3c5ad7309d2546d222ec499ce",
      "layoutSolid": "Plinth of the near left head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8233,
-       "points": 4079
+       "triangles": 8219,
+       "points": 4133
       }
      ],
      "plantFeet": [],
@@ -2466,8 +2466,8 @@
       "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1394501,
-      "sha256": "4b2ed0fb0e822f8d5cf12e88964c0ea9b1ce948de8d7bf569010c2750e0ff62a",
+      "bytes": 1501130,
+      "sha256": "556e33022cfaead52d5347390af0ee2d6e66d3f3678268a15b78d5436ef680ae",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2479,15 +2479,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
-     "bytes": 539200,
-     "sha256": "b9d110898f24a76cc703568d2275d19f6f593bb3a3ba0414e9c1282008aa9927",
+     "bytes": 543296,
+     "sha256": "a5b40dc4a5d8860dc96b8cb1ca2aa46ffdf7a792c77f833987205ea3a275af75",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 2680,
-       "points": 1321
+       "triangles": 2674,
+       "points": 1311
       }
      ],
      "plantFeet": [],
@@ -2542,8 +2542,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 1024,
-      "bytes": 489920,
-      "sha256": "dc591257cc7df6e45408fba75f1edb23aeca94ef6fd4f1631942e5123fa2c1aa",
+      "bytes": 514469,
+      "sha256": "cf8735359e8b21b332f01016c57edb1ce8f6ce545a58059328e532aa7f755c1a",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2551,15 +2551,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1631820,
-     "sha256": "0e1e43e84301242c9369424e62373ffbb0a5263b3c6e5ee94f3b8c59847823cc",
+     "bytes": 1597880,
+     "sha256": "60deeb1f0c4ab6e0d34107e04e57cb790c308c9c9170caab51528ade33887c75",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8233,
-       "points": 4095
+       "triangles": 8227,
+       "points": 4085
       }
      ],
      "plantFeet": [],
@@ -2614,8 +2614,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1403943,
-      "sha256": "fb53c04659c7efb8862a73a65bb7c34c84eef76d5e01ed67feb3b5ebef627f1f",
+      "bytes": 1487977,
+      "sha256": "c1c76a5e4d2ea20dd17b1b78ec866f03d63956773b18b8cb95ea52b9b02a529f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2623,15 +2623,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
-     "bytes": 1631820,
-     "sha256": "0e1e43e84301242c9369424e62373ffbb0a5263b3c6e5ee94f3b8c59847823cc",
+     "bytes": 1597880,
+     "sha256": "60deeb1f0c4ab6e0d34107e04e57cb790c308c9c9170caab51528ade33887c75",
      "layoutSolid": "Plinth of the near right head",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "causeway-head-stone-pitted-with-lichen",
-       "triangles": 8233,
-       "points": 4095
+       "triangles": 8227,
+       "points": 4085
       }
      ],
      "plantFeet": [],
@@ -2686,8 +2686,8 @@
       "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
       "material": "causeway-head-stone-pitted-with-lichen",
       "sizePx": 2048,
-      "bytes": 1403943,
-      "sha256": "fb53c04659c7efb8862a73a65bb7c34c84eef76d5e01ed67feb3b5ebef627f1f",
+      "bytes": 1487977,
+      "sha256": "c1c76a5e4d2ea20dd17b1b78ec866f03d63956773b18b8cb95ea52b9b02a529f",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }

@@ -1896,12 +1896,12 @@
    "note": "Starting number. The plinths. How far at most a course under the top one stands back from the layout's box, in metres, by the seed."
   },
   "plinthJointWidthM": {
-   "v": 0.03,
-   "note": "Starting number. The plinths. How wide a joint between two blocks is, in metres."
+   "v": 0.045,
+   "note": "Starting number. The plinths. How wide a joint between two blocks is, in metres. Was 0.03 until the take of Dec 4, 2026, about 5:30 PM MT: the joints did not read at the size of the judged view (the lead's note n2570)."
   },
   "plinthJointDepthM": {
-   "v": 0.03,
-   "note": "Starting number. The plinths. How deep a joint is cut, in metres."
+   "v": 0.045,
+   "note": "Starting number. The plinths. How deep a joint is cut, in metres. Was 0.03 until the take of Dec 4, 2026, about 5:30 PM MT: the joints did not read at the size of the judged view (the lead's note n2570)."
   },
   "plinthJointEdgeM": {
    "v": 0.008,
@@ -2002,6 +2002,51 @@
   "stoneWetTop": {
    "v": 0.7,
    "note": "Starting number. The stone floors and walls. How wet a face that looks straight up is, added to the wet of the upright faces: water stands and runs on the steps of S04."
+  },
+  "plinthRing": {
+   "v": [
+    0.5,
+    0.4,
+    4
+   ],
+   "note": "Starting number. The plinths. The ring carved on a plinth's front (the layout's note on the near left plinth: carved with ripple rings; S04 shows it under the near left head): its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of the plinth's width and height, and a count of rings round the middle. Every plinth carries it (S04 shows one plinth's front alone)."
+  },
+  "plinthRingGrooveM": {
+   "v": [
+    0.035,
+    0.022
+   ],
+   "note": "Starting number. The plinths. How wide and how deep one ring of plinthRing is cut, in metres."
+  },
+  "fallenWindow": {
+   "v": [
+    1.0,
+    2.2,
+    0.3
+   ],
+   "note": "Starting number. The fallen heads. How measure_fallen.py reads a fallen head in the unit's approved picture: the window's width as a part of the width of the head's box of the layout thrown into the picture by the layout's camera of that picture; the window's height above the water's row as a part of the thrown box's height; and the least part of the window's width that a row of the head's dark pixels holds (thin hanging roots in front of it hold less)."
+  },
+  "fallenTiltDeg": {
+   "v": [
+    40,
+    15
+   ],
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far a fallen head's crown is lifted from lying flat, in degrees: the head left of the walker's way, then the head right of it. Against the unit's approved picture by measure_fallen.py (Dec 4, 2026, 5:28 PM MT): the right head's long line stands 15.2 degrees off the flat, MEASURED. The left head's reads 49.7 degrees with a limb of the great tree and its hanging roots inside the window (its top row there is the window's own): no clean measure; the layout's note has it tilted, the right one on its side; 40 is the build's choice under that reading."
+  },
+  "fallenRestM": {
+   "v": 0.05,
+   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may stand off the top of the bed beside the causeway, in metres, at any tier (the tiers' skins differ by less)."
+  },
+  "fallenClearM": {
+   "v": 3.0,
+   "note": "Starting number. The fallen heads. The least distance, seen from above, that any point of a fallen head's stone keeps from the line of the walker's path, in metres (the lead's note n2570, ASK 2, c: the walker's path and the causeway's deck stay clear)."
+  },
+  "fallenRiseM": {
+   "v": [
+    0.481,
+    0.234
+   ],
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. Set by measure_fallen.py so that, at the tilt of fallenTiltDeg, the lowest point of the heaviest file's stone rests on the top of the bed beside the causeway: the head does not float. Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; a head of the layout's size resting on the bed reaches less (the script prints how much)."
   }
  },
  "sheet": {

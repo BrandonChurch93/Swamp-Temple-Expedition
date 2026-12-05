@@ -11,6 +11,7 @@ import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import table from '../../../../public/models/causeway/models.json';
+import headData from '../../../../pipeline/blender/causeway/sample/head.json';
 
 /** One made file of the head, as the bake recorded it. */
 export interface HeadRecord {
@@ -183,11 +184,27 @@ export function turnedBy(q: Quat, v: Vec3): Vec3 {
 }
 
 /**
- * A fallen head as a thing to draw. Its file holds the head upright, its foot at the origin. Here it is laid on
- * its side: turned a quarter about its own line from back to front, so that its crown points away from the middle
- * of the walker's way (the mean x of the area's path points) and its face keeps looking where an upright head
- * looks; then turned as the layout turns its thing; and set so that the middle of its height is the middle of the
- * layout's box, whose long side (its x before the turn) is the head's height. The pose never scales it.
+ * How a fallen head is raised and tilted out of its box of the layout (the lead's note n2570 of Dec 4, 2026,
+ * ASK 2: a dressed shape may pass its rough solid while the walker's path stays clear). Numbers of the bake's
+ * data file, one for the head left of the walker's way and one for the head right of it: `fallenTiltDeg`, how far
+ * the crown is lifted from lying flat, and `fallenRiseM`, how far the middle of the head's height stands over
+ * the middle of its box. No point and no solid of the layout moves: the box stays what the walk reads.
+ */
+export function fallenPose(outward: number): { tiltDeg: number; riseM: number } {
+  const numbers = headData.numbers as unknown as Record<string, { v: unknown } | undefined>;
+  const of = (name: string): number => {
+    const v = (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
+    return typeof v === 'number' && Number.isFinite(v) ? v : fail(`the bake's data file has no number ${name} for a fallen head on that side.`);
+  };
+  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM') };
+}
+
+/**
+ * A fallen head as a thing to draw. Its file holds the head upright, its foot at the origin. Here it is laid
+ * over: turned about its own line from back to front until its crown points away from the middle of the walker's
+ * way (the mean x of the area's path points), lifted from flat by the data's tilt, its face still looking where
+ * an upright head looks; then turned as the layout turns its thing; and set so that the middle of its height
+ * stands over the middle of the layout's box, raised by the data's rise (`fallenPose`). The pose never scales it.
  */
 export function fallenHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
   const area = areaOf(sources, UNIT);
@@ -197,7 +214,9 @@ export function fallenHead(sources: WalkSources, name: string, tier?: string): B
   if (area.path.length === 0) return fail(`the area of the unit ${UNIT} has no path.`);
   const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
   const outward = solid.centre[0] < way ? -1 : 1;
-  const lie: Quat = [0, 0, Math.sin((-outward * Math.PI) / 4), Math.cos(Math.PI / 4)];
+  const { tiltDeg, riseM } = fallenPose(outward);
+  const over = (-outward * (Math.PI / 2 - (tiltDeg * Math.PI) / 180)) / 2;
+  const lie: Quat = [0, 0, Math.sin(over), Math.cos(over)];
   const q = turnsOf(turnAboutY(solid.turn_y_deg ?? 0), lie);
   const half = turnedBy(q, [0, long / 2, 0]);
   return {
@@ -207,7 +226,7 @@ export function fallenHead(sources: WalkSources, name: string, tier?: string): B
     standIn: false,
     file: fallenHeadRecord(sources, name, tier).file,
     ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((t) => [t, fallenHeadRecord(sources, name, t).file])) } : {}),
-    pose: { p: [solid.centre[0] - half[0], solid.centre[1] - half[1], solid.centre[2] - half[2]], q },
+    pose: { p: [solid.centre[0] - half[0], solid.centre[1] + riseM - half[1], solid.centre[2] - half[2]], q },
   };
 }
 

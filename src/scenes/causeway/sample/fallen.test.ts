@@ -12,8 +12,8 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { fallenFaults, lyingFaults, modelFaults, pointCountFaults, sheetFaults, walkedGround, type FallenRecord, type HeadData, type ModelLimits } from './checks.ts';
-import { builtHeads, fallenHead, fallenHeadRecord, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
+import { fallenFaults, lyingFaults, modelFaults, posedReach, pointCountFaults, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
@@ -131,13 +131,21 @@ describe('the fallen heads of the causeway: their files', () => {
 });
 
 describe('the fallen heads of the causeway: their places', () => {
-  it('lays each on its side inside its own box of the layout, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright and a head in another head\'s box', () => {
-    const out = numberOf('fitToleranceM');
-    const fill = numberOf('fillToleranceM');
+  it('lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed, half out of the water and clear of the walker\'s path, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker\'s way and a head in another head\'s box', () => {
+    const kinds = (sources.config.units as unknown as Record<string, { build: { kinds: { floors: string[]; waters: string[] } } }>)[UNIT].build.kinds;
+    const top = (s: { centre: readonly number[]; size?: readonly number[] }): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
+    const water = Math.min(...area.solids.filter((s) => kinds.waters.includes(s.kind)).map(top));
+    // the bed a head lies on: the highest floor under the water whose plan holds the middle of the head's box
+    const bedUnder = (c: readonly number[]): number => Math.max(...area.solids.filter((s) => kinds.floors.includes(s.kind) && top(s) < water && s.size !== undefined && Math.abs(c[0] - s.centre[0]) <= s.size[0] / 2 && Math.abs(c[2] - s.centre[2]) <= s.size[2] / 2).map(top));
     const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+    const path = area.path.map((point) => point.p);
+    const tilts = new Set<number>();
     for (const name of names) {
       const solid = solidOf(area, name);
       const whole = fallenHead(sources, name);
+      const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
+      tilts.add(pose.tiltDeg);
+      const lim: LyingLimits = { ...pose, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), path, clearM: numberOf('fallenClearM') };
       expect(filesFaults(whole, sources), name).toEqual([]);
       expect(whole.part, name).toBe(partOf(UNIT, name));
       expect(has(filesFaults({ ...whole, files: { ...whole.files, [TIERS[0]]: 'no such file' } }, sources), /not the file the table has/), name).toBe(true);
@@ -145,19 +153,29 @@ describe('the fallen heads of the causeway: their places', () => {
         const record = fallenHeadRecord(sources, name, t);
         const thing = fallenHead(sources, name, t);
         const bytes = bytesOf(record.file);
-        const faults = (of = thing, at = solid): string[] => lyingFaults(of, bytes, at, UNIT, record.file, data.materials.stone, out, fill);
+        const faults = (of = thing, at = solid, limits = lim): string[] => lyingFaults(of, bytes, at, UNIT, record.file, data.materials.stone, limits);
         expect(faults(), `${name} ${t}`).toEqual([]);
         const p = thing.pose.p;
-        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /stands out of the layout's box/), `${name} ${t}`).toBe(true);
-        expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, tiltDeg: 0 }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] + 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - 2.5, p[2]] } }), /half out of the water/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [way, p[1], p[2]] } }), /of the line of the walker's path/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [thing.pose.q[0] * 2, thing.pose.q[1] * 2, thing.pose.q[2] * 2, thing.pose.q[3] * 2] } }), /would scale/), `${name} ${t}`).toBe(true);
         for (const other of names.filter((n) => n !== name)) expect(faults(thing, solidOf(area, other)).length, `${name} in the box of ${other}`).toBeGreaterThan(0);
-        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot, and the face looks flat
+        // the layout's own box stays clear of the path too, and the dressed shape stays further off than the body's half width
+        expect(posedReach(thing, bytes, data.materials.stone, path).fromPathM, `${name} ${t}`).toBeGreaterThan((sources.config.walk as { bodyWidthM: number }).bodyWidthM / 2);
+        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot and higher than it, and the face looks flat
         const crown = turnedBy(thing.pose.q, [0, solid.size![0], 0]);
         expect(Math.abs(p[0] + crown[0] - way), `${name} ${t}`).toBeGreaterThan(Math.abs(p[0] - way));
+        expect(crown[1], `${name} ${t}`).toBeGreaterThan(0);
         expect(Math.abs(turnedBy(thing.pose.q, [0, 0, 1])[1]), `${name} ${t}`).toBeLessThan(1e-9);
       }
     }
+    // no head is the plain mirror of another: each side has a tilt of its own, and the layout turns each by its own angle
+    expect(tilts.size).toBe(names.length);
+    expect(new Set(names.map((name) => Math.abs(solidOf(area, name).turn_y_deg ?? 0))).size).toBe(names.length);
     expect(() => fallenHead(sources, 'no such head')).toThrow();
     expect(() => fallenHeadRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
   });
