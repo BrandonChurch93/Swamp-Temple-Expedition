@@ -309,18 +309,18 @@ def things():
         a_, b_, c_ = (V[k] for k in F_[nm][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
         if sum(nrm[k] * (a_[k] - c[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
         bone.add(V, F_, UV, M); facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
-        T = SK.get('teeth')
-        if T:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
+        TE = SK.get('teeth')
+        if TE:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
             def on(y, ph, proud):
                 q = math.sqrt(max(0.0, 1.0 - y * y)); x, z = q * math.sin(ph), q * math.cos(ph); r = field(x, y, z)[0]
                 return tuple(c[k] + (R * r + proud) * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))
-            m = T['roughCount'] if rough else T['count']
-            for k in range(m):
-                ph = math.radians(T['acrossDeg']) * (2 * (k + 0.5) / m - 1)
-                for (y0, y1), root in ((T['upper'], 0), (T['lower'], 1)):   # a peg from its root in the bone to its flat biting end
-                    ends = [on(y0, ph, T['proudM']), on(y1, ph, T['proudM'])]; a_, b_ = ends[root], ends[1 - root]; ln = dist(a_, b_)
-                    lathe(bone, a_, way(a_, b_), [(0.0, T['M'] * 0.75), (ln * 0.35, T['M']), (ln, T['M'] * 0.9)], T['roughSides'] if rough else T['sides'], smooth=True)
-            facts['skull']['teeth'] = 2 * m
+            tm = TE['roughCount'] if rough else TE['count']
+            for k in range(tm):
+                ph = math.radians(TE['acrossDeg']) * (2 * (k + 0.5) / tm - 1)
+                for (y0, y1), root in ((TE['upper'], 0), (TE['lower'], 1)):   # a peg from its root in the bone to its flat biting end
+                    ends = [on(y0, ph, TE['proudM']), on(y1, ph, TE['proudM'])]; a_, b_ = ends[root], ends[1 - root]; ln = dist(a_, b_)
+                    lathe(bone, a_, way(a_, b_), [(0.0, TE['M'] * 0.75), (ln * 0.35, TE['M']), (ln, TE['M'] * 0.9)], TE['roughSides'] if rough else TE['sides'], smooth=True)
+            facts['skull']['teeth'] = 2 * tm
     F = K.get('face')
     if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
         dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
