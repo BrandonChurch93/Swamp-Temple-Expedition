@@ -45,6 +45,8 @@ export interface PageConfig {
     desktopHandWheelStepM: number;
     desktopHandRestDownM: number;
     desktopHandRestNearM: number;
+    /** A trial, 0 by default: over 0, an act on a thing of the world is taken only where the thing is in sight of the eyes (src/capture/sight.ts). */
+    reachNeedsSight01: number;
     windowResizeRestMs: number;
     probeFramesCount: number;
     wordsLetterHeightM: number;
@@ -139,6 +141,7 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.desktopHandWheelStepM': 'number',
   'engine.desktopHandRestDownM': 'number',
   'engine.desktopHandRestNearM': 'number',
+  'engine.reachNeedsSight01': 'number',
   'engine.windowResizeRestMs': 'number',
   'engine.probeFramesCount': 'number',
   'engine.wordsLetterHeightM': 'number',
