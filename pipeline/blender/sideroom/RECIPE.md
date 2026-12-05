@@ -58,6 +58,12 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
 
+Take 8 with the look's cold beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `d9f7afbc...`; `looks/take8-frame-of-the-page-film-sideroom-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
+
+1. The light: a cold pale light now lies on the back wall behind the skeleton, but the passage, the floor and the journal stay flat, warm and sand-coloured; S11 is dark round one cold beam that falls on the skeleton and the journal, with an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges, as in take 7: the passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right); no moss and no grey-green on the blocks.
+3. The things: the skull is one shape now, with dark eye hollows, but a smooth egg with a small face: no jaw of its own, no teeth apart (S11: a skull with deep sockets and a grin). The skeleton sits stiff with one knee raised (S11: slumped, legs flat toward the camera). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass before the journal). The tins, the mug and the candle are hidden by the right jamb. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
 Newer looks: `looks/take7-frame-of-the-page-film-sideroom-test-on-4a1ada5e.webp`, the page's still of take 7 at the film tier, at half its size; `looks/take8-skull-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 8's skull, never a frame of the page.
 
 Take 7 (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `d9ebb3e5...`), the three largest, by eye, side by side, unmarked:

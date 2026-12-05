@@ -49,6 +49,12 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
 
+Take 4 of `walk_builder` with the look's water and beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `1ea3d1b5...`; `looks/take4-frame-of-the-page-film-flooded-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
+
+1. The water is a dark mirror now, near black, with a faint amber: it mirrors the back wall, but nothing is seen through it, so the plank, the roots, the fallen heads and the ring head on the pool's floor stay unseen (S09: clear, lit amber water with the slab and the pale roots seen through it under the ray). The warm beam is there, but as one broad band that crosses the frame from the upper left to the right ledge (S09: a narrow ray from the roof hole down to the pool's middle). Water and beam are the look's.
+2. The heads: the two on the right wall are shallow dark masks flat on the wall, inside their 0.35 m boxes (S09: whole pale heads with necks that stand far out, with green runs, lit); asked of the lead. The far one has no ring; no ring is built. The three on the back wall are pale cards (stopped).
+3. The walls: dark, even blocks without moss, wet runs or hanging roots; no moulded frame round the doorway at the left (no thing of the layout); a pale unlit slab stands at the left edge by the landing.
+
 Newer looks: `looks/take2-frame-of-the-page-film-flooded-test-on-4a1ada5e.webp`, the page's still of take 2 at the film tier, at half its size; `looks/take3-fallen-heads-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 3's two fallen heads on the pool's floor, never a frame of the page; `looks/take4-ring-head-a-working-look-in-the-modelling-program.webp`, the same kind of look at take 4's ring head in the pool, from its side.
 
 Take 2 of `walk_builder` (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `5427d9c1...`), the three largest, by eye, side by side, unmarked:
