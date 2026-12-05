@@ -1,0 +1,25 @@
+diff --git a/src/scenes/causeway/draw.ts b/src/scenes/causeway/draw.ts
+index a1a7b925..71464093 100644
+--- a/src/scenes/causeway/draw.ts
++++ b/src/scenes/causeway/draw.ts
+@@ -5,6 +5,9 @@
+ // drawer draws the file of the page's tier, as it does for every built thing of the near scenes. A part that has
+ // a model hands in no stand-in.
+ import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
++import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
++import { buildOf, type UnitBuild } from '../area.ts';
++import { builtModels, type ModelTable } from '../boardwalk/models.ts';
+ import { cutStandIns, stillStandIns } from '../standins.ts';
+ import { sampleHead } from './sample/head.ts';
+ import { UNIT, type CausewaySlot } from './system.ts';
+@@ -13,6 +16,9 @@ export const drawing: FolderDrawing<CausewaySlot> = {
+   slot: UNIT,
+   draw: (slot, _tick, world): DrawThing[] => {
+     const head = sampleHead(world.sources);
+-    return [...stillStandIns(world.sources, UNIT).filter((thing) => thing.part !== head.part), ...cutStandIns(slot.vines, world, UNIT), head];
++    // The thick vines: until they are cut, the built file of their own table (`units.causeway.build.vinesModels`); once cut, the grey pieces as before (no cut file yet).
++    const vines = slot.vines.cut ? [] : builtModels(vinesTable as ModelTable, buildOf<UnitBuild & { vinesModels: string }>(world.sources, UNIT).vinesModels);
++    const built = new Set(vines.map((model) => model.part));
++    return [...stillStandIns(world.sources, UNIT).filter((thing) => thing.part !== head.part), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, head];
+   },
+ };

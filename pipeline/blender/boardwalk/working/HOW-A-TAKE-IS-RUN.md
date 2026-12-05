@@ -1,0 +1,21 @@
+# How a take of the causeway's vines is run
+
+Written Dec 5, 2026, 12:53 AM MT (clock), by scenes_near_builder, for whoever carries this folder on. Bake branch only: nothing here goes to `main`.
+
+The files beside this one are copies of the working scripts as they ran on the builder's machine. They lay in a folder that git ignores (`out/work/near/scratch/`), so they would be lost with the machine. Their paths are that machine's; change them to yours.
+
+## The steps
+
+1. Change `pipeline/blender/boardwalk/shapes.json` (`wayVines`) and, where a number is not enough, `way_vines` in `build.py`. Say in a note of the take what was seen and what changes. Commit it here as WRITTEN, NOT RUN before it runs.
+2. `shapes.sh <N>`: the boardwalk's bake with Blender 4.5.17 LTS, about 26 seconds, into a folder of the take; it prints which files differ from the ones laid.
+3. `take_next.sh <N>`: parses the script and the numbers, runs step 2, lays `causeway-thick-vines-that-close-the-way.glb` and `causeway.models.json` into `public/models/boardwalk/` of the worktree of `agent/scenes-near-logrun`, runs `tests/scenes/causeway-vines.test.ts`, then step 4. Only the vines' file and its table are laid: never the bake's whole canopy.
+4. `working_stills.sh <N>`: two stills at the film tier, the judged view `causeway.test` and the working view `units.boardwalk.build.workingViews["causeway.vines.up"]`, and each as a pair beside S04 with `pair.py` (two pictures side by side, a plain gap, no mark). For the stills only it copies the working view into `views` of the config and, while `src/scenes/causeway/draw.ts` does not draw the vines' file, lays the lines of `causeway-draw-lines.diff.txt`; both files are put back as they were. Nothing of that is committed.
+5. Open both pairs. Write the line in `ASSETS.md` and the section in `src/scenes/REPORT-near.md` (time from the clock, take, this branch's commit, triangles, bytes, sha256, materials; seen, gaps, mend next). Commit, merge `origin/main`, push.
+6. `four2.sh <worktree>`: the four (`npm run build`, `npm test`, `npx tsc --noEmit -p .`, `npm run determinism`), alone on the machine, about 30 minutes. A head is named green only after them.
+7. The pairs and their plain lines are laid under `looks/` here.
+
+## As it stands (Dec 5, 2026, 12:53 AM MT)
+
+- Take 86 is laid on `agent/scenes-near-logrun` `3a0ef8a6`; its four is running. Take 87 is written here and not run.
+- Open: fewer stems and longer, lower bows (take 87); the look's own row `thick-hanging-vine-bark` for the stems once `main` holds it (a name the look file lacks stops the scene); the row of `src/scenes/causeway/parts.json` (what the vines hang from, how high) once `main` holds `agent/hero`'s head; the vines' cut file (not before the lead's word).
+- No solid of `world/layout.json` moves and none is added: the leaves and the limb are drawn only.
