@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import { finalSize } from './page-config.ts';
 import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
-import { fadeOf, lightOf, strongerShareAt, wordsNumbers } from './words.ts';
+import { fadeOf, lightOf, sheetRead, strongerShareAt, wordsFragments, wordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -362,5 +362,56 @@ describe('the numbers of the words\' look', () => {
     // The look of the config: warm white, the red above the blue, and the letters no card.
     expect(look.colour[0]).toBeGreaterThan(look.colour[2]);
     expect(CONFIG.messages.look).toMatch(/warm white/);
+  });
+});
+
+describe('how sharp the letters\' sheet is read', () => {
+  const e = CONFIG.engine;
+  const hz = CONFIG.clock.tickHz;
+  /** How often a piece of text stands in a text. */
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
+
+  it('is the key engine.wordsSheetSharperSteps, never under 0', () => {
+    expect(wordsNumbers(e, hz).sheetSharperSteps).toBe(e.wordsSheetSharperSteps);
+    expect(e.wordsSheetSharperSteps).toBeGreaterThanOrEqual(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: 0 }, hz).sheetSharperSteps).toBe(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: -3 }, hz).sheetSharperSteps).toBe(0);
+    expect(wordsNumbers({ ...e, wordsSheetSharperSteps: 2 }, hz).sheetSharperSteps).toBe(2);
+  });
+
+  it('at 0 reads the sheet as before the key: the drawer\'s own choice of size, and no word of the read changes', () => {
+    const plain = sheetRead(0);
+    // The read of before the key, word for word: the sheet at the line's own place, and no third number.
+    expect(plain.read).toBe('texture(uLetters, vUv)');
+    expect(plain.uniform).toBe('');
+    expect(sheetRead(-1)).toEqual(plain);
+    expect(sheetRead(Number.NaN)).toEqual(plain);
+    const shaders = wordsFragments(0);
+    for (const text of [shaders.among, shaders.alone]) {
+      // One read of the letters' sheet in each shader, and it is the plain one; nothing of the sharper read is compiled.
+      expect(times(text, 'texture(uLetters,')).toBe(1);
+      expect(times(text, plain.read)).toBe(1);
+      expect(text).not.toContain('uSharper');
+      expect(text).not.toContain('undefined');
+    }
+  });
+
+  it('over 0 changes the read alone: the same shader with the sheet read that many sizes sharper', () => {
+    const plain = wordsFragments(0);
+    const sharper = wordsFragments(Math.max(1, e.wordsSheetSharperSteps));
+    const read = sheetRead(1);
+    expect(read.read).not.toBe(sheetRead(0).read);
+    // The third number of the read is a size taken off: under 0, so nearer to the full sheet.
+    expect(read.read).toBe('texture(uLetters, vUv, -uSharper)');
+    expect(read.uniform).toContain('uniform float uSharper;');
+    for (const [before, after] of [[plain.among, sharper.among], [plain.alone, sharper.alone]] as const) {
+      expect(after).not.toBe(before);
+      expect(times(after, read.read)).toBe(1);
+      expect(times(after, read.uniform)).toBe(1);
+      // Taken back to the plain read, it is the shader of 0 to the letter.
+      expect(after.replace(read.uniform, '').replace(read.read, sheetRead(0).read)).toBe(before);
+    }
+    // The number of sizes is a number handed to the shader, not a word of it: 1 and 2 compile the same text.
+    expect(wordsFragments(2)).toEqual(wordsFragments(1));
   });
 });

@@ -748,3 +748,63 @@ Open
 ### After n2940 (written 6:03 AM MT, Dec 5, from the clock; words alone)
 
 - n2940, point 4, MEASURED by git at 6:02 AM MT, Dec 5: batch 39's head 0a084af4 (origin/agent/tools-batch39) holds bfa13770, and its config has engine.desktopHandFarM 0.9 and engine.wordsStrongerShadowWholeAtGround01 0.55; main 74d5a801 still has 0.75 and no such key. So the 0.9 that tests/scenes/hands-on-desk.test.ts needs reaches main with batch 39. For batch 40 the head of this branch is words alone in this file over bfa13770; the four have not run on it and no code is new. Said in one line to tools_builder at 6:02 AM MT. The trial of sight stays on agent/core-reach bee56007.
+
+### After n2940: boardwalk.look on batch 39's tree (written 6:19 AM MT, Dec 5, from the clock; words alone)
+
+Each line is MEASURED unless it says STATED or UNKNOWN. The tree is origin/agent/tools-batch39 0a084af4 in a scratch tree (never committed), built there anew (npm run build, exit 0), drawn between 6:05 and 6:19 AM MT, Dec 5.
+
+- The preview tier at 1280 by 720 (4 samples, 64.06 s to draw): sha256 dcf7a7375453adf0526cf56f608746853ac77524d851ea1bb07becb133d20345. The film tier at 2720 by 1530 (16 samples, 589.83 s to draw): sha256 ff7f788fea5150b013677a0fc543ce8b6fc4cf22ac0c4a2c79e1542ff2fcd21e. Both files are byte for byte the stills of batch 38's 56d6435a. The record is the same: the preset setback.boardwalk.end at tick 479, 300 built models of 296 parts, 26 stand-in pieces.
+- Why nothing moved: between 56d6435a and 0a084af4 git names 18 files, under out/look (10), src/perform (3), parts/reports (2), kit (2) and tools (1). None of them draws this view at its preset.
+- So the three lines of each still stand as written for batch 38 in the section "boardwalk.look beside LOOK": nothing of my folder to mend in this view.
+- One more number, by a slip of the command and kept as a measure: the preview tier at the film's size (2720 by 1530, 4 samples) took 165.05 s to draw, against 589.83 s at 16 samples.
+- STATED by hands_builder (its line of 6:08 AM MT, Dec 5): the two reds of my five (tests/hands/emulator.test.mjs line 245, tests/hands/reading.test.mjs line 596) are its own as main has them; in its scratch tree its b18f0e64 with my 19c5cb44 merged is green on both and on tests/scenes/hands-on-desk.test.ts. So neither rests on my code (n2940, point 3).
+
+### After n2940: the words over the brightest ground, read again on batch 39's tree (written 6:27 AM MT, Dec 5, from the clock; words alone)
+
+Each line is MEASURED unless it says STATED or UNKNOWN. Scratch tree on origin/agent/tools-batch39 0a084af4 (it holds bfa13770, so the key engine.wordsStrongerShadowWholeAtGround01 at 0.55), built anew, never committed. The measure is the hands' own: tests/hands/reading.test.mjs run alone there, 6:21:22 to 6:26:13 AM MT, green, 1 of 1, 288.90 s; the numbers are read from the record it writes (reading.json), contrast as (letters + 0.05) / (the dark round them + 0.05), desktop view, 1280 by 720.
+
+- The weakest line of the ten: machete.dropped.far, 6.239 to 1 (letters 0.7379, the dark round them 0.0763, the ground behind 0.1654, its brightest 0.6745). Beside it lantern.dropped.far, 6.298 to 1.
+- The line over the brightest ground of the ten: machete.take.past, ground's brightest 0.8065, 9.312 to 1 (letters 0.7391, the dark 0.0347). Then machete.take, brightest 0.789, 9.709 to 1.
+- The other six stand between 10.097 and 11.835 to 1. The four lines of the pairs at the shut way stand between 11.424 and 13.656 to 1 (brightest ground 0.7566).
+- So no line is under 6.2 to 1 on batch 39, against the 4.5 that is asked. The earlier 5.74 to 1 (machete.take.past in a scratch tree with the look's 4bbd5281) is 9.312 here: the look of batch 39 lays a darker ground behind that line (0.1647 against 0.201) and the dark round the letters reads 0.0347 against 0.0885. Why the dark fell that far by the look's side is not traced: UNKNOWN.
+- Nothing is mended; the key stays 0.55. What I would look at next there, if it is wanted: nothing of the contrast; by eye the soft dark is the lead's to judge in the frames.
+- The same run's record of the emulator's view (messages-emulator.json): the letters' middle 0.500 and 0.586 in the two start lines, as on batch 38; its kept pair holds.
+
+### After n2940: the emulator's darker letters, a sharper read of the letters' sheet tried in scratch (written 6:40 AM MT, Dec 5, from the clock; words alone)
+
+Each line is MEASURED unless it says STATED or UNKNOWN. Scratch tree on origin/agent/tools-batch39 0a084af4, never committed; the measures are the hands' own two tests run alone there (tests/hands/emulator.test.mjs, tests/hands/reading.test.mjs), each building the site anew, between 6:28 and 6:40 AM MT, Dec 5. Nothing of it is on a branch.
+
+- A correction first. The line above that gives the emulator's letters as 0.500 and 0.586 "as on batch 38" names the hands' kept pair, not what batch 39 draws. Drawn on batch 39 the two start lines read 0.560 and 0.548 (the middle of the faces; brightest pixel 0.739 and 0.753; faces 11 and 12 rows high; a stroke's run 4.5 and 4.7 pixels wide by the test's own count of faces). The hands' test is green on that, 84.77 s.
+- What the sheet holds: src/core/words.ts reads one sheet for a line (the letters' cover, the near shadow, the wide shadow), with the smaller copies of the sheet blended between two sizes. Where a letter is 11 rows high, a stroke covers a pixel in part, and the read blends it with the dark round it. So the face reads darker than the letters' colour: that is the whole cause, as the trace above has it.
+- The trial: the same read asked one size sharper (one step toward the larger copy), at both places where the sheet is read. In the emulator's view the two lines read 0.686 and 0.688 (brightest 0.769 both; faces 10 and 12 rows; a stroke's run 2.7 and 2.8 pixels). The hands' emulator test stays green against its kept pair, 79.71 s.
+- Two sizes sharper: 0.753 and 0.753 (brightest 0.769; faces 9 and 12 rows; run 2.3 pixels). Green as well, 78.68 s. One row of the first line's faces is lost there.
+- The desktop with one size sharper (the hands' reading test, green, 1 of 1, 299.69 s): every line's letters read 0.761 (0.709 to 0.745 before); every contrast rises (the weakest, machete.dropped.far, 6.239 to 6.599 to 1; machete.take.past 9.312 to 9.873); the faces stand 24 rows high in four lines where they stood 25, and the lines' edges move by one pixel at most.
+- So my word of before (little gain, a stroke being about 1.25 pixels wide) was wrong: one size sharper lifts the emulator's letters from 0.55 to 0.69, beside the desktop's 0.70 to 0.74 of today.
+- What it costs: a thinner face (the soft edge that the blend gave is gone in part), and a sharper read can flicker on thin strokes as the head moves: not measured in motion, UNKNOWN. It changes every frame that holds words, so the hash of the three drawn frames moves when it is on, and the hands' kept pair of the emulator would be drawn again by hands_builder (its test holds today's pair within its bounds: green in scratch).
+- It needs one number (how many sizes sharper), and no number may stand in the code: a key under engine.words, at 0 today (drawn as now), is the lead's to name. Asked in the mail; nothing is built before its word.
+
+### After n2990: the key engine.wordsSheetSharperSteps, set to 1, and the five on it (written 7:47 AM MT, Dec 5, from the clock)
+
+Each line is MEASURED unless it says STATED or UNKNOWN.
+
+- The key: engine.wordsSheetSharperSteps in config/showcase.json, named by the lead's note n2990, set to 1. At 0 the two fragment shaders of src/core/words.ts are the text of before the key to the letter (compared with the commit before it by code: equal, 1063 and 2050 characters). Over 0 the read of the letters' sheet takes a third number, the sizes sharper, handed in as a uniform.
+- The five on 10f82c1b (the key at 1; run alone, 6:58 to 7:44 AM MT; logs out/work/logs-kept/10f82c1b/): tsc exit 0; build exit 0; "Test Files 3 failed | 193 passed (196)", "Tests 3 failed | 2127 passed | 1 expected fail | 2 skipped (2133)", 1957.02 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81 (as before); the walk 38788 inputs and 19395 frames; the kept take THE SAME.
+- The hash of the three drawn frames of the world (frames 0, 45 and 90 of the performer's whole take, preview tier) moved with the key, as a key that changes what is drawn does: old bb2a29bb7158cbb0f5589398a82ce6733545bb541523499113b4eec7a7825a2d (the key not there, or at 0), new b1408e5c200bdcc130ebb01a47d6541bae13d393d7f166d2db78eb86a1616e79 (the key at 1). The line still passes: 12 draws in 7 fresh processes, every frame the same bytes. It is no take's sum.
+- Red 1, mine, mended: src/core/page-config.test.ts:61 "expected 2605 to be less than 2600". The page's cut of the config grew by the key's name and number; the bound is 2700 now, with the reason beside it.
+- Red 2, mine, mended: tests/core/page.test.mjs:3383 "expected 460799 to be 460800". That case counts a pixel of an eye as drawn where it is not black. With the sharper read one pixel of the shadow under the small world's line stands black in an eye (the shadow whole, and no part of a letter on that pixel). With the words left out of that page every pixel is counted (the case run alone: red with the words, green without, 1 of 1). The case reads the look's sky and the stand-ins; the words in a session have their own two cases above it, and those are green.
+- Red 3, the hands' own, as on 3d751fa9: tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2". The other red of before (tests/hands/emulator.test.mjs:245) is green on this head.
+- STATED by hands_builder (7:09 AM MT): agent/hands c21b72be holds the emulator's kept pair drawn again on 10f82c1b; letters 0.694 and 0.701 there; every edge within 1 pixel; its four has not run on c21b72be.
+- The four have not run whole on the commit that holds the two mends: the two mended cases ran alone, green.
+
+### After n2990: the four on bf61e951, and the flicker as the head turns (written 8:31 AM MT, Dec 5, from the clock)
+
+Each line is MEASURED unless it says STATED or UNKNOWN.
+
+- The four on bf61e951 (the key at 1 and the two mends; alone, 7:57 to 8:31 AM MT; logs out/work/logs-kept/bf61e951/): tsc exit 0; build exit 0; "Test Files 1 failed | 195 passed (196)", "Tests 1 failed | 2129 passed | 1 expected fail | 2 skipped (2133)", 1904.74 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. The one red is the hands' own, as before: tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+- The flicker, in scratch, never committed: the emulator's view at one tick, the head turned 0.1 degree a frame over 12 frames (the lines move 6 and 8 pixels in all), each frame read with the words and without, at the key's 0 and 1.
+- A line's whole light (the sum of what the words add over its box) from one frame to the next: at 0 it changes by 0.8% and 1.2% of itself on average (largest 1.8% and 2.2%); at 1 by 2.2% and 2.5% (largest 3.6% and 5.3%).
+- The letters' middle brightness from one frame to the next: at 0 4.8% and 2.2% on average; at 1 2.4% and 1.0%. Its mean over the run: 0.517 and 0.574 at 0; 0.677 and 0.693 at 1.
+- The brightest pixel over the run: at 0 it swings 3.9% and 2.1%; at 1 1.0% and 0.1%. Face pixels: 572 to 596 and 500 to 518 at 0; 394 to 417 and 381 to 407 at 1.
+- So at 1 a thin stroke gains and loses more of its light as it crosses a pixel (two to three times the swing of a line's whole light), while the faces stand whiter and steadier in their middle. Whether the eye takes it as flicker in a headset: UNKNOWN (emulator only; one speed of turn; the rough tier of a session).
+- boardwalk.look on batch 40 (origin/agent/tools-batch40 9a1e1fe2): film tier 2720x1530, 16 samples, 588 s, sha256 40596cec6e027b37156f16abc6016f3e54475b213792ed5d368bcd9829894c0c; preview 1280x720, 60.19 s, sha256 73fda77e4c1d24d64d3271cac0effd96cb2fb4c040ff58ef810e08aa7a99f1fa. Against batch 39's preview 25.8% of the pixels differ, 19,045 by more than 8 of 255; the mean 73.10 to 73.77.
+- Slips told in the mail at the limit: 65 (steps before the reread) and 66 (three reads of logs while the five's last line still ran).
