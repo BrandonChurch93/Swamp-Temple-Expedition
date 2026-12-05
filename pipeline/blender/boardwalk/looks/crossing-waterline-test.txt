@@ -1,0 +1,12 @@
+Written Dec 5, 2026, 04:37 AM MT (clock), by scenes_near_builder.
+
+What holds the numbers of underWater in shapes.json on the scene's side.
+
+On agent/scenes-near-logrun from 6cd38eef, src/scenes/crossing/models.test.ts has a test for the things of the crossing's table whose solid of world/layout.json lies whole under the water (the sunken plank, the pale roots). It reads the made files and finds a fault when:
+- a thing's top does not stand 0.03 to 0.06 m over the water (underWater.overWaterM here; the lead's note n2620, point 1);
+- no point of it lies under the water;
+- its skin is read deeper under the water than over it (the third value of the file's colour: underWater.waterline.underM must stay small against the thing's depth under the water; with underM 0 or left out, as in takes 78 to 89, the test fails);
+- its deepest mark lies farther from the waterline than its top stands over it.
+
+MEASURED: the files of take 88 fail it (skin 0.000 open under the water, 0.164 over it, on the plank); the files of take 90 pass. The four of 6cd38eef have not run when this is written.
+So: a take that changes overWaterM, waterline.bandM, waterline.deep or waterline.underM is run against that test before it is laid.
