@@ -701,4 +701,8 @@ Open:
 - A face that reads on this head: not reached in two takes. By what the pair and the measure show, what is missing is size and light: the size is the layout's (ruled), the light of the place is the look's. The stone's own carving is what is left to this folder.
 - From before: the bar of `S04` on the causeway's fallen faces, not met; the face-only share of moss, not started by the ruling.
 
-The four has not run on the head that holds this section.
+The four on `4df7660f0bf15b23dd868f77c6f41ce3c26c0e39` (take 2 of this head), alone on the machine, clean tree, 7:13:51 to 7:47:07 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 213 of 213 files, 2259 tests passed, 1 expected fail, 2 skipped, 1937.37 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as before. The head held `main` at `6c8eddb8`. What follows came after that head (text only); the four has not run on it.
+
+What is offered to scenes_near_builder for the crossing's folder (n2990, i), as a patch in text, not laid on this branch. Tried as scratch on this branch's files at 7:48 AM MT and taken out again, MEASURED:
+- The two lines in `src/scenes/crossing/draw.ts` and the part's state in `src/scenes/crossing/parts.json` alone: `src/scenes/crossing/models.test.ts` turns red in one test, at the line that holds the drawn models equal to the parts of the crossing's own table: the fallen head is one more.
+- With one line of that test taught the head (the table's parts and those `builtBefore` hands in): the tests of `src/scenes/crossing` and `src/scenes/causeway`, 10 files, 86 of 86; `tsc` 0; `npm run parts -- --check` reads 160 stand-ins and 155 built, no fault, and asks for `npm run parts`.
