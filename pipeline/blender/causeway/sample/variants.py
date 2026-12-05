@@ -181,6 +181,7 @@ def main():
         side = 0 if s["centre"][0] < way else 1
         if "fallenSizeShare" in n:  # the same carving as a standing head, lying: its own size, larger than its box of the layout
             d["lyingSizeM"] = said["lyingSizeM"] = [round(v * n["fallenSizeShare"]["v"][side], 4) for v in standing]
+            d["lyingShare"] = n["fallenSizeShare"]["v"][side]  # the bake builds the carving at the standing head's size and brings it to this share whole: the numbers of the shape that are in metres were set for the standing head
         if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
             over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
             # the scene turns the head about its own long line first (fallenFaceUpDeg, src/scenes/causeway/sample/head.ts, fallenHead), then lays it over: the way up goes back through both
