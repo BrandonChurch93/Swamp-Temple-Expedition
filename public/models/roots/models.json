@@ -262,9 +262,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 7331,
-   "bytes": 362624,
-   "sha256": "f59c4e0b8278b6f74b70869de9f0da0e13ff869a3ce539c8c63eb09e9bbb9ecb"
+   "triangles": 16106,
+   "bytes": 747808,
+   "sha256": "53296ad41c585c2871c3206f5288c99cabd0648f995a449548d446f61a59c09b"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -500,7 +500,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 370450,
+ "triangles": 379225,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -732,14 +732,14 @@
    "name": "Roots hanging from the vault before the webs",
    "at": "Left wall",
    "min": [
-    -2.3322,
-    2.5986,
-    -26.4631
+    -2.3685,
+    2.5959,
+    -26.5218
    ],
    "max": [
-    2.3169,
-    6.5623,
-    -25.2829
+    2.3151,
+    6.5636,
+    -23.519
    ]
   },
   {
@@ -957,10 +957,10 @@
    "broughtIn": 18
   },
   "vaultRoots": {
-   "roots": 70,
-   "notMade": 4,
+   "roots": 109,
+   "notMade": 11,
    "leastOverFloorM": 2.6,
-   "longestM": 3.866
+   "longestM": 3.875
   },
   "mushrooms": {
    "mushrooms": 11,
