@@ -858,3 +858,7 @@ What is furthest from the approved pictures now (n3040, point 3):
 1. At the causeway, the fallen heads as `S04` has them: large in open water before the far heads, dark with a rim of light. Ours stand small and half hidden, pale, in even shade. Their place, the plinths and the camera are the layout's (ruled to stay, n2920); the light and the stone's colour row are the look's. Left to this folder: the right head's ribbed disc and band, which `S04` shows plainly and ours does not.
 2. At the unit before the causeway, the stone itself: pale, smooth, with round dark dots, where `S03` has a dark, cracked, mossy block; and the head shows its crown where the picture's shows its face.
 3. The eyes: there now as form, still weak in the page's even shade.
+
+The four on `cdbac6cc` (take 14 with its looks; it holds `main` `ca2e0313`): started 1:28:16 PM MT, Dec 5, 2026, alone on the machine; at 1:43 PM MT `tsc` 0 and the build 0 (MEASURED), the tests running. Its end follows here.
+
+Next, as point 1 above names it (STATED, a plan, nothing baked yet): for the fallen heads alone, the grooves round the rim of the right head's disc deeper and the rods of its fringe thicker, by `flatDisc` and `fringe` under `fallenCarve` in `head.json`, so that the ribs read from the camera of `S04`. No script changes; the standing heads keep their numbers.
