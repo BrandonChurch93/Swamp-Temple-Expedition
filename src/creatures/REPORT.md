@@ -1,6 +1,37 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:57 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:16 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:16 PM MT: a trial of thicker legs for the spider, on the bake branch and in a scratch tree alone (notes n2640, point 3, n2650 and n2660)
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48`; by note n2660 it takes the place of `cc1ab536` in batch 33, and `tools_builder` has its printed ends since 8:45 PM MT. This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- The lead's notes n2650 and n2660 (both received 9:11 PM MT): the limit is 10:52 PM MT; the ruling on the legs' trial and on the escape's heights follows the lead's own look, and until then nothing of them changes. So nothing below lies on the rig or on `agent/creatures`.
+
+### What was baked (branch `agent/creatures-bake`, never merged)
+
+- Why: the coat as the look draws it adds no body to a leg (the entry below: 5 of 765 in the mean), and note n2550, point 5, left the legs' thickness until a coat was drawn over them.
+- `65f9d568`, take 2: `legs.radiusThick` 1.15 to 1.6 in `pipeline/blender/spider/proportions.json`, the hairs kept at their length, the foot thinner to its tip. MEASURED by the script: lowest point 0.008 m under the floor, as before.
+- `a8e47dc1`, take 3: the thickness kept to a blunt foot (`legs.shin01`, `legs.foot01`), no hairs on the foot's lowest rings (`legs.hair.skipLast` 4 to 6), the feelers as thick as before (`palps.thick01` 1.1 to 0.8). MEASURED by the script: the animal spans 3.050 x 1.022 x 2.319 m; its lowest point 0.006 m under the floor (bound 0.008 m; 0.043 m with the hairs of the lowest rings left in); 807,628 bytes, 9,807 points, 13,712 triangles; the coat over nought on 5,449 points.
+- Both stand on the trial lengths 3.0 / 0.9 / 0.85 of `15c095b6`.
+- In the fight: take 3's file and the two trial lengths were laid uncommitted in the scratch tree of the entry below (my `1a165b3b` with `look_builder`'s `19959f9d`), tsc exit 0, build exit 0, the fight's take made, tick 512 drawn at the film tier; then every tracked file was put back (MEASURED: 0 differ).
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked, mailed 9:15 PM MT
+
+- `spider-legs-thicker-trial-1.6-on-3.0-0.9-0.85-take-3-blunt-foot-clay-beside-T-E.jpg`. Seen: the legs thick from the body to a blunt foot, the knees low, the hind body round behind, hard hairs along the legs. Differs: T-E's legs bend in soft arches under thick fur; built they are straight parts with sharp kinks and spikes for hair; the fore body is hidden behind the legs. Next: by the lead's word onto the rig; then rounder knees.
+- `spider-legs-thicker-trial-1.6-on-3.0-0.9-0.85-take-3-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the two fore legs raised wide, thick to blunt ends, the fore body broad with its two fangs between them; the animal cut by the frame's foot. Differs: S08's animal is taller, whole in the frame, dark and furred with a lit rim; built it is orange and smooth. Next: the lead's word on the legs; then its near tests and a four.
+- With them the three pairs of the coat (the entry below).
+
+### The three largest gaps (STATED)
+
+1. The spider: no fur is seen (the look's coat draws no strands; the skin's hairs are few by note n2155); on main its legs are thin kinked stilts where T-E has thick arches.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### Asked of the lead at 9:15 PM MT
+
+1. For its look at the legs: the thicker trial (`a8e47dc1`) with the trial lengths?
+2. May the skin carry more and finer hairs than the few of note n2155?
 
 ## 8:57 PM MT: the spider's coat as the look draws it, measured in a scratch tree (note n2640, point 3)
 
