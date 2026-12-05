@@ -1,9 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:40 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:55 PM MT, Dec 5: the reared pose in scratch trials beside S08; slips 116 and 117 (the four have not run)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
+
+**Trial 3, the rear at 52 degrees, lift 0.5 m, the raised feet set up and out, on the lower bone of 1.2 m, MEASURED:** `tests/creatures/spider.test.ts` 31 passed; `tests/creatures/whole-take.test.ts` 23 passed, and the three bounds of the fallen spider hold; but the performer's whole take MOVES: 38,790 ticks (38,788 before), sum 9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5 (ce21cbc7... before). The pose is held in the state, so any change of its numbers moves the sum.
+- Seen (the scratch camera set back and from the walker's eyes, beside S08): the fore body stands upright and high, the first pair of legs reaches up and out in a V as S08 has it; from his eyes it looms.
+- Where it differs from S08: the body is a broad squat dome of fur with no face or fangs showing; the standing legs go out and then straight down; the feet stand about 1.26 m aside where S08's stand wide; the coat is one even brown.
+- Next: the same pose on the rig's own bones (0.85 m), which needs no new file of the body.
+
+**A narrower body in the bake (scratch, not kept):** in clay beside T-E it read as a thin body lost between tall legs; T-E has a stout heavy body with knees only a little over the back. So T-E speaks against the narrow body and against 1.2 m at the stand; the gain toward S08 comes from the pose.
+
+**Trial 4, the pose alone on the rig's own bones (0.85 m), MEASURED:** with the first pair's raised feet as in trial 3 the rig's reach test goes red (the first pair misses its feet by up to 84 mm at the end of the rear and into the strike); with them a little nearer ([0.95, 0.58, -1.39] in the body's frame) `spider.test.ts` passes 31 of 31 and the fight's take runs. Its still and the whole take's count follow in the next entry.
+
+**Slips 116 and 117:** twice after a memory cut (about 1:20 PM and 1:52 PM) I went on before reading my brief and notes again: small reads, scratch runs started and stopped, one crop of my own still viewed. No edit of the tree, no commit, push or mail in either. Both rereads are done.
 ## 1:40 PM MT, Dec 5: the scratch trial of the spider's knees, seen beside S08; what is worst now is the reared pose (the four have not run)
 
 This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
