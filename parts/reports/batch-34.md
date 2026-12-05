@@ -217,3 +217,115 @@ My memory was cut at 10:47 PM MT. The mail of 10:48 PM MT (the red, written befo
 read the briefs again; I read them whole right after it, beside the world's line, and before any commit. Nothing in
 that mail reads against them. My memory was cut once more at about 10:54 PM MT, while the file ran alone; I read
 the briefs and every note again, whole, from 10:55 to 10:59 PM MT, beside that run, before this report was written.
+
+## The second laying (n2750, ASK 2): its five lines, as printed
+
+Written 11:55 PM MT, Dec 4, from the clock. The first laying's head for `main` is `a54b4aad` (taken by the lead's n2770, point 1).
+The second laying lies on it: near `7b587ed84305bce74abddf1338a3a3bbcd16d50d` (`agent/scenes-near-logrun`, merge
+`2fc390fe`), hero `66abf9323198245d73dcf59a2b04ac79b2796172` (`agent/hero`, merge `890b473c`, after near's by n2740,
+point 2), creatures `9cca33afdf9a28dd02a68fe90a42a649c451ce64` (`agent/creatures`, merge `e59162ab`), far
+`69dcf326bf9bc3b08a14b7e88086edc924513b42` (`agent/scenes-far`, merge `78a13da6`), each green by its builder's four
+(STATED in its mail: 10:31, 10:14, 10:42 and 10:40 PM MT), each checked by git first, each merged clean and unedited;
+then the register written again by `npm run parts` (`54021855`: 85 stand-in, 243 built, 0 fallback, 2 ended; `node
+tools/parts.mjs --check` exit 0). None of the four moves the performer's take.
+
+The four ran once on `54021855` (`540218553626ec5f003ad4d9db310ade216ac81a`), alone, build first, 11:10:00 PM to 11:43:14 PM MT; the tree unchanged by
+the run (status: 0 changed). By n2750, ASK 3, `tests/core/page.test.mjs` ran by itself, in a process of its own, after
+the others, inside the same four: no test is skipped or changed. MEASURED by vitest's own list on this head: 218 files
+with it, 217 without it.
+
+1. `npm run build`: exit 0. `✓ built in 2.08s`
+2. The whole test, in two processes, exit 0 and exit 0: green.
+   The other 217 files, two workers, `npm test -- --maxWorkers=2 --exclude tests/core/page.test.mjs`: exit 0, 22 min 14 s
+   (11:10:03 PM to 11:32:17 PM MT). `Test Files 217 passed (217)`; `Tests 2232 passed | 1 expected fail (2233)`;
+   `Duration 1333.79s (transform 6.71s, setup 0ms, import 159.46s, tests 2469.48s, environment 21ms)`
+   Then `tests/core/page.test.mjs` ALONE, one worker, `npx vitest run --maxWorkers=1 tests/core/page.test.mjs`: exit 0, 10 min 2 s
+   (11:32:17 PM to 11:42:19 PM MT). `Test Files 1 passed (1)`; `Tests 69 passed (69)`;
+   `Duration 601.24s (transform 1.11s, setup 0ms, import 1.58s, tests 599.48s, environment 0ms)`
+3. `npx tsc --noEmit -p .`: exit 0, 0 bytes.
+4. `npm run determinism`: exit 0.
+   `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order`;
+   `take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`
+5. The world's line (`npm run determinism -- --scene world --take out/work/walk/whole.inputs.take.json --frames 0,45,90`),
+   alone, after the take was made again and held against the kept one (11:43:14 PM to 11:53:31 PM MT): exit 0.
+   `frame 0: the same bytes in all 4 draws`; `frame 45: the same bytes in all 4 draws`; `frame 90: the same bytes in all 4 draws`;
+   `determinism: PASS: 12 draws in 7 fresh browser processes, every frame the same bytes alone, in a run and out of order`;
+   `take hash 120936d72b9358072e2a38c3f89de67bfa43f39a00c26d960e7b4bc960276f54`
+   (the first laying: `8c19ceb2974454037a2a819233f1245c5f4120dd9d850b9a013395e403457262`; the drawn sum is printed, not kept, by n2420
+   point 4.)
+   `npm run perform -- --take whole` exit 0, `npm run walk` exit 0, `npm run take` exit 0: `kept take: THE SAME: 39776 ticks, sum c2a43f0bf1056722b74b0f0a970302f107c4c2762e2d9b25a93db5b994babd6b, as tools/kept-take.json keeps it`
+   (`walk: 0 set-backs, 474 cues, 197 steps of the table, 0 refused.`)
+
+Memory, read every 10 s. Under the 217 files with two workers the least free was 2,553 MB at 11:23:43 PM MT (13 chrome processes, 5,185,984 kB together, the largest 1,863,272 kB).
+Under `tests/core/page.test.mjs` alone the least free was 2,195 MB at 11:40:17 PM MT (13 chrome processes, 6,027,464 kB together, the largest 2,657,192 kB).
+The kernel's count of processes ended for want of memory: 3 before the run, 3 after the 217 files, 3 after the file alone:
+no browser was ended in this run. The machine: 7,957 MB, 4 cores, no swap.
+
+Keys in the second laying over `a54b4aad`, read by code (n2590, point 2). Added: `units.causeway.build.vinesModels`
+(with its note, which names n2630 and n2660) and `units.heart.build.rootsFallSeconds` 1.2 (with its note, which names
+n2690, point 2). Changed: `creatures.spider.build.upperLegM` 0.7 to 0.9 and `lowerLegM` 1.05 to 0.85 (their notes name
+n2710). Gone: none.
+
+The times of the slow tests in this run (seconds; beside them the first laying's whole run, two workers):
+
+| Test | second laying | first laying |
+|---|---|---|
+| `tests/core/page.test.mjs` | 599.5 (alone) | 932.9 |
+| `tests/hands/reading.test.mjs` | 276.7 | 497.9 |
+| `tests/creatures/whole-take.test.ts` | 271.0 | 266.3 |
+| `src/perform/whole.test.ts` | 233.3 | 240.8 |
+| `tests/tools/determinism.test.mjs` | 185.0 | 227.6 |
+| `tests/tools/preset.test.mjs` | 148.6 | 123.9 |
+| `tests/tools/seq.test.mjs` | 147.4 | 151.9 |
+| `tests/core/site.test.mjs` | 125.9 | 120.2 |
+| `tests/creatures/alligator-gives-way.test.ts` | 111.5 | 107.0 |
+| `tests/core/whole-take-draws.test.ts` | 103.3 | 105.7 |
+| `tests/hands/page.test.mjs` | 71.5 | 80.6 |
+| `tests/hands/emulator.test.mjs` | 62.5 | 64.8 |
+| `src/walk/walk.test.ts` | 58.4 | 52.0 |
+| `src/walk/pass.test.ts` | 40.5 | 40.1 |
+
+## After the second laying: the rulings, the mails, what is open
+
+The lead's n2770 (11:33 PM MT): `a54b4aad` is taken for `main` as the first laying; the pair is now the engine's
+`2c4b93e4` with hands' `33f348cc`, laid together and never one without the other, in the place of `4ec429f9`; look_builder
+names its green head itself.
+
+Mails that came under the run (data, saved word for word under `out/work/briefs/` first):
+
+- engine_builder, 11:50 PM MT: `2c4b93e426e485b9fb223e048d02ab15e1b641d6`, its four alone 11:10:05 to 11:49:17 PM MT: tsc 0,
+  build 0, determinism PASS, and "Test Files  2 failed | 194 passed (196)": the two reds are hands' two alone
+  (`tests/hands/emulator.test.mjs:245`, `tests/hands/reading.test.mjs:596`), in hands_builder's folder (STATED).
+  TWO LINES AGAINST EACH OTHER, both named here: n2770, point 2, "Lay it once the engine names `2c4b93e4` green by its
+  four", and the engine's result, which is red by those two. The reading taken: n2710 calls a red in those two files,
+  with the engine's soft shadow in the tree and without the hands head that pairs with it, the known pair and no new
+  fault, and n2770 asks the pair's five green whole before the pair is offered. So the pair is laid together for a third
+  laying, and it is offered only if its five are green whole.
+- look_builder, 11:54 PM MT: `398c6a3eda931e11ed0f8e915d891187dbfc467b` green by its four (STATED), and
+  `tests/hands/reading.test.mjs` green on `442cfb2b` with it laid in, the far case 4.755 against 4.5 (STATED). Its mail
+  also says that a newer head, which gives the landing its mist back, follows before the laying is offered. `398c6a3e` is
+  therefore NOT laid with the pair: it would hold the pair's offer until the mist is mended. Look's newer head waits for
+  the lead's word and the laying after.
+- hero_builder, 11:40 PM MT: `5043590dd3ac5415312827fedd12eb25e9d7052d` green by its four (STATED). No note to me names
+  it: not laid.
+
+Not laid, with the reason: core-state `2c4b93e4` with hands `33f348cc` (the pair: the third laying, next); look
+`398c6a3e` (above; `c7252ae6` and `fce4bf23` stay out by n2730); hero `5043590d` (named in no note to me) and `b6315f72`
+(no four); far `012bae1e` (green by its mail of 11:20 PM MT, named in no note to me), `cb4262fe`, `f509117f` (no four);
+near `bab24098` (no result named to me); perform `184430ae` (not green by its own mail of 11:25 PM MT; it would move the
+take from tick 27,542 to 40,086 ticks, STATED); walk-rooms `4373571f`, walk `e6deb160`/`5bde8c4f`, hero `4101aeb2`, hands
+`707793a9` (not for a batch until the lead's word).
+
+The heartbeat: no commit and no push between 11:07 PM and this commit, because the deciding run went alone from 11:10:00
+to 11:53:31 PM MT and the tools refuse a `dist/` that is not built from the head. `/tmp` between the runs (n2100, c): 0
+folders `sound-test-*` older than 30 minutes went; `df -h /tmp` before and after: 25G, 18G used, 6.8G free, 73%. Free on
+the disk 6,947 MB, free memory 7,188 MB at 11:54 PM MT (n2770).
+
+Slips of mine, after the five of the 11:18 PM file: (f) the mail of 11:18 PM MT went out before the whole re-read that
+the cut of about 11:10 PM called for (the re-read ran 11:18:56 to 11:19:22 PM). After the cut of about 11:33 PM the
+whole re-read ran 11:36:46 to 11:37:21 PM, before any commit or mail. The next cut, at about 11:37 PM, came with that reading itself (the saved briefs and notes are about 320 KB), so the whole was read once more, 11:56 to 11:58 PM MT, before this commit and its mail: no commit, push or mail lies between a cut and its re-read this time.
+
+UNKNOWN: whether each builder's four is as its mail states (I ran none of them); whether three workers hold in memory
+(not measured: two stand, n2620); which of the four laid heads moves the world's drawn sum from `8c19ceb2...` to
+`120936d7...` (they change what the world draws; the sum is printed, not kept); whether the pair moves the kept take
+past tick 6,570 (hands_builder STATES the move; MEASURED only when the pair is laid).
