@@ -235,6 +235,21 @@ def things():
                 top = [max(hs[max(0, i - 2):i + 3]) for i in range(len(hs))]   # a root spans the hollows between brow, nose and lips: it lies on the highest stone near it, and its line is evened
                 for i, q in enumerate(pts): q[ax] = base + sgn * min(D - radii[i], sum(top[max(0, i - 2):i + 3]) / len(top[max(0, i - 2):i + 3]) + radii[i] * R['lift01'])
                 taper(rs, [tuple(q) for q in pts], radii, n); made += 1
+                fr = __import__('random').Random(N['forkSeed'] + c) if N.get('forks') else None   # take 10 (S10): a root forks; the fork leaves it, runs beside it and thins out. Its own draw, so that no other strand moves
+                for k in range(N['forks'] if fr else 0):
+                    i0 = int(m * fr.uniform(*N['forkFrom01'])); mf = min(m - i0, int(m * fr.uniform(*N['forkLong01']))); side = fr.choice((-1.0, 1.0)); out = fr.uniform(*N['forkOut01']); fp, frad, fh = [], [], []
+                    if mf < 3: continue
+                    for j in range(mf + 1):
+                        f2 = j / mf; i = i0 + j; r = radii[i0] * N['forkThick01'] * (1.0 - f2) + R['tipM'] * N['forkThick01'] * f2; g = f2 * f2 * (3.0 - 2.0 * f2)
+                        v = N['end01'] * (1.0 - 2.0 * i / m); vi = clamp(v, -0.9, 0.9); edge = N['in01'] * (K['wide01'] - K['jaw01'] * clamp((-vi - 0.1) / 0.85) ** 1.3) * math.sqrt(1.0 - (vi / 0.95) ** 2)
+                        u = clamp((pts[i][au] - s['centre'][au]) / W2 + side * out * g, -1.0, edge); t = clamp((abs(v) - 0.9) / (N['end01'] - 0.9)); t = t * t * (3.0 - 2.0 * t)
+                        h = max(height(u, vi), height(u - 0.04, vi), height(u + 0.04, vi)) * (1.0 - t)
+                        q = [0.0, 0.0, 0.0]; q[au] = clamp(s['centre'][au] + u * W2, lo[au] + r, hi[au] - r); q[av] = pts[i][av]
+                        fp.append(q); frad.append(r); fh.append(h)
+                    ftop = [max(fh[max(0, i - 2):i + 3]) for i in range(len(fh))]
+                    for i, q in enumerate(fp): q[ax] = base + sgn * min(D - frad[i], sum(ftop[max(0, i - 2):i + 3]) / len(ftop[max(0, i - 2):i + 3]) + frad[i] * R['lift01'])
+                    fp[0][ax] = pts[i0][ax]   # it starts in the root it leaves
+                    taper(rs, [tuple(q) for q in fp], frad, n); made += 1
             facts.setdefault('wraps', []).append({'thing': K['thing'], 'strands': made, 'sides': n})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
