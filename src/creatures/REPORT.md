@@ -1,8 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:09 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 3:32 PM MT, Dec 5: the lead's note n3043; the pose is stepped down in scratch (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The lead's note n3043 (3:31 PM MT) rules my two asks: the spider's reared pose is stepped down in scratch alone until all tests are green, the performer's whole take among them, and nothing that moves the take is pushed for a batch before the lead's word; a scratch camera near the alligator's head at the pass, tick 479, film tier, beside T-F. Then the spider's knees, legs and coat beside S08. My limit is 5:30 PM MT.
+
+Begun now, in the scratch tree: a milder pose between the rig's and the trial's, held to `src/perform/whole.test.ts`, `tests/creatures/whole-take.test.ts` and `tests/creatures/spider.test.ts`.
 
 ## 3:09 PM MT, Dec 5: at the limit; the scratch four on the pose's three numbers has one red (the four have not run on this commit)
 
