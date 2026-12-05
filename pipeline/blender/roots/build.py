@@ -48,6 +48,7 @@ PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floo
 PARTS = {}  # part id -> material name -> Shape
 RIM_STONES = []  # the stones of a rim laid round, as (lo, hi) of each as it is laid: the roots through that hole hang clear of them (build_hole_roots)
 NODES = {}  # a node of a file in pieces, by its key "<part>#<piece>@<node>": its name in the file, where it rests (p; q as a turn), the point its shapes are built about (pivot), how it moves
+STOUT_STARTS = []  # where each stout root of the wall growth begins, and how thick: the roof tree's roots over the top come down to these (build_top_roots)
 DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
@@ -1662,6 +1663,7 @@ def build_wall_growth():
                 for i in range(nw):                                                                                 # never lower and never farther in than the way it had: the stone lies down and in of every point of that way
                     out, y = max(S[i][0] + E[i][0], first[i][0]), max(S[i][1] + E[i][1], first[i][1]); pts[i] = [O[0] + Lw[0] * way[i][0] + Tw[0] * out, y, O[2] + Lw[2] * way[i][0] + Tw[2] * out]
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+            STOUT_STARTS.append((tuple(pts[0]), radii[0]))
             KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
             FL = G.get('flat')                                                                                      # the gate's take 12: pressed against the stone it lies on (off the stepped front: up and out of it); shapes without the key are made as before
             tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn, flat={'off': Vector((Tw[0], 1.0, Tw[2])).normalized(), 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stout'] = facts.get('stout', 0) + 1
@@ -1675,6 +1677,51 @@ def build_wall_growth():
                     out = min(o1 + length * t * E['out01'], far - r); ep.append([O[0] + Lw[0] * a + Tw[0] * out, rows[-1][3] + r * G['proud01'], O[2] + Lw[2] * a + Tw[2] * out]); er.append(r)
                 if every > 1: keep = sorted(set(range(0, len(ep), every)) | {len(ep) - 1}); ep = [ep[i] for i in keep]; er = [er[i] for i in keep]
                 tube(sh_s, ep, er, ss, G['tileM'], both=True, tone=False); facts['stoutEnds'] = facts.get('stoutEnds', 0) + 1
+    return facts
+
+def build_top_roots():
+    """The roof tree's stout roots over the temple top (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, point 2: the gate's stout roots are this builder's to remake;
+    S05: warm brown twisted roots that grip the stone). Each root leaves the trunk as a buttress, thick, falls steeply at first and lies out over the stone it meets
+    (never into it: its middle line stands its radius, less `sunk01` of it, over the highest top it reaches of the blocks named in `over`, rounded over each block's edge;
+    before the front face of each block named in `before`, which stands higher than it comes), winding, cords wound round it.
+    The first ones come down to where the stout roots of the wall growth begin (STOUT_STARTS) and end there as thick as those begin, so that the eye reads one root
+    from the trunk to the floor; `more` others end as tips on the tops named in `endOn`. Made only where the run asks for it (--top-roots 1): the file is handed in
+    beside the unit's older dressing, not among the stone's set. No thing of the layout, no stop; every point over the tops it lies on."""
+    K = SH['topRoots']; solids = {s['name']: s for s in AREA['solids']}; tree = solids[K['tree']]; c = tree['centre']; Rt = tree['size'][0] / 2; foot = c[1] - tree['size'][1] / 2
+    blocks = [box_of(solids[n2]) for n2 in K['over']]; walls = [box_of(solids[n2]) for n2 in K['before']]; part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); ss = max(4, round(K['sides'] * TIER.get('treeSides01', 1)))
+    facts = {'toTheStout': 0, 'more': 0, 'longestM': 0.0, 'lowestM': None}
+    def top_at(x, z, r):
+        reach = max(r, K['bridgeM']); best = None
+        for lo, hi in blocks:
+            d = math.hypot(max(lo[0] - x, 0, x - hi[0]), max(lo[2] - z, 0, z - hi[2]))
+            if d < reach: y = hi[1] + r * math.sqrt(1 - (d / reach) ** 2); best = y if best is None else max(best, y)
+        return best
+    def one(rng, rgk, E, re, tip):
+        a = math.atan2(E[2] - c[2], E[0] - c[0]) + rng.uniform(-K['startSpreadRad'], K['startSpreadRad']); rs = rng.uniform(*K['radiusM'])
+        S = Vector((c[0] + Rt * K['startOfRadius'] * math.cos(a), foot + rng.uniform(*K['leaveTrunkM']), c[2] + Rt * K['startOfRadius'] * math.sin(a))); E = Vector(E)
+        flat = Vector((E.x - S.x, 0, E.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized(); bow = rng.uniform(*K['bowM']) * rng.choice((-1, 1)); sv = rng.uniform(0, 1000)
+        fall = rng.uniform(*K['fallPower']); n = max(8, round(L / K['stepM'])); pts, radii = [], []
+        for i in range(n + 1):
+            t = i / n; p = S.lerp(E, t) + side * (bow * 4 * t * (1 - t) + K['windM'] * noise.noise(Vector((sv, t * L / K['windScaleM'], 1.3))) * math.sin(math.pi * t))
+            r = re + (rs - re) * (1 - t) ** K['flarePower']; free = E.y + (S.y - E.y) * (1 - t) ** fall
+            for lo, hi in walls:                                                                                   # a block that stands higher than the root comes: the root passes before its front face, lying against it, and does not climb it
+                if i < n and lo[0] - r < p.x < hi[0] + r and p.z < hi[2] + r * (1 - K['sunk01']) and free - r < hi[1]: p.z = hi[2] + r * (1 - K['sunk01'])
+            g = top_at(p.x, p.z, r)
+            pts.append(Vector((p.x, free if g is None else max(free, g - K['sunk01'] * r), p.z))); radii.append(r)
+        for _ in range(K['smooth']): pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
+        for i, p in enumerate(pts):                                                                                # after the smoothing no point lies lower on the stone than it may
+            g = top_at(p.x, p.z, radii[i])
+            if g is not None and 0 < i < len(pts) - 1: p.y = max(p.y, g - K['sunk01'] * radii[i])
+        if tip: radii = [r * lerp(1.0, K['tip01'], max(0.0, (i / n - K['tipFrom01']) / (1 - K['tipFrom01']))) for i, r in enumerate(radii)]
+        KN = K['knot']; kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']}
+        tube(sh, [tuple(p) for p in pts], radii, ss, K['tileM'], both=True, tone=False, knot=kn)
+        facts['longestM'] = max(facts['longestM'], round(sum((a2 - b2).length for a2, b2 in zip(pts, pts[1:])), 2)); low = round(min(p.y - r for p, r in zip(pts, radii)), 3); facts['lowestM'] = low if facts['lowestM'] is None else min(facts['lowestM'], low)
+    rng = rng_for('topRoots'); rgk = rng_for('topRoots:knot')
+    for E, re in STOUT_STARTS: one(rng, rgk, E, re, False); facts['toTheStout'] += 1
+    ends = [box_of(solids[n2]) for n2 in K['endOn']]
+    for k2 in range(K['more']):                                                                                    # the others: each top named in `endOn` in its turn, so that both sides of the door wear them
+        lo, hi = ends[k2 % len(ends)]; r = rng.uniform(*K['moreRadiusM']); x = rng.uniform(lo[0] + K['insideM'], hi[0] - K['insideM']); z = rng.uniform(max(lo[2] + K['insideM'], hi[2] - K['fromFrontM'][1]), hi[2] - K['fromFrontM'][0])
+        one(rng, rgk, (x, hi[1] + r * (1 - K['sunk01']), z), r, True); facts['more'] += 1
     return facts
 
 def build_clasp_roots():
@@ -2392,7 +2439,7 @@ def build_torrents():
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
-    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear(); NODES.clear()
+    STOUT_STARTS.clear(); TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear(); NODES.clear()
     facts = build(); print('STONE', tier, json.dumps(facts))
     if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
@@ -2411,6 +2458,7 @@ def build_set(tier):
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     for V in SH.get('vaultRootsToFloor', []): facts = {**facts, 'vaultRoots:' + V['name']: build_vault_roots(V, 'vaultRoots:' + V['name'])}; print('VAULT ROOTS', V['name'], tier, json.dumps(facts['vaultRoots:' + V['name']]))
     if 'wallGrowth' in SH: facts = {**facts, 'wallGrowth': build_wall_growth()}; print('WALL GROWTH', tier, json.dumps(facts['wallGrowth']))
+    if 'topRoots' in SH and flag('top-roots'): facts = {**facts, 'topRoots': build_top_roots()}; print('TOP ROOTS', tier, json.dumps(facts['topRoots']))
     if 'claspRoots' in SH: facts = {**facts, 'claspRoots': build_clasp_roots()}; print('CLASP ROOTS', tier, json.dumps(facts['claspRoots']))
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'roundDoor' in SH: facts = {**facts, 'roundDoor': build_round_door()}; print('ROUND DOOR', tier, json.dumps(facts['roundDoor']))
