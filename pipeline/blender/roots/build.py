@@ -1277,6 +1277,55 @@ def build_vault_roots(V=None, seed='vaultRoots'):
     if facts['roots']: DRESSING.append({'part': part, 'name': V['name'], 'at': V['at']})
     return facts
 
+def build_wall_growth():
+    """Moss on a wall's top and roots down the wall, as dressing (the lead's note n2620, point 3: moss on the wall's top and roots down the wall). For walls that may
+    stand turned (the runs of a round chamber): each is read in its own frame, along its length and toward the middle of the floor the shapes name. Pads of moss lie
+    on the top at its inner edge and on the face below the edge, fewer further down. Each root starts on the top, comes over the edge and runs down the face, winding,
+    to the floor or short of it. Lying on the layout's solid, no solid itself, no state, no cut, no stop of the body. The same growth in every set."""
+    K = SH['wallGrowth']; solids = {s['name']: s for s in AREA['solids']}; pav = solids[K['within']]; mid = (pav['centre'][0], pav['centre'][2]); foot = pav['centre'][1] + pav['size'][1] / 2
+    part = f'{UNIT}.{slug(K["name"])}'; sh_r = shape(part, slug(K['rootMaterial'])); sh_m = shape(part, slug(K['mossMaterial'])); rng = rng_for('wallGrowth'); R, M = K['roots'], K['moss']
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['walls'][0], 'clearOf': K['clearOf']}); facts = {'walls': 0, 'roots': 0, 'pads': 0, 'longestM': 0.0}
+    n = max(3, round(M['sides'] * TIER.get('wallGrowthSides01', 1))); every = TIER.get('treeRootEveryPoint', 1); sides = max(4, round(R['sides'] * TIER.get('treeSides01', 1)))
+    def pad(at, nrm, t1, t2, r):
+        """One pad of moss: a low uneven dome on a face, bulging along the face's way out. Its corners carry the moss mask full."""
+        V, F, UV = [], [], []; t0 = rng.uniform(0, 2 * math.pi)
+        def pt(rad, t, out): return tuple(at[i] + t1[i] * math.cos(t) * rad + t2[i] * math.sin(t) * rad + nrm[i] * out for i in range(3))
+        for ring, (share, out) in enumerate(((1.0, -0.15), (0.6, 0.75))):
+            for k in range(n): V.append(pt(r * share * rng.uniform(0.75, 1.25), t0 + 2 * math.pi * (k + 0.5 * ring) / n, r * M['bulge01'] * out))
+        V.append(pt(0.0, 0.0, r * M['bulge01']))
+        for k in range(n):
+            k1 = (k + 1) % n; F.append([k, k1, n + k]); F.append([k1, n + k1, n + k]); F.append([n + k, n + k1, 2 * n])
+        for v in V: UV.append(((v[0] * t1[0] + v[1] * t1[1] + v[2] * t1[2]) / M['tileM'], (v[0] * t2[0] + v[1] * t2[1] + v[2] * t2[2]) / M['tileM']))
+        sh_m.add(V, F, UV, [(1.0, M['wet01'], M['open01'])] * len(V)); facts['pads'] += 1
+    for name in K['walls']:
+        s = solids[name]; c = s['centre']; half = [v / 2 for v in s['size']]; deg = s.get('turn_y_deg', 0); facts['walls'] += 1
+        ax = turned((c[0] + 1, c[1], c[2]), c, deg); al = (ax[0] - c[0], 0.0, ax[2] - c[2]); tz = turned((c[0], c[1], c[2] + 1), c, deg); th = (tz[0] - c[0], 0.0, tz[2] - c[2])
+        if (mid[0] - c[0]) * th[0] + (mid[1] - c[2]) * th[2] < 0: th = (-th[0], 0.0, -th[2])                           # toward the middle of the floor
+        cr = (al[1] * th[2] - al[2] * th[1], al[2] * th[0] - al[0] * th[2], al[0] * th[1] - al[1] * th[0])
+        if cr[1] < 0: al = (-al[0], 0.0, -al[2])                                                                         # along x toward = up: the pads' faces turn outward
+        top = c[1] + half[1]; up = (0.0, 1.0, 0.0)
+        def at(u, y, out): return [c[0] + al[0] * u + th[0] * (half[2] + out), y, c[2] + al[2] * u + th[2] * (half[2] + out)]
+        for _ in range(int(M['topPerM'] * s['size'][0] + rng.random())):                                                # on the top, at its inner edge
+            r = rng.uniform(*M['radiusM']); pad(at(rng.uniform(-half[0] + r, half[0] - r), top - r * 0.1, -rng.uniform(0.0, M['backM'])), up, th, al, r)
+        for _ in range(int(M['facePerM'] * s['size'][0] + rng.random())):                                               # on the face below the edge, fewer further down
+            r = rng.uniform(*M['radiusM']) * M['face01']; d = M['downM'] * rng.random() ** M['downPower']; pad(at(rng.uniform(-half[0] + r, half[0] - r), top - d, -r * 0.1), th, al, up, r)
+        for _ in range(rng.randint(*R['count'])):
+            r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM'])
+            end = foot if rng.random() < R['toFloor01'] else foot + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii = [], []
+            k = max(2, round(back / R['stepM']))
+            for i in range(k): t = i / k; pts.append(at(u0, top + lift * lerp(0.4, 1.0, t), -back * (1 - t))); radii.append(r0 * lerp(R['top01'], 1.0, t))
+            pts.append(at(u0, top + lift * 0.7, lift * 0.7)); radii.append(r0)                                           # round the edge
+            m = max(3, round((top - end) / R['stepM']))
+            for i in range(1, m + 1):
+                t = i / m; y = top - (top - end) * t; r = r0 * lerp(1.0, R['tip01'], t)
+                u = u0 + drift * t + noise.noise(Vector((sv, y / R['windScaleM'], 1.3))) * R['windM'] * min(1.0, t * 4)
+                out = r * R['proud01'] + abs(noise.noise(Vector((sv, y / R['kinkScaleM'], 8.8)))) * R['kinkM']
+                pts.append(at(max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), out)); radii.append(r)
+            if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+            tube(sh_r, pts, radii, sides, R['tileM'], both=True, tone=False); facts['roots'] += 1
+            facts['longestM'] = max(facts['longestM'], round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
+    return facts
+
 def build_cut_vines():
     """The vines and roots that hang over a door and are cut by the walker (kit/03-METHOD.md, The hands and the tools, Using: made by script in short lengths, so
     that each parts at the cut, and the cut pieces fall). One thing of the layout, two files of it: `whole`, every strand as it hangs, and `cut`, the same
@@ -1646,6 +1695,7 @@ def build_set(tier):
     if 'trees' in SH: facts = {**facts, 'trees': [build_tree({**SH['trees']['each'], 'trunk': name}, 'tree:' + name) for name in SH['trees']['trunks']]}; print('TREES', tier, json.dumps(facts['trees']))
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     for V in SH.get('vaultRootsToFloor', []): facts = {**facts, 'vaultRoots:' + V['name']: build_vault_roots(V, 'vaultRoots:' + V['name'])}; print('VAULT ROOTS', V['name'], tier, json.dumps(facts['vaultRoots:' + V['name']]))
+    if 'wallGrowth' in SH: facts = {**facts, 'wallGrowth': build_wall_growth()}; print('WALL GROWTH', tier, json.dumps(facts['wallGrowth']))
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
