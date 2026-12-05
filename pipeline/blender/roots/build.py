@@ -1463,6 +1463,60 @@ def build_cut_vines():
             facts['strands'] += 1; facts['nodes'] += 1; facts['leaves'] += len(leaves); facts['floorM'] = round(floor, 4); k += 1
     return {**facts, 'part': part, 'lengthM': F['lengthM']}
 
+def build_round_door():
+    """The round stone door as one made file (the lead's notes n2620, point 5, and n2630, point 6): the layout's cylinder, its front carved in rounds as the gate's
+    picture has it: a raised band at the rim, a sunk field with fine rings, a raised collar, and in it the carved surround as wide as the layout's disc (the pictured
+    hole), with notches; in the surround's floor the socket's inner seat for the ruled disc, with a keyway for each of its lugs. Turned about the door's own axis,
+    which lies along z; the front looks toward +z, where the walker stands. Every band of the turning has corners of its own, so that each edge stays sharp."""
+    K = SH['roundDoor']; thing = next(s for s in AREA['solids'] if s['name'] == K['thing']); part = f'{UNIT}.{slug(thing["name"])}'; sh = shape(part, slug(K['material']))
+    c = thing['centre']; R = thing['size'][0] / 2; t = thing['size'][2]; zf = c[2] + t / 2
+    D = CFG['units'][UNIT]['build']['disc']; frm = CFG['units'][D['from']]['build']['things'][D['tool']]
+    hole = next(o for a in LAY['areas'] for o in a.get('solids', []) if o['name'] == frm)['size'][0] / 2      # the surround: as wide as the layout's disc, which the layout sizes by the pictured hole
+    S, Y, C, B, F, M = K['seat'], K['keyways'], K['collar'], K['band'], K['field'], K['masks']; ch = K['chamferM']; eps = 1e-4
+    seat = S['acrossM'] / 2 + S['playM']; d1 = K['surround']['deepM']; d2 = d1 + S['deepM']; N = K['surround']['notches']
+    def notched(base, G):
+        half = math.asin(min(1.0, G['wideM'] / 2 / base)); at = [math.radians(v) for v in G['atDeg']]
+        inside = lambda a: any(abs((a - k + math.pi) % (2 * math.pi) - math.pi) < half for k in at)
+        return (lambda a: base + (G['deepM'] if inside(a) else 0.0)), [k + sg * half + e for k in at for sg in (-1, 1) for e in (-eps, eps)]
+    r_seat, e1 = notched(seat, Y); r_hole, e2 = notched(hole, N); edges = sorted(a % (2 * math.pi) for a in e1 + e2)
+    A = sorted([a for a in (2 * math.pi * i / K['sides'] for i in range(K['sides'])) if all(abs(a - e) > 4 * eps for e in edges)] + edges); n = len(A)
+    step = [(A[(i + 1) % n] - A[i]) % (2 * math.pi) < 3 * eps for i in range(n)]
+    const = lambda r: (lambda a: r)
+    rings = [(r_seat, d2, True), (r_seat, d1, True), (r_hole, d1, True), (r_hole, 0.0, True), (const(C['outerM']), 0.0, False), (const(C['outerM']), F['deepM'], False)]
+    for g in F['rings']: rings += [(const(g['atM'] - g['wideM'] / 2), F['deepM'], False), (const(g['atM'] - g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'] + g['deepM'], False), (const(g['atM'] + g['wideM'] / 2), F['deepM'], False)]
+    rings += [(const(R - B['wideM']), F['deepM'], False), (const(R - B['wideM']), 0.0, False), (const(R - ch), 0.0, False), (const(R), ch, False), (const(R), t - ch, False), (const(R - ch), t, False)]
+    def corner(rf, d, a, wall):
+        r = rf(a); x, y = c[0] + r * math.cos(a), c[1] + r * math.sin(a); low = max(0.0, 1 - (y - (c[1] - R)) / (M['mossLowOverM']))
+        sunk = min(1.0, d / M['sunkAtM']) if d < t / 2 else 0.0
+        moss = max(0.0, min(1.0, M['mossSunk01'] * sunk + M['mossLow01'] * low)); wet = max(0.0, min(1.0, M['wetLow01'] * low))
+        return (x, y, zf - d), ((a * r if wall else x) / K['tileM'], (d if wall else y) / K['tileM']), (moss, wet, OPEN[2] * (1 - M['shut01'] * sunk))
+    def band(p, q):
+        """The strip between two rings: quads with their own corners; where a wall is notched, each run between two notch edges has corners of its own, and so has each edge."""
+        wall = abs(p[1] - q[1]) > 1e-9; split = wall and (p[2] or q[2])
+        if not split:
+            P = [corner(p[0], p[1], a, wall) for a in A] + [corner(q[0], q[1], a, wall) for a in A]
+            sh.add([v[0] for v in P], [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)], [v[1] for v in P], [v[2] for v in P]); return
+        first = next(i for i in range(n) if step[i]) + 1; run = []
+        def close(run):
+            if len(run) < 2: return
+            P = [corner(p[0], p[1], a, wall) for a in run] + [corner(q[0], q[1], a, wall) for a in run]; m = len(run)
+            sh.add([v[0] for v in P], [[i, m + i, m + i + 1, i + 1] for i in range(m - 1)], [v[1] for v in P], [v[2] for v in P])
+        for k in range(n):
+            i = (first + k) % n; a0, a1 = A[i], A[(i + 1) % n] + (2 * math.pi if (i + 1) % n == 0 else 0.0)
+            if not run: run = [a0]
+            if step[i]: close(run); close([a0, a1]); run = []
+            else: run.append(a1)
+        close(run)
+    def fan(rf, d, front):
+        P = [corner(const(0.0), d, 0.0, False)] + [corner(rf, d, a, False) for a in A]
+        sh.add([v[0] for v in P], [[0, 1 + i, 1 + (i + 1) % n] if front else [0, 1 + (i + 1) % n, 1 + i] for i in range(n)], [v[1] for v in P], [v[2] for v in P])
+    fan(r_seat, d2, True)
+    for p, q in zip(rings, rings[1:]): band(p, q)
+    fan(const(R - ch), t, False)
+    vol = sum(Vector(sh.v[f[0]]).dot(Vector(sh.v[f[k]]).cross(Vector(sh.v[f[k + 1]]))) for f in sh.f for k in range(1, len(f) - 1)) / 6
+    return {'part': part, 'acrossM': round(2 * R, 4), 'thickM': round(t, 4), 'surroundAcrossM': round(2 * hole, 4), 'seatAcrossM': round(2 * seat, 4), 'seatDeepM': S['deepM'], 'keyways': len(Y['atDeg']),
+            'notches': len(N['atDeg']), 'sides': n, 'triangles': sum(len(f) - 2 for f in sh.f), 'volumeM3': round(vol, 4), 'fullCylinderM3': round(math.pi * R * R * t, 4)}
+
 def build_mushrooms():
     """The pale mushrooms at the foot of the roots (world/inventory.json, area 6; the lead's ruling of note n2380): one part of the dressing, caps and stems,
     no two of one size, in small groups, each standing on the stone of the paving under it as that stone is laid. Placed from seeds of the part's own, the
@@ -1764,6 +1818,7 @@ def build_set(tier):
     if 'wallGrowth' in SH: facts = {**facts, 'wallGrowth': build_wall_growth()}; print('WALL GROWTH', tier, json.dumps(facts['wallGrowth']))
     if 'claspRoots' in SH: facts = {**facts, 'claspRoots': build_clasp_roots()}; print('CLASP ROOTS', tier, json.dumps(facts['claspRoots']))
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
+    if 'roundDoor' in SH: facts = {**facts, 'roundDoor': build_round_door()}; print('ROUND DOOR', tier, json.dumps(facts['roundDoor']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()

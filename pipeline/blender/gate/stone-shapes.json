@@ -585,5 +585,77 @@
     0.55
    ]
   }
+ },
+ "roundDoor": {
+  "note": "The round stone door as a made file, a first bake (the lead's notes n2620, point 5, and n2630, point 6). Its size, place and axis are the layout's (the thing named here); the carved surround is as wide as the layout's disc (config: units.gate.build.disc names the unit and the thing), read by code. All else here is a shape number of this script, the build's starting number. The file waits in held/ until the look holds the surface named here (look_builder's row round-door-stone); the row of the door stays a stand-in until then (n2590, point 3).",
+  "thing": "Round stone door",
+  "material": "Round door stone",
+  "sides": 96,
+  "tileM": 1.0,
+  "chamferM": 0.03,
+  "seat": {
+   "acrossM": 0.4,
+   "deepM": 0.1,
+   "playM": 0.005,
+   "note": "The socket's inner seat: the stone disc is ruled 0.40 m across and 0.10 m thick (the lead's note n2620, point 5; hands_builder's disc). playM: the gap round the disc, a starting number."
+  },
+  "keyways": {
+   "atDeg": [
+    0,
+    90,
+    180,
+    270
+   ],
+   "wideM": 0.06,
+   "deepM": 0.03,
+   "note": "Four keyways for the disc's four lugs (n2620, point 5), cut the seat's whole depth; atDeg from +x toward +y, seen from the front. Width and depth are starting numbers: they are fitted to hands_builder's lugs when its disc stands."
+  },
+  "surround": {
+   "deepM": 0.06,
+   "notches": {
+    "atDeg": [
+     0,
+     90,
+     180,
+     270
+    ],
+    "wideM": 0.12,
+    "deepM": 0.05
+   },
+   "note": "The carved surround, as wide as the layout's disc (0.85 m: the pictured hole): a round sunk deepM into the front, with the four notches the picture shows on its rim."
+  },
+  "collar": {
+   "outerM": 0.6,
+   "note": "The raised collar round the surround, out to this radius, at the height of the front."
+  },
+  "field": {
+   "deepM": 0.035,
+   "rings": [
+    {
+     "atM": 0.8,
+     "wideM": 0.03,
+     "deepM": 0.02
+    },
+    {
+     "atM": 0.97,
+     "wideM": 0.03,
+     "deepM": 0.02
+    }
+   ],
+   "note": "The sunk field between collar and rim band, with fine carved rings."
+  },
+  "band": {
+   "wideM": 0.17,
+   "note": "The raised band at the rim."
+  },
+  "masks": {
+   "mossSunk01": 0.45,
+   "mossLow01": 0.5,
+   "mossLowOverM": 1.6,
+   "wetLow01": 0.35,
+   "sunkAtM": 0.035,
+   "shut01": 0.5,
+   "note": "The look's masks: moss and shade gather in what is sunk; moss and wet low on the door, as the picture has its lower half green."
+  }
  }
 }
