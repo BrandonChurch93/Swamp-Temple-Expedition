@@ -1251,6 +1251,7 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
             x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; run += K['stepM']
             if near_way(x, z, r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM'] or any(math.hypot(x - sx, z - sz) < sr + r for sx, sz, sr in stops): break
             pts.append([x, ground(x, z, r) + r * K['sunk01'], z]); radii.append(r)
+        if 'gnarl01' in K: radii = [r * (1.0 - K['gnarl01'] * (0.5 + 0.5 * noise.noise(Vector((sv + 9.1, i * K['stepM'] / K['gnarlScaleM'], 4.7))))) for i, r in enumerate(radii)]   # take 19: a root swells and thins along its length, never over the radius its way was found with; without the key it is made as before
         if len(pts) < K['leastPoints'] or any(in_clear(p, r) for p, r in zip(pts, radii)): return None
         return pts, radii, angs
     def lay(G, pts, radii):
