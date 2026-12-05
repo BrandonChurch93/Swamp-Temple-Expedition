@@ -5,7 +5,7 @@
 // The alligator has none: it is never fought, and no act of the table names it.
 import type { Vec3, World, WorldState } from '../walk/contract.ts';
 import { add, scale, sub, turned } from './math.ts';
-import { SPIDER, bodyPieces, spiderNumbers, spiderPose, type SpiderSlot } from './spider/rig.ts';
+import { SPIDER, bodyPieces, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from './spider/rig.ts';
 
 /** A body that an act of the table can be done to: a ball round it, the act's own words, and the tools the act asks for in a hand. */
 export interface BodyShape {
@@ -22,10 +22,11 @@ export interface BodyShape {
  * or across, whichever is more. What is drawn is what is hit (the lead's ruling of Dec 3, 2026, 7:25 AM MT): the
  * middle lies half way between the front end of the front piece and the far end of the abdomen, and so goes with
  * the abdomen as it turns on its joint. Where the abdomen stands unturned it is the body's own middle, to the last figure.
+ * `pose` is the pose of that slot at that tick where the caller has made it already (the spider's own system: one
+ * pose a tick); left out, it is made here.
  */
-export function spiderShapes(slot: SpiderSlot, tick: number, world: World): BodyShape[] {
+export function spiderShapes(slot: SpiderSlot, tick: number, world: World, pose: SpiderPose = spiderPose(slot, tick, world)): BodyShape[] {
   const n = spiderNumbers(world);
-  const pose = spiderPose(slot, tick, world);
   // Where the abdomen's far end is, turned by so much: the body's own middle is half way from the front end to it while it is unturned.
   const farEnd = (abdomenDeg: number): Vec3 => {
     const abdomen = bodyPieces(pose.p, pose.q, abdomenDeg, n)[1];

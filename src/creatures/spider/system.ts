@@ -28,9 +28,9 @@ import type { Moving, PutBackContext, System, TickContext, Vec3, World } from '.
 import { spiderDropTicks } from '../../walk/timing.ts';
 import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, turned } from '../math.ts';
 import { handsRead } from '../hands.ts';
-import { spiderShapes } from '../reach.ts';
+import { spiderShapes, type BodyShape } from '../reach.ts';
 import { beatOf, routeIndex } from '../table.ts';
-import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, stumbles, type Foot, type SpiderAction, type SpiderNumbers, type SpiderSlot } from './rig.ts';
+import { PAIRS, SIDES, SPIDER, SPIDER_DOES, carryAt, floorUnder, headingTo, homeOf, plantsAgain, spiderNumbers, spiderPose, standing, stumbles, type Foot, type SpiderAction, type SpiderPose, type SpiderNumbers, type SpiderSlot } from './rig.ts';
 
 /** The actions in which the feet step to keep under the body. */
 export const GAITS: readonly SpiderAction[] = ['come', 'standOff'];
@@ -130,14 +130,20 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const gait = GAITS.includes(slot.action);
   const moved = gait ? stepBody(slot, ctx, n) : { body: slot.body, cameM: slot.cameM };
   let now: SpiderSlot = { ...slot, body: moved.body, cameM: moved.cameM, feet: stepFeet(slot, moved.body, slot.body, tick, world, n, gait) };
-  const pose = spiderPose(now, tick, world);
+  // The pose of this tick: a function of the slot, the tick and the world alone, made once and only where the tick
+  // needs it (a cue's place, or the body's ball for a blade that swings or a light held up). A tick that needs
+  // neither makes none (walk_builder's timing of the step: the lead's note n2550, point 7).
+  const posed = now;
+  let kept: SpiderPose | undefined;
+  const pose = (): SpiderPose => (kept ??= spiderPose(posed, tick, world));
+  let balls: BodyShape[] | undefined;
+  const shapes = (): BodyShape[] => (balls ??= spiderShapes(posed, tick, world, pose()));
 
   // The hands (../hands.ts): a hit as the blade of the machete swings within reach of the body, the light as the lantern is held up to it.
   const hands = handsRead(ctx.before, world);
-  const [toHit, toLight] = spiderShapes(now, tick, world);
   const swings = hands.blade !== null && slot.blade !== null && dist(hands.blade, slot.blade) >= n.hitSwingMps * world.tickSeconds;
-  const near = swings && hands.blade !== null && dist(hands.blade, toHit.centre) <= n.hitReachM + toHit.radiusM;
-  const lit = hands.light !== null && hands.light[1] - ctx.before.walker.feet[1] >= n.lightHeightM && dist(hands.light, toLight.centre) <= n.lightReachM + toLight.radiusM;
+  const near = swings && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
+  const lit = hands.light !== null && hands.light[1] - ctx.before.walker.feet[1] >= n.lightHeightM && dist(hands.light, shapes()[1].centre) <= n.lightReachM + shapes()[1].radiusM;
   // A hit counts while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
   const hitNow = near && !slot.near && at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
   // The light counts while the spider is reared: from when its body has risen, and once for each rear.
@@ -146,10 +152,10 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   now = { ...now, near, lit: aimed, blade: hands.blade };
 
   if (hitNow) {
-    const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose.p });
+    const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose().p });
     if (r.ok) {
       if (r.walker.at === n.states.fallen) {
-        cue(ctx, SPIDER_DOES.falls, pose.p);
+        cue(ctx, SPIDER_DOES.falls, pose().p);
         return begin(now, 'fall', tick, n);
       }
       // As the body is thrown a foot stumbles back with it, from the tick of the hit on.
@@ -159,7 +165,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   }
   // The table has come to the fallen spider by another way than a hit seen here: it falls all the same.
   if (ctx.table().at === n.states.fallen && slot.action !== 'fall' && slot.action !== 'fallen') {
-    cue(ctx, SPIDER_DOES.falls, pose.p);
+    cue(ctx, SPIDER_DOES.falls, pose().p);
     if (slot.action === 'webs' || slot.action === 'drop') return { ...standing(world, 'fallen', tick, { p: n.fight, yawDeg: n.upHallDeg }, n.travelM), near, lit: aimed, blade: hands.blade };
     return begin(now, 'fall', tick, n);
   }
@@ -171,7 +177,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       const late = slot.dropAt < 0 && inFight;
       if (!slot.waits && !cut && !due && !late) return now;
       // The webs strain once, as the drop falls due: the cues of the beat but its last.
-      if (!slot.waits) for (const id of dropCues(ctx.world).strain) ctx.cue(id, pose.p);
+      if (!slot.waits) for (const id of dropCues(ctx.world).strain) ctx.cue(id, pose().p);
       // It drops only onto a place the walker stands the fight's distance from, or more, seen from above; until
       // then it waits in the webs, in plain sight, however long he stays (kit/addenda/008, rule 10).
       if (distFlat(ctx.walker.feet, n.landed) < n.fightGapM) return { ...now, dropAt: -1, waits: true };
@@ -181,7 +187,7 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
     case 'drop': {
       if (t < n.dropTicks) return now;
       // It lands: the last cue of the beat, where its body comes down.
-      for (const id of dropCues(ctx.world).lands) ctx.cue(id, pose.p);
+      for (const id of dropCues(ctx.world).lands) ctx.cue(id, pose().p);
       return begin(now, 'land', tick, n);
     }
     case 'land':
@@ -190,19 +196,19 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       // It has come as far as it may: to its place, or to the fight's distance from a walker who stands short of his.
       const there = inFight && now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
       if (!there) return now;
-      cue(ctx, SPIDER_DOES.rears, pose.p);
+      cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n);
     }
     case 'rear': {
       if (litNow) {
-        const r = ctx.act({ verb: n.light.verb, thing: n.light.thing }, { p: pose.p });
+        const r = ctx.act({ verb: n.light.verb, thing: n.light.thing }, { p: pose().p });
         if (r.ok) return begin(now, 'flinch', tick, n);
       }
       // The table's step back: the strike goes past. It never starts before the body has risen.
       if (!slot.own && at === n.states.opening) return t >= n.rearRiseTicks ? begin(now, 'strike', tick, n) : now;
       if (t < n.rearTicks) return now;
       // The rear has run its length: the strike gets a walker who is in its reach.
-      if (slot.own) cue(ctx, SPIDER_DOES.strikes, pose.p);
+      if (slot.own) cue(ctx, SPIDER_DOES.strikes, pose().p);
       return begin(now, 'strike', tick, n, { own: slot.own, catches: true });
     }
     case 'strike': {
@@ -210,18 +216,18 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       if (t < n.strikeTicks) return now;
       // The stand-off begins: its cues, once, from the body, whoever began the strike (the table's step back or
       // the spider itself) and whenever the step back came (kit/addenda/006, C13; the lead's ruling n2350).
-      cue(ctx, SPIDER_DOES.standsOff, pose.p);
+      cue(ctx, SPIDER_DOES.standsOff, pose().p);
       return begin(now, 'standOff', tick, n);
     }
     case 'standOff': {
       if (t < n.standOffTicks || now.feet.some((f) => f.began >= 0)) return now;
-      cue(ctx, SPIDER_DOES.rears, pose.p);
+      cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n, { own: at === n.states.opening });
     }
     case 'hurt':
     case 'flinch': {
       if (t < (slot.action === 'hurt' ? n.hurtTicks : n.flinchTicks)) return now;
-      cue(ctx, SPIDER_DOES.rears, pose.p);
+      cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n);
     }
     case 'fall':
