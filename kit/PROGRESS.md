@@ -906,7 +906,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1,254 MB free (MEASURED Dec 5, 6:22 AM MT), under `work.freeDiskGb`; no Blender on the lead's machine now; `.git` holds 3,348 MB in 93 packs.
+- Disk: 1,254 MB free (MEASURED Dec 5, 6:22 AM MT), under `work.freeDiskGb`; no Blender on the lead's machine now.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2253,6 +2253,7 @@ none
 - Dec 5, 2026, 6:27 AM MT: `engine_builder` (6:20 AM MT): batch 40 takes `agent/core-state` `ed4c74c9`, four not run; branch `3f8c21bd`; batch 39's two stills equal batch 38's, it says; no ask.
 - Dec 5, 2026, 6:27 AM MT: removed for room (004, rule 10): Blender's unpacked download under `.tools`, 1,128 MB; 67 double mail files hard-linked, 66 MB; 1,254 MB free.
 - Dec 5, 2026, 6:30 AM MT: compaction, the two-hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step, two mails kept, the disk line set, one push; side UNKNOWN.
+- Dec 5, 2026, 6:34 AM MT: `hero_second_builder` (6:30 AM MT): take 11 at `086f871a`, its four runs; asks: the crossing's drawing, S03, the head's size; two pictures.
 
 ## From planning (Dec 1, 2026)
 
