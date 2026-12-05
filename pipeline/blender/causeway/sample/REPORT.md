@@ -449,3 +449,36 @@ The lead's note n2680: point 1, "each fallen head lies where the picture has it,
 - `src/scenes/causeway/causeway.test.ts`: three tests changed with it. Each was shown red once on a broken copy (the grey slab drawn beside the built file: 3 red; the built file never drawn: 3 red; the row left a stand-in: 1 red), then green whole (7 of 7; the folder with near's own test 70 of 70).
 - Two lines that read against each other (n2740, point 3): "Merge that commit itself into agent/hero" and "nothing of agent/scenes-near-logrun". `3a640ac2` is itself a commit of `agent/scenes-near-logrun` (its subject says so) and brings that branch's files up to it (90 files, the landing's and the log run's among them). The first line is taken: the commit named, green by its builder's four and named for batch 34; nothing after it. Named to the lead.
 - OPEN: while the vines' cut file is not made, the row reads `built` and the cut pieces are grey stand-ins (scenes_near_builder STATED the same doubt); `npm run parts -- --check` passes on it.
+
+
+## n2800: the fallen heads take 6, each turned about the upright toward the picture's camera (Dec 5, 12:10 AM MT on; by hero_second_builder, who carries the branch on)
+
+The lead's brief n2800 (Dec 5, 2026, 12:01 AM MT): `hero_builder`'s machine answers no more; `hero_second_builder` carries `agent/hero` on from `b6315f72`. The work in hand was take 5's last open line, "The face of each fallen head still looks away from the camera", under n2680, point 1: "each fallen head lies where the picture has it, as near as the boxes allow".
+
+### What was built
+
+- `head.json`: `fallenTurnDeg` [25, -50] (left of the walker's way, right of it), with `fallenTurnStepDeg` 5 and `fallenTurnMostDeg` 60. How far the dressed head is turned about the upright beyond the layout's turn of its thing. No file is baked: a turn about the upright changes no height, so `fallenRiseM`, `fallenTiltDeg` and the moss laid by the lying pose stand. No point and no solid of the layout moves or turns.
+- `head.ts`: `fallenPose` gives `turnDeg`; `fallenHead` adds it to the layout's `turn_y_deg`.
+- `checks.ts` (`lyingFaults`, `LyingLimits.turnDeg`) and `fallen.test.ts`: the head is turned as the data has it. Told in the test from a head that the layout alone turns and from a limit of another number. Shown red once on a broken copy: `head.ts` with the turn left out, 1 failed of 6.
+- `cover_fallen.py` (no `bpy`): a third word, `turn`, scans the turn in steps of `fallenTurnStepDeg` up to `fallenTurnMostDeg` either way and prints for each: the share of the far face covered, how far the head's own front looks past the camera seen from above, the pixels of its own face the camera sees (the other things' boxes and the water shut), the least gap to another box, the least way to the path's line, and whether the bounds allow it.
+
+### Measures
+
+- MEASURED by `cover_fallen.py` (turn), rough files, 12:15 AM MT. Left: at 0 the front looks 37.7 degrees past the picture's camera and the camera sees 18,257 pixels of its face; at 25, 12.7 degrees and 25,058 pixels; at 30 the least gap is 0.109 m and from 35 on it is under `fallenApartM`, so 25 is taken, one step inside. Right: at 0, 43.0 degrees and 18,078 pixels; at -50, 7.0 degrees and 29,058 pixels, least gap 0.706 m.
+- MEASURED by `cover_fallen.py` at the set numbers, the picture's camera. Rough files: left 0.236 of the far left head's face (5,647 of 23,977 pixels; 0.317 at take 5), 0.067 of its plinth (0.217); right 0.256 of the far right head's face (7,233 of 28,241; 0.326), 0.400 of its plinth (0.488). Preview files: left 0.248 and 0.086; right 0.258 and 0.398. From the walker's eyes at the nearest standing place to each fallen head: 0.000 of each face; 0.012 and 0.003 of the far left plinth, 0.000 of the far right one.
+- MEASURED by `measure_fallen.py`, rough tier: neither head meets another thing's box. Left: `Plinth of the far left head` 0.199 m, `Far left head (wrapped in roots)` 0.226 m, the deck 2.208 m; the nearest place the walker can stand is 2.708 m off seen from above (2.629 at take 5). Right: `Plinth of the far right head` 0.706 m, the far right head 0.708 m, the deck 2.436 m; the nearest standing place 2.936 m off (2.744). Both stay over the 1.749 m of the walker's hand and blade (n2740): he cannot touch either.
+- STATED: the scan's pixels of the fallen head's own face count only the other things' boxes and the water as shut. The deck, the kerbs, the near heads on their plinths and the vines are not drawn into it.
+
+### Looks (working frames of the page, rough tier, 1280 by 720, drawn 12:21 AM MT on `f982721c`; unmarked)
+
+1. `pipeline/blender/causeway/sample/looks/fallen-heads-take-6-working-frame-of-the-page-rough-on-agent-hero-f982721c-judged-view-beside-S04.jpg`: the judged view `causeway.test` (left) beside `S04` (right).
+2. `pipeline/blender/causeway/sample/looks/fallen-heads-take-5-b6315f72-beside-take-6-f982721c-beside-S04-the-same-part-of-the-rough-frame.jpg`: the same part of the frame about each fallen head: take 5 on `b6315f72`, take 6 on `f982721c`, `S04`; the left head's part over the right head's.
+
+SEEN in them, said plainly: the change is small. Both fallen heads still read as dark lumps in the shade of the far heads; no face can be read on either at this size. The left one's outline is broader toward the camera than at take 5; the right one is hidden for the most part by the near right plinth and the kerb, as before. In `S04` each fallen head is pale, lit, and shows eyes, nose and mouth. The turn is the right way by the measure, and it does not make the view read as the picture does.
+
+### Open, said plainly
+
+- The film-tier still of take 6 has no result: the browser ended ("Target crashed") while the four on `b6315f72` ran beside it on the same machine. No red and no green; it is drawn again alone.
+- The faces are not read in the judged view (above). What is left to try inside the heads' own numbers: the tilt (the left head's face more up toward the camera) and the size share; the light and the stone's colour are the look's.
+- No test holds the bound of a third or the turn's two bounds: `cover_fallen.py` is run by hand and its numbers are set into `head.json` by hand (as at take 5).
+- The four has not run on `f982721c` (written 12:28 AM MT, Dec 5).
