@@ -1,7 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:42 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:53 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
+
+## 12:53 PM MT, Dec 5: the four on `1cc681d3` still run; the spider's knees as an ask; slip 115
+
+**A heartbeat.** My four run alone on `1cc681d3` (the alligator with three materials) since 12:42:18 PM MT; tsc exit 0 and build exit 0 so far, the tests not ended. This entry is text on top of it, and the four have not run on the commit that holds it. A correction to the entry before this one: the reread after slip 114 was done at 12:37 PM MT by the state file's line, not at 12:38.
+
+**The spider's knees, written as an ask for the next mail** (the legs' shape is the lead's, n2900, point 6). Seen in my scratch still set back at the fight, tick 512, beside S08: on the rig each upper leg goes straight out to the side and the lower leg drops straight down; in S08 the knees stand well over the back and the legs are long and arched. Why, STATED by the rule of two bones: while a foot is on the floor its knee stands no higher over the floor than the lower bone is long, and the rig has `lowerLegM` 0.85 beside `upperLegM` 0.9 and `legSpanM` 3.0. MEASURED on Dec 4 by a scratch test at the stand, not again on today's head: highest knee 0.774 m, the back's top on the rig 0.856 m. The choice I put to the lead: keep the numbers and mend the joints' look in the bake alone, or try a longer lower bone in a scratch tree (one bake, one still from the same scratch camera beside S08, the rig's own tests). I recommend the trial; nothing of it goes onto the rig or into the config without the lead's word.
+
+**The creases, second try, as text only:** a step that lays dark only what is pale, thin and runs on as a line, and leaves the sheet's grain as it is. Not run while the four run.
+
+**Slip 115.** After a cut of my memory at about 12:46 PM MT I went on before I read my brief and my notes again: small reads of my own notes on the knees, edits of my next mail's text, reads of the four's status and a wait on it. No run, no edit in my tree, no commit, push, mail or picture in it. The reread was done at 12:52 PM MT. It goes into my next mail's file.
 ## 12:42 PM MT, Dec 5: the alligator wears three materials on the rig and its four run; a trial of the creases; slip 114
 
 **Three materials, on the rig, its four not ended** (the lead's note n3030, point 1; the names agreed with look_builder). Laid on `agent/creatures` as `1cc681d3` (the body's file, its record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`, and my model test): the hide keeps `alligator-hide` and its three sheets; the teeth wear `alligator-teeth` and the ball of each eye with its slit `alligator-eye`, both without sheets, drawn by the look from its rows of those names. No moss fleck lies on the brow. The file is the take of `deab08c6` of the bake branch: 1,357,004 bytes, 13,777 points (hide 13,147, teeth 370, eye 260), 22,116 triangles, the same skeleton of 21 bones. MEASURED before the commit: tsc exit 0; the seven near test files, 47 passed; build exit 0; the still at the pass, tick 479, film tier, drawn with no fault. My four run alone on `1cc681d3` since 12:42:18 PM MT and have not ended; this entry is text on top of it, and the four have not run on the commit that holds it. Drawing alone: the performer's whole take is not moved by it (STATED until the four's own test of the take's sum has ended; 38,788 ticks).
