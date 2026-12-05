@@ -189,9 +189,10 @@ def boughs(part):
         """The lowest a leaf may hang at a place: the clear height, or over a wall or a pier its top and the shapes' gap."""
         return max([clear] + [hi[1] + B['overStoneM'] for lo, hi in stands if lo[0] - r < x < hi[0] + r and lo[2] - r < z < hi[2] + r])
     facts = {'limbs': 0, 'sprays': 0, 'leafPieces': 0, 'hangers': 0, 'lowestM': None, 'clearM': clear}
+    lo_b = [v + B['insideAreaM'] for v in AREA['bounds']['min']]; hi_b = [v - B['insideAreaM'] for v in AREA['bounds']['max']]
     def piece(at, out, up, length, width, low):
         side = out.cross(up).normalized(); tip = out.normalized() * length / 2
-        V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]; V = [(v.x, max(v.y, low), v.z) for v in V]
+        V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]; V = [(min(max(v.x, lo_b[0]), hi_b[0]), max(v.y, low), min(max(v.z, lo_b[2]), hi_b[2])) for v in V]   # no leaf under the clear height, none outside the area
         leaf.add(V, [(0, 1, 2), (0, 2, 3), (2, 1, 0), (3, 2, 0)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)]); facts['leafPieces'] += 1   # both faces: seen from under
         lo = min(v[1] for v in V); facts['lowestM'] = lo if facts['lowestM'] is None else min(facts['lowestM'], lo)
     count = rng.randint(*B['limbs']); a_lo, a_hi = (math.radians(d) for d in B['fanDeg'])
@@ -208,7 +209,7 @@ def boughs(part):
             c0 = pts[round(u * n)]; r = rng.uniform(*B['massRadiusM']); low = low_at(c0.x, c0.z, r); c = Vector((c0.x, max(c0.y - r * B['massSquash'] * 0.4, low + r * B['massSquash']), c0.z)); arms = []
             tube(bark, [c0, c0.lerp(c, 0.5), c], [B['twigRadiusM'][1], B['twigRadiusM'][1], B['twigRadiusM'][0]], segs=4, tile=B['uvTileM'])
             for q in range(rng.randint(*B['sprayTwigs'])):
-                d = Vector((rng.gauss(0, 1), rng.gauss(-0.1, 0.4), rng.gauss(0, 1))).normalized(); end = c + Vector((d.x * r, d.y * r * B['massSquash'], d.z * r)) * rng.uniform(0.7, 1.0); end.y = max(end.y, low)
+                d = Vector((rng.gauss(0, 1), rng.gauss(-0.1, 0.4), rng.gauss(0, 1))).normalized(); end = c + Vector((d.x * r, d.y * r * B['massSquash'], d.z * r)) * rng.uniform(0.7, 1.0); end.y = max(end.y, low + B['twigRadiusM'][1]); end.x = min(max(end.x, lo_b[0]), hi_b[0]); end.z = min(max(end.z, lo_b[2]), hi_b[2])
                 tube(bark, [c, c.lerp(end, 0.5) + Vector((0, 0.05 * r, 0)), end], [B['twigRadiusM'][0], B['twigRadiusM'][0] * 0.7, B['twigRadiusM'][0] * 0.35], segs=3, tile=B['uvTileM']); arms.append((d, end))
             for q in range(round(rng.uniform(*B['leafPiecesPerM2']) * r * r)):
                 d, end = rng.choice(arms); tt = rng.uniform(0.2, 1.05) ** 0.7
@@ -219,7 +220,7 @@ def boughs(part):
                 out = (out - up * out.dot(up)).normalized(); length = rng.uniform(*B['leafPieceM']); piece(at, out, up, length, length * rng.uniform(*B['leafPieceWidthOfLength']), low)
             for q in range(rng.randint(*B['hangers'])):                                                              # thin twigs that hang under the spray, leaves down both sides
                 a = rng.uniform(0, 2 * math.pi); dd = rng.uniform(0.1, 0.8) * r; top = Vector((c.x + math.cos(a) * dd, c.y - r * B['massSquash'] * 0.3, c.z + math.sin(a) * dd))
-                length = min(rng.uniform(*B['hangerLengthM']), top.y - low)
+                length = min(rng.uniform(*B['hangerLengthM']), top.y - low - B['twigRadiusM'][1])
                 if length < B['hangerLeastM']: continue
                 kk = rng.random() * 40; m = max(3, round(length / B['hangerStepM'])); hp = [top + Vector((0.1 * nz(kk, j / m * 3, 0) * j / m, -length * j / m, 0.1 * nz(0, j / m * 3, kk) * j / m)) for j in range(m + 1)]
                 tube(bark, hp, [B['twigRadiusM'][0] * lerp(0.6, 0.2, j / m) for j in range(m + 1)], segs=3, tile=B['uvTileM']); facts['hangers'] += 1
