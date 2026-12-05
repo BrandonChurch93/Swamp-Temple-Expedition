@@ -1435,10 +1435,22 @@ def way_vines(s, part, rng):
         z1 = r.uniform(-1, 1) * d / 2; bow = r.uniform(*Sw['bowM']) * r.choice((-1, 1)); pts, rad = [], []
         for j in range(n + 1):
             t = j / n; rr = r0 * (1 - (1 - Sw['tipOfBase']) * t); env = math.sin(math.pi * t)
-            p = c + ax * (xs + (xe - xs) * smooth(t) + env * (bow + Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3))) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
+            p = c + ax * (xs + (xe - xs) * smooth(t) + math.sin(math.pi * t ** Sw.get('bowAt', 1.0)) * bow + env * Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3)) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
             pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
         woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
         lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1
+    Sg = V.get('swags') if Li else None
+    for i in range(Sg['count'] if Sg else 0):
+        # Take 81 (the pair of take 80 beside S04: near-straight leaning stems; the picture's hang in long loose bows): a long loose bow, both its ends on the limb,
+        # the vine sagging between them to a depth of its own under it; under the solid's top it is held in the solid as every stem is.
+        key = f"{part}:way-vine:swag:{i}"; r = rng_for(key); r0 = r.uniform(*Sg['radiusM']); k = r.random() * 40; x1 = r.uniform(-0.5, 0.5) * w; span = r.uniform(*Sg['spanM']) * (-1 if x1 > 0 else 1)
+        A = on_limb(x1); B = on_limb(max(-w / 2, min(w / 2, x1 + span))); sag = r.uniform(*Sg['sagM']); zb = r.uniform(-1, 1) * d / 2; n = Sg['cuts']; pts, rad = [], []
+        for j in range(n + 1):
+            t = j / n; p = A.lerp(B, t); env = 4 * t * (1 - t)
+            p = p + az * ((zb - (p - c).dot(az)) * env) + ax * (Sg['wanderM'] * env * nz(k, t * Sg['bends'], 0.3)); p.y = A.y + (B.y - A.y) * t - sag * env
+            pts.append(held(p, r0 + V['skinM']) if p.y <= top else p); rad.append(r0)
+        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0}, None)
+        lines.append(dense(pts, rad)); made['swag'] = made.get('swag', 0) + 1
     if Li: lines.append(limb)
     for cls in V['classes']:
         for i in range(cls['count']):
