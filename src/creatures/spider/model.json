@@ -2,7 +2,7 @@
   "note": "The record of the spider's built body (kit/06-ASSETS.md, Built assets: binary glTF written by headless Blender, with a skeleton inside; the script is the recipe). The file is one skin over a skeleton of 28 bones, written by the script named here, which imports bpy and so lives only on its bake branch, never merged into main; this record names that branch and its commit. The bytes the script wrote, and what the file holds by name, stand in ./body.json, which is what the page reads; pipeline/blender/spider/RECIPE.md says how the file is made again. The take is the body of 6bf1031e of the bake branch (the leg lengths of main, the legs thicker, the hind body larger), begun in a scratch tree on the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 3. It is a working shape, not yet the spider of its sheet (T-E). Its own points carry how long the look draws the coat, one number a point, in the attribute ./body.json names under coat. No action lies in the file: the page sets every bone at every tick from the rig (./skin.ts).",
   "script": {
     "branch": "agent/creatures-bake",
-    "commit": "e915965d991da04308a144829369eeaa477a7610",
+    "commit": "2c0565dcc561839f00ba74a539b2a53adac53cbe",
     "path": "pipeline/blender/spider/build.py"
   },
   "recordScript": {
@@ -13,7 +13,7 @@
   "recipe": "pipeline/blender/spider/RECIPE.md",
   "tool": "Blender 4.5.17 LTS for Linux, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, its sha256 checked against the list of the same folder, unpacked under .tools/",
   "command": [
-    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out out/work/creatures/frontB",
-    "python3 pipeline/blender/spider/record.py out/work/creatures/frontB"
+    ".tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out out/work/creatures/frontE",
+    "python3 pipeline/blender/spider/record.py out/work/creatures/frontE"
   ]
 }
