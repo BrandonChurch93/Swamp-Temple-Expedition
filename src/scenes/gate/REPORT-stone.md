@@ -1078,7 +1078,7 @@ By the lead's note n2930, point 4 (the pier's broken top). In the pair of take 4
 - Local: `src/scenes/gate`, `src/scenes/heart`, `tests/tools/parts`, `tests/world/tables.test.ts` and the words' tests: 12 files, 112 passed. No test changed.
 - Handed in by `out/work/gate-stone/handin-gate15.py` and `out/work/heart-stone/handin-pier9.py`.
 - PAIR-PENDING-GROWTH15: the pair at `gate.test` beside S05 is drawn when the eleventh four (on `b853f12c`) has ended; this line is replaced then.
-- PAIR-PENDING-PIER9: the pair of the pier's file alone beside S12 is drawn then too; this line is replaced then.
+- PAIR-PENDING-PIER9: the pair of the pier's file alone beside S12 is drawn then too; this line is replaced then (the file is take 10 by then: the section below).
 - This head has no four.
 
 ## The heart: orchids at the foot of the tree, a first pass (n2940, point 5; n2990, point 3; Dec 5, 2026, 6:59 AM MT)
@@ -1091,6 +1091,15 @@ By the lead's note n2930, point 4 (the pier's broken top). In the pair of take 4
 - Local: the parts-list test of the heart read red once (the new row stood last; the table's order has it after the ferns), then with the row moved: `src/scenes/gate`, `src/scenes/heart`, `tests/tools/parts`, `tests/world/tables.test.ts` and the words' tests: 12 files, 112 passed; `tsc` 0. No test changed.
 - Handed in by `out/work/heart-stone/handin-orchids.py`. `ASSETS.md` and `pipeline/blender/heart/RECIPE.md` have their lines.
 - PAIR-PENDING-ORCHIDS: the pair at `heart.test` beside S12, and the file alone beside S12, are drawn when the eleventh four has ended; this line is replaced then.
+- This head has no four yet: the twelfth four is to run on it.
+
+## The fluted pier's broken faces and channels, take 10; the torrents (n2940, point 5; n2990; Dec 5, 2026, 7:04 AM MT)
+
+- Why (the pier): two of the three gaps of take 8's pair, above: each step of the break was a smooth plane, and the channels ran even and sharp from foot to top. What changed (bake `ff1c1f5c`): `block` of `pipeline/blender/roots/build.py` reads two new pairs of keys, and an absent key leaves a stone as it was. The broken top: `grainM` 0.11, `grain01` 0.09 (a broken face stands up to 0.063 m less deep from place to place; the whole part of the top stays flat). The flutes: `wornM` 0.22, `worn01` 0.55 (a channel's bed stands up to that share of its depth less deep, in long patches up the pier).
+- MEASURED: two bakes gave the same bytes for all 86 files of both sets; against the set handed in before, only the pier's file differs in both sets, and the tables. The script changed, so the gate was baked again (46 of 46 files the same bytes) and the hall (110 of 110). The file: 8,290 triangles and 315,280 bytes, as before (the same points, moved); the smaller set 6,866 triangles. The top by code: 1.79 m over the whole part, 1.47 to 1.50 m on the middle step, 1.14 m in the low corner.
+- Take 9 was not looked at alone: take 10 took its place before the eleventh four had ended, so the look that follows is of take 10 (the pair's file is named so).
+- Local: the same 12 files, 112 passed; `tsc` 0. No test changed. Handed in by `out/work/heart-stone/handin-pier10.py`.
+- The torrents (n2940, point 5, the last of the list): OPEN, nothing built. MEASURED by code: `config/look.json` on `main` holds no surface of water that a made file could wear (its water is the one set of numbers under `water`, which the page draws as a level sheet; the surfaces' rows are stone, wood, bark, leaf and fungus). The round door's ruling (a surface `main` holds) gives a stone for a stone and a leaf for an orchid's leaf; it gives no surface for falling water, and a torrent in a stone's or a leaf's surface would be a wrong picture, not a first pass. Ask in the next mail: which surface a torrent wears.
 - This head has no four yet: the twelfth four is to run on it.
 
 ## Slips of this round
