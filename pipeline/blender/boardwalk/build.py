@@ -1513,13 +1513,20 @@ def way_vines(s, part, rng):
         # of the view there"): crown masses of the canopy's leaf, made as the canopy's crowns are, about the limb over the way and to both its sides, none of them
         # lower than clearM over the top of the layout's solid (drawn only: no solid is there, none is added); under them and along every stem, fork and limb over
         # that top, sprigs of the vine's leaf, as the boardwalk curtain's stems wear them.
-        csh = shape(part, Lv['material']); lsh = shape(part, SH['curtain']['leafMaterial']); V2, F2 = ico(2); r = rng_for(f"{part}:way-vine:leaves"); lp, _lr = limb; floor = top + Lv['clearM']; low = 1e9; hi_ = -1e9
+        # Take 91 (the lead's note n3010, point 5: "flat dark triangles against the sky" in the look view): from the boardwalk the masses are seen from their
+        # side, 25 to 32 m off, where no fringe hangs: balls of 320 faces pushed about by noise, whose edge stands against the bright haze in straight lengths
+        # with sharp corners (MEASURED: with the masses hidden the frame shows leaves alone; with the sprigs hidden, dark flat slabs). massOf: the ball is made
+        # at this share of its radius, about the same middle, a dark heart inside the leaves and no longer their edge; rough: how far the noise pushes it (less:
+        # a rounder lump, no spike); massSteps: how fine the ball is cut; shell: lines of sprigs round each mass at its whole radius, at every height, so that
+        # its edge is leaves. The shell draws from a source of its own: the masses stand where they stood.
+        csh = shape(part, Lv['material']); lsh = shape(part, SH['curtain']['leafMaterial']); V2, F2 = ico(Lv.get('massSteps', 2)); r = rng_for(f"{part}:way-vine:leaves"); lp, _lr = limb; floor = top + Lv['clearM']; low = 1e9; hi_ = -1e9
+        Sl = Lv.get('shell'); rs = rng_for(f"{part}:way-vine:shell")
         over = [p_ for p_ in lp if abs((p_ - c).dot(ax)) <= w / 2 + Lv['pastWayM']]; keep = lambda q_: min(v_[1] for v_ in q_) > top + Lv['sprigClearM']
         for i in range(Lv['count']):
             a = over[r.randrange(len(over))]; R = r.uniform(*Lv['radiusM']); k = r.random() * 100
             m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = max(a.y + r.uniform(*Lv['aboutLimbM']), floor + R * Lv['squash'] * Lv.get('liftedBy', 0.0)); out = []
             for v in V2:
-                g = 1 + Lv['rough'] * fbm(v[0] * 1.6 + k, v[1] * 1.6, v[2] * 1.6, 3); x_, z_ = m.x + v[0] * R * g, m.z - v[1] * R * g
+                g = (1 + Lv['rough'] * fbm(v[0] * 1.6 + k, v[1] * 1.6, v[2] * 1.6, 3)) * Lv.get('massOf', 1.0); x_, z_ = m.x + v[0] * R * g, m.z - v[1] * R * g
                 out.append((x_, max(m.y + v[2] * R * g * Lv['squash'], floor + Lv['floorWanderM'] * (1 + nz(x_ * 1.3, k, z_ * 1.3))), z_))
             csh.tris(out, [f[::-1] for f in F2], [(0.5 + math.atan2(v[1], v[0]) / (2 * math.pi), 0.5 + v[2] / 2) for v in V2], [(0, 0, 0)] * len(V2)); made['leafMass'] = made.get('leafMass', 0) + 1
             low = min(low, min(q_[1] for q_ in out)); hi_ = max(hi_, max(q_[1] for q_ in out))
@@ -1528,8 +1535,13 @@ def way_vines(s, part, rng):
                 ang = r.uniform(0, math.pi); dirf = ax * math.cos(ang) + az * math.sin(ang); yb = max(m.y - R * Lv['squash'] * r.uniform(0.5, 0.95), floor) + r.uniform(0.0, 0.15); zf = r.uniform(-0.6, 0.6) * R
                 fpts = [Vector((m.x, yb, m.z)) + dirf * (R * 0.85 * (2 * j_ / 10 - 1)) + dirf.cross(up) * zf + up * (0.12 * nz(k + q, j_ * 0.4, 0.2)) for j_ in range(11)]
                 leaves(lsh, fpts, [0.0] * 11, {'leafy': Lv['fringeLeafy'], 'sprigScale': Lv['fringeSprigScale'], 'key': f"{part}:way-vine:fringe:{i}:{q}"}, keep=keep)
+            for q in range(Sl['lines'] if Sl else 0):
+                # A line of the shell: an arc round the mass at one height of it, a little outside its skin, in full leaf.
+                t_ = rs.uniform(*Sl['heights']); rho = R * math.sqrt(max(0.0, 1 - t_ * t_)) * Sl['out']; a0 = rs.uniform(0, 2 * math.pi); arc = rs.uniform(*Sl['arcRad']); ks = rs.random() * 100
+                spts = [Vector((m.x + rho * math.cos(a0 + arc * j_ / 10), max(m.y + t_ * R * Lv['squash'] * Sl['out'], floor) + 0.1 * nz(ks, j_ * 0.4, 0.7), m.z + rho * math.sin(a0 + arc * j_ / 10))) for j_ in range(11)]
+                leaves(lsh, spts, [0.0] * 11, {'leafy': Sl['leafy'], 'sprigScale': Sl['sprigScale'], 'key': f"{part}:way-vine:shell:{i}:{q}"}, keep=keep)
         for key_, pts_, rad_ in ups: leaves(lsh, pts_, rad_, {'leafy': Lv['stemLeafy'], 'sprigScale': Lv['stemSprigScale'], 'key': key_}, keep=keep)
-        print('WAY VINES LEAVES', json.dumps({'masses': made.get('leafMass', 0), 'lowestOverPavingM': round(low - (top - h), 3), 'highestOverPavingM': round(hi_ - (top - h), 3), 'solidTopOverPavingM': h, 'sprigTriangles': len(lsh.f)}))
+        print('WAY VINES LEAVES', json.dumps({'masses': made.get('leafMass', 0), 'lowestOverPavingM': round(low - (top - h), 3), 'highestOverPavingM': round(hi_ - (top - h), 3), 'solidTopOverPavingM': h, 'sprigTriangles': len(lsh.f), 'massTriangles': len(csh.f)}))
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
 
 def lift_into_sight(part):
