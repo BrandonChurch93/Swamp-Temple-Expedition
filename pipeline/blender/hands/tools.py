@@ -396,35 +396,36 @@ def disc_size():
 
 def disc():
     """The stone disc the walker carries in two hands and fits into the round door: a round slab, on its upper face a
-    boss in the middle, ripple rings round it and pits between them, on its edge the lugs that go into the door's
-    keyways. One skin: the upper face is a field of heights over rings of points, so the rings and the pits are cut
+    boss in the middle, ripple rings round it and pits between them, and on that face at the rim the lugs that go into the door's
+    keyways, as its approved picture has them. One skin: the upper face is a field of heights over rings of points, so the rings and the pits are cut
     into the stone and not laid on it. +Z up, its origin at its middle; it fills the box of its solid in the layout."""
     N = T['disc']; sx, H, sz = disc_size(); R = min(sx, sz) / 2; sh = Shape(); A = N['around']
-    L = N['lug']; Rb = L['body01'] * R; half = rad(L['halfDeg']); n = L['count']
+    L = N['lug']; n = L['count']
     def step(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
-    def lug(a):                                                           # 0 to 1: how far a lug stands out of the edge at this angle
-        d = abs((a * n / (2 * math.pi) + 0.5) % 1.0 - 0.5) * 2 * math.pi / n
-        return step((half - d) / (half * L['soft01']) if L['soft01'] > 0 else float(d < half))
-    def edge(a): return Rb + (R - Rb) * lug(a)
+    def lug(r01, a):                                                      # 0 to 1: how far a lug stands over the face at this share of the radius and this angle
+        d = abs((a * n / (2 * math.pi) + 0.5) % 1.0 - 0.5) * 2 * math.pi / n       # the angle off the nearest lug's own line
+        across = abs(r01 * math.sin(d)); along = r01 * math.cos(d)
+        return step((L['halfWide01'] - across) / (L['halfWide01'] * L['soft01'])) * step((along - L['from01']) / L['end01'])
     F = N['face']; Bo = N['boss']; Rg = N['rings']; P = N['pits']; face = H / 2 - F['under01'] * H
-    def top(r01, a):                                                      # how high the upper face is at a share of the body's radius and an angle
+    def top(r01, a):                                                      # how high the upper face is at a share of the radius and an angle
         z = face + (H / 2 - face) * step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01']))
         for at01 in Rg['at01']: z -= Rg['deep01'] * H * math.exp(-((r01 - at01) / Rg['wide01']) ** 2)
         for k in range(P['count']):
             b = rad(P['turnDeg']) + k * 2 * math.pi / P['count']
             d = math.hypot(r01 * math.cos(a) - P['at01'] * math.cos(b), r01 * math.sin(a) - P['at01'] * math.sin(b))
             z -= P['deep01'] * H * math.exp(-(d / P['radius01']) ** 2)
-        return z + (H / 2 - face) * F['rim01'] * step((r01 - F['rimFrom01']) / (1 - F['rimFrom01']))       # a raised rim round the face
-    angles = [k / A * 2 * math.pi for k in range(A)]; bev = F['bevel01'] * H
-    ring = lambda radius, z: [Vector((radius(a) * math.cos(a), radius(a) * math.sin(a), z(a))) for a in angles]
-    rings = [ring((lambda a, r=r: r * Rb), (lambda a, r=r: top(r, a))) for r in [(k + 0.25) / N['across'] for k in range(N['across'])]]
+        z += (H / 2 - face) * F['rim01'] * step((r01 - F['rimFrom01']) / (1 - F['rimFrom01']))       # a raised rim round the face, where the table asks one
+        return z + (H / 2 - z) * lug(r01, a)                              # a lug rises from the face to the top of the box
+    angles = [k / A * 2 * math.pi for k in range(A)]; bev = F['bevel01'] * H; inner = 1 - bev / R
+    ring = lambda radius, z: [Vector((radius * math.cos(a), radius * math.sin(a), z(a))) for a in angles]
+    rings = [ring(r * R, (lambda a, r=r: top(r, a))) for r in [(k + 0.25) / N['across'] * inner for k in range(N['across'])]]
     high = max(v.z for r in rings for v in r)
     if high > H / 2 + 1e-9: raise SystemExit('the disc stands %.5f over its box' % (high - H / 2))
-    edge_top = top(1.0, 0.0)
-    rings += [ring(lambda a: edge(a) - bev, lambda a: edge_top), ring(edge, lambda a: edge_top - bev), ring(edge, lambda a: -H / 2 + bev), ring(lambda a: edge(a) - bev, lambda a: -H / 2)]
-    rings += [ring((lambda a, r=r: r * Rb), lambda a: -H / 2) for r in N['under01']]
+    edge_top = lambda a: top(1.0, a)
+    rings += [ring(R - bev, edge_top), ring(R, lambda a: edge_top(a) - bev), ring(R, lambda a: -H / 2 + bev), ring(R - bev, lambda a: -H / 2)]
+    rings += [ring(r * R, lambda a: -H / 2) for r in N['under01']]
     sh.loft(rings, 'stone', True, (True, True))
-    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(Rb, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6)}
+    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(R, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6), 'lugFromM': round(L['from01'] * R, 6), 'lugHighM': round(H / 2 - face, 6), 'lugHalfWideM': round(L['halfWide01'] * R, 6)}
 
 # ---- the idol ------------------------------------------------------------------------------------------------
 
