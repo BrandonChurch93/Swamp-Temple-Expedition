@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -377,55 +377,82 @@ describe('the built things the hands hold', () => {
     expect(riding.p[1] + ringTop).toBeGreaterThan(ride[1] + belt.min[1]);
     expect(riding.p[1] + ringTop).toBeLessThan(ride[1] + belt.max[1]);
 
-    // The post's hook. Its bar: the points of its file between the quarters of the box's length, clear of the
-    // plate at the post and of the turned-up end.
+    // The post's hook (the lead's note n2560, point 2, Dec 4, 2026): a short stout forged hook lying flat down the
+    // post's face, an eye with a nail at its top, its foot bent out and up; the lantern hangs in its crook, as
+    // far out from the post as the config hangs it. In the file +z is the post's side and -z is out.
     const hook = postHook(w.world, light) as PostHook;
     const size = n.postHookM;
-    const bar = points.postHook.filter((p) => Math.abs(p[2]) < size[2] / 4);
-    expect(bar.length).toBeGreaterThan(0);
-    const [barLow, barHigh] = [Math.min(...bar.map((p) => p[1])), Math.max(...bar.map((p) => p[1]))];
-    const barHalfAcross = Math.max(...bar.map((p) => Math.abs(p[0])));
-    // It is a bar, not the box: thinner than the box across and up.
-    expect(barHigh - barLow).toBeLessThan(size[1]);
-    expect(barHalfAcross * 2).toBeLessThan(size[0]);
-    // It comes out of the wood (+z of the file is the post's side) and reaches past the outer end of the box, where its end turns up over the bar.
     const post = thingBox('postHook');
-    expect(post.max[2]).toBeGreaterThanOrEqual(size[2] / 2);
-    expect(post.min[2]).toBeLessThan(-size[2] / 2);
-    expect(post.max[1]).toBeGreaterThan(barHigh + (barHigh - barLow));
-    const end = points.postHook.filter((p) => p[1] > barHigh + (barHigh - barLow) / 2 && p[2] < 0);
-    expect(Math.max(...end.map((p) => p[2]))).toBeLessThan(-size[2] / 2);
-    // The lantern where it waits: its ring stands across the bar (the ring in the plane of its file's x and y,
-    // the bar along the hook's z, both turned alike), the bar inside the ring's hole and up against the hole's top.
+    const face = size[2] / 2;
     const hung = lightPose(w.world, foundPose(w.world, light));
     expect(hung.q).toEqual(quatOfYaw(hook.turnYDeg));
-    const holeTop = hung.p[1] + ringTop - ring.wireM;
-    const holeLow = holeTop - ring.innerM;
-    expect(hook.centre[1] + barHigh).toBeLessThanOrEqual(holeTop + 1e-4);
-    expect(holeTop - (hook.centre[1] + barHigh)).toBeLessThan(ring.wireM);
-    expect(hook.centre[1] + barLow).toBeGreaterThan(holeLow);
-    expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
-    // The ring is on the bar's length, between the post and the turned-up end, and on its middle line.
     const out = turnedBy([0, 0, -1], quatOfYaw(hook.turnYDeg));
     const along = (hung.p[0] - hook.centre[0]) * out[0] + (hung.p[2] - hook.centre[2]) * out[2];
     const aside = (hung.p[0] - hook.centre[0]) * out[2] - (hung.p[2] - hook.centre[2]) * out[0];
+    // The lantern hangs on the hook's middle line, hands.build.postHookOutM out from the post's side.
     expect(Math.abs(aside)).toBeLessThan(1e-6);
-    expect(-along).toBeLessThan(post.max[2]);
-    expect(-along).toBeGreaterThan(Math.max(...end.map((p) => p[2])));
+    const crookAt = -along;
+    expect(face - crookAt).toBeCloseTo(n.postHookOutM, 9);
+    // The crook: the points of the file under the lantern's ring.
+    const bar = points.postHook.filter((p) => Math.abs(p[2] - crookAt) < size[0] / 8);
+    expect(bar.length).toBeGreaterThan(0);
+    const [barLow, barHigh] = [Math.min(...bar.map((p) => p[1])), Math.max(...bar.map((p) => p[1]))];
+    const barHalfAcross = Math.max(...bar.map((p) => Math.abs(p[0])));
+    const thick = barHigh - barLow;
+    // Stout and forged flat: thicker than the wire of the lantern's ring, broader than thick, and thinner than the box across and up.
+    expect(thick).toBeGreaterThan(1.5 * ring.wireM);
+    expect(barHalfAcross * 2).toBeGreaterThan(thick);
+    expect(thick).toBeLessThan(size[1]);
+    expect(barHalfAcross * 2).toBeLessThan(size[0]);
+    // Flat down the post's face: it lies on the face and nowhere in the wood, and what lies on the face runs up
+    // from the crook several times as far as the bar is broad.
+    expect(post.max[2]).toBeLessThanOrEqual(face + 1e-6);
+    expect(post.max[2]).toBeGreaterThan(face - 1e-4);
+    const onFace = points.postHook.filter((p) => p[2] > face - thick * 1.5);
+    const top = Math.max(...onFace.map((p) => p[1]));
+    expect(Math.abs(top - post.max[1])).toBeLessThan(1e-6);
+    expect(top - barHigh).toBeGreaterThan(3 * barHalfAcross * 2);
+    // The eye at its top is broader than the bar, and the nail's head stands out of it, farther from the face than the bar is thick.
+    const eye = points.postHook.filter((p) => p[1] > top - barHalfAcross * 4);
+    expect(Math.max(...eye.map((p) => Math.abs(p[0])))).toBeGreaterThan(barHalfAcross * 1.3);
+    expect(face - Math.min(...eye.map((p) => p[2]))).toBeGreaterThan(thick * 1.2);
+    expect(face - Math.min(...eye.map((p) => p[2]))).toBeLessThan((face - crookAt) / 2);
+    // The foot: bent out to the crook, its lowest stretch, and its end turned up past the crook, over the bar.
+    expect(post.min[1]).toBeGreaterThan(barLow - 1e-6);
+    const end = points.postHook.filter((p) => p[2] < crookAt - barHalfAcross);
+    expect(end.length).toBeGreaterThan(0);
+    expect(Math.max(...end.map((p) => p[1]))).toBeGreaterThan(barHigh + 2 * thick);
+    // Between the face and the crook the foot lies higher than in the crook: what hangs in it stays in it.
+    const foot = points.postHook.filter((p) => p[2] < face - thick * 1.5 && p[2] > crookAt + barHalfAcross * 2);
+    expect(foot.length).toBeGreaterThan(0);
+    expect(Math.max(...foot.map((p) => p[1]))).toBeGreaterThan(barHigh);
+    // Short: no higher than the lantern, and it ends less than half as far again from the post as the lantern hangs.
+    expect(post.max[1] - post.min[1]).toBeLessThan(n.lanternBodyM[1]);
+    expect(face - post.min[2]).toBeLessThan(n.postHookOutM * 1.5);
+    // The lantern where it waits: its ring stands across the crook's bar (the ring in the plane of its file's x
+    // and y, the bar along the hook's z, both turned alike), the bar inside the ring's hole and up against the hole's top.
+    const holeTop = hung.p[1] + ringTop - ring.wireM;
+    const holeLow = holeTop - ring.innerM;
+    // (The bar's rounded bend may stand a fifth of the ring's wire into the wire, less than the eye finds.)
+    expect(hook.centre[1] + barHigh).toBeLessThanOrEqual(holeTop + ring.wireM / 5);
+    expect(holeTop - (hook.centre[1] + barHigh)).toBeLessThan(ring.wireM);
+    expect(hook.centre[1] + barLow).toBeGreaterThan(holeLow);
+    expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
     // Each hook is drawn at its box's place: the belt's at the riding place when the lantern rides or is in a hand, the post's at the place of ./places.ts.
     const list = drawing.draw(placed(w, light, 'rides'), 0, w.world);
     expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), { p: ride, q: quatOfYaw(body.yawDeg) }]]);
     expect(modelsOf(list, partOf('postHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'postHook'), { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }]]);
     expect(faultsOf(list, units)).toEqual([]);
   });
-  it('counts the stone disc among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs out to the box, and its upper face is carved: a boss in the middle, rings and pits cut under the face', () => {
+  it('counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs out to the box, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor', () => {
     const w = new Walk();
     const known = surfaceNames(look);
     const folder = dirname(resolve(ROOT, tools.table.file));
     const table = JSON.parse(readFileSync(resolve(ROOT, tools.table.file), 'utf8')) as { maps: Record<string, unknown>; parts: { thing: string; file: string }[] };
     const plain = w.world.table.tools.filter((t) => kindOf(w.world, t.id) === 'plain');
     const filed = plain.filter((t) => hasFile(w.world, t.id));
-    expect(filed.length).toBeGreaterThan(0);
+    expect(filed.some((t) => isRound(w.world, t))).toBe(true);
+    expect(filed.some((t) => !isRound(w.world, t))).toBe(true);
     /** How many runs of angles a set of points makes round the file's y: points nearer than a twentieth of a turn are one run. */
     const runsRound = (points: Vec3[]): number => {
       const angles = points.map((p) => Math.atan2(p[2], p[0])).sort((a, b) => a - b);
@@ -447,11 +474,34 @@ describe('the built things the hands hold', () => {
         expect(known, `${tool.id}: ${material}`).toContain(material);
         expect(sheetsOf(table, material, path), `${tool.id}: ${material}`).toBeNull();
       }
-      // The round of its solid: as high as the solid, inside its box, and out to the box on every side.
-      expect(isRound(w.world, tool)).toBe(true);
       const size = sizeOf(w.world, tool);
       const points = pointsOf(bytes);
       const box = thingBox(tool.id);
+      if (!isRound(w.world, tool)) {
+        // A figure (the idol, its first form): it stands inside its solid in the layout, on the solid's floor, its
+        // origin the solid's middle, and it fills most of the solid each way; the bake's record names its box.
+        const figure = tools.record[tool.id]?.figure;
+        if (!figure) throw new Error(`./model.json holds no record of the figure \`${tool.id}\``);
+        expect(figure.boxM).toEqual(size);
+        for (const axis of [0, 1, 2]) {
+          expect(box.min[axis]).toBeCloseTo(Math.min(...points.map((p) => p[axis])), 5);
+          expect(box.max[axis]).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
+          expect(box.max[axis]).toBeLessThanOrEqual(size[axis] / 2 + 1e-6);
+          expect(box.min[axis]).toBeGreaterThanOrEqual(-size[axis] / 2 - 1e-6);
+          expect(box.max[axis] - box.min[axis]).toBeGreaterThan(size[axis] * 0.75);
+        }
+        expect(box.min[1]).toBeLessThan(-size[1] / 2 + size[1] / 50);
+        expect([...tools.record[tool.id].boxM].sort()).toEqual([0, 1, 2].map((axis) => Math.round((box.max[axis] - box.min[axis]) * 1e4) / 1e4).sort());
+        // A crouched figure, not a block: rings on the two sides of its head, its limbs, and a middle wider than its crown.
+        expect(figure.ears).toBe(2);
+        expect(figure.limbs).toBeGreaterThan(3);
+        const wideAt = (from: number, to: number): number => {
+          const xs = points.filter((p) => p[1] >= from && p[1] < to).map((p) => p[0]);
+          return Math.max(...xs) - Math.min(...xs);
+        };
+        expect(wideAt(box.max[1] - size[1] / 20, box.max[1] + 1)).toBeLessThan(wideAt(-size[1] / 20, size[1] / 20));
+      } else {
+      // The round of its solid: as high as the solid, inside its box, and out to the box on every side.
       for (const axis of [0, 1, 2]) {
         expect(box.min[axis]).toBeCloseTo(Math.min(...points.map((p) => p[axis])), 5);
         expect(box.max[axis]).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
@@ -480,6 +530,7 @@ describe('the built things the hands hold', () => {
       expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2))).toBe(carved.pits);
       // The underside is flat: it lies on a floor.
       expect(points.filter((p) => p[1] < -size[1] / 2 + 1e-5).some((p) => out(p) > carved.bodyRadiusM * 0.9)).toBe(true);
+      }
       // Drawn at the thing's pose, wherever the state has it, once, and as no stand-in.
       let posed = 0;
       for (const place of PLACES) {

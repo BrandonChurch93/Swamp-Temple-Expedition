@@ -74,7 +74,7 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on and the stone disc as built files made by script, every other part a stand-in of the unit of the hands', () => {
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on, the stone disc and the idol as built files made by script, every other part a stand-in of the unit of the hands', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
@@ -91,11 +91,12 @@ describe('the drawing of the hands', () => {
     expect(tools.length).toBe(2);
     const things = [...tools, partOf('sheath')];
     // The two hooks are built files too, a take of their own on the bake branch (the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1).
-    // So is each plain thing the config names a file for (the stone disc); one it names none for stays a stand-in (the idol).
+    // So is each plain thing the config names a file for (the stone disc; the idol, its first form, by the lead's
+    // note n2610 of Dec 4, 2026, 6:51 PM MT, point 5); one it names none for stays a stand-in.
     const plain = w.world.table.tools.filter((t) => kindOf(w.world, t.id) === 'plain');
     const filed = plain.filter((t) => Object.hasOwn(buildOf(w.world).toolModels, t.id)).map((t) => partOf(t.id));
     expect(filed.length).toBeGreaterThan(0);
-    expect(filed.length).toBeLessThan(plain.length);
+    expect(filed.length).toBeLessThanOrEqual(plain.length);
     const hooks = [partOf('beltHook'), partOf('postHook'), ...filed];
     expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
@@ -131,17 +132,23 @@ describe('the drawing of the hands', () => {
     const w = new Walk({ sources: withLetterHeight(letterM) });
     const check = (): number => {
       const showing = w.hands.messages.filter((m) => m.showing);
+      // A line that shows no longer is handed in still while it goes (the engine lets it go softly), and no longer.
+      const going = w.hands.messages.filter((m) => !m.showing && m.goesInTicks !== null && m.at !== null);
       const words = wordsIn(draw(w));
-      expect(words.map((x) => x.id).sort()).toEqual(showing.map((m) => m.id).sort());
-      for (const m of showing) {
+      expect(words.map((x) => x.id).sort()).toEqual([...showing, ...going].map((m) => m.id).sort());
+      for (const m of [...showing, ...going]) {
         const line = words.find((x) => x.id === m.id) as Words;
         expect(line.text).toBe(m.text);
         expect(line.at).toEqual(m.at);
-        expect(line.letterHeightM).toBe(letterM);
+        expect(line.letterHeightM).toBe(m.showing ? letterM : m.letterHeightM);
         expect(line.unit).toBe(HANDS);
+        // How long it has stood, and in how many ticks it is gone where it goes: the state's two counts.
+        expect(line.shownTicks).toBe(m.shownTicks);
+        expect(line.goesInTicks).toBe(m.goesInTicks ?? undefined);
+        expect(Object.hasOwn(line, 'goesInTicks')).toBe(m.goesInTicks !== null);
       }
       expect(faultsOf(draw(w), units)).toEqual([]);
-      return words.length;
+      return showing.length;
     };
     expect(check()).toBe(carried(w).length);
     const [first, second] = carried(w);

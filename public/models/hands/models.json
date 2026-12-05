@@ -71,8 +71,8 @@
    "materials": [
     "rusted-tin"
    ],
-   "triangles": 664,
-   "bytes": 35916
+   "triangles": 1332,
+   "bytes": 70172
   },
   {
    "thing": "disc",
@@ -85,6 +85,18 @@
    ],
    "triangles": 33276,
    "bytes": 1249288
+  },
+  {
+   "thing": "idol",
+   "file": "idol.glb",
+   "nodes": [
+    "idol"
+   ],
+   "materials": [
+    "mossy-kerb-stone"
+   ],
+   "triangles": 5080,
+   "bytes": 295800
   }
  ],
  "maps": {
@@ -93,8 +105,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3104457,
-    "height": 2104349
+    "colour": 3129375,
+    "height": 2120442
    },
    "wornBy": [
     "hand"
@@ -190,8 +202,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1002498,
-     "height": 611649
+     "colour": 1015993,
+     "height": 617739
     },
     "of": "hand"
    }
@@ -202,8 +214,8 @@
     "height": "walker-skin.height.rough.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1002498,
-     "height": 611649
+     "colour": 1015993,
+     "height": 617739
     },
     "of": "hand"
    }
@@ -224,6 +236,11 @@
   "disc.glb": {
    "ripple-ring-carved-stone": {
     "of": "disc"
+   }
+  },
+  "idol.glb": {
+   "mossy-kerb-stone": {
+    "of": "idol"
    }
   }
  }

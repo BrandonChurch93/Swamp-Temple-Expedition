@@ -1,3 +1,134 @@
+# The hands: report for the lead's note n2590
+
+Written 6:42 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The forearm (hand take 47) and the fist (hand takes 48 and 49) are built, handed in and pushed, and the four passed alone on the head. The disc is shown beside T-C for the first time and nothing of it is mended. The belt's hook beside its picture, the lantern's tall bail and the iron's body are not done.
+
+## Branch and commits
+
+- `agent/hands` `20b270d08b98ce1c35409279fd33b10b5e6a9357`: the four alone, 6:15 PM to 6:42 PM MT: build exit 0; 196 files, 2,137 passed, 1 expected fail, 2 skipped, 1,578.63 s; determinism PASS (the take's hash `03a35478…dd81`, as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 328.7 s and `tests/hands/emulator.test.mjs` 53.5 s.
+- It holds, over `83d41a9f` (the head of my mail of 5:40 PM MT): `269d17bf` (hand take 47, the forearm), `5af754b1` (hand take 48, the fist), `cb52764f` (hand take 49, the fist once more) and main `bde8dab1` (main's `kit/PROGRESS.md` and `kit/CLOCK.json` only). It still holds engine_builder's head `f8f5fd6c`, so it goes into a batch only together with the engine's.
+- `agent/hands-bake` `19ca8d2290dcd3c15f7e5367a8f2f6be515e0615` (take 49); before it `f16bd7da` (take 48) and `4ee6158b` (take 47). Numbers of `pipeline/blender/hands/proportions.json` only; no script changed.
+- This report is committed after the four, alone; no test reads it.
+
+## Point 2, first and second part: the fade's side and the post's hook
+
+Both stand as reported below (my mail of 5:40 PM MT); nothing of them moved in this stretch. Point 3: my side reads the two lengths of the fade from `engine.wordsFadeInSeconds` and `engine.wordsFadeOutSeconds` and fixes neither in code. The shadow's numbers are the engine's and my side draws no shadow. The one number of that kind on my side is the reading test's least contrast, 4.5, the same constant `tests/core/page.test.mjs` holds; it is a test's bound and no number of the look.
+
+## Point 2, third part: the forearm (hand take 47)
+
+- What changed, all in the skin's shape: the forearm fills from the wrist on (`forearm.stations` at 0.45 and 0.67 of a hand behind the wrist: half widths 0.166 and 0.184, before 0.162 and 0.17; half thicknesses 0.117 and 0.138, before 0.115 and 0.13); the middles of five stations are set so that the upper outline rises from the wrist to the elbow without a step; the bone at the wrist is a low wide swell (`detail.wrist.bone` height 0.014 and wide 0.085, before 0.032 and 0.05); the skin passes from the hand's bone to the arm's over a longer piece (`wristBlend` 0.11, before 0.07).
+- The hand and the arm have no approved picture of their own: the unit's view stands beside none, and its two look targets, T-A and T-B, show the machete and the lantern and no hand. So the pair is the take before beside this take, the tool's own near view at the film tier, 1,280 by 720, unmarked: `forearm-lantern-near-view-take46-left-take47-right-film.png` (mailed as a copy).
+- What is seen: the arm comes in from the lower left, its fist on the carried light's ring. In take 47 the arm is a little fuller behind the wrist and its upper edge runs to the fist in one line; the knob that stood at the wrist in take 46 is gone.
+- The three largest gaps: (1) the arm is one smooth tube from the wrist to the frame's edge: no cord of a tendon, no line of a muscle, no vein; (2) its skin is one even warm tone, lit flat, and the hairs and pores do not read at this size; (3) the wrist is still slender against the fist, and the pass from the back of the hand to the arm keeps a shallow hollow.
+- What I mend next there: the cords at the wrist and one muscle's line along the arm; then the tone.
+
+## Point 2, fourth part: the fist (hand takes 48 and 49)
+
+- Take 48: the domes over the fingers' roots higher and narrower (`detail.knuckle` height 0.025, wideAcross 0.03, wideAlong 0.042; before 0.019, 0.036, 0.05), the hollows between them deeper and narrower (valley 0.022, valleyWide 0.018; before 0.017, 0.022), the groove between two fingers deeper (`detail.between.depth` 0.008, before 0.005), the folds narrower (`detail.knuckleWrinkle` wide 0.004 and gap 0.011, before 0.006 and 0.014; `detail.flexCrease.wide` 0.008, before 0.011). In its frames the change was hardly seen.
+- Take 49, the same numbers a step further: domes 0.031, hollows 0.03 deep and 0.14 long (before 0.11), the groove between two fingers 0.012.
+- The pairs, take 47 beside take 49, the tool's own views at the film tier, cut to the fist, unmarked (mailed as copies): `fist-rest-view-cut-take47-left-take49-right-film.png` (the shut hand low at rest, its back toward his eyes) and `fist-lantern-near-view-cut-take47-left-take49-right-film.png` (the fist on the light's ring, from the side).
+- What is seen: at rest, four knuckles in a row against the grey behind, the thumb's end under them at the right. In take 49 each knuckle stands as its own dome and a hollow runs back from between each two onto the hand; in take 47 they are lower and broader and run together. From the side the fist's upper outline has four small peaks where take 47 has a wavy line.
+- The three largest gaps: (1) behind the knuckles the back of the hand is still one smooth sheet: the hollows fade after a short way and the cords to the fingers do not read, so the fingers are parted at the knuckles only; (2) the domes are round, soft and alike: no edge of bone under them and no paler skin drawn tight over them; (3) the folds over the knuckles and at the fingers' joints do not read at this size, and the fingers curled under the fist are smooth rolls without a nail or a fold seen.
+- What I mend next there: the cords from each knuckle back toward the wrist (`detail.tendon`), then the tone over the knuckles, then the folds.
+- Tests: on take 48 the tests of the hands alone (`src/hands`, `tests/hands`, `tests/core/hand-rest.test.ts`): 17 files, 91 tests, green, 296 s; tsc 0. On take 49 `src/hands` and `tests/core/hand-rest.test.ts` alone: 12 files, 84 tests, green. With take 47 handed in and the parts' rows of the two hands still naming take 46's commit, `src/hands/draw.test.ts` failed (B48 in my log); with the rows set it passed.
+
+## The disc beside T-C (note n2560, point 4)
+
+- I drew two frames of the whole take at the film tier, from the walker's eyes, where the state says both hands hold the disc (ticks 11,078, in `gate.vines`, and 7,460). The pair, mailed as a copy: `disc-carried-tick-11078-picture-T-C-left-built-right-film.png`, left T-C, right the frame of tick 11,078, both whole and unmarked.
+- I read the frame wrongly at first, as the swamp's water with one hand over it; it is the disc. That misreading is the first gap.
+- What is seen: the disc's carved face fills the whole view: a round boss in the middle and rings round it as low soft rolls, dark olive, running out past every edge of the frame. One hand lies on it at the upper right as a shut lump. The other hand, the rim and the four lugs are not seen. The state at that tick: his eyes 1.099 m over his feet and turned 42 degrees down, the two hands 0.87 and 0.91 m up and 0.33 m before him.
+- The three largest gaps: (1) it is carried flat and so near under his eyes that it fills the view and reads as rippled water; T-C shows it whole, with its thick rim and its four lugs, and none of that is ever seen in the hands; (2) its face is soft and smooth: no ring of drilled dots, no chipped edge, no crack, no grain of stone, no moss, no wet; (3) the hand lies on the face as a shut fist where it should grip the rim, and it reads as a lump at that nearness.
+- What I mend next: where and how the disc sits between the two hands (lower, further off, tipped so that the rim and a lug show, the hands on the rim), then the stone's face. UNKNOWN: whether the hands' places at those ticks are the performer's to move or mine; I read it before I change a number.
+- Added 6:45 PM MT, read out of the code and the data, no run and nothing changed: the disc is 0.85 m across and 0.12 m thick, the size of its solid in `world/layout.json`. Carried, its middle is the point midway between the two hands and it lies flat, turned only about the upright (`heldPose` in `src/hands/places.ts`, mine). Where the two hands are is the performer's input (`src/perform`, not my folder): at tick 11,078 they are 0.23 m apart, 0.31 to 0.33 m before his eyes and 0.19 to 0.23 m under them. So the hands lie on the middle of the face and not at the rim, and the disc reaches back past where he stands; that is why its face fills the view. STATED by the config (the manager's ruling SP3): a carried disc is sized to be carried in two hands, and the pictures' larger estimate is the carved surround.
+- The frame of tick 7,460 shows the face alone, nearer still.
+
+## The belt's hook (note n2560, point 4), added 6:49 PM MT
+
+- The kit says the hook on the walker's belt is not pictured (`kit/sheets/hands.md`, the row of the lantern's hooks). The nearest picture is T-B, the lantern, which has a flat wire clip on its side.
+- From the whole take's inputs, by code: his head is never bowed further than 42 degrees. The hook sits 0.2 m to the other hand's side and 0.95 m over his feet (`hands.build.beltHookAtM`), so it is never before his eyes in the film.
+- So the view is one I posed, with my working tool, in the scratch tree at `52362531` (the hook's file is the same on the head): on the dock he takes both things, hangs the lantern on the belt's hook, and bows his head 75 degrees. The state says the lantern rides. Film tier, 1,280 by 720. The pair, mailed as a copy: `belt-hook-posed-view-head-bowed-75-cut-picture-T-B-left-built-right-film.png`, left T-B whole, right the frame cut to the lantern, unmarked.
+- What is seen: from straight above, the lantern's round top and its two side tubes, hanging at his side over the dock; on its top a small pale block with a thin pin, which is the belt's hook. Beside it nothing: no belt and no body.
+- The three largest gaps: (1) the hook hangs in the air, fixed to nothing, since no belt and no body are drawn at his side; (2) it reads as a small pale block: a leather tab with a brass pin by its file's two materials, lit pale, with no hook's form seen, where the lantern in T-B has a flat wire clip on its side; (3) the lantern hangs straight under it by its small ring, as on the post, not clipped at its side. UNKNOWN from one still: whether it sways as he walks.
+- What I mend next there: the hook's form and iron with the tall wire bail, in one pass, since both hooks and the hand's hold hang on the bail. UNKNOWN: whose a belt at his side would be; I ask before I draw one.
+
+## Not done
+
+- The disc is shown beside T-C and the belt's hook beside T-B (above), but nothing of either is mended.
+- The lantern's tall wire bail in place of the small ring; the iron's body, thick, dark and pitted, with rust run into the wood (note n2560, point 2).
+- The hook on the post's drawn face: it waits for the answer to my ask of 5:40 PM MT (below).
+- The idol, the ring's fold. The elbow's limits; the lantern lit in water; the lantern is never held up before the eyes in the whole take; a film-tier frame of each message; one size in the view for a far line. UNKNOWN still: how the words' coming and going reads in motion.
+
+## What I ask
+
+- The ask of my mail of 5:40 PM MT stands: where the post's hook shall read the post's drawn face from, a number scenes_near_builder writes in the landing's data, or one key of mine.
+- Added 6:45 PM MT, one more: which way the carried disc shall be mended. (a) Mine alone: the disc sits before the hands and tipped up toward his eyes, its near rim at the two hands, so that the face, the rim and a lug show as in T-C; it moves the disc's place in the state while it is carried, so the take's hash moves and the gate's fitting must be read again. (b) The performer's: the hands go to the rim, as far apart as the disc is broad; my side stays. (c) The size: if 0.85 m is the carved surround and the carried disc is to be smaller, the number is the layout's and not mine to change. I change nothing of this without the lead's word.
+
+---
+
+# The hands: report for the lead's notes n2550 and n2560
+
+Written 5:40 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The fade's side, the contrast read against the shadow, and the second form of the post's hook with its number are built and pushed; the four passed alone on the head. The lantern's tall bail, the iron's body, the belt's hook and the disc beside their pictures, the forearm and the fist are not done at this writing.
+
+## Branch and commits
+
+- `agent/hands` `22fd766e0e30a1e56eaff553d1943935e45e4468`: the four alone, 5:11 PM to 5:39 PM MT: build exit 0; 196 files, 2,137 passed, 1 expected fail, 2 skipped; determinism PASS (the take's hash as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 337.5 s and `tests/hands/emulator.test.mjs` 57.1 s.
+- It holds: `eb76b838` (the fade's side and the reading test), `cb9a0ae6` (the hook's second form and its number), `52362531` (the emulator test's kept stills drawn again), the merge `47895b03` of engine_builder's head `f8f5fd6c`, which is not on main, and main `a909f836`. So this head goes into a batch only together with the engine's.
+- Before it: `894892970a311baf6d004b19ecf3be8c8bb3b4d3` (the words made on a change only, the reading test cut): the four alone, 4:27 PM to 4:55 PM MT: 196 files, 2,125 passed, 1 expected fail, 2 skipped; determinism PASS; tsc exit 0.
+- `agent/hands-bake` `9f22c7596856ca285efdb3d597557007f4eb175d`: the hook's script and numbers.
+- This report is committed after the four, alone; no test reads it.
+
+## Note n2550, point 3: the words made on a change only, and the long reading test
+
+- `wordsOf` (`src/hands/messages.ts`) writes down what the words hang on as a row of plain values (his eyes, the table's state and where it has each thing, which words the table shows, where a thing lies that is down, the lines and the far words of the tick before) and hands back the words of the last time where that row is the same, value for value. What hangs on the world alone (each row's text, the shut way and its solid, each line's place beside its thing) is kept once for a world. One row is kept for each of the two times a tick asks.
+- In node, on this machine, alone: a walking step took 0.74 to 0.82 ms before and takes 0.44 ms; one making of the words took 0.154 to 0.163 ms before and takes 0.082 ms; an asking that finds nothing changed takes 0.0017 ms; a standing step takes 0.19 ms. The step asks twice a tick.
+- Two tests hold it (`src/hands/messages.test.ts`, "the words are made on a change only"): nothing is made while nothing changes, and every change of what the words hang on makes them again; the state walked tick by tick is the state made fresh at every tick. Each failed on a broken copy (B44 in my log, three copies).
+- `tests/hands/reading.test.mjs` alone, before: 201.45 s. With the new `wordsOf`: 199.67 s. After the cut: 193.36 s. walk_builder's 372 s was measured inside a whole run, beside other files.
+- Where its time goes (written by the test itself to `out/work/hands/reading/times.json`): of 181 s, 149 s are the 28 frames it draws at the preview's size (14 with the words, 87 s; 14 without, 62 s) and 32 s are 550 askings of the small page's state (1,145 askings and 40 s before the cut).
+- What was cut: while he stands and waits for the dropped words the state is asked once in 12 ticks, not at every tick; the walk to the shut way goes in strides as long as he can walk without coming within reading distance of the solid. No check was lost: the tick the dropped words first show is held tick for tick by `src/hands/messages.test.ts`.
+- Why it stays near 193 s: each of the 28 frames is a reading (a line with its words, and the same frame without them), so none can go without losing a reading. A frame of the preview's size with the look takes 4 to 11 s on this machine. No tick of the take moved.
+
+## Note n2550, points 1 and 2: the fade's side and the contrast
+
+- Built on engine_builder's head `f8f5fd6c` (`agent/core-state`; by its mail of 4:12 PM MT not green and not on main), merged into my branch as `47895b03`. STATED by that mail: what the two numbers do on the page.
+- Each line of the state carries `shownTicks` and `goesInTicks` (`src/hands/messages.ts`), and the drawing hands both to the engine's Words (`src/hands/draw.ts`). The two lengths are read from `engine.wordsFadeInSeconds` and `engine.wordsFadeOutSeconds` by `fadeTicksOf` (`src/hands/numbers.ts`): 24 and 36 ticks.
+- Which lines come and go softly: a line that stands when the world is made is whole at once; a line that comes later counts from 0 and no further than 24. The words that show once at reading distance carry their own time, so they go softly at its end. A line whose thing is taken shows no longer at that tick and goes where it stood for 35 ticks more; it is handed in until it is gone. The words of a thing that came back to its place go at once (`kit/02-SUBJECT.md`, line 329). A line that was going and shows again comes from where it had gone to. A tick asked twice counts once.
+- Tests: `src/hands/messages.test.ts`, "the lines come and go softly" (5 tests), and `src/hands/draw.test.ts`. Three of the five failed on a broken copy that counts no tick (B45).
+- `tests/hands/reading.test.mjs` reads each line when it is whole (it holds `shownTicks` 24 there) and reads the contrast as the letters against the shadow two pixels round them, in the frame with the words, as `tests/core/page.test.mjs` reads it. 4.5 to 1 is held on all 14 lines: least 5.32 (the lantern's words to take it, read from past its reading place), most 13.87 (the machete's dropped words at the shut way). Preview, 1,280 by 720. Alone it took 189.57 s. One frame of a line still coming is kept beside the others (`machete.dropped.far.coming.png`).
+- `tests/hands/emulator.test.mjs`: its kept pair of stills is drawn again, since the lantern's words moved 6 pixels with the hook's number (the old pair failed it, B47); alone 38.5 s.
+- UNKNOWN: how the coming and going reads to the eye in motion. I looked at no frames in a row and drew no film-tier frame of it.
+
+## Note n2560: the hook on the mooring post
+
+- The number. MEASURED by code in the landing's approved picture, nothing drawn on it: the lantern's foot is 178 pixels broad (columns 2,022 to 2,199 of 2,720), which at `hands.build.lanternBodyM`'s 0.16 m is 1,112 pixels to a metre. The lantern's middle line stands 0.056 m out of the post's edge in the rows just over the lantern (rows 822 to 855; the edge found between columns 2,030 and 2,076, the post leans) and 0.080 m out of it at the foot, where the lantern's near side meets the post's edge. So the picture hangs the lantern 0.06 to 0.08 m out of the post's drawn face: a hand's width, as the note says.
+- What I wrote: `hands.build.postHookOutM` 0.125 (before 0.15), with its note. It is counted from the face of the post's solid. STATED by scenes_near_builder (4:56 PM MT, its take 69, not on main): the post's drawn face stands 0.04 to 0.05 m outside the solid's face. 0.08 m out of the drawn face and 0.045 m for that make 0.125 m; with less, a lantern 0.16 m broad would hang inside the new post's wood.
+- The form (`agent/hands-bake` at `9f22c759`, `pipeline/blender/hands/tools.py`, table `postHook` of `tools.json`): a forged bar 7 mm thick and 13 mm broad lying flat down the post's face, an eye with a nail's head through it at its top (0.09 m over the crook), the foot bent out and up, its end turned up 36 mm past the crook. 1,332 triangles, 70,172 bytes, one material (`rusted-tin`). The crook lies where the config hangs the lantern and as high as the hole of the lantern's ring.
+- `src/hands/built.test.ts` holds the form: flat on the face and nowhere in the wood, the eye broader than the bar, the nail's head out of it, the foot higher between face and crook than in the crook, its end turned up over the bar, the lantern's ring across the bar and up against it. It failed on the first take's file (B46).
+- The pair: mailed as a copy (it lies under `out/work/`, which git ignores): left the landing's approved picture cut to the hook and the lantern, right the frame `tests/hands/reading.test.mjs` draws at the lantern's reading place, preview tier, both unmarked.
+- What is seen: on the grey block of the post a small dark eye high on its face; from the face a thin brown bar runs out, dips, and turns up at its end; the lantern hangs in the dip by its small ring, in the open beside the post.
+- The three largest gaps, by size: (1) the foot is a long thin arm, 0.125 m out, where the picture has a short stout hook whose crook stands close by the face (by my eye a third of that; not measured), and the picture's lantern hangs against the post's edge; (2) the lantern hangs from a small ring right under the crook, where the picture's hangs lower from a tall wire bail; (3) the iron is thin and pale brown where the picture's is thick, dark and pitted, the shank down the face is hardly seen, and no rust runs into the wood. The post behind it is a grey block in this view (scenes_near_builder's).
+- What I mend next: the lantern's tall wire bail in place of the small ring (it moves the hand's hold, the belt's hook and how high the hook stands, so it is one pass of its own), then the iron's body.
+
+## Not done
+
+- The lantern's tall wire bail in place of the small ring (note n2560, point 2, second part). It moves the hand's hold, the belt's hook and how high the post's hook stands; not begun.
+- The iron's body: thick, dark, pitted, with rust run into the wood below it. The bar is 7 mm thick and wears the lantern's rust surface.
+- The belt's hook and the disc beside their pictures (the disc beside T-C): no pair made.
+- The forearm (its numbers are written in the bake tree, not baked), the fist, the idol, the ring's fold.
+- From before: the elbow's limits; the lantern lit in water; the lantern is never held up before the eyes in the whole take; a film-tier frame of each message; one size in the view for a far line.
+
+## What I ask
+
+- One ask. The hook lies on the face of the post's solid. STATED by scenes_near_builder: the post it has made again stands 0.04 to 0.05 m outside that solid on every side, so on its head the hook's eye and shank will lie inside the wood and only the foot will show. Where shall the hook read the drawn face from: a number in the landing's data that scenes_near_builder writes, or one key of mine? With either, `hands.build.postHookOutM` is counted from the drawn face and becomes 0.08, and the foot becomes as short as the picture's.
+
+---
+
 # The hands: report for the lead's notes n2484, n2500 and n2510
 
 Written 4:09 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for note n2480 stands below, as it was written. Nothing here is called approved or finished: Brandon's eye judges.

@@ -11,7 +11,7 @@ import { headingOf } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
-import { HAND_NAMES, buildOf, letterHeightOf, type HandName } from './numbers.ts';
+import { HAND_NAMES, buildOf, fadeTicksOf, letterHeightOf, type HandName } from './numbers.ts';
 import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
 import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsMade, wordsMadeTimes, wordsOf, type FarWords, type Message } from './messages.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
@@ -1058,5 +1058,155 @@ describe('the words are made on a change only', () => {
     expect(ticks).toBeGreaterThan(20);
     // As he walks his eyes move at every tick: the words are made at every tick, at the least (and once more by this test).
     expect(wordsMadeTimes(w.world) - count).toBeGreaterThanOrEqual(2 * (ticks - 2));
+  });
+});
+
+describe('the lines come and go softly', () => {
+  // The lead's note n2550, point 1 (Dec 4, 2026): the state hands the engine, for each line, how many ticks it
+  // has stood and in how many it is gone; the lengths are the engine's keys, engine.wordsFadeInSeconds and
+  // engine.wordsFadeOutSeconds, and the hands hold none of their own.
+  const engine = (sources.config as unknown as { engine: { wordsFadeInSeconds: number; wordsFadeOutSeconds: number } }).engine;
+  const withEngine = (keys: Record<string, unknown>) => ({ ...sources, config: { ...sources.config, engine: { ...(sources.config as unknown as { engine: Record<string, unknown> }).engine, ...keys } } }) as unknown as typeof sources;
+
+  it('count the ticks of the engine\'s two keys, and are refused by the key\'s name where the config does not hold one', () => {
+    const w = new Walk();
+    const fade = fadeTicksOf(w.world);
+    expect(fade).toEqual({ comes: Math.round(engine.wordsFadeInSeconds / w.world.tickSeconds), goes: Math.round(engine.wordsFadeOutSeconds / w.world.tickSeconds) });
+    expect(fade.comes).toBeGreaterThan(1);
+    expect(fade.goes).toBeGreaterThan(1);
+    // Another length in the config, another count: no number of the hands' own stands in its place.
+    const longer = new Walk({ sources: withEngine({ wordsFadeInSeconds: engine.wordsFadeInSeconds * 2, wordsFadeOutSeconds: engine.wordsFadeOutSeconds * 3 }) });
+    expect(fadeTicksOf(longer.world)).toEqual({ comes: Math.round((engine.wordsFadeInSeconds * 2) / w.world.tickSeconds), goes: Math.round((engine.wordsFadeOutSeconds * 3) / w.world.tickSeconds) });
+    expect(() => new Walk({ sources: withEngine({ wordsFadeInSeconds: undefined }) })).toThrow(/engine\.wordsFadeInSeconds/);
+    expect(() => new Walk({ sources: withEngine({ wordsFadeOutSeconds: -1 }) })).toThrow(/engine\.wordsFadeOutSeconds/);
+  });
+
+  it('are whole at once where they stand when the world is made, count from 0 where they come later, and count no further than the engine takes to let a line come', () => {
+    const w = new Walk();
+    const fade = fadeTicksOf(w.world);
+    for (const item of items) {
+      const m = message(w, `${item.thing}.take`);
+      expect(m.showing).toBe(true);
+      expect(m.shownTicks, `${m.id} when the world is made`).toBe(fade.comes);
+      expect(m.goesInTicks).toBeNull();
+    }
+    w.wait(3);
+    for (const item of items) expect(message(w, `${item.thing}.take`).shownTicks).toBe(fade.comes);
+    // The words above a thing let down come later: 0 at the tick they come, one more at each tick, and then no more.
+    dock(w);
+    const tool = carried(w)[0];
+    letDown(w, 'main', tool.id);
+    const id = `${tool.id}.dropped`;
+    expect(message(w, id).shownTicks).toBe(0);
+    for (let i = 0; i < 100000 && !message(w, id).showing; i += 1) w.tick();
+    expect(message(w, id).showing).toBe(true);
+    expect(message(w, id).shownTicks).toBe(0);
+    for (let i = 1; i <= fade.comes + 3; i += 1) {
+      w.tick();
+      expect(message(w, id).shownTicks, `tick ${i}`).toBe(Math.min(i, fade.comes));
+      expect(message(w, id).goesInTicks).toBeNull();
+    }
+  });
+
+  it('show no longer at the tick their thing is taken, and go where they stood for the ticks the engine takes to let a line go: the words to take a thing and the words above one that lay', () => {
+    const w = dock(new Walk());
+    const fade = fadeTicksOf(w.world);
+    const tool = carried(w)[0];
+    const goes = (id: string, stood: Vec3 | null): void => {
+      for (let left = fade.goes - 1; left >= 1; left -= 1) {
+        const m = message(w, id);
+        expect(m.showing, `${id}, ${left} ticks left`).toBe(false);
+        expect(m.goesInTicks, id).toBe(left);
+        expect(m.shownTicks, id).toBe(fade.comes);
+        expect(m.at).not.toBeNull();
+        if (stood) expect(m.at).toEqual(stood);
+        // It is handed in still, with both counts.
+        const line = (drawing.draw(w.hands, w.state.tick, w.world) as Words[]).find((x) => x.is === 'words' && x.id === id) as Words;
+        expect(line, `${id} is handed in while it goes`).toBeDefined();
+        expect([line.shownTicks, line.goesInTicks]).toEqual([fade.comes, left]);
+        w.tick();
+      }
+      expect(message(w, id).goesInTicks, `${id} gone`).toBeNull();
+      expect(message(w, id).showing).toBe(false);
+      expect((drawing.draw(w.hands, w.state.tick, w.world) as Words[]).some((x) => x.is === 'words' && x.id === id)).toBe(false);
+    };
+    // The words to take it: a hand takes it.
+    grip(w, 'main', tool.id);
+    expect(w.table.tools[tool.id]).toBe('hand');
+    goes(`${tool.id}.take`, null);
+    // Let down; its words above it show and stand; a hand takes it again.
+    w.tick({ main: { at: away(w) } }).tick({ main: { closed: false } });
+    const id = `${tool.id}.dropped`;
+    for (let i = 0; i < 100000 && !message(w, id).showing; i += 1) w.tick();
+    w.wait(fade.comes);
+    const stood = message(w, id).at as Vec3;
+    expect(message(w, id).shownTicks).toBe(fade.comes);
+    grip(w, 'main', tool.id);
+    expect(w.table.tools[tool.id]).toBe('hand');
+    goes(id, stood);
+  });
+
+  it('go at once where their thing came back to its place, and count a tick asked twice once', () => {
+    const w = dock(new Walk());
+    const fade = fadeTicksOf(w.world);
+    const tool = carried(w)[0];
+    letDown(w, 'main', tool.id);
+    const id = `${tool.id}.dropped`;
+    for (let i = 0; i < 100000 && !message(w, id).showing; i += 1) w.tick();
+    w.wait(2);
+    const eyes = w.state.walker.head.p;
+    const line = (got: { messages: Message[] }): Message => got.messages.find((m) => m.id === id) as Message;
+    expect(line(w.hands).shownTicks).toBe(2);
+    // Back on the walker, as a thing out of reach comes back (kit/02-SUBJECT.md): its words go at once.
+    const back = { ...w.table, tools: { ...w.table.tools, [tool.id]: 'rides' as const } };
+    const gone = wordsMade(w.world, back, w.hands.things, eyes, w.hands.messages, w.hands.far);
+    expect(line(gone).showing).toBe(false);
+    expect(line(gone).goesInTicks).toBeNull();
+    // In a hand: they go softly; the same tick asked a second time counts no further.
+    const taken = { ...w.table, tools: { ...w.table.tools, [tool.id]: 'hand' as const } };
+    const first = wordsMade(w.world, taken, w.hands.things, eyes, w.hands.messages, w.hands.far);
+    expect(line(first).goesInTicks).toBe(fade.goes - 1);
+    const again = wordsMade(w.world, taken, w.hands.things, eyes, first.messages, first.far, true);
+    expect(line(again).goesInTicks).toBe(fade.goes - 1);
+    const next = wordsMade(w.world, taken, w.hands.things, eyes, again.messages, again.far);
+    expect(line(next).goesInTicks).toBe(fade.goes - 2);
+    // Going, and the thing lies again where its words show: the line comes from the share it had gone to, and goes no more.
+    const half = Math.floor(fade.goes / 2);
+    const halfGone = first.messages.map((m) => (m.id === id ? { ...m, shownTicks: fade.comes, goesInTicks: half } : m));
+    const shownAgain = wordsMade(w.world, w.table, w.hands.things, eyes, halfGone, first.far);
+    expect(line(shownAgain).showing).toBe(true);
+    expect(line(shownAgain).shownTicks).toBe(Math.round((fade.comes * half) / fade.goes));
+    expect(line(shownAgain).shownTicks).toBeGreaterThan(0);
+    expect(line(shownAgain).shownTicks).toBeLessThan(fade.comes);
+    expect(line(shownAgain).goesInTicks).toBeNull();
+    // And a line that stands: one more tick stood at a tick's first asking, none at its second.
+    const on = wordsMade(w.world, w.table, w.hands.things, eyes, w.hands.messages, w.hands.far);
+    expect(line(on).shownTicks).toBe(3);
+    expect(line(wordsMade(w.world, w.table, w.hands.things, eyes, on.messages, on.far, true)).shownTicks).toBe(3);
+  });
+
+  it('count down their own time where they show once at reading distance: they are gone in as many ticks as they have left', () => {
+    const w = dock(new Walk());
+    const tool = carried(w)[0];
+    letDown(w, 'main', tool.id);
+    w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
+    const numbers = w.world.table.numbers;
+    const lies = (w.hands.things[tool.id].pose as Pose).p;
+    const eyes: Vec3 = [lies[0], w.state.walker.head.p[1], lies[2] + numbers.dropFarM + numbers.readDistanceM];
+    const farLine = (got: { messages: Message[] }): Message => got.messages.find((m) => m.id === `${tool.id}.dropped.far`) as Message;
+    let got = wordsOf(w.world, w.table, w.hands.things, eyes, [], {});
+    const ticks = Math.round(buildOf(w.world).wordsFarSeconds / w.world.tickSeconds);
+    expect(farLine(got).showing).toBe(true);
+    expect([farLine(got).shownTicks, farLine(got).goesInTicks]).toEqual([0, ticks]);
+    for (let i = 1; i < ticks; i += 1) {
+      got = wordsOf(w.world, w.table, w.hands.things, eyes, got.messages, got.far);
+      expect(farLine(got).showing, `tick ${i}`).toBe(true);
+      expect(farLine(got).goesInTicks, `tick ${i}`).toBe(ticks - i);
+      expect(farLine(got).goesInTicks).toBe(got.far[tool.id].ticksLeft);
+    }
+    // Its time is up: gone, and it does not go a second time.
+    got = wordsOf(w.world, w.table, w.hands.things, eyes, got.messages, got.far);
+    expect(farLine(got).showing).toBe(false);
+    expect(farLine(got).goesInTicks).toBeNull();
   });
 });
