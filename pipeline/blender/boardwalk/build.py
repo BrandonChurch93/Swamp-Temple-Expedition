@@ -1525,13 +1525,21 @@ def way_vines(s, part, rng):
         for i in range(Lv['count']):
             a = over[r.randrange(len(over))]; R = r.uniform(*Lv['radiusM']); k = r.random() * 100
             m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = max(a.y + r.uniform(*Lv['aboutLimbM']), floor + R * Lv['squash'] * Lv.get('liftedBy', 0.0)); out = []
-            # Take 92 (the lead's note n3030, point 4, the boardwalk's canopy; the pair LOOK beside the frame of take 91: the leaves are one level roof that
+            # Take 92 (the lead's note n3030, point 4, the boardwalk's canopy; the pair LOOK beside the frame of take 91: the leaves are one flat roof that
             # stands before the temple's top and its roof tree): openOverWay: a mass whose middle lies within withinM of the way's middle line reaches no
             # higher than topOverFloorM over the masses' floor (it is made flatter, and lies on the floor); from there out to withinM + easeM the height it
             # may reach grows to what it had. Seen from the boardwalk the leaves then hang thin over the way and thick to its two sides; from the causeway's
             # view, whose top lies lower, they close the top as before. sq, fw: this mass's own squash and its own share of floorWanderM.
             # Take 93: topOverFloorM is a span, and each mass draws its own height from it (a source of its own, so that the masses stand where they stood):
-            # with one height for all, take 92's leaves over the way were one level bar.
+            # with one height for all, take 92's leaves over the way were one flat bar.
+            # Written for a take 94, NOT RUN and not switched on (shapes.json holds no gapOverWay; the choice lies with the lead, mail of Dec 5, 2026, 12:37 PM MT):
+            # gapOverWay: a mass whose edge would come nearer than halfM to the way's middle line is moved aside, to the side it leans to, until ofRadius of its
+            # radius stands halfM off that line, so that the sky stays open over the way's middle and the leaves stand at its two sides. Nothing is drawn from
+            # a source for it: the masses keep their sizes and their order.
+            Gp = Lv.get('gapOverWay')
+            if Gp:
+                off_ = (m - c).dot(ax); need_ = Gp['halfM'] + R * Gp['ofRadius']
+                if abs(off_) < need_: m = m + ax * ((need_ if off_ >= 0 else -need_) - off_)
             sq = Lv['squash']; fw = Lv['floorWanderM']; Ow = Lv.get('openOverWay'); ro = rng_for(f"{part}:way-vine:open:{i}")
             if Ow:
                 t_o = min(1.0, max(0.0, (abs((m - c).dot(ax)) - Ow['withinM']) / Ow['easeM'])); cap = floor + ro.uniform(*Ow['topOverFloorM']) + t_o * t_o * Ow['riseM']
