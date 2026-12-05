@@ -2113,6 +2113,7 @@ none
 - Dec 4, 2026, 11:33 PM MT: Note n2770 sent to six builders: asks of 11:18 to 11:26 PM MT ruled; the pair is `2c4b93e4` with `33f348cc`; `a54b4aad` taken for main; limit 1:01 AM MT, Dec 5.
 - Dec 4, 2026, 11:39 PM MT: compaction, the two-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: a mail logged, then 24 looks given, notes sent, status made; side UNKNOWN.
 - Dec 4, 2026, 11:39 PM MT: `creatures_builder` (11:36 PM MT): head `d695d957` red by one test of the core's where a browser crashed, alone green; its four runs again to about 12:03 AM; one ask; three pictures wait.
+- Dec 4, 2026, 11:39 PM MT: Note n2780 sent to `creatures_builder`: its ask of 11:36 PM MT ruled, the tint under the water is the look's; a crashed browser is no red; limit 1:01 AM MT, Dec 5.
 
 ## From planning (Dec 1, 2026)
 
