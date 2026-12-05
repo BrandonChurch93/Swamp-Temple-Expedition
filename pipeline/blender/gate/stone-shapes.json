@@ -354,6 +354,8 @@
    "ringCellM": 0.05,
    "cushionSides": 3,
    "treeSides01": 0.5,
+   "treeRootEveryPoint": 3,
+   "wallGrowthSides01": 0.5,
    "treeEveryRing": 2
   },
   "film": {
@@ -402,6 +404,7 @@
    "wetOverM": 3.2
   }
  },
+ "wallGrowth": {"note": "Roots and moss over the edges of the temple front's tiers (written Dec 4, 2026, 11:09 PM MT; this builder's second largest gap of the gate's vines beside S05: S05's growth falls from the tier tops over the front, outside the layout's box of the vines over the door), a first pass, as dressing: no thing of the layout, no state, never cut, no stop of the body. Made as the heart's wall growth is (pipeline/blender/roots/build.py, build_wall_growth): pads of moss on each tier's top at its front edge and on the face below it, roots that start on the top, come over the edge and run down the face. footOf wall: on this stepped front a root ends on the step its own tier stands on, or short of it. Metres. The build's own starting numbers, by eye beside S05; nothing here is judged.", "name": "Roots and moss over the tiers of the temple front", "within": "Forecourt paving", "footOf": "wall", "clearOf": ["Round stone door", "Leafy vines and hanging roots over the door"], "walls": ["Temple front, base tier, left", "Temple front, base tier, right", "Temple front, second tier, left", "Temple front, second tier, right", "Temple front, third tier, left", "Temple front, third tier, right", "Top blocks, left", "Top blocks, right", "Wall above the lintel"], "rootMaterial": "Hanging root curtain", "mossMaterial": "Wet wall block stone", "moss": {"topPerM": 9.0, "facePerM": 10.0, "radiusM": [0.06, 0.17], "face01": 0.9, "backM": 0.15, "downM": 0.5, "downPower": 1.6, "bulge01": 0.5, "sides": 9, "tileM": 0.5, "wet01": 0.3, "open01": 0.3}, "roots": {"count": [4, 7], "radiusM": [0.02, 0.055], "sides": 6, "stepM": 0.08, "tileM": 0.5, "insideM": 0.15, "fromBackM": [0.15, 0.5], "driftM": 0.35, "toFloor01": 0.55, "endsUpM": [0.1, 0.7], "proud01": 0.7, "top01": 0.6, "tip01": 0.35, "windM": 0.22, "windScaleM": 0.5, "kinkM": 0.04, "kinkScaleM": 0.25, "fork": {"count": [0, 2], "from01": [0.1, 0.7], "radius01": 0.6, "driftM": [0.2, 0.6], "lengthM": [0.3, 1.0]}}},
  "cutVines": {
   "note": "The vines and roots over the door, which the walker cuts (world/layout.json, the thing named here; world/inventory.json: about 12 leafy strands and 15 thin roots, picture 05; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall). The build's starting numbers, by the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4. Two files of the one thing: every strand whole, and the same strands in pieces, each piece a node (pipeline/blender/roots/build.py, build_cut_vines). Metres; a pair is least and most; 01 is a share. Take 2 (Dec 4, 2026, by this builder's own second gap beside picture 05): the leafy strands in two kinds, a heavy bunch at the low end of the box across (the door's left in the picture's view) with thicker stems and more and larger leaves, and a few loose ones at the other end; the strands wind more and end at uneven heights. The counts stay the inventory's: 12 leafy, 15 thin.",
   "thing": "Leafy vines and hanging roots over the door",
