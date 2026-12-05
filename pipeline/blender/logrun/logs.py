@@ -45,7 +45,7 @@ def spiked_log(s):
     torn = r * Lg['tornOfRadius']; inset = r * 0.3 + 2 * torn + Lg['endInsetM']; n = Lg['rings']; k = rng.random() * 30; span = L - 2 * inset
     pts = [c + along * ((j / n - 0.5) * span) + across * (r * Lg['wanderOfRadius'] * nz(k, j * 0.4, 0)) + UP * (r * Lg['wanderOfRadius'] * nz(0, j * 0.4, k)) for j in range(n + 1)]
     rad = [r * (1 + Lg['swell'] * nz(k, j * 0.6, 4)) for j in range(n + 1)]
-    B.tube(bark, pts, rad, segs=Lg['segs'], tile=Lg['tileM'], torn_start=torn, broken_end=torn, end_sh=wood, lump=Lg['lump'], rough=Lg['rough'])
+    B.tube(bark, pts, rad, segs=Lg['segs'], tile=Lg['tileM'], torn_start=torn, broken_end=torn, end_sh=wood, lump=Lg['lump'], rough=Lg['rough'], skin=Lg.get('skin'))
     # The spikes: rings of thin stakes driven into the log, each a little out of true, none longer than the walk's reach.
     for ring in range(Sp['rings']):
         at = c + along * (((ring + 0.5) / Sp['rings'] - 0.5) * span * Sp['spanOfLength']); a0 = rng.uniform(0, 2 * math.pi)
@@ -56,11 +56,22 @@ def spiked_log(s):
             B.tube(spike, [at + d * (foot + (tip - foot) * t / cuts) for t in range(cuts + 1)],
                    [(Sp['baseM'] * (1 - t / cuts) + Sp['tipM'] * (t / cuts)) / 2 for t in range(cuts + 1)], segs=Sp['segs'], tile=Sp['tileM'])
     # The turns of rope round the log where each rope holds it.
-    rr = Rp['thickM'] / 2; turns = Rp['lashTurns']; m = turns * Rp['lashCuts']
+    # Take 3 (the lead's note n2590, Dec 4, 2026, 5:14 PM MT, point 2a: "the ropes to the picture's thickness and sag"):
+    # the turns lie pressed into the bark and stray along the log, a knot of the same rope sits on the log where the
+    # rope comes down to it, and its loose end lies over the log's side and hangs a little.
+    rr = Rp['thickM'] / 2; turns = Rp['lashTurns']; m = turns * Rp['lashCuts']; Kn, Tl = Rp['knot'], Rp['tail']
     for sgn in (-1, 1):
-        mid = c + along * (sgn * L * Rp['atOfLength'])
-        line = [mid + along * ((t / m - 0.5) * turns * 2 * rr * Rp['lashPitch']) + (across * math.cos(2 * math.pi * turns * t / m) + UP * math.sin(2 * math.pi * turns * t / m)) * (r * Rp['lashOfRadius'] + rr) for t in range(m + 1)]
-        B.tube(lash, line, [rr] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True)
+        mid = c + along * (sgn * L * Rp['atOfLength']); ph = rng.uniform(0, 30)
+        line = [mid + along * ((t / m - 0.5) * turns * 2 * rr * Rp['lashPitch'] + rr * Rp['lashStray'] * nz(ph, t * 0.3, sgn))
+                + (across * math.cos(2 * math.pi * turns * t / m) + UP * math.sin(2 * math.pi * turns * t / m)) * (r * Rp['lashOfRadius'] + rr * Rp['lashProud']) for t in range(m + 1)]
+        B.tube(lash, line, [rr * Rp['lashThin']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True)
+        kn = Kn['turns'] * Kn['cuts']; foot = r * Rp['lashOfRadius']
+        knot = [mid + UP * (foot + rr * (Kn['lowOfRope'] + Kn['riseOfRope'] * t / kn)) + (across * math.cos(ph + 2 * math.pi * Kn['turns'] * t / kn) + along * math.sin(ph + 2 * math.pi * Kn['turns'] * t / kn)) * (rr * Kn['outOfRope']) for t in range(kn + 1)]
+        B.tube(lash, knot, [rr * Kn['thin']] * (kn + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True)
+        side = 1 if rng.random() < 0.5 else -1; a0, a1 = (math.radians(v) for v in Tl['drapeDeg']); drop = rng.uniform(*Tl['dropM']); off = along * (sgn * rr * Tl['asideOfRope'])
+        tail = [mid + off + (across * (side * math.cos(a0 + (a1 - a0) * t / Tl['cuts'])) + UP * math.sin(a0 + (a1 - a0) * t / Tl['cuts'])) * (foot + rr * Tl['proud']) for t in range(Tl['cuts'] + 1)]
+        tail += [tail[-1] - UP * (drop * t / Tl['hangCuts']) + along * (rr * Tl['swayOfRope'] * nz(ph, t * 0.7, 3)) for t in range(1, Tl['hangCuts'] + 1)]
+        B.tube(lash, tail, [rr * Tl['thin'] * (1 - Tl['frayOfThin'] * t / (len(tail) - 1)) for t in range(len(tail))], segs=Rp['segs'], tile=Rp['tileM'], grain_along=True)
     # The two ropes: each two strands twisted, from inside the roof down into the log, past its middle by what the
     # swing asks: turned about the point on the roof over the log's middle, they still end inside the log at the swing's widest.
     roof = roof_over(s); D = roof - c.y; widest = max(abs(v) for v in s['travel']); past = math.hypot(D, widest) - D + Rp['pastM']
@@ -69,9 +80,11 @@ def spiked_log(s):
     for sgn in (-1, 1):
         top = Vector((c.x, roof + Rp['intoRoofM'], c.z)) + along * (sgn * L * Rp['atOfLength']); low = Vector((top.x, c.y - past, top.z))
         length = (top - low).length; m = max(8, int(length * Rp['cutsPerM']))
+        # It hangs a little out of true along the log (never across it: it is turned about the roof across the log), nothing at its two ends.
+        bow = along * (length * Rp['bowOfLength'] * rng.uniform(-1, 1))
         for strand in range(Rp['strands']):
             ph = 2 * math.pi * strand / Rp['strands']
-            line = [top.lerp(low, t / m) + (across * math.cos(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m) + along * math.sin(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m)) * (rr * Rp['strandOff']) for t in range(m + 1)]
+            line = [top.lerp(low, t / m) + bow * math.sin(math.pi * t / m) + (across * math.cos(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m) + along * math.sin(ph + 2 * math.pi * Rp['twistPerM'] * length * t / m)) * (rr * Rp['strandOff']) for t in range(m + 1)]
             B.tube(rope, line, [rr * Rp['strandOfRope']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True)
     PIVOTS[part] = [round(c.x, 4), round(roof, 4), round(c.z, 4)]
     print('LOG', s['name'], {'roofY': roof, 'ropeM': round(D - r, 3), 'pastMiddleM': round(past, 3), 'spikes': Sp['rings'] * Sp['perRing']})
