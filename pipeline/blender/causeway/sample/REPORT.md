@@ -381,3 +381,33 @@ What I mend next: the fallen heads turned so that face and disc look toward the 
 
 - ASK: the place. Seen in front of the far heads (as set), or straight outward where the near heads hide four fifths of each?
 - The carried ones stand: disc take 2 and the dark oval (UNKNOWN), upright heads unlike take 2, stones rough-only, plinths wait for the look's row, the far right's plain band, no film file for far and fallen heads, `head.ts` brings `head.json` into the bundle, the lead's three on v95.
+
+## n2620: the fallen heads take 4, the left one in a net of roots (Dec 4, 9:13 PM MT on)
+
+The lead's note n2620, point 2: "the left a face in a net of roots". The left fallen head alone is baked anew; the right head's files stand as take 3 made them. Bake branch `agent/hero-bake` at `d100ba8de30e45359f62828767f624c57580771e`.
+
+### What was built
+
+- The left fallen head lies in roots: a trunk knot on its crown (`fallenTrunkShare` 0.08 of the sample head's trunk), 36 root lines (MEASURED in the rough bake's log), the main ones 3.4 to 3.7 m long from the knot to 0.12 to 0.14 m under the foot's plane, where each goes in at a sill (`fallenRootSillM` 0.08 m). None over eye, nose or mouth (the sample head's `rootsOpen`). No fern, no lean; the roots' moss by `lyingUp`.
+- Numbers, each with its note in `head.json`: `fallenRootsEach` [1, 0], `fallenRootSillM` 0.08, `fallenTrunkShare` 0.08, `fallenRootReachM` 0.45, `fallenRootFoot` [0.0, 0.7, 0, 0.0, 3, 0.85].
+- Three bakes made the take. The first (`afc24ab9`) ended every root at the crown's edge: the reach was the foot's plan alone. The second (`d100ba8d`, `rootFoot` as the standing heads have it) ran the roots to the foot and fanned forks out past it in the air, up to 0.25 m. The third (`d100ba8d` with `fallenRootFoot`) is the one handed in. Files of the first two were never committed.
+- Bytes (MEASURED): left preview 4,969,708, left rough 1,729,384 (cap 10,485,760). Triangles: preview 32,936 stone + 25,853 roots = 58,789 of 60,000; rough 10,742 + 8,413 = 19,155 of 20,000. Points, rough: stone 8,221, roots 10,908. No film file.
+
+### Measures (MEASURED by `measure_fallen.py`, rough tier, the roots with the stone)
+
+- The left head stands out of its box by 1.555 m along the box's length, 1.756 m along its height, 0.903 m along its depth. It meets no other thing's box: nearest the far left head's box 0.135 m, its plinth's 0.143 m, the deck's 2.129 m.
+- Nearest place the walker can stand: on the deck at x -0.9, z 7.467; from there 2.629 m seen from above, 3.195 m from his eyes. Nearest point to the path's line: 3.529 m.
+- The place of take 3 stands (`fallenOutM` [-0.6, -0.8], `fallenAlongM` [0.9, 0.8], `fallenRiseM` [1.287, 0.957]). With the second bake's fan the roots came within 0.030 m of the far left plinth's box at that place; with the third they do not.
+- The right head: unchanged (take 3).
+
+### Tests
+
+`fallen.test.ts`: which head has roots is held to the data; the roots are counted with the stone against the other things' boxes and the path; no fallen head has a fern. Red on a broken copy, each shown in the test: a rooted head held as stone alone; a stone-alone head held as rooted; the roots alone set over the plinth meet another thing's box; the roots stand further out than the stone alone. `checks.ts`: `posedAgainst` and `posedReach` take the material names to measure; `ModelLimits.noPlant`.
+
+### Open, said plainly
+
+- No test holds `fallenRootFoot` or `fallenRootReachM` by itself (a bake with the fan of the second bake would pass the tests as long as it met no other thing's box).
+- Short pale root ends still stand off the foot's edge (the dive of 0.12 to 0.14 m under the foot's plane goes into no ground). Whether any is seen as a free end in the film is UNKNOWN.
+- From the judged camera the left head shows its side and its broken foot, not its face; S04's shows the face in three quarters.
+- Both fallen heads read dark, backlit; S04's are pale and lit. The stone's colour and the light are the look's.
+- The right head's record still holds stale words (not baked again).

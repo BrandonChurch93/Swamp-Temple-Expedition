@@ -157,6 +157,13 @@ def main():
         if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
             over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
             d["lyingUp"] = said["lyingUp"] = [round(math.sin(over), 6), 0.0, round(math.cos(over), 6)]
+        if "fallenRootsEach" in n and n["fallenRootsEach"]["v"][side]:  # a fallen head in a net of roots: the trunk broken off to a knot on the crown, the roots as this head's own chance stream drew them
+            d["lyingRoots"] = said["lyingRoots"] = True
+            tk = n["trunk"]["v"]
+            tk[3], tk[4] = round(tk[3] * n["fallenTrunkShare"]["v"], 3), round(tk[4] * n["fallenTrunkShare"]["v"], 4)
+            said["trunkHighM"] = tk[3]
+            if "fallenRootFoot" in n:  # at the break there is no plinth to run on over: the roots end at the foot
+                n["rootFoot"]["v"] = list(n["fallenRootFoot"]["v"])
         if "fallenFlatDiscEach" in n:
             n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
             if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
