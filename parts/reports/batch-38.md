@@ -100,7 +100,7 @@ Written 4:30 AM MT, Dec 5, from the clock.
   out.
 - Perform's ten reds (its mails of 1:08, 1:59 and 4:27 AM MT name them as others': `src/scenes/landing/landing.test.ts`
   1, `tests/core/world-run.test.ts` 1, `tests/core/page.test.mjs` 1, `src/hands/messages.test.ts` 7): MEASURED on
-  batch 38's tree, without perform's head, all four files passed (landing 13 tests, world-run, messages 22 tests, page
+  batch 38's tree, without perform's head, all four files passed (landing 12 tests, world-run 21, messages 22, page
   69 tests). None of the ten stands on batch 38. Whether they stand with `c3c2f6cd` on it is batch 39's to say.
 - Slower than batch 37 in this run, MEASURED, cause UNKNOWN (the same machine, the run alone): the 225 files took
   28 min 23 s (batch 37: 221 files, 24 min 14 s); `tests/core/site.test.mjs` 265.3 s (133.1), `tests/hands/page.test.mjs`
