@@ -192,7 +192,7 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends. whole: it is seen from every side (a post), so
     its sides are wound away from its true middle, the underside too."""
     k = rng.random() * 100
@@ -208,7 +208,7 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
         return tuple(c + ax * x + az * (z * (1 + 0.04 * nz(k, x * 1.5, 1)) + 0.006 * nz(k + 3, x * 2, 0)) + up * y)
-    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
+    box(sh, f, nu=nu, nv=nv, nw=1, tile=SH['trunk']['uvTileM'] / 2, size=(length, width, thick), moss=moss, dry_top=SH['deck']['dryFace'], face_moss=SH['deck']['mossFace'], top_skin=top_skin, end_sh=ends_of(sh),
         inside=tuple((Vector(f(0.5, 0.5, 1)) + Vector(f(0.5, 0.5, 0))) / 2) if whole else None)
 
 def deck(s, part, rng, break_at=None):
@@ -1299,7 +1299,7 @@ def dock_post(s, part, rng):
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - DECK_Y))
-    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, nu=P['cuts'], nv=3)
+    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=3)
 
 def flat_boat(s, part, rng, floor_y):
     """The flat boat at its rest in the layout (the same note; its picture shows grey boards along its floor, sides that lean out, a square bow with a board across it
