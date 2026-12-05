@@ -54,19 +54,20 @@ export function routeActs(p: Performer): Input[] {
  * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
  * side, the logged line of the way in turned round, and through the middle of the gap.
  */
-function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[] } {
+function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[] } {
   const sources = p.world.sources;
   const out: Vec3[] = [];
   // Beside each point of the way, the seconds the layout has the walker stop at it (`stop_s`), 0 where it has none.
   const stops: number[] = [];
   // And what the words of its stop have him look at there, null where they name nothing that stands in the layout.
   const sights: (Vec3 | null)[] = [];
+  const firsts: (Vec3 | null)[] = [];
   const through: Vec3[] = [];
   const areas = p.world.table.areas;
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -87,7 +88,8 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   // The way out is a flight from the rising water: its seconds are those of the run, the squeeze and the boat, and he stands none out.
   while (stops.length < out.length) stops.push(0);
   while (sights.length < out.length) sights.push(null);
-  return { points: out, gap: through, stops, sights };
+  while (firsts.length < out.length) firsts.push(null);
+  return { points: out, gap: through, stops, sights, firsts };
 }
 
 /**
@@ -105,12 +107,31 @@ function sightOf(area: unknown, point: unknown): Vec3 | null {
 }
 
 /**
+ * What he looks at first at such a stop, before his head goes up (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT,
+ * point 1: "First his look at the foot of the tree and the idol, as S12 frames it, held long enough to be read;
+ * then up at the crown"). Where the words of a stop send his look up (`sightOf`) and world/layout.json has a
+ * picture's camera for the stop's own area (`cameras`), it is where that picture looks at what the words name: the
+ * point of the camera's line of sight (from `p` through `look_at`) that lies as far from the camera, over the
+ * ground, as the named solid stands. Null else.
+ */
+function firstSightOf(area: unknown, point: unknown): Vec3 | null {
+  const top = sightOf(area, point);
+  const camera = ((area as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  if (top === null || camera === undefined) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return null;
+  const k = Math.hypot(top[0] - from[0], top[2] - from[2]) / flat;
+  return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
+}
+
+/**
  * `gap`: the points of the way on the line through the gap of the round door, from inside to outside. `stops`: the
  * seconds of the layout's stop at each point. `held`: the ticks he has held of each stop so far. `hands`: an act
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -178,6 +199,13 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   return took;
 }
 
+/** Waits, his look where it is, until a raise of the lantern that is under way is over and the hand is down (the lead's note n2610, point 2: while the lantern is up his look stays on what he raised it for). */
+function lanternDown(p: Performer, r: Route): void {
+  if (r.up === null) return;
+  const k = lanternLookOf(p);
+  p.until(() => r.up === null, k.seconds[1] + 2 * k.easeSeconds);
+}
+
 /** The lantern he took from his belt for a look goes back there when the hand is down again. */
 function lanternBack(p: Performer, r: Route, took: boolean): void {
   if (!took || r.light === null) return;
@@ -235,6 +263,14 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   if (sight !== null) {
     // The head comes to it first, as far up as a head tilts; from then the look lasts as long as the layout says.
     r.looked[i] = true;
+    const first = r.firsts[i];
+    if (first !== null) {
+      // First what the picture of the place frames (n2610, point 1): for a longest look (performer.build.lookSeconds)
+      // once the head has come to it, and as long as the lantern is up; then the head goes up with the hand down.
+      p.gaze = first;
+      p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+      lanternDown(p, r);
+    }
     p.gaze = sight;
     p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds);
     p.wait(r.stops[i]);
@@ -246,6 +282,8 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
     if (it) { p.gaze = it; p.wait(Math.min(left, least)); continue; }
     const before = p.state.tick;
     lookAround(p, 1);
+    // While the lantern is up his look stays where it went (n2610, point 2); he looks about him once the hand is down.
+    lanternDown(p, r);
     // A last look is cut short where the stop is over before it.
     if ((p.state.tick - before) * p.dt > left + most) break;
   }
@@ -1737,7 +1775,14 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   }
   let took = false;
   for (let i = 0; i < looks; i += 1) {
-    if (shape !== undefined && i % 2 === 0) { if (i === 0) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); lookAt(p, pointIn(p, shape, 0.1), times); }
+    if (shape !== undefined && i % 2 === 0) {
+      const at = pointIn(p, shape, 0.1);
+      // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
+      // (the journal on its slab), and his look stays on it until the hand is down again.
+      if (i === 0) { took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
+      lookAt(p, at, times);
+      if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
+    }
     else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }
   }
   lanternBack(p, c.r, took);
