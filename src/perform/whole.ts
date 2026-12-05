@@ -2384,12 +2384,65 @@ function opensFor(p: Performer, ahead: readonly Input[]): string | null {
   return tool !== undefined && tool.hands > 1 && holders(p, then.thing).length === 0 ? then.thing : null;
 }
 
-/** With empty hands he looks along the way he opened, level, for one breath (performer.build.breathSeconds); his feet stand. */
+/**
+ * The door of the place he stands in through which his way goes on (world/layout.json, `doors` of the area: one
+ * that leads from this unit to another and has a height), null where the place has none.
+ */
+function doorOnOf(p: Performer): { at: Vec3; width: number; height: number; min: number[]; max: number[] } | null {
+  type Laid = { bounds?: { min?: number[]; max?: number[] }; doors?: { p?: number[] | null; width?: number | null; height?: number | null; from_unit?: string; to_unit?: string }[] };
+  const unit = p.state.walker.table.at.split('.')[0];
+  const area = p.world.sources.layout.areas.find((a) => a.unit === unit) as unknown as Laid | undefined;
+  const door = (area?.doors ?? []).find((d) => d.from_unit === unit && d.to_unit !== unit && Array.isArray(d.p) && d.p.length === 3 && typeof d.width === 'number' && typeof d.height === 'number' && d.height > 0);
+  const [min, max] = [area?.bounds?.min, area?.bounds?.max];
+  if (door === undefined || !Array.isArray(door.p) || typeof door.width !== 'number' || typeof door.height !== 'number' || !Array.isArray(min) || !Array.isArray(max)) return null;
+  return { at: [door.p[0], door.p[1], door.p[2]], width: door.width, height: door.height, min, max };
+}
+
+/**
+ * Before the breath at a way he opened that goes on through a door of the place (`doorOnOf`): he steps back from
+ * it with empty hands, his eyes on its middle, as far as it takes for the door's whole opening, its width and its
+ * height, to stand in his frame at a look at its middle (the frame of `viewOf`) with half his body's width
+ * (walk.bodyWidthM) of room about it, and no further than the bounds of the place reach behind him. From there
+ * he breathes, walks back to the thing he set down, takes it up and walks at once (the lead's note n3043 of Dec 5,
+ * 2026, Ask B: "he steps back with empty hands, sees the door whole, breathes, walks back to the disc, takes it up
+ * and walks at once"; the line of n2930, point 3 (5), on his feet "holds for the cut alone"). Quality first (the lead's note n3040, point 3: "work first on what in your frames is furthest from
+ * the approved picture"): beside the picture of the gate his breath showed the round door's ring alone, from an
+ * arm's length; the picture shows the door whole in the temple's front.
+ */
+function backFromDoor(p: Performer): Vec3 | null {
+  const door = doorOnOf(p);
+  if (door === null) return null;
+  const view = viewOf(p.world);
+  const eyes = p.state.walker.head.p;
+  const [far, farEyes] = [Math.hypot(p.feet[0] - door.at[0], p.feet[2] - door.at[2]), Math.hypot(eyes[0] - door.at[0], eyes[2] - door.at[2])];
+  // How far his eyes must stand from it for its half width and its half height, each with that room, to fill no
+  // more than the half frame.
+  const room = p.world.sources.config.walk.bodyWidthM / 2;
+  const need = Math.max((door.width / 2 + room) / view.halfWide, (door.height / 2 + room) / view.halfHigh);
+  if (!(far > 0) || farEyes >= need) return door.at;
+  const [ux, uz] = [(p.feet[0] - door.at[0]) / far, (p.feet[2] - door.at[2]) / far];
+  // His feet as far behind his eyes as they stand now; inside the bounds of the place.
+  const to = far + (need - farEyes);
+  const [x, z] = [Math.min(door.max[0], Math.max(door.min[0], door.at[0] + ux * to)), Math.min(door.max[2], Math.max(door.min[2], door.at[2] + uz * to))];
+  p.gaze = door.at;
+  p.walk([[x, z]], { share: 0.5, look: false, back: true });
+  p.until(() => !p.walking, p.n.comeSeconds);
+  halt(p);
+  return door.at;
+}
+
+/**
+ * With empty hands he looks along the way he opened, level, for one breath (performer.build.breathSeconds); his
+ * feet stand. Where the way goes on through a door of the place he steps back from it first and looks at its
+ * middle (`backFromDoor`).
+ */
 function breathAtTheWay(c: Ctx): void {
   const { p, r } = c;
   settle(p, r);
+  const door = backFromDoor(p);
   const on = r.points[r.next];
-  if (on !== undefined) p.gaze = [on[0], p.state.walker.head.p[1], on[2]];
+  if (door !== null) p.gaze = door;
+  else if (on !== undefined) p.gaze = [on[0], p.state.walker.head.p[1], on[2]];
   p.wait(p.n.breathSeconds);
   p.gaze = null;
 }

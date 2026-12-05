@@ -1122,6 +1122,67 @@ function aheadFaults(stops: typeof aheadStops, rows: typeof aheadRows): string[]
   if (free === 0) out.push('he comes to no stop beside which the picture of the next place was taken with a hand free and the view open');
   return out;
 }
+/**
+ * The door of a unit through which the way goes on, read here from world/layout.json on its own (`doors` of the
+ * area: from this unit to another, with a height): its middle, and the four ends of its opening: the two ends of
+ * its width at the height of its middle, across the last stretch of the area's way, and the two ends of its height.
+ */
+function doorOnOf(unit: string): { at: Vec3; ends: Vec3[]; stop: Vec3 } | null {
+  type Laid = { path?: { p: number[] }[]; doors?: { p?: number[] | null; width?: number | null; height?: number | null; from_unit?: string; to_unit?: string }[] };
+  const area = world.sources.layout.areas.find((a) => a.unit === unit) as unknown as Laid | undefined;
+  const door = (area?.doors ?? []).find((d) => d.from_unit === unit && d.to_unit !== unit && Array.isArray(d.p) && typeof d.width === 'number' && typeof d.height === 'number' && d.height > 0);
+  const path = area?.path ?? [];
+  if (door === undefined || !Array.isArray(door.p) || typeof door.width !== 'number' || typeof door.height !== 'number' || path.length < 2) return null;
+  const [a, b] = [path[path.length - 2].p, path[path.length - 1].p];
+  const far = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  if (!(far > 0)) return null;
+  const [px, pz] = [(b[2] - a[2]) / far, -(b[0] - a[0]) / far];
+  const [c, w, h] = [door.p, door.width / 2, door.height / 2];
+  return { at: [c[0], c[1], c[2]], ends: [[c[0] + px * w, c[1], c[2] + pz * w], [c[0] - px * w, c[1], c[2] - pz * w], [c[0], c[1] + h, c[2]], [c[0], c[1] - h, c[2]]], stop: [a[0], a[1] + world.sources.config.walk.eyeHeightM, a[2]] };
+}
+/**
+ * What the breath after a cut holds against the door the way goes on through (quality first, the lead's note
+ * n3040, point 3; beside the picture of the gate his breath showed the round door's ring alone), one line for
+ * each time the thing of two hands lay down in a unit that has such a door: after the tool is out of his hands
+ * and before he takes the thing up, his feet still and both hands empty, the door's whole opening (the four ends
+ * of `doorOnOf`) stands in his frame for a longest look at the least (performer.build.lookSeconds); and between
+ * the cut's end and the tick he takes the thing up his feet move at no tick at which a hand of his holds a thing
+ * (the lead's note n3043, Ask B: "he steps back with empty hands, sees the door whole, breathes").
+ */
+function doorFaults(downs: typeof carry.downs, states: typeof carry.states, rows: typeof afterCut, dt: number): string[] {
+  const out: string[] = [];
+  let doors = 0;
+  for (const one of downs.filter((d) => d.to >= 0)) {
+    const unit = (states.filter((state) => state.tick <= one.from).pop()?.at ?? '').split('.')[0];
+    const door = doorOnOf(unit);
+    if (door === null) continue;
+    doors += 1;
+    const whole = doorLook(one, door, states, rows, dt);
+    if (!(whole.ticks * dt >= n.lookSeconds[1])) out.push(`after \`${one.thing}\` lay down in \`${unit}\` (tick ${one.from}) the whole opening of the door his way goes on through stands in his frame, his feet still and his hands empty, for ${(whole.ticks * dt).toFixed(2)} s before he takes it up: under a longest look (${n.lookSeconds[1]} s), so he breathes too near the door to see it whole`);
+    const m = afterCutOf(one, states, rows, dt);
+    let armed = 0;
+    let before: (typeof rows)[number] | undefined;
+    for (const row of rows) {
+      if (m.cut >= 0 && row.tick > m.cut && row.tick < one.to && before !== undefined && row.held && (before.feet[0] !== row.feet[0] || before.feet[2] !== row.feet[2])) armed += 1;
+      before = row;
+    }
+    if (armed > 0) out.push(`after the cut that ends at tick ${m.cut} in \`${unit}\` his feet move at ${armed} ticks at which a hand of his holds a thing, before he takes \`${one.thing}\` up: he does not step back with empty hands`);
+  }
+  if (doors === 0) out.push('no thing of two hands lay down in a unit whose way goes on through a door');
+  return out;
+}
+/** The ticks of that look, and how far his eyes stand from the door's middle over the ground at the middle one. */
+function doorLook(one: (typeof carry.downs)[number], door: { at: Vec3; ends: Vec3[] }, states: typeof carry.states, rows: typeof afterCut, dt: number): { ticks: number; farM: number } {
+  const m = afterCutOf(one, states, rows, dt);
+  const its: typeof afterCut = [];
+  let before: (typeof rows)[number] | undefined;
+  for (const row of rows) {
+    if (m.away >= 0 && row.tick >= m.away && row.tick < one.to && before !== undefined && before.feet[0] === row.feet[0] && before.feet[2] === row.feet[2] && !row.held && door.ends.every((at) => inFrame(framed(world, row.head, at)))) its.push(row);
+    before = row;
+  }
+  const mid = its[Math.floor(its.length / 2)];
+  return { ticks: its.length, farM: mid === undefined ? NaN : Math.hypot(mid.head.p[0] - door.at[0], mid.head.p[2] - door.at[2]) };
+}
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
@@ -1389,6 +1450,29 @@ describe('the first whole take', () => {
     expect(rooted.some((line) => line.includes('he stands still holding it'))).toBe(true);
   });
 
+  it('steps back from the door his way goes on through before the breath at the way he opened, so that he sees it whole (quality first, the lead\'s note n3040, point 3): after the tool is out of his hands and before he takes the thing up, his feet still and both hands empty, the door\'s whole opening, its width and its height, stands in his frame for a longest look at the least', () => {
+    const dt = run.performer.dt;
+    for (const one of carry.downs.filter((d) => d.to >= 0)) {
+      const unit = (carry.states.filter((state) => state.tick <= one.from).pop()?.at ?? '').split('.')[0];
+      const door = doorOnOf(unit);
+      if (door === null) { console.log(`the whole take: \`${one.thing}\` lay down in \`${unit}\` at tick ${one.from}: no door of the layout leads on from there, no step back`); continue; }
+      const look = doorLook(one, door, carry.states, afterCut, dt);
+      console.log(`the whole take: \`${one.thing}\` lay down in \`${unit}\` at tick ${one.from}: the whole opening of the door at [${door.at.join(', ')}] in his frame, feet still and hands empty, for ${(look.ticks * dt).toFixed(2)} s before he takes it up at tick ${one.to}; his eyes ${look.farM.toFixed(2)} m from the door's middle over the ground`);
+    }
+    expect(doorFaults(carry.downs, carry.states, afterCut, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who breathes where he cut, his eyes over the last stop before the door, is named: too near to see it whole; one who holds a thing in a hand all the while it lies is named: he does not step back with empty hands; and a take in which nothing lay down before a door is named', () => {
+    const dt = run.performer.dt;
+    const near = doorFaults(carry.downs, carry.states, afterCut.map((row) => { const unit = (carry.states.filter((state) => state.tick <= row.tick).pop()?.at ?? '').split('.')[0]; const door = doorOnOf(unit); return door === null ? row : { ...row, head: { p: door.stop, q: row.head.q } }; }), dt);
+    const none = doorFaults([], carry.states, afterCut, dt);
+    const armed = doorFaults(carry.downs, carry.states, afterCut.map((row) => ({ ...row, held: true })), dt);
+    console.info(`the whole take, broken: ${near.join('; ')}; ${armed.join('; ')}; ${none.join('; ')}`);
+    expect(armed.some((line) => line.includes('he does not step back with empty hands'))).toBe(true);
+    expect(near.some((line) => line.includes('so he breathes too near the door to see it whole'))).toBe(true);
+    expect(none).toEqual(['no thing of two hands lay down in a unit whose way goes on through a door']);
+  });
+
   it('looks where the picture of the next place looks before he bends for what lies at the stop that picture was taken beside (the lead\'s note n3040: "a look up the flight before he bends for the disc"): his feet still, what that picture looks at stands in the middle half of his frame for a longest look before he takes a thing up there; not while one thing lies in both hands, nor through a solid', () => {
     aheadStops.forEach((one, at) => {
       const its = aheadRows.filter((row) => row.at === at);
@@ -1470,14 +1554,12 @@ describe('the first whole take', () => {
     expect(carriedFaults(pictured.places, pictured.reads, pictured.carried)).toEqual([]);
   });
 
-  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is a tenth of the lowering higher is named for the tool in his frame, and so is one whose hand is at the height it has without the lowering; and one whose left hand stands two hands\' lengths over his right is named: it does not stay down', () => {
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is not lowered at all, at the height it has without performer.build.readCarryLowerM, is named for the tool in his frame (the lead\'s note n3043, Ask A: the value is held at the ruled most, 0.6 m at the time of that note, and no longer the smallest, so a tenth of it less is no longer named); and one whose left hand stands two hands\' lengths over his right is named: it does not stay down', () => {
     const handM = (world.sources.config.hands as unknown as { build: { handSizeM: number[] } }).build.handSizeM[2];
     const raised = (by: number) => pictured.carried.map((row) => ({ ...row, hand: { p: [row.hand.p[0], row.hand.p[1] + by, row.hand.p[2]] as Vec3, q: row.hand.q }, rightUp: row.rightUp + by, leftUp: row.leftUp + by }));
-    const tenth = carriedFaults(pictured.places, pictured.reads, raised(n.readCarryLowerM / 10));
     const whole = carriedFaults(pictured.places, pictured.reads, raised(n.readCarryLowerM));
     const left = carriedFaults(pictured.places, pictured.reads, pictured.carried.map((row) => ({ ...row, leftUp: row.rightUp + 2 * handM })));
-    console.info(`the whole take, broken: ${tenth.join('; ')}; ${whole.join('; ')}; ${left.join('; ')}`);
-    expect(tenth.some((line) => line.includes('it is not out of the frame'))).toBe(true);
+    console.info(`the whole take, broken: ${whole.join('; ')}; ${left.join('; ')}`);
     expect(whole.some((line) => line.includes('it is not out of the frame'))).toBe(true);
     expect(left.some((line) => line.includes('it does not stay down while he reads'))).toBe(true);
   });
@@ -1747,17 +1829,21 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('his record has 0 looks on the way at'))).toBe(true);
   }, NO_CLOCK);
 
-  it('sets the thing both of his hands carry down at his stand before what he cuts, and takes it up there again (walk_builder\'s place 2; the lead\'s note n2930, point 3 (5)): from the tick it is out of his hands to the tick both hold it again, with a step of the table between, his feet go no further than walk.stepLengthM from where they stood, and it lies no further from his feet than that step and performer.build.armReachM', () => {
-    for (const one of carry.downs) console.info(`the whole take: \`${one.thing}\` out of his hands from tick ${one.from} (in \`${carry.states.filter((state) => state.tick <= one.from).pop()?.at}\`), ${one.to < 0 ? 'not taken up again' : `in both hands again at tick ${one.to} (in \`${carry.states.filter((state) => state.tick <= one.to).pop()?.at}\`)`}: his feet go ${one.wentM.toFixed(2)} m from where they stood at the most, and it lies ${one.layM.toFixed(2)} m from his feet at the most.`);
+  it('sets the thing both of his hands carry down at his stand before what he cuts, and takes it up there again (walk_builder\'s place 2; the lead\'s note n2930, point 3 (5), which holds for the cut alone by the lead\'s note n3043, Ask B): from the tick it is out of his hands to the cut\'s end, the step of the table, his feet go no further than walk.stepLengthM from where they stood, and it lies no further from his feet than that step and performer.build.armReachM; and as both hands take it up again it lies no further from his feet than that: he walked back to it', () => {
+    for (const one of carry.downs) console.info(`the whole take: \`${one.thing}\` out of his hands from tick ${one.from} (in \`${carry.states.filter((state) => state.tick <= one.from).pop()?.at}\`), ${one.to < 0 ? 'not taken up again' : `in both hands again at tick ${one.to} (in \`${carry.states.filter((state) => state.tick <= one.to).pop()?.at}\`)`}: the cut ends at tick ${one.cut}; up to there his feet go ${one.wentM.toFixed(2)} m from where they stood at the most, and it lies ${one.layM.toFixed(2)} m from his feet at the most; as he takes it up it lies ${one.takenM.toFixed(2)} m from his feet.`);
     expect(downFaults(world, carry)).toEqual([]);
   });
 
-  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks on to his stand after he set the thing down, by performer.build.curtainStandBackM more, is named for his feet and for where it lies; and one who never sets it down about a step of the table is named', () => {
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks on to his stand after he set the thing down, by performer.build.curtainStandBackM more, is named for his feet and for where it lies; one who takes it up from where he breathed, that much further off, is named: he did not walk back to it; and one who never sets it down about a step of the table is named', () => {
     const on = { ...carry, downs: carry.downs.map((one) => ({ ...one, wentM: one.wentM + n.curtainStandBackM, layM: one.layM + n.curtainStandBackM })) };
     const faults = downFaults(world, on);
-    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    const far = downFaults(world, { ...carry, downs: carry.downs.map((one) => ({ ...one, takenM: one.takenM + n.curtainStandBackM })) });
+    console.info(`the whole take, broken: ${faults.join('; ')}; ${far.join('; ')}`);
     expect(faults.some((line) => line.includes('further than a step ('))).toBe(true);
     expect(faults.some((line) => line.includes('further than a step and an arm\'s reach'))).toBe(true);
+    expect(faults.some((line) => line.includes('he did not walk back to it'))).toBe(false);
+    expect(far.length).toBeGreaterThan(0);
+    expect(far.every((line) => line.includes('he did not walk back to it'))).toBe(true);
     expect(downFaults(world, { ...carry, downs: [] })).toEqual(['at no place does he set down the thing both of his hands carry, have the table step on, and take it up again']);
   });
 
