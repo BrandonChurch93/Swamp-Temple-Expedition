@@ -356,26 +356,40 @@
       "id": "gate.trunk-in-the-fog-left-of-the-front",
       "name": "Trunk in the fog, left of the front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/trunk-in-the-fog-left-of-the-front.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0fd7555d",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.trunk-in-the-fog-right-of-the-front",
       "name": "Trunk in the fog, right of the front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/gate/stone/trunk-in-the-fog-right-of-the-front.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "src/scenes/gate/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0fd7555d",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {

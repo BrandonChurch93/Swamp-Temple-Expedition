@@ -135,6 +135,26 @@
    "sha256": "b7fc7b945bebe37708233de5710ea5b29e156be59d874028e57e75e3ba6207fe"
   },
   {
+   "part": "gate.trunk-in-the-fog-left-of-the-front",
+   "file": "trunk-in-the-fog-left-of-the-front.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 1020,
+   "bytes": 39552,
+   "sha256": "275a9164840ca38c37ba983a1f7924620ba524a98bd5a1bac684f98812e4e05e"
+  },
+  {
+   "part": "gate.trunk-in-the-fog-right-of-the-front",
+   "file": "trunk-in-the-fog-right-of-the-front.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 1020,
+   "bytes": 39552,
+   "sha256": "b39f71bf06e7b2a365d06876c1a1e1a06607a91561d2e8b2ecc9bbe194e2cf2a"
+  },
+  {
    "part": "gate.wall-above-the-lintel",
    "file": "wall-above-the-lintel.glb",
    "materials": [
@@ -147,7 +167,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 35548,
+ "triangles": 37588,
  "dressing": [],
  "stone": {
   "solids": 14,
@@ -155,6 +175,16 @@
   "leftOpen": [
    "Pocket for the round door"
   ],
-  "paving": 106
+  "paving": 106,
+  "trees": [
+   {
+    "sides": 20,
+    "rings": 26
+   },
+   {
+    "sides": 20,
+    "rings": 26
+   }
+  ]
  }
 }

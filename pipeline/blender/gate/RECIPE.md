@@ -79,3 +79,4 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 - The files lie under `public/models/gate/stone/`, apart from the dressing's table, and are read by `src/scenes/gate/stone.ts` through `units.gate.build.stone`.
 - Ripple rings are cut into the base tier and the second tier, one set each side (`stone.faces`, `of.rings`).
 - Not made yet: cap slabs, the round door, the vines, the water.
+- The two trunks in the fog (Dec 4, 2026, 4:59 PM MT): laid by the same run (`trees` of the shapes file; `build_tree` of the hall's script), from `0fd7555d` on; their files lie in the stone's folder and table.

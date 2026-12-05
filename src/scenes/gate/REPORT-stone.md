@@ -33,7 +33,7 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - The pair: view `heart.test` (the camera of S12, the preset heart at tick 0), half size 1360x765, film tier, 227.62 s to draw, sha256 17fb98ac...575d (MEASURED), beside the picture S12, unmarked. The still reads: STAND-IN in part.
 - Its three largest gaps, by my eye, nothing judged:
   1. The middle is white stand-ins and the top is black: the tree with its flare, its roots round the idol and the thick root is plain white boxes, the water in front a white sheet, and over the wall there is no crown and no sky; the picture's middle is the mossy trunk gripping the altar under an open, sunlit crown with shafts of light.
-  2. The round wall is plain coursed blocks with a level top: the picture's wall is carved with large ripple rings from end to end, broken and stepped at its top, with moss and hanging roots on it. The fallen ring-carved piece at the front does not read in the frame at all.
+  2. The round wall is plain coursed blocks with an even top: the picture's wall is carved with large ripple rings from end to end, broken and stepped at its top, with moss and hanging roots on it. The fallen ring-carved piece at the front does not read in the frame at all.
   3. The stone is dark, bare and unlit, on flat dark paving: the picture has warm sun on grey-green mossy stone, the piers fluted and weathered, and a floor of earth, leaves, ferns and a shallow pool.
 
 ## The escape: the falling block and the flat boat, take 1 (written 3:48 PM MT)
@@ -97,9 +97,26 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. White stand-ins remain in the middle of the frame (the roots round the idol, the water in front), on bare dark paving: the picture has earth, leaves, ferns and a shallow pool.
 - What I mend next: roots of the tree down the trunk's front and over the altar's sides to the paving, as dressing; deeper furrows up the trunk.
 
+## The gate: the two trunks in the fog, take 1 (written 5:14 PM MT)
+
+- On the lead's note n2500 (every area gets a first built look in place of its stand-ins): two of the gate's remaining stand-ins.
+- What: `trunk-in-the-fog-left-of-the-front` and `trunk-in-the-fog-right-of-the-front` are drawn as made files in the place of their grey boxes. Each is one skin up its own round solid of `world/layout.json`: as wide as the solid at its foot, a ribbed, furrowed buttress over its lowest 5 m, then narrowing to about 0.4 of that width (the layout's own note on these trunks). Each 3,960 triangles (smaller set 1,020), surface `swamp-trunk-bark` of the look; the colour is the look's. The stone's 14 files are the same bytes (MEASURED by the hand-in script). Full set 16 models, 89,290 triangles; smaller set 37,588.
+- Where: `public/models/gate/stone/` (and `rough/`), the stone's own table, drawn through `units.gate.build.stone` by `src/scenes/gate/stone.ts` unchanged in its code (its head comment and the key's note now name the trunks). No key added. Two rows of `src/scenes/gate/parts.json` now read `built`, by script (23 of 27); they keep their `method`.
+- Script: `pipeline/blender/gate/stone.py` with `stone-shapes.json` (`trees`), which runs `pipeline/blender/roots/build.py` (`build_tree`, made general for a trunk with no flare of its own in the layout), on `agent/scenes-far-bake` at 0fd7555d. The heart's files baked again by the changed script are the same bytes (MEASURED).
+- No new test: the gate's own tests hold each new file as they hold the stone. Locally: `src/scenes/gate`, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed.
+- Still stand-ins at the gate: the round door (it waits for the look's surface `round-door-stone` on a main in my tree, n2510), the vines over the door (the hands cut them), the waters.
+- The pair: view `gate.test` (the camera of S05), half size 1360x765, film tier, 647.69 s to draw beside a running four, sha256 55f810d2...183d (MEASURED), beside the picture S05, unmarked. The still reads: STAND-IN in part (161 built models, 167 stand-in pieces).
+- Seen: the temple front as before, with the roof tree's pale roots, the round door a grey stand-in, flat pale sheets of water at the foot and sides. The two trunks do not show: by code from the layout's camera of S05 and the trunks' own solids both stand outside this frame (the left trunk's inner edge at 1.00 to 1.05 of the half width, the right one's at 1.22 to 1.28; MEASURED). So a second pair shows the left trunk's file alone, drawn whole by Blender with no marks, beside S05: a tall pale post with shallow ribs, a little wider at its foot.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The file is a straight, even post: the picture's trunks at the frame's edges are far heavier, lean, widen into a broad buttress at the water and carry hanging moss and boughs.
+  2. No view of mine shows the trunks in place: whether they read through the fog from the causeway's and the boardwalk's views (near's) is UNKNOWN.
+  3. The gate's frame itself still has the round door and the vines as grey stand-ins in its middle, the roof tree's roots thin and pale where the picture has heavy brown roots with leaves, and flat pale water.
+- What I mend next: a broader, deeper-ribbed buttress and a lean for each trunk within its solid; then heavier roots of the roof tree over the front.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
 - 55: at about 2:58 PM MT a search over `src/scenes/flooded/draw.ts` printed three lines of it, though I keep away from the flooded room; nothing of it was used.
 - 56: after the memory cut of about 3:09 PM MT five calls of the escape's bake stand before my reading of the notes, the brief and my memory file; whether they ran before or after the cut is UNKNOWN.
 - 57: after the memory cut of about 3:44 PM MT seven calls stand before my reading of the notes, the brief and my memory file: polls of the gate's four, its two green mails and an own look at the boat's file.
+- 58: after the memory cut of about 5:11 PM MT five calls stand before my reading of the notes, the brief and my memory file: the gate view's camera read by code from `world/layout.json`, a difference of two own pairs by code, and an own look at a trunk's file.
