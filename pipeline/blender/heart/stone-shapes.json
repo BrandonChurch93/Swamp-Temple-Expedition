@@ -548,36 +548,36 @@
    "offWayM": 0.45,
    "clearM": 0.03,
    "drapeM": 0.1,
-   "proud01": 0.3,
+   "proud01": 0.55,
    "sunk01": 0.55,
    "stepM": 0.1,
    "driftRadPerM": 0.14,
-   "swayRad": 0.22,
+   "swayRad": 0.3,
    "swayScaleM": 0.9,
-   "turnRad": 0.7,
-   "turnScaleM": 0.6,
+   "turnRad": 1.5,
+   "turnScaleM": 0.45,
    "tries": 800,
    "leastPoints": 6,
    "thick": {
-    "count": 20,
+    "count": 26,
     "fromM": [
-     1.6,
-     6.0
+     1.2,
+     5.0
     ],
     "radiusM": [
-     0.05,
-     0.11
+     0.06,
+     0.15
     ],
     "top01": 0.4,
-    "tip01": 0.3,
+    "tip01": 0.25,
     "groundM": [
-     0.5,
-     2.2
+     0.4,
+     1.8
     ],
     "sides": 8
    },
    "thin": {
-    "count": 30,
+    "count": 36,
     "fromM": [
      0.8,
      5.0
@@ -590,7 +590,7 @@
     "tip01": 0.3,
     "groundM": [
      0.2,
-     1.2
+     1.0
     ],
     "sides": 5
    }
