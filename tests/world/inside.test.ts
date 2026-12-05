@@ -376,7 +376,7 @@ describe('a sample of the inside', () => {
         seen.push({ own: own.visible, standIn: standIn.visible, cones: cones.filter((c) => c.visible && c.intensity > 0).length, soft: soft.filter((l) => l.visible && l.intensity > 0).length });
       },
     };
-    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
     hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
     expect(seen).toEqual([{ own: false, standIn: true, cones: fires.length, soft: 1 }]);
     expect(own.visible).toBe(true);
@@ -405,7 +405,7 @@ describe('a sample of the inside', () => {
           if (fail) throw new Error('the draw broke');
         },
       };
-      const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+      const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
       hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
     };
     draw(null);
@@ -429,7 +429,7 @@ describe('a sample of the inside', () => {
     group.add(own);
     const camera = new THREE.PerspectiveCamera();
     const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => { throw new Error('the draw broke'); } };
-    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
     expect(() => hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) })).toThrow(/the draw broke/);
     expect(own.visible).toBe(true);
     expect(group.children).toEqual([own]);

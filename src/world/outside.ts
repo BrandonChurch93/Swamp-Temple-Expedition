@@ -17,7 +17,7 @@ import { marchStepsOf } from './look.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
-import { FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, leastDecayOf, surfaceMaterial } from './surfaces.ts';
+import { FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, grainFrom, lampThroughOf, leastDecayOf, surfaceMaterial } from './surfaces.ts';
 import type { SoftPlace } from './surfaces.ts';
 
 /** What the look of the outside is made from, beside the look's numbers. */
@@ -756,6 +756,8 @@ export class OutsideLook implements DrawableScene {
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
   private readonly fogMaterial: THREE.RawShaderMaterial;
+  /** The cube of drifting noise, which the air of the inside reads too (./air.ts). */
+  readonly noise: THREE.Data3DTexture;
   /** The steps of the march the fog's shader is compiled for now (`fog.marchStepsByTier`). */
   private fogSteps: number;
   private readonly mirrorFog: THREE.FogExp2;
@@ -877,7 +879,7 @@ export class OutsideLook implements DrawableScene {
     shoreTexture.colorSpace = THREE.NoColorSpace;
     shoreTexture.unpackAlignment = 1;
     shoreTexture.needsUpdate = true;
-    const noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
+    const noise = this.noise = noiseTexture(noiseCube(facts.seed, look.fog.noiseSide, look.fog.noiseOctaveShares, look.fog.noiseContrast), look.fog.noiseSide);
     this.waterMaterial = new THREE.ShaderMaterial({
       vertexShader: WATER_VERT, fragmentShader: waterFrag(w.rippleCount, w.ringMax, w.wakeMax), fog: false, side: THREE.DoubleSide,
       // The surface lies over what stands in the water and lets it through by the share the shader gives.
@@ -996,11 +998,11 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
-    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean): THREE.MeshStandardMaterial => {
-      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint}`;
+    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean, thin: boolean): THREE.MeshStandardMaterial => {
+      const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin}`;
       let have = made.get(key);
       if (!have) {
-        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint);
+        have = surfaceMaterial(own.name, this.facts.look, { seed: this.facts.seed, waterY: this.facts.waterY, pass: this.into, soft: this.facts.soft }, grain, (own as THREE.MeshStandardMaterial).isMeshStandardMaterial ? (own as THREE.MeshStandardMaterial) : null, moves, tone, field, tint, thin);
         have.vertexColors = masks;
         // The maker's sheets for this name, where the folder of the model's file lists them: laid once they are read.
         sheets?.dress(have);
@@ -1021,7 +1023,10 @@ export class OutsideLook implements DrawableScene {
       // The maker's field (which of two sets of sheets lies at a point) and tint (how far a point wears the second tint), where the file has them.
       const field = Boolean(mesh.geometry.getAttribute(FIELD_ATTRIBUTE));
       const tint = Boolean(mesh.geometry.getAttribute(TINT_ATTRIBUTE));
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone, field, tint)) : dressed(mesh.material, grain, masks, moves, tone, field, tint);
+      // The maker's thinness, where the file has it; it is read by a surface that lets the carried light through, and by no other.
+      const hasThin = Boolean(mesh.geometry.getAttribute(THIN_ATTRIBUTE));
+      const thinOf = (own: THREE.Material) => hasThin && lampThroughOf(this.facts.look, own.name) > 0;
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((own) => dressed(own, grain, masks, moves, tone, field, tint, thinOf(own))) : dressed(mesh.material, grain, masks, moves, tone, field, tint, thinOf(mesh.material));
       mesh.castShadow = true;
       mesh.receiveShadow = true;
     });

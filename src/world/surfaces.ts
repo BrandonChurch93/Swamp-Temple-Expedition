@@ -103,6 +103,9 @@ varying vec3 vLookWorld;
 #ifdef LOOK_TONE
   varying float vLookTone;
 #endif
+#ifdef LOOK_THIN
+  varying float vLookThin;
+#endif
 #ifdef LOOK_OWN_SPACE
   varying vec3 vLookOwn;
 #endif
@@ -339,16 +342,20 @@ export const throughLines: string = THROUGH;
 
 // The carried light through the thin parts of a surface (the walker's skin at a finger's edge and at the web of the
 // thumb): a share of each point light's light on the far face comes through, in the surface's own colour. The share is
-// the look file's number by the surface's name (`surfaces.lanternThroughByName`): it stands in for a thinness value at
-// each point until the hands' file carries one, so it comes through the whole far face until then. A surface without a
-// row lets none through. The light keeps its own fall with distance and its least distance: the drawer's own lines read it.
+// the look file's number by the surface's name (`surfaces.lanternThroughByName`), times how thin the shape is at the
+// point where the mesh's file says so (THIN_ATTRIBUTE: 1 thin, 0 thick); a mesh whose file has no such value lets the
+// share through its whole far face. A surface without a row lets none through. The light keeps its own fall with distance and its least distance: the drawer's own lines read it.
 const LAMP_THROUGH = /* glsl */ `
 #if NUM_POINT_LIGHTS > 0
 if (uSfOn > 0.5 && uLookPlain < 0.5 && uSfLampThrough > 0.0) {
+  float sfThin = 1.0;
+  #ifdef LOOK_THIN
+    sfThin = clamp(vLookThin, 0.0, 1.0);
+  #endif
   IncidentLight sfLamp;
   for (int sfJ = 0; sfJ < NUM_POINT_LIGHTS; sfJ++) {
     getPointLightInfo(pointLights[sfJ], geometryPosition, sfLamp);
-    if (sfLamp.visible) reflectedLight.directDiffuse += uSfLampThrough * max(dot(-geometryNormal, sfLamp.direction), 0.0) * sfLamp.color * BRDF_Lambert(material.diffuseColor);
+    if (sfLamp.visible) reflectedLight.directDiffuse += sfThin * uSfLampThrough * max(dot(-geometryNormal, sfLamp.direction), 0.0) * sfLamp.color * BRDF_Lambert(material.diffuseColor);
   }
 }
 #endif
@@ -455,6 +462,14 @@ export function lichenLift(more: number, up: number, normalY: number): number {
 }
 
 export const TONE_ATTRIBUTE = '_tone';
+
+/**
+ * The name, on the page, of the attribute that says how thin the shape is at a point (agreed with hands_builder, Dec 4,
+ * 2026: `_THIN` in the file, one number a point, 1 thin, 0 thick; the reader of the file hands names on in small
+ * letters). Where a mesh of a surface with a row of `surfaces.lanternThroughByName` has it, the carried light comes
+ * through by it; a mesh without it lets the row's share through at every point.
+ */
+export const THIN_ATTRIBUTE = '_thin';
 
 /**
  * The name, on the page, of the attribute that says which of a surface's two sets of sheets lies at a point (agreed
@@ -609,9 +624,10 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * then laid in the shape's own space at rest, as it is for every surface the look file calls carried. `tone` says
  * the mesh has the attribute `${TONE_ATTRIBUTE}` (see toneOf): one number a point, laid onto the surface's own colour.
  * `field` says it has `${FIELD_ATTRIBUTE}` (see fieldOf: which of two sets of sheets lies at a point), and `tint` that it
- * has `${TINT_ATTRIBUTE}` (see tintOf: how far a point wears the surface's second tint).
+ * has `${TINT_ATTRIBUTE}` (see tintOf: how far a point wears the surface's second tint). `thin` says it has
+ * `${THIN_ATTRIBUTE}`: how thin the shape is at a point, by which the carried light comes through (LAMP_THROUGH).
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -686,16 +702,16 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
       .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
   material.name = name ?? '';
   return material;
 }
