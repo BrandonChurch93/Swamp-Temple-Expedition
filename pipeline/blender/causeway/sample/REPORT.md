@@ -570,6 +570,17 @@ What stays between the page's frame and `S04` is what the report of take 8 names
 
 - (c): the carving is deeper and baked; the faces' stone is no paler (the colour row is the look's; no `secondTint`, by n2920). The bar of `S04` is not met.
 - The four has not run on the head that holds take 9.
-- The gap to other boxes at a turn, and the turn's own bounds, are held by no test yet (n2870: after the look).
 - `cover_fallen.py` has a word `place` that has not run to its end.
 - The merge `ac1d341a` carries git's own message and no trailer: a slip of mine, said to the lead, not rewritten (no force push).
+
+### The moss on the two faces, MEASURED after the look (1:56 AM MT, Dec 5)
+
+By code from the point colours of the rough files, each face's triangles as `fallenCoverFaceDeg` reads a face, by area: take 9's files hold moss 0.235 (left) and 0.190 (right) of the face, take 8's held 0.107 and 0.101; wet 0.034 and 0.041 (0.060 and 0.080). Why: `lyingUp` now knows that the face looks up, and `fallenMoss` lays the moss on what faces up as the head lies. That is the rule of n2620, point 2 ("moss and wet by the lying pose"), and it reads against the same point's "both pale": named here, not settled. In the page's frame the two takes can hardly be told apart, so the moss is not what hides the faces now; once light falls on them it may show green on the brow, the nose's ridge and the lips. The first number of `fallenMoss` (0.55) is the handle; it is not changed.
+
+### The gap and the turn's bounds, held by a test (n2870, point 5: after the look)
+
+`checks.ts`: `posedApart` (the least distance from any point of a posed head's skins to the box of any other thing, each box turned as the layout turns it: the gap of `measure_fallen.py` and `cover_fallen.py` in the page's own language) and `apartFaults`. `fallen.test.ts` holds for each fallen head at every tier: its stone, and its roots where it has them, keep `fallenApartM` from every other thing's box (the water and the bed apart); the middle of its height stands within `fallenReachM` of its box's middle; its turn beyond the layout's lies within `fallenTurnMostDeg` and is a whole count of `fallenTurnStepDeg`, as the scan sets one.
+
+Shown once that it fails on a broken copy: with `fallenTurnDeg` of the left head at 25 in place of 15 in a copy of `head.json` (take 7's turn) the test is red, "the head comes within 0.004 m of the box of \"Plinth of the far left head\": the data keeps it 0.1 m off every other thing's box"; with the data restored, 7 of 7 of the file and 63 of 63 of the sample's six files pass. Inside the test itself, each told apart: a head slid toward the nearest box, a head turned on by two of the scan's steps, a reach half as long, a turn past the scan's and a turn between its steps.
+
+The bound of a third has stood in `cover.test.ts` since `5785969d` (pushed before n2870 said that the test follows the look; named to the lead).

@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { fallenFaults, lyingFaults, modelFaults, posedAgainst, posedReach, pointCountFaults, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, fallenFaults, lyingFaults, modelFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -224,6 +224,49 @@ describe('the fallen heads of the causeway: their places', () => {
     expect(new Set(names.map((name) => Math.abs(solidOf(area, name).turn_y_deg ?? 0))).size).toBe(names.length);
     expect(() => fallenHead(sources, 'no such head')).toThrow();
     expect(() => fallenHeadRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
+  });
+
+  it('keeps the data\'s fallenApartM from the box of every other thing, stands within fallenReachM of its box\'s middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by two of the scan\'s steps (take 7), from a shorter reach, from a turn past the scan\'s and from a turn between its steps', () => {
+    const build = (sources.config.units as unknown as Record<string, { build: { noFloor?: string[]; kinds: { waters: string[] } } }>)[UNIT].build;
+    const noFloor = build.noFloor ?? [];
+    const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+    const times = (a: readonly number[], b: readonly number[]): [number, number, number, number] => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+    const step = numberOf('fallenTurnStepDeg');
+    let nearerWhenTurned = 0;
+    for (const name of names) {
+      const solid = solidOf(area, name);
+      const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
+      const lim: ApartLimits = { apartM: numberOf('fallenApartM'), reachM: numberOf('fallenReachM'), outXM: pose.outXM, outZM: pose.outZM, turnDeg: pose.turnDeg, turnMostDeg: numberOf('fallenTurnMostDeg'), turnStepDeg: step };
+      const rest = area.solids.filter((s) => s.name !== name && !build.kinds.waters.includes(s.kind) && !noFloor.includes(s.name));  // the water it lies in and the bed it rests on apart
+      const skins = rooted(name) ? [data.materials.stone, data.materials.roots] : [data.materials.stone];
+      for (const t of TIERS) {
+        const record = fallenHeadRecord(sources, name, t);
+        const thing = fallenHead(sources, name, t);
+        const bytes = bytesOf(record.file);
+        const apart = posedApart(thing, bytes, skins, rest);
+        expect(apartFaults(apart, lim), `${name} ${t}`).toEqual([]);
+        expect(apart.leastM, `${name} ${t}`).toBeGreaterThan(0);
+        // a broken copy: the head slid toward the nearest box until half the data's gap is left
+        const p = thing.pose.p;
+        const by = (apart.leastM - lim.apartM / 2) / apart.leastM;
+        const slid = { ...thing, pose: { ...thing.pose, p: [p[0] + (apart.to[0] - apart.from[0]) * by, p[1] + (apart.to[1] - apart.from[1]) * by, p[2] + (apart.to[2] - apart.from[2]) * by] as [number, number, number] } };
+        expect(has(apartFaults(posedApart(slid, bytes, skins, rest), lim), /comes within .* of the box of/), `${name} ${t}`).toBe(true);
+        // a broken copy: the head turned on about the upright through the middle of its height, by two of the scan's steps to either side (take 7 left the left head at such a turn, 0.010 m from a plinth's box)
+        const tall = record.lying!.tall;
+        const half = turnedBy(thing.pose.q, [0, tall / 2, 0]);
+        for (const on of [2 * step, -2 * step]) {
+          const q = times(turnAboutY(on), thing.pose.q);
+          const h = turnedBy(q, [0, tall / 2, 0]);
+          const turned = { ...thing, pose: { p: [p[0] + half[0] - h[0], p[1] + half[1] - h[1], p[2] + half[2] - h[2]] as [number, number, number], q } };
+          if (has(apartFaults(posedApart(turned, bytes, skins, rest), lim), /comes within .* of the box of/)) nearerWhenTurned += 1;
+        }
+        expect(has(apartFaults(apart, { ...lim, reachM: lim.reachM / 2 }), /from the middle of its box/), `${name} ${t}`).toBe(true);
+        expect(has(apartFaults(apart, { ...lim, turnDeg: Math.sign(lim.turnDeg) * (lim.turnMostDeg + step) }), /beyond the layout's turn/), `${name} ${t}`).toBe(true);
+        expect(has(apartFaults(apart, { ...lim, turnDeg: lim.turnDeg + step / 2 }), /no whole count of the scan's step/), `${name} ${t}`).toBe(true);
+      }
+    }
+    // of the heads turned on, one at least comes nearer another thing's box than the data allows: the guard tells a turn that the scan would refuse
+    expect(nearerWhenTurned).toBeGreaterThan(0);
   });
 
   it('hands in every fallen head once, after the upright heads, no two at one place', () => {
