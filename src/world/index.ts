@@ -15,7 +15,7 @@ import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
 import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
-import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
+import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
 import { RoomWater } from './pool.ts';
@@ -66,12 +66,13 @@ export function carriedPlaceOf(picture: WorldPicture): Triple | null {
  * The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from
  * the look's file, and its least distance where the file has one (a surface nearer the flame than `leastM` metres is
  * lit as if it stood that far away). With no least distance the light is handed as it was before the key stood.
- * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`, and
+ * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`, or
+ * times the number of the room the flame stands in where `inside.lanternTimesByArea` has a row for it (`areaId`), and
  * its least distance is `inside.lanternLeastM`: nearer than outside, so that the light falls off across a wall
  * beside him and leaves a pool, not an even flood.
  */
-export function carriedLightOf(look: LookNumbers, at: Triple, inside = false): GroupLightOut {
-  const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength * (inside ? look.inside.lanternTimes : 1), reachM: look.lantern.reachM };
+export function carriedLightOf(look: LookNumbers, at: Triple, inside = false, areaId: string | null = null): GroupLightOut {
+  const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength * (inside ? lanternTimesAt(look, areaId) : 1), reachM: look.lantern.reachM };
   const leastM = inside ? look.inside.lanternLeastM : look.lantern.leastM;
   return leastM > 0 ? { ...light, leastM } : light;
 }
@@ -241,7 +242,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       return area?.outside ? { ...outside.grade, exposure: look.exposure.byArea[area.id] } : undefined;
     },
     // The flame is inside where it stands in an area of the layout that is not outside; between areas it burns as outside.
-    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false) } : lights,
+    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false, areaAt(areas, carriedLight)?.id ?? null) } : lights,
     setPicture(picture: WorldPicture): void {
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.

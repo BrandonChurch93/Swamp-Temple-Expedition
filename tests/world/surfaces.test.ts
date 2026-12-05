@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -393,6 +393,48 @@ describe('a surface of the look', () => {
     expect(disc.through01).toBe(0);
   });
 
+  it('sees what stands a hand\'s depth under the water by the bent sight, not by the straight line from the eye: a low sight dives under the surface, so a root just under it keeps its light, and deep water stays black', () => {
+    // scenes_near_builder's measure of Dec 5, 2026, 3:59 AM MT, beside S03: a wading walker's sight falls by a sine of
+    // 0.09 to 0.17, and the depth divided by that sine hid a root 0.1 m under the water as 1 m of water would.
+    const w = look.water;
+    const bend = sightBendOf(w.fresnelFloor01);
+    // The bend is the mirror's own fact: the index that mirrors `fresnelFloor01` straight down, as one over its square.
+    const index = (1 + Math.sqrt(w.fresnelFloor01)) / (1 - Math.sqrt(w.fresnelFloor01));
+    expect(index).toBeGreaterThan(1.2);
+    expect(index).toBeLessThan(1.8);
+    expect(bend).toBeCloseTo(1 / (index * index), 12);
+    expect(sightBendOf(0)).toBe(1);
+    // Straight down nothing bends; a sight that skims the water still dives under it, by the index alone.
+    expect(sightDownUnder(1, bend)).toBe(1);
+    expect(sightDownUnder(0, bend)).toBeCloseTo(Math.sqrt(1 - bend), 12);
+    expect(sightDownUnder(0, bend)).toBeGreaterThan(0.6);
+    for (let k = 0; k < 20; k += 1) expect(sightDownUnder((k + 1) / 20, bend)).toBeGreaterThan(sightDownUnder(k / 20, bend));
+    // With no bend at all it is the straight line again, whose sine goes to nothing with a low sight.
+    expect(sightDownUnder(0.1, 1)).toBeCloseTo(0.1, 12);
+    // Seen straight down, the loss is the depth's alone, as it was.
+    expect(seenUnder(w.seeIntoM, 1, w.seeIntoM, bend)).toBeCloseTo(Math.exp(-1), 12);
+    expect(seenUnder(0, 0.1, w.seeIntoM, bend)).toBe(1);
+    // A low sight has the longer way under the water: it loses more than the plumb sight, by the bent way's length.
+    expect(seenUnder(w.seeIntoM, 0.1, w.seeIntoM, bend)).toBeLessThan(seenUnder(w.seeIntoM, 1, w.seeIntoM, bend));
+    expect(seenUnder(w.seeIntoM, 0.1, w.seeIntoM, bend)).toBeCloseTo(Math.exp(-1 / Math.sqrt(1 - (1 - 0.1 * 0.1) * bend)), 12);
+    // A thing a third of the sight's depth under the surface keeps more than half its light however low the sight.
+    for (const sine of [0.05, 0.09, 0.17, 0.5, 1]) {
+      expect(seenUnder(w.seeIntoM / 3, sine, w.seeIntoM, bend), String(sine)).toBeGreaterThan(0.5);
+      expect(seenUnder(w.seeIntoM / 3, sine, w.seeIntoM, bend), String(sine)).toBeLessThan(0.75);
+    }
+    // And the water stays black: four times that depth down, nothing of a thing is left at a walker's sight.
+    for (const sine of [0.05, 0.17, 0.5]) expect(seenUnder(4 * w.seeIntoM, sine, w.seeIntoM, bend), String(sine)).toBeLessThan(0.02);
+    // The surface's own lines lose the light by that way, with the bend handed to them.
+    const m = surfaceMaterial(names[0], look, facts, 'attribute');
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    expect(shader.uniforms.uSfSeeBend.value).toBe(bend);
+    expect(shader.fragmentShader).toContain('uniform float uSfSeeBend;');
+    expect(shader.fragmentShader).toContain('gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend) * uLookSee));');
+    expect(shader.fragmentShader).toContain('float sfDown = clamp(lookV.y, 0.0, 1.0);');
+    expect(shader.fragmentShader).not.toContain('max(lookV.y, 0.001) * uLookSee');
+  });
+
   it('gives the thick hanging vines a bark of their own, nearly black against the light, apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture)', () => {
     const vine = look.surfaces.byName['thick-hanging-vine-bark'];
     const trunk = look.surfaces.byName['swamp-trunk-bark'];
@@ -431,6 +473,34 @@ describe('a surface of the look', () => {
     expect(ring.metal01).toBeLessThan(0.5);
     expect(ring.glow).toBe(0);
     expect(ring.through01).toBe(0);
+  });
+
+  it('has a row for the stone of the causeway\'s two fallen heads: pale warm grey with little moss, where the standing heads\' stone is dark and mossed (the lead\'s note n2930, point 5, beside S04)', () => {
+    const fallen = look.surfaces.byName['fallen-causeway-head-stone-pale-with-lichen'];
+    const standing = look.surfaces.byName['causeway-head-stone-pitted-with-lichen'];
+    expect(names).toContain('fallen-causeway-head-stone-pale-with-lichen');
+    expect(surfaceMaterial('fallen-causeway-head-stone-pale-with-lichen', look, facts, 'attribute').name).toBe('fallen-causeway-head-stone-pale-with-lichen');
+    expect(fallen).not.toBe(standing);
+    // Pale: each share over twice the standing heads', the three together over three times, and still a stone's, under a half.
+    const sum = (t: readonly number[]) => t[0] + t[1] + t[2];
+    expect(sum(fallen.colour)).toBeGreaterThan(3 * sum(standing.colour));
+    for (let i = 0; i < 3; i += 1) {
+      expect(fallen.colour[i]).toBeGreaterThan(2 * standing.colour[i]);
+      expect(fallen.colour[i]).toBeLessThan(0.5);
+      expect(fallen.darkColour[i]).toBeLessThan(fallen.colour[i] / 2);
+      expect(fallen.darkColour[i]).toBeGreaterThan(standing.darkColour[i]);
+    }
+    // Warm: red over green over blue, where the standing heads' stone is cool.
+    expect(fallen.colour[0]).toBeGreaterThan(fallen.colour[1]);
+    expect(fallen.colour[1]).toBeGreaterThan(fallen.colour[2]);
+    expect(standing.colour[2]).toBeGreaterThan(standing.colour[0]);
+    // Little moss: under half of the standing heads', and not none. The lichen and the stone's own grain stay.
+    expect(fallen.moss01).toBeLessThan(standing.moss01 / 2);
+    expect(fallen.moss01).toBeGreaterThan(0);
+    expect(fallen.lichen01).toBe(standing.lichen01);
+    expect(fallen.grainM).toEqual(standing.grainM);
+    expect(fallen.reliefM).toBe(standing.reliefM);
+    expect(fallen.glow).toBe(0);
   });
 
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
