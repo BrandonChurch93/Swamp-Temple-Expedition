@@ -1639,11 +1639,11 @@
   ],
   "underNote": "around: points round the disc. across: rings of points across the upper face, from the middle to the body's edge. under01: the rings of points of the flat underside, shares of the body's radius, from the edge in.",
   "face": {
-   "under01": 0.18,
+   "under01": 0.26,
    "rim01": 0.0,
    "rimFrom01": 0.9,
    "bevel01": 0.08,
-   "note": "under01: how far the upper face lies under the top of the box, of the height. rim01: how far the rim round the face rises back toward the top, of that drop; rimFrom01: from which share of the radius it rises. bevel01: the worn edge, of the height."
+   "note": "under01: how far the upper face lies under the top of the box, of the height. rim01: how far the rim round the face rises back toward the top, of that drop; rimFrom01: from which share of the radius it rises. bevel01: the worn edge, of the height. After the view of Dec 5, 2026 beside T-C with the deeper rings (the lead's note n3010, point 6): the face lies lower (0.26 from 0.18), so that the boss and the lugs stand higher over it, as the picture's blocks do."
   },
   "boss": {
    "radius01": 0.2,
@@ -1657,8 +1657,8 @@
     0.66
    ],
    "wide01": 0.042,
-   "deep01": 0.15,
-   "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height. After the view of Dec 5, 2026 beside T-C (its bands broad rolls between deep grooves, the built rings thin cuts): each ring broader and deeper."
+   "deep01": 0.19,
+   "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height. After the view of Dec 5, 2026 beside T-C (its bands broad rolls between deep grooves, the built rings thin cuts): each ring broader and deeper. After the view with the lower face: cut a little deeper again (0.19 from 0.15)."
   },
   "pits": {
    "count": 30,
@@ -1688,9 +1688,9 @@
    "count": 4,
    "from01": 0.76,
    "halfWide01": 0.16,
-   "soft01": 0.7,
+   "soft01": 0.35,
    "end01": 0.12,
-   "note": "count lugs stand on the upper face at the rim, as the approved picture of the disc has them (the lead's notes n2650, point 5, and n2670, point 3, of Dec 4, 2026), the first along +X: each a block that rises from the face to the top of the box and runs from from01 of the radius out to the edge. halfWide01: half its width across, of the radius; soft01: how much of that its flanks take; end01: over what share of the radius its inner end rises. The body is round and as wide as the box: no lug stands out of the edge."
+   "note": "count lugs stand on the upper face at the rim, as the approved picture of the disc has them (the lead's notes n2650, point 5, and n2670, point 3, of Dec 4, 2026), the first along +X: each a block that rises from the face to the top of the box and runs from from01 of the radius out to the edge. halfWide01: half its width across, of the radius; soft01: how much of that its flanks take; end01: over what share of the radius its inner end rises. The body is round and as wide as the box: no lug stands out of the edge. After the same view: the lugs' shoulders steeper (soft01 0.35 from 0.7), blocks more than mounds."
   }
  },
  "idol": {
@@ -1851,12 +1851,12 @@
     [
      0.7,
      -0.16,
-     0.0
+     0.02
     ],
     [
-     0.56,
-     -0.6,
-     0.12
+     0.52,
+     -0.56,
+     0.08
     ]
    ],
    "wide01": 0.15,
@@ -1874,18 +1874,18 @@
   "hand": {
    "path": [
     [
-     0.56,
-     -0.55,
-     0.13
+     0.5,
+     -0.5,
+     0.07
     ],
     [
-     0.54,
-     -0.84,
-     0.1
+     0.47,
+     -0.73,
+     0.0
     ]
    ],
-   "wide01": 0.19,
-   "deep01": 0.09,
+   "wide01": 0.17,
+   "deep01": 0.07,
    "sides": 14,
    "square": 9.0,
    "smooth": 0,
@@ -1893,7 +1893,7 @@
     1.0,
     0.9
    ],
-   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut)."
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub."
   },
   "thigh": {
    "path": [
