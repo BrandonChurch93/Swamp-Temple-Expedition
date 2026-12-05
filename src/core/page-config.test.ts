@@ -57,8 +57,9 @@ describe('the cut of the config that the page carries', () => {
     const text = JSON.stringify(cut);
     expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
     // The cut stays small: a few thousand characters beside a config of far more. 2,537 with the two keys of the stronger
-    // shadow's wide part (Dec 4, 2026; 2,500 was the bound before them).
-    expect(text.length).toBeLessThan(2600);
+    // shadow's wide part (Dec 4, 2026; 2,500 was the bound before them); 2,600 with the ground at which that shadow is
+    // whole and with the trial of sight's key (Dec 5, 2026), where the bound of 2,600 itself went red by one character.
+    expect(text.length).toBeLessThan(2700);
     expect(text.length).toBeLessThan(JSON.stringify(whole).length / 10);
   });
 
