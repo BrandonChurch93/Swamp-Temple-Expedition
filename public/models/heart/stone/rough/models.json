@@ -305,7 +305,7 @@
    ],
    "triangles": 3296,
    "bytes": 180040,
-   "sha256": "4a62bba16efcb934fffb4fe6389f91cbb8869d5469c443dc828dd48e167ed604"
+   "sha256": "f933cc07a25fcb8aea1a9bf064df90f3483177b8801535fc8ab9e12d2893f5a4"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1326,14 +1326,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5311,
-    -1.0284,
-    -50.0224
+    -2.5695,
+    -1.0363,
+    -50.0566
    ],
    "max": [
-    2.8198,
+    2.848,
     3.8572,
-    -45.8332
+    -45.8103
    ]
   },
   {
