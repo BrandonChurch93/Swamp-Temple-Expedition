@@ -24,7 +24,7 @@ const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => (
  * 3, of Dec 4, 2026): a round plain thing held in both hands lies on the two hands, its middle
  * `hands.build.discTrial.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
  * half a hand's thickness, its far edge tipped up toward the eyes by `tipDeg` about the line of the hands. Drawn
- * so only: the state's pose stays the middle of the two hands, level, and the gate's fitting reads that; the
+ * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
  * hands' places are the performer's. Null for any other thing and any other hold.
  */
 function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPlace, pose: Pose): Pose | null {
