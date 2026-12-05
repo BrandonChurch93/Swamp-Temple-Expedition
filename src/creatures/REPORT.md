@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:41 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:56 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:56 AM MT, Dec 5: at my limit; take 20's hand-in file baked and its lay proven on a scratch copy (nothing on the rig moved)
+
+**Ready for the next step, nothing laid.** On the bake branch at `c1357366` the alligator's take 20 was baked once more with the hand-in flags (`--materials one --tone on`) and recorded by `record.py`, MEASURED: 1,350,192 bytes, sha256 `570156be…d14a`; 13,745 points and 22,116 triangles in the file; the eyes' mark on 228 points; the tone 0.02 to 3.2975; of the record no key moves beside its bytes, its sum and the hide's share of moss (0.0134). My lay script, made to read the take it replaces from the files, ran whole on a scratch copy of the six files it changes, under `out/work/` (the file, the record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`). In the tree itself nothing changed: the rig holds take 16 (`299e5a85`, green by its four), as my mail of 10:35 AM MT says.
+
+**At the limit of 11:10 AM MT (n3010, point 1):** pushed: `agent/creatures` with this entry on `299e5a85`; `agent/creatures-bake` at `c1357366`. Green by my four: `299e5a85`. Red: nothing. Open and asked: as in the entry before this one and in the mail of 10:35 AM MT. When the limit is renewed: take 20 onto the rig with its near tests, its pair at the pass beside S02 and a four of its own. This entry is text, and the four have not run on the commit that holds it.
+
+**Slip 111.** After a cut of my memory at about 10:55 AM MT I looked once at a wait that had ended before I read my brief and my notes again; nothing was run, changed, pushed or mailed in it. The reread was done at 10:56 AM MT. It goes into my next mail's file.
 
 ## 10:41 AM MT, Dec 5: two trials more of the alligator's head on the bake branch (the mouth's line, the teeth); as it stands at my limit
 
