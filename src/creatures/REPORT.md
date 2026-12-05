@@ -1,6 +1,50 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:17 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:55 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 6:55 PM MT: the spider's body, take 4, laid; the escape's animal from a clear side; the plates' tone and the eyes' mark on the bake branch (note n2590, points 4 and 5)
+
+- Branch `agent/creatures`. GREEN: head `8b5197008bbd00a25f1f1c65ddd1c003efca99a5` (main `bde8dab1` in it). Over `0a987e90` (green at 6:17 PM MT) it holds the report's entry of 6:17 PM MT and one commit of its own, the spider's body, take 4. Like `0a987e90` it is offered only once the lead has ruled on the take's move across `9270d9b1` (the entry below).
+- THE FOUR, alone on that head, MEASURED 6:29:17 to 6:54:21 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.80s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2138 passed | 1 expected fail | 2 skipped (2141)"; "Duration  1446.39s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-8b519700/`.
+- THE PERFORMER'S WHOLE TAKE, MEASURED: `npm run perform -- --take whole` on this head gives the file of `0a987e90` byte for byte (19,325,664 bytes, sha256 `be4ec5d0…`). The commit moves no tick.
+
+### Point 4: the spider's body, take 4 (commit `8b519700`; bake `agent/creatures-bake` `2c0565dc`, which holds take 3, `ea21f292`)
+
+- `public/models/spider/spider.glb`: 831,152 bytes, sha256 `9b3ce504…`, 10,239 points, 13,952 triangles, the coat's mask (`_COAT`) over nought on 5,441 points; with it `body.json`, `model.json`, `RECIPE.md` and the row in `ASSETS.md`. tsc 0; near tests 9 files, 92 passed. Its lowest point stands 0.008 m under the floor, as before. The hind body stands 0.160 m over the layout's solid (0.064 m before); no test bounds that, and no point or solid of the layout moves.
+- What changed in the shape: each feeler is three parts bent at two joints, as a leg is (take 3); the hind body is larger and higher (`abdomen.halfWide01` 0.44 to 0.5, `topTall01` 0.5 to 0.62; take 4).
+- The pair, unmarked: `spider-body-take-4-hind-body-larger-clay-beside-T-E.jpg` (mailed 6:29 PM MT). Seen: the hind body a large round dome behind and above the fore body; the feelers two short bent limbs at the front; eight legs with sparse bristles.
+- The three largest gaps (STATED): the legs are long straight stilts with the knees over the back, thin toward the feet, where T-E's are thick and bent low; no coat (the look draws it from `_COAT`); the fore body small and smooth between the legs' roots where T-E's is a broad shield.
+- Next: the legs bent low. It waits on the lead's word on the rig's three numbers (asked 5:51 PM MT; the measure stands in the entry below).
+
+### Point 5: the escape's animal from a clear side (working stills; the kept take is untouched)
+
+- MEASURED by a probe on `0a987e90` (never committed): at tick 38,120 the performer stands in the boat (`escape.boat`), eyes at [1.94, 0.546, 36.61]. The big one's mark lies at [5.86, -1.20, 35.76], 4.38 m off and 32.2 degrees off his look; the second's at [-6.50, -1.20, 35.33], 8.71 m off and 114 degrees off.
+- How the stills were made: a copy of the performer's whole take with one input changed, the head's at index 38,119 (the state of tick 38,120 is made by that input), turned to the animal; in one take the eyes are also raised 0.9 m. No place moves and the world's tick is the same. Film tier, 1280 x 720, frame 19,060.
+- Pair 1, `alligator-second-making-off-at-the-escape-take-2-tick-38120-film-walkers-eyes-turned-beside-S14.jpg` (his own eye height). Seen: 8.7 m off, a dark low shape on the water between a trunk's knees, the head with one black eye spot, the row of plates, the tail; a pale stand-in post beside it. Gaps to picture 14: no bright V behind it (the look's, from the mark); the eye a black spot with no light in it; the plates a toothed comb paler than the water where the picture has dark low lumps.
+- Pair 2, `alligator-big-making-off-at-the-escape-take-2-tick-38120-film-eyes-raised-beside-S14.jpg` (eyes raised 0.9 m: not his view). Seen: 4.4 m off, the whole back afloat with its rows of plates, the head with two black eye holes, the pale flank through the water. Gaps: it rides high and pale where the picture shows eyes and a dark line; the eyes are black holes; no V wake. Named, not mine: its line passes among a trunk's knees.
+- A fourth still (his own eye height, turned to the big one), viewed, not mailed: `out/work/creatures/stills8/escape-clear-alligator-big-tick-38120-film.png`. Seen: a large grey stand-in box beside the boat fills the lower half of the frame and hides the big one wholly; trunks and knees stand behind it. So from the walker's own eyes at this tick the big one is not seen at all. Named, not mine: the box is a stand-in of the escape's (whose it is: UNKNOWN to me, not traced).
+
+### Point 5: the plates' tone and the eyes' mark (bake `agent/creatures-bake` `0964453e`, NOT laid)
+
+- The hide's tone: `hide.back` `keelLift01` 1.1 to 0.2 and `padLift01` 0.35 to 0.1, so the plates of the back and the tail's crest are dark and no longer worn pale at their ridges. The shape is the same.
+- `_EYE`, one float a point: 1 on the eyes' balls and slits (228 of 13,614 points), 0 elsewhere, as agreed with look_builder (5:54 PM MT). Its side needs a key of the look, which it names to the lead.
+- The pair, unmarked: `alligator-body-take-4-plates-tone-beside-T-F.jpg` (mailed 6:24 PM MT). Gaps to T-F (STATED): the snout longer and flatter than the sheet's; green flecks in bands on the flank where the sheet has mud; the legs thin and standing off the body.
+- Not laid: it needs its near and heavy tests and a four of its own, which did not fit before the limit beside the spider's. Asked of the lead: lay it first after the limit.
+
+### Not done in this span
+
+- The ridge at the landing (point 2): waits on the key asked at 5:36 PM MT, `creatures.alligator.build.restUpM` (0.04). Not built.
+- The spider's legs bent low (point 4, second half): waits on the lead's word on the rig's numbers.
+- The light in the eyes: the look's, after `_EYE` is laid.
+
+### Slips
+
+- Slip 88: after a cut at about 6:23 PM MT I made two pairs, sent the mail of 6:24 PM MT, changed the bake's numbers for the hind body and began that bake before the reread. No commit or push in it. Reread done 6:25 PM MT; said in the mail of 6:29 PM MT. Slips 1 to 88 are said.
 
 ## 6:17 PM MT: the escape's marks held by a test; the spider's second body laid; what moves the performer's take (note n2590, points 3 and 4)
 
