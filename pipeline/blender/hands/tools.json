@@ -629,7 +629,7 @@
     0.058
    ],
    "rough": 0.55,
-   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form.",
+   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it.",
    "wear": [
     {
      "note": "the green jade showing through the crust in broad patches",
@@ -656,6 +656,18 @@
      "to": 0.7
     },
     {
+     "note": "black mottling in the green, a centimetre or two across, as the picture's dark jade has it",
+     "colour": [
+      0.006,
+      0.013,
+      0.01
+     ],
+     "perMetre": 48.0,
+     "detail": 6.0,
+     "from": 0.6,
+     "to": 0.68
+    },
+    {
      "note": "dark veins of the stone",
      "colour": [
       0.012,
@@ -669,11 +681,11 @@
      "to": 0.6
     },
     {
-     "note": "brown stains in a few broad patches; more of them under the overhangs",
+     "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light)",
      "colour": [
-      0.075,
-      0.045,
-      0.025
+      0.05,
+      0.04,
+      0.028
      ],
      "perMetre": 6.0,
      "detail": 7.0,
@@ -682,25 +694,37 @@
      "up": [
       -0.05,
       -0.8,
-      0.14
+      0.11
      ]
     },
     {
-     "note": "pale grey patches of the weathered crust and of lichen, a few centimetres across; more of it on the faces that look up, so the crust lies on the tops as the picture has it",
+     "note": "pale grey patches of the weathered crust and of lichen, a few centimetres across; more of it on the faces that look up, so the crust lies on the tops as the picture has it; its rims broken and ragged, not soft",
      "colour": [
       0.21,
       0.22,
       0.19
      ],
      "perMetre": 32.0,
-     "detail": 6.0,
-     "from": 0.62,
-     "to": 0.7,
+     "detail": 10.0,
+     "from": 0.635,
+     "to": 0.675,
      "up": [
       0.1,
       0.85,
       0.2
      ]
+    },
+    {
+     "note": "a fine grey grain over all of it, the weathered skin of the stone",
+     "colour": [
+      0.11,
+      0.12,
+      0.105
+     ],
+     "perMetre": 260.0,
+     "detail": 3.0,
+     "from": 0.6,
+     "to": 0.72
     },
     {
      "note": "pale flecks of lichen",
