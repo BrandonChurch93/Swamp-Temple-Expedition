@@ -1,0 +1,16 @@
+The log run's logs, takes 8 to 12 (pipeline/blender/logrun/logs.py, logs-shapes.json; tube() of pipeline/blender/boardwalk/build.py). Written Dec 5, 2026, 6:39 AM MT (clock). The lead's note n2940 (Dec 5, 2026, 6:01 AM MT), point 6: "the log run's logs toward S06".
+
+What the takes are (MEASURED where a number stands)
+- Take 8: tube() takes a face for a cut end: rings from the rim in to the middle, the sheet laid flat across the cut. The ends wore the bark across the cut. 5,896 triangles a log.
+- Take 9: the ends wear broken-plank-wood; the face's first ring lies on the rim; its UV lies centred on a sheet of one cut end (log-cut-end.colour.png, drawn by script on the scene branch: pipeline/generated/boardwalk/sheets.py, `face`).
+- Take 10: the whole face keeps the rim's torn line (no bevel). Take 11: a ring at 0.965 of the girth. Take 12: a cut of the bark a tenth of a step inside each end. 6,008 triangles a log.
+- The ropes' files are byte for byte take 7's in every take: tube() without a face builds what it built (MEASURED for the ropes).
+
+The pair: logrun-test-S06-and-logs-take-12-film.jpg (film tier, 1360 x 765, view logrun.test, beside S06; under out/work/near/mail/, not in the repo).
+Seen: the cut ends brown with fine rings and a dark heart, no fan of lines; the bark dark brown with light stripes; the rope's turns pale round each log.
+Differs from S06: the ends are lighter than S06's near-black wet end grain (the lantern lights them flat on); S06's logs and ropes are near black and wet; S06's stone is dark, wet and mossy with carved rings, ours pale and clean; S06 has one shaft of light in haze, ours is flat and bright.
+Mend next: the logs' bark and the rope's turns darker, if the lead wants it before the stone.
+
+A wrong turn, named: takes 10 to 12 chased a pale band round the near log's end. A close look at 6:34 AM MT showed it is the rope's turns round the log. The three takes do no harm and are kept as take 12.
+
+The scene branch: agent/scenes-near-logrun 30f7ee21 holds take 12's files, the sheet, its rows and the test. The four run on it since 6:36:44 AM MT; this note does not say how they end.
