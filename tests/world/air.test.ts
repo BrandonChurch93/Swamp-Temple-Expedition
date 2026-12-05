@@ -1,0 +1,402 @@
+// The air of the inside (src/world/air.ts): how much of a shaft's light stands at a point of the air, how dense
+// the mist is at a height, what the mist's pass is handed for a sample, where the specks of dust lie, and that
+// the look lays both into a clean sample of a room and into no other. Nothing here draws: the pictures are held
+// by the stills beside the hall's picture.
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import type { SampleContext } from '../../src/core/renderer.ts';
+import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, specksOf } from '../../src/world/air.ts';
+import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
+import { InsideLook, type Shaft } from '../../src/world/inside.ts';
+import { marchStepsOf, readLook } from '../../src/world/look.ts';
+import { LIGHT_VIEW } from '../../src/world/outside.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; tiers: Record<string, unknown>; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path) as { areas: { id: string | number; floor_y?: number; fog_end_m?: number; bounds: { min: number[]; max: number[] } }[] };
+const lookFile = read(config.look.file);
+const look = readLook(lookFile, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+const openings = config.look.lightGroups[2];
+const n = look.inside;
+const light = look.lightGroups[openings];
+const shafts = new InsideLook({ look, layout, openings }).shafts;
+const areas = areasOf(layout);
+const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
+// A room with shafts whose middle stands in itself: the eyes are put there.
+const room = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id && shafts.some((s) => s.area === a.id))!;
+const roomShafts = shafts.filter((s) => s.area === room.id);
+const eyesAt = (p: number[]) => ({ things: [], eyes: { p: p as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] } });
+// A cube of noise of this file's own: the pass is handed the one it is given, whatever it holds.
+const noise = new THREE.Data3DTexture(new Uint8Array(8), 2, 2, 2);
+const airOf = (seed = config.seed) => new InsideAir({ look, seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) });
+
+// A shaft of this file's own, straight down through a flat hole in a roof: its numbers are told here, apart from the layout.
+const down: Shaft = { area: 'a room of this test', name: 'a hole of this test', at: [0, 5, 0], through: [0, 5, 0], along: [0, -1, 0], halfWidthM: 1, fromM: 10, tint: [1, 1, 1], opening: { centre: [0, 5, 0], size: [2, 0.4, 1], out: 1 } };
+const softM = 0.1;
+
+describe('the share of a shaft\'s light at a point of the air', () => {
+  const beam = beamOf(down, n.shaftSoft01);
+  // The light's place, the face it leaves by and where a ray past a place on that face stands at a height: by this file's own arithmetic.
+  const fromY = down.through[1] + down.fromM;
+  const faceY = down.opening!.centre[1] - down.opening!.size[1] / 2;
+  const under = (xOnFace: number, y: number) => xOnFace * (fromY - y) / (fromY - faceY);
+
+  it('starts the light behind the opening and leaves by the face the light goes out of', () => {
+    expect(beam.from).toEqual([0, fromY, 0]);
+    expect(beam.face?.at).toEqual([0, faceY, 0]);
+    expect(beam.face?.out).toEqual([0, -1, 0]);
+    expect(beam.face?.half).toEqual([down.opening!.size[0] / 2, down.opening!.size[2] / 2]);
+  });
+
+  it('is whole under the opening, none beside it and none before the face the light leaves by', () => {
+    expect(beamShareAt(beam, [0, 2, 0], softM)).toBe(1);
+    expect(beamShareAt(beam, [0.5, 0, 0.2], softM)).toBe(1);
+    expect(beamShareAt(beam, [3, 2, 0], softM)).toBe(0);
+    expect(beamShareAt(beam, [0, 2, 1.5], softM)).toBe(0);
+    // In the thickness of the roof and over it the air has none of this light, though it lies on the light's own line.
+    expect(beamShareAt(beam, [0, faceY + 0.1, 0], softM)).toBe(0);
+    expect(beamShareAt(beam, [0, 7, 0], softM)).toBe(0);
+  });
+
+  it('is cut by the opening\'s own edge, carried on from the light\'s place: a half on the edge\'s line, eased across the soft width', () => {
+    const half = down.opening!.size[0] / 2;
+    for (const y of [4, 2, 0]) {
+      expect(beamShareAt(beam, [under(half, y), y, 0], softM)).toBeCloseTo(0.5, 6);
+      expect(beamShareAt(beam, [under(half - softM / 2, y), y, 0], softM)).toBeCloseTo(1, 6);
+      expect(beamShareAt(beam, [under(half + softM / 2, y), y, 0], softM)).toBeCloseTo(0, 6);
+      // A quarter of the soft width in from the edge's line: the eased three quarters, t t (3 - 2 t).
+      expect(beamShareAt(beam, [under(half - softM / 4, y), y, 0], softM)).toBeCloseTo(0.75 * 0.75 * (3 - 1.5), 6);
+    }
+    // The other pair of edges cuts as well: the hole is half as long that way.
+    const halfZ = down.opening!.size[2] / 2;
+    expect(beamShareAt(beam, [0, 2, under(halfZ, 2)], softM)).toBeCloseTo(0.5, 6);
+    // The shaft widens as it falls: a place whole at the floor lies outside the hole's own outline.
+    expect(under(half, 0)).toBeGreaterThan(half);
+  });
+
+  it('is a round cone with a soft rim where the layout gives the shaft no opening', () => {
+    const { opening: _none, ...bare } = down;
+    const cone = beamOf(bare, n.shaftSoft01);
+    expect(cone.face).toBeNull();
+    const angle = Math.atan2(bare.halfWidthM, bare.fromM);
+    expect(cone.cone[0]).toBeCloseTo(Math.cos(angle), 12);
+    expect(cone.cone[1]).toBeCloseTo(Math.cos(angle * (1 - n.shaftSoft01)), 12);
+    const at = (a: number, d: number): [number, number, number] => [Math.sin(a) * d, fromY - Math.cos(a) * d, 0];
+    expect(beamShareAt(cone, at(0, 12), softM)).toBe(1);
+    expect(beamShareAt(cone, at(angle * 1.2, 12), softM)).toBe(0);
+    // Halfway between the two cosines: a half.
+    const mid = Math.acos((cone.cone[0] + cone.cone[1]) / 2);
+    expect(beamShareAt(cone, at(mid, 12), softM)).toBeCloseTo(0.5, 6);
+  });
+
+  it('gives every shaft of the layout its whole light on its own line a little below its face, or its edge\'s share there', () => {
+    expect(shafts.length).toBeGreaterThan(0);
+    for (const s of shafts) {
+      const b = beamOf(s, n.shaftSoft01);
+      const p: [number, number, number] = [s.through[0] + s.along[0] * 2, s.through[1] + s.along[1] * 2, s.through[2] + s.along[2] * 2];
+      const share = beamShareAt(b, p, n.shaftEdgeSoftM);
+      // The light's line goes through the middle of the opening: where it leaves by the face, it is inside the face or on its edge.
+      expect(share, s.name).toBeGreaterThanOrEqual(0.5 - 1e-6);
+      const before: [number, number, number] = [s.through[0] - s.along[0] * 2, s.through[1] - s.along[1] * 2, s.through[2] - s.along[2] * 2];
+      if (b.face) expect(beamShareAt(b, before, n.shaftEdgeSoftM), s.name).toBe(0);
+    }
+  });
+});
+
+describe('the mist of a room', () => {
+  const grain = (v: number) => look.fog.noiseFloor01 + look.fog.noiseGain * v;
+
+  it('is the thin mist all through and the low mist on the floor, which thins by its own height', () => {
+    expect(n.mistPerM).toBeGreaterThan(0);
+    expect(n.lowMistPerM).toBeGreaterThan(0);
+    expect(n.lowMistHeightM).toBeGreaterThan(0);
+    expect(mistAt(look, 0, 0.5)).toBeCloseTo((n.mistPerM + n.lowMistPerM) * grain(0.5), 12);
+    expect(mistAt(look, n.lowMistHeightM, 0.5)).toBeCloseTo((n.mistPerM + n.lowMistPerM / Math.E) * grain(0.5), 12);
+    expect(mistAt(look, 3 * n.lowMistHeightM, 0.5)).toBeCloseTo((n.mistPerM + n.lowMistPerM * Math.exp(-3)) * grain(0.5), 12);
+    // Under the floor it is what it is on the floor, and far over it the thin mist alone is left.
+    expect(mistAt(look, -1, 0.5)).toBe(mistAt(look, 0, 0.5));
+    expect(mistAt(look, 1000 * n.lowMistHeightM, 0.5)).toBeCloseTo(n.mistPerM * grain(0.5), 12);
+  });
+
+  it('drifts in the fog\'s own grain', () => {
+    expect(mistAt(look, 1, 0)).toBeCloseTo((n.mistPerM + n.lowMistPerM * Math.exp(-1 / n.lowMistHeightM)) * look.fog.noiseFloor01, 12);
+    expect(mistAt(look, 1, 1)).toBeGreaterThan(mistAt(look, 1, 0));
+  });
+
+  it('is refused where a number of it is under 0, or its height not over 0', () => {
+    const with_ = (change: Partial<typeof n>) => () => new InsideAir({ look: { ...look, inside: { ...n, ...change } }, seed: config.seed, shafts, floors: {}, noise, openings, steps: 1 });
+    expect(with_({ mistPerM: -0.01 })).toThrow(/mist/);
+    expect(with_({ lowMistPerM: -0.01 })).toThrow(/mist/);
+    expect(with_({ lowMistHeightM: 0 })).toThrow(/low mist/);
+    expect(with_({ shaftMistTimes: -1 })).toThrow(/shaft's light/);
+    expect(with_({})).not.toThrow();
+  });
+});
+
+describe('the mist\'s pass', () => {
+  const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+  camera.position.set(...(middle(room) as [number, number, number]));
+  camera.updateMatrixWorld();
+  camera.updateProjectionMatrix();
+  const texture = new THREE.Texture();
+  const depthTexture = new THREE.Texture();
+  const ctx = { camera, sceneTarget: { texture, depthTexture }, sample: { dither: 0.25 }, time: 7, width: 640, height: 360, diagnostic: null } as unknown as SampleContext;
+
+  it('marches the steps it is told through as many shafts as the room has, and reads the sample by the names the floating words need', () => {
+    const text = airFrag(24, 3);
+    expect(text).toContain('const int STEPS = 24;');
+    expect(text).toContain('const int SHAFTS = 3;');
+    expect(text).toContain('uniform vec3 uLight[3];');
+    // A room without a shaft still has its mist: the lists keep one place, and the loop runs no turn.
+    expect(airFrag(12, 0)).toContain('uniform vec3 uLight[1];');
+    expect(airFrag(12, 0)).toContain('const int SHAFTS = 0;');
+    expect(text).toContain('texelFetch(tColor, px, 0)');
+    expect(text).toContain('texelFetch(tDepth, px, 0)');
+  });
+
+  it('is handed the room\'s box and floor, the look file\'s mist and each shaft\'s light for a sphere of air', () => {
+    const air = airOf();
+    const pass = air.passOf(room.id, room.bounds, ctx);
+    const u = pass.uniforms;
+    expect(pass.fragmentShader).toBe(airFrag(marchStepsOf(look.fog), roomShafts.length));
+    expect(u.uBoxMin.value.toArray()).toEqual([...room.bounds.min]);
+    expect(u.uBoxMax.value.toArray()).toEqual([...room.bounds.max]);
+    const floor = layout.areas.find((a) => String(a.id) === room.id)!.floor_y;
+    expect(u.uMist.value.toArray()).toEqual([n.mistPerM, n.lowMistPerM, n.lowMistHeightM, typeof floor === 'number' ? floor : room.bounds.min[1]]);
+    expect(u.uSoftM.value).toBe(n.shaftEdgeSoftM);
+    expect(u.uNoise.value.toArray()).toEqual([look.fog.noiseFloor01, look.fog.noiseGain]);
+    expect(u.tNoise.value).toBe(noise);
+    expect(u.uLight.value.length).toBe(roomShafts.length);
+    roomShafts.forEach((s, i) => {
+      const b = beamOf(s, n.shaftSoft01);
+      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+      expect(u.uFrom.value[i].toArray()).toEqual(b.from);
+      expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
+      expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);
+      expect(u.uFaceAt.value[i].toArray()).toEqual(b.face ? b.face.at : [0, 0, 0]);
+    });
+    // What the room throws back, on the look file's one plain grey: the mean of the soft light above and below.
+    const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
+    for (let k = 0; k < 3; k += 1) expect(u.uAmbient.value.toArray()[k]).toBeCloseTo(light.colour[k] * back, 12);
+  });
+
+  it('sends a shaft\'s light toward the eyes by the look file\'s gain, and leaves the light the room throws back as it is', () => {
+    // One share in the whole sphere, times the gain: the beam stands against the haze beside it.
+    expect(n.shaftMistTimes).toBeGreaterThanOrEqual(1);
+    expect(beamGainOf(look)).toBeCloseTo(n.shaftMistTimes / (4 * Math.PI), 12);
+    const of = (times: number) => {
+      const other = { ...look, inside: { ...n, shaftMistTimes: times } };
+      return new InsideAir({ look: other, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(room.id, room.bounds, ctx).uniforms;
+    };
+    const one = of(1);
+    const three = of(3);
+    expect(roomShafts.length).toBeGreaterThan(0);
+    roomShafts.forEach((_s, i) => {
+      for (let k = 0; k < 3; k += 1) expect(three.uLight.value[i].toArray()[k]).toBeCloseTo(3 * one.uLight.value[i].toArray()[k], 12);
+    });
+    expect(three.uAmbient.value.toArray()).toEqual(one.uAmbient.value.toArray());
+    expect(three.uMist.value.toArray()).toEqual(one.uMist.value.toArray());
+    // No gain leaves no beam in the mist.
+    for (const v of of(0).uLight.value) expect(v.toArray()).toEqual([0, 0, 0]);
+  });
+
+  it('is handed the sample: its picture and depth, its size, its time, its share of the dither and the eye', () => {
+    const air = airOf();
+    const u = air.passOf(room.id, room.bounds, ctx).uniforms;
+    expect(u.tColor.value).toBe(texture);
+    expect(u.tDepth.value).toBe(depthTexture);
+    expect(u.uResolution.value.toArray()).toEqual([640, 360]);
+    expect(u.uTime.value).toBe(7);
+    expect(u.uDither.value).toBe(0.25);
+    expect(u.uCamPos.value.toArray()).toEqual(middle(room));
+    const want = new THREE.Matrix4().copy(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
+    expect(u.uInvViewProj.value.elements).toEqual(want.elements);
+    // One pass for a room, made once; another room has its own.
+    expect(air.passOf(room.id, room.bounds, ctx)).toBe(air.passOf(room.id, room.bounds, ctx));
+    expect(air.passOf('another room', room.bounds, ctx)).not.toBe(air.passOf(room.id, room.bounds, ctx));
+  });
+
+  it('has the carried light glow in the mist round the flame: by the flame\'s colour and its strength inside, the fog\'s share and the glow\'s size and reach', () => {
+    const l = look.lantern;
+    // Nobody carries a light: no glow.
+    const air = airOf();
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
+    expect(lampGlowOf(look, false)).toEqual([0, 0, 0]);
+    // A light is carried: the pass has its place and what it gives the mist.
+    const at: [number, number, number] = [middle(room)[0] + 0.5, middle(room)[1] - 0.25, middle(room)[2] - 1];
+    air.setLantern(at);
+    const u = air.passOf(room.id, room.bounds, ctx).uniforms;
+    expect(u.uLampPos.value.toArray()).toEqual(at);
+    expect(l.strength * n.lanternTimes * l.fogScatter).toBeGreaterThan(0);
+    for (let k = 0; k < 3; k += 1) expect(u.uLampColor.value.toArray()[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimes * l.fogScatter, 12);
+    expect(u.uLamp.value.toArray()).toEqual([l.nearM, l.reachM]);
+    // In the mist of a room that has a number of its own (inside.lanternTimesByArea) the glow goes by that number.
+    const dim = Object.keys(n.lanternTimesByArea)[0];
+    expect(dim).toBeDefined();
+    expect(dim).not.toBe(room.id);
+    expect(n.lanternTimesByArea[dim]).not.toBe(n.lanternTimes);
+    const dimmed = air.passOf(dim, room.bounds, ctx).uniforms.uLampColor.value.toArray();
+    for (let k = 0; k < 3; k += 1) expect(dimmed[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimesByArea[dim] * l.fogScatter, 12);
+    // It is put down again: the glow goes.
+    air.setLantern(null);
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
+    // The sum stands in the pass, ended by the room's walls and by what the eyes meet, in the mist at the flame's height.
+    const text = airFrag(12, 1);
+    expect(text).toContain('float farT = min(tOut, along + uLamp.y);');
+    expect(text).toContain('float nearT = max(tIn, along - uLamp.y);');
+    expect(text).toContain('float lampDens = uMist.x + uMist.y * exp(-max(uLampPos.y - uMist.w, 0.0) / uMist.z);');
+    expect(text).toContain('L += uLampColor * (0.0795775 * lampDens * max(atan((farT - along) / aside) - atan((nearT - along) / aside), 0.0) / aside);');
+  });
+
+  it('takes the fog\'s own steps for the tier, and keeps its bytes where the steps are the same', () => {
+    const air = airOf();
+    const pass = air.passOf(room.id, room.bounds, ctx);
+    const first = pass.fragmentShader;
+    air.setSteps(marchStepsOf(look.fog));
+    expect(pass.fragmentShader).toBe(first);
+    const other = Object.keys(look.fog.marchStepsByTier).map((t) => marchStepsOf(look.fog, t)).find((s) => s !== marchStepsOf(look.fog))!;
+    air.setSteps(other);
+    expect(pass.fragmentShader).toBe(airFrag(other, roomShafts.length));
+    expect(pass.fragmentShader).not.toBe(first);
+  });
+});
+
+describe('the dust in a shaft', () => {
+  const box = { min: [-3, 0, -2] as [number, number, number], max: [3, 6, 2] as [number, number, number] };
+
+  it('drifts in the box its shaft fills on the way to where it leaves the room', () => {
+    const dustBox = dustBoxOf(down, box, softM);
+    // From the opening's place down to the floor of the room.
+    expect(dustBox.max[1]).toBe(down.through[1]);
+    expect(dustBox.min[1]).toBe(box.min[1]);
+    // As wide as the hole and its soft edge where the light comes in, and wider at the floor by the spread from the light's place.
+    const spread = (down.fromM + (down.through[1] - box.min[1])) / down.fromM;
+    expect(dustBox.max[0]).toBeCloseTo((down.opening!.size[0] / 2 + softM) * spread, 12);
+    expect(dustBox.min[0]).toBeCloseTo(-(down.opening!.size[0] / 2 + softM) * spread, 12);
+    expect(dustBox.max[2]).toBeCloseTo((down.opening!.size[2] / 2 + softM) * spread, 12);
+    // It never leaves the room.
+    const narrow = dustBoxOf(down, { min: [-0.5, 0, -2], max: [0.5, 6, 2] }, softM);
+    expect([narrow.min[0], narrow.max[0]]).toEqual([-0.5, 0.5]);
+  });
+
+  it('is as many specks as the look file has to a cubic metre of that box, laid by the seed and the shaft\'s name alone', () => {
+    const dustBox = dustBoxOf(down, box, softM);
+    const size = [0, 1, 2].map((i) => dustBox.max[i] - dustBox.min[i]);
+    const places = specksOf(config.seed, down, dustBox, look.dust.perCubicM);
+    expect(places.length).toBe(3 * Math.round(size[0] * size[1] * size[2] * look.dust.perCubicM));
+    expect(places.length).toBeGreaterThan(0);
+    for (let i = 0; i < places.length; i += 1) {
+      expect(places[i]).toBeGreaterThanOrEqual(0);
+      expect(places[i]).toBeLessThan(size[i % 3]);
+    }
+    expect(specksOf(config.seed, down, dustBox, look.dust.perCubicM)).toEqual(places);
+    expect(specksOf(config.seed + 1, down, dustBox, look.dust.perCubicM)).not.toEqual(places);
+    expect(specksOf(config.seed, { ...down, name: 'another hole of this test' }, dustBox, look.dust.perCubicM)).not.toEqual(places);
+    expect(specksOf(config.seed, down, dustBox, 2 * look.dust.perCubicM).length).toBeGreaterThan(places.length);
+  });
+
+  it('is one cloud for each shaft of the room, added over the picture and writing no depth, sized for the sample', () => {
+    const air = airOf();
+    const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
+    camera.updateProjectionMatrix();
+    const ctx = { camera, sample: { dither: 0 }, time: 3, width: 640, height: 360, diagnostic: null } as unknown as SampleContext;
+    const dust = air.dustOf(room.id, room.bounds, ctx);
+    const clouds = dust.children as THREE.Points[];
+    const want = roomShafts.filter((s) => specksOf(config.seed, s, dustBoxOf(s, room.bounds, n.shaftEdgeSoftM), look.dust.perCubicM).length > 0);
+    expect(clouds.length).toBe(want.length);
+    expect(clouds.length).toBeGreaterThan(0);
+    clouds.forEach((cloud, i) => {
+      const m = cloud.material as THREE.ShaderMaterial;
+      expect(cloud.isPoints).toBe(true);
+      expect(cloud.frustumCulled).toBe(false);
+      expect(m.blending).toBe(THREE.AdditiveBlending);
+      expect(m.depthWrite).toBe(false);
+      expect(m.depthTest).toBe(true);
+      expect(m.uniforms.uTime.value).toBe(3);
+      expect(m.uniforms.uSizeM.value).toBe(look.dust.sizeM);
+      expect(m.uniforms.uPxPerM.value).toBeCloseTo(360 * camera.projectionMatrix.elements[5] / 2, 12);
+      for (let k = 0; k < 3; k += 1) expect(m.uniforms.uColour.value.toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * want[i].tint[k] * look.dust.brightness / Math.PI, 12);
+      const dustBox = dustBoxOf(want[i], room.bounds, n.shaftEdgeSoftM);
+      expect(m.uniforms.uBoxMin.value.toArray()).toEqual(dustBox.min);
+      expect((cloud.geometry.getAttribute('position') as THREE.BufferAttribute).array).toEqual(specksOf(config.seed, want[i], dustBox, look.dust.perCubicM));
+    });
+    expect(air.dustOf(room.id, room.bounds, ctx)).toBe(dust);
+  });
+});
+
+describe('a sample of a room and its air', () => {
+  const draw = (diagnostic: string | null) => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    hook.setPicture(eyesAt(middle(room)));
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    const texture = new THREE.Texture();
+    const depthTexture = new THREE.Texture();
+    const dustSeen: number[] = [];
+    const last: (THREE.RawShaderMaterial | undefined)[] = [];
+    const renderer = {
+      setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined,
+      render: (s: THREE.Object3D) => {
+        let clouds = 0;
+        s.traverse((o) => { if ((o as THREE.Points).isPoints) clouds += 1; });
+        dustSeen.push(clouds);
+      },
+    };
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture, depthTexture }, sample: { dither: 0 }, time: 0, width: 4, height: 2, diagnostic, lightGroup: null, accumulate: (m?: THREE.RawShaderMaterial) => last.push(m) } as unknown as SampleContext;
+    hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(room)) });
+    return { hook, group, dustSeen, last, texture, depthTexture };
+  };
+
+  it('has the dust in the scene while the clean picture is drawn and the mist as its last pass, and leaves the scene as it was', () => {
+    const { group, dustSeen, last, texture, depthTexture } = draw(null);
+    expect(dustSeen.length).toBe(1);
+    expect(dustSeen[0]).toBeGreaterThan(0);
+    expect(last.length).toBe(1);
+    const pass = last[0]!;
+    expect(pass.fragmentShader).toBe(airFrag(marchStepsOf(look.fog), roomShafts.length));
+    expect(pass.uniforms.tColor.value).toBe(texture);
+    expect(pass.uniforms.tDepth.value).toBe(depthTexture);
+    expect(group.children.length).toBe(0);
+  });
+
+  it('hands the mist the place of the light the tick\'s picture carries', () => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    const at = [middle(room)[0], middle(room)[1] - 0.3, middle(room)[2] - 0.5];
+    hook.setPicture({ ...eyesAt(middle(room)), carriedLight: at } as never);
+    const last: (THREE.RawShaderMaterial | undefined)[] = [];
+    const camera = new THREE.PerspectiveCamera();
+    const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2, diagnostic: null, lightGroup: null, accumulate: (m?: THREE.RawShaderMaterial) => last.push(m) } as unknown as SampleContext;
+    hook.drawSample(ctx, { group: new THREE.Scene(), camera, picture: eyesAt(middle(room)) });
+    expect(last[0]!.uniforms.uLampPos.value.toArray()).toEqual(at);
+    expect(last[0]!.uniforms.uLampColor.value.toArray()).toEqual(lampGlowOf(look, true));
+    // The next tick's picture carries none: the glow goes.
+    hook.setPicture(eyesAt(middle(room)));
+    hook.drawSample(ctx, { group: new THREE.Scene(), camera, picture: eyesAt(middle(room)) });
+    expect(last[1]!.uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
+  });
+
+  it('gives a diagnostic view of a room neither the dust nor the mist', () => {
+    const { group, dustSeen, last } = draw(LIGHT_VIEW);
+    expect(dustSeen).toEqual([0]);
+    expect(last).toEqual([undefined]);
+    expect(group.children.length).toBe(0);
+  });
+
+  it('marches the tier\'s own steps inside, as the fog does outside', () => {
+    const { hook } = draw(null);
+    const tier = Object.keys(config.tiers).find((t) => marchStepsOf(look.fog, t) !== marchStepsOf(look.fog))!;
+    hook.beginFrame({} as never, 0, 1, tier);
+    const last: (THREE.RawShaderMaterial | undefined)[] = [];
+    const camera = new THREE.PerspectiveCamera();
+    const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2, diagnostic: null, lightGroup: null, accumulate: (m?: THREE.RawShaderMaterial) => last.push(m) } as unknown as SampleContext;
+    hook.drawSample(ctx, { group: new THREE.Scene(), camera, picture: eyesAt(middle(room)) });
+    expect(last[0]!.fragmentShader).toBe(airFrag(marchStepsOf(look.fog, tier), roomShafts.length));
+  });
+});
