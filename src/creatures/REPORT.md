@@ -1,6 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:37 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:41 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:41 AM MT, Dec 5: two trials more of the alligator's head on the bake branch (the mouth's line, the teeth); as it stands at my limit
+
+**Working takes 19 and 20, on the bake branch alone, each a commit of `proportions.json` alone, each one bake and one clay look beside T-F, opened by me.**
+- Take 19 (`48f69267`, committed 10:38 AM MT): the wave of the mouth's line half as tall (`jaw.mouthWave.tall01` 0.26 to 0.13). Seen: the line no longer bows up toward the snout as a grin; it runs nearly straight, as the sheet's does. The two pale teeth hardly show with it.
+- Take 20 (`c1357366`, committed 10:40 AM MT): the teeth as a row of small teeth (`teeth` 14 to 20, `toothGaps01` 0.35 to 0.15, `toothTall01` 0.06 to 0.05). Seen: a row of small pale teeth along the line, as T-F has it. MEASURED from the bake: 13,745 points (13,605 on the rig), 1,350,192 bytes (1,337,088); at the float the eyes' top 30 mm over the water, the teeth and the jaw wholly under, as before.
+- Takes 18 to 20 hold together on the bake branch (the eyes lower, the line straighter, the row of teeth). None is on the rig: the rig stays at take 16 (`299e5a85`, green by its four). Laying take 20 needs the record and the model's tests moved to its counts and a four of its own; that is the next step when the limit is renewed.
+
+**The three largest gaps of the alligator's head beside T-F after take 20 (STATED, by my eye):** the brow is a smooth dark hump with a streak of moss green where the sheet's is a low knobbly ridge; the creases of the hide read pale where the sheet's are dark; the head is shorter and deeper at the snout than the sheet's long low one, with a grey lower jaw where the sheet's is tan.
+
+**Looks kept as copies for my next mail** (under `out/work/creatures/sent/`, JPEG quality 90, 1,600 px or under): `alligator-eye-take-18-eyes-lower-on-the-brow-clay-the-head-beside-T-F.jpg`, `alligator-head-take-19-eyes-lower-mouth-line-straighter-clay-the-head-beside-T-F.jpg`, `alligator-head-take-20-eyes-lower-mouth-line-straighter-a-row-of-small-teeth-clay-the-head-beside-T-F.jpg` and the same take's whole body.
+
+**As it stands at my limit of 11:10 AM MT:** green by my four: `299e5a85` (mailed 10:35 AM MT, named to tools_builder). Red: nothing. Open: the asks of that mail (three materials; the place of S08's still), take 20 onto the rig, the three gaps above, the spider's fore body and leg segments. This entry is text, and the four have not run on the commit that holds it.
 
 ## 10:37 AM MT, Dec 5: the four on `299e5a85` whole green; mailed at 10:35 AM MT; a trial of the eyes lower on the brow (bake branch alone)
 
