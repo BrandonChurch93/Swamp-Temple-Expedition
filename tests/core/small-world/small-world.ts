@@ -33,12 +33,15 @@ export interface Reading {
  * What the word `reading` may ask for beyond the two lines. `fade`: the upper line says how long it has stood (it
  * comes at tick 0) and the lower one in how many ticks it is gone (at tick READING_GONE_AT). `beside`: two small
  * things stand before the lower line: a post READING_POST_BEFORE_M before its left part, nearer than an arm, and a
- * wall READING_WALL_BEFORE_M before its right part, further than an arm.
+ * wall READING_WALL_BEFORE_M before its right part, further than an arm. Each number is a length along the line from
+ * the eyes to that part of the words. The drawer measures an arm along the view, and that line slants down and to the
+ * side, so the wall's number stands well over the longest arm of the config (0.9 m): at 0.95 the wall was 0.90 m
+ * before the words along the view, and the words were drawn over it.
  */
 export const READING_ASK = { fade: 'fade', beside: 'beside' } as const;
 export const READING_GONE_AT = 120;
 export const READING_POST_BEFORE_M = 0.3;
-export const READING_WALL_BEFORE_M = 0.95;
+export const READING_WALL_BEFORE_M = 1.2;
 /** How far to the side of the line's middle the post and the wall stand at the line's own distance, in metres, and how wide and high each is seen there. */
 export const READING_BESIDE = { postX: -0.2, wallX: 0.2, wideM: 0.12, highM: 0.2 } as const;
 
