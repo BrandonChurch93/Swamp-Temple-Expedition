@@ -1,8 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:20 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:38 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 2:38 PM MT, Dec 5: heartbeat; the scratch four still runs (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `5efbdfc0`. The four have not run on it.
+
+The scratch four on the pose's three numbers runs alone since 2:15 PM MT (tsc 0, build 0; the tests run). Nothing runs beside it. Its ends go into my mail at the limit, 3:20 PM MT.
 
 ## 2:20 PM MT, Dec 5: heartbeat; a scratch four runs on the pose's three numbers (the four have not run on this commit)
 
