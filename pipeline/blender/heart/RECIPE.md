@@ -229,3 +229,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take19Note`): `gnarl01` 0.28, `gnarlScaleM` 0.3; on `agent/scenes-far-bake` at `3527c95e`.
 - `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
+
+## The wall's moss and roots, take 5 (Dec 4, 2026, 11:41 PM MT)
+
+- Shapes only (`wallGrowth.roots`, with the `take5Note`): `radiusM` [0.02, 0.055], `windM` 0.45, `fork` count [0, 2], `radius01` 0.5, `driftM` [0.15, 0.6], `lengthM` [0.4, 1.6]; on `agent/scenes-far-bake` at `14a620e1`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 34,458 triangles (the smaller set 12,024); 33 roots, 35 forks, 638 pads, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.

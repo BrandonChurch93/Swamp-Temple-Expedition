@@ -242,9 +242,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 13320,
-   "bytes": 782584,
-   "sha256": "835daa0e5d90a757ae32aaaad2cc2734bbcb3a39290c164240ad6ee7a6e4f77a"
+   "triangles": 12024,
+   "bytes": 704696,
+   "sha256": "5914169f1e31bdfdb9dda2107878a72ba0b57fbe81d0bbeadc7547d2955b30e0"
   },
   {
    "part": "heart.passage-landing",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 149864,
+ "triangles": 148568,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1345,14 +1345,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -5.4195,
-    -0.999,
-    -51.9556
+    -5.4187,
+    -0.9976,
+    -51.9543
    ],
    "max": [
     5.2399,
     2.3247,
-    -43.6601
+    -43.6972
    ]
   },
   {
@@ -1509,8 +1509,8 @@
    "walls": 11,
    "roots": 33,
    "pads": 638,
-   "longestM": 3.73,
-   "forks": 63
+   "longestM": 3.88,
+   "forks": 35
   },
   "claspRoots": {
    "Pier with roots, near right": {
