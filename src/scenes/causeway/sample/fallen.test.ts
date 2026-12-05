@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, fallenFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -67,6 +67,33 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(faultsOfTable()).toEqual([]);
     const sample = sampleHeadSolid(sources);
     expect(fallenHeadSolids(sources).map((s) => s.name).sort()).toEqual(area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0).map((s) => s.name).sort());
+  });
+
+  it('keeps the fringe of a fallen head that bears one: its record says the data\'s rods, a band\'s break of the data\'s share at most and the data\'s few bites; told from a record with the whole break, from one without its count of bites, from one with other rods, and from a head without a fringe that says one', () => {
+    const rodsOf = (name: string): number => numberOf<number[]>('fallenFringeEach')[solidOf(area, name).centre[0] < WAY ? 0 : 1];
+    const band = numberOf<{ breakShare: number; bandChips: number[] }>('fallenFringeBand');
+    const breakM = numberOf<number[]>('bandBreak')[2];
+    const keep = { breakShare: band.breakShare, bites: band.bandChips[0] };
+    const faultsOf = (table = fallen): string[] => fringeBandFaults(table, rodsOf, breakM, keep);
+    expect(faultsOf()).toEqual([]);
+    const bearing = names.filter((name) => rodsOf(name) > 0);
+    const plain = names.filter((name) => rodsOf(name) === 0);
+    expect(bearing.length).toBeGreaterThan(0);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(band.breakShare).toBeLessThan(1);
+    expect(band.bandChips[0]).toBeLessThan(numberOf<number[]>('bandChips')[0]);
+    let c = fresh();
+    c[bearing[0]].tiers[TIERS[0]].variant!.bandBreakM = breakM;
+    expect(has(faultsOf(c), /bites the fringe off/)).toBe(true);
+    c = fresh();
+    delete c[bearing[0]].tiers[TIERS[0]].variant!.bandBites;
+    expect(has(faultsOf(c), /bites out of the band's edge/)).toBe(true);
+    c = fresh();
+    c[bearing[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]) + 1;
+    expect(has(faultsOf(c), /rods of a fringe/)).toBe(true);
+    c = fresh();
+    c[plain[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]);
+    expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
   });
 
   it('is told from a table with a head left out, a thing that is no fallen head, a tier missing, a record of another head, a head of another height, too many triangles, and two heads that are copies', () => {

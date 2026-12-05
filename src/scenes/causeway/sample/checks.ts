@@ -692,7 +692,40 @@ export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid,
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
+}
+
+/**
+ * What is wrong with the band of the fallen heads that bear a fringe (the data's `fallenFringeBand`, take 15: the
+ * band's break and the bites out of its lower edge are cut after the fringe is laid and bit it off whole, so
+ * such a head keeps a share of the break and bites of its own). `rodsOf` gives the data's count of rods for a
+ * head by its name; `breakM` is the break's size on every other head; `keep` the data's share and its count of
+ * bites. Nothing where every tier's record of a head with a fringe says the data's rods, a break of the share
+ * at most and the data's bites, and no record of a head without a fringe says a fringe's band.
+ */
+export function fringeBandFaults(
+  fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>,
+  rodsOf: (name: string) => number,
+  breakM: number,
+  keep: { breakShare: number; bites: number },
+): string[] {
+  const faults: string[] = [];
+  const most = breakM * keep.breakShare;
+  for (const [name, head] of Object.entries(fallen)) {
+    const rods = rodsOf(name);
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      if (rods > 0) {
+        if (v.fringeRods !== rods) faults.push(`"${name}" at ${tier}: the record says ${v.fringeRods ?? 'no'} rods of a fringe, the data ${rods}.`);
+        if (v.bandBreakM === undefined || v.bandBreakM > most + 1e-3) faults.push(`"${name}" at ${tier}: the band's break is ${v.bandBreakM ?? 'not said'} m, over ${most.toFixed(3)} m: it bites the fringe off.`);
+        if (v.bandBites !== keep.bites) faults.push(`"${name}" at ${tier}: ${v.bandBites ?? 'no count of'} bites out of the band's edge, the data has ${keep.bites} for a head with a fringe.`);
+      } else if (v.fringeRods || v.bandBites !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record says a fringe's band, the data gives this head no fringe.`);
+      }
+    }
+  }
+  return faults;
 }
 
 /**
