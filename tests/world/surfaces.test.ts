@@ -293,6 +293,15 @@ describe('a surface of the look', () => {
     for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
     expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
     expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
+    // Torn white water with light in it (the lead's note n3030 of Dec 5, point 4d): the daylight behind it comes
+    // through it toward the eyes, though nothing is seen through it; it scatters the light and is no mirror; its
+    // brown is pale, paler than the wall it bursts from.
+    expect(torrent.through01).toBeGreaterThanOrEqual(0.3);
+    expect(torrent.through01).toBeLessThanOrEqual(0.6);
+    expect(torrent.clear01).toBe(0);
+    expect(torrent.roughness01).toBeGreaterThanOrEqual(0.2);
+    expect(Math.max(...torrent.colour)).toBeGreaterThan(0.3);
+    for (let i = 0; i < 3; i += 1) expect(torrent.colour[i]).toBeGreaterThan(wall.colour[i]);
   });
 
   it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
