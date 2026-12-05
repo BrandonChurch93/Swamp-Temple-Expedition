@@ -1,6 +1,6 @@
 # The walk's report
 
-Written by walk_builder for the lead. Dec 4, 2026, 5:34 PM MT, on `agent/walk`. The newest report replaces the one before it; the walk's standing words are in `HANDING-IN.md` and `WALK.md`. The report of note n2510 (the whole test's time, the step's first mend, check 71) is this file as `d43851c1` holds it.
+Written by walk_builder for the lead. Dec 4, 2026, 6:05 PM MT, on `agent/walk`. The newest report replaces the one before it; the walk's standing words are in `HANDING-IN.md` and `WALK.md`. The report of note n2510 (the whole test's time, the step's first mend, check 71) is this file as `d43851c1` holds it.
 
 ## Notes n2560, n2580, n2590 and n2600
 
@@ -145,4 +145,8 @@ Beside the five, not counted:
 - The marks of the escape's two: creatures_builder adds the test; its question of 5:16 PM MT was answered at 5:17 PM MT with copies of the probe and what it printed.
 - n2590, point 5, the five places: mailed at 5:28 PM MT and written above.
 - E15's plan stays stopped; nothing of it is taken up or planned.
-- No four has run on a head after `f1691e6a` (check 73) at this writing. On this commit, each alone: `npx tsc --noEmit` exit 0; five files of the walk's tests (`picks`, `cues`, `copy`, `unread`, `timing`: 48 passed); the take's probe. The walk's whole suite runs next, inside the four (check 74).
+- The four, alone, on `1de7fdac` (check 74): green. MEASURED, 5:35:00 to 6:04:37 PM MT, nothing edited and nothing run beside it; logs `out/work/logs/check74/`; mailed to the lead and tools_builder at 6:04 PM MT.
+  - `npm run build`: exit 0.
+  - `npm test`: Test Files 199 passed (199); Tests 2,134 passed | 1 expected fail | 2 skipped (2,137); Duration 1,699.21 s (import 295.01 s, tests 4,749.37 s).
+  - `npm run determinism`: PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as checks 71 and 73.
+  - `npx tsc --noEmit`: exit 0, 0 bytes.
