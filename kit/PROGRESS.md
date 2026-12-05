@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
-- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
+- Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`; the performer's lantern while he reads.
 - Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -224,7 +224,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2561/`: Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Judged View at the Rough Tier beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Middle Part at Its Own Size, Rough Tier, Its Builder Says, Working Frame, Unreviewed - 1480x600.
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2563/`: Swamp Temple Expedition - Drawn Reach, a Trial, the Landing from the Walker's Eyes at Tick 1340, Before beside with the Reach, Film Tier, Its Builder Says, Working Frame, Unreviewed - 3224x900.
 - Dec 4, 2026, 11:33 PM MT, for that minute's status: 24 working looks from seven builders, given unopened as copies; names in `out/work/share/s2591/shared.txt`; their faults not yet named by the lead.
-- Dec 5, 2026, 1:06 AM MT, for that minute's status: 43 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
+- Dec 5, 2026, 1:20 AM MT, for that minute's status: 46 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
 
 ## Clock
 
@@ -2163,6 +2163,8 @@ none
 - Dec 5, 2026, 1:12 AM MT: compaction, the two-hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: mails logged, notes sent, pictures given, two commits, a status made; side UNKNOWN.
 - Dec 5, 2026, 1:12 AM MT: `hero_second_builder` (1:06 AM MT): `b6315f72` green by its files, not by one whole run; its four on `7c50cd16` runs alone; no ask.
 - Dec 5, 2026, 1:12 AM MT: `perform_builder` (1:08 AM MT): head `1b715e91`, ten reds, others'; the take moved, sum `b6557987`; asks: the lantern while he reads; three pictures.
+- Dec 5, 2026, 1:18 AM MT: compaction, the two-hundred-and-sixty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: last ritual run, a mail kept raw, two mails logged, a commit; side UNKNOWN.
+- Dec 5, 2026, 1:20 AM MT: Three pictures of the mail of perform (1:08 AM MT) given to Brandon unopened, as copies.
 
 ## From planning (Dec 1, 2026)
 
