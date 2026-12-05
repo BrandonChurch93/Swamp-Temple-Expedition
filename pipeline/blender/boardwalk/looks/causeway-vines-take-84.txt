@@ -1,0 +1,12 @@
+The causeway's thick vines, take 84, two pairs beside S04 (left: the approved picture; right: the still at the film tier), unmarked.
+Written Dec 4, 2026, 11:41 PM MT (clock). Nothing here is called finished: his eye judges.
+
+causeway-test-S04-and-vines-take-84-film.jpg (the judged view, views.causeway.test)
+- Seen: a band of leaves closes the top of the view over the vines, from the head on the left to the block on the right; the stems come down out of it, some crossing.
+- Differs from the picture: the stems are bright red-brown and many; the picture's vines are dark, few and thin, in long loose bows. All about the vines is plain grey solids.
+- Mend next: stems darker (the look's own row once main has it; until then their skin read deeper), softer bends at the solid's top (take 85, written, not run).
+
+causeway-walkers-eyes-under-the-vines-S04-and-take-84-film.jpg (a working view, units.boardwalk.build.workingViews["causeway.vines.up"]; no judged view)
+- Seen: leaves over the whole view, lit yellow-green; the stems rise into them; no level underside of a mass any more.
+- Differs from the picture: the stems read as flat bright bands with sharp bends where they come down to the solid's top; a few dark flat faces of the masses show at the top left and at the right.
+- Mend next: as above; then the masses' dark faces (more sprigs before them).
