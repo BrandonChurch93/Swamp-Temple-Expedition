@@ -113,7 +113,7 @@ Written 1:31 AM MT, Dec 5, from the clock.
    MB; free memory  MB with no run going.
 - The heartbeat: no push between 12:48 AM and the push of this text; the deciding run went alone in that time
   (no commit, merge or checkout while one goes), as in the layings before.
-- On `main` at 1:32 AM MT (`a3ffc093`), MEASURED by git: none of `a54b4aad`, `d1d44a10`, `dec63a53` yet.
+- On `main` at 1:31 AM MT (`a3ffc093`), MEASURED by git: none of `a54b4aad`, `d1d44a10`, `dec63a53` yet.
 - Green heads named to me AFTER this laying started (12:48:40 AM MT); by n2840, point 3, they wait for the next
   batch: look `4bbd5281` (12:58 AM; it replaces `398c6a3e` and holds the landing's mist mend,
   `fog.byArea.<id>.sunScatter`), near `3a0ef8a6` (1:22 AM; holds `ca6a6fd4`), far `e2137be0` (1:30 AM).
