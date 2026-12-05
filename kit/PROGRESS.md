@@ -893,7 +893,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 530 MB free (MEASURED Dec 5, 12:12 AM MT), under `work.freeDiskGb`; the lead's to cure.
+- Disk: 469 MB free (MEASURED Dec 5, 12:49 AM MT), under `work.freeDiskGb`; the lead's to cure.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -936,9 +936,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 2:01 AM MT, Dec 5 | `agent/core` | Notes n2650 to n2890: the soft shadow with a hands head; the drawer's greys test; samples: the lead's look | `2c4b93e4` for the pair; `a1835840` under its five |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 2:01 AM MT, Dec 5 | `agent/walk` | Notes n2650 to n2880: the side room as S11; the flooded room, its right wall's two heads | `1d597869` green; `5a668652` on `agent/walk-rooms` under its four |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 2:01 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2840: batch 34 laid twice; next the pair, then batches 35 and 36 | `d1d44a10` green by its five: the lead's check, then main |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 2:01 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2840: lays batch 35 from five green heads; then batch 36 | `dec63a53` green by its five, holds the pair: the lead's check, then main |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `ca6a6fd4` green on `agent/scenes-near-logrun`, named to tools; `475e990d` under its four |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `ca6a6fd4` green on `agent/scenes-near-logrun`, in batch 35; `475e990d`: a void four, run again whole |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `9e588165` green, named to tools; head `0b75b579`, no four yet |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2860: the reach trial eased in; the disc's stone; the idol | `33f348cc` or `8c15fe69` for the pair: tools' call |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `d695d957` green on its second run, offered for a laying |
@@ -2150,6 +2150,9 @@ none
 - Dec 5, 2026, 12:43 AM MT: compaction, the two-hundred-and-sixty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: seven notes sent, sixteen pictures given, a commit, a status made; side UNKNOWN.
 - Dec 5, 2026, 12:43 AM MT: `creatures_builder` (12:36 AM MT): `d695d957` stays offered; tip `11424bb8`, no four; working takes off the rig; slip 96 named; three asks; five pictures.
 - Dec 5, 2026, 12:43 AM MT: `scenes_far_builder` (12:39 AM MT): `9e588165` green, named to tools; head `0b75b579`, no four yet: the gate's growth take 4, the heart's pier roots take 3; no ask; two pictures.
+- Dec 5, 2026, 12:51 AM MT: compaction, the two-hundred-and-sixty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: last ritual run, two mails logged, a note written, a commit; side UNKNOWN.
+- Dec 5, 2026, 12:51 AM MT: `scenes_near_builder` (12:42 AM MT): `475e990d` not green: one test lost its graphics context, passes alone; asks if that counts; slip 48 named.
+- Dec 5, 2026, 12:51 AM MT: `tools_builder` (12:46 AM MT): the pair green by its five; head to merge `dec63a53` on `agent/tools-batch34`, holds `d1d44a10`; batch 35 begun.
 
 ## From planning (Dec 1, 2026)
 
