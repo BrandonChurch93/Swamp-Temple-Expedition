@@ -71,8 +71,8 @@
    "materials": [
     "lantern-tin"
    ],
-   "triangles": 1332,
-   "bytes": 72748
+   "triangles": 1552,
+   "bytes": 88184
   },
   {
    "thing": "disc",
@@ -254,6 +254,11 @@
   },
   "post-hook.glb": {
    "lantern-tin": {
+    "colour": "post-hook-iron.colour.png",
+    "sizePx": 256,
+    "bytes": {
+     "colour": 35698
+    },
     "of": "postHook"
    }
   },
