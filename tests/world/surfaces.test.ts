@@ -610,6 +610,42 @@ describe('a surface of the look', () => {
     expect(door.clear01).toBe(0);
   });
 
+  it('gives the roots over the gate a bark of their own: dark warm brown and wet, never the stone\'s colour, apart from the pale bark of the temple tree (the lead\'s note n3030 of Dec 5, point 4a)', () => {
+    const bark = look.surfaces.byName['gate-root-bark'];
+    const pale = look.surfaces.byName['pale-root-bark-of-the-temple-tree'];
+    const front = look.surfaces.byName['gate-front-stone'];
+    expect(names).toContain('gate-root-bark');
+    expect(surfaceMaterial('gate-root-bark', look, facts, 'attribute').name).toBe('gate-root-bark');
+    expect(bark).not.toBe(pale);
+    // Dark: darker than the pale bark and than the front's stone in each of its three parts.
+    for (let i = 0; i < 3; i += 1) {
+      expect(bark.colour[i]).toBeLessThan(pale.colour[i]);
+      expect(bark.colour[i]).toBeLessThan(front.colour[i]);
+      expect(bark.darkColour[i]).toBeLessThan(bark.colour[i]);
+    }
+    // Never the stone's colour: a brown, its red well over its blue, where the stone's three parts lie near each other.
+    const spread = (c: readonly number[]) => Math.min(...c) / Math.max(...c);
+    expect(spread(bark.colour)).toBeLessThan(0.5);
+    expect(spread(front.colour)).toBeGreaterThan(0.7);
+    expect(bark.colour[0]).toBeGreaterThan(bark.colour[1]);
+    expect(bark.colour[1]).toBeGreaterThan(bark.colour[2]);
+    // Wet: smoother than the pale bark, and still bark, far from a mirror; next to no pale lichen on it.
+    expect(bark.roughness01).toBeLessThan(pale.roughness01);
+    expect(bark.roughness01).toBeGreaterThanOrEqual(0.5);
+    expect(bark.wetGloss01).toBe(1);
+    expect(bark.lichen01).toBeLessThan(0.1);
+    expect(bark.lichen01).toBeLessThan(pale.lichen01);
+    // Wood: no metal, no light of its own, none through it; it stands still in the world.
+    expect(bark.metal01).toBe(0);
+    expect(bark.glow).toBe(0);
+    expect(bark.through01).toBe(0);
+    expect(bark.clear01).toBe(0);
+    expect(bark.carried01).toBe(0);
+    // The pale bark stays pale and lichened: the tree of the heart and the hall's roots are not moved by this row.
+    expect(spread(pale.colour)).toBeGreaterThan(0.7);
+    expect(pale.lichen01).toBeGreaterThan(0.3);
+  });
+
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
     // The name is the build's, as the mushrooms' built files carry it.
     const pale = look.surfaces.byName['pale-fungus'];
@@ -1521,5 +1557,52 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     const makes = text.match(/surfaceMaterial\([^\n]*/g) ?? [];
     expect(makes.length).toBeGreaterThan(0);
     for (const line of makes) expect(line).toContain('side: this.facts.side, sideOn: this.sideOn');
+  });
+
+  it('falls on the gate\'s front from the right and before it: the door, the lintel, the wall above it and the right side take it, the left side has no row and stays in shade, as S05 has it (the lead\'s note n3030 of Dec 5, point 4a)', () => {
+    const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
+    const door = rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!;
+    expect(door).toBeDefined();
+    const gate = areaOf(door);
+    const front = rows.filter((name) => areaOf(name) === gate);
+    const stone = front.filter((name) => (file[name] as Row).surface === 'gate-front-stone');
+    // The door has one row; the stone of the front has the lintel, the wall over it and a right side, and no left one.
+    expect(front.filter((name) => (file[name] as Row).surface === 'round-door-stone')).toEqual([door]);
+    expect(stone.length).toBeGreaterThan(0);
+    expect(front.length).toBe(stone.length + 1);
+    // Two of them name the lintel: the lintel itself and the wall above it.
+    expect(stone.filter((name) => /lintel/i.test(name)).length).toBe(2);
+    expect(stone.some((name) => /, right$/.test(name))).toBe(true);
+    expect(front.some((name) => /, left$/.test(name))).toBe(false);
+    for (const name of front) {
+      const row = file[name] as Row;
+      const place = places[rows.indexOf(name)];
+      // From the right (+x), from above, and from before the front (+z, toward the walker's way in): the layout's
+      // sun stands behind the temple (its z is under 0), so this light is the one that reaches the front.
+      expect(row.toLight[0], name).toBeGreaterThan(0);
+      expect(row.toLight[1], name).toBeGreaterThan(0);
+      expect(row.toLight[2], name).toBeGreaterThan(0);
+      expect(layout.sun.on_arrival.direction_to_sun[2]).toBeLessThan(0);
+      // A front face of the box (its normal +z) takes the light; a face that looks away from it takes none.
+      expect(place.toLight[2], name).toBeGreaterThan(0.3);
+      // Warm, as the low sun: red over green over blue. No shade is laid with it: the front is dark enough.
+      expect(row.colour[0], name).toBeGreaterThan(row.colour[1]);
+      expect(row.colour[1], name).toBeGreaterThan(row.colour[2]);
+      expect(row.shade01, name).toBe(1);
+      // Weaker than the fallen head's light: the front is a wall in soft warm light, not a face in a shaft.
+      expect(row.strength, name).toBeGreaterThan(0);
+      expect(row.strength, name).toBeLessThan((file[rows[0]] as Row).strength);
+    }
+    // The left side of the front lies in shade: at the middle of each left solid of the gate no place of the front
+    // has any share, and none of the front's places reaches the crossing's fallen head or the other way round.
+    const left = (gate.solids ?? []).filter((solid) => /, left$/.test(solid.name) && solid.name !== door);
+    expect(left.length).toBeGreaterThan(0);
+    const boxes = softPlacesOf(layout, Object.fromEntries(left.map((solid) => [solid.name, 1])));
+    for (const box of boxes) for (const name of front) expect(sideShareAt(places[rows.indexOf(name)], box.at), `${name} at ${box.name}`).toBe(0);
+    const head = places[0];
+    for (const name of front) {
+      expect(sideShareAt(head, places[rows.indexOf(name)].at), name).toBe(0);
+      expect(sideShareAt(places[rows.indexOf(name)], head.at), name).toBe(0);
+    }
   });
 });
