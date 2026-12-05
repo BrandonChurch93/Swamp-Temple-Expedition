@@ -227,7 +227,7 @@
     "eyeBall01": 0.078,
     "eyeSide01": 0.2,
     "eyeUp01": 0.6,
-    "eyeLong": 1.5,
+    "eyeLong": 1.15,
     "lidWide": 1.22,
     "roofWide01": 0.56,
     "roofEase": 1.4,
@@ -750,8 +750,8 @@
       "claw": 2.2,
       "clawNote": "The lead's note of Dec 3, 2026, 11:00 PM MT, point 3 (f): the toes end in pale claws. A claw is a kind of its own from the toe's end on: its tone is the sheet's colour times this, where the leg's is times 0.4. With it legs.clawLong01 0.034 (was 0.022) and legs.clawThick01 0.2 (was 0.12), so that a claw is seen at the sheet's size. The builder's starting numbers, by the pair beside T-F.",
       "tooth": 2.3,
-      "ball": 0.35,
-      "pupil": 0.06,
+      "ball": 0.12,
+      "pupil": 0.02,
       "lid": 1.7
     },
     "dryKinds": [
