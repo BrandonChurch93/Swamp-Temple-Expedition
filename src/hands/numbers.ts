@@ -107,6 +107,22 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
 }
 
 /**
+ * How long the engine takes to let a line of words come and to let it go, in whole ticks: its keys
+ * `engine.wordsFadeInSeconds` and `engine.wordsFadeOutSeconds` (the lead's note n2550, point 1, Dec 4, 2026).
+ * The hands count each line's ticks against them and hold no length of their own: a config that does not hold a
+ * key as a number of seconds, 0 or more, is refused by name.
+ */
+export function fadeTicksOf(world: Pick<World, 'sources' | 'tickSeconds'>): { comes: number; goes: number } {
+  const engine = (world.sources.config as unknown as { engine?: Record<string, unknown> }).engine;
+  const ticks = (key: string): number => {
+    const seconds = engine?.[key];
+    if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) throw new Error(`The hands: \`engine.${key}\` of config/showcase.json is not a number of seconds, 0 or more, and the hands count the ticks of a line of words against it.`);
+    return Math.round(seconds / world.tickSeconds);
+  };
+  return { comes: ticks('wordsFadeInSeconds'), goes: ticks('wordsFadeOutSeconds') };
+}
+
+/**
  * The height of a capital letter of a message: the engine's key `engine.wordsLetterHeightM`, which the reading
  * test of Phase 2 sets (the lead's ruling, Dec 3, 2026, 2:49 AM MT, point 2). The hands put no number of their
  * own in its place: a config that does not hold the key as a length above 0 is refused by name.
