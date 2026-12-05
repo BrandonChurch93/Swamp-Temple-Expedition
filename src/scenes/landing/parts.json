@@ -18,273 +18,402 @@
       "id": "landing.bed-under-the-landing",
       "name": "Bed under the landing",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-bed-under-the-landing.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.landing-platform-of-the-dock",
       "name": "Landing platform of the dock",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-landing-platform-of-the-dock.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.boardwalk-first-run-from-the-platform",
       "name": "Boardwalk, first run from the platform",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-boardwalk-first-run-from-the-platform.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.flat-boat",
       "name": "Flat boat",
-      "method": "The places",
-      "state": "stand-in",
+      "method": "Hero things",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/escape/made/flat-boat-waiting.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/made.ts",
+          "public/models/boardwalk/landing-flat-boat.dressing.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "dcb90899",
+          "path": "pipeline/blender/escape/stone.py"
+        }
       }
     },
     {
       "id": "landing.sunken-plank-beside-the-dock",
       "name": "Sunken plank beside the dock",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-sunken-plank-beside-the-dock.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.pale-roots-under-the-surface-beside-the-dock",
       "name": "Pale roots under the surface beside the dock",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-pale-roots-under-the-surface-beside-the-dock.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern",
       "name": "Near mooring post (machete stuck in its top, iron hook with the lantern)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.dock-post-far-right",
       "name": "Dock post, far right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-dock-post-far-right.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.dock-post-leaning-left",
       "name": "Dock post, leaning, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-dock-post-leaning-left.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.dock-post-far-left",
       "name": "Dock post, far left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-dock-post-far-left.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.dock-post-centre-far",
       "name": "Dock post, centre far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-dock-post-centre-far.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.dock-post-right-far",
       "name": "Dock post, right far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-dock-post-right-far.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.boardwalk-post",
       "name": "Boardwalk post",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-boardwalk-post.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
       "name": "Giant trunk beside the dock (left of the boardwalk)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-left",
       "name": "Trunk, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-left.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-right-of-the-boardwalk",
       "name": "Trunk, right of the boardwalk",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-right-of-the-boardwalk.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-far-right",
       "name": "Trunk, far right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-far-right.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-right-near",
       "name": "Trunk, right near",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-right-near.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-far-left",
       "name": "Trunk, far left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-far-left.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.trunk-left-far",
       "name": "Trunk, left far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-trunk-left-far.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "landing.step-off",
       "name": "The bow of the boat as the step onto the platform (not in the layout: the walk needs it)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-step-off.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     }
   ]

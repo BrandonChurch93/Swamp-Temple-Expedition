@@ -59,9 +59,14 @@ def tile(material, P):
     dv = (np.roll(hv, -1, 0) - np.roll(hv, 1, 0)) / 2 * m / P['tileM'][1] * P['reliefM']
     ln = np.sqrt(du * du + dv * dv + 1); nrm = np.stack([-du / ln, -dv / ln, 1 / ln], axis=2)[::-1]
     files = {'colour': f'{material}.colour.png', 'normal': f'{material}.normal.png', 'height': f'{material}.height.png'}
-    sizes = {'colour': save(np.round(img * 255).astype(np.uint8), files['colour']),
-             'normal': save(np.round(127.5 + 127.5 * nrm).astype(np.uint8), files['normal']),
-             'height': save(np.round(h * 255).astype(np.uint8), files['height'])}
+    # tone (the lead's note n2480, Dec 4, 2026, 1:21 PM MT, point 4: the bark reads orange in the frame): the colour sheet alone keeps keepColour of
+    # each pixel's colour beside its own grey and is made gain times as bright; the relief is that of the picture as it came. reliefOf: the relief is
+    # the named material's own files, and none is written here.
+    tone = P.get('tone'); col = img
+    if tone: g3 = grey[..., None]; col = np.clip((g3 + tone['keepColour'] * (img - g3)) * tone['gain'], 0, 1)
+    sizes = {'colour': save(np.round(col * 255).astype(np.uint8), files['colour'])}
+    if P.get('reliefOf'): files.update(normal=f"{P['reliefOf']}.normal.png", height=f"{P['reliefOf']}.height.png")
+    else: sizes.update(normal=save(np.round(127.5 + 127.5 * nrm).astype(np.uint8), files['normal']), height=save(np.round(h * 255).astype(np.uint8), files['height']))
     return {**files, 'sizePx': n, 'reliefSizePx': m, 'tileM': P['tileM'], 'reliefM': P['reliefM'], 'bytes': sizes, 'from': P['from'],
             'reads': 'colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/' + os.path.basename(HERE) + '/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats.'}
 

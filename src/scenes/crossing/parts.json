@@ -31,65 +31,95 @@
       "id": "crossing.old-post-left-1",
       "name": "Old post, left 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-old-post-left-1.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "a4b1b78a",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.old-post-left-2",
       "name": "Old post, left 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-old-post-left-2.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "a4b1b78a",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.old-post-left-3",
       "name": "Old post, left 3",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-old-post-left-3.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "a4b1b78a",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.old-post-right-1",
       "name": "Old post, right 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-old-post-right-1.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "a4b1b78a",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.old-post-right-2",
       "name": "Old post, right 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-old-post-right-2.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "a4b1b78a",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
@@ -109,26 +139,38 @@
       "id": "crossing.pale-roots-under-the-surface-on-the-path",
       "name": "Pale roots under the surface on the path",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-pale-roots-under-the-surface-on-the-path.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "9487d4e0",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {
       "id": "crossing.sunken-plank-on-the-path",
       "name": "Sunken plank on the path",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/crossing-sunken-plank-on-the-path.glb",
+          "public/models/boardwalk/crossing.models.json",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "9487d4e0",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     },
     {

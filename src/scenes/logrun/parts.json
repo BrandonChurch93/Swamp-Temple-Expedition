@@ -5,132 +5,212 @@
       "id": "logrun.floor-slabs",
       "name": "Floor slabs",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-floor-slabs.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.left-wall",
       "name": "Left wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-left-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.right-wall",
       "name": "Right wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-right-wall.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.roof-slabs-near",
       "name": "Roof slabs, near",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-roof-slabs-near.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.roof-slabs-far",
       "name": "Roof slabs, far",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-roof-slabs-far.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.wall-pier-left",
       "name": "Wall pier, left",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-wall-pier-left.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.wall-pier-right",
       "name": "Wall pier, right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-wall-pier-right.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.beam-between-the-piers",
       "name": "Beam between the piers",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-beam-between-the-piers.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "68703e6b",
+          "path": "pipeline/blender/logrun/stone.py"
+        }
       }
     },
     {
       "id": "logrun.spiked-log-1",
       "name": "Spiked log 1",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-1.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-1.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "0f339b71",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     },
     {
       "id": "logrun.spiked-log-2",
       "name": "Spiked log 2",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-2.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-2.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "0f339b71",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     },
     {
       "id": "logrun.spiked-log-3",
       "name": "Spiked log 3",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-3.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-3.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "0f339b71",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     }
   ]

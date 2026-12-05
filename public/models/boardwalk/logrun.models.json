@@ -1,0 +1,169 @@
+{
+ "unit": "logrun",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "as the hall of roots' script writes it (pipeline/blender/roots/build.py)",
+ "note": "The files of the unit logrun that the hall of roots' script makes for it (pipeline/blender/logrun/stone.py on the bake branch), laid in this folder under the unit's name: they wear no sheet of models.json beside this table; their surfaces are the look's, by the names of their materials.",
+ "parts": [
+  {
+   "part": "logrun.beam-between-the-piers",
+   "file": "logrun-beam-between-the-piers.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 228,
+   "bytes": 13524
+  },
+  {
+   "part": "logrun.floor-slabs",
+   "file": "logrun-floor-slabs.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6063,
+   "bytes": 332184
+  },
+  {
+   "part": "logrun.left-wall",
+   "file": "logrun-left-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11288,
+   "bytes": 638668
+  },
+  {
+   "part": "logrun.right-wall",
+   "file": "logrun-right-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 11711,
+   "bytes": 661704
+  },
+  {
+   "part": "logrun.roof-slabs-far",
+   "file": "logrun-roof-slabs-far.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1364,
+   "bytes": 65080
+  },
+  {
+   "part": "logrun.roof-slabs-near",
+   "file": "logrun-roof-slabs-near.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3308,
+   "bytes": 152076
+  },
+  {
+   "part": "logrun.wall-pier-left",
+   "file": "logrun-wall-pier-left.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 462,
+   "bytes": 27032
+  },
+  {
+   "part": "logrun.wall-pier-right",
+   "file": "logrun-wall-pier-right.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 408,
+   "bytes": 23568
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "log",
+   "file": "logrun-spiked-log-1.log.glb",
+   "materials": [
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 5616,
+   "bytes": 402260
+  },
+  {
+   "part": "logrun.spiked-log-1",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-1.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 7128,
+   "bytes": 510100,
+   "pivot": [
+    0.0,
+    3.2,
+    -2.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "log",
+   "file": "logrun-spiked-log-2.log.glb",
+   "materials": [
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 5616,
+   "bytes": 402260
+  },
+  {
+   "part": "logrun.spiked-log-2",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-2.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 7704,
+   "bytes": 551188,
+   "pivot": [
+    0.0,
+    3.2,
+    -4.4
+   ]
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "log",
+   "file": "logrun-spiked-log-3.log.glb",
+   "materials": [
+    "cracked-grey-root-bark",
+    "lantern-tin",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 5616,
+   "bytes": 402256
+  },
+  {
+   "part": "logrun.spiked-log-3",
+   "piece": "ropes",
+   "file": "logrun-spiked-log-3.ropes.glb",
+   "materials": [
+    "cracked-grey-root-bark"
+   ],
+   "triangles": 6624,
+   "bytes": 474144,
+   "pivot": [
+    0.0,
+    3.2,
+    -6.4
+   ]
+  }
+ ],
+ "maps": {},
+ "pieces": {
+  "log": "log",
+  "ropes": "ropes"
+ },
+ "piecesNote": "The spiked logs of the unit and their ropes (pipeline/blender/logrun/logs.py on the bake branch): two files of each log, in the frame of world/layout.json with the log hanging at its rest; pivot: the point on the roof over the log's middle that its ropes turn about."
+}

@@ -1,0 +1,293 @@
+{
+ "unit": "landing",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open); as in models.json beside this table",
+ "note": "The files of the unit landing that the bake of the unit boardwalk makes, and that lie in its folder: their sheets are those of models.json beside this table, by the names of their materials.",
+ "parts": [
+  {
+   "part": "landing.bed-under-the-landing",
+   "file": "landing-bed-under-the-landing.glb",
+   "materials": [
+    "silt-floor"
+   ],
+   "triangles": 15456,
+   "bytes": 536956
+  },
+  {
+   "part": "landing.boardwalk-first-run-from-the-platform",
+   "file": "landing-boardwalk-first-run-from-the-platform.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 12360,
+   "bytes": 662768
+  },
+  {
+   "part": "landing.boardwalk-post",
+   "file": "landing-boardwalk-post.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13792
+  },
+  {
+   "part": "landing.dock-post-centre-far",
+   "file": "landing-dock-post-centre-far.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13812
+  },
+  {
+   "part": "landing.dock-post-far-left",
+   "file": "landing-dock-post-far-left.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13808
+  },
+  {
+   "part": "landing.dock-post-far-right",
+   "file": "landing-dock-post-far-right.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13816
+  },
+  {
+   "part": "landing.dock-post-leaning-left",
+   "file": "landing-dock-post-leaning-left.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13828
+  },
+  {
+   "part": "landing.dock-post-right-far",
+   "file": "landing-dock-post-right-far.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13812
+  },
+  {
+   "part": "landing.flat-boat",
+   "piece": "dressing",
+   "file": "landing-flat-boat.dressing.glb",
+   "materials": [
+    "broken-plank-wood",
+    "cracked-grey-root-bark",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 1200,
+   "bytes": 88464
+  },
+  {
+   "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
+   "file": "landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 18582,
+   "bytes": 1216632
+  },
+  {
+   "part": "landing.landing-platform-of-the-dock",
+   "file": "landing-landing-platform-of-the-dock.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 7276,
+   "bytes": 386724
+  },
+  {
+   "part": "landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern",
+   "file": "landing-near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13868,
+   "post": {
+    "along": [
+     0.00222,
+     0.999985,
+     -0.004994
+    ],
+    "topM": 0.295,
+    "faces": [
+     {
+      "at": [
+       3.93222,
+       0.299689,
+       64.375
+      ],
+      "facing": [
+       0.999998,
+       -0.00222,
+       1.1e-05
+      ]
+     },
+     {
+      "at": [
+       3.65222,
+       0.300311,
+       64.375
+      ],
+      "facing": [
+       -0.999998,
+       0.00222,
+       -1.1e-05
+      ]
+     },
+     {
+      "at": [
+       3.79222,
+       0.299301,
+       64.235001
+      ],
+      "facing": [
+       0.0,
+       -0.004994,
+       -0.999987
+      ]
+     },
+     {
+      "at": [
+       3.79222,
+       0.300699,
+       64.514999
+      ],
+      "facing": [
+       -0.0,
+       0.004994,
+       0.999987
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "part": "landing.pale-roots-under-the-surface-beside-the-dock",
+   "file": "landing-pale-roots-under-the-surface-beside-the-dock.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 5808,
+   "bytes": 402424
+  },
+  {
+   "part": "landing.step-off",
+   "file": "landing-step-off.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 560,
+   "bytes": 34052
+  },
+  {
+   "part": "landing.sunken-plank-beside-the-dock",
+   "file": "landing-sunken-plank-beside-the-dock.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 216,
+   "bytes": 14032
+  },
+  {
+   "part": "landing.trunk-far-left",
+   "file": "landing-trunk-far-left.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 21566,
+   "bytes": 1460408
+  },
+  {
+   "part": "landing.trunk-far-right",
+   "file": "landing-trunk-far-right.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 20360,
+   "bytes": 1356124
+  },
+  {
+   "part": "landing.trunk-left",
+   "file": "landing-trunk-left.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 22708,
+   "bytes": 1513944
+  },
+  {
+   "part": "landing.trunk-left-far",
+   "file": "landing-trunk-left-far.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 20738,
+   "bytes": 1377488
+  },
+  {
+   "part": "landing.trunk-right-near",
+   "file": "landing-trunk-right-near.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 26302,
+   "bytes": 1780496
+  },
+  {
+   "part": "landing.trunk-right-of-the-boardwalk",
+   "file": "landing-trunk-right-of-the-boardwalk.glb",
+   "materials": [
+    "bracket-fungus",
+    "hanging-moss",
+    "leafy-door-vines",
+    "swamp-trunk-bark"
+   ],
+   "triangles": 19128,
+   "bytes": 1241704
+  }
+ ],
+ "maps": {}
+}

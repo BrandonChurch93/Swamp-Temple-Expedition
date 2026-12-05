@@ -13,9 +13,11 @@ import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk
 import { startWalk } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import type { ActRow } from '../../walk/types.ts';
-import { areaOf, groundOf, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
+import { areaOf, groundOf, partRows, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
-import { drawing } from './draw.ts';
+import { drawing, grey } from './draw.ts';
+import { logRows } from './logs.ts';
+import { handedIn } from './stone.ts';
 import { logsOf, mechanism, reachOf, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
 import { BY_WALKER, TOOL_IN_HAND } from './words.ts';
 
@@ -35,10 +37,11 @@ const swinging = (tick: number): Record<string, Moved> => Object.fromEntries(log
 describe('the log run, drawn', () => {
   it('draws every thing of the layout at its size and place, the logs with the shape of the spiked log seen from above', () => {
     expect(logs.length).toBe(sources.config.walk.build.logSwingPhaseTurns.length);
-    for (const tick of [0, 37]) expect(drawnFaults(sources, UNIT, drawing.draw(undefined, tick, world), swinging(tick))).toEqual([]);
+    // The stand-ins alone (./draw.ts, grey): the list the made stone is laid over, thing for thing (./stone.test.ts holds what the page draws against it).
+    for (const tick of [0, 37]) expect(drawnFaults(sources, UNIT, grey.draw(undefined, tick, world), swinging(tick))).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out, a log drawn at the layout\'s bare thickness', () => {
-    const list = drawing.draw(undefined, 0, world);
+    const list = grey.draw(undefined, 0, world);
     expect(drawnFaults(sources, UNIT, withOneMoved(list, list[0].is === 'standin' ? list[0].part : ''), swinging(0))).not.toEqual([]);
     expect(drawnFaults(sources, UNIT, list.slice(1), swinging(0))).not.toEqual([]);
     expect(drawnFaults(sources, UNIT, list)).not.toEqual([]);
@@ -50,11 +53,22 @@ describe('the log run, drawn', () => {
     const broken = (tick: number): DrawList => { calls += 1; return drawing.draw(slot, tick + calls, world); };
     expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
   });
-  it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
-    const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+  it('keeps a parts.json that is the list of what it draws, each built row read as the row it began as, and a list with a row less is caught', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: unknown }[] };
+    // A part that the page draws as its made file (./stone.ts) is drawn: it is read here as the stand-in whose place it takes.
+    const one = grey.draw(undefined, 0, world).find((t) => t.is === 'standin');
+    expect(one).toBeDefined();
+    const list: DrawList = drawing.draw(undefined, 0, world).filter((t, i, all) => t.is !== 'model' || all.findIndex((o) => o.is === 'model' && o.part === t.part) === i).map((t) => (t.is === 'model' ? { ...one!, part: t.part } : t));
+    // The rows as they began: a row of a made file with the state and the making that the layout asks of a stand-in
+    // (./stone.test.ts holds the built rows themselves).
+    const asked = partRows(sources, UNIT);
+    const made = [...handedIn, ...logRows];
+    const began = { ...file, parts: file.parts.map((row) => { const was = asked.parts.find((r) => r.id === row.id); return was && made.some((m) => m.part === row.id) ? { ...row, state: was.state, madeOf: was.madeOf } : row; }) };
+    expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+    // A broken copy: a drawing that leaves the made parts out, each a row that is not drawn.
+    expect(made.length).toBeGreaterThan(0);
+    expect(partsFaults(sources, UNIT, began, list.filter((t) => !('part' in t) || !made.some((m) => m.part === t.part)))).not.toEqual([]);
   });
 });
 

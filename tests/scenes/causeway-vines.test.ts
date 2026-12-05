@@ -1,0 +1,114 @@
+// The causeway's thick vines that close the way, a first built take that stands whole (the lead's notes n2630,
+// Dec 4, 2026, 8:10 PM MT, point 1, and n2660, Dec 4, 2026, 9:00 PM MT, point 3: the row is the near scenes'
+// builder's; the unit's drawing, src/scenes/causeway/draw.ts, stays the builder's of the sample head, who lays the
+// lines that draw this file). Held here: the table the config names (`units.causeway.build.vinesModels`), its one
+// row and the file as the row has it, and that the vines stand where world/layout.json has them and close the way
+// from side to side and from the floor to their top. There is no cut file yet.
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { buildOf, partOf, thingOf, type UnitBuild } from '../../src/scenes/area.ts';
+import { builtModels, modelsFolder, type ModelRow, type ModelTable } from '../../src/scenes/boardwalk/models.ts';
+import { UNIT } from '../../src/scenes/causeway/system.ts';
+import { CUT } from '../../src/scenes/cut.ts';
+import { ROOT, sources } from './checks.ts';
+import { readGlb, trianglesOf } from './glb.ts';
+
+const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+const config = json<{ repo: { hostedFileMaxMb: number } }>('config', 'showcase.json');
+const tablePath = buildOf<UnitBuild & { vinesModels: string }>(sources, UNIT).vinesModels;
+const table = json<ModelTable>(tablePath);
+const vines = thingOf(sources, UNIT, CUT);
+const part = partOf(UNIT, vines.name);
+
+/** What the file of a row is, read from the file itself. */
+interface Read { there: boolean; bytes: number; triangles: number; materials: string[]; extensions: string[] }
+function readOf(row: ModelRow): Read {
+  const path = resolve(ROOT, modelsFolder(tablePath), row.file);
+  if (!existsSync(path)) return { there: false, bytes: 0, triangles: 0, materials: [], extensions: [] };
+  const glb = readGlb(path);
+  return { there: true, bytes: statSync(path).size, triangles: trianglesOf(glb).length / 9, materials: (glb.json.materials ?? []).map((m) => m.name).sort(), extensions: glb.json.extensionsRequired ?? [] };
+}
+
+/** What is wrong with the table's rows against the part they are for and against what their files are. */
+function rowFaults(rows: readonly ModelRow[], of: string, read: (row: ModelRow) => Read, maxBytes: number): string[] {
+  const out: string[] = [];
+  if (rows.length !== 1) out.push(`${rows.length} rows, not the one of the vines`);
+  for (const row of rows) {
+    const is = read(row);
+    if (row.part !== of) out.push(`${row.file}: the row is for ${row.part}`);
+    if (row.piece !== undefined) out.push(`${row.file}: the row names a piece, and there is no cut file yet`);
+    if (!is.there) { out.push(`${row.file}: not in the folder`); continue; }
+    if (is.bytes !== row.bytes) out.push(`${row.file}: ${is.bytes} bytes, the row says ${row.bytes}`);
+    if (is.triangles !== row.triangles) out.push(`${row.file}: ${is.triangles} triangles, the row says ${row.triangles}`);
+    if (is.bytes > maxBytes) out.push(`${row.file}: heavier than a hosted file may be`);
+    if (JSON.stringify(is.materials) !== JSON.stringify([...row.materials].sort())) out.push(`${row.file}: wears ${is.materials.join(', ')}, the row says ${row.materials.join(', ')}`);
+    if (is.extensions.length > 0) out.push(`${row.file}: needs ${is.extensions.join(', ')}`);
+  }
+  return out;
+}
+
+/** How far the points of a file reach in a solid's own frame: across it, up and through its depth, lowest and highest. */
+function reachOf(points: Float32Array, solid: { centre: readonly number[]; turn_y_deg?: number }): { min: number[]; max: number[] } {
+  const a = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const min = [Infinity, Infinity, Infinity]; const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < points.length; i += 3) {
+    const dx = points[i] - solid.centre[0]; const dz = points[i + 2] - solid.centre[2];
+    const p = [dx * Math.cos(a) - dz * Math.sin(a), points[i + 1] - solid.centre[1], dx * Math.sin(a) + dz * Math.cos(a)];
+    for (let k = 0; k < 3; k += 1) { min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]); }
+  }
+  return { min, max };
+}
+
+/**
+ * What is wrong with where the vines stand: a point farther outside the layout's solid than a share of its depth
+ * (the bark's lumps and a wound strand stand out of a stem whose middle line is held inside), or vines that do not
+ * close the way: that leave more than that share of the solid's width or height open at a side, at the top or at the foot.
+ */
+function standFaults(reach: { min: number[]; max: number[] }, size: readonly number[], outShare: number, openShare: number): string[] {
+  const out: string[] = []; const names = ['across', 'up', 'in depth'];
+  for (let k = 0; k < 3; k += 1) {
+    const half = size[k] / 2; const slack = size[2] * outShare;
+    if (reach.min[k] < -half - slack || reach.max[k] > half + slack) out.push(`stands outside the layout's solid ${names[k]}: from ${reach.min[k].toFixed(3)} to ${reach.max[k].toFixed(3)} about its middle, the solid ${half} each way`);
+    if (k < 2 && (reach.min[k] > -half + size[k] * openShare || reach.max[k] < half - size[k] * openShare)) out.push(`leaves the way open ${names[k]}: from ${reach.min[k].toFixed(3)} to ${reach.max[k].toFixed(3)} about its middle, the solid ${half} each way`);
+  }
+  return out;
+}
+
+// Shares of the test, no measure of the world: how far out of the solid's depth a lump of bark may stand, and how much of the way may stay open at an edge.
+const OUT_SHARE = 0.25; const OPEN_SHARE = 0.1;
+
+describe('the causeway\'s thick vines, standing whole', () => {
+  it('have one row in the table the config names, and the file is what the row says', () => {
+    const maxBytes = config.repo.hostedFileMaxMb * 1024 * 1024;
+    expect(table.unit).toBe(UNIT);
+    expect(rowFaults(table.parts, part, readOf, maxBytes)).toEqual([]);
+    const models = builtModels(table, tablePath);
+    expect(models.map((m) => m.part)).toEqual([part]);
+    expect(models[0].file.endsWith(`/${table.parts[0].file}`)).toBe(true);
+    // Each broken copy is found.
+    const row = table.parts[0];
+    expect(rowFaults([], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([row, row], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, part: `${part}-of-another` }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, piece: 'whole' }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, file: `no-${row.file}` }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, bytes: row.bytes + 1 }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, triangles: row.triangles - 1 }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, materials: [...row.materials, 'another'] }], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([row], part, readOf, row.bytes - 1)).not.toEqual([]);
+    expect(rowFaults([row], part, (r) => ({ ...readOf(r), extensions: ['KHR_texture_basisu'] }), maxBytes)).not.toEqual([]);
+  });
+
+  it('stand in the layout\'s solid and close the way from side to side and from the floor to their top', () => {
+    const size = vines.size as number[];
+    const points = trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), table.parts[0].file)));
+    const reach = reachOf(points, vines);
+    expect(standFaults(reach, size, OUT_SHARE, OPEN_SHARE)).toEqual([]);
+    // Each broken copy is found: moved a metre along the way, across it, lifted; half as wide; half as high.
+    const moved = (k: number, by: number): { min: number[]; max: number[] } => ({ min: reach.min.map((v, i) => (i === k ? v + by : v)), max: reach.max.map((v, i) => (i === k ? v + by : v)) });
+    const scaled = (k: number, by: number): { min: number[]; max: number[] } => ({ min: reach.min.map((v, i) => (i === k ? v * by : v)), max: reach.max.map((v, i) => (i === k ? v * by : v)) });
+    for (const k of [0, 1, 2]) expect(standFaults(moved(k, 1), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
+    for (const k of [0, 1]) expect(standFaults(scaled(k, 0.5), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
+    expect(standFaults(reachOf(points, { ...vines, centre: [vines.centre[0], vines.centre[1], vines.centre[2] + size[2]] }), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
+  });
+});

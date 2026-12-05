@@ -4280,5 +4280,70 @@
    "reads": "colour: sRGB, 8 bits a channel, made out of a generated picture (pipeline/generated/boardwalk/RECIPE.md), laid over its own middle at the edges so that it repeats; the furrows of the picture are dark in it. normal and height: linear, made by script from the brightness of that colour sheet; the normal map has +y up in the map, in the tangent frame of the mesh; the height is 0 at the deepest and 1 at the highest, reliefM metres between. Row 0 of each file is v = 1; each sheet repeats.",
    "sheetsOf": "dock-and-boardwalk-wood"
   }
+ },
+ "mapsByFile": {
+  "crossing-trunk-behind-the-platform-left.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "crossing-trunk-crossing-left.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "crossing-trunk-crossing-left-far.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "crossing-trunk-crossing-right-1.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "crossing-trunk-crossing-right-2.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "crossing-trunk-crossing-right-far.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "logrun-spiked-log-1.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "logrun-spiked-log-2.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "logrun-spiked-log-3.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  }
  }
 }

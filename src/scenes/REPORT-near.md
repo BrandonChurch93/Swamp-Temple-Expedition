@@ -2,6 +2,217 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the causeway's thick vines, a first take standing whole; the plank and the roots read deep at the waterline (n2630 point 1, n2660 point 3, n2620 point 1)
+
+Written Dec 4, 2026, 9:21 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `be12023a`, is green: the four alone, 8:40:38 to 9:11:10 PM MT; 201 files, 2,145 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- n2630 point 1, the causeway's thick vines. One new file, `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb` (16,260 triangles, 1,127,376 bytes, swamp-trunk-bark), with its table `public/models/boardwalk/causeway.models.json`, named by one new key, `units.causeway.build.vinesModels`, with its note (n2660 point 3). 28 stems of three girths (5 thick with a strand wound round most, 9 middle, 14 thin) hang in the layout's solid from its top to the paving, made as the boardwalk curtain's stems are. It stands whole only: there is no cut file, so none of the curtain's three cuts is built yet.
+- This head does not draw the file. `src/scenes/causeway/draw.ts` is the builder's of the sample head and is unchanged here; the lines that draw the file go to it by mail once, when this head is pushed (n2660 point 3). Until they are laid the vines are the grey slab as before, and the row of `src/scenes/causeway/parts.json` stays a stand-in, since the folder's own test asks a stand-in's row for what is drawn as one. With the lines laid in a working copy, three tests of `src/scenes/causeway/causeway.test.ts` go red, as they must (they hold the vines to a stand-in); every other test of `src/scenes`, `tests/scenes` and `tests/world` passes (51 files of 52, 511 tests).
+- `tests/scenes/causeway-vines.test.ts`, two tests: the table the config names has the one row of the vines' part, and the file is what the row says (bytes, triangles, surfaces, no needed extension, under the hosted limit); the vines stand in the layout's solid and reach from side to side and from the paving to the top. Each broken copy is found (no row, two rows, another part, a piece, another file, other bytes, triangles or surfaces, too heavy, a needed extension; moved a metre each way, half as wide, half as high, the solid elsewhere).
+- n2620 point 1, the waterline. Takes 78 and 79 of the bake: the skin of the lifted plank and roots is read deep by the look at the water and under it, and less up to 0.12 m over it. Their heights are those of take 75 (tops 0.0357 m and 0.0302 m over the water). In the walker's view (`--preset crossing`, first frame), close beside take 75: the plank a little darker and greyer, still a pale tan board.
+
+STATED
+- The pair beside S04 (`causeway.test`, made with the lines in a working copy): the vines stand as a row of red-brown stems, nearly straight and evenly spaced, with light between them; they begin at a level top in mid air, where the layout's solid ends. S04 shows the way open, with thin dark roots hanging in curves from the sides. Mend next: stems that lean and cross and close the way; what they hang from; then the cut file with its three cuts.
+- The plank's pale wood under wet and deep masks is the look's reading of the surface (n2550); look_builder gets a line with this head.
+
+## agent/scenes-near-logrun: what lies in the boat, the plank and the roots over the water, the rope's turns, the walker's place read from the walk (n2620 points 1 and 3, n2610 point 6, n2630 point 3)
+
+Written Dec 4, 2026, 8:38 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `e70ee00e`, is green: the four alone, 7:44:49 to 8:15:35 PM MT; 201 files, 2,143 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- n2620 point 3, the boat. No second boat is built. One new file of the landing's own table, `public/models/boardwalk/landing-flat-boat.dressing.glb` (1,200 triangles, 88,464 bytes; row part `landing.flat-boat`, piece `dressing`), holds a thwart across the boat half a metre from its bow end and a coil of rope behind it with its loose end over the thwart; no board of a hull is in it. It is made in the boat's box of the layout at its rest; `src/scenes/landing/draw.ts` draws it moved with the boat, beside the escape's one made file, and not after the boat has gone. The bake's print: bow toward -z, rim -0.9, floor -1.1, lowest -1.0983, highest -0.8881, widest 0.513 of 0.6 m from the middle.
+- `boat.test.ts`, two new tests: the piece is drawn once, as the landing's built model of its row's file, moved as far as the boat is from its rest, inside the boat's box, across more than half the boat's width, at every second of the glide and at its rest, and nothing of the boat's part is drawn once the boat has left; each broken copy is found (left at the boat's rest while the boat is out, a metre off, lifted, sunk, twice, left out, another file, the escape's unit). The boat's own three tests count the boat itself. `landing.test.ts` and `models.test.ts` count the boat itself and the still things; far's line of `landing.test.ts` stands as far wrote it.
+- Take 76 put the thwart at the bow with its top at the rim. MEASURED from its file: it lay into the boards of the bow step (boards z 64.132 to 65.28, tops -0.906; thwart z 65.03 to 65.27, top -0.9), and its still beside S01 showed no more of it. Take 77 has the numbers of take 75 again, the same bytes; take 76 is not laid.
+- Where the boat stands in the two views. `landing.test` (the layout's camera of S01, p 2.575, 0.488, 67.611, looking 9 degrees down, 39.72 degrees high): the foot of the frame meets the rim's height at about z 65.1; the boat reaches from z 64.95 to 69.45 and the bow step's boards cover z 64.13 to 65.28. So this view can show 0.15 m of the boat's bow at the most, under the step's boards; the thwart and the coil lie under the foot of the frame. The still shows that: a thin pale edge at the foot, left of the step's boards. The walker's first view (`--preset start`, first frame, on this head): the boat is not in the frame; he looks level over it at the dock.
+- n2620 point 1, the crossing. The sunken plank and the pale roots are raised straight up by 0.8454 m and 0.7751 m; the highest point of each stands 0.0357 m and 0.0302 m over the water (-1.1643 and -1.1698; water -1.2), their sides under it. No solid of `world/layout.json` moved; the walk is unchanged. From the layout's camera of S03 (p -0.006, 1.171, 37.0, 4.7 degrees down, 28.86 degrees high) the foot of the frame meets the water at about z 30.2; the plank lies at z 34.5 and the roots at z 33.0, so both lie under the foot of that frame at any height. In the walker's own view (`--preset crossing`) they show.
+- n2610 point 6, the rope's turns (logs take 7): the turns round each log thinner (0.55 of the rope, before 0.8), closer (pitch 0.75, before 1.3), straying less (0.4, before 0.7) and read deep by the look; the three `.log.glb` files are made again, the three `.ropes.glb` files are the same bytes. 38,304 triangles and 2,742,208 bytes in the table.
+- n2630 point 3. `landing.test.ts`, "stands the walker in the boat ...": his first place is read from `presetPlace` of `src/walk/state.ts` and held to the boat's floor of the layout (on it, at its height; a place a boat's width aside is not on it), in the place of the layout's first path point. No head of walk_builder's is laid in; on this head the place is the old one.
+- Tests after the last change: `src/scenes/landing`, 3 files, 23 passed; tsc 0; `npm run build` 0. The four have NOT run on this commit.
+
+The pairs, unmarked (film tier, 1360 by 765):
+- `out/work/near/mail/landing-test-S01-and-take-75-film.jpg` (`landing.test`, tick 600). Seen: as take 73; brown boards of the bow step at the foot of the frame, a thin pale edge of the boat left of them, thick red-brown posts with square tops, the dock's pale boards with dark gaps; no thwart and no rope in the frame. The three largest gaps: (1) the boat: S01 looks down into it across its lower third, and the layout's camera stands a standing man's height over the floor, 2.7 m behind the bow, so nothing I lay in the boat comes into this frame; (2) the posts: clean, even, red-brown and square where S01's are grey, split and mossy with a dark wet foot; (3) the dock: no moss on the boards and no warm low light. Mend next: the posts under `dock-post-wood` once the look's row is on main, and their moss.
+- `out/work/near/mail/crossing-test-S03-and-take-75-film.jpg` (`crossing.test`). Seen: dark water with orange flecks, thin dark posts, the grey stand-ins of the steps and the heads; no plank and no root in the frame (they lie under its foot, see above). The three largest gaps: (1) S03's near half shows pale roots and a pale plank, and this camera does not reach them; (2) no green duckweed on the water; (3) the far side is grey stand-ins (hero_builder's and the gate's).
+- `out/work/near/mail/crossing-walkers-view-S03-and-take-75-film.jpg` (the walker at `--preset crossing`, first frame; not S03's camera). Seen: the plank's end stands out of the water as a pale grey board, tipped; behind it the roots' crowns break the surface as thin pale lines lying side by side. The three largest gaps: (1) the roots read as straight thin sticks in a row, where S03's are thick, forked and wander under the water; (2) the plank is clean and pale with a hard edge, with no dark wet band at the waterline; (3) no duckweed about them. Mend next: thicker, fewer, more wandering roots; a wet band at the waterline of both (the bake's wet mask by height over the water).
+- `out/work/near/mail/logrun-test-S06-and-logs-take-7-film.jpg` (`logrun.test`, tick 135). Seen: the turns on the right log are a narrower, darker band than in take 6; on the near left log a pale tan band still rings the end. The three largest gaps: (1) the logs' ends are fans of tan stripes where S06 has dark end grain with rings; (2) the stone is even pale blocks, with no carved rings, no moss and no wet floor; (3) the bark is orange-brown and dry where S06's logs are dark and wet. Mend next: the logs' end sheet with rings (its ASSETS.md row first).
+
+STATED
+- The posts keep the deck's wood: the look's row `dock-post-wood` is not on main, and a name the look file lacks throws in `src/world/surfaces.ts`.
+- Not begun: the posts' moss, the logs' end sheet, the landing's roots and the water's edge, the log run's stone, and the thick vines that close the way on the causeway (n2630 point 1).
+
+## agent/scenes-near-logrun: the one flat boat, the bow step, the lifted plank and roots, the post's faces (n2610 points 2 to 5)
+
+Written Dec 4, 2026, 7:36 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `f0501493`, is green: the four alone, 6:40:16 to 7:11:05 PM MT; 199 files, 2,133 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- Point 2, the boat. Taken from scenes_far_builder's head `agent/scenes-far` 7e031a9eda52058eef49d9a00796ff403ee37f87 with `git checkout`, unedited: `public/models/escape/made/` (`flat-boat-waiting.glb`, `falling-blocks-in-the-hall.glb`, `models.json`, and the same three under `rough/`), `src/scenes/escape/made.ts`, `made.test.ts`, `draw.ts`, `escape.test.ts`, `sinking.test.ts`, `parts.json`, `pipeline/blender/escape/RECIPE.md`; far's two lines of `config/showcase.json` (`units.escape.build.stone` and `stoneNote`), far's two lines of `ASSETS.md` on that folder and far's one line of `src/scenes/landing/landing.test.ts`, each as far wrote it. No other file of far's is here.
+- `src/scenes/landing/draw.ts` draws that one made file under the landing's own part `landing.flat-boat`, moved from the box of the escape's waiting boat to where the landing's boat is at the tick; both boxes of the layout have one size, one turn and one height. No second boat is built; the grey stand-in is drawn only where no file is handed in. `boat.test.ts` (new, three tests) holds it at every tick of the glide and at rest, and finds each broken copy (left where the escape has it, a metre off, twice, beside a stand-in, another file, the escape's unit).
+- The bow step (`landing.step-off`): four short boards (560 triangles, 34,052 bytes) in the place of its grey box, tops 0.006 m under the step's footing at the least, 0.483 m from the middle at the widest of the 0.5 m allowed (the bake's print). The walk's footing is unchanged. `models.test.ts` holds every point of the file inside the step and finds the copy a hand higher and the copy pushed aside.
+- Point 3, the posts. The name `dock-post-wood` was mailed to look_builder at 7:24 PM MT; its row stands on `agent/look` (look_builder, 7:30 PM MT), not on main. No file of mine carries the name yet: `src/world/surfaces.ts` has no surface for a name the look file does not hold. The bake takes the name as a number of its shapes (`dockPost.material`), unset. Six posts of the landing are made again with tops torn 0.03 to 0.09 m (before 0.012 to 0.045); the near mooring post's file is the same bytes as before.
+- Point 4, the crossing. The sunken plank and the pale roots are raised straight up by 0.660 m and 0.595 m: the highest point of each lies 0.15 m under the water (half of `water.seeIntoM`, 0.3, read from `config/look.json` by the bake). No solid of `world/layout.json` moved.
+- Point 5, the post's faces. The row of `landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern` in `public/models/boardwalk/landing.models.json` has a key `post`: `along` (the way the post runs up), `topM`, and `faces`, four of them, each with `at` (the middle of the face at the height of the solid's top, y 0.3) and `facing` (out of the wood). The faces stand 0.14 m from the post's middle line (the solid's: 0.1 m). `models.test.ts` holds each to the file's skin within a finger's width and finds the solid's face and a face turned about. The type is `PostRow` in `src/scenes/boardwalk/models.ts`.
+- Tests: `src/scenes tests/scenes tests/world`, 51 files, 509 tests, passed but one that I then mended; `src/scenes/landing` after the last change, 3 files, 21 passed; tsc 0; `npm run build` 0. The four have NOT run on this commit.
+
+The pairs, unmarked (view, film tier, 1360 by 765):
+- `out/work/near/mail/landing-test-S01-and-take-73-film.jpg` (`landing.test`, tick 600). Seen: the grey slab at the foot of the frame is gone; four brown boards run from the foot of the frame to the dock's edge; thick red-brown posts with square tops; of the boat only a thin pale edge shows at the foot of the frame, left. The three largest gaps: (1) S01 looks down into the boat (grey floor boards, a seat across the bow, a coil of rope, its two sides), and this view shows almost none of it: the layout's camera stands over the bow; (2) the posts are clean, even and red-brown where S01's are grey, split and mossy, with a dark wet foot; (3) the dock's boards are pale and clean, with no moss and no warm low light; they do show dark gaps between them, and the still as a whole is darker than S01 (corrected Dec 4, 2026, 8:38 PM MT: this line said "no gaps and no low sun on the water behind", which the pair does not bear out). Mend next: lay the posts under `dock-post-wood` once the look's row is on main; the landing's roots and the water's edge.
+- `out/work/near/mail/crossing-test-S03-and-take-73-film.jpg` (`crossing.test`). Seen: dark water with orange flecks, four thin dark posts, the grey stand-ins of the steps and heads behind; no plank and no root shows through the water. The three largest gaps: (1) S03 shows pale roots and a pale plank through the water in the near half of the frame, and here nothing shows, though they lie 0.15 m under the surface; (2) no green duckweed on the water, where S03 has wide patches; (3) the far side is grey stand-ins (hero_builder's and the gate's). Mend next: UNKNOWN to me why a thing 0.15 m under the surface is not seen; the water is the look's.
+
+STATED
+- The boat's file has no sheet of its own folder; it draws with the look's own grain for `dock-and-boardwalk-wood`.
+- Points 6 of n2610 (the logs' end sheet with rings, the rope's turns, the landing's roots and the water's edge, the log run's stone) are not begun.
+
+## agent/scenes-near-logrun: logs take 6, the crossing's old posts take 72 (n2590 point 2a and 2c)
+
+Written Dec 4, 2026, 6:39 PM MT (clock). Passes, shown rough; nothing here is called finished. The four have NOT run on this head; the head below it, `5c92b47a`, is green (5:56:32 to 6:27:15 PM MT).
+
+MEASURED
+- The logs (2a): takes 5 and 6; see `src/scenes/logrun/REPORT-near.md`, top section, with its pair.
+- The crossing's five old posts (2c) are made again (take 72, bake `a4b1b78a`): 0.6 to 0.85 of their solids' width, tops torn 0.05 to 0.12 m, leaning 1.5 to 5 degrees. The layout's solids are not touched.
+- The boat (2b) is not drawn: scenes_far_builder's `src/scenes/escape/made.ts` is not on `main` (`f29fa838`, read at 6:09 PM MT); my question of 5:29, 5:57 and 6:28 PM MT has no answer when this is written. The bow step is the boat's bow (`landing.step-off`) and comes with it. The landing's roots at the water's edge are not begun.
+- READ in `config/look.json`: `dock-and-boardwalk-wood` takes moss at 0.1 (`moss01`), the trunk bark at 0.6. That is the likely cause that the moss in the posts' points (0.9) does not show (STATED: read, not tested). The number is the look's.
+
+The pair, unmarked: `out/work/near/mail/crossing-test-S03-and-take-72-film.jpg` (view `crossing.test`, film tier, 1360 by 765; still sha256 `e6e8a702…`).
+- Seen: four thinner dark red-brown posts stand in the water before the steps, leaning a little; the plank and the pale roots do not show through the water.
+- The three largest gaps: (1) the posts are still even, dark and red-brown with flat tops, where the picture's are grey, split and ragged at the top; (2) the pale roots and the plank cannot be seen through the dark closed water, where the picture shows them bright under clear brown water; (3) the temple, the heads and the steps are grey stand-ins and no green weed lies on the water (not this folder's).
+- Mend next: the posts' tops split and their wood greyer; then, with look_builder's word on the water, the roots and the plank nearer the surface's light.
+
+## agent/scenes-near-logrun: the logs, the landing's posts, the crossing's rest (n2590 point 2)
+
+Written Dec 4, 2026, 5:55 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part (2a) lies in `src/scenes/logrun/REPORT-near.md`.
+
+MEASURED
+- 2a, the logs: take 4; the near log's side is less than half as bright as in take 2 (36, 27, 16 of 255 against 77, 47, 25, by code in the stills of the same view); ropes inside the layout's 0.05 m; thin dark spikes. See the log run's report.
+- 2b, the boat: not drawn. scenes_far_builder's `src/scenes/escape/made.ts` is not on `main` (`128c56ce`, read at 5:40 PM MT), and n2570 lays the drawing in when that commit is on `main`. No second boat is built; the landing's boat is still the grey slab. My question of 5:29 PM MT (wait, or take far's files from its head) has no answer when this is written.
+- 2c, the crossing's rest: the five old posts, the sunken plank on the path and the pale roots under the surface are built files now, in the place of their grey stand-ins (seven files; the roots 6,224 triangles and 431,128 bytes, every post 204 triangles). 14 of the crossing's 17 rows are built; the water, the bed and the fallen head stay. `src/scenes/crossing/models.test.ts` lets a surface of the look by its own name stand (the pale roots wear no sheet), as the landing's test does.
+- 2c, the landing: its seven posts are made again with moss in their points (takes 70 and 71 of the boardwalk's bake at `2e156378` on `agent/scenes-near-bake`). The mooring post's faces stand where they stood (same girth, same top; its signed volume is 0.2192 cubic metres as before), so `hands.build.postHookOutM` needs no new number. The landing's roots, the bow step and the water's edge are not begun.
+- Tests: `src/scenes tests/scenes tests/world`, 49 files, 500 passed; tsc clean; `npm run build` 0.
+
+The pair, unmarked: `out/work/near/mail/landing-test-S01-and-take-71-film.jpg` (view `landing.test`, tick 600, film tier, 1360 by 765; still sha256 `ce6998de…`).
+- Seen: the dock's posts stand as thick square red-brown timbers with clean faces; no moss shows on them; the boat is the pale flat slab; the lantern shows small to the left of the mooring post.
+- The three largest gaps: (1) the boat is a pale slab, where the picture has grey wet boards, a seat and a coiled rope; (2) the posts are clean, even and red-brown with sharp edges and flat tops, where the picture's are grey, mossy, split and worn, and the moss I gave them in takes 70 and 71 does not show (why is UNKNOWN); (3) no roots at the water's edge, no bow step, the water flat and dark with orange weed, no warm rays or haze (the last is the look's).
+- Mend next: far's boat in the slab's place; find why the posts' moss does not show and grey their wood; then the roots at the water's edge.
+
+The pair, unmarked: `out/work/near/mail/crossing-test-S03-and-take-71-film.jpg` (view `crossing.test`, film tier, 1360 by 765; still sha256 `a0403fad…`).
+- Seen: four square red-brown posts stand out of the water before the steps where grey boxes stood; the sunken plank and the pale roots do not show through the dark water.
+- The three largest gaps: (1) the posts are thick, square, even and red-brown, where the picture's are thin, grey, split and of uneven height; (2) the pale roots and the plank cannot be seen: the water is dark and closed, where the picture's is clear and brown with the roots and the plank bright under it; (3) the temple, the heads and the steps are grey stand-ins and there is no green weed on the water (not this folder's).
+- Mend next: thinner, grey, split old posts; then ask look_builder how clear the water over the path can be, so that the roots and the plank show.
+
+STATED
+- The four have not run on this head when this is written; the mail says what they gave.
+
+## agent/scenes-near-logrun: the mooring post, the pale roots, the three logs (n2570 points 1 and 4, n2550)
+
+Written Dec 4, 2026, 4:54 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part lies in `src/scenes/logrun/REPORT-near.md`.
+
+MEASURED
+- FOUND in the still of take 68 and mended in take 69: in takes 66 to 68 every post of the landing had its side toward the boat wound inward, so that side was not drawn and each post read as a thin board (the "thin bare posts" of the first pass's gaps). By code: the signed volume of the mooring post's file was 0.1465 of 0.2195 cubic metres; it is 0.2192 now. The landing's head `167e9d5e` of batch 29 holds the posts as they were; this head mends them. A test guards it (`models.test.ts`, "shows a face of every post to every side"): it fails on the files of take 66 (0.517 of the skin's sum) and on a copy with one side turned about.
+- The mooring post (n2570 point 1), measured in the landing's picture by code with the layout's solved camera (`world/layout.json`, the landing's first camera): 0.283, 0.283 and 0.300 m wide on the three rows clear of the lantern and the hook, its top 0.995 m over the deck. It is made square, 0.28 m a side, square to the dock, its top 0.013 m under the solid's top. Its drawn sides stand 0.04 to 0.05 m outside the solid's sides over the deck (the solid is 0.2 m; the file's own bounds, read by code): hands_builder has the number by mail.
+- The pale roots under the surface beside the dock are a built file (5,808 triangles, 402,424 bytes), every point inside their solid of the layout; they wear the look's surface `pale-root-bark-of-the-temple-tree` and no sheet. 19 of the landing's 22 rows are built; the boat, the bow step and the water stay.
+- The flat boat: scenes_far_builder's file is not on `main` when this is written (`src/scenes/escape/made.ts` is not there), so the boat is still the grey slab. No second boat is built.
+- Bake: takes 67 and 69 of `pipeline/blender/boardwalk/build.py` at `c57bad62` on `agent/scenes-near-bake` (remote head `c8de4b33`); both ran clean.
+
+The pair, unmarked: `out/work/near/mail/landing-test-S01-and-mooring-post-take-69-film.jpg` (view `landing.test`, tick 600, film tier, 1360 by 765; still sha256 `0e171f42…`).
+- Seen: the mooring post stands as a thick square timber at the dock's near corner with the machete in its top and the lantern at its side; the dock's other posts read as thick timbers.
+- The three largest gaps: (1) the posts are clean, even and red-brown with sharp edges, where the picture has grey weathered posts with moss, worn edges and split tops; (2) the boat is a pale flat slab, where the picture has a boat of grey boards with a seat and a rope; (3) no warm rays or haze, red trunks, orange weed, and water so dark that the pale roots do not show (the look's).
+- Mend next: far's boat in the slab's place once its commit is on `main`; then moss and wear on the posts and the planks.
+
+STATED
+- The six other posts' girth (1.1 to 1.3 of their solids) is by eye, not measured.
+- The four have not run on this head when this is written; the mail says what they gave.
+
+## agent/scenes-near-logrun: the log run's first built pass (n2500 point 2, n2510 point 1)
+
+Written 3:55 PM MT (clock). The whole of it lies in `src/scenes/logrun/REPORT-near.md`, beside `REPORT-far.md`. In short, MEASURED: 8 of the log run's 11 rows are built stone (34,832 triangles, 1,913,836 bytes), the three spiked logs stay stand-ins; the key `units.logrun.build.models` = `public/models/boardwalk/logrun.models.json`; the pair `logrun-test-S06-and-first-built-pass-take-1-film.jpg` with its three lines is in that file. The landing's head `167e9d5e` is green: the four alone, 3:19:29 to 3:48:50 PM MT, build 0; 195 files of 195, 2,109 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+
+## agent/scenes-near-landing: the landing's first built pass (n2500 point 2, n2510 points 2 and 3)
+
+Written 3:16 PM MT (clock). Nothing here is called finished: it is a first pass, shown rough.
+
+MEASURED
+- 18 of the landing's 22 rows are built files now, in the place of their grey stand-ins: seven trunks, the platform, the first run of the boardwalk, the bed, seven posts, the sunken plank. Together 186,120 triangles and 11,643,984 bytes; the largest file is 1,780,496 bytes. Take 66 of the boardwalk's bake, script at `a0a44c91` on `agent/scenes-near-bake`, 26 s.
+- Four rows stay stand-ins and are named so: `landing.flat-boat`, `landing.pale-roots-under-the-surface-beside-the-dock`, `landing.step-off` (the bow step), `landing.swamp-water-landing`.
+- The key, granted in n2510 point 2: `units.landing.build.models` = `public/models/boardwalk/landing.models.json`, with `modelsNote`. No other key.
+- The view `landing.test`, film tier, 1360 by 765, tick 600: the list names 103 built models of 103 parts and 222 stand-in pieces of 205 parts in the whole world; sha256 of the still `46c9884dd07efa87710f791331fae02c61be14d02162629c92c88373f9b49836`.
+- Tests: `src/scenes/landing/models.test.ts` is new (three tests; each fails on a broken copy of the table or of the list); `landing.test.ts` counts a built file as drawn; `src/scenes/crossing/models.test.ts` passes over a table without sheets of its own.
+
+STATED
+- The posts are plain squared timbers of 204 triangles each: no moss, no lantern hook, no machete in the near post's top. The boat is written in the bake (`flat_boat()`), and its list is empty: its place at each tick is the walk's, to be asked of walk_builder.
+- The bark, the moss and the planks are the boardwalk's and the crossing's, used again; no sheet was made.
+
+The pair `landing-test-S01-and-first-built-pass-take-66-film.jpg` (S01 left, the build right):
+- Seen: three wide red-brown trunks stand close and fill the frame to its top, moss strands hang green from above, a pale grey planked platform and run with thin plain posts, a small lantern on a post at the platform's near corner, the boat a plain pale slab at the bottom, dark water with orange flecks.
+- Differs from target, the three largest gaps: (1) the light: S01 is a gold backlit haze with sun rays through far trunks and bright rippled water; ours is dark, without haze or rays, and the trunks read red-brown and near where S01's are grey-brown and stand back in mist. (2) The dock: S01's posts are thick, squared, mossy and taller than the deck, the lantern hangs large on the near post with the machete in its top, the planks are green with moss; ours are thin bare posts and clean pale planks. (3) The boat: S01's is a weathered grey boat with a bow seat and a rope coil across the foreground; ours is a flat stand-in.
+- Mend next: moss and wear on the planks and posts, thicker posts with the hook and the machete; the boat, once its place per tick is known; the haze, the rays and the weed's colour are the look's.
+
+## agent/scenes-near-crossing 4ee2eae9: take 65 with main merged, the four green; the trial of the grey sheet's reach
+
+Written 3:11 PM MT (clock). This section changes this file only; the four ran on `4ee2eae9`, the commit before it.
+
+MEASURED
+- `b1003ca3` (take 65 `e3099cf2` + main `baf510e2`), the four alone, 2:07:34 to 2:35:28 PM MT: RED by one test. `tests/hands/reading.test.mjs` ended after 208 s with "page.evaluate: Target page, context or browser has been closed"; 190 of 191 files passed, 2,071 tests passed, 1 failed, 1 expected fail, 2 skipped; tsc 0; determinism PASS. No out-of-memory line in the kernel's log. The cause is UNKNOWN.
+- `4ee2eae9` (`b1003ca3` + main `32ee6606`), the four alone, 2:41:27 to 3:09:57 PM MT: GREEN. Build 0; 194 files passed of 194, 2,106 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The same hands test passed.
+- The reach of the grey bark sheet (n2490 point 2), a trial that was not handed in: view `boardwalk.look`, film tier, the bark of the two near trunks alone (106,205 points of the picture, found by code in a flat-colour frame that was never opened). Median as built 49, 31, 16; with the grey sheet 31, 26, 16; the same patches of the approved picture 73, 41, 18. Distance from the picture: 26.1 as built, 44.6 with the grey sheet (left trunk 49.1 and 66.8; right trunk 32.3 and 12.2).
+
+STATED
+- The reach stays at the crossing's six trunks: on the boardwalk the grey sheet stands farther from the picture than the sheet it has. The lead ruled so in n2510, point 4.
+- The weed flecks on the crossing's water (n2510 point 5) are the look's, not a model's: the duckweed's colour, cover and light are keys of `config/look.json` and are drawn on the water in `src/world/look.ts`. No file and no table of this folder holds them. This is read from the code; no picture was measured for it.
+
+The trial's three pictures side by side (as built, grey sheet, approved picture):
+- Seen: the two near trunks of the boardwalk, darker and greyer with the grey sheet.
+- Differs from target: the picture's trunks are lighter and warmer than both; the grey sheet moves the left trunk further from it.
+- Mend next: none here; the left trunk's light is look_builder's (n2510 point 4).
+
+## agent/scenes-near-crossing: take 65, the limbs less straight and the bark less orange (n2480 point 4), a trial
+
+Written 2:07 PM MT (clock). Bake take 65, script at `f2182e8d` on `agent/scenes-near-bake`. Laid over b78fdff1 (d1c174ef, green, with main f18f7f26 merged).
+
+MEASURED
+- The six trunks alone changed, and one colour sheet is new; every other file of the folder keeps its bytes.
+- The trunk behind the platform: 26,012 triangles, 1,699,136 bytes (take 64: 23,912; half of take 60 is 27,456). The other five, each lighter: 18,240; 17,640; 21,368; 23,800; 19,460 triangles.
+- The colour sheet of the bark of these six files, `public/models/boardwalk/swamp-trunk-bark-grey.colour.png`: median 82, 80, 79 of 255; the folder's own sheet has 124, 95, 81. 7,442,762 bytes.
+- In the view `causeway.head`, film tier, by code from a flat-colour frame that was never opened, take 64 then take 65: the limbs alone, median 62, 28, 11 then 34, 21, 11 (55,579 points of the picture); the trunk alone 67, 33, 15 then 41, 28, 15; its brightest twentieth 187, 116, 62 then 151, 106, 65. Red over green of the limbs: 2.2 then 1.6; the whole frame of take 64 had 1.2.
+- New test in `src/scenes/crossing/models.test.ts`: the rows the folder's table holds for this unit's files alone (a file of the table, a material it wears, a colour sheet that lies in the folder and is not the folder's own, the folder's own relief, no file that wears the material left without a row); five broken copies are each found. The file: 5 passed; `npx tsc --noEmit -p .` 0.
+
+STATED
+- Shape: the limb's line wanders between its crooks; a branch has one or two crooks of its own and sinks past each; two to four twigs leave each limb and two or three each branch; more moss gathers on a limb (the red of the vertex colour; the look lays the moss). Working keys `trunksOfOtherUnitsBuild.trunk.limbShape`: `wander`, `forkCrooks`, `twigs`, `moss`. The crooks and the forks are those of take 64 (the new draws come from a second stream).
+- Colour: where a colour sheet lies, the look's own colour for that material is not used (`src/world/maps.ts`), so the orange was my sheet under the warm light. The six files of the crossing wear a sheet with a tenth of the colour and 0.8 of the brightness, made by `pipeline/generated/boardwalk/sheets.py` (`tone`) from the same generated picture; no picture was generated; no key of the look and no key of `config/showcase.json` is touched. `public/models/boardwalk/models.json` names it under each file (`mapsByFile`).
+- MY CALL, for the lead to rule: the sheet lies on the crossing's six trunks alone, so no picture of a landed batch changes. The trunks of the boardwalk keep the red-brown sheet and will read more orange than these beside them.
+
+UNKNOWN
+- The cost of one more sheet of 2048 by 2048 on a graphics card.
+- Whether the right trunks of the crossing stand in the frame of `crossing.test`: not looked into.
+
+PICTURES (copies in `out/work/near/mail/`, unmarked, film tier)
+1. `crossing-test-limbs-and-bark-take65-film-target-and-trial.jpg`, the view `crossing.test` beside its target S03.
+   - Seen: at the left edge the fluted trunk, dark brown with a little orange on its lit ridges; from it a dark limb with forks and twigs; one thin dark limb with twigs across the top right; platform, steps and heads still grey blocks.
+   - Differs from the target: its trunks stand at both sides, grey-brown, hung with long moss, and no bare limb crosses the top; ours is one trunk at the left, its limbs bare of moss, and orange stays where the sun strikes it.
+   - Mend next: moss tresses on the limbs; the orange of the lit ridges is the light's (look_builder's row); the right trunks' place in the frame.
+2. `crossing-test-limbs-and-bark-take64-and-take65-film.jpg`: the same view, left take 64, right take 65.
+   - Seen: the trunk went from bright orange-red to dark brown; the limbs from orange spars to dark, bent limbs with twigs.
+   - Differs: nothing else in the frame changed.
+   - Mend next: as picture 1.
+3. `causeway-head-limbs-and-bark-take64-and-take65-film.jpg`, the view `causeway.head`: left take 64, right take 65.
+   - Seen: left of the stone head the trunk, dark brown with orange only on lit ridges; its limbs dark, wavering, with thin twigs; the tress of moss before the trunk.
+   - Differs from take 64: there trunk and limbs were bright orange and the limbs smooth forked spars.
+   - Mend next: the thinnest twigs are straight as needles and want a bend and a fork; the tress still hides the trunk's bark.
+
+FAULTS OF MINE since the last section: three python calls that ran nothing (about 1:29, 1:31, 1:33 PM MT) and one here-document (about 1:35 PM MT) beside the four of 60f2dac5.
+
+## After the four of d1c174ef (written 1:03 PM MT, clock)
+
+MEASURED
+- The four on `agent/scenes-near-crossing` d1c174ef, alone on the machine, 12:13:21 to 12:46:30 PM MT: build 0; test 0 (189 files; 2031 passed, 1 expected fail, 2 skipped); tsc 0; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. d1c174ef is the green commit; the commits over it change this file and merge main, and the four have not run on them.
+- For look_builder (its ask of 11:40 AM MT), the view `causeway.head`, film tier, take 64, by code from a flat-colour frame that was never opened: the limbs alone, median colour of 255: 62, 28, 11 (49,075 points of the picture; a quarter below 51, 21, 7; three quarters below 76, 36, 16); the trunk alone: 67, 33, 15 (35,498 points); the whole frame: 55, 46, 32. Mailed to look_builder 12:51 PM MT. The trunks of S04 were not measured.
+
+STATED
+- The limbs stay a fault still open (n2450): one take by shape is done and I build no more on them; the colour is look_builder's.
+- Point 5 (the ground under the walker's steps) lies on `agent/scenes-near-ground` with a report of its own, `src/scenes/REPORT-near-ground.md`, so that the two branches do not write one file.
+
+FAULTS OF MINE since the last section: a python print beside the four of d1c174ef (about 12:15 PM MT); a copy of a file beside the four of c8b2578d at its start (12:48 PM MT); slip 33 on read-first (about 1:00 PM MT: I mended a merge before I read my memory file); the mail of about 1:01 PM MT bore "1:02 PM MT (clock read)" and the clock had not been read; no push between about 12:31 and 1:01 PM MT, ten minutes past the twenty.
+
 ## agent/scenes-near-crossing: the limbs' shape (n2450 point 3), one take
 
 Written 12:12 PM MT. Bake take 64, script at `8a91e23f` on `agent/scenes-near-bake`. Laid over 43bdcfc0 (green by its four, 11:32:08 AM to 12:01:45 PM MT: 183 files, 1933 passed; determinism PASS) with main 610c1239 merged. THE LIMBS ARE A FAULT STILL OPEN: their shape is mended once here; their colour and how they take light are look_builder's row and are not touched.
