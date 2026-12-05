@@ -1057,6 +1057,71 @@ function carriedFaults(places: typeof pictured.places, reads: typeof pictured.re
   return out;
 }
 
+/**
+ * The stops beside which the picture of the NEXT place of the way was taken, read here from world/layout.json on
+ * its own (the lead's note n3040 of Dec 5, 2026, 1:16 PM MT: "Ask 1 (a look up the flight before he bends for the
+ * disc, 4 s): yes"): the first camera of the next area stands within this area's bounds, seen from above, and no
+ * other stop of this area's way lies nearer to it. With each: where that camera looks.
+ */
+const aheadStops = stopsIn.flatMap((stop) => {
+  type Laid = { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[] } | undefined;
+  const laid = (unit: string | undefined): Laid => world.sources.layout.areas.find((a) => a.unit === unit) as unknown as Laid;
+  const next = world.table.areas[world.table.areas.findIndex((a) => a.unit === stop.unit) + 1]?.unit;
+  const [min, max, from, to] = [laid(stop.unit)?.bounds?.min, laid(stop.unit)?.bounds?.max, laid(next)?.cameras?.[0]?.p, laid(next)?.cameras?.[0]?.look_at];
+  if (next === undefined || min === undefined || max === undefined || from === undefined || to === undefined) return [];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2]) return [];
+  const far = (one: { at: number[] }): number => Math.hypot(one.at[0] - from[0], one.at[2] - from[2]);
+  if (stopsIn.some((one) => one.unit === stop.unit && far(one) < far(stop))) return [];
+  return [{ stop, next, from: [from[0], from[1], from[2]] as Vec3, to: [to[0], to[1], to[2]] as Vec3 }];
+});
+/**
+ * Every tick his feet stand by such a stop: whether what that picture looks at stands in the middle half of his
+ * frame, how many things he has taken up by then, his head; and, at the first of them, whether one thing lies in
+ * both of his hands and whether a solid stands between his eyes and what the picture looks at (read at every width
+ * of his body along the line, a solid within half a width of a reading shuts it): at such a stop the look is not his.
+ */
+const aheadRows: { tick: number; at: number; middle: boolean; taken: number; both: boolean; shut: boolean; head: Pose }[] = [];
+function aheadSee(was: WorldState, state: WorldState): void {
+  const w = state.walker;
+  if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2]) return;
+  aheadStops.forEach((one, at) => {
+    if (Math.hypot(w.feet[0] - one.stop.at[0], w.feet[2] - one.stop.at[2]) > stopNear) return;
+    const first = aheadRows.find((row) => row.at === at);
+    let [both, shut] = [first?.both ?? false, first?.shut ?? false];
+    if (first === undefined) {
+      const held = HAND_NAMES.map((name) => (state.slots[HANDS] as HandsSlot | undefined)?.hands[name].holds ?? null);
+      both = held[0] !== null && held.every((id) => id === held[0]);
+      const solids = [...world.ground.solids.map((solid) => solid.shape), ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid).map((shape) => shape.shape))];
+      const [by, far] = [world.sources.config.walk.bodyWidthM, Math.hypot(one.to[0] - w.head.p[0], one.to[1] - w.head.p[1], one.to[2] - w.head.p[2])];
+      for (let d = by; d < far && !shut; d += by) shut = solids.some((shape) => clearOf(shape, [w.head.p[0] + ((one.to[0] - w.head.p[0]) * d) / far, w.head.p[1] + ((one.to[1] - w.head.p[1]) * d) / far, w.head.p[2] + ((one.to[2] - w.head.p[2]) * d) / far]) < by / 2);
+    }
+    const middle = inFrame(framed(world, w.head, one.to), 1 / 2);
+    const taken = view.pickUps.length;
+    aheadRows.push({ tick: state.tick, at, middle, taken, both, shut, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] } });
+    // The look stands for the next picture's view: his hands and what they carry rest low at it (`lowFaults`).
+    if (middle && !both && !shut && taken === (first?.taken ?? taken)) lowSee(state, `where the picture of \`${one.next}\` looks, ${stopWhere(one.stop)}`, true);
+  });
+}
+/**
+ * What the look where the next picture looks holds, one line for each stop of `aheadStops` he comes to with no
+ * thing in both hands and with nothing solid before what the picture looks at: before he takes a thing up there,
+ * his feet still, what that picture looks at stands in the middle half of his frame for a longest look
+ * (performer.build.lookSeconds) at the least.
+ */
+function aheadFaults(stops: typeof aheadStops, rows: typeof aheadRows): string[] {
+  const out: string[] = [];
+  let free = 0;
+  stops.forEach((one, at) => {
+    const its = rows.filter((row) => row.at === at);
+    if (its.length === 0 || its[0].both || its[0].shut) return;
+    free += 1;
+    const looks = its.filter((row) => row.middle && row.taken === its[0].taken);
+    const need = Math.round(n.lookSeconds[1] / world.tickSeconds);
+    if (looks.length < need) out.push(`${stopWhere(one.stop)}, beside which the picture of \`${one.next}\` was taken, what that picture looks at stands in the middle half of his frame at ${looks.length} of the ticks he stands there before he takes a thing up: under the ${need} of a longest look, so he bends for it without a look ahead`);
+  });
+  if (free === 0) out.push('he comes to no stop beside which the picture of the next place was taken with a hand free and the view open');
+  return out;
+}
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
@@ -1080,6 +1145,7 @@ beforeAll(() => {
     pictured.see(was, state);
     { const row = pictured.looks[pictured.looks.length - 1]; if (row !== undefined && row.tick === state.tick && !bentDown(row)) lowSee(state, `from the picture's place in \`${row.unit}\``, true); }
     afterCutSee(state);
+    aheadSee(was, state);
     footSee(was, state);
     websSee(state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
@@ -1321,6 +1387,27 @@ describe('the first whole take', () => {
     expect(armed.some((line) => line.includes('so he stays with the tool in his hand'))).toBe(true);
     expect(armed.some((line) => line.includes('under a longest look'))).toBe(true);
     expect(rooted.some((line) => line.includes('he stands still holding it'))).toBe(true);
+  });
+
+  it('looks where the picture of the next place looks before he bends for what lies at the stop that picture was taken beside (the lead\'s note n3040: "a look up the flight before he bends for the disc"): his feet still, what that picture looks at stands in the middle half of his frame for a longest look before he takes a thing up there; not while one thing lies in both hands, nor through a solid', () => {
+    aheadStops.forEach((one, at) => {
+      const its = aheadRows.filter((row) => row.at === at);
+      const looks = its.filter((row) => row.middle && row.taken === its[0]?.taken);
+      const mid = looks[Math.floor(looks.length / 2)];
+      console.log(`the whole take: ${stopWhere(one.stop)}, beside which the picture of \`${one.next}\` was taken (camera [${one.from.join(', ')}], looking at [${one.to.join(', ')}]): ${its.length === 0 ? 'he never stands there' : its[0].both ? 'one thing lies in both of his hands as he comes to it: no look' : its[0].shut ? 'a solid stands before what the picture looks at as he comes to it: no look' : `what the picture looks at in the middle half of his frame, feet still, for ${(looks.length * world.tickSeconds).toFixed(2)} s (ticks ${looks[0]?.tick} to ${looks[looks.length - 1]?.tick}) before he takes a thing up; his eyes at [${mid?.head.p.map((v) => v.toFixed(2)).join(', ')}], ${mid === undefined ? '?' : Math.hypot(mid.head.p[0] - one.from[0], mid.head.p[1] - one.from[1], mid.head.p[2] - one.from[2]).toFixed(2)} m from the picture's camera`}`);
+    });
+    expect(aheadStops.length).toBeGreaterThan(0);
+    expect(aheadFaults(aheadStops, aheadRows)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who never has what the next picture looks at in the middle of his frame is named, one who has it there only after he took the thing up is named, and one who comes to every such stop with both hands full is named', () => {
+    const blind = aheadFaults(aheadStops, aheadRows.map((row) => ({ ...row, middle: false })));
+    const late = aheadFaults(aheadStops, aheadRows.map((row) => { const first = aheadRows.find((one) => one.at === row.at); return row === first ? { ...row, middle: false } : { ...row, taken: row.taken + 1 }; }));
+    const full = aheadFaults(aheadStops, aheadRows.map((row) => ({ ...row, both: true })));
+    console.info(`the whole take, broken: ${blind.join('; ')}; ${late.join('; ')}; ${full.join('; ')}`);
+    expect(blind.some((line) => line.includes('so he bends for it without a look ahead'))).toBe(true);
+    expect(late.some((line) => line.includes('so he bends for it without a look ahead'))).toBe(true);
+    expect(full).toEqual(['he comes to no stop beside which the picture of the next place was taken with a hand free and the view open']);
   });
 
   it('keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing (the gap named beside S11, the lead\'s note n2810, point 1): at the ticks he stands by that point, before his head is bent down as far as it goes, the hand, its middle and the ends of its fingers, is in his frame at no more than a tenth of them', () => {
