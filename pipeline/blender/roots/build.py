@@ -1623,6 +1623,23 @@ def nodes_of(part):
     """The nodes of a file in pieces, for the table: each by its name, where it rests in the file (`at`: place and turn in the layout's frame, the turn as x, y, z, w) and how it moves."""
     return [{'node': nd['node'], 'at': {'p': [round(v, 4) for v in nd['p']], 'q': [round(v, 6) for v in (nd['q'].x, nd['q'].y, nd['q'].z, nd['q'].w)]}, 'moves': nd['moves']} for key, nd in NODES.items() if key.split('@')[0] == part]
 
+def round_tangents(file, digits):
+    """The tangents of a written file rounded to `digits` places (the lead's note n2680, points 1 and 2). Blender's exporter writes each tangent to four
+    places from its own reckoning, and a number that lies at the edge of its fourth place came out one way in one bake and the other way in the next: the
+    file's bytes did not repeat. Fewer places leave fewer such edges. Only the three parts of the direction are rounded; the fourth number, the hand, is
+    1 or -1 and stays. A rounded nothing is written as +0, never -0. The file keeps its length; every other byte stays."""
+    import numpy as np, struct
+    b = bytearray(open(file, 'rb').read()); n = struct.unpack_from('<I', b, 12)[0]; J = json.loads(bytes(b[20:20 + n])); base = 20 + n + 8; seen = set(); count = 0
+    for m in J['meshes']:
+        for p in m['primitives']:
+            i = p['attributes'].get('TANGENT')
+            if i is None or i in seen: continue
+            seen.add(i); a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; assert a['componentType'] == 5126 and a['type'] == 'VEC4' and 'byteStride' not in v, file
+            o = base + v.get('byteOffset', 0) + a.get('byteOffset', 0); T = np.frombuffer(bytes(b[o:o + a['count'] * 16]), dtype='<f4').reshape(-1, 4).copy()
+            T[:, :3] = (np.round(T[:, :3].astype(np.float64), digits) + 0.0).astype('<f4'); b[o:o + a['count'] * 16] = T.tobytes(); count += a['count']
+    open(file, 'wb').write(bytes(b)); print('TANGENTS ROUNDED', os.path.basename(file), count, 'tangents to', digits, 'places')
+    return count
+
 def export(objects, out, facts):
     """The set's files and its table. A part with a material that the look file holds no surface for is HELD: the page fails loudly on such a name
     (tests/world/tables.test.ts), so its file is written into `held/` beside the set and not among the set's files, and its row stands under `held` in the
@@ -1638,6 +1655,8 @@ def export(objects, out, facts):
         file = os.path.join(into, part.split('.', 1)[1].replace('#', '.') + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
                                   export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_attributes=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
+        RT = SH.get('roundTangents')
+        if RT and os.path.basename(file)[:-4] in RT['files']: round_tangents(file, RT['digits'])
         (held if waits else table).append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in shapes}),
                       'triangles': sum(len(p.vertices) - 2 for o in shapes for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {}), **({'nodes': nodes} if nodes else {})})
