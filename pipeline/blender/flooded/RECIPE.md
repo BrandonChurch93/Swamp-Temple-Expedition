@@ -1,5 +1,67 @@
 # The stone of the flooded room: how its files are made again
 
+## What a sheet would hold
+
+Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 5): "Put what a sheet would hold at the head of each room's RECIPE.md: the judged view and its tick, the parts and their rows, the gaps beside the picture. The kit's sheets are mine to add." It stands here, under the recipe of `scenes_far_builder`, whose words above are kept as they were. Nothing here is called approved or finished.
+
+### The judged view
+
+- View `flooded.test` of `config/showcase.json`: world/layout.json, the camera of S09, beside `S09`, in the state it names: the preset `flooded` at tick 0.
+- The unit's pictures (`units.flooded.keys`): `S09`, `S10`, `T-I`.
+- Drawn with `npm run build`, then `npm run still -- --scene world --view flooded.test --out <png>` (the film tier), then `npm run compare -- --view flooded.test --still <png>`: the still beside the picture, unmarked.
+
+### The parts and their rows
+
+`src/scenes/flooded/parts.json` holds 57 rows. 45 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 23 of `walk_builder`'s takes 1 and 2, which read `stand-in`: a row's word changes on the lead's word only. 12 are drawn grey.
+
+| Row | Made file (full set) | Triangles |
+|---|---|---|
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 2,580 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,520 |
+| Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
+| Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
+| Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
+| Kerb along the landing | `kerb-along-the-landing.glb` | 1,008 |
+| Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
+| Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
+| Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 604 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 2,514 |
+| Left wall, near part | `left-wall-near-part.glb` | 6,152 |
+| Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
+| Right wall | `right-wall.glb` | 6,298 |
+| Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
+| Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
+| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 856 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 2,092 |
+| Sunken plank | `sunken-plank.glb` | 162 |
+| Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
+| Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
+| Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
+| Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
+
+Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Ring head under the surface, in the pool; Ring, back wall left head; Ring, back wall right head; Ring, right wall far head (half in the water); Ring under the surface; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+
+The back wall is plain stone. Its ray and its three carved heads are not made: that step is stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
+
+### The gaps beside the picture
+
+Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
+
+Newer looks: `looks/take2-frame-of-the-page-film-flooded-test-on-4a1ada5e.webp`, the page's still of take 2 at the film tier, at half its size; `looks/take3-fallen-heads-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 3's two fallen heads on the pool's floor, never a frame of the page.
+
+Take 2 of `walk_builder` (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `5427d9c1...`), the three largest, by eye, side by side, unmarked:
+
+1. The water is a flat, matt, sand-coloured sheet that hides all under it: the plank, the broken piece, the pale roots and the two fallen heads of takes 2 and 3 lie on the pool's floor and are not seen (S09: clear amber water, the slab and the roots seen through it, the walls and heads mirrored). The water is the look's (its line of Dec 5, 2026, 12:58 AM MT: the amber, the mirror and the light under the roof hole are its own, open, not begun).
+2. The two heads on the right wall are there now, but as shallow dark masks that lie flat on the wall inside their 0.35 m boxes; S09's are whole round heads with necks that stand far out of the wall, pale grey with green runs, lit from the roof hole. Asked of the lead (Dec 5, 2026, 1:24 AM MT): may they leave their boxes toward the room. The far one's ring is not built (no surface of green bronze in `config/look.json`). The three on the back wall are pale cards: that step is stopped.
+3. No ray from the roof hole and no warm pool under it (a white square lies on the water); the walls are dark, even blocks with no moss, no wet runs and no hanging roots; no moulded frame round the doorway at the left (no thing of the layout).
+
+Take 1 of `walk_builder` (Dec 5, 2026, 12:21 AM MT, the still drawn on `091780c8`, sha256 `084fb7b8...`), the three largest, by eye, side by side, unmarked:
+
+1. The water is a flat, matt, pale sheet: no clear amber water, no mirror of the walls and the heads, no rings on it, nothing seen under it (S09: the sunken slab, the roots on the pool's floor).
+2. No ray from the roof hole and no warm pool of light under it: a white square lies on the water instead, and the room is lit even and dim. The ray is stopped until the lead's word; the light is the look's.
+3. The five carved heads are pale boxes (the three on the back wall are stopped; the two on the right wall are asked of the lead, Dec 5, 2026, 12:22 AM MT); no moulded frame round the doorway at the left, no hanging roots, no moss or wet runs on the walls.
+
 Written Dec 4, 2026, 1:41 PM MT, by `scenes_far_builder`. `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
 
 First built for take 37 of the hall of roots (the lead's note n2482 of Dec 4, 2026, 1:35 PM MT, points 1 and 2): the stair mouth and what stands behind the hall's way on, in stone. The rest of the room is not built yet.
@@ -32,3 +94,28 @@ blender -b --python pipeline/blender/flooded/build.py -- --out <folder>
 ## What this file is not
 
 A shape with no surface of its own: the surfaces, the light and the fog are `look_builder`'s.
+
+## Take 1 of `walk_builder` (Dec 5, 2026, 12:04 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `69ac9396`; the same command as above, in that branch's tree.
+- What changed: `shapes.json` only: `only` names 16 solids more; the ten steps are named one by one in `stone.plain.names`; `stone.faces` holds a row for the ledges, the kerbs, the left wall's pieces, the right wall and the roof's back left edge.
+- 38 files: 22 the same bytes as `scenes_far_builder`'s in both sets (MEASURED), 16 made anew. The full set 45,756 triangles and 2,511,452 bytes, the smaller set 29,362 triangles and 1,796,248 bytes. No made file stands more than 0.013 m out of its thing's box (MEASURED; written first as 0.012 m, mended Dec 5, 2026, with take 2).
+
+## Take 2 of `walk_builder` (Dec 5, 2026, 1:24 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `745f6c6e`; the same command as above, in that branch's tree.
+- What changed: `build.py` runs the hall's script as before and hands it the room's things between its stone and its writing (`shapes.json`, `things`), with the side room's writers of strands and faces: `things.blocks` (the sunken plank, the sunken broken piece of stone, one worn block each), `things.roots` (the pale roots on the pool's floor: tapering strands that fork), `things.heads` (the two carved heads on the right wall: each a relief that stands out of the wall's face inside its own box, a bald head with brow, closed eyes, nose, lips, chin and ears, worn and pitted, with green runs in its masks; the far one broader, its mouth open; and the two fallen heads on the pool's floor, of the same making, each lying on its back along its box's long way, face up). The heads take the look's `causeway-head-stone-pitted-with-lichen`: the layout and the inventory give them no surface of their own, and S09's heads are paler than the wall behind them; the builder's choice, by eye. The face's proportions stand in `relief` of `build.py`; what a head has of its own (how wide, how far the dome, the brow, the nose, the lips, the chin and the ears stand out, how wide the mouth opens, its wear and its pits) stands in `shapes.json`.
+- 45 files. The full set 58,134 triangles and 3,003,052 bytes, the smaller set 32,400 triangles and 1,942,956 bytes. 7 files new, 38 the same bytes as take 1 (MEASURED).
+- Not built: the back wall's ray and its three heads (stopped); the four rings (the look names no surface for their green bronze), the ring head under the surface, the roots round the toppled head; the second fallen head lies face up and not on its side; the water's sheet (the look's drawing, `src/world/outside.ts`).
+- MEASURED from the baked files: no file of this take stands more than 0.0062 m out of its thing's box (the broken piece of stone); the two heads on the right wall stand 0.32 m and 0.34 m out of the wall's face, inside their boxes of 0.35 m. Of the files as they were, `roof-slabs-main.glb` stands 0.013 m out of its box: take 1's line below said 0.012 m for every file, which was 0.001 m short.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 3 of `walk_builder` (Dec 5, 2026, 1:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `22fabd68`; the same command as above, in that branch's tree.
+- What changed: `things.heads`, the fourth entry, `lies` `side`: the second fallen head lies on its side, as the layout names it ("Sunken head, pitted, on its side"): its face looks along the pool's floor toward the near end (+z), its crown along its box's long way; it stands half of the box's short way out of the box's far face. Inside its box (MEASURED). Its back is open: seen from the far wall, under the water, the back of a shell would show.
+- 45 files. The full set 57,646 triangles and 2,985,112 bytes, the smaller set 32,302 triangles and 1,939,004 bytes. 1 file new, 44 the same bytes as take 2 (MEASURED).
+- Seen so far only as a working look in the modelling program, never as a frame of the page: from above, a head in profile on the pool's floor beside the plank and the pale roots.
+- Not built: the back wall's ray and its three heads (stopped); the four rings; the ring head under the surface; the roots that wrap the toppled head; the water's sheet (the look's drawing).
+- Every row of these takes stays `stand-in` and names its made files.
+

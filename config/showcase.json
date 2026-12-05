@@ -842,7 +842,20 @@
       "keys": [
         "S11"
       ],
-      "pending": []
+      "pending": [],
+      "build": {
+        "note": "The side room's own keys (src/scenes/sideroom/). Each the build's starting value (addendum 005, rule 23), set by the builder of the side room on the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3 (rows that read stand-in name their made files, so the page draws them).",
+        "models": "public/models/sideroom/models.json",
+        "modelsNote": "The table of the unit's made files, from the root of the repo (src/scenes/sideroom/made.ts): the files it names lie in its own folder, written by the bake that pipeline/blender/sideroom/RECIPE.md names. A path, no number.",
+        "files": { "rough": "public/models/sideroom/rough/models.json" },
+        "filesNote": "The tables of the unit's smaller sets, by the name of a tier of `tiers`, each from the root of the repo and beside the files it names: the same things in the same places as the full set of `models`, made by the same run of the script, with a stone's faces cut coarser and a round thing of fewer sides. A tier that is not named here takes the full set. Paths, no number.",
+        "proudM": 0.15,
+        "proudNote": "How far, in metres, a point of a made file may stand out of its thing's box of world/layout.json (a cushion of moss in a joint, a worn face): the same number as the heart's and the gate's stone (src/scenes/sideroom/made.test.ts holds every file to this and says the most it measures). The box stays the walk's solid and floor.",
+        "leavesM": {
+         "sideroom.skeleton-sitting-against-the-back-wall": 0.881
+        },
+        "leavesNote": "What is drawn out of its thing's box of world/layout.json, and how far it may stand out of it, in metres, by the id of its part: one allowance for each named thing, as measured, in the place of `proudM` for that thing alone (the lead's note n2750 of Dec 4, 2026, 11:01 PM MT, ruling 2). The reason is S11: the skeleton sits against the left wall with his legs out toward -z (the lead's note n2700, point 3), 0.880 m past his box (MEASURED from the baked file). The journal lies inside `proudM`. The box stays the walk's solid; world/layout.json is not edited."
+      }
     },
     "heart": {
       "name": "The heart",
