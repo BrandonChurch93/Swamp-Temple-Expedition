@@ -21,7 +21,9 @@ const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
 const keys = sampleHeadKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string; plant: string }; heightSheet: { ending: string } };
+const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; fallenStone: string; roots: string; plant: string }; heightSheet: { ending: string } };
+/** The stone a fallen head wears: the look's pale row, in the place of the standing heads' stone (the lead's note n2940, point 3). */
+const STONE = data.materials.fallenStone;
 const numberOf = <T = number>(name: string): T => data.numbers[name].v as T;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const area = areaOf(sources, UNIT);
@@ -50,7 +52,7 @@ const limits = (stoneAlone: boolean, noPlant = false): ModelLimits => ({
   fillToleranceM: numberOf('fillToleranceM'),
   rootsReachM: numberOf<number[]>('rootsReachM'),
   walked: walkedGround(area, (sources.config.walk as { bodyWidthM: number }).bodyWidthM),
-  materials: { stone: data.materials.stone, roots: data.materials.roots, plant: data.materials.plant },
+  materials: { stone: STONE, roots: data.materials.roots, plant: data.materials.plant },
   plantFootM: numberOf<[number, number]>('fernFootReachM'),
   plantLeanMost: numberOf('fernLeanMost'),
   noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
@@ -112,7 +114,7 @@ describe('the fallen heads of the causeway: their files', () => {
       // the data says which fallen head lies in a net of roots (the lead's note n2620, point 2): that file holds the stone and the roots, the other the stone alone; neither a fern
       const own = (): ModelLimits => limits(!rooted(name), rooted(name));
       expect(modelFaults(bytes, sha(bytes), record, box, own()), record.file).toEqual([]);
-      expect(pointCountFaults(bytes, data.materials.stone, numberOf('stonePointsUnder')), record.file).toEqual([]);
+      expect(pointCountFaults(bytes, STONE, numberOf('stonePointsUnder')), record.file).toEqual([]);
       expect(has(modelFaults(bytes.slice(0, bytes.length - 4), sha(bytes), record, box, own()), /bytes, its record/), record.file).toBe(true);
       const lower = { ...box, size: [box.size[0], box.size[1] - 0.3, box.size[2]] as [number, number, number] };
       expect(modelFaults(bytes, sha(bytes), record, lower, own()).length, record.file).toBeGreaterThan(0);
@@ -131,13 +133,44 @@ describe('the fallen heads of the causeway: their files', () => {
     expect(band[0]).toBeGreaterThan(0);
     expect(band[1]).toBeGreaterThan(band[0]);
     for (const { record } of made) {
-      const moss = mossOf(bytesOf(record.file), data.materials.stone, faceDeg);
+      const moss = mossOf(bytesOf(record.file), STONE, faceDeg);
       expect(paleFaults(moss, band), record.file).toEqual([]);
       expect(moss.faceTriangles, record.file).toBeGreaterThan(0);
       expect(has(paleFaults({ ...moss, face: moss.face * 2 }, band), /keeps the faces pale/), record.file).toBe(true);
       expect(has(paleFaults({ ...moss, face: moss.face / 2 }, band), /at least, about where take 8 had it/), record.file).toBe(true);
       // a face told by a narrower angle than any triangle keeps: nothing reads as a face, and that is said
-      expect(has(paleFaults(mossOf(bytesOf(record.file), data.materials.stone, 0), band), /no triangle that reads as its face/), record.file).toBe(true);
+      expect(has(paleFaults(mossOf(bytesOf(record.file), STONE, 0), band), /no triangle that reads as its face/), record.file).toBe(true);
+    }
+  });
+
+  it('wears the look\'s own row for a fallen head and not the standing heads\' stone, in every tier\'s file and in its height sheet\'s line (the lead\'s note n2940, point 3); told from the standing heads\' name in its place', () => {
+    type SheetTable = Parameters<typeof sheetFaults>[0];
+    const rows = (JSON.parse(readFileSync(join(ROOT, 'config', 'look.json'), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName;
+    expect(Object.keys(rows)).toContain(STONE);
+    expect(Object.keys(rows)).toContain(data.materials.stone);
+    expect(STONE).not.toBe(data.materials.stone);
+    const hosted = (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb;
+    const read = (file: string): { bytes: Uint8Array; sha256: string } | null => {
+      if (!existsSync(join(ROOT, file))) return null;
+      const b = bytesOf(file);
+      return { bytes: b, sha256: sha(b) };
+    };
+    for (const { name, record } of made) {
+      const bytes = bytesOf(record.file);
+      const own = limits(!rooted(name), rooted(name));
+      expect(record.meshes.map((m) => m.material), record.file).toContain(STONE);
+      expect(record.meshes.map((m) => m.material), record.file).not.toContain(data.materials.stone);
+      expect(pointCountFaults(bytes, STONE, numberOf('stonePointsUnder')), record.file).toEqual([]);
+      // the same file read for the standing heads' stone: no mesh of that name is in it
+      const standing: ModelLimits = { ...own, materials: { ...own.materials, stone: data.materials.stone } };
+      expect(modelFaults(bytes, sha(bytes), record, upright(name), standing).length, record.file).toBeGreaterThan(0);
+    }
+    for (const name of names) {
+      const table = JSON.parse(JSON.stringify({ maps: headTable.maps, mapsByFile: headTable.mapsByFile, tiers: fallen[name].tiers })) as SheetTable;
+      const mine = TIERS.map((t) => last(fallen[name].tiers[t].file));
+      const others = Object.keys(headTable.mapsByFile ?? {}).filter((f) => !mine.includes(f));
+      expect(sheetFaults(table, TIERS, STONE, data.heightSheet.ending, hosted, read, others), name).toEqual([]);
+      expect(has(sheetFaults(table, TIERS, data.materials.stone, data.heightSheet.ending, hosted, read, others), /names no height sheet for the stone/), name).toBe(true);
     }
   });
 
@@ -152,7 +185,7 @@ describe('the fallen heads of the causeway: their files', () => {
     for (const name of names) {
       const mine = TIERS.map((t) => last(fallen[name].tiers[t].file));
       const table = (): SheetTable => JSON.parse(JSON.stringify({ maps: headTable.maps, mapsByFile: headTable.mapsByFile, tiers: fallen[name].tiers })) as SheetTable;
-      const faults = (t: SheetTable, reader = read): string[] => sheetFaults(t, TIERS, data.materials.stone, data.heightSheet.ending, (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb, reader, all.filter((f) => !mine.includes(f)));
+      const faults = (t: SheetTable, reader = read): string[] => sheetFaults(t, TIERS, STONE, data.heightSheet.ending, (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb, reader, all.filter((f) => !mine.includes(f)));
       expect(faults(table()), name).toEqual([]);
       const c = table();
       delete (c.mapsByFile as Record<string, unknown>)[mine[0]];
@@ -187,8 +220,8 @@ describe('the fallen heads of the causeway: their places', () => {
         const record = fallenHeadRecord(sources, name, t);
         const thing = fallenHead(sources, name, t);
         const bytes = bytesOf(record.file);
-        const faults = (of = thing, at = solid, limits = lim): string[] => lyingFaults(of, bytes, at, UNIT, record.file, data.materials.stone, limits);
-        const skins = rooted(name) ? [data.materials.stone, data.materials.roots] : [data.materials.stone];  // what of the file is measured against the boxes and the path: the roots with the stone where the head has them
+        const faults = (of = thing, at = solid, limits = lim): string[] => lyingFaults(of, bytes, at, UNIT, record.file, STONE, limits);
+        const skins = rooted(name) ? [STONE, data.materials.roots] : [STONE];  // what of the file is measured against the boxes and the path: the roots with the stone where the head has them
         expect(faults(), `${name} ${t}`).toEqual([]);
         const p = thing.pose.p;
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
@@ -224,7 +257,7 @@ describe('the fallen heads of the causeway: their places', () => {
         // the roots are measured with the stone: set over the plinth, the roots alone meet a box of another thing, and they stand further out of the head's own box than the stone alone
         if (rooted(name)) {
           expect(posedAgainst({ ...thing, pose: { ...thing.pose, p: [plinth.centre[0], p[1], plinth.centre[2]] } }, bytes, [data.materials.roots], solid, rest).meets.length, `${name} ${t}`).toBeGreaterThan(0);
-          expect(Math.max(...against.outM), `${name} ${t}`).toBeGreaterThan(Math.max(...posedAgainst(thing, bytes, [data.materials.stone], solid, rest).outM));
+          expect(Math.max(...against.outM), `${name} ${t}`).toBeGreaterThan(Math.max(...posedAgainst(thing, bytes, [STONE], solid, rest).outM));
         }
         // the layout's own box stays clear of the path too, and the dressed shape stays further off than the body's half width
         expect(posedReach(thing, bytes, skins, path).fromPathM, `${name} ${t}`).toBeGreaterThan((sources.config.walk as { bodyWidthM: number }).bodyWidthM / 2);
@@ -256,7 +289,7 @@ describe('the fallen heads of the causeway: their places', () => {
       const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
       const lim: ApartLimits = { apartM: numberOf('fallenApartM'), reachM: numberOf('fallenReachM'), outXM: pose.outXM, outZM: pose.outZM, turnDeg: pose.turnDeg, turnMostDeg: numberOf('fallenTurnMostDeg'), turnStepDeg: step };
       const rest = area.solids.filter((s) => s.name !== name && !build.kinds.waters.includes(s.kind) && !noFloor.includes(s.name));  // the water it lies in and the bed it rests on apart
-      const skins = rooted(name) ? [data.materials.stone, data.materials.roots] : [data.materials.stone];
+      const skins = rooted(name) ? [STONE, data.materials.roots] : [STONE];
       for (const t of TIERS) {
         const record = fallenHeadRecord(sources, name, t);
         const thing = fallenHead(sources, name, t);

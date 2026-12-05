@@ -104,7 +104,7 @@
    }
   },
   "fallen-head-in-the-water-left.preview.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
+   "fallen-causeway-head-stone-pale-with-lichen": {
     "height": "fallen-head-in-the-water-left.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -114,7 +114,7 @@
    }
   },
   "fallen-head-in-the-water-left.rough.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
+   "fallen-causeway-head-stone-pale-with-lichen": {
     "height": "fallen-head-in-the-water-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -124,7 +124,7 @@
    }
   },
   "fallen-head-in-the-water-right.preview.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
+   "fallen-causeway-head-stone-pale-with-lichen": {
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -134,7 +134,7 @@
    }
   },
   "fallen-head-in-the-water-right.rough.glb": {
-   "causeway-head-stone-pitted-with-lichen": {
+   "fallen-causeway-head-stone-pale-with-lichen": {
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -1526,13 +1526,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1722368,
-     "sha256": "8ead33ab7d5f62109180a7cc0332ba041d9fdee7cf25c55f9bf86cdfa845ff59",
+     "bytes": 1722344,
+     "sha256": "2e59870f68111a8ec51d462a924c701f58a54aafa5c81689a7ee8b5e04b7dbfa",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 10742,
        "points": 5373
       },
@@ -1606,7 +1606,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
       "bytes": 492705,
       "sha256": "0ea57ae9c738bf65f306a7129cc31433bab394f839e997dc2e6f287e80ae03ab",
@@ -1617,13 +1617,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4974504,
-     "sha256": "d07ed8317e59674ec8bc516ecac91e0d994ad1467109969fba8a363b84b8ce70",
+     "bytes": 4974508,
+     "sha256": "cbaf850941479fe6ba2048db9a7f99d783b1eebe444aaaf75e9d8dcd1204e239",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32936,
        "points": 16470
       },
@@ -1697,7 +1697,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
       "bytes": 1410649,
       "sha256": "599548bd2079966ce472d4d2c6d67bbed872948275b1f0a5221a2d3824b0a8c2",
@@ -1708,13 +1708,13 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4974504,
-     "sha256": "d07ed8317e59674ec8bc516ecac91e0d994ad1467109969fba8a363b84b8ce70",
+     "bytes": 4974508,
+     "sha256": "cbaf850941479fe6ba2048db9a7f99d783b1eebe444aaaf75e9d8dcd1204e239",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32936,
        "points": 16470
       },
@@ -1788,7 +1788,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
       "bytes": 1410649,
       "sha256": "599548bd2079966ce472d4d2c6d67bbed872948275b1f0a5221a2d3824b0a8c2",
@@ -1803,13 +1803,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 799508,
-     "sha256": "1ec31890a14bd2a6fcdb2305eeed95eb2c1a14324e17c3f785fd198edef3779e",
+     "bytes": 799512,
+     "sha256": "4f7febff8532d235a04cfb4e44ae8aebac12138e7d2148778b728d178b907ddc",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 10732,
        "points": 5373
       }
@@ -1882,7 +1882,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
       "bytes": 510475,
       "sha256": "67d8a24b00fd8054b9d07d891959ce51a0f7f2db135995aba4bdcbbef5b28b30",
@@ -1893,13 +1893,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2249664,
-     "sha256": "a446ff2565883d8eea7e96d608ec4a4563d8d4fee3b403cd8ac1ae21f6238087",
+     "bytes": 2249672,
+     "sha256": "ef46690a91747ded1120bfe0c2b3f5237a8901082d0a63251ba5b79ffe01d8fb",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32929,
        "points": 16470
       }
@@ -1972,7 +1972,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
       "bytes": 1394922,
       "sha256": "eba2bfb298e3fe0700b23a1da20247f1b8c0dc3f0ad91e6d1a7f37f8463a5d1e",
@@ -1983,13 +1983,13 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2249664,
-     "sha256": "a446ff2565883d8eea7e96d608ec4a4563d8d4fee3b403cd8ac1ae21f6238087",
+     "bytes": 2249672,
+     "sha256": "ef46690a91747ded1120bfe0c2b3f5237a8901082d0a63251ba5b79ffe01d8fb",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-head-stone-pitted-with-lichen",
+       "material": "fallen-causeway-head-stone-pale-with-lichen",
        "triangles": 32929,
        "points": 16470
       }
@@ -2062,7 +2062,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
-      "material": "causeway-head-stone-pitted-with-lichen",
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
       "bytes": 1394922,
       "sha256": "eba2bfb298e3fe0700b23a1da20247f1b8c0dc3f0ad91e6d1a7f37f8463a5d1e",

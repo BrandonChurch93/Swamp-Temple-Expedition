@@ -644,3 +644,28 @@ The four has not run on the head that holds this test.
 ### The four on `346633fb` (written 5:03 AM MT, Dec 5)
 
 The four on `346633fbebf56d7d974aee83dcb0a7d1043201d2` (take 10 with the test of the pale faces), alone on the machine, clean tree, 4:29:39 to 5:02:32 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2175 tests passed (one more than on `f0377e49`: the new one), 1 expected fail, 2 skipped, 1913.14 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as before. The line above is closed by this. The head held `main` as it stood when the four began (`5d7d5179`); while it ran `main` moved on to `74d5a801`, in `kit/PROGRESS.md` and `kit/CLOCK.json` only (MEASURED by git). This section came after that head; the four has not run on it.
+
+### The four on `32ee3cee` (written 6:17 AM MT, Dec 5; n2940, point 5)
+
+The four on `32ee3cee1c9ff8126ef08e816a29d7e748ed5724` (the head above with `main` at `74d5a801` merged in), alone on the machine, clean tree, 5:03:07 to 5:36:22 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2175 tests passed, 1 expected fail, 2 skipped, 1935.28 s; `npm run determinism` 0, PASS, the take's hash 03a35478…f238dd81 as before. STATED by the lead (n2940, point 6): it goes into batch 40.
+
+## n2940, point 3: the fallen heads take 11, the look's pale row worn (written 6:17 AM MT, Dec 5; by hero_second_builder)
+
+The ruling: the stone of the two fallen heads takes the name of the look's row for a fallen head, in each file and in the height sheet's line of `public/models/causeway/models.json`, so that the faces are pale in the picture and not only in the data. The name, as `look_builder` gave it at 6:04 AM MT, read by code from `config/look.json` (`surfaces.byName`): `fallen-causeway-head-stone-pale-with-lichen`. The row came in by a merge of look_builder's commit `9de8d1ab4a53707b9397490f90f1ceb70b912c99` itself (STATED by look_builder: green by its four alone, 4:46:38 to 5:16:26 AM MT; named for batch 40 by n2940, point 6), not of its branch's tip.
+
+What changed:
+- `head.json`: `materials.fallenStone` with its note. No number changed; the first of `fallenMoss` stays 0.23 (n2940, point 4).
+- `variants.py`: a fallen head's data gets `fallenStone` as its `stone`. The bake's scripts on `agent/hero-bake` (`d100ba8de30e45359f62828767f624c57580771e`) are unchanged: they name the stone's mesh, its material and the height sheet's line by the data's `stone`.
+- `cover_fallen.py`: reads a fallen head's stone by the name in its own record, no longer by the far head's.
+- `fallen.test.ts`: every check of a fallen head reads `materials.fallenStone`; one new test holds that the name is a row of `config/look.json`, differs from the standing heads' stone, is worn by every tier's file and keys its height sheet's line.
+- The four `.glb` baked anew, 6:04 to 6:09 AM MT (54 s, 73 s, 81 s, 119 s). MEASURED: the four height sheets byte for byte as take 10 had them; each `.glb` 4 or 8 bytes other in length (left 1,722,344 and 4,974,508; right 799,512 and 2,249,672); the moss on the faces 0.116 left and 0.098 right as in take 10; the output of `measure_fallen.py` the same as take 10's save the sha256 lines; the far faces covered from the camera of `S04` 0.242 and 0.241 at the rough tier, 0.254 and 0.242 from the preview files, as in take 10. `models.json` 198,504 bytes.
+
+Shown once that the tests fail on a broken copy (6:06 AM MT, MEASURED): with the two rough files baked under the new name and the two preview files still wearing `causeway-head-stone-pitted-with-lichen`, 5 tests of `fallen.test.ts` were red (the file as its record has it, the pale faces, the height sheet beside each file, the lying place, the gap to other things), each naming the preview file or the film tier. With all four baked: 65 of 65 of the sample's six files pass, `tsc` 0, `npm run build` 0. Inside the new test: the same file read for the standing heads' stone gives faults, and the table read for that name "names no height sheet for the stone".
+
+Looks (the page's own frame at the film tier, 1280 by 720, from the camera of `S04`, unmarked, beside `S04`):
+- `looks/fallen-heads-take-11-working-frame-of-the-page-film-from-the-camera-of-S04-beside-S04.jpg`
+- `looks/fallen-heads-take-10-beside-take-11-working-frames-of-the-page-film-close-parts-beside-S04.jpg`: the part of the frame about each fallen head, take 10, take 11, `S04`; top row the left head, bottom row the right.
+
+SEEN, said plainly: the rename shows. Both fallen heads now stand out pale against the dark standing heads, where take 10 had two dark blocks. On the left head a brow, the nose's ridge and the line of the mouth can be made out; on the right head only shallow lines on a pale block: no eye reads on either at this size. The bar of `S04` is nearer and not met: its fallen heads are lit warm from behind and the side, with deep shadow in the eye sockets and under the brow and with their reflection in open water; ours lie in the shade of the standing heads, evenly lit, and the stone reads flat. Not started, by the ruling (n2940, point 4): the face-only share of moss.
+
+The four has not run on the head that holds take 11.
