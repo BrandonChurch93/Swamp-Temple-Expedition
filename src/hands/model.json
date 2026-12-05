@@ -205,7 +205,7 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "39dec104",
+  "commit": "ef8b9d77",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
@@ -228,16 +228,16 @@
     "sha256": "128bf7ce357782a01016883a1d6d0e1d4d77143920cd2cfab793fdcbd579e52e"
    },
    "postHook": {
-    "bytes": 70172,
-    "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
+    "bytes": 72748,
+    "sha256": "453771de063771aaa15d0380e2a5c648b226bfd7e48f134b5dd69c3b73258019"
    },
    "disc": {
     "bytes": 2092192,
-    "sha256": "c96a7719716a8916879a5297e633f8a6043ed0f53ef026e1e9d2fd6d7eae1ba5"
+    "sha256": "6efb743362c513743d57d3155f2f060ff664fb8de21f6de8c85d0ec28ff2f9a8"
    },
    "idol": {
-    "bytes": 362920,
-    "sha256": "1b9eecb62d68ccbba3679d70d2302c3ff2fa60141a16507602ec4c3c318d0690"
+    "bytes": 689808,
+    "sha256": "ae4184feb80d60c05986b3a190b5fcdab1717c5842366f65730458364999dadf"
    }
   },
   "sheets": {
@@ -262,8 +262,8 @@
     "sha256": "577f3f3c223aed1ffb7bf7f90f39fce50301f0931dc541074646d55d2dfb3746"
    },
    "lantern-tin.colour.png": {
-    "bytes": 801098,
-    "sha256": "4685717c66bdf62e010480f70e2d14a876befd2faced92b39f1554897f3dc450"
+    "bytes": 756286,
+    "sha256": "f72769a4b69959008c53a060a5724c3466ada75bca99e31713ef38a5575f9c62"
    },
    "rusted-tin.colour.png": {
     "bytes": 17400,
@@ -274,13 +274,13 @@
     "sha256": "a717e3f137cd80665fb4b8b0954579dd27a2854b70baa4f7c01f16a40995b12a"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 880478,
-    "sha256": "5b14beef4557be1d0fd528f8623c62967aa59b249ba6a51023de06e8aa197b45"
+    "bytes": 848499,
+    "sha256": "76ad8ced238f9c8acb2aaaf9ed010b1346706b3c7d1495a9d158e382a6223dc1"
    }
   },
   "table": {
-   "bytes": 8212,
-   "sha256": "36e71bb530c31976a7c3ddb0f2c9324b4241000cab8aa48e764c47d9b139af0b",
+   "bytes": 8215,
+   "sha256": "809270bde3478d1b0027c3066eface4051bc4338d2e63d711992f79ea8c149f2",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -408,7 +408,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 873534
+      "colour": 806983
      },
      "wornBy": [
       "lantern"
@@ -443,25 +443,25 @@
    "post-hook": {
     "triangles": 1332,
     "boxM": [
-     0.0312,
-     0.143,
-     0.1122
+     0.0328,
+     0.1438,
+     0.1138
     ],
     "materials": [
-     "rusted-tin"
+     "lantern-tin"
     ],
     "bar": {
      "ringHoleTopM": 0.013108,
-     "barAxisM": -0.000492,
-     "barHalfM": 0.0036,
-     "barAcrossM": 0.0132,
+     "barAxisM": -0.001292,
+     "barHalfM": 0.0044,
+     "barAcrossM": 0.01,
      "crookOutM": 0.125,
-     "eyeAtM": 0.092508,
+     "eyeAtM": 0.091708,
      "eyeRadiusM": 0.012,
      "tipRiseM": 0.036,
      "crookM": 0.015
     },
-    "bytes": 70172
+    "bytes": 72748
    },
    "disc": {
     "triangles": 49916,
@@ -492,11 +492,11 @@
     "bytes": 2092192
    },
    "idol": {
-    "triangles": 6464,
+    "triangles": 15920,
     "boxM": [
-     0.2847,
+     0.237,
      0.267,
-     0.2882
+     0.2881
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -508,12 +508,12 @@
       0.3
      ],
      "leastM": [
-      -0.142343,
+      -0.1185,
       -0.141,
-      -0.14723
+      -0.147148
      ],
      "mostM": [
-      0.142343,
+      0.1185,
       0.126,
       0.141
      ],
@@ -521,12 +521,12 @@
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 362920
+    "bytes": 689808
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "f3e63c4c",
+   "commit": "8d404e89",
    "things": [
     "beltHook",
     "postHook",
