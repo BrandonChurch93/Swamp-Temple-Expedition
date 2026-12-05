@@ -85,6 +85,18 @@
    ],
    "triangles": 33276,
    "bytes": 1249288
+  },
+  {
+   "thing": "idol",
+   "file": "idol.glb",
+   "nodes": [
+    "idol"
+   ],
+   "materials": [
+    "mossy-kerb-stone"
+   ],
+   "triangles": 5080,
+   "bytes": 295800
   }
  ],
  "maps": {
@@ -184,24 +196,6 @@
   }
  },
  "mapsByFile": {
-  "belt-hook.glb": {
-   "sheath-leather": {
-    "of": "beltHook"
-   },
-   "tool-brass": {
-    "of": "beltHook"
-   }
-  },
-  "post-hook.glb": {
-   "rusted-tin": {
-    "of": "postHook"
-   }
-  },
-  "disc.glb": {
-   "ripple-ring-carved-stone": {
-    "of": "disc"
-   }
-  },
   "hand-right.rough.glb": {
    "walker-skin": {
     "colour": "walker-skin.colour.rough.png",
@@ -224,6 +218,29 @@
      "height": 617739
     },
     "of": "hand"
+   }
+  },
+  "belt-hook.glb": {
+   "sheath-leather": {
+    "of": "beltHook"
+   },
+   "tool-brass": {
+    "of": "beltHook"
+   }
+  },
+  "post-hook.glb": {
+   "rusted-tin": {
+    "of": "postHook"
+   }
+  },
+  "disc.glb": {
+   "ripple-ring-carved-stone": {
+    "of": "disc"
+   }
+  },
+  "idol.glb": {
+   "mossy-kerb-stone": {
+    "of": "idol"
    }
   }
  }

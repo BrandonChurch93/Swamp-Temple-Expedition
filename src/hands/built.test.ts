@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -444,14 +444,15 @@ describe('the built things the hands hold', () => {
     expect(modelsOf(list, partOf('postHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'postHook'), { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }]]);
     expect(faultsOf(list, units)).toEqual([]);
   });
-  it('counts the stone disc among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs out to the box, and its upper face is carved: a boss in the middle, rings and pits cut under the face', () => {
+  it('counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs out to the box, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor', () => {
     const w = new Walk();
     const known = surfaceNames(look);
     const folder = dirname(resolve(ROOT, tools.table.file));
     const table = JSON.parse(readFileSync(resolve(ROOT, tools.table.file), 'utf8')) as { maps: Record<string, unknown>; parts: { thing: string; file: string }[] };
     const plain = w.world.table.tools.filter((t) => kindOf(w.world, t.id) === 'plain');
     const filed = plain.filter((t) => hasFile(w.world, t.id));
-    expect(filed.length).toBeGreaterThan(0);
+    expect(filed.some((t) => isRound(w.world, t))).toBe(true);
+    expect(filed.some((t) => !isRound(w.world, t))).toBe(true);
     /** How many runs of angles a set of points makes round the file's y: points nearer than a twentieth of a turn are one run. */
     const runsRound = (points: Vec3[]): number => {
       const angles = points.map((p) => Math.atan2(p[2], p[0])).sort((a, b) => a - b);
@@ -473,11 +474,34 @@ describe('the built things the hands hold', () => {
         expect(known, `${tool.id}: ${material}`).toContain(material);
         expect(sheetsOf(table, material, path), `${tool.id}: ${material}`).toBeNull();
       }
-      // The round of its solid: as high as the solid, inside its box, and out to the box on every side.
-      expect(isRound(w.world, tool)).toBe(true);
       const size = sizeOf(w.world, tool);
       const points = pointsOf(bytes);
       const box = thingBox(tool.id);
+      if (!isRound(w.world, tool)) {
+        // A figure (the idol, its first form): it stands inside its solid in the layout, on the solid's floor, its
+        // origin the solid's middle, and it fills most of the solid each way; the bake's record names its box.
+        const figure = tools.record[tool.id]?.figure;
+        if (!figure) throw new Error(`./model.json holds no record of the figure \`${tool.id}\``);
+        expect(figure.boxM).toEqual(size);
+        for (const axis of [0, 1, 2]) {
+          expect(box.min[axis]).toBeCloseTo(Math.min(...points.map((p) => p[axis])), 5);
+          expect(box.max[axis]).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
+          expect(box.max[axis]).toBeLessThanOrEqual(size[axis] / 2 + 1e-6);
+          expect(box.min[axis]).toBeGreaterThanOrEqual(-size[axis] / 2 - 1e-6);
+          expect(box.max[axis] - box.min[axis]).toBeGreaterThan(size[axis] * 0.75);
+        }
+        expect(box.min[1]).toBeLessThan(-size[1] / 2 + size[1] / 50);
+        expect([...tools.record[tool.id].boxM].sort()).toEqual([0, 1, 2].map((axis) => Math.round((box.max[axis] - box.min[axis]) * 1e4) / 1e4).sort());
+        // A crouched figure, not a block: rings on the two sides of its head, its limbs, and a middle wider than its crown.
+        expect(figure.ears).toBe(2);
+        expect(figure.limbs).toBeGreaterThan(3);
+        const wideAt = (from: number, to: number): number => {
+          const xs = points.filter((p) => p[1] >= from && p[1] < to).map((p) => p[0]);
+          return Math.max(...xs) - Math.min(...xs);
+        };
+        expect(wideAt(box.max[1] - size[1] / 20, box.max[1] + 1)).toBeLessThan(wideAt(-size[1] / 20, size[1] / 20));
+      } else {
+      // The round of its solid: as high as the solid, inside its box, and out to the box on every side.
       for (const axis of [0, 1, 2]) {
         expect(box.min[axis]).toBeCloseTo(Math.min(...points.map((p) => p[axis])), 5);
         expect(box.max[axis]).toBeCloseTo(Math.max(...points.map((p) => p[axis])), 5);
@@ -506,6 +530,7 @@ describe('the built things the hands hold', () => {
       expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2))).toBe(carved.pits);
       // The underside is flat: it lies on a floor.
       expect(points.filter((p) => p[1] < -size[1] / 2 + 1e-5).some((p) => out(p) > carved.bodyRadiusM * 0.9)).toBe(true);
+      }
       // Drawn at the thing's pose, wherever the state has it, once, and as no stand-in.
       let posed = 0;
       for (const place of PLACES) {

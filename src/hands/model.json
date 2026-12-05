@@ -234,6 +234,10 @@
    "disc": {
     "bytes": 1249288,
     "sha256": "164c35af02a6598e1f30cbd26094f90832d2bdec12cb53706458e4927ca52401"
+   },
+   "idol": {
+    "bytes": 295800,
+    "sha256": "86ddfd76bae304045afedc0aafb23596590396b55194aee57041dab9783eaa31"
    }
   },
   "sheets": {
@@ -267,8 +271,8 @@
    }
   },
   "table": {
-   "bytes": 6741,
-   "sha256": "0e246de5187322641ae47d10abfd8bca354d8ff211b9deccfb8e33a60a136e59",
+   "bytes": 6980,
+   "sha256": "04b6415aac49608e584b9ae90fa2fe09c54246b5b0b2414ae899c4a1069dcf2c",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -472,21 +476,54 @@
      "pitDeepM": 0.0192
     },
     "bytes": 1249288
+   },
+   "idol": {
+    "triangles": 5080,
+    "boxM": [
+     0.2523,
+     0.2857,
+     0.2966
+    ],
+    "materials": [
+     "mossy-kerb-stone"
+    ],
+    "figure": {
+     "boxM": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "leastM": [
+      -0.126139,
+      -0.138707,
+      -0.148102
+     ],
+     "mostM": [
+      0.126139,
+      0.147,
+      0.1485
+     ],
+     "ears": 2,
+     "rings": 4,
+     "limbs": 8
+    },
+    "bytes": 295800
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "9f22c759",
+   "commit": "d9e77756",
    "things": [
     "beltHook",
     "postHook",
-    "disc"
+    "disc",
+    "idol"
    ],
    "commands": [
     "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>",
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
-   "note": "The things named here (the two hooks, the stone disc) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
+   "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
   }
  }
 }

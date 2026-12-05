@@ -74,7 +74,7 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on and the stone disc as built files made by script, every other part a stand-in of the unit of the hands', () => {
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on, the stone disc and the idol as built files made by script, every other part a stand-in of the unit of the hands', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
@@ -91,11 +91,12 @@ describe('the drawing of the hands', () => {
     expect(tools.length).toBe(2);
     const things = [...tools, partOf('sheath')];
     // The two hooks are built files too, a take of their own on the bake branch (the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1).
-    // So is each plain thing the config names a file for (the stone disc); one it names none for stays a stand-in (the idol).
+    // So is each plain thing the config names a file for (the stone disc; the idol, its first form, by the lead's
+    // note n2610 of Dec 4, 2026, 6:51 PM MT, point 5); one it names none for stays a stand-in.
     const plain = w.world.table.tools.filter((t) => kindOf(w.world, t.id) === 'plain');
     const filed = plain.filter((t) => Object.hasOwn(buildOf(w.world).toolModels, t.id)).map((t) => partOf(t.id));
     expect(filed.length).toBeGreaterThan(0);
-    expect(filed.length).toBeLessThan(plain.length);
+    expect(filed.length).toBeLessThanOrEqual(plain.length);
     const hooks = [partOf('beltHook'), partOf('postHook'), ...filed];
     expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
