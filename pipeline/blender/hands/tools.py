@@ -18,6 +18,7 @@ def flag(name, default=None):
     key = '--' + name
     return ARGS[ARGS.index(key) + 1] if key in ARGS else default
 CFG = json.load(open(flag('config', os.path.join(ROOT, 'config', 'showcase.json'))))       # --config <file>: the config of the tree the take is handed in to, where it is ahead of this one's
+LAYOUT = flag('layout', os.path.join(ROOT, 'world', 'layout.json'))                             # --layout <file>: the layout of the tree the take is handed in to, where it is ahead of this one's (the lead's note n2620 of Dec 4, 2026, point 2: the disc's solid)
 T = json.load(open(os.path.join(HERE, 'tools.json')))
 def at(path):
     v = CFG
@@ -388,7 +389,7 @@ def disc_size():
         across, high = [float(v) for v in trial.split(',')]
         return [across, high, across]
     name = at(T['config']['discName']).lower()
-    for area in json.load(open(os.path.join(ROOT, 'world', 'layout.json')))['areas']:
+    for area in json.load(open(LAYOUT))['areas']:
         for solid in area.get('solids', []):
             if solid['name'].lower().startswith(name): return solid['size']
     raise SystemExit('world/layout.json holds no solid whose name begins with "%s"' % name)
@@ -430,7 +431,7 @@ def disc():
 def solid_size(name):
     """The size of a thing's solid in world/layout.json, found by the name the config gives the thing."""
     name = name.lower(); last = name.split()[-1]
-    solids = [solid for area in json.load(open(os.path.join(ROOT, 'world', 'layout.json')))['areas'] for solid in area.get('solids', [])]
+    solids = [solid for area in json.load(open(LAYOUT))['areas'] for solid in area.get('solids', [])]
     for test in (lambda s: s.startswith(name), lambda s: name in s, lambda s: s.startswith(last), lambda s: last in s):       # as src/hands/places.ts finds it: by the whole name, then by its last word
         for solid in solids:
             if test(solid['name'].lower()): return solid['size']
