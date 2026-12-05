@@ -1,5 +1,5 @@
 """The plinth of a causeway head: courses of cut stone blocks inside the layout's own box of the plinth, with
-joints, worn edges and bites off its corners, by the seed. A field, as the head's is (form.py); sculpt_head.py
+joints, a ring carved on its front, worn edges and bites off its corners, by the seed. A field, as the head's is (form.py); sculpt_head.py
 --plinth makes the mesh, the maps and the file from it. It never passes the layout's box: the head's roots lie
 on that box. Every number comes from the data file beside the script."""
 import numpy as np
@@ -40,6 +40,21 @@ def build(N, size, vox, seed=0):
                 for c in cuts:
                     slot = np.minimum(np.minimum(width / 2 - np.abs(along - c), inside), np.minimum(sign * across, F + depth))
                     F = form.smax(F, slot.astype(np.float32), soft)
+    # the carved ring on the front (the face toward -y, which the scene turns to the walker's side): one round
+    # face without joints, and rings cut into it round one middle, as the layout's note and S04 have the near plinth
+    share_z, share_r, count = N("plinthRing")
+    gw, gd = N("plinthRingGrooveM")
+    if count > 0:
+        zc, R = share_z * H, share_r * min(W, H)
+        rho = np.sqrt(X * X + (Z - zc) ** 2)
+        front = Y < -D / 2 + 2.0 * max(depth, gd)
+        whole = form.rbox(X, Y, Z, mid, half, N("plinthEdgeRoundM")).astype(np.float32)
+        disc = front & (rho < R + gw)
+        F = np.where(disc, whole, F).astype(np.float32)  # the round face is one block: no joint crosses it
+        for k in range(1, int(count) + 1):
+            r = R * k / count * (1.0 + rng.uniform(-0.04, 0.04))
+            slot = np.minimum(gw / 2 - np.abs(rho - r), np.minimum(-Y, F + gd))
+            F = form.smax(F, slot.astype(np.float32), soft)
     g.F = F.astype(np.float32)
     # wear: the stone's skin moves in and out a little, large and small, by the seed, as the head's does
     for cellM, ampM in N("wear"):
