@@ -772,3 +772,43 @@ Written Dec 4, 2026, late evening MT. MEASURED where a number stands.
 - `npx vitest run`: 4 files failed, 194 passed (198); 10 tests failed, 2,144 passed, 1 expected fail, 2 skipped (2,157). The 10 reds are the same 10 as on e116c710, each another folder's, none under `src/perform/`: `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `tests/core/page.test.mjs` (1), `src/hands/messages.test.ts` (7). None came of a full disk, an ended browser or a signal.
 - `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes.
 - `npm run perform -- --take whole`: ended in `escape.away` after 40,324 ticks; sha256 of `whole.take.json` b6557987cddbb66d2c7a7286ac66aad226eb7eff01d19578b6fff46fe313f2a9, of `whole.inputs.json` 8728e0dabf90f296d05bab298a296f967e67e736c017822cf942a35a55058f3e: the sums measured before the run.
+
+## The next gap of that look: the hand at his left at the look from the steps (note n2850, point 4)
+
+- Which: the first gap named at the look from the top of the side room's steps beside S11: the fingers of his left hand stood in the lower left of the frame.
+
+### What changed (commit 4b5b48e7, `src/perform/whole.ts`)
+
+- While the hand at his right is asked down (`lowTick`) the hand at his left goes down with it for as long as it holds nothing. Its share is eased over `performer.build.lanternLook.easeSeconds`, as the hand's own way down is, so that the hand makes no leap as the lantern comes into it. With the lantern in it the hand keeps its place: the lantern's place while he reads is the lead's (note n2610, point 2).
+- No key is added (note n2850, point 3): the way down is `performer.build.readCarryLowerM`, the one the right hand has.
+
+### MEASURED by code on the whole take (the scene's own places, the frame drawn from his head)
+
+- EACH MOVE OF THE TAKE (n2650): against take b6557987 the first differing tick is 27,386 and every tick after it differs; the old length is 40,324 ticks, the new length 40,316 (8 ticks shorter: he comes to the reading 11 ticks sooner, at tick 27,897, and leaves the side room 7 ticks sooner, at tick 30,310). 77 of the 77 acts, ended in `escape.away`. sha256 of `whole.take.json` 4e9b88c5663bd68d0cc387486fb446f71cead72a8a29c9509305c048ea8a8696, of `whole.inputs.json` 36120c5eb4b9d675faca953383287f32dcabe4856eab65cdc0b766d3520ee864.
+- Why the take is shorter is UNKNOWN: it was not measured which wait ends sooner with the hand lower.
+- The middle of the hand at his left in his frame, in the side room: at 1,130 ticks before, at 865 now. Those left are the ticks with the lantern in it (from tick 28,178 on), which this change does not touch.
+- At the look from the steps (the ticks he stands still by the picture's point before his head is bent down as far as it goes; 224 ticks by the test's count): the hand, its middle or the ends of its fingers, in his frame at 1 tick now. Before the change its middle stood in the frame from tick 27,580 to tick 27,739.
+- As he then bends down by the same point (64 still ticks by the test's count, ticks 27,831 to 27,896 by mine): the hand's middle is below the frame (1.05 to 1.27 of its half height); the point taken for the ends of its fingers stands within the frame's lowest 0.14 of the half height. Before the change the middle itself stood well inside (ticks 27,811 to 27,897). In the still of tick 27,860 no hand is seen. This is named as a gap, not mended: the hand is 0.17 to 0.34 m over his feet there and has no room further down.
+- The blade is as before: in his frame at 400 ticks of the side room, at none of the reading.
+
+### The test (`src/perform/whole.test.ts`), changed and named here
+
+- New: 'keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing ...': at the still ticks by the picture's point, before his head is bent down as far as it goes (`performer.build.headMaxPitchDeg`, within a degree), the hand's middle and the ends of its fingers (half of `hands.build.handSizeM`'s length on, along the hand) are in his frame at no more than a tenth of them. The ticks at which the head is bent down are printed and not held (the gap above).
+- Its broken copy, of the take's record: a hand at the height it has without the way down is named (193 of the 224 ticks, "so it lies over the lower left of what the picture shows").
+- The rows of the look from the picture's place now also keep his head's and his left hand's place and whether that hand holds a thing; no other test reads them differently.
+- A first form of this test held every still tick by the point and was red on the 64 ticks of the bend; it was narrowed to the look and the bend is named above, not hidden.
+- My two test files: 81 of 81 on the tree of 4b5b48e7.
+
+### The looks (take 4e9b88c5; stills under `out/look/`, pairs with my mail)
+
+- The stills of take b6557987 and the two of take 82ebfdeb past tick 27,386 are replaced by stills of this take, since every tick from 27,386 on moved. The still of the boat's rest (tick 720) stays that of take 82ebfdeb: the inputs before tick 27,386 are the same.
+- The look from the steps at tick 27,670 beside S11. Seen: the room from the top of the steps; no hand, no blade. Gaps: (1) grey stand-ins: nothing of the picture can be told but the blocks' places; (2) no light of the lantern, no warm side as in S11; (3) his look stands higher and further left than S11's camera: the slab lies in the lower right, in S11 the journal is right of the middle.
+- The bend down at tick 27,860 beside S11. Seen: the slab wide, the low blocks left; the end of the blade's grip at the lower edge right of the middle. Gaps: (1) the grip's end; (2) the look goes down more steeply and from nearer than S11's camera; (3) grey stand-ins.
+- The reading at tick 27,992 beside S11: as at tick 28,000 of the take before; the grip's end with a little of the hand at the lower edge.
+- The reading with the lantern up at tick 28,302 beside S11: as at tick 28,310 of the take before; the raised lantern and the forearm fill the left third (the ask to the lead).
+- The way out at tick 30,128 and the heart's first look at tick 31,086: as on take 82ebfdeb 8 ticks later; the blade in the lower right of both.
+- Next: the lantern while he reads, on the lead's word; the grip's end at the lower edge; the hand at his right under the roof on the way out.
+
+### The four, alone (MEASURED)
+
+- As this was committed the four had NOT run on this head: my two test files passed on its tree of code (81 of 81). The run of the four, alone, follows; its result is added in a commit of this report alone.
