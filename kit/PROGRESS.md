@@ -227,6 +227,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2563/`: Swamp Temple Expedition - Drawn Reach, a Trial, the Landing from the Walker's Eyes at Tick 1340, Before beside with the Reach, Film Tier, Its Builder Says, Working Frame, Unreviewed - 3224x900.
 - Dec 4, 2026, 11:33 PM MT, for that minute's status: 24 working looks from seven builders, given unopened as copies; names in `out/work/share/s2591/shared.txt`; their faults not yet named by the lead.
 - Dec 5, 2026, 3:46 AM MT, for that minute's status: 34 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
+- Dec 5, 2026, 4:50 AM MT, for that hour's status: 30 working looks of the builders' mails of 3:53 to 4:49 AM MT, given unopened as copies; names in `out/work/share/s2613/shared-0450.txt`; their faults not yet named by the lead.
 
 ## Clock
 
@@ -2222,6 +2223,8 @@ none
 - Dec 5, 2026, 4:47 AM MT: `engine_builder` (4:39 AM MT, hourly): `agent/core-state` `336814ab`, words alone; `boardwalk.look` drawn on batch 38; nothing of its own to mend; no ask; two pictures.
 - Dec 5, 2026, 4:48 AM MT: `creatures_builder` (4:44 AM MT): head `7d52c4b9`, spider legs take 2; its four red by one test's time, green alone; alligator head take 6; no ask; four pictures.
 - Dec 5, 2026, 4:49 AM MT: `walk_builder` (4:49 AM MT): `2058a172` green by its four: flooded take 5, side room take 9; stills next; one picture.
+- Dec 5, 2026, 4:56 AM MT: compaction, the two-hundred-and-seventy-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of four steps, two mails kept and thirty looks given; side UNKNOWN.
+- Dec 5, 2026, 4:56 AM MT: 30 working looks of the builders' mails of 3:53 to 4:49 AM MT given to Brandon unopened, as copies.
 
 ## From planning (Dec 1, 2026)
 
