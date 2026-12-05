@@ -112,9 +112,9 @@
   "masks": {
    "wornLine01": 0,
    "lowOverM": 2.4,
-   "patchM": 0.7,
-   "jointHigh01": 0.35,
-   "faceLow01": 0.3,
+   "patchM": 0.45,
+   "jointHigh01": 0.55,
+   "faceLow01": 0.55,
    "faceUp01": 0.08,
    "poolM": 1.3,
    "poolTimes": 1.2,
@@ -268,7 +268,8 @@
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds.",
   "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers.",
-  "take3Note": "Take 3 (Dec 4, 2026): only the cell's three walls change, to lower and shorter blocks (the row above). All else as take 2."
+  "take3Note": "Take 3 (Dec 4, 2026): only the cell's three walls change, to lower and shorter blocks (the row above). All else as take 2.",
+  "take4Note": "Take 4 (Dec 5, 2026): more moss on the walls, as S11 shows it in patches on the blocks' faces up to mid height and in the joints: faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45. The build's own starting numbers, by eye beside S11, unmarked."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
