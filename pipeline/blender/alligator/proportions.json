@@ -593,7 +593,7 @@
     "wallNote": "The lead's note of Dec 3, 2026, 9:32 PM MT, head (c): the dark flap at the corner of the mouth. Before the hinge the skin under the line of the mouth is the skull's floor, from the hinge on the whole throat; the wall between the two leaned across one ring of the neck and showed from the side. Now a ring of the skin stands wallBefore01 of the length before the hinge and one on the hinge, so the wall is upright, behind the jaw's end. The builder's number.",
     "narrowEase": 3.0,
     "narrowEaseNote": "The jaw's narrowing (narrow01) holds at the nose and eases out to none at the hinge, by this power of the share of the way: no step where the jaw ends against the neck. The builder's starting number.",
-    "toothGaps01": 0.12,
+    "toothGaps01": 0.35,
     "toothDiffer01": 0.55,
     "toothMix": [
       5,
@@ -613,8 +613,8 @@
       "from01": 0.62,
       "to01": 1.22,
       "ease": 1.0,
-      "deep01": 0.5,
-      "out01": 0.13
+      "deep01": 0.8,
+      "out01": 0.2
     },
     "jowlNote": "The jowl behind the corner of the mouth: from from01 to to01 of the way from the nose to the hinge (over 1: behind the hinge) the section under the widest line hangs deep01 deeper and stands out01 further between that line and the belly's middle; at the widest line itself the breadth does not grow, so the pass keeps its room. The builder's starting numbers, by eye beside T-F."
   },
