@@ -369,8 +369,6 @@ export class Performer {
     this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
-  /** The point of the way he goes to next, on the plan; null where he has no way. */
-  get wayNext(): readonly [number, number] | null { return this.way[0] ?? null; }
   /** How many points of the way he was given he has still to come to. */
   get wayLeft(): number { return this.way.length; }
   /** True once the feet stand still. */

@@ -645,3 +645,43 @@ The lead's notes n2650 (8:52 PM MT) and n2660 (9:00 PM MT) of Dec 4, 2026. MEASU
   - `tests/core/page.test.mjs`: "an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255 ...".
 - Determinism: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order.
 - The performer's whole take: ended in `escape.away` after 40,112 ticks (11.14 min), 0 set-backs, 77 of the 77 acts, 0 refused; sha256 of `whole.take.json` 31a22d371e84c322b7babdc47a5a0c84758acb9388f86d90ca9bb5d8d9670166, of `whole.inputs.json` 1bcce3662151c20ba715f032a67aa15f4f00ea2b897465ce982883eb9dfc0ff0.
+
+## The side passage's roof (after note n2710; my own next mend, named in the mail of 10:26 PM MT)
+
+### What stood (MEASURED on the take 31a22d37)
+
+- On his way back out of the side room his standing head went through the stone of "Side passage roof" (world/layout.json: 2.55 by 0.4 by 2.0 m, its underside 1.5 m over the landing): his eyes stood inside it at 99 ticks, 29,802 to 29,900. At no other tick of the whole take did his eyes stand inside a still box of the layout (counted by code over every tick, outside the tests).
+- Why: the walk holds no head by a roof (its ground carries no ceiling), and he lowered his head only for the look from the steps. He reads from a place 5 mm before that roof's face, 0.155 m over the landing, so his first step back took his eyes into it.
+
+### The mend (`src/perform/whole.ts`, `roofTick`; `src/perform/performer.ts`)
+
+- Each tick he asks the still boxes of world/layout.json (neither water nor a void) what stands over his standing eyes, and within half his body's width over them (walk.bodyWidthM, the room of a head's top): over his feet, over his head, half his body's width before him, and at three places along the way his feet go in the time the lowering takes. Where a lower head is free of it, he lowers his head by that much (engine.desktopLoweredHeadM the lowest); where no lowering frees the place it is a wall, and nothing is lowered.
+- His feet wait for his head: where his eyes, as high as they are at that tick, would go into the roof half his body's width on, he does not walk on until they are under it (`Performer.holdBack`).
+- What another act asks of his head stands under it (the look from the steps, the bend to the journal): he takes the lower of the two, and goes back to the other's past the roof.
+- `src/perform/performer.ts` gains `holdBack` and the name `DUCK_SETTLE_TIMES` for the 1.6 it had. No key was added and none is read anew: walk.bodyWidthM, walk.eyeHeightM, engine.desktopLoweredHeadM and performer.build.headSettleSeconds are in `src/perform/config-paths.ts` already.
+
+### MEASURED on the new take (33f27a4fc7259d89c49450eabc76fe8d72ef8f5bf270f83de0a24392f79d3772, 40,086 ticks, 77 of the 77 acts, ended in `escape.away`)
+
+- His eyes stand inside a still box of the layout at 0 ticks of the whole take (by code over every tick).
+- In the side room his head stands under a roof at 3,013 ticks (27,096 to 30,108), his eyes 1.02 m over his feet at the least, inside a solid at 0 of them (the test's own line).
+- On his way out his head goes down from tick 29,799; his feet stand at the place he read from until tick 29,815, when his eyes are under the roof's underside; he walks on with his eyes 1.10 m over his feet and has raised them again by tick 29,988, on the steps down to the hall, where the roof stands higher over him.
+- The look from the steps and the reading stand as they were: by the point of the steps he stands at 299 ticks from tick 27,311, his eyes 1.25 m over his feet, with every thing of the picture in his frame at 235 of them (3.9 s); he reads at 583 ticks (9.7 s) from tick 27,603, the hand at his right in his frame at 0 of them.
+- The take moves: against 31a22d37 (my head of 10:26 PM MT) the first differing tick is 27,542, where he comes under the roof at the top of the steps; old length 40,112, new 40,086 (-26).
+
+### Tests (changed and new; `src/perform/whole.test.ts`)
+
+- The watch of a picture's place gains `under`: every tick of the area at which his head stands, on the plan, under a box of it that begins over his feet.
+- New: 'lowers his head under a roof that stands lower than it, on his way in and on his way out ...': at every such tick his eyes stand inside no solid of the area.
+- New, its broken copy (a copy of the take's record): his eyes put back at walk.eyeHeightM over his feet; named with "Side passage roof" (374 of the 3,013 ticks).
+- The guard is held for the areas that have a picture's place (the side room); the count over the whole take above is by code, not by a test.
+- My two test files: 78 of 78 passed on this tree (76 before, and the two new).
+
+### Seen in the still, and not done
+
+- Still (a copy with the mail): `built-sideroom-way-out-tick-29880-take-33f27a4f.png`: the passage's two walls left and right, the hall's floor and far wall between them, no grey face before his eyes. His right hand and the blade stand high in the lower right of the frame: with his head lowered his hands stand higher in his view.
+- NOT DONE: the hand at his right lowered with his head under the roof on the way out (as it is at the look from the steps); the blade over the slab's right end while he reads; the left hand's fingers at the look from the steps; the hands on the disc; the logs with a late start; walk_builder's places 1, 2, 4 and 5; n2550's list.
+
+### The four, alone (MEASURED)
+
+- As this was committed the four had NOT run on this head: my two test files passed on its tree (78 of 78). The run of the four, alone, follows; its result is added in a commit of this report alone.
+- Reds expected in it, another folder's each (n2630, point 3), as on 53a5bb07: `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `src/hands/messages.test.ts` (7), `tests/core/page.test.mjs` (1); `tests/hands/reading.test.mjs` is left out of my runs as the lead asked.

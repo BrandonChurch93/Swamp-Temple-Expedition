@@ -183,10 +183,12 @@ function viewFirst(p: Performer, r: Route): void {
     p.walk([r.points[i]], { stop: true });
     p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
     p.duckM = Math.max(p.duckM, lower);
+    r.roofBase = Math.max(r.roofBase, lower);
     if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
     p.until(() => !p.walking, p.n.comeSeconds);
   }
   p.duckM = Math.max(p.duckM, lower);
+  r.roofBase = Math.max(r.roofBase, lower);
   if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
   halt(p);
   p.gaze = view.to;
@@ -200,7 +202,7 @@ function viewFirst(p: Performer, r: Route): void {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; roof: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -212,7 +214,7 @@ const byM = (p: Performer): number => stopNearM(p.world, p.n);
  * Each tick: over his feet, over his head and along the way his feet go in the time the lowering takes, he asks
  * whether a still box of the layout stands within half his body's width (walk.bodyWidthM, the room a head's top takes over its eyes)
  * over his standing eyes, and how far down the first free place is. Where no lowering frees the place it is a wall
- * and not a roof: nothing is lowered for it. The lowering is his own until another has asked for more.
+ * and not a roof: nothing is lowered for it. What another act asks of his head stands: he takes the lower of the two.
  * `ROOF_AHEAD` is the count of places asked along his way; no number of the experience.
  */
 const ROOF_AHEAD = 3;
@@ -262,8 +264,12 @@ function roofTick(p: Performer, r: Route): void {
     if (!shut(x, z, eyes - need, eyes - need + half)) continue;
     for (let lower = need + half / 4; lower <= most + 1e-9; lower += half / 4) if (!shut(x, z, eyes - lower, eyes - lower + half)) { need = lower; break; }
   }
-  if (need > 0) { r.roof = Math.max(r.roof, need); p.duckM = Math.max(p.duckM, r.roof); }
-  else if (r.roof > 0) { if (p.duckM <= r.roof + 1e-9) p.duckM = 0; r.roof = 0; }
+  // What the others ask of his head stands under this: it is read where the number is not what this rule wrote last
+  // (the look from a picture's place says its own, `viewFirst`), and it is what his head goes back to past the roof.
+  if (p.duckM !== r.roofSet) r.roofBase = p.duckM;
+  r.roof = need > 0 ? Math.max(r.roof, need) : 0;
+  p.duckM = Math.max(r.roofBase, r.roof);
+  r.roofSet = p.duckM;
   // His feet wait for his head: where his eyes, as high as they are at this tick, would go into the roof half his
   // body's width on, he does not walk on until they are under it. Not where they are in it already.
   const eyesIn = (x: number, z: number): boolean => shut(x, z, head[1], head[1]);
@@ -2122,7 +2128,7 @@ export function wholeRoute(p: Performer): Told {
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
-  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
+  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofBase: 0, roofSet: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
   // The lantern taken from where it rides for a look, and put back: acts of the hands the outline does not name.
   const lightThing = handsBuild(p.world).lightThing;
   c.r.light = {
