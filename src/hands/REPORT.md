@@ -1,3 +1,64 @@
+# The hands: report for the lead's notes n2550 and n2560
+
+Written 5:40 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The fade's side, the contrast read against the shadow, and the second form of the post's hook with its number are built and pushed; the four passed alone on the head. The lantern's tall bail, the iron's body, the belt's hook and the disc beside their pictures, the forearm and the fist are not done at this writing.
+
+## Branch and commits
+
+- `agent/hands` `22fd766e0e30a1e56eaff553d1943935e45e4468`: the four alone, 5:11 PM to 5:39 PM MT: build exit 0; 196 files, 2,137 passed, 1 expected fail, 2 skipped; determinism PASS (the take's hash as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 337.5 s and `tests/hands/emulator.test.mjs` 57.1 s.
+- It holds: `eb76b838` (the fade's side and the reading test), `cb9a0ae6` (the hook's second form and its number), `52362531` (the emulator test's kept stills drawn again), the merge `47895b03` of engine_builder's head `f8f5fd6c`, which is not on main, and main `a909f836`. So this head goes into a batch only together with the engine's.
+- Before it: `894892970a311baf6d004b19ecf3be8c8bb3b4d3` (the words made on a change only, the reading test cut): the four alone, 4:27 PM to 4:55 PM MT: 196 files, 2,125 passed, 1 expected fail, 2 skipped; determinism PASS; tsc exit 0.
+- `agent/hands-bake` `9f22c7596856ca285efdb3d597557007f4eb175d`: the hook's script and numbers.
+- This report is committed after the four, alone; no test reads it.
+
+## Note n2550, point 3: the words made on a change only, and the long reading test
+
+- `wordsOf` (`src/hands/messages.ts`) writes down what the words hang on as a row of plain values (his eyes, the table's state and where it has each thing, which words the table shows, where a thing lies that is down, the lines and the far words of the tick before) and hands back the words of the last time where that row is the same, value for value. What hangs on the world alone (each row's text, the shut way and its solid, each line's place beside its thing) is kept once for a world. One row is kept for each of the two times a tick asks.
+- In node, on this machine, alone: a walking step took 0.74 to 0.82 ms before and takes 0.44 ms; one making of the words took 0.154 to 0.163 ms before and takes 0.082 ms; an asking that finds nothing changed takes 0.0017 ms; a standing step takes 0.19 ms. The step asks twice a tick.
+- Two tests hold it (`src/hands/messages.test.ts`, "the words are made on a change only"): nothing is made while nothing changes, and every change of what the words hang on makes them again; the state walked tick by tick is the state made fresh at every tick. Each failed on a broken copy (B44 in my log, three copies).
+- `tests/hands/reading.test.mjs` alone, before: 201.45 s. With the new `wordsOf`: 199.67 s. After the cut: 193.36 s. walk_builder's 372 s was measured inside a whole run, beside other files.
+- Where its time goes (written by the test itself to `out/work/hands/reading/times.json`): of 181 s, 149 s are the 28 frames it draws at the preview's size (14 with the words, 87 s; 14 without, 62 s) and 32 s are 550 askings of the small page's state (1,145 askings and 40 s before the cut).
+- What was cut: while he stands and waits for the dropped words the state is asked once in 12 ticks, not at every tick; the walk to the shut way goes in strides as long as he can walk without coming within reading distance of the solid. No check was lost: the tick the dropped words first show is held tick for tick by `src/hands/messages.test.ts`.
+- Why it stays near 193 s: each of the 28 frames is a reading (a line with its words, and the same frame without them), so none can go without losing a reading. A frame of the preview's size with the look takes 4 to 11 s on this machine. No tick of the take moved.
+
+## Note n2550, points 1 and 2: the fade's side and the contrast
+
+- Built on engine_builder's head `f8f5fd6c` (`agent/core-state`; by its mail of 4:12 PM MT not green and not on main), merged into my branch as `47895b03`. STATED by that mail: what the two numbers do on the page.
+- Each line of the state carries `shownTicks` and `goesInTicks` (`src/hands/messages.ts`), and the drawing hands both to the engine's Words (`src/hands/draw.ts`). The two lengths are read from `engine.wordsFadeInSeconds` and `engine.wordsFadeOutSeconds` by `fadeTicksOf` (`src/hands/numbers.ts`): 24 and 36 ticks.
+- Which lines come and go softly: a line that stands when the world is made is whole at once; a line that comes later counts from 0 and no further than 24. The words that show once at reading distance carry their own time, so they go softly at its end. A line whose thing is taken shows no longer at that tick and goes where it stood for 35 ticks more; it is handed in until it is gone. The words of a thing that came back to its place go at once (`kit/02-SUBJECT.md`, line 329). A line that was going and shows again comes from where it had gone to. A tick asked twice counts once.
+- Tests: `src/hands/messages.test.ts`, "the lines come and go softly" (5 tests), and `src/hands/draw.test.ts`. Three of the five failed on a broken copy that counts no tick (B45).
+- `tests/hands/reading.test.mjs` reads each line when it is whole (it holds `shownTicks` 24 there) and reads the contrast as the letters against the shadow two pixels round them, in the frame with the words, as `tests/core/page.test.mjs` reads it. 4.5 to 1 is held on all 14 lines: least 5.32 (the lantern's words to take it, read from past its reading place), most 13.87 (the machete's dropped words at the shut way). Preview, 1,280 by 720. Alone it took 189.57 s. One frame of a line still coming is kept beside the others (`machete.dropped.far.coming.png`).
+- `tests/hands/emulator.test.mjs`: its kept pair of stills is drawn again, since the lantern's words moved 6 pixels with the hook's number (the old pair failed it, B47); alone 38.5 s.
+- UNKNOWN: how the coming and going reads to the eye in motion. I looked at no frames in a row and drew no film-tier frame of it.
+
+## Note n2560: the hook on the mooring post
+
+- The number. MEASURED by code in the landing's approved picture, nothing drawn on it: the lantern's foot is 178 pixels broad (columns 2,022 to 2,199 of 2,720), which at `hands.build.lanternBodyM`'s 0.16 m is 1,112 pixels to a metre. The lantern's middle line stands 0.056 m out of the post's edge in the rows just over the lantern (rows 822 to 855; the edge found between columns 2,030 and 2,076, the post leans) and 0.080 m out of it at the foot, where the lantern's near side meets the post's edge. So the picture hangs the lantern 0.06 to 0.08 m out of the post's drawn face: a hand's width, as the note says.
+- What I wrote: `hands.build.postHookOutM` 0.125 (before 0.15), with its note. It is counted from the face of the post's solid. STATED by scenes_near_builder (4:56 PM MT, its take 69, not on main): the post's drawn face stands 0.04 to 0.05 m outside the solid's face. 0.08 m out of the drawn face and 0.045 m for that make 0.125 m; with less, a lantern 0.16 m broad would hang inside the new post's wood.
+- The form (`agent/hands-bake` at `9f22c759`, `pipeline/blender/hands/tools.py`, table `postHook` of `tools.json`): a forged bar 7 mm thick and 13 mm broad lying flat down the post's face, an eye with a nail's head through it at its top (0.09 m over the crook), the foot bent out and up, its end turned up 36 mm past the crook. 1,332 triangles, 70,172 bytes, one material (`rusted-tin`). The crook lies where the config hangs the lantern and as high as the hole of the lantern's ring.
+- `src/hands/built.test.ts` holds the form: flat on the face and nowhere in the wood, the eye broader than the bar, the nail's head out of it, the foot higher between face and crook than in the crook, its end turned up over the bar, the lantern's ring across the bar and up against it. It failed on the first take's file (B46).
+- The pair: mailed as a copy (it lies under `out/work/`, which git ignores): left the landing's approved picture cut to the hook and the lantern, right the frame `tests/hands/reading.test.mjs` draws at the lantern's reading place, preview tier, both unmarked.
+- What is seen: on the grey block of the post a small dark eye high on its face; from the face a thin brown bar runs out, dips, and turns up at its end; the lantern hangs in the dip by its small ring, in the open beside the post.
+- The three largest gaps, by size: (1) the foot is a long thin arm, 0.125 m out, where the picture has a short stout hook whose crook stands close by the face (by my eye a third of that; not measured), and the picture's lantern hangs against the post's edge; (2) the lantern hangs from a small ring right under the crook, where the picture's hangs lower from a tall wire bail; (3) the iron is thin and pale brown where the picture's is thick, dark and pitted, the shank down the face is hardly seen, and no rust runs into the wood. The post behind it is a grey block in this view (scenes_near_builder's).
+- What I mend next: the lantern's tall wire bail in place of the small ring (it moves the hand's hold, the belt's hook and how high the hook stands, so it is one pass of its own), then the iron's body.
+
+## Not done
+
+- The lantern's tall wire bail in place of the small ring (note n2560, point 2, second part). It moves the hand's hold, the belt's hook and how high the post's hook stands; not begun.
+- The iron's body: thick, dark, pitted, with rust run into the wood below it. The bar is 7 mm thick and wears the lantern's rust surface.
+- The belt's hook and the disc beside their pictures (the disc beside T-C): no pair made.
+- The forearm (its numbers are written in the bake tree, not baked), the fist, the idol, the ring's fold.
+- From before: the elbow's limits; the lantern lit in water; the lantern is never held up before the eyes in the whole take; a film-tier frame of each message; one size in the view for a far line.
+
+## What I ask
+
+- One ask. The hook lies on the face of the post's solid. STATED by scenes_near_builder: the post it has made again stands 0.04 to 0.05 m outside that solid on every side, so on its head the hook's eye and shank will lie inside the wood and only the foot will show. Where shall the hook read the drawn face from: a number in the landing's data that scenes_near_builder writes, or one key of mine? With either, `hands.build.postHookOutM` is counted from the drawn face and becomes 0.08, and the foot becomes as short as the picture's.
+
+---
+
 # The hands: report for the lead's notes n2484, n2500 and n2510
 
 Written 4:09 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for note n2480 stands below, as it was written. Nothing here is called approved or finished: Brandon's eye judges.
