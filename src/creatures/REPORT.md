@@ -1,6 +1,26 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:22 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:09 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 2:09 AM MT, Dec 5: two reds of the head with the spider's fur take 7, their causes and the head that follows; slip 99
+
+Entry 22 said the four ran on `db8e8076`. They did not end green there. This entry says what was red, why, and what the head is now: `45b183b9` on `agent/creatures`. Its four run alone on it as this entry is written; their ends go to the lead by mail and into the next entry. The four have not run on the head that holds this entry's text. `d695d957` (the fur's take 3, green) stays as it is and stays offered.
+
+**The first red (`db8e8076`, stopped by me at 1:36 AM MT).** MEASURED: seven tests of `tests/core/page.test.mjs` (the site as it ships, the autopilot). The cause: the page carries a cut of the config, the union of the lists of paths the folders name (`src/build/page-cut.ts`). The spider's files by tier read the config's tiers; no list names them; the read failed on the page. My near tests read the whole config and did not see it.
+
+**The first mend and the second red (`ba9cff3c`, stopped by me at 2:04 AM MT).** I named the tiers in `src/creatures/config-paths.ts`. MEASURED: the page's tests of the site as it ships were green with it, and one test of another folder went red: `src/scenes/causeway/sample/head.test.ts`, "is the same thing from the cut of the config that the page carries as from the whole config, at every tier", which holds that the page's cut carries no tiers. That test is not mine; nothing in it was changed.
+
+**The head now (`45b183b9`).** The tiers are out of my list again, so the page's cut is as it was on main. The names of the tiers that draw the thinner file stand in the body's record (`src/creatures/spider/body.json`, `thin.tiers`), written there by the bake's record script, which reads `config/showcase.json` by code (bake branch `5107aef6`): every tier that takes fewer samples than the fullest, the fewest first. `src/creatures/spider/draw.ts` (`lighterFiles`) reads them from the record. `tests/creatures/spider-model.test.ts` holds the record's names to the whole config, red on a record that names another tier, none, or another order; `src/creatures/config-paths.test.ts` holds that the cut gives the same files as the whole config, and that the old way stops on the cut. MEASURED before the four: tsc 0; those two test files and the causeway's head test green; the page's two tests of the site as it ships green alone.
+
+**What stays a workaround.** The tiers' names lie in a record of mine, held to the config by a test, because the page's config has no tiers and the config has no key for the thinner file. The clean form is a key as the hands have it (`hands.build.lighterModels`); named to the lead, none added.
+
+**The performer's whole take.** MEASURED by the whole-take test in the run on `ba9cff3c`: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, the kept one; no tick moves. The change since then is in the drawing's hand-in alone.
+
+**A lesson of mine.** A read of the config that is new in my folder is proved against the page's own cut before a four: the page's test of the site as it ships and the tests that hold the cut run near, first.
+
+**Slip 99.** After a cut of my memory (about 2:05 AM MT) I went on before the reread: the edit, commit and push of the bake's record script (`5107aef6`), the edits of this head in my folder, three near test files, tsc, and the start of the page's two tests. No commit or push on `agent/creatures` and no mail lay in it. Reread whole at 2:07 AM MT, before the commit of this head.
+
+**The three largest gaps (STATED, unchanged).** 1. The spider: thick even legs where T-E and S08 have slender tapering ones (the legs wait for the lead's look); in the fight's still cut by the frame's foot where S08 shows it whole; redder and more bristled than T-E's soft dark coat. 2. The escape's two: pale through the water (the look's, in its order), no lit eyes, no wake drawn. 3. The alligator at the landing: small near the frame's edge, no wake drawn.
 
 ## 1:22 AM MT, Dec 5: the spider's fur take 7 with a tone a point on the rig, and a thinner file for the tiers that draw fewer (a head of its own); slips 97 and 98
 
