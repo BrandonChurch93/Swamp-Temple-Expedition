@@ -2287,6 +2287,9 @@ none
 - Dec 5, 2026, 7:15 AM MT: compaction, the two-hundred-and-ninety-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: twelve looks given, one push; side UNKNOWN.
 - Dec 5, 2026, 7:19 AM MT: `look_builder` (7:16 AM MT): `b4f23035` green by its four alone, replaces `9de8d1ab`; `6dcf1bef` (wet plank, wakes, rings) not run, not offered; no ask.
 - Dec 5, 2026, 7:19 AM MT: batch 40 (`e8856d4e`) measured by the lead: 777 files, 217.8 MB more; no file under `references/`, no `bpy` import, no sound; `spider.glb` 9.81 MiB.
+- Dec 5, 2026, 7:23 AM MT: compaction, the two-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: one mail kept, the clock ticked, one push; side UNKNOWN.
+- Dec 5, 2026, 7:24 AM MT: `creatures_builder` (7:18 AM MT): `e84230bd` green by its four alone (the alligator's head, take 14, on the rig), named to the tools; a first run red by time alone; no ask; two pictures.
+- Dec 5, 2026, 7:26 AM MT: compaction, the two-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: one mail kept, two scripts read; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
