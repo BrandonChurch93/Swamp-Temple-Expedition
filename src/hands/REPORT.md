@@ -1,4 +1,73 @@
-# The hands: report for the lead's note n2480
+# The hands: report for the lead's notes n2484, n2500 and n2510
+
+Written 4:09 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for note n2480 stands below, as it was written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+Three of the five stand-ins have a first built form: the hook at the belt, the hook on the mooring post and the stone disc. The idol and the pick-up messages are still stand-ins; the ring's fold is not built; the fist (b) and the forearm (c) are not begun.
+
+## Branch and commits
+
+- `agent/hands`: the four passed alone on `b436f055037ac7806e3146187e9b1bcc7192a038` (hand take 46 `a3d9764d` with main `ce5b3be6`), 3:03:29 to 3:33:10 PM MT: build exit 0; 194 files, 2107 passed, 1 expected fail, 2 skipped; determinism PASS; `tsc` exit 0. Offered to the lead as a batch head at 3:33 PM MT.
+- `agent/hands`: the four passed alone on `881dd6edc7bda1c04f1ddf6e1c00228e0c693838`, 3:39:05 to 4:07:52 PM MT: build exit 0; 194 files, 2109 passed, 1 expected fail, 2 skipped; determinism PASS; `tsc` exit 0. It is `a2573b4c` (the two hooks, the disc, `MESSAGES.md`) merged with main `fcb1214d`. Offered to the lead as a batch head at 4:09 PM MT. The commit that changes this file lies next on it and changes this file alone, which no build reads.
+- `agent/hands-bake` `42681b08d86754612249785f758ba5fea9415e61`: the script of the three shapes. No test runs on that branch.
+
+## The five stand-ins, one line each
+
+1. `hands.beltHook`, built, first form: a strap of leather looped over the belt, a brass rivet on each face, a hook of brass wire under it; 1,420 triangles, 90,172 bytes; it lies inside the box the walk gives it (`hands.build.beltHookM`). Surfaces of the look: `sheath-leather`, `tool-brass`.
+2. `hands.postHook`, built, first form: a bar of rusted iron out of the post with its end turned up and a square plate at the wood; 664 triangles, 35,916 bytes. The bar lies as high as the hole of the lantern's ring, read from the lantern's own numbers, so the ring hangs on it. Surface: `rusted-tin`.
+3. `hands.disc`, built, first form: a round slab the size of its solid in `world/layout.json` (0.85 m across, 0.12 m thick), its upper face one field of heights with a boss, four ripple rings and four pits cut in, four lugs on its edge; 33,276 triangles, 1,249,288 bytes. Surface: `ripple-ring-carved-stone`, the nearest the look has.
+4. `hands.idol`, still a grey block. Why: the layout's own note leaves its form open with Brandon, and `config/look.json` has no surface of jade. The key `idol` you gave is not used yet.
+5. `hands.messages`, still as engine_builder draws them. Its first form is the measure and the list of `src/hands/MESSAGES.md`, sent to the lead as its own mail. Not done: the film-tier frame of each message.
+
+Not built: the fold of the lantern's ring. It asks a node of its own for the ring in `lantern.glb`, turned by the rig where the ring hangs or is held; the lantern was not baked again this round.
+
+## How they are made and wired
+
+- Made by `pipeline/blender/hands/tools.py -- --things more` on the bake branch, Blender 4.5.17, numbers in `tools.json` beside it. No picture was generated, no picture-to-model tool was used, nothing was downloaded, nothing was paid for. The row is in `ASSETS.md`, the recipe in `pipeline/blender/hands/RECIPE.md`.
+- The config has three new keys and no other change: `hands.build.toolModels.beltHook`, `.postHook`, `.disc`, and the words of `toolModelsNote`. No number of the config changed.
+- No sheet is made for them. In `public/models/hands/models.json` each file has a row under `mapsByFile` that names no sheet, so the look draws its own surface on it. `tests/hands/sheets.test.mjs` passes over a material whose row names no colour sheet.
+- `src/hands/draw.ts` hands each in as a model where its grey box stood, at the same place and turn. A plain thing of `hands.items` whose id is a key of `toolModels` is drawn as its file; the idol has no key and stays a box.
+- Tests: `src/hands/built.test.ts` has two new tests (the hooks: their bytes, their surfaces, the belt's hook inside its box with the riding lantern's ring reaching into it, the post's bar out of the post and through the hole of the ring; the disc: its bytes, its size, its lugs, that its face is cut and not flat). Each failed on a broken copy (B43 in my log): without the row of `belt-hook.glb` under `mapsByFile`, and with the belt's hook drawn as a box again.
+
+## The pictures
+
+They lie in `out/work/hands/send/`, which git ignores; copies went with the mail of 4:09 PM MT. Unmarked. Preview tier: both frames were drawn by `tests/hands/reading.test.mjs` inside a four (the tick of the lantern's start message, drawn without the words), the grey box in the four on `b436f055`, the built hook in the four on `881dd6ed`. No film-tier frame is drawn yet.
+
+1. `post-hook-take-k1-approved-landing-picture-left-built-right-preview.png`: left the approved landing picture cut to the post, right the built hook. Seen: a thin rusted bar out of the post with its end turned up, a small plate at the post, the lantern's ring hung on the bar.
+2. `post-hook-dock-take-k1-stand-in-left-built-right-preview.png`: the same tick with the grey box, left, and the built hook, right.
+
+Not pictured: the belt's hook and the stone disc. NOT DONE.
+
+## The three largest gaps, by my own eye
+
+Of the post's hook against the landing picture:
+
+1. Its form. The picture has a short stout forged hook nailed flat down the post's face, an eye with a nail at its top, its foot bent out and up; mine is a long straight bar standing out of the post.
+2. Where the lantern hangs. In the picture it hangs close under the hook by a tall wire bail, a hand's width from the post; in the build 0.15 m out (`hands.build.postHookOutM`) on a small ring.
+3. Its body. The picture's iron is thick, dark and pitted, with rust run into the wood; mine reads as a thin even brown wire, and the post behind it is a grey block still.
+
+Of the belt's hook and the disc: UNKNOWN until they are drawn beside their pictures (the disc beside `T-C`; the belt's hook is in no picture).
+
+## What did not fit
+
+- (b) the fist and (c) the forearm of n2484: not begun; n2500 put the stand-ins first.
+- The idol and the ring's fold, as said above.
+- A picture of the belt's hook and of the disc beside their approved pictures, and a film-tier frame of each message.
+
+## Asks
+
+- May `hands.build.postHookOutM` (0.15) go down, so that the lantern hangs close under the hook as in the landing picture? Sent 4:09 PM MT. No number is changed without the lead's word.
+
+## Next, by the lead's note n2550 (4:07 PM MT; the limit is 6:07 PM MT)
+
+1. `wordsOf` made on a change only, and the long reading test cut where no check is lost; the times of each after.
+2. The fade's side of the hands (`shownTicks`, `goesInTicks` for each line), on engine_builder's mail with its head; the reading test then reads the contrast as the letters against the shadow round them.
+3. The stand-ins' second look, then the forearm (hand take 47 is prepared on the bake tree, not baked) and the fist.
+
+---
+
+# The report for the lead's note n2480, as it was written
 
 Written 1:51 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for note n2450 (hand take 45) stands below, as it was written.
 
