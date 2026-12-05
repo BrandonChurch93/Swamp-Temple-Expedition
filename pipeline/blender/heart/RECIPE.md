@@ -168,3 +168,10 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes only (`tree.mossLow01`, `tree.mossOverM`, `tree.moss01`, `tree.mossScaleM`, `tree.mossInFurrow01`, `tree.roots.moss01`, `tree.roots.mossScaleM`, `tree.roots.material`, with the `take11Note`), on `agent/scenes-far-bake` at `5f5e02e4`.
 - `giant-tree-of-the-heart-root-flare.glb`, `giant-tree-of-the-heart-trunk.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again with the same triangles; every other file of the set the same bytes.
+
+## The trunk's tangents rounded to 2 places (Dec 4, 2026, 10:01 PM MT)
+
+- The script rounds the tangents itself, after it has written a file that the shapes name: `roundTangents` in `pipeline/blender/heart/stone-shapes.json` (digits 2, files `giant-tree-of-the-heart-trunk`), read by `round_tangents` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `8209473b` (the lead's note n2680 of Dec 4, 2026, 9:28 PM MT).
+- The number of digits: 2. The three parts of each tangent's direction are rounded to 2 places, a rounded nothing is written as +0; the hand (the fourth number) stays; the file keeps its length.
+- `giant-tree-of-the-heart-trunk.glb` in both sets made again; three bakes gave the same bytes (sha256 `59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df`; the smaller set `6be4502fa9ea19d867d47eab5dfc41d3170f8afa2a030911a607c12dbc5ac44b`); every other file of the set the same bytes as before.
+- The hall's and the gate's shapes name no file yet: their files take the rounding when each is next baked for its own work.

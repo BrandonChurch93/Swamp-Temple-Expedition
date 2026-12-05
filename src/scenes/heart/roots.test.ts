@@ -23,6 +23,9 @@ import { boundsOf, readGlb } from '../../../tests/scenes/glb.ts';
 import { drawing, drawingBy } from './draw.ts';
 import { ROOTS, handedInPieces, pieces, rootsFallTicks, rootsModels, rootsOf, type Piece } from './roots.ts';
 import { UNIT, type HeartSlot } from './system.ts';
+import { configPaths } from './config-paths.ts';
+import { UNIT as FELL_AS } from '../gate/system.ts';
+import type { World } from '../../walk/contract.ts';
 import rows from './parts.json';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; radius?: number; height?: number }
@@ -119,6 +122,21 @@ describe('the roots round the idol, as made files', () => {
     }
     expect(strands.size).toBe(facts.strands);
     expect([...strands.values()].filter((of) => of.hang !== 1 || of.fall < 1)).toEqual([]);
+  });
+
+  it('takes the time of the fall from the heart\'s own key, follows it when it changes, fails by its name without it, and lists no key of the gate', () => {
+    const units = sources.config.units as unknown as Record<string, { build: Record<string, unknown> }>;
+    const seconds = units[UNIT].build.rootsFallSeconds as number;
+    const worldWith = (build: Record<string, unknown>): World => ({ ...world, sources: { ...sources, config: { ...sources.config, units: { ...units, [UNIT]: { ...units[UNIT], build } } } } as unknown as World['sources'] });
+    const ticksOf = (s: number) => Math.max(1, Math.round(s / world.tickSeconds));
+    expect(seconds).toBeGreaterThan(0);
+    expect(rootsFallTicks(world)).toBe(ticksOf(seconds));
+    const twice = seconds + seconds;
+    expect(rootsFallTicks(worldWith({ ...units[UNIT].build, rootsFallSeconds: twice }))).toBe(ticksOf(twice));
+    expect(ticksOf(twice)).toBeGreaterThan(ticksOf(seconds));
+    const { rootsFallSeconds: _gone, ...without } = units[UNIT].build;
+    expect(() => rootsFallTicks(worldWith(without))).toThrow(/rootsFallSeconds/);
+    expect(configPaths.filter((path) => path.startsWith(`units.${FELL_AS}.`))).toEqual([]);
   });
 
   it('keeps the tick of the cut in the slot from the tick the machete cuts the roots, and none in a state made after the cut', () => {

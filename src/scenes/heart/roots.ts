@@ -7,8 +7,8 @@
 // (../gate/vines.ts). The heart's roots go at one cut, so every strand parts at the same tick: the tick the
 // slot names (`cutAt`, ./system.ts). Before the cut the whole file stands; from the cut on the cut file, node by
 // node until the fall's time is over, then at rest. Read from the slot and the tick alone, never from a clock.
-// The fall's time is the gate's (`units.gate.build.cut.fallSeconds`) until the heart has a key of its own: a
-// workaround, asked of the lead on Dec 4, 2026. The walk's solid and the reach stay as ../logrun/takes.ts has
+// The fall's time is the heart's own key (`units.heart.build.rootsFallSeconds`; the lead's note n2690 of
+// Dec 4, 2026, 9:38 PM MT, point 2). The walk's solid and the reach stay as ../logrun/takes.ts has
 // them: no point and no solid moves. The files are handed in where this folder's `parts.json` names them in the
 // thing's row; else the thing keeps its grey stand-in. Nothing here is judged: his eye judges.
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
@@ -16,8 +16,7 @@ import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf } from '../area.ts';
 import { cutModels, standingModels, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
-import { fallTicks } from '../cut.ts';
-import { UNIT as FALLS_AS } from '../gate/system.ts';
+import { buildOf as numbersOf } from '../logrun/blockout.ts';
 import table from '../../../public/models/heart/stone/models.json';
 import rows from './parts.json';
 import { handedInBy, type Made, type StoneBuild } from './stone.ts';
@@ -56,8 +55,11 @@ export function rootsOf(sources: WalkSources, list: Parameters<typeof handedInBy
   return models;
 }
 
-/** The ticks the cut pieces take to their rest. */
-export const rootsFallTicks = (world: World): number => fallTicks(world, FALLS_AS);
+/** The heart's own number of the config that this file reads (`units.heart.build`). */
+const FALL_KEYS = ['rootsFallSeconds'] as const;
+
+/** The ticks the cut pieces take to their rest: the heart's own time (`units.heart.build.rootsFallSeconds`), one tick at the least. */
+export const rootsFallTicks = (world: World): number => Math.max(1, Math.round(numbersOf(world.sources, table.unit, FALL_KEYS).rootsFallSeconds / world.tickSeconds));
 
 /** What of the slot the roots are drawn by: whether they are cut, and the tick of the cut where the slot saw it. */
 export interface RootsState { cut: boolean; cutAt?: number }
