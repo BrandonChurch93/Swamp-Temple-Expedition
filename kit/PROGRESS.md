@@ -27,7 +27,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
 - Open step: owed by the build: the stone's place for Phase 3's clip (addendum 008, rule 15).
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
-- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
+- Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls; the engine's drawn frames' hash.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`; the performer's lantern while he reads.
 - Open step: asked of Brandon: one status an hour?
 
@@ -934,11 +934,11 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 3:04 AM MT, Dec 5 | `agent/core` | Notes n2650 to n2890: the soft shadow with a hands head; the drawer's greys test; samples: the lead's look | `2c4b93e4` for the pair; `a1835840` under its five |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 3:04 AM MT, Dec 5 | `agent/core` | Notes n2650 to n2890: the soft shadow with a hands head; the drawer's greys test; samples: the lead's look | `a1835840` red, hands' two; `3d751fa9` under its five |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:04 AM MT, Dec 5 | `agent/walk` | Notes n2650 to n2880: the side room as S11; the flooded room, its right wall's two heads | `1d597869` green; `5a668652` on `agent/walk-rooms` under its four |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:04 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2840: lays batch 35 from five green heads; then batch 36 | `dec63a53` green by its five, holds the pair: the lead's check, then main |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690 to n2910: the causeway's vines, take 86; plank and roots | `ca6a6fd4` green on `agent/scenes-near-logrun`, in batch 35; `475e990d`: a void four, run again whole |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690 to n2910: the causeway's vines, take 86; plank and roots | `3a0ef8a6` green on `agent/scenes-near-logrun` by its four, named to tools; take 87 bakes |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `9e588165` green, named to tools; head `0b75b579`, no four yet |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2860: the reach trial eased in; the disc's stone; the idol | `8c15fe69` in batch 35; head `fd5d437c` under its four |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/creatures` | Notes n2650 to n2900: tone and fur take 7 onto the rig, a second head; a thinner rough coat; legs: lead's look | `d695d957` green, in batch 35 |
@@ -2165,6 +2165,9 @@ none
 - Dec 5, 2026, 1:12 AM MT: `perform_builder` (1:08 AM MT): head `1b715e91`, ten reds, others'; the take moved, sum `b6557987`; asks: the lantern while he reads; three pictures.
 - Dec 5, 2026, 1:18 AM MT: compaction, the two-hundred-and-sixty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: last ritual run, a mail kept raw, two mails logged, a commit; side UNKNOWN.
 - Dec 5, 2026, 1:20 AM MT: Three pictures of the mail of perform (1:08 AM MT) given to Brandon unopened, as copies.
+- Dec 5, 2026, 1:22 AM MT: `engine_builder` (1:19 AM MT): `3d751fa9` pushed, its five running; `a1835840` red by hands' two alone; asks: the drawn frames' hash moved with the key, stands?
+- Dec 5, 2026, 1:26 AM MT: compaction, the two-hundred-and-seventieth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail kept raw, logged, its ask under Status, a commit; side UNKNOWN.
+- Dec 5, 2026, 1:26 AM MT: `scenes_near_builder` (1:23 AM MT): `3a0ef8a6` green by its four on `agent/scenes-near-logrun`, vines take 86; named to tools; no ask; two pictures.
 
 ## From planning (Dec 1, 2026)
 
