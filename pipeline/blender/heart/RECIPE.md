@@ -55,3 +55,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The same script and shapes file as the stone of the heart (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree`), on the branch `agent/scenes-far-bake` at `8ad1c838`; `build_tree` of `pipeline/blender/roots/build.py` lofts one skin up the layout's two round solids. Run as the stone is run; the stone's 32 files come out the same bytes.
 - The two files lie in the stone's folder and table, `public/models/heart/stone/`, and are drawn through `units.heart.build.stone`.
 - The thick root across the altar front is laid by the same run (`tree.lying` of the shapes file), from `f83db854` on.
+
+## The tree, take 2: bark and the roots down the trunk and over the altar (Dec 4, 2026, 5:27 PM MT)
+
+- The same script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree` and `tree.roots`), on the branch `agent/scenes-far-bake` at `a7ca276b`; `build_tree` and `tree_roots` of `pipeline/blender/roots/build.py`. Run as the stone is run; the stone's files and the thick root come out the same bytes.
+- The roots are dressing: one file, `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`, in the stone's folder and table (and under the table's `dressing`), drawn through `units.heart.build.stone`.

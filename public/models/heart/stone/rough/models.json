@@ -211,8 +211,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 336,
-   "bytes": 15024,
-   "sha256": "5df6b16e4cfe6b838ecd7d4b40107debc27e9a71b968755d001476ea23034ac0"
+   "bytes": 15028,
+   "sha256": "75915d37375884d12c185c738b6d5d6d5bf8216edd30d25049086abf8020f36b"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -222,7 +222,7 @@
    ],
    "triangles": 2100,
    "bytes": 77640,
-   "sha256": "1a9ebfcefab0d699a2bd39d57bc89c529f00415978af56a14a996ffff11e5494"
+   "sha256": "1a153c9482463cfca91cfa0f8d566986385be039fb774edf4e4d7c035b0254e1"
   },
   {
    "part": "heart.passage-landing",
@@ -273,6 +273,16 @@
    "triangles": 444,
    "bytes": 27164,
    "sha256": "34d25fffe9c23c5107fcb8aa151ae722f36f0ccf163aed490ca5d7ac52d06087"
+  },
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "file": "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 6304,
+   "bytes": 338992,
+   "sha256": "737dbd33f679c33b4cfd1a5ca1493443fe7ec5b21b08b008f9f8fe6c4be3a8d3"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -357,8 +367,28 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 50451,
- "dressing": [],
+ "triangles": 56755,
+ "dressing": [
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "name": "Roots of the tree down its trunk and over the altar",
+   "at": "Giant tree of the heart, trunk",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.7825,
+    -1.0588,
+    -50.4826
+   ],
+   "max": [
+    2.48,
+    3.9672,
+    -46.2527
+   ]
+  }
+ ],
  "stone": {
   "solids": 32,
   "blocks": 598,
@@ -368,7 +398,13 @@
    "sides": 28,
    "flareRings": 7,
    "trunkRings": 38,
-   "lying": 3
+   "lying": 3,
+   "roots": {
+    "thick": 26,
+    "thin": 36,
+    "tried": 71,
+    "longestM": 6.81
+   }
   }
  }
 }

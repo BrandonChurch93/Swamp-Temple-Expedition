@@ -15,7 +15,8 @@ import { GRIPPING, carriedOf, goneDrawing, goneList, handsParts, takeReaches, ta
 import { reach } from './system.ts';
 import { crown, crownStandIns } from './crown.ts';
 import { drawing } from './draw.ts';
-import { handedIn } from './stone.ts';
+import { partOf } from '../area.ts';
+import { bake, handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -99,15 +100,19 @@ describe('the heart, drawn', () => {
     });
     expect(builtFaults(onDisk.parts)).toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
-    const asked = partRows(sources, UNIT, [crown], idol) as { parts: { id: string }[] };
+    // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
+    // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
+    const things = partRows(sources, UNIT, [crown], idol);
+    const own = [crown, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
+    const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
     const file = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
-    expect(partsFaults(sources, UNIT, file, list, [crown], idol)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, [crown], idol)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);
     // The broken copy of the crown's row: a list without it.
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row: { id: string }) => row.id !== crown.part) }, list, [crown], idol)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.filter((row: { id: string }) => row.id !== crown.part) }, list, own, idol)).not.toEqual([]);
     // The broken copy of the idol's row: a list that still holds it, as the layout alone gives it.
-    expect(partsFaults(sources, UNIT, file, list, [crown])).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, file, list, own)).not.toEqual([]);
   });
 });
 
