@@ -2290,6 +2290,8 @@ none
 - Dec 5, 2026, 7:23 AM MT: compaction, the two-hundred-and-ninety-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: one mail kept, the clock ticked, one push; side UNKNOWN.
 - Dec 5, 2026, 7:24 AM MT: `creatures_builder` (7:18 AM MT): `e84230bd` green by its four alone (the alligator's head, take 14, on the rig), named to the tools; a first run red by time alone; no ask; two pictures.
 - Dec 5, 2026, 7:26 AM MT: compaction, the two-hundred-and-ninety-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: one mail kept, two scripts read; side UNKNOWN.
+- Dec 5, 2026, 7:29 AM MT: `scenes_near_builder` (7:26 AM MT): `agent/scenes-near-logrun` `30f7ee21` green by its four alone; newer `ff59f3c8` (stone take 2, logs take 13) runs its four; n2990 4(a) answered in its file; no ask; two pictures.
+- Dec 5, 2026, 7:32 AM MT: compaction, the two-hundred-and-ninety-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: four scripts written, one list printed; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
