@@ -56,6 +56,16 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 
 ### The gaps beside the picture
 
+Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
+
+Take 4 (Dec 5, 2026, 12:11 AM MT, the still drawn on `03976d3c`, sha256 `964b5c3f...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The skeleton reads as a figure of sticks: thin bare limbs, a smooth skull without dark eye hollows, a jacket with no folds and no collar; S11's sits slumped in the corner in a whole jacket and trousers, the hat beside him. The journal's pages are bare (S11: drawings and writing), and the lantern is a small rust-coloured drum without its glass and frame read.
+3. The stone: the passage's walls and the two jambs fill the left third and the right fifth of the frame as large stepped blocks with open dark joints (S11: a tight flat face at the left edge, a narrow jamb at the right; the layout's jamb, right of the camera, stands 0.47 m to the camera's right, MEASURED from the layout); the cushions of moss stand as five-sided knobs on the walls; no green on the blocks' faces. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Take 5 answers part of 2 (sleeves and trousers) and of 3 (tufts only at the walls' feet, tighter joints near the camera); its pair is not drawn yet.
+
 Take 2 (Dec 4, 2026, 9:41 PM MT, the still drawn on `3c36ba3d`), the three largest, by eye, side by side, unmarked:
 
 1. The stone is sand-coloured and even, with no moss and no grey-green; S11's blocks are grey-green, wet and mossed. MEASURED on `52ce15a9`: `tests/world/tables.test.ts` is red with "sideroom/: no unit names a table": the look's list of the units' tables (`src/world/config-paths.ts`) does not name this unit's yet, so these files are drawn without their sheets. UNKNOWN how much of this gap that is until the line stands.
@@ -125,3 +135,10 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - 25 files. The full set 26,173 triangles and 1,500,036 bytes, the smaller set 19,229 triangles and 1,196,520 bytes. Held: nothing.
 - Their three rows stay `stand-in` and name their made files.
 
+## Take 5 (Dec 5, 2026, 12:22 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `f873d437`; the same command as take 1.
+- What changed (`stone.take5Note`, `things.skeleton.clothLongNote`): the cushions of moss stand only in the walls' lowest joints (growth.belowM 2.4 to 0.7, perM 1.5 to 3, smaller and flatter, seven sides); the passage's two walls and the jambs take joints, steps, edges and lean of their own, smaller (`stone.faces`, `of`); the skeleton's sleeves run on over 0.8 of the forearm and his trousers over 0.78 of the shin.
+- 25 files. The full set 30,256 triangles and 1,682,464 bytes, the smaller set 23,274 triangles and 1,377,484 bytes. 8 files new, 17 the same bytes as take 4 (MEASURED). Held: nothing.
+- The skeleton leaves his box by 0.880 m toward -z, the journal by 0.048 m, the bedroll by nothing (MEASURED, as take 4).
+- Every row stays `stand-in` and names its made files.
