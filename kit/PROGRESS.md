@@ -960,9 +960,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:50 AM MT, Dec 5 | `agent/scenes-near` | Note n2940: plank and roots in the walker's view once batch 40 holds the look; landing; log run's logs | `d823f4cd` green, for batch 40 |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 9:10 AM MT, Dec 5 | `agent/scenes-far` | Notes n2940, n3000: round door, its corners; gate's roots and front stone; pier's top; orchids; torrents | `be89eb4c` green, for batch 41; head `0926e688` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 8:50 AM MT, Dec 5 | `agent/hands` | Note n2940: the two reds the engine names; idol's lean, arm, shin; disc's stone; reach; hook's bail | `32d4e098` for batch 40, after look and engine; head `b18f0e64` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 8:50 AM MT, Dec 5 | `agent/hands` | Note n2940: the two reds the engine names; idol's lean, arm, shin; disc's stone; reach; hook's bail | `32d4e098` in batch 40; head `c21b72be`, four not run |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 8:50 AM MT, Dec 5 | `agent/creatures` | Note n2940: the alligator's head take nearest its sheet onto the rig; spider's legs and coat | `7d52c4b9` green, for batch 40; head `e84230bd` |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:50 AM MT, Dec 5 | `agent/perform` | Note n2940: three asks ruled; ruling (5); the disc; its four on the head | head `0cfbae29`, last into batch 40; ten reds of other folders to show |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:50 AM MT, Dec 5 | `agent/perform` | Note n2940: three asks ruled; ruling (5); the disc; its four on the head | `0cfbae29` in batch 40; `18af6041`: four green save ten reds of other folders |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 9:10 AM MT, Dec 5 | `agent/look` | Quality team, n2940, n3000: vines' row; hall's floor patch; wet plank; rings, wakes; 2a's fog row; four rows for far | `9de8d1ab` green, for batch 40 |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 8:50 AM MT, Dec 5 | `agent/hero` | Quality team, note n2940: the fallen heads wear the look's pale row; the crossing's fallen head; n2800's list | `086f871a` green, for batch 41 |
 
@@ -2280,6 +2280,9 @@ none
 - Dec 5, 2026, 7:09 AM MT: note n3000 sent 7:08 AM MT to far, look and tools: far's two asks and the tools' ask ruled; four rows asked of the look; limit 9:10 AM MT.
 - Dec 5, 2026, 7:09 AM MT: 6 working looks of the mails of 6:48 and 6:53 AM MT given to Brandon unopened, as copies.
 - Dec 5, 2026, 7:10 AM MT: compaction, the two-hundred-and-ninety-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of two steps: one note mended and sent, six looks given; side UNKNOWN.
+- Dec 5, 2026, 7:12 AM MT: `perform_builder` (7:08 AM MT): head `18af6041`, its four green save ten reds of other folders; n2940 done; take 40,296 to 39,788 ticks; open: the disc down to the cut; nine pictures.
+- Dec 5, 2026, 7:12 AM MT: `hands_builder` (7:09 AM MT): head `c21b72be`, four not run; last four on `32d4e098`; asks if the emulator's kept pair, drawn again, is taken back; three pictures.
+- Dec 5, 2026, 7:14 AM MT: 12 working looks of the mails of 7:08 and 7:09 AM MT given to Brandon unopened, as copies.
 
 ## From planning (Dec 1, 2026)
 
