@@ -60,3 +60,10 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - The same script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree` and `tree.roots`), on the branch `agent/scenes-far-bake` at `a7ca276b`; `build_tree` and `tree_roots` of `pipeline/blender/roots/build.py`. Run as the stone is run; the stone's files and the thick root come out the same bytes.
 - The roots are dressing: one file, `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`, in the stone's folder and table (and under the table's `dressing`), drawn through `units.heart.build.stone`.
+
+## The tree, take 3: the crown drawn, and the low boughs under it (Dec 4, 2026, 5:41 PM MT)
+
+- The crown's script and shapes file (`pipeline/blender/heart/build.py` with `pipeline/blender/heart/shapes.json`, its `crown` and `boughs`), on the branch `agent/scenes-far-bake` at `0b1b77a5`. Run: `blender -b --python pipeline/blender/heart/build.py -- --out <folder>`; it writes the crown's file, the boughs' file and the table.
+- The crown's file comes out the same bytes as before (sha256 `ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce`, MEASURED). The page draws it from this take on (`src/scenes/heart/crown.ts`), through `units.heart.build.models`.
+- The low boughs are dressing: one file, `low-boughs-of-the-giant-tree-with-their-leaves.glb` (20,528 triangles, 1,547,700 bytes, sha256 `18b31c94ae00b793cdda3b1dbaf56eab3c90f4b139073f6a70b0df894f3d6800`), in the crown's folder and table (and under the table's `dressing`): 8 limbs from the trunk, 32 sprays, 4,973 small flat leaf pieces with both faces, 94 hanging twigs. No point of it lies under y 1.65 (the round floor, `walk.eyeHeightM` and the shapes' `overEyeM`), and none outside the area's bounds.
+- No smaller set of these two files is written: the config names no key for one.

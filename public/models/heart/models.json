@@ -15,6 +15,17 @@
    "triangles": 49791,
    "bytes": 3474864,
    "sha256": "ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce"
+  },
+  {
+   "part": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
+   "file": "low-boughs-of-the-giant-tree-with-their-leaves.glb",
+   "materials": [
+    "bark-of-the-heart-tree",
+    "canopy-leaf"
+   ],
+   "triangles": 20528,
+   "bytes": 1547700,
+   "sha256": "18b31c94ae00b793cdda3b1dbaf56eab3c90f4b139073f6a70b0df894f3d6800"
   }
  ],
  "maps": {},
@@ -43,5 +54,20 @@
    "leftM": -7.5685319900512695,
    "rightM": 7.451418399810791
   }
- }
+ },
+ "boughs": {
+  "limbs": 8,
+  "sprays": 32,
+  "leafPieces": 4973,
+  "hangers": 94,
+  "lowestM": 1.65,
+  "clearM": 1.65
+ },
+ "dressing": [
+  {
+   "part": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
+   "name": "Low boughs of the giant tree, with their leaves",
+   "at": "Giant tree of the heart, trunk"
+  }
+ ]
 }

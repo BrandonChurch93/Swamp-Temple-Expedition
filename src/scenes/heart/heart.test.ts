@@ -13,7 +13,7 @@ import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../log
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, takeFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
 import { GRIPPING, carriedOf, goneDrawing, goneList, handsParts, takeReaches, takesOf, type GoneSlot } from '../logrun/takes.ts';
 import { reach } from './system.ts';
-import { crown, crownStandIns } from './crown.ts';
+import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
 import { partOf } from '../area.ts';
 import { bake, handedIn } from './stone.ts';
@@ -91,7 +91,7 @@ describe('the heart, drawn', () => {
     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
     const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
-      const made = handedIn.find((r) => r.part === row.id);
+      const made = [...handedIn, ...handedInOfCrown].find((r) => r.part === row.id);
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       const out: string[] = [];
       if (!builtStates.includes(row.state) || row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
@@ -103,9 +103,9 @@ describe('the heart, drawn', () => {
     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
     const things = partRows(sources, UNIT, [crown], idol);
-    const own = [crown, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
+    const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
-    const file = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);

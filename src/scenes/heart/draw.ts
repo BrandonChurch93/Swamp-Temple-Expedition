@@ -9,7 +9,7 @@
 // layout either: one made file of the same table (./stone.ts, `dressingOf`).
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
-import { crownStandIns } from './crown.ts';
+import { crownStandIns, hungOf, madeOf } from './crown.ts';
 import { dressingOf, stoneOf } from './stone.ts';
 import { UNIT } from './system.ts';
 
@@ -24,12 +24,13 @@ export const drawing: FolderDrawing<GoneSlot | undefined> = {
     const list: DrawThing[] = [];
     for (const thing of grey.draw(part, tick, world)) {
       if (thing.is !== 'standin') { list.push(thing); continue; }
-      const built = stoneOf(world.sources, thing.part, downM);
+      const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
       if (!built) list.push(thing);
       else if (!made.has(thing.part)) { made.add(thing.part); list.push(built); }
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
-    return [...list, ...dressingOf(world.sources, downM)];
+    // So have the low boughs that hang under the crown (./crown.ts).
+    return [...list, ...dressingOf(world.sources, downM), ...hungOf(world.sources, downM)];
   },
 };

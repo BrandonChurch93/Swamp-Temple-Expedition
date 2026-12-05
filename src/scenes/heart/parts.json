@@ -741,12 +741,40 @@
       "id": "heart.giant-tree-of-the-heart-crown",
       "name": "Giant tree of the heart, crown",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/giant-tree-of-the-heart-crown.glb",
+          "public/models/heart/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/crown.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0b1b77a5",
+          "path": "pipeline/blender/heart/build.py"
+        }
+      }
+    },
+    {
+      "id": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
+      "name": "Low boughs of the giant tree, with their leaves",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb",
+          "public/models/heart/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/crown.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0b1b77a5",
+          "path": "pipeline/blender/heart/build.py"
+        }
       }
     },
     {
