@@ -686,6 +686,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-FERNS: the pair beside S05 is drawn when the four on `9e588165` has ended.
 - Nothing here is judged.
 
+## The gate: fallen leaves on the forecourt's paving and on the sill, a first pass (n2810, point 1: the weakest look of this builder's folder; after the pair of takes 2 and 3 beside S05; Dec 5, 2026, 12:21 AM MT)
+
+- Why: in the pair beside S05 our paving stood bare and near black. S05 has dry leaves strewn over the wet paving and drifted against the front's foot.
+- What is new, on the bake branch at `9770ff8c` (shapes only; the script is `2f8d12b4`'s): the gate's shapes get the key `litter`, and the hall's `build_litter`, as it stood, strews this unit's two floors: fewer leaves on the middle line the walker takes, none under the door that rolls, low drifts against the feet of the base tiers and of the jambs.
+- MEASURED: 2,616 leaves (1,197 of them in 25 drifts) and 88 twigs, in the surface `leaf-litter` (a row of main's look). `forecourt-paving.glb` 21,744 triangles, 1,545,736 bytes (9,388 and 523,256 before), sha256 `dc6cc709f6e593568fe1f22e40e23f3a493be2f062a3924837a5930b910109b8`; `sill-slabs-under-the-door.glb` 1,816, 123,676 bytes (1,148 and 65,756), sha256 `f6a8d86962fcb49513afc282cb74120d441e9a8f19551ba6ff2e5df141c20c9d`; in the smaller set 18,926 and 1,442 triangles. The gate's 18 other files keep their bytes in both sets; two bakes one after another gave the same bytes for all 20. The full set 170,689 triangles, the smaller 91,730. Rows 29, built 23 (no row's word changed; the two floors' rows name the new bake).
+- No test changed and no key added. Local, MEASURED: the gate's tests with the words' and the parts' tests, 6 files, 69 passed.
+- This head has no four (the third four runs on `9e588165`).
+- PAIR-PENDING-LITTER: the pair beside S05 is drawn when the four on `9e588165` has ended (one still for the growth's take 4, the ferns and the leaves).
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -724,3 +734,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 87: after the memory cut of about 11:45 PM MT four calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the hand-in script of the gate's growth, take 3, written; the heart's and the hall's check bakes compared; the bake's commit `4a8f8aa8`; the hand-in, its tests, the report's section, the commit, the merge of main and the push of `bcb8f9a1`. Then all of them were read whole (11:48 PM MT).
 - 88: after the memory cut of about 12:05 AM MT, Dec 5, four calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the shapes of the heart's pier roots read; the hand-in script of the gate's growth, take 4, written; the gate's, the heart's and the hall's check bakes compared and their folders removed; the bake's commit `caece4a0`, the hand-in and its tests. Then all of them were read whole (12:07 AM MT).
 - 89: after the memory cut of about 12:14 AM MT, Dec 5, three calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the gate's tests of the dressing and the bake's dressing table read; the gate area's bounds and way and the heart's fern keys read by code; `build_step_ferns` and the gate's `stepFerns` written on the bake branch's tree and a first gate bake started. Then all of them were read whole (12:17 AM MT).
+- 90: after the memory cut of about 12:22 AM MT, Dec 5, two calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: a wide local test run and the type check on the tree with the gate's leaves (33 files, 364 passed; tsc 0), the report's section on the leaves and a line in my memory file; and the wait on that run. Then all of them were read whole (12:24 AM MT).

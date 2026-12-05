@@ -48,11 +48,12 @@
    "part": "gate.forecourt-paving",
    "file": "forecourt-paving.glb",
    "materials": [
-    "causeway-paving"
+    "causeway-paving",
+    "leaf-litter"
    ],
-   "triangles": 6570,
-   "bytes": 408792,
-   "sha256": "a2c892d7c9061bb218263fe84c526749b711ac5e295240781fc41e2cfc9f50ee"
+   "triangles": 18926,
+   "bytes": 1431268,
+   "sha256": "24422804a821a0187770b984b487ec1a3ed71df2c3f688e5d6734271fe822449"
   },
   {
    "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
@@ -2130,11 +2131,12 @@
    "part": "gate.sill-slabs-under-the-door",
    "file": "sill-slabs-under-the-door.glb",
    "materials": [
-    "causeway-paving"
+    "causeway-paving",
+    "leaf-litter"
    ],
-   "triangles": 774,
-   "bytes": 50620,
-   "sha256": "612faaa5dbf05cded693f222d2410b5dd3254995653506790de012e93cbd4dc4"
+   "triangles": 1442,
+   "bytes": 108536,
+   "sha256": "94f19e816bbdcd942dc7ce7864d2fa5d4df6f4776f1b50d4dc8b6a14dfa4cf57"
   },
   {
    "part": "gate.temple-front-base-tier-left",
@@ -2249,7 +2251,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 78706,
+ "triangles": 91730,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2297,6 +2299,14 @@
    "Pocket for the round door"
   ],
   "paving": 106,
+  "litter": {
+   "pieces": 2616,
+   "leavesAtTheFeet": 0,
+   "twigs": 88,
+   "heaps": 25,
+   "leavesInHeaps": 1197,
+   "feet": []
+  },
   "stepFerns": {
    "ferns": 22,
    "fronds": 212,

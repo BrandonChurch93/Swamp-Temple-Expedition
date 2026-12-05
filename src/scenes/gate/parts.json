@@ -16,7 +16,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "71a31a40",
+          "commit": "9770ff8c",
           "path": "pipeline/blender/gate/stone.py"
         }
       }
@@ -36,7 +36,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "71a31a40",
+          "commit": "9770ff8c",
           "path": "pipeline/blender/gate/stone.py"
         }
       }
