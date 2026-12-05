@@ -690,17 +690,17 @@
     "cellM": 0.01,
     "roughCellM": 0.045,
     "standM": 0.004,
-    "wide01": 0.76,
-    "jaw01": 0.24,
+    "wide01": 0.86,
+    "jaw01": 0.1,
     "dome01": 0.6,
     "brow01": 0.16,
     "nose01": 0.33,
     "noseWide01": 0.085,
     "mouthWide01": 0.26,
-    "mouthTall01": 0.07,
-    "mouth01": 0.26,
-    "earAt01": 0.86,
-    "ear01": 0.14,
+    "mouthTall01": 0.1,
+    "mouth01": 0.38,
+    "earAt01": 0.93,
+    "ear01": 0.09,
     "pitM": 0.0176,
     "pitScaleM": 0.022,
     "streakM": 0.12,
@@ -709,7 +709,7 @@
     "wet01": 0.6,
     "note": "Take 4: the ring head that stands in the pool at the edge of the ledge (the layout's ruling: 1.3 tall, its ring at its brow on the near side; S10 and T-I show it): a whole head, its face toward the near end (+z), its mouth open, on one worn block from the pool's floor. It is no head of the back wall. Take 5: its eyes are open (`eyes`), and its ring is built (`rings`).",
     "lips01": 0.09,
-    "chin01": 0.2,
+    "chin01": 0.12,
     "socket01": 0.17,
     "lid01": 0.085,
     "wornM": 0.012,
@@ -720,7 +720,7 @@
      1
     ],
     "back01": 0.45,
-    "tall01": 0.62,
+    "tall01": 0.52,
     "up01": 1.0,
     "plinth": {
      "overM": 0.06,
@@ -752,7 +752,8 @@
      "pupilWide01": 0.05,
      "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line.",
      "take6Note": "Take 6 (the lead's note n2940, point 5, top of the list; the working look of take 5 showed small, lumpy eyes: the ring and the pupil were narrower than a cell): larger eyes, wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper, so that each holds its line at 0.01 m cells, toward T-I's wide ringed eyes."
-    }
+    },
+    "take7Note": "Take 7 (the lead's note n2940, point 5; the working look of take 6 beside T-I showed a narrow, pointed oval with large ears where T-I has a broad round head): the head shorter in its box (`tall01` 0.62 to 0.52) and broader (`wide01` 0.76 to 0.86), the jaw broad (`jaw01` 0.24 to 0.1), the chin blunt, the ears smaller and closer, the mouth opener. By eye beside T-I."
    }
   ],
   "rings": [
