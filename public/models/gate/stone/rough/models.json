@@ -35,6 +35,16 @@
    "sha256": "2566607a34e13b20a031320f3ff7fff28fcb98bb66d673aed6f5e5cba7590e27"
   },
   {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "file": "ferns-on-the-steps-of-the-temple-front.glb",
+   "materials": [
+    "fern"
+   ],
+   "triangles": 8240,
+   "bytes": 1435404,
+   "sha256": "f4d42cc68083f868d7d6fbe46b7c7257ba2c38f53ae69354d4a77ec20c0f696f"
+  },
+  {
    "part": "gate.forecourt-paving",
    "file": "forecourt-paving.glb",
    "materials": [
@@ -2239,8 +2249,27 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 70466,
+ "triangles": 78706,
  "dressing": [
+  {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "name": "Ferns on the steps of the temple front",
+   "at": "Temple front, base tier, left",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.4065,
+    -0.021,
+    -2.7292
+   ],
+   "max": [
+    5.0279,
+    5.6472,
+    1.9751
+   ]
+  },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "name": "Roots and moss over the tiers of the temple front",
@@ -2268,6 +2297,123 @@
    "Pocket for the round door"
   ],
   "paving": 106,
+  "stepFerns": {
+   "ferns": 22,
+   "fronds": 212,
+   "notMade": 1,
+   "feet": [
+    [
+     -3.834,
+     1.08,
+     -0.285
+    ],
+    [
+     -5.031,
+     1.08,
+     -0.91
+    ],
+    [
+     -4.735,
+     1.08,
+     -0.149
+    ],
+    [
+     3.405,
+     1.08,
+     0.208
+    ],
+    [
+     4.311,
+     1.08,
+     -0.286
+    ],
+    [
+     4.771,
+     1.08,
+     -0.996
+    ],
+    [
+     -4.454,
+     2.33,
+     -0.775
+    ],
+    [
+     -3.768,
+     2.33,
+     -0.954
+    ],
+    [
+     4.406,
+     2.33,
+     -1.516
+    ],
+    [
+     3.831,
+     2.33,
+     -0.579
+    ],
+    [
+     -4.084,
+     3.73,
+     -1.429
+    ],
+    [
+     -4.16,
+     3.73,
+     -2.336
+    ],
+    [
+     2.568,
+     3.73,
+     -1.753
+    ],
+    [
+     -3.293,
+     5.48,
+     -2.359
+    ],
+    [
+     2.126,
+     5.48,
+     -2.498
+    ],
+    [
+     -2.632,
+     -0.02,
+     1.338
+    ],
+    [
+     -4.758,
+     -0.02,
+     1.078
+    ],
+    [
+     -3.452,
+     -0.02,
+     1.089
+    ],
+    [
+     2.801,
+     -0.02,
+     1.365
+    ],
+    [
+     4.553,
+     -0.02,
+     0.661
+    ],
+    [
+     4.738,
+     -0.02,
+     1.515
+    ],
+    [
+     3.649,
+     -0.02,
+     1.58
+    ]
+   ]
+  },
   "trees": [
    {
     "sides": 20,
