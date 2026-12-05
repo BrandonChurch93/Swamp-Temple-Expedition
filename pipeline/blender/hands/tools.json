@@ -715,16 +715,16 @@
      ]
     },
     {
-     "note": "a fine grey grain over all of it, the weathered skin of the stone",
+     "note": "a fine grey grain over all of it, the weathered skin of the stone; after the view of the thirteenth form beside T-D (the grain stood as an even speckle of pale dots over the whole figure, the picture's stone is smooth between its zones): nearer the stone's own colour and on less of it",
      "colour": [
-      0.11,
-      0.12,
-      0.105
+      0.078,
+      0.09,
+      0.078
      ],
      "perMetre": 260.0,
      "detail": 3.0,
-     "from": 0.52,
-     "to": 0.68
+     "from": 0.6,
+     "to": 0.76
     },
     {
      "note": "pale flecks of lichen; after the view of the twelfth form beside T-D (the built stone read as one even speckle of pale dots, the picture has a few flecks): fewer of them and duller",
@@ -1841,19 +1841,19 @@
   "arm": {
    "path": [
     [
-     0.44,
-     0.22,
-     0.58
+     0.46,
+     0.36,
+     0.6
     ],
     [
-     0.64,
-     0.1,
-     0.42
+     0.72,
+     0.16,
+     0.38
     ],
     [
-     0.7,
-     -0.16,
-     0.02
+     0.8,
+     -0.14,
+     0.04
     ],
     [
      0.52,
@@ -1866,7 +1866,7 @@
    "sides": 16,
    "square": 9.0,
    "smooth": 0,
-   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded.",
+   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded. After the view of the thirteenth form beside T-D (the picture's upper arm runs as one bar from the shoulder high on the back down and forward to the elbow, the built one dropped straight from under the head): the shoulder farther back and higher, the elbow farther out, so that the bar stands clear of the broader body.",
    "up": "z",
    "taper": [
     1.3,
