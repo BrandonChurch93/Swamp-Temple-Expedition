@@ -11,7 +11,8 @@
 // What is packed: a view of the file's one buffer that accessors read whole numbers of rows from. A view of
 // indices as a sequence (mode INDICES), every other as rows (mode ATTRIBUTES), each with the filter NONE.
 // What stays as it lies: a picture inside the file, a view no accessor reads, a view whose rows are no multiple
-// of four bytes long (the rows' rule of the extension), and a view that does not get smaller.
+// of four bytes long (the rows' rule of the extension), and a view that does not get smaller; a file that
+// does not get smaller as a whole is left as it is.
 
 /** The name of the extension, as a file names it among what it uses and requires. */
 export const PACKED_EXTENSION = 'EXT_meshopt_compression';
@@ -55,7 +56,7 @@ export function readGlb(bytes: Uint8Array): { json: Gltf; bin: Uint8Array } {
   if (view.getUint32(16, true) !== JSON_CHUNK) throw new Error('pack-model: the first chunk of the file is not its JSON.');
   const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as Gltf;
   let at = 20 + jsonLength;
-  let bin = new Uint8Array(0);
+  let bin: Uint8Array = new Uint8Array(0);
   if (at < bytes.length) {
     const binLength = view.getUint32(at, true);
     if (view.getUint32(at + 4, true) !== BIN_CHUNK) throw new Error('pack-model: the second chunk of the file is not its buffer.');
@@ -120,7 +121,7 @@ function plan(json: Gltf): ({ mode: 'ATTRIBUTES' | 'INDICES'; stride: number } |
 
 /**
  * The file with its geometry as compressed buffers. The same bytes are given back, untouched, where the file is
- * packed already, where it keeps a buffer outside itself or more than one, and where no view of it gets smaller.
+ * packed already, where it keeps a buffer outside itself or more than one, and where the whole file does not get smaller.
  */
 export function packModel(bytes: Uint8Array, encoder: ModelEncoder): Uint8Array {
   const { json, bin } = readGlb(bytes);
@@ -153,7 +154,9 @@ export function packModel(bytes: Uint8Array, encoder: ModelEncoder): Uint8Array 
     extensionsUsed: [...new Set([...(json.extensionsUsed ?? []), PACKED_EXTENSION])],
     extensionsRequired: [...new Set([...(json.extensionsRequired ?? []), PACKED_EXTENSION])],
   };
-  return writeGlb(packed, packedBin);
+  // The words of the extension have their own length: a small file can come out longer than it went in.
+  const written = writeGlb(packed, packedBin);
+  return written.length < bytes.length ? written : bytes;
 }
 
 /**
