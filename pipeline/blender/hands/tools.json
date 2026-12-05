@@ -1442,29 +1442,30 @@
      0.7
     ],
     [
-     1.1,
-     0.8
+     1.13,
+     0.84
     ],
     [
-     1.0,
-     0.89
+     1.1,
+     0.97
+    ],
+    [
+     0.99,
+     1.09
     ],
     [
      0.78,
-     0.945
+     1.185
     ],
     [
      0.5,
-     0.972
-    ],
-    [
-     0.3,
-     0.979
+     1.245
     ]
    ],
    "smooth": 3,
    "pin01": 1.6,
-   "note": "The wire bail (the lead's note n2610 of Dec 4, 2026, point 6, and n3010 of Dec 5, 2026, point 6; the landing's picture hangs the lantern by a wire bail from its two tubes): one leg from each tube's shoulder up and in over the cap, [across as a share of the lantern's radius, how high as a share of its height], its last point the foot of the ring's upper half, which stands as the bail's eye: the hook and the forefinger take it where they took the ring, so the top of the file's box, the wire and the place it hangs by are the ring's. pin01: the round head of the pin at each leg's foot, in radii of the wire. A first form: the bail is low, since the place the lantern hangs by stays where the ring had it, a wire's breadth over the cap; a bail as tall as the picture's would lift that place over the body."
+   "note": "The wire bail (the lead's notes n2610 of Dec 4, 2026, point 6, n3010 of Dec 5, 2026, point 6, and n3030 of Dec 5, 2026, point 2; the landing's picture hangs the lantern by a tall wire bail from its two tubes): one leg from each tube's shoulder up and in over the cap, [across as a share of the lantern's radius, how high as a share of its height], its last point the foot of the ring's upper half, which stands as the bail's eye: the hook and the forefinger take it there, and the top of the file's box is its top. rise01: how far the eye stands over where the ring stood on the cap, as a share of the lantern's height; in the landing's picture the hook's crook stands about a third of the lantern's height over the cap (STATED: read by eye from a cut of the picture, no mark drawn on it: the cap's top to the crook about 105 rows where the lantern is about 320 rows high). The lantern's body keeps its place in the hand and at the belt; the hand and the belt's hook stand higher by the rise, and on the post the body hangs lower by it (n3030, point 2). pin01: the round head of the pin at each leg's foot, in radii of the wire.",
+   "rise01": 0.28
   }
  },
  "render": {

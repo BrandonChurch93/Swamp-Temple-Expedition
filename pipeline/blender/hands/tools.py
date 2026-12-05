@@ -315,6 +315,7 @@ def lantern():
     Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
     Bl = N.get('bail'); rr = Rg['radius01'] * R; wr = Rg['wire01'] * R
     if Bl:       # the wire bail: from each tube's shoulder up and in over the cap, its top the ring's upper half, an eye for the hook and the finger
+        c = c + Z * (Bl.get('rise01', 0) * H)                             # a tall bail: its eye stands that share of the lantern's height over where the ring stood
         half = Rg['around'] // 2; eye = [c + Vector((math.cos(a) * rr, 0, math.sin(a) * rr)) for a in [k / half * math.pi for k in range(half + 1)]]
         for side in (1, -1):
             leg = smooth_path([base + Vector((side * x * R, 0, z * H)) for x, z in Bl['path']] + [eye[0 if side > 0 else -1]], Bl['smooth'])
@@ -633,6 +634,8 @@ def main():
     record = {'unit': 'hands', 'machete': count(mach), 'sheath': count(she), 'lantern': count(lan), 'lantern-flame': count(flame)}
     Rg = T['lantern']['ring']; Rl = at(T['config']['lantern'])[0] / 2       # the ring of wire the lantern hangs by, as it was made: the rig lays the wire in the hook of the forefinger
     record['lantern']['ring'] = {'wireM': round(2 * Rg['wire01'] * Rl, 6), 'outerM': round(2 * (Rg['radius01'] + Rg['wire01']) * Rl, 6), 'innerM': round(2 * (Rg['radius01'] - Rg['wire01']) * Rl, 6)}
+    rise = (T['lantern'].get('bail') or {}).get('rise01', 0) * at(T['config']['lantern'])[1]
+    if rise: record['lantern']['ring']['riseM'] = round(rise, 6)       # a tall bail: how far the place the lantern hangs by stands over where the ring had it, on the cap
     out = flag('out'); sheet = flag('sheets')       # --sheets <folder>: the wear as one colour sheet for each material, beside the model files
     if sheet: unwrap([mach, she, lan])
     if out:
