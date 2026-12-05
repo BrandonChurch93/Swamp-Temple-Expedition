@@ -45,9 +45,18 @@ Both stand as reported below (my mail of 5:40 PM MT); nothing of them moved in t
 - Added 6:45 PM MT, read out of the code and the data, no run and nothing changed: the disc is 0.85 m across and 0.12 m thick, the size of its solid in `world/layout.json`. Carried, its middle is the point midway between the two hands and it lies flat, turned only about the upright (`heldPose` in `src/hands/places.ts`, mine). Where the two hands are is the performer's input (`src/perform`, not my folder): at tick 11,078 they are 0.23 m apart, 0.31 to 0.33 m before his eyes and 0.19 to 0.23 m under them. So the hands lie on the middle of the face and not at the rim, and the disc reaches back past where he stands; that is why its face fills the view. STATED by the config (the manager's ruling SP3): a carried disc is sized to be carried in two hands, and the pictures' larger estimate is the carved surround.
 - The frame of tick 7,460 shows the face alone, nearer still.
 
+## The belt's hook (note n2560, point 4), added 6:49 PM MT
+
+- The kit says the hook on the walker's belt is not pictured (`kit/sheets/hands.md`, the row of the lantern's hooks). The nearest picture is T-B, the lantern, which has a flat wire clip on its side.
+- From the whole take's inputs, by code: his head is never bowed further than 42 degrees. The hook sits 0.2 m to the other hand's side and 0.95 m over his feet (`hands.build.beltHookAtM`), so it is never before his eyes in the film.
+- So the view is one I posed, with my working tool, in the scratch tree at `52362531` (the hook's file is the same on the head): on the dock he takes both things, hangs the lantern on the belt's hook, and bows his head 75 degrees. The state says the lantern rides. Film tier, 1,280 by 720. The pair, mailed as a copy: `belt-hook-posed-view-head-bowed-75-cut-picture-T-B-left-built-right-film.png`, left T-B whole, right the frame cut to the lantern, unmarked.
+- What is seen: from straight above, the lantern's round top and its two side tubes, hanging at his side over the dock; on its top a small pale block with a thin pin, which is the belt's hook. Beside it nothing: no belt and no body.
+- The three largest gaps: (1) the hook hangs in the air, fixed to nothing, since no belt and no body are drawn at his side; (2) it is a small pale block, not iron and not a hook's form, where the lantern in T-B has a flat wire clip on its side; (3) the lantern hangs straight under it by its small ring, as on the post, not clipped at its side, and it does not sway or lean against him.
+- What I mend next there: the hook's form and iron with the tall wire bail, in one pass, since both hooks and the hand's hold hang on the bail. UNKNOWN: whose a belt at his side would be; I ask before I draw one.
+
 ## Not done
 
-- The disc is shown beside T-C (above) but nothing of it is mended. The belt's hook beside its picture: no pair.
+- The disc is shown beside T-C and the belt's hook beside T-B (above), but nothing of either is mended.
 - The lantern's tall wire bail in place of the small ring; the iron's body, thick, dark and pitted, with rust run into the wood (note n2560, point 2).
 - The hook on the post's drawn face: it waits for the answer to my ask of 5:40 PM MT (below).
 - The idol, the ring's fold. The elbow's limits; the lantern lit in water; the lantern is never held up before the eyes in the whole take; a film-tier frame of each message; one size in the view for a far line. UNKNOWN still: how the words' coming and going reads in motion.
