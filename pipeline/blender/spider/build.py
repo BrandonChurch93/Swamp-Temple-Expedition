@@ -61,9 +61,9 @@ def fang_name(side): return f"{SK['fang']}{LG['sideNames'][SIDES.index(side)]}"
 
 class Shell:
     """The faces of the one skin, gathered in the layout's frame, each face turned away from a point inside; each point with the bones that hold it."""
-    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None
+    def __init__(self): self.v, self.uv, self.f, self.t, self.w, self.tag, self.bind = [], [], [], [], [], 'skin', None; self.tips, self.tip = [], False  # tips: whether a point is a hair's tip (the tone of proportions.json)
     def point(self, p, uv):
-        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); return len(self.v) - 1
+        self.v.append(Vector(p)); self.uv.append(uv); self.t.append(self.tag); self.w.append(self.bind); self.tips.append(self.tip); return len(self.v) - 1
     def face(self, idx, inside):
         a, b, c = (self.v[i] for i in idx[:3])
         n = (b - a).cross(c - a)
@@ -146,7 +146,9 @@ def body_hairs(sh):
             lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
+            sh.tip = True
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
     sh.tag = kind
 
@@ -221,7 +223,9 @@ def hairs(sh, rows, row, across):
             wide = H['wideRadii'] * radius
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
+            sh.tip = True
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
     sh.tag = kind
 
@@ -303,6 +307,13 @@ def coat_of(p, tag):
     near = min((Vector(p) - foot).length for foot in FEET)
     k = max(0.0, min(1.0, near / C['tipBareM']))
     return most * k * k * (3 - 2 * k)
+
+def tone_of(tag, tip):
+    """The tone at a point (tone of proportions.json): the number the look multiplies onto the surface's own colour, 1 the colour as it is. By the point's
+    kind; a hair is dark at its root and paler at its tip, so that the coat has depth and its rim takes the light."""
+    T = PR['tone']
+    if tag == 'hair': return T['hairTip'] if tip else T['hairRoot']
+    return T['byKind'].get(tag, 1.0)
 
 def file_coat(file):
     """The coat's numbers as the written file holds them, read back from it: how many, the least, the most, and how many stand over nought."""
@@ -400,6 +411,11 @@ def make_objects(sh, bones):
     me.attributes.new(PR['coat']['attribute'], 'FLOAT', 'POINT')
     coat = me.attributes[PR['coat']['attribute']]
     for i, v in enumerate(sh.v): coat.data[i].value = coat_of(v, sh.t[i])
+    # The tone, one number a point, in an attribute of its own (tone of proportions.json), as the look reads the alligator's: onto the surface's own colour.
+    if PR.get('tone'):
+        me.attributes.new(PR['tone']['attribute'], 'FLOAT', 'POINT')
+        tone = me.attributes[PR['tone']['attribute']]
+        for i in range(len(sh.v)): tone.data[i].value = tone_of(sh.t[i], sh.tips[i])
     skin_ob = bpy.data.objects.new(UNIT, me)
     bpy.context.scene.collection.objects.link(skin_ob)
     arm = bpy.data.armatures.new(SK['name'])

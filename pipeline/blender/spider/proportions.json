@@ -45,6 +45,10 @@
     "shin01": [[0, 0.9], [0.07, 0.8], [0.5, 0.76], [0.9, 0.68], [0.96, 0.7], [1, 0.74]],
     "foot01": [[0, 0.74], [0.1, 0.66], [0.6, 0.52], [0.86, 0.4], [0.95, 0.26], [1, 0.1]]
   },
+  "tone": {
+    "note": "The tone a point (a trial on the bake branch; T-E and S08: a dark animal whose hairs take the light at their tips): one float a point in an attribute of its own, as the alligator's file has it; the look multiplies it onto the surface's own colour, 1 the colour as it is. byKind: the number by the point's kind (the body's skin, a leg, a feeler, a jaw; the fangs and the eyes keep 1). hairRoot and hairTip: a hair is dark where it stands in the skin and paler at its tip. The builder's starting numbers, by the pair beside S08.",
+    "attribute": "_TONE", "byKind": { "skin": 0.45, "leg": 0.45, "palp": 0.45, "jaw": 0.4 }, "hairRoot": 0.45, "hairTip": 1.1
+  },
   "coat": {
     "note": "The coat's mask (the lead's note n2155 of Dec 3, 2026, 11:55 PM MT, point 2; T-E: a dense soft coat over the whole animal). One float a point, carried in the file as the alligator's _TINT is: how long the look draws the coat there, 0 none, 1 its full length. The drawing is the look's (shells over the skin, or a sheet with hair in it); this is only where and how much. byKind: the number by the point's kind: the body, a leg, a feeler, a jaw; nought on the eyes, on the fangs and on the bristles, which are hairs already. tipBareM: on a leg the number falls to nought at the foot's tip over this many metres. Since this note the bristles of legs.hair are few: the long guard hairs over the coat; the dense hair is not made of points. The builder's starting numbers.",
     "attribute": "_COAT",
