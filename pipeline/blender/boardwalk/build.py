@@ -1403,6 +1403,12 @@ def lift_into_sight(part):
     if U.get('overWaterM'): dy = WATER_Y + rng_for(f'lift:{part}').uniform(*U['overWaterM']) - top
     if dy > 0:
         for shp in PARTS[part].values(): shp.v = [type(p)((p[0], p[1] + dy, p[2])) for p in shp.v]
+    # Take 78 (the same note, point 1: "dark and wet at the waterline"): a lifted thing was made under the water, so its whole skin is wet already; here its skin is
+    # read deep by the look (the third number of its colour, as the log run's logs) at the water and under it, and less and less up to bandM over the water.
+    W = U.get('waterline')
+    if W and U.get('overWaterM'):
+        for shp in PARTS[part].values():
+            shp.col = [(c_[0], c_[1], max(c_[2], W['deep'] * clamp(1.0 - (p[1] - WATER_Y) / W['bandM']))) for p, c_ in zip(shp.v, shp.col)]
     print('LIFTED', json.dumps({'part': part, 'byM': round(max(dy, 0.0), 4), 'topM': round(top + max(dy, 0.0), 4), 'waterM': WATER_Y, 'sightM': see}))
 
 def step_boards(unit, key):
