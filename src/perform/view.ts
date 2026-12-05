@@ -77,11 +77,37 @@ export interface Strike { tick: number; ticks: number; body: number; eyes: numbe
  * and each strike, with at how many of its ticks its body and its eyes stood in the frame (the lead's note of
  * Dec 3, 2026, 10:04 AM MT: its body and eyes stay in the frame through the strike; the feet may pass the edge).
  */
-export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number }; waits: { ticks: number; seen: number }; strikes: Strike[] } {
+/** One tick at which the spider waits up in the webs that have strained: his head and where its body is. */
+export interface WaitRow { tick: number; head: Pose; at: Vec3 }
+
+/**
+ * How he has what waits over him at a tick: `seen`, its body in his frame; `under`, where he stands so near under it
+ * that no head tilts so far (he cuts on the line of the way, the lead's note n2930, point 3 (3)): its body straight
+ * over the upper edge of his frame, between its sides, and his head raised as far as it goes
+ * (performer.build.headMaxPitchDeg, within the idle sway of a head, idleHeadDeg); or `lost`, neither.
+ */
+export function waitSight(world: Pick<World, 'sources'>, head: Pose, at: Vec3): 'seen' | 'under' | 'lost' {
+  const f = framed(world, head, at);
+  if (inFrame(f)) return 'seen';
+  const n = buildOf(world);
+  const upDeg = (Math.asin(Math.max(-1, Math.min(1, turned(head.q, [0, 0, -1])[1]))) * 180) / Math.PI;
+  return f.ahead && Math.abs(f.x) <= 1 && f.y > 1 && upDeg >= n.headMaxPitchDeg - n.idleHeadDeg ? 'under' : 'lost';
+}
+
+/** What is wrong with his look at what waits over him: each run of ticks at which he has lost it, and a wait he never sees it in. */
+export function waitFaults(world: Pick<World, 'sources'>, rows: readonly WaitRow[]): string[] {
+  const out: string[] = [];
+  const lost = rows.filter((row) => waitSight(world, row.head, row.at) === 'lost');
+  if (lost.length > 0) out.push(`while the spider waits up in the strained webs its body is out of his frame and his head is not raised to it at ${lost.length} of ${rows.length} ticks, first at tick ${lost[0].tick}`);
+  if (rows.length > 0 && !rows.some((row) => waitSight(world, row.head, row.at) === 'seen')) out.push('while the spider waits up in the strained webs its body is in his frame at no tick');
+  return out;
+}
+
+export function viewWatch(world: World): { see: (was: WorldState, inputs: unknown, state: WorldState) => void; pickUps: Seen[]; drops: Seen[]; fall: { ticks: number; seen: number }; waits: { ticks: number; seen: number; rows: WaitRow[] }; strikes: Strike[] } {
   const pickUps: Seen[] = [];
   const drops: Seen[] = [];
   const fall = { ticks: 0, seen: 0 };
-  const waits = { ticks: 0, seen: 0 };
+  const waits: { ticks: number; seen: number; rows: WaitRow[] } = { ticks: 0, seen: 0, rows: [] };
   const strikes: Strike[] = [];
   const see = (was: WorldState, _inputs: unknown, state: WorldState): void => {
     const before = slotOf<HandsSlot>(was, HANDS);
@@ -99,7 +125,9 @@ export function viewWatch(world: World): { see: (was: WorldState, inputs: unknow
     // Up in the webs that have strained it waits for him to stand off (addendum 008, rule 10): in plain sight.
     if (spider && spider.waits) {
       waits.ticks += 1;
-      if (inFrame(framed(world, state.walker.head, spiderPose(spider, state.tick, world).p))) waits.seen += 1;
+      const at = spiderPose(spider, state.tick, world).p;
+      if (inFrame(framed(world, state.walker.head, at))) waits.seen += 1;
+      waits.rows.push({ tick: state.tick, head: { p: [...state.walker.head.p] as Vec3, q: [...state.walker.head.q] as Quat }, at: [...at] as Vec3 });
     }
     if (spider && spider.action === 'drop') {
       fall.ticks += 1;
