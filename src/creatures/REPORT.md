@@ -1,6 +1,158 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:40 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:45 PM MT: the fur trial's take 3 (hairs of two lengths), mailed 9:45 PM MT; still on the bake branch and in a scratch tree alone
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48`. This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- `agent/creatures-bake` `6a8d3101`, take 3 over take 2 (`14bf17c9`): `guardShare01` 0.12 of the bristles of `legs.hair` and `body.hair` are guard hairs, `guardTimes` 2.2 as long as the rest; on a leg only where the longer tip still stands over the floor (a first try without that check stood 0.050 m under it). MEASURED by the script: 4,975,368 bytes, one skin of 64,287 points and 54,572 triangles; the animal spans 3.111 x 1.173 x 2.438 m; its lowest point 0.006 m under the floor (bound 0.008 m).
+- In the scratch tree (my `1a165b3b` with `look_builder`'s `19959f9d`, never pushed), take 3's file and the two trial lengths laid uncommitted, MEASURED: tsc exit 0; the spider's four near test files pass (41 tests, 33.5 s); build exit 0; the fight's take made; tick 512 drawn at the film tier; every tracked file put back (0 differ).
+- The pairs, as copies under `out/work/creatures/sent/`, unmarked, mailed 9:45 PM MT with take 2's two:
+  - `spider-fur-trial-take-3-hairs-of-two-lengths-clay-beside-T-E.jpg`. Seen: the whole animal shaggy, with longer hairs standing out of the coat on every rim, down to bare blunt feet. Differs: T-E's fur is a thick soft shag that hides the skin, dark brown; built the clay skin shows between thin spikes; the legs are straight parts with sharp knees where T-E's bend in arches. Next: by the lead's word onto the rig; then the knees.
+  - `spider-fur-trial-take-3-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the spider reared low in the stone hall, fore legs raised wide; a shaggy outline with long hairs round the fore body, the legs and the raised feet against the pale light; orange-brown. Differs: S08's animal is tall and whole in the frame, dark, lit from behind; built it is cut by the frame's foot and orange-brown. Next: the lead's word.
+- The three largest gaps stand as in the entry below. Asked of the lead at 9:45 PM MT: the fur trial onto the rig, with the thicker legs and the trial lengths? Still open: whether the escape's two ride too high.
+- UNKNOWN: what 54,572 triangles cost the page in a frame's time; the heavy tests and the four with the trial.
+
+## 9:30 PM MT: a fur trial for the spider, in the skin, on the bake branch and in a scratch tree alone (note n2660: "The coat goes on")
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (in batch 33 by note n2660). This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- Nothing below lies on the rig or on `agent/creatures`: note n2155 keeps the skin's hairs few, and the lead's word on the legs has not come. It is a trial for the lead's look.
+
+### What was baked (branch `agent/creatures-bake`, never merged)
+
+- Why: the look's coat draws no strands (the entry of 8:57 PM MT: 5 of 765 in the mean). Fur that is to be seen must stand in the skin.
+- `4783a5e4`, take 1: `legs.hair` denser, shorter and finer (`around` 5 to 11, `between` 0 to 2, `longRadii` 1.0 to 0.5, `longThick01` 0.5 to 0.25, `wideRadii` 0.14 to 0.07, `leanDeg` 62 to 74); a new `body.hair` with its function `body_hairs` in `pipeline/blender/spider/build.py` (rounds of short bristles over the body's skin from behind the eyes to the hind body's end, each strayed round and along the body, held as the skin under it is held); `palps.hairy`. MEASURED by the script: 3,976,892 bytes, 51,235 points, 44,783 triangles, lowest point 0.006 m under the floor.
+- `14bf17c9`, take 2: longer and denser (`legs.hair` `around` 13, `longRadii` 0.7, `longThick01` 0.3, `leanDeg` 70; `body.hair` `stepM` and `aroundM` 0.024, `longM` 0.1). MEASURED by the script: 4,975,368 bytes, one skin of 64,287 points and 54,572 triangles; the animal spans 2.978 x 1.087 x 2.281 m; its lowest point 0.006 m under the floor (bound 0.008 m); the coat's mask over nought on 5,449 points (the hairs carry nought).
+- Both stand on the thicker legs of `a8e47dc1` and the trial lengths 3.0 / 0.9 / 0.85 of `15c095b6`.
+- In the scratch tree of the entries below (my `1a165b3b` with `look_builder`'s `19959f9d`, never pushed), take 2's file and the two trial lengths laid uncommitted, MEASURED: tsc exit 0; the spider's four near test files pass (`spider-model`, `spider-skin`, `spider-table`, `spider.test`: 41 tests, 31.8 s); build exit 0; the fight's take made; tick 512 drawn at the film tier; then every tracked file put back (0 differ).
+- UNKNOWN: what 54,572 triangles cost the page in a frame's time; the heavy tests and the four with it. STATED: the performer's whole take would move with the trial lengths, since the rig's legs change.
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked
+
+- `spider-fur-trial-take-2-longer-denser-bristles-clay-beside-T-E.jpg`. Seen: the whole animal bristled: the hind body, the fore body, the feelers and the legs down to bare blunt feet. Differs: T-E's fur is a thick soft shag that hides the skin, dark brown; built the clay skin shows between thin spikes; the legs are straight parts with sharp knees where T-E's bend in arches. Next: by the lead's word onto the rig; then rounder knees; hairs of two lengths.
+- `spider-fur-trial-take-2-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the spider reared low in the stone hall, fore legs raised wide; a furred outline round the fore body, the legs and the raised feet against the pale light; orange-brown. Differs: S08's animal is tall and whole in the frame, dark, with long lit hairs on its rim; built it is cut by the frame's foot, orange, its hairs shorter. Next: the lead's word.
+- Take 1's two pairs lie beside them (`spider-fur-trial-take-1-…`): the same with a thinner coat.
+
+### The three largest gaps (STATED)
+
+1. The spider on main: no fur is seen and its legs are thin kinked stilts, where T-E is a thick furred animal on arched legs. The trial answers the fur and the thickness, off the rig.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### Slip 92
+
+After a memory cut at about 9:17 PM MT my first steps were a read of the bake's script, an edit of two files in the bake branch's tree (uncommitted), two bakes and a view of one pair, before the reread of my brief. No commit, push or mail was in it. The reread followed at 9:20 PM MT. Slips 1 to 91 are said to the lead; this one goes into the next mail's file.
+
+## 9:16 PM MT: a trial of thicker legs for the spider, on the bake branch and in a scratch tree alone (notes n2640, point 3, n2650 and n2660)
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48`; by note n2660 it takes the place of `cc1ab536` in batch 33, and `tools_builder` has its printed ends since 8:45 PM MT. This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- The lead's notes n2650 and n2660 (both received 9:11 PM MT): the limit is 10:52 PM MT; the ruling on the legs' trial and on the escape's heights follows the lead's own look, and until then nothing of them changes. So nothing below lies on the rig or on `agent/creatures`.
+
+### What was baked (branch `agent/creatures-bake`, never merged)
+
+- Why: the coat as the look draws it adds no body to a leg (the entry below: 5 of 765 in the mean), and note n2550, point 5, left the legs' thickness until a coat was drawn over them.
+- `65f9d568`, take 2: `legs.radiusThick` 1.15 to 1.6 in `pipeline/blender/spider/proportions.json`, the hairs kept at their length, the foot thinner to its tip. MEASURED by the script: lowest point 0.008 m under the floor, as before.
+- `a8e47dc1`, take 3: the thickness kept to a blunt foot (`legs.shin01`, `legs.foot01`), no hairs on the foot's lowest rings (`legs.hair.skipLast` 4 to 6), the feelers as thick as before (`palps.thick01` 1.1 to 0.8). MEASURED by the script: the animal spans 3.050 x 1.022 x 2.319 m; its lowest point 0.006 m under the floor (bound 0.008 m; 0.043 m with the hairs of the lowest rings left in); 807,628 bytes, 9,807 points, 13,712 triangles; the coat over nought on 5,449 points.
+- Both stand on the trial lengths 3.0 / 0.9 / 0.85 of `15c095b6`.
+- In the fight: take 3's file and the two trial lengths were laid uncommitted in the scratch tree of the entry below (my `1a165b3b` with `look_builder`'s `19959f9d`), tsc exit 0, build exit 0, the fight's take made, tick 512 drawn at the film tier; then every tracked file was put back (MEASURED: 0 differ).
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked, mailed 9:15 PM MT
+
+- `spider-legs-thicker-trial-1.6-on-3.0-0.9-0.85-take-3-blunt-foot-clay-beside-T-E.jpg`. Seen: the legs thick from the body to a blunt foot, the knees low, the hind body round behind, hard hairs along the legs. Differs: T-E's legs bend in soft arches under thick fur; built they are straight parts with sharp kinks and spikes for hair; the fore body is hidden behind the legs. Next: by the lead's word onto the rig; then rounder knees.
+- `spider-legs-thicker-trial-1.6-on-3.0-0.9-0.85-take-3-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the two fore legs raised wide, thick to blunt ends, the fore body broad with its two fangs between them; the animal cut by the frame's foot. Differs: S08's animal is taller, whole in the frame, dark and furred with a lit rim; built it is orange and smooth. Next: the lead's word on the legs; then its near tests and a four.
+- With them the three pairs of the coat (the entry below).
+
+### The three largest gaps (STATED)
+
+1. The spider: no fur is seen (the look's coat draws no strands; the skin's hairs are few by note n2155); on main its legs are thin kinked stilts where T-E has thick arches.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### Asked of the lead at 9:15 PM MT
+
+1. For its look at the legs: the thicker trial (`a8e47dc1`) with the trial lengths?
+2. May the skin carry more and finer hairs than the few of note n2155?
+
+## 8:57 PM MT: the spider's coat as the look draws it, measured in a scratch tree (note n2640, point 3)
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (its four in the entry below). This entry is a text commit over it; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…` (19,325,664 bytes).
+
+### What was drawn
+
+- A scratch tree, never pushed: `agent/creatures` `1a165b3b` with `look_builder`'s green head `19959f9d` merged (it holds its commit `cf01a961`, the drawer's reading of `_COAT`; not on main). `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0 there. The fight's take of `tests/creatures/world.test.ts` (preset `setback.roots.cutWebs`), ticks 512 and 570, film tier, 1280x720, by `src/creatures/show.mjs`.
+- MEASURED, the coat alone: the same tree, the same tick 512, once as built and once with the name `_COAT` hidden from the drawer in the built copy of the file under `dist/` (no tracked file changed; the built copy was put back and compared equal). With against without: 61,813 of 921,600 points move, by 5.03 of 765 in the mean, the largest 77; 1,261 points move by more than 24. The mean colour of the moved points is [62, 37, 21] with and [65, 39, 22] without.
+- MEASURED, the mask in `public/models/spider/spider.glb`: `_COAT` is over 0 on 5,441 of 10,239 points, their mean 0.794, 4,989 over 0.5. The mask is not what holds the coat back.
+- STATED from a read of `src/world/surfaces.ts` in that tree (`coatSheen`, `coatLines`): the look's coat is a brighter edge where the skin turns from the eye and a softer light; it draws no strands.
+- A first compare, the scratch tree's still against a still of the same tick from `agent/creatures` alone, was no measure of the coat: 920,796 of 921,600 points differ, since the look's head changes the whole frame. It is named here so that nobody rests on it.
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked
+
+- `spider-coat-drawn-by-the-look-take-1-in-the-fight-tick-512-film-beside-T-E.jpg` and `…-beside-S08.jpg`. Seen: the spider rears low in the frame's middle in the stone hall, its fore legs raised wide, a smooth orange-brown fore body with two fangs, sparse hard hairs along the legs. Differs: T-E and S08 have a dark brown animal thick with fur, thick legs, and in S08 a lit rim of hair against the light; built it is smooth, orange and thin-legged, and no fur is seen. Next: the measure went to `look_builder` at 8:56 PM MT; the legs' numbers wait for the lead's word.
+- `spider-coat-take-1-without-beside-with-in-the-fight-tick-512-film.jpg` (left without, right with). Seen: to my eye the two halves are one picture. Differs: against T-E both lack the fur. Next: as above; the skin's own hard hairs stay few (note n2155).
+
+### The three largest gaps (STATED)
+
+1. The spider: the coat as drawn changes the picture by 5 of 765 in the mean and shows no fur; its legs are thin kinked stilts where T-E has thick arches (the trial 3.0 / 0.9 / 0.85 lies on the bake branch `15c095b6`, off the rig until the lead rules).
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### A correction of the entry below
+
+- The entry of 8:45 PM MT says "What it costs, MEASURED alone: `whole-take.test.ts` 418.9 s in this head's four". That time was read inside the four's whole run, beside the other files, not alone. Run by itself beside the broken copy before the commit it took 384.6 s.
+
+### Slip 91
+
+- After a memory cut at about 8:52 PM MT my first step was a wait on the status file of a still's run and a small read of two stills by code (a measure and an unmarked crop), before I had read my brief again. No commit, push, mail or edit of a tree was in it. The reread followed at once (8:53 PM MT).
+
+## 8:45 PM MT: the alligator of the landing drawn higher at its rest; the take's sum held with the number and with 0; the pairs (notes n2610, point 3, and n2620, point 1)
+
+- Branch `agent/creatures`. GREEN: head `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (main `0db41ce7` in it). It holds `cc1ab536` and one commit over it, `56bdc6ec` (the test of the take's sum).
+- THE FOUR, alone on that head, MEASURED 8:19:38 to 8:44:58 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.69s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2140 passed | 1 expected fail | 2 skipped (2143)"; "Duration  1461.63s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-1a165b3b/`.
+- Before it, `cc1ab536429db50363a5d26a480a47f343a3c6bb` (main `3e05aa28` in it; the commit `fb65d66f`, restUpM) was GREEN by its own four, alone, MEASURED 7:47:28 to 8:12:29 PM MT: tsc exit 0; build exit 0, "built in 1.69s"; "Test Files  198 passed (198)"; "Tests  2139 passed | 1 expected fail | 2 skipped (2142)"; "Duration  1442.23s"; determinism PASS, take hash `03a35478…dd81`. Logs in `out/work/creatures/four-cc1ab536/`. Mailed to the lead and to `tools_builder` at 8:13 PM MT.
+- THE PERFORMER'S WHOLE TAKE: MEASURED with `fb65d66f` laid, before its commit: byte for byte as before (19,325,664 bytes, sha256 `be4ec5d0…`). Neither commit moves a tick.
+
+### Point 3 of n2610: `creatures.alligator.build.restUpM` 0.04 (commit `fb65d66f`)
+
+- STATED: the number is the drawing's alone (`drawnDeepM` in `src/creatures/alligator/rig.ts`, read by `src/creatures/alligator/skin.ts`). The state keeps its depth. The alligator of the landing is drawn that far higher as it swims in and lies at its rest, its back and tail at the neck's height; it loses the number over the first way of its glide (`restFadeM`) and is drawn from there exactly as with 0.
+- MEASURED by the new test in `tests/creatures/alligator-model.test.ts`, on the body of bake `0964453e`: at its rest 1,663 of the skin's 13,614 points stand over the water (the head 760, the back 777, the tail 126), the highest 0.139 m over it; with 0 it is 180 (the head 174, the back 6). The test failed once on a broken copy (the landing's animal never drawn higher).
+- `tests/creatures/alligator-skin.test.ts` held every joint at the rest pose's height; it now lets the joints behind the neck rise by the same share, read from `drawnDeepM`.
+
+### Point 1 of n2620: the take's sum with the number and with 0 (commit `56bdc6ec`)
+
+- The lead's words: "restUpM is a number of the drawing alone: it stays out of the state, and the take stays. Its test holds that the take's sum is the same with it and without it."
+- `tests/creatures/alligator-rest-up-take.part.ts`, a part of `tests/creatures/whole-take.test.ts`: the performer's whole take is played a second time in a world whose config has the number at 0; the count of ticks, the take's sum (the sha256 of the take written with its keys in order, as `tools/lib/kept-take-core.mjs` sums a kept take) and the last state's sum are the same. MEASURED: with 0.04 and with 0 alike 38,788 ticks, sum `ce21cbc7…3696`.
+- Shown failing once on a broken copy, by hand (a scratch file, never committed): with `escapeRestUpM` at 0 in its place, a number the state does hold: the sum is `1dfa74e6…3aed`, and the check fails.
+- What it costs, MEASURED alone: `whole-take.test.ts` 418.9 s in this head's four (350 s before, in the four on `8b519700`).
+
+### The pairs, mailed at 8:13 PM MT as copies from `out/work/creatures/sent/`, unmarked
+
+- `alligator-at-the-landing-restUpM-take-1-tick-600-film-S01-camera-beside-S01.jpg`. Seen: low at the frame's left edge the animal lies in the water, seen from behind and heading away, its head with the two eye bumps and the plated ridge of its back over the water. Differs: picture 01 has it further in (about 12% across, 46% down; built about 4% to 9% across, 50% down: the layout's place, n2590) with a long bright wake; built it has no wake drawn (the look's, from my mark) and one black speck at an eye. Next: the number is free to tune after the lead's look.
+- `alligator-second-making-off-at-the-escape-dark-plates-take-3-tick-38120-film-walkers-eyes-turned-beside-S14.jpg`. Seen: a long dark low shape among the knees, its plates a dark line over the water; a small white box beside it (UNKNOWN whose). Differs: the tone is dark now, as picture 14's shapes; no wake's V and no lit eyes (the look's). Next: the lead's call whether it rides too high.
+- `alligator-big-making-off-at-the-escape-dark-plates-take-3-tick-38120-film-eyes-raised-beside-S14.jpg` (his eyes raised 0.9 m, not his view). Seen: the big one from above and aside, a dark back with rows of plates, a paler flank through the water. Differs: picture 14 shows only dark low shapes with bright eyes. Next: the flank's tone under water, the eyes with `look_builder`.
+- `spider-legs-trial-3.0-0.9-0.85-clay-beside-T-E.jpg` (bake branch `15c095b6` alone). Seen: the knees lower, the upper legs nearly straight out to the side, the lower legs steep. MEASURED: the highest knee 0.852 m to 0.772 m over the floor. Differs: T-E has thick furred arches spread low and wide; built thin, with sharp kinks, no coat. Next: the lead's word on the numbers.
+
+### The coat (n2610, point 6)
+
+- `look_builder` at 7:49 PM MT (STATED by it): its drawer reads `_COAT` as the file has it since its commit `cf01a961` (in its heads `bba63c68` and `19959f9d`; not on main at 8:05 PM MT), row `surfaces.coatByName.spider-hair-and-fangs`; nothing to change in the file; one material stays. MEASURED by me by a read of `public/models/spider/spider.glb`: `_COAT` over 0 on 5,441 of 10,239 points (the fore body's bone 1,531, the hind body 494, the leg bones 3,416); 0 on the fangs 238, the fore body 232, the legs 4,328.
+
+### The three largest gaps (STATED)
+
+1. The spider: no coat is drawn yet, and its legs are thin kinked stilts where T-E has thick arches.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### A fault of mine in a mail
+
+- The body of my mail of 8:13 PM MT to the lead counts 63 words by its spaces, over the 60 of note n2610. I printed the count and sent without holding it.
 
 ## 7:40 PM MT: the alligator's body, the take with the darker plates and the eyes' mark, laid; the grey box at the escape named (note n2610, points 4, 5 and 1)
 
