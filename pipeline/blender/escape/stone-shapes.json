@@ -270,26 +270,27 @@
    "lumpsAlong": 6.0
   },
   "spray": {
-   "offTheSheet": 110,
+   "offTheSheet": 260,
    "fromS": 0.2,
    "offM": 0.55,
    "beside": 1.25,
-   "atTheFoot": 90,
+   "atTheFoot": 200,
    "upMps": [
     1.2,
     4.2
    ],
    "outMps": 1.1,
    "radiusM": [
-    0.018,
-    0.05
+    0.006,
+    0.016
    ],
-   "longer": 1.5
+   "longer": 1.8
   },
   "wayClearM": 0.45,
   "clearOf": [
    "The way out through the hall"
-  ]
+  ],
+  "sprayNote": "Spray, the second numbers (written at the bake; why: in the still of the first numbers in place beside S13, seen by the builder, 400 drops of 0.018 to 0.05 m read as pale chips of stone, where S13's spray is a fine speckle): 920 drops of 0.006 to 0.016 m. The build's starting numbers; nothing here is judged."
  },
  "boards": {
   "note": "The flat boat, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT; kit/03-METHOD.md, Hero things: by Blender script). A flat-bottomed boat of boards inside its box of world/layout.json: a bottom of boards, a deck of boards with its top at the height the layout's path has the walker stand at in the boat, ribs between them, two sides of two strakes each, a board across each end, and a rail along each side. Every board is one worn box, set by shares of the thing's box (`from01`, `to01`: x across, y up, z along); a row is cut into `count` boards across the axis `across` with `gapM` between them. `over` holds the wear, chips and edges of a board in the place of a stone's. The ends are square: the boat's rake is not made. Metres. The build's own starting numbers; nothing here is judged.",
