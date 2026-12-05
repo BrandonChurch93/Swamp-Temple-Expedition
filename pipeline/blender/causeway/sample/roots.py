@@ -64,8 +64,15 @@ def closed(F, r):
     return P[m:-m, m:-m, m:-m]
 
 
+def crown(N, H):
+    """How high the crown stands on which the trunk sits: the top of the layout's box, or the top of a flat disc that
+    stands over that box (the tenth number of flatDisc, where the data has one; a head without keeps the box's top)."""
+    fd = N("flatDisc")
+    return fd[9] * H if (fd[0] > 0 and len(fd) > 9) else H
+
+
 def trunk_field(N, X, Y, Z, H, y0, top=None):
-    """The trunk that sits on the crown: a leaning column that flares where it meets the stone."""
+    """The trunk that sits on the crown: a leaning column that flares where it meets the stone. H: the crown's height (crown)."""
     tk = N("trunk")  # radius at the crown, radius at its top, how deep it sits in the crown, how high it stands over it, its lean at the top (metres)
     fl = N("trunkFlare")  # how much wider it is at the crown, and over what height that dies away (metres)
     fu = N("trunkFlutes")  # a count of flutes round it, their depth as a share of the radius, their twist in turns a metre
@@ -96,7 +103,7 @@ def ground(N, g, size, foot):
     pad, run = N("rootGridPadM"), N("rootRunOutM")
     px0, px1, py0, py1, ph = foot["plinth"]
     tk = N("trunk")
-    L = Grid((px0 - run - pad, py0 - run - pad, -ph - 2 * pad), (px1 + run + pad, py1 + run + pad, H + tk[3] + 2 * pad), vox)
+    L = Grid((px0 - run - pad, py0 - run - pad, -ph - 2 * pad), (px1 + run + pad, py1 + run + pad, crown(N, H) + tk[3] + 2 * pad), vox)
     sl, X, Y, Z = L.box(L.lo, L.lo + vox * np.array(L.n))
     # the stone as a true distance near its skin (the field is steeper than one where the crown closes)
     gx, gy, gz = np.gradient(g.F, g.vox)
@@ -110,7 +117,7 @@ def ground(N, g, size, foot):
     L.y0 = g.y0 + N("rootKnotBackM")
     plinth = rbox(X, Y, Z, ((px0 + px1) / 2, (py0 + py1) / 2, -ph / 2), ((px1 - px0) / 2, (py1 - py0) / 2, ph / 2), N("plinthEdgeRoundM"))
     F = np.minimum(np.minimum(S, plinth), Z + ph)
-    F = smin(F, trunk_field(N, X, Y, Z, H, L.y0), N("trunkJoinM"))
+    F = smin(F, trunk_field(N, X, Y, Z, crown(N, H), L.y0), N("trunkJoinM"))
     L.F = F.astype(np.float32)
     L.Fc = blur(closed(L.F, max(1, int(round(N("rootBridgeM") / vox)))), 1)
     return L
@@ -192,7 +199,7 @@ def lay(N, L, size, foot, seed):
         rng = stream(*name)
         a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
         sh = rng.uniform(up[0], up[1])
-        p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
+        p = np.array([tk[4] * sh, y0, crown(N, H) + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
         todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, ir, name, rng, swing))
     over = [None if r is None else tuple(r) for r in N("rootsNotHeldOff")]  # roots, thin or thick, that are not held off what the others leave open; laid after every other root and its forks
     crossing = -2  # the mark of such a root where the others carry their place in the list
@@ -206,7 +213,7 @@ def lay(N, L, size, foot, seed):
                 rng = stream(*name)
                 a0 = np.radians(a_top + rng.uniform(-1, 1) * N("rootAngleJitterDeg"))
                 sh = rng.uniform(up[0], up[1])
-                p = np.array([tk[4] * sh, y0, H + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
+                p = np.array([tk[4] * sh, y0, crown(N, H) + tk[3] * sh]) + np.array([np.sin(a0), -np.cos(a0), 0.0]) * tk[0]
                 todo.append((p, a0, a0 + np.radians(a_foot - a_top), r_top, r_foot, wander, 0.0, 0, crossing, name, rng, swing))
             over = []
             continue
@@ -387,11 +394,12 @@ def field(N, L, lines, size, vox, seed):
     tk = N("trunk")
     br = N("trunkBreak")  # how far the break slants over the trunk's width, how tall its splinters, how wide a fibre (metres)
     rmax = tk[0] + N("trunkFlare")[0] + k + 3 * vox
-    sl, X, Y, Z = R.box((-rmax, L.y0 - rmax, H - tk[2] - vox), (rmax + tk[4], L.y0 + rmax, H + tk[3] + br[1] + 2 * vox))
+    Hc = crown(N, H)
+    sl, X, Y, Z = R.box((-rmax, L.y0 - rmax, Hc - tk[2] - vox), (rmax + tk[4], L.y0 + rmax, Hc + tk[3] + br[1] + 2 * vox))
     cells = max(1, int(round(br[2] / vox)))
     nx, ny = X.shape[0] // cells + 2, Y.shape[1] // cells + 2
     spl = np.repeat(np.repeat(rng.uniform(-1, 1, (nx, ny)), cells, 0), cells, 1)[:X.shape[0], :Y.shape[1]]
-    top = (H + tk[3] + br[0] * (X[:, :, 0] / tk[0]) + br[1] * spl).astype(np.float32)[:, :, None]
-    T = trunk_field(N, X, Y, Z, H, L.y0, top=top)
+    top = (Hc + tk[3] + br[0] * (X[:, :, 0] / tk[0]) + br[1] * spl).astype(np.float32)[:, :, None]
+    T = trunk_field(N, X, Y, Z, Hc, L.y0, top=top)
     R.F[sl] = smin(R.F[sl], T, N("trunkFuseM"))
     return R

@@ -461,11 +461,13 @@ def build(data, size, vox, upto=None, seed=0):
         _, XD, YD, ZD = g.box(g.lo, g.lo + vox * np.array(g.n))
         zu, rx, ry = fd[1] * H, fd[2] * W / 2, fd[3] * D / 2
         rim = (((np.abs(XD) / rx) ** fd[5] + (np.abs(YD - fd[4] * D / 2) / ry) ** fd[5]) ** (1.0 / fd[5]) - 1.0) * min(rx, ry)
-        for i in range(int(fd[6])):  # the grooves round the rim, evenly up its height
-            zg = zu + (H - zu) * (i + 1) / (int(fd[6]) + 1)
+        ztop = fd[9] * H if len(fd) > 9 else H  # the disc's top: the top of the layout's box, or over it by a tenth number (the sheet T-H: the disc is near a third of its head's height)
+        zgr = zu + (ztop - zu) * (fd[10] if len(fd) > 10 else 1.0)  # the grooves keep to this share of the rim's height from the underside (an eleventh number; without one the whole rim)
+        for i in range(int(fd[6])):  # the grooves round the rim, evenly up that height
+            zg = zu + (zgr - zu) * (i + 1) / (int(fd[6]) + 1)
             rim = rim + fd[7] * sstep(1.0 - np.abs(ZD - zg) / (fd[8] / 2))
         g.F = np.maximum(g.F, ZD - zu)  # the block ends at the disc's underside
-        g.F = np.minimum(g.F, np.maximum(rim, np.maximum(zu - ZD, ZD - H))).astype(np.float32)
+        g.F = np.minimum(g.F, np.maximum(rim, np.maximum(zu - ZD, ZD - ztop))).astype(np.float32)
         del rim, XD, YD, ZD
     fr = N("fringe")
     if fr[0] > 0:
@@ -474,6 +476,8 @@ def build(data, size, vox, upto=None, seed=0):
         for i in range(int(fr[0])):
             x = (2.0 * i / max(int(fr[0]) - 1, 1) - 1.0) * fr[1] * W / 2
             long = (fr[3] + (fr[2] - fr[3]) * frng.random()) * H  # drawn whatever becomes of the rod
+            if len(fr) > 11:  # over the nose the rods end higher (the sheet T-H): inside fr[11] of the middle (share of half the width) a rod keeps the share fr[12] of its length at the middle, rising to its whole length at that zone's edge
+                long = long * (fr[12] + (1.0 - fr[12]) * sstep(abs(x) / (fr[11] * W / 2)))
             yb = g.front_y(x, zt + fr[4])
             if yb is None:
                 continue
