@@ -1,3 +1,65 @@
+# The hands: report at the limit of the lead's note n3010
+
+Written 10:29 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2990 stands below; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `b4f0a8d0` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the lantern has a wire bail in a first, low form, the idol its twelfth form with the hand on the knee, and the disc a lower face with steeper lugs. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `b4f0a8d0cf15ba4da4afdb5140eaa5139db6a20e`, 9:53:41 to 10:29:24 AM MT; this report's lines alone lie on top of it.
+- Over `33e7b3c4` it holds `1bdb212c` (the lantern's wire bail, a first form; the idol's twelfth form), `fce53db0` (the idol's hand lies on the knee; the disc's face lower, its lugs steeper) and a merge of main (`b4f0a8d0`, main `7ad3b2dc`: the kit's progress and clock texts alone).
+- The bake's scripts and tables lie on `agent/hands-bake` (`543c1033`, `bc236d6a`, `2a83f822`). No line of `config/` is changed. No kept frame and no kept sum is changed since `c21b72be`.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 2,045.33 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.90 s, at 10:29 AM MT.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 9:47 AM MT). No tick moves.
+
+## What was built
+
+- The lantern's wire bail (the table `lantern.bail` in the bake's `tools.json`; without the table the ring is drawn as before): one wire from a pin at each tube's shoulder up and in over the cap; its top is the upper half of the ring the file had, so the hook and the forefinger take it where they took the ring. `lantern.glb`: 49,576 triangles with its flame (47,972 before), 2,580,900 bytes, the same box and the same record of the ring. The machete and the sheath came out the same bytes.
+- The idol's twelfth form: the upper arm down to a sharp elbow at the figure's side, the forearm forward to the knee of its own side, the hand one flat block on the knee; the stone's layers duller, the crust smaller.
+- The disc: the upper face lower under the box's top (0.26 of the height, from 0.18), the lugs' shoulders steeper (0.35 from 0.7), the rings deeper (0.19 from 0.15); 0.4 by 0.1 by 0.4 m as before.
+- The reach: not built in this stretch.
+
+## The newest looks, each beside its picture, and the three largest gaps of each
+
+- `out/look/hands-lantern-bail-held-near-film.png`. (1) The bail is low and wide over the cap where the landing's picture has it tall and narrow; (2) it ends in a pin's head at each tube's shoulder where the picture's ends in loops through eyes on the tubes' sides, and no ring lies on the cap; (3) the tin is rust-orange and green where the picture's is a dark grey steel.
+- `out/look/hands-idol-left-quarter-film.png`. (1) The form is separate blocks, the hands square blocks before the head, where T-D is one round mass with the forearm as one bar onto the knee; no root holds it; (2) the stone is one even speckle of pale flecks where T-D has broad zones of green with dark veins, brown earth and a chalky skin; (3) soft edges where T-D's planes meet crisply, and the ring on the head is raised where T-D's is cut in.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png`. (1) The rings and studs glow orange by the riding lantern (the look's light); (2) the boss is low and flat, the rings narrower than T-C's rolls, and from his own eyes only the rim and the near face show; (3) the cracks read as drawn lines, and no mud, moss or wet lies on the stone.
+
+## Two pictures that read differently
+
+- The lantern's own picture T-B shows a small ring lying on the cap and an eye at each tube's side, and no bail. The landing's picture hangs the lantern on the post's hook by a tall wire bail. By the note n2610, point 6, the bail is built; the built file has the bail and no ring on the cap. Named to the lead, not settled here.
+
+## Free disk
+
+- 2,895 MB free after the four.
+
+## Open, top first
+
+- The idol: one mass with cut planes, the forearm and hand as one bar, the lean; zones in the stone.
+- The disc: a rounder boss, broader rolls, cracks with depth.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top): not built; the trial stays behind `hands.build.reachTrial`, false.
+- The tall bail (the lead is asked which gives way: the lantern's place or the hooks' and the hand's), the lantern on the post's hook from near beside the landing's picture, the cords, the tone.
+- The post's hook from the landing's data, when `scenes_near_builder` names it.
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+- The lead's ruling on the emulator's kept pair of `c21b72be` (n2630, point 2); the pair stays until then. STATED by `engine_builder` at 10:12 AM MT: with its newer read (`agent/core-state` `fd3d85b3`) the emulator's test and the reading test are green on `220c8e76` with the pair as it is.
+
+## Slips
+
+- A fourteenth time the re-read after a cut came late (about 9:11 AM MT): the bail's code and table were written, the baseline compared and one bake run before it.
+- A cut near 9:55 AM MT: the notes were read whole by 9:55:19 AM MT; whether two light steps just before that (a frame viewed, a mail's draft) fell after the cut is UNKNOWN.
+- Between 8:19 and 9:35 AM MT no push went to `agent/hands` (76 minutes); the bake branch was pushed at 9:17 AM MT.
+- No blocked-turn notice.
+
 # The hands: report at the limit of the lead's note n2990
 
 Written 8:19 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2940 stands below with what was built under both notes, section by section; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
