@@ -1,6 +1,30 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:30 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:27 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:27 AM MT, Dec 5: the spider's takes 5, 6 and 7 on the rig, one at a time; its file under 10,000,000 bytes with every hair kept; slip 107
+
+By the lead's note n3010 (9:06 AM MT), points 4a and 4b. On the green `1fc3e512`:
+
+- `8e1d658b`: the fore body's take 5 (bake `5c58b342`): dark fangs and eyes, a taller and wider furred fore body. 10,238,496 bytes, 28,382 hairs.
+- `0c849005`: the bristles' take 6 (bake `7c728838`): shorter, closer bristles. 10,262,636 bytes, 28,453 hairs.
+- `d1b3d526`: the legs' take 7 (bake `afdbc286`): each leg narrower before its knee and its ankle, slimmer to the foot. 10,283,520 bytes, 28,518 hairs.
+- `a7be5e23`: take 7 with the skin's weights packed (bake `72c9b0ba`, `pipeline/blender/spider/pack.py`, no `bpy`): `spider.glb` 9,323,736 bytes, the thinner file 2,795,620 (3,098,792 before). The same 28,518 and 7,999 hairs, 119,975 points, 96,266 triangles, 28 bones.
+- `5c2b0a14`: main `7ad3b2dc` merged (kit text alone). The four run alone on this head since 9:26 AM MT; their ends follow in the next entry.
+
+**Why all three** (my own eye, from the pairs): each reads nearer to S08 in the fight at tick 512, film tier, than `1fc3e512` does. Take 5: dark fangs where two large pale ones stood, and a furred fore body seen between the raised fore legs. Take 6: a closer coat with a quieter outline. Take 7: legs that narrow before each joint toward the picture's slender legs.
+
+**MEASURED.** On each laid tree: tsc 0, the five near test files 50 passed, build 0. The performer's whole take on `d1b3d526`: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, unmoved (`whole-take.test.ts` alone, 23 passed, 375.9 s). The packing: every attribute but the weights, the indices and the bind matrices byte for byte the same; the largest change of a weight 0.0000077; the fight's still at tick 512, film tier, differs from take 7 unpacked in 42 of 921,600 points of the frame, by 8 of 255 at the most. The new check in `tests/creatures/spider-model.test.ts` (a copy whose weights are not marked as shares is refused) was red once with the old reader of `tests/creatures/model.ts`.
+
+**STATED.** The weights as shares of a short are the format's own second form (glTF 2.0, Skinned Mesh Attributes); no extension is named in the file, so nothing was asked of the engine. The packed head changes drawing alone, so the take does not move with it (it is measured again inside the four).
+
+**The looks** (opened by me, unmarked, side by side, in my work folder under `sent/`):
+- Take 5 on the rig, the page at the film tier beside S08. Seen: the spider near and low at the frame's foot, brown fur, a furred fore body with a dark face between two raised stout fore legs. Differs: the picture has it further off, reared tall and whole in the frame, on long slender jointed legs, in a dark hall under warm shafts. Next: takes 6 and 7 on it.
+- Take 7 packed, on the rig, the same view. Seen: the same with a closer coat and fore legs that narrow before their thick furred ends. Differs: as above. Next: the fore body further forward and higher between the legs' roots.
+
+**The three largest gaps of my folder now** (STATED): the spider's fore body mostly hidden behind the legs' roots; no plain segments along its legs and an outline still bristly; the alligator's pale eye under a lump of a brow.
+
+**Slip 107.** After a cut of memory at about 9:09 AM MT I went on before the reread: a mend of a script under `out/work`, the lay of take 5 in the tree (uncommitted then), a line in my state file, the run of my check script, reads of the loader's code and of the file's numbers. No commit, push, mail, Blender or opened picture in it. Reread done 9:13 AM MT.
 
 ## 8:30 AM MT, Dec 5: the spider's legs, working take 7 (a narrowing before each joint, a slimmer shin and foot), on no rig; the limit mail sent at 8:30 AM MT
 
