@@ -1555,7 +1555,11 @@
     2.5,
     9.0
    ],
-   "intoStoneM": 0.06
+   "intoStoneM": 0.06,
+   "swayM": 0.3,
+   "swayScaleM": 1.7,
+   "kinkM": 0.045,
+   "take42Note": "Take 42 (the lead's note n2590, point 4b, and my own third gap under take 41's pair: the roots are straight and alike where S07's twist and cross): this part's roots sway by swayM over swayScaleM and kink by kinkM of their own, in place of the numbers of the roots through the holes, so that they wind and cross one another on their way to the floor. They keep off the walls and off the walker's way by the same reach. The build's own starting numbers, by eye beside S07."
   },
   {
    "note": "As the left one, at the right of the way; `at` is the wall of its row in the table, leftWall the wall whose face is the hall's left side.",
@@ -1596,7 +1600,11 @@
     9.0
    ],
    "intoStoneM": 0.06,
-   "leftWall": "Left wall"
+   "leftWall": "Left wall",
+   "swayM": 0.3,
+   "swayScaleM": 1.7,
+   "kinkM": 0.045,
+   "take42Note": "Take 42 (the lead's note n2590, point 4b, and my own third gap under take 41's pair: the roots are straight and alike where S07's twist and cross): this part's roots sway by swayM over swayScaleM and kink by kinkM of their own, in place of the numbers of the roots through the holes, so that they wind and cross one another on their way to the floor. They keep off the walls and off the walker's way by the same reach. The build's own starting numbers, by eye beside S07."
   }
  ]
 }

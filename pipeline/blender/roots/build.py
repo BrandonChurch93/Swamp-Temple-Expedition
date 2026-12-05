@@ -1171,10 +1171,11 @@ def build_vault_roots(V=None, seed='vaultRoots'):
     inside = lambda b, x, z, g=0.0: b[0][0] - g < x < b[1][0] + g and b[0][2] - g < z < b[1][2] + g
     x_lo, x_hi = (left, MID[0] - V['offWayM']) if V.get('side') == 'left' else (MID[0] + V['offWayM'], right) if V.get('side') == 'right' else (left, right)   # a part at one side of the walker's way keeps offWayM off the hall's middle line
     rng = rng_for(seed); rng_k = rng_for(seed + ':knots'); part = f'{UNIT}.{slug(V["name"])}'; sh = shape(part, mat); facts = {'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    sway, sway_scale, kink = V.get('swayM', H['swayM']), V.get('swayScaleM', H['swayScaleM']), V.get('kinkM', H['kinkM'])   # take 42: a part may sway and kink by its own numbers
     for thick in (True, False):
         for _ in range(rng.randint(*V['thick' if thick else 'thin'])):
             r0 = rng.uniform(*V['thickRadiusM' if thick else 'thinRadiusM']); length = rng.uniform(*V['thickLengthM' if thick else 'thinLengthM']); seedv = rng.uniform(0, 1000)
-            reach = r0 * (1 + H['gnarl01']) + H['swayM'] + H['kinkM'] + V['offWallM']; x = rng.uniform(max(left + reach, x_lo + reach), min(right - reach, x_hi - reach)); z = b_hi[2] + rng.uniform(*V['beforeM'])
+            reach = r0 * (1 + H['gnarl01']) + sway + kink + V['offWallM']; x = rng.uniform(max(left + reach, x_lo + reach), min(right - reach, x_hi - reach)); z = b_hi[2] + rng.uniform(*V['beforeM'])
             over = [b[0][1] for b in stone if inside(b, x, z)]
             if not over: facts['notMade'] += 1; continue                                                            # under an open place of the roof: the roots through the holes hang there
             top = min(over); foot = max([top - length, floor + (V['clearOverFloorM'] + r0 * V['tip01'] if 'clearOverFloorM' in V else H['clearOverFloorM'])] + [b[1][1] + H['overM'] for b in things if inside(b, x, z, grow)])
@@ -1184,7 +1185,7 @@ def build_vault_roots(V=None, seed='vaultRoots'):
                 t = i / m; y = top + V['intoStoneM'] - (top + V['intoStoneM'] - foot) * t; free = min(1.0, max(0.0, (top - y) / H['swayAfterM']))
                 n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
                 r = r0 * lerp(1.0, V['tip01'], t) * (1 + H['gnarl01'] * n(4.4, H['gnarlScaleM']))
-                pts.append([x + free * (n(1.3, H['swayScaleM']) * H['swayM'] + n(8.8, H['kinkScaleM']) * H['kinkM']), y, z + free * (n(6.1, H['swayScaleM']) * H['swayM'] + n(2.7, H['kinkScaleM']) * H['kinkM'])]); radii.append(r)
+                pts.append([x + free * (n(1.3, sway_scale) * sway + n(8.8, H['kinkScaleM']) * kink), y, z + free * (n(6.1, sway_scale) * sway + n(2.7, H['kinkScaleM']) * kink)]); radii.append(r)
             tube(sh, pts, radii, sides_for(max(radii)) if thick else H['thinSides'], SH['roots']['tileM'], knot=knot_for(rng_k) if thick else None); facts['roots'] += 1
             o = round(foot - floor, 3); facts['leastOverFloorM'] = o if facts['leastOverFloorM'] is None else min(facts['leastOverFloorM'], o); facts['longestM'] = max(facts['longestM'], round(top - foot, 3))
     if facts['roots']: DRESSING.append({'part': part, 'name': V['name'], 'at': V['at']})
