@@ -423,7 +423,11 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       expect(past.letterHeightM).toBeLessThan(record.letterHeightM);
       expect(past.capitalPx, `${id}: a capital past the reading place`).toBeLessThanOrEqual(record.capitalPx * (1 + 1e-9));
       // By pixel: no higher than at the reading place, within the one pixel at each edge that a frame's raster gives.
-      expect(past.lettersHighPx, `${id}: ${past.lettersHighPx} px past the reading place, ${record.lettersHighPx} px at it`).toBeLessThanOrEqual(record.lettersHighPx + 2);
+      // Read on the letters' own faces. The rows of their rim and shadow say nothing of the letters' height: the
+      // shadow is stronger over a brighter ground (the engine's key for it; the lead's note n2810, point 3, of
+      // Dec 5, 2026), so its rows differ from place to place under the same letters (MEASURED by engine_builder,
+      // Dec 5, 2026, 1:16 AM MT: 34 and 35 rows with the rim past the place against 32 at it).
+      expect(past.facesHighPx, `${id}: the letters' faces are ${past.facesHighPx} px high past the reading place, ${record.facesHighPx} px at it`).toBeLessThanOrEqual(record.facesHighPx + 2);
       records.push(past);
       part(`${id}: at and past its reading place`);
     }
