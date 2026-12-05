@@ -136,6 +136,11 @@ def variant(data, seed, name, place=None):
         if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:  # said of the head that bears them alone, so that the record of a head without reads as its bake wrote it
             said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
             n["keptTriangles"]["v"] = v("variantDiscKeptTriangles")  # the disc and the rods add seams: fewer triangles keep the stone under stonePointsUnder
+        if n["fringe"]["v"][0] and "variantFringeBand" in n:  # as a fallen head that bears a fringe: the break and the bites are cut after the fringe is laid and would bite it off
+            band = v("variantFringeBand")
+            n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * band["breakShare"], 3)
+            n["bandChips"]["v"] = list(band["bandChips"])
+            said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."

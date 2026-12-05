@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { discFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { discFaults, fringeBandFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -163,6 +163,35 @@ describe('the other heads of the causeway: the flat disc', () => {
     expect(has(discFaults(bytesOf(without[0].record), data.materials.stone, solidOf(area, without[0].name), true, seen), /no disc stands there/)).toBe(true);
     expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), false, seen), /said to bear no flat disc/)).toBe(true);
     expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), true, [seen[0], seen[1], 0]), /no point at the height/)).toBe(true);
+  });
+
+  it('keeps the fringe of an upright head that bears one: its record says the data\'s rods, a band\'s break of the data\'s share at most and the data\'s few bites; told from a record with the whole break, from one without its count of bites and from a head without a fringe that says one', () => {
+    // the lists that end in Each hold one number for each upright other head, in the order the layout has them
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const each = (list: string, name: string): number => numberOf<number[]>(list)[order.indexOf(name)];
+    const rodsOf = (name: string): number => each('variantFringeEach', name);
+    const band = numberOf<{ breakShare: number; bandChips: number[] }>('variantFringeBand');
+    const bearing = names.filter((name) => rodsOf(name) > 0);
+    const plain = names.filter((name) => rodsOf(name) === 0);
+    expect(bearing.length).toBe(1); // one size of the break is handed in below: the bearing head's own
+    expect(plain.length).toBeGreaterThan(0);
+    const breakM = numberOf<number[]>('bandBreak')[2] * each('variantBandBreakSizeEach', bearing[0]);
+    const keep = { breakShare: band.breakShare, bites: band.bandChips[0] };
+    type Banded = Parameters<typeof fringeBandFaults>[0];
+    const faultsOf = (table = others): string[] => fringeBandFaults(table as unknown as Banded, rodsOf, breakM, keep);
+    expect(faultsOf()).toEqual([]);
+    expect(band.breakShare).toBeLessThan(1);
+    expect(band.bandChips[0]).toBeLessThan(numberOf<number[]>('bandChips')[0]);
+    let c = fresh();
+    c[bearing[0]].tiers[TIERS[0]].variant!.bandBreakM = breakM;
+    expect(has(faultsOf(c), /bites the fringe off/)).toBe(true);
+    c = fresh();
+    delete c[bearing[0]].tiers[TIERS[0]].variant!.bandBites;
+    expect(has(faultsOf(c), /bites out of the band's edge/)).toBe(true);
+    c = fresh();
+    c[plain[0]].tiers[TIERS[0]].variant!.fringeRods = rodsOf(bearing[0]);
+    expect(has(faultsOf(c), /gives this head no fringe/)).toBe(true);
   });
 });
 
