@@ -725,6 +725,47 @@ def build_ferns():
     if feet: DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
     return {'ferns': len(feet), 'fronds': fronds, 'notMade': not_made, 'feet': [[round(v, 3) for v in f] for f in feet]}
 
+def build_step_ferns():
+    """Ferns on the steps of a stepped front and at its foot (S05 has small ferns on the tops of the temple front's tiers and at their foot): one part of the
+    dressing, no thing of the layout. Each fern is a rosette of fronds as build_ferns makes them. A place names a solid of the layout and the share of its top
+    the feet may stand on; a foot stands on that top where no other solid stands on it, off the walker's way by offWayM and the fern's own reach, out of
+    every box of clearOf by that reach, and inside the area's bounds. They stop nobody. The same ferns in every set."""
+    K = SH['stepFerns']; rng = rng_for('stepFerns'); part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); solids = {s['name']: s for s in AREA['solids']}
+    way = [q['p'] for q in AREA['path']]; body = CFG['walk']['bodyWidthM'] / 2; keep = [box_of(solids[n]) for n in K['clearOf']]; B = AREA['bounds']
+    def off_way(x, z):
+        best = 1e9
+        for a, b in zip(way, way[1:]):
+            l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; u = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
+            best = min(best, math.hypot(x - (a[0] + u * (b[0] - a[0])), z - (a[2] + u * (b[2] - a[2]))))
+        return best
+    feet = []; fronds = 0; not_made = 0
+    for place in K['places']:
+        s = solids[place['on']]; lo, hi = box_of(s); y0 = hi[1] - K['sunkM']; x01 = place.get('x01', [0, 1]); z01 = place.get('z01', [0, 1])
+        stand = [box_of(o) for o in AREA['solids'] if o is not s and o['kind'] not in ('void', 'water') and box_of(o)[0][1] < hi[1] + K['overM'] and box_of(o)[1][1] > hi[1] + 1e-6]   # what stands on that top or through it
+        for _ in range(place['count']):
+            for _try in range(K['tries']):
+                reach = rng.uniform(*place.get('lengthM', K['lengthM'])); x = lerp(lo[0], hi[0], rng.uniform(*x01)); z = lerp(lo[2], hi[2], rng.uniform(*z01)); g = reach * K['footClear01']
+                if not (B['min'][0] + reach < x < B['max'][0] - reach and B['min'][2] + reach < z < B['max'][2] - reach) or off_way(x, z) < body + K['offWayM'] + reach: continue
+                if any(b0[0] - g < x < b1[0] + g and b0[2] - g < z < b1[2] + g for b0, b1 in stand) or any(b0[0] - reach < x < b1[0] + reach and b0[2] - reach < z < b1[2] + reach for b0, b1 in keep): continue
+                if any(math.hypot(x - fx, z - fz) < place.get('apartM', K['apartM']) and abs(y0 - fy) < 0.5 for fx, fy, fz in feet): continue
+                feet.append((x, y0, z)); n = rng.randint(*place.get('fronds', K['fronds'])); turn = rng.uniform(0, 2 * math.pi)
+                for k in range(n):
+                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*K['arch01']); W = L * rng.uniform(*K['width01']); m = place.get('segments', K['segments'])
+                    fx, fz = math.cos(az), math.sin(az); sx, sz = -fz, fx
+                    rib = [(x + fx * L * K['out01'] * (i / m), y0 + L * arch * (1.9 * (i / m) - 1.5 * (i / m) ** 2), z + fz * L * K['out01'] * (i / m)) for i in range(m + 1)]
+                    for i in range(m):
+                        tm = (i + 0.5) / m; w = W * math.sin(math.pi * (0.1 + 0.9 * tm)) ** 0.8; p, q = rib[i], rib[i + 1]; mid = [(p[j] + q[j]) / 2 for j in range(3)]; fwd = [(q[j] - p[j]) * K['sweep01'] for j in range(3)]
+                        for side in (-1, 1):
+                            tip = (mid[0] + fwd[0] + side * sx * w, mid[1] + fwd[1] - w * K['droop01'], mid[2] + fwd[2] + side * sz * w)
+                            sh.add([p, q, tip], [[0, 1, 2] if side > 0 else [0, 2, 1]], [(i / m, 0.5), ((i + 1) / m, 0.5), (tm, 0.5 + 0.5 * side)])
+                            low = lambda v: (v[0], v[1] - K['backBelowM'], v[2])                                     # the leaflet's under side, a hair lower, turned the other way
+                            sh.add([low(p), low(q), low(tip)], [[0, 2, 1] if side > 0 else [0, 1, 2]], [(i / m, 0.5), ((i + 1) / m, 0.5), (tm, 0.5 + 0.5 * side)])
+                    fronds += 1
+                break
+            else: not_made += 1
+    if feet: DRESSING.append({'part': part, 'name': K['name'], 'at': K['places'][0]['on'], 'clearOf': K['clearOf']})
+    return {'ferns': len(feet), 'fronds': fronds, 'notMade': not_made, 'feet': [[round(v, 3) for v in f] for f in feet]}
+
 def gauze(nu, nv, over, place):
     """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
     corner of the net; the gauze stands where that is not under nothing. A cell that the edge crosses keeps the piece on the gauze's side of it, cut where the
@@ -1931,6 +1972,7 @@ def build_set(tier):
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'ferns' in SH: facts = {**facts, 'ferns': build_ferns()}; print('FERNS', tier, json.dumps(facts['ferns']))
+    if 'stepFerns' in SH: facts = {**facts, 'stepFerns': build_step_ferns()}; print('STEPFERNS', tier, json.dumps(facts['stepFerns']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
