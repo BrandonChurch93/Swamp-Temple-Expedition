@@ -30,14 +30,14 @@
    "materials": [
     "torrent-water"
    ],
-   "triangles": 5880,
-   "bytes": 371412,
-   "sha256": "dde202cae93e5365cbf4a231bf62c2ea22c5b17834da8d64ce933fe1c6eebf01"
+   "triangles": 9496,
+   "bytes": 573412,
+   "sha256": "276dacf988144156fcff86d3526f07c971eec5891c4a6ca4d9a56e2dabcd98bd"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 10584,
+ "triangles": 14200,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -50,12 +50,12 @@
    "min": [
     -2.7288,
     -0.0052,
-    -19.6906
+    -19.7447
    ],
    "max": [
     2.728,
-    3.0742,
-    -15.6479
+    3.1106,
+    -15.6685
    ]
   }
  ],
@@ -99,7 +99,7 @@
      "footHalfM": 1.2
     }
    ],
-   "drops": 920,
+   "drops": 1480,
    "nearestToTheWayM": 0.45,
    "clearOfTheBodyM": 0.25
   },
