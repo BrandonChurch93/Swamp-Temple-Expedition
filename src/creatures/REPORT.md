@@ -1,6 +1,116 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:18 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:46 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:46 AM MT, Dec 5: slip 109 (text alone; the four still run on `5c2b0a14`)
+
+**Slip 109.** After a third cut of memory at about 9:34 AM MT I again went on before the reread: the text of entry 43 written, committed and pushed (`63524a43`, text alone), one line of the next mail's draft mended, a line in my state file, a search for the surfaces' names in the tree's files, a wait on the four's status file. No Blender, no edit or run in the tree the four run in, no mail, no picture. Reread done 9:36 AM MT. What I change: the summary I am handed after a cut names the reread as its first step; I begin with it before the step the summary names as next.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT (tsc 0 and build 0 so far); their ends follow.
+
+## 9:34 AM MT, Dec 5: slip 108; what the alligator's eye wears on the page (read, nothing run)
+
+**Slip 108.** After a second cut of memory at about 9:27 AM MT I again went on before the reread: the text of entry 42 written, committed and pushed (`5d57189d`, text alone), a line in my state file, two of my own alligator pairs opened, reads of the bake's numbers for the alligator's eye. No Blender, no edit or run in the tree the four run in, no mail. Reread done 9:29 AM MT.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT; their ends follow in the next entry. Nothing ran beside them; this entry is text.
+
+**Point 4c of n3010, read from the files (STATED until the takes are drawn).**
+- The body on the rig is written with one material, `alligator-hide` (the build's flag `--materials one`). So the ball of the eye wears the hide's sheet times its tone (0.35 on the ball, 0.06 on the slit), and on the page the look's lift of the hide's sheet with it. That is why the eye reads pale. I chose one material on Dec 3, 2026, 3:18 PM MT, when `config/look.json` knew `alligator-hide` alone and its drawer refused an unknown name. The look's table has since gained `alligator-eye` (a dark wet ball) and `alligator-teeth`: a body of three materials would reach them. Not taken in this limit: my lay script, my record and my tests hold one material; it is named to the lead as the step after this one.
+- Beside T-F (my own pair of the two eyes, opened 9:31 AM MT): the sheet has a round dark brown eye with a thin tan rim under a heavy brow, in a hide that is near black down to the lip; mine has a long pale almond in a mid grey hide with pale creases.
+- First tries, written and not yet run (the bake branch, after the four): the ball rounder (1.15 long for 1 tall, 1.5 before) and dark (tone 0.12), the slit darker; the dark of the back reaching further down the flank and the head's sides, the pale kept to the low rows.
+
+## 9:27 AM MT, Dec 5: the spider's takes 5, 6 and 7 on the rig, one at a time; its file under 10,000,000 bytes with every hair kept; slip 107
+
+By the lead's note n3010 (9:06 AM MT), points 4a and 4b. On the green `1fc3e512`:
+
+- `8e1d658b`: the fore body's take 5 (bake `5c58b342`): dark fangs and eyes, a taller and wider furred fore body. 10,238,496 bytes, 28,382 hairs.
+- `0c849005`: the bristles' take 6 (bake `7c728838`): shorter, closer bristles. 10,262,636 bytes, 28,453 hairs.
+- `d1b3d526`: the legs' take 7 (bake `afdbc286`): each leg narrower before its knee and its ankle, slimmer to the foot. 10,283,520 bytes, 28,518 hairs.
+- `a7be5e23`: take 7 with the skin's weights packed (bake `72c9b0ba`, `pipeline/blender/spider/pack.py`, no `bpy`): `spider.glb` 9,323,736 bytes, the thinner file 2,795,620 (3,098,792 before). The same 28,518 and 7,999 hairs, 119,975 points, 96,266 triangles, 28 bones.
+- `5c2b0a14`: main `7ad3b2dc` merged (kit text alone). The four run alone on this head since 9:26 AM MT; their ends follow in the next entry.
+
+**Why all three** (my own eye, from the pairs): each reads nearer to S08 in the fight at tick 512, film tier, than `1fc3e512` does. Take 5: dark fangs where two large pale ones stood, and a furred fore body seen between the raised fore legs. Take 6: a closer coat with a quieter outline. Take 7: legs that narrow before each joint toward the picture's slender legs.
+
+**MEASURED.** On each laid tree: tsc 0, the five near test files 50 passed, build 0. The performer's whole take on `d1b3d526`: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, unmoved (`whole-take.test.ts` alone, 23 passed, 375.9 s). The packing: every attribute but the weights, the indices and the bind matrices byte for byte the same; the largest change of a weight 0.0000077; the fight's still at tick 512, film tier, differs from take 7 unpacked in 42 of 921,600 points of the frame, by 8 of 255 at the most. The new check in `tests/creatures/spider-model.test.ts` (a copy whose weights are not marked as shares is refused) was red once with the old reader of `tests/creatures/model.ts`.
+
+**STATED.** The weights as shares of a short are the format's own second form (glTF 2.0, Skinned Mesh Attributes); no extension is named in the file, so nothing was asked of the engine. The packed head changes drawing alone, so the take does not move with it (it is measured again inside the four).
+
+**The looks** (opened by me, unmarked, side by side, in my work folder under `sent/`):
+- Take 5 on the rig, the page at the film tier beside S08. Seen: the spider near and low at the frame's foot, brown fur, a furred fore body with a dark face between two raised stout fore legs. Differs: the picture has it further off, reared tall and whole in the frame, on long slender jointed legs, in a dark hall under warm shafts. Next: takes 6 and 7 on it.
+- Take 7 packed, on the rig, the same view. Seen: the same with a closer coat and fore legs that narrow before their thick furred ends. Differs: as above. Next: the fore body further forward and higher between the legs' roots.
+
+**The three largest gaps of my folder now** (STATED): the spider's fore body mostly hidden behind the legs' roots; no plain segments along its legs and an outline still bristly; the alligator's pale eye under a lump of a brow.
+
+**Slip 107.** After a cut of memory at about 9:09 AM MT I went on before the reread: a mend of a script under `out/work`, the lay of take 5 in the tree (uncommitted then), a line in my state file, the run of my check script, reads of the loader's code and of the file's numbers. No commit, push, mail, Blender or opened picture in it. Reread done 9:13 AM MT.
+
+## 8:30 AM MT, Dec 5: the spider's legs, working take 7 (a narrowing before each joint, a slimmer shin and foot), on no rig; the limit mail sent at 8:30 AM MT
+
+On the bristles' take 6. Bake `afdbc286` of `agent/creatures-bake`: the thigh narrows before the knee, the shin before the ankle, and the shin and the foot's part run slimmer to the tip. 10,283,520 bytes (hosted bound 10,485,760), 28,518 hairs, 96,266 triangles; the thinner file 3,098,792 bytes, 7,999 hairs; the hair's lowest point 0.006 m under the floor (MEASURED by the bake). It is not on `agent/creatures`: a four of its own would have ended past the limit of 8:50 AM MT.
+
+Two tries beside it are not kept: a milder narrowing (no gain by my eye), and thinner thighs on top of take 7 (no gain: the fore body stays hidden by where the legs' roots stand around it, STATED from the two clay renders).
+
+**The looks** (opened by me, unmarked, side by side):
+- Clay beside T-E. Seen: arched furred legs that taper to slimmer feet, a slight waist before each knee; a round furred hind body; a furred hump of the fore body between the legs' roots. Differs: the legs' roots still hide the fore body, which the sheet shows large and in plain sight; the joints are still not plain segments; the coat is bristly where the sheet's is plush. Next: the fore body carried further forward and higher between the legs' roots; then this take onto the rig.
+- On the true page (laid uncommitted on the tree of `087628ff`, the fight, tick 512, film tier, beside S08; the tree put back after it, 0 tracked files differ; before the still tsc 0, two near test files 12 passed, build 0, MEASURED). Seen: the spider near and low at the frame's foot, two raised fore legs that narrow before their thick furred ends, a furred fore body between them, the fangs and the eyes dark. Differs: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts. Next: as under the clay pair.
+
+The limit mail went to the lead at 8:30 AM MT (green `1fc3e512`; red none; open the three working takes), with slip 106 in its file.
+
+## 8:17 AM MT, Dec 5: at the limit of 8:50 AM MT (n2990): green, red, open; the bristles' take 6 on the page beside S08; slip 106
+
+**Green**: `1fc3e512` (the spider's legs, take 3, on the rig with its coat; it holds `e84230bd`, the alligator's head, take 14, and `7d52c4b9`). Its four alone, 7:33:15 to 7:59:53 AM MT, stand in the entry of 8:00 AM MT. The performer's whole take does not move with it (38788 ticks, sum `ce21cbc7...`, MEASURED).
+
+**Red**: nothing on a head of mine.
+
+**Open**: the spider's two working takes (the fore body, take 5, bake `5c58b342`; the bristles, take 6, bake `7c728838`) stand on the bake's tree and on no rig; a four of its own would have ended past the limit. Next: take 6 onto the rig, the near tests, the whole take's sum, its four alone. The heads pushed since `1fc3e512` hold text and merges of main alone; the four have not run on them.
+
+**The look, take 6 on the page** (the true page of `77f2c4cc`'s tree with take 6 laid uncommitted, the fight, tick 512, film tier, beside S08; opened by me, unmarked, side by side; the three tracked files put back after it, 0 differ, MEASURED by git). Before the still on the laid tree: tsc 0; two near test files, 12 passed; build 0 (MEASURED).
+- Seen: the spider near and low at the frame's foot, warm brown under a close coat, a furred fore body between two raised fore legs with thick furred ends, the fangs and eyes dark; the hall in even grey light.
+- Differs from S08: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts; here the frame's foot cuts the body, the legs read short and thick, and no joint is seen along them.
+- Next: a narrowing at each joint of a leg; the fore body carried further forward of the hips. Where it stands in S08's still is the lead's (n2900, point 6); the hall's light is the look's and the scene's.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+**Slip 106**: after a cut of my memory (about 8:15 AM MT) I went on before the reread: the limit mail's draft written and mended as a text file under `out/work`, waits on the still's status, one read of git's status. No edit in the tree, no Blender, no commit, push, mail or picture in it. The reread was done at 8:17 AM MT.
+
+## 8:13 AM MT, Dec 5: two working takes of the spider on the bake's tree (the fore body, take 5; the bristles, take 6), on no rig yet
+
+Both stand on the legs' take 3 (`1fc3e512`, green). Neither is on `agent/creatures`: a four of its own would end past the limit of 8:50 AM MT. MEASURED by the bake unless said otherwise.
+
+- **The fore body, take 5**, bake `5c58b342`: taller and wider (`topTall01` 0.36 for 0.18, `halfWide01` 0.46 for 0.43), its fur begun nearer the eyes, the jaws shorter, the fangs and the eyes dark by the tone (0.42 and 0.2, where they stood at 1), the body's bristles 0.0195 m apart for 0.018 m so that the file stays inside the hosted bound. 10,238,496 bytes, 28,382 hairs, 95,858 triangles; the thinner file 3,082,620 bytes, 7,945 hairs.
+- **The bristles, take 6**, bake `7c728838`, on take 5: the legs' bristles 0.55 radii long for 0.7, leaning 86 degrees for 83, their guard hairs 1.3 times for 1.5; the body's 0.1 m long for 0.13 m, leaning 80 degrees for 74. 10,262,636 bytes, 28,453 hairs, 96,071 triangles; the thinner file 3,090,668 bytes, 7,970 hairs. The lowest point of the hair lies 0.006 m under the floor in both.
+
+**The looks** (opened by me, unmarked, side by side):
+- Take 5, clay beside T-E. Seen: a furred hump of the fore body between the legs' roots, shorter jaws. Differs: the fore body is still mostly hidden behind the thick thighs where the sheet shows it large and in plain sight; the jaws are a bare lump. Next: the fore body carried further forward of the hips.
+- Take 6, clay beside T-E. Seen: a smoother, closer coat along the legs, fewer spikes at the outline. Differs: the outline is still bristly where the sheet is plush; no segments along a leg; the fore body as in take 5. Next: a narrowing at each joint of a leg.
+- Takes 5 and 6 in the fight, tick 512, film tier, beside S08, drawn in my scratch tree, which holds an older head of the look (so its hall is darker and hazier than the page of `1fc3e512`). Seen: the fangs dark, no pale horns; a furred fore body between the raised fore legs; in take 6 a closer outline with a short lit rim. Differs: the picture has the spider further off, reared tall and whole in the frame; here it stands near and the frame's foot cuts it. Next: take 6 onto the rig with a four of its own.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+From perform_builder (8:03 AM MT, data): `agent/perform` `0ba6713a` moves the performer's whole take once more (39,766 ticks). When it comes onto main, my take's count and sum move by it, not by a commit of mine.
+
+## 8:00 AM MT, Dec 5: `1fc3e512` is green by its four (the spider's legs, take 3, on the rig)
+
+**The four, alone on `1fc3e512`**, 7:33:15 to 7:59:53 AM MT, MEASURED: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0, "built in 4.12s"; `npm test` exit 0, "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1531.65s"; `npm run determinism` exit 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `tests/tools/determinism.test.mjs` took 201.5 s as a file in this run. The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`. Named to the lead and to tools_builder at 8:00 AM MT; the head holds `e84230bd`.
+
+**Next** (n2940, point 5; limit 8:50 AM MT): a working take of the fore body on the bake's tree (taller and wider, its fur nearer the eyes, shorter jaws, the fangs and the eyes dark by the tone), as clay beside T-E; it goes onto no rig inside this limit.
+
+## 7:33 AM MT, Dec 5: the spider's legs, take 3, on the rig (`1fc3e512`; its four run now, not ended)
+
+**What is laid** (the lead's note n2940, point 5): commit `dbf9a161`, with main `2039c5c2` merged over it as `1fc3e512`. The file of bake `f5faec49` of `agent/creatures-bake`: each leg stout from the thigh down and standing as an arch, the foot thinner at its tip, the bristles closer (`shinBow01` 0.2 for 0.12, `footLong01` 0.4 for 0.32, `footSteepDeg` 70 for 62, the hair's `wideRadii` 0.085 for 0.07 and `leanDeg` 83 for 79). `public/models/spider/spider.glb` 10,316,060 bytes (under the hosted bound of the config), 28,610 hairs, 96,542 triangles; `spider.rough.glb` 3,113,576 bytes, 8,041 hairs; the record, the recipe and the row. No code changes; the bones, the joints and the rig's leg lengths stand where they stood.
+
+**MEASURED on the laid tree before the commit**: `npx tsc --noEmit -p .` exit 0; the five near files of the spider 50 passed; `npm run build` exit 0; `tests/creatures/whole-take.test.ts` 23 passed in 380.8 s. **The performer's whole take does not move**: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`. The four started alone on `1fc3e512` at 7:33 AM MT; their ends follow in the next entry. The lowest point of the hair lies 0.006 m under the floor (bound 0.008 m).
+
+**The two looks** (both opened by me, unmarked, side by side):
+- Clay beside the sheet T-E. Seen: stout arched legs under bristles down to narrower feet, a round furred hind body, bare pale jaws with two fangs in front. Differs: the fore body is small and hidden behind the legs' roots where the sheet has a large furred fore body; the bristles stand out as spikes where the sheet has a close plush coat; no segments are seen along a leg. Next: the fore body larger and furred over the jaws, inside the hosted bound.
+- The page at the film tier, the fight at tick 512, beside picture S08. Seen: the spider near and low at the frame's foot, brown and furred, two pale fangs, two fore legs raised with thick furred ends, the hall behind it grey and bright. Differs: the picture has it further off, reared tall and whole in the frame, dark against warm shafts of light among roots and webs; here the frame's lower edge cuts it and the fangs are pale and large. Next: darker fangs by the tone, then the fore body; the place of that still stays the lead's (n2900, point 6).
+
+**A fore body's take tried and not kept** (take 4, on these legs): 10,718,240 bytes, over the hosted bound of 10,485,760; no gain seen from the sheet's side.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, small and hidden with bare pale jaws; (2) the spider's bristles as spikes and no segments along a leg; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+**Slip 105**: after a cut of memory at about 7:22 AM MT I went on before the reread: small reads, the lay of this take in the tree (uncommitted then), a script under `out/work` and its run (tsc, the near tests, the build, one still of the fight), a line in my state file, a copy of the clay pair. No commit, push, mail or Blender in it. Reread done 7:26 AM MT. Slips 1 to 104 are said before.
+
+From tools_builder (7:24 AM MT, data): the limit of the draw test of `tests/tools/determinism.test.mjs` is 480 s in its batch 41; `e84230bd` is noted for batch 42.
 
 ## 7:18 AM MT, Dec 5: `e84230bd` is green by its four (the alligator's head, take 14, on the rig)
 
