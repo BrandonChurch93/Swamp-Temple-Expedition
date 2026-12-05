@@ -435,6 +435,38 @@ def build(data, size, vox, upto=None, seed=0):
     if upto == "ears":
         return g
 
+    # the second head's headdress (the sheet T-H, the layout's "flat disc and fringe"): a broad flat disc with grooves
+    # round its rim lies on the band in the place of the upper band and the crown, and a fringe of rods of unlike
+    # length hangs from the band's lower edge over the brow. A head whose data has neither (the first number of
+    # flatDisc and of fringe is 0) is untouched by this: its field stays bit for bit.
+    fd = N("flatDisc")
+    if fd[0] > 0:
+        _, XD, YD, ZD = g.box(g.lo, g.lo + vox * np.array(g.n))
+        zu, rx, ry = fd[1] * H, fd[2] * W / 2, fd[3] * D / 2
+        rim = (((np.abs(XD) / rx) ** fd[5] + (np.abs(YD - fd[4] * D / 2) / ry) ** fd[5]) ** (1.0 / fd[5]) - 1.0) * min(rx, ry)
+        for i in range(int(fd[6])):  # the grooves round the rim, evenly up its height
+            zg = zu + (H - zu) * (i + 1) / (int(fd[6]) + 1)
+            rim = rim + fd[7] * sstep(1.0 - np.abs(ZD - zg) / (fd[8] / 2))
+        g.F = np.maximum(g.F, ZD - zu)  # the block ends at the disc's underside
+        g.F = np.minimum(g.F, np.maximum(rim, np.maximum(zu - ZD, ZD - H))).astype(np.float32)
+        del rim, XD, YD, ZD
+    fr = N("fringe")
+    if fr[0] > 0:
+        frng = np.random.default_rng(seed + int(fr[8]))  # a stream of its own: no other draw of the head moves
+        zt = N("bandBottomZ") * H
+        for i in range(int(fr[0])):
+            x = (2.0 * i / max(int(fr[0]) - 1, 1) - 1.0) * fr[1] * W / 2
+            long = (fr[3] + (fr[2] - fr[3]) * frng.random()) * H  # drawn whatever becomes of the rod
+            yb = g.front_y(x, zt + fr[4])
+            if yb is None:
+                continue
+            pts = []
+            for j in range(int(fr[7]) + 1):  # the rod lies on the skin under the band, and bridges a hollow deeper than fr[6]
+                z = zt + fr[4] - (long + fr[4]) * j / int(fr[7])
+                y = g.front_y(x, z)
+                pts.append((x, (yb if y is None else min(y, yb + fr[6])) + fr[5], z))
+            lo_, hi_ = bounds(pts, fr[4])
+            add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts))), fr[9], pad=fr[10])
     # the side behind the ear: the cloth of the headband hangs down there, a flap in low relief, a groove inside its edge, pleats across it
     fl = N("sideFlap")
     if fl[4] > 0:
@@ -450,6 +482,8 @@ def build(data, size, vox, upto=None, seed=0):
             g.F[s] = g.F[s] - (up - cut).astype(np.float32)
     # the joints of the headband's blocks: on the front, on both sides and on the back
     zb0, zb1 = N("bandBottomZ") + N("bandJointInset"), N("bandTopZ") - N("bandJointInset")
+    if fd[0] > 0:  # under a flat disc the band's joints end at the disc's underside
+        zb1 = min(zb1, fd[1] - N("bandJointInset"))
     jw, jd = N("bandJointWidthM"), N("bandJointDepthM")
     for u in N("bandJointsFrontU"):
         relief([(u, zb0), (u, zb1)], jw, jd)
