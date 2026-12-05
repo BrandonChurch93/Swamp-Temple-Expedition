@@ -169,6 +169,13 @@ export interface ModelLimits {
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
   noAreaM: number;
+  /**
+   * A head that bears a flat disc wider and taller than its box (head.json, `variantDiscCarve`; the lead's note
+   * n3043, ask 2): from `fromM` over its foot upward the stone may pass the layout's box sideways by `sideM`
+   * (across, and front to back) and above by `overM` more than `fitToleranceM`; under that height the plain
+   * tolerance holds, and the nose is looked for there. The layout's box and its solid stay as they are.
+   */
+  discOver?: { fromM: number; sideM: [number, number]; overM: number };
   /** True for a fallen head without roots: its file holds the stone alone, no roots and no ferns. */
   stoneAlone?: boolean;
   /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
@@ -302,8 +309,19 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       const out = limits.fitToleranceM;
       const lo = stone ? [-size[0] / 2 - out, -out, -size[2] / 2 - out] : [-size[0] / 2 - side, -below, -size[2] / 2 - side];
       const hi = stone ? [size[0] / 2 + out, size[1] + out, size[2] / 2 + out] : [size[0] / 2 + side, size[1] + over, size[2] / 2 + side];
-      const min = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.min(m, p[k]), Infinity));
-      const max = [0, 1, 2].map((k) => pos.reduce((m, p) => Math.max(m, p[k]), -Infinity));
+      // a disc that stands over the box: its points, from its underside up, keep to a wider and taller box of
+      // their own; every measure of the stone below is then taken under the disc
+      const disc = stone ? limits.discOver : undefined;
+      const under = disc ? pos.filter((p) => p[1] < disc.fromM) : pos;
+      if (disc) {
+        const wide = [size[0] / 2 + out + disc.sideM[0], size[1] + out + disc.overM, size[2] / 2 + out + disc.sideM[1]];
+        const past = pos.filter((p) => p[1] >= disc.fromM && (Math.abs(p[0]) > wide[0] || p[1] > wide[1] || Math.abs(p[2]) > wide[2])).length;
+        if (past > 0) faults.push(`${past} points of the disc of "${name}" stand out of the reach the data gives the disc over the layout's box.`);
+        if (under.length === 0) faults.push(`the stone of "${name}" has no point under its disc.`);
+        hi[1] = disc.fromM + out; // the stone under the disc ends at the disc's underside
+      }
+      const min = [0, 1, 2].map((k) => under.reduce((m, p) => Math.min(m, p[k]), Infinity));
+      const max = [0, 1, 2].map((k) => under.reduce((m, p) => Math.max(m, p[k]), -Infinity));
       if (!stone) {
         const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
         const [c, s] = [Math.cos(turn), Math.sin(turn)];
@@ -336,7 +354,7 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
         }
         if (outward < 0.8 * pos.length) faults.push(`only ${outward} of ${pos.length} normals of the stone point outward.`);
         // glTF's +z is its front: the point furthest to +z is the nose, in the middle, between its underside and the brow
-        const tip = pos.reduce((a, b) => (b[2] > a[2] ? b : a));
+        const tip = (under.length > 0 ? under : pos).reduce((a, b) => (b[2] > a[2] ? b : a));
         const [n0, n1] = limits.noseBetween;
         if (!limits.noFace && (Math.abs(tip[0]) > size[0] / 4 || tip[1] < n0 * size[1] || tip[1] > n1 * size[1])) faults.push('the point of the stone furthest to +z is not the nose: +z is not the face.');
       }
@@ -648,7 +666,49 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carve?: string[] };
+}
+
+/**
+ * What is wrong with the numbers a head is said to have in the place of the sample head's (head.json,
+ * `variantDiscCarve`; the lead's note n3043 of Dec 5, 2026, ask 2). Nothing where every tier's record of a head that
+ * `bears` the disc or the fringe names exactly the data's `names`, and the record of every other head names none.
+ */
+export function discCarveFaults(table: Record<string, { tiers: Record<string, OtherRecord> }>, names: readonly string[], bears: (head: string) => boolean): string[] {
+  const faults: string[] = [];
+  const want = [...names].sort().join(', ');
+  for (const [head, row] of Object.entries(table)) {
+    for (const [tier, record] of Object.entries(row.tiers)) {
+      const said = record.variant?.carve;
+      if (bears(head)) {
+        if (said === undefined || [...said].sort().join(', ') !== want) faults.push(`"${head}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said.join(', ')}"`} of its own, the data "${want}".`);
+      } else if (said !== undefined) faults.push(`"${head}" at ${tier}: the record names numbers of its own, the data gives this head none.`);
+    }
+  }
+  return faults;
+}
+
+/**
+ * The points of a file's stone that stand out of the layout's box of its solid by more than `outM`, in the world's
+ * metres: where a disc or a rod passes the box (the box stays the layout's; the lead's note n3043, ask 2).
+ */
+export function stoneOutOfBox(bytes: Uint8Array, stone: string, solid: LayoutSolid, outM: number): number[][] {
+  const glb = readGlb(bytes);
+  const size = solid.size ?? [0, 0, 0];
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  const foot = solid.centre[1] - size[1] / 2;
+  const found: number[][] = [];
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const p of rowsOf(glb, prim.attributes.POSITION)) {
+        if (Math.abs(p[0]) <= size[0] / 2 + outM && Math.abs(p[2]) <= size[2] / 2 + outM && p[1] <= size[1] + outM) continue;
+        found.push([solid.centre[0] + c * p[0] + s * p[2], foot + p[1], solid.centre[2] - s * p[0] + c * p[2]]);
+      }
+    }
+  }
+  return found;
 }
 
 /**

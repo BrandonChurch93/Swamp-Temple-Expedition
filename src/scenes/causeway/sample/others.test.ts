@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { discFaults, fringeBandFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { discCarveFaults, discFaults, fringeBandFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, stoneOutOfBox, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -43,6 +43,23 @@ const standsOn = (head: { name: string; centre: number[]; size?: number[] }): { 
   if (found.length === 0) throw new Error(`"${head.name}" stands on nothing of the layout.`);
   return found[0];
 };
+/** The numbers the head that bears the disc and the fringe has in the place of the sample head's (head.json, variantDiscCarve). */
+const discCarve = numberOf<Record<string, unknown>>('variantDiscCarve');
+/**
+ * How far the disc of a head whose record names numbers of its own may pass the layout's box, from the data alone:
+ * from the band's lower edge up (the rods hang from there), sideways by what the disc is wider than the box (front
+ * to back with its middle's shift), above by what its top stands over the box. Nothing for any other head.
+ */
+const discOverOf = (record: OtherRecord): ModelLimits['discOver'] => {
+  const disc = record.variant?.carve?.includes('flatDisc') ? (discCarve.flatDisc as number[]) : undefined;
+  if (disc === undefined || disc.length < 10) return undefined;
+  const size = solidOf(area, record.layoutSolid).size!;
+  return {
+    fromM: heightOf('bandBottomZ') * size[1],
+    sideM: [((disc[2] - 1) * size[0]) / 2, ((disc[3] - 1 + Math.abs(disc[4])) * size[2]) / 2],
+    overM: (disc[9] - 1) * size[1],
+  };
+};
 /** The limits of a model's file for a head that leans: its top may stand out of the layout's box by its lean over its height. */
 const limitsOf = (record: OtherRecord): ModelLimits => {
   const tall = solidOf(area, record.layoutSolid).size![1];
@@ -62,6 +79,7 @@ const limitsOf = (record: OtherRecord): ModelLimits => {
     plantLeanMost: numberOf('fernLeanMost'),
     noseBetween: [heightOf('noseBaseZ'), heightOf('browEdgeZ')],
     noAreaM: numberOf('meshNoAreaM'),
+    discOver: discOverOf(record),
   };
 };
 
@@ -163,6 +181,60 @@ describe('the other heads of the causeway: the flat disc', () => {
     expect(has(discFaults(bytesOf(without[0].record), data.materials.stone, solidOf(area, without[0].name), true, seen), /no disc stands there/)).toBe(true);
     expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), false, seen), /said to bear no flat disc/)).toBe(true);
     expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), true, [seen[0], seen[1], 0]), /no point at the height/)).toBe(true);
+  });
+
+  it('gives the head that bears the disc numbers of its own, lets its disc and rods pass the layout\'s box by the data\'s reach alone and keeps them out of the walker\'s reach; told from a record without the names, from a plain head with them, from a narrower reach, from no reach and from the same stone moved within his arm', () => {
+    const sample = sampleHeadSolid(sources);
+    const order = area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) === 0).map((s) => s.name);
+    const bears = (name: string): boolean => numberOf<number[]>('variantFlatDiscEach')[order.indexOf(name)] > 0 || numberOf<number[]>('variantFringeEach')[order.indexOf(name)] > 0;
+    const bearing = names.filter(bears);
+    const plain = names.filter((name) => !bears(name));
+    expect(bearing.length).toBeGreaterThan(0);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(discCarveFaults(others, Object.keys(discCarve), bears)).toEqual([]);
+    let c = fresh();
+    delete c[bearing[0]].tiers[TIERS[0]].variant!.carve;
+    expect(has(discCarveFaults(c, Object.keys(discCarve), bears), /names no numbers of its own/)).toBe(true);
+    c = fresh();
+    c[plain[0]].tiers[TIERS[0]].variant!.carve = Object.keys(discCarve);
+    expect(has(discCarveFaults(c, Object.keys(discCarve), bears), /gives this head none/)).toBe(true);
+    // the walker's eyes over every ground he walks, and his arm: no stone that passes the box comes within it
+    const eye = (sources.config.walk as { eyeHeightM: number }).eyeHeightM;
+    const arm = (sources.config.engine as unknown as { desktopHandFarM: number }).desktopHandFarM;
+    const grounds = walkedGround(area, (sources.config.walk as { bodyWidthM: number }).bodyWidthM).map((box) => {
+      const solid = solidOf(area, box.name);
+      return { x: box.x, z: box.z, top: solid.centre[1] + solid.size![1] / 2 };
+    });
+    expect(grounds.length).toBeGreaterThan(0);
+    /** The way from the nearest eye over a walked ground to the nearest of the points: its length and its three parts. */
+    const nearest = (points: number[][]): { d: number; way: number[] } => {
+      let best = { d: Infinity, way: [0, 0, 0] };
+      for (const p of points) {
+        for (const g of grounds) {
+          const way = [p[0] - Math.min(Math.max(p[0], g.x[0]), g.x[1]), p[1] - (g.top + eye), p[2] - Math.min(Math.max(p[2], g.z[0]), g.z[1])];
+          const d = Math.hypot(way[0], way[1], way[2]);
+          if (d < best.d) best = { d, way };
+        }
+      }
+      return best;
+    };
+    for (const { name, record } of made.filter((m) => bears(m.name))) {
+      const limits = limitsOf(record);
+      const disc = limits.discOver!;
+      expect(disc, record.file).toBeDefined();
+      const solid = solidOf(area, name);
+      const out = stoneOutOfBox(bytesOf(record), data.materials.stone, solid, limits.fitToleranceM);
+      expect(out.length, record.file).toBeGreaterThan(0); // the disc does stand over the box: this test guards something
+      const { d, way } = nearest(out);
+      expect(d, record.file).toBeGreaterThan(arm);
+      // broken copies: the same stone moved toward the walker until half an arm is left, and a reach half as wide
+      // and half as high (the same file then stands out of it), and no reach at all
+      const share = 1 - arm / 2 / d;
+      expect(nearest(out.map((p) => [p[0] - way[0] * share, p[1] - way[1] * share, p[2] - way[2] * share])).d, record.file).toBeLessThan(arm);
+      const narrow = { ...limits, discOver: { ...disc, sideM: [disc.sideM[0] / 2, disc.sideM[1] / 2] as [number, number], overM: disc.overM / 2 } };
+      expect(has(modelFaults(bytesOf(record), sha(bytesOf(record)), record, solid, narrow), /stand out of the reach the data gives the disc/), record.file).toBe(true);
+      expect(has(modelFaults(bytesOf(record), sha(bytesOf(record)), record, solid, { ...limits, discOver: undefined }), /stands out of the layout's box/), record.file).toBe(true);
+    }
   });
 
   it('keeps the fringe of an upright head that bears one: its record says the data\'s rods, a band\'s break of the data\'s share at most and the data\'s few bites; told from a record with the whole break, from one without its count of bites and from a head without a fringe that says one', () => {
