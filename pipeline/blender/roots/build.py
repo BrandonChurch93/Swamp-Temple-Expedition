@@ -1363,7 +1363,7 @@ def build_clasp_roots():
     for K in SH['claspRoots']:
         s = solids[K['on']]; c = s['centre']; hx, hy, hz = (v / 2 for v in s['size']); top = c[1] + hy; pav = solids[K['within']]; foot = pav['centre'][1] + pav['size'][1] / 2
         part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); rng = rng_for('claspRoots:' + K['on']); DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
-        sides = max(4, round(K['sides'] * TIER.get('treeSides01', 1))); made = 0; longest = 0.0
+        sides = max(4, round(K['sides'] * TIER.get('treeSides01', 1))); made = 0; longest = 0.0; fingers = 0; rgf = rng_for('claspRoots:' + K['on'] + ':fingers')   # the thin ends draw from a seed of their own
         def skin(a): return 1.0 / max(abs(math.cos(a)) / hx, abs(math.sin(a)) / hz)                                    # the pier's face, from its middle line, at an angle
         for _ in range(K['count']):
             r0 = rng.uniform(*K['radiusM']); a0 = rng.uniform(0, 2 * math.pi); turn = rng.choice((-1, 1)) * rng.uniform(*K['turnRadPerM']); sv = rng.uniform(0, 1000); lg = rng.uniform(*K['groundM'])
@@ -1373,14 +1373,23 @@ def build_clasp_roots():
                 t = i / n; y = top - (top - foot) * t; a = a0 + turn * (top - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 2.2)))
                 r = r0 * lerp(K['top01'], 1.0, min(1.0, t * 3)); d = skin(a) + r * K['proud01'] + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
                 pts.append([c[0] + math.cos(a) * d, max(y, foot + r * K['sunk01']) + (r if i == 0 else 0.0), c[2] + math.sin(a) * d]); radii.append(r)
-            run = 0.0; x, z = pts[-1][0], pts[-1][2]
+            run = 0.0; x, z = pts[-1][0], pts[-1][2]; xf, zf, af = x, z, a                                          # where the root comes to the ground
             while run < lg:
                 run += K['stepM']; phi = a + K['turnRad'] * noise.noise(Vector((sv + 5.5, run / K['turnScaleM'], 1.7))); x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; r = r0 * lerp(1.0, K['tip01'], run / lg)
                 if near_way(x, z, K['offWayM'] + r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM']: break
                 pts.append([x, foot + r * K['sunk01'], z]); radii.append(r)
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             tube(sh, pts, radii, sides, K['tileM'], both=True, tone=False); made += 1; longest = max(longest, round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
-        facts[K['on']] = {'roots': made, 'longestM': longest}
+            for _ in range(rgf.randint(*K['fingers']['count']) if 'fingers' in K else 0):                            # take 2: at the pier's foot a root parts into thin ends that spread over the floor
+                F = K['fingers']; phi0 = af + rgf.uniform(-F['spreadRad'], F['spreadRad']); svf = rgf.uniform(0, 1000); lf = rgf.uniform(*F['lengthM']); r1 = r0 * F['radius01']; fx, fz = xf, zf; fp, fr = [[xf, foot + r1 * K['sunk01'], zf]], [r1]; run = 0.0
+                while run < lf:
+                    run += K['stepM']; phi = phi0 + K['turnRad'] * noise.noise(Vector((svf, run / K['turnScaleM'], 1.7))); fx += math.cos(phi) * K['stepM']; fz += math.sin(phi) * K['stepM']; r = r1 * lerp(1.0, F['tip01'], run / lf)
+                    if near_way(fx, fz, K['offWayM'] + r) or math.hypot(fx - pav['centre'][0], fz - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM']: break
+                    fp.append([fx, foot + r * K['sunk01'], fz]); fr.append(r)
+                if len(fp) < 3: continue
+                if every > 1: keep = sorted(set(range(0, len(fp), every)) | {len(fp) - 1}); fp = [fp[i] for i in keep]; fr = [fr[i] for i in keep]
+                tube(sh, fp, fr, sides, K['tileM'], both=True, tone=False); fingers += 1
+        facts[K['on']] = {'roots': made, 'longestM': longest, 'fingers': fingers}
     return facts
 
 def build_cut_vines():
