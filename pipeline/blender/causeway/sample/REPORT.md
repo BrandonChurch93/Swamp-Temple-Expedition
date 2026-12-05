@@ -693,11 +693,12 @@ Looks (the page's own frame, 1280 by 720, from the camera of `S03`, unmarked; ta
 SEEN, said plainly:
 - The stand-in is gone from the frame; a pale, speckled, carved stone lies in the water left of the steps, crown to the left, with one mossy hollow under a brow and a few carved lines. Take 1 showed less; take 2's deeper carving gives the hollow and the brow. No eye, nose or mouth reads as such at this size, at either tier. The bar is not met.
 - The size, as n2990 (iii) asks: `S03` shows the head clearly larger and nearer the steps. In `S03` it spans about 0.29 of the frame's width and touches the steps' left cheek; ours spans about 0.16 and lies clear of the platform. That is about 1.8 times, by eye and by pixel columns of the two pictures, not by a measure in the world. Built to the layout's size as ruled.
-- In `S03` the face is turned to the camera and lit warm from the side, with duckweed about it; ours looks mostly up ([0.43, 0.28, 0.86]) and lies in even shade. Turning it further to the camera pushes the stone out of its box beyond half the walker's body (the first bake, with the face's turn up at 30, was set back to 20 for that).
+- The pose agrees with `S03`: there the head lies crown to the left and high, chin toward the steps at the water line, face to the camera and a little up. Ours, MEASURED by code (7:16 AM MT): the face looks to [0.43, 0.28, 0.86] with the layout's up as its second number, 15 degrees off the line to the camera of `S03`; the crown is the high end; the nose's foremost point stands 0.31 m over the water; of the front points in the rows of the mouth and chin 0.02 to 0.46 stand over the water, in the rows of the eyes 0.69 to 0.97. So the eyes and the nose are over the water and turned to the camera, and they still do not read: what differs from `S03` is the size (above) and the light. `S03` has warm light from the side, with deep shadow in the eye socket, under the brow and beside the nose; ours lies in even shade, pale on pale.
+- The first bake had the face's turn up at 30; it was set back to 20 because the stone then left its box by more than half the walker's body.
 
 Open:
 - The crossing's two lines and the part's state: scenes_near_builder's, after this head is green by the four.
-- A face that reads on this head: not reached in two takes. What would help most by what the pair shows is size and the turn to the camera, and both are held by the layout's box.
+- A face that reads on this head: not reached in two takes. By what the pair and the measure show, what is missing is size and light: the size is the layout's (ruled), the light of the place is the look's. The stone's own carving is what is left to this folder.
 - From before: the bar of `S04` on the causeway's fallen faces, not met; the face-only share of moss, not started by the ruling.
 
 The four has not run on the head that holds this section.
