@@ -430,3 +430,140 @@ Each was drawn by `npm run still`, scene world, film tier, from the take 5a6963b
 - `npm run perform -- --take whole`: the take above, the same bytes as the take the pictures were drawn from.
 - `tests/hands/reading.test.mjs` was left out of the run of the tests, as the lead asked; it was NOT run alone this time.
 - Head 60866e36 is b9d4e8f2 with main merged (kit files only). The heads between (175b0714, 374a15dd) were not run alone by the four; my two test files passed on 175b0714's tree (2 files, 65 tests).
+
+## Note n2610: the heart's first sight, the journal, the look that stays, the look from the boat (Dec 4, 2026)
+
+The lead's note n2610 of Dec 4, 2026, 6:51 PM MT. MEASURED where a number stands; STATED where a word of a note is given; UNKNOWN is said so.
+
+### Point 1: the heart's first sight (commit 1f8c709f)
+
+- At a stop whose words send his look up ("Look up at the tree"), where `world/layout.json` has a picture's camera for the stop's own area, he now looks first at where that picture looks at what the words name: the point of the camera's line of sight (from `p` through `look_at`) as far from the camera over the ground as the named solid stands. In the heart that is [-0.10, 0.15, -47.70]: the foot of the tree and the idol, as S12 frames them. `src/perform/whole.ts`, `firstSightOf` and `standOut`.
+- It is held for a longest look (`performer.build.lookSeconds`, 2.4 s) once the head has come to it, and as long as the lantern is up; then the hand is down and his head goes up to the crown for the stop's seconds. No key was added.
+- MEASURED on the take below: his look rests at pitch -4.5 degrees from tick 30,273 to 30,460 (3.1 s), the lantern at his left (the hand at x -0.61, y +0.15 of the frame, 0.55 m from his eyes; the lantern's top at y -0.08, its middle at y -0.75; the edges are at 1); from tick 30,490 his head is at +42 degrees, no hand in the frame. He is by the stop 14.9 s and his head is up 5.3 s of them.
+- My own test changed with it, as asked (`src/perform/whole.test.ts`): 'looks up at what the words of a stop name ...' is now 'looks first at what the picture of the place frames, then up at what the words of a stop name (the lead's note n2610, point 1) ...'. It reads the camera from the layout on its own and holds both: the first sight in the middle half of his view for no less than a longest look before his head goes up, and the head up for no less than the stop's seconds.
+- Its broken copy, 'a broken copy fails (a copy of the take's record, not a second performance) ...', is a copy of the record of the kept take with the ticks of the first sight taken away, and one with the head up a tick short. It is NOT a second performance by a broken performer: one played to tick 30,000 costs about 60 s of the test file, and the lead ruled the saved state "not now". Both copies are named.
+
+### Point 2: the side room, and the look that stays (commit 1f8c709f)
+
+- STATED, n2610: "his look goes down at the journal, as S11 shows it; the lantern out of the frame's middle, 0.6 m or more from his eyes."
+- MEASURED before: the frame of tick 27,492 was cut while he looked about him (yaw 131, pitch -10). His look was on the journal only for the first 1.6 s of the raise, and the journal lay under the frame's lower edge even then: he stands on the slab 0.70 m from it, his head tilts 42 degrees down at the most, and the journal lies 67 degrees down.
+- Mended, two rules in `src/perform/whole.ts` (`stay`, `standOut`, `lanternDown`): while the lantern is up his look stays on what he raised it for; and at the first look of a stay he bends to a thing that lies low, as he does to reach it (`bendFor`, the numbers `performer.build.bendBelowM` and `duckM` as before).
+- MEASURED on the take below, tick 27,596: his head 1.02 m over the slab, his look 42 degrees down; the journal's middle at x +0.06, y -0.59 of the frame (by code from the layout: the stand-in journal is as grey as its slab and cannot be told in the picture); the lantern's hand at x -0.60, y +0.15, 0.66 m from his eyes, its top at 0.69 m, its foot at x -0.45, y -0.63, 0.89 m. The look stays there from tick 27,486 to 27,690.
+- The rule holds at every raise: in the hall of roots his look-about waits for the hand to come down as well. Where he steps aside under the webs his look turns with his way round them; that is left as it was.
+- My lantern test now also holds 'while it is fully up and his feet stand his look stays on what he raised it for', and its broken copy, a performer who also looks 90 degrees aside a second after the lantern is fully up, is named for it (a second performance, to the first raise).
+- NOT as S11 shows it: S11 is seen from the top of the steps (its camera 1.47 m from the journal), the skeleton and the bedroll in view. He reads from 0.70 m, bent over the slab. A look from the top of the steps as the picture has it is not built; a ruling is asked.
+
+### Point 5: walk_builder's five places
+
+- Place 3 (the landing's boat against S01's camera): its half in `src/walk/` is walk_builder's (his place on the deck). My half, the look along the camera's line where the boat comes to rest, is built under note n2620, point 3 (below). A first try of it at 7:44 PM MT moved the ticks and turned my pool test red by 3 ticks; it was taken back, and the cause is mended below.
+- Places 1, 2, 4 and 5: NOT DONE.
+
+### Point 4: ring 1
+
+- STATED: the faults of ring 1 were ruled in note n2440 (`out/work/perform/NOTE-1024.md`) and closed by note n2450 (`NOTE-1146.md`: "Ring 1 as you mailed it stands.").
+- The commit: 52246dea, "The performer: with his head under the water he looks into the pool, and not long" (faults 1, 2, 4 and 5 of n2440). Fault 3 was ruled "the outline is not changed", fault 6 "no fault", fault 7 "not yours".
+- The tests, in `src/perform/whole.test.ts`: 'looks into the pool with his head under the water, and not long (the lead's note n2440, point 2, faults 1, 2, 4 and 5) ...' and its broken copy 'a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in ...'. Both passed in the run of the four below.
+
+### The take (MEASURED)
+
+- `npm run perform -- --take whole` on 35f219c7 (1f8c709f with main laid in, kit files only): 39,776 ticks, 77 of the 77 acts.
+- sha256 of `out/work/takes/whole.take.json`: b55d12014030f8730fc2364b61eb452e3931100de7df9aafb9beae238e063b30; of `whole.inputs.json`: 71c9845850018c24267d57feea04c770324da666e5224595697e9651da66583f. The pictures were drawn from this take.
+
+### The pictures (copies in `out/work/perform/send/mail-n2610/`, git-ignored; each built frame beside its approved picture, unmarked)
+
+1. pair-heart-first-look-tick-30340-take-b55d1201-beside-approved-S12.png
+   - Seen: his look level at the stand-in trunk; the idol's block on the altar at the frame's middle, the root flare under it, the chamber's walls round it; the lantern whole and lit in the lower left, the fist over it, the forearm from the left edge; the tool's tip at the lower right.
+   - Gaps: (1) the lantern and the fist fill the lower left third of the frame, where the picture has the carved fallen slab and the ferns, and no hand; (2) his eyes stand 1.8 m nearer the tree and 0.42 m higher than the picture's camera and his view is wider (43 degrees high, the picture's 34.6), so the altar and the idol stand smaller and more of the floor shows; (3) the chamber is grey stand-ins on black: no roots round the idol, no shafts of light, no carved rings.
+   - Next: on the lead's word only, the lantern lower or not raised at this first sight.
+2. pair-heart-crown-tick-30560-take-b55d1201-beside-approved-S12.png
+   - Seen: the stand-in trunk running up the frame's middle to the grey round of the crown; no hand and no lantern in the frame.
+   - Gaps: (1) this is the second look, 42 degrees up, and the picture has no such view to set beside it; (2) the crown is a flat grey round on black; (3) nothing of the chamber's walls shows at this tilt.
+   - Next: nothing from the performer; the tree is the builders'.
+3. pair-sideroom-read-tick-27596-take-b55d1201-beside-approved-S11.png
+   - Seen: his look 42 degrees down on the grey slab, bent over it; the lantern whole and lit at the left, held by its top, the forearm from the lower left; the tool and the right hand large at the right; the jamb's stand-in wall at the upper left.
+   - Gaps: (1) the journal cannot be told: its stand-in is as grey as its slab (by code its middle stands at x +0.06, y -0.59 of the frame); (2) the picture is seen from the top of the steps, 1.47 m from the journal, with the skeleton, the bedroll and the lying lantern in view, and he reads from 0.70 m and sees only the slab; (3) the tool in his right hand stands large at the right, where the picture has no hand.
+   - Next: on the lead's word, one look from the top of the steps as the picture has it, before he steps in; the right hand lower while he reads.
+
+### Not done, or open
+
+- NOT DONE: walk_builder's places 1, 2, 4 and 5 (n2610, point 5). Not reached: notes n2620 and n2630 came first.
+- MEASURED for place 5, not mended: the crossing's first stop ("Climb down off the broken end (4 s)") is not stood, but he is within 1 m of its point for 3.7 s while he climbs down. Whether 4 s more are to be stood at the foot: a ruling is asked.
+- NOT DONE: n2550's list (n2610, point 7). The time of `src/perform/whole.test.ts` grew by the two new copies: 505.5 s for its 52 tests in the run of the four below.
+- OPEN: the tool in his right hand stands large at the right of the frame while he reads (his look 42 degrees down, the hand at its rest). Not asked; not changed.
+
+### The four, alone (MEASURED)
+
+Gate33 on head 35f219c7, 7:52:04 to 8:21:43 PM MT, Dec 4, 2026; log `out/work/perform/gates/gate33-35f219c7.log`, git-ignored.
+
+- `npx tsc --noEmit`: clean. `npm run build`: exit 0.
+- `npx vitest run --exclude tests/hands/reading.test.mjs`: 195 files passed of 195; 2122 tests passed, 1 expected fail, 2 skipped, of 2125; 1628.13 s.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order.
+- `npm run perform -- --take whole`: the take above, the same bytes.
+- `tests/hands/reading.test.mjs` was left out of the run of the tests, as the lead asked; it was NOT run alone.
+
+## Notes n2620 and n2630: the fight at any tick, the frozen head, the first look on the boat (Dec 4, 2026)
+
+The lead's notes n2620 (7:54 PM MT) and n2630 (8:10 PM MT) of Dec 4, 2026. MEASURED where a number stands; STATED where a word of a note or of another builder is given; UNKNOWN is said so.
+
+### The head, and what it carries
+
+- `agent/perform` now carries `agent/walk` at 8fd6d429 (n2630, point 1), laid in by a merge (b2f38273): the walker's place on the boat's deck at the start, 1.61 m further back.
+- NOT laid in: `agent/walk` has moved on since (5bde8c4f, with ef972d03, "a walker held at a wall is set to his place, not added up again"). No note names that head to me; the lead is asked.
+- The commits: ed7b5e72 (the fight, the pool's look, the frozen head), 6cafe150 (the first look on the boat), adc9cdd3 (the tests of both), be891e6a (main laid in, kit files only).
+
+### n2620, point 2: the fight plays its acts whatever tick he comes to it at (commit ed7b5e72)
+
+- MEASURED on b2f38273, before any mend: the take ran 39,892 ticks (39,776 before walk's head), all 77 acts; the fight had the lantern's act (`roots.rears:light:spider`) once, and for about 1,200 ticks no hit counted.
+- STATED by walk_builder: "he plays from the state he is in, so a later arrival meets the fight in another phase." MEASURED, the two causes behind it, both in `src/perform/whole.ts`:
+  1. The lantern at its rest hangs 1.17 to 1.20 m over his feet, and the spider counts its light from 1.2 m (`lightHeightM`): the act fell or did not by a hand's sway. He never raised the lantern at the spider on purpose.
+  2. `hit` worked out where to step in at the tick the spider's strike threw its body 0.4 m forward: he then stood 2.90 m from it, not 2.50 m, and the blade did not reach.
+- Mended: at each rear he raises the lantern at it (`lightAtIt`: the raise of a look, at the same place in his view; `lightHeld`: held until the spider flinches, or let go where the rear is nearly over), then steps back as before; once a hit has counted he raises it again for the rear that follows. `lanternTick` does not lower a raise of the fight while a creature is after him. `hit` waits out the strike before it works out the step in.
+- MEASURED after, on the take below: the lantern's act 4 times, 4 hits of 4, the spider fallen, no set-back; in the second performance, begun 80 ticks later, the same: 4 times, 4 hits of 4, fallen, no set-back. All 77 acts of the route come past.
+- The test, `src/perform/whole.test.ts`: 'plays the fight's acts whatever tick he comes to it at (the lead's note n2620, point 2) ...': the kept take, and a second performance that waits 80 ticks more before its first step and is played to the fight's end; each must have the lantern's act 3 times or more, every hit counted once, the spider fallen and no set-back. Its broken copy, a performer whose hand with the lantern never leaves its rest, is named for the lantern's act (a second performance, to the fight's end).
+- A change of a test of mine, named as asked: my lantern test ('raises the lantern into the lower left of his view where he stops to look ...') no longer counts the raises in the fight's own states (the rears, the opening) as looks of a stay; they are held as long as the spider rears, not for 2 to 4 s.
+- "The logs the same way if they slip": NOT examined beyond this: all 77 acts of the route come past on the take below, the log run's among them. Whether an act of the logs falls by chance of the tick was not tried with a late start.
+
+### The pool's pull: the same illness (commit ed7b5e72)
+
+- MEASURED: with any shift of the ticks my own pool test went red by 3 to 7 ticks ("through the pull ... outside the middle third"). His look under the water rested on where the ring lay; at the tick it gives, the scene has it 0.2 m nearer to him, 0.34 of the half frame below the middle (the third ends at 0.333), until his head had followed.
+- Mended: until the thing gives, his look rests between where it lies and where his hand will draw it. MEASURED on a trial: through the pull the place where it lay stands at +0.06 to +0.14 of the half frame and the ring at -0.26 to -0.19. The test is unchanged.
+- A change of a test of mine, named: the broken copy of the pool's test (a performer who no longer knows of the water) was named for five faults; the third, "the furthest thing never in the middle", held only by the tick he went under at (the furthest thing is read at that tick, and he chanced on it once the ticks moved). That one fault is now shown on a copy of the kept take's record with the ticks of the furthest thing in the middle third taken away, not on the second performance; the other four stay on the second performance.
+
+### n2630, point 2: red 12, the head frozen at tick 7,027 (commit ed7b5e72)
+
+- STATED by walk_builder (8:21 PM MT): `src/perform/whole.test.ts`, 'moves without a fault of the motion watch at any tick of the whole take ...', "tick 7027: the head is frozen"; he stands still in `crossing.shallows`, his look 42 degrees down, at the turning point of a slow sway, where two ticks give the same head to the last grain.
+- Mended in `src/perform/performer.ts`: where the head's input (its height, its yaw and its tilt, rounded as the inputs are) equals the last tick's, its yaw is carried one grain (1 part in `roundTo`) on the way it was going. It is the least mend. A fuller one would keep the tilt's own drift alive inside the neck's limit, where the tilt is pinned at 42 degrees; not done.
+- The test is unchanged and passes: 0 faults of the motion watch in 40,126 ticks.
+
+### n2620, point 3: his first look on the boat (commit 6cafe150)
+
+- STATED, n2620: "Give him S01's look for the first seconds, then the look he has now."
+- Built, in `src/perform/route.ts` (`landingClip`, `ridesIn`): his look goes the way the first area's camera looks (`world/layout.json`: from its `p` to its `look_at`, 9.0 degrees down), carried from his own eyes. It stands twice: in the first seconds of the take, as the boat begins to carry him in, and again as his first look where the boat has come to rest; there his eyes stand where the picture's camera stands (walk's mend). After each, the look he had before: the eyes on what stands on the post. No key was added: the look is held for `aimEaseSeconds` + `headSettleSeconds` + the longest of `lookSeconds`.
+- Why twice: "the first seconds" reads as the take's first seconds, and the numbers the note gives (pitch +2.3, 16 degrees further left, the post mid-frame) are those of the boat's rest. The lead is asked whether both stay.
+- MEASURED on the take below: as the boat carries him in, the camera's line stands in the middle quarter of his view for 3.2 s from tick 16 (his head at -8.7 degrees by tick 60; the camera's line is at -9.0); the boat lies still at tick 601; there the line stands in the middle quarter for 4.3 s, first at tick 621; then his eyes go to the post (pitch +1.7) and he steps off at tick 933. The pair of the rest, tick 720, is in `out/work/perform/send/mail-n2620/` (git-ignored).
+- The test: 'looks first, on the boat, the way the picture of the landing looks (the lead's note n2620, point 3) ...'. It reads the camera from the layout on its own. Its broken copy is a performer of the landing take whose look is held aside until his first step (a second performance, short), and two copies of the kept take's record whose look comes a tick late (not second performances).
+
+### n2620, point 5: whether the whole take moves (MEASURED)
+
+- It moves at every tick, from tick 1: his place on the deck at the start is walk's mend, and his first look is new.
+- 39,776 ticks on 35f219c7 (the head of the four of 8:21 PM MT); 39,892 with walk's head alone (+116); 40,126 on this head (+350 on 35f219c7, +234 on walk's head alone). sha256 of `out/work/takes/whole.take.json`: 1d9da15c356383b9c1986f45d89fae6e3797a62d234e2355f296e8bf17a5c53d; of `whole.inputs.json`: 114b45ba7729b068ab175c0f5757d587f88f2315936309c9a79f7928f5a758ad.
+
+### n2620, point 6: the hands on the stone disc
+
+- NOT laid. hands_builder's mail of 8:12 PM MT has the two grips (x +0.191 and -0.191, z +0.06, under the rim, 0.38 m apart) and the tip (22 degrees, drawn on its side). Its head was "not yet pushed, four not run" then, and no word of a green head has reached me since. The take does not move by it.
+
+### Slips
+
+- The message of commit adc9cdd3 says "a second performance to the fight's end, and a third that starts 80 ticks later". That is wrong: the test holds the kept take and ONE second performance, begun 80 ticks later. The test's own name says it rightly.
+- 7:32 PM MT: I pushed 1f8c709f before main's f150df65 (kit files only) was laid in; mended at once (b72b6fe9).
+- The first writing of the boat's test asked for the camera's line within three quarters of the half frame and called it the middle quarter; found before it was committed, and mended.
+
+### Not done, or open
+
+- NOT DONE: walk_builder's places 1, 2, 4 and 5; n2550's list; the hands on the disc (above).
+- OPEN, asked of the lead: the side room from the top of the steps as S11 frames it; the heart's first sight with the lantern lower or not raised; walk's ef972d03; the first look twice or once.
+
+### The four, alone (MEASURED)
+
+- As this was committed the four had NOT run on this head: my two test files passed on its tree, bar one broken copy that was mended after and passed alone. The run of the four, alone, follows; its result is added in a commit of this report alone.
+- Reds expected in it, another folder's each (n2630, point 3; walk_builder's check 75, reds 1 to 11): `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `src/hands/messages.test.ts` (7), `tests/core/page.test.mjs` (1), and `tests/hands/reading.test.mjs` (1), which is left out of my runs as the lead asked.

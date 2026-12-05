@@ -256,7 +256,7 @@ function poolSeconds(of: typeof world, watch: ReturnType<typeof poolWatch>): str
   return out;
 }
 /** What the watch of his head under the water holds against him, one line for each. */
-function poolFaults(of: typeof world, watch: ReturnType<typeof poolWatch>): string[] {
+function poolFaults(of: typeof world, watch: Pick<ReturnType<typeof poolWatch>, 'rows' | 'firstThird' | 'furthest' | 'gripped'>): string[] {
   const rows = watch.rows;
   const out: string[] = [];
   if (rows.length === 0) return ['his eyes are never under the water on the way in'];
@@ -968,7 +968,7 @@ describe('the first whole take', () => {
     expect(pool.rows[pool.rows.length - 1].tick - pool.rows[0].tick).toBe(pool.rows.length - 1);
   });
 
-  it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the furthest thing never in the middle, the head\'s turn, and the ring outside the middle third through the pull', () => {
+  it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the head\'s turn, and the ring outside the middle third through the pull; and a copy of the kept take\'s record (not a second performance) in which the furthest thing never stands in the middle is named for it', () => {
     class Enough extends Error {}
     const watch = poolWatch(world);
     let his: Performed['performer'] | null = null;
@@ -985,7 +985,14 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes(`over ${UNDER_MOST_S} s`))).toBe(true);
     expect(faults.some((line) => line.includes('shows no sunken thing'))).toBe(true);
-    expect(faults.some((line) => line.includes('does not stand in the middle third of his view before his hand closes'))).toBe(true);
+    // The furthest thing never in the middle: shown on a copy of the record of the kept take with the ticks of that
+    // thing in the middle third taken away, not on this second performance. Which thing is the furthest is read at
+    // the tick his eyes go under, and a performer who looks about as he does in the air may chance on it at
+    // another tick of the take (the lead's note n2620: nothing of his holds only at one tick).
+    const never = poolFaults(world, { rows: pool.rows, firstThird: new Map<string, number>(), furthest: pool.furthest, gripped: pool.gripped });
+    console.info(`the whole take's record, the furthest thing never in the middle: ${never.join('; ')}`);
+    expect(never.length).toBe(1);
+    expect(never[0].includes('does not stand in the middle third of his view before his hand closes')).toBe(true);
     expect(faults.some((line) => line.includes('degrees a second at tick'))).toBe(true);
     expect(faults.some((line) => line.includes('stands outside the middle third of his view'))).toBe(true);
   }, NO_CLOCK);
