@@ -403,7 +403,7 @@
   }
  },
  "cutVines": {
-  "note": "The vines and roots over the door, which the walker cuts (world/layout.json, the thing named here; world/inventory.json: about 12 leafy strands and 15 thin roots, picture 05; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall). The build's starting numbers, by the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4. Two files of the one thing: every strand whole, and the same strands in pieces, each piece a node (pipeline/blender/roots/build.py, build_cut_vines). Metres; a pair is least and most; 01 is a share.",
+  "note": "The vines and roots over the door, which the walker cuts (world/layout.json, the thing named here; world/inventory.json: about 12 leafy strands and 15 thin roots, picture 05; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall). The build's starting numbers, by the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4. Two files of the one thing: every strand whole, and the same strands in pieces, each piece a node (pipeline/blender/roots/build.py, build_cut_vines). Metres; a pair is least and most; 01 is a share. Take 2 (Dec 4, 2026, by this builder's own second gap beside picture 05): the leafy strands in two kinds, a heavy bunch at the low end of the box across (the door's left in the picture's view) with thicker stems and more and larger leaves, and a few loose ones at the other end; the strands wind more and end at uneven heights. The counts stay the inventory's: 12 leafy, 15 thin.",
   "thing": "Leafy vines and hanging roots over the door",
   "pieces": {
    "whole": "whole",
@@ -415,9 +415,9 @@
   ],
   "stepM": 0.08,
   "tileM": 0.25,
-  "swayM": 0.07,
-  "swayDeepM": 0.05,
-  "swayScaleM": 0.9,
+  "swayM": 0.11,
+  "swayDeepM": 0.08,
+  "swayScaleM": 0.6,
   "swayAfterM": 0.5,
   "cutOverFloorM": [
    1.1,
@@ -428,22 +428,22 @@
   "leafLiftM": 0.02,
   "kinds": [
    {
-    "name": "leafy vines",
-    "count": 12,
+    "name": "leafy vines, the heavy bunch",
+    "count": 8,
     "material": "leafy-door-vines",
     "radiusM": [
-     0.014,
-     0.03
+     0.018,
+     0.05
     ],
     "tip01": 0.6,
     "sides": 6,
     "across01": [
      0,
-     1
+     0.45
     ],
     "overFootM": [
      0.0,
-     0.5
+     0.9
     ],
     "moss01": [
      0,
@@ -455,10 +455,60 @@
     ],
     "leaves": {
      "material": "vine-leaf",
-     "everyM": 0.16,
+     "everyM": 0.1,
+     "at": [
+      2,
+      3
+     ],
+     "lengthM": [
+      0.1,
+      0.2
+     ],
+     "width01": [
+      0.6,
+      0.85
+     ],
+     "droop01": [
+      0.3,
+      0.7
+     ],
+     "widestAt01": 0.4,
+     "cup01": 0.05,
+     "backBelowM": 0.002
+    }
+   },
+   {
+    "name": "leafy vines, loose",
+    "count": 4,
+    "material": "leafy-door-vines",
+    "radiusM": [
+     0.014,
+     0.03
+    ],
+    "tip01": 0.6,
+    "sides": 6,
+    "across01": [
+     0.5,
+     1
+    ],
+    "overFootM": [
+     0.3,
+     1.4
+    ],
+    "moss01": [
+     0,
+     0.3
+    ],
+    "wet01": [
+     0.1,
+     0.5
+    ],
+    "leaves": {
+     "material": "vine-leaf",
+     "everyM": 0.13,
      "at": [
       1,
-      2
+      3
      ],
      "lengthM": [
       0.09,
@@ -483,7 +533,7 @@
     "material": "hanging-root-curtain",
     "radiusM": [
      0.005,
-     0.011
+     0.016
     ],
     "tip01": 0.5,
     "sides": 4,
@@ -493,7 +543,7 @@
     ],
     "overFootM": [
      0.0,
-     0.9
+     1.3
     ],
     "moss01": [
      0,
