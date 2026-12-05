@@ -27,3 +27,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 - The shapes (`torrents.rag` and `torrents.spray` of `pipeline/blender/escape/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_torrents`), on `agent/scenes-far-bake` at `0cf0b549`. Run as above; the block and the boat come out the same bytes.
 - `rag`: each sheet's two edges are torn in and out by up to `edgeM` at the floor, in tongues along its fall; its face is broken into lumps up to `lumpM` deep at the floor. `spray`: `offTheSheet` drops thrown off each sheet and `atTheFoot` drops thrown up where it lands, each caught somewhere on its flight, each a small solid on the foam's surface; 920 drops in the file; none comes nearer the middle of the hall than `wayClearM`. 14,160 triangles.
 - Surfaces and row as in the first pass.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The torrents wear the look's `torrent-water` in every part (sheets, jets, foam and spray; they wore `bracket-fungus` and `pale-fungus`, stand-ins of main's look), and every point says by `_TINT` how far it is foam: 1 on the foam's domes and the drops, a share along a jet, and on a sheet at its lip, toward its foot, along its torn edges and on the crests of its streaks, in patches (`torrents.foamTint`). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.

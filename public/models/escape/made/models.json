@@ -28,12 +28,11 @@
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
    "file": "torrents-through-the-side-walls-of-the-hall.glb",
    "materials": [
-    "bracket-fungus",
-    "pale-fungus"
+    "torrent-water"
    ],
    "triangles": 14160,
-   "bytes": 667936,
-   "sha256": "630d234f0f31b830c0bd12f14b4f4f5531fe71309b561ecefeec4d36e2455cc5"
+   "bytes": 708080,
+   "sha256": "c1568bce9049aebd397d440e725f2dc14c3eccb8a890b28cfed4317e44f6b0b9"
   }
  ],
  "held": [],

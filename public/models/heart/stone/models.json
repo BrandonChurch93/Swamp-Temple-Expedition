@@ -250,12 +250,12 @@
    "part": "heart.orchids-at-the-foot-of-the-tree",
    "file": "orchids-at-the-foot-of-the-tree.glb",
    "materials": [
-    "pale-fungus",
+    "orchid",
     "vine-leaf"
    ],
    "triangles": 3816,
-   "bytes": 322792,
-   "sha256": "478b355fe3a230705f4e75a5c3716179e314314ab399fdc74ad24a799c41e7bc"
+   "bytes": 322776,
+   "sha256": "b1d4d51374c3ac22221d1d0d4af70771bd149d1cec8b7698ec4f898821277b78"
   },
   {
    "part": "heart.passage-landing",
