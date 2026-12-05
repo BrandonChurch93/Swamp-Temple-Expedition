@@ -2,6 +2,29 @@
 
 Written Dec 4, 2026, 3:55 PM MT (clock). It lies beside `REPORT-far.md` by the lead's note n2510, point 1. Nothing here is called finished: it is a first pass, shown rough.
 
+## agent/scenes-near-logrun: the logs' wood, ropes and spikes (n2590 point 2a), takes 3 and 4
+
+Written Dec 4, 2026, 5:49 PM MT (clock). A pass, shown rough; nothing here is called finished.
+
+MEASURED
+- The head before this pass, `a25bfc22`, is green: the four alone, 4:57:51 to 5:28:24 PM MT.
+- The three logs are made again (take 4; `pipeline/blender/logrun/logs.py` with `logs-shapes.json` at `fe095b0c` on `agent/scenes-near-bake`; it ran clean). Six files, 34,884 triangles, 2,498,244 bytes. Materials: `swamp-trunk-bark` (the log and its cut ends), `lantern-tin` (the spikes), `cracked-grey-root-bark` (the ropes, their turns round the log, the knot and the loose tail).
+- The log: its skin is wet (0.8 to 1.0 of the look's wet) with little moss; its two cut ends are flat faces now (take 2 and 3: cones). The three log files wear the folder's grey bark sheet by their own rows (`mapsByFile` in `public/models/boardwalk/models.json`: `swamp-trunk-bark-grey.colour.png`, with the folder's normal and height); no sheet was made.
+- By code, the mean colour of the near log's side in the still of the same view (rows 230 to 420, columns 60 to 500 of 1360 by 765): take 2 was 77, 47, 25 of 255; take 3 was 56, 35, 19; take 4 is 36, 27, 16. It is less than half as bright as take 2 and less red.
+- The ropes: three strands inside the layout's 0.05 m (take 2: far thicker), a slight bow along their length, two pressed turns round the log with a knot and a loose tail in the place of the woven band.
+- The spikes: 0.032 m at the base to 0.004 m at the tip, in `lantern-tin` (a dark metal the look names); every spike inside the box the walk stops the walker with (`walk.build.logSpikeReachM`).
+- FOUND by `logs.test.ts` and mended in the bake: the flat end of the first bake of take 4 stood 0.013 m out of the walk's box; the sweep's closed far end kept a number of its own.
+- Tests, each with its broken copy: `logs.test.ts` has a fourth test (each log file has its own row for its bark's colour sheet, and that sheet lies in the folder; broken: the row lost, the sheet missing); `src/scenes/crossing/models.test.ts` lets a row for a file of another table of the same folder stand.
+
+The pair, unmarked: `out/work/near/mail/logrun-test-S06-and-logs-take-4-film.jpg` (view `logrun.test`, tick 135, film tier, 1360 by 765; still sha256 `1babedd2…`).
+- Seen: three brown logs with flat cut ends hang on thin tan ropes, each rope turned twice round the log near its end; thin spikes stand out of the logs.
+- The three largest gaps: (1) the logs are still brown and read as bundled straw, their ends a fan of pale stripes from the middle, where S06 has near-black wet bark and dark ends with rings and cracks; (2) the spikes are few to the eye, thin as nails and orange in the lantern's light, where S06 has many thick black iron spikes with rust; (3) the stone is even pale blocks with no carved rings, moss or fungi, the floor bare and dry, no rays from the far end.
+- Mend next: an end sheet with rings for the cut faces and a darker, finer bark; thicker spikes in rings round the log; then the stone as S06.
+
+STATED
+- How bright the log reads beside the lantern is the look's light as much as the log's own colour: its sheet's median is 82, 80, 79 of 255 before the look's tint and wet. One line goes to look_builder when this head is green.
+- The four have not run on this head when this is written; the mail says what they gave.
+
 ## agent/scenes-near-logrun: the three logs with their ropes and spikes (n2550, n2570 point 4), take 2
 
 Written Dec 4, 2026, 4:54 PM MT (clock). A pass, shown rough; nothing here is called finished.

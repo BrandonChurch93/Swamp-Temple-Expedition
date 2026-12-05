@@ -87,6 +87,75 @@
    ],
    "triangles": 19460,
    "bytes": 1286284
+  },
+  {
+   "part": "crossing.old-post-left-1",
+   "file": "crossing-old-post-left-1.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13800
+  },
+  {
+   "part": "crossing.old-post-left-2",
+   "file": "crossing-old-post-left-2.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13804
+  },
+  {
+   "part": "crossing.old-post-left-3",
+   "file": "crossing-old-post-left-3.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13800
+  },
+  {
+   "part": "crossing.old-post-right-1",
+   "file": "crossing-old-post-right-1.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13808
+  },
+  {
+   "part": "crossing.old-post-right-2",
+   "file": "crossing-old-post-right-2.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 204,
+   "bytes": 13808
+  },
+  {
+   "part": "crossing.sunken-plank-on-the-path",
+   "file": "crossing-sunken-plank-on-the-path.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 216,
+   "bytes": 14028
+  },
+  {
+   "part": "crossing.pale-roots-under-the-surface-on-the-path",
+   "file": "crossing-pale-roots-under-the-surface-on-the-path.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 6224,
+   "bytes": 431128
   }
  ],
  "maps": {}
