@@ -327,3 +327,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The orchids, take 3 (Dec 5, 2026, 12:50 PM MT)
 
 - The orchids' leaves longer and broader, their stems taller, their blossoms larger (orchids: leaves 5 to 8, leafM 0.28 to 0.46, leafWidth01 0.11 to 0.16, stemM 0.38 to 0.6, bloomM 0.07 to 0.1), so that from heart.test the leaves show and the flowers stand over them. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 2 (Dec 5, 2026, 1:50 PM MT)
+
+- The passage's two walls carry upright channels on the face the walker passes (ten across each wall's length, none on its ends), each course one stone along the passage with the fluted pier's tight joints, cut inside the layout's boxes; no solid moves and the camera is not changed. Why: at heart.test, S12's camera, the left passage wall fills the left third of the frame from 0.4 m as a plain dark face where S12 shows fluted stone. On `agent/scenes-far-bake` at `d56be9d8`; run as above. 2 files of each set change; the others come out the same bytes.
