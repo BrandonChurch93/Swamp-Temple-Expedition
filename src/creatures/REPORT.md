@@ -1,8 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:14 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:20 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 2:20 PM MT, Dec 5: heartbeat; a scratch four runs on the pose's three numbers (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `5efbdfc0` (the kit's progress and clock alone). The four have not run on it.
+
+A four of its own runs alone in the scratch tree since 2:15 PM MT, on a local head that is not pushed and not offered: the pushed tip with three numbers of `creatures.spider.build` changed (the rear at 52 degrees for 35, its lift 0.5 m for 0.3 m, the raised feet up and out), the bones and the body's file as they are. Its ends go into my mail at the limit, with the ask to take the numbers or not. Nothing runs beside it; the mail's file is written meanwhile.
+
+What is worst now, by my own eye beside S08: the spider's reared pose as the rig has it (low, its back along the floor); with the trial's pose, the body that reads as one round of fur with a small face, then the legs short and thin against it.
+
+Slip 118: after a memory cut at about 2:17 PM MT I began a wait on the running scratch four before reading my brief and the lead's notes again. Nothing was run, edited, committed, pushed or mailed in it. The reread is done (the brief's sum holds). It goes into the mail at the limit.
 
 ## 2:14 PM MT, Dec 5: the reared pose alone on the rig's own bones, beside S08; a scratch four on it begins (the four have not run on this commit)
 
