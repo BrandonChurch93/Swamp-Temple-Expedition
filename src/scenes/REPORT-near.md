@@ -2,6 +2,21 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: logs take 6, the crossing's old posts take 72 (n2590 point 2a and 2c)
+
+Written Dec 4, 2026, 6:39 PM MT (clock). Passes, shown rough; nothing here is called finished. The four have NOT run on this head; the head below it, `5c92b47a`, is green (5:56:32 to 6:27:15 PM MT).
+
+MEASURED
+- The logs (2a): takes 5 and 6; see `src/scenes/logrun/REPORT-near.md`, top section, with its pair.
+- The crossing's five old posts (2c) are made again (take 72, bake `a4b1b78a`): 0.6 to 0.85 of their solids' width, tops torn 0.05 to 0.12 m, leaning 1.5 to 5 degrees. The layout's solids are not touched.
+- The boat (2b) is not drawn: scenes_far_builder's `src/scenes/escape/made.ts` is not on `main` (`f29fa838`, read at 6:09 PM MT); my question of 5:29, 5:57 and 6:28 PM MT has no answer when this is written. The bow step is the boat's bow (`landing.step-off`) and comes with it. The landing's roots at the water's edge are not begun.
+- READ in `config/look.json`: `dock-and-boardwalk-wood` takes moss at 0.1 (`moss01`), the trunk bark at 0.6. That is the likely cause that the moss in the posts' points (0.9) does not show (STATED: read, not tested). The number is the look's.
+
+The pair, unmarked: `out/work/near/mail/crossing-test-S03-and-take-72-film.jpg` (view `crossing.test`, film tier, 1360 by 765; still sha256 `e6e8a702…`).
+- Seen: four thinner dark red-brown posts stand in the water before the steps, leaning a little; the plank and the pale roots do not show through the water.
+- The three largest gaps: (1) the posts are still even, dark and red-brown with flat tops, where the picture's are grey, split and ragged at the top; (2) the pale roots and the plank cannot be seen through the dark closed water, where the picture shows them bright under clear brown water; (3) the temple, the heads and the steps are grey stand-ins and no green weed lies on the water (not this folder's).
+- Mend next: the posts' tops split and their wood greyer; then, with look_builder's word on the water, the roots and the plank nearer the surface's light.
+
 ## agent/scenes-near-logrun: the logs, the landing's posts, the crossing's rest (n2590 point 2)
 
 Written Dec 4, 2026, 5:55 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part (2a) lies in `src/scenes/logrun/REPORT-near.md`.
