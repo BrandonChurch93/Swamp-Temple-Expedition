@@ -303,7 +303,7 @@ States:
 - `roots.thin`: before the thin roots across the hall.
 - `roots.webs`: before the webs at the far end.
 - `roots.cutWebs`: at the cut webs, the spider whole and up in them (the same place as `roots.webs`).
-- `roots.rears`: backed to the near end, the spider reared before a strike (the same place as `roots.curtains`).
+- `roots.rears`: backed to the near end, the spider reared before a strike (the same place as `roots.curtains`; a preset of its own name starts the world in it, at stop 4 of the area's path, counted from 0).
 - `roots.opening`: stepped back, the strike past (the same place as `roots.curtains`).
 - `roots.fallen`: the spider fallen (the same place as `roots.curtains`).
 - `roots.far`: through the cut webs, at the way on.

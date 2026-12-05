@@ -10,6 +10,7 @@ import { areaOf, buildOf, roleOf, thingOf } from '../area.ts';
 import { builtModels, modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ROOT, drawn, sources, stateIn, wayStates } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
+import { stoneOf } from './stone.ts';
 import { UNIT } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; travel?: number[] }
@@ -97,8 +98,10 @@ describe('the built dressing of the gate', () => {
     });
     // One model is a thing of the layout, the roof tree, under that thing's own part id; no other part of the dressing is one.
     expect(area.solids.filter((solid) => seen.has(`${UNIT}.${slug(solid.name)}`)).map((solid) => solid.name)).toEqual([roofTree.name]);
-    // The same models at every state the route stands in: the dressing moves with nothing.
-    const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model');
+    // The same models at every state the route stands in: the dressing moves with nothing. The made stone is drawn
+    // beside it and is none of the dressing (./stone.ts; `stone.test.ts` holds it).
+    const stone = new Set(stoneOf(sources).map((model) => model.file));
+    const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && !stone.has(t.file));
     const states = wayStates();
     expect(states.length).toBeGreaterThan(1);
     for (const state of states) expect(modelsOf(drawn(UNIT, stateIn(UNIT, state))), state).toEqual(things);

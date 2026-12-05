@@ -1,19 +1,19 @@
 {
   "tool": "keep",
-  "when": "Dec 4, 2026, 12:31 PM MT",
+  "when": "Dec 4, 2026, 6:00 PM MT",
   "code": {
-    "commit": "87da51c1fe647b8f6256284c044625866563f284",
-    "short": "87da51c",
+    "commit": "e3d298a9cb283de1c7a892f361c9ac516b4fcc54",
+    "short": "e3d298a",
     "branch": "agent/look",
     "changed": false,
     "hashes": {
       "tools": {
-        "files": 70,
-        "sha256": "0259f122abd9fb18acb35e0e3169af9f11507151cb550063c4f41e99b045ef66"
+        "files": 71,
+        "sha256": "aff0d0848a8c0a088390ebe82724a3c1a62bdfc936771ccf96b49387eb717537"
       },
       "src": {
-        "files": 318,
-        "sha256": "483f66f26246c67293a8ba38e36e4571e99419c45bb799ded3dab7c40f138107"
+        "files": 332,
+        "sha256": "2153e754bef3fc7623bfd9bfe38b313650a0b152a655e5e30f8e2b721dd578c3"
       }
     }
   },
@@ -24,10 +24,10 @@
     "memoryMb": 7957,
     "node": "v20.20.2"
   },
-  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-87da51c1.png",
+  "kept": "out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png",
   "from": "out/work/stills/view-roots.test-film-2720x1530.png",
-  "sha256": "48a18d48aab9f76590c082c974b358999ff4a743cec9ba5e63730237a268c76f",
-  "bytes": 5485805,
+  "sha256": "5f86b721045089657b481de3d4d0543c37b35a02a785b1df273995b3f1065c9e",
+  "bytes": 4526227,
   "view": {
     "id": "roots.test",
     "tick": 0,
@@ -37,11 +37,11 @@
   "madeWith": {
     "file": "out/work/stills/view-roots.test-film-2720x1530.json",
     "record": {
-      "made": "2026-12-04T19:31:37.207Z",
+      "made": "2026-12-05T01:00:27.764Z",
       "code": {
-        "commit": "87da51c1fe647b8f6256284c044625866563f284",
+        "commit": "e3d298a9cb283de1c7a892f361c9ac516b4fcc54",
         "commitDirty": false,
-        "config": "d6faaaa82246c70e0088311e93e4f442cf401c39d3ee16216c409de5b3c02991",
+        "config": "ff62a6b07779dc9c0bcccae01c1c6aa420aaa413e7964ff4b89d37d2dc69ebfa",
         "layout": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
         "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
       },
@@ -368,42 +368,6 @@
         },
         {
           "part": "crossing.sunken-plank-on-the-path",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-crossing-left",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-crossing-right-1",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-crossing-right-2",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-crossing-left-far",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-crossing-right-far",
-          "unit": "crossing",
-          "pieces": 1,
-          "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
-        },
-        {
-          "part": "crossing.trunk-behind-the-platform-left",
           "unit": "crossing",
           "pieces": 1,
           "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
@@ -1461,14 +1425,14 @@
       ],
       "what": "one view of the world, in the state the view names",
       "file": "out/work/stills/view-roots.test-film-2720x1530.png",
-      "sha256": "48a18d48aab9f76590c082c974b358999ff4a743cec9ba5e63730237a268c76f",
-      "pixelSha256": "184e9f5ee2d18a7959f9b489de58f6418f5065f982de88ab99530de01411e647",
+      "sha256": "5f86b721045089657b481de3d4d0543c37b35a02a785b1df273995b3f1065c9e",
+      "pixelSha256": "142648856bec9665446c0ae0264407cb5a4038629331706aa07d62b3fc5ad0e4",
       "width": 2720,
       "height": 1530,
       "tier": "film",
       "diagnostic": null,
-      "seconds": 316.722,
-      "loadSeconds": 1.696,
+      "seconds": 627.186,
+      "loadSeconds": 1.539,
       "drawn": {
         "kind": "still",
         "view": "roots.test",
@@ -1537,8 +1501,8 @@
         "seed": 1936,
         "preset": "start",
         "scene": "world",
-        "drawCalls": 3170,
-        "triangles": 7510690,
+        "drawCalls": 3234,
+        "triangles": 7531810,
         "modelsLeftOut": [],
         "lookLeftOut": [],
         "drawnFrom": {
@@ -1573,18 +1537,18 @@
         "ofState": true
       },
       "drawnBy": {
-        "commit": "87da51c1fe647b8f6256284c044625866563f284",
+        "commit": "e3d298a9cb283de1c7a892f361c9ac516b4fcc54",
         "changed": false,
         "tools": {
-          "files": 70,
-          "sha256": "0259f122abd9fb18acb35e0e3169af9f11507151cb550063c4f41e99b045ef66"
+          "files": 71,
+          "sha256": "aff0d0848a8c0a088390ebe82724a3c1a62bdfc936771ccf96b49387eb717537"
         }
       },
       "things": {
-        "standInPieces": 246,
-        "standInParts": 229,
-        "builtModels": 78,
-        "builtParts": 78,
+        "standInPieces": 240,
+        "standInParts": 223,
+        "builtModels": 85,
+        "builtParts": 85,
         "builtLeftOut": 0
       },
       "world": {
@@ -1607,7 +1571,8 @@
           "landing",
           "logrun",
           "roots",
-          "sideroom"
+          "sideroom",
+          "walker on water"
         ]
       }
     }

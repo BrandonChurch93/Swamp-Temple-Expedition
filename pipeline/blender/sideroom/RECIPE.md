@@ -1,0 +1,264 @@
+# The side room: how its made files are made again
+
+Written Dec 4, 2026, 9:24 PM MT, by `walk_builder`, as the third scene builder (the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3). `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe." The recipe is `scenes_far_builder`'s (its mail of Dec 4, 2026, 9:16 PM MT), followed step by step.
+
+The made files lie in `public/models/sideroom/` with their table `models.json` (the config's `units.sideroom.build.models`), a smaller set for the tier `rough` in `public/models/sideroom/rough/` with its own table (`units.sideroom.build.files`), with a line in `ASSETS.md`. The page draws them: `src/scenes/sideroom/draw.ts` hands in each thing of the layout whose row in `src/scenes/sideroom/parts.json` names a made file as that file, in the place of its grey stand-in (`src/scenes/sideroom/made.ts`). Every row reads stand-in: a row's word is the lead's.
+
+## What a sheet would hold
+
+Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 5): "Put what a sheet would hold at the head of each room's RECIPE.md: the judged view and its tick, the parts and their rows, the gaps beside the picture. The kit's sheets are mine to add." Nothing here is called approved or finished.
+
+### The judged view
+
+- View `sideroom.test` of `config/showcase.json`: world/layout.json, the camera of S11, beside `S11`, in the state it names: the preset `sideroom` at tick 0.
+- The unit's pictures (`units.sideroom.keys`): `S11`.
+- Drawn with `npm run build`, then `npm run still -- --scene world --view sideroom.test --out <png>` (the film tier), then `npm run compare -- --view sideroom.test --still <png>`: the still beside the picture, unmarked.
+
+### The parts and their rows
+
+`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 25 rows name a made file, which the page draws; 1 is drawn grey (since take 4; 22 and 4 before it).
+
+| Row | Made file (full set) | Triangles |
+|---|---|---|
+| Side passage step up 1 | `side-passage-step-up-1.glb` | 130 |
+| Side passage step up 2 | `side-passage-step-up-2.glb` | 206 |
+| Side passage step up 3 | `side-passage-step-up-3.glb` | 152 |
+| Side passage step up 4 | `side-passage-step-up-4.glb` | 282 |
+| Side passage step up 5 | `side-passage-step-up-5.glb` | 174 |
+| Side passage step up 6 | `side-passage-step-up-6.glb` | 320 |
+| Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 236 |
+| Side passage landing | `side-passage-landing.glb` | 124 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 4,863 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
+| Side passage roof | `side-passage-roof.glb` | 774 |
+| Cell floor | `cell-floor.glb` | 1,170 |
+| Cell back wall | `cell-back-wall.glb` | 4,394 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 4,081 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,065 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
+| Cell roof, main | `cell-roof-main.glb` | 812 |
+| Cell roof, edge | `cell-roof-edge.glb` | 220 |
+| Raised slab | `raised-slab.glb` | 422 |
+| Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
+| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 9,204 |
+| Bedroll | `bedroll.glb` | 1,860 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
+
+The triangles above are take 16's, read from the table `public/models/sideroom/models.json`.
+
+Drawn grey:
+
+- Water in the side passage: not begun.
+
+In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and stands in their file from take 6.
+
+### The gaps beside the picture
+
+Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
+
+Take 13 (Dec 5, 2026, 12:22 PM MT; the lead's note n3030, A and point 4; the still drawn on `3c397a4f`, on which no four has run; sha256 `e4bd842b...`; `looks/take13-frame-of-the-page-film-sideroom-test-on-3c397a4f.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as in take 12: smooth pale blocks in an even light where S11 has rough mossed stone, dark, with one warm shaft (the surfaces and the light are the look's); (2) the skeleton is still a smooth doll: the slump of this take hardly shows from the judged view, the jacket is a plain tube with pale bars where S11 has ribs in an open ragged jacket, and the legs are two straight sticks; (3) the lantern and the hat are small and flat in colour, the fungi stand as one even column, the webs are few straight bright threads.
+
+Take 15 (Dec 5, 2026, 1:46 PM MT; the lead's note n3040, the skeleton first; the still drawn on `998a8ea0`, film tier, 400.27 s to draw, sha256 `5b840cd9...`; `looks/take15-frame-of-the-page-film-sideroom-test-on-998a8ea0.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as before: smooth pale blocks in an even light where S11 has rough mossed stone, dark, with one warm shaft (the surfaces and the light are the look's); (2) the skeleton has a jacket now, a body with dark open fronts and ribs, but he is still a doll: the skull shows no sockets and no teeth from here, the legs are two thick straight pipes where S11 has one knee up and the shin bones bare, the jacket's fronts, collar and pockets are too slight to read at this size, and there is no web over him; (3) he sits small and high at the left where S11 has him large in the middle of the frame, and the bedroll, the hat (brown; S11's is olive) and the lantern lie apart where S11 gathers them at his side. Nothing here is called approved or finished.
+
+Take 16 (Dec 5, 2026, 2:43 PM MT; the lead's note n3040; `looks/take16-a-working-look-in-the-modelling-program.webp`: a working look in the modelling program, never a frame of the page; no still of the page is drawn of this take yet), beside S11, by eye, unmarked, the three largest in one line: (1) as in take 15, the stone and the light, which are the look's; (2) the skeleton sits as S11's now, one knee up and the shin bones bare, but near to he is a padded doll: the skull has no sockets and no teeth cut into it, the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it, the hands are four straight pins, and the jacket has no rag, no fold at the elbow and no button; (3) he sits small and high at the left of the judged view where S11 has him large in the middle, and no web lies over him. Nothing here is called approved or finished.
+
+Take 12 (Dec 5, 2026, 9:37 AM MT; the lead's note n3010, point 5: the dressing; the still drawn on `aab4d7b5`, on which no four has run, `agent/look` at `9de8d1ab` in it; sha256 `53541c86...`; `looks/take12-frame-of-the-page-film-sideroom-test-on-aab4d7b5.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as in take 11: smooth pale blocks in an even brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb; (2) the skeleton, as in take 11: a smooth stiff doll where S11's slumps in ragged cloth with ribs and teeth; (3) the dressing: the fungi are heavy shelves now but stand as one straight pale column of flat discs, where S11's are a low dark cluster of ridged brackets; the webs are finer and hang, but stay a few threads where S11's are dense dusty sheets; the lantern is small and half hidden at the left jamb (its box), and the tins, mug and candle stand behind the right jamb from this camera. Smaller than before: the fungi's weight and the webs' sag.
+
+Earlier, kept for the record: Take 11 (Dec 5, 2026, 7:29 AM MT, the still drawn on `24de1ccd`, which holds `agent/look` at `9de8d1ab` with its lantern row for area `7a`; sha256 `f1da4c59...`; `looks/take11-frame-of-the-page-film-sideroom-test-on-24de1ccd.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light: large smooth pale blocks in an even grey-brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb (the light is the look's, the blocks' faces are the room's); (2) the skeleton is a smooth doll with a smooth skull, sitting stiff with straight legs held off the floor, where S11's slumps in ragged cloth with eye holes, teeth and ribs, his legs lying on the floor and a hand on his thigh; (3) the things on the floor: the lantern is small and half hidden at the left jamb (S11: large, rusted, lying before the slab), one can where S11 has two cans, a mug and a candle, the fungi are pale thin shelves, and the webs are a few bright straight threads. Smaller than before: the hat reads as brown leather on the bedroll, and the web by the skull lies behind his head and shoulder.
+
+Earlier, kept for the record: Take 10, the webs as threads (Dec 5, 2026, 5:18 AM MT, the still drawn on `505500e1`, on which no four has run; `agent/look` at `2535bb07` in it; sha256 `d53d1947...`; `looks/take10-frame-of-the-page-film-sideroom-test-on-505500e1.webp`, at half its size), beside S11, by eye, unmarked: gap 2 of take 9 below is smaller. Both webs draw as fine pale threads with the stone seen between them, one low at the left jamb over the lantern, one over the skull at the frame's top. What stays beside S11: the threads are few, even and straight (S11: dense, torn, sagging webs with dust in them), and the web over the skull stands higher than S11's, which hangs behind his head and shoulder. Gaps 1 and 3 of take 9 stand as written.
+
+Take 9, the dressing (Dec 5, 2026, 5:08 AM MT, the still drawn on `2058a172`, green by its four, which holds `agent/look` at `2535bb07`, so without the look's later lantern row for area `7a`; sha256 `83d0a703...`; `looks/take9-frame-of-the-page-film-sideroom-test-on-2058a172.webp`, at half its size; `looks/take9-dressing-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program, never a frame of the page), the three largest, by eye, side by side, unmarked:
+
+1. The light and the stone, as in take 8: the whole frame is warm, flat and sand-coloured, with a pale cold patch on the back wall; S11 is dark, grey-green and mossed round one cold beam on the skeleton and the journal, with one orange face in the passage at the left. The passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks.
+2. The webs read wrong: both draw as pale, nearly closed sheets, one like a cloth hung at the left jamb's foot over the lantern, one like a white rag over the skull at the frame's top (S11: fine threads with the stone seen through them, low at the left and behind his head and shoulder). The threads' share of cover is too high for this light, or the surface draws its gauze closed; which of the two is UNKNOWN.
+3. The things: the hat reads on the bedroll beside his hip, in the bedroll's colour (S11: a darker felt hat). The fungi read as small brown shelves, the stack on the back wall thinner and higher than S11's broad pale-edged stack over the tins. The fallen can lies on the slab at the right, half hidden by the right jamb, bent in from S11's place on the floor at the front right, where the walker's way runs. The skeleton still sits stiff with one knee raised, a smooth skull with no jaw of its own; the lantern is a small orange drum at the left edge (S11: a large rusted lantern with glass before the journal); the tins, the mug and the candle are hidden by the right jamb.
+
+Earlier, kept for the record: Take 8 with the look's cold beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `d9f7afbc...`; `looks/take8-frame-of-the-page-film-sideroom-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
+
+1. The light: a cold pale light now lies on the back wall behind the skeleton, but the passage, the floor and the journal stay flat, warm and sand-coloured; S11 is dark round one cold beam that falls on the skeleton and the journal, with an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges, as in take 7: the passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right); no moss and no grey-green on the blocks.
+3. The things: the skull is one shape now, with dark eye hollows, but a smooth egg with a small face: no jaw of its own, no teeth apart (S11: a skull with deep sockets and a grin). The skeleton sits stiff with one knee raised (S11: slumped, legs flat toward the camera). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass before the journal). The tins, the mug and the candle are hidden by the right jamb. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Newer looks: `looks/take7-frame-of-the-page-film-sideroom-test-on-4a1ada5e.webp`, the page's still of take 7 at the film tier, at half its size; `looks/take8-skull-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 8's skull, never a frame of the page.
+
+Take 7 (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `d9ebb3e5...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything, as in take 4. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges: the passage's left wall and the right jamb still fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right). The blocks carry no moss and no grey-green; the knobs of take 4 are gone.
+3. The things: the skeleton now wears jacket and trousers and shows ribs, but sits like a jointed figure with one knee raised (S11: slumped, legs flat and crossed toward the camera), and its skull reads as a cap over a small face (take 8 builds the skull as one shape; not seen on the page yet). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass and frame before the journal). The tins, the mug and the candle are hidden by the right jamb. The journal's pages show drawings now. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Take 4 (Dec 5, 2026, 12:11 AM MT, the still drawn on `03976d3c`, sha256 `964b5c3f...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The skeleton reads as a figure of sticks: thin bare limbs, a smooth skull without dark eye hollows, a jacket with no folds and no collar; S11's sits slumped in the corner in a whole jacket and trousers, the hat beside him. The journal's pages are bare (S11: drawings and writing), and the lantern is a small rust-coloured drum without its glass and frame read.
+3. The stone: the passage's walls and the two jambs fill the left third and the right fifth of the frame as large stepped blocks with open dark joints (S11: a tight flat face at the left edge, a narrow jamb at the right; the layout's jamb, right of the camera, stands 0.47 m to the camera's right, MEASURED from the layout); the cushions of moss stand as five-sided knobs on the walls; no green on the blocks' faces. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Take 5 answers part of 2 (sleeves and trousers) and of 3 (tufts only at the walls' feet, tighter joints near the camera); its pair is not drawn yet.
+
+Take 2 (Dec 4, 2026, 9:41 PM MT, the still drawn on `3c36ba3d`), the three largest, by eye, side by side, unmarked:
+
+1. The stone is sand-coloured and even, with no moss and no grey-green; S11's blocks are grey-green, wet and mossed. MEASURED on `52ce15a9`: `tests/world/tables.test.ts` is red with "sideroom/: no unit names a table": the look's list of the units' tables (`src/world/config-paths.ts`) does not name this unit's yet, so these files are drawn without their sheets. UNKNOWN how much of this gap that is until the line stands.
+2. No cold beam from the roof opening, no dark, no orange wall in the passage: the room is lit flat and warm. The light is the look's.
+3. The skeleton, the bedroll and the journal are grey boxes (held, above). The blocks of the near jamb and of the passage stand large in the frame, 0.7 m from the camera.
+
+Take 1 (9:32 PM MT, on `f2807bb1`): the blocks were large and pillow-round with wide dark joints; take 2 made the joints tighter and the faces flatter.
+
+What is drawn outside its box, by the same note's point 3 (MEASURED from the baked files, bake `b7ae33f2`, held): the skeleton sits against the left wall with his legs toward -z and leaves his box by 0.880 m toward -z; the journal lies with its spine toward the camera and leaves its box by 0.048 m toward +z and toward -z. The walker's rig, through the whole take played on `52ce15a9`, comes no nearer than 1.605 m to the skeleton and 0.532 m to the journal (flat distance); nothing is bent in.
+
+## Where the script lies
+
+The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/walk-rooms-bake`, which is never merged into `main`. That branch was begun from `agent/scenes-far-bake` at `d07864b1`, for the hall's script.
+
+- branch `agent/walk-rooms-bake`, commit `d5b6469d` (take 1)
+- `pipeline/blender/sideroom/build.py`: the script. It runs the hall's script (`pipeline/blender/roots/build.py`, of `scenes_far_builder`, as it stands at that commit) as a file of its own folder for the stone, and hands it the cell's things (the raised slab, the lantern, the cans and the mug) between its stone and its writing, so that one table names every file.
+- `pipeline/blender/sideroom/shapes.json`: every shape number the script uses, each the build's starting number, each with a note.
+
+## What it reads
+
+`config/showcase.json` (the seed, the path of the layout, the tiers), `world/layout.json` (the area of the unit: every solid's box), `world/inventory.json` and `config/look.json` (the surface names the look holds: a file that would wear another is written into `held/` and is not handed in). It opens no picture.
+
+## The command
+
+Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, the archive `pipeline/blender/boardwalk/RECIPE.md` names), unpacked under `.tools/`, which git ignores. In the bake branch's worktree:
+
+```
+blender -b --python pipeline/blender/sideroom/build.py -- --out <folder>
+```
+
+`<folder>` lies outside git (`out/work/sideroom/models1`). About 2 seconds. One run writes both sets. MEASURED (Dec 4, 2026, 9:24 PM MT): two runs on one machine wrote the same bytes of 44 of 44 files. UNKNOWN: the same bytes on another machine.
+
+## What it writes
+
+- `models.json`: the table. Each file with its part, its surface names, its triangles, its bytes and its sha256.
+- 22 files, one for each thing: the full set 17,054 triangles and 1,002,120 bytes, the smaller set 12,534 triangles and 791,932 bytes.
+- Every file is binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose, inside its own thing's box (the most a point stands out of it: 0.080 m, MEASURED; `units.sideroom.build.proudM` holds every file).
+
+## What is not built
+
+The water in the passage. (Until take 4 the skeleton, the bedroll and the journal, and until take 6 the candle stub, were not handed in: `config/look.json` held no surface for bone, canvas, paper or wax before the merge of `agent/look` at `398c6a3e`.) The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
+
+## What these files are not
+
+Shapes with a surface name and masks, no colour of their own: the surfaces and the light are the look's. No point and no solid of the layout moves; the walk reads the layout's boxes as before.
+
+## Take 2 (Dec 4, 2026, 9:36 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `40e4e6e3`; the same command as take 1.
+- What changed: the side room's own stone numbers in `shapes.json` (`stone.take2Note`): tighter joints, flatter faces, smaller worn edges, fewer chips.
+- 22 files, one for each thing: the full set 17,713 triangles and 1,032,168 bytes, the smaller set 12,653 triangles and 797,680 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`. Their surfaces (`khaki-canvas`, `stained-paper`, `journal-leather`) are no names of `config/look.json` yet.
+- Later the same evening (bake `b7ae33f2`): the look's own names, as `look_builder` gave them at 10:01 PM MT: `bone`, `khaki-cloth`, `journal-paper`, `journal-leather`, `candle-wax`. The held files wear them: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`. The 44 handed-in files keep their bytes.
+
+## Take 3 (Dec 4, 2026, 10:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `d5e540db`; the same command as take 1.
+- What changed: one row more in `shapes.json` (`stone.faces`, `^Cell (back wall|wall,)`): the cell's three walls in courses of 0.24 to 0.3 m and blocks of 0.35 to 0.65 m. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high. The passage's walls keep the inventory's larger blocks.
+- 22 files: three made anew (`cell-back-wall.glb`, `cell-wall-left-of-the-camera.glb`, `cell-wall-right-of-the-camera.glb`), the other 19 the same bytes in both sets (MEASURED). The full set 22,331 triangles and 1,312,944 bytes, the smaller set 17,505 triangles and 1,088,940 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`, as before.
+
+## Take 4 (Dec 5, 2026, 12:03 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `85f74f27`; the same command as take 1.
+- What changed: the skeleton, the bedroll and the journal are handed in: the look's surfaces `bone`, `khaki-cloth`, `journal-paper` and `journal-leather` came with the merge of `agent/look` at `398c6a3e` (green by its four, `look_builder`'s mail of Dec 4, 2026, 11:54 PM MT; the lead's note n2770, point 2). The skeleton has a face of four bands of bone, a nose bone, six ribs and a breastbone. More moss on the stone (`stone.take4Note`): faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45.
+- The skeleton is drawn 0.880 m out of his box toward -z (MEASURED), by `units.sideroom.build.leavesM` (the lead's note n2750, ruling 2); the journal 0.048 m, inside `proudM`.
+- 25 files. The full set 26,173 triangles and 1,500,036 bytes, the smaller set 19,229 triangles and 1,196,520 bytes. Held: nothing.
+- Their three rows stay `stand-in` and name their made files.
+
+## Take 5 (Dec 5, 2026, 12:22 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `f873d437`; the same command as take 1.
+- What changed (`stone.take5Note`, `things.skeleton.clothLongNote`): the cushions of moss stand only in the walls' lowest joints (growth.belowM 2.4 to 0.7, perM 1.5 to 3, smaller and flatter, seven sides); the passage's two walls and the jambs take joints, steps, edges and lean of their own, smaller (`stone.faces`, `of`); the skeleton's sleeves run on over 0.8 of the forearm and his trousers over 0.78 of the shin.
+- 25 files. The full set 30,256 triangles and 1,682,464 bytes, the smaller set 23,274 triangles and 1,377,484 bytes. 8 files new, 17 the same bytes as take 4 (MEASURED). Held: nothing.
+- The skeleton leaves his box by 0.880 m toward -z, the journal by 0.048 m, the bedroll by nothing (MEASURED, as take 4).
+- Every row stays `stand-in` and names its made files.
+
+## Take 6 (Dec 5, 2026, 12:27 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `366e2868`; the same command as take 1.
+- What changed (`things.tins.candle`): the candle stub among the cans, a short turned stub with a spread foot and a sunk top, of the look's `candle-wax`.
+- 25 files. The full set 30,344 triangles and 1,690,476 bytes, the smaller set 23,329 triangles and 1,383,440 bytes. 1 file new, 24 the same bytes as take 5 (MEASURED). Held: nothing.
+- Every row stays `stand-in` and names its made files.
+
+## Take 7 (Dec 5, 2026, 1:24 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `745f6c6e`; the same command as take 1.
+- What changed, for the gaps of take 5 beside S11: `things.skeleton.face` (the skull turned toward the passage; the eye and nose hollows as flat rounds whose masks shut the skin, so that the look keeps `surfaces.hollowDarken01` of their light; a dark skin behind the ribs); `things.journal.writing` (lines of writing, an arch on one page and two ringed rounds on the other, as thin strips of the paper just over the pages, dark by the same shut masks); `stone.take7Note` (the passage's walls and jambs: `chipShare01` 0.04, `brokenShare01` 0).
+- 25 files. The full set 30,960 triangles and 1,761,052 bytes, the smaller set 23,945 triangles and 1,454,028 bytes. 6 files new, 19 the same bytes as take 6 (MEASURED). Held: nothing.
+- Every row stays `stand-in` and names its made files.
+
+## Take 8 (Dec 5, 2026, 1:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `55aa403c`; the same command as take 1.
+- What changed, after the working look of take 7 in the modelling program (the turned skull with its bands read as a cap with a brim): `things.skeleton.skull` in `shapes.json`: the skull as one shape, a ball drawn out by a field (the brain case, the face down to the chin, the hollows of the eyes and the nose shut by the mask, the brow, the cheekbones, the temples, the line of the teeth). The turned skull, its arcs and its flat rounds are not built while the key stands.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 32,700 triangles and 1,816,236 bytes, the smaller set 24,079 triangles and 1,453,040 bytes.
+- Not seen yet on the page: the still of take 7 was the newest when this was written; the working look in the modelling program shows two eye hollows and a nose hollow on an egg of bone, still smoother than a skull (no jaw of its own, no teeth apart).
+
+## Take 9 (Dec 5, 2026, 4:00 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `be335d65`; the same command as take 1.
+- What changed, on the lead's note n2930 point 5 (S11's hat, webs, fungi and can are dressing, built in the room's folder at the places the picture shows, with no thing added to the layout and no way made narrower): `things.dressing` in `shapes.json`.
+- The hat: a round brim and a low dented crown, `khaki-cloth`, in `bedroll.glb`, on the bedroll beside his hip on the side toward the passage, at about x -6.50, z -36.45. It stands 0.109 m over the bedroll's box (MEASURED), under `proudM` 0.15.
+- The fallen can: a can on its side, `rusted-tin`, in `raised-slab.glb`, on the slab right of the journal beside the standing tins. S11 has it on the floor at the front right; there the layout has the walker's way through the opening, so it is bent in onto the slab (the lead's note n2700). This is a gap beside the picture and is named in the mail.
+- The bracket fungi: five shelves in `cell-back-wall.glb` right of the middle over the tins, two in `cell-wall-left-of-the-camera.glb` beside the skull, `bracket-fungus`.
+- The webs: one in `cell-wall-left-of-the-camera.glb` in the corner between the left jamb, the left wall and the lantern; one in `skeleton-sitting-against-the-back-wall.glb` behind his skull, inside the 0.881 m his file already leaves its box by (its top stands 0.765 m over his box, MEASURED). `spider-web`, threads and a thin gauze by the colour's fourth value.
+- No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number. The walker's deepest step into the cell on this head's take is tick 26,992 at x -5.213, z -36.871 (MEASURED from the take by code); the nearest dressing to him flat is the can, about 0.32 m from the side of his body (worked out by hand from the two places: STATED), the corner web about 0.54 m.
+- 5 files new, 20 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,932,456 bytes, the smaller set 24,943 triangles and 1,507,916 bytes.
+- Not seen yet on the page when this was written; the working look in the modelling program shows the hat, the can, both fungi and the corner web, and the web behind the skull only as a pale edge at the top of the frame.
+
+## Take 10 (Dec 5, 2026, 5:10 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `30fd7aac`; the same command as take 1.
+- What changed, after the page's still of take 9 on `2058a172` (gap 2 at the head: both webs drew as pale, nearly closed sheets, since the look draws a whole sheet of `spider-web` as a veil): `things.dressing.webs[].strandM` 0.008 in `shapes.json`. With the key only threads are built: a strip that wide along each spoke to a hold and along each ring, and nothing between them. The holds, the hubs and the files are take 9's.
+- The web behind the skull stands 0.769 m over his box (MEASURED), inside the 0.881 m of `leavesM`. No thing is added to the layout, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,982,852 bytes, the smaller set 24,943 triangles and 1,531,436 bytes.
+- No four has run on the head that holds take 10; the four of 4:00 to 4:47 AM MT ran on `2058a172`, which holds take 9.
+
+## Take 11 (Dec 5, 2026, 7:07 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ecffabfb`; the same command as take 1.
+- On the lead's note n2940 of Dec 5, 2026, 6:01 AM MT (point 5: the dressing; the side room toward S11), for gap 3 of the still of take 9 and what stayed of the still of take 10. Numbers in `shapes.json` only; no line of the bake's code changes.
+- The skeleton (`things.skeleton.joints`): his left knee lower (0.3 to 0.17 m over the floor) and that leg a little longer along the floor, so that both legs lie nearly flat toward the slab.
+- The bracket fungi (`things.dressing.fungi`): broader shelves (up to 0.2 m along the wall), the stack on the back wall closer together and lower; each stands out of its wall by its radius times `out01`, under `proudM`.
+- The hat (`things.dressing.hat.material`): `sheath-leather`, darker than the bedroll it lies on.
+- The web behind the skull (`things.dressing.webs[1]`): its hub and holds lower, between the left wall, the back wall, his shoulder and his skull.
+- No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
+- 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,984,196 bytes, the smaller set 24,943 triangles and 1,532,780 bytes.
+
+## Take 12 (Dec 5, 2026, 9:17 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `cbeddf58`; the same command as take 1.
+- On the lead's note n3010 of Dec 5, 2026, 9:06 AM MT (point 5: the side room's dressing), for gap 3 of the still of take 11 (`thin pale fungi, few bright straight web threads`). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The bracket fungi (`things.dressing.fungi`): each shelf 1.6 times thicker and 1.15 times broader; each stands out of its wall by its radius times `out01`, under `proudM`.
+- The webs (`things.dressing.webs`): seven rings in the place of four, threads 0.005 m in the place of 0.008 m, hung deeper between their spokes (`scallop01` 0.32, `sagM` 0.06).
+- The hat and the fallen can stand as in take 11. The lantern keeps to its box of the layout (0.3 by 0.15 by 0.2 m), so it stays smaller than S11's.
+- No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
+- 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.
+
+## Take 13 (Dec 5, 2026, 12:12 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `e4b2a2f5`; the same command as take 1.
+- On the lead's note n3030 of Dec 5, 2026, 11:45 AM MT (A; point 4), for gap 2 of the still of take 12 (`a smooth stiff doll`). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The skeleton (`things.skeleton.joints`, `skullLean`): he slumps, as S11 has him: the chest 0.05 m lower and 0.05 m farther out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down.
+- He leaves his box by 0.8802 m at the most, as in take 12 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.
+
+## Takes 14 and 15, handed in as one (Dec 5, 2026, 1:37 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `6e5d439f`; the same command as take 1.
+- On the lead's note n3040 of Dec 5, 2026, 1:16 PM MT (worst first: the side room's skeleton), for gap 2 of the still of take 13 (`a smooth doll; the jacket a plain tube`).
+- Take 14, the jacket as a body (`things.skeleton.body`): in the place of the turned tube, at each share of the line from pelvis to chest half its width across the shoulders and half its depth from breast to back: the hips, the waist drawn in, the shoulders broad and flat, the collar drawn in to the neck; its two ends shut by fans of triangles. The ribs, the breastbone and the dark of the open jacket lie on this body's own round.
+- Take 15, the open jacket (`body.front`): on either side of the opening a front turned back, a breast pocket with its flap and a lower pocket, each a raised piece on the body's round, and a collar, a roll round the neck that dips toward the breast. The opening is narrower (`face.ribs.halfDeg` 30, `face.chest.halfDeg` 33). The sleeves and the trouser legs (`folds`): rings every 0.022 m whose girth swells and draws in, which sag a little off their line.
+- He leaves his box by 0.8802 m at the most, as in take 13 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 40,388 triangles and 2,247,512 bytes, the smaller set 26,021 triangles and 1,599,244 bytes.
+
+## Take 16 (Dec 5, 2026, 2:42 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `7da932f9`; the same command as take 1.
+- On the lead's note n3040 of Dec 5, 2026, 1:16 PM MT (the skeleton first), for gap 2 of the still of take 15 (`the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The skeleton (`things.skeleton.joints`: kneeL, ankleL, toeL, handL; `trouserM`; `trouserLong01`): the left knee is raised, the left hand lies on that thigh, the trouser legs are thinner and end halfway down the shins.
+- He leaves his box by 0.8802 m at the most, as in take 15 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- Seen in a working look in the modelling program only: no frame of the page is drawn of this take yet.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 40,076 triangles and 2,235,448 bytes, the smaller set 25,971 triangles and 1,596,980 bytes.

@@ -125,14 +125,15 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; stop?: number; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; stop?: number; enters?: number; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
     if (extra.stop !== undefined && this.layoutArea.path[extra.stop] === undefined) fail(`the state \`${id}\` stands at stop ${extra.stop} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
+    if (extra.enters !== undefined && this.layoutArea.path[extra.enters] === undefined) fail(`a preset enters the state \`${id}\` at stop ${extra.enters} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
-    const { at, stop, ...rest } = extra;
+    const { at, stop, enters, ...rest } = extra;
     const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
-    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}), ...(stop === undefined ? {} : { stop }) };
+    const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}), ...(stop === undefined ? {} : { stop }), ...(enters === undefined ? {} : { enters: { stop: enters } }) };
     this.rows.states.push(row);
     this.t.states.set(id, row);
     return id;
@@ -231,6 +232,16 @@ export class AreaBuilder {
     if (!bounds) return undefined;
     const at = this.layoutArea.path.findIndex((s) => s.p[0] >= bounds.min[0] && s.p[0] <= bounds.max[0] && s.p[2] >= bounds.min[2] && s.p[2] <= bounds.max[2]);
     return at > 0 ? at : undefined;
+  }
+  /**
+   * The first stop of the layout's path that lies nearer to the path's first point, seen from above, than the stop
+   * before it: where the walker backs up to. Nothing where the path never turns back.
+   */
+  stopBackedTo(): number | undefined {
+    const path = this.layoutArea.path;
+    const far = path.map((s) => Math.hypot(s.p[0] - path[0].p[0], s.p[2] - path[0].p[2]));
+    const at = far.findIndex((d, i) => i > 0 && d < far[i - 1]);
+    return at < 0 ? undefined : at;
   }
   /** A creature with a unit of its own, by its key in creatures. */
   creature(id: string): string {
