@@ -174,7 +174,7 @@ describe('the mist\'s pass', () => {
     expect(u.uLight.value.length).toBe(roomShafts.length);
     roomShafts.forEach((s, i) => {
       const b = beamOf(s, n.shaftSoft01);
-      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+      for (let k = 0; k < 3; k += 1) expect(u.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes * (n.shaftMistTimesByFire[s.name] ?? 1) / (4 * Math.PI), 12);
       expect(u.uFrom.value[i].toArray()).toEqual(b.from);
       expect(u.uAlong.value[i].toArray()).toEqual([...s.along]);
       expect(u.uHalf.value[i].toArray()).toEqual(b.face ? b.face.half : [-1, -1]);

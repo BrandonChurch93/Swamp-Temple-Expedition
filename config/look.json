@@ -141,6 +141,14 @@
           0.16
         ],
         "alongNote": "The build's starting number, set by the quality team at 1:51 AM MT, Dec 5, 2026, beside S09 (view flooded.test, rough takes F2 to F6 on the walk's room models): a warm beam from the hole in the roof at the upper left, slanting down to the right onto the water; it is tuned by measuring, and every change is logged. LOG 1:51 AM MT, Dec 5, 2026: laid (before it the hole's light fell by inside.shaftAlong with no tint of its own, and no beam stood in the room's air; with it, at take F6, the top third of the frame stands at 31.5 of 255 and its middle at 35.9, where S09 has 64.4 and 58.0: the room is still far darker than its picture). The way the beam's light travels: from the hole at (-1.0, 1.75, -37.6) down to the water's line near (1.2, -1.2, -37.0), read from world/layout.json."
+      },
+      "Hole in the roof of the log run": {
+        "along": [
+          0.406,
+          -0.862,
+          0.304
+        ],
+        "alongNote": "The build's starting number, set by the quality team at 7:43 AM MT, Dec 5, 2026 (the lead's note n2990 of that day, point 3: the log run a row of its own by place, toward S06: a dark passage with one shaft of light in haze); it is tuned by measuring beside S06 in the view logrun.test, and every change is logged. The way the log run's one shaft travels: down and to the right as the walker comes in (the layout's own note on the hole: it fans down and to the right across the logs), and a little toward him, so that it lands on the paving before the right wall and its edge is seen slantwise from the door; straight down, as with no row, the light stood as a flat veil across the passage. LOG 7:43 AM MT, Dec 5, 2026: no row -> this row. MEASURED at logrun.test, rough tier, 1280 wide, on a scratch tree of batch 37's log run (the near builder's second take of its stone is not in it), mean of 255 of the frame / the far end (the middle third, rows 200 to 480) / the floor / the brightest fiftieth / pixels at 235 or over: with no row 28.1 / 55.6 / 20.9 / 101.9 / 0 (seen: a pale flat veil straight down under the hole, white, no ray); S06 76.0 / 135.1 / 99.6 / 203.8 / 968. Trials with all four rows: along (0.35,-0.7,0.6), from 4 m, tint (6,4.3,2.4), mist 4: 83.7 / 198.4 / 222.8 / 239.9 / 25205, a solid gold wall and a burnt floor; along (0.3,-0.85,0.35), from 30 m, tint (2.4,1.8,1.1), mist 1.2: 31.9 / 71.8 / 37.1 / 135.0 / 0, no ray to the eye; along (0.3,-0.75,0.5), from 12 m, tint (3.2,2.7,1.9), mist 2.2: 45.0 / 122.7 / 83.9 / 194.9 / 29, a flat cream veil across the passage; along (0.55,-0.8,0.15), from 6 m, the same tint, mist 2.0: 37.4 / 109.8 / 33.3 / 180.0 / 5, one slanted beam with an edge, on the right wall and off the floor; along (0.5,-0.8,0.32), from 6 m, tint (3.4,2.8,1.9), mist 2.0: 41.0 / 118.2 / 53.6 / 187.7 / 15. The walls stay at 20.7 (left) and 25.9 (right) through every trial, where S06 has 55.2 and 46.7: no number of this row lifts them (the soft light of a room, inside.bounce01, is one number for all rooms)."
       }
     },
     "shaftHalfWidthM": 0.6,
@@ -160,6 +168,10 @@
       "Opening in the roof of the cell": {
         "fromM": 1.5,
         "fromMNote": "The build's starting number, set by the quality team at 1:07 AM MT, Dec 5, 2026, beside S11 (view sideroom.test; the lead's note n2700 of Dec 4, point 4: the room dark, one cold beam from the roof opening on the back wall and the skull); it is tuned by measuring, and every change is logged. How far behind the opening the beam's light starts."
+      },
+      "Hole in the roof of the log run": {
+        "fromM": 6,
+        "fromMNote": "The build's starting number, set by the quality team at 7:43 AM MT, Dec 5, 2026 (the lead's note n2990 of that day, point 3: the log run a row of its own by place, toward S06: a dark passage with one shaft of light in haze); it is tuned by measuring beside S06 in the view logrun.test, and every change is logged. How far behind the hole the light starts, m: near, so that its sides part below the hole as S06's rays fan, where the common length keeps a beam its width. LOG 7:43 AM MT, Dec 5, 2026: no row (the common inside.shaftFromM) -> 6. The measures stand in the note of inside.shaftAlongByFire for this hole."
       }
     },
     "shaftTintByFire": {
@@ -211,6 +223,14 @@
           3.0
         ],
         "tintNote": "The build's starting number, set by the quality team at 1:51 AM MT, Dec 5, 2026, beside S09 (view flooded.test, rough takes F2 to F6 on the walk's room models): a warm beam from the hole in the roof at the upper left, slanting down to the right onto the water; it is tuned by measuring, and every change is logged. LOG 1:51 AM MT, Dec 5, 2026: laid (before it the hole's light fell by inside.shaftAlong with no tint of its own, and no beam stood in the room's air; with it, at take F6, the top third of the frame stands at 31.5 of 255 and its middle at 35.9, where S09 has 64.4 and 58.0: the room is still far darker than its picture). What the openings' light is multiplied by in this beam: warm, more red than green than blue, as S09 has it."
+      },
+      "Hole in the roof of the log run": {
+        "tint": [
+          3.4,
+          2.8,
+          1.9
+        ],
+        "tintNote": "The build's starting number, set by the quality team at 7:43 AM MT, Dec 5, 2026 (the lead's note n2990 of that day, point 3: the log run a row of its own by place, toward S06: a dark passage with one shaft of light in haze); it is tuned by measuring beside S06 in the view logrun.test, and every change is logged. What the openings' light is multiplied by in this shaft: a pale gold, stronger than the group's own, as S06's rays are (its brightest fiftieth 223/204/185 of 255). LOG 7:43 AM MT, Dec 5, 2026: no row (1,1,1) -> (3.4,2.8,1.9). The measures stand in the note of inside.shaftAlongByFire for this hole."
       }
     },
     "shaftSoft01": 0.35,
@@ -247,6 +267,10 @@
       "Gap high in the right wall": {
         "times": 4.2,
         "timesNote": "The build's starting number, set by the quality team at 6:34 AM MT, Dec 5, 2026 (the lead's note n2940, points 4 and 6), with stills of the hall beside S07 (view roots.test, rough tier, 1280 by 720, scratch tree); it is tuned by measuring, and every change is logged. The sun's own beam through this gap keeps its light in the air while its light on the paving is lowered (`shaftTintByFire`, the same name, [6.0, 4.25, 2.4] from [12.8, 10.1, 7.6]): 4.2 times `shaftMistTimes`. MEASURED: the beam in the air (the brightest tenth of the frame's middle band, of 255) 178.4 (211, 188, 136), before 149.7 (177, 154, 119), S07 178.1 (201, 179, 154); the numbers of the trials stand in the tint's note."
+      },
+      "Hole in the roof of the log run": {
+        "times": 2.0,
+        "timesNote": "The build's starting number, set by the quality team at 7:43 AM MT, Dec 5, 2026 (the lead's note n2990 of that day, point 3: the log run a row of its own by place, toward S06: a dark passage with one shaft of light in haze); it is tuned by measuring beside S06 in the view logrun.test, and every change is logged. What inside.shaftMistTimes is multiplied by for this shaft: twice the light in the air, so that the shaft is seen in the passage's haze as a shaft and not only where it lands; four times made a solid wall of light. LOG 7:43 AM MT, Dec 5, 2026: no row (1) -> 2. The measures stand in the note of inside.shaftAlongByFire for this hole."
       }
     },
     "openSkyByArea": {
@@ -4442,6 +4466,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "orchid": {
+        "note": "Orchid: the blossoms of the small orchids that stand at the foot of the tree of the heart, pale pink on thin stems, as S12 has them left and right of the roots (the name is the lead's, note n3000 of Dec 5, 2026, point 3, for scenes_far_builder's made file of the orchids; their leaves and stems wear vine-leaf). Pale because they are pale and lit, never because they shine: nothing in it gives light by itself.",
+        "colour": [
+          0.66,
+          0.46,
+          0.42
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The petal's colour: a pale pink. MEASURED on S12 at 1280 wide, the pink parts of the three groups of blossoms at the foot of the tree, their lightest quarter of 255: 168/145/108 (left, in shade), 233/174/152 (right), 239/203/147 (in the low sun).",
+        "darkColour": [
+          0.4,
+          0.14,
+          0.18
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The colour in the petal's veins and toward its throat: a deeper pink. MEASURED on S12, the darkest quarter of the same parts: 139/117/83, 160/118/77, 169/120/72.",
+        "roughness01": 0.6,
+        "roughness01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How matte the petal is: a soft sheen, no mirror.",
+        "grainM": [
+          0.004,
+          0.03
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The veins' width and length, m: fine and long, along the petal.",
+        "furrow01": 0.5,
+        "furrow01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How much of the petal the veins' darker colour takes.",
+        "reliefM": 0.0005,
+        "reliefMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The depth of the veins, m: next to none; a petal is thin and smooth.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No seams.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No moss grows on a blossom.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No lichen.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Nothing in it gives light by itself: a blossom is pale because it is pale and lit, never because it shines.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No sheet is made for it; a sheet would be laid as it is.",
+        "through01": 0.4,
+        "through01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The share of the light that comes through the thin petal from behind: more than a mushroom's cap lets through, so that a blossom against the low sun is lit from within its edge.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The carried light falls on it as on any thing.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The file's red point colour marks no moss here.",
+        "rim01": 0.25,
+        "rim01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The soft pale edge a thin petal shows against the light.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Not clear: a petal is no glass.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Unused without lichen; the common size.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Unused without lichen.",
+        "wetGloss01": 0.3,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How much of the wet shine the file's green point colour may lay on it: dew, a little.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No second colour by the file's mark; the maker may ask for one for the blossom's throat."
       }
     },
     "mossMask01": 0.5,
