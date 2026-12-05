@@ -720,6 +720,96 @@ function picturedWatch(of: typeof world) {
 }
 const pictured = picturedWatch(world);
 /**
+ * The ticks of the looks that stand for an approved picture's view (the lead's note n3030 of Dec 5, 2026, 11:45 AM
+ * MT, point 3: "At a look that stands for an approved picture's view, hands and what they carry rest low; at most a
+ * tip shows at the frame's lower edge"): the ticks he stands at the place a picture was taken from, before his head
+ * is bent down as far as it goes, and the ticks at a stop at which what the picture of the place frames stands in
+ * the middle of his view, before his look up. With each: his head, both hands, whether the right one holds a thing,
+ * and whether his feet stand: the look that stands for the picture's view is the one he makes standing (`still`);
+ * the ticks of his walk up to the stop are kept beside it, for the pose his hand has without the lowering.
+ */
+const lowLooks: { tick: number; where: string; still: boolean; head: Pose; right: Pose; left: Pose; holds: boolean }[] = [];
+function lowSee(state: WorldState, where: string, still: boolean): void {
+  const w = state.walker;
+  const hands = state.slots[HANDS] as HandsSlot | undefined;
+  const copy = (pose: Pose): Pose => ({ p: [...pose.p] as Vec3, q: [...pose.q] as Pose['q'] });
+  lowLooks.push({ tick: state.tick, where, still, head: copy(w.head), right: copy(w.hands[pictured.right]), left: copy(w.hands[pictured.left]), holds: (hands?.hands[pictured.right].holds ?? null) !== null });
+}
+/** A hand's middle and the ends of its fingers. */
+function handEnds(hand: Pose): Vec3[] {
+  const reach = handsBuildOf(world).handSizeM[2] / 2;
+  const along = turnedBy([0, 0, -1], hand.q);
+  return [hand.p, [hand.p[0] + along[0] * reach, hand.p[1] + along[1] * reach, hand.p[2] + along[2] * reach]];
+}
+/**
+ * What the looks that stand for a picture's view hold against his hands, one line for each place: at no tick of
+ * such a look at which his feet stand does a hand of his (its middle, the ends of its fingers) or what the right one carries (the points of
+ * `toolPoints`) stand in his frame above the lowest tenth of the frame's height.
+ */
+function lowFaults(all: typeof lowLooks): string[] {
+  const out: string[] = [];
+  const rows = all.filter((row) => row.still);
+  if (rows.length === 0) out.push('no look of the take stands for a picture\'s view');
+  for (const where of [...new Set(rows.map((row) => row.where))]) {
+    const its = rows.filter((row) => row.where === where);
+    const high = its.filter((row) => [...handEnds(row.left), ...handEnds(row.right), ...(row.holds ? toolPoints(row.right) : [])].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+    if (high.length > 0) out.push(`at the look that stands for the picture's view ${where} a hand of his, or what it carries, stands in his frame above the lowest tenth of its height at ${high.length} of the ${its.length} ticks, first at tick ${high[0].tick}: it does not rest low`);
+  }
+  return out;
+}
+/**
+ * Every tick from the one at which the thing both of his hands carry is out of them (`carry.downs`) to a breath
+ * and a look after both hold it again: whether a hand holds a thing, his feet and his head (the lead's note n3030,
+ * point 1: "With empty hands he looks at the way he opened, a breath, then takes the disc up and walks at once.
+ * Nobody stands still holding a heavy stone").
+ */
+const afterCut: { tick: number; held: boolean; feet: Vec3; head: Pose }[] = [];
+function afterCutSee(state: WorldState): void {
+  const down = carry.downs[carry.downs.length - 1];
+  if (down === undefined || (down.to >= 0 && (state.tick - down.to) * world.tickSeconds > n.breathSeconds + n.lookSeconds[1])) return;
+  const hands = state.slots[HANDS] as HandsSlot | undefined;
+  const w = state.walker;
+  afterCut.push({ tick: state.tick, held: HAND_NAMES.some((name) => (hands?.hands[name].holds ?? null) !== null), feet: [...w.feet] as Vec3, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] } });
+}
+/** What the watch of the ticks after a cut measures for one time the thing lay down: the ticks, and the seconds. */
+function afterCutOf(one: (typeof carry.downs)[number], states: typeof carry.states, rows: typeof afterCut, dt: number) {
+  const first = states.filter((state) => state.tick <= one.from).pop()?.at;
+  // The cut's end: the first tick, while it lies, at which the table stands in another state than when it went down.
+  const cut = states.find((state) => state.tick > one.from && (one.to < 0 || state.tick <= one.to) && state.at !== first)?.tick ?? -1;
+  const lying = rows.filter((row) => row.tick >= cut && (one.to < 0 || row.tick < one.to));
+  // The tool is away from the first tick after the cut at which no hand holds a thing.
+  const away = cut < 0 ? -1 : lying.find((row) => !row.held)?.tick ?? -1;
+  const taken = rows.find((row) => row.tick === one.to);
+  // The way he opened: where his feet stand a breath after he took the thing up again, at the height of his eyes.
+  const on = rows.filter((row) => one.to >= 0 && row.tick > one.to && (row.tick - one.to) * dt <= n.breathSeconds).pop();
+  let look = 0;
+  let before: (typeof rows)[number] | undefined;
+  for (const row of rows) {
+    if (away >= 0 && on !== undefined && row.tick >= away && row.tick < one.to && before !== undefined && before.feet[0] === row.feet[0] && before.feet[2] === row.feet[2] && !row.held && inFrame(framed(world, row.head, [on.feet[0], row.head.p[1], on.feet[2]]), 1 / 2)) look += 1;
+    before = row;
+  }
+  const leaves = taken === undefined ? -1 : rows.find((row) => row.tick > one.to && Math.hypot(row.feet[0] - taken.feet[0], row.feet[2] - taken.feet[2]) > world.sources.config.walk.stepLengthM)?.tick ?? -1;
+  return { cut, away, look, leaves, toolSeconds: away < 0 ? Infinity : (away - cut) * dt, lookSeconds: look * dt, leaveSeconds: leaves < 0 ? Infinity : (leaves - one.to) * dt };
+}
+/**
+ * What is wrong after a cut for which he set down the thing both of his hands carry (n3030, point 1), in words, one
+ * time it lay down after the other: the tool is out of his hands within a breath (performer.build.breathSeconds) of
+ * the cut's end, so that he makes no stay with it in his hand; then, his feet still and both hands empty, the way he
+ * opened stands in the middle half of his frame for a longest look at the least (performer.build.lookSeconds); and
+ * once both hands hold the thing again his feet are a step (walk.stepLengthM) away within a breath: he walks at once.
+ */
+function afterCutFaults(downs: typeof carry.downs, states: typeof carry.states, rows: typeof afterCut, dt: number): string[] {
+  const out: string[] = [];
+  for (const one of downs.filter((d) => d.to >= 0)) {
+    const m = afterCutOf(one, states, rows, dt);
+    if (m.cut < 0) continue;
+    if (!(m.toolSeconds <= n.breathSeconds)) out.push(`after the cut that ends at tick ${m.cut}, with \`${one.thing}\` on the ground, a hand of his still holds a thing for ${m.toolSeconds.toFixed(2)} s: over a breath (${n.breathSeconds} s), so he stays with the tool in his hand`);
+    if (!(m.lookSeconds >= n.lookSeconds[1])) out.push(`after the cut that ends at tick ${m.cut} the way he opened stands in the middle of his frame, his feet still and both hands empty, for ${m.lookSeconds.toFixed(2)} s before he takes \`${one.thing}\` up at tick ${one.to}: under a longest look (${n.lookSeconds[1]} s)`);
+    if (!(m.leaveSeconds <= n.breathSeconds)) out.push(`with \`${one.thing}\` in both hands again at tick ${one.to} his feet are not a step away within a breath (${n.breathSeconds} s): he stands still holding it`);
+  }
+  return out;
+}
+/**
  * The way in, as world/layout.json has it: the points of the paths of the areas before the last, one after the
  * other, each with its stop's seconds; and the stops among them that are the foot of a climb down (the point lies a
  * step's length, walk.stepLengthM, or more below the point before it, and further below it than ahead of it: a climb,
@@ -959,6 +1049,8 @@ beforeAll(() => {
       }
     }
     pictured.see(was, state);
+    { const row = pictured.looks[pictured.looks.length - 1]; if (row !== undefined && row.tick === state.tick && !bentDown(row)) lowSee(state, `from the picture's place in \`${row.unit}\``, true); }
+    afterCutSee(state);
     footSee(was, state);
     websSee(state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
@@ -966,7 +1058,7 @@ beforeAll(() => {
       stop.byTicks += 1;
       const top = lookedUpAt(stop);
       if (top !== null && looksUpAt(state.walker.head, top)) { stop.lookTicks += 1; stop.upLast = state.tick; }
-      else if (top !== null && stop.lookTicks === 0) { const first = firstSeenAt(stop); if (first !== null && inFrame(framed(world, state.walker.head, first), 1 / 2)) stop.firstTicks += 1; }
+      else if (top !== null && stop.lookTicks === 0) { const first = firstSeenAt(stop); if (first !== null && inFrame(framed(world, state.walker.head, first), 1 / 2)) { stop.firstTicks += 1; lowSee(state, `at the stop [${stop.at.join(', ')}] of \`${stop.unit}\``, was.walker.feet[0] === state.walker.feet[0] && was.walker.feet[2] === state.walker.feet[2]); } }
     }
     if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
     if (lookBack.at !== null && inFrame(framed(world, state.walker.head, lookBack.at))) lookBack.ticks += 1;
@@ -1125,6 +1217,55 @@ describe('the first whole take', () => {
     const tall = roofFaults(pictured.places, pictured.under.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })));
     console.info(`the whole take, broken: ${tall.join('; ')}`);
     expect(tall.some((line) => line.includes('his eyes stand inside the solid') && pictured.places.some((place) => place.blocks.some((block) => line.includes(`"${block.name}"`))))).toBe(true);
+  });
+
+  it('rests his hands and what they carry low at every look that stands for an approved picture\'s view (the lead\'s note n3030 of Dec 5, 2026, 11:45 AM MT, point 3): at the ticks he stands where a picture was taken from, before his head is bent down as far as it goes, and at the ticks his feet stand at a stop with what the picture of the place frames in the middle of his view, no hand and no point of what the right one carries stands in his frame above the lowest tenth of its height', () => {
+    for (const where of [...new Set(lowLooks.map((row) => row.where))]) {
+      const its = lowLooks.filter((row) => row.where === where && row.still);
+      if (its.length === 0) continue;
+      const top = its.reduce((most, row) => Math.max(most, ...[...handEnds(row.left), ...handEnds(row.right), ...(row.holds ? toolPoints(row.right) : [])].map((at) => framed(world, row.head, at)).filter((f) => inFrame(f)).map((f) => f.y)), -Infinity);
+      console.log(`the look that stands for the picture's view ${where}: ${its.length} ticks (${its[0].tick} to ${its[its.length - 1].tick}), the right hand ${its.some((row) => row.holds) ? 'holds a thing' : 'holds nothing'}; the highest point of a hand or of what it carries in his frame stands at y ${Number.isFinite(top) ? top.toFixed(2) : 'none in the frame'} (-1 is the lower edge, -0.8 the top of its lowest tenth)`);
+    }
+    expect(new Set(lowLooks.filter((row) => row.still).map((row) => row.where)).size).toBeGreaterThan(1);
+    expect(lowLooks.some((row) => row.still && row.holds)).toBe(true);
+    expect(lowFaults(lowLooks)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand stands at the height it has without the lowering (performer.build.readCarryLowerM more) at the look from a picture\'s place is named, one who holds the tool at a stop as he held it on his walk up to it (at the tick of that walk at which it stood highest in his frame) is named, and a take without such a look is named', () => {
+    const up = n.readCarryLowerM;
+    const raised = lowFaults(lowLooks.map((row) => ({ ...row, right: { p: [row.right.p[0], row.right.p[1] + up, row.right.p[2]] as Vec3, q: row.right.q } })));
+    // As on his walk up: the right hand where it stood from his head, and turned as it was, at the tick of that walk at which what it carries stood highest in his frame.
+    const topOf = (row: (typeof lowLooks)[number]): number => Math.max(-Infinity, ...toolPoints(row.right).map((at) => framed(world, row.head, at)).filter((f) => inFrame(f)).map((f) => f.y));
+    const walked = lowFaults(lowLooks.map((row) => {
+      const before = lowLooks.filter((one) => one.where === row.where && !one.still && one.tick < row.tick).reduce<(typeof lowLooks)[number] | undefined>((best, one) => (best === undefined || topOf(one) > topOf(best) ? one : best), undefined);
+      return before === undefined || !row.still ? row : { ...row, right: { p: [0, 1, 2].map((i) => row.head.p[i] + before.right.p[i] - before.head.p[i]) as Vec3, q: before.right.q } };
+    }));
+    console.info(`the whole take, broken: ${raised.join('; ')}; ${walked.join('; ')}`);
+    expect(raised.some((line) => line.includes('it does not rest low') && line.includes('from the picture\'s place'))).toBe(true);
+    expect(walked.some((line) => line.includes('it does not rest low') && line.includes('at the stop ['))).toBe(true);
+    expect(lowFaults([])).toEqual(['no look of the take stands for a picture\'s view']);
+  });
+
+  it('makes no stay with the tool in his hand after a cut for which he set down the thing both of his hands carry (the lead\'s note n3030, point 1): the tool is out of his hands within performer.build.breathSeconds of the cut\'s end; then, his feet still and both hands empty, the way he opened stands in the middle half of his frame for a longest look at the least; and once both hands hold the thing again his feet are a step away within a breath', () => {
+    const dt = run.performer.dt;
+    for (const one of carry.downs.filter((d) => d.to >= 0)) {
+      const m = afterCutOf(one, carry.states, afterCut, dt);
+      console.log(`the whole take: \`${one.thing}\` on the ground from tick ${one.from}; the cut ends at tick ${m.cut}; no hand holds a thing from tick ${m.away} (${m.toolSeconds.toFixed(2)} s after it); the way he opened in the middle of his frame, feet still and hands empty, for ${m.lookSeconds.toFixed(2)} s; both hands hold it again at tick ${one.to} (${((one.to - m.cut) * dt).toFixed(2)} s after the cut's end); his feet a step away at tick ${m.leaves} (${m.leaveSeconds.toFixed(2)} s after that)`);
+    }
+    expect(carry.downs.filter((d) => d.to >= 0).length).toBeGreaterThan(0);
+    expect(afterCutFaults(carry.downs, carry.states, afterCut, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who keeps the tool in his hand until he takes the thing up is named for his stay and for the look he lacks, and one whose feet stand where he took it up is named for standing still with it', () => {
+    const dt = run.performer.dt;
+    const spans = carry.downs.filter((d) => d.to >= 0);
+    const inSpan = (tick: number): boolean => spans.some((d) => tick >= d.from && tick < d.to);
+    const armed = afterCutFaults(carry.downs, carry.states, afterCut.map((row) => (inSpan(row.tick) ? { ...row, held: true } : row)), dt);
+    const rooted = afterCutFaults(carry.downs, carry.states, afterCut.map((row) => { const d = spans.find((one) => row.tick > one.to && afterCut.some((r) => r.tick === one.to) && (row.tick - one.to) * dt <= n.breathSeconds + n.lookSeconds[1]); const at = d === undefined ? undefined : afterCut.find((r) => r.tick === d.to); return at === undefined ? row : { ...row, feet: at.feet }; }), dt);
+    console.info(`the whole take, broken: ${armed.join('; ')}; ${rooted.join('; ')}`);
+    expect(armed.some((line) => line.includes('so he stays with the tool in his hand'))).toBe(true);
+    expect(armed.some((line) => line.includes('under a longest look'))).toBe(true);
+    expect(rooted.some((line) => line.includes('he stands still holding it'))).toBe(true);
   });
 
   it('keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing (the gap named beside S11, the lead\'s note n2810, point 1): at the ticks he stands by that point, before his head is bent down as far as it goes, the hand, its middle and the ends of its fingers, is in his frame at no more than a tenth of them', () => {

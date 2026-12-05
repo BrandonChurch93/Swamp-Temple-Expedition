@@ -178,22 +178,32 @@ function viewFirst(p: Performer, r: Route): void {
   const lower = Math.min(Math.max(0, r.points[i][1] + cfg.walk.eyeHeightM - view.eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
   // With his head lowered his hands stand higher in his view: the hand at his right goes lower with it, as it does
   // while he reads (`lowTick`), so that it does not lie over the things the picture shows; until the act's stay ends.
+  // At every look that stands for a picture's view his hands and what they carry rest low (the lead's note n3030
+  // of Dec 5, 2026, 11:45 AM MT, point 3: "hands and what they carry rest low; at most a tip shows at the frame's
+  // lower edge"): where his head is not lowered the hand goes down for the look alone and comes up as it ends.
   const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
   if (p.flatTo(r.points[i]) > p.n.passWithinM) {
     p.walk([r.points[i]], { stop: true });
     p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
     p.duckM = Math.max(p.duckM, lower);
     r.roofBase = Math.max(r.roofBase, lower);
-    if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
     p.until(() => !p.walking, p.n.comeSeconds);
   }
   p.duckM = Math.max(p.duckM, lower);
   r.roofBase = Math.max(r.roofBase, lower);
-  if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  if (right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
   halt(p);
   p.gaze = view.to;
-  p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+  p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
   p.gaze = null;
+  if (!(lower > 0) && r.low !== null && r.low.until === null) r.low.until = p.state.tick;
+}
+
+/** The seconds the hand that is asked down (`Route.low`) still needs to come to its low rest; 0 where none is asked down. */
+function lowLeft(p: Performer, r: Route): number {
+  if (r.low === null || r.low.until !== null) return 0;
+  return Math.max(0, lanternLookOf(p).easeSeconds - (p.state.tick - r.low.from) * p.dt);
 }
 
 /**
@@ -516,6 +526,12 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   // What the words of the stop name is looked at for the stop's seconds, once, whatever he has stood by it already.
   const sight = r.looked[i] ? null : r.sights[i];
   if ((!coming && p.flatTo(at) > byM(p)) || (sight === null && r.stops[i] - stoodBy(p, r, i) <= 0)) return;
+  // Where his first look there is the picture's (`firsts`), his hands and what they carry rest low for it (the lead's
+  // note n3030, point 3): the hand at his right goes down as he comes to the stop, the blade hanging, and comes up
+  // again as his head goes up from the picture's look.
+  const framedFirst = sight !== null && r.firsts[i] !== null;
+  const rightHand = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (framedFirst && rightHand !== undefined && r.low === null) r.low = { hand: rightHand, from: p.state.tick, until: null };
   if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
   halt(p);
   // Where the picture of the place has his first look (n2610, point 1), the lantern stays at rest until his look up is
@@ -529,7 +545,8 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
       // First what the picture of the place frames (n2610, point 1): for a longest look (performer.build.lookSeconds)
       // once the head has come to it; then the head goes up. The lantern is at rest through both (n2650, point 3).
       p.gaze = first;
-      p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+      p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+      if (framedFirst && r.low !== null && r.low.until === null) r.low.until = p.state.tick;
     }
     p.gaze = sight;
     p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds);
@@ -737,7 +754,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[] }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -2244,6 +2261,30 @@ function toCutStand(c: Ctx): void {
   }
 }
 
+/**
+ * The thing of two hands that lies set down while this act is played and that the outline has him take up again
+ * right after it, with nothing but acts of the hands between (the tool put away): its id; null else. After such an
+ * act he does not stay with the tool in his hand and the thing on the ground (the lead's note n3030 of Dec 5, 2026,
+ * 11:45 AM MT, point 1: "With empty hands he looks at the way he opened, a breath, then takes the disc up and
+ * walks at once. Nobody stands still holding a heavy stone").
+ */
+function opensFor(p: Performer, ahead: readonly Input[]): string | null {
+  const then = ahead.find((a) => a.verb !== STOW && a.verb !== HOLD);
+  if (then === undefined || then.verb !== HAND_VERBS[3] || then.thing === undefined) return null;
+  const tool = p.world.table.tools.find((t) => t.id === then.thing);
+  return tool !== undefined && tool.hands > 1 && holders(p, then.thing).length === 0 ? then.thing : null;
+}
+
+/** With empty hands he looks along the way he opened, level, for one breath (performer.build.breathSeconds); his feet stand. */
+function breathAtTheWay(c: Ctx): void {
+  const { p, r } = c;
+  settle(p, r);
+  const on = r.points[r.next];
+  if (on !== undefined) p.gaze = [on[0], p.state.walker.head.p[1], on[2]];
+  p.wait(p.n.breathSeconds);
+  p.gaze = null;
+}
+
 /** Plays one act of the route. `done` says whether the table has it. */
 function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
   const { p, r } = c;
@@ -2271,7 +2312,13 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   if (act.verb === STOW) { stow(p, thing); return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
-  if (act.verb === HAND_VERBS[3]) { pickUp(p, thing); return; }
+  if (act.verb === HAND_VERBS[3]) {
+    // The way he opened, looked at with empty hands for a breath (performer.build.breathSeconds) before he takes up
+    // again what he set down to open it (the lead's note n3030, point 1; `opensFor`).
+    if (c.opened === thing) { c.opened = undefined; breathAtTheWay(c); }
+    pickUp(p, thing);
+    return;
+  }
   const found = shapesFor(p, act)[0];
   if (!found) { onward(p, r, done, run); return; }
   const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string; reachM?: number } } }>;
@@ -2351,7 +2398,11 @@ export function wholeRoute(p: Performer): Told {
       if (lasts !== null && p.until(done, 3)) { const on = c.r.points[c.r.next]; if (on) p.gaze = [on[0], p.state.walker.head.p[1], on[2]]; p.wait(lasts * p.dt); p.gaze = null; }
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
-      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
+      // Where a thing of two hands waits on the ground to be taken up again he does not stay here: the look at the
+      // way he opened comes with empty hands, before he takes it up (n3030, point 1; `opensFor`, `breathAtTheWay`).
+      const waits = opensFor(p, acts.slice(n + 1));
+      if (waits !== null) c.opened = waits;
+      else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
       if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
