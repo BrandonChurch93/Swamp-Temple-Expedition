@@ -35,14 +35,25 @@
    "sha256": "2566607a34e13b20a031320f3ff7fff28fcb98bb66d673aed6f5e5cba7590e27"
   },
   {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "file": "ferns-on-the-steps-of-the-temple-front.glb",
+   "materials": [
+    "fern"
+   ],
+   "triangles": 6448,
+   "bytes": 1123596,
+   "sha256": "bc85bd80cd199cf8d68b4fd28f28008b3173451028e118ce964bc768792f4de7"
+  },
+  {
    "part": "gate.forecourt-paving",
    "file": "forecourt-paving.glb",
    "materials": [
-    "causeway-paving"
+    "causeway-paving",
+    "leaf-litter"
    ],
-   "triangles": 6570,
-   "bytes": 408792,
-   "sha256": "a2c892d7c9061bb218263fe84c526749b711ac5e295240781fc41e2cfc9f50ee"
+   "triangles": 18926,
+   "bytes": 1431268,
+   "sha256": "24422804a821a0187770b984b487ec1a3ed71df2c3f688e5d6734271fe822449"
   },
   {
    "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
@@ -2105,6 +2116,18 @@
    "sha256": "7d61fcac4afc30355db8817ccf056a23dc6dd8593bdaa707052ab390631d17f1"
   },
   {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "file": "leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "leafy-door-vines",
+    "vine-leaf"
+   ],
+   "triangles": 26851,
+   "bytes": 1745092,
+   "sha256": "e85ec3529af64417a0391649a4d07bd0e6a3c61f1b40e5f51e5302cc776ae232"
+  },
+  {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
@@ -2112,19 +2135,20 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 10270,
-   "bytes": 583348,
-   "sha256": "7a6c42bd8756a192376707c5a5e44d8eaec6517425623035a61416f2c90f0c14"
+   "triangles": 10730,
+   "bytes": 615564,
+   "sha256": "ca954d47855f53fca998063fff47614b9267a19d80690b61367c2e76f4ffa73f"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
    "file": "sill-slabs-under-the-door.glb",
    "materials": [
-    "causeway-paving"
+    "causeway-paving",
+    "leaf-litter"
    ],
-   "triangles": 774,
-   "bytes": 50620,
-   "sha256": "612faaa5dbf05cded693f222d2410b5dd3254995653506790de012e93cbd4dc4"
+   "triangles": 1442,
+   "bytes": 108536,
+   "sha256": "94f19e816bbdcd942dc7ce7864d2fa5d4df6f4776f1b50d4dc8b6a14dfa4cf57"
   },
   {
    "part": "gate.temple-front-base-tier-left",
@@ -2239,8 +2263,46 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 69886,
+ "triangles": 116669,
  "dressing": [
+  {
+   "part": "gate.ferns-on-the-steps-of-the-temple-front",
+   "name": "Ferns on the steps of the temple front",
+   "at": "Temple front, base tier, left",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.3148,
+    -0.021,
+    -2.7699
+   ],
+   "max": [
+    4.6951,
+    5.6388,
+    1.6454
+   ]
+  },
+  {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "name": "Leafy vines and thin roots that hang over the left of the temple front",
+   "at": "Door lintel",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.0135,
+    0.0365,
+    -1.696
+   ],
+   "max": [
+    3.2461,
+    3.8279,
+    0.8653
+   ]
+  },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "name": "Roots and moss over the tiers of the temple front",
@@ -2251,13 +2313,13 @@
    ],
    "min": [
     -5.5,
-    -0.0043,
+    -0.0038,
     -2.7075
    ],
    "max": [
     5.4154,
     5.6538,
-    1.7952
+    2.8971
    ]
   }
  ],
@@ -2268,6 +2330,112 @@
    "Pocket for the round door"
   ],
   "paving": 106,
+  "litter": {
+   "pieces": 2616,
+   "leavesAtTheFeet": 0,
+   "twigs": 88,
+   "heaps": 25,
+   "leavesInHeaps": 1197,
+   "feet": []
+  },
+  "stepFerns": {
+   "ferns": 17,
+   "fronds": 166,
+   "notMade": 0,
+   "feet": [
+    [
+     -4.58,
+     1.08,
+     -0.285
+    ],
+    [
+     -4.939,
+     1.08,
+     -0.91
+    ],
+    [
+     -4.85,
+     1.08,
+     -0.149
+    ],
+    [
+     4.059,
+     1.08,
+     0.208
+    ],
+    [
+     4.258,
+     1.08,
+     -0.286
+    ],
+    [
+     -3.748,
+     2.33,
+     -1.017
+    ],
+    [
+     -4.054,
+     2.33,
+     -0.762
+    ],
+    [
+     2.389,
+     2.33,
+     -1.117
+    ],
+    [
+     -2.514,
+     3.73,
+     -1.528
+    ],
+    [
+     3.877,
+     3.73,
+     -1.656
+    ],
+    [
+     -2.587,
+     5.48,
+     -2.332
+    ],
+    [
+     2.213,
+     5.48,
+     -2.439
+    ],
+    [
+     -4.113,
+     -0.02,
+     0.855
+    ],
+    [
+     -4.619,
+     -0.02,
+     1.262
+    ],
+    [
+     -3.516,
+     -0.02,
+     1.215
+    ],
+    [
+     3.304,
+     -0.02,
+     0.998
+    ],
+    [
+     4.051,
+     -0.02,
+     0.754
+    ]
+   ]
+  },
+  "hungVines": {
+   "strands": 88,
+   "leaves": 1703,
+   "notMade": 0,
+   "longestM": 3.996
+  },
   "trees": [
    {
     "sides": 20,
@@ -2286,7 +2454,8 @@
    "forks": 22,
    "runOn": 12,
    "stout": 7,
-   "stoutLongestM": 7.49
+   "stoutLongestM": 7.32,
+   "stoutEnds": 17
   },
   "cutVines": {
    "strands": 27,
