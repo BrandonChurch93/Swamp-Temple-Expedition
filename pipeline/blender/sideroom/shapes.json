@@ -1,0 +1,424 @@
+{
+ "note": "The side room (area 7a), take 1: the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3 (\"the side room first: walls, floor and steps in cut stone, the slab with the journal, the bedroll, the skeleton, the lying lantern, as S11 frames them from the top of the steps\"). The stone is laid by the hall's script (pipeline/blender/roots/build.py), run for this unit by build.py beside this file, which adds the cell's things.",
+ "onlyNote": "No list: every solid of the area that the script can lay is laid (walls, floors, roofs, and by stone.faces the steps, the landing and the jambs). The water in the passage is not built.",
+ "stone": {
+  "note": "How a rough solid of the layout is laid up of blocks in the side room (area 7a). The numbers are the flooded room's of Dec 4, 2026 (pipeline/blender/flooded/shapes.json, which are the hall's), so that the stone is one stone through the temple, but for what is named here as the side room's own. Metres. A range is drawn from by the seed. The build's own starting numbers.",
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.35,
+    0.45
+   ],
+   "blockM": [
+    0.5,
+    0.9
+   ],
+   "note": "world/inventory.json, area 7a, Cell walls: \"blocks ESTIMATED 0.35 to 0.45 high, 0.5 to 0.9 long\"."
+  },
+  "vault": {
+   "material": "Wet wall block stone",
+   "acrossM": [
+    0.5,
+    0.7
+   ],
+   "blockM": [
+    0.6,
+    1.2
+   ],
+   "stepsPerCourse": 2,
+   "stepsNote": "S07's vault climbs in many small steps; each course of the layout is laid as this many, inside the course's own box."
+  },
+  "capstone": {
+   "material": "Wet wall block stone",
+   "blockM": [
+    0.5,
+    0.95
+   ]
+  },
+  "pier": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.4,
+    0.62
+   ],
+   "note": "A jamb is laid as a pier: one stone a course, seen from every side. No rings are cut here."
+  },
+  "floor": {
+   "material": "Wet wall block stone",
+   "jointM": [
+    0.006,
+    0.02
+   ],
+   "edgeM": [
+    0.008,
+    0.022
+   ],
+   "acrossM": [
+    0.6,
+    1
+   ],
+   "blockM": [
+    0.7,
+    1.2
+   ],
+   "proudM": [
+    -0.012,
+    0
+   ],
+   "leanM": 0.006,
+   "wearM": 0.006,
+   "note": "The cell's paving and the passage's. S11 shows broad worn flags."
+  },
+  "jointM": [
+   0.02,
+   0.05
+  ],
+  "jointNote": "The open joint between two blocks.",
+  "proudM": [
+   -0.04,
+   0.02
+  ],
+  "proudNote": "How far a block's face stands before or behind its neighbours'.",
+  "edgeM": [
+   0.015,
+   0.045
+  ],
+  "edgeNote": "The radius of a block's worn edge.",
+  "cellM": 0.4,
+  "cellNote": "The spacing of a face's points, for the wear.",
+  "wearM": 0.02,
+  "wearScaleM": 0.8,
+  "wearNote": "How far a face is worn in and out, and over what length.",
+  "chipM": 0.07,
+  "chipShare01": 0.3,
+  "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
+  "backM": 0.06,
+  "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
+  "behind": {
+   "masks": [
+    0,
+    1,
+    0
+   ],
+   "note": "What stands behind a solid's blocks (backM behind their faces) is the same stone, seen deep in the joints: it takes the stone's own material name and these masks of the look at every corner (red moss, green wet, blue how open the skin is): no moss, wet, shut. Until take 23 it had a working name of its own, 'core', which is no name of the kit; the lead ruled on Dec 3, 2026, 9:48 PM MT (note n2100, point 2) that it becomes wet-wall-block-stone. The bake's own starting numbers."
+  },
+  "sliverM": 0.08,
+  "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
+  "leanM": 0.02,
+  "leanNote": "How far a face leans in over its length: no face is true.",
+  "masks": {
+   "wornLine01": 0,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.3,
+   "faceUp01": 0.08,
+   "poolM": 1.3,
+   "poolTimes": 1.2,
+   "floorWet01": 0.15,
+   "wallLowWet01": 0.3,
+   "runM": 0.35,
+   "runLong": 9,
+   "run01": 0.25,
+   "shut01": 0.85,
+   "stainM": 1.1,
+   "stainLong": 2.5,
+   "stainFrom01": 0.25,
+   "stainWet01": 0.5,
+   "stainMoss01": 1
+  },
+  "masksNote": "The look's masks at every corner (red moss, green wet, blue open), as the hall writes them. The side room's own: far less wet than the hall (floorWet01, poolTimes, wallLowWet01, run01, stainWet01), for the inventory's \"dry stone with dust, moss and a damp stain\"; the stone keeps the kit's name wet-wall-block-stone, the only wall stone the look holds.",
+  "growth": {
+   "belowM": 2.4,
+   "perM": 1.5,
+   "radiusM": [
+    0.04,
+    0.1
+   ],
+   "bulge01": 0.55,
+   "sides": 5,
+   "floorPerM": 0,
+   "floorFromShare01": 0.5,
+   "wet01": 0.3,
+   "open01": 0.3,
+   "tileM": 1,
+   "note": "Cushions of moss in the joints near the floor, as the hall's (pipeline/blender/roots/shapes.json, stone.growth), fewer: the cell is dry (world/inventory.json, 7a: \"dry block stone with moss in the joints\"). tileM: the cushions' sheet lies in metres. floorPerM 0: no cushion is set on the paving, on a step or over a roof slab here."
+  },
+  "faces": [
+   {
+    "match": "^Side passage step up",
+    "as": "floor",
+    "thin": 1,
+    "away": -1,
+    "seen": [
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "courseM": null,
+    "note": "A step is one course of one or two stones: its tread and its riser toward the flooded room are seen."
+   },
+   {
+    "match": "^Side passage landing",
+    "thin": 1,
+    "away": -1,
+    "note": "The landing is deeper than it is long: its face is its top."
+   },
+   {
+    "match": "^Side passage wall, south",
+    "thin": 2,
+    "away": -1,
+    "note": "Its middle lies on the area's middle line: the side that looks away is named."
+   },
+   {
+    "match": "^Side passage wall, north",
+    "thin": 2,
+    "away": 1
+   },
+   {
+    "match": "passage roof|^Cell roof",
+    "as": "floor",
+    "thin": 1,
+    "away": 1,
+    "of": {
+     "acrossM": [
+      0.7,
+      1
+     ],
+     "blockM": [
+      0.8,
+      1.3
+     ],
+     "proudM": [
+      -0.03,
+      0
+     ],
+     "jointM": [
+      0.015,
+      0.04
+     ],
+     "edgeM": [
+      0.015,
+      0.04
+     ],
+     "leanM": 0.012,
+     "wearM": 0.015
+    },
+    "note": "A flat roof of slabs, seen from below."
+   },
+   {
+    "match": "^Jamb",
+    "as": "pillar",
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "note": "A jamb stands free at the cell's mouth: its four sides are seen, and its top under the roof."
+   }
+  ],
+  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds."
+ },
+ "things": {
+  "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
+  "slab": {
+   "thing": "Raised slab",
+   "material": "Wet wall block stone",
+   "of": {
+    "edgeM": [
+     0.02,
+     0.035
+    ],
+    "leanM": 0.008,
+    "wearM": 0.012,
+    "chipShare01": 0.5
+   },
+   "note": "One worn stone, seen from above and from its four sides."
+  },
+  "lantern": {
+   "thing": "Rusted lantern on its side",
+   "tin": "Rusted tin",
+   "glass": "Lantern glass",
+   "sides": 16,
+   "roughSides": 8,
+   "profile": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.47
+    ],
+    [
+     0.06,
+     0.47
+    ],
+    [
+     0.1,
+     0.4
+    ],
+    [
+     0.16,
+     0.4
+    ],
+    [
+     0.2,
+     0.3
+    ]
+   ],
+   "glassProfile": [
+    [
+     0.2,
+     0.28
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.42,
+     0.43
+    ],
+    [
+     0.54,
+     0.38
+    ],
+    [
+     0.62,
+     0.27
+    ]
+   ],
+   "capProfile": [
+    [
+     0.62,
+     0.3
+    ],
+    [
+     0.66,
+     0.38
+    ],
+    [
+     0.72,
+     0.38
+    ],
+    [
+     0.76,
+     0.24
+    ],
+    [
+     0.88,
+     0.2
+    ],
+    [
+     0.9,
+     0.26
+    ],
+    [
+     0.96,
+     0.26
+    ],
+    [
+     1,
+     0.12
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "wires": 4,
+   "wireR01": 0.035,
+   "wireOut01": 0.47,
+   "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap."
+  },
+  "tins": {
+   "thing": "Cans, mug and candle stub",
+   "sides": 16,
+   "roughSides": 8,
+   "cans": [
+    {
+     "at": [
+      0.25,
+      0.8
+     ],
+     "r": 0.04,
+     "h": 0.112,
+     "lidOpenDeg": 55,
+     "material": "Lantern tin"
+    },
+    {
+     "at": [
+      0.5,
+      0.18
+     ],
+     "r": 0.043,
+     "h": 0.118,
+     "lidOpenDeg": 0,
+     "material": "Rusted tin"
+    }
+   ],
+   "mug": {
+    "at": [
+     0.42,
+     0.52
+    ],
+    "r": 0.042,
+    "h": 0.09,
+    "wallM": 0.004,
+    "handleR": 0.006,
+    "handleOutM": 0.03,
+    "material": "Lantern tin"
+   },
+   "note": "Two standing cans (the far one with its lid bent up) and the tin mug with its handle, each at a share of the box's floor (x, z), with its radius and height in metres and the kit's surface name. The candle stub is not built: the look holds no wax."
+  }
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "cellM": 0.8
+  },
+  "film": {
+   "cellM": 0.3
+  }
+ },
+ "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets), as the hall's: the same things in the same places; the smaller set cuts a stone's faces coarser."
+}
