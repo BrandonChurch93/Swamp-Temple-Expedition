@@ -15,7 +15,7 @@ import type { ToolPlace, ToolRow } from '../walk/types.ts';
 import { readLook } from '../world/look.ts';
 import { sheetsOf } from '../world/maps.ts';
 import { surfaceMaterial, surfaceNames } from '../world/surfaces.ts';
-import { bladePose, hasFile, lightPose, sheathPose, thingBox, thingFile, thingMaterials, thingRing, type BuiltThing } from './built.ts';
+import { beltHookPose, bladePose, hangRiseM, hasFile, lightPose, sheathPose, thingBox, thingFile, thingMaterials, thingRing, type BuiltThing } from './built.ts';
 import { drawing, partOf } from './draw.ts';
 import { HANDS, buildOf } from './numbers.ts';
 import { bodyOf, foundPose, gripPoint, isRound, kindOf, postHook, ridePoint, ridePose, sizeOf, topOfThing, type PostHook } from './places.ts';
@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; rollHighM?: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -265,8 +265,11 @@ describe('the built things the hands hold', () => {
         if (tool === lantern) {
           expect(drawn.file).toBe(thingFile(w.world, 'light'));
           expect(drawn.pose).toEqual(lightPose(w.world, thing.pose));
-          // Its top is the point a hand closes on, and the top the walk reckons; it stands upright as the thing does.
-          expect(drawn.pose.p).toEqual(gripPoint(w.world, tool, thing.pose));
+          // Its top is the point a hand closes on, and the top the walk reckons; it stands upright as the thing does. Where it hangs
+          // on the post's hook as it was found, a hand closes on the place it hangs by, the rise of its bail over its top (./places.ts, gripPoint).
+          const closesOn = gripPoint(w.world, tool, thing.pose);
+          expect([closesOn[0], closesOn[2]]).toEqual([drawn.pose.p[0], drawn.pose.p[2]]);
+          if (place === 'found') expect(closesOn[1]).toBeCloseTo(drawn.pose.p[1] + hangRiseM(), 9); else expect(closesOn[1]).toBe(drawn.pose.p[1]);
           expect(drawn.pose.p[1]).toBeCloseTo(topOfThing(w.world, tool, thing.pose), 9);
           expect(drawn.pose.q).toEqual(thing.pose.q);
           if (place === 'down') expect(Math.min(...cornersAt('light', drawn.pose).map((c) => c[1]))).toBeCloseTo(floorAt(w.world.ground, thing.pose.p[0], thing.pose.p[2]) ?? slot.body.feet[1], 3);
@@ -374,12 +377,20 @@ describe('the built things the hands hold', () => {
     }
     expect(belt.max[1] - belt.min[1]).toBeGreaterThan(n.beltHookM[1] * 0.9);
     expect(belt.max[0] - belt.min[0]).toBeGreaterThan(n.beltHookM[0] / 2);
-    // Where the lantern rides, the top of its ring stands inside the hook's box, between the hook's lowest point and its top.
+    // Where the lantern rides, the top of its ring stands inside the hook's box, between the hook's lowest point and its top:
+    // the hook is drawn over the riding place by the rise of the lantern's bail, and the lantern's body keeps its place
+    // (the lead's note n3030 of Dec 5, 2026, point 2).
     const body = bodyOf(w.state.walker);
     const ride = ridePoint(w.world, light, body) as Vec3;
     const riding = lightPose(w.world, ridePose(w.world, light, body) as Pose);
-    expect(riding.p[1] + ringTop).toBeGreaterThan(ride[1] + belt.min[1]);
-    expect(riding.p[1] + ringTop).toBeLessThan(ride[1] + belt.max[1]);
+    const beltAt = beltHookPose(ride, body.yawDeg);
+    expect(beltAt.p).toEqual([ride[0], ride[1] + hangRiseM(), ride[2]]);
+    expect(riding.p[1]).toBeCloseTo(ride[1] - n.beltHookM[1] / 2, 9);
+    expect(riding.p[1] + ringTop).toBeGreaterThan(beltAt.p[1] + belt.min[1]);
+    expect(riding.p[1] + ringTop).toBeLessThan(beltAt.p[1] + belt.max[1]);
+    // The bail's rise is what its eye stands over where the ring alone stood: the ring's top stood less than its own breadth over the lantern's top.
+    expect(ringTop - hangRiseM()).toBeGreaterThan(0);
+    expect(ringTop - hangRiseM()).toBeLessThan(ring.outerM);
 
     // The post's hook (the lead's note n2560, point 2, Dec 4, 2026): a short stout forged hook lying flat down the
     // post's face, an eye with a nail at its top, its foot bent out and up; the lantern hangs in its crook, as
@@ -444,7 +455,7 @@ describe('the built things the hands hold', () => {
     expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
     // Each hook is drawn at its box's place: the belt's at the riding place when the lantern rides or is in a hand, the post's at the place of ./places.ts.
     const list = drawing.draw(placed(w, light, 'rides'), 0, w.world);
-    expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), { p: ride, q: quatOfYaw(body.yawDeg) }]]);
+    expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), beltAt]]);
     expect(modelsOf(list, partOf('postHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'postHook'), { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }]]);
     expect(faultsOf(list, units)).toEqual([]);
   });
@@ -559,7 +570,12 @@ describe('the built things the hands hold', () => {
       expect(Math.max(...points.filter((p) => out(p) < carved.bodyRadiusM / 10).map((p) => p[1]))).toBeCloseTo(size[1] / 2, 4);
       expect(carved.faceM).toBeLessThan(size[1] / 2);
       const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < Math.min(carved.bodyRadiusM * 0.85, carved.lugFromM));
-      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + 1e-5);
+      // The rolls: round bands that stand over the face between the grooves, no higher than the record says and under the lugs' tops.
+      const rollHighM = carved.rollHighM ?? 0;
+      expect(rollHighM).toBeGreaterThanOrEqual(0);
+      expect(rollHighM).toBeLessThan(carved.lugHighM);
+      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + rollHighM + 1e-5);
+      if (rollHighM > 0) expect(Math.max(...face.map((p) => p[1]))).toBeGreaterThan(carved.faceM + rollHighM / 2);
       // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own, told
       // apart by half the angle from one pit to the next.
       expect(carved.rings).toBeGreaterThan(0);

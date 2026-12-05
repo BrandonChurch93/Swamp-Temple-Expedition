@@ -12,7 +12,8 @@ import type { ToolRow } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, fadeTicksOf, letterHeightOf, type HandName } from './numbers.ts';
-import { apart, foundPose, gripPoint, sizeOf, solidOf, topOfThing } from './places.ts';
+import { hangRiseM } from './built.ts';
+import { apart, foundPose, gripPoint, kindOf, sizeOf, solidOf, topOfThing } from './places.ts';
 import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsMade, wordsMadeTimes, wordsOf, type FarWords, type Message } from './messages.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import { before, foundRound, insideSolid, readPlace } from './sight.ts';
@@ -93,12 +94,13 @@ describe('the words that tell the walker to take a thing', () => {
       expect(m.text).toBe(item.take);
       expect(m.showing).toBe(true);
       // Beside its thing and never above it (the lead's ruling of 4:31 AM MT): at the height where a hand takes
-      // it, its near end hands.build.wordsBesideM clear of the thing.
+      // it, its near end hands.build.wordsBesideM clear of the thing. The lantern on its hook is taken by the eye
+      // of its bail, the bail's rise over the top the walk reckons: the top of the thing as it is drawn.
       const at = m.at as Vec3;
       const takenAt = gripPoint(w.world, tool, pose);
       expect(m.floats).toBe('beside');
       expect(at[1]).toBe(takenAt[1]);
-      expect(at[1]).toBeLessThanOrEqual(topOfThing(w.world, tool, pose));
+      expect(at[1]).toBeLessThanOrEqual(topOfThing(w.world, tool, pose) + (kindOf(w.world, tool.id) === 'light' ? hangRiseM() : 0));
       expect(Math.hypot(at[0] - takenAt[0], at[2] - takenAt[2])).toBeCloseTo(foundRound(w.world, tool).radiusM + buildOf(w.world).wordsBesideM + lineLengthM(w.world, m.text) / 2, 9);
     }
     // The things found later on the way get no words to take them.

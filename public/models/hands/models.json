@@ -47,7 +47,7 @@
     "lantern-flame"
    ],
    "triangles": 49576,
-   "bytes": 2580900
+   "bytes": 2581516
   },
   {
    "thing": "beltHook",
@@ -84,7 +84,7 @@
     "disc-stone-pitted-grey"
    ],
    "triangles": 49916,
-   "bytes": 2075840
+   "bytes": 2092192
   },
   {
    "thing": "idol",
@@ -96,7 +96,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 6464,
-   "bytes": 368744
+   "bytes": 362920
   }
  ],
  "maps": {
@@ -140,7 +140,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65393
+    "colour": 65337
    },
    "wornBy": [
     "machete",
@@ -176,7 +176,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 802356
+    "colour": 801098
    },
    "wornBy": [
     "lantern"
@@ -187,7 +187,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17430
+    "colour": 17400
    },
    "wornBy": [
     "lantern"
@@ -198,7 +198,7 @@
    "colour": "disc-stone-pitted-grey.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 485112
+    "colour": 465095
    },
    "wornBy": [
     "disc"
@@ -210,7 +210,7 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 1252835
+    "colour": 880478
    },
    "wornBy": [
     "idol"
@@ -262,7 +262,7 @@
     "colour": "disc-stone-pitted-grey.colour.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 485112
+     "colour": 465095
     },
     "of": "disc"
    }
@@ -272,7 +272,7 @@
     "colour": "idol-stone-mottled-green.colour.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1252835
+     "colour": 880478
     },
     "of": "idol"
    }

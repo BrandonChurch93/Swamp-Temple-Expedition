@@ -9,7 +9,7 @@ import { floorAt, stillInputs } from '../walk/state.ts';
 import { actsFrom, step } from '../walk/step.ts';
 import { allActs, allStates } from '../walk/table.ts';
 import type { Input, ToolPlace, ToolRow, Walker } from '../walk/types.ts';
-import { thingFile } from './built.ts';
+import { hangRiseM, thingFile } from './built.ts';
 import { drawing, partOf } from './draw.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, bodyOf, foundPose, gripPoint, kindOf, postHook, ridePoint, ridePose, sizeOf, solidOf, type PostHook } from './places.ts';
@@ -56,10 +56,11 @@ describe('where each thing of the hands is', () => {
         expect(tip).toBeLessThan(top);
         expect(pose.p[1]).toBeGreaterThan(top);
       } else {
-        // The lantern hangs outside the post, its top hands.build.postHookBelowTopM below the post's top, toward the path.
+        // The lantern hangs outside the post, toward the path: the place it hangs by hands.build.postHookBelowTopM below the post's top, its own top under that by the rise of its bail.
         const out = Math.hypot(pose.p[0] - post.centre[0], pose.p[2] - post.centre[2]);
         expect(out).toBeCloseTo(Math.max(post.size[0], post.size[2]) / 2 + n.postHookOutM, 9);
-        expect(pose.p[1] + n.lanternBodyM[1] / 2).toBeCloseTo(top - n.postHookBelowTopM, 9);
+        expect(pose.p[1] + n.lanternBodyM[1] / 2 + hangRiseM()).toBeCloseTo(top - n.postHookBelowTopM, 9);
+        expect(gripPoint(w.world, tool, pose)[1]).toBeCloseTo(top - n.postHookBelowTopM, 9);
         const near = (area?.path ?? []).map((x) => x.p).sort((a, b) => Math.hypot(a[0] - post.centre[0], a[2] - post.centre[2]) - Math.hypot(b[0] - post.centre[0], b[2] - post.centre[2]))[0];
         expect(Math.hypot(near[0] - pose.p[0], near[2] - pose.p[2])).toBeLessThan(Math.hypot(near[0] - post.centre[0], near[2] - post.centre[2]));
       }
