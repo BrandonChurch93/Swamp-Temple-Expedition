@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:10 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:13 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:13 AM MT, Dec 5: the alligator's neck and jowl, takes 11 and 12 (the newest on the bake branch at the limit)
+
+**Take 11** (bake `d014c399`, on take 10). The plates of the back begin nearer the skull (`scutes.from01` 0.225 for 0.255) and the small plates at the neck and the hips stand larger (`smallest01` 0.65 for 0.4). The dip behind the head is filled by plates and the skin is not raised, so the float stays. MEASURED: the head pitched 17.61 degrees, the trunk 7.46; six points of the back's plates 12 mm over the water (10 mm before).
+
+**Take 12** (bake `67bbb7ff`, on take 11). The jowl under the corner of the mouth heavier and begun further forward (`jaw.jowl.from01` 0.5 for 0.62, `deep01` 1.7 for 1.1, `out01` 0.42 for 0.28). MEASURED: the float as on take 11; the jaw wholly under the water.
+
+Seen beside T-F (clay, take 12): the plates run up to the skull and the head reads joined to the back; the lip waves; few, uneven teeth; a fuller pouch under the mouth's corner. The three largest gaps of the head: (1) the head is still light and wedge-like in front of the eye, where the sheet's snout is deep and nearly even to the nose; (2) the first plates stand as a step right behind the eye, where the sheet has a short bare neck with a few round knobs; (3) a pale eye under a brow that stands as a lump, where the sheet has a dark eye under a low ridge. All of takes 6 to 12 are working takes on the bake branch; none is on the rig. A lay needs the body's near and heavy tests and a four of its own.
 
 ## 5:10 AM MT, Dec 5: the alligator's head, take 10 (the newest on the bake branch at the limit)
 
