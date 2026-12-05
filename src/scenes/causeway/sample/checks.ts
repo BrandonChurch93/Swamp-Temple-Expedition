@@ -867,6 +867,74 @@ export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, skins: readon
 }
 
 /**
+ * How near the skins of a posed model (the material names given) come to the boxes of other things, each box
+ * turned as the layout turns it: the least distance from any point of those skins to any of the boxes, in
+ * metres (0 where a point lies inside one), the name of that box, the point and the box's nearest point to it.
+ * The measure of `measure_fallen.py` and `cover_fallen.py` (the gap), on the thing as the scene poses it.
+ */
+export function posedApart(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], others: readonly LayoutSolid[]): { leastM: number; nearest: string; from: [number, number, number]; to: [number, number, number] } {
+  const glb = readGlb(bytes);
+  let best = { leastM: Infinity, nearest: '', from: [0, 0, 0] as [number, number, number], to: [0, 0, 0] as [number, number, number] };
+  const boxes = others.filter((s) => s.size !== undefined).map((s) => {
+    const a = (-(s.turn_y_deg ?? 0) * Math.PI) / 180;
+    return { s, cos: Math.cos(a), sin: Math.sin(a), half: [s.size![0] / 2, s.size![1] / 2, s.size![2] / 2] };
+  });
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        const w = turnedAs(thing.pose.q, point);
+        const at: [number, number, number] = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        for (const b of boxes) {
+          const d = [at[0] - b.s.centre[0], at[1] - b.s.centre[1], at[2] - b.s.centre[2]];
+          const own = [b.cos * d[0] + b.sin * d[2], d[1], -b.sin * d[0] + b.cos * d[2]];  // the point in the box's own axes: turned back about y
+          const held = own.map((v, i) => Math.min(b.half[i], Math.max(-b.half[i], v)));  // the box's nearest point to it, in the box's own axes
+          const off = Math.hypot(own[0] - held[0], own[1] - held[1], own[2] - held[2]);
+          if (off < best.leastM) {
+            best = { leastM: off, nearest: b.s.name, from: at, to: [b.s.centre[0] + b.cos * held[0] - b.sin * held[2], b.s.centre[1] + held[1], b.s.centre[2] + b.sin * held[0] + b.cos * held[2]] };
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/** The bounds a fallen head's place and turn keep, from the data file: see `apartFaults`. */
+export interface ApartLimits {
+  /** The least distance the skins keep from the box of every other thing, in metres (`fallenApartM`). */
+  apartM: number;
+  /** The furthest the middle of the head's height may stand from the middle of its box, seen from above, in metres (`fallenReachM`). */
+  reachM: number;
+  /** How far the head's middle stands from its box's middle along x and z, in metres (the pose's `outXM`, `outZM`). */
+  outXM: number;
+  outZM: number;
+  /** The data's turn about the upright beyond the layout's, the furthest the scan tries it to either side and the scan's step, in degrees (`fallenTurnDeg`, `fallenTurnMostDeg`, `fallenTurnStepDeg`). */
+  turnDeg: number;
+  turnMostDeg: number;
+  turnStepDeg: number;
+}
+
+/**
+ * What is wrong with where a fallen head lies and how it is turned, against the bounds of the data file (the
+ * lead's note n2870 of Dec 5, 2026, point 5: a test for the turn's bounds follows the look; take 7 turned the
+ * left head to within 0.010 m of a plinth's box and only the script, run by hand, showed it). Nothing where its
+ * skins keep `apartM` from the box of every other thing; the middle of its height stands no further than
+ * `reachM` from the middle of its own box, seen from above; and its turn beyond the layout's is one the scan
+ * tries: no further than `turnMostDeg` to either side, a whole count of `turnStepDeg`.
+ */
+export function apartFaults(apart: { leastM: number; nearest: string }, limits: ApartLimits): string[] {
+  const faults: string[] = [];
+  if (!(apart.leastM >= limits.apartM)) faults.push(`the head comes within ${apart.leastM.toFixed(3)} m of the box of "${apart.nearest}": the data keeps it ${limits.apartM} m off every other thing's box.`);
+  const off = Math.hypot(limits.outXM, limits.outZM);
+  if (off > limits.reachM + 1e-9) faults.push(`the middle of the head stands ${off.toFixed(3)} m from the middle of its box, seen from above: the data's reach is ${limits.reachM} m.`);
+  if (Math.abs(limits.turnDeg) > limits.turnMostDeg) faults.push(`the head is turned ${limits.turnDeg} degrees beyond the layout's turn: the scan tries ${limits.turnMostDeg} to either side at most.`);
+  const steps = limits.turnDeg / limits.turnStepDeg;
+  if (Math.abs(steps - Math.round(steps)) > 1e-9) faults.push(`the head's turn of ${limits.turnDeg} degrees is no whole count of the scan's step of ${limits.turnStepDeg}: the scan did not set it.`);
+  return faults;
+}
+
+/**
  * What is wrong with a fallen head as a thing to draw against the layout's thing (the lead's note n2570 of Dec 4,
  * 2026, ASK 2: it may rise and tilt out of its box as a dressed shape while the walker's path stays clear):
  * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the
