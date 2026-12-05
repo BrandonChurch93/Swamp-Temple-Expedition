@@ -1,8 +1,40 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2710
+# Report of look_builder: the rounds of the lead's notes n2480 to n2730
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 10:46:48 PM MT, Dec 4, 2026 (the clock): the round of the notes n2720 and n2730
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 11:57 PM MT, Dec 4 (n2710).
+
+### The heads
+
+- MEASURED: `379f9779` (the seven rows) had its four started alone at 10:01:36 PM MT. That run is VOID, not a result of the code: tsc 0, build 0, determinism PASS (take hash 03a35478...dd81), then the test step stood with 21 files at "(0 test)" and wrote no end: the disk was full. The cause is mine (slip 52 below).
+- MEASURED: `fce4bf23` and `379f9779` both turn `tests/hands/reading.test.mjs` red on batch 34's tree (442cfb2b). Neither is named to tools_builder (n2730, point 3).
+
+### The words over the air (n2730)
+
+- MEASURED, on a scratch tree of batch 34's 442cfb2b with `379f9779` laid in (never pushed), `npx vitest run --maxWorkers=1 tests/hands/reading.test.mjs`, alone, the case `machete.dropped.far`: BEFORE: letters 0.7534 against 0.1575 round them (ground 0.3121): 3.872 to 1, red against 4.5.
+- Mend 1, in `src/world/over-air.ts`, `air.ts`, `outside.ts`: the look's two passes of the air lay no air where the drawer runs them once more over a line of the words alone (a share `uAir`: 1 with the sample's own depth, 0 with a line's). MEASURED with this alone: letters 0.7534 against 0.1554 (ground 0.3121): 3.911 to 1, still red. So the air laid over the line was not the main cause.
+- The main cause, MEASURED from the same numbers: the words' soft shadow is laid by the drawer as a share of about a half of what lies under it, and under it stood the landing's mist by place at 0.312. For 4.5 the dark must be 0.128 or under.
+- Mend 2, in `config/look.json`: `fog.byArea` row "1" `skyScatter` 0.4 -> 0.28 (LOG in its note). MEASURED with both mends: `machete.dropped.far` letters 0.7530 against 0.1189 (ground 0.2215): 4.755 to 1; `lantern.dropped.far` 0.7530 against 0.1209: 4.698 to 1; the whole file green (1 passed, 219 s).
+- MEASURED: mend 1 moves no byte of a view without words: `landing.test` and `roots.test`, rough tier, 1280x720, with and without it: the same sha256 each.
+- MEASURED: the landing's picture loses mist by mend 2. `landing.test`, rough, on the batch's tree: top third 102.7 of 255 before, 92.4 after, S01 140.4; left quarter of the upper two thirds 81.8 before, 70.1 after, S01 122.2. So n2730's "the landing's mist keeps its look in the landing's picture" is NOT met in full by a mend on my side alone: named to the lead.
+- STATED, said to engine_builder in one line at 10:38 PM MT (n2730, point 4), nothing of its files changed: with a deeper shadow over a bright ground (its `engine.wordsStrongerShadow*`) the row could go back to 0.4.
+- Two lines that differ, both named: `src/core/look-hook.ts` and the engine's test in `tests/core/page.test.mjs` ("a line of words takes the air of its own place"; the lead's ruling of Dec 3, 2026, 1:09 PM MT) and n2730, point 2 ("The words in the world and their shadow stand over the air"). Taken: n2730, the newer.
+- `tests/world/over-air.test.ts` (2 tests). Broken copies, each fails: a share that is always 1; the fog marching whatever the run; the room's mist marching whatever the run.
+
+### Not begun in this round
+
+- The heart's moss over the lower half and the rays with `inside.openSkyByArea.<id>.crownShade01` (named by n2720; not built, so "the same bytes without the key" is not measured); the webs' sheet beside S07 (n2720, point 2); the side room's light beside S11 (n2700, point 4).
+
+### Slips of this round
+
+- Slip 50: after the memory cut at about 10:01 PM MT the brief was read again after steps (a commit, a push, the four's start, four messages), and not whole (lines 1 to 62 and 1915 to the end; the file no longer fits whole between two cuts).
+- Slip 51: while the four ran alone I read a model's vertex colours and the layout by code and opened the key S11 as a small copy: light, but beside a deciding run (n2100 b).
+- Slip 52: a `git fetch` at 10:28 PM MT beside the deciding run filled the disk and voided the four on `379f9779`.
+- Slip 53: after the memory cut at about 10:37 PM MT the brief was read again after steps (a trial of the hands' test, one line to engine_builder), and not whole (lines 1 to 62 and 1915 to the end).
 
 ## Written anew at 10:01:00 PM MT, Dec 4, 2026 (the clock): the round of the notes n2680, n2700 and n2710
 

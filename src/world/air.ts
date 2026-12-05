@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
+import { airOfTheRun } from './over-air.ts';
 import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
 
@@ -132,6 +133,7 @@ precision highp float;
 precision highp sampler3D;
 uniform sampler2D tColor;
 uniform sampler2D tDepth;
+uniform float uAir;
 uniform sampler3D tNoise;
 uniform mat4 uInvViewProj;
 uniform vec3 uCamPos;
@@ -166,6 +168,11 @@ ${BEAM_SHARE}
 void main() {
   ivec2 px = ivec2(gl_FragCoord.xy);
   vec3 col = texelFetch(tColor, px, 0).rgb;
+  if (uAir < 0.5) {
+    // A line of the words that float, drawn alone: it stands over the air (airOfTheRun, ./over-air.ts).
+    outColor = vec4(col * uWeight, uWeight);
+    return;
+  }
   float depth = texelFetch(tDepth, px, 0).r;
   vec2 ndc = gl_FragCoord.xy / uResolution * 2.0 - 1.0;
   vec4 wp = uInvViewProj * vec4(ndc, depth * 2.0 - 1.0, 1.0);
@@ -384,6 +391,7 @@ export class InsideAir {
       // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
       uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look)), vec(none)) },
     }, true);
+    pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
     const dust = new THREE.Group();
     dust.name = 'the dust in the shafts';
@@ -438,6 +446,7 @@ export class InsideAir {
     const u = this.room(id, box).pass.uniforms;
     u.tColor.value = ctx.sceneTarget.texture;
     u.tDepth.value = ctx.sceneTarget.depthTexture;
+    (u.uAir as ReturnType<typeof airOfTheRun>).own = ctx.sceneTarget.depthTexture;
     this.invViewProj.copy(ctx.camera.matrixWorld).multiply(ctx.camera.projectionMatrixInverse);
     u.uInvViewProj.value.copy(this.invViewProj);
     u.uCamPos.value.setFromMatrixPosition(ctx.camera.matrixWorld);
