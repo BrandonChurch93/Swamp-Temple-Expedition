@@ -114,3 +114,10 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (Dec 4, 2026, 7:22 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree`, `tree.roots`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `4f8927b0`. Run as the stone is run; only the root flare, the trunk, the roots down the trunk and the table change in each set.
+
+## The tree's roots, take 6, and the roots round the idol in pieces (Dec 4, 2026, 8:16 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree.roots` with its `take6Note`, and `cutVines`), with the hall's script (`pipeline/blender/roots/build.py`: `tree_roots` gives the roots the surface the shapes name; `build_cut_vines` lays cut lengths on the kinds of solid the shapes name, here the floor and the altar), on `agent/scenes-far-bake` at `5c647d83`. Run as above: `blender -b --python pipeline/blender/heart/stone.py -- --out <folder>`.
+- The tree's roots: 21,544 triangles (the smaller set 4,520), thicker and further off the bark than take 5, of the surface `hanging-root-curtain`.
+- The roots round the idol: `roots-round-the-idol.whole.glb` (1,984 triangles) and `roots-round-the-idol.cut.glb` (2,272 triangles, 28 nodes: 14 stubs that swing, 14 lengths that drop and topple). The file `roots-round-the-idol.glb` of the first pass is removed.
+- The page: `src/scenes/heart/roots.ts` draws the whole file until the cut and the cut file's nodes from the tick of the cut on (`src/scenes/heart/system.ts` keeps that tick in the slot), where the row of `src/scenes/heart/parts.json` names the two files. It does not yet: the row stays a stand-in until the lead has looked.

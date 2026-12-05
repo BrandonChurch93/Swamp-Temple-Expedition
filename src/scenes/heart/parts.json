@@ -641,7 +641,11 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/heart/draw.ts"
+          "public/models/heart/stone/roots-round-the-idol.whole.glb",
+          "public/models/heart/stone/roots-round-the-idol.cut.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/roots.ts"
         ]
       }
     },
@@ -812,7 +816,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "4f8927b0",
+          "commit": "5c647d83",
           "path": "pipeline/blender/heart/stone.py"
         }
       }

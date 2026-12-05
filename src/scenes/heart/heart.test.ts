@@ -16,6 +16,7 @@ import { reach } from './system.ts';
 import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
 import { drawing } from './draw.ts';
 import { partOf } from '../area.ts';
+import { handedInPieces } from './roots.ts';
 import { bake, handedIn } from './stone.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
@@ -105,7 +106,7 @@ describe('the heart, drawn', () => {
     const things = partRows(sources, UNIT, [crown], idol);
     const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
-    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     const list = greyAt();
     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);

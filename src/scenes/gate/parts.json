@@ -324,21 +324,16 @@
       "id": "gate.leafy-vines-and-hanging-roots-over-the-door",
       "name": "Leafy vines and hanging roots over the door",
       "method": "The hands and the tools",
-      "state": "built",
+      "state": "stand-in",
       "madeOf": {
-        "by": "script",
+        "by": "stand-in",
         "files": [
           "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.whole.glb",
           "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/vines.ts"
-        ],
-        "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "6ee0985e",
-          "path": "pipeline/blender/gate/stone.py"
-        }
+        ]
       }
     },
     {
