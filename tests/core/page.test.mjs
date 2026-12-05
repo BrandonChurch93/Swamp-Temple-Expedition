@@ -3258,6 +3258,22 @@ describe('the page in the headset emulator', () => {
     const size = CONFIG.formats.preview;
     // The two presets the greys were measured at on the site as it ships: the start, and the hall of roots.
     const hall = Object.keys(CONFIG.units).find((unit) => unit === 'roots');
+    // Where a preset stands the walker is the walk's word and no number of this test. An eye's field is taller than
+    // the flat frame's, so what lies at his feet is in an eye and under the frame of the head held straight: MEASURED Dec 4, 2026 from the
+    // start place of agent/walk 8fd6d429 (1.611 m further back on the boat): the deck before him fills 20,769 pixels
+    // of an eye, none of that frame, and 112,592 of the frame with the head bowed. So the flat view is read
+    // three times in the same state: the head straight as the state is made, and bowed and raised by half the flat
+    // frame's own field in a take of the test's own, which together hold an eye's field up and down from any place.
+    const { readWalkSources } = await import('../../src/walk/sources-node.ts');
+    const { makeWorld, stillInputs } = await import('../../src/walk/state.ts');
+    const still = stillInputs(makeWorld(readWalkSources(ROOT), []));
+    const halfField = CONFIG.formats.captureFovDegrees / 2;
+    expect(halfField).toBeGreaterThan(0);
+    /** The inputs of a few ticks with the head turned about its own axis from ear to ear: under 0 bowed, over 0 raised. */
+    const headHeld = (deg) => {
+      const half = (deg * Math.PI) / 360;
+      return [0, 1, 2, 3].map((tick) => ({ tick, ...still, head: { p: still.head.p, q: [Math.sin(half), 0, 0, Math.cos(half)] } }));
+    };
     for (const preset of [START_PRESET, hall]) {
       const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', preset }, EMULATOR, size);
       await page.evaluate((eyeHeightM) => {
@@ -3265,19 +3281,30 @@ describe('the page in the headset emulator', () => {
         window.emulator.primaryInputMode = 'controller';
         window.emulator.position.set(0, eyeHeightM, 0);
       }, CONFIG.walk.eyeHeightM);
-      // The flat view of the same state, through its last pass.
-      const flat = await page.evaluate(async (take) => {
-        await window.showcase.loadTake(take);
-        await window.showcase.frame(0);
-        return window.showcase.pixels();
-      }, { preset, seed: CONFIG.seed, inputs: [] });
-      const rgb = Buffer.from(flat.base64, 'base64');
-      expect(rgb.length).toBe(flat.width * flat.height * 3);
+      // The flat view of the same state, through its last pass: bowed, raised, and last straight, at tick 0 with no
+      // inputs, as the page stands when the session is entered.
       const counted = new Map();
-      for (let i = 0; i < rgb.length; i += 3) {
-        const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
-        counted.set(colour, (counted.get(colour) ?? 0) + 1);
+      const newColours = [];
+      for (const [inputs, index] of [[headHeld(-halfField), 1], [headHeld(halfField), 1], [[], 0]]) {
+        const flat = await page.evaluate(async ({ take, index }) => {
+          await window.showcase.loadTake(take);
+          await window.showcase.frame(index);
+          return { ...window.showcase.pixels(), tick: window.showcase.state().tick };
+        }, { take: { preset, seed: CONFIG.seed, inputs }, index });
+        // A frame with the head turned is drawn after its inputs were read; the straight one is the state as made.
+        if (index > 0) expect(flat.tick, preset).toBeGreaterThan(0);
+        else expect(flat.tick, preset).toBe(0);
+        const rgb = Buffer.from(flat.base64, 'base64');
+        expect(rgb.length).toBe(flat.width * flat.height * 3);
+        const before = counted.size;
+        for (let i = 0; i < rgb.length; i += 3) {
+          const colour = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
+          counted.set(colour, (counted.get(colour) ?? 0) + 1);
+        }
+        newColours.push(counted.size - before);
       }
+      // Each turn of the head showed what the others did not, or the three frames would be one frame.
+      expect(newColours.every((n) => n > 0), `${preset}: new colours of each of the three flat frames: ${newColours.join(', ')}`).toBe(true);
       // A colour of the flat view counts where it fills more than a speck of the picture.
       const flatColours = [...counted.entries()].filter(([, n]) => n >= 16).map(([c]) => [c >> 16, (c >> 8) & 255, c & 255]);
       await handOutFrames(page);

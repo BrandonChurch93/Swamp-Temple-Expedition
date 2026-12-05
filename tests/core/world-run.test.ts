@@ -10,7 +10,7 @@ import type { System, TickInputs, WorldState } from '../../src/walk/contract.ts'
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { partOf } from '../../src/scenes/area.ts';
 import { inside } from '../../src/walk/geometry.ts';
-import { floorAt, makeState, makeWorld, movingOf, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { floorAt, makeState, makeWorld, movingOf, presetPlace, SET_BACK_PRESET, setBackPresets, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
 import { testWorld } from '../../src/walk/testworld.ts';
 import { FAULT_PART, SMALL_RIG, smallRig, smallWorld, UNREAD_WORLD, type SmallPart } from './small-world/small-world.ts';
@@ -302,7 +302,9 @@ describe('the seam over the walk', () => {
     // A unit with a path of its own, and the place its preset puts the walker.
     const area = real.layout.areas.find((a) => a.path.length > 0 && Object.hasOwn(real.config.units, a.unit));
     if (!area) throw new Error('world/layout.json has no area of a unit with a path');
-    const [x, y, z] = area.path[0].p;
+    // The place is the walk's own word (`presetPlace`), not a point of the path read here: the walk may stand him
+    // off the path's first point, and the raft is laid where he stands.
+    const [x, y, z] = presetPlace(real, area.unit).p;
     const none = { floors: [], solids: [], waters: [], places: [] };
     /** A raft of the test's own: no ground at all, and one floor that moves, laid `awayM` from the preset's place. */
     const raft = (awayM: number): System<Record<string, never>> => ({
@@ -317,7 +319,10 @@ describe('the seam over the walk', () => {
     expect(on.presetLacks(area.unit)).toBe(null);
     expect(on.presetBuilt(area.unit)).toBe(true);
     // The walker of that state stands on the raft's deck.
-    expect(on.make(real.config.seed, area.unit).walker.feet[1]).toBeCloseTo(y, 9);
+    const feet = on.make(real.config.seed, area.unit).walker.feet;
+    expect(feet[1]).toBeCloseTo(y, 9);
+    // And at the place the walk named: the state it makes and its word of the place are one.
+    expect([feet[0], feet[2]].map((v, i) => Math.abs(v - [x, z][i]) < 1e-9)).toEqual([true, true]);
     // The same raft lying elsewhere holds nobody up: not built, and the reason is the floor.
     const off = walkSeam(makeWorld(real, [raft(50) as System]), [], { roundSides: 12 });
     expect(off.presetBuilt(area.unit)).toBe(false);
