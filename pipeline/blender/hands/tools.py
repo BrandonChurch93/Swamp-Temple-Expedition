@@ -418,6 +418,17 @@ def disc():
         across = abs(r01 * math.sin(d)); along = r01 * math.cos(d)
         return step((L['halfWide01'] - across) / (L['halfWide01'] * L['soft01'])) * step((along - L['from01']) / L['end01'])
     F = N['face']; Bo = N['boss']; Rg = N['rings']; P = N['pits']; face = H / 2 - F['under01'] * H
+    C = N.get('chips'); chips = []                                        # the rim's chips: where a piece of the upper edge is broken away, between the lugs
+    if C:
+        rnd = random.Random(C['seed']); span = 2 * math.pi / n
+        for k in range(C['count']):
+            chips.append((k % n * span + rad(C['clearDeg']) + rnd.random() * (span - 2 * rad(C['clearDeg'])), rad(rnd.uniform(*C['halfWideDeg'])), rnd.uniform(*C['deep01']) * H))
+    def chip(r01, a):                                                     # how far the upper face is broken down at a share of the radius and an angle: whole at the edge, none a little way in
+        down = 0.0
+        for a0, w, d in chips:
+            off = abs((a - a0 + math.pi) % (2 * math.pi) - math.pi)
+            down = max(down, d * min(1.0, C['steep'] * max(0.0, 1 - off / w)))
+        return down * step((r01 - (1 - C['reach01'])) / C['reach01']) if down else 0.0
     def top(r01, a):                                                      # how high the upper face is at a share of the radius and an angle
         z = face + (H / 2 - face) * step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01']))
         for at01 in Rg['at01']: z -= Rg['deep01'] * H * math.exp(-((r01 - at01) / Rg['wide01']) ** 2)
@@ -426,6 +437,7 @@ def disc():
             d = math.hypot(r01 * math.cos(a) - P['at01'] * math.cos(b), r01 * math.sin(a) - P['at01'] * math.sin(b))
             z -= P['deep01'] * H * math.exp(-(d / P['radius01']) ** 2)
         z += (H / 2 - face) * F['rim01'] * step((r01 - F['rimFrom01']) / (1 - F['rimFrom01']))       # a raised rim round the face, where the table asks one
+        z -= chip(r01, a)
         return z + (H / 2 - z) * lug(r01, a)                              # a lug rises from the face to the top of the box
     angles = [k / A * 2 * math.pi for k in range(A)]; bev = F['bevel01'] * H; inner = 1 - bev / R
     ring = lambda radius, z: [Vector((radius * math.cos(a), radius * math.sin(a), z(a))) for a in angles]
@@ -436,7 +448,7 @@ def disc():
     rings += [ring(R - bev, edge_top), ring(R, lambda a: edge_top(a) - bev), ring(R, lambda a: -H / 2 + bev), ring(R - bev, lambda a: -H / 2)]
     rings += [ring(r * R, lambda a: -H / 2) for r in N['under01']]
     sh.loft(rings, 'stone', True, (True, True))
-    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(R, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6), 'lugFromM': round(L['from01'] * R, 6), 'lugHighM': round(H / 2 - face, 6), 'lugHalfWideM': round(L['halfWide01'] * R, 6)}
+    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(R, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6), 'lugFromM': round(L['from01'] * R, 6), 'lugHighM': round(H / 2 - face, 6), 'lugHalfWideM': round(L['halfWide01'] * R, 6), 'chips': len(chips)}
 
 # ---- the idol ------------------------------------------------------------------------------------------------
 

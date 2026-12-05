@@ -1637,6 +1637,22 @@
    "deep01": 0.2,
    "note": "count pits in one ring, as the approved picture has its ring of dots between the second and the third band: each at01 of the radius from the middle, the first turnDeg round from the first lug; radius01: half its width; deep01: how deep, of the height."
   },
+  "chips": {
+   "seed": 11,
+   "count": 10,
+   "clearDeg": 17,
+   "halfWideDeg": [
+    3.0,
+    10.0
+   ],
+   "deep01": [
+    0.1,
+    0.38
+   ],
+   "reach01": 0.09,
+   "steep": 2.5,
+   "note": "The rim's chips, as the approved picture has its rim chipped and broken (the gap named beside T-C on Dec 5, 2026): count places between the lugs, drawn by rule from the seed, where the upper edge is broken down: each halfWideDeg wide to either side (least, most), deep01 of the height deep at the edge (least, most), running out over reach01 of the radius toward the middle; steep: how sheer its two sides are (1 a plain notch, more a flat-bottomed break). clearDeg: how far from a lug's own line a chip keeps, so that the lugs that go into the door's keyways stay whole. The outer wall under the break and the underside do not change: the disc fills its box as before."
+  },
   "lug": {
    "count": 4,
    "from01": 0.76,
