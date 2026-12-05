@@ -81,7 +81,7 @@
     "disc"
    ],
    "materials": [
-    "wet-wall-block-stone"
+    "disc-stone-pitted-grey"
    ],
    "triangles": 49916,
    "bytes": 2134360
@@ -93,10 +93,10 @@
     "idol"
    ],
    "materials": [
-    "mossy-kerb-stone"
+    "idol-stone-mottled-green"
    ],
-   "triangles": 6888,
-   "bytes": 387576
+   "triangles": 6184,
+   "bytes": 364260
   }
  ],
  "maps": {
@@ -234,12 +234,12 @@
    }
   },
   "disc.glb": {
-   "wet-wall-block-stone": {
+   "disc-stone-pitted-grey": {
     "of": "disc"
    }
   },
   "idol.glb": {
-   "mossy-kerb-stone": {
+   "idol-stone-mottled-green": {
     "of": "idol"
    }
   }
