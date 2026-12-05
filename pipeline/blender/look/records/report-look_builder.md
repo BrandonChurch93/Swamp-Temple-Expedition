@@ -1,8 +1,130 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2730
+# Report of look_builder: the rounds of the lead's notes n2480 to n2920
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written at 1:55:08 AM MT, Dec 5, 2026 (the clock): the water that stands in a room, the flooded room's beam, the rings' bronze
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 3:04 AM MT, Dec 5 (n2920).
+
+- MEASURED: `507082b61c859f942dd2de32854a703e484071db`, its four alone, 1:14:10 to 1:43:44 AM MT, Dec 5: tsc 0; build 0; determinism PASS with the take hash 03a35478...dd81 (no take's sum moves); "Test Files  200 passed (200)"; "Tests  2183 passed | 1 expected fail | 2 skipped (2186)"; "Duration  1718.05s".
+- New, `src/world/pool.ts`, with its lines in `src/world/index.ts`: where the walker's eye stands over the water of a room that has a water line in `world/layout.json`, the drawer's own flat sheet is hidden, the room is turned over at the water's line and drawn once into a mirror (cut a little under the line), and two sheets of the look lie where the drawer's sheet lay: the first lets through what lies under the water in the water's own hue, by the way down to the bed; the second adds the mirror by the file's fresnel and what the water gives back of the light on it (the soft daylight whole, of each shaft's cone the share `water.deepSun01`). Every number is a key that stood already: NO NEW KEY. An eye under the surface, the view of the light, and every room without water are drawn as before.
+- MEASURED: a dry room draws the same bytes with and without this code: `sideroom.test`, rough tier, on the scratch tree, sha256 1d05cb51c772c6973e7726657fcb71968837179c4c9119f78532da4a1694c1d4 both times.
+- Laid in `config/look.json`: rows for "Hole in the roof of the flooded room" in `inside.shaftAlongByFire` ([0.59, -0.79, 0.16]: from the hole down to the right onto the water) and `inside.shaftTintByFire` ([5, 4.2, 3.0], warm); the row `surfaces.byName.green-bronze-ring` for the four pull rings (walk_builder's line of 1:27 AM MT), made from the tool's brass: colour [0.2, 0.42, 0.33], dark colour [0.06, 0.07, 0.04], roughness 0.7, metal 0.3.
+- MEASURED at `flooded.test`, rough tier, on a scratch tree never pushed (walk_builder's `agent/walk-rooms` e653be0c with my head laid in), mean of 255 of the top third and the middle third (S09: 64.4 and 58.0): take F6, as laid: 31.5 and 35.9. Before (take F0, on the older head of the rooms): 30.4 and 44.4, the water a flat pale beige sheet with a white square on it.
+- Seen in F6 beside S09: the water is dark amber and mirrors the walls and the pale stand-in squares of the heads; a warm beam slants from the hole at the upper left down to the right and touches the water with a small gold glint. Trials not kept: the light on the water whole (F3: a flat pale yellow pool that drowns the mirror); the light in the water's hue (F5: the whole sheet a flat red-orange).
+- Tests: `tests/world/pool.test.ts` (11 cases, new), one case more in `tests/world/inside.test.ts` (the beam: warm, falls and slants, lands on the water inside the walls), one in `tests/world/surfaces.test.ts` (the bronze row). Broken copies, each fails: 26 of the water's code, 5 of the beam's rows, 1 of the bronze row.
+- Three largest gaps beside S09: the room is about half as bright as its picture and its walls are smooth tan blocks where S09 has wet dark mossed stone with hanging roots; S09 has a wide gold pool of light under the beam with pale roots glowing under the surface and stone slabs showing through, ours a small glint and nothing seen under the water (the bed is one depth, 1.0 m, and bare); S09's water has soft ripples that break the mirror of the heads, and a net of light on the roof, ours a still mirror and a dark roof.
+- What I mend next there: the gold pool under the beam (the bed lit through the water where the cone lands), then rings from what the walker pulls and the net of light on the roof.
+- STATED by engine_builder (1:16 AM MT): its key's head is now `agent/core-state` 3d751fa9 (default 0.55), not a1835840, not green yet; n2920 point 5 names a1835840: both named to the lead (1:45 AM MT). The raised landing row waits.
+- Asked of the lead at 1:45 AM MT, no answer yet: the key `inside.lanternTimesByArea.<id>` for the dark side room.
+
+## Written at 1:10:52 AM MT, Dec 5, 2026 (the clock): the round of the note n2920
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 3:04 AM MT, Dec 5 (n2920).
+
+### The head before this part
+
+- MEASURED: `4bbd5281c3599105144ec7957770c24e3121ee14`, its four alone, 12:26:15 to 12:57:21 AM MT: tsc 0; build 0; determinism PASS with the take hash 03a35478...dd81, the same as on `398c6a3e` (no take's sum moves); "Test Files  200 passed (200)"; "Tests  2182 passed | 1 expected fail | 2 skipped (2185)"; "Duration  1807.17s". `tests/hands/reading.test.mjs` alone on batch 34's 442cfb2b with the head's tree laid in: green, machete.take.past 4.701, the far cases 5.410 and 5.434. Named to tools_builder and walk_builder at 12:58 AM MT.
+- STATED by the lead (n2920, point 5): the raised landing row waits until the engine's `a1835840` is green and in a tree that tools_builder lays.
+
+### The far end of the hall of roots beside S07 (n2720, point 2)
+
+- MEASURED at `roots.test`, rough tier, on batch 34's tree, on the patch at 45 to 60 hundredths of the frame's width and 42 to 70 of its height, mean of 255 (S07 there: 99.8): as it stood 150.6. The webs' sheet's `clear01` 0.25 -> 0.6: 147.3; 0.8: 144.8; 0.999, the sheet all but gone: 141.5. So the pale flat middle is not the sheet, which holds 9 of 255 of it at most: it is the mist in the cones of the two holes in the roof.
+- MEASURED there: the far hole's tint [0.5, 0.55, 0.65]: 136.6; [0.3, 0.34, 0.42]: 129.7. The near hole's tint halved: 139.5. `inside.shaftMistTimes` 6 -> 2: 106.7, but it thins the sun's own beam too: not kept.
+- Laid: `inside.shaftTintByFire`, the near hole [1.7, 1.95, 2.8] -> [0.85, 0.98, 1.4]; a row for the hole above the webs, [0.3, 0.34, 0.42]; `surfaces.byName.spider-web.clear01` 0.25 -> 0.6. The patch: 112.1.
+- One case in `tests/world/inside.test.ts`. Broken copies, each fails (five): the near hole at its old tint; the far hole without a row, at the group's own light, warm; the sheet at its old cover.
+- Three largest gaps beside S07, as the pair shows them: S07's roof hole is itself a bright ragged opening with rays fanning down and threads that catch the light as fine gold lines, ours a dim even column; our patch of light on the floor is a wide white square where S07 has a small golden one; S07's roots at the left glow orange in thrown-back light, ours stand flat and darker.
+
+### The side room beside S11 (n2700, point 4)
+
+- MEASURED on a scratch tree never pushed (walk_builder's `agent/walk-rooms` 5a668652 with `4bbd5281` laid in; its real files of the cell), `sideroom.test`, rough tier, mean of 255 of the top third and the middle third (S11: 60.4 and 57.0): as it stood 54.1 and 58.4 with no beam, the room flat and warm. With the beam's rows at tint [2.0, 2.4, 3.4]: 67.1 and 63.1, a cold wash on the back wall and the skeleton, the room still flat and warm. With `inside.lanternTimes` 1.5 -> 0.15 beside it, a trial alone: 43.4 and 34.3, the room dark and the cold beam alone on the back wall and the skull. With `inside.bounce01` 0.12 -> 0.02: 55.4 and 51.2, still flat. So the carried light is what lights the cell flat and warm.
+- Laid: rows for the cell's opening in `inside.shaftAlongByFire` ([-0.301, -0.947, 0.129]: from the opening down to the skeleton at the back wall, read from `world/layout.json`), `inside.shaftFromMByFire` (1.5) and `inside.shaftTintByFire` ([3.0, 3.6, 5.1]). As laid: 72.5 and 65.5.
+- The same case in `tests/world/inside.test.ts`. Broken copies, each fails (four): the cell without a tint, with a warm one, without a direction, with the common far start.
+- NOT laid, a key to be named to the lead first: a share of the carried light by place (`inside.lanternTimesByArea.<id>`), since `inside.lanternTimes` is one number for every room. A trial at a third of it with the tint doubled: 60.8 and 47.5.
+- Three largest gaps beside S11: the room is not dark, the carried light fills it evenly where S11 has a dark cell with warm light on the near left wall and the journal alone; the stones are smooth tan blocks where S11 has dark grey-green mossed blocks and a rust-orange near wall; the beam has no visible shaft in the air and no soft edge on the wall as S11's has.
+
+### The heart's moss (n2680, point 4): a trial not kept
+
+- MEASURED by draws at `heart.test`, rough, beside S12: `moss01` 0.7 with `mossMaskTimes` 2 (as it stands); 0 with 3.2; 0.3 with 3.2. With the row's own share at 0 the trunk goes pale grey with no green; S12's trunk is dark and mossed as far up as the frame shows. By my eye the row as it stands is the nearest of the three: not changed.
+
+### Heard from other builders, open, not begun
+
+- walk_builder, 12:26 and 12:37 AM MT: the flooded room's water is drawn as a flat pale sheet with a white square of sun; the amber, the mirror and the light under the roof hole are the look's (`src/world/outside.ts` draws a sheet at another height as it stands).
+- hero_second_builder, 12:37 AM MT: the fallen heads at `causeway.test` stand in shade at 39 of 255 where S04 has 90, a pale warm grey; the light of the place is the look's.
+- walk_builder's branch carries two lines over my `src/world/config-paths.ts` ('units.flooded.build.models', 'units.sideroom.build.models'); n2750 names one line.
+
+### Slips
+
+- None new by number. After the memory cut at about 12:30 AM MT the brief was read again before any other step, but not whole (lines 1 to 62 and 1915 to the end; the file's length, named before). The rules block of n2920 was first saved by reference to the same block of n2810 and then in full, some minutes later. The last push before this part was at 12:22 AM MT: the four ran alone until 12:57 and no push was made beside it.
+
+## Written anew at 12:22:00 AM MT, Dec 5, 2026 (the clock): the round of the note n2810
+
+This part is the newest and stands over the parts below where they differ; where the part of n2750 and n2770 below names the landing's row as [16.5, 20] with 0.7, this part replaces it. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 2:01 AM MT, Dec 5 (n2810).
+
+### A red of my own, found by me, and its mend
+
+- MEASURED: `c9acf9d0` (pushed 12:02 AM MT; the landing's row whole at the arrival alone, `skyScatter` 0.7) is red in `tests/hands/reading.test.mjs` on batch 34's 442cfb2b, alone: "machete.take.past: letters 0.7530 against 0.1483 round them (ground 0.2310): expected 4.049 to be greater than or equal to 4.5". The messages of the start are read on the platform itself, toward the sun; the narrow row freed the far case only. `c9acf9d0` was offered to no one.
+- MEASURED there, the same message, the dark round the letters and the test's number: 0.0842 and 5.93 with `skyScatter` 0.28; 0.1483 and 4.049 with 0.7; 0.1371 and 4.259 with 0.5 and `sunScatter` 0.8; 0.1245 and 4.558 with 0.47 and 0.5; 0.1192 and 4.701 with 0.44 and 0.5 (kept). The far cases with the kept numbers: 5.410 and 5.434.
+- STATED from those five: the sky's share and the sun's share buy about the same brightness of the picture's top third for each step of the dark round the letters, so on batch 34's tree this test caps the landing's top third near 110 of 255. More waits for the words' own deeper shadow (the engine's key, n2810, point 3); then the row's numbers rise again, and its place can go back toward the whole landing.
+
+### The sun's share in the mist by place (n2810, point 4)
+
+- The key `fog.byArea.<id>.sunScatter`, read in `src/world/look.ts`, carried by place in `src/world/outside.ts` and laid into the fog's pass. A row without the key has the file's own `fog.sunScatter`.
+- Why it was needed, MEASURED: the sky's dome by place (`sky.byArea` row "1" strength 3, and 4 with a warmer horizon) moves no pixel of `landing.test`.
+- The landing's row now: `fromEdgeM` [12, 20], `skyScatter` 0.44, `sunScatter` 0.5 (the file's own 0.285), `densityPerM` 0.05 as before (under the cap of n2680).
+- MEASURED at `landing.test`, rough tier, on batch 34's tree: top third 109.8 of 255 (S01 140.4; it was 102.7 at the head before the words' mend and 92.4 at `398c6a3e`); middle third 80.7 (S01 92.9); left quarter of the upper two thirds 85.5 (S01 122.2).
+- The key's default leaves the frames as they are, MEASURED by sha256 of rough draws on batch 34's tree with the row of `c9acf9d0` (no key), the code before and after: `boardwalk.test` equal (da8ee23b...); `roots.test` equal (69aa3221...); `landing.test` equal to the take L8 (3550b7e4...). Three views, not every view: the rest STATED from the code (where the place has the file's own number the pass is handed the file's own object).
+- MEASURED: the engine's greys test at the start (`tests/core/page.test.mjs`, the one case, alone) with the kept row: green.
+- No take's sum moves: STATED until the four's determinism line is printed for this head; the performer's take does not read the look file.
+- Cases in `tests/world/by-place.test.ts` (the arrival's case; the sun's share); `tests/world/outside.test.ts` follows the pass's new line. Broken copies, each fails (seven): `fromEdgeM` [4, 14], [20.5, 24], [19.9, 20]; the pass with the file's own share again; the reader deaf to the key; the place not mixing it; the landing's row without the key.
+- Three largest gaps beside S01, as the pair shows them: the mist behind the trunks is pale grey and about 30 of 255 under S01's gold in the top third; no low golden sun with its fan of rays at the upper right (at `sunScatter` 1.6 a beam comes there, white and coarse: not kept); the trunks red-brown and the water a flat green pattern where S01 has grey trunks and wide dark ripples.
+
+### Open, in the order of the notes
+
+- The heart's moss by height and its rays (`inside.openSkyByArea.<id>.crownShade01`, named by n2720, not built); the webs' sheet in the hall of roots beside S07; the side room's light beside S11: prepared as text, not drawn.
+- creatures_builder, 11:43 PM MT: the alligator's body under the water stands above the water round it: the look's fault, not traced. scenes_near_builder: the lifted plank at the crossing reads pale where wet. The spider's coat reads as no fur.
+
+### Slips of this round
+
+- Slip 55: after the memory cut at about 12:00 AM the brief was read again late (after a commit, a merge and a push) and not whole: lines 1 to 62 and 1915 to the end; the rest is held by summary (the file's length, named before).
+- Slip 56: before the commit `501f3a91` the staged list and its byte sizes were printed in the same command that committed; I read them after it. The list was the five files meant.
+- A head pushed red by a test I had not run to its end on it (`c9acf9d0`): pushed as the heartbeat, named as not run, offered to no one; said here plainly.
+
+## Written anew at 12:01:45 AM MT, Dec 5, 2026 (the clock): the round of the notes n2750 and n2770
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 1:01 AM MT, Dec 5 (n2750).
+
+### The heads
+
+- MEASURED: `398c6a3e` (the words over the air; the landing's row at 0.28). Its four, first run, alone 10:51:27 to 11:22:10 PM MT: red by a fault of my check tree, not of the code: one test, `tests/tools/parts.test.mjs`, found no kept record of the hall of roots, because I had removed the check tree's folder `out/` whole, and with it 165 tracked files (slip 54). With the files put back that test file alone: 35 of 35. Second run, alone 11:23:34 to 11:53:57 PM MT: GREEN: tsc 0; build 0; determinism PASS (take hash 03a35478...dd81); "Test Files  200 passed (200)"; "Tests  2180 passed | 1 expected fail | 2 skipped (2183)".
+- MEASURED: `tests/hands/reading.test.mjs` on batch 34's 442cfb2b with `398c6a3e` laid in, alone: green; the far case 4.755 against 4.5.
+- `398c6a3e` was named at 11:54 PM MT to tools_builder and to walk_builder, one line each (n2770, point 2).
+
+### The landing must not lose mist (n2770, point 1)
+
+- The change that took it, MEASURED: `fog.byArea` row "1" `skyScatter` 0.4 -> 0.28, my own mend of the words' red: the top third of `landing.test` fell from 102.7 to 92.4 of 255 (S01 140.4).
+- Why the two pulled against each other: the row is taken by where the eyes stand, and the far words of a dropped thing are read by a walker turned back over the open water, before the same bright mist.
+- Tried and not kept, MEASURED: the sky's dome by place (`sky.byArea` row "1" strength 3, then 4 with a warmer horizon): no pixel of `landing.test` moves; the mist hides the dome there.
+- The mend, in `config/look.json` alone: the row's `fromEdgeM` [4, 14] -> [16.5, 20] and its `skyScatter` 0.28 -> 0.7. The landing's mist stands where the walker arrives and has thinned to the file's own air where the boardwalk begins. MEASURED from `world/layout.json`: S01's camera 20.6 m inside the area's box, the boat 20.9 m, the platform 20.2 m (the whole row); the boardwalk's first point 16.4 m and the place of the far words 15.6 m (none of it).
+- MEASURED at `landing.test`, rough tier, on batch 34's tree: top third 121.9 (0.28: 92.4; 0.4: 102.7; 0.55: 113.3; S01 140.4); left quarter of the upper two thirds 103.9 (S01 122.2).
+- MEASURED: the engine's greys test at the start (`tests/core/page.test.mjs`), alone, with [16, 20] and 0.7: green.
+- STATED, said plainly: this frees the one place where the hands' test reads; a line of words read at the arrival itself, against the open mist, still stands before a bright ground. What mends that for every place is the words' deeper shadow over a bright ground, which is the engine's and waits for the lead's word (engine_builder, 10:50 PM MT).
+- Three largest gaps beside S01, as the pair shows them: no low golden sun at the upper right with its rays through the trunks; the mist pale grey where S01's is gold; the trunks red-brown where S01's are grey, and the water's flat green pattern where S01 has wide dark ripples.
+- A test in `tests/world/by-place.test.ts`; broken copies, each fails: `fromEdgeM` [4, 14]; [20.5, 24]; [19.9, 20].
+
+### Open
+
+- A key I asked of the lead at 11:55 PM MT and did not add: `fog.byArea.<id>.sunScatter`, the sun's share in the mist by place.
+- creatures_builder, 11:43 PM MT: the alligator's body under the water stands above the water round it (2.7 times in red): the look's fault, not traced.
+- The heart's moss and rays, the webs' sheet, the side room's light: prepared as text, not drawn.
+
+### Slips of this round
+
+- Slip 54: the check tree's folder `out/` removed whole before a four; its tracked records went with it. The recipe now clears only what git does not track.
+- The stamp "11:55 PM MT (clock)" of my mail to the lead was written from a read of 11:54:37.
+- While the four ran alone I read my config, the layout and the hands' test's record by a short python, and source as text: no draw, no test; named.
 
 ## Written anew at 10:46:48 PM MT, Dec 4, 2026 (the clock): the round of the notes n2720 and n2730
 
