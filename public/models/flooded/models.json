@@ -215,6 +215,16 @@
    "sha256": "152b67fb7922fa19aef4cac144f7a2b847863250bde018de3c4c932ce2f927fe"
   },
   {
+   "part": "flooded.ring-head-under-the-surface-in-the-pool",
+   "file": "ring-head-under-the-surface-in-the-pool.glb",
+   "materials": [
+    "causeway-head-stone-pitted-with-lichen"
+   ],
+   "triangles": 2762,
+   "bytes": 108092,
+   "sha256": "f07c16c8db393a0d60d17567b5f477d6631407af2308441c376596016a2b7549"
+  },
+  {
    "part": "flooded.roof-slabs-back-left-edge",
    "file": "roof-slabs-back-left-edge.glb",
    "materials": [
@@ -390,19 +400,20 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 856,
-   "bytes": 33692,
-   "sha256": "afa2a26e5c2c218f996f887ab34ec3a33d50e744dd4c5fc47bb3c8516bf51205"
+   "triangles": 1712,
+   "bytes": 65712,
+   "sha256": "755b738bb685b7d6e18344f7fa8d51a6c47100a62993ae36156df45dd500ecad"
   },
   {
    "part": "flooded.sunken-head-toppled-wrapped-in-roots",
    "file": "sunken-head-toppled-wrapped-in-roots.glb",
    "materials": [
-    "causeway-head-stone-pitted-with-lichen"
+    "causeway-head-stone-pitted-with-lichen",
+    "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 2092,
-   "bytes": 78192,
-   "sha256": "54d309951a5e0f9a3fb445e516b337ece930bbdf9c72be2f781d1329bb772cd9"
+   "triangles": 4444,
+   "bytes": 184668,
+   "sha256": "790dc3fa2710c1d1cd9bba116b2233f07866c399b97e6cb9ea511e898322d9bf"
   },
   {
    "part": "flooded.sunken-plank",
@@ -457,7 +468,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 57646,
+ "triangles": 63616,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -504,7 +515,22 @@
       20,
       31
      ],
-     "faces": 428
+     "faces": 856
+    },
+    {
+     "thing": "Ring head under the surface, in the pool",
+     "cells": [
+      25,
+      40
+     ],
+     "faces": 1324
+    }
+   ],
+   "wraps": [
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "strands": 7,
+     "sides": 6
     }
    ]
   }

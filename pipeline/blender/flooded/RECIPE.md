@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 45 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 23 of `walk_builder`'s takes 1 and 2, which read `stand-in`: a row's word changes on the lead's word only. 12 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 46 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 24 of `walk_builder`'s takes 1 to 4, which read `stand-in`: a row's word changes on the lead's word only. 11 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -30,17 +30,18 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Left wall, near part | `left-wall-near-part.glb` | 6,152 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 6,298 |
+| Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 2,762 |
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
-| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 856 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 2,092 |
+| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 4,444 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
 | Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
 | Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
 
-Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Ring head under the surface, in the pool; Ring, back wall left head; Ring, back wall right head; Ring, right wall far head (half in the water); Ring under the surface; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Ring, back wall left head; Ring, back wall right head; Ring, right wall far head (half in the water); Ring under the surface; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
 
 The back wall is plain stone. Its ray and its three carved heads are not made: that step is stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
 
@@ -48,7 +49,7 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
 
-Newer looks: `looks/take2-frame-of-the-page-film-flooded-test-on-4a1ada5e.webp`, the page's still of take 2 at the film tier, at half its size; `looks/take3-fallen-heads-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 3's two fallen heads on the pool's floor, never a frame of the page.
+Newer looks: `looks/take2-frame-of-the-page-film-flooded-test-on-4a1ada5e.webp`, the page's still of take 2 at the film tier, at half its size; `looks/take3-fallen-heads-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 3's two fallen heads on the pool's floor, never a frame of the page; `looks/take4-ring-head-a-working-look-in-the-modelling-program.webp`, the same kind of look at take 4's ring head in the pool, from its side.
 
 Take 2 of `walk_builder` (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `5427d9c1...`), the three largest, by eye, side by side, unmarked:
 
@@ -117,5 +118,14 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - 45 files. The full set 57,646 triangles and 2,985,112 bytes, the smaller set 32,302 triangles and 1,939,004 bytes. 1 file new, 44 the same bytes as take 2 (MEASURED).
 - Seen so far only as a working look in the modelling program, never as a frame of the page: from above, a head in profile on the pool's floor beside the plank and the pale roots.
 - Not built: the back wall's ray and its three heads (stopped); the four rings; the ring head under the surface; the roots that wrap the toppled head; the water's sheet (the look's drawing).
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 4 of `walk_builder` (Dec 5, 2026, 2:30 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `a865788b`; the same command as above, in that branch's tree.
+- What changed, beside S10 and T-I (the unit's pictures of what lies under the water): `things.heads` gets a fifth entry, the ring head that stands in the pool (`faces`: the way its face looks; `back01`: the share of its depth that is the back of the head, a plain dome behind the face's plane; `up01`: the head at its box's upper end; `plinth`: one worn block under it); the toppled head gets `wraps`, the roots that ride over it from one side of its box to the other; the head on its side gets its back (`back01`). The ring head stands in the pool and is no head of the back wall; the back wall's three stay stopped.
+- 46 files. The full set 63,616 triangles and 3,231,700 bytes, the smaller set 33,802 triangles and 2,013,288 bytes. 3 files new, 43 the same bytes as take 3 (MEASURED).
+- Seen so far only as a working look in the modelling program, never as a frame of the page.
+- Not built: the back wall's ray and its three heads (stopped); the four rings (the look names a surface for them on its next head, its line of Dec 5, 2026, 1:45 AM MT); the water's sheet (the look's drawing). The ring head's eyes are shut like the wall heads'; T-I's are open.
 - Every row of these takes stays `stand-in` and names its made files.
 

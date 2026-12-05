@@ -745,7 +745,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
