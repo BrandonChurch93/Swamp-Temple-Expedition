@@ -16,7 +16,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 
 ### The parts and their rows
 
-`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 22 rows name a made file, which the page draws; 4 are drawn grey.
+`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 25 rows name a made file, which the page draws; 1 is drawn grey (since take 4; 22 and 4 before it).
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -42,13 +42,15 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 214 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 656 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,128 |
+| Bedroll | `bedroll.glb` | 1,540 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 174 |
+
+The triangles of the stone's rows above are take 2's; the table `public/models/sideroom/models.json` holds each file's own.
 
 Drawn grey:
 
 - Water in the side passage: not begun.
-- Skeleton sitting against the back wall: baked and held: the look's rows `bone` and `khaki-cloth` are on no head this branch can merge yet.
-- Bedroll: baked and held: `khaki-cloth`.
-- Journal on the raised slab: baked and held: `journal-paper`, `journal-leather`.
 
 In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and is not built yet.
 
@@ -114,3 +116,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What changed: one row more in `shapes.json` (`stone.faces`, `^Cell (back wall|wall,)`): the cell's three walls in courses of 0.24 to 0.3 m and blocks of 0.35 to 0.65 m. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high. The passage's walls keep the inventory's larger blocks.
 - 22 files: three made anew (`cell-back-wall.glb`, `cell-wall-left-of-the-camera.glb`, `cell-wall-right-of-the-camera.glb`), the other 19 the same bytes in both sets (MEASURED). The full set 22,331 triangles and 1,312,944 bytes, the smaller set 17,505 triangles and 1,088,940 bytes.
 - Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`, as before.
+
+## Take 4 (Dec 5, 2026, 12:03 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `85f74f27`; the same command as take 1.
+- What changed: the skeleton, the bedroll and the journal are handed in: the look's surfaces `bone`, `khaki-cloth`, `journal-paper` and `journal-leather` came with the merge of `agent/look` at `398c6a3e` (green by its four, `look_builder`'s mail of Dec 4, 2026, 11:54 PM MT; the lead's note n2770, point 2). The skeleton has a face of four bands of bone, a nose bone, six ribs and a breastbone. More moss on the stone (`stone.take4Note`): faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45.
+- The skeleton is drawn 0.880 m out of his box toward -z (MEASURED), by `units.sideroom.build.leavesM` (the lead's note n2750, ruling 2); the journal 0.048 m, inside `proudM`.
+- 25 files. The full set 26,173 triangles and 1,500,036 bytes, the smaller set 19,229 triangles and 1,196,520 bytes. Held: nothing.
+- Their three rows stay `stand-in` and name their made files.
+
