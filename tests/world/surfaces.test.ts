@@ -435,19 +435,26 @@ describe('a surface of the look', () => {
     expect(shader.fragmentShader).not.toContain('max(lookV.y, 0.001) * uLookSee');
   });
 
-  it('gives the thick hanging vines a bark of their own, nearly black against the light, apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture)', () => {
+  it('gives the thick hanging vines a bark of their own, a dark grey-brown apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture, and its line of Dec 5: S04\'s stems are dark grey-brown, not one flat black)', () => {
     const vine = look.surfaces.byName['thick-hanging-vine-bark'];
     const trunk = look.surfaces.byName['swamp-trunk-bark'];
     expect(names).toContain('thick-hanging-vine-bark');
     expect(surfaceMaterial('thick-hanging-vine-bark', look, facts, 'attribute').name).toBe('thick-hanging-vine-bark');
     expect(vine).not.toBe(trunk);
-    // A third of the trunk's light at most, on the row's own colour and on a maker's sheet alike; less of the sun's rim.
+    // Darker than the trunk in its red, and no black: a bark's own grey-brown, with hollows darker than its face;
+    // a maker's sheet is held under the trunk's; less of the sun's rim.
+    expect(vine.colour[0]).toBeLessThan(trunk.colour[0]);
     for (let i = 0; i < 3; i += 1) {
-      expect(vine.colour[i]).toBeLessThan(trunk.colour[i] / 3 + 0.02);
+      expect(vine.colour[i]).toBeGreaterThan(0.08);
+      expect(vine.colour[i]).toBeLessThan(0.2);
       expect(vine.sheetTint[i]).toBeLessThan(0.7 * trunk.sheetTint[i]);
-      expect(vine.darkColour[i]).toBeLessThan(vine.colour[i]);
+      expect(vine.darkColour[i]).toBeLessThan(vine.colour[i] / 2);
+      expect(vine.darkColour[i]).toBeGreaterThan(vine.colour[i] / 5);
     }
-    expect(Math.max(...vine.colour)).toBeLessThan(0.08);
+    // Grey-brown: its red, green and blue lie near each other, red first.
+    expect(vine.colour[0]).toBeGreaterThan(vine.colour[1]);
+    expect(vine.colour[1]).toBeGreaterThan(vine.colour[2]);
+    expect(vine.colour[0] / vine.colour[2]).toBeLessThan(1.8);
     // Less red than the trunk: red over blue well under the trunk's.
     expect(vine.colour[0] / vine.colour[2]).toBeLessThan(0.7 * trunk.colour[0] / trunk.colour[2]);
     expect(vine.rim01).toBeLessThan(trunk.rim01);

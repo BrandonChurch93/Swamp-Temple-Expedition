@@ -27,6 +27,12 @@ export interface LookNumbers {
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
+    /**
+     * `shaftMistTimesByFire`: what `shaftMistTimes` is multiplied by for one shaft, by the name of its entry of `fires`
+     * in world/layout.json: that shaft's light in the air, apart from its light on the stone. A shaft with no row
+     * stands as `shaftMistTimes` alone has it.
+     */
+    shaftMistTimesByFire: Record<string, number>;
     shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number; lanternLeastM: number;
     /**
      * `lanternTimesByArea`: the carried light's strength in one room, by its area's id in world/layout.json, times
@@ -234,6 +240,10 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
   const tintByFire = inside.child('shaftTintByFire');
+  const mistByFire = inside.child('shaftMistTimesByFire');
+  for (const name of mistByFire.names()) {
+    if (!(mistByFire.child(name).number('times') >= 0)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file gives the shaft "${name}" a number under 0: the mist sends 0 times or more of a shaft's light toward the eyes.`);
+  }
   const fogByArea = top.child('fog').child('byArea');
   const skyByArea = top.child('sky').child('byArea');
   for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
@@ -323,6 +333,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),
       shaftFromMByFire: Object.fromEntries(fromByFire.names().map((name) => [name, fromByFire.child(name).number('fromM')])),
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
+      shaftMistTimesByFire: Object.fromEntries(mistByFire.names().map((name) => [name, mistByFire.child(name).number('times')])),
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),

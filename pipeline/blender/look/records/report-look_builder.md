@@ -1,8 +1,44 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2920
+# Report of look_builder: the rounds of the lead's notes n2480 to n2940
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written at 6:27:17 AM MT, Dec 5, 2026 (the clock): the round of the note n2940: a shaft's light in the air by its opening, the crossing's own air and sky, the vines' bark
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 8:05 AM MT, Dec 5 (n2940).
+
+### The head before this part
+
+- MEASURED: `9de8d1ab4a53707b9397490f90f1ceb70b912c99`, its four alone, 4:46:38 to 5:16:26 AM MT, Dec 5: tsc 0; build 0; determinism PASS, take hash 03a35478...dd81; 201 files; 2199 passed, 1 expected fail, 2 skipped. STATED by the lead (n2940): it goes into batch 40.
+
+### The key `inside.shaftMistTimesByFire.<opening's name>` (n2940, point 4)
+
+- Added as the lead worded it: a row `{ times, timesNote }` under an opening's name multiplies that one shaft's light in the air (`beamGainOf(look, fire)` in `src/world/air.ts`); its light on the stone is not touched. No row leaves a shaft as it stands. A name that is no opening of the room fails loudly (`shaftsOf`, `src/world/inside.ts`); a number under 0 fails at reading (`src/world/look.ts`).
+- One case in `tests/world/air.test.ts` (on the hall, a room of three shafts). Broken copies, each fails (nine): `out/work/broken/shaft-mist-by-fire.log`.
+
+### The crossing's own air and sky (n2940, point 5): rows `fog.byArea.2a` and `sky.byArea.2a`
+
+- Laid: fog 2a: densityPerM 0.05, skyScatter 0.085, sunScatter 0.4, ambientTint [1.9, 1.0, 0.45], fromEdgeM [0, 3]; sky 2a: horizonColour [1.0, 0.7, 0.36], strength 2.4. Each number has its note with a LOG line.
+- MEASURED from `world/layout.json` by code: the camera of `crossing.test` stands 3.0 m inside the box of 2a, the camera of `causeway.test` 2.8 m inside it from the other side: one row moves both alike, and `fromEdgeM` [0, 3] holds the row whole at both.
+- MEASURED, rough tier, 1280 by 720, scratch tree, top third and middle third of the frame, grey of 255: `causeway.test` 71.6 (80/76/58) and 58.6 before, 78.7 (89/83/64) and 66.2 after; S04 124.0 (137/127/109) and 85.3. `crossing.test` 104.9 (113/107/95) and 86.2 before, 124.9 (140/127/109) and 105.2 after; S03 127.2 (147/130/104) and 78.0.
+- Where it differs still: `causeway.test`'s sky stays some 45 of 255 under S04's; `crossing.test`'s top now meets S03's but its middle is lighter than S03's (105.2 against 78.0): the mist lies over the far trunks where S03 keeps them dark. Trials not taken: skyScatter 0.2 (the crossing white, 137.5 and 118.6); 0.07 (the causeway 76.3).
+- MEASURED: `escape.test` not moved (47.1 before and after): its camera lies in the box of 2a, but its state draws the hall.
+- Tests: `tests/world/by-place.test.ts`: one case restated (the camera of `crossing.test` no longer has the file's own air), one new case. Broken copies, each fails (nine): `out/work/broken/crossing-row-and-vines.log`, A1 to A9.
+
+### The vines' row `thick-hanging-vine-bark` (n2940, point 6, first)
+
+- Laid: colour [0.05, 0.04, 0.03] to [0.16, 0.135, 0.105], darkColour [0.012, 0.01, 0.008] to [0.05, 0.042, 0.033]: a dark grey-brown bark, greyer than the trunks'.
+- MEASURED at `causeway.test`, rough, the vines' part of the frame, darkest tenth of 255 (the vines' file wearing the row on the scratch tree only: on batch 37 it wears `swamp-trunk-bark`; scenes_near_builder's take 89 binds the row): 14.1 with the old row and no row 2a; 17.0 with the row 2a; 24.2 with the row 2a and the new bark. S04's stems read about 45 to 70 by eye, their twist seen.
+- STATED, read in the file: the stems stay dark for two more reasons that are not the row's: the file's point colours (green, the wet share, 0.5 and over; blue, the open share, 0.18 in the mean, which leaves 0.3 of the row's light by `surfaces.hollowDarken01`), and the shade of the leaves with the sun behind the stems. Named to the lead and to scenes_near_builder.
+- Test: the vines' case in `tests/world/surfaces.test.ts` restated (each channel 0.08 to 0.2, red under the trunk's, the hollows between a fifth and a half of the face, red over green over blue, red by blue under 1.8). Broken copies, each fails (six): the same log, V1 to V6.
+
+### The hall of roots' floor patch toward S07's narrow gold streak (n2940, point 6, second)
+
+- Laid: `inside.shaftTintByFire`, the gap high in the right wall: [12.8, 10.1, 7.6] to [6.0, 4.25, 2.4]; and the first row of the new key, `inside.shaftMistTimesByFire`, the same name: 4.2. The beam's light on the paving falls and turns gold; its light in the air holds.
+- MEASURED at `roots.test`, rough tier, 1280 by 720, scratch tree (the patch: the brightest fiftieth of the frame's lower third; the count there at 235 of 255 and over; the beam: the brightest tenth of the middle band): before, patch 232.0 (242/235/218), 1047 px, beam 149.7 (177/154/119); after, patch 212.2 (233/220/183), 1 px, beam 178.4 (211/188/136); S07: patch 217.3 (250/227/175), beam 178.1 (201/179/154). The trials not taken stand in the tint's note.
+- Where it differs still: one tint colours the patch and the beam alike, so the patch is paler than S07's gold and the beam more gold than S07's pale one; the beam is one broad even slab where S07's thins toward the floor; the patch is a wide quad on smooth slabs, not a narrow streak on broken wet paving (shape and paving are not the look's).
+- Test, restated and named to the lead: the case of the hall's roof holes in `tests/world/inside.test.ts` held each hole's tint under an eighth of the beam's. The beam now has two numbers, so the case holds: in the air (tint times the shaft's own share) each hole under an eighth of the beam; on the stone under a third of it (as laid: 0.26; before 0.11); the beam's tint gold (red over green over blue), its largest share under 8, its share in the air over 1. Broken copies, each fails (seven): `out/work/broken/hall-beam.log`.
 
 ## Written at 4:42:40 AM MT, Dec 5, 2026 (the clock): after the green cb20b991: the sight under the water, the hall's floor patch measured, the vines' black measured
 
