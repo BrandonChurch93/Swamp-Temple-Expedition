@@ -14,8 +14,10 @@ The files beside this one are copies of the working scripts as they ran on the b
 6. `four2.sh <worktree>`: the four (`npm run build`, `npm test`, `npx tsc --noEmit -p .`, `npm run determinism`), alone on the machine, about 30 minutes. A head is named green only after them.
 7. The pairs and their plain lines are laid under `looks/` here.
 
-## As it stands (Dec 5, 2026, 12:53 AM MT)
+## As it stands (Dec 5, 2026, 1:42 AM MT)
 
-- Take 86 is laid on `agent/scenes-near-logrun` `3a0ef8a6`; its four is running. Take 87 is written here and not run.
-- Open: fewer stems and longer, lower bows (take 87); the look's own row `thick-hanging-vine-bark` for the stems once `main` holds it (a name the look file lacks stops the scene); the row of `src/scenes/causeway/parts.json` (what the vines hang from, how high) once `main` holds `agent/hero`'s head; the vines' cut file (not before the lead's word).
+- Take 86 lies on `agent/scenes-near-logrun` `3a0ef8a6`: green (the four whole and alone, 12:50 to 1:21 AM MT, every line 0). Take 87 lies on `409f8d80`; its four is running since 1:30 AM MT and has not ended when this is written. Take 88 is written here (numbers only) and not run; its numbers have not been parsed yet.
+- What the lead's notes ask of the vines (n2690 point 3, n2720 point 2): stems that hang in curves and at uneven spacing, thin and dark; a mass of leaves over the way that closes the top of the view; no straight pole across the frame; drawn only. So the stems stay thin: do not make them heavier.
+- Seen in take 87 beside S04: fewer stems, the bows come down as loops; the loops are much alike, the band of leaves ends in a straight lower edge, and the stems still read red-brown.
+- Open: loops of uneven width and depth, the leaves' undersides at uneven heights (take 88); the look's own row `thick-hanging-vine-bark` for the stems once `main` holds it (a name the look file lacks stops the scene; absent on `main` at 1:32 AM MT); the row of `src/scenes/causeway/parts.json` (what the vines hang from, how high) once `main` holds `agent/hero`'s head (not so at 1:32 AM MT); the vines' cut file (not before the lead's word).
 - No solid of `world/layout.json` moves and none is added: the leaves and the limb are drawn only.
