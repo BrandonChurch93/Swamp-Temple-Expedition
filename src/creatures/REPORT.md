@@ -1,6 +1,10 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:15 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:17 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:17 AM MT, Dec 5: the alligator's snout, take 14 (the newest on the bake branch at the limit; it follows the entry before this one)
+
+**Take 14** (bake `dae3c6d3`, on take 13). The entry before this one names a taller snout as not begun; one trial of it was made after that entry and holds. A deeper, blunter snout (`body.taller01` 1.2 to 1.22 over the first six hundredths of the length, 1.12 at 0.095; 1.08 to 1.12 before), with the skin of the neck a little lower behind the skull (1.0 at 0.2, 0.96 at 0.26, 0.98 at 0.33). MEASURED: the head pitched 15.04 degrees (17.61 before), the trunk 8.84 (7.46); five points of the back's plates 10 mm over the water, as on take 13; the eye 45 mm, a nostril 13 mm. So the back stays dry with a taller snout when the neck's skin goes down with it. Seen beside T-F (clay): the snout deeper and blunt at the nose, nearer the sheet's; the neck a little lower behind the skull, with plates rising from it. The three largest gaps of the head now: (1) a pale eye under a brow that stands as a lump, where the sheet has a dark eye under a low ridge; (2) the neck dips behind the skull and its knobs are the back's plates made small, where the sheet's neck runs thick into the back with a few round knobs of its own; (3) the head is still lighter against the body than the sheet's. A working take, on no rig.
 
 ## 5:15 AM MT, Dec 5: the alligator's neck, take 13 (the newest on the bake branch; the state at the limit)
 
