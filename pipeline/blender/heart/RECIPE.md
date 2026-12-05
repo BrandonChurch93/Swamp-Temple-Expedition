@@ -323,3 +323,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The orchids, take 2 (Dec 5, 2026, 10:02 AM MT)
 
 - Why: in the still at `heart.test` beside S12 under the look's `orchid`, seen by the builder, they stood one stalk here and there and each blossom was a dot, where S12 has a close cluster left of the altar. A third place: five more beside the altar on its left hand toward the walker (`turn` 2.2 to 2.75 rad, `offM` 0 to 0.3), standing closer (`apartM` 0.3 to 0.2); two or three stems each, five to nine blossoms a stem, each 0.05 to 0.07 m across. 11 orchids, 50 leaves, 27 stems, 193 blossoms; 2 found no place. Data only (`orchids` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The orchids, take 3 (Dec 5, 2026, 12:50 PM MT)
+
+- The orchids' leaves longer and broader, their stems taller, their blossoms larger (orchids: leaves 5 to 8, leafM 0.28 to 0.46, leafWidth01 0.11 to 0.16, stemM 0.38 to 0.6, bloomM 0.07 to 0.1), so that from heart.test the leaves show and the flowers stand over them. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 1 files of each set change; the others come out the same bytes.

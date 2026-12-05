@@ -115,3 +115,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The round door's lower corners (Dec 5, 2026, 11:51 AM MT)
 
 - By the lead's note n3030 of 11:45 AM MT, point 3 (the builder's own recommendation holds, the one nearest S05 from its camera; where he walks, the layout holds): the two lower corners of the door's opening are made as dressing with no stop, cut clear of the ways through the opening (MEASURED: the body on the way from the gate x -0.20 to 0.20 of the door's middle line, on the escape's way x -1.02 to -0.38; no stone nearer than 0.35 m on the right and 1.17 m on the left): on the right a low stone under the door's round and a block against the jamb, on the left the block against the jamb; seven stones in all with the upper corners' four. No point inside a solid of the layout by more than 0.01 m (1,169 points). On `agent/scenes-far-bake` at `a211f80f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The front's walls drier (Dec 5, 2026, 12:50 PM MT)
+
+- The masks of the front's stone made drier by data (stone.masks: wallLowWet01 0.3 where it was 0.7, stainFrom01 0.55 where it was 0.25, stainWet01 0.7 where it was 1.0): look_builder MEASURED a mean of 0.92 in a tier's wet mask, which darkens its stone to about 0.4 times, where S05's tiers are dry. No shape changed; every file kept its triangles. On `agent/scenes-far-bake` at `9eb353b6`; run as above. 14 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 12:50 PM MT)
+
+- Each root leaves the trunk's foot as a buttress and lies out over the top blocks and the tiers; five of them come down to where the five stout roots of the tiers begin and end there as thick as those begin, so that one root runs from the trunk to the paving; five more end as tips on the second and third tiers and the lintel; cords wound round each. On `agent/scenes-far-bake` at `9eb353b6`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
