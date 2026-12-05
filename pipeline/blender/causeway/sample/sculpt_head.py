@@ -310,6 +310,8 @@ def main():
     if a.lying:  # a fallen head: the long side of its box (the layout's x) is the head's height, the box's height its width, the box's depth its depth
         long, tall, deep = solid["size"]
         W, H, D = tall, long, deep
+        if "lyingSizeM" in N.j:  # the lead's note n2620, point 1: a fallen head is the same carving as a standing one, lying, a dressed shape larger than its box (variants.py writes its size)
+            W, H, D = N.j["lyingSizeM"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     t = time.time()
     vox = N("voxelFineM") if a.fine else N("voxelM")
