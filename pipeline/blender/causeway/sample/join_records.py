@@ -21,12 +21,21 @@ others = {}  # the other heads (the lead's note n2500 of Dec 4, 2026, point 2), 
 stones = {}  # the stone floors and walls (sculpt_head.py --stone), by their names in the layout: a record a tier, each the stone alone
 plinths = {}  # the plinths the heads stand on (sculpt_head.py --plinth), by their names in the layout: a record a tier, each the stone alone
 fallen = {}  # the fallen heads, by their names in the layout: a record a tier, each the stone alone
+mounds = {}  # the mounds under the fallen heads of the unit before this one (mound.py), by the heads' names in the layout: one record each, one file for every tier
 before = {}  # the fallen heads of the unit before this one on the route (variants.py, before), by their names in the layout: a record a tier
 with open(os.path.join(ROOT, "world", "layout.json")) as f:
     here = [s["name"] for a in json.load(f)["areas"] if a.get("unit") == unit for s in a["solids"]]  # the things of this unit's own area
 for path in sys.argv[1:]:
     with open(path) as f:
         r = json.load(f)
+    if r.get("mound"):
+        if r["layoutSolid"] in mounds:
+            raise SystemExit("two records of the mound under " + r["layoutSolid"])
+        with open(os.path.join(ROOT, r["file"]), "rb") as f:
+            if len(f.read()) != r["bytes"]:
+                raise SystemExit("the file of the record is not the one that lies in the repo: " + r["file"])
+        mounds[r["layoutSolid"]] = r
+        continue
     into = tiers if r["layoutSolid"] == sample else ((fallen if r["layoutSolid"] in here else before) if r.get("lying") else plinths if r.get("plinth") else stones if r.get("stone") else others).setdefault(r["layoutSolid"], {})
     if r["tier"] in into:
         raise SystemExit("two records of " + r["layoutSolid"] + " for the tier " + r["tier"])
@@ -69,6 +78,11 @@ if fallen:
 if before:
     table["fallenBefore"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in before.items()}
     table["fallenBeforeNote"] = "The fallen heads of the unit before this one on the route that have a built form (the data's fallenBefore; the lead's note n2940 of Dec 5, 2026, point 6), by their names in world/layout.json: for each, the record of the file drawn at each tier of the config, as under fallen. The files lie in this unit's folder, whose bake makes them; the scene lays each over its own box in that unit's area (src/scenes/" + unit + "/sample/head.ts, fallenBeforeHead)."
+if mounds:
+    if sorted(mounds) != sorted(before):
+        raise SystemExit("a mound without its fallen head of the unit before, or a head without its mound: " + ", ".join(sorted(set(mounds) ^ set(before))))
+    table["fallenBeforeMounds"] = {name: mounds[name] for name in before}
+    table["fallenBeforeMoundsNote"] = "The mounds of silt and broken stone that the fallen heads of the unit before this one rest on (the data's fallenBeforeMound; the lead's note n3010 of Dec 5, 2026, point 3), by the heads' names in world/layout.json: one record each, written by mound.py, its one file drawn at every tier. The record's mound says how high its flat top stands over the bed and how far its plan reaches; the scene sets it on the bed under the head's box (src/scenes/causeway/sample/head.ts, fallenBeforeMound)."
 if plinths:
     table["plinths"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in plinths.items()}
     table["plinthsNote"] = "The plinths of the unit's heads that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is courses of cut stone inside the layout's own box of the plinth (the record's plinth: its width, height and depth in metres), the stone alone, by plinth.py on the bake branch; the scene sets it at that box's foot. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."

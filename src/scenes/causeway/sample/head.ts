@@ -26,6 +26,14 @@ export interface HeadRecord {
   stone?: { wide: number; tall: number; deep: number };
 }
 
+/** The made file of a mound under a fallen head, as `mound.py` recorded it: one file for every tier. */
+export interface MoundRecord {
+  tier: string; file: string; bytes: number; sha256: string; layoutSolid: string;
+  meshes: { material: string; triangles: number; points: number }[];
+  /** How high its flat top stands over the bed, how far its plan reaches along and across the head's box, how far its rim lies under the bed's top: metres. */
+  mound: { highM: number; halfM: [number, number]; sunkM: number; stones: number };
+}
+
 /** The table of the made models, as the bake wrote it: a record for each tier. */
 export const headTable = table as unknown as {
   maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord>;
@@ -45,6 +53,12 @@ export const headTable = table as unknown as {
    * own box in that unit's area.
    */
   fallenBefore?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The mounds of silt and broken stone those heads rest on (the lead's note n3010, Dec 5, 2026, point 3; the
+   * bake's data, `fallenBeforeMound`), by the heads' names: one record each, its one file drawn at every tier;
+   * `fallenBeforeMound` sets it on the bed under the head's box.
+   */
+  fallenBeforeMounds?: Record<string, MoundRecord>;
   /**
    * The plinths of the causeway's heads (the same note, point 3): the things of the layout an upright head stands
    * on. Each file holds courses of cut stone inside the layout's box, the stone alone; `plinth` sets it at the box's foot.
@@ -281,9 +295,51 @@ export function fallenBeforeHead(sources: WalkSources, name: string, tier?: stri
   return laid(sources, unitBefore(sources), name, (t) => fallenBeforeRecord(sources, name, t), tier, own);
 }
 
-/** Every thing of the unit before the causeway that this folder has built: its fallen heads. */
+/** The record of the mound under a fallen head of the unit before the causeway: one file for every tier. */
+export function fallenBeforeMoundRecord(name: string): MoundRecord {
+  return headTable.fallenBeforeMounds?.[name] ?? fail(`the table of the made models has no record of the mound under the fallen head "${name}" of the unit before.`);
+}
+
+/**
+ * The top of the bed under a place of a unit's area: the highest top, at that place seen from above, of the things
+ * of the unit's kinds of floor that lie under the unit's water (`units.<unit>.build.kinds`).
+ */
+export function bedTopUnder(sources: WalkSources, unit: string, at: readonly number[]): number {
+  const kinds = (sources.config.units as unknown as Record<string, { build?: { kinds?: { floors?: string[]; waters?: string[] } } }>)[unit]?.build?.kinds;
+  if (!kinds?.floors || !kinds.waters) return fail(`the config has no units.${unit}.build.kinds.floors or no units.${unit}.build.kinds.waters.`);
+  const solids = areaOf(sources, unit).solids;
+  const top = (s: LayoutSolid): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
+  const waters = solids.filter((s) => kinds.waters!.includes(s.kind)).map(top);
+  if (waters.length === 0) return fail(`the area of the unit ${unit} has no water.`);
+  const water = Math.min(...waters);
+  const beds = solids.filter((s) => kinds.floors!.includes(s.kind) && s.size !== undefined && top(s) < water && Math.abs(at[0] - s.centre[0]) <= s.size[0] / 2 && Math.abs(at[2] - s.centre[2]) <= s.size[2] / 2).map(top);
+  return beds.length > 0 ? Math.max(...beds) : fail(`the area of the unit ${unit} has no bed under ${at[0]}, ${at[2]}.`);
+}
+
+/**
+ * The mound of silt and broken stone a fallen head of the unit before the causeway rests on (the lead's note
+ * n3010, Dec 5, 2026, point 3), as a thing to draw: a piece of the head's own part, the middle of its foot on the
+ * top of the bed under the middle of the head's box of the layout, turned as the layout turns the box, never
+ * scaled. Its one file serves every tier. The box stays what the walk reads.
+ */
+export function fallenBeforeMound(sources: WalkSources, name: string): BuiltModel {
+  const unit = unitBefore(sources);
+  const solid = solidOf(areaOf(sources, unit), name);
+  return {
+    is: 'model',
+    part: partOf(unit, solid.name),
+    unit,
+    standIn: false,
+    piece: 'mound',
+    file: fallenBeforeMoundRecord(name).file,
+    pose: { p: [solid.centre[0], bedTopUnder(sources, unit, solid.centre), solid.centre[2]], q: turnAboutY(solid.turn_y_deg ?? 0) },
+  };
+}
+
+/** Every thing of the unit before the causeway that this folder has built: its fallen heads, then the mound each rests on. */
 export function builtBefore(sources: WalkSources, tier?: string): BuiltModel[] {
-  return fallenBeforeSolids(sources).map((solid) => fallenBeforeHead(sources, solid.name, tier));
+  const solids = fallenBeforeSolids(sources);
+  return [...solids.map((solid) => fallenBeforeHead(sources, solid.name, tier)), ...solids.filter((solid) => headTable.fallenBeforeMounds?.[solid.name] !== undefined).map((solid) => fallenBeforeMound(sources, solid.name))];
 }
 
 /** The plinths that have a built form: the things of the layout the table names under `plinths`, in the table's order. */

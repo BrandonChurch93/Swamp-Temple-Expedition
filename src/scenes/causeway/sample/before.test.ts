@@ -4,7 +4,9 @@
 // the numbers of the data's `fallenBefore` in the place of the ones a side; they lie in the causeway's folder,
 // whose bake makes them, and the table names them under `fallenBefore`. Held here: the table against the layout,
 // the config and that unit's register of parts; each file against its record, its stone's name and its height
-// sheet; and where the laid head's points stand in the world. Each guard is shown to fail on a broken copy.
+// sheet; and where the laid head's points stand in the world. Since the lead's note n3010 (Dec 5, 2026, point 3)
+// the head is lifted and rests on a mound of silt and broken stone laid on the bed under it: held here too, the
+// stone on the mound and the mound on the bed. Each guard is shown to fail on a broken copy.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,16 +14,17 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { lyingFaults, modelFaults, mossOf, pointCountFaults, posedAgainst, posedReach, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
-import { builtBefore, builtHeads, fallenBeforeHead, fallenBeforeRecord, fallenBeforeSolids, fallenPose, filesFaults, headTable, sampleHeadSolid, tierNames, unitBefore } from './head.ts';
+import { lyingFaults, modelFaults, mossOf, moundFaults, readGlb, type MoundLimits, pointCountFaults, posedAgainst, posedReach, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { bedTopUnder, builtBefore, builtHeads, fallenBeforeHead, fallenBeforeMound, fallenBeforeMoundRecord, fallenBeforeRecord, fallenBeforeSolids, fallenPose, filesFaults, headTable, sampleHeadSolid, tierNames, unitBefore } from './head.ts';
 
 const BEFORE = unitBefore(sources);
 const TIERS = tierNames(sources);
-const data = JSON.parse(readFileSync(join(ROOT, 'pipeline', 'blender', UNIT, 'sample', 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; fallenStone: string; roots: string; plant: string }; heightSheet: { ending: string } };
+const data = JSON.parse(readFileSync(join(ROOT, 'pipeline', 'blender', UNIT, 'sample', 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; fallenStone: string; roots: string; plant: string; moundSilt: string }; heightSheet: { ending: string } };
 const STONE = data.materials.fallenStone;
 const numberOf = <T = number>(name: string): T => data.numbers[name].v as T;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const OWN = numberOf<Record<string, unknown>>('fallenBefore');
+const MOUND = numberOf<{ highM: number; outOfBoxM: number; flatShare: number; sunkM: number; edgeVary: number; stones: number; ending: string }>('fallenBeforeMound');
 const area = areaOf(sources, BEFORE);
 const table = (headTable.fallenBefore ?? {}) as unknown as Record<string, { tiers: Record<string, FallenRecord> }>;
 const names = Object.keys(table);
@@ -126,7 +129,7 @@ describe('the fallen head of the unit before the causeway: its files', () => {
 });
 
 describe('the fallen head of the unit before the causeway: its place', () => {
-  it('lays each over its own box in that unit\'s area by the data\'s fallenBefore, resting on the bed, half out of the water, clear of the walker\'s path, in no other thing\'s box and no further out of its own than half the walker\'s body, under that unit\'s part id with the file of every tier; told from a head moved, a head left upright, a head lifted off the bed, a head on the walker\'s way and a head slid out of its box', () => {
+  it('lays each over its own box in that unit\'s area by the data\'s fallenBefore, resting on its mound over the bed, half out of the water, clear of the walker\'s path, in no other thing\'s box and no further out of its own than half the walker\'s body, under that unit\'s part id with the file of every tier; told from a head moved, a head left upright, a head lifted off the bed, a head on the walker\'s way and a head slid out of its box', () => {
     const kinds = build.kinds;
     const noFloor = build.noFloor ?? [];
     const top = (s: { centre: readonly number[]; size?: readonly number[] }): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
@@ -137,7 +140,10 @@ describe('the fallen head of the unit before the causeway: its place', () => {
       const solid = solidOf(area, name);
       const whole = fallenBeforeHead(sources, name);
       const pose = fallenPose(solid.centre[0] < WAY ? -1 : 1, OWN);
-      const lim: LyingLimits = { ...pose, tallM: fallenBeforeRecord(sources, name).lying!.tall, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), underM: water - bedUnder(solid.centre), path, clearM: numberOf('fallenClearM') };
+      // the head rests on its mound (the lead's note n3010, point 3): the bed it is held to is the mound's top, by the data's own height of the mound
+      const moundTop = bedUnder(solid.centre) + MOUND.highM;
+      expect(bedTopUnder(sources, BEFORE, solid.centre), name).toBe(bedUnder(solid.centre));
+      const lim: LyingLimits = { ...pose, tallM: fallenBeforeRecord(sources, name).lying!.tall, bedTop: moundTop, water, restM: numberOf('fallenRestM'), underM: water - moundTop, path, clearM: numberOf('fallenClearM') };
       expect(filesFaults(whole, sources), name).toEqual([]);
       expect(whole.part, name).toBe(partOf(BEFORE, name));
       expect(whole.unit, name).toBe(BEFORE);
@@ -153,6 +159,8 @@ describe('the fallen head of the unit before the causeway: its place', () => {
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] + 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        // as take 2 had it, on the bed itself, the head would lie under its mound's top
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - MOUND.highM, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [WAY, p[1], path[path.length - 1][2]] } }), /of the line of the walker's path/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, unit: UNIT }), /is not a part of the unit/), `${name} ${t}`).toBe(true);
         // the walker wades about this head: its box is what stops him, so the stone stands out of the box's plan by less than half his body, and meets no other thing's box
@@ -162,6 +170,61 @@ describe('the fallen head of the unit before the causeway: its place', () => {
         const slid = posedAgainst({ ...thing, pose: { ...thing.pose, p: [p[0] + body, p[1], p[2]] } }, bytes, [STONE], solid, rest);
         expect(Math.max(slid.outM[0], slid.outM[2]), `${name} ${t}`).toBeGreaterThan(body / 2);
         expect(posedReach(thing, bytes, [STONE], path).fromPathM, `${name} ${t}`).toBeGreaterThan(body / 2);
+      }
+    }
+  });
+});
+
+describe('the fallen head of the unit before the causeway: the mound it rests on', () => {
+  it('has a mound of silt and broken stone for each head and no other, its one file as its record has it, a piece of the head\'s own part set flat on the bed under the head\'s box, as high as the data has it, whole under the water, in the box\'s plan to less than half the walker\'s body, in no other thing\'s box, the head\'s stone resting on its flat top at every tier; told from a cut file, a mound lifted off the bed, a mound sunk, a mound slid out of the box, a mound tipped, a head lifted off it, a head beside its flat top, and a lower mound', () => {
+    const kinds = build.kinds;
+    const noFloor = build.noFloor ?? [];
+    const top = (s: { centre: readonly number[]; size?: readonly number[] }): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
+    const water = Math.min(...area.solids.filter((s) => kinds.waters.includes(s.kind)).map(top));
+    const mounds = (headTable.fallenBeforeMounds ?? {}) as Record<string, unknown>;
+    expect(Object.keys(mounds)).toEqual(names);
+    expect(() => fallenBeforeMoundRecord('no such head')).toThrow(/no record of the mound/);
+    const drawn = builtBefore(sources);
+    expect(drawn.length).toBe(2 * names.length);
+    expect(new Set(drawn.map((thing) => `${thing.part}|${thing.piece ?? ''}`)).size).toBe(drawn.length);
+    for (const name of names) {
+      const solid = solidOf(area, name);
+      const record = fallenBeforeMoundRecord(name);
+      const mound = fallenBeforeMound(sources, name);
+      const bytes = bytesOf(record.file);
+      const bed = bedTopUnder(sources, BEFORE, solid.centre);
+      expect(record.layoutSolid, name).toBe(name);
+      expect(record.file.endsWith(`.${MOUND.ending}`), name).toBe(true);
+      expect(bytes.length, name).toBe(record.bytes);
+      expect(sha(bytes), name).toBe(record.sha256);
+      expect(sha(bytes.slice(0, bytes.length - 4)), name).not.toBe(record.sha256);
+      expect(bytes.length / (1024 * 1024), name).toBeLessThan(hosted);
+      expect(record.mound.highM, name).toBe(MOUND.highM);
+      expect(record.mound.stones, name).toBe(MOUND.stones);
+      const glb = readGlb(bytes);
+      expect((glb.json.meshes ?? []).map((mesh, i) => ({ material: glb.json.materials?.[mesh.primitives[0].material ?? -1]?.name, points: glb.json.accessors?.[mesh.primitives[0].attributes.POSITION]?.count, triangles: (glb.json.accessors?.[mesh.primitives[0].indices ?? -1]?.count ?? 0) / 3, i })).map(({ i: _i, ...rest }) => rest), name).toEqual(record.meshes);
+      expect(mound.part, name).toBe(partOf(BEFORE, name));
+      expect(mound.pose.p, name).toEqual([solid.centre[0], bed, solid.centre[2]]);
+      const lim: MoundLimits = { bedTop: bed, water, highM: MOUND.highM, sunkM: MOUND.sunkM, outOfBoxM: MOUND.outOfBoxM, halfBodyM: body / 2, flatShare: MOUND.flatShare, edgeVary: MOUND.edgeVary, restM: numberOf('fallenRestM'), materials: [data.materials.moundSilt, STONE] };
+      const rest = area.solids.filter((s) => s.name !== name && !kinds.waters.includes(s.kind) && !noFloor.includes(s.name) && top(s) > bed);
+      expect(posedAgainst(mound, bytes, lim.materials, solid, rest).meets, name).toEqual([]);
+      expect(posedReach(mound, bytes, lim.materials, area.path.map((point) => point.p)).fromPathM, name).toBeGreaterThan(numberOf('fallenClearM'));
+      for (const t of TIERS) {
+        const head = { thing: fallenBeforeHead(sources, name, t), bytes: bytesOf(fallenBeforeRecord(sources, name, t).file), stone: STONE };
+        const faults = (of = mound, limits = lim, on = head): string[] => moundFaults(of, bytes, solid, BEFORE, record.file, on, limits);
+        expect(faults(), `${name} ${t}`).toEqual([]);
+        const p = mound.pose.p;
+        const moved = (by: readonly number[]) => ({ ...mound, pose: { ...mound.pose, p: [p[0] + by[0], p[1] + by[1], p[2] + by[2]] as [number, number, number] } });
+        expect(has(faults(moved([0, 0.3, 0])), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults(moved([0, -0.3, 0])), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults(moved([body, 0, 0])), /out of the plan of the head's box/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...mound, pose: { p, q: [Math.sin(0.1), 0, 0, Math.cos(0.1)] } }), /does not lie flat/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...mound, piece: undefined }), /not a piece of the head's own part/), `${name} ${t}`).toBe(true);
+        const hp = head.thing.pose.p;
+        expect(has(faults(mound, lim, { ...head, thing: { ...head.thing, pose: { ...head.thing.pose, p: [hp[0], hp[1] + 0.2, hp[2]] } } }), /does not rest on the mound/), `${name} ${t}`).toBe(true);
+        expect(has(faults(mound, lim, { ...head, thing: { ...head.thing, pose: { ...head.thing.pose, p: [hp[0] + 0.5, hp[1], hp[2] + 0.5] } } }), /does not lie over the mound's flat top/), `${name} ${t}`).toBe(true);
+        expect(has(faults(mound, { ...lim, highM: MOUND.highM - 0.1 }), /does not stand the data's/), `${name} ${t}`).toBe(true);
+        expect(has(faults(mound, { ...lim, materials: [STONE, STONE] }), /should hold the silt and the broken stone/), `${name} ${t}`).toBe(true);
       }
     }
   });
