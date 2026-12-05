@@ -585,7 +585,8 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     me.vertices.foreach_get("co", co)
     me.vertices.foreach_get("normal", no)
     co, no = co.reshape(-1, 3), no.reshape(-1, 3)
-    up = np.clip((no[:, 2] - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0.0, 1.0)
+    facing = no @ np.array(N.j["lyingUp"], dtype=np.float32) if "lyingUp" in N.j else no[:, 2]  # a fallen head: up is the way up as the scene lays it (variants.py)
+    up = np.clip((facing - N("mossUpFrom")) / (1.0 - N("mossUpFrom")), 0.0, 1.0)
     rng = np.random.default_rng(seed + 11)
     waves = rng.normal(size=(6, 3))
     waves /= np.linalg.norm(waves, axis=1)[:, None]

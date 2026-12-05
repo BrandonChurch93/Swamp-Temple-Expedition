@@ -31,7 +31,7 @@ def args():
     p.add_argument("--record", default=None, help="where the table of the made model is written")
     p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
     p.add_argument("--solid", default=None, help="another head of the sample head's kind in the layout, by its name there (the driver reads the names from world/layout.json by code): the model is that head's, its file named from that name, made from the data file given by --data (a variant written by variants.py)")
-    p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone alone is made, upright in its file, its height the long side of the layout's box; the scene lays it on its side. No roots, no ferns, no working look (the footing is not worked out for a turned head)")
+    p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone is made upright in its file, at the size the head's data names (lyingSizeM), else its height the long side of the layout's box; with the roots of a standing head where the data has lyingRoots, else alone; the scene lays it on its side. No roots, no ferns, no working look (the footing is not worked out for a turned head)")
     p.add_argument("--plinth", action="store_true", help="a plinth of the layout, named by --solid: courses of cut stone inside the layout's own box (plinth.py), the stone alone")
     p.add_argument("--stone", action="store_true", help="a stone floor or wall of the layout, named by --solid: slabs, courses and worn edges inside the layout's own box (stone.py), the stone alone")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
@@ -142,6 +142,15 @@ def footing(repo, solid, body):
     pl = under(solid)
     return {"plinth": plan(pl) + (pl["size"][1],), "reach": plan(under(pl)),
             "walked": [wide(plan(q)) for q in area["solids"] if q.get("size") and not q.get("moves") and walked(q)]}
+
+
+def lying_footing(N, size):
+    """What the roots of a fallen head are laid on beside its stone: nothing of the layout (the head lies broken off its
+    plinth). The roots run down to the head's own foot, the break, and end there: a low sill of the foot's own plan stands
+    in for the plinth (its height the data's fallenRootSillM), and their reach is that plan."""
+    W, H, D = size
+    plan = (-W / 2, W / 2, -D / 2, D / 2)
+    return {"plinth": plan + (N("fallenRootSillM"),), "reach": plan, "walked": []}
 
 
 def stand_ins(N, foot):
@@ -354,6 +363,13 @@ def main():
         print("SKIN", bake.skin_colour(N, g, lo, seed, a.name + ".height", sheet="sheet" in paths))
         ob.hide_render = True
         parts, fern_feet, unseen_facts = [lo], [], None
+        if a.lying and N.j.get("lyingRoots"):  # a fallen head in a net of roots (the lead's note n2620, point 2): the trunk's knot on its crown and the roots over its stone, as on a standing head; no fern, no lean
+            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
+            foot = lying_footing(N, (W, H, D))
+            t = time.time()
+            rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
+            print("ROOTS %d lines, triangles %d in %.1fs (a fallen head: the roots end at its foot, the break)" % (nroots, len(rt.data.polygons), time.time() - t))
+            parts = [lo, rt]
         if not a.lying and not a.plinth and not a.stone:
             gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
             foot = footing(a.repo, solid, body_width(a.repo))
@@ -421,7 +437,7 @@ def main():
             if N.j.get("variant"):
                 rec["variant"] = N.j["variant"]
             if a.lying:
-                rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."}
+                rec["lying"] = {"tall": H, "wide": W, "deep": D, "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."}
             if a.plinth:
                 rec["plinth"] = {"wide": W, "tall": H, "deep": D, "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."}
             if a.stone:
