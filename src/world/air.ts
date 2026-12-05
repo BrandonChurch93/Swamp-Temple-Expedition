@@ -108,10 +108,13 @@ export function mistAt(look: LookNumbers, overFloorM: number, noise01: number): 
 
 /**
  * What the mist sends toward the eyes of a shaft's light that stands in it, to one unit of that light: one share in
- * the whole sphere, times the look file's gain for a shaft (`inside.shaftMistTimes`).
+ * the whole sphere, times the look file's gain for a shaft (`inside.shaftMistTimes`), times that shaft's own number
+ * where the look file has a row for the name of its opening's entry of `fires` (`inside.shaftMistTimesByFire`). A
+ * shaft with no row, and a call that names none, has the gain as it stands.
  */
-export function beamGainOf(look: LookNumbers): number {
-  return look.inside.shaftMistTimes / (4 * Math.PI);
+export function beamGainOf(look: LookNumbers, fire?: string): number {
+  const own = fire === undefined ? undefined : look.inside.shaftMistTimesByFire[fire];
+  return look.inside.shaftMistTimes * (own === undefined ? 1 : own) / (4 * Math.PI);
 }
 
 /**
@@ -390,7 +393,7 @@ export class InsideAir {
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
       // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
-      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look)), vec(none)) },
+      uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look, shafts[i].name)), vec(none)) },
     }, true);
     pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.

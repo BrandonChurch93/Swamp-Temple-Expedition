@@ -205,6 +205,56 @@ describe('the mist\'s pass', () => {
     for (const v of of(0).uLight.value) expect(v.toArray()).toEqual([0, 0, 0]);
   });
 
+  it('gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead\'s note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)', () => {
+    // A room with more shafts than one, so that a row is seen to leave its neighbours alone.
+    const hall = areas.find((a) => !a.outside && shafts.filter((s) => s.area === a.id).length > 1)!;
+    expect(hall).toBeDefined();
+    const roomShafts = shafts.filter((s) => s.area === hall.id);
+    const uniformsOf = (table: Record<string, number>) => {
+      const other = { ...look, inside: { ...n, shaftMistTimesByFire: table } };
+      return new InsideAir({ look: other, seed: config.seed, shafts, floors: floorsOf(layout), noise, openings, steps: marchStepsOf(look.fog) }).passOf(hall.id, hall.bounds, ctx).uniforms;
+    };
+    // With no row every shaft's light stands in the air by the one gain: the numbers of before the key.
+    const plain = uniformsOf({});
+    roomShafts.forEach((s, i) => {
+      for (let k = 0; k < 3; k += 1) expect(plain.uLight.value[i].toArray()[k]).toBeCloseTo(light.colour[k] * light.strength * s.tint[k] * n.shaftMistTimes / (4 * Math.PI), 12);
+    });
+    expect(beamGainOf({ ...look, inside: { ...n, shaftMistTimesByFire: {} } }, roomShafts[0].name)).toBe(beamGainOf(look));
+    expect(beamGainOf(look, 'a hole nobody cut')).toBe(beamGainOf(look));
+    // A row moves its own shaft's light in the air by its number, and no other shaft's, nor the mist, nor what the room throws back.
+    for (const named of roomShafts.map((s) => s.name)) for (const times of [0.25, 2.5]) {
+      const own = uniformsOf({ [named]: times });
+      roomShafts.forEach((s, i) => {
+        const by = s.name === named ? times : 1;
+        for (let k = 0; k < 3; k += 1) expect(own.uLight.value[i].toArray()[k]).toBeCloseTo(by * plain.uLight.value[i].toArray()[k], 12);
+      });
+      expect(own.uAmbient.value.toArray()).toEqual(plain.uAmbient.value.toArray());
+      expect(own.uMist.value.toArray()).toEqual(plain.uMist.value.toArray());
+      expect(beamGainOf({ ...look, inside: { ...n, shaftMistTimesByFire: { [named]: times } } }, named)).toBeCloseTo(times * n.shaftMistTimes / (4 * Math.PI), 12);
+    }
+    const named = roomShafts[1].name;
+    // The light on the stone is not the air's: the shaft's tint is the same with a row and without.
+    const lit = (table: Record<string, number>) => new InsideLook({ look: { ...look, inside: { ...n, shaftMistTimesByFire: table } }, layout, openings });
+    expect(lit({ [named]: 2.5 }).shafts).toEqual(lit({}).shafts);
+    expect(lit({ [named]: 2.5 }).cones.map((c) => [c.color.toArray(), c.intensity])).toEqual(lit({}).cones.map((c) => [c.color.toArray(), c.intensity]));
+    // The look file's own rows: each names a shaft of the layout, has a number of 0 or more, and is read as it is written.
+    const table = lookFile.inside.shaftMistTimesByFire as Record<string, { times: number } | string>;
+    const rows = Object.keys(table).filter((name) => name !== 'note');
+    expect(Object.keys(n.shaftMistTimesByFire).sort()).toEqual([...rows].sort());
+    for (const name of rows) {
+      expect(shafts.map((s) => s.name)).toContain(name);
+      expect(n.shaftMistTimesByFire[name]).toBe((table[name] as { times: number }).times);
+      expect(n.shaftMistTimesByFire[name]).toBeGreaterThanOrEqual(0);
+      expect(beamGainOf(look, name)).toBeCloseTo(n.shaftMistTimesByFire[name] * n.shaftMistTimes / (4 * Math.PI), 12);
+    }
+    // A name the layout does not carry and a number under 0 are loud failures.
+    expect(() => lit({ 'a hole nobody cut': 1 })).toThrow(/a hole nobody cut/);
+    const ids = layout.areas.map((a) => String(a.id));
+    const withRow = (name: string, times: number) => ({ ...lookFile, inside: { ...lookFile.inside, shaftMistTimesByFire: { ...lookFile.inside.shaftMistTimesByFire, [name]: { times, timesNote: 'a row of the test' } } } });
+    expect(() => readLook(withRow(named, -0.1), config.look.lightGroups, ids)).toThrow(/under 0/);
+    expect(readLook(withRow(named, 0), config.look.lightGroups, ids).inside.shaftMistTimesByFire[named]).toBe(0);
+  });
+
   it('is handed the sample: its picture and depth, its size, its time, its share of the dither and the eye', () => {
     const air = airOf();
     const u = air.passOf(room.id, room.bounds, ctx).uniforms;

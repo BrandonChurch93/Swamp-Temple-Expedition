@@ -159,6 +159,9 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
   for (const name of Object.keys(inside.shaftTintByFire)) {
     if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftTintByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
   }
+  for (const name of Object.keys(inside.shaftMistTimesByFire)) {
+    if (!shafts.some((s) => s.name === name)) throw new Error(`\`inside.shaftMistTimesByFire\` of the look file names "${name}", and no inside area of world/layout.json has such an entry of \`fires\` in the state "${inside.shaftState}".`);
+  }
   return shafts;
 }
 
