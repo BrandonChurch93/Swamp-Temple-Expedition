@@ -528,3 +528,18 @@ SEEN in them, said plainly: the change is small again, and the bar is not met. E
 - `cover_fallen.py` has a word `place` that has not run to its end.
 - No film-tier still of takes 6 to 8.
 - The four has run on none of `f982721c`, `8178a2ec`, `5785969d`, `24d7d245`, `2748a118` (written 12:56 AM MT, Dec 5).
+
+## n2870, point 5c, and n2920, point 6: the fallen heads take 9, the deeper carving (Dec 5, 1:10 AM MT on; by hero_second_builder)
+
+### What take 8's shapes hold, read before a number was changed (1:11 AM MT, Dec 5)
+
+A working look at shapes by code, never the world's frame: each fallen file of the rough tier as take 8 lays it (the scene's own pose, by the data file's numbers), flat grey, over a flat plane at the water's height, from the camera of `S04`; for each head the frame's own part at four times its size, and beside it the same through a narrow lens. Left half: one light from the side. Right half: no light of a side, a point darker by the file's own hollow measure (the blue of the point colours) and by its moss (the red), which is how the page darkens a hollow where no light falls (`src/world/surfaces.ts`, the line with `uSfWet.w`; `hollowDarken01` of `config/look.json` is 0.45).
+
+`looks/fallen-heads-take-8-a-working-look-at-shapes-by-code-never-the-world-s-frame-flat-grey-one-light-beside-an-even-light-rough-files.jpg` (top row the left head, bottom row the right; unmarked).
+
+SEEN: under one light from the side both faces show two eyes, a nose and a mouth at the frame's size, the left through its net of roots. Under the even light the left head's eyes and mouth are faint and the right head's are nearly gone: its mouth's cut is 0.036 m wide, under two pixels of a frame 720 lines high at that distance (17 to 18 m from the camera of `S04`, by that camera's angle: 1.7 to 1.8 pixels, by code; take 9's 0.09 m is 4.4 to 4.6). So the shapes are there and the page's frame does not show them for two reasons, of which the first is not the file's: both heads lie in shade and under the moss the look lays near the water (STATED from the look's recipe: `mossLow` 0.25 within `mossLowM` 1 m over the water, `mossUp` 0.35 on what looks up, on a surface whose `moss01` is 0.8; not measured in a frame), and in shade the carving is too fine to read by the hollow measure alone. The second is the file's, and take 9 is for it.
+
+### What take 9 changes (data pushed 1:14 AM MT as `11f31b81`; the files follow the four on `7c50cd16`)
+
+- `fallenCarve` in `head.json`: the numbers of the carving a fallen head has in place of the standing head's: the eye's hollow 0.38 m deep under the brow (0.27), the cut between the lips [0.13, 0.15] m deep and 0.09 m wide ([0.055, 0.07] and 0.036), the nose's tip 0.33 m out (0.275), the brow's shade 0.22 m long and 0.85 dark (0.16 and 0.6). `variants.py` writes them into a fallen head's data and names them in its record (`carve`). The standing heads keep the finer carving: the walker passes them at arm's length.
+- `lyingUp`, the way up as the scene lays the head, now goes back through `fallenFaceUpDeg` as well as `fallenTiltDeg` (takes 7 and 8 turned the faces up and left the moss and the wet as laid for a face that looks straight out). MEASURED by code against the pose's own matrices: the left file's way up (0.627507, -0.439385, 0.642788), the right's (-0.836516, -0.482963, 0.258819); the faces look 26.1 and 28.9 degrees up, as `fallenFaceUpDeg`'s note has them.
