@@ -1514,7 +1514,7 @@ def way_vines(s, part, rng):
         # lower than clearM over the top of the layout's solid (drawn only: no solid is there, none is added); under them and along every stem, fork and limb over
         # that top, sprigs of the vine's leaf, as the boardwalk curtain's stems wear them.
         # Take 91 (the lead's note n3010, point 5: "flat dark triangles against the sky" in the look view): from the boardwalk the masses are seen from their
-        # side, 25 to 32 m off, where no fringe hangs: balls of 320 faces pushed about by noise, whose edge stands against the bright haze in straight lengths
+        # side, 25 to 32 m off, where no fringe hangs: balls of 80 faces pushed about by noise, whose edge stands against the bright haze in straight lengths
         # with sharp corners (MEASURED: with the masses hidden the frame shows leaves alone; with the sprigs hidden, dark flat slabs). massOf: the ball is made
         # at this share of its radius, about the same middle, a dark heart inside the leaves and no longer their edge; rough: how far the noise pushes it (less:
         # a rounder lump, no spike); massSteps: how fine the ball is cut; shell: lines of sprigs round each mass at its whole radius, at every height, so that
