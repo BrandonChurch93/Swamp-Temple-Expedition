@@ -13,7 +13,7 @@
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ALLIGATOR, alligatorNumbers, noseOf, shows, type AlligatorSlot } from '../creatures/alligator/rig.ts';
-import { SPIDER } from '../creatures/spider/rig.ts';
+import { SPIDER, spiderNumbers } from '../creatures/spider/rig.ts';
 import { HANDS, HAND_NAMES, buildOf as handsBuildOf } from '../hands/numbers.ts';
 import { sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
@@ -24,6 +24,7 @@ import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
+import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import { bodyWatch, motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
@@ -76,7 +77,7 @@ const laterRows = world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]).f
  */
 const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
 const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
-  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0, firstTicks: 0 }))
+  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0, firstTicks: 0, upLast: -1 }))
   .filter((stop) => stop.seconds > 0));
 const stopNear = stopNearM(world, n);
 /**
@@ -256,7 +257,7 @@ function poolSeconds(of: typeof world, watch: ReturnType<typeof poolWatch>): str
   return out;
 }
 /** What the watch of his head under the water holds against him, one line for each. */
-function poolFaults(of: typeof world, watch: ReturnType<typeof poolWatch>): string[] {
+function poolFaults(of: typeof world, watch: Pick<ReturnType<typeof poolWatch>, 'rows' | 'firstThird' | 'furthest' | 'gripped'>): string[] {
   const rows = watch.rows;
   const out: string[] = [];
   if (rows.length === 0) return ['his eyes are never under the water on the way in'];
@@ -404,6 +405,120 @@ function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
   return out;
 }
 const glance = glanceWatch(world);
+/**
+ * His looks on the boat (the lead's notes n2620 of Dec 4, 2026, point 3, and n2750, ruling b: "The rest only. S01's
+ * look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way"). The way the picture
+ * of the first area looks is read here from world/layout.json on its own (from the `p` of the area's camera to its
+ * `look_at`), carried from his own eyes; the boat's way is read from the walk alone: the way his feet are carried
+ * from one tick to the next, level, from his own eyes. The watch counts, before his first step: while the boat
+ * carries him, the first unbroken run of ticks at which the boat's way stands in the middle quarter of the frame
+ * drawn from his head (`ahead`, with its first tick), and the longest unbroken run at which the picture's line
+ * stands there (`ticks`, with its first tick); and once the boat lies still (his feet where they were the tick
+ * before), all the ticks at which the picture's line stands there, with the first of them.
+ */
+function boatLookWatch(of: typeof world) {
+  const shot = ((of.sources.layout.areas.find((a) => a.unit === of.table.areas[0].unit) as unknown as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? [])[0];
+  const along = shot?.p !== undefined && shot.look_at !== undefined ? ([shot.look_at[0] - shot.p[0], shot.look_at[1] - shot.p[1], shot.look_at[2] - shot.p[2]] as Vec3) : null;
+  let over = false;
+  let run = 0;
+  let from = -1;
+  const watch = {
+    along,
+    ahead: 0,
+    aheadFirst: -1,
+    ticks: 0,
+    first: -1,
+    restAt: -1,
+    rest: 0,
+    restFirst: -1,
+    stepped: false,
+    see(was: WorldState, inputs: { move: { forward: number; right: number } }, state: WorldState): void {
+      if (inputs.move.forward !== 0 || inputs.move.right !== 0) watch.stepped = true;
+      if (watch.stepped || along === null) return;
+      const h = state.walker.head.p;
+      const mid = inFrame(framed(of, state.walker.head, [h[0] + along[0], h[1] + along[1], h[2] + along[2]]), 3 / 4);
+      const f = state.walker.feet;
+      const g = was.walker.feet;
+      if (watch.restAt < 0 && f[0] === g[0] && f[2] === g[2]) watch.restAt = state.tick;
+      if (watch.restAt < 0) {
+        const way: Vec3 = [f[0] - g[0], 0, f[2] - g[2]];
+        const far = Math.hypot(way[0], way[2]);
+        const on = far > 0 && inFrame(framed(of, state.walker.head, [h[0] + way[0] / far, h[1], h[2] + way[2] / far]), 3 / 4);
+        if (on && !over) { watch.ahead += 1; if (watch.aheadFirst < 0) watch.aheadFirst = state.tick; }
+        else if (watch.aheadFirst >= 0) over = true;
+        if (mid) { if (run === 0) from = state.tick; run += 1; if (run > watch.ticks) { watch.ticks = run; watch.first = from; } }
+        else run = 0;
+      } else if (mid) {
+        watch.rest += 1;
+        if (watch.restFirst < 0) watch.restFirst = state.tick;
+      }
+    },
+  };
+  return watch;
+}
+/** What that watch holds against him. Where the boat lies still from the start, the start is its rest. */
+function boatLookFaults(watch: Pick<ReturnType<typeof boatLookWatch>, 'along' | 'ahead' | 'aheadFirst' | 'ticks' | 'first' | 'restAt' | 'rest' | 'restFirst'>, tickSeconds: number): string[] {
+  if (watch.along === null) return ['world/layout.json has no camera for the first area'];
+  const out: string[] = [];
+  const by = n.aimEaseSeconds + n.headSettleSeconds;
+  if (watch.restAt < 0 || watch.restAt > 2) {
+    if (watch.aheadFirst < 0 || watch.aheadFirst * tickSeconds > by) out.push(`at the take's start his look is not ahead along the boat's way: that way stands in the middle of his view at ${watch.aheadFirst < 0 ? 'no tick' : `${(watch.aheadFirst * tickSeconds).toFixed(1)} s`} first, not within ${by.toFixed(1)} s of the start (performer.build.aimEaseSeconds and headSettleSeconds)`);
+    if (watch.ahead * tickSeconds < by) out.push(`at the take's start the boat's way stands in the middle of his view for ${(watch.ahead * tickSeconds).toFixed(2)} s (${watch.ahead} ticks): his look ahead is not held for ${by.toFixed(1)} s, the ease and the settling of his head (performer.build.aimEaseSeconds and headSettleSeconds)`);
+    if (watch.ticks * tickSeconds >= n.lookSeconds[0]) out.push(`as the boat carries him in, the way the picture of the place looks stands in the middle of his view for ${(watch.ticks * tickSeconds).toFixed(1)} s from tick ${watch.first}: a look of its own (performer.build.lookSeconds, the shortest look, ${n.lookSeconds[0]} s), and that look is owed where the boat lies still only (the lead's note n2750, b)`);
+  }
+  if (watch.restAt < 0) return [...out, 'the boat does not lie still before his first step'];
+  if (watch.rest * tickSeconds < n.lookSeconds[1]) out.push(`where the boat lies still the way the picture of the place looks stands in the middle of his view for ${(watch.rest * tickSeconds).toFixed(1)} s before his first step: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
+  if (watch.restFirst < 0 || (watch.restFirst - watch.restAt) * tickSeconds > n.lookSeconds[1]) out.push(`the look of the picture of the place is not his first look where the boat lies still: it comes ${watch.restFirst < 0 ? 'at no tick' : `${((watch.restFirst - watch.restAt) * tickSeconds).toFixed(1)} s after`}, not within ${n.lookSeconds[1]} s (a longest look)`);
+  return out;
+}
+const boatLook = boatLookWatch(world);
+/**
+ * The fight (the lead's note n2620 of Dec 4, 2026, point 2), from what the walk told of a take (its events): how
+ * often the table had the lantern's act, the hits, whether the last of them was the one that fells the spider,
+ * whether the table came to where it lies fallen, and the set-backs. The names are the spider's own
+ * (src/creatures/spider/rig.ts, from the config and the table).
+ */
+const LIGHT_ACTS_LEAST = 3;
+const LATE_TICKS = 80;
+function fightOf(of: typeof world, events: readonly unknown[], setBacks: number) {
+  const k = spiderNumbers(of);
+  const table = (events as { kind: string; act?: string; event?: { kind: string; creature?: string; hits?: number; of?: number; to?: string } }[]).filter((e) => e.kind === 'table');
+  const hits = table.filter((e) => e.event?.kind === 'hit' && e.event.creature === SPIDER).map((e) => e.event as { hits: number; of: number });
+  return { lights: table.filter((e) => e.act === k.light.act).length, hits: hits.length, of: hits[hits.length - 1]?.of ?? -1, last: hits[hits.length - 1]?.hits ?? -1, fallen: table.some((e) => e.event?.kind === 'moved' && e.event.to === k.states.fallen), setBacks };
+}
+/** What is held against a fight. */
+function fightFaults(fight: ReturnType<typeof fightOf>): string[] {
+  const out: string[] = [];
+  if (fight.lights < LIGHT_ACTS_LEAST) out.push(`the table has the lantern's act of the fight ${fight.lights} times: not ${LIGHT_ACTS_LEAST} or more`);
+  if (fight.hits < 1 || fight.hits !== fight.of || fight.last !== fight.of) out.push(`the fight has ${fight.hits} hits, the last the ${fight.last} of ${fight.of}: not every hit of the fight, once`);
+  if (!fight.fallen) out.push('the table does not come to where the spider lies fallen');
+  if (fight.setBacks > 0) out.push(`${fight.setBacks} set-backs took him`);
+  return out;
+}
+/** A second performance as far as the end of the fight; `late` has him stand so many ticks more before his first step, and `made` may break him. Gives the fight back. */
+function fightAgain(of: typeof world, late: number, made: ((performer: Performed['performer']) => void) | null = null): ReturnType<typeof fightOf> {
+  class Enough extends Error {}
+  const k = spiderNumbers(of);
+  let his: Performed['performer'] | null = null;
+  let since = -1;
+  try {
+    perform(of, n.wholeTake, of.sources.config.seed, (_was, _inputs, state) => {
+      const at = state.walker.table.at;
+      if (at === k.states.fallen && since < 0) since = state.tick;
+      if ((since >= 0 && at !== k.states.fallen) || state.tick > since + 600 && since >= 0) throw new Enough();
+    }, (performer) => {
+      his = performer;
+      const walk = performer.walk.bind(performer);
+      let waited = late <= 0;
+      performer.walk = (...args: Parameters<typeof walk>): void => { if (!waited) { waited = true; performer.wait(late * performer.dt); } walk(...args); };
+      made?.(performer);
+    });
+  } catch (e) {
+    if (!(e instanceof Enough)) throw e;
+  }
+  const him = his as Performed['performer'] | null;
+  return fightOf(of, him?.events ?? [], him?.setBacks ?? 0);
+}
 
 /**
  * The lantern at his looks (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT, point 1): in the areas that
@@ -472,8 +587,11 @@ function lanternWatch(of: typeof world) {
 function lanternRaises(watch: ReturnType<typeof lanternWatch>) {
   const raises: { from: number; ticks: number; unit: string; at: string; low: number; across: number; turnDeg: number; most: number; x: number; y: number; full: number; away: number; rows: (typeof watch.rows)[number][] }[] = [];
   let last = -2;
+  // A raise in the fight is the lantern's act of the fight (the lead's note n2620, point 2): it lasts as long as the
+  // spider's rear leaves him, and the fight's own test holds it. It is no raise at a stop to look.
+  const fight = spiderNumbers(world).states;
   for (const row of watch.rows) {
-    if (!(row.share > 0)) continue;
+    if (!(row.share > 0) || row.at === fight.rears || row.at === fight.opening) continue;
     let raise = raises[raises.length - 1];
     if (raise === undefined || row.tick !== last + 1) { raise = { from: row.tick, ticks: 0, unit: row.unit, at: row.at, low: 0, across: 0, turnDeg: 0, most: 0, x: row.x, y: row.y, full: 0, away: 0, rows: [] }; raises.push(raise); }
     raise.rows.push(row);
@@ -515,13 +633,140 @@ function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: numb
 }
 const lantern = lanternWatch(world);
 
+/**
+ * The lantern at rest until his look up is done (the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3: "From
+ * the heart's doorway until his look up at the crown is done, the lantern is at rest"): at a stop whose first look
+ * is the picture's, no tick of its area up to the last tick his head is up at the stop has the hand that holds the
+ * lantern raised by any share. One line for each stop that has such a tick.
+ */
+function restFaults(stops: { at: number[]; unit: string; upLast: number; first: Vec3 | null }[], rows: { tick: number; unit: string; share: number }[]): string[] {
+  const out: string[] = [];
+  for (const stop of stops) {
+    if (stop.first === null) continue;
+    if (stop.upLast < 0) { out.push(`at the stop [${stop.at.join(', ')}] his head is never up at what the words name`); continue; }
+    const up = rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast && row.share > 0);
+    if (up.length > 0) out.push(`at the stop [${stop.at.join(', ')}] the lantern is raised at ${up.length} ticks (the first ${up[0].tick}) before his look up is done (tick ${stop.upLast}): not at rest`);
+  }
+  return out;
+}
+
+/**
+ * The look from where the picture of a place was taken, and the hand at his right while he reads (the lead's note
+ * n2650, point 2: "At the top of the steps he stops and looks where S11's camera looks: the slab with the journal,
+ * the skeleton, the bedroll and the lying lantern in his view, as long as his other first looks. Then he steps in.
+ * ... While he reads, the right hand lower, out of the slab's way"). Read here from world/layout.json on its own:
+ * an area with a picture's camera, none of whose stops sends his look up, and the first point of its way that has
+ * no stop of its own and lies within performer.build.passWithinM over the ground of that camera; the things are the
+ * solids of the area whose names hold the words of the note. `looks`: the ticks at which his feet stand still by
+ * that point in the state he came into the area in, and which of the things stand in his frame. `reads`: the ticks
+ * in that area at which his feet stand still, the thing of the area that can be moved (the journal) is in his frame
+ * and his head is tilted down as far as it tilts but one degree: his head and the hand at his right.
+ */
+const PICTURED_WORDS = ['slab', 'journal', 'skeleton', 'bedroll', 'lantern'];
+function picturedWatch(of: typeof world) {
+  type Area = { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number; note?: string }[]; solids?: { name: string; kind?: string; shape?: string; centre: number[]; size?: number[]; turn_y_deg?: number; moves?: boolean }[] };
+  const places = of.table.areas.slice(0, -1).flatMap((area) => {
+    const found = of.sources.layout.areas.find((a) => a.unit === area.unit) as unknown as Area | undefined;
+    const camera = found?.cameras?.[0];
+    const path = found?.path ?? [];
+    if (found === undefined || camera?.p === undefined || path.some((point) => (point.stop_s ?? 0) > 0 && lookedUpAt({ unit: area.unit, words: point.note ?? '' }) !== null)) return [];
+    const from = camera.p;
+    const point = path.find((one) => !((one.stop_s ?? 0) > 0) && Math.hypot(one.p[0] - from[0], one.p[2] - from[2]) <= n.passWithinM);
+    if (point === undefined) return [];
+    const things = PICTURED_WORDS.flatMap((word) => (found.solids ?? []).filter((solid) => solid.name.toLowerCase().split(/[^a-z]+/).includes(word)).map((solid) => ({ name: solid.name, at: solid.centre as Vec3 })));
+    const moved = (found.solids ?? []).find((solid) => solid.moves === true)?.centre as Vec3 | undefined;
+    // The solids of the area a head can stand inside: its boxes that stand still and are neither water nor a void.
+    const blocks = (found.solids ?? []).filter((solid) => solid.shape === 'box' && solid.moves !== true && solid.kind !== 'water' && solid.kind !== 'void' && Array.isArray(solid.size)).map((solid) => ({ name: solid.name, centre: solid.centre as Vec3, size: solid.size as Vec3, turnDeg: solid.turn_y_deg ?? 0 }));
+    return [{ unit: area.unit, at: point.p, things: things.filter((thing, k) => things.findIndex((other) => other.name === thing.name) === k), moved, blocks }];
+  });
+  const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number }[] = [];
+  const reads: { tick: number; unit: string; head: Pose; hand: Vec3 }[] = [];
+  // Every tick of the area at which his head stands, on the plan, under a box of it that begins over his feet: a roof.
+  const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
+  const came: Record<string, string> = {};
+  const tiltDeg: number | undefined = n.headMaxPitchDeg;
+  return {
+    places, looks, reads, under,
+    /** The hand at his right (src/capture/hand-side.ts). */
+    right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
+    see(was: WorldState, state: WorldState): void {
+      const w = state.walker;
+      const unit = w.table.at.split('.')[0];
+      const place = places.find((one) => one.unit === unit);
+      if (place === undefined) return;
+      if (came[unit] === undefined) came[unit] = w.table.at;
+      if (place.blocks.some((block) => {
+        if (block.centre[1] - block.size[1] / 2 <= w.feet[1]) return false;
+        const [dx, dz] = [w.head.p[0] - block.centre[0], w.head.p[2] - block.centre[2]];
+        const turn = (block.turnDeg * Math.PI) / 180;
+        return Math.abs(dx * Math.cos(turn) - dz * Math.sin(turn)) <= block.size[0] / 2 && Math.abs(dx * Math.sin(turn) + dz * Math.cos(turn)) <= block.size[2] / 2;
+      })) under.push({ tick: state.tick, unit, eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
+      const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
+      if (!still) return;
+      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
+      const [qx, qy, qz, qw] = w.head.q;
+      const downDeg = (-Math.asin(Math.max(-1, Math.min(1, -2 * (qy * qz - qw * qx)))) * 180) / Math.PI;
+      if (place.moved !== undefined && typeof tiltDeg === 'number' && downDeg >= tiltDeg - 1 && inFrame(framed(of, w.head, place.moved))) reads.push({ tick: state.tick, unit, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, hand: [...w.hands[this.right].p] as Vec3 });
+    },
+  };
+}
+const pictured = picturedWatch(world);
+/** The solid of a place his eyes stand inside, by name; null where they stand in the open. */
+function insideOf(place: (typeof pictured.places)[number], eye: Vec3): string | null {
+  for (const block of place.blocks) {
+    const [dx, dz] = [eye[0] - block.centre[0], eye[2] - block.centre[2]];
+    const turn = (block.turnDeg * Math.PI) / 180;
+    const [lx, lz] = [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+    if (Math.abs(lx) <= block.size[0] / 2 && Math.abs(eye[1] - block.centre[1]) <= block.size[1] / 2 && Math.abs(lz) <= block.size[2] / 2) return block.name;
+  }
+  return null;
+}
+/** What the roofs of a pictured place hold against him, one line for each place: his eyes inside a solid at a tick he is under a roof of it, walking or standing. */
+function roofFaults(places: typeof pictured.places, under: typeof pictured.under): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = under.filter((row) => row.unit === place.unit);
+    const inside = rows.filter((row) => insideOf(place, row.eye) !== null);
+    if (inside.length > 0) out.push(`in \`${place.unit}\` his eyes stand inside the solid "${insideOf(place, inside[0].eye)}" at ${inside.length} of the ${rows.length} ticks he is under a roof of the area (the first ${inside[0].tick}): a head goes under a roof, not through it`);
+  }
+  return out;
+}
+/** What the look from the picture's place holds against him, one line for each: every thing of the note in his frame at once for no less than a longest look, as long as his other first looks. */
+function picturedFaults(places: typeof pictured.places, looks: typeof pictured.looks, dt: number): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = looks.filter((row) => row.unit === place.unit);
+    // A head that stands inside a solid sees nothing of the place, whatever lies along its look.
+    const inside = rows.filter((row) => insideOf(place, row.eye) !== null);
+    if (inside.length > 0) out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` his eyes stand inside the solid "${insideOf(place, inside[0].eye)}" at ${inside.length} ticks (the first ${inside[0].tick}): he sees nothing of the place from there`);
+    const all = rows.filter((row) => insideOf(place, row.eye) === null && row.seen.every((seen) => seen)).length;
+    if (place.things.length < PICTURED_WORDS.length - 1) out.push(`the area \`${place.unit}\` has ${place.things.length} of the things of the note in world/layout.json`);
+    if (all * dt < n.lookSeconds[1]) {
+      const lacks = place.things.filter((_thing, k) => rows.filter((row) => insideOf(place, row.eye) === null && row.seen[k]).length * dt < n.lookSeconds[1]).map((thing) => thing.name);
+      out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` he stands with every thing of the picture in his frame for ${(all * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)${lacks.length > 0 ? `; not in his frame that long: ${lacks.join(', ')}` : ''}`);
+    }
+  }
+  return out;
+}
+/** What the reading holds against him, one line for each place: he reads for a longest look at least, and the hand at his right stands in his frame at no more than a tenth of those ticks (its way down and up). */
+function readFaults(places: typeof pictured.places, reads: typeof pictured.reads, dt: number): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = reads.filter((row) => row.unit === place.unit);
+    const inView = rows.filter((row) => inFrame(framed(world, row.head, row.hand))).length;
+    if (rows.length * dt < n.lookSeconds[1]) out.push(`in \`${place.unit}\` he reads, bent over the thing, for ${(rows.length * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s`);
+    else if (inView > rows.length / 10) out.push(`in \`${place.unit}\` the hand at his right stands in his frame at ${inView} of the ${rows.length} ticks he reads: over a tenth, so it is not out of the way`);
+  }
+  return out;
+}
+
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
-    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); lantern.see(was, inputs, state);
+    watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
       const under = (at: typeof state) => movingOf(world, at).flatMap((m) => m.moving.floors).find((f) => inside(f.shape, at.walker.feet[0], at.walker.feet[2]))?.shape.centre;
@@ -535,11 +780,12 @@ beforeAll(() => {
         if (state.walker.table.at !== rideIn.first) rideIn.left = true;
       }
     }
+    pictured.see(was, state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
     if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
       stop.byTicks += 1;
       const top = lookedUpAt(stop);
-      if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
+      if (top !== null && looksUpAt(state.walker.head, top)) { stop.lookTicks += 1; stop.upLast = state.tick; }
       else if (top !== null && stop.lookTicks === 0) { const first = firstSeenAt(stop); if (first !== null && inFrame(framed(world, state.walker.head, first), 1 / 2)) stop.firstTicks += 1; }
     }
     if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
@@ -645,6 +891,79 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${[...atOnce, ...short].join('; ')}`);
     expect(atOnce.some((line) => line.includes('before his head goes up: not'))).toBe(true);
     expect(short.some((line) => line.includes('his head is up at the top for'))).toBe(true);
+  });
+
+  it('keeps the lantern at rest from the doorway until his look up is done, where the first look is the picture\'s (the lead\'s note n2650, point 3): at such a stop no tick of its area, up to the last tick his head is up at the stop, has the hand that holds the lantern raised', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
+    for (const stop of named) console.log(`the stop of the way at [${stop.at.join(', ')}] in \`${stop.unit}\`: his look up is done at tick ${stop.upLast}; the lantern is in a hand at ${lantern.rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast).length} ticks of the area before that, raised at ${lantern.rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast && row.share > 0).length}`);
+    expect(named.filter((stop) => stop.first !== null).length).toBeGreaterThan(0);
+    expect(restFaults(named, lantern.rows)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who has the lantern up at one tick before his look up is done is named at the stop', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
+    const stop = named.find((one) => one.first !== null);
+    expect(stop).toBeDefined();
+    if (stop === undefined) return;
+    const broken = restFaults(named, [...lantern.rows.map((row) => ({ tick: row.tick, unit: row.unit, share: row.share })), { tick: stop.upLast - 1, unit: stop.unit, share: 1 }]);
+    console.info(`the whole take, broken: ${broken.join('; ')}`);
+    expect(broken.some((line) => line.includes('before his look up is done'))).toBe(true);
+  });
+
+  it('looks from where the picture of the place was taken before he steps in (the lead\'s note n2650, point 2): by the point of the way from which the picture of an area was taken (the top of the side room\'s steps) he stands, in the state he came into the area in, with every thing of the note (the slab, the journal, the skeleton, the bedroll, the lying lantern) in his frame at once for no less than a longest look (performer.build.lookSeconds), his eyes inside no solid of the place', () => {
+    const dt = run.performer.dt;
+    for (const place of pictured.places) {
+      const rows = pictured.looks.filter((row) => row.unit === place.unit);
+      console.log(`the look from the picture's place in \`${place.unit}\`, the point [${place.at.join(', ')}]: he stands by it at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; his eyes ${rows.length > 0 ? (rows[Math.floor(rows.length / 2)].eye[1] - rows[Math.floor(rows.length / 2)].feetY).toFixed(2) : '?'} m over his feet, inside a solid at ${rows.filter((row) => insideOf(place, row.eye) !== null).length} ticks; every thing in his frame at ${rows.filter((row) => row.seen.every((seen) => seen)).length} ticks (${(rows.filter((row) => row.seen.every((seen) => seen)).length * dt).toFixed(1)} s); ${place.things.map((thing, k) => `${thing.name}: ${rows.filter((row) => row.seen[k]).length}`).join('; ')}`);
+    }
+    expect(pictured.places.length).toBeGreaterThan(0);
+    expect(picturedFaults(pictured.places, pictured.looks, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks in without the look is named at the point, one who never has one of the things in his frame is named with that thing, and one who stands there at his full height (walk.eyeHeightM) is named with the solid his eyes stand in', () => {
+    const dt = run.performer.dt;
+    const none = picturedFaults(pictured.places, [], dt);
+    const lacking = picturedFaults(pictured.places, pictured.looks.map((row) => ({ ...row, seen: row.seen.map((seen, k) => (k === 0 ? false : seen)) })), dt);
+    const tall = picturedFaults(pictured.places, pictured.looks.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })), dt);
+    console.info(`the whole take, broken: ${[...none, ...lacking, ...tall].join('; ')}`);
+    expect(tall.some((line) => line.includes('his eyes stand inside the solid'))).toBe(true);
+    expect(none.some((line) => line.includes('for 0.0 s'))).toBe(true);
+    expect(lacking.some((line) => line.includes('not in his frame that long') && line.includes(pictured.places[0].things[0].name))).toBe(true);
+  });
+
+  it('lowers his head under a roof that stands lower than it, on his way in and on his way out: at every tick his head stands under a roof of an area with a picture\'s place (the roofed passage to the side room, 1.5 m over its landing), walking or standing, his eyes stand inside no solid of the area', () => {
+    for (const place of pictured.places) {
+      const rows = pictured.under.filter((row) => row.unit === place.unit);
+      const least = rows.reduce((low, row) => Math.min(low, row.eye[1] - row.feetY), Infinity);
+      console.log(`the roofs of \`${place.unit}\`: his head stands under one at ${rows.length} ticks, from tick ${rows[0]?.tick ?? -1} to tick ${rows[rows.length - 1]?.tick ?? -1}; his eyes ${Number.isFinite(least) ? least.toFixed(2) : '?'} m over his feet at the least, inside a solid at ${rows.filter((row) => insideOf(place, row.eye) !== null).length} of them`);
+    }
+    expect(pictured.under.length).toBeGreaterThan(0);
+    expect(roofFaults(pictured.places, pictured.under)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who goes under those roofs at his full height (walk.eyeHeightM) is named with the solid his eyes stand in', () => {
+    const tall = roofFaults(pictured.places, pictured.under.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })));
+    console.info(`the whole take, broken: ${tall.join('; ')}`);
+    expect(tall.some((line) => line.includes('his eyes stand inside the solid') && pictured.places.some((place) => place.blocks.some((block) => line.includes(`"${block.name}"`))))).toBe(true);
+  });
+
+  it('has the hand at his right lower while he reads, out of the way (the lead\'s note n2650, point 2): at the ticks he reads, bent over the thing with his feet still, that hand stands in his frame at no more than a tenth of them, and he reads for a longest look at least', () => {
+    const dt = run.performer.dt;
+    for (const place of pictured.places) {
+      const rows = pictured.reads.filter((row) => row.unit === place.unit);
+      const inView = rows.filter((row) => inFrame(framed(world, row.head, row.hand)));
+      const lowest = rows.reduce((least, row) => Math.min(least, framed(world, row.head, row.hand).y), Infinity);
+      console.log(`he reads in \`${place.unit}\` at ${rows.length} ticks (${(rows.length * dt).toFixed(1)} s) from tick ${rows[0]?.tick ?? -1}: the hand at his right is in his frame at ${inView.length} of them; at its lowest it stands at ${lowest.toFixed(2)} of the frame's height (the lower edge at -1)`);
+    }
+    expect(readFaults(pictured.places, pictured.reads, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is at the height it has without the lowering is named', () => {
+    const dt = run.performer.dt;
+    const up = n.readCarryLowerM;
+    const broken = readFaults(pictured.places, pictured.reads.map((row) => ({ ...row, hand: [row.hand[0], row.hand[1] + up, row.hand[2]] as Vec3 })), dt);
+    console.info(`the whole take, broken: ${broken.join('; ')}`);
+    expect(broken.some((line) => line.includes('so it is not out of the way'))).toBe(true);
   });
 
   it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
@@ -865,7 +1184,7 @@ describe('the first whole take', () => {
     expect(pool.rows[pool.rows.length - 1].tick - pool.rows[0].tick).toBe(pool.rows.length - 1);
   });
 
-  it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the furthest thing never in the middle, the head\'s turn, and the ring outside the middle third through the pull', () => {
+  it('a broken copy fails: a performer who, once his eyes are under, no longer knows of the water he stands in looks about him as he does in the air, and each is named: the time under, the seconds that show no sunken thing, the head\'s turn, and the ring outside the middle third through the pull; and a copy of the kept take\'s record (not a second performance) in which the furthest thing never stands in the middle is named for it', () => {
     class Enough extends Error {}
     const watch = poolWatch(world);
     let his: Performed['performer'] | null = null;
@@ -882,7 +1201,14 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes(`over ${UNDER_MOST_S} s`))).toBe(true);
     expect(faults.some((line) => line.includes('shows no sunken thing'))).toBe(true);
-    expect(faults.some((line) => line.includes('does not stand in the middle third of his view before his hand closes'))).toBe(true);
+    // The furthest thing never in the middle: shown on a copy of the record of the kept take with the ticks of that
+    // thing in the middle third taken away, not on this second performance. Which thing is the furthest is read at
+    // the tick his eyes go under, and a performer who looks about as he does in the air may chance on it at
+    // another tick of the take (the lead's note n2620: nothing of his holds only at one tick).
+    const never = poolFaults(world, { rows: pool.rows, firstThird: new Map<string, number>(), furthest: pool.furthest, gripped: pool.gripped });
+    console.info(`the whole take's record, the furthest thing never in the middle: ${never.join('; ')}`);
+    expect(never.length).toBe(1);
+    expect(never[0].includes('does not stand in the middle third of his view before his hand closes')).toBe(true);
     expect(faults.some((line) => line.includes('degrees a second at tick'))).toBe(true);
     expect(faults.some((line) => line.includes('stands outside the middle third of his view'))).toBe(true);
   }, NO_CLOCK);
@@ -941,6 +1267,60 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('lies over the middle of its body at'))).toBe(true);
     expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks ahead along the boat\'s way at the take\'s start, and the way the picture of the landing looks where the boat lies still (the lead\'s notes n2620, point 3, and n2750, ruling b): the boat\'s way stands in the middle quarter of his view within the ease and the settling of his head after the start, and for no less than that long; as the boat carries him the line of the first area\'s camera, carried from his own eyes, stands there for no look of its own (less than the shortest of performer.build.lookSeconds); where the boat lies still it stands there for no less than a longest look before his first step, and first within a longest look', () => {
+    const dt = run.performer.dt;
+    console.info(`the whole take: the boat's way stands in the middle quarter of his view for ${(boatLook.ahead * dt).toFixed(2)} s (${boatLook.ahead} ticks) from tick ${boatLook.aheadFirst}; as the boat carries him in the way the picture of the landing looks stands there for ${(boatLook.ticks * dt).toFixed(1)} s at the longest (from tick ${boatLook.first}); the boat lies still at tick ${boatLook.restAt}, and it stands there for ${(boatLook.rest * dt).toFixed(1)} s before his first step, first at tick ${boatLook.restFirst}.`);
+    expect(boatLookFaults(boatLook, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: his look at the start is not ahead, and the look of the picture is not held where the boat lies still; and copies of the kept take\'s record (not second performances) are named: the picture\'s look held for a longest look as the boat carries him in, the look ahead a tick late, the look at the rest a tick late', () => {
+    class Enough extends Error {}
+    const watch = boatLookWatch(world);
+    let him: { gaze: unknown } | null = null;
+    try {
+      perform(world, n.landingTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        if (watch.stepped) throw new Enough();
+        // Broken: his look is held on a point far off to the side of where the picture looks (the picture looks along z; this lies along x).
+        if (him !== null) him.gaze = [state.walker.head.p[0] + LANTERN_LOOK_M, state.walker.head.p[1], state.walker.head.p[2]];
+      }, (performer) => { him = performer; performer.gaze = [performer.state.walker.head.p[0] + LANTERN_LOOK_M, performer.state.walker.head.p[1], performer.state.walker.head.p[2]]; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = boatLookFaults(watch, world.tickSeconds);
+    console.info(`the landing take, broken: ${faults.join('; ')}`);
+    expect(watch.stepped).toBe(true);
+    expect(faults.some((line) => line.includes('before his first step: not'))).toBe(true);
+    expect(faults.some((line) => line.includes('his look ahead is not held for'))).toBe(true);
+    // Copies of the record of the kept take: the picture's look held as the boat carries him in (what stood before the ruling); the first ticks a tick late.
+    const atStart = boatLookFaults({ ...boatLook, ticks: Math.ceil(n.lookSeconds[1] / world.tickSeconds), first: 16 }, world.tickSeconds);
+    const lateStart = boatLookFaults({ ...boatLook, aheadFirst: Math.floor((n.aimEaseSeconds + n.headSettleSeconds) / world.tickSeconds) + 1 }, world.tickSeconds);
+    const lateRest = boatLookFaults({ ...boatLook, restFirst: boatLook.restAt + Math.floor(n.lookSeconds[1] / world.tickSeconds) + 1 }, world.tickSeconds);
+    console.info(`the whole take's record, broken: ${[...atStart, ...lateStart, ...lateRest].join('; ')}`);
+    expect(atStart.length).toBe(1);
+    expect(atStart[0].includes('is owed where the boat lies still only')).toBe(true);
+    expect(lateStart.length).toBe(1);
+    expect(lateStart[0].includes('his look is not ahead along the boat\'s way')).toBe(true);
+    expect(lateRest.length).toBe(1);
+    expect(lateRest[0].includes('is not his first look where the boat lies still')).toBe(true);
+  }, NO_CLOCK);
+
+  it('plays the fight\'s acts whatever tick he comes to it at (the lead\'s note n2620, point 2): in the kept take and in a second performance that stands 80 ticks more before its first step, the table has the lantern\'s act of the fight 3 times or more, every hit of the fight counts once, the last of them fells the spider, and no set-back takes him', () => {
+    const kept = fightOf(world, run.played.events, run.performer.setBacks);
+    const later = fightAgain(world, LATE_TICKS);
+    console.info(`the whole take, the fight: the lantern's act ${kept.lights} times, ${kept.hits} hits of ${kept.of}, fallen ${kept.fallen}, ${kept.setBacks} set-backs; begun ${LATE_TICKS} ticks later: the lantern's act ${later.lights} times, ${later.hits} hits of ${later.of}, fallen ${later.fallen}, ${later.setBacks} set-backs.`);
+    expect(fightFaults(kept)).toEqual([]);
+    expect(fightFaults(later)).toEqual([]);
+    expect([later.hits, later.of]).toEqual([kept.hits, kept.of]);
+  }, NO_CLOCK);
+
+  it('a broken copy fails: a performer whose hand with the lantern never leaves its rest is named: the table has the lantern\'s act of the fight fewer than 3 times', () => {
+    const broken = fightAgain(world, 0, (performer) => { Object.defineProperty(performer.raised, performer.leftHand, { get: () => 0, set: () => undefined }); });
+    const faults = fightFaults(broken);
+    console.info(`the whole take, the fight, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('the lantern\'s act of the fight'))).toBe(true);
   }, NO_CLOCK);
 
   it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead\'s note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {

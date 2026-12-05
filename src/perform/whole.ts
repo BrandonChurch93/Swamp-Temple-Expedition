@@ -23,7 +23,7 @@ import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type Sp
 import { glide } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
-import { apart, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
+import { apart, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
@@ -54,7 +54,7 @@ export function routeActs(p: Performer): Input[] {
  * hang dead on the axis and the round door stands at its last gap: there the way goes along the wall on the gap's
  * side, the logged line of the way in turned round, and through the middle of the gap.
  */
-function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[] } {
+function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[] } {
   const sources = p.world.sources;
   const out: Vec3[] = [];
   // Beside each point of the way, the seconds the layout has the walker stop at it (`stop_s`), 0 where it has none.
@@ -62,12 +62,14 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   // And what the words of its stop have him look at there, null where they name nothing that stands in the layout.
   const sights: (Vec3 | null)[] = [];
   const firsts: (Vec3 | null)[] = [];
+  // And where the picture of its area looks from it, null where the picture was not taken from it (`viewFrom`).
+  const views: (View | null)[] = [];
   const through: Vec3[] = [];
   const areas = p.world.table.areas;
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -89,7 +91,8 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   while (stops.length < out.length) stops.push(0);
   while (sights.length < out.length) sights.push(null);
   while (firsts.length < out.length) firsts.push(null);
-  return { points: out, gap: through, stops, sights, firsts };
+  while (views.length < out.length) views.push(null);
+  return { points: out, gap: through, stops, sights, firsts, views };
 }
 
 /**
@@ -125,15 +128,153 @@ function firstSightOf(area: unknown, point: unknown): Vec3 | null {
   return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
 }
 
+/** A look from the place a picture was taken from: what he looks at there, and the unit of the area it stands in. */
+interface View { to: Vec3; unit: string; eyeY: number }
+
+/**
+ * Where the picture of an area was taken from a point of the area's own way (the lead's note n2650 of Dec 4, 2026,
+ * 8:52 PM MT, point 2: "At the top of the steps he stops and looks where S11's camera looks: the slab with the
+ * journal, the skeleton, the bedroll and the lying lantern in his view, as long as his other first looks. Then he
+ * steps in"). It holds for the first point of the way that has no stop of its own and lies within `withinM` over
+ * the ground of the camera of the area's picture (world/layout.json, `cameras`), in an area none of whose stops
+ * sends his look up (there `firstSightOf` has the picture's look, at the stop itself). What he looks at from it is
+ * what the camera looks at: the point where its line of sight, from `p` through `look_at`, meets the floor of the
+ * area (`floor_y`). His eyes stand higher than the camera, so the same point lies steeper under them, and the
+ * things at his feet stay in his view. Null else.
+ */
+function viewFrom(area: unknown, point: unknown, unit: string, withinM: number): View | null {
+  const found = area as { cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[]; floor_y?: number } | undefined;
+  const camera = (found?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const path = found?.path ?? [];
+  if (found === undefined || camera === undefined || typeof found.floor_y !== 'number' || path.some((other) => sightOf(area, other) !== null)) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  const first = path.find((other) => !((other.stop_s ?? 0) > 0) && Math.hypot(other.p[0] - from[0], other.p[2] - from[2]) <= withinM);
+  if (first === undefined || first !== point || !(from[1] > to[1]) || !(from[1] > found.floor_y)) return null;
+  const k = (from[1] - found.floor_y) / (from[1] - to[1]);
+  return { to: [from[0] + (to[0] - from[0]) * k, found.floor_y, from[2] + (to[2] - from[2]) * k], unit, eyeY: from[1] };
+}
+
+/**
+ * The look from where the picture of the place was taken (`viewFrom`), before an act is played in its area: he
+ * comes to that point of the way, stops, and looks at what the picture looks at for a longest look
+ * (performer.build.lookSeconds) once his head has come to it, as long as his other first looks (`standOut`); once.
+ * Then the act is played from there, so the cues of the place keep their order. Not while a creature is after him.
+ *
+ * Where the camera stands lower than his standing eyes he lowers his head to its height as he comes by the point,
+ * and keeps it there until the act of the place bends or raises him (`eyeY`, from the layout's camera; no key):
+ * the picture of the side room was taken at 1.25 m over the landing, under a roof that stands 1.5 m over it, and
+ * a standing head (walk.eyeHeightM) would stand inside that roof and see nothing of the room.
+ */
+function viewFirst(p: Performer, r: Route): void {
+  if (afterHim(p) !== null || aboard(p) !== null) return;
+  const unit = p.state.walker.table.at.split('.')[0];
+  const i = r.views.findIndex((view, k) => view !== null && view.unit === unit && !r.looked[k]);
+  const view = i < 0 ? null : r.views[i];
+  if (view === null) return;
+  r.looked[i] = true;
+  r.goal = r.points[i];
+  r.next = Math.max(r.next, i + 1);
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  const lower = Math.min(Math.max(0, r.points[i][1] + cfg.walk.eyeHeightM - view.eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
+  // With his head lowered his hands stand higher in his view: the hand at his right goes lower with it, as it does
+  // while he reads (`lowTick`), so that it does not lie over the things the picture shows; until the act's stay ends.
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (p.flatTo(r.points[i]) > p.n.passWithinM) {
+    p.walk([r.points[i]], { stop: true });
+    p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
+    p.duckM = Math.max(p.duckM, lower);
+    r.roofBase = Math.max(r.roofBase, lower);
+    if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    p.until(() => !p.walking, p.n.comeSeconds);
+  }
+  p.duckM = Math.max(p.duckM, lower);
+  r.roofBase = Math.max(r.roofBase, lower);
+  if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+  halt(p);
+  p.gaze = view.to;
+  p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
+  p.gaze = null;
+}
+
 /**
  * `gap`: the points of the way on the line through the gap of the round door, from inside to outside. `stops`: the
  * seconds of the layout's stop at each point. `held`: the ticks he has held of each stop so far. `hands`: an act
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
+
+/**
+ * Under a roof that stands lower than his head he lowers it, and raises it again past it: the passage to the side
+ * room is roofed 1.5 m over its landing (world/layout.json, "Side passage roof"), and the walk holds no head by a
+ * roof, so that a standing head (walk.eyeHeightM) went through the stone on his way out of the room.
+ *
+ * Each tick: over his feet, over his head and along the way his feet go in the time the lowering takes, he asks
+ * whether a still box of the layout stands within half his body's width (walk.bodyWidthM, the room a head's top takes over its eyes)
+ * over his standing eyes, and how far down the first free place is. Where no lowering frees the place it is a wall
+ * and not a roof: nothing is lowered for it. What another act asks of his head stands: he takes the lower of the two.
+ * `ROOF_AHEAD` is the count of places asked along his way; no number of the experience.
+ */
+const ROOF_AHEAD = 3;
+
+/**
+ * The boxes of world/layout.json that stand still and are neither water nor a void: what a head can stand inside.
+ * Read from the layout itself, since the walk's ground carries no ceiling.
+ */
+type RoofBox = Extract<Shape, { kind: 'box' }>;
+const ROOFS = new WeakMap<object, RoofBox[]>();
+function roofsOf(p: Performer): RoofBox[] {
+  const layout = p.world.sources.layout as unknown as { areas: { solids?: { kind?: string; shape?: string; centre: number[]; size?: number[]; turn_y_deg?: number; moves?: boolean }[] }[] };
+  let kept = ROOFS.get(layout);
+  if (kept === undefined) {
+    kept = layout.areas.flatMap((area) => (area.solids ?? []).filter((solid) => solid.shape === 'box' && solid.moves !== true && solid.kind !== 'water' && solid.kind !== 'void' && Array.isArray(solid.size)).map((solid): RoofBox => ({ kind: 'box', centre: solid.centre as Vec3, size: solid.size as Vec3, turnYDeg: solid.turn_y_deg ?? 0 })));
+    ROOFS.set(layout, kept);
+  }
+  return kept;
+}
+
+function roofTick(p: Performer, r: Route): void {
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number; bodyWidthM: number } };
+  const feet = p.feet;
+  const was = r.roofFeet ?? [feet[0], feet[2]];
+  r.roofFeet = [feet[0], feet[2]];
+  const half = cfg.walk.bodyWidthM / 2;
+  const most = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
+  const eyes = feet[1] + cfg.walk.eyeHeightM;
+  // A box stands over the place between `from` and `to`, two heights of the world.
+  const shut = (x: number, z: number, from: number, to: number): boolean => roofsOf(p).some((roof) => to > roof.centre[1] - roof.size[1] / 2 && from < roof.centre[1] + roof.size[1] / 2 && inside(roof, x, z));
+  const lead = p.n.headSettleSeconds * DUCK_SETTLE_TIMES;
+  // The way his feet go: as they went this tick; where they wait for his head (below), as they went last.
+  const [vx, vz] = [(feet[0] - was[0]) / p.dt, (feet[2] - was[1]) / p.dt];
+  const speed = Math.hypot(vx, vz);
+  if (speed > 0) r.roofAlong = [vx / speed, vz / speed];
+  const along = speed > 0 || (r.roof > 0 && p.walking) ? r.roofAlong : null;
+  const head = p.state.walker.head.p;
+  const over: [number, number][] = [[feet[0], feet[2]], [head[0], head[2]]];
+  // The place half his body's width before him, and the places his feet come to while his head goes down.
+  const before: [number, number] | null = along === null ? null : [feet[0] + along[0] * half, feet[2] + along[1] * half];
+  if (along !== null && before !== null) {
+    over.push(before);
+    for (let k = 1; k <= ROOF_AHEAD; k += 1) over.push([feet[0] + (along[0] * speed * lead * k) / ROOF_AHEAD, feet[2] + (along[1] * speed * lead * k) / ROOF_AHEAD]);
+  }
+  let need = 0;
+  for (const [x, z] of over) {
+    if (!shut(x, z, eyes - need, eyes - need + half)) continue;
+    for (let lower = need + half / 4; lower <= most + 1e-9; lower += half / 4) if (!shut(x, z, eyes - lower, eyes - lower + half)) { need = lower; break; }
+  }
+  // What the others ask of his head stands under this: it is read where the number is not what this rule wrote last
+  // (the look from a picture's place says its own, `viewFirst`), and it is what his head goes back to past the roof.
+  if (p.duckM !== r.roofSet) r.roofBase = p.duckM;
+  r.roof = need > 0 ? Math.max(r.roof, need) : 0;
+  p.duckM = Math.max(r.roofBase, r.roof);
+  r.roofSet = p.duckM;
+  // His feet wait for his head: where his eyes, as high as they are at this tick, would go into the roof half his
+  // body's width on, he does not walk on until they are under it. Not where they are in it already.
+  const eyesIn = (x: number, z: number): boolean => shut(x, z, head[1], head[1]);
+  p.holdBack = before !== null && r.roof > eyes - head[1] + 1e-3 && !eyesIn(feet[0], feet[2]) && !eyesIn(head[0], head[2]) && eyesIn(before[0], before[1]) ? 0 : 1;
+}
 
 /**
  * Counts, after a tick, what he holds of the stops of the way. A tick counts for a stop where his feet are by its
@@ -199,6 +340,56 @@ function lanternUp(p: Performer, r: Route, where: string, seconds: number): bool
   return took;
 }
 
+/** The spider's action in which it shrinks from the light. The rig's own name. */
+const FLINCH: SpiderAction = 'flinch';
+
+/**
+ * The lantern's act of the fight (the lead's note n2620 of Dec 4, 2026, point 2), begun: where the spider is after
+ * him, the table stands where it rears (the state of `creatures.spider`'s rear) and the lantern is in the hand at
+ * his left, that hand goes up to the place of his looks (`performer.build.lanternLook`), his eyes on the spider. It
+ * is done on purpose, at every rear, whatever tick he comes to the fight at: until this note the act happened
+ * only where the lantern at its rest chanced to hang a hair over the height the spider's system asks.
+ */
+function lightAtIt(p: Performer, r: Route): boolean {
+  const n = spiderNumbers(p.world);
+  const hand = p.leftHand;
+  if (r.up?.fight === true) return true;
+  if (afterHim(p) === null || p.state.walker.table.at !== n.states.rears || !(HANDS in p.state.slots) || handsOf(p).light?.hand !== hand || r.up !== null) return false;
+  const k = lanternLookOf(p);
+  r.up = { hand, from: p.state.tick, until: Number.MAX_SAFE_INTEGER, fight: true };
+  p.raisedTo = [k.leftM, k.belowM, k.aheadM];
+  p.raisedNearestM = k.nearestM;
+  return true;
+}
+
+/**
+ * The lantern's act of the fight, held: he stands, the lantern up, until the spider shrinks from it (the table
+ * has the act then), and through its shrinking, the hand coming down; then he steps back from the rear that
+ * follows. He waits no longer than the rear leaves him: once the body has risen and the light has not told, or
+ * the rear has no more ticks left than a step back takes (the ease of his hand, `lanternLook.easeSeconds`, and a
+ * settling of his head), the hand comes down and he steps back at once.
+ */
+function lightHeld(p: Performer, r: Route, done: () => boolean): void {
+  if (!lightAtIt(p, r)) return;
+  const n = spiderNumbers(p.world);
+  const k = lanternLookOf(p);
+  const ease = Math.max(1, Math.round(k.easeSeconds / p.dt));
+  const slot = (): SpiderSlot | undefined => p.state.slots[SPIDER] as SpiderSlot | undefined;
+  const leastLeft = ease + Math.round(p.n.headSettleSeconds / p.dt);
+  const up = (): boolean => p.raised[p.leftHand] >= 1;
+  const over = (): boolean => {
+    const s = slot();
+    if (s === undefined || done() || p.state.walker.table.at !== n.states.rears || s.action === FLINCH) return true;
+    if (s.action !== REAR) return false;
+    const t = p.state.tick - s.since;
+    return n.rearTicks - t <= leastLeft || (up() && t > n.rearRiseTicks + 1);
+  };
+  p.until(over, k.seconds[1] + n.rearTicks * p.dt);
+  const shrank = slot()?.action === FLINCH;
+  if (r.up?.fight === true) r.up.until = Math.min(r.up.until, p.state.tick + ease);
+  if (shrank) p.until(() => slot()?.action !== FLINCH || done(), n.flinchTicks * p.dt + 1);
+}
+
 /** Waits, his look where it is, until a raise of the lantern that is under way is over and the hand is down (the lead's note n2610, point 2: while the lantern is up his look stays on what he raised it for). */
 function lanternDown(p: Performer, r: Route): void {
   if (r.up === null) return;
@@ -220,9 +411,26 @@ function lanternTick(p: Performer, r: Route): void {
   if (up === null) return;
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
-  if (up.until > tick + ease && (handsOf(p).light?.hand !== up.hand || afterHim(p) !== null)) up.until = tick + ease;
+  if (up.until > tick + ease && (handsOf(p).light?.hand !== up.hand || (afterHim(p) !== null && up.fight !== true))) up.until = tick + ease;
   p.raised[up.hand] = tick >= up.until ? 0 : Math.min(glide(Math.min(1, (tick - up.from) / ease)), glide(Math.min(1, (up.until - tick) / ease)));
   if (tick >= up.until) r.up = null;
+}
+
+/**
+ * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
+ * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
+ * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
+ * leaves the hand over the slab in the frame of a head bent over it, twice takes it under the frame's lower edge).
+ * It is eased down and eased up again over the ease of the lantern's hand (`lanternLook.easeSeconds`), never at once.
+ */
+function lowTick(p: Performer, r: Route): void {
+  const low = r.low;
+  if (low === null) return;
+  const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
+  const tick = p.state.tick;
+  const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
+  p.lowered[low.hand] = p.n.readCarryLowerM * share;
+  if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; r.low = null; }
 }
 
 /** The seconds he has held of the stop of a point of the way so far. */
@@ -259,17 +467,18 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
   if ((!coming && p.flatTo(at) > byM(p)) || (sight === null && r.stops[i] - stoodBy(p, r, i) <= 0)) return;
   if (p.flatTo(at) > p.n.passWithinM) { p.walk([at], { stop: true, run }); p.until(() => !p.walking, p.n.comeSeconds); }
   halt(p);
-  const took = lanternUp(p, r, `stop ${i}`, r.stops[i]);
+  // Where the picture of the place has his first look (n2610, point 1), the lantern stays at rest until his look up is
+  // done (the lead's note n2650, point 3: the picture has no hand, and its lower left holds what lies there).
+  const took = sight !== null && r.firsts[i] !== null ? false : lanternUp(p, r, `stop ${i}`, r.stops[i]);
   if (sight !== null) {
     // The head comes to it first, as far up as a head tilts; from then the look lasts as long as the layout says.
     r.looked[i] = true;
     const first = r.firsts[i];
     if (first !== null) {
       // First what the picture of the place frames (n2610, point 1): for a longest look (performer.build.lookSeconds)
-      // once the head has come to it, and as long as the lantern is up; then the head goes up with the hand down.
+      // once the head has come to it; then the head goes up. The lantern is at rest through both (n2650, point 3).
       p.gaze = first;
       p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
-      lanternDown(p, r);
     }
     p.gaze = sight;
     p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds);
@@ -1431,14 +1640,22 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   // where the scene has it at each tick, so that it stands in the middle of his view before and after it gives.
   const surface = p.surfaceAt(p.feet[0], p.feet[2]);
   const lay = found.shape.centre;
-  const middle = (): Vec3 => { const now = (shapesFor(p, act)[0]?.shape ?? found.shape).centre; return [(lay[0] + now[0]) / 2, (lay[1] + now[1]) / 2, (lay[2] + now[2]) / 2]; };
+  // The pull: toward himself, with the weight of it.
+  const d = p.flatTo(at) || 1;
+  const drawn: Vec3 = [at[0] + ((p.feet[0] - at[0]) / d) * 0.12, at[1] + 0.03, at[2] + ((p.feet[2] - at[2]) / d) * 0.12];
+  // Until the thing gives, the scene has it where it lay: his look then rests between where it lies and where his
+  // hand will draw it (the pull's own way and length, from where it lies), so that the thing stands in the middle
+  // of his view at the tick it gives as well, whatever tick he comes to it at (the lead's note n2620, point 2).
+  const middle = (): Vec3 => {
+    const now = (shapesFor(p, act)[0]?.shape ?? found.shape).centre;
+    const to: readonly number[] = Math.hypot(now[0] - lay[0], now[1] - lay[1], now[2] - lay[2]) > 1e-6 ? now : [lay[0] + drawn[0] - at[0], lay[1], lay[2] + drawn[2] - at[2]];
+    return [(lay[0] + to[0]) / 2, (lay[1] + to[1]) / 2, (lay[2] + to[2]) / 2];
+  };
   lookAt(p, surface !== null && p.state.walker.head.p[1] < surface ? middle : at, 0.7);
   handTo(p, hand, at, 0.07, 1.2);
   p.grip(hand, true);
   p.wait(0.35);
-  // The pull: toward himself, with the weight of it.
-  const d = p.flatTo(at) || 1;
-  p.reach(hand, [at[0] + ((p.feet[0] - at[0]) / d) * 0.12, at[1] + 0.03, at[2] + ((p.feet[2] - at[2]) / d) * 0.12], { slow: 2 });
+  p.reach(hand, drawn, { slow: 2 });
   p.settled(hand, 6);
   p.wait(0.5 + 0.4 * p.stream('grip').next());
   if (!done()) throw new Missed('the hand closed on it and the table does not have the act');
@@ -1542,6 +1759,10 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   };
   // The stand-off is short: the blade is drawn back while he steps in again to where it reaches.
   p.reach(hand, point(side), { slow: 0.8 });
+  // He steps in to where the body stands, not to where its strike has thrown it for a moment: the strike is let
+  // go past first, whatever tick of it he comes at (the lead's note n2620, point 2).
+  const struck = (): boolean => (p.state.slots[SPIDER] as SpiderSlot | undefined)?.action === STRIKE;
+  p.until(() => done() || !struck(), n.strikeTicks * p.dt + 1);
   if (p.flatTo(centre()) > reachM) {
     const to = centre();
     const off = reachM / p.flatTo(to);
@@ -1559,6 +1780,8 @@ function hit(c: Ctx, act: Input, tool: string, done: () => boolean): void {
     p.until(() => done() || (!p.handBusy(hand) && p.handSpeed(hand) < 0.1), 4);
     p.until(done, 0.5 + 0.4 * s.next());
   }
+  // As the hit throws it back the lantern goes up in his other hand: it is up as the spider rears again.
+  lightAtIt(p, c.r);
   // The swing that counted is swung out before the hand comes back: a hand is not turned round in the middle of a stroke.
   p.until(() => !p.handBusy(hand) && p.handSpeed(hand) < 0.1, 4);
   p.reach(hand, null, { slow: 1.3 });
@@ -1785,6 +2008,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
     }
     else { const [least, most] = p.n.lookSeconds; lookAround(p, 1); p.wait((least + (most - least) * p.stream('stay').next()) * (times - 1)); }
   }
+  // The hand at his right comes up again as he turns from it.
+  if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
   lanternBack(p, c.r, took);
 }
 
@@ -1795,6 +2020,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
  */
 function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
   const p = c.p;
+  // The lantern goes up as he comes to a halt before it: it is up by the time the spider has reared.
+  lightAtIt(p, c.r);
   settle(p, c.r);
   if (done()) return;
   const setBack = allSetBacks(p.world.table).find((x) => x.obstacle.includes(row.from));
@@ -1804,6 +2031,8 @@ function stepBack(c: Ctx, row: ActRow, done: () => boolean): void {
   const stepM = p.world.sources.config.walk.stepLengthM;
   const body = bodyShapes(p.state, p.world)[0];
   if (body) p.gaze = afterHim(p, stepM) ?? body.centre;
+  // First the lantern, held up to it as it rears; then the step back.
+  lightHeld(p, c.r, done);
   for (let i = 0; i < p.n.stepBackMostSteps && !done(); i += 1) {
     const far = stepM * (p.n.stepBackStepTimes[0] + p.n.stepBackStepTimes[1] * p.stream('step').next());
     p.walk([[p.feet[0] - fx * far, p.feet[2] - fz * far]], { share: 1, look: false, back: true });
@@ -1897,7 +2126,7 @@ export function wholeRoute(p: Performer): Told {
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
-  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null }, want: startWalk(table, p.state.seed).walker };
+  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofBase: 0, roofSet: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
   // The lantern taken from where it rides for a look, and put back: acts of the hands the outline does not name.
   const lightThing = handsBuild(p.world).lightThing;
   c.r.light = {
@@ -1909,7 +2138,7 @@ export function wholeRoute(p: Performer): Told {
     },
     stow: () => extra(c, { verb: STOW, thing: lightThing }),
   };
-  p.each = () => { counts(p, c.r); lanternTick(p, c.r); };
+  p.each = () => { counts(p, c.r); lanternTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
   let n = 0;
   // A take that begins later begins with what its hands hold held.
   for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);
@@ -1942,6 +2171,12 @@ export function wholeRoute(p: Performer): Told {
       const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       const row = rowOf(p, act);
       c.after = after;
+      // First the look from where the picture of the place was taken, where the way has such a point in the area he is in.
+      viewFirst(p, c.r);
+      // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the
+      // hand at his right goes lower as he comes to it, out of its way, until he turns from it (n2650, point 2).
+      const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+      if (seen !== undefined && right !== undefined && c.r.low === null && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM) c.r.low = { hand: right, from: p.state.tick, until: null };
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
@@ -1950,6 +2185,7 @@ export function wholeRoute(p: Performer): Told {
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
       if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
+      if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;

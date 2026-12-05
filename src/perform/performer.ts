@@ -28,6 +28,8 @@ function roundOf(shapes: readonly Shape[]): Float64Array {
   return out;
 }
 
+/** The lowering of his head takes this many times the settling of its turn (performer.build.headSettleSeconds): a body's weight goes down slower than a neck turns. */
+export const DUCK_SETTLE_TIMES = 1.6;
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -85,6 +87,8 @@ export class Performer {
   private readonly streams: Record<string, Stream> = {};
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
+  /** The head as the last tick's inputs had it: its height, its turn and its tilt, each to the grain of the inputs. */
+  private headWas: number[] | null = null;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
   private asideWas = 0;
   private turnRate = 0;
@@ -93,6 +97,8 @@ export class Performer {
   gaze: Vec3 | (() => Vec3) | null = null;
   /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
   paceNow = 1;
+  /** 0 while his feet wait for his head: under a roof lower than it he does not walk on before it is down (src/perform/whole.ts, `roofTick`); 1 otherwise. */
+  holdBack = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
   wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
   /** How far the head is asked to be lowered, in metres. */
@@ -656,7 +662,7 @@ export class Performer {
       const facingIt = this.ask.back === true ? 1 : clamp((100 - off) / 60, 0.15, 1);
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
-      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow;
+      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow * this.holdBack;
       if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
       // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
       if (way && way.free < brakeWay) {
@@ -676,11 +682,18 @@ export class Performer {
       move = { forward: this.round((ax * fx + az * fz) * part), right: this.round((ax * rx + az * rz) * part), run };
     }
     this.stepPhase += (this.speed * dt) / cfg.stepLengthM;
-    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * 1.6, dt);
+    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * DUCK_SETTLE_TIMES, dt);
 
     // 5. The head and the hands of this tick.
     const headPose = this.headPose();
-    const head: Pose = { p: [0, this.round(headPose.p[1]), 0], q: turnOf(this.round(this.headYaw), this.round(this.headPitch)) };
+    // A pause is never frozen. Where his look lies at the limit of his neck the drift of its tilt is taken up by the
+    // limit, and where the sway of his head then turns at a tick at which his breath turns too, the three stand
+    // alike to the grain of the inputs (`roundTo`) for one tick (the lead's note n2630, point 2: tick 7,027 of the
+    // take from the new place on the deck). The turn of his head is carried one grain on then, the way it was going.
+    const headNow = [this.round(headPose.p[1]), this.round(this.headYaw), this.round(this.headPitch)];
+    if (this.headWas !== null && this.headWas.every((v, i) => v === headNow[i])) headNow[1] = this.round(headNow[1] + (this.headYawV < 0 ? -1 : 1) / this.n.roundTo);
+    this.headWas = headNow;
+    const head: Pose = { p: [0, headNow[0], 0], q: turnOf(headNow[1], headNow[2]) };
     const hands = {} as Record<HandName, Pose>;
     for (const name of HAND_NAMES) {
       const h = this.hands[name];

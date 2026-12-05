@@ -18,7 +18,10 @@ export interface LayoutSolid {
   /** A second thing of the same solid that goes along a line of its own: that line, from its rest on (the big one of the two alligators of the escape; ./scatter.ts). */
   line_2?: number[][];
 }
-export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] } }
+export interface LayoutArea { id: string; name: string; unit: string; obstacles: LayoutObstacle[]; solids: LayoutSolid[]; path: { p: number[]; stop_s?: number }[]; bounds?: { min: number[]; max: number[] };
+  /** The cameras of the area's pictures, each where it stands (./state.ts, presetPlace: the walker on a thing that rides in stands beside the one over it). */
+  cameras?: { p: number[] }[];
+}
 export interface WorldLayout { areas: LayoutArea[] }
 export interface InventoryMechanism { name: string; areas: string[] }
 /** A cue of the sound list (elevenlabs.list.file). */
