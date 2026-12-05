@@ -102,3 +102,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The fallen leaves, take 2, and the wall's rings back to take 3's (Dec 4, 2026, 6:59 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `litter`, `stone.wallRings`, the seven rows of `stone.faces`), on the branch `agent/scenes-far-bake` at `e530b1cd`. Run as the stone is run; only the three floors, the seven runs behind the tree and the table change in each set.
+
+## The roots round the idol: the row a stand-in again (Dec 4, 2026, 7:08 PM MT)
+
+- By the lead's note n2610, point 2. The bake still makes `roots-round-the-idol.glb`; the heart's `parts.json` does not name it, so the page draws the thing's grey box. Nothing of the script changes.

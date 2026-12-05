@@ -637,20 +637,12 @@
       "id": "heart.roots-round-the-idol",
       "name": "Roots round the idol",
       "method": "The hands and the tools",
-      "state": "built",
+      "state": "stand-in",
       "madeOf": {
-        "by": "script",
+        "by": "stand-in",
         "files": [
-          "public/models/heart/stone/roots-round-the-idol.glb",
-          "public/models/heart/stone/models.json",
-          "src/scenes/heart/draw.ts",
-          "src/scenes/heart/stone.ts"
-        ],
-        "script": {
-          "branch": "agent/scenes-far-bake",
-          "commit": "a88bd218",
-          "path": "pipeline/blender/heart/stone.py"
-        }
+          "src/scenes/heart/draw.ts"
+        ]
       }
     },
     {

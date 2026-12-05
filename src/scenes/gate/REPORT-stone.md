@@ -264,6 +264,21 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The wall's rings: black line-work broken at the joints, where the picture's reliefs are whole, soft and mossed, lit from the side. Then the ground: no orchids (no row, no file), leaves that hardly read, the white sheet of the waters.
 - What I would mend next: the rings back to take 3's five rings with the stones' joints closed across each relief; a second kind of fern, small, between the large ones; orchids, when a row is named for them.
 
+## The heart: fallen leaves (take 2), the wall's rings back to take 3's, and the idol's roots a stand-in again (written 7:08 PM MT)
+
+- The leaves, take 2 (my own word under the pairs: the leaves hardly read): the three floors made again with leaves 0.1 to 0.24 m long (0.06 to 0.15 before), 70 to the square metre (45): 1,964 leaves and 142 twigs, 31,384 triangles in the three files. Bake e530b1cd.
+- The rings: back to take 3's five rings of 0.17 m, 0.06 m deep, after take 4's pair (no gain by my eye). The seven files are take 3's bytes again (MEASURED against the table of eb40a5fb).
+- The set: 38 models, 246,825 triangles (smaller set 113,429). No key of the config is added.
+- The roots round the idol, by the lead's note n2610 of 6:51 PM MT, point 2: the row `heart.roots-round-the-idol` is a stand-in again. The page draws a made file only where the part's row names it, so the thing is its grey box again from the next still on; the file stays in the table and is not drawn. `src/scenes/heart/stone.test.ts` holds that now: a made file of a row without a script is drawn at no state, and its thing stands as its grey box until the state takes it away. Shown red once on a `draw.ts` that leaves that grey box out (1 failed of 6). Heart rows built: 39 of 42.
+- Locally: tsc 0; the heart's, the escape's and the landing's folders, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`, `src/core/draw.test.ts`: 12 files, 171 passed. The four on this head: UNKNOWN when this was written.
+- The pair, drawn before the row was set back (the made roots still stand over the idol's box in it): view `heart.test`, half size 1360x765, film tier, 294.37 s to draw, sha256 85cc1c2b...a12b (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-leaves-take2-rings-as-take3-e530b1cd-left-beside-S12-right.png` (a copy).
+- Seen: the leaves read now as single dark red-brown leaves over the paving, most in the middle before the altar; they are still dark and thin where the picture has drifts of orange. The rings are take 3's again: three whole reliefs, grooves near black.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts (the look's, n2610 point 1).
+  2. The trunk: a smooth orange-brown cone with thin flat roots, where the picture has grey furrowed mossed bark and arm-thick roots; the white box of the idol (the hands').
+  3. The ground and the wall: no drifts, only strewn dark leaves; the rings' grooves near black and cut by the joints; the white sheet of the waters (the look names its surface).
+- What I mend next, in the order of n2610, point 4: small ferns between the four that read; the rings with the joints closed across each relief, then their grooves; drifts of leaves; then the trunk's bark and arm-thick roots.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
