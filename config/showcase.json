@@ -373,6 +373,24 @@
           "across01": [0.3, 0.58],
           "down01": [0.0, 0.4],
           "ragged01": 0.04
+        },
+        "workingViews": {
+          "note": "Working views of the near scenes' builder: stills he draws to look at his own work, each from a walker's eyes as `views.<view>.place` has them (src/core/view-camera.ts). None is a judged view: no still of them is kept, scored or compared by a tool, and `views` does not hold them (the lead's note n2750 of Dec 4, 2026, 11:01 PM MT, ruling 2: the view from the walker's eyes under the causeway's thick vines may become a row, the row is the near scenes' builder's, in his own unit's part of the config, as a working view; S04's test view, views.causeway.test, stays the judged one). `causeway.vines.up`: a walker who stands on the middle line of the causeway's way, 2.5 m before the thick vines that close it (world/layout.json: their solid's centre [0, 1.75, 16.4], 2.6 wide, 3.5 high, 0.4 deep), and looks up at a point in their plane 4.6 m over the paving, 1.1 m over the solid's top: at what the stems hang from. `unit`: the unit whose thing it shows; `state`: the world made anew from that preset at that tick; `place`: `p` is x and z of where he stands, `lookAt` the point he looks at; the others as in a row of `views`. tests/scenes/causeway-vines.test.ts holds where it stands against the layout's solid. Added Dec 4, 2026, 11:20 PM MT.",
+          "causeway.vines.up": {
+            "unit": "causeway",
+            "fovDegrees": "formats.captureFovDegrees",
+            "tier": "film",
+            "format": "formats.sceneStill",
+            "beside": "none",
+            "state": {
+              "preset": "causeway",
+              "tick": 0
+            },
+            "place": {
+              "p": [0.0, 18.9],
+              "lookAt": [0.0, 4.6, 16.4]
+            }
+          }
         }
       }
     },

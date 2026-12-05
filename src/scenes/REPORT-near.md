@@ -2,6 +2,40 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the causeway's thick vines, take 84, and a working view from the walker's eyes under them (n2720 points 2 and 3, n2750 ruling 2)
+
+Written Dec 4, 2026, 11:27 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges. The four have not run on this head when this is written.
+
+MEASURED
+- The head before this pass, `bab24098` (take 83), is NOT green: the four alone, 10:46:06 to 11:14:49 PM MT: build 0, tsc 0, determinism PASS (take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`), `npm test` 1: 1 file failed of 202, 1 test failed, 2,146 passed, 1 expected fail, 2 skipped. The red one: `tests/hands/reading.test.mjs`, "page.evaluate: Target page, context or browser has been closed". The same test alone on the same head, 11:15:21 to 11:18:56 PM MT: 1 passed. UNKNOWN: why its browser closed; the head changes no file that test reads.
+- Take 84 of the vines: 28 masses of leaves, drawn only, over the way; their lowest point lies 3.757 m over the paving under the vines (0.257 m over the top of the layout's solid, 3.5 m), their highest 7.441 m (the bake's print). A mass that would stand too low is raised whole and is not cut level, so no flat underside is left; fourteen lines of sprigs under each mass (ten before), each sprig a little larger. The limb as in take 83: of the layout's tree `Trunk behind the platform, left`, 7.4 m over the paving at the trunk, 6.03 to 6.15 m over it above the way, 10.31 m long. Stems: five heavy, five loose bows, five of middle girth (eight before), fourteen thin.
+- The file: `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb`, 41,658 triangles, 3,787,000 bytes, sha256 `1f24b17dfaf5219728b8943aa6d493ed51808ba41775310ff56b75c4114d0ccb`, three materials. No solid of `world/layout.json` moves and none is added.
+- The working view (n2750 ruling 2), one key in my own unit's part of the config, with its note: `units.boardwalk.build.workingViews["causeway.vines.up"]`: unit `causeway`; state preset `causeway`, tick 0; place `p` [0.0, 18.9] (x and z: the way's middle line, 2.5 m before the vines' plane at z 16.4), `lookAt` [0.0, 4.6, 16.4] (a point in their plane 4.6 m over the paving, 1.1 m over the solid's top); `fovDegrees` `formats.captureFovDegrees`, tier `film`, format `formats.sceneStill`, beside `none`. It is no judged view: `views` does not hold it, no tool reads it, nothing is scored from it. No line in a file of another builder is needed for the row. The still tool does not draw it by itself: for a still the row is laid into `views` in the working tree only, and taken out again.
+- `tests/scenes/causeway-vines.test.ts`, 3 passed (one new): the working view stands before the layout's solid, within the solid's width, between 0.4 and 1.0 of the solid's height away from its near face (1.4 to 3.5 m; it stands 2.3 m away); it looks at a point inside the solid's width and depth, over its top by at most 0.6 of its height (2.1 m; it looks 1.1 m over); it is of the unit `causeway`, at tick 0 of its preset, beside no picture; `views` holds no row of its name. Nine broken copies of the row each fail it.
+- Two pictures, each beside S04, unmarked, at the film tier, drawn with the lines hero_builder has for `src/scenes/causeway/draw.ts` laid for the still only (the file is unchanged on this head): the judged view `causeway.test`, and the working view.
+
+STATED
+- Seen, judged view: a band of leaves closes the top of the view over the vines, from the head on the left to the block on the right; the stems come down out of it, some crossing. Seen, walker's eyes: leaves over the whole view, lit yellow-green; the stems rise into them; no flat underside any more.
+- Gaps, largest first: the stems are bright red-brown and read as flat bands from below (the look's row `thick-hanging-vine-bark` is not on main yet; the target's vines are dark and round); a few dark flat faces of the masses still show at the top left and the right of the walker's view; all about the vines is still plain grey solids, so the leaves stand alone against them.
+- Mend next: the stems under the look's own row once main's `config/look.json` holds it; the stems' bends softer; my row of `src/scenes/causeway/parts.json` says what the vines hang from and how high, once main holds hero_builder's head.
+
+## agent/scenes-near-logrun: the causeway's thick vines, take 83: they rise into a mass of leaves over the way (n2720 point 2)
+
+Written Dec 4, 2026, 10:45 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `7b587ed8`, is green: the four alone, 10:00:12 to 10:30:37 PM MT; 202 files, 2,147 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- What the vines hang from, and at what height (n2690 point 2, n2720 point 2): a mass of leaves, drawn only, over the way: 28 crown masses of the canopy's leaf, made as the canopy's crowns are, about the limb over the way and to 4.5 m beside it; their lowest point lies 3.72 m over the paving under the vines (0.22 m over the top of the layout's solid, 3.5 m), their highest 7.34 m (the bake's print). Under each mass ten lines of sprigs of the vine's leaf, and sprigs along the limb, its forks and every stem over the solid's top; no sprig lower than 0.03 m over that top.
+- The limb, of the layout's tree `Trunk behind the platform, left`: 0.30 m thick at the trunk, tapering to 0.035 m, bent, three forks, moss along its whole length; it leaves the trunk 7.4 m over the paving and lies 6.03 to 6.15 m over it above the way, inside the leaves; 10.31 m long (the bake's print).
+- The stems: five heavy ones from the limb, bowed aside over the solid's top, five loose bows with both ends on the limb, eight of middle girth and fourteen thin ones. At and under the solid's top every middle line is held inside the solid.
+- The file: `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb`, 36,196 triangles, 3,043,584 bytes, three materials (canopy-leaf, swamp-trunk-bark, vine-leaf). `tests/scenes/causeway-vines.test.ts`: 2 passed, unchanged. No solid of `world/layout.json` moves and none is added.
+- Two pictures, each beside S04, unmarked, at the film tier, drawn with the lines hero_builder has for `src/scenes/causeway/draw.ts` laid for the still only (the file is unchanged on this head): the judged view `causeway.test`; and the walker's eyes under the vines (a working view, in no file of the repo: a walker who stands on the way's middle line 2.5 m before the vines and looks up at a point 4.6 m over the paving in their plane).
+
+STATED
+- Seen, judged view: a band of leaves closes the top of the view over the vines; the stems come down out of it. Seen, walker's eyes: leaves over the whole view, sprigs yellow-green before dark masses, the stems rise into them; nothing begins in the air; the limb is not seen from there.
+- Gaps: the dark masses still show flat faces between the sprigs, most on the right; the stems are bright red-brown (the look's row `thick-hanging-vine-bark` is not on main yet); the leaves' mass ends at a hard edge on the right of the judged view.
+- The row of the causeway's parts.json still says stand-in: the file is not drawn until hero_builder lays its lines.
+
 ## agent/scenes-near-logrun: the causeway's thick vines, take 80: they hang from a limb, in curves, at uneven places (n2690 points 1 to 3)
 
 Written Dec 4, 2026, 9:59 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
