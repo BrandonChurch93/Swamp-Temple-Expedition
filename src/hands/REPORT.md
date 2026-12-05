@@ -1,3 +1,75 @@
+# The hands: report for the lead's note n2610
+
+Written 8:02 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol has its first built form in the place of the grey box, the two tests the engine's soft shadow turned red are mended, and the carried disc is drawn on a trial head at 0.40 m, tipped, beside T-C. The four passed alone on the head. The hook's form with the tall wire bail, the cords and the tone are not begun; the post's hook still counts from the solid.
+
+## Branch and commits
+
+- `agent/hands` `e694c7db513749fe9e5de771e00c132d8e2200ba`: the four alone, 7:34 PM to 8:02 PM MT: build exit 0; 196 files, 2,138 passed, 1 expected fail, 2 skipped, 1,610.33 s; determinism PASS (the take's hash `03a35478…dd81`, as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 335.7 s and `tests/hands/emulator.test.mjs` 53.8 s.
+- It holds, over `6c8cb44e` (the head of my mails of 6:43 to 6:50 PM MT): the merge `70211e6f` of engine_builder's head `9a265e37` (the soft shadow of the words) with the mend of my two tests on top (`0d7b2e41`), `239165ce` (the idol's first form) and main `f150df65` (main's `kit/PROGRESS.md` and `kit/CLOCK.json` only). It holds the engine's head, so it goes into a batch only together with the engine's.
+- `agent/hands-disc-trial` `31e058db638e187e519f988bccf4187de6a6ece0`: the trial of the carried disc, from `6c8cb44e`. Not for a batch: no test ran on it, and my tests that hold the disc's file to its solid in the layout are red on it by its nature.
+- `agent/hands-bake` `d9e77756ba5ef9c4c10a4aa9ae827f8c34781759`: `idol()` and the flag `--disc-size` in `pipeline/blender/hands/tools.py`, the table `idol` in `tools.json`, the idol in `handin.py`.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to the config
+
+- `hands.build.toolModels.idol` (given by note n2510, point 1): the path of the idol's file. The note beside the keys, `hands.build.toolModelsNote`, says what the idol's file is.
+- On the trial head only, not on `agent/hands`: `hands.build.discTrial` (`breadthM`, `highM`, `tipDeg`, `beforeHandsM`) with `hands.build.discTrialNote` (the trial key of note n2610, point 3).
+- No other key was added, none was changed and none removed.
+
+## The whole take moves by my head (tools_builder's mail of 7:14 PM MT)
+
+- MEASURED by tools_builder on batch 32's tree: the head `6c8cb44e` moves the performer's whole take from 39,302 to 39,298 ticks; the first tick that differs is 1,523 (the landing, before the lantern is taken).
+- STATED, not bisected by me: the cause is `cb9a0ae6`, `hands.build.postHookOutM` 0.15 to 0.125 (note n2560, point 1): the lantern waits 0.025 m nearer the post, so the performer comes to it sooner. The move is meant. My slip: I did not state it when I mailed the head.
+- The determinism take of the four is another, shorter take; its hash did not move.
+- Asked of the lead at 7:20 PM MT: that the kept whole take is written again.
+
+## Point 4: the two tests under the engine's soft shadow
+
+- `tests/hands/emulator.test.mjs`: nothing in its reading moved. Its kept pair of stills (`tests/hands/stills/messages-emulator.png` and `.ground.png`) is drawn again under the engine's head: each line reaches 3 to 5 pixels further out on every side, the letters as bright (0.499 and 0.586; 0.489 and 0.587 before).
+- `tests/hands/reading.test.mjs`: it counted a row as a line's where a pixel differs from the frame without the words by more than a quarter of the most. Two pixels of the soft dark, two rows under the second line (rows 431 to 432, columns 1,234 to 1,235), were read as a third run of rows. It now counts the rows that hold a letter's face, at both places. It proves the same: as many runs of rows as lines, rows with no letter between them. It no longer proves that the dark rims of two lines do not touch; by the engine's design they may.
+- The soft dark is right: a soft halo round each line, no hard box, the letters as sharp (pair mailed 7:20 PM MT: `words-start-messages-emulator-cut-hard-shadow-left-soft-shadow-right-preview.png`).
+- Both tests green alone on the merge, 7:11 to 7:15 PM MT (emulator 1 of 1; reading 1 of 1, 188.67 s). Broken copy B49 in my log: the pair of stills as it was, and the reading as it was, each red.
+
+## Point 5: the idol, first built form
+
+- `public/models/hands/idol.glb`: a crouched figure (an egg of a body, a head bowed over the knees with a flat cap on its crown and two rings round a dot on each side, two arms laid to the knees, two folded legs, two feet): 5,080 triangles, 295,800 bytes; 0.2523 m wide, 0.2966 m high, 0.2857 m deep, inside its solid of 0.3 m each way in `world/layout.json`, on that solid's floor. One material, the look's `mossy-kerb-stone`: the look holds no green stone of the idol's own (asked of the lead).
+- `src/hands/built.test.ts` reads a filed plain thing that is not round as a figure: inside its solid, on its floor, most of the solid each way, the record's box, a crown narrower than its middle. `src/hands/draw.test.ts` no longer takes the idol for a stand-in. Broken copy B50: the idol's key pointed at the disc's file, red.
+- The pair, mailed as a copy: `idol-first-form-left-quarter-view-cut-picture-T-D-left-built-right-film.png`: T-D beside my working tool's frame at the film tier, cut to the idol, unmarked. The tool walks the walker from the preset `heart` to 0.91 m before the idol and sets his eyes 0.6 m to the idol's left and 0.08 m over its middle; both hands are out of the view. My tree's heart is grey stand-ins.
+- What is seen: a small tan figure before a grey trunk, facing right as in T-D: a squat body, a block of a head leaning forward with a flat cap, two rings round a dot on the head's side, one arm down to a forearm laid toward the knees, a folded leg, a foot out in front. The head's faces are flat and their edges show.
+- The three largest gaps: (1) the stone: plain tan with no pattern, where T-D is mottled green and white jade with ochre lichen and a wet sheen; (2) the form: blocks with flat faces and square limbs, sitting upright, where T-D is one smooth egg of a back with a big round head hung down onto the forearms, a knob on the crown and the hands clasped at the knee; (3) no wear and no setting: no chips, no pits, no worn carving, and no roots holding it (the roots are scenes_far_builder's).
+- In the heart's own view (`heart.test`) of my tree the idol is hidden behind the grey stand-in of the roots round it. UNKNOWN how it shows in scenes_far_builder's built heart: not tried by me.
+- What I mend next there: the form (the body an egg, the head a round bowed dome with a knob, round limbs, the two hands met on the knees); then the stone, when the look has one.
+## Point 3: the carried disc
+
+- T-C (DS K1) shows the disc alone, leaning on a rock; no hand and nothing of known size is in it. So the breadth T-C gives the disc with the hands as its scale is UNKNOWN. What T-C gives: the disc turned about 52 degrees from the eye, its thickness about a quarter of its breadth (the layout's solid: 0.85 by 0.12 m, a seventh), four lugs standing on the face at the rim on the diagonals.
+- STATED, the weights of a plain slab of wet stone at 2,600 kg a cubic metre: 0.85 by 0.12 m, 177 kg; 0.48 by 0.12 m, 56 kg; 0.40 by 0.10 m, 33 kg; 0.34 by 0.085 m, 20 kg. The performer's hands are 0.44 m apart at rest and 0.23 m apart while he carries.
+- My line to the lead: 0.40 m across, 0.10 m thick. The number is the lead's; nothing in the layout is changed.
+- What would move with a new breadth (written to the lead at 7:20 PM MT): in `world/layout.json` the solid "Stone disc in the shallows by the steps" in area 2a (its size, its centre's height, its note), the note of "Round stone door" in area 4 ("Socket hole 0.85") and row 0 of `could_not_determine`; by code with no edit, `src/hands/places.ts`, the gate's fitting (`gate.disc.from`), the bake of the disc's file and `src/hands/things.json`; scenes_near_builder's keyways move in to the new seat.
+- The trial, on its own head: the disc's file baked at 0.40 by 0.10 m; while two hands carry it, `src/hands/draw.ts` draws it lying on the hands, its middle 0.06 m before them, its far edge tipped up 22 degrees. Drawn so only: the state, the layout and the gate's fitting keep 0.85 m, and the hands' places stay the performer's.
+- The pair, mailed as a copy: `disc-carried-trial-0.40m-tip22-tick-11078-picture-T-C-left-built-right-film.png`: T-C beside the whole take's frame at tick 11,078, film tier, from the walker's eyes, unmarked.
+- What is seen: the disc's near third comes down from the frame's top: its carved face with three rings as soft rolls, dark olive; under it the rim, brown and tall; in the middle of the rim one lug as a plain block. Under the rim at the left a hand's back and thumb; both forearms rise to it from the lower corners. The boss and the far half are out of the frame.
+- Tried and viewed, one frame each: tip 0 with the middle over the hands; tip 40 (the face square to the eye, a hand comes through the face); tip 20 with the near rim on the hands (the disc leaves the frame at the top); tip 22 with the middle 0.06 m before the hands (kept).
+- The three largest gaps: (1) he looks down at hands close under his eyes (0.31 to 0.33 m before them, his head 42 degrees down), so even at 0.40 m the disc is cut by the frame and the boss is never seen; (2) the stone: smooth soft rolls, an olive face and a brown rim that reads as wood, where T-C is grey pitted stone with a row of dots, chipped edges, cracks and moss flecks; (3) the lugs: one plain block on the edge, where T-C has four worn lugs standing on the face at the rim; and the hands do not grip.
+- What I mend next there, after the lead's number: the lugs onto the face at the rim, the thickness to T-C's quarter, then the stone's face.
+
+## Not done
+
+- Point 6: the hook's form with the tall wire bail, the cords of the hand and the wrist, the tone. Not begun. STATED: the bail changes the lantern's file, its ring's record, the post's hook that reads the ring, the kept stills of the messages and my tests of the hold.
+- Point 2: the post's hook counted from the post's drawn face. scenes_near_builder's mail of 7:45 PM MT names the datum: the key `post` in the post's row of the landing's table of models (`units.landing.build.models`), on `agent/scenes-near-logrun` `e70ee00e` (STATED by that mail: `along`, `topM` and four `faces`, each with `at` and `facing`; its four not yet green; not on main). My code does not read it yet: it is not in my tree. When it comes with a batch I read it by code, add no key, and state how the whole take moves.
+- Left from before: the iron's body and its rust in the wood; the ring's fold; the elbow's limits; the lantern lit in water; a film-tier frame of each message. The one stand-in left is `hands.messages`.
+
+## Slips
+
+- I did not state that the head `6c8cb44e` moves the whole take; tools_builder measured it.
+- After my memory was cut at about 7:24 PM MT I ran six steps of the work in hand before I read the saved mails again, whole. Nothing was sent or committed in those steps.
+- My first stills of the idol were useless but one; I made them again from the walker's own place.
+
+---
+
 # The hands: report for the lead's note n2590
 
 Written 6:42 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
