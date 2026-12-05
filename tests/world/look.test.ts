@@ -72,6 +72,15 @@ describe('the look file', () => {
     expect(() => readLook(extra, groups, areaIds)).toThrow(/Each area has one/);
   });
 
+  it('fails loudly on a wake\'s share of the bright bank that is no share', () => {
+    expect(readLook(raw(), groups, areaIds).water.wakeGlint01).toBe((raw().water as { wakeGlint01: number }).wakeGlint01);
+    for (const bad of [-0.1, 1.1]) {
+      const file = raw();
+      (file.water as { wakeGlint01: number }).wakeGlint01 = bad;
+      expect(() => readLook(file, groups, areaIds)).toThrow(/wakeGlint01.*a share is 0 to 1/);
+    }
+  });
+
   it('says of every number that it is the build\'s starting number', () => {
     const walk = (o: Record<string, unknown>, path: string): void => {
       for (const [k, v] of Object.entries(o)) {

@@ -13,10 +13,11 @@ import type * as THREE from 'three';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
+import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
-import { readLook, type LookNumbers, type Triple } from './look.ts';
+import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
 
@@ -64,11 +65,14 @@ export function carriedPlaceOf(picture: WorldPicture): Triple | null {
  * The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from
  * the look's file, and its least distance where the file has one (a surface nearer the flame than `leastM` metres is
  * lit as if it stood that far away). With no least distance the light is handed as it was before the key stood.
- * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`.
+ * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`, and
+ * its least distance is `inside.lanternLeastM`: nearer than outside, so that the light falls off across a wall
+ * beside him and leaves a pool, not an even flood.
  */
 export function carriedLightOf(look: LookNumbers, at: Triple, inside = false): GroupLightOut {
   const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength * (inside ? look.inside.lanternTimes : 1), reachM: look.lantern.reachM };
-  return look.lantern.leastM > 0 ? { ...light, leastM: look.lantern.leastM } : light;
+  const leastM = inside ? look.inside.lanternLeastM : look.lantern.leastM;
+  return leastM > 0 ? { ...light, leastM } : light;
 }
 
 /** The hook the page is handed. */
@@ -154,6 +158,27 @@ export function unitTablesOf(config: Record<string, unknown>, paths: readonly st
 }
 
 /**
+ * The sky's dome over each room that stands open to the sky, by the area's id: the rows of `inside.openSkyByArea`
+ * of the look file, on the outside's dome (its radius, its sides, the sun's glow at the row's share) and under the outside's sun. A
+ * dome stands at the middle of its area, from the area's lowest height up.
+ */
+export function openSkiesOf(look: LookNumbers, areas: readonly AreaIn[], directionToSun: Triple, sunGroup: string): Map<string, THREE.Mesh> {
+  const domes = new Map<string, THREE.Mesh>();
+  for (const area of areas) {
+    const row = look.inside.openSkyByArea[area.id];
+    if (!row) continue;
+    if (area.outside) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${area.id}", and that area is of the outside in world/layout.json: it has the outside's own sky.`);
+    // The sun's glow in this sky: the outside's three lobes, each at the row's share of its brightness.
+    const sunGlow = look.skySeen.sunGlow.map((n, i) => (i % 2 === 0 ? n * row.sunGlow01 : n));
+    const dome = skyDomeOf({ ...look.skySeen, ...row, sunGlow }, directionToSun, look.lightGroups[sunGroup].colour);
+    dome.name = `the sky over the area ${area.id}`;
+    dome.position.set((area.bounds.min[0] + area.bounds.max[0]) / 2, area.bounds.min[1], (area.bounds.min[2] + area.bounds.max[2]) / 2);
+    domes.set(area.id, dome);
+  }
+  return domes;
+}
+
+/**
  * The loader of the page the look stands on: tables and sheets from the folder of the page's own address. Null
  * where it stands on no page (a test, the build).
  */
@@ -191,6 +216,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const inside = new InsideLook({ look, layout: facts.layout, openings });
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
   outside.shadowWithSample = true;
+  // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
+  // from its own floor up, with the outside's sun.
+  const openSkies = openSkiesOf(look, areas, directionToSun, sun);
+  // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
+  const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
   const unitTables = unitTablesOf(facts.config);
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
@@ -213,10 +243,13 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.
       outside.setLantern(carriedPlaceOf(picture));
+      air.setLantern(carriedPlaceOf(picture));
       // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));
       area = areaAt(areas, picture.eyes.p);
+      // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
+      outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
       const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin'));
@@ -225,6 +258,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       outside.setPicture(picture);
     },
     beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {
+      // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
+      air.setSteps(marchStepsOf(look.fog, tier));
       if (!area?.outside) return;
       outside.setTime(seconds);
       outside.beginFrame(frame, seconds, tierSamples, tier);
@@ -243,17 +278,31 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           }
         });
         inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
+        // The stand-ins take the inside's light on the look file's one plain grey, as they do outside: the drawer's
+        // own fixed pale greys stood unlit in the dark of a room.
+        const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);
+        // The air belongs to the clean picture of a room: the dust drifts in the scene, the mist is the sample's last pass.
+        const room = area !== null && ctx.diagnostic === null ? area : null;
+        const specks = room ? air.dustOf(room.id, room.bounds, ctx) : null;
+        // The sky over a room that stands open to it belongs to the clean picture, as the air does.
+        const sky = room ? openSkies.get(room.id) ?? null : null;
         scene.group.add(inside.rig);
+        if (specks) scene.group.add(specks);
+        if (sky) scene.group.add(sky);
         try {
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
           r.render(scene.group, ctx.camera);
         } finally {
+          if (sky) scene.group.remove(sky);
+          if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);
+          asTheyWere();
           for (const o of dark) o.visible = true;
         }
-        ctx.accumulate();
+        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx));
+        else ctx.accumulate();
         return;
       }
       // The drawer's things stand in the look's world for this sample: its stand-ins and its own lights are hidden
