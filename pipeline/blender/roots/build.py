@@ -1299,6 +1299,7 @@ def build_wall_growth():
     K = SH['wallGrowth']; solids = {s['name']: s for s in AREA['solids']}; pav = solids[K['within']]; mid = (pav['centre'][0], pav['centre'][2]); foot = pav['centre'][1] + pav['size'][1] / 2
     part = f'{UNIT}.{slug(K["name"])}'; sh_r = shape(part, slug(K['rootMaterial'])); sh_m = shape(part, slug(K['mossMaterial'])); rng = rng_for('wallGrowth'); R, M = K['roots'], K['moss']
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['walls'][0], 'clearOf': K['clearOf']}); facts = {'walls': 0, 'roots': 0, 'pads': 0, 'longestM': 0.0}
+    rgf = rng_for('wallGrowth:forks')                                                                      # the forks draw from a seed of their own: the roots and the pads stay as they were
     n = max(3, round(M['sides'] * TIER.get('wallGrowthSides01', 1))); every = TIER.get('treeRootEveryPoint', 1); sides = max(4, round(R['sides'] * TIER.get('treeSides01', 1)))
     def pad(at, nrm, t1, t2, r):
         """One pad of moss: a low uneven dome on a face, bulging along the face's way out. Its corners carry the moss mask full."""
@@ -1325,7 +1326,7 @@ def build_wall_growth():
             r = rng.uniform(*M['radiusM']) * M['face01']; d = M['downM'] * rng.random() ** M['downPower']; pad(at(rng.uniform(-half[0] + r, half[0] - r), top - d, -r * 0.1), th, al, up, r)
         for _ in range(rng.randint(*R['count'])):
             r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM'])
-            end = foot if rng.random() < R['toFloor01'] else foot + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii = [], []
+            end = foot if rng.random() < R['toFloor01'] else foot + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii, face = [], [], []
             k = max(2, round(back / R['stepM']))
             for i in range(k): t = i / k; pts.append(at(u0, top + lift * lerp(0.4, 1.0, t), -back * (1 - t))); radii.append(r0 * lerp(R['top01'], 1.0, t))
             pts.append(at(u0, top + lift * 0.7, lift * 0.7)); radii.append(r0)                                           # round the edge
@@ -1334,10 +1335,19 @@ def build_wall_growth():
                 t = i / m; y = top - (top - end) * t; r = r0 * lerp(1.0, R['tip01'], t)
                 u = u0 + drift * t + noise.noise(Vector((sv, y / R['windScaleM'], 1.3))) * R['windM'] * min(1.0, t * 4)
                 out = r * R['proud01'] + abs(noise.noise(Vector((sv, y / R['kinkScaleM'], 8.8)))) * R['kinkM']
-                pts.append(at(max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), out)); radii.append(r)
+                pts.append(at(max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), out)); radii.append(r); face.append((max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), r))
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             tube(sh_r, pts, radii, sides, R['tileM'], both=True, tone=False); facts['roots'] += 1
             facts['longestM'] = max(facts['longestM'], round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
+            for _ in range(rgf.randint(*R['fork']['count']) if 'fork' in R else 0):                                 # take 3: a root forks on the face; the fork runs off to one side, thinner, and ends short
+                F = R['fork']; j = rgf.randint(round(len(face) * F['from01'][0]), max(round(len(face) * F['from01'][0]), round(len(face) * F['from01'][1]) - 1)); uf, yf, rp = face[j]; r1 = rp * F['radius01']
+                svf = rgf.uniform(0, 1000); df = rgf.choice((-1, 1)) * rgf.uniform(*F['driftM']); endf = max(foot, yf - rgf.uniform(*F['lengthM'])); mf = max(3, round((yf - endf) / R['stepM'])); fp, fr = [], []
+                w0 = noise.noise(Vector((svf, yf / R['windScaleM'], 1.3)))                                          # a fork starts where its root is
+                for i in range(mf + 1):
+                    t = i / mf; y = yf - (yf - endf) * t; r = r1 * lerp(1.0, R['tip01'], t); u = uf + df * t + (noise.noise(Vector((svf, y / R['windScaleM'], 1.3))) - w0) * R['windM']
+                    fp.append(at(max(-half[0] + r, min(half[0] - r, u)), max(y, endf + r), r * R['proud01'] + abs(noise.noise(Vector((svf, y / R['kinkScaleM'], 8.8)))) * R['kinkM'] * min(1.0, t * 4))); fr.append(r)
+                if every > 1: keep = sorted(set(range(0, len(fp), every)) | {len(fp) - 1}); fp = [fp[i] for i in keep]; fr = [fr[i] for i in keep]
+                tube(sh_r, fp, fr, sides, R['tileM'], both=True, tone=False); facts['forks'] = facts.get('forks', 0) + 1
     return facts
 
 def build_clasp_roots():

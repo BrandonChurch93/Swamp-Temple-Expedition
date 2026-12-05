@@ -1537,7 +1537,9 @@
    "windM": 0.3,
    "windScaleM": 0.55,
    "kinkM": 0.05,
-   "kinkScaleM": 0.25
+   "kinkScaleM": 0.25,
+   "fork": {"count": [1, 3], "from01": [0.1, 0.7], "radius01": 0.6, "driftM": [0.25, 0.8], "lengthM": [0.5, 1.8]},
+   "take3Note": "Take 3 (Dec 4, 2026, after the pair of take 7 beside S12, seen by the builder): the wall's roots hung as single cords of one thickness where S12's fork. fork: into how many a root forks on the face (count), between which shares of its way down (from01), how thick the fork is beside its root there (radius01), how far it runs to one side (driftM) and how long it is (lengthM). The build's own starting numbers; metres; nothing here is judged."
   },
   "take2Note": "Take 2 (Dec 4, 2026, after the pair of the first pass beside S12, seen by the builder): the pads read as flat dark six-cornered patches across the wall's face and its carved rings, and the roots as straight pale strings. The pads small, of nine corners, close under the top edge (downM 0.4) and on the top; the roots fewer (2 to 4 a run), thicker and winding (windM 0.3). The build's own starting numbers."
  },
