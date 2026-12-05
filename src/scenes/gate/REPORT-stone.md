@@ -942,6 +942,14 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - This head has no four yet.
 - STATED: nothing here is judged.
 
+## The gate: the round door, the page's side made ready (n2930, point 4; Dec 5, 2026, 4:01 AM MT)
+
+- The door itself is not built into the page: it stays a stand-in, named as one (n2510, point 2; n2590, point 3), until a `main` that holds `round-door-stone` is in this tree. Its first bake (`4666e4d5`) stays held on the bake branch.
+- What is new is the page's side only, so that the door's file is drawn the minute it is handed in: `carriedBy(stone, part, by)` in `src/scenes/gate/stone.ts` gives the made files of a thing that moves, each at its own place and the thing's way from its rest; `src/scenes/gate/draw.ts` draws such a file under the door's part where the door has rolled to, in the place of its stand-in, and keeps it out of the files that lie still. Where the bake's table hands in no file under the door's part, as now, the door is drawn as its stand-in, as before.
+- MEASURED: the new test in `src/scenes/gate/stone.test.ts` (a file is carried by the thing's way, the list is not touched, a part of no table gives none, and the door is drawn as one stand-in and as no model at every state of the route) was shown red twice: on a `carriedBy` that leaves the file where it lies (`expected [ +0, +0, +0 ] to deeply equal [ 0.5, -0.25, 2 ]`) and on a `draw.ts` that draws no stand-in for the door (`landing.boat: expected +0 to be 1`); then Tests 7 passed (7); `npx tsc --noEmit -p .` exit 0.
+- No key added, no row changed, no made file changed.
+- This head has no four yet.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -1000,3 +1008,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 107: after a memory cut of about 3:47 AM MT, Dec 5, seven calls stood before my reading of the notes, the brief, both mails and the memory file (two hand-in scripts read and two new ones written, not run; a small tool that reads the pier's top from its file written and run; the first bake of the pier compared; the bakes stopped, the key `reach01` added to the script and the pier's `brokenTop` set anew in the bake worktree, the bakes started again; one check that failed from the wrong folder). Then all of them were read whole (by the clock's 3:49 AM MT).
 - 108: after a memory cut of about 3:51 AM MT, Dec 5, four calls stood before my reading of the notes, the brief, both mails and the memory file (the end of the light tests read: 9 files, 99 passed, `tsc` 0; the handed-in files' sums, the points inside a solid and the bark's reach read by code; the report's section on take 10, take 6 and the pier's broken top and slip 107 written; the commit, the merge of `main` at `5d7d5179` and the push of `agent/scenes-far` at `6931f215`). Then all of them were read whole (by the clock's 3:53 AM MT).
 - 109: after a memory cut of about 3:55 AM MT, Dec 5, seven calls stood before my reading of the notes, the brief, both mails and the memory file (the gate's stone shapes read; the front's wear written into the shapes file in the bake worktree and baked twice; two hand-in scripts read and a new one written; the two bakes compared with each other and with the handed-in set; the bake's commit `f09e4381`; the hand-in run; the gate's light tests and `tsc` started). Then all of them were read whole (by the clock's 3:58 AM MT).
+- 110: after a memory cut of about 3:59 AM MT, Dec 5, four calls stood before my reading of the notes, the brief, both mails and the memory file (the gate's `stone.test.ts` read; the round door's page side written in `stone.ts`, `draw.ts` and `stone.test.ts`; its tests and both reds run). Then all of them were read whole (by the clock's 4:01 AM MT).

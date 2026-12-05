@@ -43,6 +43,10 @@ export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files
 /** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
 export const handedIn: Made[] = handedInBy(rows);
 
+/** The made files of a thing that moves (the round door, once its file is handed in): each drawn where the thing has moved to, its own place and the thing's way from its rest. Where the list holds no file under that part, nothing: the thing keeps its stand-in. */
+export const carriedBy = (stone: readonly BuiltModel[], part: string, by: readonly number[]): BuiltModel[] =>
+  stone.filter((model) => model.part === part).map((model) => ({ ...model, pose: { p: [model.pose.p[0] + by[0], model.pose.p[1] + by[1], model.pose.p[2] + by[2]], q: [...model.pose.q] } }));
+
 const made = new WeakMap<WalkSources, BuiltModel[]>();
 
 /** The made stone as the page draws it: each handed-in file under its thing's part id, at the layout's origin, with the same file of a smaller set for each tier the config names one for. */
