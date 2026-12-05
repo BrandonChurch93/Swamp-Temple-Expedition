@@ -169,8 +169,10 @@ export interface ModelLimits {
   noseBetween: [number, number];
   /** A triangle whose area is under the square of this length, in metres, has no area (head.json, `meshNoAreaM`). */
   noAreaM: number;
-  /** True for a fallen head: its file holds the stone alone, no roots and no ferns. */
+  /** True for a fallen head without roots: its file holds the stone alone, no roots and no ferns. */
   stoneAlone?: boolean;
+  /** True for a fallen head in a net of roots: its file holds the stone and the roots, and no ferns. */
+  noPlant?: boolean;
   /** True for a plinth: a block with no face, so no nose is looked for, and its skin faces away from its own middle. */
   noFace?: boolean;
   /** True for a stone floor or wall: a slab far longer than tall, so its skin is held to face away from the face of its own box that lies nearest, not from its middle. */
@@ -348,8 +350,9 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (col.some((c) => c.length === 4 && c[3] < 0.999)) faults.push(`the vertex colour's alpha of "${name}" is not one.`);
     }
   }
-  for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
+  for (const want of [limits.materials.stone, ...(limits.stoneAlone ? [] : limits.noPlant ? [limits.materials.roots] : [limits.materials.roots, limits.materials.plant])]) if (!seen.includes(want)) faults.push(`the file has no mesh of the material "${want}".`);
   if (limits.stoneAlone) for (const name of seen) if (name !== limits.materials.stone) faults.push(`the file of a fallen head has a mesh of the material "${name}": it holds the stone alone.`);
+  if (limits.noPlant && !limits.stoneAlone && seen.includes(limits.materials.plant)) faults.push(`the file of a fallen head in roots has a mesh of the material "${limits.materials.plant}": it holds the stone and the roots, no fern.`);
   // a fern grows out of the head: each clump begins at its foot, and its foot lies on the stone or on a root
   const leaves = placed.get(limits.materials.plant);
   if (leaves) {
@@ -799,8 +802,8 @@ export function fromPath(point: readonly number[], path: readonly (readonly numb
   return least;
 }
 
-/** Where the stone of a posed model stands in the world: its lowest and highest point and its least distance from the walker's path, seen from above. */
-export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, path: readonly (readonly number[])[]): { low: number; high: number; fromPathM: number; meshes: number } {
+/** Where the skins of a posed model (its stone, or its stone and its roots: the material names given) stand in the world: their lowest and highest point and their least distance from the walker's path, seen from above. */
+export function posedReach(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], path: readonly (readonly number[])[]): { low: number; high: number; fromPathM: number; meshes: number } {
   const glb = readGlb(bytes);
   let low = Infinity;
   let high = -Infinity;
@@ -808,7 +811,7 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, 
   let meshes = 0;
   for (const mesh of glb.json.meshes ?? []) {
     for (const prim of mesh.primitives) {
-      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
       meshes += 1;
       for (const point of rowsOf(glb, prim.attributes.POSITION)) {
         const w = turnedAs(thing.pose.q, point);
@@ -823,13 +826,14 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, stone: string, 
 }
 
 /**
- * Which boxes of the layout the stone of a posed model meets, and how far it stands out of its own (the lead's
+ * Which boxes of the layout the skins of a posed model meet (its stone, or its stone and its roots: the material
+ * names given), and how far they stand out of its own (the lead's
  * note n2620 of Dec 4, 2026, point 1: a fallen head is a dressed shape larger than its box, which may stand out
  * of it wherever it meets no path, step, plinth or other thing's box). `meets`: the names of the given things
- * whose box, turned as the layout turns it, holds a point of the stone. `outM`: the furthest any point of the
- * stone lies outside the model's own box along the box's own width, height and depth, in metres.
+ * whose box, turned as the layout turns it, holds a point of those skins. `outM`: the furthest any point of
+ * them lies outside the model's own box along the box's own width, height and depth, in metres.
  */
-export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, stone: string, own: LayoutSolid, others: readonly LayoutSolid[]): { meets: string[]; outM: [number, number, number] } {
+export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, skins: readonly string[], own: LayoutSolid, others: readonly LayoutSolid[]): { meets: string[]; outM: [number, number, number] } {
   const glb = readGlb(bytes);
   const inBox = (at: readonly number[], s: LayoutSolid): [number, number, number] => {
     const a = (-(s.turn_y_deg ?? 0) * Math.PI) / 180;
@@ -841,7 +845,7 @@ export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, stone: string
   const outM: [number, number, number] = [0, 0, 0];
   for (const mesh of glb.json.meshes ?? []) {
     for (const prim of mesh.primitives) {
-      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (!skins.includes(glb.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
       for (const point of rowsOf(glb, prim.attributes.POSITION)) {
         const w = turnedAs(thing.pose.q, point);
         const at = [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
@@ -885,7 +889,7 @@ export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutS
     faults.push(`the middle of the head's height does not stand over the middle of the layout's box, raised by the data's ${limits.riseM} m and ${limits.outXM} m along x and ${limits.outZM} m along z off it: it stands at ${mid.map((v) => v.toFixed(3)).join(', ')}.`);
   }
   let reach: ReturnType<typeof posedReach>;
-  try { reach = posedReach(thing, bytes, stone, limits.path); } catch (e) { return [...faults, (e as Error).message]; }
+  try { reach = posedReach(thing, bytes, [stone], limits.path); } catch (e) { return [...faults, (e as Error).message]; }
   if (reach.meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
   if (reach.low < limits.bedTop - limits.restM || reach.low > limits.water - limits.underM + limits.restM) faults.push(`the stone does not rest on the bed or on the silt over it: its lowest point stands at ${reach.low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m, and the data keeps it ${limits.underM} m under the water.`);
   if (reach.high <= limits.water || (reach.low + reach.high) / 2 < limits.water - (reach.high - reach.low) / 4) faults.push(`the stone does not stand half out of the water: it reaches from ${reach.low.toFixed(3)} to ${reach.high.toFixed(3)} m, the water lies at ${limits.water.toFixed(3)} m.`);

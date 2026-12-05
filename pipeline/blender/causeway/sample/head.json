@@ -2200,6 +2200,36 @@
   "fallenSearchEvery": {
    "v": 4,
    "note": "Starting number. The fallen heads. measure_fallen.py tries each place with every so-many-th point of the stone; the measures it prints for the place that is set are taken with every point."
+  },
+  "fallenRootsEach": {
+   "v": [
+    1,
+    0
+   ],
+   "note": "Starting number. The fallen heads, take 4 (the lead's note n2620 of Dec 4, 2026, point 2: of the unit's approved picture's two, the left is a face in a net of roots, the right bears its ribbed disc). 1 where a fallen head wears the roots of a standing head (the trunk's knot on its crown, the roots over its stone down to its foot, the break), 0 where its file holds the stone alone: the head left of the walker's way, then the head right of it. variants.py writes lyingRoots into the head's data; sculpt_head.py --lying reads it."
+  },
+  "fallenRootSillM": {
+   "v": 0.08,
+   "note": "Starting number. The fallen heads, take 4. A fallen head lies broken off its plinth, so its roots have no plinth and no platform to run over: they run down to the head's own foot and end there. The height, in metres, of the low sill of the foot's own plan that stands in for the plinth as the roots are laid (sculpt_head.py, lying_footing); it is in no file."
+  },
+  "fallenTrunkShare": {
+   "v": 0.08,
+   "note": "Starting number. The fallen heads, take 4. The share of the standing head's trunk (the fourth and fifth numbers of trunk: how high it stands over the crown, its lean at the top) that a fallen head in roots keeps: the tree broke off as the head fell, a knot is left on the crown from which the roots run."
+  },
+  "fallenRootReachM": {
+   "v": 0.45,
+   "note": "Starting number. The fallen heads, take 4. How far beyond the foot's own plan, in metres on every side, the roots of a fallen head may lie: the stone stands wider than that plan at its cheeks and ears, and a root that lies on them must not be ended there. The bake (lying_footing on the bake branch) grows the reach of the roots by it; rootReachInM is then taken off it as for a standing head. With the plan alone as the reach every root ended at the crown's edge (MEASURED in the first bake of take 4: 91 of 100 root points above 2.0 m of the head's 2.52 m)."
+  },
+  "fallenRootFoot": {
+   "v": [
+    0.0,
+    0.7,
+    0,
+    0.0,
+    3,
+    0.85
+   ],
+   "note": "Starting number. The fallen heads, take 4 (the lead's note n2620 of Dec 4, 2026, point 2: the left a face in a net of roots). The feet of the roots of a fallen head, in the place of rootFoot and its six numbers in their order: a fallen head lies broken off its plinth, so a root that comes to the foot, the break, runs on over nothing (0.0 m), does not swing aside (0 degrees) and does not fork there (a chance of 0.0); it goes in at the sill (fallenRootSillM). With rootFoot itself (0.3 m, 50 degrees, a sure fork) the second bake of this take had a fan of root forks standing out past the foot in the air, up to 0.25 m (seen in the judged view, rough tier). variants.py writes it over rootFoot in the data of a fallen head that lies in roots."
   }
  },
  "sheet": {

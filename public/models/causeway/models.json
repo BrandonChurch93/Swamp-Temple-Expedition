@@ -1526,8 +1526,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 759184,
-     "sha256": "f35f1a1dcd5b58b971ce04032d5846052d17197b7585f86c144e65d7334f5c07",
+     "bytes": 1729384,
+     "sha256": "bd9d9e5c980a9db1beaa55997c3c815eee71cbf5840390bc25dc726e53149b07",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1535,6 +1535,11 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 10742,
        "points": 5373
+      },
+      {
+       "material": "pale-root-bark-of-the-temple-tree",
+       "triangles": 8413,
+       "points": 4073
       }
      ],
      "plantFeet": [],
@@ -1582,13 +1587,15 @@
        0.766044,
        0.0,
        0.642788
-      ]
+      ],
+      "lyingRoots": true,
+      "trunkHighM": 0.176
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
-      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+      "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
@@ -1603,8 +1610,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 2307860,
-     "sha256": "90e20ae531b13a2149ccfc9f88565d91661c42534be00fd842178ce2505d755f",
+     "bytes": 4969708,
+     "sha256": "0a695d087c24b16ca0bc8b863973d676a2e23b624229eb41aefc483190550815",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1612,6 +1619,11 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16470
+      },
+      {
+       "material": "pale-root-bark-of-the-temple-tree",
+       "triangles": 25853,
+       "points": 12792
       }
      ],
      "plantFeet": [],
@@ -1659,13 +1671,15 @@
        0.766044,
        0.0,
        0.642788
-      ]
+      ],
+      "lyingRoots": true,
+      "trunkHighM": 0.176
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
-      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+      "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
@@ -1680,8 +1694,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 2307860,
-     "sha256": "90e20ae531b13a2149ccfc9f88565d91661c42534be00fd842178ce2505d755f",
+     "bytes": 4969708,
+     "sha256": "0a695d087c24b16ca0bc8b863973d676a2e23b624229eb41aefc483190550815",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1689,6 +1703,11 @@
        "material": "causeway-head-stone-pitted-with-lichen",
        "triangles": 32936,
        "points": 16470
+      },
+      {
+       "material": "pale-root-bark-of-the-temple-tree",
+       "triangles": 25853,
+       "points": 12792
       }
      ],
      "plantFeet": [],
@@ -1736,13 +1755,15 @@
        0.766044,
        0.0,
        0.642788
-      ]
+      ],
+      "lyingRoots": true,
+      "trunkHighM": 0.176
      },
      "lying": {
       "tall": 2.522,
       "wide": 1.746,
       "deep": 1.746,
-      "note": "A fallen head: the stone alone, upright in its file (its foot at the origin), its height the long side of the layout's box; the scene lays it on its side inside that box. Metres."
+      "note": "A fallen head: upright in its file (its foot at the origin), a standing head's size by the data's fallenSizeShare, larger than its box of the layout; the stone alone, or the stone in its net of roots where the data's fallenRootsEach has it; the scene lays it on its side over that box. Metres."
      },
      "heightSheet": {
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
