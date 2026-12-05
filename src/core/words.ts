@@ -21,6 +21,8 @@ export interface WordsNumbers extends LetterNumbers {
   /** The stronger shadow of the named fallback: how dark, and how many times over it is laid. */
   strongerStrength01: number;
   strongerSpreadTimes: number;
+  /** How many times over the wide, soft part of the stronger shadow is laid; it is never capped, it nears its darkest smoothly. */
+  strongerSoftTimes: number;
   /** How many ticks a line takes to come, and to go, where the list says how long it has stood and when it goes; 0 is at once. */
   fadeInTicks: number;
   fadeOutTicks: number;
@@ -40,6 +42,8 @@ export interface WordsKeys {
   wordsStrongerShadow01: number;
   wordsStrongerShadowStrength01: number;
   wordsStrongerShadowSpreadTimes: number;
+  wordsStrongerShadowReachLetterHeights: number;
+  wordsStrongerShadowSoftTimes: number;
   wordsPictureLetterHeightPx: number;
   wordsPictureMaxWidthPx: number;
   wordsFadeInSeconds: number;
@@ -61,6 +65,8 @@ export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
     strongerShare01: Math.min(1, Math.max(0, e.wordsStrongerShadow01)),
     strongerStrength01: e.wordsStrongerShadowStrength01,
     strongerSpreadTimes: e.wordsStrongerShadowSpreadTimes,
+    strongerSoftTimes: Math.max(0, e.wordsStrongerShadowSoftTimes),
+    strongerReachLetterHeights: e.wordsStrongerShadowReachLetterHeights,
     fadeInTicks: Math.max(0, e.wordsFadeInSeconds * tickHz),
     fadeOutTicks: Math.max(0, e.wordsFadeOutSeconds * tickHz),
     overM: Math.max(0, e.desktopHandFarM),
@@ -165,6 +171,7 @@ uniform float uSpread;
 uniform float uStronger;      // how far the stronger shadow comes in where the ground is as bright as the letters
 uniform float uShadowStrong;
 uniform float uSpreadStrong;
+uniform float uSoftStrong;    // how many times over the wide part of the stronger shadow is laid
 uniform float uFade;
 uniform float uOverM;
 in vec2 vUv;
@@ -174,14 +181,18 @@ float metres(float depth) {
   return projectionMatrix[3][2] / (depth * 2.0 - 1.0 + projectionMatrix[2][2]);
 }
 void main() {
-  vec2 t = texture(uLetters, vUv).rg;
+  vec3 t = texture(uLetters, vUv).rgb;
   ivec2 px = ivec2(gl_FragCoord.xy);
   float before = texelFetch(tSceneDepth, px, 0).r;
   if (gl_FragCoord.z > before && (uOverM <= 0.0 || metres(gl_FragCoord.z) - metres(before) > uOverM)) discard;
   const vec3 weights = vec3(0.2126, 0.7152, 0.0722);
   float letters = dot(uColour, weights);
   float share = letters > 0.0 ? uStronger * clamp(dot(texelFetch(tBelow, px, 0).rgb, weights) / letters, 0.0, 1.0) : 0.0;
-  float shade = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
+  float near = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
+  // The wide part: the letters softened further. It nears its darkest smoothly and is cut by no cap, so that it
+  // falls off outward as a shadow that lies under the letters, and not as a line drawn round them.
+  float wide = share * uShadowStrong * (1.0 - exp(-t.b * uSoftStrong));
+  float shade = 1.0 - (1.0 - near) * (1.0 - wide);
   float cover = t.r + (1.0 - t.r) * shade;
   if (cover <= 0.0) discard;
   outColor = vec4((uColour * t.r + uShadowColour * (1.0 - t.r) * shade) / cover, cover * uFade);
@@ -262,6 +273,7 @@ export class WordsDrawer {
         uStronger: { value: numbers.strongerShare01 },
         uShadowStrong: { value: numbers.strongerStrength01 },
         uSpreadStrong: { value: numbers.strongerSpreadTimes },
+        uSoftStrong: { value: numbers.strongerSoftTimes },
         uFade: { value: 1 },
         uOverM: { value: numbers.overM },
       },
@@ -333,7 +345,15 @@ export class WordsDrawer {
     const n = this.numbers;
     const picture = letterPicture(this.font(), words.text, n);
     this.filled += 1;
-    const texture = new THREE.DataTexture(picture.data, picture.widthPx, picture.heightPx, THREE.RGFormat, THREE.UnsignedByteType);
+    // Four bytes a pixel: the letter, its shadow, the stronger shadow's wide picture, and one that is not read.
+    const bytes = new Uint8Array(4 * picture.wide.length);
+    for (let i = 0; i < picture.wide.length; i += 1) {
+      bytes[4 * i] = picture.data[2 * i];
+      bytes[4 * i + 1] = picture.data[2 * i + 1];
+      bytes[4 * i + 2] = picture.wide[i];
+      bytes[4 * i + 3] = 255;
+    }
+    const texture = new THREE.DataTexture(bytes, picture.widthPx, picture.heightPx, THREE.RGBAFormat, THREE.UnsignedByteType);
     texture.colorSpace = THREE.NoColorSpace;
     texture.unpackAlignment = 1;
     texture.magFilter = THREE.LinearFilter;

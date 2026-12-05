@@ -92,6 +92,65 @@ describe('the letters of the words in the world', () => {
     expect(at(cx, cy, 1)).toBe(255);
   });
 
+  it('fills the stronger shadow as a third picture: the same lowered letters softened further, with no step in it, and a line that names no wider reach is filled as before', () => {
+    const plain = letterPicture(squares, 'o', PLAIN);
+    // No wider reach named, or one that is no wider than the shadow's own: the sheet is the same, and the third picture is the shadow itself.
+    for (const n of [PLAIN, { ...PLAIN, strongerReachLetterHeights: PLAIN.shadowReachLetterHeights / 2 }]) {
+      const p = letterPicture(squares, 'o', n);
+      expect([p.widthPx, p.heightPx]).toEqual([plain.widthPx, plain.heightPx]);
+      expect(Buffer.compare(Buffer.from(p.data), Buffer.from(plain.data))).toBe(0);
+      expect(p.wide.length).toBe(p.widthPx * p.heightPx);
+      let other = 0;
+      for (let i = 0; i < p.wide.length; i += 1) if (p.wide[i] !== p.data[2 * i + 1]) other += 1;
+      expect(other).toBe(0);
+    }
+    // A wider reach: the sheet grows by it on every side, and the letters and their own shadow lie in it as before.
+    const reach = 0.8;
+    const far = letterPicture(squares, 'o', { ...PLAIN, strongerReachLetterHeights: reach });
+    const grown = (Math.round((reach * PLAIN.pixelsPerLetterHeight) / 3) - Math.round((PLAIN.shadowReachLetterHeights * PLAIN.pixelsPerLetterHeight) / 3)) * 3;
+    expect(grown).toBeGreaterThan(0);
+    expect([far.widthPx - plain.widthPx, far.heightPx - plain.heightPx]).toEqual([2 * grown, 2 * grown]);
+    let moved = 0;
+    for (let y = 0; y < plain.heightPx; y += 1) {
+      for (let x = 0; x < plain.widthPx; x += 1) {
+        for (const c of [0, 1]) if (plain.data[2 * (y * plain.widthPx + x) + c] !== far.data[2 * ((y + grown) * far.widthPx + x + grown) + c]) moved += 1;
+      }
+    }
+    expect(moved).toBe(0);
+    // The third picture holds as much as the shadow (softening moves it and loses none, but for the rounding), lower at its darkest and further out.
+    const [shadowAt, wideAt] = [(x: number, y: number) => far.data[2 * (y * far.widthPx + x) + 1], (x: number, y: number) => far.wide[y * far.widthPx + x]];
+    let [sumShadow, sumWide, mostShadow, mostWide] = [0, 0, 0, 0];
+    for (let y = 0; y < far.heightPx; y += 1) {
+      for (let x = 0; x < far.widthPx; x += 1) {
+        sumShadow += shadowAt(x, y);
+        sumWide += wideAt(x, y);
+        mostShadow = Math.max(mostShadow, shadowAt(x, y));
+        mostWide = Math.max(mostWide, wideAt(x, y));
+      }
+    }
+    expect(Math.abs(sumWide - sumShadow) / sumShadow).toBeLessThan(0.03);
+    expect(mostShadow).toBe(255);
+    expect(mostWide).toBeLessThan(255);
+    // Along the row through the letter's middle: it is there on more pixels than the shadow, and from one pixel to the next it
+    // never changes by more than a sixteenth of the whole, where the letter's own edge goes from nothing to all in one.
+    const row = Math.floor(far.heightPx / 2);
+    let [shadowPixels, widePixels, step, letterStep] = [0, 0, 0, 0];
+    for (let x = 0; x < far.widthPx; x += 1) {
+      if (shadowAt(x, row) > 0) shadowPixels += 1;
+      if (wideAt(x, row) > 0) widePixels += 1;
+      if (x > 0) {
+        step = Math.max(step, Math.abs(wideAt(x, row) - wideAt(x - 1, row)));
+        letterStep = Math.max(letterStep, Math.abs(far.data[2 * (row * far.widthPx + x)] - far.data[2 * (row * far.widthPx + x - 1)]));
+      }
+    }
+    expect(widePixels).toBeGreaterThan(shadowPixels + grown);
+    expect(step).toBeLessThan(16);
+    expect(letterStep).toBeGreaterThan(200);
+    // Nothing of it touches the sheet's edge.
+    for (let x = 0; x < far.widthPx; x += 1) for (const y of [0, far.heightPx - 1]) expect(wideAt(x, y)).toBe(0);
+    for (let y = 0; y < far.heightPx; y += 1) for (const x of [0, far.widthPx - 1]) expect(wideAt(x, y)).toBe(0);
+  });
+
   it('moves two letters together or apart where the font says so: the line is shorter, and the second letter stands nearer', () => {
     // The same squares; after an "o" the next "o" is brought 30 units nearer (a square is 100 wide, its step 120).
     const paired: LetterFont = { ...squares, kern: (before, after) => (before === 'o' && after === 'o' ? -30 : 0) };
@@ -237,7 +296,12 @@ describe('the numbers of the words\' look', () => {
     expect(look.strongerShare01).toBeGreaterThan(0);
     // The fallback is stronger, and a share past its ends is held to them.
     expect(look.strongerStrength01).toBeGreaterThan(look.shadowStrength01);
-    expect(look.strongerSpreadTimes).toBeGreaterThan(look.shadowSpreadTimes);
+    expect(look.strongerSpreadTimes).toBeGreaterThanOrEqual(look.shadowSpreadTimes);
+    // It is stronger by a wide, soft part of its own: it reaches further than the look's shadow and is laid a number of times over.
+    expect([look.strongerReachLetterHeights, look.strongerSoftTimes]).toEqual([e.wordsStrongerShadowReachLetterHeights, e.wordsStrongerShadowSoftTimes]);
+    expect(look.strongerReachLetterHeights).toBeGreaterThan(look.shadowReachLetterHeights);
+    expect(look.strongerSoftTimes).toBeGreaterThan(0);
+    expect(wordsNumbers({ ...e, wordsStrongerShadowSoftTimes: -3 }, hz).strongerSoftTimes).toBe(0);
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: 7 }, hz).strongerShare01).toBe(1);
     expect(wordsNumbers({ ...e, wordsStrongerShadow01: -1 }, hz).strongerShare01).toBe(0);
     // Before the dark there is none of the stronger shadow; it grows with the light behind the line; and where the

@@ -56,7 +56,10 @@ describe('the cut of the config that the page carries', () => {
     expect(strings.filter((s) => !s.startsWith('config.views.')).sort()).toEqual([`config.name=${whole.name}`, `config.host.xrCheck=${whole.host.xrCheck}`, `config.film.finalResolution=${whole.film.finalResolution}`, `config.walk.turn.headset=${whole.walk.turn.headset}`].sort());
     const text = JSON.stringify(cut);
     expect(text).not.toMatch(/https?:|www\.|perplexity|elevenlabs|github|brandon|["“”]\s*:\s*"[^"]{120,}/i);
-    expect(text.length).toBeLessThan(2500);
+    // The cut stays small: a few thousand characters beside a config of far more. 2,537 with the two keys of the stronger
+    // shadow's wide part (Dec 4, 2026; 2,500 was the bound before them).
+    expect(text.length).toBeLessThan(2600);
+    expect(text.length).toBeLessThan(JSON.stringify(whole).length / 10);
   });
 
   it('fails loudly when the config lacks a key of the cut', () => {
