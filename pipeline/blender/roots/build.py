@@ -1699,6 +1699,7 @@ def build_top_roots():
         return best
     def one(rng, rgk, E, re, tip):
         a = math.atan2(E[2] - c[2], E[0] - c[0]) + rng.uniform(-K['startSpreadRad'], K['startSpreadRad']); rs = rng.uniform(*K['radiusM'])
+        if K.get('mostOfEnd'): rs = min(rs, re * K['mostOfEnd'])                                                # the gate's take 17: a root that leads to a thin root is itself thin where it leaves the trunk, at most so many times its end's thickness (an absent key: as thick as drawn, as before)
         S = Vector((c[0] + Rt * K['startOfRadius'] * math.cos(a), foot + rng.uniform(*K['leaveTrunkM']), c[2] + Rt * K['startOfRadius'] * math.sin(a))); E = Vector(E)
         flat = Vector((E.x - S.x, 0, E.z - S.z)); L = flat.length; side = Vector((-flat.z, 0, flat.x)).normalized(); bow = rng.uniform(*K['bowM']) * rng.choice((-1, 1)); sv = rng.uniform(0, 1000)
         fall = rng.uniform(*K['fallPower']); n = max(8, round(L / K['stepM'])); pts, radii = [], []
@@ -1868,6 +1869,68 @@ def build_cut_vines():
             o = round(pts[ic][1] - floor, 3); c = facts['cutOverFloorM']; facts['cutOverFloorM'] = [o if c[0] is None else min(c[0], o), o if c[1] is None else max(c[1], o)]
             facts['strands'] += 1; facts['nodes'] += 1; facts['leaves'] += len(leaves); facts['floorM'] = round(floor, 4); k += 1
     return {**facts, 'part': part, 'lengthM': F['lengthM']}
+
+def build_fallen_block():
+    """A fallen block carved with ripple rings, with the rubble it rests on (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT: 'Build S12's fallen block'): S12 has a block with rings lying low at
+    the left, where this camera has the paving beside the passage wall's far end. One slab: its front a net cut with rings about its middle, its outline worn and its corners knocked off, laid back
+    on its lower edge by `leanDeg` from upright and turned by `turnDeg`, its lowest point `sunkM` under the floor's top; behind it `rubble` stones of the same making without rings. Dressing: no
+    thing of the layout, no state, no stop of the body; off the walker's way by offWayM, in no box of `clearOf`. Every number is the shapes file's; the place is given there in the layout's metres."""
+    K = SH['fallenBlock']; solids = {s['name']: s for s in AREA['solids']}; floor_y = box_of(solids[K['on']])[1][1]; part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material']))
+    way = [q['p'] for q in AREA['path']]; body = CFG['walk']['bodyWidthM'] / 2; keep = [box_of(solids[n]) for n in K['clearOf']]; M = K['masks']; facts = {'stones': 0, 'rings': 0, 'points': 0}
+    def off_way(x, z):
+        best = 1e9
+        for a, b in zip(way, way[1:]):
+            l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; t = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
+            best = min(best, math.hypot(x - (a[0] + t * (b[0] - a[0])), z - (a[2] + t * (b[2] - a[2]))))
+        return best
+    def stone(at, half, lean, turn, rings, rng, cell):
+        hx, hy, hz = half; nx, ny = max(2, round(2 * hx / cell)), max(2, round(2 * hy / cell)); seed = rng.uniform(0, 100); cut = [rng.uniform(*K['cornerCut01']) for _ in range(4)]
+        if K.get('brokenCorner01') and rings: cut[rng.randrange(2) + 2] = K['brokenCorner01']   # one upper corner broken off
+        cb, sb = math.cos(math.radians(lean)), math.sin(math.radians(lean)); ct, st = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        def place(q):   # laid back about its own x (its top away, its face up), then turned about the upright
+            x, y, z = q[0], q[1] * cb + q[2] * sb, -q[1] * sb + q[2] * cb
+            return (x * ct + z * st, y, -x * st + z * ct)
+        def outline(u, v):   # how far the stone reaches at this place of its square, 0 to 1: less at each corner and where it is chipped
+            t = max(abs(u), abs(v))
+            if t < 1e-9: return 1.0
+            k = (u > 0) + 2 * (v > 0); corner = (abs(u * v) / (t * t)) ** K['cornerPower']; ang = math.atan2(v, u)
+            chip = K['chip01'] * (0.5 + 0.5 * noise.noise(Vector((math.cos(ang) * K['chipTurns'], math.sin(ang) * K['chipTurns'], seed))))
+            return 1.0 - (cut[k] * corner + chip) * t ** 4
+        def front(u, v):
+            s = outline(u, v); x, y = u * hx * s, v * hy * s; t = max(abs(u), abs(v)); rho = math.hypot(x - 0.0, y - K['ringsUpM'] * (1 if rings else 0)); g = 0.0
+            if rings and rho < rings * K['pitchM']:
+                wave = 0.5 - 0.5 * math.cos(2 * math.pi * rho / K['pitchM']); lo, hi = K['groove01']; g = max(0.0, min(1.0, (wave - lo) / (hi - lo)))
+            wear = K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed + 3.3))))
+            z = hz - K['edgeM'] * t ** K['edgePower'] - (K['deepM'] * g if rings else 0.0) - wear
+            return (x, y, z), g, t
+        grid = [[front(-1 + 2 * i / nx, -1 + 2 * j / ny) for j in range(ny + 1)] for i in range(nx + 1)]
+        ring = [grid[i][0] for i in range(nx + 1)] + [grid[nx][j] for j in range(1, ny + 1)] + [grid[i][ny] for i in range(nx - 1, -1, -1)] + [grid[0][j] for j in range(ny - 1, 0, -1)]
+        back = lambda v: (v[0][0] * K['back01'], v[0][1] * K['back01'], -hz + K['wearM'] * noise.noise(Vector((v[0][0] / K['wearScaleM'], v[0][1] / K['wearScaleM'], seed + 9.1))))
+        local = [v for line in grid for v in line]; pts = [place(v[0]) for v in local] + [place(back(v)) for v in ring]; low = min(p[1] for p in pts); shift = (at[0], floor_y - K['sunkM'] - low, at[1])
+        world = lambda q: tuple(place(q)[a] + shift[a] for a in range(3)); up = sb   # how far the face looks up, 0 to 1
+        def mask(q, g, t):
+            w = world(q); lowness = max(0.0, 1.0 - (w[1] - floor_y) / M['lowOverM']); n = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['patchM'], w[1] / M['patchM'], w[2] / M['patchM'] + seed)))
+            moss = M['moss01'] * up * max(0.0, 2 * n - 0.6) + M['grooveMoss01'] * g * min(1.0, 2 * n) + M['lowMoss01'] * lowness + (M['edgeMoss01'] if t > 0.93 else 0.0)
+            return (max(0.0, min(1.0, moss)), max(0.0, min(1.0, M['wet01'] + M['lowWet01'] * lowness)), 1.0 - M['shut01'] * g)
+        idx = lambda i, j: i * (ny + 1) + j; P = [world(v[0]) for v in local]
+        sh.add(P, [[idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1)] for i in range(nx) for j in range(ny)], [(v[0][0] / K['tileM'], v[0][1] / K['tileM']) for v in local], [mask(*v) for v in local])
+        side = lambda v: (max(0.0, min(1.0, M['lowMoss01'] * max(0.0, 1.0 - (world(back(v))[1] - floor_y) / M['lowOverM']) + M['sideMoss01'] * up)), M['wet01'], 1.0 - M['shut01'] * 0.5); run = 0.0
+        for e in range(len(ring)):
+            a, b = ring[e], ring[(e + 1) % len(ring)]; step = math.dist(a[0], b[0]); deep = (a[0][2] + hz) / K['tileM']
+            sh.add([world(a[0]), world(back(a)), world(back(b)), world(b[0])], [[0, 1, 2, 3]], [(run / K['tileM'], deep), (run / K['tileM'], 0.0), ((run + step) / K['tileM'], 0.0), ((run + step) / K['tileM'], deep)], [mask(*a), side(a), side(b), mask(*b)]); run += step
+        mid = (0.0, 0.0, -hz); B = [world(mid)] + [world(back(v)) for v in ring]; n = len(ring)
+        sh.add(B, [[0, 1 + (e + 1) % n, 1 + e] for e in range(n)], [(0.0, 0.0)] + [(back(v)[0] / K['tileM'], back(v)[1] / K['tileM']) for v in ring], [side(ring[0])] * (n + 1))
+        every = P + B
+        for q in every:
+            if off_way(q[0], q[2]) < body + K['offWayM']: raise SystemExit(f'{K["name"]}: a point {q} nearer the walker\'s way than offWayM')
+            if any(all(lo[a] < q[a] < hi[a] for a in range(3)) for lo, hi in keep): raise SystemExit(f'{K["name"]}: a point {q} in a box it keeps clear of')
+        facts['stones'] += 1; facts['points'] += len(every); return every
+    cell = K['smallerCellM'] if TIER.get('folder') else K['cellM']; rng = rng_for('fallenBlock'); B = K['block']   # the smaller sets: the same block of a coarser net
+    pts = stone(B['at'], B['halfM'], B['leanDeg'], B['turnDeg'], K['rings'], rng, cell); facts['rings'] = K['rings']
+    for R in K['rubble']: pts += stone(R['at'], R['halfM'], R['leanDeg'], R['turnDeg'], 0, rng_for('fallenBlock:' + json.dumps(R['at'])), max(cell, K['rubbleCellM']))
+    facts['min'] = [round(min(p[a] for p in pts), 3) for a in range(3)]; facts['max'] = [round(max(p[a] for p in pts), 3) for a in range(3)]
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
+    return facts
 
 def build_door_corners():
     """Stone in the corners of the door's opening (the lead's note n3000 of Dec 5, 2026, 7:08 AM MT, point 4: stone as dressing, as S05 has its square recess): the layout's opening
@@ -2460,6 +2523,7 @@ def build_set(tier):
     if 'ferns' in SH: facts = {**facts, 'ferns': build_ferns()}; print('FERNS', tier, json.dumps(facts['ferns']))
     if 'stepFerns' in SH: facts = {**facts, 'stepFerns': build_step_ferns()}; print('STEPFERNS', tier, json.dumps(facts['stepFerns']))
     if 'orchids' in SH: facts = {**facts, 'orchids': build_orchids()}; print('ORCHIDS', tier, json.dumps(facts['orchids']))
+    if 'fallenBlock' in SH: facts = {**facts, 'fallenBlock': build_fallen_block()}; print('FALLEN BLOCK', tier, json.dumps(facts['fallenBlock']))
     if 'hungVines' in SH: facts = {**facts, 'hungVines': build_hung_vines()}; print('HUNGVINES', tier, json.dumps(facts['hungVines']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
