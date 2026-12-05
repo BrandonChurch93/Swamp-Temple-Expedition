@@ -1,6 +1,10 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:19 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 12:19 PM MT, Dec 5: a heartbeat; the four on take 20's head still run
+
+My four on `a54cc017` have not ended (tsc and the build ended with exit 0; the tests run). The four have not run on this commit, which is text alone. From look_builder (its line of 12:06 PM MT, data): on its branch the hide's rows are darker now (`sheetTint` 0.7, 0.7, 0.65; `rim01` 0.1); MEASURED by it at the pass, tick 479, rough tier, the animal's mean goes from 92.3 to 65.9. What stays beside S02, by its words and mine: the animal is longer and nearer in the frame than the picture's small dark shape.
 
 ## 12:00 PM MT, Dec 5: the four on take 20's head still run; what is written for the next heads; slip 113
 
