@@ -1078,6 +1078,24 @@ def build_tree(T, seed_of='tree'):
                 pts.append([lerp(lo[0] + r, hi[0] - r, u), lo[1] + r + (hi[1] - lo[1] - 2 * r) * lift * hump, zc + (half - r0) * math.sin(ph + 2 * math.pi * K['weaves'] * u) * (1 if n else 0)]); radii.append(min(r, half))
             tube(sh, pts, radii, max(6, round(K['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False)
         facts['lying'] = facts.get('lying', 0) + len(K['strands'])
+    for name, K in T.get('clasp', {}).items():                                                                  # roots that hold a thing before the trunk, inside their own box of the layout: a few that grip across it, and hair roots that hang from its top
+        s = solids[name]; lo, hi = box_of(s); sh = shape(f'{UNIT}.{slug(name)}', mat); rl = rng_for('tree:' + name); zc = s['centre'][2]; half = (hi[2] - lo[2]) / 2; L = hi[0] - lo[0]; Hh = hi[1] - lo[1]
+        for share, y0, y1, sag in K['grips']:
+            r0 = half * share; m = max(4, round(L / K['stepM'])); off = rl.uniform(0, 1000); ph = rl.uniform(0, 2 * math.pi); pts, radii = [], []
+            for i in range(m + 1):
+                u = i / m; r = min(half, r0 * (1 + K['gnarl01'] * noise.noise(Vector((off, u * L / K['gnarlScaleM'], 1.1)))) * lerp(K['end01'], 1.0, math.sin(math.pi * u) ** 0.5))
+                up = min(1.0, max(0.0, lerp(y0, y1, u) - sag * math.sin(math.pi * u)))
+                pts.append([lerp(lo[0] + r, hi[0] - r, u), lo[1] + r + (Hh - 2 * r) * up, zc + (half - r) * K['weave01'] * math.sin(ph + 2 * math.pi * K['weaves'] * u)]); radii.append(r)
+            tube(sh, pts, radii, max(6, round(K['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False)
+        hairs = rl.randint(*K['hairs'])
+        for _ in range(hairs):
+            r0 = rl.uniform(*K['hairRadiusM']); x0 = rl.uniform(lo[0] + r0 + K['hairWanderM'], hi[0] - r0 - K['hairWanderM']); length = rl.uniform(*K['hairLength01']) * (Hh - 2 * r0); off = rl.uniform(0, 1000); z0 = rl.uniform(-1, 1)
+            m = max(3, round(length / K['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = hi[1] - r0 - length * t; w = max(-1.0, min(1.0, noise.noise(Vector((off, y / K['hairScaleM'], 3.3))))); d = max(-1.0, min(1.0, z0 + noise.noise(Vector((off, y / K['hairScaleM'], 7.7)))))
+                pts.append([x0 + K['hairWanderM'] * w * t, y, zc + (half - r0) * d]); radii.append(r0 * lerp(1.0, K['hairTip01'], t))
+            tube(sh, pts, radii, K['hairSides'], T['tileM'], both=True, tone=False)
+        facts['clasp'] = {'grips': len(K['grips']), 'hairs': hairs}
     if 'roots' in T: facts['roots'] = tree_roots(T, T['roots'], seed_of, solids, mat, (cx, cz), f_lo, f_hi, t_foot, H, Rf, Rt, seed, turn0)
     return facts
 

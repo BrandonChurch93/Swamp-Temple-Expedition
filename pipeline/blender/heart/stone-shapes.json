@@ -594,6 +594,60 @@
     ],
     "sides": 5
    }
-  }
+  },
+  "clasp": {
+   "Roots round the idol": {
+    "grips": [
+     [
+      0.4,
+      0.95,
+      0.35,
+      0.1
+     ],
+     [
+      0.34,
+      0.3,
+      0.9,
+      0.12
+     ],
+     [
+      0.6,
+      0.22,
+      0.16,
+      0.06
+     ],
+     [
+      0.28,
+      0.62,
+      0.55,
+      -0.08
+     ]
+    ],
+    "weave01": 0.6,
+    "weaves": 1.0,
+    "gnarl01": 0.2,
+    "gnarlScaleM": 0.15,
+    "end01": 0.5,
+    "stepM": 0.03,
+    "sides": 10,
+    "hairs": [
+     14,
+     18
+    ],
+    "hairRadiusM": [
+     0.004,
+     0.009
+    ],
+    "hairLength01": [
+     0.45,
+     1.0
+    ],
+    "hairWanderM": 0.05,
+    "hairScaleM": 0.2,
+    "hairTip01": 0.4,
+    "hairSides": 4
+   }
+  },
+  "claspNote": "Roots of the tree that hold a thing before its trunk, inside their own box of the layout and under the box's own name (the roots round the idol, a white stand-in till now; the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and this builder's gap 2 of the tree's take 4 beside S12). grips: roots that run across the box from its left side to its right, each [its radius as a share of half the box's depth, how high of the box it starts at the left, how high it ends at the right, how far it sags between, as shares of the box's height]; they weave through the box's depth weave01 of the room they have, weaves times, swell and narrow by gnarl01 over gnarlScaleM and thin to end01 at the two ends. The layout's note names one gripping root 0.06 m thick and a thick root across the knees: the first and the third. hairs: how many thin roots hang from the box's top, their radius, their length as a share of the box's height, how far they wander sideways (hairWanderM over hairScaleM), how thin the tip (hairTip01), their sides. One file, whole: it does not part in short lengths at a cut yet. The build's own starting numbers, by eye beside S12; nothing here is judged."
  }
 }
