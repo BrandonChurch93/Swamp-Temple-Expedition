@@ -331,3 +331,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The passage walls fluted, take 2 (Dec 5, 2026, 1:50 PM MT)
 
 - The passage's two walls carry upright channels on the face the walker passes (ten across each wall's length, none on its ends), each course one stone along the passage with the fluted pier's tight joints, cut inside the layout's boxes; no solid moves and the camera is not changed. Why: at heart.test, S12's camera, the left passage wall fills the left third of the frame from 0.4 m as a plain dark face where S12 shows fluted stone. On `agent/scenes-far-bake` at `d56be9d8`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The passage walls fluted, take 3 (Dec 5, 2026, 2:32 PM MT)
+
+- The channels of the two fluted passage walls carry the moss mask at its full share (1.0; 0.5 before), so that the look can green them as S12's near fluted stone is mossed; shapes unchanged (the same sizes of file). On `agent/scenes-far-bake` at `fc5d151c`; run as above. 2 files of each set change; the others come out the same bytes.
