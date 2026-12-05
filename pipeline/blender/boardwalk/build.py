@@ -1392,6 +1392,28 @@ def pale_roots(s, part, rng):
             j = rng.randint(1, len(pts) - 3); a = math.radians(rng.uniform(*R['forkDeg'])) * rng.choice((-1, 1))
             root(pts[j], (way * math.cos(a) + side * math.sin(a)).normalized(), L * rng.uniform(*R['forkLengthOfSolid']), rad[j] * R['forkOfRoot'], max(4, R['cuts'] // 2))
 
+def way_vines(s, part, rng):
+    """Thick vines that close a way of another unit (the lead's note n2630, Dec 4, 2026, 8:10 PM MT, point 1: the causeway's thick vines out of their grey slab). A FIRST
+    TAKE, WHOLE ONLY: stems of three girths that hang from the top of the layout's solid down to its foot, each wandering across and in depth and thinning to its foot,
+    the thick ones with a strand wound round them, made as the boardwalk curtain's stems are (woody) and wearing their skin; every middle line is held inside the solid,
+    which is where the layout has them. No cut file yet: the three cuts of the boardwalk curtain (its nodes, its stubs and its fallen lengths) are not made here."""
+    V = SH['wayVines']; sh = shape(part, V['material']); c, ax, az = frame_of(s); w, h, d = s['size']; up = Vector((0, 1, 0)); top = c.y + h / 2; made = {}
+    def held(p, r):
+        q = p - c; lim = lambda v, half: max(-max(half - r, 0.0), min(max(half - r, 0.0), v))
+        return c + ax * lim(q.dot(ax), w / 2) + az * lim(q.dot(az), d / 2) + up * q.y
+    for cls in V['classes']:
+        for i in range(cls['count']):
+            key = f"{part}:way-vine:{cls['name']}:{i}"; r = rng_for(key); r0 = r.uniform(*cls['radiusM']); k = r.random() * 40
+            twin = r.uniform(*cls['twin']) if cls.get('twin') and r.random() < cls['twinShare'] else 0.0
+            x = ((i + r.uniform(0.15, 0.85)) / cls['count'] - 0.5) * w; z0 = r.uniform(-1, 1) * d / 2; lean = r.uniform(-1, 1) * cls['leanM']; pts, rad = [], []
+            for j in range(V['cuts'] + 1):
+                t = j / V['cuts']; rr = r0 * (1 - (1 - cls['tipOfBase']) * t)
+                p = c + ax * (x + lean * t + cls['wanderM'] * nz(k, t * cls['bends'], 0.3)) + az * (z0 + V['depthWanderM'] * nz(1.9, t * cls['bends'], k)); p.y = top - h * t
+                pts.append(held(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
+            woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
+            made[cls['name']] = made.get(cls['name'], 0) + 1
+    print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
+
 def lift_into_sight(part):
     """A thing that lies under the water where its picture shows it through the water (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 4: the kit's sight into
     the water, a hand's depth, holds; what is drawn is raised to within it; no solid of world/layout.json moves): the whole made thing is raised, straight up, until
@@ -1678,6 +1700,15 @@ def build():
                 print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
             for key_ in (of.get('steps') or []): step_boards(unit_, key_)
         finally: AREA = here
+    # The lead's note n2630 (Dec 4, 2026, 8:10 PM MT), point 1: the thick vines that close the way of another unit, by the name world/layout.json gives them; they
+    # lie in this folder with a row in a table of that unit's (export). Their unit's water and floor need not be at this unit's height: nothing of them hangs on it.
+    for unit_, names_ in (SH.get('wayVinesOfOtherUnits') or {}).items():
+        if unit_.lower().endswith('note'): continue
+        there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
+        for name_ in names_:
+            s = next((x for x in there['solids'] if x['name'] == name_), None)
+            if s is None: raise SystemExit(f'{unit_} has no solid named {name_}')
+            part_ = f"{unit_}.{slug(name_)}"; way_vines(s, part_, rng_for(f'{unit_}:{name_}')); print('PART OF', unit_, name_, sorted(PARTS[part_]))
     if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
     for s in solids:
