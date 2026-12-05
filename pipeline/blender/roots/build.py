@@ -1809,6 +1809,48 @@ def build_cut_vines():
             facts['strands'] += 1; facts['nodes'] += 1; facts['leaves'] += len(leaves); facts['floorM'] = round(floor, 4); k += 1
     return {**facts, 'part': part, 'lengthM': F['lengthM']}
 
+def build_door_corners():
+    """Stone in the corners of the door's opening (the lead's note n3000 of Dec 5, 2026, 7:08 AM MT, point 4: stone as dressing, as S05 has its square recess): the layout's opening
+    is square and its door round, so with the door shut each corner stood open. Each corner is two stones behind the door's plane (the door rolls in its own plane): one against the jamb,
+    one against the lintel or the sill, their inner edge the round of the door and a play, the joint between them from the round to the opening's corner. `make` names the corners made;
+    an upper corner begins at upperFromM over the floor and a lower one ends at lowerToM, so that what is made can be held clear of the walker by data. No thing of the layout, no stop."""
+    K = SH['doorCorners']; door = next(s for s in AREA['solids'] if s['name'] == K['door']); op = next(o for o in AREA['openings'] if o['name'] == K['opening'])
+    part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); c = door['centre']; R = door['size'][0] / 2 + K['playM']
+    zf = c[2] - door['size'][2] / 2 - K['behindM']; x1 = op['width'] / 2; ys = {1: op['centre'][1] + op['height'] / 2, -1: op['centre'][1] - op['height'] / 2}
+    facts = {'corners': 0, 'stones': 0, 'frontZ': round(zf, 4), 'backZ': round(zf - K['thickM'], 4), 'made': [], 'notMade': []}; M = K['masks']; n, k = K['alongSteps'], K['acrossSteps']
+    for sy, row in ((1, 'upper'), (-1, 'lower')):
+        edge = K['upperFromM'] if sy > 0 else K['lowerToM']; a0 = math.asin(max(-1.0, min(1.0, abs(edge - c[1]) / R))); aD = math.atan2(abs(ys[sy] - c[1]), x1)
+        for sx, side in ((-1, 'left'), (1, 'right')):
+            if row not in K['make']: facts['notMade'].append(f'{row} {side}'); continue
+            rng = rng_for(f'doorCorners:{row}:{side}'); facts['corners'] += 1; facts['made'].append(f'{row} {side}')
+            runs = [((a0, aD), ((x1, abs(edge - c[1])), (x1, abs(ys[sy] - c[1])))), ((aD, math.pi / 2), ((x1, abs(ys[sy] - c[1])), (0.0, abs(ys[sy] - c[1]))))]   # in the corner's own quarter: x outward, y away from the door's middle
+            for (aa, ab), (pa, pb) in runs:
+                proud = rng.uniform(*K['backM']); j = K['jointM'] / 2; seed = rng.uniform(0, 100); grid = []
+                for i in range(n + 1):
+                    t = i / n; a = aa + (ab - aa) * t; inner = (R * math.cos(a), R * math.sin(a)); outer = (pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t)
+                    line = []
+                    for m in range(k + 1):
+                        u = m / k; q = (inner[0] + (outer[0] - inner[0]) * u, inner[1] + (outer[1] - inner[1]) * u)
+                        if i == 0 and (aa, ab) != (a0, aD) or i == n and (aa, ab) == (a0, aD):   # the joint between the corner's two stones: each stands half a joint back from it
+                            d = (-math.sin(aD), math.cos(aD)); sg = 1 if i == 0 else -1; q = (q[0] + sg * d[0] * j, q[1] + sg * d[1] * j)
+                        q = (min(q[0], x1), min(q[1], abs(ys[sy] - c[1])))   # no point past the opening's own edge: the jamb and the lintel or sill begin there
+                        x, y = c[0] + sx * q[0], c[1] + sy * q[1]; rim = i in (0, n) or m in (0, k)
+                        z = zf - proud - (K['edgeM'] if rim else 0.0) - K['wearM'] * (0.5 + 0.5 * noise.noise(Vector((x / K['wearScaleM'], y / K['wearScaleM'], seed))))
+                        low = max(0.0, 1 - (y - ys[-1]) / M['mossLowOverM']); line.append(((x, y, z), (x / K['tileM'], y / K['tileM']), (min(1.0, M['moss01'] + M['mossLow01'] * low + (M['mossEdge01'] if rim else 0.0)), M['wet01'], OPEN[2])))
+                    grid.append(line)
+                flip = sx * sy < 0   # a mirrored quarter turns the other way round: its faces are wound back so that they look to the walker
+                P = [v for line in grid for v in line]; idx = lambda i, m: i * (k + 1) + m
+                F = [[idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)] for i in range(n) for m in range(k)]
+                sh.add([v[0] for v in P], [f[::-1] for f in F] if not flip else F, [v[1] for v in P], [v[2] for v in P])
+                ring = [grid[i][0] for i in range(n + 1)] + [grid[n][m] for m in range(1, k + 1)] + [grid[i][k] for i in range(n - 1, -1, -1)] + [grid[0][m] for m in range(k - 1, 0, -1)]   # the stone's sides, from its front's rim back to its back
+                for e in range(len(ring)):
+                    a, b = ring[e], ring[(e + 1) % len(ring)]; back = lambda v: (v[0][0], v[0][1], zf - K['thickM']); far = (M['moss01'], M['wet01'], OPEN[2] * (1 - M['shut01']))
+                    Q = [a[0], b[0], back(b), back(a)]; uv = [a[1], b[1], (b[1][0], b[1][1] + K['thickM'] / K['tileM']), (a[1][0], a[1][1] + K['thickM'] / K['tileM'])]
+                    sh.add(Q, [[0, 1, 2, 3]] if not flip else [[3, 2, 1, 0]], uv, [a[2], b[2], far, far])
+                facts['stones'] += 1
+    if facts['corners']: DRESSING.append({'part': part, 'name': K['name'], 'at': K['at'], 'clearOf': K['clearOf']})
+    return facts
+
 def build_round_door():
     """The round stone door as one made file (the lead's notes n2620, point 5, and n2630, point 6): the layout's cylinder, its front carved in rounds as the gate's
     picture has it: a raised band at the rim, a sunk field with fine rings, a raised collar, and in it the carved surround as wide as the layout's disc (the pictured
@@ -2187,6 +2229,7 @@ def build_set(tier):
     if 'claspRoots' in SH: facts = {**facts, 'claspRoots': build_clasp_roots()}; print('CLASP ROOTS', tier, json.dumps(facts['claspRoots']))
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'roundDoor' in SH: facts = {**facts, 'roundDoor': build_round_door()}; print('ROUND DOOR', tier, json.dumps(facts['roundDoor']))
+    if 'doorCorners' in SH: facts = {**facts, 'doorCorners': build_door_corners()}; print('DOOR CORNERS', tier, json.dumps(facts['doorCorners']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
