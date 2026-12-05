@@ -77,12 +77,13 @@ def ticks(h, r, cell):
 
 def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
 
-def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None):
+def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
     an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
     A face named in `seen` looks into the hall; every other face lies in a joint. Where `deep` (axis, side of the face that is seen) is given,
     a joint face has along that axis only its seen edge, the line where the worn edge begins, and its far end: the eye sees no further into a joint.
     `carve` cuts ripple rings into one face: rings about a point of the hall, so that they run on over the joints from stone to stone.
+    `flute` cuts upright grooves into the four upright faces of a pier, counted from the solid's own middle, so that they run on from course to course.
     Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
     M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
@@ -102,9 +103,17 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             t = 0.5 + 0.5 * (q[(a + 1) % 3] / h[(a + 1) % 3]) * (1 if lean[a] > 0 else -1)
             p[a] -= (1 if q[a] > 0 else -1) * abs(lean[a]) * t * (abs(q[a]) / h[a])
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
+        if flute:   # the heart's fluted pier: nothing of the stone stands past a groove's bed, on either of the two faces it is cut into
+            for a in (0, 2): reach = h[a] - flute['deepM'] * fluted(q, a); p[a] = max(-reach, min(reach, p[a]))
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         return tuple(w + n * wear_m)
+    def fluted(q, a):
+        """How deep a flute is cut at a point, 0 to 1, into the upright faces that look along the axis `a`: `count` grooves side by side over the solid's width less a margin at each corner, flat bands between them."""
+        o = 2 - a; half = flute['half'][o] - flute['marginM']; u = c[o] + q[o] - flute['centre'][o]
+        if abs(u) >= half: return 0.0
+        lo_w, hi_w = flute['groove01']; wave = 0.5 - 0.5 * math.cos(math.pi * flute['count'] * (u + half) / half)
+        return max(0.0, min(1.0, (wave - lo_w) / (hi_w - lo_w)))
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
         b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
@@ -127,6 +136,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         n = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['patchM'], w[1] / M['patchM'], w[2] / M['patchM'] + 71.3)))
         moss = edge * lerp(M['jointHigh01'], 1.0, low) * min(1.0, 2 * n) + (1 - edge) * (M['faceUp01'] if up else M['faceLow01'] * low) * max(0.0, 2 * n - 0.8)
         if carve and a == carve['axis'] and sgn == carve['sgn']: moss += carve['moss01'] * groove(q) * min(1.0, 2 * n)     # green gathers in the rings
+        if flute and a != 1: moss += flute['moss01'] * fluted(q, a) * min(1.0, 2 * n); edge = max(edge, flute['shut01'] * fluted(q, a))   # and in the flutes, which lie in their own shade
         pool = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['poolM'], 3.7, w[2] / M['poolM'])))
         run = 0.5 + 0.5 * noise.noise(Vector((w[0] / M['runM'], w[1] / (M['runM'] * M['runLong']), w[2] / M['runM'] + 13.1)))
         wet = M['floorWet01'] + (pool - 0.5) * M['poolTimes'] if up else low * M['wallLowWet01'] + max(0.0, run - 0.55) * 2 * M['run01']
@@ -142,6 +152,11 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             if a1 > a0:
                 n = max(1, round((a1 - a0) / carve['cellM'])); fine = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
                 t = sorted([v for v in t if not (a0 - carve['cellM'] * 0.5 < v < a1 + carve['cellM'] * 0.5)] + fine)
+        if flute and axis != 1:   # a point at each break of a flute's shape: the two lips, the two ends of its bed and its middle; the same on every face that shares the edge
+            half = flute['half'][axis] - flute['marginM']; P = 2 * half / flute['count']; x = [P * math.acos(1 - 2 * w) / (2 * math.pi) for w in flute['groove01']]
+            fine = [u + flute['centre'][axis] - c[axis] for k in range(flute['count']) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]))]
+            fine = [v for v in fine if abs(v) < h[axis] - r - flute['leastM']]
+            t = sorted([v for v in t if abs(v) >= h[axis] - r - 1e-9 or all(abs(v - f) > flute['leastM'] for f in fine)] + fine)
         return t
     V, F, UV, C = [], [], [], []
     for a in range(3):
@@ -311,6 +326,7 @@ def build():
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'centre': list(min(RG['centres'], key=lambda c: math.hypot(c[b_ax] - mid[b_ax], c[d_ax] - mid[d_ax])))}
             elif RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
+            if K.get('flutes'): faces['flute'] = {**K['flutes'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle
             block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))

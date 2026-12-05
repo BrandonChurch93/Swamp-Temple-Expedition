@@ -769,6 +769,16 @@
     }
    },
    {
+    "match": "^Fluted pier",
+    "thin": 2,
+    "seen": [[0, -1], [0, 1], [2, -1], [2, 1], [1, 1]],
+    "unseen": [[1, -1]],
+    "of": {
+     "flutes": {"count": 4, "deepM": 0.06, "marginM": 0.09, "groove01": [0.55, 0.9], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012},
+     "flutesNote": "The fluted pier at the near left, first flutes (the lead's note n2810, point 1; written Dec 5, 2026, 1:48 AM MT). Until now the pier was a plain pier of courses. S12 has it with deep upright grooves between flat bands, about as wide again as the grooves, running on from course to course. `count` grooves on each of the four upright faces, over the solid's width less `marginM` at each corner; `groove01` cuts the wave off into flat bands and a flat bed; `deepM` is the bed's depth; green and shade gather in the grooves. The build's starting numbers."
+    }
+   },
+   {
     "match": "pier",
     "thin": 2,
     "seen": [
