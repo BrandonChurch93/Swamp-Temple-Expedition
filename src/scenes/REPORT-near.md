@@ -2,6 +2,25 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the leaves over the way seen from the look picture's camera, take 93 (the lead's note n3030, point 4, the boardwalk's canopy)
+
+Written Dec 5, 2026, 12:28 PM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- By code from `world/layout.json` and the built scene: the camera of `boardwalk.look` stands 29.3 m before the vines that close the way, and its frame ends 5.57 m over the causeway's paving at their plane; the camera of `causeway.test` ends 4.2 m over the paving there. The masses of leaves begin 3.65 m over the paving (the top of the layout's solid and a clearance), so the look view sees nearly 2 m of them over the way, and the causeway's view only their under side.
+- Take 93 of the boardwalk's bake (script at `f9927392` on `agent/scenes-near-bake`): the 28 masses stand where they stood; a mass within 2.2 m of the way's middle line is pressed flat and held low, each to a height of its own drawn from a span, rising again toward the sides; lowest point 3.76 m over the paving, highest 6.939 m. The file holds 60,512 triangles and 5,857,144 bytes (take 91: 71,092 and 7,169,064). The stems are take 91's. No solid and nothing of `world/layout.json` moves; no key of the config is added.
+- `npx vitest run src/scenes/boardwalk tests/scenes/causeway-vines.test.ts` with the file laid (12:29 PM MT): 6 files, 42 of 42.
+- Seen in the frames (film, 1360 x 765; pairs in the mail): from the look picture's camera the dark level band is gone; over the way stands one lower hump of green leaves in the shaft of light, haze and hanging stems over and under it. In `causeway.test` the leaves close the top of the view as before (n2720, point 2), and the large pale flat shapes behind the vines, named UNKNOWN in the section below, are gone since the far wall was rounded: they were the far wall's crowns.
+
+STATED
+- The numbers of the mend stand in the bake's `shapes.json` (`wayVines.leaves.openOverWay`), not in the config (n3010's rule 5).
+- From the walker's eyes at the deck's edge nearest the causeway's right fallen head the stems of these vines stand before that head and hide it (hero_second_builder, 12:26 PM MT, from one still of its own; not looked at here). Open.
+
+UNKNOWN
+- Whether a hump of leaves there serves the look picture at all: in it the temple's top and the tree on its roof stand in that place, in bright haze. Here the temple is not seen from this camera with or without the leaves; the haze is not this unit's.
+
+The three largest gaps to LOOK in this view: the temple and its roof tree are not seen, a green hump stands in their place; the two carved heads are dark blocks without a lit face; the planks are grey and dry where LOOK's are wet, mossy and warm. To S04 in the causeway's view: the top is a level ceiling of yellow-green leaves where S04 has open bright sky, the temple and its great tree; the stems hang as a straight row in the middle where S04's swing in from the sides; no water runs over the steps.
+
 ## agent/scenes-near-logrun: the flat triangles against the sky of the look view (the lead's note n3010, point 5)
 
 Written Dec 5, 2026, 9:43 AM MT (clock). The four have not run on this head when this is written.
