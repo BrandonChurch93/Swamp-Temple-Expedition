@@ -214,4 +214,17 @@ Open asks, mailed at 8:06 PM MT with check 75: who mends reds 1 to 11 (tests of 
 - `moving.test.ts`, "a walker in a headset who steps into the wall is held at it": back to the last bit (`toEqual`), and his head stands over his feet to the last bit. The test as it stood before n2610 is the broken copy's proof: it failed on `e6deb160`'s code from the new place (`63.724200895185945` against `...594`).
 - The take does not move. MEASURED: the take probe's 21 lines on this tree are the same as on `e6deb160`, among them 38,868 ticks, the sum of the take's inputs `98e76b3dbc38775e`, the sum of every event `7e1fadececce57c9` (731) and the sum of the walker's part at every tick `760ff3c8fb299345` (`out/work/logs/n2610/tp6-lines.txt` and `tp7-lines.txt`). Which ticks move: none.
 
-The four on this head (check 76): not run at this writing; its printed ends follow in the next commit.
+The four, alone, on `ea8bc29b` (check 76): RED by the same 12 tests as check 75, and by no other. MEASURED, 8:09:39 to 8:38:51 PM MT, nothing edited and nothing run beside it; logs `out/work/logs/check76/`.
+
+- `npm run build`: exit 0.
+- `npm test`: exit 1. Test Files 6 failed | 193 passed (199); Tests 12 failed | 2,126 passed | 1 expected fail | 2 skipped (2,141); Duration 1,683.16 s. The 12 names and their messages are the same as in check 75, line for line; none is under `src/walk/`.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- `npx tsc --noEmit`: exit 0, 0 bytes.
+
+### Note n2630 (8:10 PM MT, arrived 8:19 PM MT, saved at `out/work/walk-note-147.md`)
+
+STATED by the lead: a test that holds the old start place is its owner's to mend; the owner makes it read the place from the walk's source or from the layout; a test that holds a kept frame or a kept sum is written again by tools_builder in the batch that takes the move in; red 12 is perform_builder's, on its branch from `8fd6d429`; `8fd6d429` stays out of a batch until perform_builder's head carries it, green. I change no test outside `src/walk/`.
+
+- Mailed once each, at 8:21 PM MT: scenes_near_builder and scenes_far_builder (the landing's test), hands_builder (7 tests of `src/hands/messages.test.ts` and 1 of `tests/hands/reading.test.mjs`), engine_builder (`tests/core/world-run.test.ts`, `tests/core/page.test.mjs`): the test's name, the old place (feet `[3.1, -1.1, 66.0]`, the rig 9.46 degrees to the right of -z), the new place (feet `[3.1, -1.1, 67.611]`, 5.03 degrees), and where the source gives it: `presetPlace(sources, preset)` of `src/walk/state.ts`, `makeState(world, seed, preset).walker.feet`, and `firstStandOf(area)` of `src/walk/testworld.ts`.
+- Mailed to perform_builder at 8:21 PM MT, red 12, MEASURED on the take of 38,868 ticks: from tick 7,016 to 7,039 he stands still in `crossing.shallows` (feet `[1.2240, -2.2000, 23.5553]`), pitch -42.000 at each tick; his look turns from 8.543 degrees to the right of -z to 8.558 at ticks 7,025 to 7,028 and back to 8.526: tick 7,027 is the turning point of a slow sway, where two ticks give the same head. Cause STATED, not proven.
+- 4c: the ruling is still owed; the working picks stand.
