@@ -28,14 +28,24 @@ The idol and the disc each wear a colour sheet of their own, made by script from
 - The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` 21 of 21, tsc 0.
 - A correction: the rows of 4:01 and 4:29 AM MT in `ASSETS.md` and the reports before name the ninth form 0.27 m high and 0.2867 m deep; by the file's bytes it is 0.2867 m high and 0.27 m deep.
 
+## Point 5 of the note: the idol's stone, darker, and its wear by its form
+
+- Written 7:01 AM MT, Dec 5, 2026, under the lead's note n2990 (the new limit 8:50 AM MT; n2940's list in its order).
+- The crust and the greens of the idol's sheet stand darker and cooler (`agent/hands-bake` `8a15ffdb`): the stone stood lighter and more yellow-green than T-D's dark blue-green jade.
+- A layer of wear may carry the new key `up` in `pipeline/blender/hands/tools.json` ([from, to, how much] of the face's upward share is added to the layer's noise; `tools.py`, `agent/hands-bake` `6fa370bc`): the pale grey crust lies more on the faces that look up, the brown stains more under the overhangs. The disc's layers carry no such key; its sheet and its file did not change a byte.
+- `public/models/hands/idol-stone-mottled-green.colour.png` 784,797 bytes; `idol.glb` 381,648 bytes, the same shape. Row in `ASSETS.md`.
+- Two views beside T-D: the darker stone alone; then the wear by form, kept: pale crust on the head's top, the shoulder and the knees, brown under the arm and at the foot.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
 ## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
 
-- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a green stone with paler grey patches, darker green fields, a few dark veins, pale flecks and a brown stain low at the back. Its three largest gaps: (1) the stone stands lighter and more yellow-green than T-D's dark blue-green jade, and the warm light of the heart turns its grey crust tan; (2) no weathering by form: T-D's crust lies on the tops and the green in the hollows, the built patches lie where the noise puts them; (3) the shape: the limbs are even blocks where T-D's are cut planes that run into one another, the built view stands more front-on than T-D's side-on fold, and no root holds it.
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a darker green stone, pale grey crust on the head's top, the shoulder and the knees, darker green fields with a few dark veins, pale flecks, brown under the arm and at the foot. Its three largest gaps: (1) the brown under the overhangs reads orange-red in the heart's warm light where T-D's stains are a dull earth brown, and the crust's patches have soft round edges where T-D's are broken and grainy; (2) the shape: the limbs are even blocks where T-D's are cut planes that run into one another, with a sharp elbow; the built view stands more front-on than T-D's side-on fold, and no root holds it; (3) the green is still a clearer, more even green than T-D's dark jade with its black mottling.
 - `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) T-C's stone is rougher: chipped edges, a broken rim and mud, where the built rim is a clean round; (3) the cracks read as drawn lines, not as breaks with depth.
 
 ## Slips
 
 - An eleventh time the re-read after a cut came late (about 6:10 AM MT): four commands came before it (a read of a test, the edit of `src/hands/built.test.ts`, a read of `ASSETS.md`, one wait). Then all sixteen notes and the state's tail were read.
+- A twelfth time (about 6:54 AM MT): one command came before it (a helper script written under /tmp and one wait on the take's measure). Then all seventeen notes and the state's tail were read.
 
 ## Open
 
