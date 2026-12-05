@@ -9,6 +9,8 @@
   "endOutOfRadius": 0.05,
   "endOutNote": "Take 4: how far the closed start of the log stands out, as a share of its girth's half: nearly flat, a cut end. In takes 1 to 3 it stood out 0.3 (the sweep's own number) and read as a cone in the still.",
   "materialNote": "The log wears the swamp's bark: a felled trunk of the swamp. Take 3: its cut ends wear the look's dark handled wood, which has no sheet in the folder the files lie in; in takes 1 and 2 they wore the surface of the boardwalk's break faces, whose sheet drew them pale pink in the still, far from S06's dark end grain. A working choice, named in the report.",
+  "endFace": {"rings": [0.84, 0.68, 0.52, 0.36, 0.2], "tileM": 0.35, "deep": [0.9, 1.0], "ringDeep": 0.07, "wet": 1.0},
+  "endFaceNote": "Take 8 (the lead's note n2940, Dec 5, 2026, 6:01 AM MT, point 6: 'the log run's logs toward S06'): the cut ends as faces of their own. rings: the shares of the girth at which a face is cut from its rim in to its middle; tileM: the tile of the sheet laid flat across the cut; deep: how deep in a hollow the look reads the face at its rim and at its heart; ringDeep: what every second ring is read less deep, as the rings of end grain; wet: its wet. In take 7's still at the film tier beside S06 the ends drew pale, with a fan of lines from rim to middle (the sheet's one line stretched over the whole face), where S06 has dark wet end grain.",
   "deep": 0.85,
   "deepNote": "Take 5: how deep in a hollow the look reads the whole of the log's skin (the blue of its points is 1 less this), so that the look darkens it as it darkens the valleys of a trunk: S06's logs are near black, and take 4's still drew them brown beside the lantern.",
   "rings": 16,

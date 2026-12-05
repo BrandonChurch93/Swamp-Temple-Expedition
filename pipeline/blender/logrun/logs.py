@@ -45,7 +45,7 @@ def spiked_log(s):
     torn = r * Lg['tornOfRadius']; inset = r * Lg['endOutOfRadius'] + 2 * torn + Lg['endInsetM']; n = Lg['rings']; k = rng.random() * 30; span = L - 2 * inset
     pts = [c + along * ((j / n - 0.5) * span) + across * (r * Lg['wanderOfRadius'] * nz(k, j * 0.4, 0)) + UP * (r * Lg['wanderOfRadius'] * nz(0, j * 0.4, k)) for j in range(n + 1)]
     rad = [r * (1 + Lg['swell'] * nz(k, j * 0.6, 4)) for j in range(n + 1)]
-    B.tube(bark, pts, rad, segs=Lg['segs'], tile=Lg['tileM'], torn_start=torn, broken_end=torn, end_sh=wood, lump=Lg['lump'], rough=Lg['rough'], skin=Lg.get('skin'), start_out=Lg['endOutOfRadius'], hollow=[Lg.get('deep', 0.0)] * len(pts))
+    B.tube(bark, pts, rad, segs=Lg['segs'], tile=Lg['tileM'], torn_start=torn, broken_end=torn, end_sh=wood, lump=Lg['lump'], rough=Lg['rough'], skin=Lg.get('skin'), start_out=Lg['endOutOfRadius'], hollow=[Lg.get('deep', 0.0)] * len(pts), face=Lg.get('endFace'))
     # The spikes: rings of thin stakes driven into the log, each a little out of true, none longer than the walk's reach.
     for ring in range(Sp['rings']):
         at = c + along * (((ring + 0.5) / Sp['rings'] - 0.5) * span * Sp['spanOfLength']); a0 = rng.uniform(0, 2 * math.pi)
