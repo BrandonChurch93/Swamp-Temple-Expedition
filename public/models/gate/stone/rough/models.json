@@ -2137,7 +2137,7 @@
    ],
    "triangles": 13176,
    "bytes": 737928,
-   "sha256": "4daa7c6acc84eff2e70534d46280355029a8a6db9db627c3c7682137378efda9"
+   "sha256": "a59d6d303da2ccc362c351ccefff623e5aadb70d73b804894b2b121d45741ceb"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2313,7 +2313,7 @@
    ],
    "min": [
     -5.4845,
-    -0.0137,
+    -0.0107,
     -2.6931
    ],
    "max": [

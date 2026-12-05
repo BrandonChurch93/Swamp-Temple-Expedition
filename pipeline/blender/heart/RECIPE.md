@@ -289,3 +289,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - In the row `^Fluted pier` of `stone.faces`, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.8, 0.6], "rough01": 0.45, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07, "cellM": 0.3, "steps": 3} with its `brokenByBlocksNote`; `block(broke=)` of `pipeline/blender/roots/build.py` reads `cellM` and `steps` (absent keys: the slant as before); on `agent/scenes-far-bake` at `65c9b867`.
 - `fluted-pier-near-left.glb`: 7,646 triangles (the smaller set 6,682); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its stones and its top, take 7 (Dec 5, 2026, 5:04 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`: edgeM [0.015, 0.035], wearM 0.02, chipShare01 0.35, brokenShare01 0.3, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.7, 0.7], "rough01": 0.15, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07, "cellM": 0.45, "steps": 1, "from01": 0.5}, with its `take7Note`; `block(broke=)` of `pipeline/blender/roots/build.py` reads the new key `from01` (absent: as before); on `agent/scenes-far-bake` at `8eb8b9d0`.
+- `fluted-pier-near-left.glb`: 7,786 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
