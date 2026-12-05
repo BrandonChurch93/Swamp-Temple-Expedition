@@ -5,18 +5,48 @@
 // The rows of ./parts.json say which is which: built by script, or staging in code (addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
 import { beltHookModel, bladeModel, hasFile, lightModel, plainModel, postHookModel, sheathModel } from './built.ts';
-import { HANDS, HAND_NAMES } from './numbers.ts';
+import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
 import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
-import type { ToolPlace } from '../walk/types.ts';
-import type { HandsSlot } from './slot.ts';
+import type { ToolPlace, ToolRow } from '../walk/types.ts';
+import { handsHolding, type HandsSlot } from './slot.ts';
+import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
 });
+
+/**
+ * Where the stone disc is drawn while two hands carry it (the lead's notes n2610, point 3, and n2620, points 1 to
+ * 3, of Dec 4, 2026): a round plain thing held in both hands lies on the two hands, its middle
+ * `hands.build.discCarry.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
+ * half a hand's thickness, its far edge tipped up toward the eyes by `tipDeg` about the line of the hands, and
+ * rolled about its own line toward him until the line from the one hand to the other lies in its plane: it lies on
+ * both hands where one is higher than the other (the lead's note n2650, point 5; the roll turns about the middle
+ * of the two hands, so the disc stays over them as the key says). Drawn
+ * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
+ * hands' places are the performer's. Null for any other thing and any other hold.
+ */
+function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPlace, pose: Pose): Pose | null {
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
+  const held = handsHolding(slot, tool.id);
+  if (!n.discCarry || place !== 'hand' || !isRound(world, tool) || held.length < 2) return null;
+  const tip = (n.discCarry.tipDeg * Math.PI) / 180;
+  const out = n.discCarry.beforeHandsM;
+  const [fx, fz] = facing(yawOf(pose.q));
+  const up = sizeOf(world, tool)[1] / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
+  const tipped = quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]);
+  const back: Pose['q'] = [-tipped[0], -tipped[1], -tipped[2], tipped[3]];
+  const [a, b] = held.map((h) => slot.hands[h].pose.p);
+  const across = turnedBy([a[0] - b[0], a[1] - b[1], a[2] - b[2]], back);
+  const roll = Math.atan2(across[0] < 0 ? -across[1] : across[1], Math.abs(across[0]));
+  const q = quatTimes(tipped, [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
+  const off = turnedBy(turnedBy([fx * Math.cos(tip) * out, up, fz * Math.cos(tip) * out], back), q);
+  return { p: [pose.p[0] + off[0], pose.p[1] + off[1], pose.p[2] + off[2]], q };
+}
 
 /** The part id of a thing of the hands, of a hand, or of a riding place: the same strings ./parts.json lists. */
 export const partOf = (name: string): string => `${HANDS}.${name}`;
@@ -73,7 +103,7 @@ export const drawing: HandsDrawing = {
       const part = partOf(tool.id);
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
-      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, thing.pose));
+      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, carriedPose(world, slot, tool, thing.place, thing.pose) ?? thing.pose));
       else if (isRound(world, tool)) {
         list.push({ is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'cylinder', size: sizeOf(world, tool), axis: 'y' }, pose: { p: [...thing.pose.p], q: [...thing.pose.q] } });
       } else list.push(box(part, sizeOf(world, tool), thing.pose));

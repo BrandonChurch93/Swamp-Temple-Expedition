@@ -81,10 +81,10 @@
     "disc"
    ],
    "materials": [
-    "ripple-ring-carved-stone"
+    "wet-wall-block-stone"
    ],
-   "triangles": 33276,
-   "bytes": 1249288
+   "triangles": 49916,
+   "bytes": 2141136
   },
   {
    "thing": "idol",
@@ -95,8 +95,8 @@
    "materials": [
     "mossy-kerb-stone"
    ],
-   "triangles": 5080,
-   "bytes": 295800
+   "triangles": 6876,
+   "bytes": 382912
   }
  ],
  "maps": {
@@ -234,7 +234,7 @@
    }
   },
   "disc.glb": {
-   "ripple-ring-carved-stone": {
+   "wet-wall-block-stone": {
     "of": "disc"
    }
   },

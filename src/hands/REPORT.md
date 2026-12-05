@@ -1,3 +1,225 @@
+# The hands: report for the lead's notes n2650, n2670, n2700 and n2710
+
+Written 10:16 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written; where they say `hands.build.discTrial`, the key is `hands.build.discCarry` now. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The disc's four lugs stand on its face at the rim, it wears a grey stone of the look with a ring of dots, and its key has its ruled name; the idol has its third form. The stone is not pitted and reads orange where it faces him. The four on the head is red by one test of scenes_near_builder's, which the engine's desktop reach mends (n2670, point 1). On top of it stands a trial, the open hand drawn reached out to a thing that waits (n2700, point 2); the whole take does not move by it. The tall wire bail, the cords, the tone and the post's hook from the drawn face are not begun.
+
+## Branch and commits
+
+- `agent/hands` `4ec429f9b4727d0d1eb7afa25ba915c16155c980`: the four alone, 9:36:45 PM to 10:04:21 PM MT: RED by one test, another builder's: `tests/scenes/hands-on-desk.test.ts` ("can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door"). Build exit 0; 196 files, 195 passed, 1 failed; 2,137 tests passed, 1 failed, 1 expected fail, 2 skipped, 1,599.06 s; determinism PASS (the take's hash `03a35478...dd81`, as before); tsc exit 0. Its printed ends went to tools_builder at 10:04 PM MT: it is laid together with engine_builder's `agent/core-state` `7872a39a` (`engine.desktopHandFarM` 0.9), by n2700, point 3.
+- `agent/hands` `197dc4dd4174ed2b7488477bf012609310549c6c`: the reach trial on top. Its four: not run. `src/hands` 71 tests green, tsc exit 0. Not for a batch before the lead's look.
+- `agent/hands` `707793a9d54754532fbcffff285968c74c80d89b`: five pictures alone under `out/look/` (`hands-...`), my reading of n2710's "push your newest looks to your own branch".
+- It holds, over `24d7f5b7` (the report before, on `021d68a6`): `ecf53677` (the idol's third form), `b2b9e525` (its knees mended), `7b472247` (the key's new name), `46b48b76` (the lugs on the face at the rim), `5e46835a` (the grey stone, the ring of dots, the wider lugs) and main `0bb22b32` (main's `kit/` files only).
+- `agent/hands-bake` `76170743d3b348a47ce55f02980dd4a88504b450`: `774f6796` (the idol's knees), `69cc84cc` (the lugs on the face: `disc()` of `pipeline/blender/hands/tools.py` written again, the table `disc.lug`), `68323bf1` (a stone tried and dropped), `76170743` (the grey stone, the ring of dots).
+- By n2670, point 4: `24d7f5b7` and what stands on it stay out of a batch until `tests/scenes/hands-on-desk.test.ts` is green; then to tools_builder once, with the printed ends.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- `hands.build.discTrial` is `hands.build.discCarry`, its note `hands.build.discCarryNote` (n2650, point 3; `7b472247`). No key of that name stood before. Its numbers as they were: `tipDeg` 22, `beforeHandsM` 0.06.
+- No other key was added, changed or removed. `hands.build.reachM` stays 0.35 (n2670, point 1).
+
+## The whole take
+
+- No move by any of these heads, MEASURED on `197dc4dd`'s tree with the trial in (`npm run perform -- --take whole`): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same as on `4ee5049a`; no input differs.
+- The move before it, MEASURED on `4ee5049a`: the first differing tick 6,570, the sums `429a9a95...01e6` before and `9f21c690...edc9` after.
+
+## n2670, point 1: the desktop's reach
+
+- engine_builder was mailed once, at 9:14 PM MT: the test (`tests/scenes/hands-on-desk.test.ts`, "can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door"), the 0.459 m, the stand and my head.
+- The stand, by a scratch test that was never committed: `causeway.open`, tick 4360, his feet at 0, 0, 16.829, his head up at 0, 1.65, 16.829; the disc lies at 0.22, 0.05, 16.529; his hands at the wheel's far end (`engine.desktopHandFarM` 0.75) close 0.459 m from its side.
+- The same walk with `engine.desktopHandFarM` changed in memory only: 0.85, 0.360 m, red. 0.90, 0.311 m, the walk goes through the round door. 0.95, 0.262 m. 1.00, 0.213 m. 1.10, 0.117 m. The least reach that takes it lies between 0.85 and 0.90; one notch of the wheel is 0.05.
+
+## n2670, point 2: how the drawn hand meets the disc once the reach is longer
+
+- It does not touch it: the disc crosses a gap. At 0.90, when the hands close in `causeway.open` (tick 4329), the main hand is 0.375 m over the disc's top face, the other 0.400 m over it and 0.041 m outside its rim. The same at the gate (tick 5192): 0.373 and 0.403 m. At 1.00: 0.278 and 0.306 m. At 1.10: 0.181 and 0.211 m. By that line a touch needs a reach of about 1.2 m (STATED, drawn out from the three).
+- In `crossing.shallows`, where he first takes it, the hands close inside the disc with a reach of 0.85 or more; at 0.75 they close 0.17 m over it.
+- What I would change in the drawing alone: an open hand within taking distance of a lying thing (the gap to the thing no more than `hands.build.reachM`, the measure the state takes by) is drawn reached out to the thing, the forearm following. It reads the same tick's state; no state and no take moves. Not built; asked at 9:38 PM MT.
+- What the drawing alone cannot close: the thing's jump in the tick it is taken or set down. To draw it rising with the hand, the drawing must know the tick of the take, and a thing's row in my slot holds its place, pose, `loose` and `lastHand` only. A field there would move the state's sums. Not done; the lead's to rule.
+
+## n2670, point 3 and n2650, point 5: the lugs on the face at the rim
+
+- `public/models/hands/disc.glb` (`46b48b76`, then `5e46835a`): the body is round and as wide as its solid (0.40 m); the four lugs are blocks on the upper face at the rim, 0.052 m wide, from 0.152 m out to the edge. 49,916 triangles, 2,141,136 bytes, sha256 `e5955c513237347008fb20ca3b315be9d57d85f7eb498dd21dc41a4b8c86bfd7`.
+- `src/hands/built.test.ts` holds the lugs on the face, the ring of dots and the surface's name. Broken copies B53 (the file with lugs out of the edge under the new record: red at the lugs' line) and B54 (the file of bake `68323bf1` under the new record: red at the surface's name).
+- The gate's socket as built on main (`src/scenes/gate/system.ts`, `socketShape` and `discSize`; read, nothing changed): a box at the door as wide as the disc's solid in the layout, grown by `units.gate.build.disc.reachM`; it reads the layout's size and the state's pose alone. No lug and no keyway is built or read there, and the fitted disc is drawn by the gate as its own piece (`src/scenes/gate/draw.ts`). So it takes the disc as before.
+- scenes_far_builder's held first bake of the door (`agent/scenes-far-bake` `d07864b1`, `pipeline/blender/gate/stone-shapes.json`, `roundDoor`; read only): a seat 0.40 m across with 0.005 m of play, 0.10 m deep; four keyways 0.06 m wide cut 0.03 m outward from the seat's wall. The disc's body goes into that seat; lugs that stand on the face do not go into keyways cut for lugs out of the edge.
+
+## n2650, point 5: the stone's face
+
+- The disc wears the look's `wet-wall-block-stone` in the place of `ripple-ring-carved-stone`; one ring of 30 small dots in the place of four large pits; three cut rings in the place of four. The plan's words say four pits; T-C has the ring of dots, and what is built gave way to the picture.
+- `causeway-head-stone-pitted-with-lichen` was tried (bake `68323bf1`) and dropped: it read black with white patches.
+- Pairs mailed 9:38 PM MT: `disc-grey-wall-stone-eyes-set-up-and-back-tick-11086-picture-T-C-left-built-right-film.png` (tick 11,077 of my whole take, the hands as the take has them, the eyes set 0.35 m up, 0.25 m to the side and 0.15 m back for the picture only, drawn 8 ticks on) and `disc-lugs-on-the-face-carried-from-his-eyes-tick-11078-picture-T-C-left-built-right-film.png` (his own eyes; the stone before).
+- Seen: the whole disc on his forearms, tipped; a dark grey-green face, darker than T-C's; the boss, three cut rings, the ring of dots, four lugs on the face at the rim. What faces him (the lugs' near sides, the dots' walls, the boss, the near rim) is lit orange; cause UNKNOWN, my guess the lit lantern at his belt.
+- Its three largest gaps: (1) the stone: smooth and even, no pits, cracks, chips or moss flecks, and orange where it faces him, where T-C is rough, cracked, pitted grey all round; (2) the lugs and the rim: crisp, equal, tall blocks and a clean edge, where T-C's lugs are lower, worn and chipped and its rim is broken; (3) from his own eyes the disc is still cut by the frame, the causeway is not seen past it, and a forearm stands up through its near rim.
+- The look holds no grey pitted stone of the disc's own. Asked at 9:38 PM MT whether look_builder shall add one.
+
+## The idol's third form
+
+- `ecf53677`, then `b2b9e525` (the knees: thigh and shin run into one another, no end caps): `public/models/hands/idol.glb` 6,636 triangles, 368,424 bytes. The third form before the knees' mend was 0.249 m wide, 0.293 m high and 0.288 m deep, inside its solid of 0.3 m each way; not read again after the mend.
+- Pair mailed 9:38 PM MT: `idol-third-form-left-quarter-view-cut-picture-T-D-left-built-right-film.png`. Seen: a crouched figure, its back a hump over the head, the head low on the forearms, the knee drawn up; tan stone.
+- Its three largest gaps: (1) tan, where T-D is mottled green jade (look_builder's `idol-stone-mottled-green` is on `agent/look` `69ea34b8`, not on main); (2) round limbs and a round dome head with a knob, where T-D has faceted planes cut from one block and a flat-topped head with two ears, tilted face-down; (3) squat and wide where T-D is taller than wide; no wear, no roots.
+
+## n2700, point 2: the reach, a trial
+
+- `src/hands/rig.ts`, `reachedTo`, read by `skinPose` (`197dc4dd`): an open, empty hand within taking distance of a thing that waits (found, or set down) is drawn reached out to it: at the grip of the blade or the light, at the nearest point of a plain thing's solid; no further from where the device has the hand than `hands.build.reachM`. Taking distance is the state's own measure (`close` in `src/hands/systems.ts`). A shut hand, a full hand, a hand out of reach and a thing on his belt are drawn as before. No key added; the state's hand and the taking stay as they are.
+- `src/hands/reach.test.ts` holds it for every thing of the table at its found place. Broken copy B55 (the hand never reached): red at its line 49.
+- Pair mailed 10:15 PM MT: `reach-trial-landing-from-his-eyes-tick-1340-before-left-with-the-reach-right-film.png`: tick 1340 of my whole take, `landing.dock`, from his own eyes, on `4ec429f9` and on `197dc4dd`. Left: the open main hand beside the machete's grip, 0.11 m from where it closes 46 ticks later. Right: the same hand drawn on the grip, the forearm following.
+- Its three largest gaps: (1) the hand lies on the grip open, its palm in the grip; the fingers shut only when he closes. (2) STATED from the code: it snaps; in the tick the gap falls to `reachM` the drawn hand goes to the thing at once. (3) Whether the table lets him take the thing in the state he is in is not read.
+- The desktop take with the trial, STATED from the measures above, not run again: at 0.90 the main hand ends 0.025 m over the disc's top in `causeway.open`.
+
+## The disc's stone, and a red of my test in batch 33
+
+- n2700, point 1: look_builder's row `disc-stone-pitted-grey` stands on `agent/look` `379f9779` (its mail of 10:01 PM MT), not on main. The disc keeps `wet-wall-block-stone` until that head can be merged.
+- tools_builder's mails of 9:43 and 10:10 PM MT: on batch 33's second laying `tests/hands/reading.test.mjs:339` is red, "machete.dropped.far: letters 0.753 against 0.157 round them (ground 0.312): expected 3.87 to be greater than or equal to 4.5", turned by look's `c7252ae6` by its measure. Nothing changed by me; the lead's to rule.
+
+## Not done
+
+- The tall wire bail and the hook's form (n2610, point 6); the cords of the hand and the wrist; the tone; the post's hook reading scenes_near_builder's datum (not on main).
+- The carried disc drawn to lie on both hands so that no forearm stands through it (written, not laid in); wear on the rim and the lugs; the idol's flat-topped head and planes; the green stone.
+
+## Slips
+
+- After the memory cuts of 9:12 PM and 9:36 PM MT I took steps (a commit, a scratch measure, the key's rename; then a merge, a push, the four's start, the mail's file) before I read the saved notes again, whole. Read each time after; nothing was pushed that the notes forbid.
+- Two saved peer mails were headed "received about 9:59 PM MT" by guess; the clock said 9:46. Mended in the saved files.
+- "9:03 PM MT (clock)" stood in my mail to walk_builder by guess; the clock said 9:01.
+
+# The hands: report for the lead's notes n2620 and n2630
+
+Written 9:00 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The disc is one thing of 0.40 m by 0.10 m in the layout, in the file and in his hands; the idol has its second form; my tests read the deck from the layout and are green on the walker's old start place and on the new one. The four on the head is red by one test of scenes_near_builder's, which the smaller disc turns red: from a desktop, head up, the hands no longer get the disc from the floor. The tall wire bail, the cords, the tone and the post's hook from the drawn face are not begun.
+
+## Branch and commits
+
+- `agent/hands` `021d68a686f2d63be5c43bf43994a9aaa44235ad`: the four alone, 8:33 PM to 9:00 PM MT: RED by one test, another builder's: `tests/scenes/hands-on-desk.test.ts` (below). Build exit 0; 196 files, 195 passed, 1 failed; 2,137 tests passed, 1 failed, 1 expected fail, 2 skipped, 1,561.50 s; determinism PASS (the take's hash `03a35478…dd81`, as before); tsc exit 0. This head is not for a batch until that test is ruled on.
+- It holds, over `e694c7db` (green alone, 7:34 PM to 8:02 PM MT): `99b4c10f` (the report for n2610, alone), `0a6c427e` (the idol's second form), `4ee5049a` (the disc at 0.40 m: the layout's solid, the carried pose, the disc's file baked again), `0d48594a` (n2630: the tests' floor under the whole deck; "flat" in two lines of mine) and main `88b4c33c` (main's `kit/` files only).
+- `agent/hands-bake` `b78dcd6eca0e922c5bf9c902357960e01e5dec82`: the idol's second form (`39921bf3`) and the flag `--layout <file>` of `pipeline/blender/hands/tools.py`.
+- `agent/hands-disc-trial` `31e058db`: superseded by the disc's head; not for a batch.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- `hands.build.discTrial` (`tipDeg` 22, `beforeHandsM` 0.06) with `hands.build.discTrialNote`: the trial key of note n2610, point 3, taken in under its own name with the trial (n2620, point 2). Its `breadthM` and `highM` are gone: the size is the layout's. Asked at 8:21 PM MT: whether the name shall change.
+- `world.layout.sha256`: `6d406dd2...25ab` to `1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961`. Not a key of my unit. The page's start check compares the layout's file with it and stops on a difference, so the layout's change of n2620, point 2 cannot stand without it. My slip: written before I asked. Asked at 8:21 PM MT: whether it stands. The old sum still stands, untouched by me, in `planning/kit-contract/checks/check_kits.py` (line 72), `kit/addenda/014-the-layouts-ninth-pass.md` and `planning/kit-contract/CONTRACT-CHANGES.md`.
+- No other key was added, changed or removed.
+
+## n2620, points 1 and 2: the disc is one thing of one size
+
+- `world/layout.json`, the solid "Stone disc in the shallows by the steps": size 0.85, 0.12, 0.85 to 0.4, 0.1, 0.4; its centre's height -1.53 to -1.54, so its underside lies where it lay (-1.59); a sentence in its note. Nothing else in the file moved.
+- `public/models/hands/disc.glb` baked again at the layout's size (bake `b78dcd6e`, flag `--layout` pointing at my tree): 33,276 triangles, 1,440,080 bytes.
+- `src/hands/draw.ts`, `carriedPose`: a round thing in two hands is drawn lying on them, its middle `beforeHandsM` before the hands' middle, tipped `tipDeg` toward him. Drawn only: the state's pose, the take and the fitting read nothing of it.
+- `src/hands/built.test.ts` holds the disc's file to the solid of the layout (as before) and holds the carried pose to the key. Broken copy B51.
+- The whole take, MEASURED on my tree (`npm run perform -- --take whole`): 38,788 ticks before and after; the first tick that differs is 6,570; 26,040 inputs differ, the last at tick 38,707. STATED cause: the performer's hands go to the smaller disc's sides. `tools/kept-take.json` is not mine to write.
+- The hands' places on the disc were mailed to perform_builder at 8:12 PM MT: in the disc's frame x +0.191 and -0.191 m, z +0.06 m toward him, under the rim; the tip 22 degrees.
+- A test of another builder's that goes red on the disc's size: `tests/scenes/hands-on-desk.test.ts` (scenes_near_builder's). "the way back finds nothing to take: he stands at 3.11, -1.10, 65.96 in gate.backShallows". I did not change it. Measured with a scratch test that was not committed: from a desktop, the head up, the disc is lifted in the shallows (the hands close 0.080 m from its side) and set down on the causeway for the blade's work; there the hands do not get it again: they close 0.459 m from its side, and `hands.build.reachM` is 0.35 (with the disc 0.85 m across the same hands were 0.234 m from its side). What would mend it, each another number, none chosen by me: the desktop's hand reaching further down (the engine's keys `desktopHandFarM`, `desktopHandDownM`); `hands.build.reachM` 0.35 to 0.46 or more, which moves the takes; or the test letting him lower his head, against its own line "the C key is never needed".
+- Pair mailed 8:21 PM MT: `disc-carried-0.40m-layout-size-tick-11078-picture-T-C-left-built-right-film.png`. Its three largest gaps: (1) the disc is still cut by the frame and the causeway is not seen past it: the performer's hands are 0.23 m apart, 0.33 m before his eyes, his head 42 degrees down; (2) smooth olive and brown, where T-C is grey pitted stone; (3) one lug shows on the edge, where T-C has four standing on the face at the rim.
+
+## n2620, points 6 and 7: the idol
+
+- Second form (`0a6c427e`; bake `39921bf3`): 6,120 triangles, 339,788 bytes; 0.251 m wide, 0.296 m high, 0.291 m deep, inside its solid of 0.3 m each way. Rounder than the first.
+- The surface: look_builder was mailed the kit's name "Idol stone, mottled green" at 8:08 PM MT. Its mail of 8:37 PM MT gives the id `idol-stone-mottled-green` (`surfaces.byName` in `config/look.json`), on `agent/look` `69ea34b8`, four not run, not on main: the idol's bake names it once it is on main. Until then the idol wears mossy-kerb-stone.
+- The grey box of the escape's glance (tick 38,120) was `hands.idol` drawn as a stand-in: with the idol's file it is the figure. A film frame of tick 38,120 of my tree's whole take (38,788 ticks; the batch's take has 39,298, so STATED not the same moment as creatures_builder's frame): the table at `escape.boat`, the idol in the main hand, drawn as the built figure at the lower right of the view, no grey box. Mailed as `idol-carried-escape-boat-tick-38120-of-my-take-built-film.png`. Its three largest gaps beside T-D: held so near the eye that it fills a quarter of the view and is cut by the frame; smooth, no carving, wear or roots, plain dark green where T-D is mottled jade; its back and side are toward him, its face is not seen.
+- Pair mailed 8:21 PM MT: `idol-second-form-left-quarter-view-cut-picture-T-D-left-built-right-film.png`. Its three largest gaps: (1) tan, where T-D is mottled green jade; (2) the head sits high and upright and the legs are pipes with seams, where T-D's head hangs onto the forearms over a tight folded leg; (3) no wear and no roots.
+
+## n2630: the tests that held the walker's start place
+
+- walk_builder's mail of 8:21 PM MT names eight of mine red on its head `8fd6d429`: seven of `src/hands/messages.test.ts` and one of `tests/hands/reading.test.mjs` (line 596).
+- The cause of the seven, MEASURED on a probe (walk_builder's `src/walk` laid over my tree, never committed): my tests' own floor (`handsWorld` in `src/hands/testing.ts`) began half its width behind the first point of the landing's path; the new place stands 1.611 m behind that point, off the floor, so he fell and did not walk.
+- The mend: `deckEnd` in `src/hands/testing.ts` reads from `world/layout.json` the solid that comes in along a line (`line_in`, the flat boat) under the path's first point and starts the floor at that solid's far end, on the line through the path's point. No place of the walk is copied; nothing of `src/walk` is read that the old head lacks.
+- On the old place (my tree): `src/hands` 70 of 70, and every test of mine in the four above. On the new place (walk_builder's `src/walk` of `8fd6d429` laid over my tree, then taken out again): `src/hands` 70 of 70; `tests/hands` 7 of 7 with the page built on it, `reading.test.mjs` and `emulator.test.mjs` among them. The reading test's line 596 was the red of the engine's soft dark, mended in `0d7b2e41` already (STATED: walk_builder's tree lacks that mend). No kept frame and no kept sum was changed.
+- Broken copy B52: the floor as it was, on the new place: 8 of 22 red in `src/hands/messages.test.ts`.
+
+## Not done
+
+- n2610, point 2: the post's hook still counts from the solid. scenes_near_builder's datum (key `post` in the post's row of the landing's models table) is on `agent/scenes-near-logrun e70ee00e`, not on main; I read it once it is.
+- n2610, point 6: the hook's form with the tall wire bail, the cords of the hand and the wrist, the tone: not begun.
+- The disc's four lugs on the face at the rim; a film frame of tick 38,120.
+- From before: the iron's body and rust in wood; the ring's fold; the elbow's limits; the lantern lit in water; a film frame of each message; the stand-in left: `hands.messages`.
+
+## Slips
+
+- "8:10 PM" written by guess in my mail to look_builder (the clock said 8:08).
+- `world.layout.sha256` changed before I asked.
+- A word the brief forbids (the one for "flat" that is also a word for a stage) stood in my mail to perform_builder and in two committed lines (`config/showcase.json`, `src/hands/draw.ts`); both lines now say "flat".
+- After the cut of 8:21 PM MT I took five steps before reading the saved mails again.
+- A word the brief forbids also stood in a note of the lantern's key and in four comment lines of mine (`duck.test.ts`, `standing.ts`, `light.ts`); mended in `0d48594a`.
+
+# The hands: report for the lead's note n2610
+
+Written 8:02 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol has its first built form in the place of the grey box, the two tests the engine's soft shadow turned red are mended, and the carried disc is drawn on a trial head at 0.40 m, tipped, beside T-C. The four passed alone on the head. The hook's form with the tall wire bail, the cords and the tone are not begun; the post's hook still counts from the solid.
+
+## Branch and commits
+
+- `agent/hands` `e694c7db513749fe9e5de771e00c132d8e2200ba`: the four alone, 7:34 PM to 8:02 PM MT: build exit 0; 196 files, 2,138 passed, 1 expected fail, 2 skipped, 1,610.33 s; determinism PASS (the take's hash `03a35478…dd81`, as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 335.7 s and `tests/hands/emulator.test.mjs` 53.8 s.
+- It holds, over `6c8cb44e` (the head of my mails of 6:43 to 6:50 PM MT): the merge `70211e6f` of engine_builder's head `9a265e37` (the soft shadow of the words) with the mend of my two tests on top (`0d7b2e41`), `239165ce` (the idol's first form) and main `f150df65` (main's `kit/PROGRESS.md` and `kit/CLOCK.json` only). It holds the engine's head, so it goes into a batch only together with the engine's.
+- `agent/hands-disc-trial` `31e058db638e187e519f988bccf4187de6a6ece0`: the trial of the carried disc, from `6c8cb44e`. Not for a batch: no test ran on it, and my tests that hold the disc's file to its solid in the layout are red on it by its nature.
+- `agent/hands-bake` `d9e77756ba5ef9c4c10a4aa9ae827f8c34781759`: `idol()` and the flag `--disc-size` in `pipeline/blender/hands/tools.py`, the table `idol` in `tools.json`, the idol in `handin.py`.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to the config
+
+- `hands.build.toolModels.idol` (given by note n2510, point 1): the path of the idol's file. The note beside the keys, `hands.build.toolModelsNote`, says what the idol's file is.
+- On the trial head only, not on `agent/hands`: `hands.build.discTrial` (`breadthM`, `highM`, `tipDeg`, `beforeHandsM`) with `hands.build.discTrialNote` (the trial key of note n2610, point 3).
+- No other key was added, none was changed and none removed.
+
+## The whole take moves by my head (tools_builder's mail of 7:14 PM MT)
+
+- MEASURED by tools_builder on batch 32's tree: the head `6c8cb44e` moves the performer's whole take from 39,302 to 39,298 ticks; the first tick that differs is 1,523 (the landing, before the lantern is taken).
+- STATED, not bisected by me: the cause is `cb9a0ae6`, `hands.build.postHookOutM` 0.15 to 0.125 (note n2560, point 1): the lantern waits 0.025 m nearer the post, so the performer comes to it sooner. The move is meant. My slip: I did not state it when I mailed the head.
+- The determinism take of the four is another, shorter take; its hash did not move.
+- Asked of the lead at 7:20 PM MT: that the kept whole take is written again.
+
+## Point 4: the two tests under the engine's soft shadow
+
+- `tests/hands/emulator.test.mjs`: nothing in its reading moved. Its kept pair of stills (`tests/hands/stills/messages-emulator.png` and `.ground.png`) is drawn again under the engine's head: each line reaches 3 to 5 pixels further out on every side, the letters as bright (0.499 and 0.586; 0.489 and 0.587 before).
+- `tests/hands/reading.test.mjs`: it counted a row as a line's where a pixel differs from the frame without the words by more than a quarter of the most. Two pixels of the soft dark, two rows under the second line (rows 431 to 432, columns 1,234 to 1,235), were read as a third run of rows. It now counts the rows that hold a letter's face, at both places. It proves the same: as many runs of rows as lines, rows with no letter between them. It no longer proves that the dark rims of two lines do not touch; by the engine's design they may.
+- The soft dark is right: a soft halo round each line, no hard box, the letters as sharp (pair mailed 7:20 PM MT: `words-start-messages-emulator-cut-hard-shadow-left-soft-shadow-right-preview.png`).
+- Both tests green alone on the merge, 7:11 to 7:15 PM MT (emulator 1 of 1; reading 1 of 1, 188.67 s). Broken copy B49 in my log: the pair of stills as it was, and the reading as it was, each red.
+
+## Point 5: the idol, first built form
+
+- `public/models/hands/idol.glb`: a crouched figure (an egg of a body, a head bowed over the knees with a flat cap on its crown and two rings round a dot on each side, two arms laid to the knees, two folded legs, two feet): 5,080 triangles, 295,800 bytes; 0.2523 m wide, 0.2966 m high, 0.2857 m deep, inside its solid of 0.3 m each way in `world/layout.json`, on that solid's floor. One material, the look's `mossy-kerb-stone`: the look holds no green stone of the idol's own (asked of the lead).
+- `src/hands/built.test.ts` reads a filed plain thing that is not round as a figure: inside its solid, on its floor, most of the solid each way, the record's box, a crown narrower than its middle. `src/hands/draw.test.ts` no longer takes the idol for a stand-in. Broken copy B50: the idol's key pointed at the disc's file, red.
+- The pair, mailed as a copy: `idol-first-form-left-quarter-view-cut-picture-T-D-left-built-right-film.png`: T-D beside my working tool's frame at the film tier, cut to the idol, unmarked. The tool walks the walker from the preset `heart` to 0.91 m before the idol and sets his eyes 0.6 m to the idol's left and 0.08 m over its middle; both hands are out of the view. My tree's heart is grey stand-ins.
+- What is seen: a small tan figure before a grey trunk, facing right as in T-D: a squat body, a block of a head leaning forward with a flat cap, two rings round a dot on the head's side, one arm down to a forearm laid toward the knees, a folded leg, a foot out in front. The head's faces are flat and their edges show.
+- The three largest gaps: (1) the stone: plain tan with no pattern, where T-D is mottled green and white jade with ochre lichen and a wet sheen; (2) the form: blocks with flat faces and square limbs, sitting upright, where T-D is one smooth egg of a back with a big round head hung down onto the forearms, a knob on the crown and the hands clasped at the knee; (3) no wear and no setting: no chips, no pits, no worn carving, and no roots holding it (the roots are scenes_far_builder's).
+- In the heart's own view (`heart.test`) of my tree the idol is hidden behind the grey stand-in of the roots round it. UNKNOWN how it shows in scenes_far_builder's built heart: not tried by me.
+- What I mend next there: the form (the body an egg, the head a round bowed dome with a knob, round limbs, the two hands met on the knees); then the stone, when the look has one.
+## Point 3: the carried disc
+
+- T-C (DS K1) shows the disc alone, leaning on a rock; no hand and nothing of known size is in it. So the breadth T-C gives the disc with the hands as its scale is UNKNOWN. What T-C gives: the disc turned about 52 degrees from the eye, its thickness about a quarter of its breadth (the layout's solid: 0.85 by 0.12 m, a seventh), four lugs standing on the face at the rim on the diagonals.
+- STATED, the weights of a plain slab of wet stone at 2,600 kg a cubic metre: 0.85 by 0.12 m, 177 kg; 0.48 by 0.12 m, 56 kg; 0.40 by 0.10 m, 33 kg; 0.34 by 0.085 m, 20 kg. The performer's hands are 0.44 m apart at rest and 0.23 m apart while he carries.
+- My line to the lead: 0.40 m across, 0.10 m thick. The number is the lead's; nothing in the layout is changed.
+- What would move with a new breadth (written to the lead at 7:20 PM MT): in `world/layout.json` the solid "Stone disc in the shallows by the steps" in area 2a (its size, its centre's height, its note), the note of "Round stone door" in area 4 ("Socket hole 0.85") and row 0 of `could_not_determine`; by code with no edit, `src/hands/places.ts`, the gate's fitting (`gate.disc.from`), the bake of the disc's file and `src/hands/things.json`; scenes_near_builder's keyways move in to the new seat.
+- The trial, on its own head: the disc's file baked at 0.40 by 0.10 m; while two hands carry it, `src/hands/draw.ts` draws it lying on the hands, its middle 0.06 m before them, its far edge tipped up 22 degrees. Drawn so only: the state, the layout and the gate's fitting keep 0.85 m, and the hands' places stay the performer's.
+- The pair, mailed as a copy: `disc-carried-trial-0.40m-tip22-tick-11078-picture-T-C-left-built-right-film.png`: T-C beside the whole take's frame at tick 11,078, film tier, from the walker's eyes, unmarked.
+- What is seen: the disc's near third comes down from the frame's top: its carved face with three rings as soft rolls, dark olive; under it the rim, brown and tall; in the middle of the rim one lug as a plain block. Under the rim at the left a hand's back and thumb; both forearms rise to it from the lower corners. The boss and the far half are out of the frame.
+- Tried and viewed, one frame each: tip 0 with the middle over the hands; tip 40 (the face square to the eye, a hand comes through the face); tip 20 with the near rim on the hands (the disc leaves the frame at the top); tip 22 with the middle 0.06 m before the hands (kept).
+- The three largest gaps: (1) he looks down at hands close under his eyes (0.31 to 0.33 m before them, his head 42 degrees down), so even at 0.40 m the disc is cut by the frame and the boss is never seen; (2) the stone: smooth soft rolls, an olive face and a brown rim that reads as wood, where T-C is grey pitted stone with a row of dots, chipped edges, cracks and moss flecks; (3) the lugs: one plain block on the edge, where T-C has four worn lugs standing on the face at the rim; and the hands do not grip.
+- What I mend next there, after the lead's number: the lugs onto the face at the rim, the thickness to T-C's quarter, then the stone's face.
+
+## Not done
+
+- Point 6: the hook's form with the tall wire bail, the cords of the hand and the wrist, the tone. Not begun. STATED: the bail changes the lantern's file, its ring's record, the post's hook that reads the ring, the kept stills of the messages and my tests of the hold.
+- Point 2: the post's hook counted from the post's drawn face. scenes_near_builder's mail of 7:45 PM MT names the datum: the key `post` in the post's row of the landing's table of models (`units.landing.build.models`), on `agent/scenes-near-logrun` `e70ee00e` (STATED by that mail: `along`, `topM` and four `faces`, each with `at` and `facing`; its four not yet green; not on main). My code does not read it yet: it is not in my tree. When it comes with a batch I read it by code, add no key, and state how the whole take moves.
+- Left from before: the iron's body and its rust in the wood; the ring's fold; the elbow's limits; the lantern lit in water; a film-tier frame of each message. The one stand-in left is `hands.messages`.
+
+## Slips
+
+- I did not state that the head `6c8cb44e` moves the whole take; tools_builder measured it.
+- After my memory was cut at about 7:24 PM MT I ran six steps of the work in hand before I read the saved mails again, whole. Nothing was sent or committed in those steps.
+- My first stills of the idol were useless but one; I made them again from the walker's own place.
+
+---
+
 # The hands: report for the lead's note n2590
 
 Written 6:42 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.

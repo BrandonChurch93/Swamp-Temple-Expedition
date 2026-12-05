@@ -232,12 +232,12 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 1249288,
-    "sha256": "164c35af02a6598e1f30cbd26094f90832d2bdec12cb53706458e4927ca52401"
+    "bytes": 2141136,
+    "sha256": "e5955c513237347008fb20ca3b315be9d57d85f7eb498dd21dc41a4b8c86bfd7"
    },
    "idol": {
-    "bytes": 295800,
-    "sha256": "86ddfd76bae304045afedc0aafb23596590396b55194aee57041dab9783eaa31"
+    "bytes": 382912,
+    "sha256": "83cf8e2d176e5af05569b1afba491d9951352ed1b3a20ac752c7925b9e33c414"
    }
   },
   "sheets": {
@@ -271,8 +271,8 @@
    }
   },
   "table": {
-   "bytes": 6980,
-   "sha256": "04b6415aac49608e584b9ae90fa2fe09c54246b5b0b2414ae899c4a1069dcf2c",
+   "bytes": 6972,
+   "sha256": "1cfa8c9390524871dccc2601c50898749124e0c8bc6e909cdabe1840a66afe72",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -455,34 +455,37 @@
     "bytes": 70172
    },
    "disc": {
-    "triangles": 33276,
+    "triangles": 49916,
     "boxM": [
-     0.85,
-     0.85,
-     0.12
+     0.4,
+     0.4,
+     0.1
     ],
     "materials": [
-     "ripple-ring-carved-stone"
+     "wet-wall-block-stone"
     ],
     "carved": {
      "lugs": 4,
-     "pits": 4,
-     "rings": 4,
-     "radiusM": 0.425,
-     "bodyRadiusM": 0.39525,
-     "highM": 0.12,
-     "faceM": 0.036,
-     "ringDeepM": 0.0108,
-     "pitDeepM": 0.0192
+     "pits": 30,
+     "rings": 3,
+     "radiusM": 0.2,
+     "bodyRadiusM": 0.2,
+     "highM": 0.1,
+     "faceM": 0.02,
+     "ringDeepM": 0.009,
+     "pitDeepM": 0.02,
+     "lugFromM": 0.152,
+     "lugHighM": 0.03,
+     "lugHalfWideM": 0.026
     },
-    "bytes": 1249288
+    "bytes": 2141136
    },
    "idol": {
-    "triangles": 5080,
+    "triangles": 6876,
     "boxM": [
-     0.2523,
-     0.2857,
-     0.2966
+     0.2491,
+     0.2956,
+     0.2893
     ],
     "materials": [
      "mossy-kerb-stone"
@@ -494,25 +497,25 @@
       0.3
      ],
      "leastM": [
-      -0.126139,
-      -0.138707,
-      -0.148102
+      -0.124564,
+      -0.148594,
+      -0.149826
      ],
      "mostM": [
-      0.126139,
+      0.124564,
       0.147,
-      0.1485
+      0.1395
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 295800
+    "bytes": 382912
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "d9e77756",
+   "commit": "197e5a10",
    "things": [
     "beltHook",
     "postHook",

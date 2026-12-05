@@ -20,7 +20,7 @@ import { drawing, partOf } from './draw.ts';
 import { HANDS, buildOf } from './numbers.ts';
 import { bodyOf, foundPose, gripPoint, isRound, kindOf, postHook, ridePoint, ridePose, sizeOf, topOfThing, type PostHook } from './places.ts';
 import { handFile } from './rig.ts';
-import { settle } from './slot.ts';
+import { handsHolding, settle } from './slot.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import record from './model.json';
 
@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -444,7 +444,7 @@ describe('the built things the hands hold', () => {
     expect(modelsOf(list, partOf('postHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'postHook'), { p: hook.centre, q: quatOfYaw(hook.turnYDeg) }]]);
     expect(faultsOf(list, units)).toEqual([]);
   });
-  it('counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs out to the box, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor', () => {
+  it('counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing\'s pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor', () => {
     const w = new Walk();
     const known = surfaceNames(look);
     const folder = dirname(resolve(ROOT, tools.table.file));
@@ -454,9 +454,8 @@ describe('the built things the hands hold', () => {
     expect(filed.some((t) => isRound(w.world, t))).toBe(true);
     expect(filed.some((t) => !isRound(w.world, t))).toBe(true);
     /** How many runs of angles a set of points makes round the file's y: points nearer than a twentieth of a turn are one run. */
-    const runsRound = (points: Vec3[]): number => {
+    const runsRound = (points: Vec3[], gap = (2 * Math.PI) / 20): number => {
       const angles = points.map((p) => Math.atan2(p[2], p[0])).sort((a, b) => a - b);
-      const gap = (2 * Math.PI) / 20;
       let runs = 0;
       for (let i = 0; i < angles.length; i += 1) if ((i === 0 ? angles[0] + 2 * Math.PI - angles[angles.length - 1] : angles[i] - angles[i - 1]) > gap) runs += 1;
       return runs;
@@ -511,23 +510,39 @@ describe('the built things the hands hold', () => {
       const radius = Math.min(size[0], size[2]) / 2;
       const out = (p: Vec3): number => Math.hypot(p[0], p[2]);
       for (const p of points) expect(out(p)).toBeLessThanOrEqual(radius + 1e-5);
-      // Carved, as the bake's record says it made it. The lugs: the runs of points that stand out past the body's edge.
+      // Carved, as the bake's record says it made it. The lugs stand on the upper face at the rim, as the approved
+      // picture of the disc has them (the lead's notes n2650, point 5, and n2670, point 3, of Dec 4, 2026): the runs
+      // of points that stand over the face by more than half a lug's height, each from the lug's inner end out to the
+      // rim; and the body is round, as wide as its solid all the way round: no lug stands out of its edge.
       const carved = tools.record[tool.id]?.carved;
       if (!carved) throw new Error(`./model.json holds no record of how \`${tool.id}\` is carved`);
       expect(carved.radiusM).toBeCloseTo(radius, 5);
+      expect(carved.bodyRadiusM).toBeCloseTo(radius, 5);
       expect(carved.lugs).toBeGreaterThan(1);
-      expect(runsRound(points.filter((p) => out(p) > (carved.bodyRadiusM + carved.radiusM) / 2))).toBe(carved.lugs);
+      expect(carved.lugHighM).toBeGreaterThan(0);
+      expect(carved.lugFromM).toBeGreaterThan(radius / 2);
+      expect(carved.lugFromM).toBeLessThan(radius);
+      const lugs = points.filter((p) => out(p) > carved.bodyRadiusM / 2 && p[1] > carved.faceM + carved.lugHighM / 2);
+      expect(runsRound(lugs)).toBe(carved.lugs);
+      expect(Math.min(...lugs.map(out))).toBeGreaterThan(carved.lugFromM);
+      expect(Math.max(...lugs.map(out))).toBeGreaterThan(radius * 0.9);
+      expect(Math.max(...lugs.map((p) => p[1]))).toBeCloseTo(size[1] / 2, 4);
+      for (const p of lugs) expect(Math.abs(out(p) * Math.sin(((Math.atan2(p[2], p[0]) * carved.lugs) / (2 * Math.PI) - Math.round((Math.atan2(p[2], p[0]) * carved.lugs) / (2 * Math.PI))) * ((2 * Math.PI) / carved.lugs)))).toBeLessThanOrEqual(carved.lugHalfWideM + 1e-5);
+      const side = points.filter((p) => out(p) > radius * 0.99);
+      expect(side.length).toBeGreaterThan(0);
+      expect(runsRound(side)).toBe(0);
       // The boss: the middle of the upper face rises to the top of the box, over a face that lies under it.
       expect(Math.max(...points.filter((p) => out(p) < carved.bodyRadiusM / 10).map((p) => p[1]))).toBeCloseTo(size[1] / 2, 4);
       expect(carved.faceM).toBeLessThan(size[1] / 2);
-      const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < carved.bodyRadiusM * 0.85);
+      const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < Math.min(carved.bodyRadiusM * 0.85, carved.lugFromM));
       expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + 1e-5);
-      // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own.
+      // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own, told
+      // apart by half the angle from one pit to the next.
       expect(carved.rings).toBeGreaterThan(0);
       expect(runsRound(face.filter((p) => p[1] < carved.faceM - carved.ringDeepM / 2))).toBe(0);
       expect(face.some((p) => p[1] < carved.faceM - carved.ringDeepM / 2)).toBe(true);
       expect(carved.pitDeepM).toBeGreaterThan(carved.ringDeepM);
-      expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2))).toBe(carved.pits);
+      expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2), Math.PI / carved.pits)).toBe(carved.pits);
       // The underside is flat: it lies on a floor.
       expect(points.filter((p) => p[1] < -size[1] / 2 + 1e-5).some((p) => out(p) > carved.bodyRadiusM * 0.9)).toBe(true);
       }
@@ -538,7 +553,44 @@ describe('the built things the hands hold', () => {
         const list = drawing.draw(slot, 0, w.world);
         const pose = slot.things[tool.id]?.pose;
         expect(list.filter((t) => t.is === 'standin' && t.part === partOf(tool.id))).toEqual([]);
-        expect(modelsOf(list, partOf(tool.id)).map((m) => [m.file, m.pose])).toEqual(pose ? [[path, { p: [...pose.p], q: [...pose.q] }]] : []);
+        const carried = pose !== undefined && pose !== null && place === 'hand' && isRound(w.world, tool) && handsHolding(slot, tool.id).length === 2;
+        if (!carried) expect(modelsOf(list, partOf(tool.id)).map((m) => [m.file, m.pose])).toEqual(pose ? [[path, { p: [...pose.p], q: [...pose.q] }]] : []);
+        else if (pose) for (const lifted of [0, buildOf(w.world).handSizeM[1], -buildOf(w.world).handSizeM[1]]) {
+          // In two hands the round thing is drawn lying on them, tipped (the lead's notes n2610, point 3, and n2620,
+          // points 1 to 3, of Dec 4, 2026): seen from the drawn thing's own frame the middle of the two hands (the
+          // state's pose) lies under it and behind its middle, where the config's key says, and its far edge is up.
+          // With the one hand higher or lower than the other by a hand's thickness it is rolled onto the two: the
+          // line from hand to hand lies in its plane (the lead's note n2650, point 5).
+          const key = (buildOf(w.world) as unknown as { discCarry: { tipDeg: number; beforeHandsM: number } }).discCarry;
+          const walker = w.state.walker;
+          const up = { p: [walker.hands.main.p[0], walker.hands.main.p[1] + lifted, walker.hands.main.p[2]] as Vec3, q: walker.hands.main.q };
+          const slot = settle(w.world, w.hands, { ...walker, hands: { ...walker.hands, main: up } }, { ...w.table, tools: { ...w.table.tools, [tool.id]: place } }, true);
+          const pose = slot.things[tool.id]?.pose as Pose;
+          const drawn = modelsOf(drawing.draw(slot, 0, w.world), partOf(tool.id));
+          expect(drawn.map((m) => m.file)).toEqual([path]);
+          const at = drawn[0].pose;
+          const tip = (key.tipDeg * Math.PI) / 180;
+          const lift = sizeOf(w.world, tool)[1] / 2 + buildOf(w.world).handSizeM[1] / 2;
+          const back: [number, number, number, number] = [-at.q[0], -at.q[1], -at.q[2], at.q[3]];
+          const hands = turnedBy([pose.p[0] - at.p[0], pose.p[1] - at.p[1], pose.p[2] - at.p[2]], back);
+          expect(key.tipDeg).toBeGreaterThan(0);
+          expect(key.beforeHandsM).toBeGreaterThan(0);
+          expect(Math.abs(hands[0])).toBeLessThan(1e-9);
+          expect(hands[1]).toBeCloseTo(-lift * Math.cos(tip), 9);
+          expect(hands[2]).toBeCloseTo(key.beforeHandsM + lift * Math.sin(tip), 9);
+          // The far edge (the thing's own -z) stands higher than the near one by the tip, and its heading is the state's.
+          const far = turnedBy([0, 0, -1], at.q);
+          const ahead = turnedBy([0, 0, -1], pose.q);
+          expect(far[1]).toBeCloseTo(Math.sin(tip), 9);
+          expect(far[0] * ahead[2] - far[2] * ahead[0]).toBeCloseTo(0, 9);
+          expect(far[0] * ahead[0] + far[2] * ahead[2]).toBeGreaterThan(0);
+          const [a, b] = handsHolding(slot, tool.id).map((h) => slot.hands[h].pose.p);
+          const normal = turnedBy([0, 1, 0], at.q);
+          expect(Math.abs(a[1] - b[1])).toBeCloseTo(Math.abs(lifted + walker.hands.main.p[1] - walker.hands.other.p[1]), 9);
+          expect(normal[0] * (a[0] - b[0]) + normal[1] * (a[1] - b[1]) + normal[2] * (a[2] - b[2])).toBeCloseTo(0, 9);
+          expect(normal[1]).toBeGreaterThan(0);
+          if (lifted !== 0) expect(Math.abs(turnedBy([1, 0, 0], at.q)[1])).toBeGreaterThan(0);
+        }
         expect(faultsOf(list, units)).toEqual([]);
         if (pose) posed += 1;
       }

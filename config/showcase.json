@@ -1573,7 +1573,7 @@
     },
     "layout": {
       "path": "world/layout.json",
-      "sha256": "6d406dd2f816304f6402c559871d740a14c26c7f746ed4ec363d06a6860325ab",
+      "sha256": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
       "what": "the plan of the whole route, final: sizes, positions, the walker's path, where a walker is set back to, and the camera of every scene picture",
       "differences": 9
     },
@@ -1884,6 +1884,13 @@
         "idol": "models/hands/idol.glb"
       },
       "toolModelsNote": "The files of the built things the hands hold, each as a path under the folder the build copies into the site: the blade on its grip (hands.build.bladeThing), the sheath it rides in, the light (hands.build.lightThing) with its flame as a node of its own, the hook on the walker's belt where the light rides (beltHook: a strap of leather with a hook of brass wire, inside the box hands.build.beltHookM, its origin the box's middle) and the hook on the mooring post where the light hangs when the walker finds it (postHook: a bar of rusted iron out of the post, inside the reach of the box hands.build.postHookM, its origin the box's middle, the bar along the file's -z) and the stone disc (disc, the key of the thing in hands.items: a round carved slab the size of its solid in world/layout.json, its origin its middle, its carved face up) and the jade idol (idol, the key of the thing in hands.items: a crouched figure, its first form, inside its solid in world/layout.json and on that solid's floor, its origin the solid's middle; a thing of hands.items that has no key here is drawn as a grey stand-in). The hooks, the disc and the idol: the lead's note n2510 of Dec 4, 2026, 2:59 PM MT, point 1; the idol's first form by note n2610 of Dec 4, 2026, 6:51 PM MT, point 5. Written by a Blender script on its bake branch (src/hands/model.json names the branch and its commit; the lead's word of Dec 3, 2026, 2:50 PM MT), with their colour sheets and the folder's table beside them. Each file stands in its own frame as src/hands/things.json says it; the boxes hands.build.macheteBladeM, macheteGripM, lanternBodyM and sheathM stay what the walk measures with. The build's starting names, set in Phase 2 (addendum 005, rule 23).",
+      "discCarry": {
+        "tipDeg": 22,
+        "beforeHandsM": 0.06
+      },
+      "discCarryNote": "How the stone disc is drawn while two hands carry it (ruled by the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, points 1 to 3, and named by note n2650 of 8:52 PM MT, point 3; before that the trial key of note n2610, point 3; its size is the layout's, 0.40 by 0.10 m, and no number of it stands here). tipDeg: how far the carried disc's far edge is tipped up toward the eyes, about the line of the two hands. beforeHandsM: how far before the two hands the carried disc's middle stands, in metres: the hands hold the rim at its left and right, that far behind its middle. Drawn so only: the state's pose of the carried disc stays the middle of the two hands, flat, and the gate's fitting reads that; the hands' places are the performer's. The builder's starting numbers (addendum 005, rule 23), free to tune.",
+      "reachTrial": false,
+      "reachTrialNote": "A trial, off as it stands here (the lead's notes n2700 of Dec 4, 2026, 9:46 PM MT, point 2, and n2740 of 10:25 PM MT, points 2 and 3): whether an open, empty hand is drawn reaching to a thing that waits within taking distance of it (src/hands/rig.ts, reachOf). On, the drawn hand eases out to the thing over the outer part of the taking distance by hands.build.reachM alone, its fingers half shut round the thing as it arrives, its palm at the thing's surface. The drawing alone: off or on, the state's hand, the taking and every take are the same.",
       "gripCurl01": {
         "blade": 1,
         "light": 1,
@@ -1891,7 +1898,7 @@
       },
       "gripCurl01Note": "How far a hand is shut on a thing of each kind it holds, from 0 (open) to 1 (shut round a grip of hands.build.macheteGripM, as the hand's file has it): the grip of the blade, the ring of the light, and a plain thing that is wider than a hand and lies in it. The code of src/hands/ sets every bone of the hand between its open and its shut turn by this share at every tick (the lead's ruling of Dec 3, 2026, 9:12 AM MT). The build's starting number (addendum 005, rule 23), free to tune.",
       "lanternHoldTurnDeg": 30,
-      "lanternHoldTurnDegNote": "How far the hand that holds the lantern is turned about the ring's wire it is shut round, fingers up, in degrees, from the level of its hold: the fist stays on the ring, and the back of the hand comes to stand along the forearm that rises to it, so that the wrist is not bent sharply down as he holds the light up (the lead's note n2290, Dec 4, 2026, 2:31 AM MT, point 1: the hand on the lantern's ring). Read by src/hands/rig.ts. The build's starting number (addendum 005, rule 23), free to tune.",
+      "lanternHoldTurnDegNote": "How far the hand that holds the lantern is turned about the ring's wire it is shut round, fingers up, in degrees, from its flat hold: the fist stays on the ring, and the back of the hand comes to stand along the forearm that rises to it, so that the wrist is not bent sharply down as he holds the light up (the lead's note n2290, Dec 4, 2026, 2:31 AM MT, point 1: the hand on the lantern's ring). Read by src/hands/rig.ts. The build's starting number (addendum 005, rule 23), free to tune.",
       "arm": {
         "elbowBelowEyesM": 0.7,
         "elbowToSideM": 0.45,

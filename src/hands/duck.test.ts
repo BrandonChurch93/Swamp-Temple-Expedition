@@ -7,7 +7,7 @@
 // The measure is that of ./arm.test.ts (the arm's end outside the view; the arm leaving the view by its lower
 // edge or by a side, never by the top; the elbow below the eyes), taken without the performer's take: the walker
 // stands still with his eyes at each of a row of heights from walk.eyeHeightM down to engine.desktopLoweredHeadM
-// over his feet, looks level and down, and holds each hand where the walk holds a hand (src/capture/hand-rest.ts:
+// over his feet, looks straight ahead and down, and holds each hand where the walk holds a hand (src/capture/hand-rest.ts:
 // where a hand lies that nothing holds, where a reach starts, and reached out), free and holding the blade and
 // the light. No picture is drawn.
 // This test fails on a broken copy of what it guards: with the elbow placed from the standing eye height, the
@@ -25,7 +25,7 @@ import { Walk } from './testing.ts';
 
 /** The row of eye heights has this many steps from standing down to the lowered head. The file's own, no number of the world. */
 const HEIGHTS = 12;
-/** The looks tried, each a share of the engine's limit of the tilt of the head: level, and down by two tenths and four tenths of it. The file's own. */
+/** The looks tried, each a share of the engine's limit of the tilt of the head: straight ahead, and down by two tenths and four tenths of it. The file's own. */
 const LOOKS_OF_LIMIT = [0, -0.2, -0.4];
 /** Each of the arm's two lengths is looked at in this many places, as in ./arm.test.ts. The file's own. */
 const ALONG = 32;
