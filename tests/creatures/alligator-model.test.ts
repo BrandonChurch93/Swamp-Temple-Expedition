@@ -213,10 +213,10 @@ describe('the rig on the file\'s skeleton', () => {
     const spine = body.spine.map((bone) => bone.lengthM);
     const headEnd = body.nose[2] + HEAD_01 * n.size[2];
     const tailFrom = body.nose[2] + spine.slice(0, spine.length / 2).reduce((sum, m) => sum + m, 0);
-    // How the body lies at its rest in the escape: floating `upM` higher, with the numbers of `m`.
+    // How the body lies at its rest in the escape: floating `upM` higher, with the numbers of `m`; the float itself, as the state has it (what the drawing takes off it again stands in the test after this one).
     const rest = (upM: number, m: typeof n): { count: number; all: number; high: number; head: number; back: number; tail: number; wide: number } => {
       const animal: Animal = { line: n.scatterLines[0], alongM: 0, deepM: 0 - upM };
-      const points = bent(file.json, file.bin, skinOf(animal, { ...m, waveReachM: 0 }, body).bones);
+      const points = bent(file.json, file.bin, skinOf(animal, { ...m, waveReachM: 0, escapeDrawnDownM: 0 }, body).bones);
       const waterM = body.waterOverMiddleM - upM;
       const over = points.filter((p) => p[1] > waterM);
       return {
@@ -245,6 +245,43 @@ describe('the rig on the file\'s skeleton', () => {
     // Broken: lifted four times as far: more of it dry than the picture has.
     const far = rest(4 * n.escapeRestUpM, { ...n, escapeRestUpM: 4 * n.escapeRestUpM });
     expect(far.count / far.all >= ESCAPE_DRY_MOST_01 || far.high >= n.size[1] / 2 || far.wide >= n.size[0] / 2).toBe(true);
+  });
+
+  it('each of the two of the escape is drawn lower than it floats by the config\'s number: less of it over the water than at the float itself, some of the head and some of the back still; no state holds the number, and from its gliding height down it is drawn exactly as before', () => {
+    const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+    const still = { ...n, waveReachM: 0 };
+    const none = { ...still, escapeDrawnDownM: 0 };
+    // How the body is drawn with the numbers of `m`: what of it stands over the water, the water being where the state's own depth has it.
+    const drawn = (animal: Animal, m: typeof n): { count: number; all: number; high: number; head: number; back: number } => {
+      const points = bent(file.json, file.bin, skinOf(animal, m, body).bones);
+      const waterM = body.waterOverMiddleM + drawnDeepM(animal, m);
+      const over = points.filter((p) => p[1] > waterM);
+      return { count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - waterM)), head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd).length };
+    };
+    expect(n.escapeDrawnDownM).toBeGreaterThan(0);
+    expect(n.escapeDrawnDownM).toBeLessThanOrEqual(n.escapeRestUpM);
+    for (const line of n.scatterLines) {
+      const rest: Animal = { line, alongM: 0, deepM: 0 - n.escapeRestUpM };
+      // At its rest: the whole of the number, in the pose alone; the state's depth stays.
+      expect(drawnDeepM(rest, n)).toBeCloseTo(n.escapeDrawnDownM - n.escapeRestUpM, 12);
+      expect(skinOf(rest, none, body).pose.p[1] - skinOf(rest, still, body).pose.p[1]).toBeCloseTo(n.escapeDrawnDownM, 12);
+      const low = drawn(rest, still);
+      const full = drawn(rest, none);
+      console.log(`ESCAPE REST drawn ${n.escapeDrawnDownM} m lower than it floats (line ${line}): ${low.count} of ${low.all} points over the water (head ${low.head}, behind it ${low.back}), the highest ${(low.high * 1000).toFixed(0)} mm; at the float itself ${full.count} (head ${full.head}, behind it ${full.back}), the highest ${(full.high * 1000).toFixed(0)} mm`);
+      expect(low.count).toBeLessThan(full.count);
+      expect(low.high).toBeLessThan(full.high);
+      expect(low.head).toBeGreaterThan(0);
+      expect(low.back).toBeGreaterThan(0);
+      // By the share of its float it has lost it loses the number; from its gliding height down it is drawn exactly as its state has it.
+      expect(drawnDeepM({ ...rest, deepM: 0 - n.escapeRestUpM / 2 }, n)).toBeCloseTo((n.escapeDrawnDownM - n.escapeRestUpM) / 2, 12);
+      for (const deepM of [0, n.underDepthM / 2, n.underDepthM]) {
+        expect(drawnDeepM({ ...rest, deepM }, n)).toBe(deepM);
+        expect(JSON.stringify(skinOf({ ...rest, deepM }, still, body))).toBe(JSON.stringify(skinOf({ ...rest, deepM }, none, body)));
+      }
+    }
+    // The one at the landing does not read it.
+    const landing: Animal = { line: 0, alongM: n.restM, deepM: 0 };
+    expect(drawnDeepM(landing, n)).toBe(drawnDeepM(landing, { ...n, escapeDrawnDownM: 0 }));
   });
 
   it('at its rest at the landing it is drawn higher by the config\'s number, and while it swims in to it: the top of the head, the ridge of the back and the crest of the tail\'s root over the water, and no more; no state holds the number, and past its rest it is drawn exactly as before', () => {
