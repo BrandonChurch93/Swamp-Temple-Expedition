@@ -696,6 +696,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-LITTER: the pair beside S05 is drawn when the four on `9e588165` has ended (one still for the growth's take 4, the ferns and the leaves).
 - Nothing here is judged.
 
+## The gate: leafy vines and thin roots that hang over the left of the temple front, a first pass (n2810, point 1; Dec 5, 2026, 12:28 AM MT)
+
+- Why: in the pair of takes 2 and 3 beside S05 the stone to the left of the door stood bare beside the few vines the walker cuts. S05 has a curtain of leafy vines and thin roots there, from the lintel's left end and the left tiers down to the paving.
+- What is new, on the bake branch at `df6f3367`: `build_hung_vines` in the hall's script and the key `hungVines` in the gate's shapes. A strand lies a little way on a solid's top, bends over its front edge and hangs before the face below, down to what stands under it or a share of that drop; the leafy ones carry the cut vines' leaves. It is dressing and is never cut: the vines the walker cuts stay the layout's thing with their own two files, and every strand keeps out of their box, out of the round door's box and off the walker's way.
+- MEASURED: `leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb` 23,374 triangles, 1,526,820 bytes, sha256 `f382737ac526eee8f6a5c6d8afccfa9186728a68f956b1797d4d24da30597aa9` (the same strands in the smaller set); 72 strands, 1,516 leaves, the longest 3.98 m, 0 not made; its box x -3.7415 to 3.1097, y 0.0275 to 3.8291, z -1.743 to 0.8884. Two gate bakes one after another gave the same bytes for all 21 files; the gate's 20 other files, the heart's 41 and the hall's 54 keep their bytes in both sets with the changed script. The full set 194,063 triangles, the smaller 115,104. Rows 30, built 23: the new row reads stand-in and names its file, so the page draws it (n2630, point 1).
+- No test changed and no key added: the gate's test of the dressing holds the new part as it holds the others. Local, MEASURED: the gate's tests with the words' and the parts' tests, 6 files, 69 passed; tsc 0.
+- This head has no four (the third four runs on `9e588165`).
+- PAIR-PENDING-VINES: the pair beside S05 is drawn when the four on `9e588165` has ended (one still for the growth's take 4, the ferns, the leaves and these vines).
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

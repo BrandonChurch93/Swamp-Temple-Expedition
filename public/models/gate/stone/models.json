@@ -2116,6 +2116,18 @@
    "sha256": "ff27ccde31b0dd628983cd4c5580be33702ff1916dadfbdf6de7519a7620159b"
   },
   {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "file": "leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "leafy-door-vines",
+    "vine-leaf"
+   ],
+   "triangles": 23374,
+   "bytes": 1526820,
+   "sha256": "f382737ac526eee8f6a5c6d8afccfa9186728a68f956b1797d4d24da30597aa9"
+  },
+  {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
@@ -2251,7 +2263,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 170689,
+ "triangles": 194063,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2270,6 +2282,25 @@
     5.0279,
     5.6472,
     1.9751
+   ]
+  },
+  {
+   "part": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
+   "name": "Leafy vines and thin roots that hang over the left of the temple front",
+   "at": "Door lintel",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -3.7415,
+    0.0275,
+    -1.743
+   ],
+   "max": [
+    3.1097,
+    3.8291,
+    0.8884
    ]
   },
   {
@@ -2423,6 +2454,12 @@
      1.58
     ]
    ]
+  },
+  "hungVines": {
+   "strands": 72,
+   "leaves": 1516,
+   "notMade": 0,
+   "longestM": 3.98
   },
   "trees": [
    {
