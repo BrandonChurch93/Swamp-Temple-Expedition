@@ -412,9 +412,9 @@
   },
   "journal": {
    "thing": "Journal on the raised slab",
-   "paper": "Stained paper",
+   "paper": "Journal paper",
    "cover": "Journal leather",
-   "spineAlong": "z",
+   "spineAlong": "x",
    "turnDeg": 0,
    "acrossM": 0.43,
    "tallM": 0.33,
@@ -447,11 +447,11 @@
      0.55
     ]
    ],
-   "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong: the layout's box is 0.45 across (x) and 0.35 along z, and the inventory has it 'ESTIMATED 0.45 across both pages', so the spine lies along z and the pages open along x; S11 shows the spine pointing at the camera (the pages left and right of it): the two disagree, and the lead rules which holds. Not handed in: the look holds no surface for paper or for this leather."
+   "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong x: the spine points at the camera of S11 and the pages open along z, from the centre of its box, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3); the layout's box is 0.35 along z, so the pages leave it on both sides. Not handed in: the look holds no surface for paper or the cover's leather yet."
   },
   "bedroll": {
    "thing": "Bedroll",
-   "material": "Khaki canvas",
+   "material": "Khaki cloth",
    "cellM": 0.04,
    "roughCellM": 0.1,
    "rimM": 0.05,
@@ -481,97 +481,97 @@
   "skeleton": {
    "thing": "Skeleton sitting against the back wall",
    "bone": "Bone",
-   "cloth": "Khaki canvas",
+   "cloth": "Khaki cloth",
    "sides": 8,
    "roughSides": 5,
    "joints": {
     "pelvis": [
-     0.2,
-     0.13,
-     0.5
-    ],
-    "chest": [
-     0.15,
-     0.66,
-     0.5
-    ],
-    "skull": [
-     0.17,
-     0.745,
-     0.5
-    ],
-    "shoulderL": [
-     0.15,
-     0.62,
-     0.76
-    ],
-    "shoulderR": [
-     0.15,
-     0.62,
-     0.24
-    ],
-    "elbowL": [
-     0.25,
-     0.3,
-     0.86
-    ],
-    "elbowR": [
-     0.25,
-     0.32,
-     0.14
-    ],
-    "handL": [
-     0.4,
-     0.2,
-     0.62
-    ],
-    "handR": [
-     0.38,
-     0.1,
+     0,
+     0.11,
      0.2
     ],
+    "chest": [
+     0,
+     0.52,
+     0.15
+    ],
+    "skull": [
+     0.01,
+     0.58,
+     0.15
+    ],
+    "shoulderL": [
+     -0.19,
+     0.47,
+     0.15
+    ],
+    "shoulderR": [
+     0.19,
+     0.47,
+     0.15
+    ],
+    "elbowL": [
+     -0.25,
+     0.22,
+     0.24
+    ],
+    "elbowR": [
+     0.27,
+     0.19,
+     0.2
+    ],
+    "handL": [
+     -0.05,
+     0.16,
+     0.42
+    ],
+    "handR": [
+     0.26,
+     0.03,
+     0.42
+    ],
     "hipL": [
-     0.21,
-     0.11,
-     0.62
+     -0.09,
+     0.09,
+     0.22
     ],
     "hipR": [
-     0.21,
-     0.11,
-     0.38
+     0.09,
+     0.09,
+     0.22
     ],
     "kneeL": [
-     0.55,
-     0.2,
-     0.68
+     -0.06,
+     0.3,
+     0.6
     ],
     "kneeR": [
-     0.57,
-     0.13,
-     0.32
+     0.17,
+     0.1,
+     0.68
     ],
     "ankleL": [
-     0.9,
-     0.06,
-     0.74
+     -0.02,
+     0.0,
+     0.98
     ],
     "ankleR": [
-     0.92,
-     0.06,
-     0.26
+     0.25,
+     0.0,
+     1.1
     ],
     "toeL": [
-     0.97,
-     0.15,
-     0.78
+     0.0,
+     0.1,
+     1.06
     ],
     "toeR": [
-     0.985,
-     0.13,
-     0.22
+     0.3,
+     0.1,
+     1.17
     ]
    },
-   "jointsNote": "Each joint as a share of the layout's box (x from the back wall toward the passage, y up, z): he sits with his back to the back wall, as the layout's name and box have him, the legs out along x, the left knee a little raised, the right hand on the floor, the left in his lap.",
+   "jointsNote": "Each joint in metres: across (toward the passage, which is his right), up from his seat, out from the wall. His back to the wall, the legs out along the floor and a little toward the passage, the left knee raised, the left hand in his lap, the right on the bedroll.",
    "torso": [
     [
      0,
@@ -634,11 +634,11 @@
     ]
    ],
    "skullLean": [
-    0.25,
+    0.1,
     1,
-    0.08
+    0.2
    ],
-   "skullNote": "Jaw and skull turned about one line that leans a little forward and aside: (metres up from the chin, radius in metres). No eye is cut yet.",
+   "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). No eye is cut yet.",
    "sleeveM": 0.046,
    "trouserM": 0.06,
    "boneM": 0.013,
@@ -649,8 +649,13 @@
    "fingerLongM": 0.085,
    "fingers": 4,
    "twoBoneApartM": 0.013,
-   "note": "The skeleton of S11 in the jacket and trousers, inside the layout's box: skull, neck, jacket, sleeves down to the elbows, the two bones of each forearm with the fingers, trousers down to the knees, the two bones of each shin, the feet. Radii in metres. The build's own starting numbers, by eye beside S11, unmarked. Not handed in: the look holds no surface for bone or canvas. The layout seats him against the back wall with his legs along x; S11 seats him against the left wall with his legs to the right: the lead rules which holds."
-  }
+   "note": "The skeleton of S11 in the jacket and trousers: skull, neck, jacket, sleeves down to the elbows, the two bones of each forearm with the fingers, trousers down to the knees, the two bones of each shin, the feet. Radii in metres. The build's own starting numbers, by eye beside S11, unmarked. Not handed in: the look holds no surface for bone or canvas yet.",
+   "against": "Cell wall, left of the camera",
+   "axis": 2,
+   "seatUpM": 0.05,
+   "againstNote": "The lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3): \"the layout's boxes stay; no solid moves, in size or in place. What is drawn follows S11: the skeleton seated against the left wall with his legs toward -z, the journal with its spine toward the camera, each from the centre of its box. What is drawn may leave its box.\" He is drawn with his back at the face of this wall of the layout, at the middle of his box the other way; axis is the way out from the wall (2 is z). seatUpM: he sits this high over the floor, on the bedroll."
+  },
+  "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/."
  },
  "fullTier": "film",
  "tiers": {
