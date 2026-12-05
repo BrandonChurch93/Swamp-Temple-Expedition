@@ -1174,9 +1174,14 @@ describe('the world on the page', () => {
   });
 
   test('a line of words is not cut by a thing beside it: it is drawn over what stands within engine.desktopHandFarM before it, and a wall further off before it still hides it', async () => {
-    const { READING_ASK, READING_BESIDE, READING_POST_BEFORE_M, READING_WALL_BEFORE_M } = await import('./small-world/small-world.ts');
+    const { READING_ASK, READING_BESIDE, READING_OFF_M, READING_POST_BEFORE_M, READING_WALL_BEFORE_M } = await import('./small-world/small-world.ts');
     expect(READING_POST_BEFORE_M).toBeLessThan(CONFIG.engine.desktopHandFarM);
     expect(READING_WALL_BEFORE_M).toBeGreaterThan(CONFIG.engine.desktopHandFarM);
+    // The drawer measures the arm along the view, and the wall stands on a line that slants from the eyes down to the
+    // lower line of words and to its side: so the wall is held further than an arm along the view too.
+    const readM = CONFIG.messages.readDistanceM;
+    const alongView = Math.sqrt(readM * readM - READING_OFF_M * READING_OFF_M) / Math.hypot(READING_BESIDE.wallX, readM);
+    expect(READING_WALL_BEFORE_M * alongView).toBeGreaterThan(CONFIG.engine.desktopHandFarM + 0.1);
     const [beside] = await wordsUnderLook({ reading: READING_ASK.beside }, [0]);
     const [bare] = await wordsUnderLook({ reading: READING_ASK.beside, [WORDS_WORD]: WORDS_OFF }, [0]);
     const [free] = await wordsUnderLook({ reading: 1 }, [0]);
