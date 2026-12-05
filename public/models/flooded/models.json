@@ -240,9 +240,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 10290,
-   "bytes": 370992,
-   "sha256": "dc1e630b696dd2b3f6c184b7994063143c2717b854b3b8a993b0acbf33d8d964"
+   "triangles": 9690,
+   "bytes": 349136,
+   "sha256": "3de38f9e85217f0485b84a51205147734c4f0e9e26f12a7ed40aebdaabb8c64d"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
@@ -508,7 +508,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 79712,
+ "triangles": 79112,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -593,9 +593,9 @@
      "thing": "Ring head under the surface, in the pool",
      "cells": [
       50,
-      81
+      68
      ],
-     "faces": 5088
+     "faces": 4788
     }
    ],
    "wraps": [
