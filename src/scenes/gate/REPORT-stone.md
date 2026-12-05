@@ -789,6 +789,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - None of these files is this builder's (the boardwalk's canopy and the gate's files baked on `agent/scenes-near-bake`); nothing is changed. It is told to the lead.
 - Nothing here is judged.
 
+## The heart: the pier's roots, take 5: knots along the root; the strands part lower and farther (n2810, point 1; after the pair of take 4 beside S12; Dec 5, 2026, 1:06 AM MT)
+
+- Why: in the pair of take 4 the pier's root with its two strands lying 7 cm from it read as one flat band without knots that did not part at the foot. S12's is a round cord with knots that parts in two near the foot and spreads over the paving.
+- What changed, on the bake branch at `a0c4e698`: `pipeline/blender/roots/build.py`, `build_clasp_roots`: a root may carry `knots` (`amp01`, `scaleM`); its thickness swells and narrows by that share of itself over that length along its way. Without the key a root is made as before. The heart's shapes (`claspRoots`, `take5Note`): `knots` amp01 0.5 over 0.24 m; `strands` `from01` 0.62 to 0.85 (0.45 to 0.7), `partOverM` 0.35 (0.5), `spreadM` 0.17 (0.07), `radius01` 0.6 (0.55), `groundM` 0.5 to 1.5 (0.4 to 1.4).
+- MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 6,784 triangles (7,488 before), 296,952 bytes, sha256 `71b731fa9bb0abd6e5402548be31411ccf33c855098e6ba58bf11c14eb0abf59`; the smaller set 1,272, 72,240 bytes. 3 roots, 6 strands, 8 thin ends, the longest 4.72 m. The heart's full set 344,614 triangles, the smaller 148,160. Two heart bakes one after another gave the same bytes for all 82 files of both sets; the 80 others are the same bytes as those handed in. The gate's 42 files and the hall's 108 files baked with the changed script are the same bytes as those handed in.
+- MEASURED by code (`out/work/gate-stone/inside-check.py`): 18 of 4,546 points lie more than 1 cm inside the pier's box, the deepest 0.020 m (take 4: 20 of 4,986, 0.021 m).
+- No test changed and no key added. Local, MEASURED, while the four ran on `e2137be0`: the heart's tests with the parts' test, 5 files, 68 passed. `tsc` was not run for this step (no script of the page changed); the four of the next head run it.
+- The pair: PAIR-PENDING-PIER5 (the still is drawn when the four on `e2137be0` have ended).
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -831,3 +841,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 91: after the memory cut of about 12:31 AM MT, Dec 5, four calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: two waits on the log of the four on `9e588165`; the heart's pair of takes 18 and 19 and the wall's take 5 opened again; the gate's shapes of the faces (the ring reliefs of the base and second tiers) read by code. Nothing was written or built in them. Then all of them were read whole (12:32 AM MT).
 - 92: after the memory cut of about 12:43 AM MT, Dec 5, five calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the gate's dressing files laid by code into `gate.test`'s frame to find the dark mass at the upper right, the gate's dressing table and three rows read, the check bakes of the growth's take 5 compared, the hand-in script of take 4 read. Nothing written, nothing built. Then all of them read whole.
 - 93: the line of my memory file on slip 92 first carried "12:47 AM" and "12:44 to 12:47 AM", written before the clock was read in that call; the clock read 12:44 AM MT. Mended in the file at once.
+- 94: a line of my memory file written at 1:04 AM MT, Dec 5, first carried "1:06 AM", a guessed time, though the clock had answered 1:04 AM in the call before. Mended in the next call. No other file carried it.
