@@ -1149,6 +1149,12 @@ The eleventh four ran on `b853f12c` alone on the machine's scratch tree from 6:4
 - `look_builder`, 7:34 AM MT (data): three of the four rows stand on `agent/look`, green by its four at `9de8d1ab` and at `b4f23035`: `round-door-stone`, `gate-front-stone`, `torrent-water`; `orchid` is being laid. MEASURED by code: `main` and this branch hold none of the four; `origin/agent/look` holds the three.
 - Two lines that read against each other, named and not settled silently: `look_builder`'s line "merge either commit itself to wear them" against the push rule of every note (only `origin/main` is merged into a builder's branch) and n3000, point 3 ("each on a surface that `main` holds"). Reading taken: the lead's; nothing of `agent/look` is merged here; a name without a row throws, so each thing moves onto its row by its one line of data when a `main` that holds the row is in this tree.
 
+## The gate's stout pale roots: whose they are (Dec 5, 2026, 8:16 AM MT)
+
+- The largest gap of the gate beside S05, as seen in every pair since take 7: stout pale grey roots like straps over the top and down both sides, where S05 has warm brown twisted roots that grip the stone.
+- MEASURED by code (`public/models/gate/models.json`, `src/scenes/gate/parts.json`, the bake worktree): they are the row `gate.roots-over-the-temple-top` ("The roof tree's roots over the temple top and down both sides to the second tier"), state built, file `public/models/gate/roots-over-the-temple-top.glb`, 22,496 triangles, which wears `pale-root-bark-of-the-temple-tree`; the row names its script as `pipeline/blender/gate/build.py` on `agent/scenes-near-bake` at `65d0dec`. `agent/scenes-far-bake` holds no `pipeline/blender/gate/build.py` (its gate folder holds `stone.py`, `stone-shapes.json` and `RECIPE.md`). `giant-tree-on-the-roof-front-trunk.glb` and `thin-roots-beside-the-door.glb` wear the same row.
+- So: their colour is the look's row (n2550: the colour is the look's), and their shape is that script's. This builder has not remade them in this round; what it laid on the front is the growth over the tiers (`roots-and-moss-over-the-tiers-of-the-temple-front.glb`), the vines, the round door, the cap course and the upper corners. Named to the lead as open; nothing is settled here.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
