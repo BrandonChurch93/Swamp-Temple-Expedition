@@ -150,3 +150,56 @@ Beside the five, not counted:
   - `npm test`: Test Files 199 passed (199); Tests 2,134 passed | 1 expected fail | 2 skipped (2,137); Duration 1,699.21 s (import 295.01 s, tests 4,749.37 s).
   - `npm run determinism`: PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as checks 71 and 73.
   - `npx tsc --noEmit`: exit 0, 0 bytes.
+
+### Note n2610 (6:51 PM MT, saved at `out/work/walk-note-145.md`): place 3 mended, on a head of its own
+
+Not for a batch until the lead's word (n2610, point 2). The mend is commit `4dd6bae1`.
+
+- Point 1: all five places mailed to perform_builder in one mail at 7:04 PM MT, each with its ticks and its measure.
+- Point 3, `floorAt`'s index: left.
+- Point 4, 4c's ten: the working picks stand as words in the rows until the ruling.
+- Point 5: of the five, only place 3 is the walk's own. Places 1, 2, 4 and 5 are the performer's (place 2's words for the disc follow the walk's row `holdsWords`; the mend is named as perform's).
+- Point 6: E15's plan is not taken up.
+
+What the mend is (`src/walk/state.ts`, `presetPlace` and `besideCamera`; all read from `world/layout.json` by code). Where the first point of an area's path lies on a solid that rides in (`line_in`: the flat boat) and a camera of the area stands over that solid as it lies, the walker stands abreast of that camera, on the line through the path's point along the solid's own line. His x stays 3.1 (the deck is 1.2 m wide and the body 0.4 m: at the camera's x 2.575 he would hang 0.125 m over the deck's edge). No point or solid of the layout moves. Where an area has no such camera or no such solid he stands on the path's point as before.
+
+The move it makes. MEASURED by code over the performer's whole take, before (`8c1c5f42`) and after (`4dd6bae1`); whole list `out/work/logs/n2610/p3-move.txt`.
+
+- Every tick moves. On the boat his feet are 1.611 m further back along the boat's line, nothing to the side or in height: tick 1 `[3.100, -1.100, 73.973]` to `[3.100, -1.100, 75.584]`; tick 600 (the boat at its rest) `[3.100, -1.100, 66.000]` to `[3.100, -1.100, 67.611]`.
+- His head at tick 600 against S01's camera `[2.575, 0.488, 67.611]`: before 1.611 m ahead of it, after 0.000 m; 0.525 m to its right and 0.066 m higher, both before and after.
+- He stands on the platform (`landing.dock`) at tick 947, before 855.
+- The whole take: 38,788 to 38,868 ticks. Every state is reached later, by 77 to 188 ticks (`crossing.climb` 4,642 to 4,731; `gate.vines` 10,965 to 11,134; `roots.rears` 21,183 to 21,369; `escape.altar` 31,901 to 31,979; `escape.away` 38,130 to 38,210).
+- The play changes, and that is not wanted: events 752 to 731, cues 479 to 474, cue ids 82 to 81. The act `roots.rears:light:spider` happened 3 times and now 0 times; its cue C18 is gone from the take, C15 7 to 4; touches of `hands.light` 37 to 28, of `hands.swing` 42 to 39. C17 (4), C19 (1) and C20 (1) are as before. Steps and water by a few: F01 3 to 5, F10 12 to 10, F11 70 to 71, F12 7 to 8, F17 21 to 20. Cause STATED, not proven: the performer plays from the state he is in and meets the fight in another phase; that is `src/perform/`, where I change nothing.
+- `tools/kept-take.json` holds 38,788 ticks and the take's sum: the world's line of the five fails on this head until that file is written again. It is not my folder.
+
+Tests.
+
+- `ride.test.ts`: 4 more (abreast of the camera; carried there by the boat; five changed layouts in which he stays on the path's point; a camera moved along the boat moves him by as much). A walk that stands him on the path's point fails 7 tests (run by hand, restored).
+- `stop.test.ts`: three tests held the path's first point for the start; they hold the new place (`firstStandOf` in `testworld.ts`, worked out apart from `state.ts`).
+- A test loosened, to be judged: `moving.test.ts`, "a walker in a headset who steps into the wall is held at it". His feet were held to the last bit; from the new place they differ in the last bit (`63.724200895185945` against `...594`), a sum and its undoing. The test holds them to 12 places now.
+
+The pair, from the walker's eyes, unmarked (`npm run still -- --scene world --preset landing --frame 330`, film tier, 2720x1530, 5 min 49 s each; both stand-ins in part by their own record; `npm run compare -- --key S01`, `npm run sheet`). Files, not in git: `out/work/place3/before-landing-frame-330.png`, `after-landing-frame-330.png`; copies for mail `out/work/attach/place3-before-after.png`, `place3-before-beside-S01.png`, `place3-after-beside-S01.png`. SEEN, by eye:
+
+- Before and after: before, the mooring post with the machete and the lantern stood close before him and filled the middle of the frame, the lantern cut by the lower edge. After, the post stands further off, the lantern whole on the platform, and more of the water and the trees to the left is seen.
+- After, beside S01: the distance to the post reads like the picture's. Three gaps stay, largest first. (1) The boat is not in his frame: S01 has the bow, the thwart and the coil of rope across its lower third; he looks straight ahead (pitch +2.3 degrees) where the camera looks down (-9.0). (2) The post stands in the middle of his frame, in S01 at its right third: he stands 0.525 m to the camera's right and looks 7.6 degrees further to the right (degrees to the right of -z, MEASURED from the layout's `look_at` and the take: the camera 4.4, he 22.8 before and 12.0 after). SLIP, owned: my mail of 7:30 PM MT said "16 degrees further to the left"; I had set two measures with unlike signs side by side. (3) The platform runs off to the right of his frame, in S01 the boardwalk runs up and away to the left of the post; that is the scene's and the layout's.
+
+The four, alone, on `e6deb160` (check 75): RED. MEASURED, 7:31:03 to 8:04:06 PM MT, nothing edited and nothing run beside it; logs `out/work/logs/check75/`.
+
+- `npm run build`: exit 0.
+- `npm test`: exit 1. Test Files 6 failed | 193 passed (199); Tests 12 failed | 2,126 passed | 1 expected fail | 2 skipped (2,141); Duration 1,915.68 s.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as check 74 (that line draws the stand-in take, not the performer's).
+- `npx tsc --noEmit`: exit 0, 0 bytes.
+- Every file under `src/walk/` passes. The 12 reds, none in my folder, none mended by me:
+  1. `src/scenes/landing/landing.test.ts`, "stands the walker in the boat at the height the layout gives": it holds his feet to the path's first point (expected 67.611 to be close to 66). MEASURED by reading its line 48.
+  2. `tests/core/world-run.test.ts`, "says a preset is built where the walker stands on a floor that moves": the test lays a raft of its own, 2 m wide, at the path's first point; he stands 1.611 m from it now, so the walk says no floor is under him. MEASURED by reading the test.
+  3. to 9. `src/hands/messages.test.ts`, 7 tests (one of the words that tell him to take a thing, six of the words at the shut way): the first says "tick 1: he walks on: expected 0 to be greater than 0", the others follow (no line placed, an empty list). STATED, not read through: their scripts walk him from the start.
+  10. `tests/hands/reading.test.mjs`, "stand whole in the frame": "dropped-dropped, looking at lantern.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+  11. `tests/core/page.test.mjs`, "an emulator run: the greys of the stand-ins in a session are the flat view's": "start: 92,101,92 fills 20769 pixels of an eye and is no colour of the flat view". Not the autopilot test and not a red by time: his eyes at the start see another part of the landing.
+  12. `src/perform/whole.test.ts`, "moves without a fault of the motion watch at any tick of the whole take": "tick 7027: the head is frozen". The take that follows from the new place has a fault of its own.
+- So the last green head of the walk is `8c1c5f42` (check 74). `e6deb160` stays a head of its own, as the lead ordered, and is not for a batch.
+
+Asks, n2610.
+
+1. `e6deb160` is red by 12 tests of four other folders that hold the old place, and its take loses the lantern's act in the fight. Take the mend back on `agent/walk` (a revert, the commit stays in the history), or leave the head for the others to follow?
+2. The loosened test in `moving.test.ts`: keep, or change the step in its place?
+3. `tools/kept-take.json`: who writes it again if this head is to go in?
