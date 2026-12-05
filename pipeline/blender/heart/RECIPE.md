@@ -78,3 +78,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `stone.wallRings` and the seven rows of `stone.faces` written from it), on the branch `agent/scenes-far-bake` at `7cc82c7e`. Run as the stone is run; every file but the seven runs' comes out the same bytes.
 - Runs 5 to 11 (`world/layout.json`: the runs behind the tree): one relief each, six rings of 0.14 m pitch, 0.04 m deep, about the run's middle and 1.75 m over the paving, on the face toward the chamber's middle.
+
+## The fallen leaves on the paving, take 1, and the wall's rings, take 2 (Dec 4, 2026, 6:30 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `litter`, and `stone.wallRings` with the seven rows of `stone.faces` written from it), on the branch `agent/scenes-far-bake` at `8bd6c4d2`. Run as the stone is run; every file but the three floors' and the seven runs' comes out the same bytes.
+- Leaves and twigs: the hall's `build_litter`, on this unit's three floors, with `notUnder` and `within` of the shapes file (none under a thing that stands on the floor, none beyond the round of the wall). They lie in the floors' own files, in the surface `leaf-litter`.
+- Rings: five of 0.17 m pitch, 0.075 m deep.

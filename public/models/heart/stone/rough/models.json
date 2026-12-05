@@ -18,11 +18,12 @@
    "part": "heart.chamber-paving",
    "file": "chamber-paving.glb",
    "materials": [
+    "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 11435,
-   "bytes": 702544,
-   "sha256": "1c3175f8873ffa89ff4f92af2ca7af1e52ad85df55fa56c0023703996fc38d0b"
+   "triangles": 21287,
+   "bytes": 1436940,
+   "sha256": "41881e5926a57ae893e38ac67c072ed874d3b933d16b267c58f3df16ad7ce8ac"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -40,9 +41,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6529,
-   "bytes": 319644,
-   "sha256": "54ef523e1ac2da599054c847d78e68e19987bca0f277aa97ee3114a6f44500bb"
+   "triangles": 6567,
+   "bytes": 321272,
+   "sha256": "cf54ac551d06cb65636ebc936b8e31ea6e08d3b4a4e3245f934efc41c997a6f3"
   },
   {
    "part": "heart.chamber-wall-run-11",
@@ -50,9 +51,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6771,
-   "bytes": 327368,
-   "sha256": "2f9b2470a242dd159297be7526a45a81981287561a7f4e6ce38b43d5875bca30"
+   "triangles": 6827,
+   "bytes": 329776,
+   "sha256": "ecc87ac758f588e57c890dd54b33d1a62a55b50aeca98e26ae510228fe744d63"
   },
   {
    "part": "heart.chamber-wall-run-12",
@@ -130,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6896,
-   "bytes": 338976,
-   "sha256": "586846a409ff9203f1efdae87451e6fe083d4eb49361dcb697010bd2da28dfe3"
+   "triangles": 6958,
+   "bytes": 341588,
+   "sha256": "7853ad25474b4eb31ac0ce5751a22d5f220c77d9b50175a0696d4d8719e92148"
   },
   {
    "part": "heart.chamber-wall-run-6",
@@ -140,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6225,
-   "bytes": 299336,
-   "sha256": "aa8db64e9aeb67768f8569537189ae436b06fe4fefe3ceaee89e4dc82612ec0e"
+   "triangles": 6293,
+   "bytes": 302152,
+   "sha256": "a00dc79efedb76f2c6717d9a7d4e08614ad2f012a814b8013009e2f8bebcfc11"
   },
   {
    "part": "heart.chamber-wall-run-7",
@@ -150,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6845,
-   "bytes": 337384,
-   "sha256": "b7bb7beb70637350f3ad4d0bd5e5599bf57a9cfca1c975b5856546832870c19b"
+   "triangles": 6919,
+   "bytes": 340572,
+   "sha256": "591b2a9818b6d364ca869ef5280c6333b2ca663812b2c1fda4101a943fb3cccc"
   },
   {
    "part": "heart.chamber-wall-run-8",
@@ -160,9 +161,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6785,
-   "bytes": 328852,
-   "sha256": "3f8ca8880f158e814c177f145e33d6c27607f2062fd2d2d30e12b80d715d5451"
+   "triangles": 6871,
+   "bytes": 332448,
+   "sha256": "b4c435c8ad12d83df47078e6ad6eceb490933eadfb583f92d0814de53e4c02e8"
   },
   {
    "part": "heart.chamber-wall-run-9",
@@ -170,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6918,
-   "bytes": 336704,
-   "sha256": "49d2be10704b9dcb62d6220baa05c6426f50393ce967c002fd5dcce72804c961"
+   "triangles": 6992,
+   "bytes": 339724,
+   "sha256": "2fa837149ffb3f61f812639c909a2e6b75d778e3aef1f5a6ea4a405f5eca49a8"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -228,11 +229,12 @@
    "part": "heart.passage-landing",
    "file": "passage-landing.glb",
    "materials": [
+    "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 240,
-   "bytes": 15152,
-   "sha256": "3387c303727857962836efb7e13aacc4df3f1f949cb7e33a0b99c3e4c9896710"
+   "triangles": 332,
+   "bytes": 23884,
+   "sha256": "88002af4ee3bf4c04497e880776b688ca712021b633fb8dab3318b343266adff"
   },
   {
    "part": "heart.passage-roof",
@@ -358,11 +360,12 @@
    "part": "heart.stepping-slabs-in-front-of-the-altar",
    "file": "stepping-slabs-in-front-of-the-altar.glb",
    "materials": [
+    "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 207,
-   "bytes": 14380,
-   "sha256": "cd888fd08c330d24f79f5f4ba1012ed525b3a7c893540c1849a5c1029416047d"
+   "triangles": 827,
+   "bytes": 63624,
+   "sha256": "38ba5f0b0f8b2a12b679a03c2d63c2a12a744fa5d6dc2269d03ba39cfd8dda82"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -377,7 +380,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 94891,
+ "triangles": 105913,
  "dressing": [
   {
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
@@ -404,6 +407,14 @@
   "blocks": 598,
   "leftOpen": [],
   "paving": 185,
+  "litter": {
+   "pieces": 1537,
+   "leavesAtTheFeet": 0,
+   "twigs": 142,
+   "heaps": 0,
+   "leavesInHeaps": 0,
+   "feet": []
+  },
   "tree": {
    "sides": 28,
    "flareRings": 7,
