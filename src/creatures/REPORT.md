@@ -1,6 +1,36 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:42 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:00 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 11:00 PM MT: the escape's two drawn lower (built, not committed: its key is not named yet); a darker hide and round knees as working takes on the bake branch
+
+- Branch `agent/creatures`. The head offered stays `9cca33afdf9a28dd02a68fe90a42a649c451ce64` (the spider's fur; green by its four, 10:15 to 10:42 PM MT; mailed to the lead and to `tools_builder` at 10:42 PM MT). This entry is a text commit; the four did not run on it.
+
+### The escape's two, drawn lower (note n2710, point 4)
+
+- BUILT AND NOT COMMITTED. The lowering needs one new number, `creatures.alligator.build.escapeDrawnDownM` (0.02), and no note of the lead names that key. The commit was stopped for that, rightly: a config key only where a note of the lead names it. The seven files lie as a patch under `out/work/creatures/next/escdown/` (git-ignored); the tree was put back. Asked of the lead at 10:42 and 10:49 PM MT.
+- What the patch is: each of the two of the escape is drawn 0.02 m lower than it floats, at its rest and as it makes off, in the pose alone (`drawnDeepM` in `src/creatures/alligator/rig.ts`, read by `skin.ts`). The state keeps `escapeRestUpM` 0.04, so no tick of a take moves (STATED; the test of the whole take's sum is written and has not run). It loses the number by the share of its float it has lost as it goes under.
+- MEASURED 10:44 PM MT on the patched tree by the new test in `tests/creatures/alligator-model.test.ts`: at its rest 783 of the file's 13,614 points stand over the water (430 of the head, 353 behind it), the highest 72 mm; at the float itself 1,663 and 139 mm; with the float at 0, 180. tsc exit 0; near tests 12 files, 87 tests pass, 183 s; the new test red once on a copy whose `drawnDeepM` leaves the number out.
+- The pairs (film tier, tick 38120, scratch, unmarked, copies under `out/work/creatures/sent/`):
+  - `alligator-big-making-off-at-the-escape-drawn-0.02-lower-take-4-tick-38120-film-eyes-raised-beside-S14.jpg`. Seen: the big one near, from above and behind, between cypress knees: the top of its head with the two eye bumps and a ridge of dark plates along the back over the water; the rest of the body pale through the clear water. Differs: picture 14 has small dark low shapes with bright eyes and a wake, on open water. Next: the tone (below); the eyes and the wake are the look's.
+  - `alligator-second-making-off-at-the-escape-drawn-0.02-lower-take-4-tick-38120-film-walkers-eyes-turned-beside-S14.jpg`. Seen: the second one far off behind roots, a low dark line with small bumps. Differs: picture 14 has it on open water with eyes and a wake. Next: nothing of its height.
+
+### A darker hide (note n2710, point 4: "lower and darken"), a working take, off the rig
+
+- Bake branch `agent/creatures-bake` `0c5f9986`: `hide.paleLift01` 1.2 to 0.6, the tail's 1.7 to 0.85, the head's 1.4 to 0.7. Baked 10:50 PM MT: 1,338,092 bytes, sha256 `ca6b6cde...`.
+- MEASURED in a scratch tree, the same two frames with the lighter and the darker file (both with the lowering): the big one's frame differs by more than 6 in 2,122 of 921,600 pixels, mean there 44.6 to 41.6; the second's in 78 pixels, 49.4 to 46.6. So the file's pale rise is not what makes the body read pale through the water. STATED: what lifts it is on the look's side (its tint of the hide's sheet, and how the water shows what lies under it); named to the lead, nothing changed there.
+- Pairs: `alligator-big-making-off-at-the-escape-darker-hide-drawn-0.02-lower-take-5-scratch-tick-38120-film-eyes-raised-beside-S14.jpg` and `alligator-second-...-take-5-scratch-...-beside-S14.jpg`. Seen: as take 4, a shade darker. Differs: as take 4. Next: with the look, the tone under the water.
+
+### Round knees on the fur (note n2680, point 5), a working take, off the rig
+
+- Bake branch `agent/creatures-bake` `af7639ee`: `legs.kneeRound01` 1.0: within the band at a joint the skin runs through the joint on a curve; the bones and the joints stand where they stood. Baked 10:55 PM MT: 4,974,796 bytes, 64,287 points, 54,572 triangles, 14,620 hairs, lowest point 0.006 m under the floor.
+- Pairs: `spider-round-knees-on-the-fur-take-1-clay-beside-T-E.jpg` and, drawn in the fight in a scratch tree (film tier, tick 512), `spider-round-knees-on-the-fur-take-1-scratch-in-the-fight-tick-512-film-beside-S08.jpg` and `...-beside-T-E.jpg`. Seen: the legs bend in arcs at the knees; reared in the fight, the fore body low and cut by the frame's foot, the legs raised wide, hairs all round, orange-brown. Differs: T-E's legs taper and wear a dense dark shag; S08's animal stands tall, whole and dark with a lit rim. Next: the legs' taper toward the foot, then a denser, softer coat.
+
+### The three largest gaps (STATED)
+
+1. The spider: bristled, not yet furred as T-E is; orange where T-E and S08 are dark; legs as even tubes.
+2. The escape's two: the body pale through the water, no lit eyes, no wake.
+3. The alligator at the landing: small near the frame's edge, with no wake.
 
 ## 10:42 PM MT: the spider's fur in the skin, on the thicker legs and the leg lengths 3.0 / 0.9 / 0.85, laid as one head (note n2710, points 1 to 3)
 
