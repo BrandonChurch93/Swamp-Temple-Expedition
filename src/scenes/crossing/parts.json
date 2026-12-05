@@ -134,7 +134,9 @@
           "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
           "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
           "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
+          "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.mound.glb",
           "public/models/causeway/models.json",
+          "pipeline/blender/causeway/sample/mound.py",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/crossing/draw.ts"
         ],
