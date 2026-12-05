@@ -7,7 +7,7 @@ import type {
 } from './contract.ts';
 import { ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
-import type { WalkSources } from './sources.ts';
+import type { LayoutSolid, WalkSources } from './sources.ts';
 import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
 import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
@@ -295,10 +295,42 @@ function inWorld(pose: Pose, rig: WalkerPart['rig']): Pose {
   return { p: [rig.p[0] + x, rig.p[1] + pose.p[1], rig.p[2] + z], q: quatTimes(quatOfYaw(rig.yawDeg), pose.q) };
 }
 
-/** The moving shapes and waters of every system, as they stand in a state. */
+/** What each system's `moving` gave of a slot at a tick, kept by the world, the system and the slot. */
+const movingKept = new WeakMap<World, Map<string, WeakMap<object, { tick: number; moving: Moving }>>>();
+
+/**
+ * The moving shapes and waters of every system, as they stand in a state. A system's `moving` is given its own
+ * slot, the tick and the world, and nothing else: what it gave of a slot at a tick is kept by that slot and handed
+ * again where the same slot is asked of at the same tick in the same world (the step asks of a state as the one
+ * before and as the one after; the rooms, the performer and the lists ask of the same state again). A slot that is
+ * no object is asked of each time. What is handed back is read and not written.
+ */
 export function movingOf(world: World, state: WorldState): { system: string; moving: Moving }[] {
   const out: { system: string; moving: Moving }[] = [];
-  for (const s of world.systems) if (s.moving) out.push({ system: s.name, moving: s.moving(state.slots[s.name], state.tick, world) });
+  let bySystem = movingKept.get(world);
+  if (!bySystem) {
+    bySystem = new Map();
+    movingKept.set(world, bySystem);
+  }
+  for (const s of world.systems) {
+    if (!s.moving) continue;
+    const slot: unknown = state.slots[s.name];
+    if (typeof slot !== 'object' || slot === null) {
+      out.push({ system: s.name, moving: s.moving(state.slots[s.name], state.tick, world) });
+      continue;
+    }
+    let bySlot = bySystem.get(s.name);
+    if (!bySlot) {
+      bySlot = new WeakMap();
+      bySystem.set(s.name, bySlot);
+    }
+    let kept = bySlot.get(slot);
+    if (!kept || kept.tick !== state.tick) {
+      kept = { tick: state.tick, moving: s.moving(state.slots[s.name], state.tick, world) };
+      bySlot.set(slot, kept);
+    }
+    out.push({ system: s.name, moving: kept.moving });
+  }
   return out;
 }
 
@@ -401,15 +433,48 @@ export function tableAt(world: World, seed: number, preset: string): Walker {
 
 /**
  * Where a preset places the walker: the first point of the path of the preset's unit, or of the route, facing
- * along it. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop: it is
+ * along it; on a thing that rides in, beside the camera that stands over it (besideCamera), facing the path's next point. Where the state the preset makes names a stop of its own (types.ts, StateRow.stop), that stop: it is
  * a stop of the path of the preset's own unit, and holds nowhere else. A preset that names no unit, or a unit
  * whose area has no path, stands at the route's first point whatever the stop.
  */
 export function presetPlace(sources: WalkSources, preset: string, stop = 0): { p: Vec3; yawDeg: number } {
   const { area, at } = presetArea(sources, preset, stop);
-  const p = area?.path[at].p ?? [0, 0, 0];
+  const on = area?.path[at].p ?? [0, 0, 0];
+  const p = (area && besideCamera(area, on)) ?? on;
   const next = area?.path[at + 1]?.p;
   return { p: [p[0], p[1], p[2]], yawDeg: next ? headingOf(next[0] - p[0], next[2] - p[2]) : 0 };
+}
+
+/** A solid of the layout as it lies, seen from above. */
+const liesAs = (s: LayoutSolid & { size: number[] }): Shape => ({ kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 });
+
+/**
+ * Where a point of a path lies in a solid that rides in (`line_in` of world/layout.json: the flat boat of the
+ * landing) and the camera of a picture of that area stands over the same solid as it lies at its rest: the walker
+ * stands where that camera stands along the solid's line, and on the line through the path's point, which is kept
+ * from side to side (the boat's deck is narrow, and the path's point is its middle). So his eyes are beside the
+ * picture's camera when the boat lies at its rest, and not ahead of it (the lead's note n2610 of Dec 4, 2026,
+ * 6:51 PM MT, point 2: the layout's own point 0 of the landing lies ahead of its camera). No point of the layout
+ * moves: the path's point stays the first he walks to. Null where no such solid or no such camera is there, or
+ * where the place would lie off the solid: he stands on the path's point as before.
+ */
+function besideCamera(area: WalkSources['layout']['areas'][number], on: readonly number[]): Vec3 | null {
+  for (const s of area.solids) {
+    const line = s.line_in;
+    if (!s.moves || !line || line.length < 2 || !s.size) continue;
+    const lies = liesAs({ ...s, size: s.size });
+    if (!inside(lies, on[0], on[2])) continue;
+    const camera = (area.cameras ?? []).find((c) => inside(lies, c.p[0], c.p[2]));
+    if (!camera) return null;
+    const [start, end] = [line[0], line[line.length - 1]];
+    const length = Math.hypot(end[0] - start[0], end[2] - start[2]);
+    if (!(length > 0)) return null;
+    const [dx, dz] = [(end[0] - start[0]) / length, (end[2] - start[2]) / length];
+    const along = (camera.p[0] - on[0]) * dx + (camera.p[2] - on[2]) * dz;
+    const at: Vec3 = [on[0] + dx * along, on[1], on[2] + dz * along];
+    return inside(lies, at[0], at[2]) ? at : null;
+  }
+  return null;
 }
 
 /** The area whose path a preset's place is a point of, and which point (presetPlace). */
@@ -433,8 +498,7 @@ export function rideIn(sources: WalkSources, preset: string, stop = 0): { from: 
   for (const s of area?.solids ?? []) {
     const line = s.line_in;
     if (!s.moves || !line || line.length < 2 || !s.size) continue;
-    const lies: Shape = { kind: 'box', centre: [s.centre[0], s.centre[1], s.centre[2]], size: [s.size[0], s.size[1], s.size[2]], turnYDeg: s.turn_y_deg ?? 0 };
-    if (!inside(lies, p[0], p[2])) continue;
+    if (!inside(liesAs({ ...s, size: s.size }), p[0], p[2])) continue;
     const [start, end] = [line[0], line[line.length - 1]];
     return { from: [p[0] + start[0] - end[0], p[1], p[2] + start[2] - end[2]], to: [p[0], p[1], p[2]] };
   }

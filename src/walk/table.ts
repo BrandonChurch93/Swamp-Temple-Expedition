@@ -52,6 +52,13 @@ export function timesOf(config: WalkSources['config'], strict = false): ConfigTi
   return out;
 }
 
+// Where the cue list of addendum 006 reads two ways and no ruling has come yet, a row carries the walk's working pick
+// and says so in these words (the lead's notes n2590 and n2600 of Dec 4, 2026, 5:14 and 5:20 PM MT): words of rows
+// only. No row's cue, state or time goes by a pick, so no tick of a take moves with one.
+const PICK_UNTIL = 'until the ruling on the cue list of kit/addenda/006-a-status-and-its-turn-cue-list.md';
+export const WORKING_PICK = `a working pick, ${PICK_UNTIL}`;
+export const WORKING_PICKS = `working picks, ${PICK_UNTIL}`;
+
 export function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }
@@ -381,6 +388,19 @@ export class AreaBuilder {
     return { unit: this.rows.unit, startBoatM: keys.startBoatM, boatSpeedMps, speedsMps: [solids[0].line!, solids[0].line_2!].map((line) => (lineLengthM(line) / keys.runBoatM) * boatSpeedMps) };
   }
 
+  /**
+   * The walk's timetable of the landing's arrival (./arrival.ts) as the config and the layout have it, for the
+   * words of its beat: the seconds of `walk.build.arrival`, and the length of the one `line_before` of the area's
+   * solids that move. The timetable itself reads the same key and the same line, and fails where either is wrong.
+   */
+  arrivalTold(): { lengthM: number; crossSeconds: number; underSeconds: number; hiddenSeconds: number; upSeconds: number } {
+    const keys = this.t.src.config.walk.build.arrival;
+    if (keys === undefined) return fail('the config has no `walk.build.arrival`.');
+    const solids = this.layoutArea.solids.filter((x) => x.moves && x.line_before !== undefined);
+    if (solids.length !== 1) return fail(`${solids.length} solids of area ${this.rows.area} move and have a \`line_before\` in world/layout.json; the animal of the arrival is the one.`);
+    return { lengthM: lineLengthM(solids[0].line_before!), crossSeconds: keys.crossSeconds, underSeconds: keys.underSeconds, hiddenSeconds: keys.hiddenSeconds, upSeconds: keys.upSeconds };
+  }
+
   private pushBeat(row: BeatRow): BeatRow {
     this.rows.beats.push(row);
     return row;
@@ -569,7 +589,39 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
 
 /** Every row of one kind, in route order. */
 export const allStates = (t: WalkTable) => t.areas.flatMap((a) => a.states);
-export const allActs = (t: WalkTable) => t.areas.flatMap((a) => a.acts);
+
+/** The acts of a table laid end to end, kept by the table. */
+const actsKept = new WeakMap<WalkTable, ActRow[]>();
+
+/**
+ * Every act of a table, in route order. The step of the world and the folders ask for it many times a tick: it is
+ * laid end to end once for a table and kept, and laid again where a row of an area's list is no longer the row
+ * that was kept in its place (a test that pushes a row onto a copy, hands an area a new list, takes a row out or
+ * puts another in its place): every row is looked at, each time, and no list is made where none changed. What is
+ * handed back is read and not written.
+ */
+export function allActs(t: WalkTable): ActRow[] {
+  const kept = actsKept.get(t);
+  if (kept) {
+    let n = 0;
+    let same = true;
+    for (const a of t.areas) {
+      const acts = a.acts;
+      for (let i = 0; i < acts.length; i += 1) {
+        if (kept[n] !== acts[i]) {
+          same = false;
+          break;
+        }
+        n += 1;
+      }
+      if (!same) break;
+    }
+    if (same && n === kept.length) return kept;
+  }
+  const all = t.areas.flatMap((a) => a.acts);
+  actsKept.set(t, all);
+  return all;
+}
 export const allMechanisms = (t: WalkTable) => t.areas.flatMap((a) => a.mechanisms);
 export const allSetBacks = (t: WalkTable) => t.areas.flatMap((a) => a.setBacks);
 export const allMessages = (t: WalkTable) => t.areas.flatMap((a) => a.messages);
