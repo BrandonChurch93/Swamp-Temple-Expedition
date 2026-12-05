@@ -878,6 +878,17 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - This head has no four: the four run on `6cf63fa7`.
 - STATED: nothing here is judged.
 
+## The heart: the pier's roots, take 7 (n2810, point 1; after the pair of take 6 beside S12; Dec 5, 2026, 2:22 AM MT)
+
+- Why: in the pair of take 6 beside S12, seen at 2:11 AM MT, no root showed on the paving at the pier's foot, where S12's run out over it. MEASURED by code in take 6's file: the roots did lie on the paving, up to 1.09 m from the pier (1,211 points lower than 0.15 m over the paving and farther than 0.5 m from the pier), but thin there, with their middle 0.6 of their thickness over the stone: the dry leaves covered them.
+- What changed, shapes only (`claspRoots`, with the `take7Note`), the script is not changed: `sunk01` 0.95 (0.6), `tip01` 0.4 (0.25), `groundM` 1.0 to 2.4 (0.4 to 1.5), `fingers.lengthM` 0.8 to 2.0 (0.4 to 1.4), `fingers.radius01` 0.6 (0.45), `fingers.tip01` 0.35 (0.3), `strands.groundM` 0.9 to 2.0 (0.5 to 1.5), `strands.tip01` 0.35 (0.25). Bake `e01a599c` on `agent/scenes-far-bake`.
+- MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 9,072 triangles (8,480 before), 395,804 bytes (371,532), sha256 `a038d642ba64b69bb81b4cbaa1db5ca9be3af2fedfd22d36c4a993103a4c3b61`; the smaller set 1,680 (1,592), 94,628 bytes; 5 roots, 4 strands, 13 thin ends, the longest 5.49 m (4.73). By code in the new file: 1,575 points lie low on the paving farther than 0.5 m from the pier and 352 farther than 1.0 m (60 in take 6), the farthest 1.76 m; the highest point of a root on the paving stands 0.09 m over it. 3 of 6,066 points lie more than 1 cm inside a solid (the pier), the deepest 0.012 m. The heart's full set 352,218 triangles, the smaller 153,128. Two bakes one after another gave the same bytes for all 82 files of both sets; every other file keeps its bytes.
+- MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68).
+- The row's word is as it was: stand-in, naming its file.
+- PAIR-PENDING-PIER7: the pair at `heart.test` beside S12 is not drawn yet (the four run on `6cf63fa7`; no still while they run).
+- This head has no four.
+- STATED: nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -928,3 +939,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 99: the line of slip 98 first carried "by 1:51 AM MT", a time I wrote without the clock; the clock had answered 1:50 AM MT when the reading ended. Mended in the next call; no other file carried it.
 - 100: after a memory cut shortly before 1:59 AM MT, Dec 5, one call stands after the summary before my reading of the notes, the brief, both mails and my memory file: a poll of the wait on the four of 514174ea, which answered that it still ran. Nothing written, nothing built. Then all of them read whole.
 - 101: after a memory cut of about 2:12 AM MT, Dec 5, about nine calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: a line into my memory file, the gate's knot keys, the script's `tube` and the hung vines' shapes read, the gate front's solids read by code from `world/layout.json`, the shapes of this take written on the bake branch's tree, its bakes started, a hand-in script read. Then all of them were read whole (by 2:14 AM MT by the clock).
+- 102: after a memory cut of about 2:17 AM MT, Dec 5, five calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the section above on the gate's take 9, the hung vines' take 5 and the pier's flutes written with slip 101; `tsc`; the commit, the merge of `main` and the pushes of both branches; a line into my memory file; a waiter for the stills written and started and the heart's `claspRoots` shapes read. Then all of them were read whole (by 2:19 AM MT by the clock).
