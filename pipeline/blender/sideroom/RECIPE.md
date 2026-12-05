@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 18,092 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 18,588 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 17's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 18's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -273,3 +273,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The chest (`things.skeleton.body.cage`): the jacket's faces over the chest are left out (the body has 24 sides now, so that the opening is 45 degrees to each side); inside lie a dark bowl (the look's blue mask shuts its skin), the bones of the back, ten ribs to each side that fall as they go round, the lowest ending free, and the breastbone. The jacket's turned-back fronts and pockets stand further round (`body.front`). The ribs, the breastbone and the dark of `things.skeleton.face` are no longer built.
 - He leaves his box as in take 16 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM`). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 48,964 triangles and 2,571,636 bytes, the smaller set 27,067 triangles and 1,645,952 bytes.
+
+## Take 18 (Dec 5, 2026, 4:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `4254f259`; the same command as take 1.
+- For gap 2 of the still of take 17 beside S11 (`he sits side on to the judged view, where S11 has him turned to the viewer with his chest open toward it`).
+- The skeleton (`things.skeleton.body.twistDeg`; joints shoulderL, shoulderR, elbowL, elbowR; see `take18Note`): the chest is turned about the trunk's own line toward the passage, the shoulders and the elbows go round with it. He stays seated against the left wall with his legs toward -z, as the lead's note n2700 has him.
+- His hands (`things.skeleton.hand`, see its `note`): from each wrist the bones of the palm spread, on each a finger of three bones curled toward the floor, a knob at each joint, the first the thumb; the four pins of `fingers` are not built while that key stands.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 49,460 triangles and 2,605,916 bytes, the smaller set 27,553 triangles and 1,680,396 bytes.

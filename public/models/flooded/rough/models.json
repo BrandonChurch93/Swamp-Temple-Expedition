@@ -41,8 +41,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 556,
-   "bytes": 23880,
-   "sha256": "05d7041c6a3aa11f870d0dd6e5773ae63a17e7e27f76843f02a2a7492ff7d700"
+   "bytes": 24052,
+   "sha256": "5700cb8fb554f977db6df1b7f11984729e8dec41be94da04ce18f2513bc7ca25"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -51,8 +51,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 752,
-   "bytes": 30268,
-   "sha256": "931321591f44c5a46bb55f3ef891ebfa7cc9bfdc1948a304b79abc99940e1e99"
+   "bytes": 32116,
+   "sha256": "ca8f796fd7382eda23a4b8f405335ea65627a89389d46bba3c9884456b16739f"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
