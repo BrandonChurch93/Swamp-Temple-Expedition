@@ -640,3 +640,7 @@ Still open: the amount of moss on the rest of each head (a share for the face al
 Shown once that it fails on a broken copy: with take 9's four files in the place of take 10's the test is red, "the face carries moss 0.238 by area: the data keeps the faces pale, 0.12 at most." (the left head's preview file); with take 10's files back, 8 of 8 of the file and 64 of 64 of the sample's six files pass, `tsc` 0. Inside the test itself: a face with twice the moss, one with half, and a file read with an angle that leaves no face.
 
 The four has not run on the head that holds this test.
+
+### The four on `346633fb` (written 5:03 AM MT, Dec 5)
+
+The four on `346633fbebf56d7d974aee83dcb0a7d1043201d2` (take 10 with the test of the pale faces), alone on the machine, clean tree, 4:29:39 to 5:02:32 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2175 tests passed (one more than on `f0377e49`: the new one), 1 expected fail, 2 skipped, 1913.14 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as before. The line above is closed by this. The head held `main` as it stood when the four began (`5d7d5179`); while it ran `main` moved on to `74d5a801`, in `kit/PROGRESS.md` and `kit/CLOCK.json` only (MEASURED by git). This section came after that head; the four has not run on it.
