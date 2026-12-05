@@ -20,7 +20,7 @@ import { bake, dressingOf, handedIn, handedInBy, stoneOf, type Made } from './st
 import { UNIT } from './system.ts';
 import rows from './parts.json';
 
-interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
+interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number; moves?: boolean }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 const config = json<{ repo: { hostedFileMaxMb: number }; look: { file: string }; walk: { bodyWidthM: number }; units: Record<string, { build: { stone: { models: string; files: Record<string, string>; proudM: number } } }> }>('config', 'showcase.json');
 const stone = config.units[UNIT].build.stone;
@@ -144,7 +144,7 @@ describe('the made stone of the heart', () => {
     expect(boxFaults({ ...a, part: `${a.part}-of-no-thing` }, b.min, b.max, stone.proudM)).not.toEqual([]);
   });
 
-  it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose, and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in', () => {
+  it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away (the roots cut from round the idol) is not drawn; a made file whose row of parts.json does not name it is not handed in', () => {
     expect(handedIn.length).toBe(bake.parts.length);
     const modelsAt = (downM: number): BuiltModel[] => handedIn.map((row) => stoneOf(sources, row.part, downM)!);
     const models = modelsAt(0);
@@ -152,14 +152,21 @@ describe('the made stone of the heart', () => {
     const states = wayStates();
     expect(states.length).toBeGreaterThan(1);
     const byPart = (a: BuiltModel, b: BuiltModel): number => a.part.localeCompare(b.part);
+    const taken = new Set<string>();
     for (const state of states) {
       const at = stateIn(UNIT, state);
       const downM = (at.slots[UNIT] as { sink?: { downM: number } } | undefined)?.sink?.downM ?? 0;
       const list = drawn(UNIT, at);
       const files = new Set(models.map((m) => m.file));
-      expect(modelsOf(list).filter((m) => files.has(m.file)).sort(byPart), state).toEqual(modelsAt(downM).sort(byPart));
+      // What the state has taken away is read from the state's own slot, not from what is drawn.
+      const gone = (at.slots[UNIT] as { gone?: string[] } | undefined)?.gone ?? [];
+      for (const part of gone) if (models.some((m) => m.part === part)) taken.add(part);
+      expect(modelsOf(list).filter((m) => files.has(m.file)).sort(byPart), state).toEqual(modelsAt(downM).filter((m) => !gone.includes(m.part)).sort(byPart));
       expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part), state).toEqual([]);
     }
+    // The route takes a made thing away at some state, so that the line above is held to something.
+    expect([...taken].sort()).toEqual(handedIn.map((row) => row.part).filter((part) => solidOfPart(part)?.moves === true).sort());
+    expect(taken.size).toBeGreaterThan(0);
     expect(stoneOf(sources, `${handedIn[0].part}-of-no-thing`)).toBeUndefined();
     expect(stoneOf(sources, handedIn[0].part, 1)?.pose.p).toEqual([0, -1, 0]);
     for (const m of models) {

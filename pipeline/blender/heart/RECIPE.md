@@ -67,3 +67,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The crown's file comes out the same bytes as before (sha256 `ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce`, MEASURED). The page draws it from this take on (`src/scenes/heart/crown.ts`), through `units.heart.build.models`.
 - The low boughs are dressing: one file, `low-boughs-of-the-giant-tree-with-their-leaves.glb` (36,579 triangles, 2,796,756 bytes, sha256 `541b114d4a0cbb3d1c8bec511fafd0ba839002dcd43a54332ebe771470a96af6`), in the crown's folder and table (and under the table's `dressing`): 12 limbs all round the trunk, 48 sprays, 9,432 small flat leaf pieces with both faces, 187 hanging twigs. No point of it lies under y 1.65 (the round floor, `walk.eyeHeightM` and the shapes' `overEyeM`), and none outside the area's bounds.
 - No smaller set of these two files is written: the config names no key for one.
+
+## The roots round the idol, a first built pass (Dec 4, 2026, 6:09 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree.clasp`), on the branch `agent/scenes-far-bake` at `a88bd218`; `build_tree` of `pipeline/blender/roots/build.py`. Run as the stone is run; every other file of the stone comes out the same bytes.
+- One file, `roots-round-the-idol.glb` (3,936 triangles, 185,084 bytes, sha256 `57c3ac3700f78630dd461552d8269228504ba56c1dbca7f2251002a7d5bb528c`), under the layout's own thing "Roots round the idol" and inside its box: four roots that grip across the box and 15 hair roots that hang from its top. Drawn through `units.heart.build.stone` in the place of the thing's stand-in, so it is gone when the state has the roots cut.
+- Not made yet: the short lengths that part at the cut, and the cut pieces that fall (`kit/03-METHOD.md`, The hands and the tools).

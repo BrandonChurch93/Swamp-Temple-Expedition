@@ -285,6 +285,16 @@
    "sha256": "737dbd33f679c33b4cfd1a5ca1493443fe7ec5b21b08b008f9f8fe6c4be3a8d3"
   },
   {
+   "part": "heart.roots-round-the-idol",
+   "file": "roots-round-the-idol.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 3040,
+   "bytes": 152824,
+   "sha256": "d6cfe3ba06c5d0803a1a98c677f21cfadd12988b26060a3b43b683c20f57074b"
+  },
+  {
    "part": "heart.step-up-to-the-heart-1",
    "file": "step-up-to-the-heart-1.glb",
    "materials": [
@@ -367,7 +377,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 56755,
+ "triangles": 59795,
  "dressing": [
   {
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
@@ -399,6 +409,10 @@
    "flareRings": 7,
    "trunkRings": 38,
    "lying": 3,
+   "clasp": {
+    "grips": 4,
+    "hairs": 15
+   },
    "roots": {
     "thick": 26,
     "thin": 36,
