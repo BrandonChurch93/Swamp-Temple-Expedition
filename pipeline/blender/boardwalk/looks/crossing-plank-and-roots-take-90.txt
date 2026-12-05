@@ -1,0 +1,12 @@
+The crossing's sunken plank and pale roots, take 90, two pairs, unmarked.
+Written Dec 5, 2026, 3:59 AM MT (clock). Nothing here is called finished: his eye judges.
+Take 90 changes one thing over take 79: under the water the bake's mark of a deep skin goes out within 0.06 m (underWater.waterline.underM); before, every point under the water carried it. The shapes and their heights over the water are the same.
+
+crossing-walkers-view-S03-and-take-90-film.jpg (left: the approved picture S03; right: the still at the film tier, the walker at the preset crossing; no judged view: by the layout's camera of crossing.test the plank and the roots lie under the lower edge of that frame)
+- Seen: the plank a pale flat slab on the water, as before; the roots show as thin dark lines where they break the water and not under it.
+- Differs from the picture: the picture's pale roots curve through clear water near the walker, ours are gone a hand's breadth under; the picture's plank is long, warm and lit, ours pale grey and short in the view; the picture's water carries green duckweed in drifts, ours orange flecks.
+- Mend next: nothing more in the bake before the look's word: what the water takes is the look's (the depth counted along a slanted sight; the wet's half on top of it), said to look_builder by a line at 3:59 AM MT.
+
+crossing-walkers-view-take-79-and-take-90-film-lower-half.jpg (left: take 79; right: take 90; the lower half of each still)
+- Seen: hardly a change to the eye.
+- MEASURED, by code: the mark's mean over the roots (blue of the file's colour, 1 open) 0.001 before, 0.883 now; over the plank 0.016 before, 0.776 now. For the walker wading (eyes 0.65 m over the water, the roots 5.2 to 7.9 m ahead) the depth leaves the roots 0.19 of their light with water.seeIntoM 0.3, the surface lets 0.56 through, and the wet takes half.
