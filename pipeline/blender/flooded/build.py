@@ -205,6 +205,16 @@ def things():
             blo, bhi = list(lo), list(hi); bhi[1] = cv - H2 + B['overM']
             for a, share in ((au, B['inset01'][0]), (ax, B['inset01'][1])): blo[a] += share * s['size'][a]; bhi[a] -= share * s['size'][a]
             block(sh, blo, bhi, rng, seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **B['of']})
+        for B in K.get('ends', ()):   # take 12 (S10): a fallen head is no ball: a neck stands beyond its chin and a squared band lies over its crown, along the head's long way, inside its box
+            end = -crown if B['at'] == 'chin' else crown; edge = cv + end * H2; held = lambda x: min(hi[av], max(lo[av], x))
+            if B.get('round'):   # the neck: a round stump with flat sides, from inside the head out to a flat end, about the middle of the face's own plane
+                xs = [edge - end * B['overM'], edge, edge + end * (B['longM'] - B['bevelM']), edge + end * B['longM'], edge + end * (B['longM'] + 0.001)]; c = [0.0, 0.0, 0.0]; c[au] = s['centre'][au]; c[ax] = base + sgn * B['deepM']
+                taper(sh, [tuple(held(x) if a == av else c[a] for a in range(3)) for x in xs], [B['rM'] * f for f in (B['in01'], 1.0, 1.0, B['end01'], 0.004)], B['roughSides'] if rough else B['sides'], mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0)); continue
+            blo, bhi = list(lo), list(hi)
+            if end > 0: blo[av] = edge - B['overM']; bhi[av] = min(hi[av], edge + B['longM'])
+            else: bhi[av] = edge + B['overM']; blo[av] = max(lo[av], edge - B['longM'])
+            for a, share in ((au, B['inset01'][0]), (ax, B['inset01'][1])): blo[a] += share * s['size'][a]; bhi[a] -= share * s['size'][a]
+            block(sh, blo, bhi, rng, seen=tuple((a, g) for a in (0, 1, 2) for g in (-1, 1) if (a, g) != (av, -int(end))), unseen=((av, -int(end)),), of={**ST['floor'], **B['of']})
         R = K.get('wraps')
         if R and F:   # roots that wrap the head: strands that come up from the floor at one side of its box, cross over the face and go down at the other
             rs = shape(part(s), slug(R['material'])); n = R['roughSides'] if rough else R['sides']; m = R['roughCuts'] if rough else R['cuts']; made = 0

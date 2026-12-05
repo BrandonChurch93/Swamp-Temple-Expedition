@@ -725,7 +725,23 @@
      "grooveAt": 0.95,
      "grooveWide": 0.35,
      "note": "Take 9 (the working look of take 8 beside S10: no eye read on the face): a lidded eye as S10's toppled head has it: the ball between a raised rim, a cut inside the rim, no ring and no pupil. By eye beside S10."
-    }
+    },
+    "ends": [
+     {
+      "at": "chin",
+      "round": true,
+      "longM": 0.28,
+      "overM": 0.3,
+      "bevelM": 0.03,
+      "rM": 0.21,
+      "in01": 0.9,
+      "end01": 0.86,
+      "deepM": 0.02,
+      "sides": 12,
+      "roughSides": 8
+     }
+    ],
+    "endsNote": "Take 12 (the working look of take 11 beside S10: `a low round lump where S10's is a long head with a neck`): beyond the chin, along the head's long way and inside its box, the neck: a round stump with flat sides (`rM` its radius, `longM` beyond the head's end, `overM` into it, `bevelM` drawn in at its flat end, `deepM` before the face's own plane). Three tries with a worn block over the crown, as S10 has a squared band there, stood as a box on the head and were not handed in; the bake's code still builds an end without `round` as such a block. By eye beside S10, unmarked."
    },
    {
     "material": "Causeway head stone pitted with lichen",

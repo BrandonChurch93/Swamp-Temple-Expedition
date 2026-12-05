@@ -646,9 +646,9 @@
      0.2
     ],
     "handL": [
-     -0.05,
-     0.16,
-     0.42
+     -0.04,
+     0.2,
+     0.4
     ],
     "handR": [
      0.26,
@@ -666,9 +666,9 @@
      0.22
     ],
     "kneeL": [
-     -0.05,
-     0.17,
-     0.62
+     -0.07,
+     0.36,
+     0.5
     ],
     "kneeR": [
      0.17,
@@ -676,9 +676,9 @@
      0.68
     ],
     "ankleL": [
-     -0.02,
+     -0.04,
      0.0,
-     1.06
+     0.8
     ],
     "ankleR": [
      0.25,
@@ -686,9 +686,9 @@
      1.1
     ],
     "toeL": [
-     0.0,
+     -0.03,
      0.1,
-     1.14
+     0.86
     ],
     "toeR": [
      0.3,
@@ -769,7 +769,7 @@
    ],
    "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). The eyes are the hollow between two bands of bone (face.arcs).",
    "sleeveM": 0.046,
-   "trouserM": 0.06,
+   "trouserM": 0.052,
    "boneM": 0.013,
    "thinBoneM": 0.008,
    "neckM": 0.017,
@@ -861,7 +861,7 @@
     "chestNote": "Take 7: the dark inside the open jacket behind the ribs: a skin proudM over the jacket's turned shape, over this share of the line from pelvis to chest and this half sweep, its corners at blue 0. The build's own starting numbers."
    },
    "sleeveLong01": 0.8,
-   "trouserLong01": 0.78,
+   "trouserLong01": 0.5,
    "clothLongNote": "Take 5: S11 shows the sleeves down to the wrists and the trousers down over the shins. The sleeve runs on past the elbow over this share of the forearm, the trouser past the knee over this share of the shin; the bones show below. The build's own starting numbers, by eye.",
    "skull": {
     "note": "Take 8 (Dec 5, 2026, after the working look of take 7 in the modelling program: the turned skull with its bands read as a cap with a brim): the skull as one shape, a ball drawn out by a field of its ways (x across, y up, z toward the face; each `At` a way from the skull's middle, each `01` a share of the radius): the brain case, longer behind and tucked in under; the face drawn down to the chin; the hollows of the eyes and the nose, shut to the light by the look's blue mask; the brow, the cheekbones, the temples, the line of the teeth. The turned skull, its bands and its flat rounds are not built while this key stands. The build's own starting numbers, by eye.",
@@ -1019,7 +1019,8 @@
     "sagM": 0.007,
     "ridge01": 0.07,
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked."
-   }
+   },
+   "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
