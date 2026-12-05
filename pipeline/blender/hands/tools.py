@@ -115,6 +115,11 @@ def wear(kind):
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = w['perMetre']; nz.inputs['Detail'].default_value = w.get('detail', 6.0); link(mp.outputs[0], nz.inputs['Vector'])
         mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = w['from']; mr.inputs['From Max'].default_value = w['to']; link(nz.outputs['Fac'], mr.inputs['Value'])
         mask = mr.outputs[0]
+        if 'vein' in w:       # a thin line where the noise crosses the layer's own value (`from`), half as wide as `vein` on either side: a crack, a vein of the stone
+            sub = nt.nodes.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; link(nz.outputs['Fac'], sub.inputs[0]); sub.inputs[1].default_value = w['from']
+            ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; link(sub.outputs[0], ab.inputs[0])
+            mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = w['vein']; mr.inputs['To Min'].default_value = w.get('to', 1.0); mr.inputs['To Max'].default_value = 0.0
+            link(ab.outputs[0], mr.inputs['Value'])
         if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
             if 'scuff' in w:       # the number is moved up and down by the layer's own noise, so the band's rim is ragged and the band patchy
@@ -472,12 +477,16 @@ def idol():
 
 def more(out):
     """The things beside the machete, its sheath and the lantern, each a file of its own beside one record: --things
-    more. The three are not made again by it, and no sheet is: each of these wears the look's own surface by its
-    material's name."""
+    more. The three are not made again by it. The two hooks have no sheet: each wears the look's own surface by its
+    material's name. With --sheets <folder> the stone disc and the idol get a colour sheet each, baked from the
+    layers of wear of their swatches as the three tools' are: the pattern of the stone is the maker's, how dark it
+    stands is the look's (the lead's note n2940, point 5: which stone)."""
     bh = belt_hook(); ph, bar = post_hook(); di, carved = disc(); ido, figure = idol()
     record = {'unit': 'hands', 'belt-hook': count(bh), 'post-hook': dict(count(ph), bar=bar), 'disc': dict(count(di), carved=carved), 'idol': dict(count(ido), figure=figure)}
-    os.makedirs(out, exist_ok=True)
+    os.makedirs(out, exist_ok=True); sheet = flag('sheets')
+    if sheet: unwrap([di, ido])
     for name, ob in (('belt-hook', bh), ('post-hook', ph), ('disc', di), ('idol', ido)): record[name]['bytes'] = write([ob], os.path.join(out, name + '.glb'))
+    if sheet: record['maps'] = sheets([di, ido], sheet, worn_only=True)
     json.dump(record, open(os.path.join(out, 'more.nodes.json'), 'w'), indent=1)
     print('MORE', json.dumps(record))
 
@@ -512,7 +521,7 @@ def unwrap(objs):
                 if f.material_index != i: continue
                 for li in f.loop_indices: uv[li].uv = (m + uv[li].uv[0] * (1 - 2 * m), m + uv[li].uv[1] * (1 - 2 * m))
 
-def sheets(objs, folder):
+def sheets(objs, folder, worn_only=False):
     """Bakes the layers of wear into one colour sheet for each material, by the faces' own places in it, and writes each beside
     the model files as a PNG under its material's name. Returns the table's rows (maps, by material name). The colour alone: the
     look gives each surface its roughness and its metal by its name."""
@@ -521,6 +530,7 @@ def sheets(objs, folder):
     sc.render.bake.margin = S['marginPx']; sc.render.bake.use_clear = False
     undo = []
     for kind, mat in MATS.items():
+        if worn_only and not any(mat in [k.material for k in o.material_slots] for o in objs): continue       # a material none of these things wears gets no sheet from them
         s = T['swatches'][kind]; flat = bool(s.get('glass') or s.get('glow')); nt = mat.node_tree; b = nt.nodes['Principled BSDF']; outn = nt.nodes['Material Output']
         if not flat: wear(kind)
         px = 8 if flat else S['px'].get(kind, S['px']['default'])

@@ -552,21 +552,159 @@
   "note": "wear: layers laid over a swatch for the working renders (tools.py, wear): each a patch of noise in the thing's own space, perMetre features to a metre, stretch per axis, drawn in between the noise's from and to, with its colour, roughness and share of metal; height01 holds a layer to a band of the lantern's height from its foot, least01 is the least of it inside the band; band01 holds a layer to a band with both its ends (in over the first pair of heights, out over the second): a seam or a rim. A model file carries none of it yet.",
   "stone": {
    "colour": [
-    0.2,
-    0.195,
-    0.175
+    0.085,
+    0.085,
+    0.08
    ],
    "rough": 0.85,
-   "note": "A swatch for the working render alone: on the page the look draws its own surface of this name."
+   "note": "The disc's stone as T-C has it: a neutral dark grey, paler where it is worn, dark stains, thin dark cracks, pale chips and fine pits. No moss in it: the moss is the look's. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it).",
+   "wear": [
+    {
+     "note": "paler worn patches",
+     "colour": [
+      0.16,
+      0.16,
+      0.15
+     ],
+     "perMetre": 8.0,
+     "detail": 6.0,
+     "from": 0.5,
+     "to": 0.66
+    },
+    {
+     "note": "dark stains",
+     "colour": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "perMetre": 5.0,
+     "detail": 7.0,
+     "from": 0.56,
+     "to": 0.72
+    },
+    {
+     "note": "thin dark cracks",
+     "colour": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "perMetre": 14.0,
+     "detail": 4.0,
+     "vein": 0.008,
+     "from": 0.5,
+     "to": 0.9
+    },
+    {
+     "note": "pale chips",
+     "colour": [
+      0.3,
+      0.3,
+      0.28
+     ],
+     "perMetre": 70.0,
+     "detail": 2.0,
+     "from": 0.72,
+     "to": 0.76
+    },
+    {
+     "note": "fine dark pits",
+     "colour": [
+      0.01,
+      0.01,
+      0.01
+     ],
+     "perMetre": 320.0,
+     "detail": 2.0,
+     "from": 0.68,
+     "to": 0.74
+    }
+   ]
   },
   "jade": {
    "colour": [
-    0.18,
-    0.27,
-    0.19
+    0.2,
+    0.235,
+    0.18
    ],
    "rough": 0.55,
-   "note": "A swatch for the working render alone: on the page the look draws its own surface of this name."
+   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a pale grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's.",
+   "wear": [
+    {
+     "note": "the green jade showing through the crust in broad patches",
+     "colour": [
+      0.045,
+      0.115,
+      0.055
+     ],
+     "perMetre": 9.0,
+     "detail": 5.0,
+     "from": 0.44,
+     "to": 0.56
+    },
+    {
+     "note": "deeper green in the middles of the patches",
+     "colour": [
+      0.02,
+      0.06,
+      0.03
+     ],
+     "perMetre": 9.0,
+     "detail": 5.0,
+     "from": 0.58,
+     "to": 0.7
+    },
+    {
+     "note": "dark veins of the stone",
+     "colour": [
+      0.012,
+      0.03,
+      0.018
+     ],
+     "perMetre": 22.0,
+     "detail": 3.0,
+     "vein": 0.012,
+     "from": 0.5,
+     "to": 0.85
+    },
+    {
+     "note": "brown stains in a few broad patches",
+     "colour": [
+      0.15,
+      0.085,
+      0.04
+     ],
+     "perMetre": 6.0,
+     "detail": 7.0,
+     "from": 0.6,
+     "to": 0.74
+    },
+    {
+     "note": "pale flecks of lichen",
+     "colour": [
+      0.55,
+      0.56,
+      0.5
+     ],
+     "perMetre": 140.0,
+     "detail": 2.0,
+     "from": 0.7,
+     "to": 0.74
+    },
+    {
+     "note": "fine dark pits",
+     "colour": [
+      0.02,
+      0.03,
+      0.02
+     ],
+     "perMetre": 420.0,
+     "detail": 2.0,
+     "from": 0.7,
+     "to": 0.76
+    }
+   ]
   }
  },
  "machete": {

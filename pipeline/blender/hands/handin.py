@@ -325,8 +325,10 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     """The things beside the three (tools.py --things more: the two hooks, the stone disc, the idol): their files to where
     hands.build.toolModels names them, their rows into the folder's table and into src/hands/things.json. A thing
     the config names no file for is left out, and said. The other things, their sheets and their rows stay as the
-    tree has them. None of these has a sheet of its own: under mapsByFile its file names none for each material it
-    wears, so the look draws its own surface on it by the material's name and lays no other thing's sheet on it."""
+    tree has them. Under mapsByFile each file has a row for each material it wears. A hook's row names no sheet,
+    so the look draws its own surface on it by the material's name and lays no other thing's sheet on it. Where the
+    bake made a colour sheet for a material (more.nodes.json, maps: the stone disc's, the idol's), the sheet goes
+    into the folder, turned as the look reads it, and its row stands under maps and under the file's own name."""
     models = config['hands']['build'].get('toolModels') or {}
     given = {k: name for k, name in MORE_FILES.items() if k in models}
     for k in MORE_FILES:
@@ -338,6 +340,9 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     table_path = os.path.join(root, was['table']['file']); table = json.load(open(table_path))
     things_path = os.path.join(root, 'src', 'hands', 'things.json'); things = json.load(open(things_path))
     files = dict(was['files']); record = dict(was['record']); by_file = dict(table.get('mapsByFile', {}))
+    made = rec.get('maps', {}); sheets = dict(was.get('sheets', {})); folder = os.path.dirname(table_path)
+    for material in [m for m, row in table['maps'].items() if row.get('of') in MORE_FILES]:       # the sheets these things had before go: each take brings its own
+        sheets.pop(table['maps'][material].get('colour'), None); del table['maps'][material]
     rows = [row for row in table['parts'] if row['thing'] not in MORE_FILES]
     for key in MORE_FILES:
         things['things'].pop(key, None); files.pop(key, None); record.pop(MORE_FILES[key], None); by_file.pop(os.path.basename(models.get(key, MORE_FILES[key] + '.glb')), None)
@@ -349,11 +354,18 @@ def more_in(tools, root, under, served, config, branch, commit, was):
         if strange: raise SystemExit('%s wears %s, which config/look.json (surfaces.byName) does not hold: the look draws nothing for a name it does not know' % (name, strange))
         things['things'][key] = seen; record[name] = rec[name]
         rows.append({'thing': key, 'file': os.path.basename(models[key]), 'nodes': seen['nodes'], 'materials': seen['materials'], 'triangles': sum(rec[n]['triangles'] for n in seen['nodes']), 'bytes': files[key]['bytes']})
-        by_file[os.path.basename(models[key])] = {m: {'of': key} for m in seen['materials']}
+        own = {}
+        for m in seen['materials']:
+            if m in made:
+                row = made[m]; sheets[row['colour']] = put_sheet(os.path.join(tools, row['colour']), os.path.join(folder, row['colour']))
+                table['maps'][m] = dict(row, bytes=dict(row.get('bytes', {}), colour=sheets[row['colour']]['bytes']), of=key)
+                own[m] = {'colour': row['colour'], 'sizePx': row['sizePx'], 'bytes': {'colour': sheets[row['colour']]['bytes']}, 'of': key}
+            else: own[m] = {'of': key}
+        by_file[os.path.basename(models[key])] = own
     table['parts'] = rows; table['mapsByFile'] = by_file
     dump(table, table_path); dump(things, things_path)
-    return dict(was, files=files, record=record, table=dict(facts(table_path), file=was['table']['file']),
-                more={'branch': branch, 'commit': commit, 'things': list(given), 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
+    return dict(was, files=files, sheets=sheets, record=record, table=dict(facts(table_path), file=was['table']['file']),
+                more={'branch': branch, 'commit': commit, 'things': list(given), 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take> --sheets <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
                       'note': 'The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'})
 
 def main(hand, tools, root, served, branch, commit):
