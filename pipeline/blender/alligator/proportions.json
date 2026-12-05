@@ -254,7 +254,7 @@
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
-    "from01": 0.225,
+    "from01": 0.24,
     "crestFrom01": 0.6,
     "oneCrestFrom01": 0.8,
     "to01": 0.985,
