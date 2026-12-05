@@ -1,3 +1,59 @@
+# The hands: report at the limit of the lead's note n2930
+
+Written 5:03 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol is folded as its picture has it (the lean, the folded arm, the shin tucked under, the head a rounded block) and wears the look's green stone; the disc wears the look's pitted grey stone; the whole take is the same. The four on the newest head is red by the one desktop test that waits on the engine's 0.9, and green in all else.
+
+## Branch and commits
+
+- `agent/hands` `32d4e0980c43348d6ea1ef3e61fd3b93ebf86b90`: the four alone, 4:31:38 to 5:02:40 AM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone. Build 0; 203 files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,788.03 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc 0. With `engine.desktopHandFarM` 0.9 in the tree, uncommitted and put back, that test green (9.21 s, 5:03 AM MT).
+- It holds, over `643c5852` (= `99ea395a`, which note n2930 point 3 puts into batch 38, and the report before, alone): `44c74ff0` (the idol's ninth form), `c56cf0f6` (the ninth form after its fifth view), `aa1d8c71` (a merge of `agent/look` `2535bb07`, which look_builder names green by its four, STATED: it brings the rows `idol-stone-mottled-green` and `disc-stone-pitted-grey`), `9f47f947` (the idol and the disc baked under those rows), and a merge of main `5d7d5179` (the kit's texts alone).
+- This head holds the look's `2535bb07` and can be laid only after it or with it. `c56cf0f6` is the last head of the hands without the look's.
+- `agent/hands-bake` `b4f25d37`: the two names in the table `materials` of `pipeline/blender/hands/tools.json`. Before it `ee092f74` and `c5442c57` (the ninth form's fifth and fourth views), `79d5349a`, `008ef242`, `ed6573e4` (its third, second and first).
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole` on `9f47f947`'s tree (4:29 AM MT): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte as before the ninth form, before the look's merge and before the two rows.
+
+## The idol (n2930, point 4)
+
+- `public/models/hands/idol.glb`: 6,184 triangles, 364,260 bytes, 0.2568 m wide, 0.27 m high, 0.2867 m deep, in the look's row `idol-stone-mottled-green`.
+- The ninth form, in five views beside T-D, nearly side-on and from the left quarter: the whole figure leans forward, its back one slope from the seat up and over to the head; the head a rounded block with a round chin, tipped, its two ears low lumps on the crown; the shoulders' hump behind the head; the upper arm one slope from the shoulder to an elbow over the thigh, the forearm flat along the thigh to the knee; the shin tucked back under the thigh to a wedge of a foot under the seat.
+- Gaps beside T-D: the ears are flat round plates against T-D's rounded lumps, and the head runs into the back with no dip of a neck; no wear, chips or roots, and the feet end in flat cuts; under the green row no film frame was drawn (below), so the mottling is unseen: at the rough tier the idol is one even pale green, lighter than T-D's dark jade.
+
+## The disc (n2700, point 1)
+
+- `public/models/hands/disc.glb`: 49,916 triangles, 2,134,360 bytes, the same shape, in the look's row `disc-stone-pitted-grey`.
+- Gaps beside T-C, from rough frames alone: the stone reads dark grey-green with soft blotches, not T-C's pale grey with crisp pits and chips; the riding lantern lights its face orange (the look's light); from his own eyes the frame cuts the disc.
+
+## Frames under the look's head
+
+- With `agent/look` `2535bb07` merged, a frame of the world at the heart at the film tier, 2,720 by 1,530, took 149.6 s for the first on this machine (beside a take's measure), and the browser closed during the second; at the preview tier and that size twelve frames were not done in 240 s; at the rough tier, 1,280 by 720, a frame took 1.4 s. Before the merge the two film frames of the idol with their walk took about a minute together. So the looks under the two rows are rough frames, and the film looks in `out/look/` are those of the forms before the rows. Cause UNKNOWN to me; look_builder has the line.
+
+## Free disk
+
+- 3,480 MB at the start of the four, 3,478 MB at its end.
+
+## Open
+
+- The idol: its ears as lumps, a neck's dip, wear; a film frame under its green row. The disc: a film frame under its grey row beside T-C; the lantern's orange on its face.
+- The reach: the fingers shut from half to whole in the one tick he closes; at a plain thing the drawn hands go back to the device's place in that tick; in the desktop take at 0.90 the drawn hands end 0.218 and 0.353 m over the disc's top. Not touched under n2930.
+- The hook's form with the tall wire bail (n2610, point 6): not begun; it moves the lantern's ring and with it numbers the performer reads, so it needs a head and a four of its own. The cords of the hand and the wrist, the tone: not begun. The post's hook from scenes_near_builder's datum (not on main).
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+
+## Slips
+
+- A ninth late re-read: after the memory cut near 3:51 AM MT one wait on the take's measure came before the notes were read again (3:53 AM MT). Nothing was changed in that step.
+- A word the rules forbid stood in a note of the bake's table for the minutes between writing and the check before the bake; it was changed before any commit.
+- Once a command of mine was refused by the machine's tool (two short waits in a row in the place of one check); I waited by one check after that. No turn was blocked.
+
 # The hands: report at the limit of the lead's note n2920
 
 Written 2:44 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
