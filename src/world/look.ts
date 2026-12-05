@@ -39,6 +39,12 @@ export interface LookNumbers {
      * this number in place of `lanternTimes`. A room with no row burns it by `lanternTimes`, as before the key stood.
      */
     lanternTimesByArea: Record<string, number>;
+    /**
+     * `bounceTimesByArea`: the daylight one room throws back (`bounce01`) on what stands in it, by its area's id in
+     * world/layout.json, times this number, and the length beyond the room's bounds over which that eases back to
+     * the common share. A room with no row is lit by `bounce01` alone, as before the key stood.
+     */
+    bounceTimesByArea: Record<string, { times: number; easeM: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
     /**
@@ -86,7 +92,7 @@ export interface LookNumbers {
   standIn: { albedo01: number; roughness01: number };
   surfaces: {
     rimGain: number; rimPower: number; rimAir01: number; rimWrap: number; mossColour: Triple; lichenColour: Triple; mossPatchM: number; lichenM: number; lichenUp: number; fineM: number; mossUp: number; mossLow: number; mossLowM: number; mossEdge: number; mossSoft: number; mossBreak: number; mossThin01: number; mossMask01: number; lichenFarShare01: number; lichenClusterM: number; lichenCluster01: number;
-    wetBandM: number; wetDarken01: number; wetRoughness01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
+    wetBandM: number; wetDarken01: number; wetRoughness01: number; /** `wetSunMirror01`: what a wet, glossy surface mirrors of the sun, as a share of what it would mirror dry at that gloss: 1 leaves it whole, as before the key stood. */ wetSunMirror01: number; hollowDarken01: number; furrowWidth01: number; plankVary01: number; seamWidth01: number; seamFaceSin: number;
     /** The sheets a maker lays beside a unit's models (./maps.ts). */
     sheets: { alphaCut01: number; anisotropy: number };
     /** `lanternThroughByName`: the share of the carried light on the far face of a surface that comes through its thin parts, by the surface's name; a surface without a row lets none through. It stands in for a thinness value at each point until the hands' file carries one. */
@@ -265,6 +271,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!areaIds.includes(id)) throw new Error(`\`inside.lanternTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
     if (!(lampByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lanternTimesByArea\` of the look file gives the area "${id}" a number under 0: the carried light burns 0 times or more.`);
   }
+  const bounceByArea = inside.child('bounceTimesByArea');
+  for (const id of bounceByArea.names()) {
+    if (!areaIds.includes(id)) throw new Error(`\`inside.bounceTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    if (!(bounceByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" a number under 0: a room throws back 0 times its daylight or more.`);
+    if (!(bounceByArea.child(id).number('easeM') > 0)) throw new Error(`\`inside.bounceTimesByArea\` of the look file gives the area "${id}" an \`easeM\` of 0 or less: the room's own share eases back over a length, however short.`);
+  }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
     const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
@@ -340,6 +352,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
+      bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -390,7 +403,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mossColour: surfaces.triple('mossColour'), lichenColour: surfaces.triple('lichenColour'), mossPatchM: surfaces.number('mossPatchM'), lichenM: surfaces.number('lichenM'), lichenUp: surfaces.number('lichenUp'),
       rimGain: surfaces.number('rimGain'), rimPower: surfaces.number('rimPower'), rimAir01: surfaces.number('rimAir01'), rimWrap: surfaces.number('rimWrap'),
       fineM: surfaces.number('fineM'), mossUp: surfaces.number('mossUp'), mossLow: surfaces.number('mossLow'), mossLowM: surfaces.number('mossLowM'), mossEdge: surfaces.number('mossEdge'), mossSoft: surfaces.number('mossSoft'), mossBreak: surfaces.number('mossBreak'), mossThin01: surfaces.number('mossThin01'), mossMask01: surfaces.number('mossMask01'), lichenFarShare01: surfaces.number('lichenFarShare01'), lichenClusterM: surfaces.number('lichenClusterM'), lichenCluster01: surfaces.number('lichenCluster01'),
-      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), hollowDarken01: surfaces.number('hollowDarken01'),
+      wetBandM: surfaces.number('wetBandM'), wetDarken01: surfaces.number('wetDarken01'), wetRoughness01: surfaces.number('wetRoughness01'), wetSunMirror01: share01(surfaces, 'wetSunMirror01'), hollowDarken01: surfaces.number('hollowDarken01'),
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),

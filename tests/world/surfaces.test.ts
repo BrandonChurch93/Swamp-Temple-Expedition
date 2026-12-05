@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines, roomLines, roomSoftAt, roomSoftOf, sunMirrorChunk, wetSunMirror, SUN_MIRROR_FROM, SUN_MIRROR_TO } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -1090,5 +1090,210 @@ describe('the spider\'s coat of hair', () => {
     const over = read(config.look.file);
     over.surfaces.coatByName['spider-hair-and-fangs'].soft01 = 1.2;
     expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/soft01/);
+  });
+});
+
+describe('the daylight a room throws back, by the room', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 4: a key for one room's soft light (the log run's walls), a key of
+  // its own whose default leaves every other place unmoved.
+  type Area = { id: string | number; unit?: string; fog_end_m?: number; bounds: { min: number[]; max: number[] } };
+  const layout = read(config.world.layout.path) as { areas: Area[] };
+  const file = read(config.look.file).inside.bounceTimesByArea as Record<string, { times: number; timesNote: string; easeM: number; easeMNote: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea);
+  const logRun = layout.areas.find((a) => a.unit === 'logrun')!;
+  const mid = (a: Area): [number, number, number] => [(a.bounds.min[0] + a.bounds.max[0]) / 2, (a.bounds.min[1] + a.bounds.max[1]) / 2, (a.bounds.min[2] + a.bounds.max[2]) / 2];
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file: every row a room of the inside with the box of its bounds, a number with its note and a short length with its note; the log run has a row, and its walls are lifted', () => {
+    expect(typeof file.note).toBe('string');
+    expect(Object.keys(look.inside.bounceTimesByArea)).toEqual(rows);
+    for (const [i, id] of rows.entries()) {
+      const row = file[id] as { times: number; timesNote: string; easeM: number; easeMNote: string };
+      const area = layout.areas.find((a) => String(a.id) === id)!;
+      expect(area, id).toBeDefined();
+      expect(area.fog_end_m, id).toBeUndefined();
+      expect(row.times).toBeGreaterThanOrEqual(0);
+      expect(row.timesNote).toContain('The build\'s starting number');
+      expect(row.timesNote).toMatch(/LOG \d+:\d\d [AP]M MT/);
+      expect(row.easeMNote).toContain('The build\'s starting number');
+      // The ease is a sill's length: over 0, and shorter than the room's narrowest side, so that the next room is not lit by it.
+      expect(row.easeM).toBeGreaterThan(0);
+      expect(row.easeM).toBeLessThan(Math.min(...area.bounds.max.map((n, k) => n - area.bounds.min[k])) / 4);
+      expect(rooms[i]).toEqual({ id, at: mid(area), half: area.bounds.max.map((n, k) => (n - area.bounds.min[k]) / 2), times: row.times, easeM: row.easeM });
+    }
+    // The log run: beside S06 its walls read 20.7 and 25.9 of 255 against 55.2 and 46.7 with the common share
+    // (MEASURED Dec 5, 2026): its row lifts them, and by no more than the darker wall lacks (55.2 / 20.7, rounded up).
+    const own = look.inside.bounceTimesByArea[String(logRun.id)];
+    expect(own).toBeDefined();
+    expect(own.times).toBeGreaterThan(1.5);
+    expect(own.times).toBeLessThanOrEqual(3);
+    // An id the layout lacks, an area of the outside, a number under 0 and a length that is none fail loudly.
+    const outside = layout.areas.find((a) => typeof a.fog_end_m === 'number')!;
+    expect(() => roomSoftOf(layout, { 'an area the layout lacks': { times: 2, easeM: 0.3 } })).toThrow(/names the area "an area the layout lacks"/);
+    expect(() => roomSoftOf(layout, { [String(outside.id)]: { times: 2, easeM: 0.3 } })).toThrow(/is of the outside/);
+    expect(() => roomSoftOf(layout, { [String(logRun.id)]: { times: -0.1, easeM: 0.3 } })).toThrow(/0 times its daylight or more/);
+    expect(() => roomSoftOf(layout, { [String(logRun.id)]: { times: 2, easeM: 0 } })).toThrow(/a length above 0/);
+    const raw = read(config.look.file);
+    const changed = (row: { times: number; easeM: number }, id = String(logRun.id)) => ({ ...raw, inside: { ...raw.inside, bounceTimesByArea: { note: 'a copy of the test', [id]: { ...row, timesNote: 'a copy of the test', easeMNote: 'a copy of the test' } } } });
+    expect(() => readLook(changed({ times: 2, easeM: 0.3 }, 'an area the layout lacks'), config.look.lightGroups, areaIds)).toThrow(/inside\.bounceTimesByArea.*names the area/);
+    expect(() => readLook(changed({ times: -1, easeM: 0.3 }), config.look.lightGroups, areaIds)).toThrow(/a number under 0/);
+    expect(() => readLook(changed({ times: 2, easeM: 0 }), config.look.lightGroups, areaIds)).toThrow(/an `easeM` of 0 or less/);
+    expect(readLook(changed({ times: 2, easeM: 0.3 }), config.look.lightGroups, areaIds).inside.bounceTimesByArea).toEqual({ [String(logRun.id)]: { times: 2, easeM: 0.3 } });
+    // No row: no place.
+    expect(roomSoftOf(layout, {})).toEqual([]);
+    expect(readLook({ ...raw, inside: { ...raw.inside, bounceTimesByArea: { note: 'a copy of the test' } } }, config.look.lightGroups, areaIds).inside.bounceTimesByArea).toEqual({});
+  });
+
+  it('gives what stands in the room its number, eases back to 1 over the row\'s length beyond the bounds, and leaves every other room at 1', () => {
+    const room = rooms.find((r) => r.id === String(logRun.id))!;
+    const out = (m: number): [number, number, number] => [room.at[0], room.at[1], room.at[2] + room.half[2] + m];
+    expect(roomSoftAt([room], room.at)).toBe(room.times);
+    expect(roomSoftAt([room], [room.at[0] - room.half[0], room.at[1] + room.half[1], room.at[2] - room.half[2]])).toBe(room.times);
+    expect(roomSoftAt([room], out(0))).toBe(room.times);
+    expect(roomSoftAt([room], out(room.easeM / 2))).toBeCloseTo((1 + room.times) / 2, 9);
+    expect(roomSoftAt([room], out(room.easeM))).toBe(1);
+    expect(roomSoftAt([room], out(room.easeM * 7))).toBe(1);
+    let before = room.times;
+    for (let m = 0.01; m <= room.easeM; m += 0.01) {
+      const now = roomSoftAt([room], out(m));
+      expect(Math.sign(now - before)).not.toBe(Math.sign(room.times - 1));
+      before = now;
+    }
+    // Every other area of the world: its middle, and each corner of its bounds drawn in by twice the longest ease,
+    // stand at 1 where they lie outside every row's own box and ease.
+    const reach = Math.max(...rooms.map((r) => r.easeM));
+    let others = 0;
+    for (const area of layout.areas) {
+      if (rows.includes(String(area.id))) continue;
+      const m = mid(area);
+      const points: [number, number, number][] = [m];
+      for (const sx of [0, 1]) for (const sy of [0, 1]) for (const sz of [0, 1]) {
+        const corner = [sx, sy, sz].map((side, k) => (side ? area.bounds.max[k] : area.bounds.min[k]));
+        points.push(corner.map((n, k) => n + Math.sign(m[k] - n) * 2 * reach) as [number, number, number]);
+      }
+      for (const p of points) {
+        const inARow = rooms.some((r) => [0, 1, 2].every((k) => Math.abs(p[k] - r.at[k]) <= r.half[k] + r.easeM));
+        if (inARow) continue;
+        expect(roomSoftAt(rooms, p), `area ${area.id}`).toBe(1);
+        others += 1;
+      }
+    }
+    expect(others).toBeGreaterThan(layout.areas.length);
+    // The middle of every other area stands outside every row's box: no row reaches into the heart of another room.
+    for (const area of layout.areas) if (!rows.includes(String(area.id))) expect(roomSoftAt(rooms, mid(area)), `area ${area.id}`).toBe(1);
+    expect(roomSoftAt([], room.at)).toBe(1);
+    expect(roomSoftAt([room, room], room.at)).toBeCloseTo(room.times * room.times, 9);
+  });
+
+  it('lays the number onto the soft light a surface takes, and onto no light that falls straight on it and nothing the surroundings mirror; a look with no row draws as before, letter for letter', () => {
+    const plain = surfaceMaterial(names[0], look, facts, 'attribute');
+    const placed = surfaceMaterial(names[0], look, { ...facts, rooms }, 'attribute');
+    const [a, b] = [compile(plain), compile(placed)];
+    expect(a.fragmentShader).not.toContain('LOOK_ROOMS');
+    expect(a.fragmentShader).not.toContain('sfRoom');
+    expect(Object.keys(a.uniforms).filter((k) => k.startsWith('uSfRoom'))).toEqual([]);
+    expect(plain.customProgramCacheKey()).not.toBe(placed.customProgramCacheKey());
+    expect(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute').customProgramCacheKey()).toBe(plain.customProgramCacheKey());
+    expect(compile(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute')).fragmentShader).toBe(a.fragmentShader);
+    const f = b.fragmentShader;
+    expect(f).toContain(`#define LOOK_ROOMS ${rooms.length}\n`);
+    expect(f.split(roomLines).length).toBe(2);
+    expect(roomLines.match(/sfRoom \*= mix\(uSfRoomTimes\[i\]\.x, 1\.0, smoothstep\(0\.0, uSfRoomTimes\[i\]\.y, sfOff\)\);/g)).toHaveLength(1);
+    expect(roomLines.match(/float sfOff = length\(max\(abs\(vLookWorld - uSfRoomAt\[i\]\) - uSfRoomHalf\[i\], 0\.0\)\);/g)).toHaveLength(1);
+    expect(roomLines.split('    irradiance *= sfRoom;').length).toBe(2);
+    // Nothing else is multiplied by it: not what the surroundings mirror, not the light from all round of a sheet, no light that falls straight.
+    expect(roomLines.match(/\*= sfRoom/g)).toHaveLength(1);
+    expect(f).not.toMatch(/(directLight|reflectedLight|iblIrradiance|[^r]radiance)[^;\n]*sfRoom/);
+    expect(f.indexOf('#include <lights_fragment_maps>')).toBeLessThan(f.indexOf('float sfRoom = 1.0;'));
+    expect(f.indexOf('irradiance *= sfRoom;')).toBeLessThan(f.indexOf('#include <lights_fragment_end>'));
+    // With the lines out, the text is the plain one's.
+    expect(f.replace(roomLines, '').replace(/#define LOOK_ROOMS \d+\nuniform vec3 uSfRoomAt\[LOOK_ROOMS\];\nuniform vec3 uSfRoomHalf\[LOOK_ROOMS\];\nuniform vec2 uSfRoomTimes\[LOOK_ROOMS\];\n/, '')).toBe(a.fragmentShader);
+    // The numbers the lines read are the rows' own.
+    expect((b.uniforms.uSfRoomTimes.value as THREE.Vector2[]).map((v) => [v.x, v.y])).toEqual(rooms.map((r) => [r.times, r.easeM]));
+    expect((b.uniforms.uSfRoomAt.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(rooms.map((r) => r.at));
+    expect((b.uniforms.uSfRoomHalf.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(rooms.map((r) => r.half));
+  });
+});
+
+describe('what a wet surface mirrors of the sun', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 4: a key for a wet surface's mirrored sun, a key of its own whose
+  // default leaves every other place unmoved.
+  const raw = read(config.look.file);
+  const withShare = (share: unknown) => readLook({ ...raw, surfaces: { ...raw.surfaces, wetSunMirror01: share } }, config.look.lightGroups, areaIds);
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+  const chunk = THREE.ShaderChunk.lights_fragment_begin;
+
+  it('is a share of the look file, 0 to 1, with its note', () => {
+    expect(look.surfaces.wetSunMirror01).toBe(raw.surfaces.wetSunMirror01);
+    expect(look.surfaces.wetSunMirror01).toBeGreaterThanOrEqual(0);
+    expect(look.surfaces.wetSunMirror01).toBeLessThanOrEqual(1);
+    expect(raw.surfaces.wetSunMirror01Note).toContain('The build\'s starting number');
+    expect(() => withShare(1.2)).toThrow(/`wetSunMirror01` of the look file is 1\.2: a share is 0 to 1/);
+    expect(() => withShare(-0.1)).toThrow(/a share is 0 to 1/);
+    expect(withShare(0.3).surfaces.wetSunMirror01).toBe(0.3);
+  });
+
+  it('at 1 lays no line: the chunk that adds the lights up is three.js\'s own, untouched, and the program is the one of a look without the key', () => {
+    const whole = surfaceMaterial(names[0], withShare(1), facts, 'attribute');
+    const f = compile(whole).fragmentShader;
+    expect(f).toContain('#include <lights_fragment_begin>');
+    expect(f).not.toContain('sfMirroredBeforeSun');
+    expect(f).not.toContain('uSfWetSun,');
+    expect(whole.customProgramCacheKey()).not.toContain('wetsun');
+    // The wet gloss is the one number it was: declared once at 0, set once where the surface is drawn, and the roughness takes it.
+    expect(f.split('float sfWetGloss = 0.0;').length).toBe(2);
+    expect(f.split('sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;').length).toBe(2);
+    expect(f.split('sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);\n  sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;').length).toBe(2);
+    expect(f.indexOf('float sfWetGloss = 0.0;')).toBeLessThan(f.indexOf('if (uSfOn > 0.5'));
+  });
+
+  it('under 1 takes the sun\'s own mirrored part at the share where the surface is wet and glossy, and moves no other light', () => {
+    const less = surfaceMaterial(names[0], withShare(0.3), facts, 'attribute');
+    const whole = surfaceMaterial(names[0], withShare(1), facts, 'attribute');
+    const [a, b] = [compile(whole), compile(less)];
+    expect(less.customProgramCacheKey()).toBe(`${whole.customProgramCacheKey()}-wetsun`);
+    expect((b.uniforms.uSfWetSun as { value: number }).value).toBe(0.3);
+    const f = b.fragmentShader;
+    expect(f).not.toContain('#include <lights_fragment_begin>');
+    // The laid chunk is three.js's own with two lines more: one before the lights of one direction, one after them.
+    const laid = sunMirrorChunk();
+    expect(f.split(laid).length).toBe(2);
+    expect(f.replace(laid, '#include <lights_fragment_begin>')).toBe(a.fragmentShader);
+    const before = 'vec3 sfMirroredBeforeSun = reflectedLight.directSpecular;\n';
+    const after = 'reflectedLight.directSpecular = sfMirroredBeforeSun + (reflectedLight.directSpecular - sfMirroredBeforeSun) * mix(1.0, uSfWetSun, sfWetGloss);\n';
+    expect(laid.replace(before, '').replace(after, '')).toBe(chunk);
+    expect(laid.indexOf(before) + before.length).toBe(laid.indexOf(SUN_MIRROR_FROM));
+    expect(laid.indexOf(after) + after.length).toBe(laid.indexOf(SUN_MIRROR_TO));
+    // Between the two lines stand the lights of one direction and no others; the lights of a point and of a cone come before.
+    const between = laid.slice(laid.indexOf(SUN_MIRROR_FROM), laid.indexOf(after));
+    expect(between).toContain('getDirectionalLightInfo');
+    expect(between.match(/RE_Direct\(/g)).toHaveLength(1);
+    expect(between).not.toMatch(/getPointLightInfo|getSpotLightInfo|RE_IndirectDiffuse|RE_Direct_RectArea/);
+    const ahead = laid.slice(0, laid.indexOf(before));
+    expect(ahead).toContain('getPointLightInfo');
+    expect(ahead).toContain('getSpotLightInfo');
+    // A chunk without the two lines, or with them the other way round, is a loud failure.
+    expect(() => sunMirrorChunk('no such lines')).toThrow(/cannot be laid/);
+    expect(() => sunMirrorChunk(`${SUN_MIRROR_TO}\n${SUN_MIRROR_FROM}`)).toThrow(/cannot be laid/);
+    expect(() => sunMirrorChunk(`${SUN_MIRROR_FROM}\n${SUN_MIRROR_FROM}\n${SUN_MIRROR_TO}`)).toThrow(/cannot be laid/);
+  });
+
+  it('is whole on a dry surface and the share on one wet and glossy all through, and 1 leaves every surface whole', () => {
+    expect(wetSunMirror(0, 0.3)).toBe(1);
+    expect(wetSunMirror(1, 0.3)).toBeCloseTo(0.3, 12);
+    expect(wetSunMirror(0.5, 0.3)).toBeCloseTo(0.65, 12);
+    expect(wetSunMirror(1, 0)).toBe(0);
+    for (const wet of [0, 0.25, 0.5, 1]) expect(wetSunMirror(wet, 1)).toBe(1);
+    // The shader's line is the same mix: 1 + (share - 1) x wet.
+    for (const [wet, share] of [[0.2, 0.7], [0.9, 0.1]]) expect(wetSunMirror(wet, share)).toBeCloseTo(1 * (1 - wet) + share * wet, 12);
   });
 });
