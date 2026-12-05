@@ -224,3 +224,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take18Note`): `ribsFadeOverM` 4.0, `trunkCut01` 0.2, `highCut01` 0.05, `wander` 1.1, `barkCut01` 0.13, `barkWander` 6.5; on `agent/scenes-far-bake` at `dd577ef1`.
 - `giant-tree-of-the-heart-trunk.glb`, `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes; the trunk's tangents rounded to 3 places.
+
+## The tree's roots, take 19 (Dec 4, 2026, 11:34 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take19Note`): `gnarl01` 0.28, `gnarlScaleM` 0.3; on `agent/scenes-far-bake` at `3527c95e`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.

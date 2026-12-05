@@ -618,6 +618,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-18: the pair at `heart.test` beside S12 is drawn after the four on `b7b6a4c4` has ended.
 - Nothing here is judged.
 
+## The heart's tree roots, take 19: a root thins in places along its length (n2620, point 3; after the pair of takes 16 and 17 beside S12; Dec 4, 2026, 11:35 PM MT)
+
+- Why: in the pair of takes 16 and 17 the roots read as smooth tubes of one thickness.
+- What changed, on the bake branch at `3527c95e`: `tree_roots` in `pipeline/blender/roots/build.py` reads `gnarl01` and `gnarlScaleM` (a root thins by up to that share of its radius, changing over that length; never over the radius its way was found with, so what it is kept clear of stays clear; a tree without the key is made as before). `tree.roots` in the heart's shapes: `gnarl01` 0.28, `gnarlScaleM` 0.3, with `take19Note`.
+- MEASURED: `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` 11,664 triangles (11,706 before), 516,192 bytes, sha256 `5ac61ab9ef5ab22240150438bbe34919b6dd290594ad5b1aca49985b87b6b0fb`; the smaller set 2,424 (2,440), 133,708 bytes. Only that file changes in both sets; two bakes one after another gave the same bytes for all 41 files of both sets. The heart's full set 351,498 triangles, the smaller 149,864. Rows 44, built 39.
+- Check bakes with that script, MEASURED: the gate's 19 files and the hall's 54 keep their bytes in both sets.
+- No test changed. Local, MEASURED: the heart's, the hall's and the gate's tests with the words' and the parts' tests, 12 files, 137 passed; `tsc` 0.
+- PAIR-PENDING-19: it is seen in the same pair at `heart.test` as take 18, drawn after the four on `b7b6a4c4` has ended.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -651,3 +661,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 82: after the memory cut of about 11:09 PM MT five calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the gate's and the heart's tests on dressing read, the script's wall growth read and given `footOf`, the gate's shapes given `wallGrowth`, and a first bake of it started. Whether they ran before or after the cut is UNKNOWN; named as a slip. Then all of them read whole, before any hand-in or commit.
 - 83: after the memory cut of about 11:14 PM MT about nine calls stand before my reading of the notes, the brief, both mails and my memory file: the gate's tables compared, `tsc`, the report's section on the gate's growth written, a wide local run of tests (39 files, while the four on `012bae1e` still ran, against my own rule for that time), the commit, the merges of main and the pushes of both branches (`f509117f`, `d975c3c3`). Then all of them read whole (11:17 to 11:18 PM MT).
 - 84: after the memory cut of about 11:29 PM MT six calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: a wait on the gate's tests, the two bakes of the heart's take 18 compared, the bake commit `dd577ef1`, the hand-in script written and run, a line in my memory file, and the local tests with `tsc` started. Then all of them read whole (11:31 PM MT, read from the clock), before any commit.
+- 85: the note of take 18 in the heart's shapes (`take18Note`, bake commit `dd577ef1`, pushed) carried `%s` where its time should stand: a placeholder that was never filled. Mended in `3527c95e` to "by 11:30 PM MT" (the hand-in of take 18 read 11:30 PM MT from the clock; the minute the note was written is UNKNOWN).

@@ -303,9 +303,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 2440,
-   "bytes": 133916,
-   "sha256": "ff4565d1a8d46d29d3005762fbb48fa6f1f52391c42f4a433a812c47005d054e"
+   "triangles": 2424,
+   "bytes": 133708,
+   "sha256": "c07483c2040aff99f4df73fe6ab966dc45d52b5fba20e195928780cefa83fe80"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 149880,
+ "triangles": 149864,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1326,14 +1326,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5149,
-    -1.0308,
-    -49.991
+    -2.5125,
+    -1.0124,
+    -49.9644
    ],
    "max": [
-    2.8009,
-    3.8564,
-    -45.948
+    2.8006,
+    3.8319,
+    -45.9499
    ]
   },
   {
@@ -1499,9 +1499,9 @@
    "roots": {
     "thick": 7,
     "thin": 8,
-    "tried": 20,
+    "tried": 19,
     "longestM": 6.17,
-    "forks": 8,
+    "forks": 9,
     "stout": 4
    }
   },
