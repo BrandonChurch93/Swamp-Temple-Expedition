@@ -15,6 +15,9 @@ export interface GroupNumbers {
   colour: Triple;
 }
 
+/** A row of `inside.openSkyByArea` of the look file: the sky over a room that stands open to it, and its air. */
+export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow01: number; mistTimes: number; mistSky01: number; shaftHalfWidthM: number }
+
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
   lightGroups: Record<string, GroupNumbers>;
@@ -27,6 +30,11 @@ export interface LookNumbers {
     shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
+    /**
+     * `openSkyByArea`: a room of the inside that stands open to the sky, by its area's id in world/layout.json: the
+     * sky seen above its walls, how many times the common mist its air holds, and the share of the sky's light that mist sends on.
+     */
+    openSkyByArea: Record<string, OpenSky>;
   };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
@@ -193,6 +201,13 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
   const tintByFire = inside.child('shaftTintByFire');
+  const openSky = inside.child('openSkyByArea');
+  for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  const openSkyRow = (r: Reader): OpenSky => {
+    const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
+    if (!(row.zenithAtUp01 > 0 && row.zenithAtUp01 <= 1) || !(row.strength >= 0) || !(row.mistTimes >= 0) || !(row.mistSky01 >= 0 && row.mistSky01 <= 1) || !(row.shaftHalfWidthM > 0) || !(row.sunGlow01 >= 0 && row.sunGlow01 <= 1)) throw new Error('A row of `inside.openSkyByArea` of the look file has a number out of its range: `zenithAtUp01` over 0 to 1, `strength` and `mistTimes` 0 or more, `mistSky01` and `sunGlow01` 0 to 1, `shaftHalfWidthM` over 0.');
+    return row;
+  };
   const tone = top.child('toneCurve');
   const grade = top.child('grade');
   const fog = top.child('fog');
@@ -259,6 +274,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'),
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
+      openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {

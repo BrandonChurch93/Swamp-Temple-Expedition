@@ -117,6 +117,14 @@
           0.306
         ],
         "alongNote": "The build's starting number, set by the quality team on Dec 4, 2026, with the first stills of the hall under the look (view roots.test beside S07); it is tuned by measuring, and every change is logged. The manager's answer on addendum 014 (the lead's note n2170 of Dec 4, 2026, 12:39 AM MT, point 3): from the middle of the bright core on the wall's inner face, (2.5, 2.63, -18.04), to the bright patch of the layout's note, (0.35, 0, -16.95): a fall of 47.5 degrees. The light passes the middle of the gap's void all the same (src/world/inside.ts). Kept as the manager gives it on Dec 4, 2026, 12:59 AM MT: in the still the camera of the view shows more of the roof and less of the floor than S07 does, and the light is still a round soft cone with no cut by the opening and no shadow, so the patch on the floor could not yet be laid beside S07's by eye. Before it: [-0.656, -0.7, 0.283] (44.4 degrees, through the void's middle, until Dec 4, 2026, 12:59 AM MT) and [-0.591, -0.748, 0.302] (48.4 degrees, until Dec 3, 11:30 PM MT). The direction as aimed is mailed to the lead, who logs it in kit/PROGRESS.md."
+      },
+      "Open sky over the heart": {
+        "along": [
+          -0.15,
+          -0.98,
+          0.08
+        ],
+        "alongNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The way the last sunlight travels into the heart: world/layout.json says of this entry of `fires` that it pours down from the upper right through the tree, fanning down and to the left across the right half of the chamber; S12 shows its rays so, and the lit puddle before the altar. LOG, 7:16 PM MT, Dec 4, 2026, rough tier, heart.test on a scratch with agent/scenes-far 8254bd76, SEEN beside S12: the first numbers (sky [0.85,0.74,0.58] and [0.5,0.52,0.5] at 0.9, mist 3 times, the sky's share 0.05, a shaft 2.0 m half wide of tint [6,4.8,3.2] along [-0.35,-0.9,0.25]) washed the whole frame out to a pale gold; a shaft toward the eyes lay as an even veil over the trunk. As it stands now the shaft stands right of the trunk and the trunk is clear."
       }
     },
     "shaftHalfWidthM": 0.6,
@@ -151,6 +159,14 @@
           2.8
         ],
         "tintNote": "The build's starting number, set by the quality team on 6:25 AM MT, Dec 4, 2026, with stills of the hall beside S07 (view roots.test, rough tier, 1280 by 720, main's hall as it stands with batch 21 (a); the lead's note n2400, point 3); it is tuned by measuring, and every change is logged. The daylight of the near hole, pale and a little cool against the gap's gold. MEASURED with the light starting 1.2 m behind the hole, same like parts: with the group's light as it is 48 / 62 / 70 / 44 / 108 (frame 51.1, darker than 10: 10.4 in a hundred); [2, 2, 2.1] gave 60 / 79 / 89 / 60 / 110 (frame 61.9, 10.3 in a hundred); S07 has 76 / 61 / 110 / 102 (frame 85.1, 2.3 in a hundred). [1.8, 1.8, 1.85] is kept, a little under that trial, so that the left wall does not stand far over the picture's. What stays dark is what this light does not reach: the roof, the near corners, the right wall where S07 has its beam in the mist, which the inside does not draw yet. Changed at 4:15 PM MT, Dec 4, 2026 from [1.8, 1.8, 1.85] to [1.0, 1.0, 1.03] (the lead's note n2550, point 2: bring the hall down: dark near sides, a dark wet floor, the light in two places only): the near hole's daylight lit the paving and both near walls, where S07's light stands in two places only: the gap's beam with its patch, and the glow under the far hole. Changed at 5:30 PM MT, Dec 4, 2026 from [1.0, 1.0, 1.03] to [1.7, 1.95, 2.8], with fromM 5 (the lead's note n2590, point 4: the second beam and the cool haze): the near hole's daylight stands in the mist as a second beam, pale and cool beside the gap's gold, as S07 has two beams in cool grey haze. MEASURED at roots.test, rough tier, 1280 by 720, mean red, green, blue of 255: the haze beside the gap's beam (across 700 to 800, down 260 to 340) 125, 116, 101 before and 128, 124, 122 after, S07 has 92, 90, 89; the middle air (across 440 to 840, down 150 to 330) 93, 84, 70 before and 84, 79, 74 after, S07 has 128, 118, 110; the left third of the frame 39.0 before and 37.8 after (the near sides stay dark); the near floor 83.0 both. Trials: with the tint near nothing the middle air fell to 52.7 and the haze beside the beam to 75.9, so this light in the mist is the haze of the hall's middle; [0.9, 1.05, 1.6] from 2.5 m cooled the haze and drew no beam; [2.2, 2.5, 3.6] from 6 m drew a beam that stood whiter than the gap's."
+      },
+      "Open sky over the heart": {
+        "tint": [
+          3.2,
+          2.5,
+          1.6
+        ],
+        "tintNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The sun's own light through the crown of the tree: gold, as the gap of the hall has it, and weaker. LOG, 7:16 PM MT, Dec 4, 2026, rough tier, heart.test on a scratch with agent/scenes-far 8254bd76, SEEN beside S12: the first numbers (sky [0.85,0.74,0.58] and [0.5,0.52,0.5] at 0.9, mist 3 times, the sky's share 0.05, a shaft 2.0 m half wide of tint [6,4.8,3.2] along [-0.35,-0.9,0.25]) washed the whole frame out to a pale gold; a shaft toward the eyes lay as an even veil over the trunk. As it stands now the shaft stands right of the trunk and the trunk is clear."
       }
     },
     "shaftSoft01": 0.35,
@@ -172,7 +188,36 @@
     "lowMistHeightM": 0.5,
     "lowMistHeightMNote": "The build's starting number, set by the quality team on Dec 4, 2026 (the key taken by the lead's note n2510 of that day), before its pair beside the hall's picture was drawn; it is tuned by measuring, and every change is logged. The height, in metres over the room's floor, at which the low mist has thinned to about a third of what it is on the floor (one part in e).",
     "shaftMistTimes": 6,
-    "shaftMistTimesNote": "The build's starting number, set by the quality team on 4:09 PM MT, Dec 4, 2026 (the key named in the mail of 3:54 PM MT and granted by the lead's note n2550 of that day, 4:07 PM MT: \"start 6, with its note, tuned by the beam against the haze beside it in S07\"); it is tuned by measuring, and every change is logged. How many times the share of one in the whole sphere the mist of the inside sends toward the eyes of a shaft's light that stands in it (src/world/air.ts, beamGainOf): mist sends most of a beam's light on along its way and to the sides near it, so a beam seen across a room stands bright against the haze beside it, where air that sent light to all sides alike left the gap's shaft faint at 0.02 of mist a metre. It multiplies the shafts' light in the mist alone: the light the room throws back meets the mist from all round and keeps its plain share, and no surface and no speck of dust is moved by it. 0 leaves no beam in the mist; under 0 is a loud failure."
+    "shaftMistTimesNote": "The build's starting number, set by the quality team on 4:09 PM MT, Dec 4, 2026 (the key named in the mail of 3:54 PM MT and granted by the lead's note n2550 of that day, 4:07 PM MT: \"start 6, with its note, tuned by the beam against the haze beside it in S07\"); it is tuned by measuring, and every change is logged. How many times the share of one in the whole sphere the mist of the inside sends toward the eyes of a shaft's light that stands in it (src/world/air.ts, beamGainOf): mist sends most of a beam's light on along its way and to the sides near it, so a beam seen across a room stands bright against the haze beside it, where air that sent light to all sides alike left the gap's shaft faint at 0.02 of mist a metre. It multiplies the shafts' light in the mist alone: the light the room throws back meets the mist from all round and keeps its plain share, and no surface and no speck of dust is moved by it. 0 leaves no beam in the mist; under 0 is a loud failure.",
+    "openSkyByArea": {
+      "note": "The rooms of the inside that stand open to the sky, by the id of their area in world/layout.json (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT: a key by place; the heart's sky, haze and shafts). A room of the inside draws no sky of itself: above its walls the frame stood black. A row gives the room the sky's dome over it (the outside's dome and sun, `sky.domeRadiusM`, `sky.domeSides`, `sky.sunGlow`) in its own colours, and its own air. An id here that the layout does not carry is a loud failure. The sky is no light of its own kind: it is the daylight seen where nothing stands.",
+      "8": {
+        "horizonColour": [
+          0.36,
+          0.36,
+          0.2
+        ],
+        "horizonColourNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The sky's colour low over the wall, before `strength`: the warm, pale haze of the late sun that S12 shows behind the tree. LOG, 7:16 PM MT, Dec 4, 2026, rough tier, heart.test on a scratch with agent/scenes-far 8254bd76, SEEN beside S12: the first numbers (sky [0.85,0.74,0.58] and [0.5,0.52,0.5] at 0.9, mist 3 times, the sky's share 0.05, a shaft 2.0 m half wide of tint [6,4.8,3.2] along [-0.35,-0.9,0.25]) washed the whole frame out to a pale gold; a shaft toward the eyes lay as an even veil over the trunk. As it stands now the shaft stands right of the trunk and the trunk is clear.",
+        "zenithColour": [
+          0.1,
+          0.13,
+          0.07
+        ],
+        "zenithColourNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The sky's colour straight up, before `strength`.",
+        "zenithAtUp01": 0.6,
+        "zenithAtUp01Note": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. How far up (0 at the horizon, 1 straight up) the sky has turned to the colour of the zenith.",
+        "strength": 1.0,
+        "strengthNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. What both colours are multiplied by.",
+        "mistTimes": 1.2,
+        "mistTimesNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. How many times the common mist of the inside (`inside.mistPerM`, `inside.lowMistPerM`) the air of this room holds: under an open sky the swamp's haze stands in the room. LOG, 7:16 PM MT, Dec 4, 2026, rough tier, heart.test on a scratch with agent/scenes-far 8254bd76, SEEN beside S12: the first numbers (sky [0.85,0.74,0.58] and [0.5,0.52,0.5] at 0.9, mist 3 times, the sky's share 0.05, a shaft 2.0 m half wide of tint [6,4.8,3.2] along [-0.35,-0.9,0.25]) washed the whole frame out to a pale gold; a shaft toward the eyes lay as an even veil over the trunk. As it stands now the shaft stands right of the trunk and the trunk is clear.",
+        "mistSky01": 0.01,
+        "mistSky01Note": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The share, 0 to 1, of the sky's light (the colour at the horizon times `strength`) that the mist of this room sends on toward the eyes from all round.",
+        "shaftHalfWidthM": 0.9,
+        "shaftHalfWidthMNote": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. Half the width, in metres, of a shaft of this room where it comes in: the room has the open sky for its opening, and no hole of world/layout.json gives its shaft a width. LOG, 7:16 PM MT, Dec 4, 2026, rough tier, heart.test on a scratch with agent/scenes-far 8254bd76, SEEN beside S12: the first numbers (sky [0.85,0.74,0.58] and [0.5,0.52,0.5] at 0.9, mist 3 times, the sky's share 0.05, a shaft 2.0 m half wide of tint [6,4.8,3.2] along [-0.35,-0.9,0.25]) washed the whole frame out to a pale gold; a shaft toward the eyes lay as an even veil over the trunk. As it stands now the shaft stands right of the trunk and the trunk is clear.",
+        "sunGlow01": 0.3,
+        "sunGlow01Note": "The build's starting number, set by the quality team on 7:11 PM MT, Dec 4, 2026, beside S12 (view heart.test); it is tuned by measuring, and every change is logged. The share, 0 to 1, of the brightness of the outside's glow round the sun (`sky.sunGlow`) that this sky shows: S12 has trees in gold haze above the wall, not a white sky."
+      }
+    }
   },
   "toneCurve": {
     "note": "The filmic curve on linear light, y = x(a x + b) / (x(c x + d) + e), the fitted curve of K. Narkowicz: the numbers the last pass of src/core/renderer.ts holds today as its own; they are named here so that the look owns them once the engine reads them.",

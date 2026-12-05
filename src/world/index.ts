@@ -17,7 +17,7 @@ import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, skyDomeOf, type Wake } from './outside.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
 
@@ -155,6 +155,27 @@ export function unitTablesOf(config: Record<string, unknown>, paths: readonly st
 }
 
 /**
+ * The sky's dome over each room that stands open to the sky, by the area's id: the rows of `inside.openSkyByArea`
+ * of the look file, on the outside's dome (its radius, its sides, the sun's glow at the row's share) and under the outside's sun. A
+ * dome stands at the middle of its area, from the area's lowest height up.
+ */
+export function openSkiesOf(look: LookNumbers, areas: readonly AreaIn[], directionToSun: Triple, sunGroup: string): Map<string, THREE.Mesh> {
+  const domes = new Map<string, THREE.Mesh>();
+  for (const area of areas) {
+    const row = look.inside.openSkyByArea[area.id];
+    if (!row) continue;
+    if (area.outside) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${area.id}", and that area is of the outside in world/layout.json: it has the outside's own sky.`);
+    // The sun's glow in this sky: the outside's three lobes, each at the row's share of its brightness.
+    const sunGlow = look.skySeen.sunGlow.map((n, i) => (i % 2 === 0 ? n * row.sunGlow01 : n));
+    const dome = skyDomeOf({ ...look.skySeen, ...row, sunGlow }, directionToSun, look.lightGroups[sunGroup].colour);
+    dome.name = `the sky over the area ${area.id}`;
+    dome.position.set((area.bounds.min[0] + area.bounds.max[0]) / 2, area.bounds.min[1], (area.bounds.min[2] + area.bounds.max[2]) / 2);
+    domes.set(area.id, dome);
+  }
+  return domes;
+}
+
+/**
  * The loader of the page the look stands on: tables and sheets from the folder of the page's own address. Null
  * where it stands on no page (a test, the build).
  */
@@ -192,6 +213,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const inside = new InsideLook({ look, layout: facts.layout, openings });
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
   outside.shadowWithSample = true;
+  // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
+  // from its own floor up, with the outside's sun.
+  const openSkies = openSkiesOf(look, areas, directionToSun, sun);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -255,14 +279,18 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // The air belongs to the clean picture of a room: the dust drifts in the scene, the mist is the sample's last pass.
         const room = area !== null && ctx.diagnostic === null ? area : null;
         const specks = room ? air.dustOf(room.id, room.bounds, ctx) : null;
+        // The sky over a room that stands open to it belongs to the clean picture, as the air does.
+        const sky = room ? openSkies.get(room.id) ?? null : null;
         scene.group.add(inside.rig);
         if (specks) scene.group.add(specks);
+        if (sky) scene.group.add(sky);
         try {
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
           r.render(scene.group, ctx.camera);
         } finally {
+          if (sky) scene.group.remove(sky);
           if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);
           asTheyWere();

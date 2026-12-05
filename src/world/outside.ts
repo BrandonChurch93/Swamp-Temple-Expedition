@@ -141,6 +141,27 @@ void main() {
 }
 `;
 
+/**
+ * The sky's dome: the upper half of a sphere, seen from within, in the colours and the sun's glow the numbers give.
+ * The outside has one from the water's line up; a room of the inside that stands open to the sky has its own
+ * (`inside.openSkyByArea` of the look file), with the same sun.
+ */
+export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number }, toSun: Triple, sunColour: Triple): THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial> {
+  const material = new THREE.ShaderMaterial({
+    vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      uSunDir: { value: new THREE.Vector3(toSun[0], toSun[1], toSun[2]).normalize() }, uSunColor: { value: new THREE.Vector3(sunColour[0], sunColour[1], sunColour[2]) },
+      uHorizon: { value: new THREE.Vector3(seen.horizonColour[0], seen.horizonColour[1], seen.horizonColour[2]).multiplyScalar(seen.strength) },
+      uZenith: { value: new THREE.Vector3(seen.zenithColour[0], seen.zenithColour[1], seen.zenithColour[2]).multiplyScalar(seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
+      uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
+    },
+  });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), material);
+  dome.frustumCulled = false;
+  dome.renderOrder = -10;
+  return dome;
+}
+
 const WATER_VERT = /* glsl */ `
 varying vec3 vWorld;
 void main() {
@@ -850,20 +871,11 @@ export class OutsideLook implements DrawableScene {
     }
 
     // The sky: a dome that also stands in the water's mirror.
-    const seen = look.skySeen;
-    this.skyMaterial = new THREE.ShaderMaterial({
-      vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: {
-        uSunDir: { value: this.sunDir.clone() }, uSunColor: { value: vec(sun.colour) }, uHorizon: { value: vec(seen.horizonColour, seen.strength) },
-        uZenith: { value: vec(seen.zenithColour, seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
-        uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
-      },
-    });
     // The upper half alone, from the water's line up: under the water there is no sky, and the water's mirror turns this half over.
-    this.sky = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), this.skyMaterial);
+    const dome = skyDomeOf(look.skySeen, [this.sunDir.x, this.sunDir.y, this.sunDir.z], sun.colour);
+    this.sky = dome;
+    this.skyMaterial = dome.material;
     this.sky.position.y = facts.waterY;
-    this.sky.frustumCulled = false;
-    this.sky.renderOrder = -10;
     this.world.add(this.sky);
 
     // The water.
