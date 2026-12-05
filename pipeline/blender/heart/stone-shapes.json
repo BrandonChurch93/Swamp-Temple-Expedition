@@ -1023,7 +1023,7 @@
    "shutAtSkin01": 0.85,
    "shutFrom": -0.3,
    "shutTo": 0.6,
-   "moss01": 0.85,
+   "moss01": 0.3,
    "mossScaleM": 0.7,
    "material": "Bark of the heart tree",
    "take7Note": "Take 7 (Dec 4, 2026, after the pair of take 6 beside S12, seen by the builder): 26 arm-thick roots covered the trunk as one band and no cord read apart. Fewer of them (12 thick, 10 thin), further off the bark (proud01 1.5) and winding more (swayRad 0.45), so that bark shows between two cords. The build's own starting numbers; nothing here is judged.",
@@ -1031,7 +1031,8 @@
    "take9Note": "Take 9 (Dec 4, 2026, after the pair of take 8 beside S12, seen by the builder): the roots kept nearly one thickness from the boughs to the ground, where S12's are thin high on the trunk and thickest at the foot. thick: radiusM 0.075 to 0.15 at the foot (0.06 to 0.12), top01 0.42 (0.8). The build's own starting numbers; nothing here is judged.",
    "kinds": ["thick", "thin", "stout"],
    "stout": {"count": 7, "fromM": [0.9, 2.4], "radiusM": [0.12, 0.2], "top01": 0.35, "tip01": 0.3, "groundM": [0.5, 1.5], "sides": 8},
-   "take10Note": "Take 10 (Dec 4, 2026, after the pair of take 8 beside S12, seen by the builder): S12's trunk is wide at its foot, where stout roots stand off it like buttresses; ours is a narrow column. kinds: the kinds of root this tree grows, in the order they are made; stout: 7 roots that start low on the trunk (0.9 to 2.4 m over the paving), 0.12 to 0.2 m thick at the foot. The forks stay with the thick ones. The build's own starting numbers; metres; nothing here is judged."
+   "take10Note": "Take 10 (Dec 4, 2026, after the pair of take 8 beside S12, seen by the builder): S12's trunk is wide at its foot, where stout roots stand off it like buttresses; ours is a narrow column. kinds: the kinds of root this tree grows, in the order they are made; stout: 7 roots that start low on the trunk (0.9 to 2.4 m over the paving), 0.12 to 0.2 m thick at the foot. The forks stay with the thick ones. The build's own starting numbers; metres; nothing here is judged.",
+   "take13Note": "Take 13 (Dec 4, 2026, 10:17 PM MT; the lead's note n2620, point 3: the roots down the trunk as pale cords standing off the bark; after take 12 of the trunk, whose moss is a whole cover up to 2.5 m): the roots carry little moss now (moss01 0.3, was 0.85: the mask's mean falls from 0.42 to 0.15), so that they lie as bare bark over the trunk's green and read apart from it. The colour is the look's. The same shape and triangles. The build's own starting number; nothing here is judged."
   },
   "claspNote": "Until the lead's note n2620 the roots round the idol were made here as one whole file (clasp). They are made in short lengths that part at the cut now: see cutVines of this file.",
   "barkPower": 2.0,
