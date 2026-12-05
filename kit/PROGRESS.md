@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: answers to eight builders' asks (lead-later); disk room; batches 28 to 30: merge; cue list's ten readings; a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; E15's helper.
+- Open step: owed: builders' asks (lead-later); disk room; batches 28 to 30: merge; cue list's ten readings; a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; E15's helper.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -1883,6 +1883,9 @@ none
 - Dec 4, 2026, 6:27 PM MT: compaction, the two-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stand five mails logged, five pictures copied, four scripts changed; side of the cut: UNKNOWN.
 - Dec 4, 2026, 6:40 PM MT: compaction, the two-hundred-and-thirty-third. The check of the approved pictures passed, 26 of 26. After the summary stand one mail logged, two pictures copied, two scripts changed; side of the cut: UNKNOWN.
 - Dec 4, 2026, 6:56 PM MT: compaction, the two-hundred-and-thirty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged, one picture copied, note n2610 made, unsent; side of the cut: UNKNOWN.
+- Dec 4, 2026, 7:00 PM MT: compaction, the two-hundred-and-thirty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged and note n2610 amended, unsent; side of the cut: UNKNOWN.
+- Dec 4, 2026, 7:07 PM MT: compaction, the two-hundred-and-thirty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stand note n2610 sent to ten, 29 pictures being given; side of the cut: UNKNOWN.
+- Dec 4, 2026, 7:15 PM MT: compaction, the two-hundred-and-thirty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stand seven reads of files, nothing written; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
