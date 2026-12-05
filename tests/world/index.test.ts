@@ -813,9 +813,12 @@ describe('the wakes the look reads from a picture', () => {
 
   it('takes each mark that does not move as a ring, as old as the mark is at the picture\'s tick, and the page hands the rings to the swamp\'s water before each frame\'s time (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
     const marks = [mark({ bornTick: 30 }), mark({ headingDeg: 30, speedMps: 0.9, bornTick: 40 }), mark({ headingDeg: 30, bornTick: 90, at: [2, -1.2, 7], strength: 0.5 }), mark({ headingDeg: 30, speedMps: 0, bornTick: 120 }), mark({ bornTick: 200 })];
-    // At tick 120: the mark that moves is a wake's; the one born after the picture's tick is not yet; three are rings.
+    // At tick 120: the mark that moves is a wake's; the one born at the picture's own tick is the thing where it
+    // stands now, and the one born after it is not yet; two are rings.
     const rings = ringMarksOf(marks, 120);
-    expect(rings).toEqual([{ x: 1, z: 5, ageTicks: 90, strength: 0.75 }, { x: 2, z: 7, ageTicks: 30, strength: 0.5 }, { x: 1, z: 5, ageTicks: 0, strength: 0.75 }]);
+    expect(rings).toEqual([{ x: 1, z: 5, ageTicks: 90, strength: 0.75 }, { x: 2, z: 7, ageTicks: 30, strength: 0.5 }]);
+    // A tick later the one born at tick 120 is a ring, a tick old.
+    expect(ringMarksOf(marks, 121).map((r) => r.ageTicks)).toEqual([91, 31, 1]);
     // A picture that names no tick, or carries no marks, has none.
     expect(ringMarksOf(marks, undefined)).toEqual([]);
     expect(ringMarksOf(undefined, 120)).toEqual([]);
@@ -823,10 +826,10 @@ describe('the wakes the look reads from a picture', () => {
     // At a time of the drawing each ring was born its age before it, by the config's own ticks a second.
     const tickHz = (config as unknown as { clock: { tickHz: number } }).clock.tickHz;
     const at = ringsAt(rings, 7.5, tickHz);
-    expect(at.map((r) => r.bornSeconds)).toEqual([7.5 - 90 / tickHz, 7.5 - 30 / tickHz, 7.5]);
-    expect(at.map((r) => [r.x, r.z, r.strength])).toEqual([[1, 5, 0.75], [2, 7, 0.5], [1, 5, 0.75]]);
-    // No ring is born after the time it is drawn at, and an older mark is an older ring.
-    for (const r of at) expect(r.bornSeconds).toBeLessThanOrEqual(7.5);
+    expect(at.map((r) => r.bornSeconds)).toEqual([7.5 - 90 / tickHz, 7.5 - 30 / tickHz]);
+    expect(at.map((r) => [r.x, r.z, r.strength])).toEqual([[1, 5, 0.75], [2, 7, 0.5]]);
+    // Every ring was born before the time it is drawn at, and an older mark is an older ring.
+    for (const r of at) expect(r.bornSeconds).toBeLessThan(7.5);
     expect(at[0].bornSeconds).toBeLessThan(at[1].bornSeconds);
     const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src/world/index.ts'), 'utf8');
     expect(source).toContain('ringMarks = ringMarksOf(picture.waterMarks, picture.tick);');

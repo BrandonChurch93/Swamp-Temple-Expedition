@@ -61,12 +61,14 @@ export interface RingMark { x: number; z: number; ageTicks: number; strength: nu
 
 /**
  * The rings of a tick's picture: of the marks on the water, those that do not move (a mark with no heading or no
- * speed: where something met the water and stood), each with its age in ticks at the picture's own tick. A picture
- * that names no tick has none: a ring without an age would start anew at every picture.
+ * speed) and were born before the picture's own tick, each with its age in ticks at that tick. A mark born at the
+ * picture's own tick is the thing itself where it stands in the water now (the walk hands a standing walker's mark
+ * anew at every tick, src/walk/marks.ts, marksOf): no ring has left it yet, and one that is born this tick is seen
+ * from the next. A picture that names no tick has none: a ring without an age would start anew at every picture.
  */
 export function ringMarksOf(marks: WorldPicture['waterMarks'], tick: number | undefined): RingMark[] {
   if (tick === undefined) return [];
-  return (marks ?? []).filter((mark) => !(mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0) && mark.bornTick <= tick)
+  return (marks ?? []).filter((mark) => !(mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0) && mark.bornTick < tick)
     .map((mark): RingMark => ({ x: mark.at[0], z: mark.at[2], ageTicks: tick - mark.bornTick, strength: mark.strength }));
 }
 
