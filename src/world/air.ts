@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
+import { airOfTheRun } from './over-air.ts';
 import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
 
@@ -113,12 +114,26 @@ export function beamGainOf(look: LookNumbers): number {
   return look.inside.shaftMistTimes / (4 * Math.PI);
 }
 
+/**
+ * The air of a room that stands open to the sky (`inside.openSkyByArea` of the look file, by the area's id): how
+ * many times the common mist it holds, and what its mist sends on of the sky's light from all round (the sky's
+ * colour at the horizon, times its strength, times the row's share). A room without a row keeps the common mist
+ * and takes nothing of the sky.
+ */
+export function openAirOf(look: LookNumbers, id: string): { mistTimes: number; sky: Triple } {
+  const row = look.inside.openSkyByArea[id];
+  if (!row) return { mistTimes: 1, sky: [0, 0, 0] };
+  const by = row.strength * row.mistSky01;
+  return { mistTimes: row.mistTimes, sky: [row.horizonColour[0] * by, row.horizonColour[1] * by, row.horizonColour[2] * by] };
+}
+
 /** The mist's pass: `steps` steps of the way inside the room's box, `shafts` beams. */
 export const airFrag = (steps: number, shafts: number) => /* glsl */ `
 precision highp float;
 precision highp sampler3D;
 uniform sampler2D tColor;
 uniform sampler2D tDepth;
+uniform float uAir;
 uniform sampler3D tNoise;
 uniform mat4 uInvViewProj;
 uniform vec3 uCamPos;
@@ -153,6 +168,11 @@ ${BEAM_SHARE}
 void main() {
   ivec2 px = ivec2(gl_FragCoord.xy);
   vec3 col = texelFetch(tColor, px, 0).rgb;
+  if (uAir < 0.5) {
+    // A line of the words that float, drawn alone: it stands over the air (airOfTheRun, ./over-air.ts).
+    outColor = vec4(col * uWeight, uWeight);
+    return;
+  }
   float depth = texelFetch(tDepth, px, 0).r;
   vec2 ndc = gl_FragCoord.xy / uResolution * 2.0 - 1.0;
   vec4 wp = uInvViewProj * vec4(ndc, depth * 2.0 - 1.0, 1.0);
@@ -350,14 +370,15 @@ export class InsideAir {
     // on the look file's one plain grey (the room's own grey has no number of its own).
     const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
     const floor = this.facts.floors[id] ?? box.min[1];
+    const open = openAirOf(look, id);
     const pass = passMaterial(airFrag(this.steps, beams.length), {
       tColor: { value: null }, tDepth: { value: null }, tNoise: { value: noise },
       uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() }, uResolution: { value: new THREE.Vector2(1, 1) },
       uTime: { value: 0 }, uDither: { value: 0 }, uWeight: { value: 1 },
       uNoiseScale: { value: vec(look.fog.noiseScalePerM) }, uDrift: { value: vec(look.fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(look.fog.noiseFloor01, look.fog.noiseGain) },
       uBoxMin: { value: vec(box.min) }, uBoxMax: { value: vec(box.max) },
-      uMist: { value: new THREE.Vector4(n.mistPerM, n.lowMistPerM, n.lowMistHeightM, floor) },
-      uAmbient: { value: vec(light.colour, back) }, uSoftM: { value: n.shaftEdgeSoftM },
+      uMist: { value: new THREE.Vector4(n.mistPerM * open.mistTimes, n.lowMistPerM * open.mistTimes, n.lowMistHeightM, floor) },
+      uAmbient: { value: vec(light.colour, back).add(vec(open.sky)) }, uSoftM: { value: n.shaftEdgeSoftM },
       uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(look.lantern.nearM, look.lantern.reachM) },
       uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
       uFaceAt: { value: list((b) => vec(b.face ? b.face.at : none), vec(none)) }, uFaceOut: { value: list((b) => vec(b.face ? b.face.out : none), vec(none)) },
@@ -370,6 +391,7 @@ export class InsideAir {
       // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
       uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look)), vec(none)) },
     }, true);
+    pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
     const dust = new THREE.Group();
     dust.name = 'the dust in the shafts';
@@ -424,6 +446,7 @@ export class InsideAir {
     const u = this.room(id, box).pass.uniforms;
     u.tColor.value = ctx.sceneTarget.texture;
     u.tDepth.value = ctx.sceneTarget.depthTexture;
+    (u.uAir as ReturnType<typeof airOfTheRun>).own = ctx.sceneTarget.depthTexture;
     this.invViewProj.copy(ctx.camera.matrixWorld).multiply(ctx.camera.projectionMatrixInverse);
     u.uInvViewProj.value.copy(this.invViewProj);
     u.uCamPos.value.setFromMatrixPosition(ctx.camera.matrixWorld);

@@ -15,6 +15,9 @@ export interface GroupNumbers {
   colour: Triple;
 }
 
+/** A row of `inside.openSkyByArea` of the look file: the sky over a room that stands open to it, and its air. */
+export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow01: number; mistTimes: number; mistSky01: number; shaftHalfWidthM: number }
+
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
   lightGroups: Record<string, GroupNumbers>;
@@ -24,9 +27,14 @@ export interface LookNumbers {
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
-    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number;
+    shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number; lanternLeastM: number;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
+    /**
+     * `openSkyByArea`: a room of the inside that stands open to the sky, by its area's id in world/layout.json: the
+     * sky seen above its walls, how many times the common mist its air holds, and the share of the sky's light that mist sends on.
+     */
+    openSkyByArea: Record<string, OpenSky>;
   };
   toneCurve: { a: number; b: number; c: number; d: number; e: number };
   grade: { shadowTint: Triple; highlightTint: Triple; saturation: number; contrast: number; vignette: number; grain01: number };
@@ -37,6 +45,13 @@ export interface LookNumbers {
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
     nearClearM: number; nearFullM: number; nearShare01: number;
     sunPale01: number;
+    /**
+     * `fog.byArea`: the outside's air where the eyes stand well inside one area's box, by the area's id in
+     * world/layout.json: its density, the share of the sky's light it turns toward the eyes, and what that light is
+     * multiplied by. `fromEdgeM` is the pair of depths inside the box, in metres from its nearest side wall, between
+     * which the row comes in: none of it at the first, all of it at the second. `sky.byArea` has the same areas.
+     */
+    byArea: Record<string, { densityPerM: number; skyScatter: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -44,12 +59,12 @@ export interface LookNumbers {
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
-  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
   water: {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
     rippleSpeedMps: readonly [number, number]; rippleBend: number; weedColour: Triple; weedCover01: number; weedPatchM: number;
-    murkColour: Triple; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number; wakeMax: number; wakeHalfAngleDeg: number; wakeLifeSeconds: number; wakeSlope: number; wakeCrestWidthM: number; wakeCrests: number;
+    murkColour: Triple; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number; wakeMax: number; wakeHalfAngleDeg: number; wakeLifeSeconds: number; wakeSlope: number; wakeGlint01: number; wakeCrestWidthM: number; wakeCrests: number;
     seeIntoM: number; murkLight: number; underWindowCos: number; underWindowSoft: number; underWindowLight: number; underMirror01: number; rippleFade: readonly [number, number]; weedLight: number;
     calmPatchM: number; calmDriftPerSecond: number; calmFloor01: number; calmGain: number; bendFadePerM: number; weedFineM: number; weedFineShare01: number; weedEdge01: number; weedSpeckM: number; weedSpeckShare01: number; weedMirror01: number; shadowBias: number; reachM: number;
   };
@@ -160,6 +175,20 @@ class Reader {
 
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
 
+/** A length of the look file that may be none: a number of 0 or more, or a loud failure. */
+function least0(r: Reader, key: string): number {
+  const n = r.number(key);
+  if (!(n >= 0)) throw new Error(`\`${key}\` of the look file is ${n}: a least distance is 0 (none) or more, in metres.`);
+  return n;
+}
+
+/** A share of the look file: a number from 0 to 1, or a loud failure. */
+function share01(r: Reader, key: string): number {
+  const n = r.number(key);
+  if (!(n >= 0 && n <= 1)) throw new Error(`\`${key}\` of the look file is ${n}: a share is 0 to 1.`);
+  return n;
+}
+
 /**
  * The look's numbers from the data of the look file. `lightGroups` are the names of `look.lightGroups` in
  * config/showcase.json and `areaIds` the ids of the areas of world/layout.json: the file must name exactly
@@ -193,6 +222,28 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
   const tintByFire = inside.child('shaftTintByFire');
+  const fogByArea = top.child('fog').child('byArea');
+  const skyByArea = top.child('sky').child('byArea');
+  for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  if (!sameSet(fogByArea.names(), skyByArea.names())) throw new Error(`\`fog.byArea\` of the look file has the areas ${fogByArea.names().join(', ') || 'none'} and \`sky.byArea\` the areas ${skyByArea.names().join(', ') || 'none'}: a place has a row in both.`);
+  const fogRow = (r: Reader) => {
+    const row = { densityPerM: r.number('densityPerM'), skyScatter: r.number('skyScatter'), ambientTint: r.triple('ambientTint'), fromEdgeM: r.pair('fromEdgeM') };
+    if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
+    if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.byArea` of the look file is not two depths, the second the larger.');
+    return row;
+  };
+  const skyRow = (r: Reader) => {
+    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength') };
+    if (!(row.strength >= 0)) throw new Error('`strength` of a row of `sky.byArea` of the look file is under 0.');
+    return row;
+  };
+  const openSky = inside.child('openSkyByArea');
+  for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  const openSkyRow = (r: Reader): OpenSky => {
+    const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
+    if (!(row.zenithAtUp01 > 0 && row.zenithAtUp01 <= 1) || !(row.strength >= 0) || !(row.mistTimes >= 0) || !(row.mistSky01 >= 0 && row.mistSky01 <= 1) || !(row.shaftHalfWidthM > 0) || !(row.sunGlow01 >= 0 && row.sunGlow01 <= 1)) throw new Error('A row of `inside.openSkyByArea` of the look file has a number out of its range: `zenithAtUp01` over 0 to 1, `strength` and `mistTimes` 0 or more, `mistSky01` and `sunGlow01` 0 to 1, `shaftHalfWidthM` over 0.');
+    return row;
+  };
   const tone = top.child('toneCurve');
   const grade = top.child('grade');
   const fog = top.child('fog');
@@ -257,8 +308,9 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftTintByFire: Object.fromEntries(tintByFire.names().map((name) => [name, tintByFire.child(name).triple('tint')])),
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
-      bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'),
+      bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
+      openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -274,6 +326,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
       nearClearM: fog.number('nearClearM'), nearFullM: fog.number('nearFullM'), nearShare01: fog.number('nearShare01'),
       sunPale01: fog.number('sunPale01'),
+      byArea: Object.fromEntries(fogByArea.names().map((id) => [id, fogRow(fogByArea.child(id))])),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
     surround: {
@@ -288,6 +341,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
+      byArea: Object.fromEntries(skyByArea.names().map((id) => [id, skyRow(skyByArea.child(id))])),
     },
     water: {
       deepColour: water.triple('deepColour'), deepSun01: water.number('deepSun01'), weedSlant: water.pair('weedSlant'), weedFleck: water.triple('weedFleck'), weedFlecksPerLength: water.number('weedFlecksPerLength'),
@@ -296,7 +350,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       rippleCount: whole(water, 'rippleCount', 1), rippleLengthM: water.pair('rippleLengthM'), rippleSlope: water.number('rippleSlope'),
       rippleSpeedMps: water.pair('rippleSpeedMps'), rippleBend: water.number('rippleBend'), weedColour: water.triple('weedColour'),
       weedCover01: water.number('weedCover01'), weedPatchM: water.number('weedPatchM'), murkColour: water.triple('murkColour'), murkSightM: water.number('murkSightM'), ringMax: whole(water, 'ringMax', 1), ringSpeedMps: water.number('ringSpeedMps'), ringLengthM: water.number('ringLengthM'),
-      ringWidthM: water.number('ringWidthM'), ringLifeSeconds: water.number('ringLifeSeconds'), ringSlope: water.number('ringSlope'), wakeMax: whole(water, 'wakeMax', 1), wakeHalfAngleDeg: water.number('wakeHalfAngleDeg'), wakeLifeSeconds: water.number('wakeLifeSeconds'), wakeSlope: water.number('wakeSlope'), wakeCrestWidthM: water.number('wakeCrestWidthM'), wakeCrests: water.number('wakeCrests'), seeIntoM: water.number('seeIntoM'), murkLight: water.number('murkLight'),
+      ringWidthM: water.number('ringWidthM'), ringLifeSeconds: water.number('ringLifeSeconds'), ringSlope: water.number('ringSlope'), wakeMax: whole(water, 'wakeMax', 1), wakeHalfAngleDeg: water.number('wakeHalfAngleDeg'), wakeLifeSeconds: water.number('wakeLifeSeconds'), wakeSlope: water.number('wakeSlope'), wakeGlint01: share01(water, 'wakeGlint01'), wakeCrestWidthM: water.number('wakeCrestWidthM'), wakeCrests: water.number('wakeCrests'), seeIntoM: water.number('seeIntoM'), murkLight: water.number('murkLight'),
       underWindowCos: water.number('underWindowCos'), underWindowSoft: water.number('underWindowSoft'), underWindowLight: water.number('underWindowLight'), underMirror01: water.number('underMirror01'), rippleFade: water.pair('rippleFade'), weedLight: water.number('weedLight'),
       calmPatchM: water.number('calmPatchM'), calmDriftPerSecond: water.number('calmDriftPerSecond'), calmFloor01: water.number('calmFloor01'), calmGain: water.number('calmGain'), bendFadePerM: water.number('bendFadePerM'), weedFineM: water.number('weedFineM'), weedFineShare01: water.number('weedFineShare01'), weedEdge01: water.number('weedEdge01'), weedSpeckM: water.number('weedSpeckM'), weedSpeckShare01: water.number('weedSpeckShare01'), weedMirror01: water.number('weedMirror01'), shadowBias: water.number('shadowBias'), reachM: water.number('reachM'),
     },
