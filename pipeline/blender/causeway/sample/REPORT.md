@@ -668,4 +668,36 @@ Looks (the page's own frame at the film tier, 1280 by 720, from the camera of `S
 
 SEEN, said plainly: the rename shows. Both fallen heads now stand out pale against the dark standing heads, where take 10 had two dark blocks. On the left head a brow, the nose's ridge and the line of the mouth can be made out; on the right head only shallow lines on a pale block: no eye reads on either at this size. The bar of `S04` is nearer and not met: its fallen heads are lit warm from behind and the side, with deep shadow in the eye sockets and under the brow and with their reflection in open water; ours lie in the shade of the standing heads, evenly lit, and the stone reads flat. Not started, by the ruling (n2940, point 4): the face-only share of moss.
 
-The four has not run on the head that holds take 11.
+The four on `086f871a6947e43ce2bd92b1c8836be017364941` (take 11), alone on the machine, clean tree, 6:17:35 to 6:56:21 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 212 of 212 files, 2256 tests passed, 1 expected fail, 2 skipped, 2232.35 s; `npm run determinism` 0, PASS, the take's hash 03a35478…f238dd81 as before. Named to the lead, to tools_builder and to look_builder at 6:57 AM MT. What follows came after that head; the four has not run on it.
+
+## n2940, point 6, with n2990's rulings: the fallen head of the unit before the causeway (written 7:14 AM MT, Dec 5; by hero_second_builder)
+
+What is built: the stone of the solid "Fallen head lying in the water, left of the steps" of the unit `crossing`, from the fallen heads' form, at the layout's size (n2990, iii: 0.69 of a standing head, 1.794 m). `world/layout.json` is untouched. The crossing's drawing and its row in `parts.json` are scenes_near_builder's and are not changed here (n2990, i): until its two lines are laid, the page still draws the stand-in.
+
+What changed:
+- `head.json`: `fallenBefore` with a note on each number (size share, tilt, the face's turn up, rise, out, along; no roots, no disc, no fringe; no `fallenCarve` of its own, so it takes the fallen heads' deeper carving).
+- `variants.py` (`before`), `join_records.py` (the table's `fallenBefore`, its sheets' rows in `mapsByFile`).
+- `src/scenes/causeway/sample/head.ts`: `fallenPose` takes a head's own numbers; `unitBefore`, `fallenBeforeSolids`, `fallenBeforeRecord`, `fallenBeforeHead`, `builtBefore`.
+- `before.test.ts`: three tests (the table, the files, the place). `head.test.ts` and `others.test.ts` learned the new rows of sheets.
+- Four files under `public/models/causeway/`, baked by the scripts of `agent/hero-bake` at `d100ba8de30e45359f62828767f624c57580771e` (unchanged): take 1 at 7:01 AM MT (the standing heads' carving), take 2 at 7:07 to 7:09 AM MT (29 s rough, 69 s preview). Take 2: rough `.glb` 749,604 bytes and sheet 449,544; preview `.glb` 2,280,420 and sheet 1,239,319. Recipe in `RECIPE.md`, row in `ASSETS.md`.
+- `parts/PARTS.json` made anew by `npm run parts`: on `3b8938a9` and the push before it the register did not read as the lists give it (it holds each file's sha256); mended in `4eef32c9`.
+
+MEASURED on take 2's files as laid (by code, from the layout and the files): the stone 1.794 m tall, 1.242 m wide and deep; its lowest point at -2.200 m (rough) and -2.199 m (preview) on a bed at -2.2; its top 0.96 m over the water (the layout's note says 1.0 showing); it leaves its box in plan by 0.106 m along and 0.155 m across, under half the walker's body (0.2 m); 3.58 m from the path's line; the face looks to [0.43, 0.28, 0.86]. Moss on the face 0.083 rough and 0.086 preview, wet 0.044 and 0.045. In the frame of `crossing.test` (the camera of `S03`) the box lies 14.27 m off, at 0.18 to 0.33 of the width and 0.55 to 0.83 of the height.
+
+Shown once that the tests fail on a broken copy (7:01 AM MT, take 1's files, MEASURED): the table without `fallenBefore`, the first test red; the table without the rough file's row in `mapsByFile`, the second red; `fallenRiseM` 0.45, "does not rest on the bed" (lowest -1.939); `fallenAlongM` 0.35, out of its box by 0.414 over 0.2. At the first join `head.test.ts` and `others.test.ts` were red too ("names sheets for …, which is no file of a tier") until they knew the new rows. With take 2 (7:10 AM MT): join 0, `tsc` 0, 27 files and 294 of 294 tests of the causeway, the crossing, `tests/scenes` and `tests/world`, `npm run build` 0.
+
+Looks (the page's own frame, 1280 by 720, from the camera of `S03`, unmarked; taken with the two lines offered for `src/scenes/crossing/draw.ts` laid as scratch and taken out again, so no head of this branch draws them):
+- `looks/crossing-fallen-head-take-2-working-frame-of-the-page-film-from-the-camera-of-S03-with-two-scratch-lines-of-the-crossing-s-drawing-beside-S03.jpg`
+- `looks/crossing-fallen-head-take-2-the-part-about-the-head-rough-film-beside-S03.jpg`: the same part of the frame at the rough tier, at the film tier and in `S03`.
+
+SEEN, said plainly:
+- The stand-in is gone from the frame; a pale, speckled, carved stone lies in the water left of the steps, crown to the left, with one mossy hollow under a brow and a few carved lines. Take 1 showed less; take 2's deeper carving gives the hollow and the brow. No eye, nose or mouth reads as such at this size, at either tier. The bar is not met.
+- The size, as n2990 (iii) asks: `S03` shows the head clearly larger and nearer the steps. In `S03` it spans about 0.29 of the frame's width and touches the steps' left cheek; ours spans about 0.16 and lies clear of the platform. That is about 1.8 times, by eye and by pixel columns of the two pictures, not by a measure in the world. Built to the layout's size as ruled.
+- In `S03` the face is turned to the camera and lit warm from the side, with duckweed about it; ours looks mostly up ([0.43, 0.28, 0.86]) and lies in even shade. Turning it further to the camera pushes the stone out of its box beyond half the walker's body (the first bake, with the face's turn up at 30, was set back to 20 for that).
+
+Open:
+- The crossing's two lines and the part's state: scenes_near_builder's, after this head is green by the four.
+- A face that reads on this head: not reached in two takes. What would help most by what the pair shows is size and the turn to the camera, and both are held by the layout's box.
+- From before: the bar of `S04` on the causeway's fallen faces, not met; the face-only share of moss, not started by the ruling.
+
+The four has not run on the head that holds this section.
