@@ -1446,7 +1446,12 @@ def way_vines(s, part, rng):
         twin = r.uniform(*Sw['twin']) if r.random() < Sw['twinShare'] else 0.0; fall = r.uniform(*Sw['fall']); n = Sw['cuts']
         if Li:
             # From the limb, at a place of its own across the way; its foot at another: the first two stand at the two sides, so that the way is closed from side to side.
-            A = on_limb(r.uniform(-0.5, 0.5) * w); xe = side * (w / 2 - r0 * 2) if i < 2 else r.uniform(-0.5, 0.5) * w; xs = (A - c).dot(ax); zs = (A - c).dot(az); ys = A.y
+            # Take 86 (the pair of take 85 beside S04: the heavy stems cross the whole way and one another, a lattice; the picture's vines hang, in long loose
+            # bows): footWithinM: a heavy stem's foot stands no farther than this across the way from where it leaves the limb, and the first two leave the limb
+            # over their own side; its bow aside stays. Without the key, as before: a foot anywhere across the way.
+            fw = Sw.get('footWithinM')
+            A = on_limb((side * r.uniform(0.2, 0.5) if fw and i < 2 else r.uniform(-0.5, 0.5)) * w); xs = (A - c).dot(ax); zs = (A - c).dot(az); ys = A.y
+            xe = side * (w / 2 - r0 * 2) if i < 2 else (max(-w / 2, min(w / 2, xs + r.uniform(-1, 1) * fw)) if fw else r.uniform(-0.5, 0.5) * w)
         else:
             xs = side * w / 2; xe = side * w * (0.5 - r.uniform(*Sw['footAcross'])); zs = r.uniform(-1, 1) * d / 2; ys = top - h * (0.0 if i < 2 else r.uniform(*Sw['fromTopOfHigh']))
         z1 = r.uniform(-1, 1) * d / 2; bow = r.uniform(*Sw['bowM']) * r.choice((-1, 1)); pts, rad = [], []
