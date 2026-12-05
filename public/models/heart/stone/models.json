@@ -243,8 +243,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 39198,
-   "bytes": 1813720,
-   "sha256": "b92ac6885cc9aeb5c4fdfc94897a2587fb8e2436b53cb55bff4129cce2f87fb5"
+   "bytes": 1813716,
+   "sha256": "41de6be83ee3711ab2ad06ff26b56f317156a398137faa911e3aee2ce61a24a3"
   },
   {
    "part": "heart.passage-landing",
@@ -1208,9 +1208,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 5600,
-   "bytes": 238332,
-   "sha256": "3b943e9e181e0807c7ef6a5039c4e2af78c7d0c2e5a7dc7bba52f6bd5aa7e005"
+   "triangles": 8928,
+   "bytes": 392924,
+   "sha256": "799a9fa0f54d9881f7e41902e8fa849ee741cbf00aee20e0dcea816be5728dfb"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 327902,
+ "triangles": 331230,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1345,14 +1345,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -5.4206,
+    -5.4195,
     -0.9991,
-    -51.9576
+    -51.9556
    ],
    "max": [
     5.2506,
     2.3375,
-    -43.6609
+    -43.6602
    ]
   },
   {
@@ -1364,14 +1364,14 @@
     "Roots round the idol"
    ],
    "min": [
-    2.3178,
+    1.6767,
     -1.0296,
-    -48.8435
+    -49.2182
    ],
    "max": [
-    4.6596,
+    4.6886,
     2.2932,
-    -46.4835
+    -46.2559
    ]
   }
  ],
@@ -1508,13 +1508,14 @@
    "walls": 11,
    "roots": 33,
    "pads": 638,
-   "longestM": 3.91,
+   "longestM": 3.88,
    "forks": 63
   },
   "claspRoots": {
    "Pier with roots, near right": {
     "roots": 7,
-    "longestM": 4.53
+    "longestM": 4.53,
+    "fingers": 18
    }
   },
   "cutVines": {
