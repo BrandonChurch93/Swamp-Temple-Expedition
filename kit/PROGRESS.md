@@ -939,7 +939,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 2:01 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2840: batch 34 laid twice; next the pair, then batches 35 and 36 | `d1d44a10` green by its five: the lead's check, then main |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `ca6a6fd4` green on `agent/scenes-near-logrun`, named to tools; `475e990d` under its four |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `b7b6a4c4` green; head `9e588165` under its four |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `9e588165` green, named to tools; head `0b75b579`, no four yet |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2860: the reach trial eased in; the disc's stone; the idol | `33f348cc` or `8c15fe69` for the pair: tools' call |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `d695d957` green on its second run, offered for a laying |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 2:01 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green; head `caaaba02`, ten reds, others': batch 36 |
@@ -2147,6 +2147,9 @@ none
 - Dec 5, 2026, 12:36 AM MT: Notes sent: n2860 to `hands_builder` (its place in the pair: tools' call); n2870 to `hero_second_builder` (one heavy job at a time; a face that reads, beside S04).
 - Dec 5, 2026, 12:36 AM MT: Notes sent: n2880 to `walk_builder` (readings hold; own renders may go on, named so; the right wall's two heads its own); n2890 to `engine_builder` (the sight trial: yes, if off by default).
 - Dec 5, 2026, 12:36 AM MT: 16 pictures of the mails of far, near, perform, walk, look and the hero's successor (12:03 to 12:28 AM MT) given to Brandon unopened, as copies.
+- Dec 5, 2026, 12:43 AM MT: compaction, the two-hundred-and-sixty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: seven notes sent, sixteen pictures given, a commit, a status made; side UNKNOWN.
+- Dec 5, 2026, 12:43 AM MT: `creatures_builder` (12:36 AM MT): `d695d957` stays offered; tip `11424bb8`, no four; working takes off the rig; slip 96 named; three asks; five pictures.
+- Dec 5, 2026, 12:43 AM MT: `scenes_far_builder` (12:39 AM MT): `9e588165` green, named to tools; head `0b75b579`, no four yet: the gate's growth take 4, the heart's pier roots take 3; no ask; two pictures.
 
 ## From planning (Dec 1, 2026)
 
