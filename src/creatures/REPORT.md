@@ -1,6 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:07 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:22 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:22 AM MT, Dec 5: slip 110 (a cut of memory at about 10:07 AM MT; steps before the reread)
+
+**Slip 110.** After a cut of my memory at about 10:07 AM MT I went on before the reread: I committed and pushed the report's entry 45 (`0a4ef726`, text alone), wrote a line of my state and a scratch text file under `out/work/` (a trial of the alligator's eyes set lower on the brow, not run), read two files of the bake branch and polled the running four. No Blender, no edit and no run in the tree of the four, no mail and no picture in it. The reread was done at 10:13 AM MT (the brief by its sum, the lead's notes from n2170 to n3010, the peers' lines, my state). It is said to the lead in my next mail's file.
+
+**The four on `299e5a85`** (the alligator's eye, take 16) run alone since 10:05 AM MT; tsc 0 and build 0 so far, MEASURED from their status file. This entry is text, and the four have not run on the commit that holds it.
 
 ## 10:07 AM MT, Dec 5: the four on `5c2b0a14` (one red by time, alone green); the alligator's eye, take 16, on the rig (`299e5a85`); the tone measured
 
