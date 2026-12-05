@@ -1887,6 +1887,38 @@
    "v": 100000,
    "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). A count: the triangles of the stone of another head at the heaviest tier, under the sample head's keptTriangles, for room under stonePointsUnder: another seed splits other points."
   },
+  "variantRootKeepEach": {
+   "v": [
+    0.45,
+    1.0,
+    0.12
+   ],
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. The share of the roots the head keeps, in the place of variantRootKeep (which still holds for every other thing variants.py writes): each root but the first of its list is taken out with the rest of that chance."
+  },
+  "variantRootThickEach": {
+   "v": [
+    0.9,
+    1.2,
+    0.85
+   ],
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the thickness drawn for each of the head's roots (variantRootThick) is multiplied."
+  },
+  "variantTrunkEach": {
+   "v": [
+    0.2,
+    0.3,
+    0.12
+   ],
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. The share of the sample head's trunk that stands on the head's crown: of its height over the crown and of its lean at the top (the fourth and fifth numbers of `trunk`), so that it is a broken stump there and not the sample head's tree; the picture shows no tree on these three."
+  },
+  "variantBandBreakSizeEach": {
+   "v": [
+    1.0,
+    0.7,
+    1.7
+   ],
+   "note": "Starting number. The other upright heads of the causeway made unlike (variants.py; the lead's notes n2550, point 3, and n2590, point 2, of Dec 4, 2026: each its own breaks, roots and lean, so that the row does not read as one head repeated). One number for each upright other head, in the order world/layout.json has them (today: the near right head, the far left, the far right; a head more in the layout stops variants.py until it has its number here). STATED from the unit's approved picture and the layout's own words for each head, held beside the frame: in the picture the near right head bears a flat disc and no tree, the far left is wrapped in a net of roots, the far right is plain. By what the size of the break off the band's lower edge (the third number of bandBreak) is multiplied."
+  },
   "plinthCourseM": {
    "v": 0.3,
    "note": "Starting number. The plinths of the causeway's heads (plinth.py; the lead's note n2500 of Dec 4, 2026, point 3). The height of one course of cut blocks, in metres, counted down from the plinth's top."
@@ -1896,12 +1928,12 @@
    "note": "Starting number. The plinths. How far at most a course under the top one stands back from the layout's box, in metres, by the seed."
   },
   "plinthJointWidthM": {
-   "v": 0.03,
-   "note": "Starting number. The plinths. How wide a joint between two blocks is, in metres."
+   "v": 0.045,
+   "note": "Starting number. The plinths. How wide a joint between two blocks is, in metres. Was 0.03 until the take of Dec 4, 2026, about 5:30 PM MT: the joints did not read at the size of the judged view (the lead's note n2570)."
   },
   "plinthJointDepthM": {
-   "v": 0.03,
-   "note": "Starting number. The plinths. How deep a joint is cut, in metres."
+   "v": 0.045,
+   "note": "Starting number. The plinths. How deep a joint is cut, in metres. Was 0.03 until the take of Dec 4, 2026, about 5:30 PM MT: the joints did not read at the size of the judged view (the lead's note n2570)."
   },
   "plinthJointEdgeM": {
    "v": 0.008,
@@ -1932,6 +1964,121 @@
   "plinthOutM": {
    "v": 0.01,
    "note": "Starting number. The plinths. How far a plinth's stone may stand outside the layout's box of the plinth, in metres (the test beside the scene's code): next to nothing, since the head's roots lie on that box."
+  },
+  "stoneCellsMost": {
+   "v": 8000000,
+   "note": "Starting number. The stone floors and walls of the causeway (stone.py; the lead's notes n2550 and n2570 of Dec 4, 2026: the steps, the paved way and the wings out of their grey boxes). A count: the most cells the field of one thing holds; a large box gets a coarser cell than voxelFineM so that it stays under it."
+  },
+  "stoneEdgeRoundM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres."
+  },
+  "stoneCourseM": {
+   "v": 0.4,
+   "note": "Starting number. The stone floors and walls. The height of one course of blocks on the upright faces, in metres, counted down from the top; the top course is the slabs of the top."
+  },
+  "stoneSlabM": {
+   "v": [
+    0.55,
+    1.1
+   ],
+   "note": "Starting number. The stone floors and walls. Between which lengths a slab of the top is, in metres, by the seed: the rows across the longer side, and the slabs of each row."
+  },
+  "stoneBlockM": {
+   "v": [
+    0.6,
+    1.2
+   ],
+   "note": "Starting number. The stone floors and walls. Between which lengths a block of a course under the top one is, in metres, by the seed."
+  },
+  "stoneJointWidthM": {
+   "v": 0.03,
+   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine."
+  },
+  "stoneJointCells": {
+   "v": 2.2,
+   "note": "Starting number. The stone floors and walls. A count: a joint is at least this many cells of the field wide, so that a coarse field of a large thing still holds it; its depth and the softness of its edge grow with its width."
+  },
+  "stoneJointDepthM": {
+   "v": 0.03,
+   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres."
+  },
+  "stoneSlabDropM": {
+   "v": 0.012,
+   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed."
+  },
+  "stoneTreadWornM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. How deep the top of a floor of the walk is worn hollow where feet went, at the middle of its width, in metres."
+  },
+  "stoneTreadShare": {
+   "v": 0.3,
+   "note": "Starting number. The stone floors and walls. How wide the worn hollow is, as a part of the thing's width."
+  },
+  "stoneChipsAMetre": {
+   "v": 1.0,
+   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM)."
+  },
+  "stoneKeptShare": {
+   "v": 0.3,
+   "note": "Starting number. The stone floors and walls. The triangles of one thing's stone as a part of a head's stone at the same tier."
+  },
+  "stoneOutM": {
+   "v": 0.01,
+   "note": "Starting number. The stone floors and walls. How far a thing's stone may stand outside the layout's box of the thing, in metres (the test beside the scene's code): it is cut inside its box."
+  },
+  "stoneMossTop": {
+   "v": 0.15,
+   "note": "Starting number. The stone floors and walls. How much of the moss of a face that looks up a floor's or wall's top keeps (the heads keep all of it): its top is walked and washed, so the moss keeps to joints, hollows and patches, as S04 has its steps."
+  },
+  "stoneWetTop": {
+   "v": 0.7,
+   "note": "Starting number. The stone floors and walls. How wet a face that looks straight up is, added to the wet of the upright faces: water stands and runs on the steps of S04."
+  },
+  "plinthRing": {
+   "v": [
+    0.5,
+    0.4,
+    4
+   ],
+   "note": "Starting number. The plinths. The ring carved on a plinth's front (the layout's note on the near left plinth: carved with ripple rings; S04 shows it under the near left head): its middle's height as a part of the plinth's height, its outer radius as a part of the lesser of the plinth's width and height, and a count of rings round the middle. Every plinth carries it (S04 shows one plinth's front alone)."
+  },
+  "plinthRingGrooveM": {
+   "v": [
+    0.035,
+    0.022
+   ],
+   "note": "Starting number. The plinths. How wide and how deep one ring of plinthRing is cut, in metres."
+  },
+  "fallenWindow": {
+   "v": [
+    1.0,
+    2.2,
+    0.3
+   ],
+   "note": "Starting number. The fallen heads. How measure_fallen.py reads a fallen head in the unit's approved picture: the window's width as a part of the width of the head's box of the layout thrown into the picture by the layout's camera of that picture; the window's height above the water's row as a part of the thrown box's height; and the least part of the window's width that a row of the head's dark pixels holds (thin hanging roots in front of it hold less)."
+  },
+  "fallenTiltDeg": {
+   "v": [
+    40,
+    15
+   ],
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far a fallen head's crown is lifted from lying flat, in degrees: the head left of the walker's way, then the head right of it. Against the unit's approved picture by measure_fallen.py (Dec 4, 2026, 5:28 PM MT): the right head's long line stands 15.2 degrees off the flat, MEASURED. The left head's reads 49.7 degrees with a limb of the great tree and its hanging roots inside the window (its top row there is the window's own): no clean measure; the layout's note has it tilted, the right one on its side; 40 is the build's choice under that reading."
+  },
+  "fallenRestM": {
+   "v": 0.05,
+   "note": "Starting number. The fallen heads. How far the lowest point of a fallen head's stone may stand off the top of the bed beside the causeway, in metres, at any tier (the tiers' skins differ by less)."
+  },
+  "fallenClearM": {
+   "v": 3.0,
+   "note": "Starting number. The fallen heads. The least distance, seen from above, that any point of a fallen head's stone keeps from the line of the walker's path, in metres (the lead's note n2570, ASK 2, c: the walker's path and the causeway's deck stay clear)."
+  },
+  "fallenRiseM": {
+   "v": [
+    0.481,
+    0.234
+   ],
+   "note": "Starting number. The fallen heads (the lead's note n2570 of Dec 4, 2026, ASK 2). How far the middle of a fallen head's height stands over the middle of its box of the layout, in metres: the head left of the walker's way, then the head right of it. Set by measure_fallen.py so that, at the tilt of fallenTiltDeg, the lowest point of the heaviest file's stone rests on the top of the bed beside the causeway: the head does not float. Against the unit's approved picture, MEASURED by the same script: there the right head's top stands at 0.80 of the height from the water to the top of the upright head nearest it; a head of the layout's size resting on the bed reaches less (the script prints how much)."
   }
  },
  "sheet": {
@@ -2150,7 +2297,11 @@
   "roots": "pale-root-bark-of-the-temple-tree",
   "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks.",
   "plant": "fern",
-  "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern)."
+  "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern).",
+  "paving": "causeway-paving",
+  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the steps, the paved way, the wings of the heads' platform (stone.py).",
+  "kerb": "mossy-kerb-stone",
+  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs and the flight's side walls (stone.py)."
  },
  "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's.",
  "attributes": {

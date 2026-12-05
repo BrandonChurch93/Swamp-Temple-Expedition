@@ -11,7 +11,9 @@ Run from the root of the repo: python3 pipeline/blender/causeway/sample/variants
 It prints, for each head, the file it wrote and the head's name in the layout, a tab between them, and
 `lying` after a third tab for a fallen head. A thing an upright head stands on is its plinth: it gets a data
 file too, marked `plinth` (the bake makes courses of cut stone inside its box, by --plinth), and `plinth`
-after the third tab.
+after the third tab. A stone floor or wall of the area (a step, the paved way, a kerb, a side wall, a wing of
+the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
+--stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
 Imports nothing of Blender."""
 import copy
 import hashlib
@@ -52,8 +54,23 @@ def bearing(config, layout, unit):
         near(s["centre"][0], h["centre"][0]) and near(s["centre"][2], h["centre"][2]) and near(s["centre"][1] + s["size"][1] / 2, h["centre"][1] - h["size"][1] / 2) for h in heads)]
 
 
-def variant(data, seed, name):
-    """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn)."""
+def stones(config, layout, unit):
+    """The stone floors and walls: the things of the unit's area of a kind the config counts among the unit's
+    floors or solids (units.<unit>.build.kinds) that are not of the sample head's kind, bear no head and are
+    not named by the config as no floor (noFloor: the bed), in the layout's order."""
+    build = config["units"][unit]["build"]
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    kind = [s["kind"] for s in area["solids"] if s["name"] == build["sampleHead"]["solid"]][0]
+    kinds = build["kinds"]["floors"] + build["kinds"]["solids"]
+    bears = [s["name"] for s in bearing(config, layout, unit)]
+    return [s for s in area["solids"] if "size" in s and s["kind"] in kinds and s["kind"] != kind and s["name"] not in bears and s["name"] not in build.get("noFloor", [])]
+
+
+def variant(data, seed, name, place=None):
+    """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn).
+    `place` is given for an upright other head alone: its place among them in the layout's order, by which it takes
+    its own share of the roots, of their thickness, of the trunk's height and of the band's break (the lists of
+    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays."""
     d = copy.deepcopy(data)
     n = d["numbers"]
     own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
@@ -61,6 +78,9 @@ def variant(data, seed, name):
     v = lambda key: n[key]["v"]
     said = {"head": name, "seedAdd": int(rng.integers(1, v("variantSeedMost") + 1))}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
+    more = 1.0
+    if place is not None:
+        keep, more = v("variantRootKeepEach")[place], v("variantRootThickEach")[place]
     for key in ("roots", "rootsNotHeldOff"):
         gone, moved = [], 0
         rows = v(key)
@@ -77,7 +97,7 @@ def variant(data, seed, name):
                 row[0], row[1] = round(row[0] + by, 2), round(row[1] + by, 2)
                 moved += 1
             by = thick[0] + (thick[1] - thick[0]) * draws[2]
-            row[2], row[3] = round(max(row[2] * by, least), 4), round(max(row[3] * by, least), 4)
+            row[2], row[3] = round(max(row[2] * by * more, least), 4), round(max(row[3] * by * more, least), 4)
         said[key] = {"takenOut": gone, "turned": moved}
     lo, hi = v("variantLeanDeg")
     d["lean"] = [round(float(lo + (hi - lo) * rng.random()), 2), round(float(360 * rng.random()), 1)]
@@ -86,6 +106,12 @@ def variant(data, seed, name):
     lo, hi = v("variantChips")
     n["chipCount"]["v"] = int(rng.integers(lo, hi + 1))
     n["keptTriangles"]["v"] = v("variantKeptTriangles")
+    if place is not None:
+        share = v("variantTrunkEach")[place]
+        tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays
+        tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
+        n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
+        said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -104,8 +130,8 @@ def main():
         data = json.load(f)
     unit = os.path.basename(os.path.dirname(HERE))
     stand, turned = others(config, layout, unit)
-    for s in stand:
-        d, _ = variant(data, config["seed"], s["name"])
+    for place, s in enumerate(stand):
+        d, _ = variant(data, config["seed"], s["name"], place)
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
@@ -128,6 +154,17 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"] + "\tplinth")
+    for s in stones(config, layout, unit):
+        d, said = variant(data, config["seed"], s["name"])
+        for of in (d, said):
+            of.pop("lean", None)  # a floor or a wall stands in its box: nothing leans
+        d["stone"] = said["stone"] = True
+        floors = config["units"][unit]["build"]["kinds"]["floors"]  # a floor wears the paving's stone, a wall the kerb's
+        d["materials"] = dict(d["materials"], stone=d["materials"]["paving" if s["kind"] in floors else "kerb"])
+        path = os.path.join(out, slug(s["name"]) + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print(path + "\t" + s["name"] + "\tstone")
 
 
 if __name__ == "__main__":

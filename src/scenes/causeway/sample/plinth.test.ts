@@ -45,6 +45,9 @@ const limits = (stoneAlone: boolean): ModelLimits => ({
   noAreaM: numberOf('meshNoAreaM'),
   stoneAlone,
   noFace: true,
+  // a block with joints and rings cut into it: its skin is held to face away from the nearest face of its own box
+  // (the walls of a cut face every way from the middle; Dec 4, 2026, the take with the carved ring)
+  slab: true,
 });
 
 describe('the plinths of the causeway: the table', () => {
