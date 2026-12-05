@@ -28,31 +28,31 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 320 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 236 |
 | Side passage landing | `side-passage-landing.glb` | 124 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 2,776 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 2,247 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 4,863 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
 | Side passage roof | `side-passage-roof.glb` | 774 |
 | Cell floor | `cell-floor.glb` | 1,170 |
-| Cell back wall | `cell-back-wall.glb` | 1,979 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 1,676 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 1,581 |
+| Cell back wall | `cell-back-wall.glb` | 3,594 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 3,201 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,065 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
 | Cell roof, main | `cell-roof-main.glb` | 812 |
 | Cell roof, edge | `cell-roof-edge.glb` | 220 |
 | Raised slab | `raised-slab.glb` | 214 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
-| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 656 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,128 |
+| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,192 |
 | Bedroll | `bedroll.glb` | 1,540 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 174 |
 
-The triangles of the stone's rows above are take 2's; the table `public/models/sideroom/models.json` holds each file's own.
+The triangles above are take 6's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
 - Water in the side passage: not begun.
 
-In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and is not built yet.
+In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and stands in their file from take 6.
 
 ### The gaps beside the picture
 
@@ -106,7 +106,7 @@ blender -b --python pipeline/blender/sideroom/build.py -- --out <folder>
 
 ## What is not built
 
-The skeleton, the bedroll, the journal and the candle stub: `config/look.json` holds no surface for bone, canvas, paper or wax. The water in the passage. The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
+The water in the passage. (Until take 4 the skeleton, the bedroll and the journal, and until take 6 the candle stub, were not handed in: `config/look.json` held no surface for bone, canvas, paper or wax before the merge of `agent/look` at `398c6a3e`.) The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
 
 ## What these files are not
 
@@ -141,4 +141,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What changed (`stone.take5Note`, `things.skeleton.clothLongNote`): the cushions of moss stand only in the walls' lowest joints (growth.belowM 2.4 to 0.7, perM 1.5 to 3, smaller and flatter, seven sides); the passage's two walls and the jambs take joints, steps, edges and lean of their own, smaller (`stone.faces`, `of`); the skeleton's sleeves run on over 0.8 of the forearm and his trousers over 0.78 of the shin.
 - 25 files. The full set 30,256 triangles and 1,682,464 bytes, the smaller set 23,274 triangles and 1,377,484 bytes. 8 files new, 17 the same bytes as take 4 (MEASURED). Held: nothing.
 - The skeleton leaves his box by 0.880 m toward -z, the journal by 0.048 m, the bedroll by nothing (MEASURED, as take 4).
+- Every row stays `stand-in` and names its made files.
+
+## Take 6 (Dec 5, 2026, 12:27 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `366e2868`; the same command as take 1.
+- What changed (`things.tins.candle`): the candle stub among the cans, a short turned stub with a spread foot and a sunk top, of the look's `candle-wax`.
+- 25 files. The full set 30,344 triangles and 1,690,476 bytes, the smaller set 23,329 triangles and 1,383,440 bytes. 1 file new, 24 the same bytes as take 5 (MEASURED). Held: nothing.
 - Every row stays `stand-in` and names its made files.

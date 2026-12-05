@@ -18,12 +18,13 @@
    "part": "sideroom.cans-mug-and-candle-stub",
    "file": "cans-mug-and-candle-stub.glb",
    "materials": [
+    "candle-wax",
     "lantern-tin",
     "rusted-tin"
    ],
-   "triangles": 656,
-   "bytes": 45280,
-   "sha256": "1eeb5d89166bd50a36e264d029e3941ed9f41772086c7c86dab7e54293504c07"
+   "triangles": 744,
+   "bytes": 53292,
+   "sha256": "2576d469b0bdbff35672c8360144f6b5d0df3f8f8f336a67d066b6c73781f04e"
   },
   {
    "part": "sideroom.cell-back-wall",
@@ -261,7 +262,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 30256,
+ "triangles": 30344,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -279,6 +280,7 @@
    "tins": {
     "cans": 2,
     "mug": 1,
+    "candle": 1,
     "sides": 16
    },
    "journal": {
