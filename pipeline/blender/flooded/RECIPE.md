@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 46 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 24 of `walk_builder`'s takes 1 to 4, which read `stand-in`: a row's word changes on the lead's word only. 11 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 5, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -25,23 +25,27 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
 | Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
-| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 604 |
-| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 2,514 |
-| Left wall, near part | `left-wall-near-part.glb` | 6,152 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 892 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 3,270 |
+| Left wall, near part | `left-wall-near-part.glb` | 6,908 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 6,298 |
-| Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 2,762 |
+| Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 10,290 |
+| Ring under the surface | `ring-under-the-surface.glb` | 560 |
+| Ring, back wall left head | `ring-back-wall-left-head.glb` | 560 |
+| Ring, back wall right head | `ring-back-wall-right-head.glb` | 560 |
+| Ring, right wall far head (half in the water) | `ring-right-wall-far-head-half-in-the-water.glb` | 560 |
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 4,444 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 5,240 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
 | Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
 | Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
 
-Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Ring, back wall left head; Ring, back wall right head; Ring, right wall far head (half in the water); Ring under the surface; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
 
 The back wall is plain stone. Its ray and its three carved heads are not made: that step is stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
 
@@ -133,5 +137,20 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - 46 files. The full set 63,616 triangles and 3,231,700 bytes, the smaller set 33,802 triangles and 2,013,288 bytes. 3 files new, 43 the same bytes as take 3 (MEASURED).
 - Seen so far only as a working look in the modelling program, never as a frame of the page.
 - Not built: the back wall's ray and its three heads (stopped); the four rings (the look names a surface for them on its next head, its line of Dec 5, 2026, 1:45 AM MT); the water's sheet (the look's drawing). The ring head's eyes are shut like the wall heads'; T-I's are open.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 5 of `walk_builder` (Dec 5, 2026, 3:52 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `4069e4df`; the same command as above, in that branch's tree.
+- On the lead's note n2930 of Dec 5, 2026, 3:36 AM MT (points 3, 5 and 6), beside S09, S10 and T-I.
+- The near head of the right wall (`things.heads`, `out`) stands out of its 0.35 m box toward the room: 0.2996 m at its brow (MEASURED from the baked file; `units.flooded.build.leavesM` holds 0.301 m for it). It leaves its box only over the walker: its lowest point outside the box lies 2.120 m over the ledge's floor (MEASURED), and `units.flooded.build.leavesOverEyeM` (0.4 m over the eye of world/layout.json, 2.05 m over the floor) is the least it may be. Below that the ledge keeps its clear width of 0.9 m from the pool's keep-out line (world/layout.json: `ledge.clear_past_right_wall_heads_m`), held by `src/scenes/flooded/made.test.ts`. world/layout.json is not changed; the box stays the walk's solid.
+- The far head of the right wall keeps to its box: its box's top lies 0.3 m over the walker's eye, so the whole of it stands at heights a walker has, where the ledge's clear width is the ruled 0.9 m with the head 0.35 m proud. Standing out there would make the walker's way narrower. An open point for the lead.
+- The four rings (`things.rings`): each a round ring 0.3 across and 0.05 thick, as the layout has it, hanging upright with its flat toward the way the layout pulls it, in `green-bronze-ring`. Each is one file with no node that moves; the page moves it by what its stand-in is moved (`src/scenes/flooded/made.ts`), as it moves the far door's block. An upright ring stands 0.125 m out of the layout's flat box, inside `proudM`. The two rings before the back wall hang before grey stand-ins: the back wall's heads stay stopped.
+- The ring head's eyes are open (`eyes`): the ball of the eye between two lids, a ring cut round the pupil, the pupil sunk, as T-I has them. Its cells are 0.01 m.
+- The toppled head lies on its side (`lies: side`), a whole head with its back, the roots over it, as S10 has it.
+- Dressing, no thing of the layout and no row (`things.frames`): the frame about the doorway in the left wall, as S09 shows it at the left: two bands of worn blocks on each jamb and over the doorway's head, the outer 0.24 m wide and 0.06 m proud of the wall's face, the inner 0.1 m wide and 0.11 m proud, built into the files of the three parts of the left wall (near part, beyond the doorway, above the doorway). They lie beside the opening and over it, never in it: the doorway keeps its 1.2 m by 2.7 m.
+- 50 files. The full set 75,980 triangles and 3,719,384 bytes, the smaller set 35,882 triangles and 2,129,072 bytes. 10 files new or changed, 40 the same bytes as take 4 (MEASURED).
+- Seen so far only as working looks in the modelling program, never as a frame of the page.
+- Not built: the back wall's ray and its three heads (stopped); the water's sheet (the look's drawing).
 - Every row of these takes stays `stand-in` and names its made files.
 
