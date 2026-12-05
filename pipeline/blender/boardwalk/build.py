@@ -1286,7 +1286,7 @@ def snapped_post(s, part, rng):
         tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True, end_sh=ends_of(sh))
         splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
-def dock_post(s, part, rng):
+def dock_post(s, part, rng, about=None):
     """A post of a dock that stands whole (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: the landing's posts; its picture shows squared timbers, each taller
     than the deck, mossy, their tops worn): one squared timber of the deck's wood from under the bed to its top in the layout, never plumb and never square to the
     dock, its top a little torn. A post whose name says it leans, leans more. A post the shapes name (byName) has its own numbers over those of all of them: the near
@@ -1298,7 +1298,7 @@ def dock_post(s, part, rng):
     yaw = math.radians((s.get('turn_y_deg') or 0) + rng.uniform(*P['yawDeg'])); across = Vector((math.cos(yaw), 0, -math.sin(yaw)))
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
-    mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - DECK_Y))
+    mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - (DECK_Y if about is None else about)))
     plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=3)
 
 def flat_boat(s, part, rng, floor_y):
@@ -1576,7 +1576,9 @@ def build():
     for unit_, of in (SH.get('partsOfOtherUnits') or {}).items():
         if unit_.lower().endswith('note'): continue
         there = [a for a in LAY['areas'] if a.get('unit') == unit_][0]
-        if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y or there.get('floor_y', DECK_Y) != DECK_Y: raise SystemExit(f'the water, the bed or the deck of {unit_} is not at this unit\'s height')
+        # A unit whose floor is not a deck (the crossing: its floor is the bed, waded) has no deck made here; its posts lean about the water's height.
+        on_deck = there.get('floor_y', DECK_Y) == DECK_Y
+        if there['water_level_y'] != WATER_Y or there['bed_y'] != BED_Y or (of.get('decks') and not on_deck): raise SystemExit(f'the water, the bed or the deck of {unit_} is not at this unit\'s height')
         here, AREA = AREA, there
         try:
             trees_ = [s for s in there['solids'] if s['kind'] == 'tree']; known = {s['name'] for s in there['solids']}
@@ -1586,7 +1588,7 @@ def build():
             for s in there['solids']:
                 part_ = f"{unit_}.{slug(s['name'])}"; r_ = rng_for(f"{unit_}:{s['name']}")
                 if s['name'] in (of.get('decks') or []): deck(s, part_, r_)
-                elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_)
+                elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_, about=DECK_Y if on_deck else WATER_Y)
                 elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_)
                 elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
                 elif s['name'] in (of.get('roots') or []): pale_roots(s, part_, r_)
