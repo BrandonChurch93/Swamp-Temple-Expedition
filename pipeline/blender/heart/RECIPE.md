@@ -110,3 +110,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's ground: small ferns, drifts of leaves, the carved runs laid tight (Dec 4, 2026, 7:13 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`, `litter.heaps`, `stone.wallRings`, the seven rows of `stone.faces`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `af8ee45b`. Run as the stone is run; only the paving, the ferns, the seven runs behind the tree and the table change in each set.
+
+## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (Dec 4, 2026, 7:22 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree`, `tree.roots`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `4f8927b0`. Run as the stone is run; only the root flare, the trunk, the roots down the trunk and the table change in each set.
