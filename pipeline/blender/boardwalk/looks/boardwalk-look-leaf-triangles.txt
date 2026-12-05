@@ -1,0 +1,12 @@
+Flat triangles against the sky in the view boardwalk.look at the film tier (the lead's note n3010, Dec 5, 2026, 9:06 AM MT, point 5). Begun 9:13 AM MT (clock).
+
+Step 1, MEASURED by code (every triangle of every built file under public/models through the layout's camera of LOOK; no picture opened or marked; head ff59f3c8 of agent/scenes-near-logrun). Leaf triangles whose middle lies in the top 30 % of the frame:
+- gate/far-canopy.glb, material canopy-leaf, one-sided: 36,714 triangles, 38 to 90 m from the camera, the largest 0.036 % of the frame.
+- boardwalk/causeway-thick-vines-that-close-the-way.glb, material vine-leaf, two-sided: 21,779 triangles, 25 to 32 m, the largest 0.027 %.
+- boardwalk/causeway-thick-vines-that-close-the-way.glb, material canopy-leaf, one-sided: 1,726 triangles, 25 to 32 m, the largest 0.071 %.
+- boardwalk/canopy.glb, material canopy-leaf, one-sided: 2,637 triangles, 50 to 57 m, the largest 0.069 %.
+- gate/giant-tree-on-the-roof-front-trunk.glb, material canopy-leaf, one-sided: 2,758 triangles, 43 to 51 m, the largest 0.006 %.
+Over the temple's top (across 0.42 to 0.58 of the frame, down 0 to 0.08) the leaf triangles are first of all the causeway vines' own: 5,997 of vine-leaf and 858 of canopy-leaf, 25 to 32 m from the camera, in front of the temple.
+No leaf material carries an alpha: every leaf is a plain triangle or a mass of triangles (a crown is a ball of 80 or 320 faces pushed about by noise).
+
+Step 2, running: frames of the view with each of these hidden in turn, to say which one draws the flat triangles. The result is added here.
