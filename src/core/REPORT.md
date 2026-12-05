@@ -758,3 +758,14 @@ Each line is MEASURED unless it says STATED or UNKNOWN. The tree is origin/agent
 - So the three lines of each still stand as written for batch 38 in the section "boardwalk.look beside LOOK": nothing of my folder to mend in this view.
 - One more number, by a slip of the command and kept as a measure: the preview tier at the film's size (2720 by 1530, 4 samples) took 165.05 s to draw, against 589.83 s at 16 samples.
 - STATED by hands_builder (its line of 6:08 AM MT, Dec 5): the two reds of my five (tests/hands/emulator.test.mjs line 245, tests/hands/reading.test.mjs line 596) are its own as main has them; in its scratch tree its b18f0e64 with my 19c5cb44 merged is green on both and on tests/scenes/hands-on-desk.test.ts. So neither rests on my code (n2940, point 3).
+
+### After n2940: the words over the brightest ground, read again on batch 39's tree (written 6:27 AM MT, Dec 5, from the clock; words alone)
+
+Each line is MEASURED unless it says STATED or UNKNOWN. Scratch tree on origin/agent/tools-batch39 0a084af4 (it holds bfa13770, so the key engine.wordsStrongerShadowWholeAtGround01 at 0.55), built anew, never committed. The measure is the hands' own: tests/hands/reading.test.mjs run alone there, 6:21:22 to 6:26:13 AM MT, green, 1 of 1, 288.90 s; the numbers are read from the record it writes (reading.json), contrast as (letters + 0.05) / (the dark round them + 0.05), desktop view, 1280 by 720.
+
+- The weakest line of the ten: machete.dropped.far, 6.239 to 1 (letters 0.7379, the dark round them 0.0763, the ground behind 0.1654, its brightest 0.6745). Beside it lantern.dropped.far, 6.298 to 1.
+- The line over the brightest ground of the ten: machete.take.past, ground's brightest 0.8065, 9.312 to 1 (letters 0.7391, the dark 0.0347). Then machete.take, brightest 0.789, 9.709 to 1.
+- The other six stand between 10.097 and 11.835 to 1. The four lines of the pairs at the shut way stand between 11.424 and 13.656 to 1 (brightest ground 0.7566).
+- So no line is under 6.2 to 1 on batch 39, against the 4.5 that is asked. The earlier 5.74 to 1 (machete.take.past in a scratch tree with the look's 4bbd5281) is 9.312 here: the look of batch 39 lays a darker ground behind that line (0.1647 against 0.201) and the dark round the letters reads 0.0347 against 0.0885. Why the dark fell that far by the look's side is not traced: UNKNOWN.
+- Nothing is mended; the key stays 0.55. What I would look at next there, if it is wanted: nothing of the contrast; by eye the soft dark is the lead's to judge in the frames.
+- The same run's record of the emulator's view (messages-emulator.json): the letters' middle 0.500 and 0.586 in the two start lines, as on batch 38; its kept pair holds.
