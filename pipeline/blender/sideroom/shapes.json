@@ -666,9 +666,9 @@
      0.22
     ],
     "kneeL": [
-     -0.06,
-     0.3,
-     0.6
+     -0.05,
+     0.17,
+     0.62
     ],
     "kneeR": [
      0.17,
@@ -678,7 +678,7 @@
     "ankleL": [
      -0.02,
      0.0,
-     0.98
+     1.06
     ],
     "ankleR": [
      0.25,
@@ -688,7 +688,7 @@
     "toeL": [
      0.0,
      0.1,
-     1.06
+     1.14
     ],
     "toeR": [
      0.3,
@@ -918,7 +918,8 @@
     "teethWide": 0.035,
     "teethAcross": 0.45,
     "teeth01": 0.05
-   }
+   },
+   "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -935,7 +936,7 @@
      1.0,
      0.06
     ],
-    "material": "Khaki cloth",
+    "material": "Sheath leather",
     "sides": 20,
     "roughSides": 10,
     "profile": [
@@ -976,7 +977,8 @@
       0.0
      ]
     ],
-    "note": "The explorer's hat on the bedroll beside his hip, on the side toward the passage (S11): a round brim and a low crown with a dent, tilted a little, in the bedroll's cloth. A share of the bedroll's box (x, up, z) for its place; the profile in metres along its way up and out from it."
+    "note": "The explorer's hat on the bedroll beside his hip, on the side toward the passage (S11): a round brim and a low crown with a dent, tilted a little, in the bedroll's cloth. A share of the bedroll's box (x, up, z) for its place; the profile in metres along its way up and out from it.",
+    "take11Note": "Take 11 (gap 3 of the still of take 9: S11's hat is darker than the bedroll): the hat in the look's dark leather."
    },
    "can": {
     "on": "Raised slab",
@@ -1003,62 +1005,64 @@
      "material": "Bracket fungus",
      "around": 10,
      "roughAround": 5,
-     "out01": 0.85,
+     "out01": 0.65,
      "shelves": [
       [
        0.34,
-       0.09,
-       0.12,
-       0.035
-      ],
-      [
-       0.325,
-       0.16,
        0.1,
-       0.03
+       0.2,
+       0.05
       ],
       [
-       0.345,
-       0.225,
-       0.11,
-       0.032
+       0.315,
+       0.155,
+       0.17,
+       0.045
+      ],
+      [
+       0.35,
+       0.205,
+       0.19,
+       0.045
       ],
       [
        0.33,
-       0.29,
-       0.085,
-       0.026
+       0.255,
+       0.14,
+       0.04
       ],
       [
-       0.347,
-       0.345,
-       0.07,
-       0.022
+       0.352,
+       0.3,
+       0.1,
+       0.03
       ]
      ],
-     "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres)."
+     "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres).",
+     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`."
     },
     {
      "on": "Cell wall, left of the camera",
      "material": "Bracket fungus",
      "around": 10,
      "roughAround": 5,
-     "out01": 0.85,
+     "out01": 0.8,
      "shelves": [
       [
        0.6,
        0.37,
-       0.11,
-       0.034
+       0.16,
+       0.045
       ],
       [
        0.63,
-       0.315,
-       0.07,
-       0.022
+       0.31,
+       0.09,
+       0.028
       ]
      ],
-     "note": "The bracket fungus on the left wall beside the skull, toward the passage (S11): one shelf and a small one under it."
+     "note": "The bracket fungus on the left wall beside the skull, toward the passage (S11): one shelf and a small one under it.",
+     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`."
     }
    ],
    "webs": [
@@ -1111,34 +1115,34 @@
      "of": "Skeleton sitting against the back wall",
      "material": "Spider web",
      "hub": [
-      -7.42,
-      0.2,
+      -7.45,
+      -0.28,
       -36.2
      ],
      "holds": [
       [
        -7.69,
-       0.62,
+       0.08,
        -36.07
       ],
       [
        -7.69,
-       -0.1,
-       -36.4
+       -0.62,
+       -36.45
       ],
       [
-       -7.3,
-       -0.2,
-       -36.3
+       -7.31,
+       -0.5,
+       -36.24
       ],
       [
-       -7.05,
-       0.1,
-       -36.07
+       -7.17,
+       -0.22,
+       -36.2
       ],
       [
-       -7.3,
-       0.55,
+       -7.28,
+       0.05,
        -36.06
       ]
      ],
@@ -1150,7 +1154,8 @@
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
      "strandM": 0.008,
-     "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them."
+     "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
+     "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull."
     }
    ]
   }

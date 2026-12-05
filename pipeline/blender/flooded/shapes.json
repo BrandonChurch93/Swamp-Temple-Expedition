@@ -626,20 +626,21 @@
     "pitFrom01": 0.25,
     "wraps": {
      "material": "Pale root bark of the temple tree",
-     "count": 7,
+     "count": 12,
      "sides": 6,
      "roughSides": 4,
-     "cuts": 28,
-     "roughCuts": 12,
+     "cuts": 36,
+     "roughCuts": 14,
      "thickM": [
-      0.035,
-      0.06
+      0.016,
+      0.03
      ],
-     "tipM": 0.02,
-     "slant01": 0.35,
-     "wave01": 0.08,
-     "lift01": 0.7,
-     "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye."
+     "tipM": 0.008,
+     "slant01": 0.5,
+     "wave01": 0.12,
+     "lift01": 0.5,
+     "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye.",
+     "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave."
     },
     "faceSign": 1.0,
     "deep01": 0.92,
@@ -740,16 +741,17 @@
     },
     "eyes": {
      "tall": 1.25,
-     "wide01": 0.13,
-     "open01": 0.06,
-     "ball01": 0.11,
-     "lid01": 0.1,
-     "ring01": 0.075,
-     "ringAt01": 0.1,
-     "ringWide01": 0.024,
-     "pupil01": 0.13,
-     "pupilWide01": 0.045,
-     "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line."
+     "wide01": 0.18,
+     "open01": 0.09,
+     "ball01": 0.14,
+     "lid01": 0.13,
+     "ring01": 0.13,
+     "ringAt01": 0.125,
+     "ringWide01": 0.03,
+     "pupil01": 0.2,
+     "pupilWide01": 0.05,
+     "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line.",
+     "take6Note": "Take 6 (the lead's note n2940, point 5, top of the list; the working look of take 5 showed small, lumpy eyes: the ring and the pupil were narrower than a cell): larger eyes, wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper, so that each holds its line at 0.01 m cells, toward T-I's wide ringed eyes."
     }
    }
   ],
@@ -781,12 +783,14 @@
     ],
     "material": "Wet wall block stone",
     "wideM": [
-     0.24,
-     0.1
+     0.3,
+     0.19,
+     0.09
     ],
     "proudM": [
-     0.06,
-     0.11
+     0.05,
+     0.09,
+     0.13
     ],
     "inM": 0.02,
     "jambCuts01": [
@@ -803,7 +807,8 @@
      "chipShare01": 0.5,
      "brokenShare01": 0.0
     },
-    "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`."
+    "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`.",
+    "take6Note": "Take 6 (the lead's note n2940, point 5, the flooded room toward S09; gap 3 of the still of take 5: `two bands, without S09's deep moulded steps`): three bands now, 0.30, 0.19 and 0.09 wide and 0.05, 0.09 and 0.13 proud of the wall's face, each step under `proudM`; beside the opening and over it, never in it."
    }
   ]
  }
