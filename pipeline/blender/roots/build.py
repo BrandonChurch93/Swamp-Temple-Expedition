@@ -807,11 +807,14 @@ def build_hung_vines():
                     masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
                     tube(shape(part, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
                     if L:
-                        step = max(1, round(L['everyM'] / ((start - foot) / m)))
+                        step = max(1, round(L['everyM'] / ((start - foot) / m))); J = L.get('scatter')                           # the gate's take 4: leaves in no ladder (some places bare, a leaf anywhere between two points, rolled about its own length); without the key as before
                         for i in range(3 + step, len(pts) - 1, step):
+                            if J and rng.random() < J['skip01']: continue
                             for _l in range(rng.randint(*L['at'])):
                                 a = rng.uniform(0, 2 * math.pi); ln = rng.uniform(*L['lengthM']); w = ln * rng.uniform(*L['width01']); dr = rng.uniform(*L['droop01']); p = Vector(pts[i])
-                                out = Vector((math.cos(a), 0, abs(math.sin(a)))); side = Vector((-out.z, 0, out.x)); b = p + out * radii[i]; tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
+                                out = Vector((math.cos(a), 0, abs(math.sin(a)))); side = Vector((-out.z, 0, out.x))
+                                if J: p = p.lerp(Vector(pts[i + 1]), rng.random()); roll = rng.uniform(-J['rollRad'], J['rollRad']); side = side * math.cos(roll) + Vector((0, 1, 0)) * math.sin(roll)
+                                b = p + out * radii[i]; tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
                                 nrm = (tip - b).cross(side).normalized(); V = [b, mid - side * w / 2, tip, mid + side * w / 2]; V = V + [v - nrm * L['backBelowM'] for v in V]
                                 V = [(v.x, max(below + L['backBelowM'], v.y), max(zf + K['leafOffFaceM'], v.z)) for v in V]                # no leaf goes into the face it hangs before, nor under what the strand ends on
                                 shape(part, slug(L['material'])).add(V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2); facts['leaves'] += 1
