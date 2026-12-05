@@ -232,8 +232,8 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 1249288,
-    "sha256": "164c35af02a6598e1f30cbd26094f90832d2bdec12cb53706458e4927ca52401"
+    "bytes": 1440080,
+    "sha256": "a99f772921e198feb1b92ac3651ad81656765a7cdbb0069616e4ad0998395276"
    },
    "idol": {
     "bytes": 339788,
@@ -272,7 +272,7 @@
   },
   "table": {
    "bytes": 6980,
-   "sha256": "ed8e81edf28961ec86e8715b59170d7e2b46b7ddf2a560927f17da67ac4e27b4",
+   "sha256": "02bb0c9f28cd7dba79187fa07f112daf274b8db9800c389951ac87707c49a202",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -457,9 +457,9 @@
    "disc": {
     "triangles": 33276,
     "boxM": [
-     0.85,
-     0.85,
-     0.12
+     0.4,
+     0.4,
+     0.1
     ],
     "materials": [
      "ripple-ring-carved-stone"
@@ -468,14 +468,14 @@
      "lugs": 4,
      "pits": 4,
      "rings": 4,
-     "radiusM": 0.425,
-     "bodyRadiusM": 0.39525,
-     "highM": 0.12,
-     "faceM": 0.036,
-     "ringDeepM": 0.0108,
-     "pitDeepM": 0.0192
+     "radiusM": 0.2,
+     "bodyRadiusM": 0.186,
+     "highM": 0.1,
+     "faceM": 0.03,
+     "ringDeepM": 0.009,
+     "pitDeepM": 0.016
     },
-    "bytes": 1249288
+    "bytes": 1440080
    },
    "idol": {
     "triangles": 6120,
@@ -512,7 +512,7 @@
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "39921bf3",
+   "commit": "b78dcd6e",
    "things": [
     "beltHook",
     "postHook",

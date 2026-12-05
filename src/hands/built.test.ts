@@ -20,7 +20,7 @@ import { drawing, partOf } from './draw.ts';
 import { HANDS, buildOf } from './numbers.ts';
 import { bodyOf, foundPose, gripPoint, isRound, kindOf, postHook, ridePoint, ridePose, sizeOf, topOfThing, type PostHook } from './places.ts';
 import { handFile } from './rig.ts';
-import { settle } from './slot.ts';
+import { handsHolding, settle } from './slot.ts';
 import { ROOT, Walk, sources } from './testing.ts';
 import record from './model.json';
 
@@ -538,7 +538,29 @@ describe('the built things the hands hold', () => {
         const list = drawing.draw(slot, 0, w.world);
         const pose = slot.things[tool.id]?.pose;
         expect(list.filter((t) => t.is === 'standin' && t.part === partOf(tool.id))).toEqual([]);
-        expect(modelsOf(list, partOf(tool.id)).map((m) => [m.file, m.pose])).toEqual(pose ? [[path, { p: [...pose.p], q: [...pose.q] }]] : []);
+        const carried = pose !== undefined && pose !== null && place === 'hand' && isRound(w.world, tool) && handsHolding(slot, tool.id).length === 2;
+        if (!carried) expect(modelsOf(list, partOf(tool.id)).map((m) => [m.file, m.pose])).toEqual(pose ? [[path, { p: [...pose.p], q: [...pose.q] }]] : []);
+        else if (pose) {
+          // In two hands the round thing is drawn lying on them, tipped (the lead's notes n2610, point 3, and n2620,
+          // points 1 to 3, of Dec 4, 2026): seen from the drawn thing's own frame the middle of the two hands (the
+          // state's pose) lies under it and behind its middle, where the config's key says, and its far edge is up.
+          const key = (buildOf(w.world) as unknown as { discTrial: { tipDeg: number; beforeHandsM: number } }).discTrial;
+          const drawn = modelsOf(list, partOf(tool.id));
+          expect(drawn.map((m) => m.file)).toEqual([path]);
+          const at = drawn[0].pose;
+          const tip = (key.tipDeg * Math.PI) / 180;
+          const lift = sizeOf(w.world, tool)[1] / 2 + buildOf(w.world).handSizeM[1] / 2;
+          const back: [number, number, number, number] = [-at.q[0], -at.q[1], -at.q[2], at.q[3]];
+          const hands = turnedBy([pose.p[0] - at.p[0], pose.p[1] - at.p[1], pose.p[2] - at.p[2]], back);
+          expect(key.tipDeg).toBeGreaterThan(0);
+          expect(key.beforeHandsM).toBeGreaterThan(0);
+          expect(Math.abs(hands[0])).toBeLessThan(1e-9);
+          expect(hands[1]).toBeCloseTo(-lift * Math.cos(tip), 9);
+          expect(hands[2]).toBeCloseTo(key.beforeHandsM + lift * Math.sin(tip), 9);
+          // The far edge (the thing's own -z) stands higher than the near one by the tip, and its heading is the state's.
+          expect(turnedBy([0, 0, -1], at.q)[1]).toBeCloseTo(Math.sin(tip), 9);
+          expect(turnedBy([0, 0, -1], quatTimes(back, pose.q))[0]).toBeCloseTo(0, 9);
+        }
         expect(faultsOf(list, units)).toEqual([]);
         if (pose) posed += 1;
       }
