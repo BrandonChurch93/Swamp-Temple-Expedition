@@ -469,6 +469,14 @@ The lead's brief n2800 (Dec 5, 2026, 12:01 AM MT): `hero_builder`'s machine answ
 - MEASURED by `measure_fallen.py`, rough tier: neither head meets another thing's box. Left: `Plinth of the far left head` 0.199 m, `Far left head (wrapped in roots)` 0.226 m, the deck 2.208 m; the nearest place the walker can stand is 2.708 m off seen from above (2.629 at take 5). Right: `Plinth of the far right head` 0.706 m, the far right head 0.708 m, the deck 2.436 m; the nearest standing place 2.936 m off (2.744). Both stay over the 1.749 m of the walker's hand and blade (n2740): he cannot touch either.
 - STATED: the scan's pixels of the fallen head's own face count only the other things' boxes and the water as shut. The deck, the kerbs, the near heads on their plinths and the vines are not drawn into it.
 
+### The bound of a third, held by a test (12:32 AM MT, Dec 5)
+
+Take 5's first open line, "No test holds the bound of a third", is closed. `src/scenes/causeway/sample/cover.ts` is the measure of `cover_fallen.py` in the page's own language, on the things as the scene poses them (`otherHead`, `plinth`, `fallenHead`): the far head, its plinth and the water's top thrown into a frame of depths from the camera the layout has for the unit's approved picture, the fallen head into a second one. `cover.test.ts` holds, for each fallen head at every tier, that it covers `fallenCoverMost` of the far head's face at most.
+
+- MEASURED: the test's counts are the script's, pixel for pixel: left 5,647 of 23,977 (rough) and 5,918 of 23,834 (preview and film, one file); right 7,233 of 28,241 and 7,257 of 28,182.
+- Red on a broken copy, two ways. In the test: the same head laid a metre before the far head's middle, on the camera's side, covers 0.624 to 0.629 of the left far face and 0.454 to 0.455 of the right. Shown once by hand: `head.json` with the place of take 4 and no turn (`fallenAlongM` [0.9, 0.8], `fallenTurnDeg` [0, 0]): 1 failed of 1, "9487 of 23834 pixels of the face of Far left head (wrapped in roots) covered: expected 0.398 to be less than or equal to 0.3333".
+- STATED: the far head's front is taken as its file's +z, as `cover_fallen.py` measures and prints it; the test does not measure it anew.
+
 ### Looks (working frames of the page, rough tier, 1280 by 720, drawn 12:21 AM MT on `f982721c`; unmarked)
 
 1. `pipeline/blender/causeway/sample/looks/fallen-heads-take-6-working-frame-of-the-page-rough-on-agent-hero-f982721c-judged-view-beside-S04.jpg`: the judged view `causeway.test` (left) beside `S04` (right).
@@ -480,5 +488,5 @@ SEEN in them, said plainly: the change is small. Both fallen heads still read as
 
 - The film-tier still of take 6 has no result: the browser ended ("Target crashed") while the four on `b6315f72` ran beside it on the same machine. No red and no green; it is drawn again alone.
 - The faces are not read in the judged view (above). What is left to try inside the heads' own numbers: the tilt (the left head's face more up toward the camera) and the size share; the light and the stone's colour are the look's.
-- No test holds the bound of a third or the turn's two bounds: `cover_fallen.py` is run by hand and its numbers are set into `head.json` by hand (as at take 5).
+- The turn's own bounds (`fallenTurnMostDeg`, the gap to other boxes at a turn) are held by no test: `cover_fallen.py turn` is run by hand and its numbers are set into `head.json` by hand.
 - The four has not run on `f982721c` (written 12:28 AM MT, Dec 5).
