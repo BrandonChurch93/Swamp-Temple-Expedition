@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:14 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:14 PM MT, Dec 5: the reared pose alone on the rig's own bones, beside S08; a scratch four on it begins (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config.
+
+**Trial 4 ended, MEASURED in the scratch tree:** the pose alone (rear 52 degrees for 35, lift 0.5 m for 0.3 m, the first pair's raised feet up and out) on the rig's own bones (lower bone 0.85 m) and the rig's own file of the body: `tests/creatures/spider.test.ts` 31 passed, `tests/creatures/whole-take.test.ts` 23 passed. The performer's whole take moves as in trial 3 and by the same sum: 38,790 ticks, 9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5. So the move comes from the pitch and the lift, not from the bone or the feet.
+- Seen (the scratch camera set back, beside S08): the fore body upright and high, the first pair of legs up and out in a V, the standing legs wide on the floor, all feet in frame.
+- Where it differs from S08: the body is one broad round of fur where S08 shows a dark face with heavy jaws in its middle and the hind body hanging under it; the legs are shorter and thinner against the body; no warm light on the coat's rim.
+- Next: the jaws heavier and darker; the second raised pair bent.
+
+**Trial 5, the second raised pair set lower and nearer, with heavier, darker jaws from a scratch bake, MEASURED:** `spider.test.ts` 31 passed. Seen beside S08: four raised legs now show beside the head as S08 has them, and from the walker's eyes the jaws stand as two dark domes with the fangs' tips over the fur. It differs still as trial 4 does: the round of fur with a small face, the short legs. The jaws' bake is not laid; it is a take for the bake branch after this limit.
+
+**Now:** a four of its own in the scratch tree on the pose's three numbers alone (the rig's own body file), so that the ask at my limit names what the numbers cost. Nothing runs beside it.
 ## 1:55 PM MT, Dec 5: the reared pose in scratch trials beside S08; slips 116 and 117 (the four have not run)
 
 This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
