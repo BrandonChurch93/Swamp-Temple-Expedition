@@ -145,12 +145,14 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             if i == n: p += tang[ii] * (radii[ii] * start_out * out_)  # the closed end stands out as the closed start does
             if i == -1: p -= tang[ii] * (radii[ii] * start_out * out_)  # how far the closed start stands out, in girths' halves (0.3 as ever; a cut log's end is nearly flat)
             if broken_end and i >= n - 1:
-                q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 else core))
+                q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 or (face and scale == 1.0) else core))
             if torn_start and i <= 0:
-                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 else core))
+                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 or (face and scale == 1.0) else core))
             if face and not heart and (i == -1 or i == n):
                 at_ = fr.index(scale) if scale in fr else len(fr); d0, d1 = face['deep']
-                row.append(tuple(p)); uvr.append((0.5 + r * math.cos(a) / face['tileM'], 0.5 + r * math.sin(a) / face['tileM']))
+                # sheetShare: the face's rim lies at this share of the sheet's side from the sheet's middle (a sheet of one cut end, its heart in the middle); else the sheet is laid flat by its tile.
+                uvr.append((0.5 + face['sheetShare'] * scale * math.cos(a), 0.5 + face['sheetShare'] * scale * math.sin(a)) if face.get('sheetShare') else (0.5 + r * math.cos(a) / face['tileM'], 0.5 + r * math.sin(a) / face['tileM']))
+                row.append(tuple(p))
                 cr.append((0.0, face['wet'], clamp(d0 + (d1 - d0) * (1 - scale) - (face['ringDeep'] if at_ % 2 else 0.0)))); continue
             uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, run / (tile or 1.0))
             row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_)
@@ -160,6 +162,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
         # The torn face of an end is its own surface where one is named: the bare wood inside the bark.
         torn = end_sh is not None and ((broken_end and rings[k + 1][0] == n) or (torn_start and rings[k][0] == -1))
         inner = tuple(pts[clamp(rings[k][0], 0, n - 1)].lerp(pts[clamp(rings[k + 1][0], 0, n - 1)], 0.5))
+        if face and not heart and ((rings[k][0] == -1 and rings[k][1] == 1.0) or (rings[k + 1][0] == n and rings[k + 1][1] == 1.0)): continue  # the face's rim ring lies on the bark's last ring: nothing between them
         if face and not heart and rings[k + 1][0] == n: inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # a cut face looks out of its end
         if face and not heart and rings[k][0] == -1: inner = tuple(pts[0] + tang[0] * 1000.0)
         if len(rings[k + 1]) > 2 or (solid and rings[k + 1][0] == n): inner = tuple(pts[n - 1] - tang[n - 1] * 1000.0)  # the rim and the hole's wall face out of the end, toward who looks into it
