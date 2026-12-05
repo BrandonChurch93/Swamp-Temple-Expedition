@@ -413,6 +413,26 @@ describe('a surface of the look', () => {
     expect(vine.metal01).toBe(0);
   });
 
+  it('gives the pull rings of the flooded room a green bronze of their own: greener than it is red or blue, dark in the hollows, dull, part metal, and no light of its own (walk_builder\'s line of Dec 5, 1:27 AM MT; the kit\'s material "Green bronze ring")', () => {
+    const ring = look.surfaces.byName['green-bronze-ring'];
+    const brass = look.surfaces.byName['tool-brass'];
+    expect(names).toContain('green-bronze-ring');
+    expect(surfaceMaterial('green-bronze-ring', look, facts, 'attribute').name).toBe('green-bronze-ring');
+    expect(ring).not.toBe(brass);
+    // Green leads, and blue stands over red: the green of old bronze, where the tools' brass is yellow.
+    expect(ring.colour[1]).toBeGreaterThan(1.2 * ring.colour[0]);
+    expect(ring.colour[1]).toBeGreaterThan(ring.colour[2]);
+    expect(ring.colour[2]).toBeGreaterThan(ring.colour[0]);
+    expect(brass.colour[0]).toBeGreaterThan(brass.colour[1]);
+    for (let i = 0; i < 3; i += 1) expect(ring.darkColour[i]).toBeLessThan(ring.colour[i] / 2);
+    // Duller than the brass, and a part of a metal: a whole one reads flat black with nothing to mirror.
+    expect(ring.roughness01).toBeGreaterThan(brass.roughness01);
+    expect(ring.metal01).toBeGreaterThan(0);
+    expect(ring.metal01).toBeLessThan(0.5);
+    expect(ring.glow).toBe(0);
+    expect(ring.through01).toBe(0);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];

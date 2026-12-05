@@ -18,6 +18,7 @@ import { InsideLook } from './inside.ts';
 import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
+import { RoomWater } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
 
@@ -97,7 +98,7 @@ export interface LookOut {
 }
 
 type Box = { min: Triple; max: Triple };
-interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null }
+interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null; /** The height of the bed under its water, where the layout names one. */ bedY?: number | null }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isTriple = (v: unknown): v is Triple => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
@@ -118,7 +119,7 @@ export function areasOf(layout: unknown): AreaIn[] {
   if (!isRecord(layout) || !Array.isArray(layout.areas)) throw new Error('world/layout.json has no list `areas`.');
   return layout.areas.map((a: unknown) => {
     if (!isRecord(a) || !isRecord(a.bounds) || !isTriple(a.bounds.min) || !isTriple(a.bounds.max)) throw new Error('An area of world/layout.json has no box `bounds`.');
-    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null };
+    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null, bedY: typeof a.bed_y === 'number' ? a.bed_y : null };
   });
 }
 
@@ -219,6 +220,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
+  // The water that stands in a room (./pool.ts): the room's own mirror and the water's hue on what lies under it.
+  const roomWater = new RoomWater(look, roundSides, inside.cones.length);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -289,12 +292,21 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         scene.group.add(inside.rig);
         if (specks) scene.group.add(specks);
         if (sky) scene.group.add(sky);
+        // The water of a room belongs to the clean picture, for an eye over it: the room's mirror is drawn first,
+        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. An eye
+        // under the surface, a room without water and the view of the light are drawn as before.
+        const waterY = room ? room.waterY : null;
+        const pool = room && waterY !== null ? { bounds: room.bounds, waterY, bedY: room.bedY ?? null } : null;
+        const pooled = pool && ctx.camera.position.y > pool.waterY && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        let dry = (): void => undefined;
         try {
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under);
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
           r.render(scene.group, ctx.camera);
         } finally {
+          dry();
           if (sky) scene.group.remove(sky);
           if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);

@@ -25,6 +25,7 @@ const tablePath = showcase.units[UNIT].build.models;
 const folder = tablePath.slice(0, tablePath.lastIndexOf('/'));
 const built = Object.keys(showcase.tools.parts.madeBy).find((state) => showcase.tools.parts.madeBy[state].includes(showcase.tools.parts.scriptMade))!;
 const drawFile = `${showcase.tools.parts.folders.scenes}/${UNIT}/draw.ts`;
+const waits = Object.keys(showcase.tools.parts.madeBy)[0];
 const file = JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }[] };
 const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
@@ -95,15 +96,18 @@ describe('the made shapes of the flooded room', () => {
     expect(JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8')).parts).toEqual(bake.parts);
     expect(importedTable(code.replace(/^import table from '[^']+';$/m, "import table from './models.json';"))).not.toEqual([tablePath]);
   });
-  it('keeps a row that reads built by script for each made file handed in, with its files and its script named; a broken row is caught', () => {
+  it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {
       const made = handedInBy({ parts: rows }).find((r) => r.part === row.id);
       if (!made) return row.state === built ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       const out: string[] = [];
-      if (row.state !== built || row.madeOf.by !== showcase.tools.parts.scriptMade) out.push(`${row.id}: it is drawn as a made file and its row does not read built by script`);
       if (!row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name the bake's table and the drawing`);
       if (!row.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) out.push(`${row.id}: a file of its row is not there`);
-      if (!row.madeOf.script?.branch || !row.madeOf.script?.commit || !row.madeOf.script?.path) out.push(`${row.id}: its row does not name the script's branch, commit and path`);
+      const script = row.madeOf.script;
+      // A row's word is the lead's (note n2650 of Dec 4, 2026, 8:52 PM MT). While it waits it reads the first state, made
+      // as a stand-in, and names no script; once it reads built it is made by script and names the script's branch, commit and path.
+      if (row.state === waits) { if (row.madeOf.by !== waits || script !== undefined) out.push(`${row.id}: it reads ${waits} and is not made as one, or names a script`); }
+      else if (row.state !== built || row.madeOf.by !== showcase.tools.parts.scriptMade || !script?.branch || !script?.commit || !script?.path) out.push(`${row.id}: it does not read ${built} by a script it names`);
       return out;
     });
     expect(file.unit).toBe(UNIT);
@@ -112,6 +116,11 @@ describe('the made shapes of the flooded room', () => {
     const first = file.parts.findIndex((row) => handedIn.some((r) => r.part === row.id));
     const withFirst = (change: (row: (typeof file.parts)[number]) => (typeof file.parts)[number]): typeof file.parts => file.parts.map((row, i) => (i === first ? change(JSON.parse(JSON.stringify(row))) : row));
     expect(builtFaults(withFirst((row) => ({ ...row, state: 'stand-in' })))).not.toEqual([]);
+    // A row that waits and names its made file: called built on no word, or given a script, it is caught.
+    const waiting = file.parts.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
+    expect(waiting).toBeGreaterThan(-1);
+    expect(builtFaults(file.parts.map((row, i) => (i === waiting ? { ...row, state: built } : row)))).not.toEqual([]);
+    expect(builtFaults(file.parts.map((row, i) => (i === waiting ? { ...row, madeOf: { ...row.madeOf, script: { branch: 'b', commit: 'c', path: 'p' } } } : row)))).not.toEqual([]);
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));

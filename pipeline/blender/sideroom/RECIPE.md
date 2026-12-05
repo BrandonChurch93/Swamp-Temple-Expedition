@@ -16,7 +16,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 
 ### The parts and their rows
 
-`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 22 rows name a made file, which the page draws; 4 are drawn grey.
+`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 25 rows name a made file, which the page draws; 1 is drawn grey (since take 4; 22 and 4 before it).
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -28,31 +28,57 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 320 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 236 |
 | Side passage landing | `side-passage-landing.glb` | 124 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 2,776 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 2,247 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 4,863 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
 | Side passage roof | `side-passage-roof.glb` | 774 |
 | Cell floor | `cell-floor.glb` | 1,170 |
-| Cell back wall | `cell-back-wall.glb` | 1,979 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 1,676 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 1,581 |
+| Cell back wall | `cell-back-wall.glb` | 3,594 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 3,201 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,065 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
 | Cell roof, main | `cell-roof-main.glb` | 812 |
 | Cell roof, edge | `cell-roof-edge.glb` | 220 |
 | Raised slab | `raised-slab.glb` | 214 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
-| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 656 |
+| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 4,036 |
+| Bedroll | `bedroll.glb` | 1,540 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
+
+The triangles above are take 8's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
 - Water in the side passage: not begun.
-- Skeleton sitting against the back wall: baked and held: the look's rows `bone` and `khaki-cloth` are on no head this branch can merge yet.
-- Bedroll: baked and held: `khaki-cloth`.
-- Journal on the raised slab: baked and held: `journal-paper`, `journal-leather`.
 
-In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and is not built yet.
+In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and stands in their file from take 6.
 
 ### The gaps beside the picture
+
+Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
+
+Take 8 with the look's cold beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `d9f7afbc...`; `looks/take8-frame-of-the-page-film-sideroom-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
+
+1. The light: a cold pale light now lies on the back wall behind the skeleton, but the passage, the floor and the journal stay flat, warm and sand-coloured; S11 is dark round one cold beam that falls on the skeleton and the journal, with an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges, as in take 7: the passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right); no moss and no grey-green on the blocks.
+3. The things: the skull is one shape now, with dark eye hollows, but a smooth egg with a small face: no jaw of its own, no teeth apart (S11: a skull with deep sockets and a grin). The skeleton sits stiff with one knee raised (S11: slumped, legs flat toward the camera). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass before the journal). The tins, the mug and the candle are hidden by the right jamb. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Newer looks: `looks/take7-frame-of-the-page-film-sideroom-test-on-4a1ada5e.webp`, the page's still of take 7 at the film tier, at half its size; `looks/take8-skull-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 8's skull, never a frame of the page.
+
+Take 7 (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `d9ebb3e5...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything, as in take 4. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges: the passage's left wall and the right jamb still fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right). The blocks carry no moss and no grey-green; the knobs of take 4 are gone.
+3. The things: the skeleton now wears jacket and trousers and shows ribs, but sits like a jointed figure with one knee raised (S11: slumped, legs flat and crossed toward the camera), and its skull reads as a cap over a small face (take 8 builds the skull as one shape; not seen on the page yet). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass and frame before the journal). The tins, the mug and the candle are hidden by the right jamb. The journal's pages show drawings now. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Take 4 (Dec 5, 2026, 12:11 AM MT, the still drawn on `03976d3c`, sha256 `964b5c3f...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The skeleton reads as a figure of sticks: thin bare limbs, a smooth skull without dark eye hollows, a jacket with no folds and no collar; S11's sits slumped in the corner in a whole jacket and trousers, the hat beside him. The journal's pages are bare (S11: drawings and writing), and the lantern is a small rust-coloured drum without its glass and frame read.
+3. The stone: the passage's walls and the two jambs fill the left third and the right fifth of the frame as large stepped blocks with open dark joints (S11: a tight flat face at the left edge, a narrow jamb at the right; the layout's jamb, right of the camera, stands 0.47 m to the camera's right, MEASURED from the layout); the cushions of moss stand as five-sided knobs on the walls; no green on the blocks' faces. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
+
+Take 5 answers part of 2 (sleeves and trousers) and of 3 (tufts only at the walls' feet, tighter joints near the camera); its pair is not drawn yet.
 
 Take 2 (Dec 4, 2026, 9:41 PM MT, the still drawn on `3c36ba3d`), the three largest, by eye, side by side, unmarked:
 
@@ -94,7 +120,7 @@ blender -b --python pipeline/blender/sideroom/build.py -- --out <folder>
 
 ## What is not built
 
-The skeleton, the bedroll, the journal and the candle stub: `config/look.json` holds no surface for bone, canvas, paper or wax. The water in the passage. The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
+The water in the passage. (Until take 4 the skeleton, the bedroll and the journal, and until take 6 the candle stub, were not handed in: `config/look.json` held no surface for bone, canvas, paper or wax before the merge of `agent/look` at `398c6a3e`.) The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
 
 ## What these files are not
 
@@ -114,3 +140,40 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What changed: one row more in `shapes.json` (`stone.faces`, `^Cell (back wall|wall,)`): the cell's three walls in courses of 0.24 to 0.3 m and blocks of 0.35 to 0.65 m. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high. The passage's walls keep the inventory's larger blocks.
 - 22 files: three made anew (`cell-back-wall.glb`, `cell-wall-left-of-the-camera.glb`, `cell-wall-right-of-the-camera.glb`), the other 19 the same bytes in both sets (MEASURED). The full set 22,331 triangles and 1,312,944 bytes, the smaller set 17,505 triangles and 1,088,940 bytes.
 - Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`, as before.
+
+## Take 4 (Dec 5, 2026, 12:03 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `85f74f27`; the same command as take 1.
+- What changed: the skeleton, the bedroll and the journal are handed in: the look's surfaces `bone`, `khaki-cloth`, `journal-paper` and `journal-leather` came with the merge of `agent/look` at `398c6a3e` (green by its four, `look_builder`'s mail of Dec 4, 2026, 11:54 PM MT; the lead's note n2770, point 2). The skeleton has a face of four bands of bone, a nose bone, six ribs and a breastbone. More moss on the stone (`stone.take4Note`): faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45.
+- The skeleton is drawn 0.880 m out of his box toward -z (MEASURED), by `units.sideroom.build.leavesM` (the lead's note n2750, ruling 2); the journal 0.048 m, inside `proudM`.
+- 25 files. The full set 26,173 triangles and 1,500,036 bytes, the smaller set 19,229 triangles and 1,196,520 bytes. Held: nothing.
+- Their three rows stay `stand-in` and name their made files.
+
+## Take 5 (Dec 5, 2026, 12:22 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `f873d437`; the same command as take 1.
+- What changed (`stone.take5Note`, `things.skeleton.clothLongNote`): the cushions of moss stand only in the walls' lowest joints (growth.belowM 2.4 to 0.7, perM 1.5 to 3, smaller and flatter, seven sides); the passage's two walls and the jambs take joints, steps, edges and lean of their own, smaller (`stone.faces`, `of`); the skeleton's sleeves run on over 0.8 of the forearm and his trousers over 0.78 of the shin.
+- 25 files. The full set 30,256 triangles and 1,682,464 bytes, the smaller set 23,274 triangles and 1,377,484 bytes. 8 files new, 17 the same bytes as take 4 (MEASURED). Held: nothing.
+- The skeleton leaves his box by 0.880 m toward -z, the journal by 0.048 m, the bedroll by nothing (MEASURED, as take 4).
+- Every row stays `stand-in` and names its made files.
+
+## Take 6 (Dec 5, 2026, 12:27 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `366e2868`; the same command as take 1.
+- What changed (`things.tins.candle`): the candle stub among the cans, a short turned stub with a spread foot and a sunk top, of the look's `candle-wax`.
+- 25 files. The full set 30,344 triangles and 1,690,476 bytes, the smaller set 23,329 triangles and 1,383,440 bytes. 1 file new, 24 the same bytes as take 5 (MEASURED). Held: nothing.
+- Every row stays `stand-in` and names its made files.
+
+## Take 7 (Dec 5, 2026, 1:24 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `745f6c6e`; the same command as take 1.
+- What changed, for the gaps of take 5 beside S11: `things.skeleton.face` (the skull turned toward the passage; the eye and nose hollows as flat rounds whose masks shut the skin, so that the look keeps `surfaces.hollowDarken01` of their light; a dark skin behind the ribs); `things.journal.writing` (lines of writing, an arch on one page and two ringed rounds on the other, as thin strips of the paper just over the pages, dark by the same shut masks); `stone.take7Note` (the passage's walls and jambs: `chipShare01` 0.04, `brokenShare01` 0).
+- 25 files. The full set 30,960 triangles and 1,761,052 bytes, the smaller set 23,945 triangles and 1,454,028 bytes. 6 files new, 19 the same bytes as take 6 (MEASURED). Held: nothing.
+- Every row stays `stand-in` and names its made files.
+
+## Take 8 (Dec 5, 2026, 1:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `55aa403c`; the same command as take 1.
+- What changed, after the working look of take 7 in the modelling program (the turned skull with its bands read as a cap with a brim): `things.skeleton.skull` in `shapes.json`: the skull as one shape, a ball drawn out by a field (the brain case, the face down to the chin, the hollows of the eyes and the nose shut by the mask, the brow, the cheekbones, the temples, the line of the teeth). The turned skull, its arcs and its flat rounds are not built while the key stands.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 32,700 triangles and 1,816,236 bytes, the smaller set 24,079 triangles and 1,453,040 bytes.
+- Not seen yet on the page: the still of take 7 was the newest when this was written; the working look in the modelling program shows two eye hollows and a nose hollow on an egg of bone, still smoother than a skull (no jaw of its own, no teeth apart).

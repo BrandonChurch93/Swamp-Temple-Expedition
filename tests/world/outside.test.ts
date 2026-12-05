@@ -240,9 +240,10 @@ describe('the sun\'s light as the fog gives it back', () => {
     }
     // The fog's pass takes the sun's light from the same one place: nowhere else is the fog's share of the sun worked out.
     const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
-    expect(source.match(/fog\.sunScatter/g)).toHaveLength(1);
+    // (The air by place carries the number to the pass, `fog.byArea`; the product with the sun's light is made once.)
+    expect(source.match(/\* fog\.sunScatter/g)).toHaveLength(1);
     expect(source.match(/uSunColor: \{ value: vec\(fogSunLight\(sun, fog\)\) \}/g)).toHaveLength(1);
-    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, look\.fog\), on\(sun\)\)\);/g)).toHaveLength(1);
+    expect(source.match(/fu\.uSunColor\.value\.copy\(vec\(fogSunLight\(s, at\.sunScatter === look\.fog\.sunScatter \? look\.fog : \{ \.\.\.look\.fog, sunScatter: at\.sunScatter \}\), on\(sun\)\)\);/g)).toHaveLength(1);
   });
 });
 

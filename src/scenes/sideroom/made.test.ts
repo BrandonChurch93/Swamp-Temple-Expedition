@@ -145,11 +145,13 @@ describe('the made shapes of the side room', () => {
     expect(faults(build.proudM, surfaces, (part) => things[(things.findIndex((t) => t.part === part) + 1) % things.length].solid).faults).not.toEqual([]);
     // The broken copies of the allowance: one that names no thing of the layout; one of nothing for a thing whose file
     // stands out of its box, which `proudM` would let pass.
-    expect(faults(build.proudM, surfaces, undefined, { [`${UNIT}.no-such-thing`]: 1 }).faults).toEqual([`leavesM names ${UNIT}.no-such-thing, which is no thing of the layout`]);
-    const proudest = bake.parts.map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), things.find((t) => t.part === row.part)!.solid) })).sort((p, q) => q.proud - p.proud)[0];
+    expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [`${UNIT}.no-such-thing`]: 1 }).faults).toEqual([`leavesM names ${UNIT}.no-such-thing, which is no thing of the layout`]);
+    const proudest = bake.parts.filter((row) => !(row.part in (build.leavesM ?? {}))).map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), things.find((t) => t.part === row.part)!.solid) })).sort((p, q) => q.proud - p.proud)[0];
     expect(proudest.proud).toBeGreaterThan(0);
-    expect(faults(build.proudM, surfaces, undefined, { [proudest.part]: 0 }).faults.some((f) => f.includes('out of its thing\'s box'))).toBe(true);
+    expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [proudest.part]: 0 }).faults.some((f) => f.includes('out of its thing\'s box'))).toBe(true);
     for (const [part, m] of Object.entries(build.leavesM ?? {})) expect(m, part).toBeGreaterThan(build.proudM);
+    // The broken copy of the named thing itself: with no allowance, the skeleton's file is caught by `proudM`.
+    for (const part of Object.keys(build.leavesM ?? {})) expect(faults(build.proudM, surfaces, undefined, {}).faults.some((f) => f.includes(part.slice(UNIT.length + 1))), part).toBe(true);
   });
   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const rowFaults = (rows: Row[]): string[] => rows.flatMap((row) => {

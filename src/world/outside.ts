@@ -787,7 +787,7 @@ const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
 
 /** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
-export interface OutsideAt { densityPerM: number; skyScatter: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+export interface OutsideAt { densityPerM: number; skyScatter: number; sunScatter: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
 
 /**
  * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
@@ -807,7 +807,7 @@ export function placeShare(bounds: { min: readonly number[]; max: readonly numbe
  * numbers come back as they are.
  */
 export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
-  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, sunScatter: look.fog.sunScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
   for (const id of Object.keys(look.fog.byArea)) {
     const area = areas.find((a) => a.id === id);
     if (!area) continue;
@@ -817,7 +817,7 @@ export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bou
     if (w === 0) continue;
     const mix = (a: number, b: number) => a + (b - a) * w;
     const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
-    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), sunScatter: mix(at.sunScatter, fog.sunScatter), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
   }
   return at;
 }
@@ -843,6 +843,8 @@ export class OutsideLook implements DrawableScene {
   /** What the stand-ins' surface needs to know of the water: its height, how deep the eye sees into it, and whether this pass looks into it. */
   private readonly into = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
+  /** How deep an eye sees into water, as the surfaces have it: the water that stands in a room lays its own loss and sets this aside for its sample. */
+  get under(): { uLookSee: { value: number } } { return this.into; }
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
   /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */
@@ -1205,8 +1207,9 @@ export class OutsideLook implements DrawableScene {
     wu.uSunColor.value.copy(vec(s.colour, s.strength * on(sun)));
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
-    fu.uSunColor.value.copy(vec(fogSunLight(s, look.fog), on(sun)));
     const at = this.at ?? outsideAtOf(look, [], [0, 0, 0]);
+    // The sun's share in the mist is the place's: the file's own number where no row moves it, to the last bit.
+    fu.uSunColor.value.copy(vec(fogSunLight(s, at.sunScatter === look.fog.sunScatter ? look.fog : { ...look.fog, sunScatter: at.sunScatter }), on(sun)));
     fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
     fu.uDensity.value = at.densityPerM;
     const du = this.skyMaterial.uniforms;

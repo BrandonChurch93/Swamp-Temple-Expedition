@@ -306,7 +306,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/skeleton-sitting-against-the-back-wall.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -318,7 +321,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/bedroll.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -345,7 +351,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/journal-on-the-raised-slab.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
