@@ -681,11 +681,11 @@
      "to": 0.8
     },
     {
-     "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light); after the view of the one stone beside T-D: more of them on the faces that look down",
+     "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light); after the view of the one stone beside T-D: more of them on the faces that look down; after the third view (the stains stood orange-red in the heart's warm light): darker and greyer, and a little less of them",
      "colour": [
-      0.05,
-      0.04,
-      0.028
+      0.032,
+      0.028,
+      0.022
      ],
      "perMetre": 6.0,
      "detail": 7.0,
@@ -694,7 +694,7 @@
      "up": [
       -0.05,
       -0.8,
-      0.2
+      0.15
      ]
     },
     {
@@ -1895,21 +1895,26 @@
      0.07
     ],
     [
-     0.46,
-     -0.73,
+     0.47,
+     -0.68,
      0.0
+    ],
+    [
+     0.46,
+     -0.77,
+     -0.16
     ]
    ],
    "wide01": 0.14,
    "deep01": 0.1,
    "sides": 14,
    "square": 3.0,
-   "smooth": 0,
+   "smooth": 1,
    "taper": [
     1.0,
-    0.9
+    0.7
    ],
-   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker."
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker. After the third view of the one stone beside T-D (the built hand ended as a blunt stub before the knee, the picture's is folded down over it): the hand runs on and down over the knee's front, thinner at its end."
   },
   "thigh": {
    "path": [
