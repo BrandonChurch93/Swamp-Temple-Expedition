@@ -291,7 +291,7 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const letter = (x, y) => lighter(x, y) > most / 2;
       /** Whether a pixel of this frame is of a line of words, its rim too. */
       const ofWords = (x, y) => differs(x, y) > mostEitherWay / 4;
-      lastRead = { ofWords, cx, cy, capitalPx, halfPx };
+      lastRead = { ofWords, letter, cx, cy, capitalPx, halfPx };
       const letters = [];
       const ground = [];
       let [left, right, top, low] = [Infinity, -Infinity, Infinity, -Infinity];
@@ -585,12 +585,16 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
         if (i > 0) continue;
         // In the frame that looks at the lowest line: the rows that hold letters, from its middle up to the middle
         // of the highest, fall into as many runs as there are lines, with rows that hold none between them. No
-        // line lies across another.
-        const { ofWords, cx, cy, capitalPx, halfPx } = lastRead;
+        // line lies across another. A row holds letters where it holds a pixel of a letter's face, one lighter
+        // than without the words: before a bright ground the words' soft dark lies over the rows between two
+        // lines and past a line's first and last row (engine.wordsStrongerShadowReachLetterHeights, the lead's
+        // note n2610 of Dec 4, 2026, point 4), so a row that only differs from the frame without the words holds
+        // dark and no letter, and is no row of a line.
+        const { letter, cx, cy, capitalPx, halfPx } = lastRead;
         const rows = [];
         for (let y = Math.round(cy); y >= Math.max(0, Math.round(cy - perLinePx * (stacked.length - 1))); y -= 1) {
           let warm = false;
-          for (let x = Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)); x <= Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)) && !warm; x += 1) warm = ofWords(x, y);
+          for (let x = Math.max(0, Math.floor(cx - halfPx - 2 * capitalPx)); x <= Math.min(size.width - 1, Math.ceil(cx + halfPx + 2 * capitalPx)) && !warm; x += 1) warm = letter(x, y);
           rows.push(warm);
         }
         const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;
@@ -681,11 +685,15 @@ describe('the pick-up messages read on the built page, in the desktop view', () 
       const rowsUp = (config.engine.wordsLetterHeightM + n.wordsLineGapM) / config.engine.wordsLetterHeightM / 2 + 0.25;
       for (const m of standing) {
         const record = await lookAndRead(m.id, m.text, base, state.tick + 1, state, { hands, grip: open }, rowsUp, `pair.${pair}.${m.id}`);
-        const { ofWords } = lastRead;
+        // The rows that hold letters are those with a pixel of a letter's face, as at the shut way above: the soft
+        // dark round a line before a bright ground is no letter (MEASURED Dec 4, 2026, 7:10 PM MT, on the engine's
+        // head 9a265e37: two pixels of that dark, two rows under the second line and darker than the ground by more
+        // than a quarter of the most any pixel differs, were read as a third run of rows).
+        const { letter } = lastRead;
         const rows = [];
         for (let y = 0; y < size.height; y += 1) {
           let warm = false;
-          for (let x = 0; x < size.width && !warm; x += 1) warm = ofWords(x, y);
+          for (let x = 0; x < size.width && !warm; x += 1) warm = letter(x, y);
           rows.push(warm);
         }
         const runs = rows.filter((warm, at) => warm && (at === 0 || !rows[at - 1])).length;

@@ -243,9 +243,11 @@ describe('the pick-up messages in the headset emulator\'s view', () => {
     expect(kept.lines.length, 'the lines of the kept still').toBe(drawn.lines.length);
     for (const [i, line] of kept.lines.entries()) {
       for (const edge of ['fromRow', 'toRow', 'fromColumn', 'toColumn']) expect(Math.abs(line[edge] - drawn.lines[i][edge]), `the kept still's line ${i}, ${edge}`).toBeLessThanOrEqual(AS_PLACED_PX);
-      // How bright: only where no look draws the session. The kept pair of Dec 4, 2026, 5:10 PM MT is drawn under the
-      // look (the lantern's line moved 6 pixels with the post's hook, the lead's note n2560); on a page that no look
-      // draws it is not as bright as the picture, and the pair is drawn again there.
+      // How bright: only where no look draws the session. The kept pair of Dec 4, 2026, 7:08 PM MT is drawn under the
+      // look, with the words' soft dark before a bright ground (the engine's head 9a265e37, the lead's note n2610,
+      // point 4: each line's rows and columns reach 3 to 5 pixels further out by it than in the pair of 5:10 PM MT,
+      // its letters as bright); on a page that no look draws it is not as bright as the picture, and the pair is
+      // drawn again there.
       if (lookDraws) continue;
       expect(Math.abs(line.lettersBrightness - drawn.lines[i].lettersBrightness), `the kept still's letters, line ${i}`).toBeLessThan(AS_BRIGHT);
       expect(Math.abs(line.groundBrightness - drawn.lines[i].groundBrightness), `the kept still's ground, line ${i}`).toBeLessThan(AS_BRIGHT);
