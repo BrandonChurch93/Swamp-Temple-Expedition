@@ -555,12 +555,18 @@ describe('the built things the hands hold', () => {
         expect(list.filter((t) => t.is === 'standin' && t.part === partOf(tool.id))).toEqual([]);
         const carried = pose !== undefined && pose !== null && place === 'hand' && isRound(w.world, tool) && handsHolding(slot, tool.id).length === 2;
         if (!carried) expect(modelsOf(list, partOf(tool.id)).map((m) => [m.file, m.pose])).toEqual(pose ? [[path, { p: [...pose.p], q: [...pose.q] }]] : []);
-        else if (pose) {
+        else if (pose) for (const lifted of [0, buildOf(w.world).handSizeM[1], -buildOf(w.world).handSizeM[1]]) {
           // In two hands the round thing is drawn lying on them, tipped (the lead's notes n2610, point 3, and n2620,
           // points 1 to 3, of Dec 4, 2026): seen from the drawn thing's own frame the middle of the two hands (the
           // state's pose) lies under it and behind its middle, where the config's key says, and its far edge is up.
+          // With the one hand higher or lower than the other by a hand's thickness it is rolled onto the two: the
+          // line from hand to hand lies in its plane (the lead's note n2650, point 5).
           const key = (buildOf(w.world) as unknown as { discCarry: { tipDeg: number; beforeHandsM: number } }).discCarry;
-          const drawn = modelsOf(list, partOf(tool.id));
+          const walker = w.state.walker;
+          const up = { p: [walker.hands.main.p[0], walker.hands.main.p[1] + lifted, walker.hands.main.p[2]] as Vec3, q: walker.hands.main.q };
+          const slot = settle(w.world, w.hands, { ...walker, hands: { ...walker.hands, main: up } }, { ...w.table, tools: { ...w.table.tools, [tool.id]: place } }, true);
+          const pose = slot.things[tool.id]?.pose as Pose;
+          const drawn = modelsOf(drawing.draw(slot, 0, w.world), partOf(tool.id));
           expect(drawn.map((m) => m.file)).toEqual([path]);
           const at = drawn[0].pose;
           const tip = (key.tipDeg * Math.PI) / 180;
@@ -573,8 +579,17 @@ describe('the built things the hands hold', () => {
           expect(hands[1]).toBeCloseTo(-lift * Math.cos(tip), 9);
           expect(hands[2]).toBeCloseTo(key.beforeHandsM + lift * Math.sin(tip), 9);
           // The far edge (the thing's own -z) stands higher than the near one by the tip, and its heading is the state's.
-          expect(turnedBy([0, 0, -1], at.q)[1]).toBeCloseTo(Math.sin(tip), 9);
-          expect(turnedBy([0, 0, -1], quatTimes(back, pose.q))[0]).toBeCloseTo(0, 9);
+          const far = turnedBy([0, 0, -1], at.q);
+          const ahead = turnedBy([0, 0, -1], pose.q);
+          expect(far[1]).toBeCloseTo(Math.sin(tip), 9);
+          expect(far[0] * ahead[2] - far[2] * ahead[0]).toBeCloseTo(0, 9);
+          expect(far[0] * ahead[0] + far[2] * ahead[2]).toBeGreaterThan(0);
+          const [a, b] = handsHolding(slot, tool.id).map((h) => slot.hands[h].pose.p);
+          const normal = turnedBy([0, 1, 0], at.q);
+          expect(Math.abs(a[1] - b[1])).toBeCloseTo(Math.abs(lifted + walker.hands.main.p[1] - walker.hands.other.p[1]), 9);
+          expect(normal[0] * (a[0] - b[0]) + normal[1] * (a[1] - b[1]) + normal[2] * (a[2] - b[2])).toBeCloseTo(0, 9);
+          expect(normal[1]).toBeGreaterThan(0);
+          if (lifted !== 0) expect(Math.abs(turnedBy([1, 0, 0], at.q)[1])).toBeGreaterThan(0);
         }
         expect(faultsOf(list, units)).toEqual([]);
         if (pose) posed += 1;
