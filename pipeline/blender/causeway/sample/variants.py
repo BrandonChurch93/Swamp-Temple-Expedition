@@ -156,7 +156,13 @@ def main():
             d["lyingSizeM"] = said["lyingSizeM"] = [round(v * n["fallenSizeShare"]["v"][side], 4) for v in standing]
         if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
             over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
-            d["lyingUp"] = said["lyingUp"] = [round(math.sin(over), 6), 0.0, round(math.cos(over), 6)]
+            # the scene turns the head about its own long line first (fallenFaceUpDeg, src/scenes/causeway/sample/head.ts, fallenHead), then lays it over: the way up goes back through both
+            about = math.radians(-(1 if side else -1) * n["fallenFaceUpDeg"]["v"][side]) if "fallenFaceUpDeg" in n else 0.0
+            d["lyingUp"] = said["lyingUp"] = [round(math.sin(over) * math.cos(about), 6), round(-math.sin(over) * math.sin(about), 6) + 0.0, round(math.cos(over), 6)]
+        if "fallenCarve" in n:  # a fallen head is seen from afar: its own, deeper carving in place of the standing head's, each number by its name
+            for key, value in n["fallenCarve"]["v"].items():
+                n[key]["v"] = copy.deepcopy(value)
+            said["carve"] = sorted(n["fallenCarve"]["v"])
         if "fallenRootsEach" in n and n["fallenRootsEach"]["v"][side]:  # a fallen head in a net of roots: the trunk broken off to a knot on the crown, the roots as this head's own chance stream drew them
             d["lyingRoots"] = said["lyingRoots"] = True
             tk = n["trunk"]["v"]
