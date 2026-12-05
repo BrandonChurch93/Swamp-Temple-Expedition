@@ -247,6 +247,17 @@
    "sha256": "5914169f1e31bdfdb9dda2107878a72ba0b57fbe81d0bbeadc7547d2955b30e0"
   },
   {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "file": "orchids-at-the-foot-of-the-tree.glb",
+   "materials": [
+    "pale-fungus",
+    "vine-leaf"
+   ],
+   "triangles": 3816,
+   "bytes": 322784,
+   "sha256": "1a47641a4020e1e949d331ef645e380bd1b5dd720370ddf526fa6194d7183633"
+  },
+  {
    "part": "heart.passage-landing",
    "file": "passage-landing.glb",
    "materials": [
@@ -1296,7 +1307,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 155152,
+ "triangles": 158968,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1315,6 +1326,25 @@
     3.7822,
     -0.479,
     -42.568
+   ]
+  },
+  {
+   "part": "heart.orchids-at-the-foot-of-the-tree",
+   "name": "Orchids at the foot of the tree",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.6277,
+    -1.0197,
+    -50.1757
+   ],
+   "max": [
+    1.4985,
+    -0.5914,
+    -45.5346
    ]
   },
   {
@@ -1488,6 +1518,47 @@
     [
      1.178,
      -43.481
+    ]
+   ]
+  },
+  "orchids": {
+   "orchids": 8,
+   "leaves": 34,
+   "stems": 13,
+   "blossoms": 78,
+   "notMade": 0,
+   "feet": [
+    [
+     -2.15,
+     -49.2
+    ],
+    [
+     -2.071,
+     -46.91
+    ],
+    [
+     -2.482,
+     -48.028
+    ],
+    [
+     1.298,
+     -49.444
+    ],
+    [
+     -0.642,
+     -49.986
+    ],
+    [
+     0.676,
+     -45.745
+    ],
+    [
+     -1.057,
+     -45.731
+    ],
+    [
+     1.146,
+     -46.101
     ]
    ]
   },

@@ -304,3 +304,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - In the row `^Fluted pier` of `stone.faces`: of.proudM [-0.006, 0.0], of.jointM [0.006, 0.014], with its `take9Note`; shapes only; on `agent/scenes-far-bake` at `7559e612`.
 - `fluted-pier-near-left.glb`: 8,290 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## Orchids at the foot of the tree, a first pass (Dec 5, 2026, 6:57 AM MT)
+
+- The shapes (`orchids` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_orchids`), on `agent/scenes-far-bake` at `627a1cb8`. Run as above; every other file comes out the same bytes, and the gate's and the hall's files too (the function runs only where the shapes hold the key).
+- One file, `orchids-at-the-foot-of-the-tree.glb`: 8 orchids, each a few strap leaves folded along their rib from one foot, one or two thin three-sided stems that lean out and nod, and four to seven five-petalled blossoms along each stem's upper part; 3,816 triangles. Placed as the ferns are: beside the things `orchids.places` names, on the paving's stones, off the walker's way, in no thing's box.
+- Surfaces: `vine-leaf` (leaves, stems) and `pale-fungus` (blossoms), which `main` holds; `orchids.leafMaterial` and `orchids.bloomMaterial` are the two lines to change when the look has an orchid's rows. The page draws the file as dressing; its row reads stand-in until the lead has looked.
