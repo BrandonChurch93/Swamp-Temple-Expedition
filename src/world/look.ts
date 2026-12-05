@@ -28,6 +28,11 @@ export interface LookNumbers {
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
     shaftHalfWidthM: number; shaftFromM: number; shaftSoft01: number; shaftEdgeSoftM: number; shaftCutCells: number; bounce01: number; bounceBelowTimes: number; lanternTimes: number; lanternLeastM: number;
+    /**
+     * `lanternTimesByArea`: the carried light's strength in one room, by its area's id in world/layout.json, times
+     * this number in place of `lanternTimes`. A room with no row burns it by `lanternTimes`, as before the key stood.
+     */
+    lanternTimesByArea: Record<string, number>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
     mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
     /**
@@ -245,6 +250,11 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     return row;
   };
   const openSky = inside.child('openSkyByArea');
+  const lampByArea = inside.child('lanternTimesByArea');
+  for (const id of lampByArea.names()) {
+    if (!areaIds.includes(id)) throw new Error(`\`inside.lanternTimesByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+    if (!(lampByArea.child(id).number('times') >= 0)) throw new Error(`\`inside.lanternTimesByArea\` of the look file gives the area "${id}" a number under 0: the carried light burns 0 times or more.`);
+  }
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
     const row = { horizonColour: r.triple('horizonColour'), zenithColour: r.triple('zenithColour'), zenithAtUp01: r.number('zenithAtUp01'), strength: r.number('strength'), sunGlow01: r.number('sunGlow01'), mistTimes: r.number('mistTimes'), mistSky01: r.number('mistSky01'), shaftHalfWidthM: r.number('shaftHalfWidthM') };
@@ -318,6 +328,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
       mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
+      lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
     },
     toneCurve: { a: tone.number('a'), b: tone.number('b'), c: tone.number('c'), d: tone.number('d'), e: tone.number('e') },
     grade: {
@@ -388,4 +399,14 @@ export function marchStepsOf(fog: { marchStepsByTier: Readonly<Record<string, nu
   const steps = fog.marchStepsByTier[tier];
   if (steps === undefined) throw new Error(`The look file gives no steps of the fog's march to the tier "${tier}": \`fog.marchStepsByTier\` names ${Object.keys(fog.marchStepsByTier).join(', ')}.`);
   return steps;
+}
+
+/**
+ * How many times its own strength the carried light burns in a room of the inside: the room's own number where
+ * `inside.lanternTimesByArea` has a row for its area's id, and `inside.lanternTimes` where it has none (and where
+ * the area is not known).
+ */
+export function lanternTimesAt(look: LookNumbers, areaId: string | null): number {
+  const own = areaId === null ? undefined : look.inside.lanternTimesByArea[areaId];
+  return own === undefined ? look.inside.lanternTimes : own;
 }

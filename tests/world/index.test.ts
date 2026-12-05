@@ -12,7 +12,8 @@ import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
 import { headingOf } from '../../src/walk/geometry.ts';
-import { readLook } from '../../src/world/look.ts';
+import { lampGlowOf } from '../../src/world/air.ts';
+import { lanternTimesAt, readLook } from '../../src/world/look.ts';
 import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -171,6 +172,63 @@ describe('the look\'s hook', () => {
     const { strength: _a, at: _b, leastM: _e, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
     const { strength: _c, at: _d, leastM: _f, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
     expect(inside).toEqual(outside);
+  });
+
+  it('burns the carried light by a room\'s own number where the look file has a row for that room, and by the one number of the inside in every room that has none, as before the key stood', () => {
+    // The lead's note n2930 of Dec 5, 2026, point 3: inside.lanternTimesByArea.<id>; the side room's number beside S11.
+    const hook = makeLook(facts);
+    const times: number = lookFile.inside.lanternTimes;
+    const strength: number = lookFile.lightGroups[lantern].strength;
+    const table = lookFile.inside.lanternTimesByArea as Record<string, { times: number } | string>;
+    const rows = Object.keys(table).filter((id) => typeof table[id] !== 'string');
+    expect(Object.keys(look.inside.lanternTimesByArea).sort()).toEqual([...rows].sort());
+    const flameIn = (id: string) => {
+      const p = middle(areas.find((a) => a.id === id)!) as [number, number, number];
+      expect(areaAt(areas, p)?.id, id).toBe(id);
+      return p;
+    };
+    // The side room has a row: dimmer than the inside's one number, and not out.
+    const cell = String(layout.areas.find((a) => (a as { unit?: string }).unit === (config as unknown as { views: Record<string, { unit: string }> }).views['sideroom.test'].unit)!.id);
+    expect(rows).toContain(cell);
+    for (const id of rows) {
+      const own = (table[id] as { times: number }).times;
+      expect(look.inside.lanternTimesByArea[id]).toBe(own);
+      expect(lanternTimesAt(look, id)).toBe(own);
+      expect(areas.find((a) => a.id === id)!.outside, id).toBe(false);
+      expect((hook.lights(0, null, flameIn(id))[lantern] as { strength: number }).strength).toBe(strength * own);
+      expect(hook.lights(0, null, flameIn(id))[lantern]).toEqual(carriedLightOf(look, flameIn(id), true, id));
+    }
+    const own = look.inside.lanternTimesByArea[cell];
+    expect(own).toBeGreaterThan(0);
+    expect(own).toBeLessThan(times);
+    // Every room with no row, and a flame whose room is not known: the one number, the same light as before the key stood.
+    const others = areas.filter((a) => !a.outside && !rows.includes(a.id) && areaAt(areas, middle(a))?.id === a.id);
+    expect(others.length).toBeGreaterThan(0);
+    for (const a of others) {
+      expect(lanternTimesAt(look, a.id)).toBe(times);
+      expect((hook.lights(0, null, flameIn(a.id))[lantern] as { strength: number }).strength).toBe(strength * times);
+      expect(carriedLightOf(look, flameIn(a.id), true, a.id)).toEqual(carriedLightOf(look, flameIn(a.id), true));
+    }
+    expect(lanternTimesAt(look, null)).toBe(times);
+    // With an empty table every room burns it by the one number: the hook hands the light it handed before.
+    const bare = { ...lookFile, inside: { ...lookFile.inside, lanternTimesByArea: { note: lookFile.inside.lanternTimesByArea.note } } };
+    const before = makeLook({ ...facts, lookFile: bare });
+    for (const a of areas.filter((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)) expect((before.lights(0, null, flameIn(a.id))[lantern] as { strength: number }).strength, a.id).toBe(strength * times);
+    // Outside the light is the file's own whatever the table says, and a row there changes nothing.
+    const out = middle(outsideArea) as [number, number, number];
+    expect(carriedLightOf(look, out, false, cell)).toEqual(carriedLightOf(look, out));
+    // The glow of the flame in a room's mist goes by the same number.
+    const glow = lampGlowOf(look, true, cell);
+    const common = lampGlowOf(look, true);
+    for (let k = 0; k < 3; k += 1) expect(glow[k]).toBeCloseTo(common[k] * own / times, 12);
+    expect(lampGlowOf(look, true, others[0].id)).toEqual(common);
+    expect(lampGlowOf(look, false, cell)).toEqual([0, 0, 0]);
+    // A row for an area the layout does not carry, and a number under 0, are loud failures.
+    const ids = layout.areas.map((a) => String(a.id));
+    const withRow = (id: string, n: number) => ({ ...lookFile, inside: { ...lookFile.inside, lanternTimesByArea: { ...lookFile.inside.lanternTimesByArea, [id]: { times: n, timesNote: 'a row of the test' } } } });
+    expect(() => readLook(withRow('a room nobody built', 1), config.look.lightGroups, ids)).toThrow(/a room nobody built/);
+    expect(() => readLook(withRow(cell, -0.1), config.look.lightGroups, ids)).toThrow(/under 0/);
+    expect(readLook(withRow(cell, 0), config.look.lightGroups, ids).inside.lanternTimesByArea[cell]).toBe(0);
   });
 
   it('gives the carried light a nearer least distance inside, by the look file\'s one number, so that it falls off across a wall beside the walker; outside the lantern\'s own stands', () => {
