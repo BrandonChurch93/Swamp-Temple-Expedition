@@ -87,8 +87,8 @@
     "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 4476,
-   "bytes": 320940
+   "triangles": 5616,
+   "bytes": 402260
   },
   {
    "part": "logrun.spiked-log-1",
@@ -114,8 +114,8 @@
     "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 4476,
-   "bytes": 320936
+   "triangles": 5616,
+   "bytes": 402256
   },
   {
    "part": "logrun.spiked-log-2",
@@ -141,8 +141,8 @@
     "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 4476,
-   "bytes": 320936
+   "triangles": 5616,
+   "bytes": 402256
   },
   {
    "part": "logrun.spiked-log-3",

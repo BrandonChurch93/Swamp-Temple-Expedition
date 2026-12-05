@@ -2,6 +2,25 @@
 
 Written Dec 4, 2026, 3:55 PM MT (clock). It lies beside `REPORT-far.md` by the lead's note n2510, point 1. Nothing here is called finished: it is a first pass, shown rough.
 
+## agent/scenes-near-logrun: the logs darker, the spikes stout and dark (n2590 point 2a), takes 5 and 6
+
+Written Dec 4, 2026, 6:39 PM MT (clock). A pass, shown rough; nothing here is called finished.
+
+MEASURED
+- The head before this pass, `5c92b47a` (takes 3 and 4, the section below), is green: the four alone, 5:56:32 to 6:27:15 PM MT; 199 files, 2,133 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- Take 5 (bake `a4b1b78a`): the log's whole skin is read deep by the look (`deep` 0.85 in `logs-shapes.json`, the blue of its points), its bark's tile 0.9 m (before 0.5), 6 rings of 9 spikes (before 5 of 7), each 0.044 m at the bark and 0.005 m at the point (before 0.032 and 0.004). Its still drew the spikes tan and orange beside the lantern.
+- Take 6 (bake `adc192ad`): the spikes are wet and deep in their points, so that the look darkens them. Six files, 38,304 triangles, 2,742,204 bytes. Every spike stays inside the box the walk stops the walker with (`logs.test.ts` passes).
+- By code, the mean colour of the near log's side in the still of the same view (the same rows and columns as below): take 4 was 36, 27, 16 of 255; take 6 is 27, 20, 13.
+- Tests: `src/scenes tests/scenes tests/world`, 49 files, 500 passed with take 5 laid; `src/scenes/logrun` and `src/scenes/crossing/models.test.ts`, 11 files, 64 passed with take 6 laid; `npm run build` 0. The four have NOT run on this head: one begun now could not end before my limit.
+
+The pair, unmarked: `out/work/near/mail/logrun-test-S06-and-logs-take-6-film.jpg` (view `logrun.test`, tick 135, film tier, 1360 by 765; still sha256 `b5793c2f…`).
+- Seen: three dark brown logs with coarse bark, each ringed with many stout black spikes, hang on thin tan ropes; the cut ends are flat.
+- The three largest gaps: (1) the cut ends are a fan of tan stripes from the middle, where S06 has dark end grain with rings and cracks; (2) the bark is still brown and striped and the rope's turns a wide tan band, where S06 has near-black wet bark and a knot of thin rope; (3) the stone is even pale blocks with no carved rings, moss or fungi, the floor bare, no rays.
+- Mend next: an end sheet with rings for the cut faces (an ASSETS.md row first); the turns narrower and darker; then the stone as S06.
+
+STATED
+- The spikes' dark comes from the look's wet and hollow darkening laid on a tin surface; whether it reads as rusted iron is his eye's to judge.
+
 ## agent/scenes-near-logrun: the logs' wood, ropes and spikes (n2590 point 2a), takes 3 and 4
 
 Written Dec 4, 2026, 5:49 PM MT (clock). A pass, shown rough; nothing here is called finished.

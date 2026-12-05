@@ -106,7 +106,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13804
+   "bytes": 13808
   },
   {
    "part": "crossing.old-post-left-3",
@@ -116,7 +116,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13800
+   "bytes": 13804
   },
   {
    "part": "crossing.old-post-right-1",
@@ -136,7 +136,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13808
+   "bytes": 13812
   },
   {
    "part": "crossing.sunken-plank-on-the-path",
