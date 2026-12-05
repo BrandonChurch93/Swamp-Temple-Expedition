@@ -1,3 +1,53 @@
+# The hands: report at the limit of the lead's note n3030
+
+Written 1:05 PM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n3010 stands below; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `615c3f2c` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the lantern has its tall wire bail, the idol stands as one mass with its arm from the back, and the disc has a round boss with rolls on its face. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `615c3f2cd45fbf0fbf9a3da0ac9b3996c96acce4`, 12:33:55 to 1:04:46 PM MT; this report's lines lie on top of it.
+- Over `bfcbc677` it holds `facd1452` (the lantern's tall wire bail, the lead's note n3030, point 2), a merge of main (`460dc850`, main `a67ecfde`), `af26383d` (the idol as one mass, its arm from the back, a quieter grain; the disc's boss a round dome, its face in rolls) and a merge of main (`615c3f2c`, main `ca2e0313`). Both merges brought the kit's progress and clock texts alone.
+- The bake's scripts and tables lie on `agent/hands-bake` (`39dec104`, `dd15defa`, `d01d2de1`, `2a10597d`, `f3e63c4c`). No line of `config/` is changed. No kept frame and no kept sum is changed.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,776.46 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0. 2,812 MB free at its start, 2,815 MB at its end.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.65 s, at 1:05 PM MT. The head goes as a pair with the engine's `fd3d85b3` (`agent/core-state`), as the lead's note n3030, point 3, has it for the heads before.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after the bail (12:01 PM MT) and after the idol and the disc (12:30 PM MT). No tick moves.
+- Why the tall bail moves no tick: the place the performer closes on at the post is reckoned as before the tall bail, to the last bit (`hangsAtY` in `src/hands/places.ts`); in the hand and on the belt the lantern's body keeps its place.
+
+## What was built
+
+- The tall bail: the bail's eye stands 0.084 m higher over the cap (`ring.riseM` in `src/hands/things.json`, from the bake). In the hand and on the belt the body keeps its place; the drawn hand closes 0.084 m higher and the belt's hook is drawn 0.084 m higher (`hangRiseM`, `beltHookPose` in `src/hands/built.ts`). On the post the hook and the place the lantern hangs by stay; the body hangs 0.084 m lower under them.
+- The idol: the body broader, deeper and farther forward, the limbs half sunk in it; the upper arm from high on the back to the elbow; the stone's fine grain quieter.
+- The disc: the boss a round dome; three bands of the face swell to round rolls between the grooves (the record's `carved.rollHighM`, 0.0075 m; `src/hands/built.test.ts` holds the file to it). Size, lugs and underside as before.
+- The reach: not built in this stretch.
+
+## The newest looks, each beside its picture, and the three largest gaps of each
+
+- `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take), beside the landing's picture. (1) The post's hook reads as a straight pale bar of wood with its eye far up the post, where the picture has a short dark hook of rusted iron whose crook holds the bail at the post's shoulder; (2) the tin is rust-orange and green in patches where the picture's is dark grey steel with little rust; (3) the bail's arch is broad and round at its top where the picture's runs up narrow to the crook.
+- `out/look/hands-idol-left-quarter-film.png`, beside T-D. (1) The upper arm stands as a flat slab at the back's corner where the picture's is a round bar out of the shoulder; (2) the figure is a block with flat sides and does not lean, where the picture's back is one round hunch bowed over the knees; (3) the stone is one even green without shine, where the picture's has a chalky grey skin on the tops, brown in the hollows and a wet polish.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`, beside T-C. (1) The boss stays low and flat in this light, and dark blots of the stone's sheet lie on it, where the picture's is a high round knob; (2) the stone is smooth and dark green-brown where the picture's is grey, pitted, cracked and wet; (3) the lugs are low small blocks where the picture's stand as heavy blocks over the rim.
+
+## Lines that read against each other
+
+- The note of `hands.build.postHookBelowTopM` in the config ("How far below the top of the mooring post the top of the lantern hangs") against the lead's note n3030, point 2 ("On the post S01 decides: hook and body where the picture has them"). Read here as the place the lantern hangs by, the bail's eye; the body's top hangs 0.084 m under it. No key is changed.
+- The note of `hands.build.beltHookAtM` in the config (the hook's place on the belt) against n3030, point 2 ("the hand and the belt's hook go higher by the bail's height"): the belt's hook is drawn 0.084 m over the key's place. No key is changed.
+
+## Open
+
+- The post's hook in a dark iron. It cannot take the name of the lantern's tin alone: by `sheetsOf` in `src/world/maps.ts` that name binds the lantern's own sheet, the hook's faces have no places on a sheet, and `src/hands/built.test.ts` holds a sheet to one thing. The way is a small sheet of the hook's own, made by script.
+- The lantern's height on the post (`hands.build.postHookBelowTopM`, the lead's to change): asked.
+- UNKNOWN: `disc.glb` of the bake `f3e63c4c` has the same length and other bytes than the one of `2a10597d` from the same table; the cause is not found.
+- The reach's three gaps; the idol's lean and round back and its stone's skin; the disc's stone, the boss's height, the lugs; the tin's colour; the cords; the tone.
+
 # The hands: report at the limit of the lead's note n3010
 
 Written 10:29 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2990 stands below; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
