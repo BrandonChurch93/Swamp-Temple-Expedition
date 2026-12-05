@@ -17,6 +17,7 @@ import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { actOf, areaOf } from '../area.ts';
 import { PIECES, strandOf } from '../boardwalk/models.ts';
 import { takeReaches, takesOf } from '../logrun/takes.ts';
+import { KIND } from '../logrun/words.ts';
 import { ROOT, handAt, sources, stateIn, tableBefore, tick, world } from '../../../tests/scenes/checks.ts';
 import { boundsOf, readGlb } from '../../../tests/scenes/glb.ts';
 import { drawing, drawingBy } from './draw.ts';
@@ -92,7 +93,7 @@ describe('the roots round the idol, as made files', () => {
     expect(nodes.length).toBe(facts.nodes);
     expect(nodes.filter((node) => !inFile.has(node.node)).map((node) => node.node)).toEqual([]);
     expect(facts.longestLengthM).toBeLessThanOrEqual(facts.lengthM);
-    const floors = (areaOf(sources, UNIT).solids as Solid[]).filter((solid) => solid.kind === 'floor' && solid.size);
+    const floors = (areaOf(sources, UNIT).solids as Solid[]).filter((solid) => solid.kind === KIND.floor && solid.size);
     const lowest = Math.min(...floors.map((f) => f.centre[1] + f.size![1] / 2));
     const strands = new Map<number, { hang: number; fall: number }>();
     for (const node of nodes) {
