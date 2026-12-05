@@ -7,7 +7,7 @@
 # Every thing is built in the layout's frame (+y up) and stands at its place with no pose: inside its own box of world/layout.json,
 # but for the skeleton and the journal, which are drawn as S11 has them from the centre of their boxes and may leave them
 # (the lead's note n2700, Dec 4, 2026, 9:46 PM MT, point 3). No box of the layout moves.
-import bpy, math, os
+import bpy, math, os, random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HALLS = os.path.join(HERE, '..', 'roots', 'build.py')
@@ -200,7 +200,51 @@ def things():
     def pair(a, b):   # the two bones of a forearm or a shin, side by side
         d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
         limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
-    L = dist(J['pelvis'], J['chest']); lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
+    L = dist(J['pelvis'], J['chest']); BD = K.get('body')
+    if not BD: lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
+    else:   # take 14 (S11): the jacket is no turned tube: a body, broad across the shoulders and flat from breast to back, drawn in at the waist and to the collar
+        ta_ = way(J['pelvis'], J['chest']); o_ = local((0.0, 0.0, 1.0), origin=False); q_ = sum(o_[i] * ta_[i] for i in range(3)); bf = unit(tuple(o_[i] - q_ * ta_[i] for i in range(3))); bs = cross(ta_, bf)
+        def oval(t):   # half its width across the shoulders and half its depth, at a share of the line from pelvis to chest
+            R_ = BD['rings']
+            for (t0, w0, d0), (t1, w1, d1) in zip(R_, R_[1:]):
+                if t0 <= t <= t1: f = (t - t0) / max(t1 - t0, 1e-9); return w0 + (w1 - w0) * f, d0 + (d1 - d0) * f
+            return (R_[0][1], R_[0][2]) if t < R_[0][0] else (R_[-1][1], R_[-1][2])
+        def shell(t, a, proud=0.0): w_, d_ = oval(t); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ + proud) + bs[i] * math.sin(a) * (w_ + proud) for i in range(3))
+        m_ = BD['roughSides'] if rough else BD['sides']; cuts = BD['roughCuts'] if rough else BD['cuts']; t0_, t1_ = BD['rings'][0][0], BD['rings'][-1][0]; V, F_, UV = [], [], []
+        for i in range(cuts + 1):
+            t = t0_ + (t1_ - t0_) * i / cuts
+            for k in range(m_): a = math.pi + 2 * math.pi * k / m_; V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L))
+        for i in range(cuts):
+            for k in range(m_): k1 = (k + 1) % m_; F_.append([i * m_ + k, i * m_ + k1, (i + 1) * m_ + k1, (i + 1) * m_ + k])
+        a_, b_, c_ = (V[k] for k in F_[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3))); mid = along(J['pelvis'], ta_, t0_ * L)
+        if sum(nrm[k] * (a_[k] - mid[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
+        flip = F_[0][1] != 1   # its two ends are shut by fans about a point of their own, wound as the body is
+        for i, t in ((0, t0_), (cuts, t1_)):
+            V.append(along(J['pelvis'], ta_, t * L)); UV.append((0.45, t * L)); c0 = len(V) - 1
+            for k in range(m_): k1 = (k + 1) % m_; q = [c0, i * m_ + k1, i * m_ + k] if i == 0 else [c0, i * m_ + k, i * m_ + k1]; F_.append(q[::-1] if flip else q)
+        cloth.add(V, F_, UV, [OPEN] * len(V)); facts['body'] = {'sides': m_, 'cuts': cuts}
+        FR = BD.get('front')
+        if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
+            def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back
+                P = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, (proud if proud_in is None else proud_in + (proud - proud_in) * j / cols)) for j in range(cols + 1)] for i in range(rows + 1)]
+                B = [[shell(t0 + (t1 - t0) * i / rows, a0 + (a1 - a0) * j / cols, 0.0) for j in range(cols + 1)] for i in range(rows + 1)]
+                V = [q for row in P for q in row] + [q for row in B for q in row]; nc = cols + 1; nb = (rows + 1) * nc; F = []
+                for i in range(rows):
+                    for j in range(cols): F.append([i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j])
+                for i in range(rows): F += [[i * nc, (i + 1) * nc, nb + (i + 1) * nc, nb + i * nc], [i * nc + cols, nb + i * nc + cols, nb + (i + 1) * nc + cols, (i + 1) * nc + cols]]
+                for j in range(cols): F += [[j, nb + j, nb + j + 1, j + 1], [rows * nc + j, rows * nc + j + 1, nb + rows * nc + j + 1, nb + rows * nc + j]]
+                mid = tuple(sum(q[k] for q in V) / len(V) for k in range(3)); G = []
+                for q in F:   # each face looks away from the piece's own middle
+                    a, b, c = V[q[0]], V[q[1]], V[q[2]]; nr = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3))); ce = tuple(sum(V[k_][k] for k_ in q) / len(q) for k in range(3))
+                    G.append(q if sum(nr[k] * (ce[k] - mid[k]) for k in range(3)) >= 0 else q[::-1])
+                cloth.add(V, G, [(0.5 + q[0] - mid[0], q[1]) for q in V], [OPEN] * len(V))
+            rad = math.radians; lp = FR['lapel']; pieces = 0
+            for sg in (1, -1):
+                piece(lp['from01'], lp['to01'], sg * rad(lp['fromDeg']), sg * rad(lp['toDeg']), lp['proudM'], 3 if rough else 8, 1 if rough else 3, proud_in=lp['rollM']); pieces += 1
+                for pk in FR['pockets']: piece(pk['from01'], pk['to01'], sg * rad(pk['fromDeg']), sg * rad(pk['toDeg']), pk['proudM'], 1 if rough else 2, 1 if rough else 3); pieces += 1
+            co = FR['collar']; kk = 6 if rough else 14
+            tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
+            facts['jacketFront'] = {'pieces': pieces}
     tube(bone, [J['chest'], J['skull']], K['neckM'], n); SK = K.get('skull')
     if not SK: lathe(bone, J['skull'], local(K['skullLean'], origin=False), K['skullProfile'], n if rough else n * 2, smooth=True)
     else:   # take 8: the skull as one shape, a ball drawn out by a field of its ways: the brain case, the face down to the chin, the hollows of the eyes and the nose, the cheekbones, the line of the teeth
@@ -263,24 +307,43 @@ def things():
             return R[-1][1]
         rb = F['ribs']
         for k in range(rb['count']):
-            t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
+            t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1)
+            if not BD: arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
+            else: tube(bone, [shell(t - rb['droopM'] * math.cos(a) / L, a, rb['proudM']) for a in (math.radians(rb['halfDeg']) * (2 * j / 8 - 1) for j in range(9))], rb['M'], 4 if rough else 5)   # on the body's own round
         fw, sd = frame_of(ta)
         C = F.get('chest')
         if C:   # take 7: the dark of the open jacket behind the ribs, a skin just over the jacket's turned shape that stands deep by the look's blue mask
-            at_ = lambda t, a: tuple(J['pelvis'][i] + ta[i] * t * L + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * (girth(t) + C['proudM']) for i in range(3))
+            at_ = (lambda t, a: shell(t, a, C['proudM'])) if BD else (lambda t, a: tuple(J['pelvis'][i] + ta[i] * t * L + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * (girth(t) + C['proudM']) for i in range(3)))
             ts = [C['from01'] + (C['to01'] - C['from01']) * k / C['rows'] for k in range(C['rows'] + 1)]; aa = [math.radians(C['halfDeg']) * (2 * k / C['cols'] - 1) for k in range(C['cols'] + 1)]
             for t0, t1 in zip(ts, ts[1:]):
                 for a0, a1 in zip(aa, aa[1:]): flat(cloth, [at_(t0, a0), at_(t0, a1), at_(t1, a1), at_(t1, a0)], tuple(J['pelvis'][i] + ta[i] * (t0 + t1) / 2 * L for i in range(3)), mask=HOLLOW)
-        tube(bone, [tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3)) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
+        tube(bone, [(shell(t - rb['droopM'] / L, 0.0, rb['proudM'] + rb['M']) if BD else tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3))) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
         facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
+    FO = K.get('folds')
+    def clothes(pts, r, key):   # take 15: a sleeve or a trouser leg is no smooth pipe: its girth swells and draws in along its way, and it sags a little off its line
+        if not FO: tube(cloth, pts, r, n); return
+        rnd = random.Random(FO['seed'] + sum(ord(c) for c in key)); ph = [rnd.uniform(0, 2 * math.pi) for _ in range(4)]; step = FO['stepM'] * (2.5 if rough else 1.0); Q = []; run = 0.0
+        for a, b in zip(pts, pts[1:]):
+            m = max(1, int(round(dist(a, b) / step)))
+            for k in range(m): Q.append((part_way(a, b, k / m), run + dist(a, b) * k / m))
+            run += dist(a, b)
+        Q.append((pts[-1], run)); rings = []
+        for i, (q, s_) in enumerate(Q):
+            d = unit(tuple(Q[min(i + 1, len(Q) - 1)][0][a] - Q[max(i - 1, 0)][0][a] for a in range(3))); u, w = frame(d); base = len(cloth.v)
+            g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
+            cloth.add([tuple(q[a] + u[a] * sag + g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n + ph[3] + s_ / FO['shortM'])) * (math.cos(2 * math.pi * k / n) * u[a] + math.sin(2 * math.pi * k / n) * w[a]) for a in range(3)) for k in range(n)], [],
+                      [(2 * math.pi * r * k / n, s_) for k in range(n)], [OPEN] * n); rings.append(base)
+        for i in range(len(rings) - 1):
+            for k in range(n): k1 = (k + 1) % n; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
+        facts.setdefault('folds', {})[key] = len(rings)
     part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
-        tube(cloth, [J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], n); pair(el, ha)
+        clothes([J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], 'sleeve' + side); pair(el, ha)
         d = way(el, ha); u, w = frame(d)
         for k in range(K['fingers']):
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
-        tube(cloth, [J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], n); pair(kn, an); limb(an, toe, K['boneM'])
+        clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side); pair(kn, an); limb(an, toe, K['boneM'])
     facts['skeleton'] = {'joints': len(J), 'sides': n}
 
     # Dressing (the lead's note n2930 of Dec 5, 2026, point 5): what S11 shows and the layout lists no thing for. Each is built into the file of the thing
