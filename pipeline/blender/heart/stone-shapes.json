@@ -1585,19 +1585,19 @@
     "Roots round the idol"
    ],
    "material": "Hanging root curtain",
-   "count": 6,
+   "count": 3,
    "radiusM": [
-    0.014,
-    0.06
+    0.035,
+    0.085
    ],
    "sides": 8,
    "stepM": 0.07,
    "tileM": 0.5,
    "turnRadPerM": [
-    0.03,
-    0.22
+    0.12,
+    0.45
    ],
-   "swayRad": 0.2,
+   "swayRad": 0.3,
    "swayScaleM": 1.0,
    "proud01": 1.0,
    "top01": 0.85,
@@ -1616,8 +1616,9 @@
    "fingers": {"count": [2, 3], "spreadRad": 1.0, "lengthM": [0.4, 1.4], "radius01": 0.45, "tip01": 0.3},
    "take2Note": "Take 2 (Dec 4, 2026, after the pair of the first pass beside S12, seen by the builder): the roots ended bluntly at the pier's foot, where S12's part into thin ends that spread over the paving. fingers: into how many thin ends a root parts where it comes to the ground (count), how far to each side of its way they turn (spreadRad), how long they run (lengthM), how thick they are beside their root (radius01) and at their tip (tip01). The build's own starting numbers; metres; nothing here is judged.",
    "roundTop": true,
-   "strands": {"minRadiusM": 0.035, "count": [2, 3], "from01": [0.4, 0.65], "partOverM": 0.5, "spreadM": 0.11, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25},
-   "take3Note": "Take 3 (Dec 5, 2026, by 12:10 AM MT, after the pair of take 2 beside S12, seen by the builder; the lead's note n2810, point 1): the roots stood on the pier as broad bands that crossed in one large X and came over its top in square knees, where S12's are round cords that come nearly straight down, part into thinner strands that wind about each other in the lower half, and run out over the paving. Thinner and fewer, turning and swaying less. roundTop: a root comes over the top's edge in a round. strands: a root at least minRadiusM thick parts, from a share of the height down (from01), into count strands that leave it over partOverM, lie up to spreadM to either side and wind over windScaleM, each radius01 as thick, every second standing over01 of its thickness farther off the stone so that they cross over each other, and each runs groundM out over the floor to a tip of tip01. The build's own starting numbers; metres; nothing here is judged."
+   "strands": {"minRadiusM": 0.035, "count": [2, 2], "from01": [0.45, 0.7], "partOverM": 0.5, "spreadM": 0.07, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25},
+   "take3Note": "Take 3 (Dec 5, 2026, by 12:10 AM MT, after the pair of take 2 beside S12, seen by the builder; the lead's note n2810, point 1): the roots stood on the pier as broad bands that crossed in one large X and came over its top in square knees, where S12's are round cords that come nearly straight down, part into thinner strands that wind about each other in the lower half, and run out over the paving. Thinner and fewer, turning and swaying less. roundTop: a root comes over the top's edge in a round. strands: a root at least minRadiusM thick parts, from a share of the height down (from01), into count strands that leave it over partOverM, lie up to spreadM to either side and wind over windScaleM, each radius01 as thick, every second standing over01 of its thickness farther off the stone so that they cross over each other, and each runs groundM out over the floor to a tip of tip01. The build's own starting numbers; metres; nothing here is judged.",
+   "take4Note": "Take 4 (written Dec 5, 2026, 12:46 AM MT; why: in the pair of take 3 beside S12, seen by the builder, six roots came straight down side by side and filled the pier's face as flat strips; S12 has one dark round twisting cord and a few thin strands, with bare stone between). Three roots in place of six, thicker (radiusM), turning farther round the pier on the way down (turnRadPerM) and swaying more (swayRad); two strands a root, lying closer (spreadM). The build's own starting numbers; metres; nothing here is judged."
   }
  ]
 }
