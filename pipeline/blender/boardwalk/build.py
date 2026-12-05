@@ -1372,12 +1372,14 @@ def boat_dressing(s, part, rng, floor_y, toward):
                                       'lowestM': round(low, 4), 'highestM': round(high, 4), 'widestFromTheMiddleM': round(wide, 3), 'halfTheBoatsWidthM': w / 2, 'farthestAlongM': round(far, 3), 'halfTheBoatsLengthM': L / 2}))
     if low < floor_y - 0.002 or high > rim + T['overRimAtMostM'] or wide > w / 2 or far > L / 2: raise SystemExit(f'{part}: a thing in the boat lies out of the boat')
 
-def sunken_plank(s, part, rng):
-    """A board that lies sunk beside a dock (the same note): one board of the deck's wood where the layout has it, long as the solid's longest side, a little askew and tipped, a torn end."""
+def sunken_plank(s, part, rng, deck_top=False):
+    """A board that lies sunk beside a dock (the same note): one board of the deck's wood where the layout has it, long as the solid's longest side, a little askew and tipped, a torn end.
+    deck_top: its top wears the moss and the wet of a deck board's top (the shapes' deck.topSkin). A board made under the water line gets no moss from the
+    swamp's own mask; one that is lifted into sight afterwards then shows the wood's bare sheet (MEASURED Dec 5, 2026, 3:47 PM MT: red 0 at every corner)."""
     sh = planks(part); c, ax, az = frame_of(s); w, th, length = s['size']
     along, across = (az, ax) if length >= w else (ax, az); L, Wd = max(length, w), min(length, w)
     yaw = math.radians(rng.uniform(-6, 6)); al = (along * math.cos(yaw) + across * math.sin(yaw)).normalized(); ac = Vector((0, 1, 0)).cross(al).normalized()
-    plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), whole=True, jag=(0, SH['deck']['standingTornM']), nv=4)
+    plank(sh, c + Vector((0, th / 2, 0)), al, ac, L, Wd, th, rng, ragged=0.02, sag=0.02, tilt=(math.radians(rng.uniform(-4, 4)), math.radians(rng.uniform(-6, 6))), whole=True, jag=(0, SH['deck']['standingTornM']), nv=4, top_skin=SH['deck']['topSkin'] if deck_top else None)
 
 def pale_roots(s, part, rng):
     """Pale roots that lie under the water beside a dock (the lead's note n2550, Dec 4, 2026, 4:07 PM MT, point 5: the landing's pale roots out of their stand-in):
@@ -1849,7 +1851,7 @@ def build():
                 part_ = f"{unit_}.{slug(s['name'])}"; r_ = rng_for(f"{unit_}:{s['name']}")
                 if s['name'] in (of.get('decks') or []): deck(s, part_, r_)
                 elif s['name'] in (of.get('posts') or []): dock_post(s, part_, r_, about=DECK_Y if on_deck else WATER_Y)
-                elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_)
+                elif s['name'] in (of.get('planks') or []): sunken_plank(s, part_, r_, deck_top=s['name'] in (of.get('planksWithDeckTop') or []))
                 elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
                 elif s['name'] in (of.get('roots') or []): pale_roots(s, part_, r_)
                 elif s['name'] in (of.get('boats') or []): flat_boat(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1])
