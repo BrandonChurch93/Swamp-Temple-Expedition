@@ -644,15 +644,17 @@
     "lips01": 0.08,
     "chin01": 0.16,
     "thing": "Sunken head, pitted, on its side",
-    "lies": true,
+    "lies": "side",
     "crownSign": -1.0,
-    "tall01": 0.8,
-    "note": "The second fallen head, deeper pitted, its crown the other way. It lies on its back here, face up: turned on its side, as the layout names it, it is not built yet.",
+    "tall01": 0.66,
+    "note": "The second fallen head, deeper pitted, its crown the other way. Take 3: on its side, as the layout names it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way; it stands 0.5 of the box's short way out of the box's far face. Its back is open: from the far wall, under the water, the back of a shell would show.",
     "socket01": 0.17,
     "lid01": 0.085,
     "wornM": 0.012,
     "wornScaleM": 0.14,
-    "pitFrom01": 0.25
+    "pitFrom01": 0.25,
+    "faceSign": 1.0,
+    "deep01": 0.5
    }
   ]
  }

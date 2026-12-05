@@ -101,12 +101,14 @@ def things():
     heads = 0
     for K in T.get('heads', ()):   # a carved head on a wall: a relief that stands out of the wall's face inside its own box
         s = solids[K['thing']]; lo, hi = box_of(s)
-        if K.get('lies'):   # a fallen head on the pool's floor: it lies on its back along its box's long way and stands up out of the floor
+        if K.get('lies') == 'side':   # a fallen head on its side: its face looks along the floor, across its box's short way, its crown along the long way
+            ax = 2 if s['size'][0] >= s['size'][2] else 0; av = 2 - ax; au = 1; sgn = K.get('faceSign', 1.0); base = lo[ax] if sgn > 0 else hi[ax]
+        elif K.get('lies'):   # a fallen head on the pool's floor: it lies on its back along its box's long way and stands up out of the floor
             ax, sgn, base = 1, 1.0, lo[1]; av = 0 if s['size'][0] >= s['size'][2] else 2; au = 2 - av
         else:               # a head on a wall: it stands out of the wall's face, its crown up
             wall = solids[K['against']]; ax = min((0, 2), key=lambda a: s['size'][a]); au, av = 2 - ax, 1
             sgn = -1.0 if wall['centre'][ax] > s['centre'][ax] else 1.0; base = hi[ax] if sgn < 0 else lo[ax]
-        D = s['size'][ax]; W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
+        D = s['size'][ax] * K.get('deep01', 1.0); W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
         sh = shape(part(s), slug(K['material'])); V, UV, M = [], [], []
         at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
