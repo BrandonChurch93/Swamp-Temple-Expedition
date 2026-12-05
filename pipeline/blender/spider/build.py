@@ -117,6 +117,38 @@ def body_skin(sh):
         c = sh.point((0, body_section(z)[1], z), (UVS['bodyU01'] / 2, v_of(z)))
         for j in range(A): sh.face([ring[j], ring[j + 1], c], (0, body_section(z_in)[1], z_in))
 
+def body_hairs(sh):
+    """The hair of the body (body.hair; a trial for the coat, the lead's note n2640 of Dec 4, 2026, point 3): rounds of short bristles over the body's skin from behind the eyes
+    to the abdomen's end, each a thin spike of three sides that leans toward the abdomen's end, as the legs' are. Stood by measure, not by the skin's rings: a round every stepM
+    along the body, a bristle every aroundM round it. A bristle is held as the skin under it is held."""
+    H, kind, e = BD['hair'], sh.tag, 2 / BD['sectionRound']
+    sh.tag = 'hair'
+    along = Vector((0, 0, 1))
+    n = max(1, round((Z_TO - Z_FROM) * (1 - H['skipFront01'] - H['skipEnd01']) / H['stepM']))
+    for i in range(n + 1):
+        z_round = lerp(Z_FROM, Z_TO, H['skipFront01'] + (1 - H['skipFront01'] - H['skipEnd01']) * i / n)
+        half, mid, over, under = body_section(z_round)
+        count = max(3, round(math.pi * (half + (over + under) / 2) / H['aroundM']))
+        for j in range(count):
+            # Each bristle strays along the body too, so that the rounds do not show as rings.
+            z = min(max(z_round + (chance(97, i, j, 3) - 0.5) * H['stray01'] * H['stepM'], lerp(Z_FROM, Z_TO, H['skipFront01'])), lerp(Z_FROM, Z_TO, 1 - H['skipEnd01']))
+            half, mid, over, under = body_section(z)
+            middle = Vector((0, mid, z))
+            sh.bind = body_bind(z)
+            a = TWO_PI * (j + (i % 2) / 2 + (chance(97, i, j, 0) - 0.5) * H['stray01']) / count
+            at = Vector((half * spow(math.cos(a), e), mid + (over if math.sin(a) >= 0 else under) * spow(math.sin(a), e), z))
+            if (at - middle).length < H['wideM']: continue
+            out = (at - middle).normalized()
+            across_it = along.cross(out).normalized()
+            foot = at - out * H['sunkM']
+            long_m = H['longM'] * (1 - H['differ01'] * chance(97, i, j, 1))
+            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(97, i, j, 2)))
+            uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
+            base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
+            tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
+    sh.tag = kind
+
 def ball(sh, middle, half, rings, around, row, bind):
     """A closed lump round a middle, with its own half sizes: a jaw, an eye."""
     sh.bind = bind
@@ -273,6 +305,7 @@ def build():
     """The one skin, and the skeleton under it: each bone as (its name, its head and its tail in the animal's frame, the bone it hangs on or None)."""
     sh = Shell()
     body_skin(sh)
+    if BD.get('hair'): body_hairs(sh)
     bones = [(BODY, Vector((0, 0, 0)), Vector((0, 0, -SK['bodyLong01'] * LONG)), None),
              (ABDOMEN, Vector((0, body_section(Z_WAIST)[1], Z_WAIST)), Vector((0, body_section(Z_TO)[1], Z_TO)), BODY)]
     row = 0
@@ -295,7 +328,7 @@ def build():
         sh.tag = 'palp'
         # A feeler of three parts is jointed as a short leg is (its thigh, its shin and its foot's part, with the legs' own outlines); one of two parts as before.
         reach = [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']]
-        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01'])); row += 1
+        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01']), hairy=bool(PL.get('hairy'))); row += 1
     for side in SIDES:
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
