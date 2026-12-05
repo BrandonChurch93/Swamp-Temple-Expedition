@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 9's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 10's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -58,7 +58,15 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
 
-Take 8 with the look's cold beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `d9f7afbc...`; `looks/take8-frame-of-the-page-film-sideroom-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
+Take 10, the webs as threads (Dec 5, 2026, 5:18 AM MT, the still drawn on `505500e1`, on which no four has run; `agent/look` at `2535bb07` in it; sha256 `d53d1947...`; `looks/take10-frame-of-the-page-film-sideroom-test-on-505500e1.webp`, at half its size), beside S11, by eye, unmarked: gap 2 of take 9 below is smaller. Both webs draw as fine pale threads with the stone seen between them, one low at the left jamb over the lantern, one over the skull at the frame's top. What stays beside S11: the threads are few, even and straight (S11: dense, torn, sagging webs with dust in them), and the web over the skull stands higher than S11's, which hangs behind his head and shoulder. Gaps 1 and 3 of take 9 stand as written.
+
+Take 9, the dressing (Dec 5, 2026, 5:08 AM MT, the still drawn on `2058a172`, green by its four, which holds `agent/look` at `2535bb07`, so without the look's later lantern row for area `7a`; sha256 `83d0a703...`; `looks/take9-frame-of-the-page-film-sideroom-test-on-2058a172.webp`, at half its size; `looks/take9-dressing-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program, never a frame of the page), the three largest, by eye, side by side, unmarked:
+
+1. The light and the stone, as in take 8: the whole frame is warm, flat and sand-coloured, with a pale cold patch on the back wall; S11 is dark, grey-green and mossed round one cold beam on the skeleton and the journal, with one orange face in the passage at the left. The passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks.
+2. The webs read wrong: both draw as pale, nearly closed sheets, one like a cloth hung at the left jamb's foot over the lantern, one like a white rag over the skull at the frame's top (S11: fine threads with the stone seen through them, low at the left and behind his head and shoulder). The threads' share of cover is too high for this light, or the surface draws its gauze closed; which of the two is UNKNOWN.
+3. The things: the hat reads on the bedroll beside his hip, in the bedroll's colour (S11: a darker felt hat). The fungi read as small brown shelves, the stack on the back wall thinner and higher than S11's broad pale-edged stack over the tins. The fallen can lies on the slab at the right, half hidden by the right jamb, bent in from S11's place on the floor at the front right, where the walker's way runs. The skeleton still sits stiff with one knee raised, a smooth skull with no jaw of its own; the lantern is a small orange drum at the left edge (S11: a large rusted lantern with glass before the journal); the tins, the mug and the candle are hidden by the right jamb.
+
+Earlier, kept for the record: Take 8 with the look's cold beam (Dec 5, 2026, 2:50 AM MT, the still drawn on `b78f6b32`, which holds `agent/look` at `73604bb3`; sha256 `d9f7afbc...`; `looks/take8-frame-of-the-page-film-sideroom-test-on-b78f6b32.webp`, at half its size), the three largest, by eye, side by side, unmarked:
 
 1. The light: a cold pale light now lies on the back wall behind the skeleton, but the passage, the floor and the journal stay flat, warm and sand-coloured; S11 is dark round one cold beam that falls on the skeleton and the journal, with an orange wall in the passage at the left edge. The light is the look's.
 2. The stone at the frame's edges, as in take 7: the passage's left wall and the right jamb fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right); no moss and no grey-green on the blocks.
@@ -189,3 +197,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number. The walker's deepest step into the cell on this head's take is tick 26,992 at x -5.213, z -36.871 (MEASURED from the take by code); the nearest dressing to him flat is the can, about 0.32 m from the side of his body (worked out by hand from the two places: STATED), the corner web about 0.54 m.
 - 5 files new, 20 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,932,456 bytes, the smaller set 24,943 triangles and 1,507,916 bytes.
 - Not seen yet on the page when this was written; the working look in the modelling program shows the hat, the can, both fungi and the corner web, and the web behind the skull only as a pale edge at the top of the frame.
+
+## Take 10 (Dec 5, 2026, 5:10 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `30fd7aac`; the same command as take 1.
+- What changed, after the page's still of take 9 on `2058a172` (gap 2 at the head: both webs drew as pale, nearly closed sheets, since the look draws a whole sheet of `spider-web` as a veil): `things.dressing.webs[].strandM` 0.008 in `shapes.json`. With the key only threads are built: a strip that wide along each spoke to a hold and along each ring, and nothing between them. The holds, the hubs and the files are take 9's.
+- The web behind the skull stands 0.769 m over his box (MEASURED), inside the 0.881 m of `leavesM`. No thing is added to the layout, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,982,852 bytes, the smaller set 24,943 triangles and 1,531,436 bytes.
+- No four has run on the head that holds take 10; the four of 4:00 to 4:47 AM MT ran on `2058a172`, which holds take 9.
