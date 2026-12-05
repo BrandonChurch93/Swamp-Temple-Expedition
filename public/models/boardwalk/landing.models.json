@@ -33,7 +33,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13792
+   "bytes": 13788
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -43,7 +43,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13812
+   "bytes": 13820
   },
   {
    "part": "landing.dock-post-far-left",
@@ -53,7 +53,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13804
+   "bytes": 13808
   },
   {
    "part": "landing.dock-post-far-right",
@@ -63,7 +63,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13808
+   "bytes": 13816
   },
   {
    "part": "landing.dock-post-leaning-left",
@@ -73,7 +73,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13820
+   "bytes": 13824
   },
   {
    "part": "landing.dock-post-right-far",
@@ -83,7 +83,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13808
+   "bytes": 13812
   },
   {
    "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
@@ -115,7 +115,16 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13864
+   "bytes": 13868
+  },
+  {
+   "part": "landing.pale-roots-under-the-surface-beside-the-dock",
+   "file": "landing-pale-roots-under-the-surface-beside-the-dock.glb",
+   "materials": [
+    "pale-root-bark-of-the-temple-tree"
+   ],
+   "triangles": 5808,
+   "bytes": 402424
   },
   {
    "part": "landing.sunken-plank-beside-the-dock",

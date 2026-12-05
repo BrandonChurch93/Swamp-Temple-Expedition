@@ -2,6 +2,26 @@
 
 Written Dec 4, 2026, 3:55 PM MT (clock). It lies beside `REPORT-far.md` by the lead's note n2510, point 1. Nothing here is called finished: it is a first pass, shown rough.
 
+## agent/scenes-near-logrun: the three logs with their ropes and spikes (n2550, n2570 point 4), take 2
+
+Written Dec 4, 2026, 4:54 PM MT (clock). A pass, shown rough; nothing here is called finished.
+
+MEASURED
+- The first pass's head `2e85fd57` is green: the four alone, 3:58:18 to 4:28:10 PM MT, build 0; 198 files, 2,128 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- The three spiked logs are built files now, two for each log: `logrun-spiked-log-N.log.glb` (the log, its spikes, its rope bands) and `logrun-spiked-log-N.ropes.glb` (the two ropes up to the roof). Six files, 26,148 triangles, 1,879,072 bytes. No stand-in of the log run is left: 11 of 11 rows are built.
+- The log is posed by the walk's state as its stand-in was (n2510): `src/scenes/logrun/logs.ts` stands each log file where the stand-in of the same list stands, moved from its rest and never turned; its ropes turn about the point on the roof that their row names (the table's `pivot`, written by the bake) toward the log's middle, and are not drawn once the log is cut down. `blockout.ts`, `takes.ts`, `checks.ts` and `words.ts` are unchanged.
+- The bake: `pipeline/blender/logrun/logs.py` with `logs-shapes.json`, take 2 at `b6e06a95` on `agent/scenes-near-bake` (remote head `c8de4b33`); it ran clean. Materials: `swamp-trunk-bark` (the log), `broken-plank-wood` (its cut ends), `rusted-tin` (the spikes), `hanging-root-curtain` (ropes and bands). No sheet was made.
+- Tests, each with its broken copy: `logs.test.ts` (three tests: two files of each log with the ropes' pivot on the stone over the log's middle; each log drawn where its stand-in stood, its ropes from the roof to its middle while it hangs; each log with its spikes inside the box the walk stops the walker with), `stone.test.ts` and `logrun.test.ts` adapted (a row with a `piece` is a log's, not the stone's).
+
+The pair, unmarked: `out/work/near/mail/logrun-test-S06-and-logs-take-2-film.jpg` (view `logrun.test`, tick 135, film tier, 1360 by 765; still sha256 `f10ce3d0…`).
+- Seen: three logs hang on twisted ropes along the corridor, each with a rope band near either end and spikes round it; the nearest fills the left of the view.
+- The three largest gaps: (1) the logs read bright orange and straw-like with pale pink ends and pale orange spikes, where S06 has near-black wet logs with dark iron spikes; (2) the ropes are thick as an arm and bright, the bands read as woven baskets, where S06 has thin tan ropes knotted at the log; (3) the stone is even brown blocks with no carved rings, moss or fungi, and the floor is bare and dry (rays, haze and wet shine are the look's).
+- Mend next: thinner ropes with a knot, dark ends and spikes, then the stone as S06 (large blocks, the carved rings, moss, fungi), then leaves on the floor.
+
+STATED
+- The spikes wear `rusted-tin`, a surface the look names; whether it reads as iron is his eye's to judge. In this still it reads pale orange.
+- The four have not run on this head when this is written; the mail says what they gave.
+
 ## agent/scenes-near-logrun: the log run's first built pass (n2500 point 2, n2510 point 1)
 
 MEASURED

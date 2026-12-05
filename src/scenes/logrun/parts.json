@@ -157,36 +157,60 @@
       "id": "logrun.spiked-log-1",
       "name": "Spiked log 1",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-1.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-1.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "b6e06a95",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     },
     {
       "id": "logrun.spiked-log-2",
       "name": "Spiked log 2",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-2.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-2.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "b6e06a95",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     },
     {
       "id": "logrun.spiked-log-3",
       "name": "Spiked log 3",
       "method": "Determinism and simulation caching",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
+          "public/models/boardwalk/logrun-spiked-log-3.log.glb",
+          "public/models/boardwalk/logrun-spiked-log-3.ropes.glb",
+          "public/models/boardwalk/logrun.models.json",
           "src/scenes/logrun/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "b6e06a95",
+          "path": "pipeline/blender/logrun/logs.py"
+        }
       }
     }
   ]

@@ -14,7 +14,7 @@ import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
 
-const config = sources.config as unknown as { repo: { hostedFileMaxMb: number }; units: Record<string, { build?: { models?: string } }> };
+const config = sources.config as unknown as { repo: { hostedFileMaxMb: number }; look: { file: string }; units: Record<string, { build?: { models?: string } }> };
 const json = <T>(path: string): T => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
 const tablePath = buildOf<UnitBuild & { models: string }>(sources, UNIT).models;
 const table = json<ModelTable>(tablePath);
@@ -53,6 +53,22 @@ function footOf(points: ArrayLike<number>, solid: { name: string; centre: number
   return { corners, middleOff: corners === 0 ? Infinity : off(sumX / corners, sumZ / corners) };
 }
 
+/**
+ * How much of a thing's skin faces the wrong way: the length of the sum of its triangles' faces (each its normal,
+ * long as its area) over the sum of their areas. A whole thing whose every side faces out sums to nothing; a side
+ * wound inward is not drawn from outside, and leaves twice its own area in the sum.
+ */
+function inwardShare(points: ArrayLike<number>): number {
+  const sum = [0, 0, 0]; let area = 0;
+  for (let i = 0; i < points.length; i += 9) {
+    const u = [points[i + 3] - points[i], points[i + 4] - points[i + 1], points[i + 5] - points[i + 2]];
+    const v = [points[i + 6] - points[i], points[i + 7] - points[i + 1], points[i + 8] - points[i + 2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    sum[0] += n[0]; sum[1] += n[1]; sum[2] += n[2]; area += Math.hypot(n[0], n[1], n[2]);
+  }
+  return area === 0 ? 1 : Math.hypot(sum[0], sum[1], sum[2]) / area;
+}
+
 describe('the landing\'s first built pass', () => {
   it('hands to the page the table the config names, each part of it a still thing of its area once, and no stand-in of them; the boat and the bow step stay stand-ins', () => {
     const drawTs = resolve(ROOT, 'src', 'scenes', UNIT, 'draw.ts');
@@ -83,8 +99,11 @@ describe('the landing\'s first built pass', () => {
     const sheets = Object.keys(json<ModelTable>(beside[0]).maps);
     // A material that wears no sheet is one a part of that table wears too.
     const bare = json<ModelTable>(beside[0]).parts.flatMap((part) => part.materials).filter((name) => !sheets.includes(name));
-    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name));
-    expect(unknown([...sheets, ...bare, 'a material of no table'])).toEqual(['a material of no table']);
+    // Or it is a surface of the look by its own name, drawn without a sheet (the pale roots: the lead's note n2550 of Dec 4, 2026, 4:07 PM MT, point 5).
+    const surfaces = Object.keys(json<{ surfaces: { byName: Record<string, unknown> } }>(config.look.file).surfaces.byName);
+    const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name) && !surfaces.includes(name));
+    expect(unknown([...sheets, ...bare, ...surfaces, 'a material of no table'])).toEqual(['a material of no table']);
+    expect(table.parts.flatMap((row) => row.materials).some((name) => !sheets.includes(name) && !bare.includes(name))).toBe(true);
     things.forEach((thing, i) => {
       const row = table.parts[i];
       expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
@@ -121,6 +140,32 @@ describe('the landing\'s first built pass', () => {
       // The broken copy: the same thing pushed aside by the width of its solid.
       const pushed = footOf(Float32Array.from(points, (v, i) => (i % 3 === 0 ? v + (solid.size ?? [])[0] : v)), solid, eyeHeightM);
       expect(pushed.middleOff, 'the copy pushed aside').toBeGreaterThan(0);
+    }
+  });
+
+  it('shows a face of every post to every side, and a copy with one side wound inward is found', () => {
+    // Found in the still of take 68 (Dec 4, 2026, 4:46 PM MT): the posts' side toward the boat was wound inward in
+    // takes 66 to 68 and was not drawn, so each post read as a thin board. A post is a solid of the layout that
+    // stands taller than the walker's eyes and is narrower than his body.
+    const area = areaOf(sources, UNIT);
+    const { eyeHeightM, bodyWidthM } = sources.config.walk;
+    const posts = things.filter((thing) => area.solids.some((solid) => partOf(UNIT, solid.name) === thing.part
+      && solid.size !== undefined && solid.size[1] > eyeHeightM && Math.max(solid.size[0], solid.size[2]) < bodyWidthM));
+    expect(posts.length).toBeGreaterThan(0);
+    for (const post of posts) {
+      const points = trianglesOf(readGlb(resolve(ROOT, post.file)));
+      const whole = inwardShare(points);
+      expect(whole, `${post.file}: the share of its skin that faces in`).toBeLessThan(0.001);
+      // The broken copy: every triangle that faces the boat (+z, most of all) turned about.
+      const turned = Float32Array.from(points);
+      for (let i = 0; i < turned.length; i += 9) {
+        const nz = (turned[i + 3] - turned[i]) * (turned[i + 7] - turned[i + 1]) - (turned[i + 4] - turned[i + 1]) * (turned[i + 6] - turned[i]);
+        const nx = (turned[i + 4] - turned[i + 1]) * (turned[i + 8] - turned[i + 2]) - (turned[i + 5] - turned[i + 2]) * (turned[i + 7] - turned[i + 1]);
+        const ny = (turned[i + 5] - turned[i + 2]) * (turned[i + 6] - turned[i]) - (turned[i + 3] - turned[i]) * (turned[i + 8] - turned[i + 2]);
+        if (nz <= Math.abs(nx) || nz <= Math.abs(ny)) continue;
+        for (let k = 0; k < 3; k += 1) { const keep = turned[i + 3 + k]; turned[i + 3 + k] = turned[i + 6 + k]; turned[i + 6 + k] = keep; }
+      }
+      expect(inwardShare(turned), `${post.file}: the copy with a side turned about`).toBeGreaterThan(0.1);
     }
   });
 });
