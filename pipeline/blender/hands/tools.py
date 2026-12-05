@@ -438,7 +438,7 @@ def solid_size(name):
 
 def idol():
     """The idol the walker lifts out of the roots at the heart and carries out in a hand: its first built form. A
-    squat figure crouched with its head bowed on its knees: a hunched body, the head, a flat cap on the crown, a
+    squat figure crouched with its head bowed on its knees: a hunched body, the head, a knob on the crown, a
     ring on each side of the head, two arms down to the knees, two legs folded with the feet out in front. Closed
     forms set into one another, one material. +Z up, facing -Y (the file's +z), its origin the middle of the box
     of its solid in the layout, which it stands inside."""

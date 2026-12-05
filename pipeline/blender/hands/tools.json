@@ -1463,10 +1463,10 @@
   }
  },
  "idol": {
-  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers.",
+  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees).",
   "around": 40,
   "body": {
-   "square": 2.3,
+   "square": 2.0,
    "rings": [
     [
      -0.98,
@@ -1520,55 +1520,61 @@
    "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round)."
   },
   "head": {
-   "square": 3.0,
+   "square": 2.1,
    "rings": [
     [
+     0.14,
+     0.2,
      0.22,
-     0.26,
-     0.3,
-     -0.5
+     -0.52
     ],
     [
-     0.32,
+     0.24,
+     0.36,
      0.38,
+     -0.52
+    ],
+    [
      0.42,
+     0.45,
+     0.46,
      -0.5
     ],
     [
-     0.55,
-     0.42,
-     0.46,
-     -0.46
+     0.62,
+     0.47,
+     0.47,
+     -0.47
     ],
     [
      0.8,
      0.42,
-     0.45,
+     0.43,
+     -0.44
+    ],
+    [
+     0.91,
+     0.3,
+     0.3,
      -0.42
     ],
     [
-     0.92,
-     0.36,
-     0.38,
-     -0.4
-    ],
-    [
      0.96,
-     0.2,
-     0.2,
-     -0.4
+     0.14,
+     0.14,
+     -0.42
     ]
    ],
    "note": "as the body's, from the jaw up: the head is bowed forward over the knees."
   },
   "cap": {
    "at": [
-    -0.4,
-    0.93
+    -0.42,
+    0.95
    ],
-   "radius01": 0.3,
-   "high01": 0.06,
-   "note": "the flat cap on the crown: where its middle is [back, high], how wide, how high."
+   "radius01": 0.13,
+   "high01": 0.035,
+   "note": "the knob on the crown (the first form had a flat cap): where its middle is [back, high], how wide, how high."
   },
   "ear": {
    "at": [
@@ -1579,7 +1585,7 @@
     0.15,
     0.08
    ],
-   "wire01": 0.02,
+   "wire01": 0.03,
    "dot01": 0.035,
    "around": 28,
    "sides": 8,
@@ -1588,12 +1594,12 @@
   "arm": {
    "path": [
     [
-     0.62,
+     0.58,
      0.2,
      0.55
     ],
     [
-     0.74,
+     0.7,
      0.1,
      0.15
     ],
@@ -1611,14 +1617,19 @@
      0.12,
      -0.8,
      0.02
+    ],
+    [
+     0.0,
+     -0.82,
+     0.02
     ]
    ],
-   "wide01": 0.12,
-   "deep01": 0.12,
-   "sides": 10,
-   "square": 3.0,
+   "wide01": 0.14,
+   "deep01": 0.14,
+   "sides": 14,
+   "square": 2.2,
    "smooth": 2,
-   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror."
+   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies on the middle line: the two hands meet there, clasped."
   },
   "thigh": {
    "path": [
@@ -1640,8 +1651,8 @@
    ],
    "wide01": 0.17,
    "deep01": 0.17,
-   "sides": 10,
-   "square": 2.6,
+   "sides": 14,
+   "square": 2.2,
    "smooth": 2,
    "note": "from the hip forward and up to the knee."
   },
@@ -1654,39 +1665,39 @@
     ],
     [
      0.38,
-     -0.66,
-     -0.55
+     -0.62,
+     -0.5
     ],
     [
      0.36,
-     -0.6,
-     -0.86
+     -0.5,
+     -0.84
     ]
    ],
    "wide01": 0.14,
    "deep01": 0.14,
-   "sides": 10,
-   "square": 2.6,
+   "sides": 14,
+   "square": 2.2,
    "smooth": 2,
-   "note": "from the knee down to the ankle."
+   "note": "from the knee down and back to the ankle: the leg is folded under the figure."
   },
   "foot": {
    "path": [
     [
      0.36,
-     -0.5,
+     -0.42,
      -0.9
     ],
     [
      0.36,
-     -0.9,
+     -0.84,
      -0.91
     ]
    ],
    "wide01": 0.13,
    "deep01": 0.08,
-   "sides": 10,
-   "square": 3.0,
+   "sides": 14,
+   "square": 2.4,
    "smooth": 0,
    "note": "the foot, out in front. up: the axis its depth is counted along (z: up; the other limbs' is x, across).",
    "up": "z"
