@@ -535,6 +535,25 @@ export function downFaults(world: World, watch: Carry): string[] {
 }
 
 /**
+ * What is wrong with what he sees as he takes up again a thing he set down at his stand (the lead's note n2930 of
+ * Dec 5, 2026, point 3 (5), its look), in words: of each thing the watch saw him set down and take up again, the
+ * taking up the view's watch saw in that time. Nothing where its grip stands in his frame at that tick no nearer
+ * the frame's edge than a quarter of the way from the middle to the edge: it lies before him to be seen, not at
+ * the lower edge under his chin. Where he takes up again no thing he set down, that is named.
+ */
+export function retakeFaults(pickUps: readonly Seen[], watch: Carry): string[] {
+  const out: string[] = [];
+  const again = watch.downs.filter((one) => one.to >= 0);
+  if (again.length === 0) out.push('he takes up again no thing that both of his hands set down');
+  for (const one of again) {
+    const seen = pickUps.filter((s) => s.what === one.thing && s.tick > one.from && s.tick <= one.to).pop();
+    if (seen === undefined) { out.push(`no taking up of \`${one.thing}\` was seen between tick ${one.from} and tick ${one.to}`); continue; }
+    if (!inFrame(seen.framed, 1 / 4)) out.push(`\`${one.thing}\`, set down at tick ${one.from}, is taken up again at tick ${seen.tick} with its grip at x ${seen.framed.x.toFixed(2)}, y ${seen.framed.y.toFixed(2)} of his frame (1 is the edge): nearer the edge than a quarter, or outside`);
+  }
+  return out;
+}
+
+/**
  * What is wrong with the time of his one look at the thing both of his hands carry (the lead's note n2930 of Dec 5,
  * 2026, point 3 (5): the look has its own place in time and waits for no turn among his other looks), in words: of
  * the looks of the kind `held` of his record, judged by the spans the watch saw. The look is due once he has

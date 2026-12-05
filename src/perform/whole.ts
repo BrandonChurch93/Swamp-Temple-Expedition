@@ -975,11 +975,16 @@ function setDown(p: Performer, thing: string): void {
   const [fx, fz] = facing(p.state.walker.rig.yawDeg);
   const [rx, rz] = facing(p.state.walker.rig.yawDeg - 90);
   const low = p.feet[1] + 0.25;
+  // A thing of two hands goes down as far before his feet as he stops from a thing to reach it
+  // (performer.build.standOffM): there it stands well inside his frame as he sets it down and as he bends for it
+  // again, and he takes it up without a step (the look of the lead's note n2930, point 3 (5): nearer his feet it
+  // lay at the frame's lower edge, further down than a head tilts).
+  const ahead = hands.length > 1 ? p.n.standOffM : 0.42;
   bendFor(p, low);
-  p.gaze = [p.feet[0] + fx * 0.5, low, p.feet[2] + fz * 0.5];
+  p.gaze = [p.feet[0] + fx * Math.max(0.5, ahead), low, p.feet[2] + fz * Math.max(0.5, ahead)];
   hands.forEach((hand, i) => {
     const side = (hand === 'main' ? 1 : -1) * (hands.length > 1 ? 0.16 : 0.1);
-    const at: Vec3 = [p.feet[0] + fx * 0.42 + rx * side, low, p.feet[2] + fz * 0.42 + rz * side];
+    const at: Vec3 = [p.feet[0] + fx * ahead + rx * side, low, p.feet[2] + fz * ahead + rz * side];
     p.reach(hand, at, { slow: 1.5 + 0.2 * i });
     if (i === 0 && hands.length > 1) p.wait(0.12);
   });
@@ -1260,10 +1265,14 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     }
     if (tick < next) return;
     // He keeps his look for a carved head that comes beside him, on this leg and far enough before its end, before another look and the least gap after it would be over.
-    if (head !== null && head.untilM < walk.walkSpeedMps * (n.wayLookSeconds[1] + n.wayLookGapSeconds[0]) && farTo(to) - head.untilM >= walk.walkSpeedMps * (n.lookSeconds[1] + n.wayLookSeconds[0])) return;
-    // The thing he carries in both hands, once it is due: in its own time, before the looks in turn.
+    // The thing he carries in both hands, once it is due: in its own time, before the looks in turn; and before he
+    // keeps his look for a carved head, where the whole of this look and the least gap after it are over before
+    // that head comes beside him.
     const held = p.carried();
-    if (held !== null && heldDue(held, tick) && farTo(to) - standM >= walk.walkSpeedMps * (n.wayLookFootingSeconds[1] + n.wayLookSeconds[0])) { beginHeld(held, tick); return; }
+    const heldNow = held !== null && heldDue(held, tick) && farTo(to) - standM >= walk.walkSpeedMps * (n.wayLookFootingSeconds[1] + n.wayLookSeconds[0]);
+    if (held !== null && heldNow && (head === null || head.untilM >= walk.walkSpeedMps * (n.wayLookFootingSeconds[1] + n.wayLookGapSeconds[0]))) { beginHeld(held, tick); return; }
+    if (head !== null && head.untilM < walk.walkSpeedMps * (n.wayLookSeconds[1] + n.wayLookGapSeconds[0]) && farTo(to) - head.untilM >= walk.walkSpeedMps * (n.lookSeconds[1] + n.wayLookSeconds[0])) return;
+    if (held !== null && heldNow) { beginHeld(held, tick); return; }
     const seconds = between(n.wayLookSeconds);
     if (farTo(to) < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) return;
     begin(heading, tick, seconds, false);

@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
+import { asideSpanFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
 import { middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -1476,6 +1476,20 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('further than a step ('))).toBe(true);
     expect(faults.some((line) => line.includes('further than a step and an arm\'s reach'))).toBe(true);
     expect(downFaults(world, { ...carry, downs: [] })).toEqual(['at no place does he set down the thing both of his hands carry, have the table step on, and take it up again']);
+  });
+
+  it('has the thing he set down at his stand well inside his frame as he takes it up again (the lead\'s note n2930, point 3 (5), its look): at the tick his hands take it, its grip stands in his frame no nearer the edge than a quarter of the way from the middle', () => {
+    for (const one of carry.downs.filter((d) => d.to >= 0)) for (const s of view.pickUps.filter((s) => s.what === one.thing && s.tick > one.from && s.tick <= one.to)) console.info(`the whole take: \`${s.what}\`, set down at tick ${one.from}, taken up again at tick ${s.tick}: its grip in his frame at x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)} (1 is the edge).`);
+    expect(retakeFaults(view.pickUps, carry)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): one who takes the thing up from right before his feet, its grip at the lower edge of his frame as the take before this test had it (y -0.98), is named at each place; and one who takes up again no thing he set down is named', () => {
+    const low = view.pickUps.map((s) => ({ ...s, framed: { ...s.framed, y: -0.98 } }));
+    const faults = retakeFaults(low, carry);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.length).toBe(carry.downs.filter((d) => d.to >= 0).length);
+    expect(faults.every((line) => line.includes('nearer the edge than a quarter'))).toBe(true);
+    expect(retakeFaults(view.pickUps, { ...carry, downs: [] })).toEqual(['he takes up again no thing that both of his hands set down']);
   });
 
   it('looks at the thing he carries in its own time (the lead\'s note n2930, point 3 (5)): the look begins no sooner than he has carried it for the longest look of a stop and the longest gap between two looks, no look in turn at what stands tall is begun between the tick it is due and the tick it begins, and it is let go no later than the shortest look beside the way before his hands let the thing go', () => {
