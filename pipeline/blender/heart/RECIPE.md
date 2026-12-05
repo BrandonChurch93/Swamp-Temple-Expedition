@@ -193,3 +193,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take14Note`): `trunkFineStepM` 0.1 up to `trunkFineToM` 8.0, `barkWander` 4.5, `barkBreakM` 0.55, `barkBreakWideM` 0.12, `barkBreak01` 0.8; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `3d4dbed2`.
 - A tree whose shapes have neither `trunkFineToM` nor `barkBreakM` is made as before (the gate's two trunks: the same bytes by a check bake).
 - `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+
+## Openings in the tree's leaves for the light (Dec 4, 2026, 10:31 PM MT)
+
+- `lightGaps` in `pipeline/blender/heart/shapes.json` (see its note): the light's line (`from`, `along`, `halfWideM`; look_builder's numbers), `count` [8, 8], `acrossM` [0.3, 0.8], `spreadM` [-1.6, 2.0], `deepM` 0.9; read by `light_gaps` and `in_gap` in `pipeline/blender/heart/build.py`, on `agent/scenes-far-bake` at `66d78bdb`. The openings have a seed of their own; shapes without the key are made as before.
+- Both files of `public/models/heart/` made again; two bakes gave the same bytes; the table names each opening (`lightGaps.openings`: a point it passes through and its width) and how many pieces were left out.

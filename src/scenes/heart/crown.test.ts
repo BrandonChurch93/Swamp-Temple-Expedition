@@ -114,6 +114,22 @@ describe('the crown of the giant tree of the heart', () => {
       expect(lowFaults([...points, [0, area.floor_y + config.walk.eyeHeightM, 0]], d.part)).not.toEqual([]);
     }
   });
+  it('keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening\'s line is caught', () => {
+    const gaps = (bake as unknown as { lightGaps: { openings: { through: number[]; acrossM: number }[]; along: number[]; clearOf: string[] } }).lightGaps;
+    expect(gaps.openings.length).toBeGreaterThan(0);
+    const long = Math.hypot(...gaps.along); const d = gaps.along.map((v) => v / long);
+    /** How far a point stands from an opening's line. */
+    const off = (p: number[], through: number[]): number => { const q = p.map((v, k) => v - through[k]); const t = q[0] * d[0] + q[1] * d[1] + q[2] * d[2]; return Math.hypot(...q.map((v, k) => v - t * d[k])); };
+    const shut = (points: number[][], file: string): string[] => gaps.openings.flatMap((o, i) => points.filter((p) => off(p, o.through) < o.acrossM / 2 - 2e-3).slice(0, 1).map((p) => `${file}: a leaf point at ${p} stands in opening ${i}`));
+    for (const made of bake.parts) {
+      const glb = readGlb(resolve(folder, made.file)); const nodes = glb.json.nodes ?? []; const children = new Set(nodes.flatMap((node) => node.children ?? []));
+      const leaves = nodes.flatMap((node, i) => (children.has(i) ? [] : pointsOf(glb, node.name ?? '', (m) => gaps.clearOf.includes(m))));
+      expect(leaves.length).toBeGreaterThan(0);
+      expect(shut(leaves, made.file)).toEqual([]);
+      // The broken copy: one leaf point more on the first opening's line.
+      expect(shut([...leaves, gaps.openings[0].through], made.file)).not.toEqual([]);
+    }
+  });
   it('has each made file beside its table, and it is the file the table names, byte for byte in its length, and a table with another length is caught', () => {
     for (const made of bake.parts) {
     const rows = [made];
