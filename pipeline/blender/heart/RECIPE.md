@@ -274,3 +274,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes only: in the row `^Fluted pier` of `stone.faces`, {"edgeM": [0.03, 0.07], "wearM": 0.035, "chipShare01": 0.6, "brokenShare01": 0.55} for the set's {"edgeM": [0.015, 0.045], "wearM": 0.02, "chipShare01": 0.3, "brokenShare01": 0.14}, with their `wornNote`; on `agent/scenes-far-bake` at `e11036db`.
 - `fluted-pier-near-left.glb`: 6,086 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its top broken off on a slant, take 4 (Dec 5, 2026, 3:50 AM MT)
+
+- In the row `^Fluted pier` of `stone.faces`, `brokenTop` {"deepM": 0.7, "reach01": 0.88, "toward": [0.8, 0.6], "rough01": 0.3, "roughM": 0.22, "keepM": 0.06, "rowM": 0.07} with its `brokenTopNote`, read by `block` of `pipeline/blender/roots/build.py` (`broke`); on `agent/scenes-far-bake` at `c32d4f12`.
+- `fluted-pier-near-left.glb`: 7,778 triangles (the smaller set 6,682); two bakes gave the same bytes. Every other file of the set the same bytes.
