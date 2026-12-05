@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: 10 newer pictures of five builders: give.
+- Open step: 13 newer pictures of six builders: give.
 - Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -941,7 +941,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `3a640ac2` for 34; `7b587ed8` green; `bab24098` red by a closed browser |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `012bae1e` green, with tools; `b7b6a4c4` under its four |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2740: the reach trial eased in; the disc's stone; the idol | `33f348cc` for the pair, red alone by the desk test; head `864a1d59` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `1a165b3b` for batch 33; `9cca33af` for 34's second laying |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `9cca33af` for 34's second laying; `d695d957` red by a crashed browser |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:01 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green, for batch 33; newest `184430ae`, ten reds, others' |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:01 AM MT, Dec 5 | `agent/look` | Quality team, notes n2700 to n2730: the words over the mist first; six rows; webs' sheet | `fce4bf23` green alone; `398c6a3e` under its four to 11:54 PM |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:01 AM MT, Dec 5 | `agent/hero` | Quality team, notes n2680, n2740: fallen heads slid clear of the far faces; near's vines lines | `5043590d` green; `b6315f72` pushed; its machine dead |
@@ -2111,6 +2111,8 @@ none
 - Dec 4, 2026, 11:33 PM MT: Note n2760 sent to `hero_builder`: its ask of 11:04 PM MT ruled, the commit named holds; `5043590d` taken for a later laying; limit 1:01 AM MT, Dec 5.
 - Dec 4, 2026, 11:33 PM MT: 24 pictures from nine mails of seven builders, 10:26 to 11:04 PM MT, given to Brandon unopened; clock ticked 11:16 PM MT.
 - Dec 4, 2026, 11:33 PM MT: Note n2770 sent to six builders: asks of 11:18 to 11:26 PM MT ruled; the pair is `2c4b93e4` with `33f348cc`; `a54b4aad` taken for main; limit 1:01 AM MT, Dec 5.
+- Dec 4, 2026, 11:39 PM MT: compaction, the two-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: a mail logged, then 24 looks given, notes sent, status made; side UNKNOWN.
+- Dec 4, 2026, 11:39 PM MT: `creatures_builder` (11:36 PM MT): head `d695d957` red by one test of the core's where a browser crashed, alone green; its four runs again to about 12:03 AM; one ask; three pictures wait.
 
 ## From planning (Dec 1, 2026)
 
