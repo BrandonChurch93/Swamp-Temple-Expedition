@@ -131,7 +131,7 @@
     "disc"
    ],
    "materials": [
-    "wet-wall-block-stone"
+    "disc-stone-pitted-grey"
    ],
    "boxM": {
     "min": [
@@ -151,7 +151,7 @@
     "idol"
    ],
    "materials": [
-    "mossy-kerb-stone"
+    "idol-stone-mottled-green"
    ],
    "boxM": {
     "min": [
