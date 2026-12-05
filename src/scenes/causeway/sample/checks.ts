@@ -829,6 +829,97 @@ export function posedReach(thing: BuiltModel, bytes: Uint8Array, skins: readonly
   return { low, high, fromPathM: off, meshes };
 }
 
+/** What a mound under a fallen head is held to: the bed, the water, its own numbers and the walker's way. */
+export interface MoundLimits {
+  /** The top of the bed under the head's box, and the water's top, in metres. */
+  bedTop: number;
+  water: number;
+  /** How high the mound's flat top stands over the bed, and how far its rim may lie under the bed's top, in metres (the data's `fallenBeforeMound`). */
+  highM: number;
+  sunkM: number;
+  /** How far the mound's plan may reach about the plan of the head's box, in metres, and half the walker's body. */
+  outOfBoxM: number;
+  halfBodyM: number;
+  /** The share of the way out over which the top is flat, and by what share the rim draws in at most. */
+  flatShare: number;
+  edgeVary: number;
+  /** How far the lowest point of the head's stone may miss the mound's top, in metres (the data's `fallenRestM`). */
+  restM: number;
+  /** The material names: the silt, then the broken stone. */
+  materials: readonly [string, string];
+}
+
+/**
+ * What is wrong with the mound of silt and broken stone a fallen head rests on (the lead's note n3010 of Dec 5,
+ * 2026, point 3), as a thing to draw, against the head's box of the layout and the head as it is laid (`head`,
+ * with the bytes of its file and its stone's name). Nothing where: it is a built model of the unit, a piece of
+ * the head's own part, never scaled and turned about the upright alone; its file holds the silt and the broken
+ * stone and no other skin; the mound rests on the bed (its rim at the bed's top or under it by the data's
+ * margin at most, no point of it higher over the bed than the data's height, its top at that height), lies
+ * whole under the water, reaches out of the box's plan no further than the data has it and less than half the
+ * walker's body, with no broken stone over the silt's top; and the head's stone rests on the mound: its lowest
+ * point stands at the mound's top, to the data's rest, over the mound's flat top.
+ */
+export function moundFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, head: { thing: BuiltModel; bytes: Uint8Array; stone: string }, limits: MoundLimits): string[] {
+  const faults: string[] = [];
+  const near = 1e-4;
+  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the mound is not a built model.');
+  if (thing.unit !== unit || thing.part !== head.thing.part || thing.piece === undefined) faults.push(`the mound is not a piece of the head's own part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the mound does not name the file of its record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the mound\'s pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push('the mound does not lie flat: its pose turns it off the upright.');
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const skins = (glb.json.meshes ?? []).flatMap((mesh) => mesh.primitives.map((prim) => glb.json.materials?.[prim.material ?? -1]?.name ?? ''));
+  if (skins.join('|') !== limits.materials.join('|')) faults.push(`the mound's file holds the skins ${skins.join(', ')}: it should hold the silt and the broken stone, ${limits.materials.join(', ')}.`);
+  const placed = (of: BuiltModel, from: Uint8Array, names: readonly string[]): number[][] => {
+    const g = readGlb(from);
+    const out: number[][] = [];
+    for (const mesh of g.json.meshes ?? []) {
+      for (const prim of mesh.primitives) {
+        if (!names.includes(g.json.materials?.[prim.material ?? -1]?.name ?? '')) continue;
+        for (const point of rowsOf(g, prim.attributes.POSITION)) {
+          const w = turnedAs(of.pose.q, point);
+          out.push([w[0] + of.pose.p[0], w[1] + of.pose.p[1], w[2] + of.pose.p[2]]);
+        }
+      }
+    }
+    return out;
+  };
+  const silt = placed(thing, bytes, [limits.materials[0]]);
+  const broken = placed(thing, bytes, [limits.materials[1]]);
+  if (silt.length === 0 || broken.length === 0) return [...faults, 'the mound has no silt or no broken stone.'];
+  const ys = silt.map((p) => p[1]);
+  const low = Math.min(...ys);
+  const high = Math.max(...ys);
+  if (low > limits.bedTop + near || low < limits.bedTop - limits.sunkM - near) faults.push(`the mound does not rest on the bed: its rim stands at ${low.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (Math.abs(high - limits.bedTop - limits.highM) > near) faults.push(`the mound's top does not stand the data's ${limits.highM} m over the bed: it stands at ${high.toFixed(3)} m, the bed's top at ${limits.bedTop.toFixed(3)} m.`);
+  if (high >= limits.water) faults.push(`the mound does not lie under the water: its top stands at ${high.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m.`);
+  const brokenHigh = Math.max(...broken.map((p) => p[1]));
+  if (brokenHigh > high) faults.push(`a broken stone stands over the mound's top, where the head lies: ${brokenHigh.toFixed(3)} m over ${high.toFixed(3)} m.`);
+  if (Math.min(...broken.map((p) => p[1])) < limits.bedTop - limits.sunkM - near) faults.push('a broken stone reaches under the bed.');
+  // in the box's own plan: how far the mound stands out of it
+  const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
+  const inPlan = (at: readonly number[]): [number, number] => {
+    const dx = at[0] - solid.centre[0];
+    const dz = at[2] - solid.centre[2];
+    return [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+  };
+  const size = solid.size ?? [0, 0, 0];
+  const out = Math.max(...[...silt, ...broken].map((p) => { const [a, b] = inPlan(p); return Math.max(Math.abs(a) - size[0] / 2, Math.abs(b) - size[2] / 2); }));
+  if (out > limits.outOfBoxM + near || out >= limits.halfBodyM) faults.push(`the mound stands ${out.toFixed(3)} m out of the plan of the head's box: the data has ${limits.outOfBoxM} m, and half the walker's body is ${limits.halfBodyM} m.`);
+  // the head on the mound
+  const stone = placed(head.thing, head.bytes, [head.stone]);
+  if (stone.length === 0) return [...faults, `the head's file has no mesh of the material "${head.stone}".`];
+  const lowest = stone.reduce((least, p) => (p[1] < least[1] ? p : least));
+  if (Math.abs(lowest[1] - high) > limits.restM) faults.push(`the head's stone does not rest on the mound: its lowest point stands at ${lowest[1].toFixed(3)} m, the mound's top at ${high.toFixed(3)} m.`);
+  const [a, b] = inPlan(lowest);
+  const flat = limits.flatShare * (1 - limits.edgeVary);
+  if ((a / ((size[0] / 2 + limits.outOfBoxM) * flat)) ** 2 + (b / ((size[2] / 2 + limits.outOfBoxM) * flat)) ** 2 > 1) faults.push(`the head's lowest point does not lie over the mound's flat top: it lies ${a.toFixed(3)} m along the box and ${b.toFixed(3)} m across it from the middle.`);
+  return faults;
+}
+
 /**
  * Which boxes of the layout the skins of a posed model meet (its stone, or its stone and its roots: the material
  * names given), and how far they stand out of its own (the lead's

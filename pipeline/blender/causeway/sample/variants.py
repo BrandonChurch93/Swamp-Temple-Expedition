@@ -168,7 +168,7 @@ def main():
         own = copy.deepcopy(data)
         for key, value in own["numbers"]["fallenBefore"]["v"].items():
             was = own["numbers"][key]["v"]
-            own["numbers"][key]["v"] = [value, value] if isinstance(was, list) else copy.deepcopy(value)
+            own["numbers"][key]["v"] = [value, value] if isinstance(was, list) and not isinstance(value, list) else copy.deepcopy(value)  # a number a side takes the one number for both sides; a number that is a list itself (fallenMoss) is taken whole
         lying.append((s, own, own_way))
     for s, data_of, way in lying:
         d, said = variant(data_of, config["seed"], s["name"])
