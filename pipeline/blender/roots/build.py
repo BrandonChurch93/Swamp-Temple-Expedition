@@ -1288,10 +1288,10 @@ def build_wall_growth():
     n = max(3, round(M['sides'] * TIER.get('wallGrowthSides01', 1))); every = TIER.get('treeRootEveryPoint', 1); sides = max(4, round(R['sides'] * TIER.get('treeSides01', 1)))
     def pad(at, nrm, t1, t2, r):
         """One pad of moss: a low uneven dome on a face, bulging along the face's way out. Its corners carry the moss mask full."""
-        V, F, UV = [], [], []; t0 = rng.uniform(0, 2 * math.pi)
+        V, F, UV = [], [], []; own = random.Random(rng.getrandbits(32)); t0 = own.uniform(0, 2 * math.pi)   # a pad's own draws: a set with fewer sides draws the same pads and roots
         def pt(rad, t, out): return tuple(at[i] + t1[i] * math.cos(t) * rad + t2[i] * math.sin(t) * rad + nrm[i] * out for i in range(3))
         for ring, (share, out) in enumerate(((1.0, -0.15), (0.6, 0.75))):
-            for k in range(n): V.append(pt(r * share * rng.uniform(0.75, 1.25), t0 + 2 * math.pi * (k + 0.5 * ring) / n, r * M['bulge01'] * out))
+            for k in range(n): V.append(pt(r * share * own.uniform(0.75, 1.25), t0 + 2 * math.pi * (k + 0.5 * ring) / n, r * M['bulge01'] * out))
         V.append(pt(0.0, 0.0, r * M['bulge01']))
         for k in range(n):
             k1 = (k + 1) % n; F.append([k, k1, n + k]); F.append([k1, n + k1, n + k]); F.append([n + k, n + k1, 2 * n])

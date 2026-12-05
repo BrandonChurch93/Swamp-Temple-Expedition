@@ -954,18 +954,18 @@
    "offWayM": 0.45,
    "clearM": 0.03,
    "drapeM": 0.1,
-   "proud01": 1.25,
+   "proud01": 1.5,
    "sunk01": 0.7,
    "stepM": 0.1,
    "driftRadPerM": 0.14,
-   "swayRad": 0.3,
+   "swayRad": 0.45,
    "swayScaleM": 0.9,
    "turnRad": 1.5,
    "turnScaleM": 0.45,
    "tries": 800,
    "leastPoints": 6,
    "thick": {
-    "count": 26,
+    "count": 12,
     "fromM": [
      1.2,
      5.0
@@ -983,7 +983,7 @@
     "sides": 8
    },
    "thin": {
-    "count": 18,
+    "count": 10,
     "fromM": [
      0.8,
      5.0
@@ -1005,7 +1005,8 @@
    "shutTo": 0.6,
    "moss01": 0.2,
    "mossScaleM": 0.5,
-   "material": "Hanging root curtain"
+   "material": "Hanging root curtain",
+   "take7Note": "Take 7 (Dec 4, 2026, after the pair of take 6 beside S12, seen by the builder): 26 arm-thick roots covered the trunk as one band and no cord read apart. Fewer of them (12 thick, 10 thin), further off the bark (proud01 1.5) and winding more (swayRad 0.45), so that bark shows between two cords. The build's own starting numbers; nothing here is judged."
   },
   "claspNote": "Until the lead's note n2620 the roots round the idol were made here as one whole file (clasp). They are made in short lengths that part at the cut now: see cutVines of this file.",
   "barkPower": 2.0,
