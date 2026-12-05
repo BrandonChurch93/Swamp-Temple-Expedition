@@ -1277,7 +1277,17 @@ function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look:
     if (farTo(to) < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) return;
     begin(heading, tick, seconds, false);
     // Where there is nothing to look at now (he carries a thing in both hands and nothing stands tall beside the way), he looks again after the gap between two looks.
-    if (mine === null) next = tick + ticksOf(between(n.wayLookGapSeconds));
+    if (mine === null) {
+      next = tick + ticksOf(between(n.wayLookGapSeconds));
+      // Where the thing he carries comes due before that gap is over, the gap ends at the tick it is due: no look
+      // was begun here, so the least gap since his last look is over already, and the look at the carried thing
+      // waits for no turn (the lead's note n2930, point 3 (5)).
+      if (held !== null && !kept.held.has(held) && p.holding !== null && p.holding.id === held) {
+        let due = Math.max(tick, p.holding.from);
+        while (!heldDue(held, due)) due += 1;
+        if (due > tick) next = Math.min(next, due);
+      }
+    }
   };
   return { look, end };
 }
