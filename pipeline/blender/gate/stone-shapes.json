@@ -234,6 +234,12 @@
    },
    {
     "match": "^Temple front|^Top blocks|^Wall above",
+    "of": {
+     "wearM": 0.03,
+     "chipShare01": 0.5,
+     "brokenShare01": 0.3,
+     "wornNote": "The third tier, the top blocks and the wall above the lintel more worn and broken (n2930, point 4; written Dec 5, 2026, 3:56 AM MT): the picture's upper stones are the most ruined of the front. The base tier and the second tier, which carry the ring reliefs, keep the stone's own numbers."
+    },
     "thin": 2,
     "away": -1,
     "seen": [
@@ -292,9 +298,13 @@
     ],
     "of": {
      "edgeM": [
-      0.03,
-      0.06
-     ]
+      0.04,
+      0.09
+     ],
+     "wearM": 0.035,
+     "chipShare01": 0.7,
+     "brokenShare01": 0.5,
+     "wornNote": "The door's frame worn and broken at its edges (the lead's note n2930 of Dec 5, 2026, point 4: the gate's front stone; written Dec 5, 2026, 3:56 AM MT): beside S05 the two jambs and the lintel stood as whole flat boxes with sharp edges, where the picture's frame is of old stones with rounded, chipped edges and uneven faces. Wider edges, a deeper wear of the faces, more stones chipped at a corner and more with an edge knocked off. Shape only; the colour is the look's."
     }
    },
    {
@@ -333,9 +343,13 @@
     "courseM": null,
     "of": {
      "edgeM": [
-      0.03,
-      0.06
-     ]
+      0.04,
+      0.09
+     ],
+     "wearM": 0.035,
+     "chipShare01": 0.7,
+     "brokenShare01": 0.5,
+     "wornNote": "The door's frame worn and broken at its edges (the lead's note n2930 of Dec 5, 2026, point 4: the gate's front stone; written Dec 5, 2026, 3:56 AM MT): beside S05 the two jambs and the lintel stood as whole flat boxes with sharp edges, where the picture's frame is of old stones with rounded, chipped edges and uneven faces. Wider edges, a deeper wear of the faces, more stones chipped at a corner and more with an edge knocked off. Shape only; the colour is the look's."
     }
    },
    {
