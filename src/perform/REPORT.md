@@ -694,3 +694,36 @@ The lead's notes n2650 (8:52 PM MT) and n2660 (9:00 PM MT) of Dec 4, 2026. MEASU
 - `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes.
 - `npm run perform`: ended in `escape.away` after 40,086 ticks; sha256 of `whole.take.json` 33f27a4fc7259d89c49450eabc76fe8d72ef8f5bf270f83de0a24392f79d3772, of `whole.inputs.json` 0b079d09735ad062d39529f21138095e004ccd437c5fdf75f7500649872ca585: the same as before the run.
 - The looks of this take lie under `out/look/` on this branch from this commit on (the lead's note n2750, ruling e), each under 1 MB, the built stills alone: `perform-*.png`, the subject, the tick and the take in each name.
+
+## The lead's rulings of note n2750 (b, c, e) and note n2770
+
+Written Dec 4, 2026, late evening MT. MEASURED where a number stands.
+
+### c. A key of its own for the reading hand's lowering (commit 5fa59595)
+
+- New key, in the performer's own part of the config: `performer.build.readCarryLowerM`, 0.4 (metres), with its note. It is what the code gave before it: 2 x `glanceCarryLowerM` (0.2). `src/perform/numbers.ts` reads it; `src/perform/whole.ts` lowers the hand at his right by it while he reads; the constant in code (`LOW_TIMES`) is gone.
+- No tick moves by it: the whole take played on that commit's tree has the same bytes as before it (40,086 ticks, `whole.take.json` 33f27a4f, `whole.inputs.json` 0b079d09).
+- My test changed with it: the broken copy of the reading ('a performer whose right hand is at the height it has without the lowering is named') reads the new key in the place of 2 x `glanceCarryLowerM`.
+
+### b. The picture's look at the boat's rest only (commit 32399ea2)
+
+- "The rest only. S01's look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way." `landingClip` (`src/perform/route.ts`) no longer takes the look of the first area's picture in the first seconds of the take; it stays his first look where the boat lies still.
+- The take moves at every tick: first differing tick 1; 40,086 ticks before, 40,324 now (+238); 77 of the 77 acts, ended in `escape.away`, 0 set-backs. sha256 of `whole.take.json` 82ebfdeb31b1daa27e7f57d81bbae7f42bd312f155b729a1c701505cb4dd6ee5, of `whole.inputs.json` 3a5b828d7af6ea4bb3afc57cc6f1f530cecd1e3eba51eb8cbf0fd46963df9064.
+- On the new take: the boat's way stands in the middle quarter of his view for 68 ticks (1.13 s) from tick 1; as the boat carries him in the picture's line stands there at 0 ticks; the boat lies still at tick 601; there the picture's line stands in the middle quarter for 5.5 s before his first step, first at tick 621.
+- The rest of the take, on the new ticks: the look from the steps 299 ticks from tick 27,542 (eyes 1.25 m over his feet, all five things in his frame at 236 ticks, 3.9 s); he reads at 583 ticks (9.7 s) from tick 27,833, the hand at his right in his frame at 0 of them; his head under a roof of the side room at 2,989 ticks (27,329 to 30,317), eyes 1.02 m over his feet at the least, inside a solid at 0; the heart's look up done at tick 31,376 with the lantern raised at 0 ticks before it; the fight: the lantern's act 4 times, 4 hits of 4, fallen, 0 set-backs, and the same begun 80 ticks later.
+- My test changed with it, and named here: 'looks first, on the boat, the way the picture of the landing looks ...' is now 'looks ahead along the boat's way at the take's start, and the way the picture of the landing looks where the boat lies still ...'. The boat's way is read from the walk alone (the way his feet are carried from one tick to the next), level, from his own eyes. It holds: that way in the middle quarter of his view within the ease and the settling of his head after the start (`aimEaseSeconds` + `headSettleSeconds`) and for no less than that long; the picture's line there, as the boat carries him, for no look of its own (less than the shortest of `lookSeconds`); and at the rest what it held before.
+- Its broken copies: a performer who looks to his side at every tick (a second performance of the landing take) is named at the start (the boat's way in his view for 6 ticks, 0.10 s) and at the rest; copies of the kept take's record are named for the picture's look held for a longest look as the boat carries him in (what stood before the ruling), for the look ahead a tick late, and for the look at the rest a tick late.
+- My two test files: 78 of 78 on this tree.
+
+### e. The looks on this branch
+
+- `out/look/perform-*.png`: the built stills alone, each under 1 MB, the newest of each thing only (the older file of a thing is removed as its newer one is laid in), the subject, the tick and the take in each name. Pairs beside an approved picture go with my mails only: they hold a copy of an approved picture and are larger than 1 MB.
+
+### n2770: the reds' owners
+
+- Mailed once each, as the lead ruled: scenes_near_builder (`src/scenes/landing/landing.test.ts`, 1 test), engine_builder (`tests/core/world-run.test.ts` and `tests/core/page.test.mjs`, 1 test each), hands_builder (`src/hands/messages.test.ts`, 7 tests).
+- STATED by each in its answer (not checked by me): the mends stand on their own branches already (agent/scenes-near-logrun 7b587ed8; agent/core-state 2c4b93e4; agent/hands 33f348cc), none on main yet. Until they lie with this branch the 10 stay red here.
+
+### The four, alone (MEASURED)
+
+- As this was committed the four had NOT run on this head: my two test files passed on its tree (78 of 78). The run of the four, alone, follows; its result is added in a commit of this report alone.
