@@ -2,6 +2,21 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the causeway's thick vines, a first take standing whole; the plank and the roots read deep at the waterline (n2630 point 1, n2660 point 3, n2620 point 1)
+
+Written Dec 4, 2026, 9:21 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `be12023a`, is green: the four alone, 8:40:38 to 9:11:10 PM MT; 201 files, 2,145 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
+- n2630 point 1, the causeway's thick vines. One new file, `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb` (16,260 triangles, 1,127,376 bytes, swamp-trunk-bark), with its table `public/models/boardwalk/causeway.models.json`, named by one new key, `units.causeway.build.vinesModels`, with its note (n2660 point 3). 28 stems of three girths (5 thick with a strand wound round most, 9 middle, 14 thin) hang in the layout's solid from its top to the paving, made as the boardwalk curtain's stems are. It stands whole only: there is no cut file, so none of the curtain's three cuts is built yet.
+- This head does not draw the file. `src/scenes/causeway/draw.ts` is the builder's of the sample head and is unchanged here; the lines that draw the file go to it by mail once, when this head is pushed (n2660 point 3). Until they are laid the vines are the grey slab as before, and the row of `src/scenes/causeway/parts.json` stays a stand-in, since the folder's own test asks a stand-in's row for what is drawn as one. With the lines laid in a working copy, three tests of `src/scenes/causeway/causeway.test.ts` go red, as they must (they hold the vines to a stand-in); every other test of `src/scenes`, `tests/scenes` and `tests/world` passes (51 files of 52, 511 tests).
+- `tests/scenes/causeway-vines.test.ts`, two tests: the table the config names has the one row of the vines' part, and the file is what the row says (bytes, triangles, surfaces, no needed extension, under the hosted limit); the vines stand in the layout's solid and reach from side to side and from the paving to the top. Each broken copy is found (no row, two rows, another part, a piece, another file, other bytes, triangles or surfaces, too heavy, a needed extension; moved a metre each way, half as wide, half as high, the solid elsewhere).
+- n2620 point 1, the waterline. Takes 78 and 79 of the bake: the skin of the lifted plank and roots is read deep by the look at the water and under it, and less up to 0.12 m over it. Their heights are those of take 75 (tops 0.0357 m and 0.0302 m over the water). In the walker's view (`--preset crossing`, first frame), close beside take 75: the plank a little darker and greyer, still a pale tan board.
+
+STATED
+- The pair beside S04 (`causeway.test`, made with the lines in a working copy): the vines stand as a row of red-brown stems, nearly straight and evenly spaced, with light between them; they begin at a level top in mid air, where the layout's solid ends. S04 shows the way open, with thin dark roots hanging in curves from the sides. Mend next: stems that lean and cross and close the way; what they hang from; then the cut file with its three cuts.
+- The plank's pale wood under wet and deep masks is the look's reading of the surface (n2550); look_builder gets a line with this head.
+
 ## agent/scenes-near-logrun: what lies in the boat, the plank and the roots over the water, the rope's turns, the walker's place read from the walk (n2620 points 1 and 3, n2610 point 6, n2630 point 3)
 
 Written Dec 4, 2026, 8:38 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
