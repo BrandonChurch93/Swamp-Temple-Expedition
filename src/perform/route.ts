@@ -177,20 +177,16 @@ export function landingClip(p: Performer): void {
   const path = p.world.sources.layout.areas.find((a) => a.unit === p.world.table.areas[0].unit && a.path.length > 1)?.path ?? [];
   // In the boat: a breath, the eyes on what stands on the post; and where the boat still glides in, the ride on it.
   const boat = floorUnder(p);
-  // His first look on the boat is the look of the picture of the place (the lead's note n2620 of Dec 4, 2026,
-  // point 3): his look goes the way the first area's camera looks (world/layout.json, from its `p` to its
-  // `look_at`: down over the bow), from his own eyes, for a longest look once his head has come to it. It is his
-  // look in the first seconds of the take, and again his first look where the boat has come to rest (there his
-  // eyes stand where the camera of the picture stands). After each, the look he had before: the eyes on what
-  // stands on the post.
+  // His first look where the boat has come to rest is the look of the picture of the place (the lead's notes
+  // n2620 of Dec 4, 2026, point 3, and n2750, ruling b: "The rest only. S01's look is owed at the boat's rest; the
+  // take's start keeps its look ahead along the boat's way"): there his eyes stand where the camera of the picture
+  // stands, and his look goes the way the first area's camera looks (world/layout.json, from its `p` to its
+  // `look_at`: down over the bow), from his own eyes, for a longest look once his head has come to it. Before it,
+  // as the boat carries him in, and after it: the eyes on what stands on the post, ahead along the boat's way.
   const shot = (p.world.sources.layout.areas.find((a) => a.unit === p.world.table.areas[0].unit) as unknown as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras?.[0];
   const along: Vec3 | null = Array.isArray(shot?.p) && Array.isArray(shot?.look_at) && shot.p.length === 3 && shot.look_at.length === 3 ? [shot.look_at[0] - shot.p[0], shot.look_at[1] - shot.p[1], shot.look_at[2] - shot.p[2]] : null;
   const pictured = along === null ? null : (): Vec3 => plus(p.state.walker.head.p, along);
   const held = p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1];
-  if (pictured !== null) {
-    p.gaze = pictured;
-    p.wait(held);
-  }
   lookAt(p, () => gripOf(p, things[0]), 0.8);
   const rode = ridesIn(p, boat, () => gripOf(p, things[0]), pictured ?? undefined);
   if (pictured !== null && rode > 0) {

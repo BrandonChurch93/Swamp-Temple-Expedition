@@ -406,18 +406,26 @@ function glanceFaults(watch: ReturnType<typeof glanceWatch>): string[] {
 }
 const glance = glanceWatch(world);
 /**
- * His first look, on the boat (the lead's note n2620 of Dec 4, 2026, point 3): the way the picture of the first
- * area looks, read here from world/layout.json on its own (from the `p` of the area's camera to its `look_at`),
- * carried from his own eyes. The watch counts, before his first step, the ticks at which that line stands in the
- * middle quarter of the frame drawn from his head: the first unbroken run of them while the boat carries him, and
- * all of them once the boat lies still (his feet where they were the tick before), with the first tick of each.
+ * His looks on the boat (the lead's notes n2620 of Dec 4, 2026, point 3, and n2750, ruling b: "The rest only. S01's
+ * look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way"). The way the picture
+ * of the first area looks is read here from world/layout.json on its own (from the `p` of the area's camera to its
+ * `look_at`), carried from his own eyes; the boat's way is read from the walk alone: the way his feet are carried
+ * from one tick to the next, level, from his own eyes. The watch counts, before his first step: while the boat
+ * carries him, the first unbroken run of ticks at which the boat's way stands in the middle quarter of the frame
+ * drawn from his head (`ahead`, with its first tick), and the longest unbroken run at which the picture's line
+ * stands there (`ticks`, with its first tick); and once the boat lies still (his feet where they were the tick
+ * before), all the ticks at which the picture's line stands there, with the first of them.
  */
 function boatLookWatch(of: typeof world) {
   const shot = ((of.sources.layout.areas.find((a) => a.unit === of.table.areas[0].unit) as unknown as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? [])[0];
   const along = shot?.p !== undefined && shot.look_at !== undefined ? ([shot.look_at[0] - shot.p[0], shot.look_at[1] - shot.p[1], shot.look_at[2] - shot.p[2]] as Vec3) : null;
   let over = false;
+  let run = 0;
+  let from = -1;
   const watch = {
     along,
+    ahead: 0,
+    aheadFirst: -1,
     ticks: 0,
     first: -1,
     restAt: -1,
@@ -433,8 +441,13 @@ function boatLookWatch(of: typeof world) {
       const g = was.walker.feet;
       if (watch.restAt < 0 && f[0] === g[0] && f[2] === g[2]) watch.restAt = state.tick;
       if (watch.restAt < 0) {
-        if (mid && !over) { watch.ticks += 1; if (watch.first < 0) watch.first = state.tick; }
-        else if (watch.first >= 0) over = true;
+        const way: Vec3 = [f[0] - g[0], 0, f[2] - g[2]];
+        const far = Math.hypot(way[0], way[2]);
+        const on = far > 0 && inFrame(framed(of, state.walker.head, [h[0] + way[0] / far, h[1], h[2] + way[2] / far]), 3 / 4);
+        if (on && !over) { watch.ahead += 1; if (watch.aheadFirst < 0) watch.aheadFirst = state.tick; }
+        else if (watch.aheadFirst >= 0) over = true;
+        if (mid) { if (run === 0) from = state.tick; run += 1; if (run > watch.ticks) { watch.ticks = run; watch.first = from; } }
+        else run = 0;
       } else if (mid) {
         watch.rest += 1;
         if (watch.restFirst < 0) watch.restFirst = state.tick;
@@ -444,13 +457,14 @@ function boatLookWatch(of: typeof world) {
   return watch;
 }
 /** What that watch holds against him. Where the boat lies still from the start, the start is its rest. */
-function boatLookFaults(watch: Pick<ReturnType<typeof boatLookWatch>, 'along' | 'ticks' | 'first' | 'restAt' | 'rest' | 'restFirst'>, tickSeconds: number): string[] {
+function boatLookFaults(watch: Pick<ReturnType<typeof boatLookWatch>, 'along' | 'ahead' | 'aheadFirst' | 'ticks' | 'first' | 'restAt' | 'rest' | 'restFirst'>, tickSeconds: number): string[] {
   if (watch.along === null) return ['world/layout.json has no camera for the first area'];
   const out: string[] = [];
   const by = n.aimEaseSeconds + n.headSettleSeconds;
   if (watch.restAt < 0 || watch.restAt > 2) {
-    if (watch.ticks * tickSeconds < n.lookSeconds[1]) out.push(`as the boat carries him in, the way the picture of the place looks stands in the middle of his view for ${(watch.ticks * tickSeconds).toFixed(1)} s at first: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
-    if (watch.first < 0 || watch.first * tickSeconds > by) out.push(`the look of the picture of the place is not his first: it comes at ${watch.first < 0 ? 'no tick' : `${(watch.first * tickSeconds).toFixed(1)} s`}, not within ${by.toFixed(1)} s of the start (performer.build.aimEaseSeconds and headSettleSeconds)`);
+    if (watch.aheadFirst < 0 || watch.aheadFirst * tickSeconds > by) out.push(`at the take's start his look is not ahead along the boat's way: that way stands in the middle of his view at ${watch.aheadFirst < 0 ? 'no tick' : `${(watch.aheadFirst * tickSeconds).toFixed(1)} s`} first, not within ${by.toFixed(1)} s of the start (performer.build.aimEaseSeconds and headSettleSeconds)`);
+    if (watch.ahead * tickSeconds < by) out.push(`at the take's start the boat's way stands in the middle of his view for ${(watch.ahead * tickSeconds).toFixed(2)} s (${watch.ahead} ticks): his look ahead is not held for ${by.toFixed(1)} s, the ease and the settling of his head (performer.build.aimEaseSeconds and headSettleSeconds)`);
+    if (watch.ticks * tickSeconds >= n.lookSeconds[0]) out.push(`as the boat carries him in, the way the picture of the place looks stands in the middle of his view for ${(watch.ticks * tickSeconds).toFixed(1)} s from tick ${watch.first}: a look of its own (performer.build.lookSeconds, the shortest look, ${n.lookSeconds[0]} s), and that look is owed where the boat lies still only (the lead's note n2750, b)`);
   }
   if (watch.restAt < 0) return [...out, 'the boat does not lie still before his first step'];
   if (watch.rest * tickSeconds < n.lookSeconds[1]) out.push(`where the boat lies still the way the picture of the place looks stands in the middle of his view for ${(watch.rest * tickSeconds).toFixed(1)} s before his first step: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
@@ -1255,13 +1269,13 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
   }, NO_CLOCK);
 
-  it('looks first, on the boat, the way the picture of the landing looks (the lead\'s note n2620, point 3): the line of the first area\'s camera, carried from his own eyes, stands in the middle quarter of his view for no less than a longest look (performer.build.lookSeconds) from the ease and the settling of his head after the start, and again for no less than a longest look where the boat lies still, before his first step, and first there within a longest look', () => {
+  it('looks ahead along the boat\'s way at the take\'s start, and the way the picture of the landing looks where the boat lies still (the lead\'s notes n2620, point 3, and n2750, ruling b): the boat\'s way stands in the middle quarter of his view within the ease and the settling of his head after the start, and for no less than that long; as the boat carries him the line of the first area\'s camera, carried from his own eyes, stands there for no look of its own (less than the shortest of performer.build.lookSeconds); where the boat lies still it stands there for no less than a longest look before his first step, and first within a longest look', () => {
     const dt = run.performer.dt;
-    console.info(`the whole take: the way the picture of the landing looks stands in the middle quarter of his view for ${(boatLook.ticks * dt).toFixed(1)} s from tick ${boatLook.first} as the boat carries him in; the boat lies still at tick ${boatLook.restAt}, and it stands there for ${(boatLook.rest * dt).toFixed(1)} s before his first step, first at tick ${boatLook.restFirst}.`);
+    console.info(`the whole take: the boat's way stands in the middle quarter of his view for ${(boatLook.ahead * dt).toFixed(2)} s (${boatLook.ahead} ticks) from tick ${boatLook.aheadFirst}; as the boat carries him in the way the picture of the landing looks stands there for ${(boatLook.ticks * dt).toFixed(1)} s at the longest (from tick ${boatLook.first}); the boat lies still at tick ${boatLook.restAt}, and it stands there for ${(boatLook.rest * dt).toFixed(1)} s before his first step, first at tick ${boatLook.restFirst}.`);
     expect(boatLookFaults(boatLook, dt)).toEqual([]);
   });
 
-  it('a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: the look of the picture is not held where the boat lies still; and copies of the kept take\'s record (not second performances) whose look comes a tick late are named: at the start, and where the boat lies still', () => {
+  it('a broken copy fails: a performer who, at the landing, looks to his side at every tick until his first step is named: his look at the start is not ahead, and the look of the picture is not held where the boat lies still; and copies of the kept take\'s record (not second performances) are named: the picture\'s look held for a longest look as the boat carries him in, the look ahead a tick late, the look at the rest a tick late', () => {
     class Enough extends Error {}
     const watch = boatLookWatch(world);
     let him: { gaze: unknown } | null = null;
@@ -1279,12 +1293,16 @@ describe('the first whole take', () => {
     console.info(`the landing take, broken: ${faults.join('; ')}`);
     expect(watch.stepped).toBe(true);
     expect(faults.some((line) => line.includes('before his first step: not'))).toBe(true);
-    // Copies of the record of the kept take: the same ticks, the first of them a tick late.
-    const lateStart = boatLookFaults({ ...boatLook, first: Math.floor((n.aimEaseSeconds + n.headSettleSeconds) / world.tickSeconds) + 1 }, world.tickSeconds);
+    expect(faults.some((line) => line.includes('his look ahead is not held for'))).toBe(true);
+    // Copies of the record of the kept take: the picture's look held as the boat carries him in (what stood before the ruling); the first ticks a tick late.
+    const atStart = boatLookFaults({ ...boatLook, ticks: Math.ceil(n.lookSeconds[1] / world.tickSeconds), first: 16 }, world.tickSeconds);
+    const lateStart = boatLookFaults({ ...boatLook, aheadFirst: Math.floor((n.aimEaseSeconds + n.headSettleSeconds) / world.tickSeconds) + 1 }, world.tickSeconds);
     const lateRest = boatLookFaults({ ...boatLook, restFirst: boatLook.restAt + Math.floor(n.lookSeconds[1] / world.tickSeconds) + 1 }, world.tickSeconds);
-    console.info(`the whole take's record, the look a tick late: ${[...lateStart, ...lateRest].join('; ')}`);
+    console.info(`the whole take's record, broken: ${[...atStart, ...lateStart, ...lateRest].join('; ')}`);
+    expect(atStart.length).toBe(1);
+    expect(atStart[0].includes('is owed where the boat lies still only')).toBe(true);
     expect(lateStart.length).toBe(1);
-    expect(lateStart[0].includes('is not his first: it comes')).toBe(true);
+    expect(lateStart[0].includes('his look is not ahead along the boat\'s way')).toBe(true);
     expect(lateRest.length).toBe(1);
     expect(lateRest[0].includes('is not his first look where the boat lies still')).toBe(true);
   }, NO_CLOCK);
