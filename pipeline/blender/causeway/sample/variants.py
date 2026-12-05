@@ -43,6 +43,24 @@ def others(config, layout, unit):
     return [s for s in same if s.get("turn_y_deg", 0) == 0], [s for s in same if s.get("turn_y_deg", 0) != 0]
 
 
+def before(config, layout, unit):
+    """The fallen heads of the unit before this one on the route (the unit named before it among the config's
+    units): the things of the sample head's kind that the layout turns in that unit's area, each with the middle
+    of the walker's way there (the mean x of the area's path points). None where the data has no fallenBefore."""
+    with open(os.path.join(HERE, "head.json"), encoding="utf-8") as f:
+        if "fallenBefore" not in json.load(f)["numbers"]:
+            return []
+    names = list(config["units"])
+    at = names.index(unit)
+    if at == 0:
+        return []
+    sample = config["units"][unit]["build"]["sampleHead"]["solid"]
+    kind = [s["kind"] for a in layout["areas"] if a.get("unit") == unit for s in a["solids"] if s["name"] == sample][0]
+    area = [a for a in layout["areas"] if a.get("unit") == names[at - 1]][0]
+    way = sum(p["p"][0] for p in area["path"]) / len(area["path"])
+    return [(s, way) for s in area["solids"] if s["kind"] == kind and s.get("turn_y_deg", 0) != 0]
+
+
 def bearing(config, layout, unit):
     """The plinths: the things of the unit's area that an upright thing of the sample head's kind stands on
     (the same middle in plan, its top at that head's foot), in the layout's order."""
@@ -145,8 +163,15 @@ def main():
     area = [a for a in layout["areas"] if a.get("unit") == unit][0]
     way = sum(p["p"][0] for p in area["path"]) / len(area["path"])  # the middle of the walker's way, as the scene takes it (src/scenes/causeway/sample/head.ts, fallenHead)
     standing = [s for s in area["solids"] if s["name"] == config["units"][unit]["build"]["sampleHead"]["solid"]][0]["size"]
-    for s in turned:
-        d, said = variant(data, config["seed"], s["name"])
+    lying = [(s, data, way) for s in turned]
+    for s, own_way in before(config, layout, unit):  # the fallen heads of the unit before this one on the route: the same form, with the numbers of fallenBefore in the place of the ones a side
+        own = copy.deepcopy(data)
+        for key, value in own["numbers"]["fallenBefore"]["v"].items():
+            was = own["numbers"][key]["v"]
+            own["numbers"][key]["v"] = [value, value] if isinstance(was, list) else copy.deepcopy(value)
+        lying.append((s, own, own_way))
+    for s, data_of, way in lying:
+        d, said = variant(data_of, config["seed"], s["name"])
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True
