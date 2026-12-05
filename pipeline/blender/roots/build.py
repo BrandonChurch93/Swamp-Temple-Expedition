@@ -804,6 +804,78 @@ def build_step_ferns():
     if feet: DRESSING.append({'part': part, 'name': K['name'], 'at': K['places'][0]['on'], 'clearOf': K['clearOf']})
     return {'ferns': len(feet), 'fronds': fronds, 'notMade': not_made, 'feet': [[round(v, 3) for v in f] for f in feet]}
 
+def build_orchids():
+    """Orchids standing on a floor (S12 has them at the foot of the heart's tree, left of the altar: a few strap leaves from one foot and thin arched stems
+    that carry pale blossoms): one part of the dressing, no thing of the layout. They stand beside the things the shapes name (`places`), on the stone of the
+    paving under them, off the walker's way by offWayM and the plant's own reach, in no thing's box and inside the round of the walls, as build_ferns places
+    its ferns. A leaf is a folded strap that arches over; a stem is a thin three-sided rod that leans out and nods; a blossom is a ring of petals on a short
+    stalk. They stop nobody. The same orchids in every set."""
+    K = SH['orchids']; rng = rng_for('orchids'); part = f'{UNIT}.{slug(K["name"])}'; leaf = shape(part, slug(K['leafMaterial'])); bloom = shape(part, slug(K['bloomMaterial'])); solids = {s['name']: s for s in AREA['solids']}
+    floor = solids[K['on']]; f_lo, f_hi = box_of(floor); cx, cz = floor['centre'][0], floor['centre'][2]; way = [q['p'] for q in AREA['path']]; body = CFG['walk']['bodyWidthM'] / 2
+    wall = min(math.hypot(o['centre'][0] - cx, o['centre'][2] - cz) - min(o['size'][0], o['size'][2]) / 2 for o in AREA['solids'] if re.search(K['wall']['walls'], o['name'])) - K['wall']['marginM']
+    keep = [box_of(o) for o in AREA['solids'] if o is not floor and any(re.search(q, o['name']) for q in K['notIn'])]
+    def off_way(x, z):
+        best = 1e9
+        for a, b in zip(way, way[1:]):
+            l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; u = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
+            best = min(best, math.hypot(x - (a[0] + u * (b[0] - a[0])), z - (a[2] + u * (b[2] - a[2]))))
+        return best
+    def two_sided(sh, V, F, UV, down):
+        """A thin skin seen from both sides: its under side a hair off along `down`, turned the other way."""
+        sh.add(V, F, UV); sh.add([(v[0] + down[0], v[1] + down[1], v[2] + down[2]) for v in V], [f[::-1] for f in F], UV)
+    feet = []; leaves = stems = blooms = 0; not_made = 0; back = K['backBelowM']
+    for place in K['places']:
+        s = solids[place['by']]; lo, hi = box_of(s); r_s = math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2
+        for _ in range(place['count']):
+            for _try in range(K['tries']):
+                reach = rng.uniform(*K['leafM']); a = rng.uniform(*place['turn']) if 'turn' in place else rng.uniform(0, 2 * math.pi); d = r_s * rng.uniform(*K['fromThing01']) + rng.uniform(*place.get('offM', K['offM']))
+                x, z = s['centre'][0] + d * math.cos(a), s['centre'][2] + d * math.sin(a); g = reach * K['footClear01']
+                if math.hypot(x - cx, z - cz) > wall - reach or off_way(x, z) < body + K['offWayM'] + reach: continue
+                if any(b0[0] - g < x < b1[0] + g and b0[2] - g < z < b1[2] + g for b0, b1 in keep) or any(math.hypot(x - fx, z - fz) < K['apartM'] for fx, fz in feet): continue
+                tops = [b[1][1] for b in PAVING if b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2] and b[1][1] <= f_hi[1] + 1e-6]
+                if not tops: continue
+                y0 = max(tops); feet.append((x, z)); n = rng.randint(*K['leaves']); turn = rng.uniform(0, 2 * math.pi); m = K['leafSegments']
+                for k in range(n):                                                      # the leaves: straps folded along their rib, broadest past their middle
+                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*K['leafArch01']); Wd = L * rng.uniform(*K['leafWidth01'])
+                    fx, fz = math.cos(az), math.sin(az); sx, sz = -fz, fx; V, F, UV = [], [], []
+                    for i in range(m + 1):
+                        u = i / m; w = Wd * math.sin(math.pi * (0.08 + 0.9 * u)) ** 0.7; c = (x + fx * L * K['leafOut01'] * u, y0 + L * arch * (1.9 * u - 1.5 * u * u), z + fz * L * K['leafOut01'] * u)
+                        V += [(c[0] - sx * w, c[1] + K['foldM'] * w / Wd, c[2] - sz * w), c, (c[0] + sx * w, c[1] + K['foldM'] * w / Wd, c[2] + sz * w)]; UV += [(u, 0.0), (u, 0.5), (u, 1.0)]
+                        if i: b = 3 * (i - 1); F += [[b, b + 1, b + 4], [b, b + 4, b + 3], [b + 1, b + 2, b + 5], [b + 1, b + 5, b + 4]]
+                    two_sided(leaf, V, F, UV, (0, -back, 0)); leaves += 1
+                for k in range(rng.randint(*K['stems'])):                                # the stems: thin rods that lean out and nod, with the blossoms along their upper part
+                    az = rng.uniform(0, 2 * math.pi); H = rng.uniform(*K['stemM']); lean = rng.uniform(*K['lean01']); fx, fz = math.cos(az), math.sin(az); sx, sz = -fz, fx; m2 = K['stemSegments']; r = K['stemRadiusM']
+                    at = lambda u: (x + fx * H * lean * u * u, y0 + H * (u - K['nod01'] * u ** 3), z + fz * H * lean * u * u)
+                    V, F, UV = [], [], []
+                    for i in range(m2 + 1):
+                        c = at(i / m2); rr = r * lerp(1.0, K['stemTip01'], i / m2)
+                        for j in range(3):
+                            ang = 2 * math.pi * j / 3; V.append((c[0] + rr * (math.cos(ang) * sx + math.sin(ang) * fx), c[1], c[2] + rr * (math.cos(ang) * sz + math.sin(ang) * fz))); UV.append((i / m2, j / 3))
+                        if i:
+                            b = 3 * (i - 1)
+                            for j in range(3): j2 = (j + 1) % 3; F += [[b + j, b + j2, b + 3 + j2], [b + j, b + 3 + j2, b + 3 + j]]
+                    leaf.add(V, F, UV); stems += 1
+                    nb = rng.randint(*K['blooms'])
+                    for q in range(nb):
+                        u = lerp(K['bloomFrom01'], 1.0, (q + rng.uniform(0.2, 0.8)) / nb); c0 = at(u); side = 1 if q % 2 else -1; oa = az + side * rng.uniform(0.5, 1.4)
+                        o = (math.cos(oa), 0.0, math.sin(oa)); c = (c0[0] + o[0] * K['stalkM'], c0[1] + K['stalkM'] * 0.4, c0[2] + o[2] * K['stalkM']); size = rng.uniform(*K['bloomM']) / 2
+                        nl = math.hypot(1.0, K['faceUp01']); nrm = (o[0] / nl, K['faceUp01'] / nl, o[2] / nl)                                   # the way the blossom looks: out from its stem, a little up
+                        e1 = (-nrm[0] * nrm[1], 1 - nrm[1] * nrm[1], -nrm[2] * nrm[1]); l1 = math.sqrt(sum(v * v for v in e1)); e1 = tuple(v / l1 for v in e1)
+                        e2 = (nrm[1] * e1[2] - nrm[2] * e1[1], nrm[2] * e1[0] - nrm[0] * e1[2], nrm[0] * e1[1] - nrm[1] * e1[0]); ph = rng.uniform(0, 2 * math.pi)
+                        V, F, UV = [c], [], [(0.5, 0.5)]
+                        for j in range(K['petals']):
+                            ang = ph + 2 * math.pi * j / K['petals']; dv = tuple(math.cos(ang) * e1[i] + math.sin(ang) * e2[i] for i in range(3)); pv = tuple(-math.sin(ang) * e1[i] + math.cos(ang) * e2[i] for i in range(3))
+                            pt = lambda along, across, cup: tuple(c[i] + size * (dv[i] * along + pv[i] * across + nrm[i] * cup) for i in range(3))
+                            b = len(V); V += [pt(0.55, K['petalWide01'], K['cup01']), pt(1.0, 0.0, K['cup01'] * 0.5), pt(0.55, -K['petalWide01'], K['cup01'])]
+                            UV += [(0.5 + 0.3 * math.cos(ang + 0.5), 0.5 + 0.3 * math.sin(ang + 0.5)), (0.5 + 0.5 * math.cos(ang), 0.5 + 0.5 * math.sin(ang)), (0.5 + 0.3 * math.cos(ang - 0.5), 0.5 + 0.3 * math.sin(ang - 0.5))]
+                            F += [[0, b, b + 1], [0, b + 1, b + 2]]
+                        two_sided(bloom, V, F, UV, tuple(-v * back for v in nrm)); blooms += 1
+                        leaf.add([c0, (c0[0] + sx * r, c0[1], c0[2] + sz * r), c], [[0, 1, 2], [0, 2, 1]], [(u, 0.0), (u, 1.0), (u, 0.5)])   # its stalk, a sliver
+                break
+            else: not_made += 1
+    if feet: DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
+    return {'orchids': len(feet), 'leaves': leaves, 'stems': stems, 'blossoms': blooms, 'notMade': not_made, 'feet': [[round(v, 3) for v in f] for f in feet]}
+
 def build_hung_vines():
     """Leafy vines and thin roots that hang over the edges of a stepped front (S05 has a curtain of them from the lintel's left end and the left tiers down
     to the paving): one part of the dressing, no thing of the layout, and nothing the walker cuts (the vines he cuts are build_cut_vines'). A place names a
@@ -2094,6 +2166,7 @@ def build_set(tier):
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'ferns' in SH: facts = {**facts, 'ferns': build_ferns()}; print('FERNS', tier, json.dumps(facts['ferns']))
     if 'stepFerns' in SH: facts = {**facts, 'stepFerns': build_step_ferns()}; print('STEPFERNS', tier, json.dumps(facts['stepFerns']))
+    if 'orchids' in SH: facts = {**facts, 'orchids': build_orchids()}; print('ORCHIDS', tier, json.dumps(facts['orchids']))
     if 'hungVines' in SH: facts = {**facts, 'hungVines': build_hung_vines()}; print('HUNGVINES', tier, json.dumps(facts['hungVines']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
