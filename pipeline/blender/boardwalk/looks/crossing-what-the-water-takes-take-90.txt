@@ -1,0 +1,66 @@
+look water: seeIntoM 0.3 fresnelFloor01 0.04 fresnelPower 7.5 weedCover01 0.36 weedShore01 0.3 weedShoreRiseM 0.05 deepColour [0.034, 0.028, 0.018]
+eye [-6.000e-03  1.171e+00  3.700e+01]
+water_level_y of the layout -1.2
+
+ crossing-sunken-plank-on-the-path.glb dock-and-boardwalk-wood triangles 200 y -1.3459 to -1.1643 x -1.7 0.05 z 33.41 35.56 area m2 1.814
+  of the area that faces upward (m2 0.749 ): over the water 0.149 | 0 to 0.05 m under 0.414 | 0.05 to 0.15 under 0.437 | deeper 0.0
+  highest over the water m 0.0357 lowest under m 0.1459
+  vertex colour means r g b [0.    0.86  0.776] of the vertices over the water [0.    0.812 0.145]
+  -- the camera of the judged view (the layout)
+  seeIntoM 0.3 : under the water, mean share of light kept by depth 0.782 | mean share let through the surface (1 - fresnel, no duckweed) 0.959
+  seeIntoM 0.6 : under the water, mean share of light kept by depth 0.882 | mean share let through the surface (1 - fresnel, no duckweed) 0.959
+  seeIntoM 1.0 : under the water, mean share of light kept by depth 0.927 | mean share let through the surface (1 - fresnel, no duckweed) 0.959
+  seeIntoM 1.3 : under the water, mean share of light kept by depth 0.943 | mean share let through the surface (1 - fresnel, no duckweed) 0.959
+  seeIntoM 2.0 : under the water, mean share of light kept by depth 0.962 | mean share let through the surface (1 - fresnel, no duckweed) 0.959
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept 0.856
+  eye to the part m: nearest 2.81 farthest 4.54 | eye over the water m 2.371 | sine of the look down, least and most 0.543 0.845
+  -- the walker at the first point of the area's path, eyes walk.eyeHeightM over its footing: [ 0.   -0.55 39.4 ]
+  seeIntoM 0.3 : under the water, mean share of light kept by depth 0.367 | mean share let through the surface (1 - fresnel, no duckweed) 0.636
+  seeIntoM 0.6 : under the water, mean share of light kept by depth 0.575 | mean share let through the surface (1 - fresnel, no duckweed) 0.636
+  seeIntoM 1.0 : under the water, mean share of light kept by depth 0.708 | mean share let through the surface (1 - fresnel, no duckweed) 0.636
+  seeIntoM 1.3 : under the water, mean share of light kept by depth 0.764 | mean share let through the surface (1 - fresnel, no duckweed) 0.636
+  seeIntoM 2.0 : under the water, mean share of light kept by depth 0.837 | mean share let through the surface (1 - fresnel, no duckweed) 0.636
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept 0.856
+  eye to the part m: nearest 3.96 farthest 6.13 | eye over the water m 0.65 | sine of the look down, least and most 0.118 0.174
+
+ crossing-sunken-plank-on-the-path.glb broken-plank-wood triangles 16 y -1.3459 to -1.1643 x -1.7 0.05 z 33.41 35.56 area m2 0.036
+  of the area that faces upward (m2 0.0 ): over the water nan | 0 to 0.05 m under nan | 0.05 to 0.15 under nan | deeper nan
+  highest over the water m 0.0357 lowest under m 0.1459
+  vertex colour means r g b [0.    1.    0.685] of the vertices over the water [0.    1.    0.229]
+  -- the camera of the judged view (the layout)
+  seeIntoM 0.3 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 0.6 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 1.0 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 1.3 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 2.0 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept nan
+  eye to the part m: nearest 2.79 farthest 4.6 | eye over the water m 2.371 | sine of the look down, least and most 0.537 0.853
+  -- the walker at the first point of the area's path, eyes walk.eyeHeightM over its footing: [ 0.   -0.55 39.4 ]
+  seeIntoM 0.3 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 0.6 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 1.0 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 1.3 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 2.0 : under the water, mean share of light kept by depth nan | mean share let through the surface (1 - fresnel, no duckweed) nan
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept nan
+  eye to the part m: nearest 3.92 farthest 6.2 | eye over the water m 0.65 | sine of the look down, least and most 0.12 0.17
+
+ crossing-pale-roots-under-the-surface-on-the-path.glb pale-root-bark-of-the-temple-tree triangles 6224 y -1.4062 to -1.1698 x -1.41 2.5 z 31.9 34.31 area m2 5.68
+  of the area that faces upward (m2 2.779 ): over the water 0.039 | 0 to 0.05 m under 0.321 | 0.05 to 0.15 under 0.598 | deeper 0.042
+  highest over the water m 0.0302 lowest under m 0.2062
+  vertex colour means r g b [0.    1.    0.883] of the vertices over the water [0.    1.    0.099]
+  -- the camera of the judged view (the layout)
+  seeIntoM 0.3 : under the water, mean share of light kept by depth 0.614 | mean share let through the surface (1 - fresnel, no duckweed) 0.954
+  seeIntoM 0.6 : under the water, mean share of light kept by depth 0.776 | mean share let through the surface (1 - fresnel, no duckweed) 0.954
+  seeIntoM 1.0 : under the water, mean share of light kept by depth 0.856 | mean share let through the surface (1 - fresnel, no duckweed) 0.954
+  seeIntoM 1.3 : under the water, mean share of light kept by depth 0.887 | mean share let through the surface (1 - fresnel, no duckweed) 0.954
+  seeIntoM 2.0 : under the water, mean share of light kept by depth 0.924 | mean share let through the surface (1 - fresnel, no duckweed) 0.954
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept 0.774
+  eye to the part m: nearest 3.72 farthest 6.07 | eye over the water m 2.371 | sine of the look down, least and most 0.396 0.654
+  -- the walker at the first point of the area's path, eyes walk.eyeHeightM over its footing: [ 0.   -0.55 39.4 ]
+  seeIntoM 0.3 : under the water, mean share of light kept by depth 0.191 | mean share let through the surface (1 - fresnel, no duckweed) 0.564
+  seeIntoM 0.6 : under the water, mean share of light kept by depth 0.373 | mean share let through the surface (1 - fresnel, no duckweed) 0.564
+  seeIntoM 1.0 : under the water, mean share of light kept by depth 0.529 | mean share let through the surface (1 - fresnel, no duckweed) 0.564
+  seeIntoM 1.3 : under the water, mean share of light kept by depth 0.606 | mean share let through the surface (1 - fresnel, no duckweed) 0.564
+  seeIntoM 2.0 : under the water, mean share of light kept by depth 0.715 | mean share let through the surface (1 - fresnel, no duckweed) 0.564
+  seeIntoM 0.3 with the depth counted straight down, not along the slanted way: mean share kept 0.774
+  eye to the part m: nearest 5.23 farthest 7.85 | eye over the water m 0.65 | sine of the look down, least and most 0.085 0.142
