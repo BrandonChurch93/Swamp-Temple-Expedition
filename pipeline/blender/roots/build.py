@@ -550,6 +550,13 @@ def build_litter():
     def near_feet(x, z):
         d = min((math.hypot(max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1)) for x0, z0, x1, z1 in feet), default=None)
         return 0.0 if d is None else math.exp(-(d / K['feet']['reachM']) ** 2)
+    def off_floor(s, x, z):
+        """Where a unit's own shapes ask it (the heart's): no piece under a thing that stands on the floor (notUnder: names), and none beyond the round of the walls (within)."""
+        if 'notUnder' in K and any(b0[0] < x < b1[0] and b0[2] < z < b1[2] for b0, b1 in [box_of(o) for o in AREA['solids'] if o is not s and any(re.search(q, o['name']) for q in K['notUnder'])]): return True
+        if 'within' in K and s['name'] in K['within']['floors']:
+            W = K['within']; cx, cz = s['centre'][0], s['centre'][2]
+            return math.hypot(x - cx, z - cz) > min(math.hypot(o['centre'][0] - cx, o['centre'][2] - cz) - min(o['size'][0], o['size'][2]) / 2 for o in AREA['solids'] if re.search(W['walls'], o['name'])) - W['marginM']
+        return False
     for s in AREA['solids']:
         if s['kind'] != 'floor': continue
         lo, hi = box_of(s); rng = rng_for(s['name'] + ':litter'); part = f'{UNIT}.{slug(s["name"])}'; sh = shape(part, slug(K['material'])); half = (hi[0] - lo[0]) / 2; mid = (lo[0] + hi[0]) / 2
@@ -575,6 +582,7 @@ def build_litter():
         for _ in range(round(K['perSquareM'] * area)):
             x, z = rng.uniform(lo[0], hi[0]), rng.uniform(lo[2], hi[2])
             if rng.random() > spread(x): continue
+            if off_floor(s, x, z): continue
             n += leaf(x, z, rng)
         if feet:
             f_rng = rng_for(s['name'] + ':litter:feet')
@@ -621,6 +629,7 @@ def build_litter():
                 L = t_rng.uniform(*T['lengthM']); r = t_rng.uniform(*T['radiusM']); t = t_rng.uniform(0, 2 * math.pi); bend = t_rng.uniform(-1, 1) * T['bendOfLength'] * L
                 fork = t_rng.random() < T['forkShare01']; fl = L * t_rng.uniform(*T['forkOfLength']); ft = t + t_rng.choice((-1, 1)) * t_rng.uniform(*T['forkTurn']); fa = t_rng.uniform(0.35, 0.65)
                 if keep > max(spread(x), near_feet(x, z)): continue
+                if off_floor(s, x, z): continue
                 # a twig may lie across a joint: it rests on the highest stone under it, and stays clear of the gap's patch, the walls and the piers
                 ux, uz = math.cos(t), math.sin(t); flat = [(x - ux * L / 2, z - uz * L / 2), (x - uz * bend, z + ux * bend), (x + ux * L / 2, z + uz * L / 2)]
                 fx, fz = lerp(flat[1][0], flat[2][0], fa), lerp(flat[1][1], flat[2][1], fa); tip = (fx + math.cos(ft) * fl, fz + math.sin(ft) * fl)
