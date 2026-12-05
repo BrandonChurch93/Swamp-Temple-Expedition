@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
+import { discFaults, modelFaults, othersFaults, placeFaults, pointCountFaults, sheetFaults, walkedGround, type HeadData, type ModelLimits, type OtherRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, otherHead, otherHeadRecord, otherHeadSolids, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -144,6 +144,25 @@ describe('the other heads of the causeway: their files', () => {
       expect(has(faults(c), /names no height sheet for the stone/), name).toBe(true);
       expect(has(faults(table(), () => null), /does not lie at/), name).toBe(true);
     }
+  });
+});
+
+describe('the other heads of the causeway: the flat disc', () => {
+  const bearsDisc = (record: OtherRecord): boolean => (record.variant?.flatDisc ?? 0) > 0;
+  const bytesOf = (record: OtherRecord): Uint8Array => new Uint8Array(readFileSync(join(ROOT, record.file)));
+  const seen = numberOf<number[]>('discSeen');
+
+  it('has a flat disc on the head whose record says so and a crown that closes on every other; told from the file of a head without under the record of the head with, and the other way about', () => {
+    const withDisc = made.filter((m) => bearsDisc(m.record));
+    const without = made.filter((m) => !bearsDisc(m.record));
+    expect(new Set(withDisc.map((m) => m.name)).size).toBe(numberOf<number[]>('variantFlatDiscEach').filter((on) => on > 0).length);
+    expect(withDisc.length).toBeGreaterThan(0);
+    expect(without.length).toBeGreaterThan(0);
+    for (const { name, record } of made) expect(discFaults(bytesOf(record), data.materials.stone, solidOf(area, name), bearsDisc(record), seen), record.file).toEqual([]);
+    // broken copies: a head without a disc handed in as the head with one, and the head with one as a head without
+    expect(has(discFaults(bytesOf(without[0].record), data.materials.stone, solidOf(area, without[0].name), true, seen), /no disc stands there/)).toBe(true);
+    expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), false, seen), /said to bear no flat disc/)).toBe(true);
+    expect(has(discFaults(bytesOf(withDisc[0].record), data.materials.stone, solidOf(area, withDisc[0].name), true, [seen[0], seen[1], 0]), /no point at the height/)).toBe(true);
   });
 });
 

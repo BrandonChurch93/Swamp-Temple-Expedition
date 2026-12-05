@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { fallenFaults, lyingFaults, modelFaults, posedReach, pointCountFaults, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { fallenFaults, lyingFaults, modelFaults, posedAgainst, posedReach, pointCountFaults, sheetFaults, walkedGround, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -25,7 +25,8 @@ const heightOf = (name: string): number => (data.measured[name] as { v: number }
 const area = areaOf(sources, UNIT);
 const fallen = (headTable.fallen ?? {}) as unknown as Record<string, { tiers: Record<string, FallenRecord> }>;
 const names = Object.keys(fallen);
-const faultsOfTable = (table = fallen): string[] => fallenFaults(table, area.solids, keys, TIERS, FULL);
+const WAY = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+const faultsOfTable = (table = fallen, share = numberOf<number[]>('fallenSizeShare')): string[] => fallenFaults(table, area.solids, keys, TIERS, FULL, { share, way: WAY });
 const fresh = (): typeof fallen => JSON.parse(JSON.stringify(fallen)) as typeof fallen;
 const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
@@ -33,11 +34,11 @@ const last = (file: string): string => file.slice(file.lastIndexOf('/') + 1);
 const bytesOf = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
 /** Each file a fallen head draws, once, with the head's name. */
 const made = names.flatMap((name) => [...new Map(TIERS.map((t) => [fallen[name].tiers[t].file, fallen[name].tiers[t]])).values()].map((record) => ({ name, record })));
-/** The head's own box, upright as its file holds it: the long side of the layout's box is its height. */
+/** The head's own box, upright as its file holds it: a standing head's size by the data's share, as its record has it (held to the data by the table's test). */
 const upright = (name: string) => {
   const solid = solidOf(area, name);
-  const [long, tall, deep] = solid.size!;
-  return { ...solid, size: [tall, long, deep] as [number, number, number], turn_y_deg: 0 };
+  const l = fallen[name].tiers[TIERS[0]].lying!;
+  return { ...solid, size: [l.wide, l.tall, l.deep] as [number, number, number], turn_y_deg: 0 };
 };
 const limits = (stoneAlone: boolean): ModelLimits => ({
   hostedFileMaxMb: (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb,
@@ -78,7 +79,10 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(has(faultsOfTable(c), /was made for/)).toBe(true);
     c = fresh();
     c[first].tiers[lightest] = { ...c[first].tiers[lightest], lying: { ...c[first].tiers[lightest].lying!, tall: c[first].tiers[lightest].lying!.tall + 0.1 } };
-    expect(has(faultsOfTable(c), /is not the long side of its box/)).toBe(true);
+    expect(has(faultsOfTable(c), /is not a standing head's height by the data's share/)).toBe(true);
+    // a head left at the size of its box of the layout, or at another share, is told too
+    expect(has(faultsOfTable(fresh(), numberOf<number[]>('fallenSizeShare').map((v) => v * 0.7)), /is not a standing head's height by the data's share/)).toBe(true);
+    for (const name of names) expect(fallen[name].tiers[lightest].lying!.tall, name).toBeGreaterThan(solidOf(area, name).size![0]);
     c = fresh();
     delete (c[first].tiers[lightest] as { lying?: unknown }).lying;
     expect(has(faultsOfTable(c), /does not say that the head lies/)).toBe(true);
@@ -131,8 +135,10 @@ describe('the fallen heads of the causeway: their files', () => {
 });
 
 describe('the fallen heads of the causeway: their places', () => {
-  it('lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed, half out of the water and clear of the walker\'s path, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker\'s way and a head in another head\'s box', () => {
-    const kinds = (sources.config.units as unknown as Record<string, { build: { kinds: { floors: string[]; waters: string[] } } }>)[UNIT].build.kinds;
+  it('lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker\'s path, its crown away from the walker\'s way, under the unit\'s part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker\'s way and a head in another head\'s box', () => {
+    const build = (sources.config.units as unknown as Record<string, { build: { noFloor?: string[]; kinds: { floors: string[]; waters: string[] } } }>)[UNIT].build;
+    const kinds = build.kinds;
+    const noFloor = build.noFloor ?? [];
     const top = (s: { centre: readonly number[]; size?: readonly number[] }): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
     const water = Math.min(...area.solids.filter((s) => kinds.waters.includes(s.kind)).map(top));
     // the bed a head lies on: the highest floor under the water whose plan holds the middle of the head's box
@@ -145,7 +151,7 @@ describe('the fallen heads of the causeway: their places', () => {
       const whole = fallenHead(sources, name);
       const pose = fallenPose(solid.centre[0] < way ? -1 : 1);
       tilts.add(pose.tiltDeg);
-      const lim: LyingLimits = { ...pose, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), path, clearM: numberOf('fallenClearM') };
+      const lim: LyingLimits = { ...pose, tallM: fallenHeadRecord(sources, name).lying!.tall, bedTop: bedUnder(solid.centre), water, restM: numberOf('fallenRestM'), underM: numberOf('fallenUnderM'), path, clearM: numberOf('fallenClearM') };
       expect(filesFaults(whole, sources), name).toEqual([]);
       expect(whole.part, name).toBe(partOf(UNIT, name));
       expect(has(filesFaults({ ...whole, files: { ...whole.files, [TIERS[0]]: 'no such file' } }, sources), /not the file the table has/), name).toBe(true);
@@ -159,11 +165,24 @@ describe('the fallen heads of the causeway: their places', () => {
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, tiltDeg: 0 }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, outXM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, outZM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
+        // left over the middle of its box, the larger head meets the far head or its plinth on its side
+        expect(posedAgainst({ ...thing, pose: { ...thing.pose, p: [p[0] - lim.outXM, p[1], p[2] - lim.outZM] } }, bytes, data.materials.stone, solid, area.solids.filter((s) => s.name !== name && !kinds.waters.includes(s.kind) && !noFloor.includes(s.name))).meets.length, `${name} ${t}`).toBeGreaterThan(0);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] + 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - (lim.water - lim.underM - lim.bedTop) - 0.5, p[2]] } }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, underM: lim.underM + 0.5 }), /does not rest on the bed/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0], p[1] - 2.5, p[2]] } }), /half out of the water/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [way, p[1], p[2]] } }), /of the line of the walker's path/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [thing.pose.q[0] * 2, thing.pose.q[1] * 2, thing.pose.q[2] * 2, thing.pose.q[3] * 2] } }), /would scale/), `${name} ${t}`).toBe(true);
         for (const other of names.filter((n) => n !== name)) expect(faults(thing, solidOf(area, other)).length, `${name} in the box of ${other}`).toBeGreaterThan(0);
+        // larger than its box, the dressed shape meets no step, floor, wall, plinth or other thing's box (the water it lies in and the bed it rests on apart)
+        const rest = area.solids.filter((s) => s.name !== name && !kinds.waters.includes(s.kind) && !noFloor.includes(s.name));
+        const against = posedAgainst(thing, bytes, data.materials.stone, solid, rest);
+        expect(against.meets, `${name} ${t}`).toEqual([]);
+        expect(Math.max(...against.outM), `${name} ${t}`).toBeGreaterThan(0);
+        const plinth = rest.find((s) => s.kind !== solid.kind && s.size !== undefined && Math.abs(s.centre[2] - solid.centre[2]) < s.size[2] && (s.centre[0] < way) === (solid.centre[0] < way) && s.centre[1] < water)!;
+        expect(posedAgainst({ ...thing, pose: { ...thing.pose, p: [plinth.centre[0], p[1], plinth.centre[2]] } }, bytes, data.materials.stone, solid, rest).meets, `${name} ${t}`).toContain(plinth.name);
         // the layout's own box stays clear of the path too, and the dressed shape stays further off than the body's half width
         expect(posedReach(thing, bytes, data.materials.stone, path).fromPathM, `${name} ${t}`).toBeGreaterThan((sources.config.walk as { bodyWidthM: number }).bodyWidthM / 2);
         // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot and higher than it, and the face looks flat

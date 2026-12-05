@@ -489,7 +489,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+          "commit": "0de4e3ad0a5a4b5c72d4330dca2015e3a4f0d117",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -604,7 +604,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "9210b685a45d166c449888a25380904f263f15d1",
+          "commit": "2bf8b8d133fd16b7add0c3eca3f9bd488d22aa74",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -627,7 +627,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "9210b685a45d166c449888a25380904f263f15d1",
+          "commit": "2bf8b8d133fd16b7add0c3eca3f9bd488d22aa74",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }

@@ -15,6 +15,7 @@ after the third tab. A stone floor or wall of the area (a step, the paved way, a
 the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
 --stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
 Imports nothing of Blender."""
+import math
 import copy
 import hashlib
 import json
@@ -69,7 +70,8 @@ def stones(config, layout, unit):
 def variant(data, seed, name, place=None):
     """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn).
     `place` is given for an upright other head alone: its place among them in the layout's order, by which it takes
-    its own share of the roots, of their thickness, of the trunk's height and of the band's break (the lists of
+    its own share of the roots, of their thickness, of the trunk's height and of the band's break, and whether
+    it bears the flat disc and the fringe (the lists of
     head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays."""
     d = copy.deepcopy(data)
     n = d["numbers"]
@@ -112,6 +114,10 @@ def variant(data, seed, name, place=None):
         tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
         n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
         said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
+        n["flatDisc"]["v"][0], n["fringe"]["v"][0] = v("variantFlatDiscEach")[place], v("variantFringeEach")[place]
+        if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:  # said of the head that bears them alone, so that the record of a head without reads as its bake wrote it
+            said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
+            n["keptTriangles"]["v"] = v("variantDiscKeptTriangles")  # the disc and the rods add seams: fewer triangles keep the stone under stonePointsUnder
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -136,11 +142,25 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"])
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    way = sum(p["p"][0] for p in area["path"]) / len(area["path"])  # the middle of the walker's way, as the scene takes it (src/scenes/causeway/sample/head.ts, fallenHead)
+    standing = [s for s in area["solids"] if s["name"] == config["units"][unit]["build"]["sampleHead"]["solid"]][0]["size"]
     for s in turned:
         d, said = variant(data, config["seed"], s["name"])
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True
+        n = d["numbers"]
+        side = 0 if s["centre"][0] < way else 1
+        if "fallenSizeShare" in n:  # the same carving as a standing head, lying: its own size, larger than its box of the layout
+            d["lyingSizeM"] = said["lyingSizeM"] = [round(v * n["fallenSizeShare"]["v"][side], 4) for v in standing]
+        if "fallenTiltDeg" in n:  # the way up as the scene lays the head, in the file's own axes (x right, y back, z up): moss and wet go by it
+            over = math.radians(-(1 if side else -1) * (90 - n["fallenTiltDeg"]["v"][side]))
+            d["lyingUp"] = said["lyingUp"] = [round(math.sin(over), 6), 0.0, round(math.cos(over), 6)]
+        if "fallenFlatDiscEach" in n:
+            n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
+            if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
+                said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")

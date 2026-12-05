@@ -216,12 +216,15 @@ What the notes asked: n2550, point 3: "Then the plinths and the steps of the cau
 - Four #46, run alone on `66a24b09099b76c04e2abfae1192d6847ce741f6` (17:37:04 to 18:07:13 MT): 200 files; 2143 passed, 1 expected fail, 2 skipped; TEST, TSC, BUILD, DETERMINISM EXIT 0 (take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`); hostcheck alone after it EXIT 0, the largest shipped file 9,334,132 bytes of 10,485,760. MEASURED. That head holds stones take 2, the plinths' ring and the fallen heads' pose.
 - The upright other heads made unlike (n2550, point 3; n2590, point 2), take 1, data alone: four numbers of its own for each of the three, by its place in the layout's order, in `head.json` with their notes, read by `variants.py` (no change of a bake script: the files are made by `agent/hero-bake` `1c1676562eebd8630478111fe209fd3d7a19e620` from the new data): `variantRootKeepEach` [0.45, 1.0, 0.12], `variantRootThickEach` [0.9, 1.2, 0.85], `variantTrunkEach` [0.2, 0.3, 0.12] (a broken stump in place of the sample head's tree), `variantBandBreakSizeEach` [1.0, 0.7, 1.7]. STATED from `S04` and the layout's own words (near right: a flat disc, no tree; far left: wrapped in roots; far right: plain). No draw was added: each head's seed, lean, spalls and the place of its band's break are what they were. MEASURED from the data and the bakes: main roots kept 11, 23 and 4 of 23 (were 20, 22, 18); root lines laid 64, 178 and 38; the stump stands 0.44, 0.66 and 0.26 m over the crown (the tree stood 2.2 m). Seven files baked again (6:08 to 6:20 PM MT): near right film 9,054,504 bytes of 10,485,760, preview 5,229,156, rough 1,863,792; far left preview 5,564,816, rough 2,001,720; far right preview 4,995,448, rough 1,807,060. Folder tests 102 of 102, tsc 0, the parts check passes, build 0. The data files of the fallen heads, plinths and stones gain the four numbers and nothing else (MEASURED by a compare): none of them was baked again. The disc and fringe of the near right head and the plain band of the far right are not carved: every head is still `T-G`'s stone.
 
+- Four #47, run alone on `656031c81936bd9b686886c23c5bf59d7b344d1a` (the heads made unlike; 18:22:24 to 18:51:55 MT; build first): 200 files; 2143 passed, 1 expected fail, 2 skipped; Duration 1712.55s; TEST, TSC, BUILD, DETERMINISM EXIT 0 (take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`); `npm run hostcheck` alone after it: green, the largest shipped file `models/causeway/head-wrapped-in-roots.glb`, 9,334,132 bytes of 10,485,760. MEASURED; mailed to the lead and to tools_builder at 6:52 PM MT.
+
 ### The pictures (the page's own frames of the judged view `causeway.test`, preset causeway, tick 0; unmarked, beside `S04`)
 
 - `out/work/hero/mail/causeway-stone-steps-deck-wings-take1-rough-beside-S04.jpg` (rough tier, drawn from the working tree of this commit, 5:13 PM MT). Seen: the steps, the wings and the kerbs are stone with joints and bitten edges; every tread is bright moss green over its whole top, the risers are sandy tan. Against `S04`: its steps are dark wet grey slabs with water running over them and moss only along edges and joints; its deck is long, pale and wet. Mend next: far less moss on the tops, then the wet.
 - `out/work/hero/mail/causeway-stone-steps-deck-wings-take2-rough-beside-S04.jpg` (rough tier, drawn from the working tree of take 2's commit, 5:23 PM MT). Seen: the treads are dark with moss in broken patches and along the joints, no longer green all over; the risers and the side walls are still sandy tan; the kerbs' tops stay mossy. Against `S04`: its treads are darker, wetter grey with water running over the risers and a pale wet deck beyond; ours ends at the grey slab of the vines. Mend next: the risers' colour is the look's row (`mossy-kerb-stone`), named to look_builder; mine is the plinths' ring and courses.
 - `out/work/hero/mail/causeway-plinth-ring-fallen-heads-raised-take1-rough-beside-S04.jpg` (rough tier, 5:34 PM MT). Seen: the two fallen heads now show as dark rounded lumps past the near plinths and the wings, left of the far left head and right of the far right one; faint rings read on the near plinths' fronts, dark on dark. Against `S04`: its fallen heads stand far higher out of the water, pale in the fog, their faces readable; its ring is deep and clear on a lit front. Mend next: the heads' moss and wet for a lying head and a paler far tone (with the look); the ring's depth.
 - `out/work/hero/mail/causeway-heads-unlike-take1-rough-beside-S04.jpg` (rough tier, 6:21 PM MT, drawn from the working tree of this commit). Seen: the near right head shows its stone face open with a few roots and no tree on its crown; the far left head is wrapped in a net of roots, the far right is nearly bare; the tall trunks over the far heads are gone; the ring on the near right plinth reads. Against `S04`: its near right head bears a broad ribbed disc with a fringe under it, its far right head is a plain face with a band, each a carving of its own; ours are one carving with other roots. Mend next: the disc and fringe from `T-H`, then the far right's plain band.
+- `out/work/hero/mail/causeway-heads-unlike-take1-preview-beside-S04.jpg` (preview tier, 4 samples, 101.82 s to draw, 6:55 PM MT, drawn from the site built from the commit before this one, the report's text alone between them; frame sha256 `a234da43cc5feb3c5b46e65fc4da06a4100c068c345724f2e973b304fd6f2534`). Seen: the near left head at the frame's left edge wrapped in pale roots; the near right head with its stone face open, pale lichen, a few thin roots and no tree; the treads mossy, the kerbs and wings in stone; the two far heads small and dark, the fallen heads dark lumps beside them; a flat grey slab closes the middle of the frame. Differs from `S04`: its deck runs long and wet to a sunlit temple under a tree, water runs over its steps, its far and fallen heads are pale and large, its near right head bears a ribbed disc with a fringe. Mend next: the disc and fringe, on the lead's word on `T-H`.
 
 ### The three largest gaps, by my own eye
 
@@ -236,6 +239,7 @@ What the notes asked: n2550, point 3: "Then the plinths and the steps of the cau
 32. After the memory cut of about 4:56 PM MT, one poll of the wait on four #45 before the brief was read whole again (4:59 to 5:00 PM MT). Nothing was written or mailed.
 34. After the memory cut of about 5:21 PM MT, one poll of the wait on the bakes before the brief was read whole again (5:22 PM MT). Nothing was written or mailed by it.
 35. After the memory cut of about 5:36 PM MT I made a commit (the recipe's stone section put back), merged main, pushed `66a24b09`, started four #46 and mailed the lead before the brief was read whole again (5:37 to 5:38 PM MT); that mail's head line said 5:38 PM where the clock stood at about 5:37 PM. Nothing was found that those steps broke.
+36. After the memory cut of about 6:22 PM MT I mailed the lead the heads' pair (6:22 PM MT) and wrote one scratch file before the brief was read whole again (6:27 to 6:29 PM MT, beside four #47, reads only). Nothing in the tree was touched.
 33. No push of `agent/hero` from 4:33 PM MT to the push that brings this file: four #45 ran until 5:03 PM MT and the head could not move under it.
 
 ### Open points, mine unless named
@@ -245,5 +249,135 @@ What the notes asked: n2550, point 3: "Then the plinths and the steps of the cau
 - `Thick vines that close the way` (kind `prop`) stays a grey stand-in; `Bed beside the causeway` and the two waters are not mine to cut as stone.
 - The fallen heads: the left tilt has no clean measure against `S04`; moss and wet are still placed as for a standing head; no root lies over them.
 - The plinths: the ring and joints are cut but read faintly in the shade; no wet. look_builder gives the plinths a row of their own (n2590); it took the pale flecks and a wet sheen (its mail of 4:53 PM MT). Plinth fronts, MEASURED by code in the rough frame: luma 30 left, 28 right; the same place in `S04` 29 and 33 (there `S04` shows the near heads' lower faces; where its own plinth front lies is UNKNOWN by code).
-- Every upright head is `T-G`'s form. The lead's three on v95 (the eye, the roots' wax, the band) stand.
+- Every upright head is `T-G`'s stone: the three others differ from it since 6:21 PM MT in their roots, their trunk (a stump) and the size of their band's break only. The disc and fringe of the near right head (`T-H`) and the far right's plain band are not carved; `T-H` is open to me "only to see what the two share" (the brief): asked of the lead at 6:22 PM MT. The far heads have no film file (they draw the preview file, n2500: "the far ones may be lighter files").
+- `head.ts` reads the fallen heads' two numbers by importing `pipeline/blender/causeway/sample/head.json` (about 113 KB of data and notes) into the site's bundle: a smaller way (the two numbers written into the table of the models) is open if the lead wants it.
+- n2590 says "the five upright heads"; `world/layout.json` has four upright heads and two fallen on the causeway (MEASURED by code). The lead's three on v95 (the eye, the roots' wax, the band) stand.
 - The cause of four #44's two reds (other folders' files, green alone, not seen again in four #45): UNKNOWN.
+
+## n2610: the fallen heads take 2, the near right head's disc and fringe (Dec 4, 6:51 PM MT on)
+
+The lead's note n2610 (Dec 4, 6:51 PM MT): the limit 8:51 PM MT; mails of 60 words with a text file attached; the order: the fallen heads' form and size in the judged view, the upright heads unlike take 2, the near right head's disc and fringe; then the stones' preview and film files, then the first head's eye. `T-H` opened to me whole for the disc and fringe.
+
+### The fallen heads, take 2 (commit `9d053f23`, data and tests alone, no bake)
+
+- `head.json`: `fallenRiseM` [1.131, 0.884] (take 1: [0.481, 0.234]); new `fallenUnderM` 0.35 and `fallenRestM` 0.05, each with its note. No point and no solid of the layout moved.
+- MEASURED by code (`measure_fallen.py`): the left stone y -1.550 to 0.807, its top at 0.77 of the way from the water (-1.20) to the far head's top (take 1: 0.52); the right y -1.551 to 0.490, 0.65 of that way (take 1: 0.40). Nearest distance to the walker's path 4.54 m (left) and 4.61 m (right), as before.
+- `checks.ts`, the lying head: its lowest point lies between the bed's top less `fallenRestM` and the water less `fallenUnderM` plus `fallenRestM`; `fallen.test.ts` shows the rule red on two more broken copies.
+- STATED: the water hides what lies under each head; nothing is drawn there.
+- Picture: `out/work/hero/mail/causeway-fallen-heads-take2-rough-beside-S04.jpg` (rough tier, 7:08 PM MT). Seen: both fallen heads stand higher out of the water beside the far heads, the left partly behind the near plinth's roots, the right a dark round boulder beside the far right head. Against `S04`: its fallen heads are pale and wider than its far heads (about 1.6 to 1.7 times, STATED by eye), the left a face in a net of roots, the right with its ribbed disc; ours are dark mossy boulders, no face reads, moss and wet lie as for a standing head.
+- Asked of the lead (7:35 PM MT): whether a fallen head may be made larger than its box of the layout (2.2 x 1.6 x 1.6 m), as a dressed shape.
+
+### What I took from `T-H` (opened whole from `references/approved/`, unmarked; STATED by eye, not measured by code)
+
+A broad round flat disc on the head, about 0.31 of the head's height and about 1.28 times the face's width, three or four grooves round its rim, a flat top with no tree on it (one thin root over it); under it a plain band; under the band a fringe of round rods, about thirteen across the face, of unlike length, hanging over brow and eyes; long-lobed ears; a broad nose and full lips. Built from it: the disc and the fringe alone. The face's heights, the ears, nose and lips stay the first sheet's (`T-G`).
+
+### Two lines read together, named
+
+n2610, point 5: "the upright heads unlike, take 2; the near right head's disc and fringe". Roots, breaks, trunks and leans differ since take 1; what reads alike is the carving. I took take 2 to be the carving and began it with the disc and fringe; named to the lead in the mail's file.
+
+### Four #48 on `4101aeb2` (the fallen heads take 2 with main): NOT green
+
+MEASURED, 7:09:12 to 7:34:20 PM MT: `TEST EXIT 1` (Test Files 1 failed | 199 passed (200); Tests 63 failed | 2080 passed | 1 expected fail | 2 skipped (2146); 1448.04 s), `TSC EXIT 0`, `BUILD EXIT 0`, `DETERMINISM EXIT 0` (PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`). The one red file is `tests/core/page.test.mjs`, not a file of this folder: its second test failed after 2.7 s with "page.evaluate: Target page, context or browser has been closed", and each later test of the file within milliseconds with "browser.newContext: Target page, context or browser has been closed". The file's browser was gone about 10 s into the run. Cause UNKNOWN. The head was not offered. The file was not run alone: the next head's four runs it again. Logs: `out/work/hero/four-logs/kept/four.48.4101aeb2.*` (not in git).
+
+### The near right head's disc and fringe, take 1 (bake `agent/hero-bake` `0de4e3ad0a5a4b5c72d4330dca2015e3a4f0d117`)
+
+- `form.py` on the bake branch: a head whose data names a flat disc ends its block at the disc's underside and bears a broad flat disc with grooves round its rim; a head whose data names a fringe has rods of unlike length hanging from the band's lower edge over the brow, their lengths from a chance stream of their own. A head with neither is untouched.
+- `head.json`: `flatDisc`, `fringe`, `variantFlatDiscEach`, `variantFringeEach`, `variantDiscKeptTriangles`, `discSeen`, each with its note. STATED from `T-H` by eye, not measured on the sheet by code.
+- The first bake of the film file stopped (MEASURED): 66,673 points of stone, not under `stonePointsUnder` 65,536. `variantDiscKeptTriangles` 95000 for this head alone; second bake: 63,469 points of stone, the film file 8,780,348 bytes (before 9,054,504), preview 5,141,320, rough 1,940,984. The cap is 10,485,760; `head-wrapped-in-roots.glb` stands unchanged at 9,334,132.
+- The two far heads were not baked again: their files, records and data stand as `1c1676562eebd8630478111fe209fd3d7a19e620` made them (MEASURED: their data files written by `variants.py` after the change differ from those before only by the new numbers, all off). That the newer script would bake them to the same shape is STATED from its code.
+- `checks.ts`: `wideAt` and `discFaults`; `others.test.ts`: "the flat disc" with three broken copies, each red (MEASURED in the folder's run: 103 of 103).
+- Picture: `out/work/hero/mail/causeway-near-right-head-disc-and-fringe-take1-rough-beside-S04.jpg` (rough tier, 7:46 PM MT). Seen: the near right head at the frame's right edge now ends in a dark flat cap with faint grooves, a little broader than the face; under the band a short dark scalloped edge where the rods hang. Against `S04`: its disc is pale, deeply ribbed and far broader than the face, and its fringe is a row of long pale rods down to the eyes; ours is dark, mossy, hardly broader than the block (0.08 m past the box a side: the fit rule of 0.12 m holds it), the rods short, thin and in the band's shade; a stump of trunk still stands on the disc where `T-H` and `S04` show none.
+- A dark oval on the disc's front in the bake's own working look (Blender, plain light): cause UNKNOWN, not looked into yet.
+- A stale line found and put right in `RECIPE.md`, The other heads: it said the fallen heads "have no built form yet", against the section on the fallen heads that follows it.
+
+### The three largest gaps in the causeway's judged view beside `S04` (my eye, rough tier)
+
+1. The fallen heads: small dark mossy boulders, where `S04`'s are pale, broader than its far heads, with a face in roots (left) and a ribbed disc (right). Held by the layout's box (2.2 x 1.6 x 1.6 m); asked of the lead.
+2. The near right head's disc and fringe: dark, narrow and faint beside `S04`'s broad pale ribbed disc and long rods (above).
+3. All stone reads dark olive and mossy, where `S04`'s heads and paving are pale grey with lichen; the stones have rough files alone, so the preview and film tiers still draw the rough ones.
+
+What I mend next, in the lead's order of n2610: the disc broader and its grooves deeper, the rods longer and thicker, no stump on the disc; then the stones' preview and film files; then the first head's eye.
+
+### Slips
+
+- Slip 37 (7:12 PM MT): after a memory cut two reads and one edit of `form.py` in the bake worktree came before `BRIEF.md` was read again; read whole 7:12 to 7:14 PM MT.
+- Slip 38 (7:34 to 7:36 PM MT): after the next memory cut the bake branch's commit and push, the two scripts that wrote the numbers and the test, the bakes' start and the mail of 7:35 PM MT came before `BRIEF.md` was read again; read whole at 7:36 PM MT. That mail's body was about 62 words, 2 over the 60.
+- Beside four #48 on the machine, by my log: light reads from about 7:10 PM MT and the three commands of slip 37; no Blender, no build, no still.
+
+### Open points
+
+- Four #48's red (above): another folder's file, cause UNKNOWN.
+- "The upright heads unlike, take 2" read as the carving (above).
+- The fallen heads' size against the layout's box: asked.
+- The stones: rough files alone. The plinths wait for the look's row of their own. The far right head's plain band is not carved. The far heads have no film file.
+- `head.ts` brings `head.json` into the bundle.
+- The lead's three on v95 (the eye, the roots' wax, the band) stand open.
+
+## n2620: the fallen heads take 3, a standing head's size (Dec 4, 7:54 PM MT on)
+
+The lead's note n2620: a fallen head is the same carving as a standing one, lying, about 2.5 m long, as a dressed shape larger than its box; the left a face in a net of roots, the right bearing its ribbed disc, both pale; moss and wet by the lying pose. Bake branch `agent/hero-bake` at `2bf8b8d133fd16b7add0c3eca3f9bd488d22aa74`.
+
+### What was built
+
+- Size (MEASURED from the records): the left head 2.522 m tall, 1.746 m wide and deep; the right 2.444 m, 1.692 m. That is the sample head's box of the layout times `fallenSizeShare` (0.97, 0.94). Before: 2.2 x 1.6 x 1.6 m, the fallen head's own box.
+- The right head bears the flat disc and 13 rods. The left has no net of roots: the bake's footing lays roots over a plinth, not over a head that lies. NOT DONE.
+- Moss and wet by the pose: moss on what faces up as the head lies, wet rising from the water (`lyingUp`, `fallenMoss`). "Pale" is met only by less moss; the stone's colour is the look's.
+- Bytes (MEASURED): left preview 2,307,860, left rough 759,184, right preview 2,251,424, right rough 796,904; height sheets 1,401,910, 488,153, 1,393,083, 509,842. All far under 10,485,760. No film file: the film tier draws the preview file.
+
+### The place: a reading of mine, named plainly
+
+Laid over the middle of its box, a head of this size meets the box of the far head and of its plinth on its side (MEASURED, least gap 0.000 m). n2620 lets the shape stand out of its box "wherever it meets no path, step, plinth or other thing's box". So the middle of the head's height no longer stands over the middle of its box: it stands off it by `fallenOutM` (x) and `fallenAlongM` (z). The layout's box is unmoved and the walk reads it as before.
+
+Which place: `measure_fallen.py` tries every place within `fallenReachM` (1.2 m) of the box's middle, in steps of 0.1 m, that keeps 0.1 m from every other thing's box and 3.0 m from the path's line, and takes the one of which the judged picture's camera sees most of the stone over the water. A sight line counts as hidden when it passes through another thing's box. My first try went straight outward (0.95 m left, 0.75 m right): there the camera sees 0.21 and 0.19 of the stone, the near heads hide the rest. The places set: 0.6 m toward the way and 0.9 m along z (left, 0.75 seen); 0.8 m toward the way and 0.8 m along z (right, 0.85 seen). The cost: from that camera each fallen head now stands in front of the lower part of the far head behind it. `S04` has them outside the far heads, clear of them: the layout's boxes and the near heads' boxes leave no such place within 1.2 m.
+
+The rise keeps take 2's rule (the lowest point 0.35 m under the water's top), not the bed: on the bed the tops would stand at y 0.438 (left) and 0.107 (right).
+
+### The measures asked for (MEASURED by `measure_fallen.py`, every point of each file)
+
+Left:
+-  rough: it is set to -0.6 m outward and 0.9 m along z, where the camera sees 0.75 of it
+-  rough: the stone (1.746 x 2.522 x 1.746 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.256 m along the box's length, 1.686 m along its height, 0.687 m along its depth; boxes of other things it meets: none; the three nearest: Far left head (wrapped in roots) 0.135 m; Plinth of the far left head 0.148 m; Causeway deck (paved way) 2.381 m
+-  rough: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x -0.9, y 0.0, z 7.282 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.881 m off seen from above, and 3.490 m from his eyes through the air
+-  rough: with the rise of 1.287 m the stone stands from y -1.551 to 1.086; its nearest point to the line of the walker's path lies 3.781 m from it, seen from above, and 2.381 m from the edge of the floor he walks there
+-  preview: it is set to -0.6 m outward and 0.9 m along z, where the camera sees 0.75 of it
+-  preview: the stone (1.746 x 2.522 x 1.746 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.257 m along the box's length, 1.685 m along its height, 0.685 m along its depth; boxes of other things it meets: none; the three nearest: Far left head (wrapped in roots) 0.134 m; Plinth of the far left head 0.148 m; Causeway deck (paved way) 2.382 m
+-  preview: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x -0.9, y 0.0, z 7.265 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.882 m off seen from above, and 3.490 m from his eyes through the air
+-  preview: with the rise of 1.287 m the stone stands from y -1.549 to 1.085; its nearest point to the line of the walker's path lies 3.782 m from it, seen from above, and 2.382 m from the edge of the floor he walks there
+
+Right:
+-  rough: it is set to -0.8 m outward and 0.8 m along z, where the camera sees 0.85 of it
+-  rough: the stone (1.692 x 2.444 x 1.692 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.348 m along the box's length, 1.357 m along its height, 0.426 m along its depth; boxes of other things it meets: none; the three nearest: Plinth of the far right head 0.149 m; Far right head (plain, brow band) 0.178 m; Causeway deck (paved way) 2.244 m
+-  rough: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x 0.9, y 0.0, z 7.468 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.744 m off seen from above, and 3.230 m from his eyes through the air
+-  rough: with the rise of 0.957 m the stone stands from y -1.550 to 0.757; its nearest point to the line of the walker's path lies 3.644 m from it, seen from above, and 2.244 m from the edge of the floor he walks there
+-  preview: it is set to -0.8 m outward and 0.8 m along z, where the camera sees 0.85 of it
+-  preview: the stone (1.692 x 2.444 x 1.692 m, its box [2.2, 1.6, 1.6]) stands out of its box by 1.348 m along the box's length, 1.357 m along its height, 0.426 m along its depth; boxes of other things it meets: none; the three nearest: Plinth of the far right head 0.143 m; Far right head (plain, brow band) 0.183 m; Causeway deck (paved way) 2.243 m
+-  preview: the nearest place the walker can stand to it: on 'Causeway deck (paved way)' at x 0.9, y 0.0, z 7.472 (the middle of his body, half his width inside the floor's edge and its kerb); from there the stone is 2.743 m off seen from above, and 3.231 m from his eyes through the air
+-  preview: with the rise of 0.957 m the stone stands from y -1.549 to 0.757; its nearest point to the line of the walker's path lies 3.643 m from it, seen from above, and 2.243 m from the edge of the floor he walks there
+
+### Tests
+
+`fallen.test.ts` (MEASURED: the folder 68 of 68, `tsc` clean, `npm run parts -- --check` clean): the record's size is the sample box times the share; the place is the data's; the laid stone meets no other thing's box and stands out of its own. Broken copies, each red: the share times 0.7; a record taller than the data; `outXM` 0; `outZM` 0; the head left over the middle of its box (meets the far head or its plinth); the head set on the far plinth of its side.
+
+### Picture
+
+`out/work/hero/mail/causeway-fallen-heads-take3-rough-beside-S04.jpg` (rough tier, the judged view left, `S04` right, unmarked).
+
+Seen: left of the grey slab and right of it, a dark rounded mass lies in the water in front of each far head, about as wide as that head and reaching to its brow; the far heads' crowns show over them. No face and no disc can be read on them at this size and in this shade.
+
+The three largest gaps beside `S04`:
+1. The fallen heads read as dark boulders: `S04`'s are pale, lit from behind, the left's face and net of roots and the right's ribbed disc plain to see. Ours show no carving at this distance at the rough tier, and stand in front of the far heads, not outside them.
+2. The left head has no roots at all.
+3. All stone is dark olive where `S04`'s is pale grey; the vines are a grey slab (scenes_far_builder's).
+
+What I mend next: the fallen heads turned so that face and disc look toward the judged camera (a number of the pose, `fallenTurnDeg`), then roots over the left one; then the upright heads unlike, take 2; then the disc and fringe, take 2. The risers' row `causeway-riser-stone` (look_builder's mail of 8:37 PM MT) is on `agent/look` alone, not on `main`: I lay it on the risers and side walls once a batch brings it, or on the lead's word sooner.
+
+### Slips
+
+- Slip 39 (8:20 to 8:22 PM MT): after a memory cut six reads and one edit of two bake scripts came before `BRIEF.md` was read again; read whole 8:22 to 8:24 PM MT.
+- Slip 40 (8:29 to 8:31 PM MT): after the next cut four steps (the outward number and its code, the folder's tests, the fallen rows of `parts.json`, a build and a still) came before the read; read whole 8:31 PM MT. Nothing in it reads against those steps.
+- A stale note inside the records of the fallen heads ("its height the long side of the layout's box"): the bake's script writes it; mended with the next bake.
+
+### Open points
+
+- ASK: the place. Seen in front of the far heads (as set), or straight outward where the near heads hide four fifths of each?
+- The carried ones stand: disc take 2 and the dark oval (UNKNOWN), upright heads unlike take 2, stones rough-only, plinths wait for the look's row, the far right's plain band, no film file for far and fallen heads, `head.ts` brings `head.json` into the bundle, the lead's three on v95.
