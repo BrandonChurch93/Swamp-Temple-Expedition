@@ -1,6 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:33 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:00 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:00 AM MT, Dec 5: `1fc3e512` is green by its four (the spider's legs, take 3, on the rig)
+
+**The four, alone on `1fc3e512`**, 7:33:15 to 7:59:53 AM MT, MEASURED: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0, "built in 4.12s"; `npm test` exit 0, "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1531.65s"; `npm run determinism` exit 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `tests/tools/determinism.test.mjs` took 201.5 s as a file in this run. The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`. Named to the lead and to tools_builder at 8:00 AM MT; the head holds `e84230bd`.
+
+**Next** (n2940, point 5; limit 8:50 AM MT): a working take of the fore body on the bake's tree (taller and wider, its fur nearer the eyes, shorter jaws, the fangs and the eyes dark by the tone), as clay beside T-E; it goes onto no rig inside this limit.
 
 ## 7:33 AM MT, Dec 5: the spider's legs, take 3, on the rig (`1fc3e512`; its four run now, not ended)
 
