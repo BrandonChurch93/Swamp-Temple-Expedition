@@ -262,9 +262,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 3540,
-   "bytes": 179772,
-   "sha256": "e89c6d42268573b914b8917c311cbe60ec447dc71f12d41b41baa807d382adf4"
+   "triangles": 3432,
+   "bytes": 174980,
+   "sha256": "6eaf97efcc58d43063e0bcfd648e929a9c62a43abfe39dab5f084f668176f842"
   },
   {
    "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
@@ -272,9 +272,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 2871,
-   "bytes": 148992,
-   "sha256": "9e64cad0db323a51a796063fef310b2c4ab0b6b11dec11c43f0ccc94b9bb3138"
+   "triangles": 2755,
+   "bytes": 143480,
+   "sha256": "d0c799e36e1954382e03691eca57e07f22e52cb14116a5ae46587257aef2341a"
   },
   {
    "part": "roots.roots-hanging-from-the-vault-before-the-webs",
@@ -520,7 +520,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 198398,
+ "triangles": 198174,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -767,14 +767,14 @@
    "name": "Roots from the vault to the floor before the webs, left",
    "at": "Left wall",
    "min": [
-    -2.2839,
-    0.0046,
-    -26.516
+    -2.2415,
+    0.0043,
+    -26.5787
    ],
    "max": [
-    -0.9815,
-    5.7219,
-    -24.5505
+    -1.1134,
+    4.8981,
+    -24.4547
    ]
   },
   {
@@ -782,14 +782,14 @@
    "name": "Roots from the vault to the floor before the webs, right",
    "at": "Right wall, lower",
    "min": [
-    0.9546,
-    0.0043,
-    -26.5862
+    1.0743,
+    0.0038,
+    -26.6586
    ],
    "max": [
-    2.3153,
-    5.722,
-    -24.6596
+    2.2301,
+    5.7214,
+    -24.5334
    ]
   },
   {
@@ -1016,13 +1016,13 @@
    "roots": 33,
    "notMade": 0,
    "leastOverFloorM": 0.005,
-   "longestM": 5.652
+   "longestM": 4.825
   },
   "vaultRoots:Roots from the vault to the floor before the webs, right": {
    "roots": 29,
    "notMade": 0,
    "leastOverFloorM": 0.004,
-   "longestM": 5.656
+   "longestM": 5.651
   },
   "mushrooms": {
    "mushrooms": 11,
