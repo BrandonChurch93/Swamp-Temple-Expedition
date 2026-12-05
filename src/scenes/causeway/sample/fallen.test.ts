@@ -164,7 +164,9 @@ describe('the fallen heads of the causeway: their places', () => {
 
   it('hands in every fallen head once, after the upright heads, no two at one place', () => {
     const heads = builtHeads(sources);
-    expect(heads.slice(-names.length).map((h) => h.part)).toEqual(names.map((name) => partOf(UNIT, name)));
+    // the stone floors and walls of the table come last, after the fallen heads (./stone.test.ts)
+    const after = Object.keys(headTable.stones ?? {}).length;
+    expect(heads.slice(heads.length - after - names.length, heads.length - after).map((h) => h.part)).toEqual(names.map((name) => partOf(UNIT, name)));
     expect(new Set(heads.map((h) => h.part)).size).toBe(heads.length);
     expect(new Set(heads.map((h) => h.pose.p.join(' '))).size).toBe(heads.length);
   });

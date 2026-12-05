@@ -21,6 +21,8 @@ export interface HeadRecord {
   lying?: { tall: number; wide: number; deep: number };
   /** A plinth's alone: its own width, height and depth in metres, those of its box of the layout. */
   plinth?: { wide: number; tall: number; deep: number };
+  /** A stone floor's or wall's alone: its own width, height and depth in metres, those of its box of the layout. */
+  stone?: { wide: number; tall: number; deep: number };
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
@@ -41,6 +43,12 @@ export const headTable = table as unknown as {
    * on. Each file holds courses of cut stone inside the layout's box, the stone alone; `plinth` sets it at the box's foot.
    */
   plinths?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The stone floors and walls of the causeway (the lead's notes n2550 and n2570, Dec 4, 2026): the steps of the
+   * flight, the paved way, the kerbs, the side walls and the wings of the platform that have a built form. Each
+   * file holds cut stone inside the layout's box, the stone alone; `stone` sets it at the box's foot.
+   */
+  stones?: Record<string, { tiers: Record<string, HeadRecord> }>;
 };
 
 /** What the config holds of the sample head. */
@@ -221,8 +229,38 @@ export function plinth(sources: WalkSources, name: string, tier?: string): Built
 }
 
 /**
- * Every head of the causeway that has a built form, the sample head first, then the plinths that have one, the
- * fallen heads last: what the causeway's drawing hands in.
+ * What the config says of the unit's kinds of things (`units.<unit>.build.kinds`, `noFloor`): the kinds it counts
+ * among the unit's floors and solids, and the things it names as no floor. The stone floors and walls are told by them.
+ */
+export function stoneKeys(sources: WalkSources): { kinds: string[]; floors: string[]; noFloor: string[] } {
+  const build = (sources.config.units as unknown as Record<string, { build?: { kinds?: { floors?: string[]; solids?: string[] }; noFloor?: string[] } }>)[UNIT]?.build;
+  if (!build?.kinds?.floors || !build.kinds.solids) return fail(`the config has no units.${UNIT}.build.kinds.floors or no units.${UNIT}.build.kinds.solids.`);
+  return { kinds: [...build.kinds.floors, ...build.kinds.solids], floors: [...build.kinds.floors], noFloor: build.noFloor ?? [] };
+}
+
+/** The stone floors and walls that have a built form: the things of the layout the table names under `stones`, in the table's order. */
+export function stoneSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.stones ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for a stone floor or wall at a tier; left out, the heaviest tier's. */
+export function stoneRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.stones?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the stone floor or wall "${name}" for the tier "${tier}".`);
+}
+
+/**
+ * A stone floor or wall as a thing to draw: the middle of its foot on the middle of the foot of its own box of
+ * the layout, turned as the layout turns it, never scaled. The walker's floor stays the layout's: this is what is drawn.
+ */
+export function stone(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => stoneRecord(sources, name, t), tier);
+}
+
+/**
+ * Every thing of the causeway that has a built form, the sample head first, then the other upright heads, the
+ * plinths, the fallen heads, and the stone floors and walls last: what the causeway's drawing hands in.
  */
 export function builtHeads(sources: WalkSources, tier?: string): BuiltModel[] {
   return [
@@ -230,6 +268,7 @@ export function builtHeads(sources: WalkSources, tier?: string): BuiltModel[] {
     ...otherHeadSolids(sources).map((solid) => otherHead(sources, solid.name, tier)),
     ...plinthSolids(sources).map((solid) => plinth(sources, solid.name, tier)),
     ...fallenHeadSolids(sources).map((solid) => fallenHead(sources, solid.name, tier)),
+    ...stoneSolids(sources).map((solid) => stone(sources, solid.name, tier)),
   ];
 }
 
@@ -240,6 +279,8 @@ function recordOfPart(sources: WalkSources, part: string, tier: string): HeadRec
   if (lies) return fallenHeadRecord(sources, lies.name, tier);
   const bears = plinthSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
   if (bears) return plinthRecord(sources, bears.name, tier);
+  const paves = stoneSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  if (paves) return stoneRecord(sources, paves.name, tier);
   return other ? otherHeadRecord(sources, other.name, tier) : headRecord(sources, tier);
 }
 

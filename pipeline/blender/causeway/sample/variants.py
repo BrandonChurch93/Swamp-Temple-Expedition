@@ -11,7 +11,9 @@ Run from the root of the repo: python3 pipeline/blender/causeway/sample/variants
 It prints, for each head, the file it wrote and the head's name in the layout, a tab between them, and
 `lying` after a third tab for a fallen head. A thing an upright head stands on is its plinth: it gets a data
 file too, marked `plinth` (the bake makes courses of cut stone inside its box, by --plinth), and `plinth`
-after the third tab.
+after the third tab. A stone floor or wall of the area (a step, the paved way, a kerb, a side wall, a wing of
+the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
+--stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
 Imports nothing of Blender."""
 import copy
 import hashlib
@@ -50,6 +52,18 @@ def bearing(config, layout, unit):
     near = lambda a, b: abs(a - b) < 1e-9
     return [s for s in area["solids"] if s["kind"] != kind and "size" in s and any(
         near(s["centre"][0], h["centre"][0]) and near(s["centre"][2], h["centre"][2]) and near(s["centre"][1] + s["size"][1] / 2, h["centre"][1] - h["size"][1] / 2) for h in heads)]
+
+
+def stones(config, layout, unit):
+    """The stone floors and walls: the things of the unit's area of a kind the config counts among the unit's
+    floors or solids (units.<unit>.build.kinds) that are not of the sample head's kind, bear no head and are
+    not named by the config as no floor (noFloor: the bed), in the layout's order."""
+    build = config["units"][unit]["build"]
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    kind = [s["kind"] for s in area["solids"] if s["name"] == build["sampleHead"]["solid"]][0]
+    kinds = build["kinds"]["floors"] + build["kinds"]["solids"]
+    bears = [s["name"] for s in bearing(config, layout, unit)]
+    return [s for s in area["solids"] if "size" in s and s["kind"] in kinds and s["kind"] != kind and s["name"] not in bears and s["name"] not in build.get("noFloor", [])]
 
 
 def variant(data, seed, name):
@@ -128,6 +142,17 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"] + "\tplinth")
+    for s in stones(config, layout, unit):
+        d, said = variant(data, config["seed"], s["name"])
+        for of in (d, said):
+            of.pop("lean", None)  # a floor or a wall stands in its box: nothing leans
+        d["stone"] = said["stone"] = True
+        floors = config["units"][unit]["build"]["kinds"]["floors"]  # a floor wears the paving's stone, a wall the kerb's
+        d["materials"] = dict(d["materials"], stone=d["materials"]["paving" if s["kind"] in floors else "kerb"])
+        path = os.path.join(out, slug(s["name"]) + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print(path + "\t" + s["name"] + "\tstone")
 
 
 if __name__ == "__main__":

@@ -173,6 +173,8 @@ export interface ModelLimits {
   stoneAlone?: boolean;
   /** True for a plinth: a block with no face, so no nose is looked for, and its skin faces away from its own middle. */
   noFace?: boolean;
+  /** True for a stone floor or wall: a slab far longer than tall, so its skin is held to face away from the face of its own box that lies nearest, not from its middle. */
+  slab?: boolean;
 }
 
 /** A plan in the world: from and to along x and along z, in metres. */
@@ -319,7 +321,17 @@ export function modelFaults(bytes: Uint8Array, sha256: string, record: ModelReco
       if (stone) {
         // its skin faces outward: a normal points away from the upright line through the middle
         let outward = 0;
-        for (let i = 0; i < pos.length; i += 1) if (pos[i][0] * nor[i][0] + pos[i][2] * nor[i][2] + (limits.noFace ? (pos[i][1] - size[1] / 2) * nor[i][1] : 0) > 0) outward += 1;
+        for (let i = 0; i < pos.length; i += 1) {
+          if (limits.slab) {
+            // a slab: the face of the box nearest the point says which way is out (a top's small slopes lean every way over a long floor)
+            let best = Infinity; let dot = 0;
+            for (const k of [0, 1, 2]) {
+              if (pos[i][k] - lo[k] < best) { best = pos[i][k] - lo[k]; dot = -nor[i][k]; }
+              if (hi[k] - pos[i][k] < best) { best = hi[k] - pos[i][k]; dot = nor[i][k]; }
+            }
+            if (dot > 0) outward += 1;
+          } else if (pos[i][0] * nor[i][0] + pos[i][2] * nor[i][2] + (limits.noFace ? (pos[i][1] - size[1] / 2) * nor[i][1] : 0) > 0) outward += 1;
+        }
         if (outward < 0.8 * pos.length) faults.push(`only ${outward} of ${pos.length} normals of the stone point outward.`);
         // glTF's +z is its front: the point furthest to +z is the nose, in the middle, between its underside and the brow
         const tip = pos.reduce((a, b) => (b[2] > a[2] ? b : a));
@@ -817,6 +829,7 @@ export function othersFaults(
 /** One record of a plinth: the stone alone, its foot at the origin, with the box's own measures as the bake wrote them. */
 export interface PlinthRecord extends TierRecord {
   plinth?: { wide: number; tall: number; deep: number };
+  stone?: { wide: number; tall: number; deep: number };
   variant?: { head: string; seedAdd: number };
 }
 
@@ -843,11 +856,13 @@ export function plinthFaults(
   keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
   tiers: readonly string[],
   full: string,
+  dueGiven?: readonly LayoutSolid[],
+  as: BlockWords = PLINTH_WORDS,
 ): string[] {
   const faults: string[] = [];
   if (!solids.some((s) => s.name === keys.solid)) return [`the layout has no thing "${keys.solid}".`];
-  const due = plinthsDue(solids, keys.solid);
-  for (const s of due) if (!Object.hasOwn(plinths, s.name)) faults.push(`"${s.name}" bears a head in the layout and has no built form in the table.`);
+  const due = dueGiven ?? plinthsDue(solids, keys.solid);
+  for (const s of due) if (!Object.hasOwn(plinths, s.name)) faults.push(`"${s.name}" ${as.due} and has no built form in the table.`);
   const weight = (tier: string): number => (tier === full ? Infinity : keys.triangles[tier]);
   const heavyFirst = [...tiers].sort((a, b) => weight(b) - weight(a));
   const seen = { file: new Map<string, string>(), sha: new Map<string, string>() };
@@ -858,7 +873,7 @@ export function plinthFaults(
   };
   for (const [name, entry] of Object.entries(plinths)) {
     const solid = due.find((s) => s.name === name);
-    if (!solid) { faults.push(`"${name}" has a built form among the plinths and bears no head in the layout.`); continue; }
+    if (!solid) { faults.push(`"${name}" has a built form among the ${as.table} and ${as.notDue}.`); continue; }
     const size = solid.size ?? [0, 0, 0];
     let lightest = -1;
     for (const tier of heavyFirst) {
@@ -875,9 +890,9 @@ export function plinthFaults(
       if (r.mapSize !== keys.mapSide[r.tier]) faults.push(`the maps of "${name}" under "${tier}" are ${r.mapSize} px a side, the config has ${keys.mapSide[r.tier]} for "${r.tier}".`);
       once(seen.file, r.file, name, 'file');
       once(seen.sha, r.sha256, name, 'sha256');
-      const b = r.plinth;
-      if (!b) { faults.push(`the record of "${name}" under "${tier}" does not say that it is a plinth.`); continue; }
-      if (Math.abs(b.wide - size[0]) > 1e-9 || Math.abs(b.tall - size[1]) > 1e-9 || Math.abs(b.deep - size[2]) > 1e-9) faults.push(`the plinth of "${name}" under "${tier}" is ${b.wide} by ${b.tall} by ${b.deep} m, its box ${size[0]} by ${size[1]} by ${size[2]} m.`);
+      const b = as.box(r);
+      if (!b) { faults.push(`the record of "${name}" under "${tier}" does not say that it is a ${as.one}.`); continue; }
+      if (Math.abs(b.wide - size[0]) > 1e-9 || Math.abs(b.tall - size[1]) > 1e-9 || Math.abs(b.deep - size[2]) > 1e-9) faults.push(`the ${as.one} of "${name}" under "${tier}" is ${b.wide} by ${b.tall} by ${b.deep} m, its box ${size[0]} by ${size[1]} by ${size[2]} m.`);
       if (r.variant && r.variant.head !== name) faults.push(`the draws of the record of "${name}" under "${tier}" are those of "${r.variant.head}".`);
     }
     for (const tier of Object.keys(entry.tiers)) if (!tiers.includes(tier)) faults.push(`"${name}" has a record under "${tier}", which is no tier of the config.`);
@@ -892,7 +907,7 @@ export function plinthFaults(
  * than `outM` (a plinth is cut inside its box: the head's roots lie on that box), and reaches each face of it
  * within `fillM`.
  */
-export function standingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, outM: number, fillM: number): string[] {
+export function standingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, file: string, stone: string, outM: number, fillM: number, one = 'plinth'): string[] {
   const faults: string[] = [];
   const size = solid.size ?? [0, 0, 0];
   if (thing.is !== 'model' || thing.standIn !== false) faults.push('the thing is not a built model.');
@@ -900,7 +915,7 @@ export function standingFaults(thing: BuiltModel, bytes: Uint8Array, solid: Layo
   if (thing.file !== file) faults.push('the thing does not name the file of the record.');
   const q = thing.pose.q;
   if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
-  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push('the plinth does not stand upright.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push(`the ${one} does not stand upright.`);
   let glb: Glb;
   try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
   const half = (-(solid.turn_y_deg ?? 0) * Math.PI) / 360;
@@ -921,8 +936,45 @@ export function standingFaults(thing: BuiltModel, bytes: Uint8Array, solid: Layo
   }
   if (meshes === 0) return [...faults, `the file has no mesh of the material "${stone}".`];
   for (const k of [0, 1, 2]) {
-    if (min[k] < -size[k] / 2 - outM || max[k] > size[k] / 2 + outM) faults.push(`the plinth's stone stands out of the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
-    if (min[k] > -size[k] / 2 + fillM || max[k] < size[k] / 2 - fillM) faults.push(`the plinth's stone does not fill the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+    if (min[k] < -size[k] / 2 - outM || max[k] > size[k] / 2 + outM) faults.push(`the ${one}'s stone stands out of the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
+    if (min[k] > -size[k] / 2 + fillM || max[k] < size[k] / 2 - fillM) faults.push(`the ${one}'s stone does not fill the layout's box along its ${'xyz'[k]}: ${min[k].toFixed(3)} to ${max[k].toFixed(3)} m about its middle.`);
   }
   return faults;
+}
+/** The words a table of blocks of cut stone is checked in: the plinths, or the stone floors and walls. */
+export interface BlockWords {
+  table: string; one: string; due: string; notDue: string;
+  box: (r: PlinthRecord) => { wide: number; tall: number; deep: number } | undefined;
+}
+const PLINTH_WORDS: BlockWords = { table: 'plinths', one: 'plinth', due: 'bears a head in the layout', notDue: 'bears no head in the layout', box: (r) => r.plinth };
+const STONE_WORDS: BlockWords = { table: 'stone floors and walls', one: 'stone floor or wall', due: 'is a stone floor or wall of the layout', notDue: 'is no stone floor or wall of the layout', box: (r) => r.stone };
+
+/**
+ * The stone floors and walls of an area (the lead's notes n2550 and n2570, Dec 4, 2026: the steps, the paved way
+ * and the wings out of their grey boxes): its things of a kind the config counts among the unit's floors or
+ * solids, that are not of the sample head's kind, bear no head, and are not named by the config as no floor.
+ */
+export function stonesDue(solids: readonly LayoutSolid[], sampleName: string, kinds: readonly string[], noFloor: readonly string[]): LayoutSolid[] {
+  const sample = solids.find((s) => s.name === sampleName);
+  if (!sample) return [];
+  const bears = new Set(plinthsDue(solids, sampleName).map((s) => s.name));
+  return solids.filter((s) => s.size !== undefined && kinds.includes(s.kind) && s.kind !== sample.kind && !bears.has(s.name) && !noFloor.includes(s.name));
+}
+
+/**
+ * What is wrong with the stone floors and walls of the table of the made models (`stones`, by the thing's name
+ * in the layout) against the layout and the config: as `plinthFaults` holds the plinths, with the stone floors
+ * and walls as the things that are due. A thing that is due and has no entry is named too: the test beside the
+ * scene's code holds each such thing to its row of the parts register, where it still reads a stand-in.
+ */
+export function stoneFaults(
+  stones: Record<string, { tiers: Record<string, PlinthRecord | undefined> }>,
+  solids: readonly LayoutSolid[],
+  keys: { solid: string; triangles: Record<string, number>; mapSide: Record<string, number> },
+  tiers: readonly string[],
+  full: string,
+  kinds: readonly string[],
+  noFloor: readonly string[],
+): string[] {
+  return plinthFaults(stones, solids, keys, tiers, full, stonesDue(solids, keys.solid, kinds, noFloor), STONE_WORDS);
 }

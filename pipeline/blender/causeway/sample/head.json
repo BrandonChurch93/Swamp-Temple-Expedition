@@ -1932,6 +1932,68 @@
   "plinthOutM": {
    "v": 0.01,
    "note": "Starting number. The plinths. How far a plinth's stone may stand outside the layout's box of the plinth, in metres (the test beside the scene's code): next to nothing, since the head's roots lie on that box."
+  },
+  "stoneCellsMost": {
+   "v": 8000000,
+   "note": "Starting number. The stone floors and walls of the causeway (stone.py; the lead's notes n2550 and n2570 of Dec 4, 2026: the steps, the paved way and the wings out of their grey boxes). A count: the most cells the field of one thing holds; a large box gets a coarser cell than voxelFineM so that it stays under it."
+  },
+  "stoneEdgeRoundM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres."
+  },
+  "stoneCourseM": {
+   "v": 0.4,
+   "note": "Starting number. The stone floors and walls. The height of one course of blocks on the upright faces, in metres, counted down from the top; the top course is the slabs of the top."
+  },
+  "stoneSlabM": {
+   "v": [
+    0.55,
+    1.1
+   ],
+   "note": "Starting number. The stone floors and walls. Between which lengths a slab of the top is, in metres, by the seed: the rows across the longer side, and the slabs of each row."
+  },
+  "stoneBlockM": {
+   "v": [
+    0.6,
+    1.2
+   ],
+   "note": "Starting number. The stone floors and walls. Between which lengths a block of a course under the top one is, in metres, by the seed."
+  },
+  "stoneJointWidthM": {
+   "v": 0.03,
+   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine."
+  },
+  "stoneJointCells": {
+   "v": 2.2,
+   "note": "Starting number. The stone floors and walls. A count: a joint is at least this many cells of the field wide, so that a coarse field of a large thing still holds it; its depth and the softness of its edge grow with its width."
+  },
+  "stoneJointDepthM": {
+   "v": 0.03,
+   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres."
+  },
+  "stoneSlabDropM": {
+   "v": 0.012,
+   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed."
+  },
+  "stoneTreadWornM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. How deep the top of a floor of the walk is worn hollow where feet went, at the middle of its width, in metres."
+  },
+  "stoneTreadShare": {
+   "v": 0.3,
+   "note": "Starting number. The stone floors and walls. How wide the worn hollow is, as a part of the thing's width."
+  },
+  "stoneChipsAMetre": {
+   "v": 1.0,
+   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM)."
+  },
+  "stoneKeptShare": {
+   "v": 0.3,
+   "note": "Starting number. The stone floors and walls. The triangles of one thing's stone as a part of a head's stone at the same tier."
+  },
+  "stoneOutM": {
+   "v": 0.01,
+   "note": "Starting number. The stone floors and walls. How far a thing's stone may stand outside the layout's box of the thing, in metres (the test beside the scene's code): it is cut inside its box."
   }
  },
  "sheet": {
@@ -2150,7 +2212,11 @@
   "roots": "pale-root-bark-of-the-temple-tree",
   "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks.",
   "plant": "fern",
-  "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern)."
+  "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern).",
+  "paving": "causeway-paving",
+  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the steps, the paved way, the wings of the heads' platform (stone.py).",
+  "kerb": "mossy-kerb-stone",
+  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs and the flight's side walls (stone.py)."
  },
  "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's.",
  "attributes": {
