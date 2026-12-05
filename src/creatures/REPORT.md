@@ -1,6 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:45 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:56 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 3:56 AM MT, Dec 5: the spider's legs toward its sheet, two takes, the second laid on a head of its own; the alligator's head begun; slip 100
+
+**The lead's note n2930** (3:36 AM MT, Dec 5): the record of the thinner file stands as it is and no key is added; the coat stays whole at the film tier and the rough tier keeps the thinner coat, neither cheaper way taken; `45b183b9` goes into batch 38; next the spider's legs toward its sheet, then the alligator's head and snout beside its sheet; the limit is 5:40 AM MT.
+
+**The legs, take 1** (bake `a6c560fc`, a working take, not on the rig; mailed at 3:44 AM MT with two pairs). Each leg thinner (`radiusThick` 1.35 for 1.6), the lower part and the foot's part thinner toward a small blunt foot, the bristles shorter (`longRadii` 0.7 for 0.9, `longThick01` 0.24 for 0.36). MEASURED: 28,610 hairs, 96,542 triangles, 10,315,368 bytes, lowest point 0.006 m under the floor. Seen beside T-E: slender legs that taper; the sheet's legs are stouter, with a heavy thigh.
+
+**The legs, take 2** (bake `b4d5fc32`; laid on `7d52c4b9`). `radiusThick` 1.6 again with the taper kept, so that the thigh is the heavy part and the leg thins from it to a small foot, and the lower part bowed (`shinBow01` 0.12 for 0.05). The bones, the joints and the leg lengths of the config stand where they stood; the body, the feelers and the fangs are as on `45b183b9`. MEASURED: 28,507 hairs, 96,233 triangles, 119,945 points in the file, 10,281,408 bytes (under the config's `repo.hostedFileMaxMb`), sha256 `4951a996469e385404a055637aa9ff812e4cafa25d005a50e0202b1f72fdcab4`, lowest point 0.007 m under the floor; the thinner file 8,007 hairs, 34,733 triangles, 3,102,996 bytes, sha256 `70139e6f11600c186afc33530d8032524cc52328cfe3b697b2966fe6f69b4b05`. A take between the two (`radiusThick` 1.45) read thinner than the sheet's legs and was dropped.
+
+**The head `7d52c4b9`.** One commit on the branch's tip: the two files, the record, the recipe, the row. No code changes, so no tick of a take is meant to move (STATED until the four's whole-take test has run). Near proof, MEASURED: tsc 0; the model's, the list's, the table's and the skin's tests, 19 passed. Its four run alone since 3:54 AM MT; their ends stand in the next entry. `45b183b9` stays as it is beside it.
+
+**Seen, beside T-E (clay) and S08 (the fight, tick 512, film tier, a scratch tree).** Thick thighs that taper to small feet, furred to the tips. The three largest gaps of the spider: (1) the lower legs run long and nearly straight, where the sheet's legs are shorter, stouter and arch at the knee; (2) the fore body lies low with bare jaws, where the sheet's is large, round and furred; (3) in the fight it stands close and is cut by the frame's foot, where S08 shows it whole, further off, lit from behind.
+
+**The alligator's head, take 1** (a working take on the bake's tree, not yet committed, not on the rig). The top line of the snout runs even from the tip to the brow, the brow lower, the eye smaller. Seen beside T-F: the lump at the eye is gone; the snout's tip is tall and boxy where the sheet's is low and round, the teeth are white triangles, the cheek behind the eye does not bulge. MEASURED by the bake: afloat no plate's tip stands dry in this take (six points did before), which the model's test asks for; the next take keeps them dry.
+
+**Slip 100.** After a cut of my memory (about 3:45 AM MT) I went on before the reread: a line in my state file, the legs' numbers of take 2 in the bake's tree, two bakes, a look at my own pair, two small reads. No commit, no push and no mail lay in it. The reread was done at 3:46 AM MT.
 
 ## 2:45 AM MT, Dec 5: the laid file's frame time at the film tier; what stands at the limit (3:04 AM MT)
 
