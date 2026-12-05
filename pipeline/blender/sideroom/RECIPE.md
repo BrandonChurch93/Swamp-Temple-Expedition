@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 12's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 13's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -57,6 +57,8 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 ### The gaps beside the picture
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
+
+Take 13 (Dec 5, 2026, 12:22 PM MT; the lead's note n3030, A and point 4; the still drawn on `3c397a4f`, on which no four has run; sha256 `e4bd842b...`; `looks/take13-frame-of-the-page-film-sideroom-test-on-3c397a4f.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as in take 12: smooth pale blocks in an even light where S11 has rough mossed stone, dark, with one warm shaft (the surfaces and the light are the look's); (2) the skeleton is still a smooth doll: the slump of this take hardly shows from the judged view, the jacket is a plain tube with pale bars where S11 has ribs in an open ragged jacket, and the legs are two straight sticks; (3) the lantern and the hat are small and flat in colour, the fungi stand as one even column, the webs are few straight bright threads.
 
 Take 12 (Dec 5, 2026, 9:37 AM MT; the lead's note n3010, point 5: the dressing; the still drawn on `aab4d7b5`, on which no four has run, `agent/look` at `9de8d1ab` in it; sha256 `53541c86...`; `looks/take12-frame-of-the-page-film-sideroom-test-on-aab4d7b5.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as in take 11: smooth pale blocks in an even brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb; (2) the skeleton, as in take 11: a smooth stiff doll where S11's slumps in ragged cloth with ribs and teeth; (3) the dressing: the fungi are heavy shelves now but stand as one straight pale column of flat discs, where S11's are a low dark cluster of ridged brackets; the webs are finer and hang, but stay a few threads where S11's are dense dusty sheets; the lantern is small and half hidden at the left jamb (its box), and the tins, mug and candle stand behind the right jamb from this camera. Smaller than before: the fungi's weight and the webs' sag.
 
@@ -230,3 +232,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The hat and the fallen can stand as in take 11. The lantern keeps to its box of the layout (0.3 by 0.15 by 0.2 m), so it stays smaller than S11's.
 - No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
 - 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.
+
+## Take 13 (Dec 5, 2026, 12:12 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `e4b2a2f5`; the same command as take 1.
+- On the lead's note n3030 of Dec 5, 2026, 11:45 AM MT (A; point 4), for gap 2 of the still of take 12 (`a smooth stiff doll`). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The skeleton (`things.skeleton.joints`, `skullLean`): he slumps, as S11 has him: the chest 0.05 m lower and 0.05 m farther out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down.
+- He leaves his box by 0.8802 m at the most, as in take 12 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.
