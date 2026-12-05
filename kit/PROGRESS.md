@@ -909,7 +909,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1,223 MB free (MEASURED Dec 5, 6:38 AM MT), under `work.freeDiskGb`.
+- Disk: 1,200 MB free (MEASURED Dec 5, 6:53 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -960,7 +960,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 8:50 AM MT, Dec 5 | `agent/creatures` | Note n2940: the alligator's head take nearest its sheet onto the rig; spider's legs and coat | `7d52c4b9` green, for batch 40; head `e84230bd` |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 8:50 AM MT, Dec 5 | `agent/perform` | Note n2940: three asks ruled; ruling (5); the disc; its four on the head | head `0cfbae29`, last into batch 40; ten reds of other folders to show |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 8:50 AM MT, Dec 5 | `agent/look` | Quality team, note n2940: the vines' bark row; hall's floor patch; wet plank; rings and wakes; area 2a's fog row | `9de8d1ab` green, for batch 40 |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 8:50 AM MT, Dec 5 | `agent/hero` | Quality team, note n2940: the fallen heads wear the look's pale row; the crossing's fallen head; n2800's list | `32ee3cee` green, for batch 40 |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 8:50 AM MT, Dec 5 | `agent/hero` | Quality team, note n2940: the fallen heads wear the look's pale row; the crossing's fallen head; n2800's list | `086f871a` green, for batch 40 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2268,6 +2268,8 @@ none
 - Dec 5, 2026, 6:51 AM MT: compaction, the two-hundred-and-eighty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of two steps: a mail kept, one note sent, two looks given; side UNKNOWN.
 - Dec 5, 2026, 6:51 AM MT: `scenes_far_builder` (6:48 AM MT): `be89eb4c` green; newer `724ae200` round door built, `b853f12c` roots take 14 and pier take 8, its four run; two asks; two pictures.
 - Dec 5, 2026, 6:57 AM MT: compaction, the two-hundred-and-ninetieth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: two asks read, the clock ticked, a batch measured; side UNKNOWN.
+- Dec 5, 2026, 7:01 AM MT: `look_builder` (6:53 AM MT): no new green head; `b4f23035` in its four (vines' row, area 2a's air, hall's beam); `b1ea0457` pushed, not run; last green `9de8d1ab`; no ask; four pictures.
+- Dec 5, 2026, 7:01 AM MT: `hero_second_builder` (6:57 AM MT): `086f871a` green by its four (take 11, the fallen heads in the pale row), named to the tools; the crossing's fallen head bakes; no ask.
 
 ## From planning (Dec 1, 2026)
 
