@@ -845,16 +845,16 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 7:14 PM MT, Dec 4 | `agent/core` | Note n2590: a wider, softer shadow; the published copy played; one film-tier frame's time | `agent/core-state` `f8f5fd6c` green, for batch 31; `90ec0edd` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 7:14 PM MT, Dec 4 | `agent/walk` | Notes n2590, n2600: the five places the walk differs most; the cue list's working picks | `f1691e6a` green, for batch 31; `1de7fdac` under check 74 |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 7:14 PM MT, Dec 4 | `agent/walk` | Notes n2590, n2600: five places the walk differs most; the cue list | `f1691e6a` green, for batch 31; `1de7fdac` under check 74 |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 7:14 PM MT, Dec 4 | `agent/tools` | Note n2590: batch 31 on batch 30's head | batches 28 to 30 green: the lead merges `009f0b45`, `06609568`; batch 31 `c1cb54ef` under its four |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/scenes-near` | Note n2590: the landing and the log run, by its named gaps | `2e85fd57` in batch 30; `a25bfc22` laid in 31; `5c92b47a` under its four |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/scenes-far` | Note n2590: the heart's tree, the hall's far end, the escape | `88033d3d` in batch 30; `5bd1fb95` laid in 31; `76ae4619` under its four; `979e78ee` pushed |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/hands` | Note n2590: the fade's side, the post hook's new form, then forearm and fist | `881dd6ed` in batch 30; `89489297` laid in 31; `83d41a9f` green |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/creatures` | Note n2590: the alligator's ridge and head at the landing; the marks' test | `66a42503` in batch 30; `d12285d2` green, moves the take; `0a987e90` under its four |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 7:14 PM MT, Dec 4 | `agent/perform` | Note n2590: the lantern at the heart's tree out and down; then n2550's list | `96e21184` in batch 30; `89f4eef0` green, for batch 31 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 7:14 PM MT, Dec 4 | `agent/look` | Quality team, note n2590: the plinths' row, the hall's carried light, the spider's coat | `3d6f0b2a` in batch 29; `dccd583f` green, for 31; `8e019863` pushed |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 7:14 PM MT, Dec 4 | `agent/hero` | Quality team, note n2590: the causeway's steps, deck and wings; plinths; unlike heads | `b7408b8d` in batch 30; `57b42e3f` green, for 31; `66a24b09` under its four |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/hands` | Note n2590: the fade, the post's hook, then forearm and fist | `881dd6ed` in batch 30; `89489297` laid in 31; `83d41a9f` green |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/creatures` | Note n2590: the alligator at the landing; the marks' test | `66a42503` in batch 30; `d12285d2` green, moves the take; `0a987e90` under its four |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 7:14 PM MT, Dec 4 | `agent/perform` | Note n2590: the lantern at the heart's tree; then n2550's list | `96e21184` in batch 30; `89f4eef0` green, for batch 31 |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 7:14 PM MT, Dec 4 | `agent/look` | Quality team, note n2590: plinths' row, hall's carried light, spider's coat | `3d6f0b2a` in batch 29; `dccd583f` green, for 31; `8e019863` pushed |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 7:14 PM MT, Dec 4 | `agent/hero` | Quality team, note n2590: the causeway's stone; plinths; unlike heads | `b7408b8d` in batch 30; `57b42e3f` green, for 31; `66a24b09` under its four |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1879,6 +1879,11 @@ none
 - Dec 4, 2026, 6:04 PM MT: `scenes_far_builder` (5:59 PM MT): `979e78ee`, the hall's take 40: 109 thicker roots before the webs; the far end's lower part still flat and pale; picture given unopened.
 - Dec 4, 2026, 6:04 PM MT: Given to Brandon unopened, 5:32 PM MT to 6:04 PM MT: eighteen pictures in twelve sets (Latest pictures). The status follows this push.
 - Dec 4, 2026, 6:09 PM MT: compaction, the two-hundred-and-thirtieth. The check of the approved pictures passed, 26 of 26. After the summary stand eleven pictures given, one commit, a status made, not given; side of the cut: UNKNOWN.
+- Dec 4, 2026, 6:14 PM MT: compaction, the two-hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After the summary stand five mails logged, one picture copied, two scripts written; side of the cut: UNKNOWN.
+- Dec 4, 2026, 6:27 PM MT: compaction, the two-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stand five mails logged, five pictures copied, four scripts changed; side of the cut: UNKNOWN.
+- Dec 4, 2026, 6:40 PM MT: compaction, the two-hundred-and-thirty-third. The check of the approved pictures passed, 26 of 26. After the summary stand one mail logged, two pictures copied, two scripts changed; side of the cut: UNKNOWN.
+- Dec 4, 2026, 6:56 PM MT: compaction, the two-hundred-and-thirty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged, one picture copied, note n2610 made, unsent; side of the cut: UNKNOWN.
+- Dec 4, 2026, 7:00 PM MT: compaction, the two-hundred-and-thirty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stand three mails logged and note n2610 amended, unsent; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
