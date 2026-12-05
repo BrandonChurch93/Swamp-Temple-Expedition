@@ -39,3 +39,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The torrents, take 6, torn white water (Dec 5, 2026, 11:51 AM MT)
 
 - By the lead's note n3030 of 11:45 AM MT, point 4 (the torrents as torn white water, S13): each torrent's sheet is made as six ribbons in place of one body, one body at the lip, apart from each other, thinner and whiter the farther they fall, each on an arc of its own; 2,598 drops (1,480 before); the foam at the foot more, lower and wider (44 mounds, 28 before), so that it runs out over the floor. Nearest to the way 0.45 m as before. On `agent/scenes-far-bake` at `a211f80f`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 7, the drops as fine streaks (Dec 5, 2026, 12:01 PM MT)
+
+- Why: in the still of take 6 at escape.test beside S13 the drops read as large pale diamonds, where the picture has fine streaks of spray. A drop is thinner and far longer down its fall (6 to 14 cm long, 4 to 10 mm wide); the count, the ribbons and the foam as in take 6. On `agent/scenes-far-bake` at `787acdc3`; run as above. 1 files of each set change; the others come out the same bytes.
