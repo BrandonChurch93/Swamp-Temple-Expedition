@@ -1,6 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:56 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:36 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 4:36 AM MT, Dec 5: the four on `7d52c4b9`, red by time in one test and that test green alone; a run ended by a signal; the alligator's head, six working takes; slip 101
+
+**The four on `7d52c4b9`, first whole run** (alone, 3:54:26 to 4:23 AM MT, MEASURED). RED BY TIME in one test, not of this folder: `tests/tools/determinism.test.mjs`, "draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was": "Error: Test timed out in 240000ms" (288.3 s there; 133.7 s on `45b183b9`). Else: tsc exit 0; build exit 0; "Test Files  1 failed | 197 passed (198)"; "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1669.33s"; `npm run determinism` PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The performer's whole take in that run: 38788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`: no tick moves with the legs' take 2.
+
+**That test once alone** on the same head (4:23:43 to 4:25:59 AM MT, MEASURED): green, 3 passed, the file 136.2 s, the test itself 111.7 s. Nothing of the test was changed: it is the tools'.
+
+**A second whole run** (begun 4:33:12 AM MT) was ended by a signal 40 s into `npm test` ("test=143", only the runner's first line printed). By the lead's note n2780 that is no red and no green. STATED: this folder sent no signal; two small commands ended with 143 in the same ten minutes and the machine's log ends with "crng reseeded due to virtual machine fork". **A third whole run** began at 4:35:17 AM MT, alone (free 2402 MB); its ends stand in the next entry.
+
+**The alligator's head and snout toward T-F** (the lead's note n2930, point 6): six working takes on the bake's tree between 3:50 and 4:32 AM MT; take 6 is pushed as bake `52f25370`, not on the rig. Take 6: the snout's top line a little taller and even from the nostril mound to the brow (`taller01`), a blunt round end (`noseSmall01` 0.5), the top line highest at the eye and lower behind it, a smaller brow and eye ball (`browTall01` 0.1 for 0.118, `eyeBall01` 0.078 for 0.085), smaller and narrower teeth (`toothTall01` 0.06 for 0.085, `toothWide01` 0.028 for 0.034), the mouth's line a little lower at the nose (`mouth01` 0.45 for 0.5). MEASURED by the bake, afloat: the head pitched 17.61 degrees and the trunk 7.46 (17.43 and 7.24 on the take before, bake `0c5f9986`), the eye 43 mm over the water, a nostril 12 mm, six points of the back's plates 10 mm, as before.
+
+**Found on the way** (MEASURED, takes 1 to 5): a lower brow or a taller snout sinks the back. The rest pose afloat sets eye and nostril at one height; where the eye does not stand well over the skull behind it the neck rides high and the trunk is pitched under by 16.6 to 35.4 degrees, with no plate dry (take 4: one point, 1 mm; the bake commit's message says "no plate dry" of all five, one point short). The model's test asks for some dry back, so takes 1 to 5 could not have been laid; take 6 keeps the float.
+
+**Seen, beside T-F (clay).** A fuller snout with a blunt end, the eye on a raised brow, small pale teeth. The three largest gaps of the alligator's head: (1) it is shorter and lighter against the body, with no heavy jowl behind the mouth's corner, and the neck sags where the sheet's runs thick into the back; (2) an even row of pale pointed teeth where the sheet shows few, uneven ones under a wavy lip; (3) a pale yellow eye under a round lump of a brow where the sheet's eye is dark under a low ridge. Open: a lay of the body on the rig (its near and heavy tests, a four of its own).
+
+**Slip 101.** After a cut of my memory (about 4:26 AM MT) I waited on and read the result of the test that ran alone before the reread. No edit, no bake, no commit, no push and no mail lay in it. The reread was done at 4:26 AM MT.
 
 ## 3:56 AM MT, Dec 5: the spider's legs toward its sheet, two takes, the second laid on a head of its own; the alligator's head begun; slip 100
 
