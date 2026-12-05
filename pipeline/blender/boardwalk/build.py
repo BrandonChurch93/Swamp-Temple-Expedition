@@ -83,7 +83,7 @@ def mask(p, normal, extra_moss=0.0, skin=None, hollow=0.0):
         moss *= skin.get('mossGain', 1.0)
     return (moss, wet, hollow)
 
-def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None, rough=None):
+def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, grain_along=False, torn_start=0.0, end_sh=None, lump=0.0, skin=None, hollow=None, core=-0.6, shut=0.02, heart=None, rough=None, start_out=0.3):
     """A round sweep along points, closed at both ends; a broken end is torn, not cut square.
     heart: a broken end with a hollow heart (LOOK's cut stubs): a rim of bare wood round a hole that narrows up into the stem, darker the deeper."""
     pts = [Vector(p) for p in pts]
@@ -137,7 +137,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + (1 - scale) * radii[ii]) / (tile or 1.0))
                 row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], heart['faceDark'] * (1 - scale))); continue
             if i == n: p += tang[ii] * (radii[ii] * 0.3)
-            if i == -1: p -= tang[ii] * (radii[ii] * 0.3)
+            if i == -1: p -= tang[ii] * (radii[ii] * start_out)  # how far the closed start stands out, in girths' halves (0.3 as ever; a cut log's end is nearly flat)
             if broken_end and i >= n - 1:
                 q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 else core))
             if torn_start and i <= 0:
