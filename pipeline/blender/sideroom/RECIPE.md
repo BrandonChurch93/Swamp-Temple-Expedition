@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 9's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 10's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -195,3 +195,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number. The walker's deepest step into the cell on this head's take is tick 26,992 at x -5.213, z -36.871 (MEASURED from the take by code); the nearest dressing to him flat is the can, about 0.32 m from the side of his body (worked out by hand from the two places: STATED), the corner web about 0.54 m.
 - 5 files new, 20 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,932,456 bytes, the smaller set 24,943 triangles and 1,507,916 bytes.
 - Not seen yet on the page when this was written; the working look in the modelling program shows the hat, the can, both fungi and the corner web, and the web behind the skull only as a pale edge at the top of the frame.
+
+## Take 10 (Dec 5, 2026, 5:10 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `30fd7aac`; the same command as take 1.
+- What changed, after the page's still of take 9 on `2058a172` (gap 2 at the head: both webs drew as pale, nearly closed sheets, since the look draws a whole sheet of `spider-web` as a veil): `things.dressing.webs[].strandM` 0.008 in `shapes.json`. With the key only threads are built: a strip that wide along each spoke to a hold and along each ring, and nothing between them. The holds, the hubs and the files are take 9's.
+- The web behind the skull stands 0.769 m over his box (MEASURED), inside the 0.881 m of `leavesM`. No thing is added to the layout, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,982,852 bytes, the smaller set 24,943 triangles and 1,531,436 bytes.
+- No four has run on the head that holds take 10; the four of 4:00 to 4:47 AM MT ran on `2058a172`, which holds take 9.
