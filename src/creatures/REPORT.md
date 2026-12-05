@@ -1,6 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:42 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 12:42 PM MT, Dec 5: the alligator wears three materials on the rig and its four run; a trial of the creases; slip 114
+
+**Three materials, on the rig, its four not ended** (the lead's note n3030, point 1; the names agreed with look_builder). Laid on `agent/creatures` as `1cc681d3` (the body's file, its record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`, and my model test): the hide keeps `alligator-hide` and its three sheets; the teeth wear `alligator-teeth` and the ball of each eye with its slit `alligator-eye`, both without sheets, drawn by the look from its rows of those names. No moss fleck lies on the brow. The file is the take of `deab08c6` of the bake branch: 1,357,004 bytes, 13,777 points (hide 13,147, teeth 370, eye 260), 22,116 triangles, the same skeleton of 21 bones. MEASURED before the commit: tsc exit 0; the seven near test files, 47 passed; build exit 0; the still at the pass, tick 479, film tier, drawn with no fault. My four run alone on `1cc681d3` since 12:42:18 PM MT and have not ended; this entry is text on top of it, and the four have not run on the commit that holds it. Drawing alone: the performer's whole take is not moved by it (STATED until the four's own test of the take's sum has ended; 38,788 ticks).
+
+**One red on the way, mended in the bake, not in the test.** The first file of three materials (bake `bd15eced`) was refused by my own model check: the eye's part had its UVs on one point an eye, and a part like that takes no surface. The bake now spreads the ball's UVs over it by its own size (`deab08c6`). My model test changed in one thing alone: it asks sheets of the materials that wear them (those my sheets' script made tiles for) and holds that the folder's table names none for the others; its broken copy is a table that names sheets for the eye.
+
+**At the pass, beside S02, by my own eye:** as with take 20 at this size: the animal near, at the right, a long pale ridged back behind the broken planks; the head, its teeth and its eye are not made out from S02's camera. The teeth's and the eye's look in a frame is UNKNOWN until a near view is drawn; the look's newer rows for the hide (darker, its line of 12:06 PM MT) are not in my tree.
+
+**The creases, one trial, not kept** (n3030, point 4): a step of my sheets' script that lays the thin pale lines in the hide's grooves dark, tried in a scratch copy and held beside the sheet as it lies: the grooves read darker, but the whole tile came out blurred and blocky. Not laid. Next: the same step with the picture's own grain kept (the dark laid onto the grooves alone).
+
+**Slip 114.** After a cut of my memory at about 12:36 PM MT I went on before I read my brief and my notes again: small reads, the first lay of three materials in my tree (not committed), the near checks on it (tsc, the seven near files, the build, the still), and the creases' trial in a scratch folder, whose crop of my own sheet I opened. Nothing was committed, pushed or mailed in it. The reread was done at 12:38 PM MT. It goes into my next mail's file.
 
 ## 12:32 PM MT, Dec 5: `a54cc017` is green by my four (one red by its time limit alone, green alone); the spider whole from a scratch camera; the brow's trial
 
