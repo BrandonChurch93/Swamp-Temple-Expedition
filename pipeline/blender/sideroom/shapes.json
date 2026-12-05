@@ -200,7 +200,9 @@
       0.004,
       0.008
      ],
-     "leanM": 0.003
+     "leanM": 0.003,
+     "chipShare01": 0.04,
+     "brokenShare01": 0
     }
    },
    {
@@ -220,7 +222,9 @@
       0.004,
       0.008
      ],
-     "leanM": 0.003
+     "leanM": 0.003,
+     "chipShare01": 0.04,
+     "brokenShare01": 0
     }
    },
    {
@@ -295,7 +299,9 @@
       0.004,
       0.008
      ],
-     "leanM": 0.003
+     "leanM": 0.003,
+     "chipShare01": 0.04,
+     "brokenShare01": 0
     }
    },
    {
@@ -315,7 +321,8 @@
   "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers.",
   "take3Note": "Take 3 (Dec 4, 2026): only the cell's three walls change, to lower and shorter blocks (the row above). All else as take 2.",
   "take4Note": "Take 4 (Dec 5, 2026): more moss on the walls, as S11 shows it in patches on the blocks' faces up to mid height and in the joints: faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45. The build's own starting numbers, by eye beside S11, unmarked.",
-  "take5Note": "Take 5 (Dec 5, 2026, after the pair of take 4 beside S11, unmarked): the cushions of moss stood as five-sided knobs on the walls up to the roof; S11 has moss as tufts along the walls' feet. From this take they are set only in the lowest joints (growth.belowM 2.4 to 0.7), more of them (perM 1.5 to 3), smaller and flatter (radiusM, bulge01 0.55 to 0.35), of seven sides. The passage's two walls and the two jambs, seen from half a metre, showed joints and steps of some centimetres; S11's left edge is a tight, flat face. They take numbers of their own (faces, of: jointM, proudM, edgeM, leanM). The build's own starting numbers, by eye."
+  "take5Note": "Take 5 (Dec 5, 2026, after the pair of take 4 beside S11, unmarked): the cushions of moss stood as five-sided knobs on the walls up to the roof; S11 has moss as tufts along the walls' feet. From this take they are set only in the lowest joints (growth.belowM 2.4 to 0.7), more of them (perM 1.5 to 3), smaller and flatter (radiusM, bulge01 0.55 to 0.35), of seven sides. The passage's two walls and the two jambs, seen from half a metre, showed joints and steps of some centimetres; S11's left edge is a tight, flat face. They take numbers of their own (faces, of: jointM, proudM, edgeM, leanM). The build's own starting numbers, by eye.",
+  "take7Note": "Take 7 (Dec 5, 2026, after the pair of take 5 beside S11, unmarked): the jambs and the passage's walls still showed dark notches from half a metre: a broken edge (brokenM 0.07) reads there as a slot. They take shares of their own (faces, of): no broken edge, few knocked corners. The build's own starting numbers, by eye."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
@@ -517,7 +524,55 @@
      0.55
     ]
    ],
-   "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong x: the spine points at the camera of S11 and the pages open along z, from the centre of its box, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3); the layout's box is 0.35 along z, so the pages leave it on both sides. Not handed in: the look holds no surface for paper or the cover's leather yet."
+   "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong x: the spine points at the camera of S11 and the pages open along z, from the centre of its box, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3); the layout's box is 0.35 along z, so the pages leave it on both sides. Handed in from take 4.",
+   "writing": {
+    "liftM": 0.0008,
+    "cutM": 0.03,
+    "strokeM": 0.0035,
+    "margin01": [
+     0.16,
+     0.9
+    ],
+    "headM": 0.03,
+    "lineM": 0.013,
+    "lineLong01": [
+     0.7,
+     1.0
+    ],
+    "wordM": [
+     0.012,
+     0.04
+    ],
+    "gapM": [
+     0.005,
+     0.009
+    ],
+    "ringSides": 14,
+    "drawings": [
+     {
+      "kind": "arch",
+      "from01": 0.52,
+      "to01": 0.9,
+      "size01": 0.5,
+      "rings01": [
+       0.45
+      ]
+     },
+     {
+      "kind": "rings",
+      "count": 2,
+      "from01": 0.5,
+      "to01": 0.86,
+      "size01": 0.85,
+      "rings01": [
+       1.0,
+       0.62,
+       0.25
+      ]
+     }
+    ]
+   },
+   "writingNote": "Take 7: S11's pages carry lines of writing and drawings (an arched doorway on one page, two ringed rounds on the other). Thin strips of the paper's own surface liftM over the page, cut every cutM so that they follow its curve, their corners at the look's blue mask 0 (deep in a hollow), so that they stand darker than the page: no sheet is drawn and no picture is made. Lines every lineM from headM inside the page's head and foot, between margin01 (shares of half the width across), each a row of words of wordM with gaps of gapM, ending at a share lineLong01 of the width, drawn from the seed; the lines give way to the drawing between from01 and to01 of the page's height. The build's own starting numbers, by eye beside S11."
   },
   "bedroll": {
    "thing": "Bedroll",
@@ -778,7 +833,32 @@
      "breastM": 0.009
     },
     "ribsNote": "The ribs seen in the open jacket, as S11 shows them: bands of bone round the front of the jacket's turned shape, each drooping toward the breastbone. Shares of the line from pelvis to chest; metres.",
-    "note": "Take 2 of the skeleton (Dec 4, 2026, after the first working look showed a head with no face). The build's own starting numbers, by eye beside S11, unmarked."
+    "note": "Take 2 of the skeleton (Dec 4, 2026, after the first working look showed a head with no face). The build's own starting numbers, by eye beside S11, unmarked.",
+    "turnDeg": 50,
+    "turnNote": "Take 7: the face is turned by this many degrees from straight out of the wall toward the passage, as S11 has the skull toward the camera. The build's own starting number, by eye.",
+    "eyes": {
+     "up": 0.106,
+     "r": 0.071,
+     "deg": 27,
+     "M": 0.017,
+     "sides": 8
+    },
+    "noseHole": {
+     "up": 0.08,
+     "r": 0.061,
+     "M": 0.008,
+     "sides": 6
+    },
+    "hollowsNote": "Take 7: the eyes' and the nose's hollows: flat rounds of bone just before the turned skull, between the brow and the cheekbones, whose corners carry the look's blue mask at 0 (deep in a hollow), so that they stand dark. up: metres up from the chin; r: metres from the skull's line; deg: to either side of the face's middle; M: the round's radius. The build's own starting numbers.",
+    "chest": {
+     "from01": 0.4,
+     "to01": 0.93,
+     "halfDeg": 48,
+     "rows": 5,
+     "cols": 6,
+     "proudM": 0.0015
+    },
+    "chestNote": "Take 7: the dark inside the open jacket behind the ribs: a skin proudM over the jacket's turned shape, over this share of the line from pelvis to chest and this half sweep, its corners at blue 0. The build's own starting numbers."
    },
    "sleeveLong01": 0.8,
    "trouserLong01": 0.78,

@@ -19,6 +19,7 @@ G = {'__file__': os.path.abspath(__file__), '__name__': '__main__'}
 exec(compile(HEAD, HALLS, 'exec'), G)   # the hall's shapes and writers, nothing built yet
 
 OPEN = G['OPEN']
+HOLLOW = (0.0, 0.0, 0.0)   # the look's masks of a corner deep in a hollow: no moss, no wet, the skin shut (blue 0), so that it keeps only a share of its light (config/look.json, surfaces.hollowDarken01)
 SIDES = ((0, -1), (0, 1), (2, -1), (2, 1))
 
 def unit(v):
@@ -126,6 +127,50 @@ def things():
         for z in (-S, S):   # the paper's edge at head and foot, in four-cornered pieces
             for (a0, y0), (a1, y1) in zip(top, top[1:]): flat(paper, [at(a0, y0, z), at(a1, y1, z), at(a1, cov, z), at(a0, cov, z)], inside)
         flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(top[-1][0], cov, S), at(top[-1][0], cov, -S)], inside)   # and its fore edge
+    Wr = K.get('writing')
+    if Wr:   # take 7: the writing and the drawings of S11's pages, thin strips just over the paper that stand deep by the look's blue mask
+        rng = rng_for(s['name'] + ' writing'); lift = Wr['liftM']; prof = [(a * A, cov + (H - cov) * h) for a, h in K['pageProfile']]
+        def high(a):
+            a = abs(a)
+            for (a0, y0), (a1, y1) in zip(prof, prof[1:]):
+                if a0 <= a <= a1: return y0 + (y1 - y0) * (a - a0) / max(a1 - a0, 1e-9)
+            return prof[0][1] if a < prof[0][0] else prof[-1][1]
+        on = lambda a, z: at(a, high(a) + lift, z); under = lambda a, z: at(a, 0.0, z)
+        def stroke(a0, z0, a1, z1, w):   # one straight stroke over the page, cut where the page's profile bends
+            la = math.hypot(a1 - a0, z1 - z0)
+            if la < 1e-9: return
+            n = max(1, int(la / Wr['cutM'] + 0.5)); fs = {k / n for k in range(n + 1)}
+            if abs(a1 - a0) > 1e-9: fs |= {f for f in ((sg * pa_ - a0) / (a1 - a0) for sg in (-1, 1) for pa_, _ in prof) if 0.0 < f < 1.0}   # and where the page's profile bends, so that no stroke cuts under the paper
+            fs = sorted(fs); pa, pz = -(z1 - z0) / la * w / 2, (a1 - a0) / la * w / 2
+            for f0, f1 in zip(fs, fs[1:]):
+                if f1 - f0 < 1e-6: continue
+                qa0, qz0, qa1, qz1 = a0 + (a1 - a0) * f0, z0 + (z1 - z0) * f0, a0 + (a1 - a0) * f1, z0 + (z1 - z0) * f1
+                flat(paper, [on(qa0 - pa, qz0 - pz), on(qa1 - pa, qz1 - pz), on(qa1 + pa, qz1 + pz), on(qa0 + pa, qz0 + pz)], under((qa0 + qa1) / 2, (qz0 + qz1) / 2), mask=HOLLOW)
+        def ring(ca, cz, r, w, sides, part=1.0):
+            pts = [(ca + math.cos(math.pi * 2 * part * k / sides) * r, cz + math.sin(math.pi * 2 * part * k / sides) * r) for k in range(sides + 1)]
+            for (a0, z0), (a1, z1) in zip(pts, pts[1:]): stroke(a0, z0, a1, z1, w)
+        m0, m1 = Wr['margin01'][0] * A, Wr['margin01'][1] * A; zs = []; z = -S + Wr['headM']
+        while z <= S - Wr['headM'] + 1e-9: zs.append(z); z += Wr['lineM']
+        for side in (-1, 1):
+            D = Wr['drawings'][0 if side < 0 else 1]; d0, d1 = -S + D['from01'] * 2 * S, -S + D['to01'] * 2 * S; mid_a = side * (m0 + m1) / 2; mid_z = (d0 + d1) / 2; w = Wr['strokeM']
+            for z in zs:
+                if d0 - Wr['lineM'] * 0.5 <= z <= d1 + Wr['lineM'] * 0.5: continue   # the lines give way to the drawing
+                a = m0
+                end = m0 + (m1 - m0) * rng.uniform(*Wr['lineLong01'])
+                while a < end:   # a line of words: strokes with gaps between them
+                    b_ = min(end, a + rng.uniform(*Wr['wordM'])); stroke(side * a, z, side * b_, z, w); a = b_ + rng.uniform(*Wr['gapM'])
+            if D['kind'] == 'rings':
+                for k in range(D['count']):
+                    ca = side * (m0 + (m1 - m0) * (k + 0.5) / D['count']); r = min((m1 - m0) / D['count'], d1 - d0) * 0.5 * D['size01']
+                    for share in D['rings01']: ring(ca, mid_z, r * share, w, Wr['ringSides'])
+            else:   # an arched doorway: two posts, a sill, and a half ring over them
+                hw = (m1 - m0) * 0.5 * D['size01']; r = hw; lo_z, hi_z = d0, d1 - r
+                for sa_ in (-1, 1): stroke(mid_a + sa_ * hw, lo_z, mid_a + sa_ * hw, hi_z, w)
+                stroke(mid_a - hw, lo_z, mid_a + hw, lo_z, w)
+                pts = [(mid_a + math.cos(math.pi * k / Wr['ringSides']) * r, hi_z + math.sin(math.pi * k / Wr['ringSides']) * r) for k in range(Wr['ringSides'] + 1)]
+                for (a0, z0), (a1, z1) in zip(pts, pts[1:]): stroke(a0, z0, a1, z1, w)
+                for share in D.get('rings01', ()): ring(mid_a, (lo_z + hi_z) / 2, r * share, w, Wr['ringSides'])
+        facts['journalWriting'] = {'lines': len(zs)}
     e = K['coverOutM']; inside = at(0.0, cov / 2, 0.0); B = [(-A - e, -S - e), (A + e, -S - e), (A + e, S + e), (-A - e, S + e)]
     flat(leather, [at(a, cov, z) for a, z in B], inside)
     for k in range(4): (a0, z0), (a1, z1) = B[k], B[(k + 1) % 4]; flat(leather, [at(a0, 0.0, z0), at(a1, 0.0, z1), at(a1, cov, z1), at(a0, cov, z0)], inside)
@@ -160,16 +205,23 @@ def things():
     F = K.get('face')
     if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
         dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
-        def frame_of(axis): fw = unit(tuple(out[i] - dot(out, axis) * axis[i] for i in range(3))); return fw, cross(axis, fw)
-        def arc(o, axis, up, r, half_deg, rad, droop=0.0, m=7):
-            fw, sd = frame_of(axis); pts = []
+        def frame_of(axis, to=None): to = to or out; fw = unit(tuple(to[i] - dot(to, axis) * axis[i] for i in range(3))); return fw, cross(axis, fw)
+        def arc(o, axis, up, r, half_deg, rad, droop=0.0, m=7, to=None):
+            fw, sd = frame_of(axis, to); pts = []
             for k in range(m):
                 a = math.radians(half_deg) * (2 * k / (m - 1) - 1); h = up - droop * math.cos(a)
                 pts.append(tuple(o[i] + axis[i] * h + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * r for i in range(3)))
             tube(bone, pts, rad, 4 if rough else 5)
         sa = unit(local(K['skullLean'], origin=False))
-        for up, r, half, rad in F['arcs']: arc(J['skull'], sa, up, r, half, rad)
-        fw, sd = frame_of(sa); (u0, r0), (u1, r1) = F['nose']; tube(bone, [tuple(J['skull'][i] + sa[i] * u + fw[i] * r for i in range(3)) for u, r in ((u0, r0), (u1, r1))], F['noseM'], 4)
+        turn = math.radians(F.get('turnDeg', 0.0)); look = local((math.sin(turn), 0.0, math.cos(turn)), origin=False)   # take 7: the face turned toward the passage, as S11 has it toward the camera
+        for up, r, half, rad in F['arcs']: arc(J['skull'], sa, up, r, half, rad, to=look)
+        fw, sd = frame_of(sa, look)
+        for name, angles in (('eyes', (-1, 1)), ('noseHole', (0,))):   # take 7: the hollows of the eyes and the nose, flat rounds that stand deep by the look's blue mask
+            E = F.get(name)
+            for sg in angles if E else ():
+                a = math.radians(E.get('deg', 0.0)) * sg; nrm = tuple(fw[i] * math.cos(a) + sd[i] * math.sin(a) for i in range(3))
+                disc(bone, tuple(J['skull'][i] + sa[i] * E['up'] + nrm[i] * E['r'] for i in range(3)), nrm, sa, E['M'], E.get('sides', 8), mask=HOLLOW)
+        (u0, r0), (u1, r1) = F['nose']; tube(bone, [tuple(J['skull'][i] + sa[i] * u + fw[i] * r for i in range(3)) for u, r in ((u0, r0), (u1, r1))], F['noseM'], 4)
         ta = way(J['pelvis'], J['chest']); R = K['torso']
         def girth(t):
             for (t0, a), (t1, b) in zip(R, R[1:]):
@@ -178,7 +230,14 @@ def things():
         rb = F['ribs']
         for k in range(rb['count']):
             t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
-        fw, sd = frame_of(ta); tube(bone, [tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3)) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
+        fw, sd = frame_of(ta)
+        C = F.get('chest')
+        if C:   # take 7: the dark of the open jacket behind the ribs, a skin just over the jacket's turned shape that stands deep by the look's blue mask
+            at_ = lambda t, a: tuple(J['pelvis'][i] + ta[i] * t * L + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * (girth(t) + C['proudM']) for i in range(3))
+            ts = [C['from01'] + (C['to01'] - C['from01']) * k / C['rows'] for k in range(C['rows'] + 1)]; aa = [math.radians(C['halfDeg']) * (2 * k / C['cols'] - 1) for k in range(C['cols'] + 1)]
+            for t0, t1 in zip(ts, ts[1:]):
+                for a0, a1 in zip(aa, aa[1:]): flat(cloth, [at_(t0, a0), at_(t0, a1), at_(t1, a1), at_(t1, a0)], tuple(J['pelvis'][i] + ta[i] * (t0 + t1) / 2 * L for i in range(3)), mask=HOLLOW)
+        tube(bone, [tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3)) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
         facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
     part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':

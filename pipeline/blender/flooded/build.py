@@ -1,10 +1,147 @@
-# Builds the stone of the flooded room (area 7) that the hall of roots shows through its way on: the stair mouth and what
-# stands behind it (the lead's note n2482, Dec 4, 2026, 1:35 PM MT). The script is the hall's: pipeline/blender/roots/build.py
-# builds the unit whose folder its file lies in, so this file runs it as a file of this folder, with shapes.json beside it.
+# Builds the flooded room (area 7): its stone, laid by the hall's script, and the things of the room that are no laid stone
+# (the lead's notes n2482, n2700 point 4 and n2880 points 4 and 6: what lies under the water is the room's, and the two carved
+# heads on the right wall are part of the walls). The stone's script is pipeline/blender/roots/build.py, which builds the unit
+# whose folder its file lies in: this file runs it as a file of this folder, with shapes.json beside it, and hands it the room's
+# things between its stone and its writing, so that one table names every file. A unit whose shapes name no `things` is built
+# as before, to the same bytes.
 #   blender -b --python pipeline/blender/flooded/build.py -- --out <folder>
 # Lives only on the bake branch: it imports bpy. What it writes goes onto the unit's branch with this branch and commit named.
-import bpy, os
+# Every thing is built in the layout's frame (+y up) and stands at its place with no pose, inside its own box of
+# world/layout.json. No box of the layout moves. The back wall's ray and its three carved heads are not built here: that step
+# is stopped until the lead's word.
+import bpy, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HALLS = os.path.join(HERE, '..', 'roots', 'build.py')
-exec(compile(open(HALLS, encoding='utf8').read(), HALLS, 'exec'), {'__file__': os.path.abspath(__file__), '__name__': '__main__'})
+MARK = '# The smaller sets first'
+SOURCE = open(HALLS, encoding='utf8').read()
+if SOURCE.count(MARK) != 1: raise SystemExit('the hall\'s script has no one place where its sets begin: ' + MARK)
+HEAD, TAIL = SOURCE.split(MARK)
+G = {'__file__': os.path.abspath(__file__), '__name__': '__main__'}
+exec(compile(HEAD, HALLS, 'exec'), G)   # the hall's shapes and writers, nothing built yet
+
+# The writers of turned shapes, strands and flat faces are the side room's (pipeline/blender/sideroom/build.py): one source for both rooms.
+SIDE = os.path.join(HERE, '..', 'sideroom', 'build.py'); FROM, TO = "OPEN = G['OPEN']\n", 'def things():'
+SIDE_SOURCE = open(SIDE, encoding='utf8').read()
+if SIDE_SOURCE.count(FROM) != 1 or SIDE_SOURCE.count(TO) != 1: raise SystemExit('the side room\'s script has no one place where its writers stand')
+W = {'G': G, 'math': math}
+exec(compile(FROM + SIDE_SOURCE.split(FROM)[1].split(TO)[0], SIDE, 'exec'), W)
+OPEN, HOLLOW, SIDES, unit, cross, frame = (W[k] for k in ('OPEN', 'HOLLOW', 'SIDES', 'unit', 'cross', 'frame'))
+
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def bell(x, s): return math.exp(-(x / s) ** 2)
+
+def taper(sh, pts, radii, sides, mask=OPEN):
+    """A round strand through `pts` whose radius changes along it, open at its ends."""
+    rings, d = [], (0.0, 0.0, 1.0)
+    for i, p in enumerate(pts):
+        step = tuple(pts[min(i + 1, len(pts) - 1)][a] - pts[max(i - 1, 0)][a] for a in range(3))
+        if sum(c * c for c in step) > 1e-12: d = unit(step)   # where two points fall together (a strand held at its box's end) the strand keeps its way
+        u, w = frame(d); base = len(sh.v); r = radii[i]
+        sh.add([tuple(p[a] + r * (math.cos(2 * math.pi * k / sides) * u[a] + math.sin(2 * math.pi * k / sides) * w[a]) for a in range(3)) for k in range(sides)], [],
+               [(2 * math.pi * r * k / sides, float(i)) for k in range(sides)], [mask] * sides); rings.append(base)
+    for i in range(len(rings) - 1):
+        for k in range(sides): k1 = (k + 1) % sides; sh.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
+
+def relief(u, v, P):
+    """A carved head as a relief on a wall: how far it stands out at a point of its box's face, as a share of the box's depth,
+    how open its skin lies there (the look's blue mask), and whether the point belongs to the head at all.
+    u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
+    a = abs(u); jaw = P['wide01'] - P['jaw01'] * (clamp((-v - 0.1) / 0.85) ** 1.3)
+    e = max(0.0, 1.0 - (u / jaw) ** 2 - (v / 0.95) ** 2); on = clamp(e * 8.0)
+    d = P['dome01'] * math.sqrt(e)
+    brow = P['brow01'] * bell(v - 0.24, 0.07) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)
+    socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, 0.11) * bell(v - 0.10, 0.04)
+    t = clamp((0.22 - v) / 0.44); along_nose = 1.0 if -0.22 <= v <= 0.24 else (bell(v + 0.22, 0.045) if v < -0.22 else bell(v - 0.24, 0.05))
+    nose = (0.05 + P['nose01'] * t ** 1.3) * bell(u, 0.055 + P['noseWide01'] * t) * along_nose + 0.07 * bell(a - 0.13, 0.06) * bell(v + 0.2, 0.05)
+    cheek = 0.05 * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
+    lips = P['lips01'] * (bell(u, 0.26) * bell(v + 0.43, 0.045) + bell(u, 0.22) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
+    mouth = bell(u, P['mouthWide01']) * bell(v + 0.515, P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
+    d += on * (brow - P['socket01'] * socket + lid + nose + cheek + lips - P['mouth01'] * mouth + chin)
+    ear = bell(a - P['earAt01'], 0.065) * bell(v - 0.02, 0.2); d = max(d, P['ear01'] * ear)
+    open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid) * clamp(0.35 + e * 5.0 + ear * 3.0)
+    return clamp(d, 0.0, 0.98), open01, (e > 0.004 or ear > 0.08)
+
+def things():
+    """The room's things that are no laid stone, each inside its own box of the layout."""
+    SH, AREA, UNIT, TIER, ST = G['SH'], G['AREA'], G['UNIT'], G['TIER'], G['ST']; shape, slug, box_of, rng_for, block, noise, Vector = (G[k] for k in ('shape', 'slug', 'box_of', 'rng_for', 'block', 'noise', 'Vector'))
+    T = SH.get('things')
+    if not T: return {}
+    solids = {s['name']: s for s in AREA['solids']}; rough = 'folder' in TIER; facts = {}
+    part = lambda s: f"{UNIT}.{slug(s['name'])}"
+
+    for K in T.get('blocks', ()):   # one worn block each: the sunken plank, the broken piece of stone
+        s = solids[K['thing']]; lo, hi = box_of(s)
+        block(shape(part(s), slug(K['material'])), lo, hi, rng_for(s['name']), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K['of']})
+    facts['blocks'] = len(T.get('blocks', ()))
+
+    K = T.get('roots')
+    if K:   # the pale roots on the pool's floor: strands that lie on it along the box's long way, wander, thin out and fork
+        s = solids[K['thing']]; lo, hi = box_of(s); rng = rng_for(s['name']); sh = shape(part(s), slug(K['material'])); n = K['roughSides'] if rough else K['sides']
+        long = 2 if s['size'][2] >= s['size'][0] else 0; wide = 2 - long; m = K['roughCuts'] if rough else K['cuts']; made = 0
+        def strand(start, way, length, r0, r1, swing, depth):
+            nonlocal made
+            ph, k = rng.uniform(0, 2 * math.pi), rng.uniform(*K['bendsPerM']) * 2 * math.pi; drift = rng.uniform(-1, 1) * K['driftM']; pts, radii = [], []
+            for i in range(m + 1):
+                f = i / m; r = r0 + (r1 - r0) * f; p = [0.0, 0.0, 0.0]
+                p[long] = clamp(start[long] + way * length * f, lo[long] + r, hi[long] - r)
+                p[wide] = clamp(start[wide] + swing * (math.sin(ph + k * length * f) - math.sin(ph)) + drift * f, lo[wide] + r, hi[wide] - r)
+                p[1] = min(lo[1] + r + K['humpM'] * abs(math.sin(ph * 1.7 + f * 5.0)) * f, hi[1] - r)
+                pts.append(tuple(p)); radii.append(r)
+            taper(sh, pts, radii, n); made += 1
+            if depth > 0:
+                for _ in range(K['forks']):
+                    i = rng.randrange(m // 4, m - 1); strand(pts[i], way if rng.random() < 0.8 else -way, length * (1 - i / m) * rng.uniform(0.5, 0.9) + 0.05, radii[i] * 0.7, K['tipM'], swing * 1.4, depth - 1)
+        for c in range(K['count']):
+            start = [0.0, 0.0, 0.0]; way = 1 if c % 2 == 0 else -1
+            start[long] = (lo[long] if way > 0 else hi[long]) + way * rng.uniform(0.0, 0.25) * s['size'][long]; start[wide] = lo[wide] + s['size'][wide] * (c + 0.5) / K['count']
+            strand(start, way, s['size'][long] * rng.uniform(*K['long01']), rng.uniform(*K['thickM']), K['tipM'], K['swingM'], 1)
+        facts['roots'] = {'strands': made, 'sides': n}
+
+    heads = 0
+    for K in T.get('heads', ()):   # a carved head on a wall: a relief that stands out of the wall's face inside its own box
+        s = solids[K['thing']]; lo, hi = box_of(s)
+        if K.get('lies'):   # a fallen head on the pool's floor: it lies on its back along its box's long way and stands up out of the floor
+            ax, sgn, base = 1, 1.0, lo[1]; av = 0 if s['size'][0] >= s['size'][2] else 2; au = 2 - av
+        else:               # a head on a wall: it stands out of the wall's face, its crown up
+            wall = solids[K['against']]; ax = min((0, 2), key=lambda a: s['size'][a]); au, av = 2 - ax, 1
+            sgn = -1.0 if wall['centre'][ax] > s['centre'][ax] else 1.0; base = hi[ax] if sgn < 0 else lo[ax]
+        D = s['size'][ax]; W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
+        cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
+        sh = shape(part(s), slug(K['material'])); V, UV, M = [], [], []
+        at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
+        F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
+        rim = {k for q in F for k in q if not IN[k]}
+        for j in range(nv + 1):
+            for i in range(nu + 1):
+                k = j * (nu + 1) + i; u, v = at_uv(i, j)
+                if k in rim:   # a point just outside the head is drawn in to its outline, toward its middle, and lies on the wall: the head's edge is its own line, not the cells' steps
+                    t0, t1 = 0.0, 1.0
+                    for _ in range(14):
+                        tm = (t0 + t1) / 2
+                        if relief(u * tm, v * tm, K)[2]: t0 = tm
+                        else: t1 = tm
+                    u, v = u * t1, v * t1
+                d, open01, inside = relief(u, v, K)
+                p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = s['centre'][av] + crown * v * H2
+                field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
+                worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
+                p[ax] = base + sgn * (0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)))
+                run = max(0.0, noise.noise(Vector((p[au] / K['streakM'], p[av] / (K['streakM'] * K['streakLong']), off + 7.0))))   # green runs down the face, as S09 shows them
+                V.append(tuple(p)); UV.append((p[au], p[av]))
+                M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - open01)), K['wet01'], open01))
+        if F:   # wound so that it looks out of the wall
+            a, b, c = (V[k] for k in F[0][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
+            if nrm[ax] * sgn < 0: F = [q[::-1] for q in F]
+        used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
+        sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
+        facts.setdefault('heads', []).append({'thing': K['thing'], 'cells': [nu, nv], 'faces': len(F)})
+    return facts
+
+laid_stone = G['build']
+def build():
+    facts = laid_stone(); made = things()
+    if made: facts['things'] = made
+    return facts
+G['build'] = build
+exec(compile('\n' * HEAD.count('\n') + MARK + TAIL, HALLS, 'exec'), G)   # the hall's sets: the smaller ones, then the full one, each with its table
