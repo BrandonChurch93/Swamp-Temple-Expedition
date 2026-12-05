@@ -1,8 +1,26 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:54 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:09 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 3:09 PM MT, Dec 5: at the limit; the scratch four on the pose's three numbers has one red (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four and named to the tools for batch 47; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The scratch head `093d9942` (local, not pushed, not offered: the tip of 2:14 PM MT with `rearPitchDegrees` 52, `rearLiftM` 0.5 and the raised feet up and out). Its four ran twice, alone. The first run, from 2:15 PM MT, died at 2:39 PM MT by a full disk: no red and no green. The second, 2:40:59 to 3:08:22 PM MT, with 4,200 MB free before it, MEASURED:
+
+- `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- `npm test`: exit 1: 1 file failed, 197 passed; 1 test failed, 2145 passed, 1 expected fail, 2 skipped; 1579.51 s.
+- `npm run determinism`: exit 0, PASS.
+- The one red, not by a time limit: `src/perform/whole.test.ts`, "has the spider in view through each strike": in the strike of tick 22,060 the spider's eyes stand inside the performer's frame at 29 of 30 ticks (30 of 30 in the other three strikes). The higher pose lifts the eyes over the frame's edge for one tick.
+- The performer's whole take on it: 38,790 ticks (38,788 on my heads), sum `9e6876241993ce76bc49ed8281c7be98fd317fe2fe2ca93ea1ab216fb3ad28c5`.
+
+So the pose as tried is not offered. My ask to the lead (mail of 3:08 PM MT, with its file and four looks beside S08 and T-F): the rig's pose stays, or the trial's is taken with a change on the performer's side, or I step the pose down in scratch until every test is green; I recommend the last. I change no test of another folder.
+
+What is worst now, by my own eye beside S08: the spider's reared pose as the rig has it; with the trial's pose, the body that reads as one round of fur with a small face, then the legs short and thin against it; then the alligator's head beside T-F.
+
+The jaws' scratch take lies uncommitted on my bake tree. Slips 116, 117 and 118 are said in the mail's file.
 
 ## 2:54 PM MT, Dec 5: the scratch four died by a full disk and runs again (the four have not run on this commit)
 
