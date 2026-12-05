@@ -410,7 +410,7 @@ const glance = glanceWatch(world);
  * look is owed at the boat's rest; the take's start keeps its look ahead along the boat's way"). The way the picture
  * of the first area looks is read here from world/layout.json on its own (from the `p` of the area's camera to its
  * `look_at`), carried from his own eyes; the boat's way is read from the walk alone: the way his feet are carried
- * from one tick to the next, level, from his own eyes. The watch counts, before his first step: while the boat
+ * from one tick to the next, flat, from his own eyes. The watch counts, before his first step: while the boat
  * carries him, the first unbroken run of ticks at which the boat's way stands in the middle quarter of the frame
  * drawn from his head (`ahead`, with its first tick), and the longest unbroken run at which the picture's line
  * stands there (`ticks`, with its first tick); and once the boat lies still (his feet where they were the tick
@@ -528,7 +528,7 @@ function fightAgain(of: typeof world, late: number, made: ((performer: Performed
  * where the light's block stands in the frame drawn from his head (from the state, as the hands have the light:
  * three points along its own upright, its top, its middle and its foot; it stands in the lower left where one of
  * them is inside the frame, left of the frame's middle and below it), whether the block lies across the line of his look (from his eyes straight ahead, as far as
- * `LANTERN_LOOK_M`), how far the hand that holds it is turned from level, and the share of the raise the performer
+ * `LANTERN_LOOK_M`), how far the hand that holds it is turned from the flat, and the share of the raise the performer
  * has that hand at. A raise is a run of ticks, one after the other, at which that share is over 0: which ticks are
  * a raise is his own word; where the lantern stands at them is measured. (The light also passes through a corner
  * of his view where he looks down with the hand at its rest: that is no raise, and is counted apart.)
@@ -613,21 +613,22 @@ function lanternRaises(watch: ReturnType<typeof lanternWatch>) {
   return raises;
 }
 /** What the watch of the lantern holds against him, one line for each. */
-function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: number): string[] {
+function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: number, readsIn: string[] = []): string[] {
   const out: string[] = [];
   if (watch.units.length === 0) return ['performer.build.lanternLook names no area'];
   const raises = lanternRaises(watch);
   const good = (seconds: number): boolean => seconds >= LANTERN_SECONDS[0] && seconds <= LANTERN_SECONDS[1];
   for (const unit of watch.units) {
     const here = raises.filter((raise) => raise.unit === unit);
-    if (here.length === 0) out.push(`in \`${unit}\` he raises the lantern at no stop to look`);
+    // Where his stop to look is a reading the hand at his left stays down (the lead's note n2930, point 3 (1)): no raise is asked there.
+    if (here.length === 0 && !readsIn.includes(unit)) out.push(`in \`${unit}\` he raises the lantern at no stop to look`);
   }
   for (const raise of raises) {
     const seconds = raise.low * tickSeconds;
     if (!good(seconds)) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`, ${raise.ticks} ticks) the lantern stands in the lower left of his view for ${seconds.toFixed(2)} s: not ${LANTERN_SECONDS[0]} to ${LANTERN_SECONDS[1]} s`);
     if (raise.across > 0) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) the lantern lies across the line of his look at ${raise.across} of its ${raise.ticks} ticks`);
     if (raise.away > 0) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) his look leaves what he raised the lantern for at ${raise.away} of the ${raise.full} ticks it is fully up and his feet stand`);
-    if (raise.turnDeg > watch.turnMostDeg) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) the hand that holds the lantern is turned ${raise.turnDeg.toFixed(1)} degrees from level: over hands.build.lanternHoldTurnDeg (${watch.turnMostDeg})`);
+    if (raise.turnDeg > watch.turnMostDeg) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) the hand that holds the lantern is turned ${raise.turnDeg.toFixed(1)} degrees from the flat: over hands.build.lanternHoldTurnDeg (${watch.turnMostDeg})`);
   }
   return out;
 }
@@ -681,12 +682,14 @@ function picturedWatch(of: typeof world) {
   });
   const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number; head: Pose; left: Pose; leftEmpty: boolean }[] = [];
   const reads: { tick: number; unit: string; head: Pose; hand: Vec3; blade: { from: Vec3; tip: Vec3 }; feetY: number }[] = [];
+  // Every tick of the area: his head, the hand at his right, the height of each hand over his feet, whether his feet stand, and whether his head is bent down as far as it goes (within a degree).
+  const carried: { tick: number; unit: string; still: boolean; bent: boolean; head: Pose; hand: Pose; rightUp: number; leftUp: number }[] = [];
   // Every tick of the area at which his head stands, on the plan, under a box of it that begins over his feet: a roof.
   const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
   const came: Record<string, string> = {};
   const tiltDeg: number | undefined = n.headMaxPitchDeg;
   return {
-    places, looks, reads, under,
+    places, looks, reads, under, carried,
     /** The hand at his right (src/capture/hand-side.ts). */
     right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
     /** The hand at his left. */
@@ -704,6 +707,9 @@ function picturedWatch(of: typeof world) {
         return Math.abs(dx * Math.cos(turn) - dz * Math.sin(turn)) <= block.size[0] / 2 && Math.abs(dx * Math.sin(turn) + dz * Math.cos(turn)) <= block.size[2] / 2;
       })) under.push({ tick: state.tick, unit, eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
       const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
+      const [hx, hy, hz, hw] = w.head.q;
+      const bent = typeof tiltDeg === 'number' && (-Math.asin(Math.max(-1, Math.min(1, -2 * (hy * hz - hw * hx)))) * 180) / Math.PI >= tiltDeg - 1;
+      carried.push({ tick: state.tick, unit, still, bent, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, hand: { p: [...w.hands[this.right].p] as Vec3, q: [...w.hands[this.right].q] as Pose['q'] }, rightUp: w.hands[this.right].p[1] - w.feet[1], leftUp: w.hands[this.left].p[1] - w.feet[1] });
       if (!still) return;
       if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1], head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, left: { p: [...w.hands[this.left].p] as Vec3, q: [...w.hands[this.left].q] as Pose['q'] }, leftEmpty: ((state.slots[HANDS] as HandsSlot | undefined)?.hands[this.left].holds ?? null) === null });
       const [qx, qy, qz, qw] = w.head.q;
@@ -792,6 +798,55 @@ function readFaults(places: typeof pictured.places, reads: typeof pictured.reads
     if (inView > rows.length / 10) out.push(`in \`${place.unit}\` the hand at his right stands in his frame at ${inView} of the ${rows.length} ticks he reads: over a tenth, so it is not out of the way`);
     if (blade > rows.length / 10) out.push(`in \`${place.unit}\` the blade in the hand at his right stands in his frame at ${blade} of the ${rows.length} ticks he reads: over a tenth, so it lies over what he reads`);
     if (under.length > 0) out.push(`in \`${place.unit}\` the blade's tip stands lower than his feet at ${under.length} of the ${rows.length} ticks he reads, first at tick ${under[0].tick}: it hangs in the floor`);
+  }
+  return out;
+}
+
+/**
+ * The tool in a hand, as points: the four long edges of the grip's box about the hand and of the blade's box beyond
+ * it (hands.build.macheteGripM and macheteBladeM, as src/hands/places.ts lays them along the hand), nine places on each.
+ */
+function toolPoints(hand: Pose): Vec3[] {
+  const build = (world.sources.config.hands as unknown as { build: { macheteGripM: number[]; macheteBladeM: number[] } }).build;
+  const a = build.macheteGripM[2] / 2;
+  const boxes: [number, number, number, number][] = [[-a, a, build.macheteGripM[0] / 2, build.macheteGripM[1] / 2], [a, a + build.macheteBladeM[2], build.macheteBladeM[0] / 2, build.macheteBladeM[1] / 2]];
+  const out: Vec3[] = [];
+  for (const [from, to, halfX, halfY] of boxes) for (let k = 0; k <= 8; k += 1) for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const d = turnedBy([sx * halfX, sy * halfY, -(from + ((to - from) * k) / 8)], hand.q);
+    out.push([hand.p[0] + d[0], hand.p[1] + d[1], hand.p[2] + d[2]]);
+  }
+  return out;
+}
+/**
+ * The ticks of a place from the start of his bend (the first tick his feet stand by the thing he reads) to the end of
+ * the reading: the last tick, before his feet leave that stand, at which his head is bent down as far as it goes (he
+ * looks at the thing again between his looks about the room, and the reading ends with the last of those looks).
+ */
+function readSpan(place: (typeof pictured.places)[number], reads: typeof pictured.reads, carried: typeof pictured.carried): typeof pictured.carried {
+  const first = reads.find((row) => row.unit === place.unit)?.tick;
+  if (first === undefined) return [];
+  const here = carried.filter((row) => row.unit === place.unit);
+  const came = here.filter((row) => row.tick < first && !row.still).reduce((most, row) => Math.max(most, row.tick), -1);
+  const left = here.find((row) => row.tick > first && !row.still)?.tick ?? Infinity;
+  const last = here.filter((row) => row.tick < left && row.bent).reduce((most, row) => Math.max(most, row.tick), first);
+  return here.filter((row) => row.tick > came && row.tick <= last);
+}
+/**
+ * What the reading holds against what he carries, one line for each place (the lead's note n2930, point 3 (1) and
+ * (2)): from the start of his bend to the end of the reading no part of the tool in the hand at his right stands in
+ * the frame drawn from his head, and the hand at his left is at no tick higher over his feet than the hand at his
+ * right by more than a hand's length (it stays down; the lantern is not raised).
+ */
+function carriedFaults(places: typeof pictured.places, reads: typeof pictured.reads, carried: typeof pictured.carried): string[] {
+  const out: string[] = [];
+  const handM = (world.sources.config.hands as unknown as { build: { handSizeM: number[] } }).build.handSizeM[2];
+  for (const place of places) {
+    const span = readSpan(place, reads, carried);
+    if (span.length === 0) { out.push(`in \`${place.unit}\` he never reads: no tick has his head bent over the thing as far as it goes`); continue; }
+    const seen = span.filter((row) => toolPoints(row.hand).some((at) => inFrame(framed(world, row.head, at))));
+    if (seen.length > 0) out.push(`in \`${place.unit}\` the tool in the hand at his right stands in his frame at ${seen.length} of the ${span.length} ticks from the start of his bend (tick ${span[0].tick}) to the end of the reading (tick ${span[span.length - 1].tick}), first at tick ${seen[0].tick}: it is not out of the frame`);
+    const up = span.filter((row) => row.leftUp > row.rightUp + handM);
+    if (up.length > 0) out.push(`in \`${place.unit}\` the hand at his left stands more than a hand's length over the hand at his right at ${up.length} of the ${span.length} ticks from the start of his bend to the end of the reading, first at tick ${up[0].tick}: it does not stay down while he reads`);
   }
   return out;
 }
@@ -1032,6 +1087,29 @@ describe('the first whole take', () => {
     expect(sunk.some((line) => line.includes('it hangs in the floor'))).toBe(true);
   });
 
+  it('takes the whole tool he carries out of his frame while he reads, and keeps the hand at his left down (the lead\'s note n2930, point 3 (1) and (2)): at every tick from the start of his bend (the first tick his feet stand by the thing) to the end of the reading (the last tick his head is bent down as far as it goes before his feet leave that stand) no part of the tool in the hand at his right, the grip\'s box and the blade\'s box, stands in the frame drawn from his head; and the hand at his left is at none more than a hand\'s length over the hand at his right', () => {
+    for (const place of pictured.places) {
+      const span = readSpan(place, pictured.reads, pictured.carried);
+      const seen = span.filter((row) => toolPoints(row.hand).some((at) => inFrame(framed(world, row.head, at))));
+      const over = span.reduce((most, row) => Math.max(most, row.leftUp - row.rightUp), -Infinity);
+      console.log(`he reads in \`${place.unit}\`: from the start of his bend (tick ${span[0]?.tick ?? -1}) to the end of the reading (tick ${span[span.length - 1]?.tick ?? -1}), ${span.length} ticks, the tool in the hand at his right is in his frame at ${seen.length} (performer.build.readCarryLowerM is ${n.readCarryLowerM}); the hand at his left stands ${Number.isFinite(over) ? over.toFixed(3) : '?'} m over the hand at his right at the most`);
+    }
+    expect(pictured.places.length).toBeGreaterThan(0);
+    expect(carriedFaults(pictured.places, pictured.reads, pictured.carried)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is a tenth of the lowering higher is named for the tool in his frame, and so is one whose hand is at the height it has without the lowering; and one whose left hand stands two hands\' lengths over his right is named: it does not stay down', () => {
+    const handM = (world.sources.config.hands as unknown as { build: { handSizeM: number[] } }).build.handSizeM[2];
+    const raised = (by: number) => pictured.carried.map((row) => ({ ...row, hand: { p: [row.hand.p[0], row.hand.p[1] + by, row.hand.p[2]] as Vec3, q: row.hand.q }, rightUp: row.rightUp + by, leftUp: row.leftUp + by }));
+    const tenth = carriedFaults(pictured.places, pictured.reads, raised(n.readCarryLowerM / 10));
+    const whole = carriedFaults(pictured.places, pictured.reads, raised(n.readCarryLowerM));
+    const left = carriedFaults(pictured.places, pictured.reads, pictured.carried.map((row) => ({ ...row, leftUp: row.rightUp + 2 * handM })));
+    console.info(`the whole take, broken: ${tenth.join('; ')}; ${whole.join('; ')}; ${left.join('; ')}`);
+    expect(tenth.some((line) => line.includes('it is not out of the frame'))).toBe(true);
+    expect(whole.some((line) => line.includes('it is not out of the frame'))).toBe(true);
+    expect(left.some((line) => line.includes('it does not stay down while he reads'))).toBe(true);
+  });
+
   it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
     const dt = run.performer.dt;
     console.log(`the whole take: in \`${lookBack.lastState}\` the crown at [${(lookBack.at ?? []).map((v) => v.toFixed(2)).join(', ')}] is in his frame for ${(lookBack.ticks * dt).toFixed(1)} s; the last stop has ${lookBack.seconds} s.`);
@@ -1218,7 +1296,7 @@ describe('the first whole take', () => {
     expect(carryFaults(world, carry, log)).toEqual([]);
     expect(held.length).toBe(1);
     expect(carry.states.filter((state) => state.tick <= held[0].tick).pop()?.at.startsWith('causeway.')).toBe(true);
-    // The looks level and upward stay while he carries it: at a carved head and at a trunk.
+    // The looks straight ahead and upward stay while he carries it: at a carved head and at a trunk.
     for (const kind of ['head', 'trunk']) expect(log.some((one) => one.kind === kind && carry.spans.some((span) => one.tick >= span.from && one.tick <= span.to))).toBe(true);
   });
 
@@ -1389,14 +1467,17 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('the lantern\'s act of the fight'))).toBe(true);
   }, NO_CLOCK);
 
-  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead\'s note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
+  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least, save where his stop to look is a reading (the lead\'s note n2930, point 3 (1): there the hand at his left stays down); at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead\'s note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from the flat than hands.build.lanternHoldTurnDeg', () => {
     const dt = world.tickSeconds;
     const raises = lanternRaises(lantern);
     const apart = lantern.rows.filter((row) => row.low && !(row.share > 0)).length;
     console.info(`the whole take: the lantern is in a hand at ${lantern.rows.length} ticks of ${lantern.units.join(', ')}; he raises it ${raises.length} times (in the frame, left and below are under 0 and the edges at 1):`);
-    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: in the lower left of his view (its top, its middle or its foot) at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), its middle at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; his look away from what he raised it for at ${raise.away} of the ${raise.full} ticks it is fully up and his feet stand; the hand turned ${raise.turnDeg.toFixed(1)} degrees from level at the most.`);
+    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: in the lower left of his view (its top, its middle or its foot) at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), its middle at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; his look away from what he raised it for at ${raise.away} of the ${raise.full} ticks it is fully up and his feet stand; the hand turned ${raise.turnDeg.toFixed(1)} degrees from the flat at the most.`);
     console.info(`  apart from the raises the lantern stands in the lower left of his view at ${apart} ticks (the hand at its rest, his look down).`);
-    expect(lanternFaults(lantern, dt)).toEqual([]);
+    const readsIn = pictured.places.map((place) => place.unit).filter((unit) => pictured.reads.some((row) => row.unit === unit));
+    console.info(`  his stop to look is a reading in ${readsIn.map((unit) => `\`${unit}\``).join(', ') || 'no area'}: no raise is asked there, and one is asked in each other area named.`);
+    expect(lanternFaults(lantern, dt).filter((line) => line.includes('at no stop to look')).length).toBe(readsIn.filter((unit) => lantern.units.includes(unit)).length);
+    expect(lanternFaults(lantern, dt, readsIn)).toEqual([]);
   });
 
   it('a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand\'s breadth to its right) and who looks away to his side a second after it is fully up, is named three times at a raise: the lantern lies across the line of his look, it does not stand in the lower left of his view for 2 to 4 s, and his look leaves what he raised it for', () => {

@@ -2025,7 +2025,7 @@ function stopSecondsHere(p: Performer): number {
  * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
  * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
  */
-function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined): void {
+function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined, reads = false): void {
   const p = c.p;
   settle(p, c.r);
   const sunk = shape === undefined ? sunken(p) : [];
@@ -2047,7 +2047,10 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       const at = pointIn(p, shape, 0.1);
       // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
       // (the journal on its slab), and his look stays on it until the hand is down again.
-      if (i === 0) { took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
+      // Not while he reads (the lead's note n2930, point 3 (1)): over a thing that lies low and that his hands take
+      // without a tool the hand at his left stays down, the lantern where he carries it, so that it does not stand
+      // over what the picture of the place shows beside the slab. At his other stays the raise holds.
+      if (i === 0) { if (!reads) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
       lookAt(p, at, times);
       if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
     }
@@ -2221,7 +2224,8 @@ export function wholeRoute(p: Performer): Told {
       // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the
       // hand at his right goes lower as he comes to it, out of its way, until he turns from it (n2650, point 2).
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
-      if (seen !== undefined && right !== undefined && c.r.low === null && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM) c.r.low = { hand: right, from: p.state.tick, until: null };
+      const reads = seen !== undefined && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM;
+      if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
@@ -2229,7 +2233,7 @@ export function wholeRoute(p: Performer): Told {
       if (lasts !== null && p.until(done, 3)) { const on = c.r.points[c.r.next]; if (on) p.gaze = [on[0], p.state.walker.head.p[1], on[2]]; p.wait(lasts * p.dt); p.gaze = null; }
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
-      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
+      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
       if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {

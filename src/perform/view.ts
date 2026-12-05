@@ -407,7 +407,7 @@ export interface Carry {
 /**
  * The watch of the thing he carries in both hands (the lead's note n2410 of Dec 4, 2026, 6:11 AM MT). It is shown
  * every tick. The middle of his view lies on the thing's face where the line from his eyes, the way his head is
- * turned, meets the level of the thing's middle no further from that middle than half the thing's lesser width
+ * turned, meets the height of the thing's middle no further from that middle than half the thing's lesser width
  * (its size in world/layout.json, as the hands read it): the thing is carried flat. No picture is drawn.
  */
 export function carryWatch(world: World): Carry & { see: (was: WorldState, inputs: unknown, state: WorldState) => void } {
