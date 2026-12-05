@@ -965,7 +965,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 3:20 PM MT, Dec 5 | `agent/core` | Note n3040: the flicker first; the decoder into the loader | `fd3d85b3` with hands' `71e0a785`: for batch 46; head `b5720b99` on `agent/core-state`; trial `c9a56ff3` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 3:20 PM MT, Dec 5 | `agent/walk` | Note n3040: skeleton, toppled head, right-wall heads; n3041: S08's preset at the fight | head `9cdf75fa` green by n3030 C (1:23 PM MT): for batch 47 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:20 PM MT, Dec 5 | `agent/tools` | Note n3040: batch 47 on batch 46 | batch 45 (`1baa900f`) on `main`; batch 46 (`866be60b`) under the lead's check next |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 3:20 PM MT, Dec 5 | `agent/tools` | Note n3040: batch 47 on batch 46 | batch 45 (`1baa900f`) green, off `main` until the layout's addendum; batch 46 (`866be60b`) next |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 3:20 PM MT, Dec 5 | `agent/scenes-near` | Note n3040: leaves opened over the causeway; landing; log run | `f4537389` for batch 46; head `4ad73258` green by n3030 C (1:36 PM MT) |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:20 PM MT, Dec 5 | `agent/scenes-far` | Note n3040: the gate's roots, then the heart | `7f34da38` in batch 46; head `49a19985` green by its word (1:45 PM MT): for batch 47 |
@@ -2374,6 +2374,11 @@ none
 - Dec 5, 2026, 1:48 PM MT: `perform_builder` (1:39 PM MT): code head `280fa6c7` green on batch 42 with `55226a1e`, alone: 2,419 tests, none red, one hands file left out (STATED).
 - Dec 5, 2026, 1:54 PM MT: compaction, the three-hundred-and-twelfth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the last cell, its commit refused over the layout file; side UNKNOWN.
 - Dec 5, 2026, 1:58 PM MT: `scenes_far_builder` (1:45 PM MT): `49a19985` on `agent/scenes-far` green by its four, alone (STATED): the gate's top roots from the trunk, drier front walls, orchids take 3.
+- Dec 5, 2026, 2:20 PM MT: compaction, the three-hundred-and-thirteenth. The check of the approved pictures passed, 26 of 26. After the summary stands no tail: it names a fault, the status sent before Part A was read; side UNKNOWN.
+- Dec 5, 2026, 2:22 PM MT: Batch 45 changes `world/layout.json`: hands' `4ee5049ab` sets the disc to 0.40 by 0.10 m (note n2620); the kit wants an addendum; merge taken back 1:58 PM MT.
+- Dec 5, 2026, 2:22 PM MT: Note n3042 (1:58 PM MT) to the ten builders: no mail before the limit unless blocked or a batch ready; no builder edits layout, inventory or cues.
+- Dec 5, 2026, 2:22 PM MT: `scenes_far_builder` (1:56 PM MT): the gate's roots are baked, not handed in: their row is only on `agent/look` `584aff33`; by n3030 B it waits for `main`.
+- Dec 5, 2026, 2:22 PM MT: A status went to Brandon about 2:00 PM MT (figures of 1:58 PM MT), 38 looks attached as copies; so the summary of the compaction says (STATED).
 
 ## From planning (Dec 1, 2026)
 
