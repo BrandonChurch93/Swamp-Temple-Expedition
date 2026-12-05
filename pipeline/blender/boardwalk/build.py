@@ -1534,7 +1534,10 @@ def lift_into_sight(part):
     W = U.get('waterline')
     if W and U.get('overWaterM'):
         for shp in PARTS[part].values():
-            shp.col = [(c_[0], c_[1], max(c_[2], W['deep'] * clamp(1.0 - (p[1] - WATER_Y) / W['bandM']))) for p, c_ in zip(shp.v, shp.col)]
+            # Take 90: under the water the reading goes out again within underM (where the shapes name it): the water itself takes the light there (the look's sight into
+            # it), and a skin read deep all the way down was darkened twice over, so that the pale roots stood as dark as the water about them.
+            shp.col = [(c_[0], c_[1], max(c_[2], W['deep'] * clamp(1.0 - (p[1] - WATER_Y) / W['bandM']) * (clamp(1.0 - (WATER_Y - p[1]) / W['underM']) if W.get('underM') else 1.0)))
+                       for p, c_ in zip(shp.v, shp.col)]
     print('LIFTED', json.dumps({'part': part, 'byM': round(max(dy, 0.0), 4), 'topM': round(top + max(dy, 0.0), 4), 'waterM': WATER_Y, 'sightM': see}))
 
 def step_boards(unit, key):
