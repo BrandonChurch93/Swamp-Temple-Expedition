@@ -425,9 +425,10 @@ export class Performer {
       const [ax, az] = turned(0, -1, this.headYaw);
       const [sx, sz] = turned(1, 0, this.headYaw);
       // The place from his eyes in a frame tilted by `tilt` degrees, `scale` of its way out.
-      const placeAt = (tilt: number, scale: number): Vec3 => {
+      // `wide`: how much of its way to the side it keeps (as much as of its way out, where nothing else is said).
+      const placeAt = (tilt: number, scale: number, wide: number = scale): Vec3 => {
         const [c, s] = [Math.cos(tilt * RAD), Math.sin(tilt * RAD)];
-        return [scale * (ax * (c * ahead + s * below) + sx * side * beside), scale * (s * ahead - c * below), scale * (az * (c * ahead + s * below) + sz * side * beside)];
+        return [scale * ax * (c * ahead + s * below) + wide * sx * side * beside, scale * (s * ahead - c * below), scale * az * (c * ahead + s * below) + wide * sz * side * beside];
       };
       // The shoulder the arm hangs from, from his eyes: half his body's width to the hand's side, as far down as a hand's rest.
       const sh: Vec3 = [(sx * side * w.bodyWidthM) / 2, -this.engine().desktopHandDownM, (sz * side * w.bodyWidthM) / 2];
@@ -436,22 +437,26 @@ export class Performer {
       // nearer along the line from his eyes first, so that it stays where it is in his view, but no nearer than
       // `raisedNearestM` (a thing held nearer fills his view); where his look goes up more steeply than the arm can
       // follow even so, the place stays behind the look: it is taken in a frame tilted less, and so stands lower
-      // in his view.
+      // in his view, and it keeps more of its way to the side, so that it stands at the corner of his view and not
+      // before the thing he looks up at (the lead's note n2590, point 2).
       const least = ahead > 0 ? clamp(this.raisedNearestM / ahead, 0, 1) : 1;
-      let [tilt, scale] = [this.headPitch, 1];
+      let [tilt, scale, wide] = [this.headPitch, 1, 1];
       if (out(placeAt(tilt, scale))) {
         if (!out(placeAt(tilt, least))) {
           let [lo, hi] = [least, 1];
           for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(tilt, mid))) hi = mid; else lo = mid; }
-          scale = lo;
+          [scale, wide] = [lo, lo];
         } else {
           scale = least;
           let [lo, hi] = [Math.min(0, tilt), tilt];
           for (let k = 0; k < 16; k += 1) { const mid = (lo + hi) / 2; if (out(placeAt(mid, scale))) hi = mid; else lo = mid; }
+          // As much more of its way to the side as the place stays behind his look (none where it follows it whole,
+          // so that the hand's place makes no leap): a place further to the side lies nearer his shoulder, never out of reach.
+          wide = scale + (1 - scale) * (tilt > lo ? clamp((tilt - lo) / tilt, 0, 1) : 0);
           tilt = lo;
         }
       }
-      const d = placeAt(tilt, scale);
+      const d = placeAt(tilt, scale, wide);
       for (let i = 0; i < 3; i += 1) at[i] += (head.p[i] + d[i] - at[i]) * share;
     }
     const near = this.carriedIn(at, turnDeg, h.p[1]);
