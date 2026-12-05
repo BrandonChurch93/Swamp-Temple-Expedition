@@ -458,7 +458,8 @@ def idol():
     sh.loft(rings_of(N['body']), 'jade'); sh.loft(rings_of(N['head']), 'jade')
     C = N['cap']; r = C['radius01'] * hx; h = C['high01'] * hz
     for side in ((1, -1) if C.get('side01') else (0,)):                    # one knob in the middle, or an ear on each side of the crown
-        sh.lathe([(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)], 'jade', A, Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz)))
+        lump = [(0, 0)] + [(r * math.cos(k / C['round'] * math.pi / 2), h * math.sin(k / C['round'] * math.pi / 2)) for k in range(C['round'])] + [(0, h)] if C.get('round') else [(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)]       # round: a lump, a dome of that many steps, in the place of a flat plate
+        sh.lathe(lump, 'jade', A, Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz)))
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
     for side in (1, -1):
         mid = Vector((side * side_x, E['at'][0] * hy, E['at'][1] * hz))
