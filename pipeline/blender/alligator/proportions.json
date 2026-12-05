@@ -53,7 +53,7 @@
     "tailTipWidth01": 0.012,
     "scuteRoom01": 0.09,
     "noseRound01": 0.07,
-    "noseSmall01": 0.55,
+    "noseSmall01": 0.5,
     "tailTipTop01": 0.022,
     "tailEase": 1.1,
     "thinnest01": 0.02,
@@ -131,39 +131,43 @@
     "taller01": [
       [
         0,
-        1.18
+        1.08
       ],
       [
         0.03,
-        1.11
+        1.1
       ],
       [
         0.06,
-        1.03
+        1.12
       ],
       [
         0.095,
-        1.0
+        1.1
       ],
       [
         0.111,
-        0.93
+        1.06
       ],
       [
         0.127,
-        0.9
+        1.08
       ],
       [
         0.143,
+        1.14
+      ],
+      [
+        0.17,
         1.1
       ],
       [
         0.2,
-        1.2
+        1.04
       ],
       [
         0.26,
-        1.12
+        1.0
       ],
       [
         0.33,
@@ -200,11 +204,11 @@
     "bumpRings": 5,
     "bumpAround": 10,
     "bumpSink01": 0.3,
-    "bumpRise01": 1.15,
+    "bumpRise01": 1.0,
     "browAhead01": 0.0,
     "browLong01": 0.085,
     "browWide01": 0.26,
-    "browTall01": 0.118,
+    "browTall01": 0.1,
     "tableRound": 2.6,
     "tableEase01": 0.08,
     "tableUnder01": 0.07,
@@ -216,7 +220,7 @@
       0.2,
       0.27
     ],
-    "eyeBall01": 0.085,
+    "eyeBall01": 0.078,
     "eyeSide01": 0.2,
     "eyeUp01": 0.6,
     "eyeLong": 1.5,
@@ -565,7 +569,7 @@
   "jaw": {
     "note": "The lower jaw, a piece of its own on its hinge, and the teeth. The head is cut along the line of the mouth from the nose to the hinge; the hinge lies at hingeOfHead01 of the head's length (headTo01 of sheet.json, measured). The upper jaw is the wider, as an alligator's is: its teeth show beside the lower jaw; the lower teeth stand inside its edge and show when the jaw opens. The builder's starting numbers, STATED. The line of the mouth rises from mouth01 of the head's height at the nose to mouthBack01 at the hinge. Behind the hinge the jaw runs on tuck01 of the length inside the throat, shrunk to tuckShrink01, so that no gap opens at its end.",
     "hingeOfHead01": 0.97,
-    "mouth01": 0.5,
+    "mouth01": 0.45,
     "gap01": 0.007,
     "narrow01": 0.94,
     "from01": 0.02,
@@ -574,9 +578,9 @@
     "teethFrom01": 0.05,
     "teethTo01": 0.8,
     "teethOut01": 1.0,
-    "toothTall01": 0.085,
+    "toothTall01": 0.06,
     "toothBackTall01": 0.4,
-    "toothWide01": 0.034,
+    "toothWide01": 0.028,
     "toothInside01": 0.2,
     "lowerToothTall01": 0.7,
     "mouthBack01": 0.62,
