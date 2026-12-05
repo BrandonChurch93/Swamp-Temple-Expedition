@@ -163,3 +163,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes (`tree.roots.kinds`, `tree.roots.stout`, with the `take10Note`) and the script (`tree_roots`: the shapes may name further kinds of root), on `agent/scenes-far-bake` at `7ad0d6fd`.
 - `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 18,898 triangles (the smaller set 3,824); 12 thick roots, 10 thin, 7 stout, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The tree, take 11 (Dec 4, 2026, 9:30 PM MT)
+
+- Shapes only (`tree.mossLow01`, `tree.mossOverM`, `tree.moss01`, `tree.mossScaleM`, `tree.mossInFurrow01`, `tree.roots.moss01`, `tree.roots.mossScaleM`, `tree.roots.material`, with the `take11Note`), on `agent/scenes-far-bake` at `5f5e02e4`.
+- `giant-tree-of-the-heart-root-flare.glb`, `giant-tree-of-the-heart-trunk.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again with the same triangles; every other file of the set the same bytes.
