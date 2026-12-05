@@ -214,3 +214,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take16Note`, `take17Note`): `barkRibs` 18, `barkCut01` 0.17; `flarePower` 1.3, `above01` 0.74, `thinsOverM` 3.2; on `agent/scenes-far-bake` at `b673ab56`.
 - `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
 - The fallen slab's rings, take 3: `groove01` [0.45, 0.85] in the face `^Fallen slab`; read by `groove` in `pipeline/blender/roots/build.py`; `fallen-slab-carved-with-ripple-rings-near-left.glb` made again in both sets.
+
+## The trunk's tangents: 3 places (Dec 4, 2026, 11:06 PM MT)
+
+- `roundTangents.digits` 3 (2 before) in `pipeline/blender/heart/stone-shapes.json`, by the lead's note n2750, point 1; on `agent/scenes-far-bake` at `1b48c33a`.
+- `giant-tree-of-the-heart-trunk.glb` made again in both sets: 1,969,848 bytes before, 1,969,848 after; three bakes gave the same bytes.

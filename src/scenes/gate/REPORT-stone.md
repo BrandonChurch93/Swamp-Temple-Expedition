@@ -570,6 +570,15 @@ Bakes `ae57eee2` (take 16), `12565a59` (the slab) and `b673ab56` (take 17) on `a
 - Local: `npx vitest run src/scenes/heart src/scenes/roots src/scenes/logrun/words.test.ts tests/tools/parts.test.mjs`: 8 files, 106 passed; `npx tsc --noEmit -p .` exit 0. No test added or changed: the boxes, the rows and the tables are held by the heart's tests as before.
 - PAIR-PENDING-16: the still and the pair beside S12 are drawn when the four on `012bae1e` has ended; until then nothing of these three is seen.
 
+## The heart's trunk: its tangents rounded to 3 places (n2750, point 1; Dec 4, 2026, 11:06 PM MT)
+
+Bake `1b48c33a` on `agent/scenes-far-bake` (pushed `a68eedf0`; `roundTangents.digits` 3, 2 before), handed in by `out/work/heart-stone/handin26.py`.
+
+- The size, MEASURED: `giant-tree-of-the-heart-trunk.glb` 1,969,848 bytes before and 1,969,848 after (the numbers keep their four bytes each; only their values change); in the smaller set 255,728 before and after. The cap for one file, `repo.maxFileMb`, is 50 MB, the hosted one 10 MB: the file stays under both, so 3 places stand.
+- Three bakes one after another (models59, models60, models61) gave the same bytes for all 41 files of both sets. The trunk's sha256 `22b845f4c40e35e49585037d4b2d381cfbfba74a35ad0807cd5f876d1d1661d2` (`49cc4a03f6838070b4ea4e57a218e92adbb07d823b975c70a5a94d66a3ce8671` with 2 places); the smaller set's `36aeb6ec8e5158041f3d0a665be23e37373f2cd19650efa75ac1e4eef1204a24`. Every other file keeps its bytes.
+- STATED: with 3 places an edge of the fourth place meets an edge of the third once in ten, where 2 places gave once in a hundred: a bake that differs is ten times likelier than with 2 places, still ten times rarer than with none. The direction moves by 0.0005 at most in each part.
+- The line of `ASSETS.md` and the section of `pipeline/blender/heart/RECIPE.md` say the number of places. Local: 8 files, 106 passed; `tsc` 0. Not yet seen in a still: it is drawn with takes 16 and 17 when the four on `012bae1e` has ended.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
