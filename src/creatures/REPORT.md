@@ -1,6 +1,49 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:22 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:45 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 2:45 AM MT, Dec 5: the laid file's frame time at the film tier; what stands at the limit (3:04 AM MT)
+
+**MEASURED** (the fight, tick 512, film tier, 1280 by 720, scratch tree, same machine, alone, 2:36 to 2:45 AM MT): the laid file (bake folder `fur11`, 28,041 hairs) takes 165.65 s for the first frame and 161.12 s and 161.13 s for the next two, mean of the two 161.13 s, with 10,535,058 triangles in the frame. Without fur: 143.09 s, 9,237,090 triangles. So the laid coat costs +12.6 percent at the film tier (the take 7 as first shown: +13.1 percent; the fur's take 3: +6.8 percent). At the rough tier the thinner file costs +4.5 percent (entry 22).
+
+**Green.** `45b183b9` (the fur's take 7, the tone a point, the thinner file; entry 24) and `d695d957` (the fur's take 3; entry 20). Both offered; which is laid is the lead's call.
+
+**Red.** Nothing on either head. The two reds on the way to `45b183b9` stand in entry 23.
+
+**Open.** A key of the config for the thinner file and its tiers, or the record as it stands (asked of the lead at 2:35 AM MT). UNKNOWN: a rough still drawn through the files by tier on the head itself. The film tier's cost is over a tenth: a cheaper way is named, not taken (the file without its tangents, 2.03 MB less; fewer hairs is the other). The legs' shape and the place of S08's still are the lead's. The escape's two pale under the water are the look's. No wake is drawn yet from the marks.
+
+## 2:36 AM MT, Dec 5: the four green on `45b183b9` (the spider's fur take 7, the tone a point, the thinner file)
+
+The four ran alone on `45b183b95ae6e5e21b97721f725fccb3a97ca7c4`, 2:08:49 to 2:35:08 AM MT, 2,558 MB free before. MEASURED:
+
+- `npx tsc --noEmit -p .`: exit 0, no output.
+- `npm run build`: exit 0.
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1518.94s".
+- `npm run determinism`: exit 0; PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+
+The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, MEASURED by the whole-take test in that run. Named at 2:35 AM MT to the lead and to tools_builder as a second head for a laying, beside `d695d957` (the fur's take 3, green, untouched); which of the two is laid is the lead's call. The four have not run on the head that holds this entry's text, nor on the merge of main `976fe023` under it (main moved by `kit/PROGRESS.md` and `kit/CLOCK.json` alone).
+
+Open, as entry 23 has it: a key of the config for the thinner file and its tiers, or the record as it stands (asked of the lead); the laid file's frame time at the film tier and a rough still through the files by tier (UNKNOWN as this is written); the file without its tangents as a cheaper way, named and not taken; the legs' shape and the place of S08's still (the lead's).
+
+## 2:09 AM MT, Dec 5: two reds of the head with the spider's fur take 7, their causes and the head that follows; slip 99
+
+Entry 22 said the four ran on `db8e8076`. They did not end green there. This entry says what was red, why, and what the head is now: `45b183b9` on `agent/creatures`. Its four run alone on it as this entry is written; their ends go to the lead by mail and into the next entry. The four have not run on the head that holds this entry's text. `d695d957` (the fur's take 3, green) stays as it is and stays offered.
+
+**The first red (`db8e8076`, stopped by me at 1:36 AM MT).** MEASURED: seven tests of `tests/core/page.test.mjs` (the site as it ships, the autopilot). The cause: the page carries a cut of the config, the union of the lists of paths the folders name (`src/build/page-cut.ts`). The spider's files by tier read the config's tiers; no list names them; the read failed on the page. My near tests read the whole config and did not see it.
+
+**The first mend and the second red (`ba9cff3c`, stopped by me at 2:04 AM MT).** I named the tiers in `src/creatures/config-paths.ts`. MEASURED: the page's tests of the site as it ships were green with it, and one test of another folder went red: `src/scenes/causeway/sample/head.test.ts`, "is the same thing from the cut of the config that the page carries as from the whole config, at every tier", which holds that the page's cut carries no tiers. That test is not mine; nothing in it was changed.
+
+**The head now (`45b183b9`).** The tiers are out of my list again, so the page's cut is as it was on main. The names of the tiers that draw the thinner file stand in the body's record (`src/creatures/spider/body.json`, `thin.tiers`), written there by the bake's record script, which reads `config/showcase.json` by code (bake branch `5107aef6`): every tier that takes fewer samples than the fullest, the fewest first. `src/creatures/spider/draw.ts` (`lighterFiles`) reads them from the record. `tests/creatures/spider-model.test.ts` holds the record's names to the whole config, red on a record that names another tier, none, or another order; `src/creatures/config-paths.test.ts` holds that the cut gives the same files as the whole config, and that the old way stops on the cut. MEASURED before the four: tsc 0; those two test files and the causeway's head test green; the page's two tests of the site as it ships green alone.
+
+**What stays a workaround.** The tiers' names lie in a record of mine, held to the config by a test, because the page's config has no tiers and the config has no key for the thinner file. The clean form is a key as the hands have it (`hands.build.lighterModels`); named to the lead, none added.
+
+**The performer's whole take.** MEASURED by the whole-take test in the run on `ba9cff3c`: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, the kept one; no tick moves. The change since then is in the drawing's hand-in alone.
+
+**A lesson of mine.** A read of the config that is new in my folder is proved against the page's own cut before a four: the page's test of the site as it ships and the tests that hold the cut run near, first.
+
+**Slip 99.** After a cut of my memory (about 2:05 AM MT) I went on before the reread: the edit, commit and push of the bake's record script (`5107aef6`), the edits of this head in my folder, three near test files, tsc, and the start of the page's two tests. No commit or push on `agent/creatures` and no mail lay in it. Reread whole at 2:07 AM MT, before the commit of this head.
+
+**The three largest gaps (STATED, unchanged).** 1. The spider: thick even legs where T-E and S08 have slender tapering ones (the legs wait for the lead's look); in the fight's still cut by the frame's foot where S08 shows it whole; redder and more bristled than T-E's soft dark coat. 2. The escape's two: pale through the water (the look's, in its order), no lit eyes, no wake drawn. 3. The alligator at the landing: small near the frame's edge, no wake drawn.
 
 ## 1:22 AM MT, Dec 5: the spider's fur take 7 with a tone a point on the rig, and a thinner file for the tiers that draw fewer (a head of its own); slips 97 and 98
 
