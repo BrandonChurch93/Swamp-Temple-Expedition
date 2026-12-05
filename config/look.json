@@ -613,6 +613,15 @@
         "share01Note": "The build's starting number, set by the quality team on Dec 4, 2026 (the lead's note n2490, point 1); it is tuned by measuring, and every change is logged. How much of the lantern's light on the far face of the walker's skin comes through to the near one: a warm edge at a finger held before the flame. It is to be judged by a film pair at the lantern held up near, without and with."
       }
     },
+    "coatByName": {
+      "note": "A coat of hair over a surface, by the surface's name: a table taken by the lead's note n2570 of Dec 4, 2026, point 1 (\"The table surfaces.coatByName in config/look.json, one row spider-hair-and-fangs with two numbers, sheen (start 1.5) and soft01 (start 0.6), each with its note\"). The spider's file says at each point how long the coat stands (`_COAT`, creatures_builder: 1 on the body, 0.8 on legs and feelers, 0.5 on the fang holders, 0 on eyes, fangs and stiff hairs); a mesh without the value wears the coat whole. A surface without a row has no coat; a row for a name the look file has no surface for is refused.",
+      "spider-hair-and-fangs": {
+        "sheen": 1.5,
+        "sheenNote": "The build's starting number, set by the quality team on Dec 4, 2026 (the lead's note n2570, point 1); it is tuned by measuring, and every change is logged. By how much the light on a point of the coat is raised where the skin turns from the eye: the light there is multiplied by 1 + coat x sheen x (1 - cosine between normal and eye) ^ surfaces.rimPower. It makes no light of its own. It is judged in the fight's view (spider.test) beside S08, without and with.",
+        "soft01": 0.6,
+        "soft01Note": "The build's starting number, set by the quality team on Dec 4, 2026 (the lead's note n2570, point 1); it is tuned by measuring, and every change is logged. How far the coat hides the skin's own gleam and fine relief, 0 to 1: the roughness goes toward 1 and the bent normal back toward the shape's own by this share times the coat."
+      }
+    },
     "byName": {
       "note": "One entry for each material name the look draws.",
       "swamp-trunk-bark": {

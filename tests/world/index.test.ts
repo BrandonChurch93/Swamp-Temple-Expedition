@@ -13,7 +13,7 @@ import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
 import { headingOf } from '../../src/walk/geometry.ts';
 import { readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -309,6 +309,43 @@ describe('the tone of a built shape', () => {
     expect(c.customProgramCacheKey()).not.toContain('thin');
     // The name on the page is the file's `_THIN` in small letters, as the reader of the file hands it on.
     expect(THIN_ATTRIBUTE).toBe('_THIN'.toLowerCase());
+  });
+
+  it('reads the maker\'s coat where a mesh of a surface with a row of the coats\' table has it, and a mesh without it, or of another surface, is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const coated = Object.keys(look.surfaces.coatByName);
+    expect(coated.length).toBeGreaterThan(0);
+    const other = surfaceNames(look).find((s) => !coated.includes(s))!;
+    const hair = new THREE.MeshStandardMaterial({ name: coated[0] });
+    const plainOwn = new THREE.MeshStandardMaterial({ name: other });
+    const coatBox = () => {
+      const g = new THREE.BoxGeometry(1, 1, 1);
+      g.setAttribute(COAT_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count).fill(0.8), 1));
+      return g;
+    };
+    const withCoat = new THREE.Mesh(coatBox(), hair);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), hair);
+    const another = new THREE.Mesh(coatBox(), plainOwn);
+    hook.dressModel(null, new THREE.Group().add(withCoat, without, another));
+    const a = withCoat.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    const c = another.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    expect(a.customProgramCacheKey()).toContain('-coat');
+    const [sa, sb, sc] = [compiled(a), compiled(b), compiled(c)];
+    // The mesh with the value: the file's number reaches the pixel under its own name.
+    expect(sa.vertexShader).toContain(`attribute float ${COAT_ATTRIBUTE};`);
+    expect(sa.vertexShader).toContain(`vLookCoat = ${COAT_ATTRIBUTE};`);
+    expect(sa.fragmentShader).toContain('#define LOOK_COAT');
+    // The mesh without it: no define, no attribute, and but for the define the same text.
+    expect(sb.fragmentShader).not.toContain('#define LOOK_COAT');
+    expect(sb.vertexShader).not.toContain(COAT_ATTRIBUTE);
+    expect(sa.fragmentShader.replace('#define LOOK_COAT\n', '')).toBe(sb.fragmentShader);
+    // A surface with no row takes nothing of it, though its mesh has the value.
+    expect(sc.fragmentShader).not.toContain('#define LOOK_COAT');
+    expect(sc.vertexShader).not.toContain(COAT_ATTRIBUTE);
+    expect(c.customProgramCacheKey()).not.toContain('coat');
   });
 
   it('is the number itself onto the colour: 1 leaves it, a half halves it, more than 1 makes it paler, nothing is clamped', () => {

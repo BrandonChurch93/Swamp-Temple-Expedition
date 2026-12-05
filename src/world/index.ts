@@ -216,6 +216,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.
       outside.setLantern(carriedPlaceOf(picture));
+      air.setLantern(carriedPlaceOf(picture));
       // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));

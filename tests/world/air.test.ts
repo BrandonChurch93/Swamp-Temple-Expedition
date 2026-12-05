@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
-import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, mistAt, specksOf } from '../../src/world/air.ts';
+import { InsideAir, airFrag, beamGainOf, beamOf, beamShareAt, dustBoxOf, floorsOf, lampGlowOf, mistAt, specksOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook, type Shaft } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
@@ -221,6 +221,31 @@ describe('the mist\'s pass', () => {
     expect(air.passOf('another room', room.bounds, ctx)).not.toBe(air.passOf(room.id, room.bounds, ctx));
   });
 
+  it('has the carried light glow in the mist round the flame: by the flame\'s colour and its strength inside, the fog\'s share and the glow\'s size and reach', () => {
+    const l = look.lantern;
+    // Nobody carries a light: no glow.
+    const air = airOf();
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
+    expect(lampGlowOf(look, false)).toEqual([0, 0, 0]);
+    // A light is carried: the pass has its place and what it gives the mist.
+    const at: [number, number, number] = [middle(room)[0] + 0.5, middle(room)[1] - 0.25, middle(room)[2] - 1];
+    air.setLantern(at);
+    const u = air.passOf(room.id, room.bounds, ctx).uniforms;
+    expect(u.uLampPos.value.toArray()).toEqual(at);
+    expect(l.strength * n.lanternTimes * l.fogScatter).toBeGreaterThan(0);
+    for (let k = 0; k < 3; k += 1) expect(u.uLampColor.value.toArray()[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimes * l.fogScatter, 12);
+    expect(u.uLamp.value.toArray()).toEqual([l.nearM, l.reachM]);
+    // It is put down again: the glow goes.
+    air.setLantern(null);
+    expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
+    // The sum stands in the pass, ended by the room's walls and by what the eyes meet, in the mist at the flame's height.
+    const text = airFrag(12, 1);
+    expect(text).toContain('float farT = min(tOut, along + uLamp.y);');
+    expect(text).toContain('float nearT = max(tIn, along - uLamp.y);');
+    expect(text).toContain('float lampDens = uMist.x + uMist.y * exp(-max(uLampPos.y - uMist.w, 0.0) / uMist.z);');
+    expect(text).toContain('L += uLampColor * (0.0795775 * lampDens * max(atan((farT - along) / aside) - atan((nearT - along) / aside), 0.0) / aside);');
+  });
+
   it('takes the fog\'s own steps for the tier, and keeps its bytes where the steps are the same', () => {
     const air = airOf();
     const pass = air.passOf(room.id, room.bounds, ctx);
@@ -330,6 +355,23 @@ describe('a sample of a room and its air', () => {
     expect(pass.uniforms.tColor.value).toBe(texture);
     expect(pass.uniforms.tDepth.value).toBe(depthTexture);
     expect(group.children.length).toBe(0);
+  });
+
+  it('hands the mist the place of the light the tick\'s picture carries', () => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    const at = [middle(room)[0], middle(room)[1] - 0.3, middle(room)[2] - 0.5];
+    hook.setPicture({ ...eyesAt(middle(room)), carriedLight: at } as never);
+    const last: (THREE.RawShaderMaterial | undefined)[] = [];
+    const camera = new THREE.PerspectiveCamera();
+    const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => undefined };
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2, diagnostic: null, lightGroup: null, accumulate: (m?: THREE.RawShaderMaterial) => last.push(m) } as unknown as SampleContext;
+    hook.drawSample(ctx, { group: new THREE.Scene(), camera, picture: eyesAt(middle(room)) });
+    expect(last[0]!.uniforms.uLampPos.value.toArray()).toEqual(at);
+    expect(last[0]!.uniforms.uLampColor.value.toArray()).toEqual(lampGlowOf(look, true));
+    // The next tick's picture carries none: the glow goes.
+    hook.setPicture(eyesAt(middle(room)));
+    hook.drawSample(ctx, { group: new THREE.Scene(), camera, picture: eyesAt(middle(room)) });
+    expect(last[1]!.uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
   });
 
   it('gives a diagnostic view of a room neither the dust nor the mist', () => {

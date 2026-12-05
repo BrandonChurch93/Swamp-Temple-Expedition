@@ -134,6 +134,9 @@ uniform vec3 uBoxMax;
 uniform vec4 uMist;
 uniform vec3 uAmbient;
 uniform float uSoftM;
+uniform vec3 uLampPos;
+uniform vec3 uLampColor;
+uniform vec2 uLamp;
 uniform vec3 uFrom[${Math.max(shafts, 1)}];
 uniform vec3 uAlong[${Math.max(shafts, 1)}];
 uniform vec3 uFaceAt[${Math.max(shafts, 1)}];
@@ -185,9 +188,30 @@ void main() {
     L += T * S * (1.0 - a);
     T *= a;
   }
+  // The carried light in the mist near it, as the fog of the outside has it: the sum along the way of what a small
+  // flame sends to all sides alike, worked out whole, so the glow has no grain of the march in it. It ends at the
+  // room's walls and at what the eyes meet, and the mist is taken as it stands at the flame's own height.
+  vec3 toLamp = uLampPos - uCamPos;
+  float along = dot(toLamp, dir);
+  float aside = sqrt(max(dot(toLamp, toLamp) - along * along, 0.0) + uLamp.x * uLamp.x);
+  float farT = min(tOut, along + uLamp.y);
+  float nearT = max(tIn, along - uLamp.y);
+  float lampDens = uMist.x + uMist.y * exp(-max(uLampPos.y - uMist.w, 0.0) / uMist.z);
+  L += uLampColor * (0.0795775 * lampDens * max(atan((farT - along) / aside) - atan((nearT - along) / aside), 0.0) / aside);
   outColor = vec4((col * T + L) * uWeight, uWeight);
 }
 `;
+
+/**
+ * What the flame of the carried light gives the mist of a room to send on: its colour, times its strength inside
+ * (the look file's `inside.lanternTimes`), times the share the air near a flame turns toward the eyes
+ * (`lightGroups.lantern.fogScatter`, the fog's own number). Nothing where no light is carried.
+ */
+export function lampGlowOf(look: LookNumbers, carried: boolean): Triple {
+  const l = look.lantern;
+  const k = carried ? l.strength * look.inside.lanternTimes * l.fogScatter : 0;
+  return [l.colour[0] * k, l.colour[1] * k, l.colour[2] * k];
+}
 
 const DUST_VERT = /* glsl */ `
 uniform vec3 uBoxMin;
@@ -284,6 +308,7 @@ export class InsideAir {
   private readonly rooms = new Map<string, RoomAir>();
   private steps: number;
   private readonly invViewProj = new THREE.Matrix4();
+  private lampAt: Triple | null = null;
 
   constructor(private readonly facts: { look: LookNumbers; seed: number; shafts: readonly Shaft[]; floors: Readonly<Record<string, number>>; noise: THREE.Data3DTexture; openings: string; steps: number }) {
     if (!facts.look.lightGroups[facts.openings]) throw new Error(`The look file has no light group "${facts.openings}": the air of the inside has no daylight.`);
@@ -292,6 +317,11 @@ export class InsideAir {
     if (!(n.lowMistHeightM > 0)) throw new Error(`The low mist of the inside is ${n.lowMistHeightM} m high in the look file: it thins over a height over 0.`);
     if (!(n.shaftMistTimes >= 0)) throw new Error(`The mist of the inside sends ${n.shaftMistTimes} times a shaft's light toward the eyes in the look file: that share is 0 or more.`);
     this.steps = facts.steps;
+  }
+
+  /** Says where the carried light is now, or that nobody carries one (null): its glow stands in the mist round it. */
+  setLantern(at: Triple | null): void {
+    this.lampAt = at;
   }
 
   /** How many steps the mist's march takes: the fog's own number for the tier. */
@@ -328,6 +358,7 @@ export class InsideAir {
       uBoxMin: { value: vec(box.min) }, uBoxMax: { value: vec(box.max) },
       uMist: { value: new THREE.Vector4(n.mistPerM, n.lowMistPerM, n.lowMistHeightM, floor) },
       uAmbient: { value: vec(light.colour, back) }, uSoftM: { value: n.shaftEdgeSoftM },
+      uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(look.lantern.nearM, look.lantern.reachM) },
       uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
       uFaceAt: { value: list((b) => vec(b.face ? b.face.at : none), vec(none)) }, uFaceOut: { value: list((b) => vec(b.face ? b.face.out : none), vec(none)) },
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
@@ -399,6 +430,8 @@ export class InsideAir {
     u.uResolution.value.set(ctx.width, ctx.height);
     u.uDither.value = ctx.sample.dither;
     u.uTime.value = ctx.time ?? 0;
+    if (this.lampAt) u.uLampPos.value.set(...this.lampAt);
+    u.uLampColor.value.set(...lampGlowOf(this.facts.look, this.lampAt !== null));
     return this.room(id, box).pass;
   }
 }
