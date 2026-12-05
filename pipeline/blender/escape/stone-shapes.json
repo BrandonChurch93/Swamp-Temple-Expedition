@@ -286,7 +286,7 @@
    ],
    "longer": 1.8
   },
-  "froth": {
+  "frothNotHandedIn": {
    "onTheSheet": 44,
    "fromS": 0.4,
    "radiusM": [
@@ -310,7 +310,7 @@
    "rough01": 0.3,
    "roughScale": 3.0
   },
-  "frothNote": "Froth, a third pass (why: in the still of the second pass in place beside S13, seen by the builder, the sheets were whole tan bodies and the foam a few pale blocks at their feet, where S13's water froths as it falls and runs foaming over the floor). onTheSheet: pale rough lumps that ride each sheet from fromS of its fall on, radiusM wide (wider the farther it has fallen), thick01 of that thick; onTheFloor: low lumps, floorRadiusM wide and floorHeightM high, from the sheet's foot up to reachM toward the middle of the hall and `wider` times its foot's half width along the wall; none nearer the middle than wayClearM. rings, around: how a lump is cut (fewer in a smaller set); rough01, roughScale: how uneven. They wear the foam's surface. The build's starting numbers; nothing here is judged.",
+  "frothNote": "Froth, a third pass (why: in the still of the second pass in place beside S13, seen by the builder, the sheets were whole tan bodies and the foam a few pale blocks at their feet, where S13's water froths as it falls and runs foaming over the floor). onTheSheet: pale rough lumps that ride each sheet from fromS of its fall on, radiusM wide (wider the farther it has fallen), thick01 of that thick; onTheFloor: low lumps, floorRadiusM wide and floorHeightM high, from the sheet's foot up to reachM toward the middle of the hall and `wider` times its foot's half width along the wall; none nearer the middle than wayClearM. rings, around: how a lump is cut (fewer in a smaller set); rough01, roughScale: how uneven. They wear the foam's surface. The build's starting numbers; nothing here is judged. SEEN in place at escape.test beside S13 by the builder, the third pass read as large pale faceted boulders stuck on the tan sheets, worse than the second pass: it was NOT handed in. Its numbers stand here under `frothNotHandedIn`, a key the script does not read, so that this file bakes the handed-in second pass; the script's froth code runs only where `torrents.froth` is given.",
   "wayClearM": 0.45,
   "clearOf": [
    "The way out through the hall"
