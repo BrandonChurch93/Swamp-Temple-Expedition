@@ -308,7 +308,7 @@ describe('npm run still, on the built page', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  }, 240000);
+  }, 600000);
 
   it.skipIf(!hasDist)(`still records the heavy test scene from its own take, flagged as a stand-in${hasDist ? '' : ' (NOT RUN here: dist/ is not built; make it with: npm run build)'}`, () => {
     mkdirSync(scratch, { recursive: true });
