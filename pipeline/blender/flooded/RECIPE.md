@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 11, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 12, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -38,7 +38,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 10,688 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 10,784 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -52,6 +52,8 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 ### The gaps beside the picture
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
+
+Take 12 of `walk_builder` (Dec 5, 2026, 2:44 PM MT; the lead's note n3040; `looks/take12-toppled-head-a-working-look-in-the-modelling-program.webp`: a working look in the modelling program, never a frame of the page: the toppled head lies under the water and changes no pixel of `flooded.test`), beside S10, by eye, unmarked, the three largest in one line: (1) the head has a neck now but no band over its crown: S10's is squared at both ends, with a flat block over the brow, and three tries at that block stood as a box on the head; (2) its face is soft and shallow where S10's has a deep-cut lidded eye, a broad nose and full lips, and the stone is smooth where S10's is cracked, chipped and mossed; (3) the roots are smooth pale hoses laid over it where S10's are gnarled, dark, mossed, and grip the stone, with weed about its foot. Nothing here is called approved or finished.
 
 Takes 10 and 11 of `walk_builder` (Dec 5, 2026, 12:22 PM MT; the lead's note n3030, A, points 2 and 4). Both change the toppled head alone, which lies under the water: by what take 8 MEASURED, no pixel of the judged view `flooded.test` changes with it, and no still of the page is drawn for them. Two working looks in the modelling program, neither a frame of the page: `looks/take11-toppled-head-a-working-look-in-the-modelling-program.webp` and `looks/take11-scratch-camera-at-S10s-place-a-working-look-in-the-modelling-program.webp`, the second from a scratch camera at S10's place (the layout's second camera of the room, read by code), grey, with one lamp over the eye, no water and no surface of the look. The toppled head beside S10, by eye, unmarked, the three largest in one line: (1) it reads as a low round lump where S10's is a long head from a flat band over its brow to a squared neck; (2) the roots are smooth even hoses, one of them standing off into the water as a strap, where S10's are gnarled, grip the stone and carry moss and grass; (3) the face is soft: eye, nose and lips are shallow swells where S10's are cut deep and sharp. From S10's place, by the layout's places: the toppled head lies at the bottom edge, its box's centre 3.03 m from the eye, and the pool's ring head under the eye, 1.86 m off (both MEASURED from the layout), with its ring at its brow, where S10 has the first in the middle distance and the second at the right edge with its ring in its mouth; the pitted head and the small round head are out of the frame. Named to the lead; no solid moves.
 
@@ -233,5 +235,14 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - On the lead's note n3030 of Dec 5, 2026, 11:45 AM MT (A; point 4). The working look of take 10 beside S10 showed its nine roots with two forks each as one bundle that hid the face. Numbers in `shapes.json` only; no line of the bake's code changes.
 - The toppled head's roots (`wraps.runs`): six, three of them down across the face (`cross`, `crossTo01`), one fork each that goes farther off (`forkOut01`); the others keep nearer the head's upper edge (`from01`, `to01`), so that brow, eye, nose and lips stay clear between them.
 - 50 files. The full set 84,214 triangles and 4,034,300 bytes, the smaller set 36,744 triangles and 2,174,792 bytes. 1 files new or changed, 49 the same bytes as take 10 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 10.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 12 of `walk_builder` (Dec 5, 2026, 2:42 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `7da932f9`; the same command as above, in that branch's tree.
+- On the lead's note n3040 of Dec 5, 2026, 1:16 PM MT (worst first; the toppled head second). The working look of take 11 beside S10: a low round lump where S10's is a long head with a neck.
+- The toppled head (`things.heads`, `ends`): beyond its chin, along its long way and inside its box, a neck: a round stump with twelve flat sides, 0.21 m in radius, 0.28 m beyond the head's end and 0.3 m into it. It leaves its box by -0.0017 m at the most (MEASURED from the made file; 0 or less is inside).
+- Three tries with a worn block over the crown, as S10 has a squared band there, stood as a box on the head in the working looks and are not handed in.
+- 50 files. The full set 84,310 triangles and 4,038,792 bytes, the smaller set 36,808 triangles and 2,177,976 bytes. 1 files new or changed, 49 the same bytes as take 11 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 11.
 - Every row of these takes stays `stand-in` and names its made files.
 
