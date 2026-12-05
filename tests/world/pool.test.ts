@@ -233,7 +233,10 @@ describe('a sample of a room that holds water', () => {
     const dark = new THREE.SpotLight(0xffffff, 0, 0, 0.3, 0.5, 0);
     const soft = new THREE.HemisphereLight(new THREE.Color().setRGB(0.25, 0.5, 1, THREE.LinearSRGBColorSpace), 0x000000, 0.5);
     for (const o of [lit, lit.target, dark, dark.target]) o.updateMatrixWorld(true);
-    const dry = water.begin(ctx, group, room, { cones: [lit, dark], soft });
+    const pass = { uLookSee: { value: w.seeIntoM } };
+    const dry = water.begin(ctx, group, room, { cones: [lit, dark], soft }, pass);
+    // For the picture the surfaces lose no light of their own under the water's line: the first sheet lays the loss.
+    expect(pass.uLookSee.value).toBeGreaterThan(1e6 * w.seeIntoM);
     const u = water.under.uniforms;
     const coneAt = u.uConeAt.value as THREE.Vector4[];
     const coneTo = u.uConeTo.value as THREE.Vector4[];
@@ -258,6 +261,8 @@ describe('a sample of a room that holds water', () => {
     expect(u.tMirror.value).not.toBeNull();
     expect(group.children).toContain(water.sheets);
     dry();
+    // Afterwards the surfaces see into water as deep as before.
+    expect(pass.uLookSee.value).toBe(w.seeIntoM);
     expect(group.children).not.toContain(water.sheets);
   });
 });
