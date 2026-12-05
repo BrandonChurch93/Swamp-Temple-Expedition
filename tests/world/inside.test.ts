@@ -11,6 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
 import { InsideLook, cutOf, shaftsOf } from '../../src/world/inside.ts';
+import { LIGHT_VIEW } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -18,7 +19,8 @@ const config = readRawConfig(root) as unknown as Record<string, unknown> & { loo
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 type Solid = { kind?: string; centre?: number[]; size?: number[] };
 type Fire = { name: string; p: number[]; state: string };
-const layout = read(config.world.layout.path) as { areas: { id: string | number; fog_end_m?: number; bounds: { min: number[]; max: number[] }; fires?: Fire[]; solids?: Solid[] }[] };
+const views = (config as unknown as { views: Record<string, { unit: string }> }).views;
+const layout = read(config.world.layout.path) as { areas: { id: string | number; unit?: string; fog_end_m?: number; bounds: { min: number[]; max: number[] }; fires?: Fire[]; solids?: Solid[] }[] };
 const lookFile = read(config.look.file);
 const look = readLook(lookFile, config.look.lightGroups, layout.areas.map((a) => String(a.id)));
 const openings = config.look.lightGroups[2];
@@ -82,7 +84,8 @@ describe('the shafts of daylight of the inside', () => {
       const s = shafts[i];
       if (!holds) {
         expect(s.through).toEqual(f.fire.p);
-        expect(s.halfWidthM).toBe(n.shaftHalfWidthM);
+        // A room that stands open to the sky gives its shaft the width of its own row (tests/world/open-sky.test.ts).
+        expect(s.halfWidthM).toBe(n.openSkyByArea[s.area]?.shaftHalfWidthM ?? n.shaftHalfWidthM);
         continue;
       }
       inOne += 1;
@@ -307,6 +310,77 @@ describe('the lights of the inside', () => {
     expect(() => shaftsOf(layout, { ...n, shaftTintByFire: { [other]: [0, 0, 0] } })).toThrow(/has the tint/);
   });
 
+  it('holds the daylight of the hall\'s roof holes under the sun\'s own beam, cool and dim, the far one the dimmest (the lead\'s note n2720, point 2, beside S07), and gives the cell one cold beam that falls steeply from its roof (the lead\'s note n2700, point 4, beside S11)', () => {
+    const shaftsIn = (view: string) => {
+      const area = layout.areas.find((a) => a.unit === views[view].unit)!;
+      return fires.filter((f) => f.area === String(area.id)).map((f) => f.fire.name);
+    };
+    const sum = (name: string) => n.shaftTintByFire[name].reduce((a, b) => a + b, 0);
+    // The hall of roots: the sun's own beam is the one shaft that starts far behind its opening; the others are
+    // holes in the roof, and their mist stood as a pale flat column over the far end where S07 has a grey veil.
+    const hall = shaftsOf(layout, n).filter((s) => shaftsIn('roots.test').includes(s.name));
+    const beam = hall.filter((s) => s.fromM === n.shaftFromM);
+    const holes = hall.filter((s) => s.fromM < n.shaftFromM);
+    expect(beam).toHaveLength(1);
+    expect(holes.length).toBeGreaterThanOrEqual(2);
+    const gold = n.shaftTintByFire[beam[0].name];
+    expect(gold[0]).toBeGreaterThan(gold[2]);
+    for (const hole of holes) {
+      const tint = n.shaftTintByFire[hole.name];
+      expect(tint, hole.name).toBeDefined();
+      // Cool: more blue than red. Dim: under an eighth of the beam's light.
+      expect(tint[2]).toBeGreaterThan(tint[0]);
+      expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 8);
+    }
+    // The hole whose light starts nearest behind it spreads widest, over the webs: a soft glow, under the group's own light.
+    const far = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
+    for (const t of n.shaftTintByFire[far.name]) expect(t).toBeLessThan(0.5);
+    for (const hole of holes) if (hole !== far) expect(sum(hole.name)).toBeGreaterThan(sum(far.name));
+    // The webs' sheet before that glow covers under half of its file's own cover: the dark behind shows through.
+    const web = look.surfaces.byName['spider-web'];
+    expect(web.clear01).toBeGreaterThanOrEqual(0.5);
+    expect(web.clear01).toBeLessThan(1);
+    // The cell: one opening, and its beam is cold (blue over green over red, the blue over the group's own light),
+    // falls steeply, and starts near behind the opening, so it is soft on the back wall.
+    const cell = shaftsOf(layout, n).filter((s) => shaftsIn('sideroom.test').includes(s.name));
+    expect(cell).toHaveLength(1);
+    const cold = n.shaftTintByFire[cell[0].name];
+    expect(cold, cell[0].name).toBeDefined();
+    expect(cold[2]).toBeGreaterThan(cold[1]);
+    expect(cold[1]).toBeGreaterThan(cold[0]);
+    expect(cold[2]).toBeGreaterThan(1);
+    expect(n.shaftAlongByFire[cell[0].name], cell[0].name).toBeDefined();
+    expect(cell[0].along[1]).toBeLessThan(-0.8);
+    expect(Math.hypot(cell[0].along[0], cell[0].along[2])).toBeGreaterThan(0.1);
+    expect(cell[0].fromM).toBeLessThan(n.shaftFromM / 4);
+  });
+
+  it('gives the flooded room one warm beam from the hole in its roof, slanting down across the room onto the water (beside S09)', () => {
+    const area = layout.areas.find((a) => a.unit === views['flooded.test'].unit)!;
+    const names = fires.filter((f) => f.area === String(area.id)).map((f) => f.fire.name);
+    const beams = shaftsOf(layout, n).filter((s) => names.includes(s.name));
+    expect(beams).toHaveLength(1);
+    const beam = beams[0];
+    const warm = n.shaftTintByFire[beam.name];
+    expect(warm, beam.name).toBeDefined();
+    expect(warm[0]).toBeGreaterThan(warm[1]);
+    expect(warm[1]).toBeGreaterThan(warm[2]);
+    expect(warm[0]).toBeGreaterThan(1);
+    expect(n.shaftAlongByFire[beam.name], beam.name).toBeDefined();
+    // It falls, and slants: more than a quarter of its way goes sideways.
+    expect(beam.along[1]).toBeLessThan(-0.5);
+    expect(Math.hypot(beam.along[0], beam.along[2])).toBeGreaterThan(0.25);
+    // Followed from the hole down to the water's line it lands on the water, inside the room's walls.
+    const fire = fires.find((f) => f.fire.name === beam.name)!.fire;
+    const way = ((area as { water_level_y?: number }).water_level_y! - fire.p[1]) / beam.along[1];
+    expect(way).toBeGreaterThan(0);
+    for (const k of [0, 2]) {
+      const at = fire.p[k] + beam.along[k] * way;
+      expect(at).toBeGreaterThan(area.bounds.min[k]);
+      expect(at).toBeLessThan(area.bounds.max[k]);
+    }
+  });
+
   it('throws back a small share of the daylight from all round, from below by its own number, and nothing else lights', () => {
     const inside = new InsideLook({ look, layout, openings });
     const light = look.lightGroups[openings];
@@ -375,12 +449,49 @@ describe('a sample of the inside', () => {
         seen.push({ own: own.visible, standIn: standIn.visible, cones: cones.filter((c) => c.visible && c.intensity > 0).length, soft: soft.filter((l) => l.visible && l.intensity > 0).length });
       },
     };
-    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
     hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
     expect(seen).toEqual([{ own: false, standIn: true, cones: fires.length, soft: 1 }]);
     expect(own.visible).toBe(true);
     expect(off.visible).toBe(false);
     expect(group.children).toEqual(before);
+  });
+
+  it('lights the grey stand-ins with the inside\'s own light on the look file\'s one plain grey, where the drawer\'s fixed pale greys stood unlit in the dark of a room; a built thing keeps its surface, and afterwards each wears its own again, also where the draw throws (the lead\'s note n2482 of Dec 4, 1:35 PM MT)', () => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile }, null);
+    hook.setPicture(eyesAt(middle(insideArea)));
+    const group = new THREE.Scene();
+    const own = new THREE.MeshBasicMaterial();
+    const standIn = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), own);
+    standIn.userData.standIn = true;
+    const builtOwn = new THREE.MeshBasicMaterial();
+    const built = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), builtOwn);
+    group.add(standIn, built);
+    const camera = new THREE.PerspectiveCamera();
+    const worn: { lit: boolean; grey: number[]; rough: number; built: boolean }[] = [];
+    const draw = (diagnostic: string | null, fail = false) => {
+      const renderer = {
+        setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined,
+        render: () => {
+          const m = standIn.material as unknown as THREE.MeshStandardMaterial;
+          worn.push({ lit: m.isMeshStandardMaterial === true, grey: m.color.toArray(), rough: m.roughness, built: built.material === builtOwn });
+          if (fail) throw new Error('the draw broke');
+        },
+      };
+      const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+      hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
+    };
+    draw(null);
+    const a = look.standIn.albedo01;
+    expect(worn).toEqual([{ lit: true, grey: [a, a, a], rough: look.standIn.roughness01, built: true }]);
+    expect(standIn.material).toBe(own);
+    // In the view that shows the light alone a stand-in is white, as every surface is there.
+    draw(LIGHT_VIEW);
+    expect(worn[1].grey).toEqual([1, 1, 1]);
+    expect(standIn.material).toBe(own);
+    expect(() => draw(null, true)).toThrow(/the draw broke/);
+    expect(standIn.material).toBe(own);
+    expect(built.material).toBe(builtOwn);
   });
 
   it('puts the drawer\'s lights back and takes its own out where the draw throws', () => {
@@ -391,7 +502,7 @@ describe('a sample of the inside', () => {
     group.add(own);
     const camera = new THREE.PerspectiveCamera();
     const renderer = { setRenderTarget: () => undefined, setClearColor: () => undefined, clear: () => undefined, render: () => { throw new Error('the draw broke'); } };
-    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic: null, lightGroup: null, accumulate: () => undefined } as unknown as SampleContext;
     expect(() => hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) })).toThrow(/the draw broke/);
     expect(own.visible).toBe(true);
     expect(group.children).toEqual([own]);

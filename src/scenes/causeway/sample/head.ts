@@ -6,21 +6,57 @@
 // (`units.<unit>.build.sampleHead`); the table of the made files, one record a tier, is the one the
 // config names (`units.<unit>.build.models`), written by the bake; it lies beside the files it names, where
 // the look reads the same table for the sheets of a material (`maps`: none, the head's maps lie in its files).
-import { turnAboutY, type BuiltModel } from '../../../core/draw.ts';
+import { turnAboutY, type BuiltModel, type Quat, type Vec3 } from '../../../core/draw.ts';
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import table from '../../../../public/models/causeway/models.json';
+import headData from '../../../../pipeline/blender/causeway/sample/head.json';
 
 /** One made file of the head, as the bake recorded it. */
 export interface HeadRecord {
   tier: string; file: string; bytes: number; sha256: string; layoutSolid: string;
   meshes: { material: string; triangles: number; points: number }[];
   mapSize: number;
+  /** A fallen head's alone: the head's own height, width and depth in metres, upright as its file holds it. */
+  lying?: { tall: number; wide: number; deep: number };
+  /** A plinth's alone: its own width, height and depth in metres, those of its box of the layout. */
+  plinth?: { wide: number; tall: number; deep: number };
+  /** A stone floor's or wall's alone: its own width, height and depth in metres, those of its box of the layout. */
+  stone?: { wide: number; tall: number; deep: number };
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
-export const headTable = table as unknown as { maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord> };
+export const headTable = table as unknown as {
+  maps: Record<string, unknown>; mapsByFile?: Record<string, Record<string, unknown>>; tiers: Record<string, HeadRecord>;
+  /**
+   * The other heads of the causeway (the lead's note n2500, Dec 4, 2026, point 2), by their names in the layout:
+   * for each, the record of the file drawn at each tier. A far head may name a lighter tier's file at a heavier tier.
+   */
+  others?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The fallen heads of the causeway (the same note): the things of the sample head's kind that the layout turns.
+   * Each file holds the stone alone, upright; `fallenHead` lays it on its side inside its box of the layout.
+   */
+  fallen?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The fallen heads of the unit before the causeway on the route (the lead's note n2940, Dec 5, 2026, point 6; the
+   * bake's data, `fallenBefore`): the same form, their files in this folder; `fallenBeforeHead` lays each over its
+   * own box in that unit's area.
+   */
+  fallenBefore?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The plinths of the causeway's heads (the same note, point 3): the things of the layout an upright head stands
+   * on. Each file holds courses of cut stone inside the layout's box, the stone alone; `plinth` sets it at the box's foot.
+   */
+  plinths?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
+   * The stone floors and walls of the causeway (the lead's notes n2550 and n2570, Dec 4, 2026): the steps of the
+   * flight, the paved way, the kerbs, the side walls and the wings of the platform that have a built form. Each
+   * file holds cut stone inside the layout's box, the stone alone; `stone` sets it at the box's foot.
+   */
+  stones?: Record<string, { tiers: Record<string, HeadRecord> }>;
+};
 
 /** What the config holds of the sample head. */
 export interface SampleHeadKeys {
@@ -86,7 +122,11 @@ export function sampleHeadSolid(sources: WalkSources): LayoutSolid {
  * tier (src/core/draw.ts, `BuiltModel.files`). With a tier named it is that tier's file alone, and no list.
  */
 export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
-  const solid = sampleHeadSolid(sources);
+  return headAt(sources, sampleHeadSolid(sources), (name) => headRecord(sources, name), tier);
+}
+
+/** A head as a thing to draw at its thing of the layout, its files those of `record`, tier by tier. */
+function headAt(sources: WalkSources, solid: LayoutSolid, record: (tier?: string) => HeadRecord, tier?: string): BuiltModel {
   const [x, y, z] = solid.centre;
   const tall = solid.size?.[1];
   if (tall === undefined) return fail(`"${solid.name}" of world/layout.json has no size.`);
@@ -95,22 +135,243 @@ export function sampleHead(sources: WalkSources, tier?: string): BuiltModel {
     part: partOf(UNIT, solid.name),
     unit: UNIT,
     standIn: false,
-    file: headRecord(sources, tier).file,
-    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((name) => [name, headRecord(sources, name).file])) } : {}),
+    file: record(tier).file,
+    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((name) => [name, record(name).file])) } : {}),
     pose: { p: [x, y - tall / 2, z], q: turnAboutY(solid.turn_y_deg ?? 0) },
   };
 }
 
 /**
- * What is wrong with the list of files by tier a thing hands in for the sample head: nothing where it names
- * every tier of the config, each under the file the table of the made models has for that tier, and no other name.
+ * The other heads of the causeway that have a built form (the lead's note n2500, Dec 4, 2026, point 2): the
+ * things of the layout the table of the made models names under `others`, in the table's order. Each is a
+ * variant of the sample head, baked by the same script from a data file of its own
+ * (pipeline/blender/causeway/sample/variants.py). A name the layout does not hold stops the build.
+ */
+export function otherHeadSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.others ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for another head at a tier; left out, the heaviest tier's. */
+export function otherHeadRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.others?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of "${name}" for the tier "${tier}".`);
+}
+
+/** Another head as a thing to draw, placed as the sample head is: the middle of its foot on the middle of the foot of its own box of the layout. */
+export function otherHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => otherHeadRecord(sources, name, t), tier);
+}
+
+/** The fallen heads that have a built form: the things of the layout the table names under `fallen`, in the table's order. */
+export function fallenHeadSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.fallen ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for a fallen head at a tier; left out, the heaviest tier's. */
+export function fallenHeadRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.fallen?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the fallen head "${name}" for the tier "${tier}".`);
+}
+
+/** Two turns as one: first `b`, then `a`. */
+function turnsOf(a: Quat, b: Quat): Quat {
+  const [ax, ay, az, aw] = a;
+  const [bx, by, bz, bw] = b;
+  return [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
+}
+
+/** A direction as a turn leaves it. */
+export function turnedBy(q: Quat, v: Vec3): Vec3 {
+  const [x, y, z, w] = q;
+  const t: Vec3 = [2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])];
+  return [v[0] + w * t[0] + y * t[2] - z * t[1], v[1] + w * t[1] + z * t[0] - x * t[2], v[2] + w * t[2] + x * t[1] - y * t[0]];
+}
+
+/**
+ * How a fallen head is raised and tilted out of its box of the layout (the lead's note n2570 of Dec 4, 2026,
+ * ASK 2: a dressed shape may pass its rough solid while the walker's path stays clear). Numbers of the bake's
+ * data file, one for the head left of the walker's way and one for the head right of it: `fallenTiltDeg`, how far
+ * the crown is lifted from lying flat, and `fallenRiseM`, how far the middle of the head's height stands over
+ * the middle of its box; and `fallenOutM` and `fallenAlongM`, how far that middle stands from the box's middle along x
+ * (counted outward of the walker's way in the data; `outXM`, signed in the world's x) and along z (`outZM`); and `fallenTurnDeg`,
+ * how far the dressed head is turned about the upright beyond the layout's turn of its thing (`turnDeg`); and `fallenFaceUpDeg`, how far it is first turned about its own long line so that its face looks up (`rollDeg`). No point and no solid of the layout moves: the box stays what the walk reads.
+ */
+export function fallenPose(outward: number, own?: Record<string, unknown>): { tiltDeg: number; riseM: number; outXM: number; outZM: number; turnDeg: number; rollDeg: number } {
+  const numbers = headData.numbers as unknown as Record<string, { v: unknown } | undefined>;
+  const of = (name: string): number => {
+    // `own`: the numbers of a head that has its own in the place of the ones a side (the data's `fallenBefore`)
+    const v = own !== undefined ? own[name] : (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
+    return typeof v === 'number' && Number.isFinite(v) ? v : fail(`the bake's data file has no number ${name} for a fallen head on that side.`);
+  };
+  // a standing head's size laid over the middle of its box reaches into the far head's box and its plinth's: the dressed shape stands off the box's middle, by the data's `fallenOutM` along x and `fallenAlongM` along z (the lead's note n2620, point 1); the box does not move
+  // take 7: before it is laid over, the head is turned about its own long line by the data's `fallenFaceUpDeg`, toward the side that lies up, so that its face looks up to the light and to the camera (`rollDeg`, signed as a turn about the file's upright)
+  // take 6: the dressed head is turned about the upright beyond the layout's own turn of its thing, by the data's `fallenTurnDeg`, so that its face shows to the camera of the unit's picture; the box does not turn
+  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM'), outXM: (outward < 0 ? -1 : 1) * of('fallenOutM'), outZM: of('fallenAlongM'), turnDeg: of('fallenTurnDeg'), rollDeg: -outward * of('fallenFaceUpDeg') };
+}
+
+/**
+ * A fallen head as a thing to draw. Its file holds the head upright, its foot at the origin. Here it is laid
+ * over: turned about its own line from back to front until its crown points away from the middle of the walker's
+ * way (the mean x of the area's path points), lifted from flat by the data's tilt, its face looking where
+ * an upright head looks and up by the data's `fallenFaceUpDeg`; then turned as the layout turns its thing and on by the data's turn; and set so that the middle of its height
+ * stands over the middle of the layout's box, raised by the data's rise (`fallenPose`). The pose never scales it.
+ */
+export function fallenHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return laid(sources, UNIT, name, (t) => fallenHeadRecord(sources, name, t), tier);
+}
+
+/** A fallen head of a unit laid over its box of the layout, as `fallenHead` says; `own`: its own numbers in the place of the ones a side. */
+function laid(sources: WalkSources, unit: string, name: string, record: (tier?: string) => HeadRecord, tier?: string, own?: Record<string, unknown>): BuiltModel {
+  const area = areaOf(sources, unit);
+  const solid = solidOf(area, name);
+  // the head's own height, upright as its file holds it: a fallen head is a standing head's size, larger than its box (the lead's note n2620)
+  const long = record(tier).lying?.tall;
+  if (long === undefined) return fail(`the record of the fallen head "${solid.name}" does not say how tall the head is.`);
+  if (area.path.length === 0) return fail(`the area of the unit ${unit} has no path.`);
+  const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+  const outward = solid.centre[0] < way ? -1 : 1;
+  const { tiltDeg, riseM, outXM, outZM, turnDeg, rollDeg } = fallenPose(outward, own);
+  const over = (-outward * (Math.PI / 2 - (tiltDeg * Math.PI) / 180)) / 2;
+  const lie: Quat = [0, 0, Math.sin(over), Math.cos(over)];
+  const q = turnsOf(turnAboutY((solid.turn_y_deg ?? 0) + turnDeg), turnsOf(lie, turnAboutY(rollDeg)));
+  const half = turnedBy(q, [0, long / 2, 0]);
+  return {
+    is: 'model',
+    part: partOf(unit, solid.name),
+    unit,
+    standIn: false,
+    file: record(tier).file,
+    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((t) => [t, record(t).file])) } : {}),
+    pose: { p: [solid.centre[0] + outXM - half[0], solid.centre[1] + riseM - half[1], solid.centre[2] + outZM - half[2]], q },
+  };
+}
+
+/**
+ * The unit before the causeway on the route: the one named before it among the config's units. Its fallen head
+ * is built from the causeway's fallen-head form (the lead's note n2940, Dec 5, 2026, point 6).
+ */
+export function unitBefore(sources: WalkSources): string {
+  const names = Object.keys(sources.config.units as Record<string, unknown>);
+  const at = names.indexOf(UNIT);
+  return at > 0 ? names[at - 1] : fail(`the config names no unit before ${UNIT}.`);
+}
+
+/** The fallen heads of the unit before the causeway that have a built form: the things of the layout the table names under `fallenBefore`, in the table's order. */
+export function fallenBeforeSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, unitBefore(sources));
+  return Object.keys(headTable.fallenBefore ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for such a head at a tier; left out, the heaviest tier's. */
+export function fallenBeforeRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.fallenBefore?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the fallen head "${name}" of the unit before for the tier "${tier}".`);
+}
+
+/**
+ * A fallen head of the unit before the causeway as a thing to draw: a part of that unit, laid over its own box
+ * there as `fallenHead` lays the causeway's, by the data's `fallenBefore` in the place of the numbers a side.
+ * That unit's drawing hands it in, in the place of the part's stand-in.
+ */
+export function fallenBeforeHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  const own = (headData.numbers as unknown as Record<string, { v: Record<string, unknown> } | undefined>).fallenBefore?.v;
+  if (own === undefined) return fail("the bake's data file has no fallenBefore.");
+  return laid(sources, unitBefore(sources), name, (t) => fallenBeforeRecord(sources, name, t), tier, own);
+}
+
+/** Every thing of the unit before the causeway that this folder has built: its fallen heads. */
+export function builtBefore(sources: WalkSources, tier?: string): BuiltModel[] {
+  return fallenBeforeSolids(sources).map((solid) => fallenBeforeHead(sources, solid.name, tier));
+}
+
+/** The plinths that have a built form: the things of the layout the table names under `plinths`, in the table's order. */
+export function plinthSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.plinths ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for a plinth at a tier; left out, the heaviest tier's. */
+export function plinthRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.plinths?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the plinth "${name}" for the tier "${tier}".`);
+}
+
+/** A plinth as a thing to draw: the middle of its foot on the middle of the foot of its own box of the layout, turned as the layout turns it, never scaled. */
+export function plinth(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => plinthRecord(sources, name, t), tier);
+}
+
+/**
+ * What the config says of the unit's kinds of things (`units.<unit>.build.kinds`, `noFloor`): the kinds it counts
+ * among the unit's floors and solids, and the things it names as no floor. The stone floors and walls are told by them.
+ */
+export function stoneKeys(sources: WalkSources): { kinds: string[]; floors: string[]; noFloor: string[] } {
+  const build = (sources.config.units as unknown as Record<string, { build?: { kinds?: { floors?: string[]; solids?: string[] }; noFloor?: string[] } }>)[UNIT]?.build;
+  if (!build?.kinds?.floors || !build.kinds.solids) return fail(`the config has no units.${UNIT}.build.kinds.floors or no units.${UNIT}.build.kinds.solids.`);
+  return { kinds: [...build.kinds.floors, ...build.kinds.solids], floors: [...build.kinds.floors], noFloor: build.noFloor ?? [] };
+}
+
+/** The stone floors and walls that have a built form: the things of the layout the table names under `stones`, in the table's order. */
+export function stoneSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.stones ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for a stone floor or wall at a tier; left out, the heaviest tier's. */
+export function stoneRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.stones?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the stone floor or wall "${name}" for the tier "${tier}".`);
+}
+
+/**
+ * A stone floor or wall as a thing to draw: the middle of its foot on the middle of the foot of its own box of
+ * the layout, turned as the layout turns it, never scaled. The walker's floor stays the layout's: this is what is drawn.
+ */
+export function stone(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => stoneRecord(sources, name, t), tier);
+}
+
+/**
+ * Every thing of the causeway that has a built form, the sample head first, then the other upright heads, the
+ * plinths, the fallen heads, and the stone floors and walls last: what the causeway's drawing hands in.
+ */
+export function builtHeads(sources: WalkSources, tier?: string): BuiltModel[] {
+  return [
+    sampleHead(sources, tier),
+    ...otherHeadSolids(sources).map((solid) => otherHead(sources, solid.name, tier)),
+    ...plinthSolids(sources).map((solid) => plinth(sources, solid.name, tier)),
+    ...fallenHeadSolids(sources).map((solid) => fallenHead(sources, solid.name, tier)),
+    ...stoneSolids(sources).map((solid) => stone(sources, solid.name, tier)),
+  ];
+}
+
+/** The record of the file a built head draws at a tier, by the head's part: the sample head's, or another head's. */
+function recordOfPart(sources: WalkSources, part: string, tier: string): HeadRecord {
+  const other = otherHeadSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  const lies = fallenHeadSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  if (lies) return fallenHeadRecord(sources, lies.name, tier);
+  const before = fallenBeforeSolids(sources).find((solid) => partOf(unitBefore(sources), solid.name) === part);
+  if (before) return fallenBeforeRecord(sources, before.name, tier);
+  const bears = plinthSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  if (bears) return plinthRecord(sources, bears.name, tier);
+  const paves = stoneSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  if (paves) return stoneRecord(sources, paves.name, tier);
+  return other ? otherHeadRecord(sources, other.name, tier) : headRecord(sources, tier);
+}
+
+/**
+ * What is wrong with the list of files by tier a thing hands in for a built head (the sample head, or another
+ * head by its part): nothing where it names every tier of the config, each under the file the table of the
+ * made models has for that head at that tier, and no other name.
  */
 export function filesFaults(thing: BuiltModel, sources: WalkSources): string[] {
   const faults: string[] = [];
   const tiers = tierNames(sources);
   if (thing.files === undefined) return [`"${thing.part}" hands in no list of files by tier.`];
   for (const tier of tiers) {
-    const want = headRecord(sources, tier).file;
+    const want = recordOfPart(sources, thing.part, tier).file;
     if (!Object.hasOwn(thing.files, tier)) faults.push(`"${thing.part}" names no file for the tier "${tier}".`);
     else if (thing.files[tier] !== want) faults.push(`"${thing.part}" names "${thing.files[tier]}" for the tier "${tier}": not the file the table has, "${want}".`);
   }

@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 229,
-    "built": 86,
+    "stand-in": 161,
+    "built": 154,
     "fallback": 0,
     "ended": 2
   },
@@ -54,7 +54,7 @@
           "files": [
             {
               "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -71,25 +71,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-bed-under-the-landing.glb",
+              "sha256": "6c9c3f5bd00dc7c2618d47c17bccf3ba24a64dedd19163e61416d566bd3a07c9"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -99,25 +110,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-landing-platform-of-the-dock.glb",
+              "sha256": "8fefc0e0cd3f13bcffeb5a4482dd976de6f44300edd563325324482adec4fe67"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -127,25 +149,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-boardwalk-first-run-from-the-platform.glb",
+              "sha256": "02bbfb78006bfda846640f4746b06773705976820d862ab680b6b15eecaaaa5c"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -154,26 +187,49 @@
           "name": "Flat boat",
           "unit": "landing",
           "usedBy": [],
-          "method": "The places",
-          "state": "stand-in",
+          "method": "Hero things",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "dcb90899",
+              "path": "pipeline/blender/escape/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/escape/made/flat-boat-waiting.glb",
+              "sha256": "77eee3fb64e41f4fef70e13624d0ec204a2defa2c5971ea17e10b9cb2353c79d"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/escape/made/models.json",
+              "sha256": "5557a9583af9c65f5d8fe4e8432793cb73d140d307afea8d9e4d5e06e914e4e0"
+            },
+            {
+              "path": "src/scenes/escape/made.ts",
+              "sha256": "6cfe2779b0e3b5c1b6ed2ffb48122515a77793a058a7f810fa133bd8470cc8dc"
+            },
+            {
+              "path": "public/models/boardwalk/landing-flat-boat.dressing.glb",
+              "sha256": "75064443904dc8f82757bdfa38ee741816b3e8950664b579501f0e0bec42fd16"
+            },
+            {
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -183,25 +239,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-sunken-plank-beside-the-dock.glb",
+              "sha256": "42aa198e781ac24d25f9c1afc7b53e85cd090a7a63b143f4d96eb324834af22b"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -211,25 +278,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-pale-roots-under-the-surface-beside-the-dock.glb",
+              "sha256": "dcc2f78a626febe63b1b1f7dcdc93d1a01da9c39e134e180945928e86aa32a6b"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -239,25 +317,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern.glb",
+              "sha256": "b32118988a87e03faa4c0936974ecb48e65af793c6b32391b79f93f619291221"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -267,25 +356,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-dock-post-far-right.glb",
+              "sha256": "e2ba05ff296932532b14560ed22d2c4485dee595f06d6f35bd2fab831d2f1ab7"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -295,25 +395,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-dock-post-leaning-left.glb",
+              "sha256": "97d883953034c265346fa1b3754d1bc149af1ab825583c2630f28ae466ac6611"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -323,25 +434,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-dock-post-far-left.glb",
+              "sha256": "2a628f3382d7a8070a03ecbcc8654a7eb201c4f8ca6c91c37dc6b9fa55d0273c"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -351,25 +473,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-dock-post-centre-far.glb",
+              "sha256": "ac64cbc76ce5a1f26001ea1a2c0cc41ab45094427c446395384d2e31739bb1ef"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -379,25 +512,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-dock-post-right-far.glb",
+              "sha256": "e89b44447bbc9480fafb11b830341a636cd62e96aa0cd1e73acc8983b5eca5da"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -407,25 +551,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-boardwalk-post.glb",
+              "sha256": "038129d72142cb66ab9c496f37737df5aa34f9f43357130d562bd826367fe469"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -435,25 +590,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-giant-trunk-beside-the-dock-left-of-the-boardwalk.glb",
+              "sha256": "01d5b95211ef293bb3ae8120f3231eea097c7dace601a3e3319e67ad1aa40cdb"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -463,25 +629,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-left.glb",
+              "sha256": "ecc668d8a799c1475557024066e8c5958a4d4bab52c32e655c146c9cfd43b044"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -491,25 +668,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-right-of-the-boardwalk.glb",
+              "sha256": "e88cea75d12bfd2f2b6133a13c7f2dba5d6af968b0cb08aeccb1414d9aa71053"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -519,25 +707,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-far-right.glb",
+              "sha256": "ceef69bd1fcf08fdab7793371489c9a01295f8d7dbd9b46390ea70d6435a3765"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -547,25 +746,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-right-near.glb",
+              "sha256": "4ea049945af5d61f8f7514ae3de08c21f63e759aff75c852875835318cf6569c"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -575,25 +785,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-far-left.glb",
+              "sha256": "2dccf9b3fcb1cab31051bab841c69a80978e60084f1cbb739b4e0b411ed99c75"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -603,25 +824,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-trunk-left-far.glb",
+              "sha256": "b8642e44bc9036a111ebbabce71b6406f67d710e592ff13bdf56b0777f0e03d9"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -631,25 +863,36 @@
           "unit": "landing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "6b46168b",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/landing/draw.ts",
-              "sha256": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f"
+              "path": "public/models/boardwalk/landing-step-off.glb",
+              "sha256": "2abd906893ac38968cad6593d41adb230812b89f30a05ae6769ee5542fbebbb7"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/landing.models.json",
+              "sha256": "fe90c7a1795d5870d60b3e3b27121c0b2a8b2817514003f677cde394041b565c"
+            },
+            {
+              "path": "src/scenes/landing/draw.ts",
+              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/landing/draw.ts": "05084413e00350e5c51826f37822079010db4a9b6ae976bf4d797ea18adfb83f",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         }
@@ -712,11 +955,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -751,11 +994,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -790,11 +1033,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -829,11 +1072,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -872,11 +1115,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -911,11 +1154,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -950,11 +1193,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -989,11 +1232,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -1028,11 +1271,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -1067,11 +1310,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -1106,11 +1349,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -1145,11 +1388,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": {
@@ -1184,11 +1427,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1220,11 +1463,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1256,11 +1499,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1292,11 +1535,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1328,11 +1571,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1364,11 +1607,11 @@
             },
             {
               "path": "public/models/boardwalk/models.json",
-              "sha256": "396155bd2b07692867e5ad58c6b86c6d90f7c4b69a60af8b106f102d4dd682db"
+              "sha256": "196a742a2b95b8463a2ac74123a93ee41377438a4fc5012d3bc915d74a053256"
             },
             {
               "path": "src/scenes/boardwalk/models.ts",
-              "sha256": "6bfa1e26cda55370e89ac0d1df2a53360ca094f09962f7b8609a51250d4ce30c"
+              "sha256": "18aa013901ff8c58f543c19588506b769abec27a7de9df7e087481f450d8bd9e"
             }
           ],
           "standInSha256": null,
@@ -1443,25 +1686,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "a4b1b78a",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-old-post-left-1.glb",
+              "sha256": "e97539b6e28859550097667528201563ee6813240d9946e1e3923cb019cd947e"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1471,25 +1725,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "a4b1b78a",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-old-post-left-2.glb",
+              "sha256": "b8e63ef4f63f54dde801f69984550c343c53667a7c7a085383f2701219f49d0a"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1499,25 +1764,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "a4b1b78a",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-old-post-left-3.glb",
+              "sha256": "a99f607071d8b5b864b8c7c3c6ecb5f6f573269167556125df5adcbe0de033db"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1527,25 +1803,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "a4b1b78a",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-old-post-right-1.glb",
+              "sha256": "5074e4b4d43b535093d4872e24884059e7ed4c45f03630d3a9d54fde4d857638"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1555,25 +1842,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "a4b1b78a",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-old-post-right-2.glb",
+              "sha256": "69c76f13ef804dbbd2e5bd38d4e7aba433292908993717da90e8d841d95919a0"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1611,25 +1909,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "9487d4e0",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-pale-roots-under-the-surface-on-the-path.glb",
+              "sha256": "eab9c06b6f652373d5df4345a99b8898cb69aa67e752f6b4b6c7596f022d4820"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1639,25 +1948,36 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "9487d4e0",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/boardwalk/crossing-sunken-plank-on-the-path.glb",
+              "sha256": "86d190b3190fb045b855f816c3a8e7b11333daf5bfabcec43490d3727b6db29b"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/crossing.models.json",
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1682,11 +2002,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left.glb",
-              "sha256": "4a0d3c1452dab2f2ba8229ac2c8900a7ee75ffcc2eef5949a05bbbc69400b745"
+              "sha256": "3515b6feb0511aea948c307e5b18ecf0113ddb98289649114c15bdb16fbc18da"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1721,11 +2041,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-1.glb",
-              "sha256": "f95d30ce03c3f8502046f56e8eadd7f119fe992c05c968c0eb1ccde872a77795"
+              "sha256": "9a4ce0cd7f945c668e3fc18e2fb8981d0b69133ee4260d9c46bb1d3b2cda0a4a"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1760,11 +2080,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-2.glb",
-              "sha256": "ab2acbde4b6c8202774f04b6d4ced0d46782671e05bc6946bc335b51c5ea095c"
+              "sha256": "55558b33aa18e9ec2c6fd4dc572e32076fe61925176fab9d1e180533a903e298"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1799,11 +2119,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-left-far.glb",
-              "sha256": "d98ff005a17068f08d47132b3ff9911079bbf452929240c6d7c525ee444f5171"
+              "sha256": "f0200425f90189e774f3332a6c55c6658fbea8ae9dda95477adab77b6da886e2"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1838,11 +2158,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-crossing-right-far.glb",
-              "sha256": "03d8b7b56b65d0a53831d165d8775f30f8d8b674b2d4151bfe7bfe66d381ce2c"
+              "sha256": "a74d9d398d9002e30e742c320525aae61783cf46291764e7d0e72ac781d840db"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1877,11 +2197,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/crossing-trunk-behind-the-platform-left.glb",
-              "sha256": "40e3fc9f4bd4efa556647291b583721939c421888de58a2d8c1d07b1ce9c8206"
+              "sha256": "20b1059d13723498621399956339caee1f08001bd36abbd875ea51659b986e90"
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1920,7 +2240,7 @@
             },
             {
               "path": "public/models/boardwalk/crossing.models.json",
-              "sha256": "b596e06152d187b40a19d00e918d55ad5957f8e350a9c36b8558906302497175"
+              "sha256": "62baac6f322714fc7653a283f720d663ac646cd0f0dc0fcb1ffbc22c4e7dc542"
             },
             {
               "path": "src/scenes/crossing/draw.ts",
@@ -1946,25 +2266,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-1.rough.glb",
+              "sha256": "c63035b3dc6103c9f73d75974e0f6315ea7d0fb44de32f26a58a71417fbe0faa"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-1.rough.stone-height.png",
+              "sha256": "f58278d47b87ccc071e15ac92f94eb7f880ff272976034374ad508d08b508157"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1974,25 +2313,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-2.rough.glb",
+              "sha256": "88230b64daa914a2360fd63f64f72ef20d4d0d8f9103596c6230dfc8fdbbc636"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-2.rough.stone-height.png",
+              "sha256": "e4251ba3ba967605c664a1c3fefab60aee0d55091a6db79d5a6d2d8e9ca58ac6"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2002,25 +2360,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-3.rough.glb",
+              "sha256": "3304af657da79989250ccb0abdadaa335a2ff1552f32df388a38b64f194fc4c1"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-3.rough.stone-height.png",
+              "sha256": "a2a51c88050ff6614e5922b0684bf65dd343c9193bbef1a0968d3ac9e4f72801"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2030,25 +2407,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-4.rough.glb",
+              "sha256": "1a1e0548df06a56a6c54aa7bea4d16f2260244a6283413c777f672aa0df14caf"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-4.rough.stone-height.png",
+              "sha256": "c584f40f251d06458f4f0033252f419e0d46fc6357f1d56a5b28959d059b78a3"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2058,25 +2454,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-5.rough.glb",
+              "sha256": "4bdcd01336bd63cdae2104ea06ebabd9e83419f9fc39b5f4c0c78128986f5570"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-5.rough.stone-height.png",
+              "sha256": "a0da8eafc6baf0aa0356e326f28835930dceca9331a4a193d6dc89e1ad514f93"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2086,25 +2501,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-6.rough.glb",
+              "sha256": "5554a60798175a467d1a310e96bb334d6858ca990fbc98df8d1d4c5978541c42"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-6.rough.stone-height.png",
+              "sha256": "e246495bc695bba4a9fc7004d5daca88dd8088831b66caa466c960b59895887d"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2114,25 +2548,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-7.rough.glb",
+              "sha256": "20349f5ffa3f90a0594ede1cd4b8dcbb810a2d0fab0939801ed227db3d3f9317"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-7.rough.stone-height.png",
+              "sha256": "6aa3b7a5d509e416c5a72beaac604ac52a48e0bc337d176d80029bc7dc0edfc7"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2142,25 +2595,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-8.rough.glb",
+              "sha256": "176dcb067bce15453c8f40ef0bcbebf3984e782e67635dcf8332ee4ea2279dfb"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-8.rough.stone-height.png",
+              "sha256": "28f89746e9b4d8d058b635365babc3abc5fbcd5473f68be632f82adec82a7cf6"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2170,25 +2642,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-9.rough.glb",
+              "sha256": "ffc570b0a67f2de6f77c30a3f5411dc7f967dc156f1e273531d881f38599adf5"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-9.rough.stone-height.png",
+              "sha256": "bb1e2e04e632f62cc9d2d39728bd945faed0e41ae04978c41bb57519d15133c6"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2198,25 +2689,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-step-10.rough.glb",
+              "sha256": "cba3ab676afea57330ec5c6a3b2aa78e1d69505fed28c7dbdeb020c2bd6a6247"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-step-10.rough.stone-height.png",
+              "sha256": "c1dd5d853c7469f5424a2aa45d04512a709f7b9a880afa839388899c1606a049"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2237,7 +2747,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2265,7 +2775,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2293,7 +2803,7 @@
           "files": [
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -2310,25 +2820,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-side-wall-left.rough.glb",
+              "sha256": "ecf3104d3a4853bb5a55ee2c9408cf3989434642a117f371ca0562b9612914d5"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
+              "sha256": "d643f66ef0a04299fc292b1b8921485a7c3ed132e5f27d7cd9c5f08a85008797"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2338,25 +2867,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/flight-side-wall-right.rough.glb",
+              "sha256": "fd27f40c44db457fd8357b455d1608bb595f6aab8a3c2bb1bc3b2adaddcd7820"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
+              "sha256": "0f0780248caf6875281cb9ac504f5727a20dfb160b777fcb8c54e3d46ef49bf7"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2366,25 +2914,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/head-platform-left-wing.rough.glb",
+              "sha256": "05b0fd30134be279b9ef3d7cc6d1c53c08405e17cdcc9067dcafb5c8fb310623"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/head-platform-left-wing.rough.stone-height.png",
+              "sha256": "f39c37f058d4975bd899b5874a86020b5bc6e75db711121349703d0aabca48a0"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2394,25 +2961,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/head-platform-right-wing.rough.glb",
+              "sha256": "b8a1fa960ce57350a92aed3bde7aa09503bfff87d3386fd94b0c9c94ecc95995"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/head-platform-right-wing.rough.stone-height.png",
+              "sha256": "bbc0a752703275473406d069b9ee4be58019684420e60d284db905ef2e3de916"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2422,25 +3008,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/causeway-deck-paved-way.rough.glb",
+              "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
+              "sha256": "f2409522e886637fac9f3303e7da28b6d1d1e508140a25fee0756b2deeaeb0aa"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2450,25 +3055,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/kerb-left.rough.glb",
+              "sha256": "86f62cb6ab476c12b132cdde1d9ff4112a2e93c80cc8c7dcbce39536efb0c457"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/kerb-left.rough.stone-height.png",
+              "sha256": "3bcf45d6654de863c1a9776be9f7eaee5cb735134b9aa1a512c25a51d8970c21"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2478,25 +3102,44 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/kerb-right.rough.glb",
+              "sha256": "aa65f3e8b0808f2e53fcba3de91ca01ef1b11439689d7f59516487e374f1fcde"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/kerb-right.rough.stone-height.png",
+              "sha256": "35e43b7fdad87e7d805956244a68a46f5a35428d32edbacdc932b11196596886"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2506,25 +3149,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
+              "sha256": "c364cb766f3fbf3762d50797f2a9f040dc42ff87d31412016b269483521fbba2"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
+              "sha256": "c53257d5c5a35140f262cda59442bd9d457e371d443f159a1f37fc199f474bdb"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
+              "sha256": "fea4b7778fb6b3524bc1508b790edc274a465dc3c5ad7309d2546d222ec499ce"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
+              "sha256": "556e33022cfaead52d5347390af0ee2d6e66d3f3678268a15b78d5436ef680ae"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2534,25 +3204,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
+              "sha256": "a5b40dc4a5d8860dc96b8cb1ca2aa46ffdf7a792c77f833987205ea3a275af75"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
+              "sha256": "cf8735359e8b21b332f01016c57edb1ce8f6ce545a58059328e532aa7f755c1a"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
+              "sha256": "60deeb1f0c4ab6e0d34107e04e57cb790c308c9c9170caab51528ade33887c75"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
+              "sha256": "c1c76a5e4d2ea20dd17b1b78ec866f03d63956773b18b8cb95ea52b9b02a529f"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2577,39 +3274,39 @@
           "files": [
             {
               "path": "public/models/causeway/head-wrapped-in-roots.glb",
-              "sha256": "fd3ee2218802e084f6f53f65ad52432fd3935481af82beb56e649c17646af180"
+              "sha256": "5b7144541e254fc651d2df280f9427087f38ef77e3afb288784dfcf92d98479c"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-              "sha256": "6cff64eb531de840de9d150537a35a36d34519a39867c722a50eed1eccd679dc"
+              "sha256": "ef96b1c4bf791daad8d35c7def6e2f3a94d88dda0e8f2f1ee9df02925e818101"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-              "sha256": "afbb78ac50157320fb790f05543342858581f68fc5a81828338385919e8798f5"
+              "sha256": "cc2b92a7aad77db8a3871bc52d9b1c8cddf1afe738c12ba771a9f91a2cb5786c"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.rough.stone-height.png",
-              "sha256": "b09bf2a7c10ec1635473c3fcce1b1f5a90c2294ede7d589123c8ace8fcdd9979"
+              "sha256": "b6c7ed04311b989e51586e4acecc1f559b8a164e4c7348920b61eb2a24877373"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.preview.stone-height.png",
-              "sha256": "913fc9a7c5d99cb2a7201021ee372d0fc0841cf509cd7c56382d8232e82c0d5f"
+              "sha256": "72f91407a5628172b03e7fb6b6e40d40083dd845affad92f08c7eb8fc21aef69"
             },
             {
               "path": "public/models/causeway/head-wrapped-in-roots.stone-height.png",
-              "sha256": "e59f24a8321951cfcec9f0afde3613086e8a8cea4e7e67b1a274a22a9b724a9d"
+              "sha256": "b746c38285db18f9a560e8990a76fd87fa88484a08e67098e78c43edd8e255a0"
             },
             {
               "path": "public/models/causeway/models.json",
-              "sha256": "11914b5568ef426109ae00a1ff2cffe3cedf32a1460b9608ff119146fe75e62a"
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
             },
             {
               "path": "src/scenes/causeway/sample/head.ts",
-              "sha256": "95e1f58c56d578cf5286e09977ff12f557fc0656813150309ed44cba094056dc"
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
           "standInSha256": {
@@ -2625,25 +3322,60 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "0de4e3ad0a5a4b5c72d4330dca2015e3a4f0d117",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
+              "sha256": "c8442ddca35d85447111df1e26d302265faf91c2f168ba29340b3f1e1b5675ea"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png",
+              "sha256": "1f0fcfc7861a91a7d1d571b40d046f2f355d0d977f550de10d19a25cc0141a04"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
+              "sha256": "eb95e0f48b75df54329726fa23efbcc55c455f54f8f7370aaa23bd3b647c61cf"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png",
+              "sha256": "d6a52402ccd30ec37b88299268c2b1d4033195b4db6363b07bb1d6aaca7799e5"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
+              "sha256": "e107a771f92bf1e69b8af5e09d58bdaccc10c24c9ff224796825201e29f336c3"
+            },
+            {
+              "path": "public/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png",
+              "sha256": "f49064f34875ed64a0ac2518b64b312bca5066996ec7af70343fb838b0d64eda"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2653,25 +3385,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
+              "sha256": "0b23f9d7204bd17c8bd4aa00cf678e3e92622c8f0c1f4f91d5f1448c75d1665e"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
+              "sha256": "d16f94abcebc851160926e0bcae1d0e0438a37e54e831dac61cae9a7a7535532"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+              "sha256": "0a932d6ae6891a195cb5caa146b69fd019214b8a4cfa7625baef1688c28e24ab"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+              "sha256": "77911a76e6f0dc7492e8343cab461676d95439859b5ed7f1ce2588223633f8ea"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2681,25 +3440,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
+              "sha256": "1a4bc02ec144ad4cbbf1beb4066b1da784ea429bbd1015e4d63b6fb51bb75717"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
+              "sha256": "d41c64b43724b4bfe4d6d900bfb070d54c40188e171553153ccc660bcbf45dae"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+              "sha256": "34ad2ba867dcba70859d4a9511d910b47f978fa488a5114a764db9e78d8cfcca"
+            },
+            {
+              "path": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+              "sha256": "67a628be54c81aff10a1a5748aa1cafd614bbb5c956483a5a7c1b3c9cc961cec"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2709,25 +3495,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
+              "sha256": "bb995027a6719fca2c1fdd7b176f948b1cce8e860070665bc22c037c4dd6c92a"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png",
+              "sha256": "2824fdb44ea6dda6a86f72bd0d5bb29ba5ac76ff4b82e1d18c68ea73cb321b7e"
+            },
+            {
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
+              "sha256": "6267b8ce5b4c45be97ace3d096eddcc601df9b8e1c3250b6665dba3fa79a27f1"
+            },
+            {
+              "path": "public/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png",
+              "sha256": "277bd0bbcd39452f6ce139201e34594be4be71c606ef403cda2120e4bc653ac0"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2737,25 +3550,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "1c1676562eebd8630478111fe209fd3d7a19e620",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
+              "sha256": "33395e93531466b7dff2f5d414887649b5d3205385c744422b3fcd4b2db20c19"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/far-right-head-plain-brow-band.rough.stone-height.png",
+              "sha256": "314b9f333093217f7f3e2e996cedc73cbd375c18699ab12525b44dad26df07a8"
+            },
+            {
+              "path": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
+              "sha256": "637466a180d4cfd6ea0599dac774d09cd160ae8792000055d0eda211929b99df"
+            },
+            {
+              "path": "public/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png",
+              "sha256": "c5b05ed2be670763e72f48e0de70018311404a785bf6a4e414995057d8bae87f"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2765,25 +3605,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "d100ba8de30e45359f62828767f624c57580771e",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
+              "sha256": "2e59870f68111a8ec51d462a924c701f58a54aafa5c81689a7ee8b5e04b7dbfa"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
+              "sha256": "0ea57ae9c738bf65f306a7129cc31433bab394f839e997dc2e6f287e80ae03ab"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
+              "sha256": "cbaf850941479fe6ba2048db9a7f99d783b1eebe444aaaf75e9d8dcd1204e239"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
+              "sha256": "599548bd2079966ce472d4d2c6d67bbed872948275b1f0a5221a2d3824b0a8c2"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2793,25 +3660,52 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "d100ba8de30e45359f62828767f624c57580771e",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
+              "sha256": "4f7febff8532d235a04cfb4e44ae8aebac12138e7d2148778b728d178b907ddc"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
+              "sha256": "67d8a24b00fd8054b9d07d891959ce51a0f7f2db135995aba4bdcbbef5b28b30"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
+              "sha256": "ef46690a91747ded1120bfe0c2b3f5237a8901082d0a63251ba5b79ffe01d8fb"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
+              "sha256": "eba2bfb298e3fe0700b23a1da20247f1b8c0dc3f0ad91e6d1a7f37f8463a5d1e"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "0b0442d879e1b916bec551e56fb93567248a28d708bbef6366f685541960126c",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -2821,25 +3715,36 @@
           "unit": "causeway",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "9487d4e0",
+              "path": "pipeline/blender/boardwalk/build.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/causeway/draw.ts",
-              "sha256": "484000f6d46e7907f0d57c22e1dab72feca401c99296b37854966c0a6db8f8cc"
+              "path": "public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb",
+              "sha256": "c77e0b514a3d279943cd0cff6671ece26d846bc7485543c8348ee2fd15ab4166"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/boardwalk/causeway.models.json",
+              "sha256": "6dd9620f868c1a6321fa75a42322a85c576ed655bf8d54f5bb87f3a049aa48e1"
+            },
+            {
+              "path": "src/scenes/causeway/draw.ts",
+              "sha256": "719187b55f217553954473f774c323f3f0387525b9d3a975c55a40628768e8c9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/causeway/draw.ts": "d0d0bb16dca58a6c5282c3338620fc69874205fcdcbdd078d669782478861723",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         }
@@ -3676,21 +4581,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-floor-slabs.glb",
+              "sha256": "a921a0e8db0f6134fe314b9a023115a8d0e3b6c3a87202ffe95401940f8c8a87"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3700,21 +4619,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-left-wall.glb",
+              "sha256": "440034029dd57a674c2ccdc74c16640efa45c8b4cc5b282397c81f6d8891cd47"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3724,21 +4657,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-right-wall.glb",
+              "sha256": "166f4f81bd2b1238df25a99e03fc0b234bfbaeef4910c4e70f240de22e0208cf"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3748,21 +4695,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-roof-slabs-near.glb",
+              "sha256": "2ff6cbefdeb330cef334c2d199ba32b78695f3dfd1ed9803f90b873362d9f9bb"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3772,21 +4733,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-roof-slabs-far.glb",
+              "sha256": "f2cd43a059d7fdd19b12dc05e156cbc73c5a6d45679a922bec4b1781eeff139c"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3796,21 +4771,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-wall-pier-left.glb",
+              "sha256": "8f2d1a246a55d2c26a129c7bc422b2c3e83973632d9d72420bee7c757ea139a2"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3820,21 +4809,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-wall-pier-right.glb",
+              "sha256": "4417a47c503a76b57a783d606628c2f3a0021912029c759f9ea0cbd6ff680428"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3844,21 +4847,35 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "68703e6b",
+              "path": "pipeline/blender/logrun/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-beam-between-the-piers.glb",
+              "sha256": "16bbb2cd2894ecde0736866564c84be8c84df940d5e90a526260aed5314baff7"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3868,21 +4885,39 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "Determinism and simulation caching",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "0f339b71",
+              "path": "pipeline/blender/logrun/logs.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-spiked-log-1.log.glb",
+              "sha256": "7ecdf7bc61fe198b9e8afad760bab05ae4b03bc3130b0d5bdefa13b1a2b8662b"
+            },
+            {
+              "path": "public/models/boardwalk/logrun-spiked-log-1.ropes.glb",
+              "sha256": "7cfcbb1e673bb6ea444d3d9c213c1586ab29286848df2d73c67c27b82aca1c7b"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3892,21 +4927,39 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "Determinism and simulation caching",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "0f339b71",
+              "path": "pipeline/blender/logrun/logs.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-spiked-log-2.log.glb",
+              "sha256": "097ff6061dc301d2d15d89d87c9f9787b58d1c2607ea2bd47f86764211af8d6f"
+            },
+            {
+              "path": "public/models/boardwalk/logrun-spiked-log-2.ropes.glb",
+              "sha256": "67bae3eb23602b39b080113dcfe20a79618410ec4f0ccd76b038d65aaffdb3b3"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         },
@@ -3916,21 +4969,39 @@
           "unit": "logrun",
           "usedBy": [],
           "method": "Determinism and simulation caching",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-near-bake",
+              "commit": "0f339b71",
+              "path": "pipeline/blender/logrun/logs.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/boardwalk/logrun-spiked-log-3.log.glb",
+              "sha256": "26a56887e61f55ddfe95082641cab8f4b534a16d45ecc0681044bd3711b7fbde"
+            },
+            {
+              "path": "public/models/boardwalk/logrun-spiked-log-3.ropes.glb",
+              "sha256": "4bcc5a97762dd34d4222f1d55fc2119cf4567be86b873275516da2f874a46d1c"
+            },
+            {
+              "path": "public/models/boardwalk/logrun.models.json",
+              "sha256": "5b532986a06e793731da0cf4e65ee93b1ca1cdd92dfdc5a52b7eede1eb3e311f"
+            },
+            {
               "path": "src/scenes/logrun/draw.ts",
-              "sha256": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+              "sha256": "b14002b2868ad9a5e56ab8da9b6535cfcbaf46f6816402c6845de5a511dccd6d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/logrun/draw.ts": "c2a19d2de34024605acf58a704b40b4959e29ba2109e7aa60aadb1018efa838f"
+          },
           "light": null,
           "fallback": null
         }
@@ -8686,21 +9757,39 @@
           "unit": "escape",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "dcb90899",
+              "path": "pipeline/blender/escape/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/escape/made/flat-boat-waiting.glb",
+              "sha256": "77eee3fb64e41f4fef70e13624d0ec204a2defa2c5971ea17e10b9cb2353c79d"
+            },
+            {
+              "path": "public/models/escape/made/models.json",
+              "sha256": "5557a9583af9c65f5d8fe4e8432793cb73d140d307afea8d9e4d5e06e914e4e0"
+            },
+            {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+              "sha256": "8031517ebea49f1d6eb232890d38cf797e3cbdb48e7a036690d37daf692da552"
+            },
+            {
+              "path": "src/scenes/escape/made.ts",
+              "sha256": "6cfe2779b0e3b5c1b6ed2ffb48122515a77793a058a7f810fa133bd8470cc8dc"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+          },
           "light": null,
           "fallback": null
         },
@@ -8721,7 +9810,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+              "sha256": "8031517ebea49f1d6eb232890d38cf797e3cbdb48e7a036690d37daf692da552"
             }
           ],
           "standInSha256": null,
@@ -8734,21 +9823,39 @@
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "987df671",
+              "path": "pipeline/blender/escape/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/escape/made/falling-blocks-in-the-hall.glb",
+              "sha256": "f11a00064af81d8ccc12859f0b7fbbca20a4837161fc57d0fb32f8cae6af1b56"
+            },
+            {
+              "path": "public/models/escape/made/models.json",
+              "sha256": "5557a9583af9c65f5d8fe4e8432793cb73d140d307afea8d9e4d5e06e914e4e0"
+            },
+            {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+              "sha256": "8031517ebea49f1d6eb232890d38cf797e3cbdb48e7a036690d37daf692da552"
+            },
+            {
+              "path": "src/scenes/escape/made.ts",
+              "sha256": "6cfe2779b0e3b5c1b6ed2ffb48122515a77793a058a7f810fa133bd8470cc8dc"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+          },
           "light": null,
           "fallback": null
         },
@@ -8769,7 +9876,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+              "sha256": "8031517ebea49f1d6eb232890d38cf797e3cbdb48e7a036690d37daf692da552"
             }
           ],
           "standInSha256": null,
@@ -8793,7 +9900,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "5d752ed48f81cdc716bbb7440bfa74ded374b0b746c663bf805d89cccd698c40"
+              "sha256": "8031517ebea49f1d6eb232890d38cf797e3cbdb48e7a036690d37daf692da552"
             }
           ],
           "standInSha256": null,
