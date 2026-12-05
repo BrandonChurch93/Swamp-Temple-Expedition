@@ -36,7 +36,7 @@
    ],
    "triangles": 4394,
    "bytes": 253436,
-   "sha256": "c8313f3f6339d1e7af341bbbdb092b4537de0f3991f794a310a859ddb487fd92"
+   "sha256": "5e78ffc6470725ffe8498105bcbd4bca8a4a1143a25cabd7a8b46acada4f5205"
   },
   {
    "part": "sideroom.cell-floor",
@@ -76,9 +76,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 3841,
-   "bytes": 245304,
-   "sha256": "80376b3223377726f0f6e9a6a3168514d2182c8c7f29b578b900484b14d7e7bd"
+   "triangles": 4081,
+   "bytes": 273632,
+   "sha256": "7131e7e61bd1ba5a16f62d3b9a9474069ed4f4f0239cfc87a6006ab9c2ed3ee1"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -261,14 +261,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 4356,
-   "bytes": 222244,
-   "sha256": "1908ad7ff22bf81f09b590baaf48ff908c3078e554ce9120bfcdc0b83cc1d7ec"
+   "triangles": 4596,
+   "bytes": 250572,
+   "sha256": "2020840ca344500bbe306df3670fcd79132fb1f9579133cbdb541d1da0dd04ca"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 34988,
+ "triangles": 35468,
  "dressing": [],
  "stone": {
   "solids": 19,

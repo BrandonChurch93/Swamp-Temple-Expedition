@@ -12,11 +12,11 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 7, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 9, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 2,580 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 5,066 |
 | Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,520 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
@@ -38,7 +38,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 8,072 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 10,304 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -53,9 +53,15 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
 
-Take 6 of `walk_builder` (Dec 5, 2026, 7:29 AM MT, the still drawn on `24de1ccd`, which holds `agent/look` at `9de8d1ab`; sha256 `d10fe523...`; `looks/take6-frame-of-the-page-film-flooded-test-on-24de1ccd.webp`, at half its size), beside S09, by eye, unmarked, the three largest in one line: (1) the two heads of the right wall are dark masses in shadow, the near one a broad lump with pale flecks and no face that reads, the far one nearly black, where S09's are pale, lit, whole faces; (2) the back wall holds three pale cards with rings (stopped) in a dark room under one broad flat beam, where S09 has three carved heads, a narrow bright shaft and a lit amber pool with roots on it (the light and the water are the look's); (3) the door frame reads as stepped bands now, but dark and shallow beside S09's deep moulded jambs and lintel, and the walls are smooth and dry where S09's are mossy and wet.
+Takes 8 and 9 of `walk_builder` (Dec 5, 2026, 9:37 AM MT; the lead's note n3010, point 5). The page's still of `flooded.test` at the film tier, drawn on `aab4d7b5` with take 8 in it, has the sha256 of take 6's still, `d10fe523...` (MEASURED): the toppled head and the pool's ring head lie under the water and no pixel of the judged view changes with them, so the gaps of take 6 below stand as they are. `views` holds no view under the water; the two are judged by working looks in the modelling program, never frames of the page. UNKNOWN until a still is drawn on it: what take 9's far head of the right wall changes in the view.
 
-Under the water, working looks in the modelling program, never frames of the page (the ring head and the toppled head are not seen from `flooded.test`): `looks/take7-ring-head-a-working-look-in-the-modelling-program.webp` beside T-I, the three largest in one line: (1) T-I's head holds its ring in its open mouth and has a spiral cut on its brow, the built head has its ring over its brow (the layout's note) and no spiral; (2) the built head is narrower than T-I's broad round head (its box is 0.5 m wide and 0.7 m deep) and its ears are plain slabs; (3) its eyes are open with ball, ring and pupil but small and soft beside T-I's deep-cut lids. `looks/take6-toppled-head-a-working-look-in-the-modelling-program.webp` beside S10, the three largest in one line: (1) S10's toppled head shows its whole face, and no face reads on the built one from the working look's place; (2) its roots are an even cage of smooth strands where S10's are a few thick roots that grip it and trail off with weed; (3) no moss, silt or weed lies on it.
+`looks/take9-toppled-head-a-working-look-in-the-modelling-program.webp` (the head alone, from before its face; `looks/take8-toppled-head-a-working-look-in-the-modelling-program.webp` from over its crown) beside S10, the three largest in one line: (1) the roots are smooth even tubes that span the face and end plainly, where S10's fork, cling to the stone and trail off in fine hanging ends and weed; (2) the face reads now (brow, two lidded eyes, nose, lips) but soft and shallow, a flattened oval with a slab ear on top and no neck, where S10's is a deep-cut long head with a broken neck; (3) no moss tufts, silt or weed lie on it. Smaller than before: no cage of hoops; a few roots come bundled over the crown and run along the head, two come down across the face, and its crown lies as S10's does.
+
+`looks/take8-ring-head-a-working-look-in-the-modelling-program.webp` (the pool's ring head) and `looks/take9-far-ring-head-a-working-look-in-the-modelling-program.webp` (the far head of the right wall) beside T-I, the three largest in one line: (1) T-I's head holds its ring in its open round mouth and has a spiral on its brow, the built heads have their rings where the layout places them (over the brow; under the chin) and shut or shallow mouths; (2) the eyes are open now, each a ringed ball in one raised rim, but round like goggles and stepped at the cells' size, where T-I's are almond-shaped with sharp lids under slanted brows; (3) the heads are narrow ovals with slab ears, where T-I's is a broad skull with small ears (the boxes are 0.5 m and 0.8 m wide).
+
+Earlier, kept for the record: Take 6 of `walk_builder` (Dec 5, 2026, 7:29 AM MT, the still drawn on `24de1ccd`, which holds `agent/look` at `9de8d1ab`; sha256 `d10fe523...`; `looks/take6-frame-of-the-page-film-flooded-test-on-24de1ccd.webp`, at half its size), beside S09, by eye, unmarked, the three largest in one line: (1) the two heads of the right wall are dark masses in shadow, the near one a broad lump with pale flecks and no face that reads, the far one nearly black, where S09's are pale, lit, whole faces; (2) the back wall holds three pale cards with rings (stopped) in a dark room under one broad flat beam, where S09 has three carved heads, a narrow bright shaft and a lit amber pool with roots on it (the light and the water are the look's); (3) the door frame reads as stepped bands now, but dark and shallow beside S09's deep moulded jambs and lintel, and the walls are smooth and dry where S09's are mossy and wet.
+
+Earlier, kept for the record: Under the water, working looks in the modelling program, never frames of the page (the ring head and the toppled head are not seen from `flooded.test`): `looks/take7-ring-head-a-working-look-in-the-modelling-program.webp` beside T-I, the three largest in one line: (1) T-I's head holds its ring in its open mouth and has a spiral cut on its brow, the built head has its ring over its brow (the layout's note) and no spiral; (2) the built head is narrower than T-I's broad round head (its box is 0.5 m wide and 0.7 m deep) and its ears are plain slabs; (3) its eyes are open with ball, ring and pupil but small and soft beside T-I's deep-cut lids. `looks/take6-toppled-head-a-working-look-in-the-modelling-program.webp` beside S10, the three largest in one line: (1) S10's toppled head shows its whole face, and no face reads on the built one from the working look's place; (2) its roots are an even cage of smooth strands where S10's are a few thick roots that grip it and trail off with weed; (3) no moss, silt or weed lies on it.
 
 Earlier, kept for the record: Take 5 of `walk_builder` (Dec 5, 2026, 5:08 AM MT, the still drawn on `2058a172`, green by its four, which holds `agent/look` at `2535bb07`; sha256 `5af634a2...`; `looks/take5-frame-of-the-page-film-flooded-test-on-2058a172.webp`, at half its size; `looks/take5-near-wall-head-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at the near head of the right wall, never a frame of the page), the three largest, by eye, side by side, unmarked:
 
@@ -186,5 +192,27 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - MEASURED from the baked files and `world/layout.json`: the head's face looks toward the near end and stands 0.014 m behind the kerb along the landing, whose top lies 0.13 m under the head's top. From the landing its eyes are behind the kerb; they show from the pool's side and from over it.
 - The ring hangs at its brow on the near side, as the layout's note places it; T-I and S10 have the ring in the head's mouth. Both lines are named to the lead; the layout's place is kept.
 - 50 files. The full set 79,112 triangles and 3,869,336 bytes, the smaller set 37,140 triangles and 2,194,536 bytes. 1 files new or changed, 49 the same bytes as take 6 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 6.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 8 of `walk_builder` (Dec 5, 2026, 9:17 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `cbeddf58`; the same command as above, in that branch's tree.
+- On the lead's note n3010 of Dec 5, 2026, 9:06 AM MT (point 5: the toppled head, the ring heads' eyes), beside S10 and T-I.
+- The toppled head (`things.heads`, `wraps.runs`; new lines in `build.py`): the working look of take 6 beside S10 showed an even cage of twelve hoops across a lump with no face. Now seven roots come up from the pool's floor beyond its crown, lie bundled over the crown, run along the head's upper side to its chin and go down to the floor there; two of them, thinner, come down across the face. A root lies on the highest stone near it, so it spans the hollows between brow, nose and lips. No hoops across.
+- Its brow, nose, hollows, mouth and lips are deeper, its cells 0.02 m, its ears lower, and it is longer along its box (`tall01` 0.6 to 0.7). Its crown lies toward -x, as S10 has it (it lay toward +x).
+- The ring head's eyes (`things.heads`, `eyes.rim01`; new lines in `build.py`): the working look of take 7 beside T-I showed small eyes that lay soft in their hollows. Now each eye has one raised rim right round it and a cut between rim and ball; the two lid bands are gone; the brow is stronger.
+- A tried form is not taken: rims at 1.4 of the eye's size ran together over the nose as one band.
+- Both heads keep to their boxes of the layout. The ring stays at the brow on the near side, as the layout places it.
+- No judged view lies under the water (`views` has `flooded.test` only, over it): these two are judged by working looks in the modelling program beside S10 and T-I, named as such, and by the page's still of `flooded.test` for what shows over the water.
+- 50 files. The full set 81,344 triangles and 3,928,984 bytes, the smaller set 36,656 triangles and 2,168,884 bytes. 2 files new or changed, 48 the same bytes as take 7 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 7.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 9 of `walk_builder` (Dec 5, 2026, 9:36 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `49d7f98d`; the same command as above, in that branch's tree.
+- On the lead's note n3010 of Dec 5, 2026, 9:06 AM MT (point 5: `the ring heads' eyes`; the toppled head, take 8 and on). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The far head of the right wall carries a ring (half in the water), so it is a ring head too: its eyes are open as the pool's ring head has them (`eyes`: ball, ring, pupil, one raised rim), its brow stronger, its cells 0.014 m so that ring and pupil hold their line. It keeps to its box. The three heads of the back wall stay stopped and are not touched.
+- The toppled head: the working look of take 8 beside S10 showed no eye. Now it has a lidded eye on each side of its nose (`eyes` with no ring and no pupil: the ball between a raised rim, as S10's has it). A tried form is not taken: a narrow cut inside the rim broke into steps at cells of 0.02 m.
+- 50 files. The full set 83,830 triangles and 4,015,416 bytes, the smaller set 36,656 triangles and 2,168,884 bytes. 2 files new or changed, 48 the same bytes as take 8 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 8.
 - Every row of these takes stays `stand-in` and names its made files.
 

@@ -33,7 +33,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage roof | `side-passage-roof.glb` | 774 |
 | Cell floor | `cell-floor.glb` | 1,170 |
 | Cell back wall | `cell-back-wall.glb` | 4,394 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 3,841 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 4,081 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,065 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 4,356 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 4,596 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 11's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 12's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -58,7 +58,9 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
 
-Take 11 (Dec 5, 2026, 7:29 AM MT, the still drawn on `24de1ccd`, which holds `agent/look` at `9de8d1ab` with its lantern row for area `7a`; sha256 `f1da4c59...`; `looks/take11-frame-of-the-page-film-sideroom-test-on-24de1ccd.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light: large smooth pale blocks in an even grey-brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb (the light is the look's, the blocks' faces are the room's); (2) the skeleton is a smooth doll with a smooth skull, sitting stiff with straight legs held off the floor, where S11's slumps in ragged cloth with eye holes, teeth and ribs, his legs lying on the floor and a hand on his thigh; (3) the things on the floor: the lantern is small and half hidden at the left jamb (S11: large, rusted, lying before the slab), one can where S11 has two cans, a mug and a candle, the fungi are pale thin shelves, and the webs are a few bright straight threads. Smaller than before: the hat reads as brown leather on the bedroll, and the web by the skull lies behind his head and shoulder.
+Take 12 (Dec 5, 2026, 9:37 AM MT; the lead's note n3010, point 5: the dressing; the still drawn on `aab4d7b5`, on which no four has run, `agent/look` at `9de8d1ab` in it; sha256 `53541c86...`; `looks/take12-frame-of-the-page-film-sideroom-test-on-aab4d7b5.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as in take 11: smooth pale blocks in an even brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb; (2) the skeleton, as in take 11: a smooth stiff doll where S11's slumps in ragged cloth with ribs and teeth; (3) the dressing: the fungi are heavy shelves now but stand as one straight pale column of flat discs, where S11's are a low dark cluster of ridged brackets; the webs are finer and hang, but stay a few threads where S11's are dense dusty sheets; the lantern is small and half hidden at the left jamb (its box), and the tins, mug and candle stand behind the right jamb from this camera. Smaller than before: the fungi's weight and the webs' sag.
+
+Earlier, kept for the record: Take 11 (Dec 5, 2026, 7:29 AM MT, the still drawn on `24de1ccd`, which holds `agent/look` at `9de8d1ab` with its lantern row for area `7a`; sha256 `f1da4c59...`; `looks/take11-frame-of-the-page-film-sideroom-test-on-24de1ccd.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light: large smooth pale blocks in an even grey-brown light with a pale wash on the back wall, where S11 has rough dark mossy blocks, one warm shaft on the skeleton and the lantern's orange on the near jamb (the light is the look's, the blocks' faces are the room's); (2) the skeleton is a smooth doll with a smooth skull, sitting stiff with straight legs held off the floor, where S11's slumps in ragged cloth with eye holes, teeth and ribs, his legs lying on the floor and a hand on his thigh; (3) the things on the floor: the lantern is small and half hidden at the left jamb (S11: large, rusted, lying before the slab), one can where S11 has two cans, a mug and a candle, the fungi are pale thin shelves, and the webs are a few bright straight threads. Smaller than before: the hat reads as brown leather on the bedroll, and the web by the skull lies behind his head and shoulder.
 
 Earlier, kept for the record: Take 10, the webs as threads (Dec 5, 2026, 5:18 AM MT, the still drawn on `505500e1`, on which no four has run; `agent/look` at `2535bb07` in it; sha256 `d53d1947...`; `looks/take10-frame-of-the-page-film-sideroom-test-on-505500e1.webp`, at half its size), beside S11, by eye, unmarked: gap 2 of take 9 below is smaller. Both webs draw as fine pale threads with the stone seen between them, one low at the left jamb over the lantern, one over the skull at the frame's top. What stays beside S11: the threads are few, even and straight (S11: dense, torn, sagging webs with dust in them), and the web over the skull stands higher than S11's, which hangs behind his head and shoulder. Gaps 1 and 3 of take 9 stand as written.
 
@@ -218,3 +220,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The web behind the skull (`things.dressing.webs[1]`): its hub and holds lower, between the left wall, the back wall, his shoulder and his skull.
 - No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
 - 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,984,196 bytes, the smaller set 24,943 triangles and 1,532,780 bytes.
+
+## Take 12 (Dec 5, 2026, 9:17 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `cbeddf58`; the same command as take 1.
+- On the lead's note n3010 of Dec 5, 2026, 9:06 AM MT (point 5: the side room's dressing), for gap 3 of the still of take 11 (`thin pale fungi, few bright straight web threads`). Numbers in `shapes.json` only; no line of the bake's code changes.
+- The bracket fungi (`things.dressing.fungi`): each shelf 1.6 times thicker and 1.15 times broader; each stands out of its wall by its radius times `out01`, under `proudM`.
+- The webs (`things.dressing.webs`): seven rings in the place of four, threads 0.005 m in the place of 0.008 m, hung deeper between their spokes (`scallop01` 0.32, `sagM` 0.06).
+- The hat and the fallen can stand as in take 11. The lantern keeps to its box of the layout (0.3 by 0.15 by 0.2 m), so it stays smaller than S11's.
+- No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
+- 3 files new, 22 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.

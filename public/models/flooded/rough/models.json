@@ -42,7 +42,7 @@
    ],
    "triangles": 556,
    "bytes": 23880,
-   "sha256": "204f80bf80a694da34b7ce573b1778070debe1de690f21612ec32c56e029ce02"
+   "sha256": "05d7041c6a3aa11f870d0dd6e5773ae63a17e7e27f76843f02a2a7492ff7d700"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -242,7 +242,7 @@
    ],
    "triangles": 614,
    "bytes": 27540,
-   "sha256": "af05f5f157a0abf81823349d0aaf6414494a2a6fabe3ccdb7f952f1406475e79"
+   "sha256": "dbb58c8ad0637a0457529f7b74cc43c2f88adf2970ac754ba01a3b14dc2c0485"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
@@ -451,9 +451,9 @@
     "causeway-head-stone-pitted-with-lichen",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 1916,
-   "bytes": 95032,
-   "sha256": "3bf574c4a3a48f731dc4fc732b1dafa04d5d25907cbb7c8791e0d36d287d2fe6"
+   "triangles": 1432,
+   "bytes": 69380,
+   "sha256": "365d30dcbb74431c29707749caa3b72a1043b31e8f11b084a9438c4e8c30d60e"
   },
   {
    "part": "flooded.sunken-plank",
@@ -508,7 +508,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 37140,
+ "triangles": 36656,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -577,9 +577,9 @@
      "thing": "Sunken head, toppled, wrapped in roots",
      "cells": [
       11,
-      17
+      20
      ],
-     "faces": 286
+     "faces": 324
     },
     {
      "thing": "Sunken head, pitted, on its side",
@@ -601,7 +601,7 @@
    "wraps": [
     {
      "thing": "Sunken head, toppled, wrapped in roots",
-     "strands": 12,
+     "strands": 7,
      "sides": 4
     }
    ]
