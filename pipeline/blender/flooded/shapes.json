@@ -651,8 +651,8 @@
      "cuts": 36,
      "roughCuts": 14,
      "thickM": [
-      0.014,
-      0.042
+      0.016,
+      0.04
      ],
      "tipM": 0.01,
      "slant01": 0.5,
@@ -661,44 +661,45 @@
      "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye.",
      "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave.",
      "runs": {
-      "count": 9,
-      "cross": 2,
+      "count": 6,
+      "cross": 3,
       "from01": [
-       0.4,
-       0.9
+       0.55,
+       0.92
       ],
       "to01": [
-       0.4,
+       0.5,
        0.9
       ],
       "crossTo01": [
-       -0.7,
-       -0.25
+       -0.75,
+       -0.1
       ],
       "crossThickM": [
-       0.012,
-       0.02
+       0.01,
+       0.022
       ],
       "hold01": 0.15,
       "in01": 0.92,
       "end01": 1.45,
       "note": "Take 8: S10 has a few roots that come bundled over the crown, run along the head's upper side to its neck, and two that come down across the face. `count` strands from the pool's floor beyond the crown to the floor beyond the chin, inside the head's outline over it (`in01`), `cross` of them thinner and down over the face (`crossTo01`, shares of the face's half width; under 0 is toward the floor). No hoops across (`count` 0). By eye.",
-      "forks": 2,
+      "forks": 1,
       "forkSeed": 41,
       "forkFrom01": [
        0.2,
        0.55
       ],
       "forkLong01": [
-       0.22,
-       0.4
+       0.25,
+       0.45
       ],
       "forkOut01": [
-       0.12,
-       0.3
+       0.2,
+       0.45
       ],
       "forkThick01": 0.6,
-      "take10Note": "Take 10 (the working look of take 9 beside S10: `roots even tubes without forks`): nine roots, and each forks twice: a fork leaves its root at a share of its length (`forkFrom01`), runs beside it over a share (`forkLong01`), goes off by a share of the face's half width (`forkOut01`), thinner (`forkThick01`) and thins out. The forks draw from their own seed (`forkSeed`), so that no other strand moves. By eye."
+      "take10Note": "Take 10 (the working look of take 9 beside S10: `roots even tubes without forks`): nine roots, and each forks twice: a fork leaves its root at a share of its length (`forkFrom01`), runs beside it over a share (`forkLong01`), goes off by a share of the face's half width (`forkOut01`), thinner (`forkThick01`) and thins out. The forks draw from their own seed (`forkSeed`), so that no other strand moves. By eye.",
+      "take11Note": "Take 11 (the working look of take 10 beside S10: nine roots with two forks each lay as one bundle and hid the face): six roots, three of them down across the face, one fork each that goes farther off; the others keep nearer the head's upper edge, so that brow, eye, nose and lips stay clear between them, as S10 has them. By eye."
      }
     },
     "faceSign": 1.0,
