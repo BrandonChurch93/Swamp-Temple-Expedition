@@ -3311,6 +3311,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the round door was measured beside S05; it is tuned by measuring, and every change is logged."
+      },
+      "causeway-plinth-stone": {
+        "note": "Causeway plinth stone: the stone of the four plinths the causeway's heads stand on, large grey wet blocks in the shade (S04). The name is the build's, given a row of its own by the lead's note n2590, point 3, of Dec 4, 2026, 5:14 PM MT, so that the heads' row does not move with the plinths; hero_builder names it in the bake's data. The same temple's stone as the heads', out in the weather, with smaller, fewer and dimmer flecks of lichen and a little more of the wet's sheen, as hero_builder's measures against S04 had it (the medians alike at 28 to 33; S04's darkest tenth at 13 to 16, ours at 20 to 23: the surface, not the light). Not yet beside the picture as a row of its own. Nothing in it gives light by itself.",
+        "colour": [
+          0.085,
+          0.105,
+          0.11
+        ],
+        "colourNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "darkColour": [
+          0.024,
+          0.03,
+          0.032
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "grainM": [
+          0.12,
+          0.12
+        ],
+        "grainMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "furrow01": 0.32,
+        "furrow01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.015,
+        "reliefMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.8,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "lichen01": 0.6,
+        "lichen01Note": "The build's starting number, set by the quality team at 5:16 PM MT, Dec 4, 2026, apart from the causeway head's stone (1 there); it is tuned by measuring, and every change is logged. How much lichen specks it: dimmer flecks than the heads'.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 3,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 0.2,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 5:16 PM MT, Dec 4, 2026, apart from the causeway head's stone (0.3 there); it is tuned by measuring, and every change is logged. How many times the look's one size of a lichen speck (surfaces.lichenM) a speck measures on this surface: smaller flecks than the heads'.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 5:16 PM MT, Dec 4, 2026, apart from the causeway head's stone (0.045 there); it is tuned by measuring, and every change is logged. How much is added on this surface to the field the lichen grows from, before its threshold: 0 as everywhere, so fewer flecks than the heads'.",
+        "wetGloss01": 0.85,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 5:16 PM MT, Dec 4, 2026, apart from the causeway head's stone (0.6 there); it is tuned by measuring, and every change is logged. How much of the wet's gloss (surfaces.wetRoughness01) this surface takes where it is wet: a little more sheen than the heads'.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged."
       }
     },
     "mossMask01": 0.5,

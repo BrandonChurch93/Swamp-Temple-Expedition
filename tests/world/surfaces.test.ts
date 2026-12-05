@@ -176,6 +176,31 @@ describe('a surface of the look', () => {
     expect(spider.mossMaskTimes).toBe(0);
   });
 
+  it('gives the causeway\'s plinths a surface of their own, apart from the heads\': the same stone with smaller, fewer and dimmer flecks of lichen and a little more of the wet\'s sheen (the lead\'s note n2590 of Dec 4, 5:14 PM MT)', () => {
+    const plinth = look.surfaces.byName['causeway-plinth-stone'];
+    const head = look.surfaces.byName['causeway-head-stone-pitted-with-lichen'];
+    expect(names).toContain('causeway-plinth-stone');
+    expect(surfaceMaterial('causeway-plinth-stone', look, facts, 'attribute').name).toBe('causeway-plinth-stone');
+    // A row of its own: a change of the heads' row does not move it, so it is no second name for the same object.
+    expect(plinth).not.toBe(head);
+    // Stone: no metal, matte, grey, and nothing in it gives light or lets light through.
+    expect(plinth.metal01).toBe(0);
+    expect(plinth.glow).toBe(0);
+    expect(plinth.through01).toBe(0);
+    expect(plinth.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...plinth.colour) / Math.max(...plinth.colour)).toBeGreaterThan(0.7);
+    for (let i = 0; i < 3; i += 1) expect(plinth.darkColour[i]).toBeLessThan(plinth.colour[i]);
+    // The flecks: smaller, fewer and dimmer than the heads', and still there.
+    expect(plinth.lichenSizeTimes).toBeLessThan(head.lichenSizeTimes);
+    expect(plinth.lichenSizeTimes).toBeGreaterThan(0);
+    expect(plinth.lichenMore).toBeLessThan(head.lichenMore);
+    expect(plinth.lichen01).toBeLessThan(head.lichen01);
+    expect(plinth.lichen01).toBeGreaterThan(0);
+    // A little more of the wet's sheen than the heads', and no more than everywhere.
+    expect(plinth.wetGloss01).toBeGreaterThan(head.wetGloss01);
+    expect(plinth.wetGloss01).toBeLessThanOrEqual(1);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];
