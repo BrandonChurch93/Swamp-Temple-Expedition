@@ -39,3 +39,10 @@ The skeleton, the bedroll, the journal and the candle stub: `config/look.json` h
 ## What these files are not
 
 Shapes with a surface name and masks, no colour of their own: the surfaces and the light are the look's. No point and no solid of the layout moves; the walk reads the layout's boxes as before.
+
+## Take 2 (Dec 4, 2026, 9:36 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `40e4e6e3`; the same command as take 1.
+- What changed: the side room's own stone numbers in `shapes.json` (`stone.take2Note`): tighter joints, flatter faces, smaller worn edges, fewer chips.
+- 22 files, one for each thing: the full set 17,713 triangles and 1,032,168 bytes, the smaller set 12,653 triangles and 797,680 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`. Their surfaces (`khaki-canvas`, `stained-paper`, `journal-leather`) are no names of `config/look.json` yet.
