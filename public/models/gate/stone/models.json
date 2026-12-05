@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 715,
-   "bytes": 35200,
-   "sha256": "9cb99f2021c66035f89a1bbb7560a74b5fb8e244605ff96e3153be3bb00fbd9f"
+   "triangles": 675,
+   "bytes": 33616,
+   "sha256": "2e89ca9f64ba53fa6b4f3135cd28fe88dba7c753b4e5a360fa5c1f8def520998"
   },
   {
    "part": "gate.door-jamb-right",
@@ -20,9 +20,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1110,
-   "bytes": 58012,
-   "sha256": "5f55de6a9a4e275df50452b8092b4edd55b6e150c35323fc560ae3c482b50714"
+   "triangles": 1050,
+   "bytes": 55524,
+   "sha256": "904c3edbe95c012ed4a04d03e9f02f016f702afb931529c4b0bda08e5d431d5e"
   },
   {
    "part": "gate.door-lintel",
@@ -32,7 +32,7 @@
    ],
    "triangles": 784,
    "bytes": 35436,
-   "sha256": "0d1789cfc10ce515e8a713696fbe27edcb5b4fd6ca74d569dafb2ccb7dfe5185"
+   "sha256": "76e52d12c75b3f05ad521a197447dab7181399e5c31a92b965b690c33b1d76d3"
   },
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2263,7 +2263,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 214157,
+ "triangles": 214057,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
