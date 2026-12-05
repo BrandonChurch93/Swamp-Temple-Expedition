@@ -554,10 +554,15 @@ def eye(sh, s, side):
     # The ball: one flat place of the sheet on all of it (no scales on an eye), paler than the lids by its tone, with an upright slit of a pupil on the axis that looks out.
     sh.mat = 'eye'  # the ball alone: the brow and the lids are hide
     A, R = HD['ballAround'], HD['ballRings']
+    def ball_uv(theta, psi):
+        """With a material of its own the ball's UVs spread over it by its own size, round the axis that looks out (a part whose UVs lie on one point takes no surface); with --materials one they stay on one place of the hide's sheet, as the file was handed in."""
+        if flag('materials') == 'one': return uv
+        reach = theta * sum(half) / len(half)
+        return (uv[0] + reach * math.sin(psi) / UVS['tileM'][0], uv[1] + reach * math.cos(psi) / UVS['tileM'][1])
     def ball_point(theta, psi):
         across, tall = abs(math.sin(theta) * math.sin(psi)), abs(math.sin(theta) * math.cos(psi))
         sh.tag = 'pupil' if theta < math.pi / 2 and across <= HD['pupilWide01'] and tall <= HD['pupilTall01'] else 'ball'
-        return sh.point(at(theta, psi, 1), uv)
+        return sh.point(at(theta, psi, 1), ball_uv(theta, psi))
     front = ball_point(0, 0)
     rows = [[ball_point(math.pi * i / R, TWO_PI * j / A) for j in range(A)] for i in range(1, R)]
     back = ball_point(math.pi, 0)
