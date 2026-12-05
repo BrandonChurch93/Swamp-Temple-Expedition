@@ -73,3 +73,44 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree.clasp`), on the branch `agent/scenes-far-bake` at `a88bd218`; `build_tree` of `pipeline/blender/roots/build.py`. Run as the stone is run; every other file of the stone comes out the same bytes.
 - One file, `roots-round-the-idol.glb` (3,936 triangles, 185,084 bytes, sha256 `57c3ac3700f78630dd461552d8269228504ba56c1dbca7f2251002a7d5bb528c`), under the layout's own thing "Roots round the idol" and inside its box: four roots that grip across the box and 15 hair roots that hang from its top. Drawn through `units.heart.build.stone` in the place of the thing's stand-in, so it is gone when the state has the roots cut.
 - Not made yet: the short lengths that part at the cut, and the cut pieces that fall (`kit/03-METHOD.md`, The hands and the tools).
+
+## The chamber's wall, take 2: ripple-ring reliefs on the runs behind the tree (Dec 4, 2026, 6:20 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `stone.wallRings` and the seven rows of `stone.faces` written from it), on the branch `agent/scenes-far-bake` at `7cc82c7e`. Run as the stone is run; every file but the seven runs' comes out the same bytes.
+- Runs 5 to 11 (`world/layout.json`: the runs behind the tree): one relief each, six rings of 0.14 m pitch, 0.04 m deep, about the run's middle and 1.75 m over the paving, on the face toward the chamber's middle.
+
+## The fallen leaves on the paving, take 1, and the wall's rings, take 2 (Dec 4, 2026, 6:30 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `litter`, and `stone.wallRings` with the seven rows of `stone.faces` written from it), on the branch `agent/scenes-far-bake` at `8bd6c4d2`. Run as the stone is run; every file but the three floors' and the seven runs' comes out the same bytes.
+- Leaves and twigs: the hall's `build_litter`, on this unit's three floors, with `notUnder` and `within` of the shapes file (none under a thing that stands on the floor, none beyond the round of the wall). They lie in the floors' own files, in the surface `leaf-litter`.
+- Rings: five of 0.17 m pitch, 0.075 m deep.
+
+## The ferns on the paving, take 1, and the wall's rings, take 3 (Dec 4, 2026, 6:40 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`, `stone.wallRings`), on the branch `agent/scenes-far-bake` at `8d371ae2`. Run as the stone is run; every file but the ferns' and the seven runs' comes out the same bytes.
+- Ferns: `build_ferns` of `pipeline/blender/roots/build.py`: 11 rosettes of fronds, each frond a row of pointed leaflets left and right of its rib, beside the things `ferns.places` names, off the walker's way. One part of the dressing, in the surface `fern`.
+- Rings: five of 0.17 m pitch, 0.06 m deep, less green in them.
+
+## The ferns on the paving, take 2 (Dec 4, 2026, 6:48 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`), on the branch `agent/scenes-far-bake` at `4f7da92f`. Run as the stone is run; only `ferns-on-the-paving.glb` and the table change in each set.
+
+## The wall's rings, take 4 (Dec 4, 2026, 6:51 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `stone.wallRings`, the seven rows of `stone.faces`), on the branch `agent/scenes-far-bake` at `ed7d003e`. Run as the stone is run; only the seven runs behind the tree and the table change in each set.
+
+## The fallen leaves, take 2, and the wall's rings back to take 3's (Dec 4, 2026, 6:59 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `litter`, `stone.wallRings`, the seven rows of `stone.faces`), on the branch `agent/scenes-far-bake` at `e530b1cd`. Run as the stone is run; only the three floors, the seven runs behind the tree and the table change in each set.
+
+## The roots round the idol: the row a stand-in again (Dec 4, 2026, 7:08 PM MT)
+
+- By the lead's note n2610, point 2. The bake still makes `roots-round-the-idol.glb`; the heart's `parts.json` does not name it, so the page draws the thing's grey box. Nothing of the script changes.
+
+## The heart's ground: small ferns, drifts of leaves, the carved runs laid tight (Dec 4, 2026, 7:13 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`, `litter.heaps`, `stone.wallRings`, the seven rows of `stone.faces`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `af8ee45b`. Run as the stone is run; only the paving, the ferns, the seven runs behind the tree and the table change in each set.
+
+## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (Dec 4, 2026, 7:22 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree`, `tree.roots`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `4f8927b0`. Run as the stone is run; only the root flare, the trunk, the roots down the trunk and the table change in each set.

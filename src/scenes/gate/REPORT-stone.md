@@ -171,6 +171,148 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The tree's surface and the ground: an even red-brown trunk and bare paving, where the picture has grey bark under moss and vines, ferns, litter and mossed fallen carvings.
 - What I mend next: the roots round the idol as made roots in the place of the white box, by the method its row plans.
 
+## The heart: the roots round the idol, a first built pass (written 6:15 PM MT)
+
+- On the lead's note n2590, point 4a, and my own second gap of take 4 (the white box before the trunk).
+- What: one new made file, `public/models/heart/stone/roots-round-the-idol.glb` (3,936 triangles; in the smaller set 3,040), under the layout's own thing "Roots round the idol" and inside its box (MEASURED from the file: x -0.493 to 0.294, y -0.059 to 0.497, z -46.75 to -46.6): four roots that grip across the box (the layout's note names one gripping root 0.06 m thick and a thick root across the knees) and 15 hair roots from its top. It is drawn through `units.heart.build.stone` in the place of the thing's white stand-in, so it is gone when the state has the roots cut. Every other file of the stone is the same bytes (MEASURED). The set: 37 models, 124,379 triangles (smaller set 59,795).
+- Not made, and said so in the recipe and in ASSETS.md: the method of its row (`kit/03-METHOD.md`, The hands and the tools) plans short lengths that part at the cut and cut pieces that fall. This file is whole: it is there, then gone. The row reads `built` by script on my word (n2530, point 4) with that lack named; the row's method is unchanged.
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` (`tree.clasp`), `build_tree` of `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at a88bd218. No key of the config is added. Rows built 39 of 41.
+- The test changed, `src/scenes/heart/stone.test.ts`: the one that held every handed-in file drawn at every state now holds the file of a thing that the state has taken away (read from the state's own slot) not drawn, and that the route takes such a thing away at some state. Shown red once: 1 failed on a `draw.ts` that draws the cut roots' file at every state.
+- Locally: tsc 0; the heart, the escape, the landing, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 11 files, 163 passed.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 242.89 s to draw beside a running four, sha256 3ece9edb...8730 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-idol-roots-take1-a88bd218-left-beside-S12-right.png` (a copy). The still reads: STAND-IN in part (165 built models, 165 stand-in pieces).
+- Seen: the white box before the trunk is gone; thin red-brown roots cross there before a small white cube, which is the idol (the hands' thing, a stand-in, not drawn by my folder). Above the wall, the trunk and the foot of the frame are as in take 4.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The roots round the idol are thin lines of the trunk's own red-brown, and the idol behind them is a white cube: the picture has heavy grey roots that clasp a seated figure. The white sheet at the frame's foot (the waters) stands as it was.
+  3. The trunk and the ground: an even red-brown trunk and bare paving, where the picture has mossed grey bark, ferns and litter.
+- What I mend next: the hall's far end (take 41); then heavier roots of the tree at the altar's two ends.
+
+## The hall of roots: take 41, roots from the vault to the floor at the two sides before the webs (written 6:24 PM MT)
+
+- On the lead's note n2590, point 4b (the far end is still flat and pale where S07 is dark and deep), and my own first gap of take 40 (below 2.6 m the far end stood open).
+- What: two new made parts, `roots.roots-from-the-vault-to-the-floor-before-the-webs-left` (33 roots, 9,612 triangles; in the smaller set 3,540) and `-right` (29 roots, 7,435; 2,871). They hang from the vault and stand on the floor before the webs, each wholly off the way by half a body (MEASURED from the files: x -2.286 to -0.964 and x 0.949 to 2.315, y 0.0045 to 5.721, z -26.52 to -24.55), so the middle stays open for the walker. The other 49 files of each set are the same bytes (MEASURED). The set: 51 models, 396,272 triangles (smaller set 198,398). Rows 53, built 51. No key of the config is added.
+- Script: `pipeline/blender/roots/build.py` (`build_vault_roots`, now run once for each list of the shapes) with `pipeline/blender/roots/shapes.json` (`vaultRootsToFloor`), on `agent/scenes-far-bake` at 7892475e. Handed in by a script of mine under `out/work/`.
+- Locally: tsc 0; the hall's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 4 files, 72 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `roots.test` (the camera of S07), half size 1360x765, film tier, 416.78 s to draw beside a running four, sha256 86f6fb0b...9944 (MEASURED), beside the picture S07, unmarked: `out/work/mail/hall-of-roots-take41-7892475e-left-beside-S07-right.png` (a copy). The still reads: STAND-IN in part (167 built models, 165 stand-in pieces).
+- Seen: roots now stand from the vault to the floor at the far end's two sides, and the pale rectangle of the webs shows only in the middle, about a third as wide as in take 40. That middle is still a flat pale-grey sheet with pale blocks at its foot.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The middle of the far end is a flat pale sheet where the picture is dark and deep with a bright opening high up. The sheet is the webs (the creature's and the look's), the blocks behind are the stair down (the flooded room's files, n2570); the middle must stay open for the walker's way, so my roots cannot close it.
+  2. No shafts of light and no haze: the hall is evenly lit, pale walls and a pale floor, where the picture has dark mossed stone with warm shafts across it (the light and the surfaces are not my folders).
+  3. The roots are straight, alike and pale tan; the picture has darker roots that twist, cross and grip the wall, and one heavy mass at the near left as thick as a trunk.
+- What I mend next: the heart's wall (ripple-ring reliefs, below); in the hall, roots that cross and twist at the near left.
+
+## The heart: ripple-ring reliefs on the wall (takes 1 and 2) and fallen leaves on the paving (take 1) (written 6:35 PM MT)
+
+- On the lead's note n2590, point 4a. `world/layout.json` names "Large ripple-ring reliefs 1.4 to 2 across on the runs behind the tree"; `world/inventory.json`, area 8, names "Fallen leaves on the paving", many. Both were missing: plain blocks and bare paving.
+- The rings: the seven runs of the chamber's wall behind the tree (runs 5 to 11) made again, each with one relief of rings cut into the stones' own faces about the run's middle, 1.75 m over the paving, running on over the joints. Take 1: six rings of 0.14 m, 0.04 m deep (bake 7cc82c7e). Take 2, after take 1's pair: five rings of 0.17 m, 0.075 m deep (bake 8bd6c4d2). A run now has about 17,000 triangles (about 2,200 before).
+- The leaves: the hall's way of strewing leaves and twigs (`build_litter`), run on the heart's three floors: 1,537 leaves and 142 twigs in the surface `leaf-litter`, lying on the stones as laid, none under a thing that stands on the floor and none beyond the round of the wall. They lie in the floors' own files (`chamber-paving.glb` 28,073 triangles, 18,221 before); no row is added. The hall's 51 files of each set come out of the changed script the same bytes (MEASURED).
+- The set: 37 models, 239,309 triangles (smaller set 105,913). Rows built 39 of 41, as before. No key of the config is added.
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` (`stone.wallRings`, the seven rows of `stone.faces`, `litter`), `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at 8bd6c4d2 (holds 7cc82c7e and f0dabb96).
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pairs, view `heart.test` (the camera of S12), half size 1360x765, film tier, beside the picture S12, unmarked, as copies. Take 1 of the rings: `out/work/mail/heart-wall-rings-take1-7cc82c7e-left-beside-S12-right.png` (278.95 s to draw, sha256 f8b1043a...ddf5). Take 2 with the leaves: `out/work/mail/heart-leaves-take1-rings-take2-8bd6c4d2-left-beside-S12-right.png` (264.07 s, sha256 36699e55...d4d2). Both stills read: STAND-IN in part (167 built models, 165 stand-in pieces).
+- Seen, take 1: the rings read only in a few stones, as loose arcs; in most stones they are too faint under the chamber's flat light.
+- Seen, take 2: three whole reliefs stand on the wall behind the tree, one left of the trunk and two right of it, each about as wide as the picture's. Their grooves read near black, as drawn lines, where the picture's are soft and mossed. The leaves are small dark red-brown flecks and a few twigs on dark paving; at the frame's size they hardly read.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The white cube (the idol, the hands' stand-in) with thin roots over it, and the white sheet at the frame's foot (the waters): the picture has a seated figure in heavy roots, and a brown puddle with leaves round it.
+  3. The ground: sparse dark flecks on bare dark paving, where the picture has drifts of orange leaves, ferns and orchids. The ferns and the orchids of the inventory have no row and no file yet. The rings' grooves are too dark and sharp.
+- What I mend next: the hall's roots at the far end made to wind and cross (take 42, below); then ferns on the heart's paving (the look holds a surface `fern`), and shallower, wider grooves for the rings.
+
+## The hall of roots: take 42, the roots at the far end's two sides wind (written 6:43 PM MT)
+
+- On the lead's note n2590, point 4b, and my own third gap of take 41 (the roots are straight and alike).
+- What: the two parts from the vault to the floor before the webs made again with a sway of their own (0.3 m over 1.7 m of length, a kink of 0.045 m): the left 9,348 triangles (9,612 before; in the smaller set 3,432), the right 7,033 (7,435; 2,755). The other 49 files of each set are the same bytes (MEASURED). The set: 51 models, 395,606 triangles (smaller set 198,174). Rows 53, built 51, as before. No key of the config is added.
+- Script: `pipeline/blender/roots/build.py` (`build_vault_roots` takes a part's own `swayM`, `swayScaleM`, `kinkM`) with `pipeline/blender/roots/shapes.json`, on `agent/scenes-far-bake` at 0f44d09d.
+- Locally: tsc 0; the hall's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 4 files, 72 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `roots.test` (the camera of S07), half size 1360x765, film tier, 414.62 s to draw beside a running four, sha256 bf702204...a54c (MEASURED), beside the picture S07, unmarked: `out/work/mail/hall-of-roots-take42-0f44d09d-left-beside-S07-right.png` (a copy). The still reads: STAND-IN in part (167 built models, 165 stand-in pieces).
+- Seen: the roots at the far end's two sides now lean and bow a little, each on its own line, and stand as two loose curtains with the pale sheet of the webs between them. The change from take 41 is small at the frame's size. The hall is still evenly lit and pale.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The middle of the far end: a flat pale-grey sheet with pale blocks at its foot, where the picture is dark and deep with a bright opening high up (the webs are the creature's and the look's; the blocks are the stair down, the flooded room's files, n2570; the middle stays open for the walker's way).
+  2. No shafts of light, no haze, no dark: pale walls and a pale floor in even light, where the picture has dark mossed stone with warm shafts across it (the light and the surfaces are not my folders).
+  3. The roots: thin pale-tan strands of one thickness that hang clear of the walls; the picture has darker roots that cross, grip the stones and stand at the near left as one mass as thick as a trunk, with thin hair-roots between.
+- What I mend next: in the hall, roots laid on the wall's stones at the near right and hair-thin roots between the thick ones; before that the heart's ground (ferns, below).
+
+## The heart: ferns on the paving (take 1) and the wall's rings (take 3) (written 6:47 PM MT)
+
+- On the lead's note n2590, point 4a, and my own third gap of the pass before (the ground is bare; the rings' grooves are too dark and sharp). `world/inventory.json`, area 8, names ferns; the look holds a surface `fern`.
+- The ferns: one new made file of the tree's dressing, `heart.ferns-on-the-paving`: 11 ferns of 101 fronds, 4,040 triangles (the same in the smaller set), in the surface `fern`, standing on the paving off the walker's way by half a body and clear of the idol and of the roots round it (MEASURED from the file: x -3.89 to 4.17, y -1.02 to -0.75, z -50.01 to -42.73). Its row stands with the paving's method (The places), as the heart's test of the parts list asks of a dressing by the thing it stands on.
+- The rings, take 3: the seven runs behind the tree with grooves 0.06 m deep (0.075 before) and moss in them.
+- The set: 38 models, 243,349 triangles (smaller set 109,953). Rows built 40 of 42. No key of the config is added. The hall's 51 files of each set come out of the changed script the same bytes (MEASURED).
+- Script: `pipeline/blender/roots/build.py` (`build_ferns`) with `pipeline/blender/heart/stone-shapes.json` (`ferns`, `stone.wallRings`), on `agent/scenes-far-bake` at 8d371ae2.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed (the first run: 1 failed, the new row stood at the wrong place of the list with the wrong method; mended in the row, no test changed). The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 249.42 s to draw, sha256 7a2c31fd...8a69 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-ferns-take1-rings-take3-8d371ae2-left-beside-S12-right.png` (a copy). The still reads: STAND-IN in part (168 built models, 165 stand-in pieces).
+- Seen: one fern reads, blue-green fronds at the frame's lower right; two or three more are small dark-green tufts by the roots' ends and at the altar's foot. The rings on the wall read as before, their grooves still near black. The trunk is a smooth orange-brown cone with a white box in it; the frame's foot holds a white sheet.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall and behind the boughs where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The trunk and the idol: a smooth orange cone with thin flat roots and a white box (the hands' stand-in) in a dark slot; the picture has grey furrowed bark with moss, heavy roots that hold a seated figure, and roots that run over the altar as thick as an arm.
+  3. The ground: the ferns are few, small and dark, the leaves hardly read, no orchids (no row, no file), and the white sheet of the waters at the frame's foot where the picture has a brown puddle. The rings' grooves stay near black where the picture's are soft and mossed.
+- What I mend next: ferns twice as large and more of them near the altar and the fallen pieces; then the rings' grooves wider and shallower by their shape, since less depth alone did not lighten them.
+
+## The heart: ferns on the paving (take 2) and the wall's rings (take 4) (written 6:57 PM MT)
+
+- On my own words under the pair before: ferns twice as large; grooves wider and shallower.
+- The ferns, take 2: the ferns' file made again, fronds 0.8 to 1.4 m long (0.4 to 0.8 before), 10 to 14 a fern: 10 ferns of 121 fronds, 5,808 triangles (two of the twelve asked found no room). Bake 4f7da92f. Only that file and the table change.
+- The rings, take 4: the seven runs behind the tree with four rings of 0.21 m (1.68 m across), 0.05 m deep (five of 0.17 m, 0.06 m deep before): 118,119 triangles in the seven files. Bake ed7d003e. Only those seven files and the table change.
+- The set: 38 models, 243,501 triangles (smaller set 111,263). Rows built 40 of 42. No key of the config is added.
+- Locally, each take: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. A four runs on 4be35665 (the ferns' take 2) since 6:50 PM MT: UNKNOWN when this was written. No four on the rings' take 4.
+- The pairs, view `heart.test`, half size 1360x765, film tier, beside the picture S12, unmarked, as copies. Ferns take 2: `out/work/mail/heart-ferns-take2-4f7da92f-left-beside-S12-right.png` (177.49 s to draw, sha256 3e01a2bc...fac3). Rings take 4 (with those ferns): `out/work/mail/heart-rings-take4-ed7d003e-left-beside-S12-right.png` (265.48 s, sha256 86cea8c0...ee8b). Both stills read: STAND-IN in part (168 built models, 165 stand-in pieces).
+- Seen, ferns take 2: four ferns read now: a large one at the frame's lower right, one at the lower left, one at each side of the altar by the roots' ends. They are a flat blue-green, darker and cooler than the picture's yellow-green ferns in the light.
+- Seen, rings take 4: the rings are wider and fewer, and the grooves still read near black. The reliefs read less whole than in take 3: the joints of the stones break them into arcs. By my eye this is no gain over take 3.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall and behind the boughs where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The trunk and the idol: a smooth orange-brown cone with thin flat roots and a white box (the hands' stand-in); the picture has grey furrowed bark with moss and arm-thick roots that hold a seated figure. The trunk's ribs and furrows are in the file and do not read in this even light.
+  3. The wall's rings: black line-work broken at the joints, where the picture's reliefs are whole, soft and mossed, lit from the side. Then the ground: no orchids (no row, no file), leaves that hardly read, the white sheet of the waters.
+- What I would mend next: the rings back to take 3's five rings with the stones' joints closed across each relief; a second kind of fern, small, between the large ones; orchids, when a row is named for them.
+
+## The heart: fallen leaves (take 2), the wall's rings back to take 3's, and the idol's roots a stand-in again (written 7:08 PM MT)
+
+- The leaves, take 2 (my own word under the pairs: the leaves hardly read): the three floors made again with leaves 0.1 to 0.24 m long (0.06 to 0.15 before), 70 to the square metre (45): 1,964 leaves and 142 twigs, 31,384 triangles in the three files. Bake e530b1cd.
+- The rings: back to take 3's five rings of 0.17 m, 0.06 m deep, after take 4's pair (no gain by my eye). The seven files are take 3's bytes again (MEASURED against the table of eb40a5fb).
+- The set: 38 models, 246,825 triangles (smaller set 113,429). No key of the config is added.
+- The roots round the idol, by the lead's note n2610 of 6:51 PM MT, point 2: the row `heart.roots-round-the-idol` is a stand-in again. The page draws a made file only where the part's row names it, so the thing is its grey box again from the next still on; the file stays in the table and is not drawn. `src/scenes/heart/stone.test.ts` holds that now: a made file of a row without a script is drawn at no state, and its thing stands as its grey box until the state takes it away. Shown red once on a `draw.ts` that leaves that grey box out (1 failed of 6). Heart rows built: 39 of 42.
+- Locally: tsc 0; the heart's, the escape's and the landing's folders, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`, `src/core/draw.test.ts`: 12 files, 171 passed. The four on this head: UNKNOWN when this was written.
+- The pair, drawn before the row was set back (the made roots still stand over the idol's box in it): view `heart.test`, half size 1360x765, film tier, 294.37 s to draw, sha256 85cc1c2b...a12b (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-leaves-take2-rings-as-take3-e530b1cd-left-beside-S12-right.png` (a copy).
+- Seen: the leaves read now as single dark red-brown leaves over the paving, most in the middle before the altar; they are still dark and thin where the picture has drifts of orange. The rings are take 3's again: three whole reliefs, grooves near black.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts (the look's, n2610 point 1).
+  2. The trunk: a smooth orange-brown cone with thin flat roots, where the picture has grey furrowed mossed bark and arm-thick roots; the white box of the idol (the hands').
+  3. The ground and the wall: no drifts, only strewn dark leaves; the rings' grooves near black and cut by the joints; the white sheet of the waters (the look names its surface).
+- What I mend next, in the order of n2610, point 4: small ferns between the four that read; the rings with the joints closed across each relief, then their grooves; drifts of leaves; then the trunk's bark and arm-thick roots.
+
+## The heart's ground: small ferns, drifts of leaves, the carved runs laid tight (written 7:19 PM MT)
+
+By the lead's note n2610 of 6:51 PM MT, point 4, first of its four.
+
+- Ferns: 14 small ferns of 0.28 to 0.5 m between the 10 large ones, beside the altar, the root flare, the two fallen pieces, the thick root and the stepping slabs: 24 ferns, 229 fronds, 9,264 triangles (2 places found no free ground).
+- Drifts: 23 heaps of leaves, 3,428 leaves, against the fallen pieces, the altar, the root flare, the thick root, the puddle and the two near piers, none in the walker's way; 5,392 leaves in all with those strewn before, and 142 twigs; the paving's file 43,277 triangles. A first bake (0bb8a17c) stood 0.172 m out of the paving's box, more than `units.heart.build.stone.proudM` (0.15) lets it, and the heart's own test caught it; the drifts are lower now (to 0.055 m), the file 0.127 m out of the box (MEASURED from the file).
+- The wall's rings: the stones of the seven carved runs behind the tree are laid tight (joints of 4 to 8 mm, faces within 4 mm of one plane, fine edges, no knocked-off corner, no broken edge), five rings of 0.17 m as take 3, grooves 0.045 m deep (0.06 before) with less green in them; 130,260 triangles in the seven files.
+- The script: `pipeline/blender/roots/build.py` (a place of the ferns may carry its own size; heaps against named things; a kind of stone may have its own share of chips) and the heart's shapes, bake af8ee45b on `agent/scenes-far-bake`. The hall of roots and the gate, baked again with the changed script, are the same bytes: 51 of 51 and 16 of 16 files in each set (MEASURED by sha256 against the tables).
+- The set: 38 models, 274,518 triangles (smaller set 131,376). Heart rows built: 39 of 42. No key of the config is added.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test`, half size 1360x765, film tier, 277.18 s to draw, sha256 62cd4086...a2fc (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-ground-af8ee45b-left-beside-S12-right.png` (a copy). The idol's roots are their grey box again in it.
+- Seen: on the wall right of the tree the rings run whole now from stone to stone, three reliefs read as rings, the grooves dark grey, no longer black; the joints still show as a faint net over them. The leaves lie as a dark red-brown cover with darker heaps at the altar's foot and the roots; single leaves read at the frame's lower edge; nothing of it is orange. Large ferns read at the lower right, the lower left and right of the altar; the small ones hardly read in the dark of the floor.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The trunk: a smooth orange-brown cone, where the picture has grey, deeply furrowed, mossed bark with arm-thick roots down it and round the idol; the white box of the idol (the hands') and the grey box of its roots.
+  2. Black above the wall where the picture has sky, haze and shafts; the floor lies in even dark, so that neither the drifts nor the small ferns catch light (the look's, n2610 point 1); the white sheet of the waters (the look names its surface).
+  3. The ground's colour and the near things: the leaves dark red-brown, not orange (the colour is the look's); the fallen carved slab does not read large at the near left as in the picture; no moss on the wall's top and no roots down the wall.
+- What I mend next, in the order of n2610, point 4: the trunk's bark (deeper and finer furrows, moss up the trunk by the file's own mask) and arm-thick roots; then the hall's roots that grip the wall's stones; then the gate's hanging vines.
+
+## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (written 7:27 PM MT)
+
+By the lead's note n2610 of 6:51 PM MT, point 4, second of its four. The colour is the look's; the shape and the file's masks are mine.
+
+- The root flare and the trunk: the bark's own furrows narrower and deeper between broad plates (34 round the trunk, 0.11 of the radius deep), 224 sides so that they show (flare 5,376 triangles, trunk 33,376). The file's masks follow the shape now, so that the furrows read where no light models them: green gathers in the furrows between the ribs and higher up the trunk, and the skin lies less open in a furrow of the ribs and of the bark (the look's third mask, which darkens it).
+- The roots down the trunk: 30 thick ones, arm-thick over their whole length (radius 0.05 to 0.11 m at the foot, three quarters of that at the start), prouder of the skin, and 36 thin; each corner carries the masks: less open where it turns to the bark or the ground, so that a dark line stands where a root lies; green in patches. 30,682 triangles.
+- Bake 4f8927b0 on `agent/scenes-far-bake` (`pipeline/blender/roots/build.py`, the heart's shapes: `tree`, `tree.roots`). The set: 38 models, 296,840 triangles (smaller set 134,316). Heart rows built: 39 of 42. No key of the config is added.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test`, half size 1360x765, film tier, 182.42 s to draw, sha256 5e4691b7...a1b8 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-tree-take5-4f8927b0-left-beside-S12-right.png` (a copy).
+- Seen: the trunk reads as ribbed now: dark furrows run up it between orange-brown ribs, from the flare to the leaves; it is no smooth cone any more. It is still orange-brown where the picture is grey, and no green reads on it. The roots down the trunk do not read as roots of their own: they are the trunk's colour and lie in its furrows' dark.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The trunk's colour and its moss: orange-brown and bare where the picture is grey with green over its lower half (the surface `bark-of-the-heart-tree` is the look's; the file's moss mask is high there now). The roots do not stand off it as pale arm-thick cords.
+  2. Black above the wall, no shafts, the floor in even dark (the look's); the idol's white box (the hands') and the grey box of its roots; the white sheet of the waters.
+  3. The ground: leaves dark red-brown, not orange; small ferns hardly read; the fallen carved slab does not read large at the near left.
+- What I mend next: the hall's roots that grip the wall's stones, then the gate's hanging vines (n2610, point 4). On the tree after those: roots paler and thicker round the idol's place, when the look has set the bark.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -180,3 +322,6 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - 58: after the memory cut of about 5:11 PM MT five calls stand before my reading of the notes, the brief and my memory file: the gate view's camera read by code from `world/layout.json`, a difference of two own pairs by code, and an own look at a trunk's file.
 - 59: after the memory cut of about 5:32 PM MT seven calls stand before my reading of the notes, the brief and my memory file: `crown.ts` and its test read, the views listed from the config, the logs of the four on 5bd1fb95 read, the four on 76ae4619 started, and the green mail of 5bd1fb95 written and sent.
 - 60: after the memory cut of about 5:53 PM MT three calls stand before my reading of the notes, the brief and my memory file: the mail on the escape's water to look_builder written and sent, `world/layout.json` and the escape's shapes read by code for the falling block, and the wait for the hall's still with its pair made.
+- 61: after the memory cut of about 6:17 PM MT five calls stand before my reading of the notes, the brief and my memory file: the layout's note on the heart's wall read by code, the wall's ring shapes written and baked, the bake's commit, and the hand-in script written.
+- 62: after the memory cut of about 6:41 PM MT four calls stand before my reading of the notes, the brief and my memory file: the heart's red test of the parts list read and its row mended, the hall's check bake compared, the ferns' commit, and the wait for the hall's still with the heart's still started behind it.
+- 63: after the memory cut of about 7:10 PM MT five calls stand before my reading of the notes, the brief and my memory file: the bake script patched once more, the heart's shapes edited and baked, the bake's commit, the hall's and the gate's check bakes started, the hand-in run and the heart's tests run.

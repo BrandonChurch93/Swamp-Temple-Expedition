@@ -257,6 +257,26 @@
    "sha256": "6903f334d699cc52ef64f0c5973432dccea37f9ba6fb8b36b5014f2fd785da94"
   },
   {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-left.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 3432,
+   "bytes": 174980,
+   "sha256": "6eaf97efcc58d43063e0bcfd648e929a9c62a43abfe39dab5f084f668176f842"
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2755,
+   "bytes": 143480,
+   "sha256": "d0c799e36e1954382e03691eca57e07f22e52cb14116a5ae46587257aef2341a"
+  },
+  {
    "part": "roots.roots-hanging-from-the-vault-before-the-webs",
    "file": "roots-hanging-from-the-vault-before-the-webs.glb",
    "materials": [
@@ -500,7 +520,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 191987,
+ "triangles": 198174,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -743,6 +763,36 @@
    ]
   },
   {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "name": "Roots from the vault to the floor before the webs, left",
+   "at": "Left wall",
+   "min": [
+    -2.2415,
+    0.0043,
+    -26.5787
+   ],
+   "max": [
+    -1.1134,
+    4.8981,
+    -24.4547
+   ]
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "name": "Roots from the vault to the floor before the webs, right",
+   "at": "Right wall, lower",
+   "min": [
+    1.0743,
+    0.0038,
+    -26.6586
+   ],
+   "max": [
+    2.2301,
+    5.7214,
+    -24.5334
+   ]
+  },
+  {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
    "name": "Pale mushrooms at the foot of the roots",
    "at": "Floor slabs",
@@ -961,6 +1011,18 @@
    "notMade": 11,
    "leastOverFloorM": 2.6,
    "longestM": 3.875
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, left": {
+   "roots": 33,
+   "notMade": 0,
+   "leastOverFloorM": 0.005,
+   "longestM": 4.825
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, right": {
+   "roots": 29,
+   "notMade": 0,
+   "leastOverFloorM": 0.004,
+   "longestM": 5.651
   },
   "mushrooms": {
    "mushrooms": 11,
