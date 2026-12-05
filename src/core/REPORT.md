@@ -795,3 +795,16 @@ Each line is MEASURED unless it says STATED or UNKNOWN.
 - Red 3, the hands' own, as on 3d751fa9: tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2". The other red of before (tests/hands/emulator.test.mjs:245) is green on this head.
 - STATED by hands_builder (7:09 AM MT): agent/hands c21b72be holds the emulator's kept pair drawn again on 10f82c1b; letters 0.694 and 0.701 there; every edge within 1 pixel; its four has not run on c21b72be.
 - The four have not run whole on the commit that holds the two mends: the two mended cases ran alone, green.
+
+### After n2990: the four on bf61e951, and the flicker as the head turns (written 8:31 AM MT, Dec 5, from the clock)
+
+Each line is MEASURED unless it says STATED or UNKNOWN.
+
+- The four on bf61e951 (the key at 1 and the two mends; alone, 7:57 to 8:31 AM MT; logs out/work/logs-kept/bf61e951/): tsc exit 0; build exit 0; "Test Files 1 failed | 195 passed (196)", "Tests 1 failed | 2129 passed | 1 expected fail | 2 skipped (2133)", 1904.74 s; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. The one red is the hands' own, as before: tests/hands/reading.test.mjs:596 "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+- The flicker, in scratch, never committed: the emulator's view at one tick, the head turned 0.1 degree a frame over 12 frames (the lines move 6 and 8 pixels in all), each frame read with the words and without, at the key's 0 and 1.
+- A line's whole light (the sum of what the words add over its box) from one frame to the next: at 0 it changes by 0.8% and 1.2% of itself on average (largest 1.8% and 2.2%); at 1 by 2.2% and 2.5% (largest 3.6% and 5.3%).
+- The letters' middle brightness from one frame to the next: at 0 4.8% and 2.2% on average; at 1 2.4% and 1.0%. Its mean over the run: 0.517 and 0.574 at 0; 0.677 and 0.693 at 1.
+- The brightest pixel over the run: at 0 it swings 3.9% and 2.1%; at 1 1.0% and 0.1%. Face pixels: 572 to 596 and 500 to 518 at 0; 394 to 417 and 381 to 407 at 1.
+- So at 1 a thin stroke gains and loses more of its light as it crosses a pixel (two to three times the swing of a line's whole light), while the faces stand whiter and steadier in their middle. Whether the eye takes it as flicker in a headset: UNKNOWN (emulator only; one speed of turn; the rough tier of a session).
+- boardwalk.look on batch 40 (origin/agent/tools-batch40 9a1e1fe2): film tier 2720x1530, 16 samples, 588 s, sha256 40596cec6e027b37156f16abc6016f3e54475b213792ed5d368bcd9829894c0c; preview 1280x720, 60.19 s, sha256 73fda77e4c1d24d64d3271cac0effd96cb2fb4c040ff58ef810e08aa7a99f1fa. Against batch 39's preview 25.8% of the pixels differ, 19,045 by more than 8 of 255; the mean 73.10 to 73.77.
+- Slips told in the mail at the limit: 65 (steps before the reread) and 66 (three reads of logs while the five's last line still ran).
