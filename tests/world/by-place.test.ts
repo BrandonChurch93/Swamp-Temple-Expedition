@@ -11,7 +11,7 @@ import { outsideAtOf, placeShare } from '../../src/world/outside.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; views: Record<string, { beside: string; unit: string }> };
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
-interface Area { id: string | number; unit?: string; fog_end_m?: number; bounds: { min: number[]; max: number[] }; cameras?: { scene: string; p: number[] }[] }
+interface Area { id: string | number; unit?: string; fog_end_m?: number; bounds: { min: number[]; max: number[] }; cameras?: { scene: string; p: number[] }[]; path?: { p: number[] }[] }
 const layout = read(config.world.layout.path) as { areas: Area[] };
 const areaIds = layout.areas.map((a) => String(a.id));
 const raw = () => read(config.look.file);
@@ -106,6 +106,28 @@ describe('the outside\'s air and sky by place', () => {
     const under = raw();
     under.fog.byArea[id].skyScatter = -0.1;
     expect(() => readLook(under, config.look.lightGroups, areaIds)).toThrow(/under 0/);
+  });
+
+  it('keeps the landing\'s mist where the walker arrives, whole at the boat and the platform, and none of it from where the boardwalk begins (the lead\'s notes n2730 and n2770 of Dec 4, 2026)', () => {
+    // The mist of the landing's picture is bright, and a line of the words that float needs a dark ground round it:
+    // the row stands at the arrival and has thinned to the file's own air where the walker goes on, so that words
+    // read back over the open water from the boardwalk stand before the swamp's common air.
+    const area = layout.areas.find((a) => a.unit === config.views['landing.test'].unit);
+    const path = area?.path ?? [];
+    expect(path.length).toBeGreaterThan(3);
+    const fog = look.fog.byArea[String(area?.id)];
+    const share = (p: readonly number[]): number => placeShare(area!.bounds, fog.fromEdgeM, p);
+    // Whole at the picture's camera, in the boat and on the platform: the path's first two points.
+    expect(share(cameraOf('landing.test'))).toBe(1);
+    expect(share(path[0].p)).toBe(1);
+    expect(share(path[1].p)).toBe(1);
+    // None of it from the path's third point on, where the boardwalk begins, to the way on.
+    for (const point of path.slice(2)) {
+      expect(share(point.p)).toBe(0);
+      expect(outsideAtOf(look, areas, point.p)).toEqual(own);
+    }
+    // And between the two the row comes in over a walk of some steps, not at one step.
+    expect(fog.fromEdgeM[1] - fog.fromEdgeM[0]).toBeGreaterThanOrEqual(2);
   });
 
   it('hands the place to the outside at every picture and lays its numbers into the fog and the dome, no number of the code', () => {

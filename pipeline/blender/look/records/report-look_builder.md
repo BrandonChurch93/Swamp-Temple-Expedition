@@ -1,8 +1,42 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2730
+# Report of look_builder: the rounds of the lead's notes n2480 to n2770
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 12:01:45 AM MT, Dec 5, 2026 (the clock): the round of the notes n2750 and n2770
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 1:01 AM MT, Dec 5 (n2750).
+
+### The heads
+
+- MEASURED: `398c6a3e` (the words over the air; the landing's row at 0.28). Its four, first run, alone 10:51:27 to 11:22:10 PM MT: red by a fault of my check tree, not of the code: one test, `tests/tools/parts.test.mjs`, found no kept record of the hall of roots, because I had removed the check tree's folder `out/` whole, and with it 165 tracked files (slip 54). With the files put back that test file alone: 35 of 35. Second run, alone 11:23:34 to 11:53:57 PM MT: GREEN: tsc 0; build 0; determinism PASS (take hash 03a35478...dd81); "Test Files  200 passed (200)"; "Tests  2180 passed | 1 expected fail | 2 skipped (2183)".
+- MEASURED: `tests/hands/reading.test.mjs` on batch 34's 442cfb2b with `398c6a3e` laid in, alone: green; the far case 4.755 against 4.5.
+- `398c6a3e` was named at 11:54 PM MT to tools_builder and to walk_builder, one line each (n2770, point 2).
+
+### The landing must not lose mist (n2770, point 1)
+
+- The change that took it, MEASURED: `fog.byArea` row "1" `skyScatter` 0.4 -> 0.28, my own mend of the words' red: the top third of `landing.test` fell from 102.7 to 92.4 of 255 (S01 140.4).
+- Why the two pulled against each other: the row is taken by where the eyes stand, and the far words of a dropped thing are read by a walker turned back over the open water, before the same bright mist.
+- Tried and not kept, MEASURED: the sky's dome by place (`sky.byArea` row "1" strength 3, then 4 with a warmer horizon): no pixel of `landing.test` moves; the mist hides the dome there.
+- The mend, in `config/look.json` alone: the row's `fromEdgeM` [4, 14] -> [16.5, 20] and its `skyScatter` 0.28 -> 0.7. The landing's mist stands where the walker arrives and has thinned to the file's own air where the boardwalk begins. MEASURED from `world/layout.json`: S01's camera 20.6 m inside the area's box, the boat 20.9 m, the platform 20.2 m (the whole row); the boardwalk's first point 16.4 m and the place of the far words 15.6 m (none of it).
+- MEASURED at `landing.test`, rough tier, on batch 34's tree: top third 121.9 (0.28: 92.4; 0.4: 102.7; 0.55: 113.3; S01 140.4); left quarter of the upper two thirds 103.9 (S01 122.2).
+- MEASURED: the engine's greys test at the start (`tests/core/page.test.mjs`), alone, with [16, 20] and 0.7: green.
+- STATED, said plainly: this frees the one place where the hands' test reads; a line of words read at the arrival itself, against the open mist, still stands before a bright ground. What mends that for every place is the words' deeper shadow over a bright ground, which is the engine's and waits for the lead's word (engine_builder, 10:50 PM MT).
+- Three largest gaps beside S01, as the pair shows them: no low golden sun at the upper right with its rays through the trunks; the mist pale grey where S01's is gold; the trunks red-brown where S01's are grey, and the water's flat green pattern where S01 has wide dark ripples.
+- A test in `tests/world/by-place.test.ts`; broken copies, each fails: `fromEdgeM` [4, 14]; [20.5, 24]; [19.9, 20].
+
+### Open
+
+- A key I asked of the lead at 11:55 PM MT and did not add: `fog.byArea.<id>.sunScatter`, the sun's share in the mist by place.
+- creatures_builder, 11:43 PM MT: the alligator's body under the water stands above the water round it (2.7 times in red): the look's fault, not traced.
+- The heart's moss and rays, the webs' sheet, the side room's light: prepared as text, not drawn.
+
+### Slips of this round
+
+- Slip 54: the check tree's folder `out/` removed whole before a four; its tracked records went with it. The recipe now clears only what git does not track.
+- The stamp "11:55 PM MT (clock)" of my mail to the lead was written from a read of 11:54:37.
+- While the four ran alone I read my config, the layout and the hands' test's record by a short python, and source as text: no draw, no test; named.
 
 ## Written anew at 10:46:48 PM MT, Dec 4, 2026 (the clock): the round of the notes n2720 and n2730
 
