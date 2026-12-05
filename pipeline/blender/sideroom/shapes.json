@@ -252,10 +252,23 @@
      ]
     ],
     "note": "A jamb stands free at the cell's mouth: its four sides are seen, and its top under the roof."
+   },
+   {
+    "match": "^Cell (back wall|wall,)",
+    "courseM": [
+     0.24,
+     0.3
+    ],
+    "blockM": [
+     0.35,
+     0.65
+    ],
+    "note": "Take 3: the cell's three walls in S11's courses. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high, and a block is one and a half to two courses long. The inventory's ESTIMATED 0.35 to 0.45 high and 0.5 to 0.9 long stays for the passage's walls, which S11 shows in larger blocks at the picture's left edge."
    }
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds.",
-  "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers."
+  "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers.",
+  "take3Note": "Take 3 (Dec 4, 2026): only the cell's three walls change, to lower and shorter blocks (the row above). All else as take 2."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
