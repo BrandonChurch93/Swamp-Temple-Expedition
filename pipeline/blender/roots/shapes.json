@@ -1653,7 +1653,7 @@
     ]
    ],
    "capSides": true,
-   "everyPoint": 2,
+   "everyPoint": 3,
    "mergeThin": {
     "belowM": 0.0065,
     "of": 2
@@ -1701,7 +1701,7 @@
    "ringCellM": 0.017
   }
  },
- "tiersNote": "Two sets from one run (kit/06-ASSETS.md, Built assets: \"Two sets from one source: the full set for the film and preview tiers, and a smaller set for rough inside budgets.rough. A tier changes how a thing is drawn, never what it is, where it is or what it does\"; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT). The names are the tiers' of config/showcase.json; fullTier's set is written into the out folder itself, every other set into its `folder` under it, each with its own models.json. Every set is drawn from the same seeds: the same stones, roots, leaves and cushions in the same places. A set differs in: sidesByRadiusM (how many sides a root's ring has by its radius; with capSides no root has more than that), everyPoint (of a root's points along its length every so-manieth is kept, and its ends), mergeThin (of `of` strands thinner than belowM one stands, thicker by the root of `of`), cellM (how fine a stone's face is cut), ringCellM (how fine the ring carving), cushionSides. The build's own starting numbers.",
+ "tiersNote": "Two sets from one run (kit/06-ASSETS.md, Built assets: \"Two sets from one source: the full set for the film and preview tiers, and a smaller set for rough inside budgets.rough. A tier changes how a thing is drawn, never what it is, where it is or what it does\"; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT). The names are the tiers' of config/showcase.json; fullTier's set is written into the out folder itself, every other set into its `folder` under it, each with its own models.json. Every set is drawn from the same seeds: the same stones, roots, leaves and cushions in the same places. A set differs in: sidesByRadiusM (how many sides a root's ring has by its radius; with capSides no root has more than that), everyPoint (of a root's points along its length every so-manieth is kept, and its ends), mergeThin (of `of` strands thinner than belowM one stands, thicker by the root of `of`), cellM (how fine a stone's face is cut), ringCellM (how fine the ring carving), cushionSides. The build's own starting numbers. Take 43 (Dec 4, 2026): everyPoint of rough is 3 (2 before), so that the set with the three new parts of roots that grip the walls' stones stays inside budgets.rough of the config (the page's test of the tiers holds it): every root of that set has longer segments, the same ends; the full set is not touched.",
  "vaultRootsToFloor": [
   {
    "note": "Take 41 (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4b, and this builder's first gap of take 40 beside S07: the far end below 2.6 m is still open, flat and pale, where the picture's far end is framed to the floor by hanging roots at both sides). Roots from the vault before the webs that reach the floor, at one side of the walker's way: side, and offWayM off the hall's middle line (the way runs along it), so that no root comes nearer the way than that less its own sway; clearOverFloorM 0 lets a root end on the floor, and thickLengthM is longer than the hall is high, so that every thick one does. As dressing like the roots over them: no solid of the layout, no state, never cut, stopping no body. The other numbers are read as vaultRoots' are. The build's own starting numbers, by eye beside S07; metres.",
