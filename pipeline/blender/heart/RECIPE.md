@@ -335,3 +335,13 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The passage walls fluted, take 3 (Dec 5, 2026, 2:32 PM MT)
 
 - The channels of the two fluted passage walls carry the moss mask at its full share (1.0; 0.5 before), so that the look can green them as S12's near fluted stone is mossed; shapes unchanged (the same sizes of file). On `agent/scenes-far-bake` at `fc5d151c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## A fallen block carved with ripple rings before the passage wall, a first pass (Dec 5, 2026, 3:48 PM MT)
+
+- The shapes (`fallenBlock` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_fallen_block`), on `agent/scenes-far-bake` at `41588cd9`. Run as above; every other file of the heart comes out the same bytes (the function runs only where the shapes hold the key).
+- One file, `fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb`: a slab whose face is a net cut with 5 rings about its middle, its outline worn, one upper corner broken off, laid back by `block.leanDeg` from upright and turned by `block.turnDeg`, its lowest point `sunkM` under the paving's top; behind it two rubble stones of the same making without rings; 10,186 triangles. Its place (`block.at`, `rubble[].at`) is given in the layout's metres; the script stops if a point of it stands nearer the walker's way than `offWayM` or in a box of `clearOf`.
+- Surface: `ripple-ring-carved-stone`. The page draws the file as dressing; its row reads stand-in until the lead has looked.
+
+## The fallen block before the passage wall, take 2 (Dec 5, 2026, 3:53 PM MT)
+
+- in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face: laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, a new key), facing a little to the left, its outline more broken, more moss and wet by its masks On `agent/scenes-far-bake` at `e1201bc0`; run as above. 1 files of each set change; the others come out the same bytes.

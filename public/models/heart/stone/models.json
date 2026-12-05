@@ -176,6 +176,16 @@
    "sha256": "3bd2fa1f2b06cd4cf6be19a57dbb44f2773af8096482f3b63a24990b969f21db"
   },
   {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "file": "fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb",
+   "materials": [
+    "ripple-ring-carved-stone"
+   ],
+   "triangles": 10186,
+   "bytes": 420416,
+   "sha256": "d3c08657a90850a78ae9cb8cd6b2ed88a5df8109cde8e66fbb71869b7fce52c4"
+  },
+  {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
    "file": "fallen-fragment-carved-with-ripple-rings-near-right.glb",
    "materials": [
@@ -1307,7 +1317,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 371256,
+ "triangles": 381442,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1345,6 +1355,25 @@
     2.2922,
     -0.4951,
     -45.5073
+   ]
+  },
+  {
+   "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   "name": "Fallen block carved with ripple rings before the passage wall",
+   "at": "Chamber paving",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -1.4958,
+    -1.02,
+    -44.2304
+   ],
+   "max": [
+    -0.4712,
+    -0.2651,
+    -43.1627
    ]
   },
   {
@@ -1572,6 +1601,21 @@
      -1.105,
      -45.753
     ]
+   ]
+  },
+  "fallenBlock": {
+   "stones": 3,
+   "rings": 5,
+   "points": 5099,
+   "min": [
+    -1.496,
+    -1.02,
+    -44.23
+   ],
+   "max": [
+    -0.471,
+    -0.265,
+    -43.163
    ]
   },
   "tree": {
