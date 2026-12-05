@@ -920,7 +920,236 @@
     "teeth01": 0.05
    }
   },
-  "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/."
+  "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
+  "dressing": {
+   "note": "Take 9 (the lead's note n2930 of Dec 5, 2026, 3:36 AM MT, point 5): dressing that S11 shows and world/layout.json lists no thing for: the hat, the fallen can, the bracket fungi, the webs. Each is built into the file of the thing it lies on or hangs from, at the place the picture shows, by eye beside S11. No thing is added to the layout, no solid moves, and none comes nearer than 0.3 m to the walker's way (the lead's note n2700).",
+   "hat": {
+    "on": "Bedroll",
+    "at01": [
+     0.786,
+     1.0,
+     0.611
+    ],
+    "up": [
+     0.1,
+     1.0,
+     0.06
+    ],
+    "material": "Khaki cloth",
+    "sides": 20,
+    "roughSides": 10,
+    "profile": [
+     [
+      -0.004,
+      0.165
+     ],
+     [
+      0.004,
+      0.17
+     ],
+     [
+      0.012,
+      0.15
+     ],
+     [
+      0.016,
+      0.095
+     ],
+     [
+      0.06,
+      0.09
+     ],
+     [
+      0.09,
+      0.082
+     ],
+     [
+      0.103,
+      0.06
+     ],
+     [
+      0.098,
+      0.03
+     ],
+     [
+      0.094,
+      0.0
+     ]
+    ],
+    "note": "The explorer's hat on the bedroll beside his hip, on the side toward the passage (S11): a round brim and a low crown with a dent, tilted a little, in the bedroll's cloth. A share of the bedroll's box (x, up, z) for its place; the profile in metres along its way up and out from it."
+   },
+   "can": {
+    "on": "Raised slab",
+    "at01": [
+     0.55625,
+     1.0,
+     0.2889
+    ],
+    "along": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "r": 0.04,
+    "h": 0.11,
+    "material": "Rusted tin",
+    "sides": 16,
+    "roughSides": 8,
+    "note": "The fallen can (S11 has it at the front right, on the floor before the jamb): a rusted can on its side on the slab beside the standing tins, right of the journal. Bent in from the picture's place: at the front right the layout has the walker's way through the opening, and nothing is set within 0.3 m of it (the lead's note n2700; `no way made narrower`, n2930 point 5)."
+   },
+   "fungi": [
+    {
+     "on": "Cell back wall",
+     "material": "Bracket fungus",
+     "around": 10,
+     "roughAround": 5,
+     "out01": 0.85,
+     "shelves": [
+      [
+       0.34,
+       0.09,
+       0.12,
+       0.035
+      ],
+      [
+       0.325,
+       0.16,
+       0.1,
+       0.03
+      ],
+      [
+       0.345,
+       0.225,
+       0.11,
+       0.032
+      ],
+      [
+       0.33,
+       0.29,
+       0.085,
+       0.026
+      ],
+      [
+       0.347,
+       0.345,
+       0.07,
+       0.022
+      ]
+     ],
+     "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres)."
+    },
+    {
+     "on": "Cell wall, left of the camera",
+     "material": "Bracket fungus",
+     "around": 10,
+     "roughAround": 5,
+     "out01": 0.85,
+     "shelves": [
+      [
+       0.6,
+       0.37,
+       0.11,
+       0.034
+      ],
+      [
+       0.63,
+       0.315,
+       0.07,
+       0.022
+      ]
+     ],
+     "note": "The bracket fungus on the left wall beside the skull, toward the passage (S11): one shelf and a small one under it."
+    }
+   ],
+   "webs": [
+    {
+     "of": "Cell wall, left of the camera",
+     "material": "Spider web",
+     "hub": [
+      -5.72,
+      -0.72,
+      -36.13
+     ],
+     "holds": [
+      [
+       -5.51,
+       -0.3,
+       -36.19
+      ],
+      [
+       -5.51,
+       -0.99,
+       -36.19
+      ],
+      [
+       -5.97,
+       -0.83,
+       -36.17
+      ],
+      [
+       -6.08,
+       -0.55,
+       -36.06
+      ],
+      [
+       -5.78,
+       -0.12,
+       -36.06
+      ]
+     ],
+     "rings": 4,
+     "roughRings": 2,
+     "scallop01": 0.18,
+     "sagM": 0.03,
+     "thread01": 0.85,
+     "gauze01": 0.12,
+     "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way."
+    },
+    {
+     "of": "Skeleton sitting against the back wall",
+     "material": "Spider web",
+     "hub": [
+      -7.42,
+      0.2,
+      -36.2
+     ],
+     "holds": [
+      [
+       -7.69,
+       0.62,
+       -36.07
+      ],
+      [
+       -7.69,
+       -0.1,
+       -36.4
+      ],
+      [
+       -7.3,
+       -0.2,
+       -36.3
+      ],
+      [
+       -7.05,
+       0.1,
+       -36.07
+      ],
+      [
+       -7.3,
+       0.55,
+       -36.06
+      ]
+     ],
+     "rings": 4,
+     "roughRings": 2,
+     "scallop01": 0.18,
+     "sagM": 0.03,
+     "thread01": 0.8,
+     "gauze01": 0.1,
+     "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him."
+    }
+   ]
+  }
  },
  "fullTier": "film",
  "tiers": {

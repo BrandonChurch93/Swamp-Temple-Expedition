@@ -282,6 +282,53 @@ def things():
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
         tube(cloth, [J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], n); pair(kn, an); limb(an, toe, K['boneM'])
     facts['skeleton'] = {'joints': len(J), 'sides': n}
+
+    # Dressing (the lead's note n2930 of Dec 5, 2026, point 5): what S11 shows and the layout lists no thing for. Each is built into the file of the thing
+    # it lies on or hangs from, at the place the picture shows, by a share of that thing's box. No thing is added to the layout and no solid moves.
+    D = T.get('dressing')
+    if not D: return facts
+    at_of = lambda s, at: tuple(box_of(s)[0][i] + at[i] * s['size'][i] for i in range(3))
+    K = D['hat']; s = solids[K['on']]; lathe(shape(part(s), slug(K['material'])), at_of(s, K['at01']), tuple(K['up']), [tuple(q) for q in K['profile']], K['roughSides'] if rough else K['sides'], smooth=True)
+    K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']
+    lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r), (K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
+    made = 0
+    for K in D['fungi']:   # bracket fungi: shelves that stand out of a wall's face, each a half round, domed above and hollow below, thinner toward its rim
+        s = solids[K['on']]; lo, hi = box_of(s); ax = min((0, 2), key=lambda a: s['size'][a]); al = 2 - ax; sgn = 1.0 if G['MID'][ax] > s['centre'][ax] else -1.0; face = hi[ax] if sgn > 0 else lo[ax]
+        sh = shape(part(s), slug(K['material'])); na = K['roughAround'] if rough else K['around']; nt = 2 if rough else 4
+        for (l01, y01, r, th) in K['shelves']:
+            cl = lo[al] + l01 * s['size'][al]; cy = lo[1] + y01 * s['size'][1]; base = len(sh.v); V, UV = [], []
+            for side in (1, -1):   # above, then below
+                for i in range(nt + 1):
+                    f = i / nt
+                    for j in range(na + 1):
+                        a = math.pi * j / na; q = [0.0, 0.0, 0.0]; q[al] = cl + r * f * math.cos(a); q[ax] = face + sgn * (r * f * math.sin(a) * K['out01'] - (0.01 if i == 0 else 0.0))
+                        q[1] = cy + (th * (1.0 - f * f) * 0.55 + 0.012 * math.sin(7.0 * a + l01 * 40.0) * f if side > 0 else -th * 0.45 * (1.0 - f) ** 0.6)
+                        V.append(tuple(q)); UV.append((r * f * math.cos(a), r * f))
+            row = na + 1; F = []
+            for sd in (0, 1):
+                o = sd * (nt + 1) * row
+                for i in range(nt):
+                    for j in range(na):
+                        q4 = [o + i * row + j, o + i * row + j + 1, o + (i + 1) * row + j + 1, o + (i + 1) * row + j]; F.append(q4 if sd == 0 else q4[::-1])
+            a_, b_, c_ = (V[k] for k in F[0][:3]); nrm = cross(tuple(b_[i] - a_[i] for i in range(3)), tuple(c_[i] - a_[i] for i in range(3)))
+            if nrm[1] < 0: F = [q4[::-1] for q4 in F]   # the first faces are the upper side's: they look up; the lower side's look down
+            sh.add(V, F, UV, [(0.15, 0.3, 1.0 - 0.6 * (k >= len(V) // 2)) for k in range(len(V))]); made += 1
+    facts['fungi'] = made
+    made = 0
+    for K in D['webs']:   # a web: a hub, spokes out to its holds on stone and bone, rings between them; the look's cover is full along a spoke and a ring and thin between
+        s = solids[K['of']]; sh = shape(part(s), slug(K['material'])); hub = tuple(K['hub']); holds = [tuple(q) for q in K['holds']]; rings = K['roughRings'] if rough else K['rings']; m = len(holds); V, UV, C, F = [], [], [], []
+        rim = [tuple(holds[j // 2][i] if j % 2 == 0 else (holds[j // 2][i] + holds[(j // 2 + 1) % m][i]) / 2 + (hub[i] - (holds[j // 2][i] + holds[(j // 2 + 1) % m][i]) / 2) * K['scallop01'] for i in range(3)) for j in range(2 * m)]
+        for i in range(2 * rings + 1):
+            f = i / (2 * rings)
+            for j in range(2 * m):
+                q = [hub[k] + (rim[j][k] - hub[k]) * f for k in range(3)]; q[1] -= K['sagM'] * math.sin(math.pi * f)
+                V.append(tuple(q)); UV.append((f * math.cos(2 * math.pi * j / (2 * m)), f * math.sin(2 * math.pi * j / (2 * m))))
+                C.append((OPEN[0], OPEN[1], OPEN[2], K['thread01'] if (i % 2 == 0 or j % 2 == 0) else K['gauze01']))
+        for i in range(2 * rings):
+            for j in range(2 * m):
+                j1 = (j + 1) % (2 * m); F.append([i * 2 * m + j, i * 2 * m + j1, (i + 1) * 2 * m + j1, (i + 1) * 2 * m + j])
+        sh.add(V, F, UV, C); sh.add(V, [q4[::-1] for q4 in F], UV, C); made += 1   # seen from both sides
+    facts['webs'] = made
     return facts
 
 laid_stone = G['build']
