@@ -75,7 +75,8 @@ export interface LookNumbers {
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
   /** `softLightByPlace`: the share of the soft light from all round that reaches a thing at a place, by the name of the place's solid in world/layout.json. */
-  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number> };
+  /** `sideLightByPlace`: the sun's light come round to one thing from the side, by the name of the place's solid in world/layout.json: the surface it falls on, the way to the light, its colour, its strength, the share of the soft light from all round left in its shade, and the length both ease out over beyond the box. */
+  surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number>; sideLightByPlace: Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
   skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
@@ -291,6 +292,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const water = top.child('water');
   const surround = top.child('surround');
   const softByPlace = surround.child('softLightByPlace');
+  const sideByPlace = surround.child('sideLightByPlace');
   const far = top.child('farTrunks');
   const dust = top.child('dust');
   const standIn = top.child('standIn');
@@ -299,6 +301,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const byName = surfaces.child('byName');
   const lampThrough = surfaces.child('lanternThroughByName');
   const coats = surfaces.child('coatByName');
+  for (const name of sideByPlace.names()) if (!byName.names().includes(sideByPlace.child(name).text('surface'))) throw new Error(`\`surround.sideLightByPlace\` of the look file lays the light at "${name}" on "${sideByPlace.child(name).text('surface')}", and the look file has no surface of that name (surfaces.byName).`);
   for (const name of coats.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.coatByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
   const coatRow = (r: Reader): { sheen: number; soft01: number } => {
     const sheen = r.number('sheen');
@@ -375,6 +378,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       strength: surround.number('strength'), aboveColour: surround.triple('aboveColour'), belowColour: surround.triple('belowColour'),
       bankUp01: surround.number('bankUp01'), awayShare01: surround.number('awayShare01'), sidePx: whole(surround, 'sidePx', 8),
       softLightByPlace: Object.fromEntries(softByPlace.names().map((name) => [name, softByPlace.child(name).number('share01')])),
+      sideLightByPlace: Object.fromEntries(sideByPlace.names().map((name) => [name, { surface: sideByPlace.child(name).text('surface'), toLight: sideByPlace.child(name).triple('toLight'), colour: sideByPlace.child(name).triple('colour'), strength: sideByPlace.child(name).number('strength'), shade01: sideByPlace.child(name).number('shade01'), easeM: sideByPlace.child(name).number('easeM') }])),
     },
     farTrunks: {
       count: whole(far, 'count', 0), nearM: far.number('nearM'), farM: far.number('farM'), girthM: far.pair('girthM'), heightM: far.number('heightM'), flare: far.number('flare'),

@@ -20,6 +20,10 @@ export interface SurfaceFacts {
   soft?: readonly SoftPlace[];
   /** The rooms that throw back their daylight by a number of their own (roomSoftOf). Left out, every room throws it back by the common share. */
   rooms?: readonly RoomSoft[];
+  /** The places where the sun's light comes round to a thing from the side (sidePlacesOf). Left out, it does nowhere. */
+  side?: readonly SidePlace[];
+  /** 1 where the group of the sun is drawn, 0 where another group is drawn alone: the side light is the sun's. Left out, 1. */
+  sideOn?: { value: number };
 }
 
 /** A row of `inside.bounceTimesByArea` of the look file: the box of the room's bounds in world/layout.json, its own times and the length it eases over. */
@@ -31,6 +35,25 @@ export interface RoomSoft {
   half: Triple;
   times: number;
   easeM: number;
+}
+
+/** A place of `surround.sideLightByPlace` of the look file: the box of its solid in world/layout.json, the way from a point there to the light, and the light. */
+export interface SidePlace {
+  name: string;
+  /** The one surface of the look file the light and its shade fall on: what else stands in the box is not moved. */
+  surface: string;
+  /** The middle of the box, m. */
+  at: Triple;
+  /** Half its size along each axis of the world, m. */
+  half: Triple;
+  /** Beyond the box the light eases out to none over this length, m: the row's `easeM`. */
+  reachM: number;
+  /** The way from a point of the place to the light, in the layout's frame, of length 1. */
+  toLight: Triple;
+  /** The light: its colour times its strength. */
+  light: Triple;
+  /** The share of the soft light from all round that still reaches a thing in the place, 0 to 1: the shade beside the light. */
+  shade01: number;
 }
 
 /** A place of `surround.softLightByPlace` of the look file: the box of its solid in world/layout.json and the share of the soft light that reaches a thing there. */
@@ -57,19 +80,47 @@ const isBox = (s: unknown): s is { name: string; centre: number[]; size: number[
  * then the box along the world's axes that holds it). A share outside 0 to 1, or a name that no solid of the
  * layout carries, is a loud failure.
  */
-export function softPlacesOf(layout: unknown, byPlace: Readonly<Record<string, number>>): SoftPlace[] {
+export function softPlacesOf(layout: unknown, byPlace: Readonly<Record<string, number>>, table = 'surround.softLightByPlace'): SoftPlace[] {
   const areas = (layout as { areas?: unknown } | null)?.areas;
   const solids = (Array.isArray(areas) ? areas : []).flatMap((a) => (Array.isArray((a as { solids?: unknown })?.solids) ? (a as { solids: unknown[] }).solids : [])).filter(isBox);
   return Object.entries(byPlace).map(([name, share01]) => {
-    if (!(share01 >= 0 && share01 <= 1)) throw new Error(`\`surround.softLightByPlace\` of the look file gives "${name}" the share ${share01}: a share is 0 to 1.`);
+    if (!(share01 >= 0 && share01 <= 1)) throw new Error(`\`${table}\` of the look file gives "${name}" the share ${share01}: a share is 0 to 1.`);
     const solid = solids.find((s) => s.name === name);
-    if (!solid) throw new Error(`\`surround.softLightByPlace\` of the look file names "${name}", and no solid of world/layout.json with a box carries that name.`);
+    if (!solid) throw new Error(`\`${table}\` of the look file names "${name}", and no solid of world/layout.json with a box carries that name.`);
     const turn = ((solid.turn_y_deg ?? 0) * Math.PI) / 180;
     const [c, sn] = [Math.abs(Math.cos(turn)), Math.abs(Math.sin(turn))];
     const [hx, hy, hz] = solid.size.map((n) => n / 2);
     const half: Triple = [hx * c + hz * sn, hy, hx * sn + hz * c];
     return { name, at: [solid.centre[0], solid.centre[1], solid.centre[2]], half, reachM: Math.max(...half), share01 };
   });
+}
+
+/**
+ * The places of `surround.sideLightByPlace` as the surfaces take them: each name is the name of a solid of
+ * world/layout.json, and the place is that solid's box, as `softPlacesOf` finds it. A way to the light of no
+ * length, a colour or a strength under 0, a share of shade outside 0 to 1, a length of ease that is none, or a name that no solid of the layout carries, is a loud failure.
+ */
+export function sidePlacesOf(layout: unknown, byPlace: Readonly<Record<string, { surface: string; toLight: Triple; colour: Triple; strength: number; shade01: number; easeM: number }>>): SidePlace[] {
+  const boxes = softPlacesOf(layout, Object.fromEntries(Object.keys(byPlace).map((name) => [name, 1])), 'surround.sideLightByPlace');
+  return boxes.map(({ name, at, half }) => {
+    const row = byPlace[name];
+    const length = Math.hypot(...row.toLight);
+    if (!(length > 0) || !Number.isFinite(length)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the way [${row.toLight.join(', ')}] to its light: a way has a length.`);
+    if (!(row.strength >= 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the strength ${row.strength}: a light has a strength of 0 or more.`);
+    if (!row.colour.every((c) => c >= 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the colour [${row.colour.join(', ')}]: no part of a colour is under 0.`);
+    if (!(row.shade01 >= 0 && row.shade01 <= 1)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the share ${row.shade01} of the soft light in its shade: a share is 0 to 1.`);
+    if (!(row.easeM > 0)) throw new Error(`\`surround.sideLightByPlace\` of the look file gives "${name}" the length ${row.easeM}: the light eases out over a length above 0.`);
+    const toLight = row.toLight.map((n) => n / length) as unknown as Triple;
+    const light = row.colour.map((c) => c * row.strength) as unknown as Triple;
+    return { name, surface: row.surface, at, half, reachM: row.easeM, toLight, light, shade01: row.shade01 };
+  });
+}
+
+/** How much of a place's side light reaches the point `p` of the world, 0 to 1: the shader's own lines (SIDE), for the tests and the notes. */
+export function sideShareAt(place: SidePlace, p: Triple): number {
+  const off = Math.hypot(...[0, 1, 2].map((i) => Math.max(Math.abs(p[i] - place.at[i]) - place.half[i], 0)));
+  const t = Math.min(Math.max(off / place.reachM, 0), 1);
+  return 1 - t * t * (3 - 2 * t);
 }
 
 /**
@@ -157,6 +208,41 @@ const ROOM = /* glsl */ `
 `;
 /** The lines of the shader that lay a room's own share of its thrown-back daylight, for the tests. */
 export const roomLines: string = ROOM;
+
+// The sun's light come round to one thing from the side (`surround.sideLightByPlace`): one more light of the sun's
+// kind on what stands in the place's box and wears the row's surface, eased out to none beyond it, handed to the surface as three.js hands it
+// the sun. It casts no shadow of its own; where the group of the sun is not drawn it is out. Beside a light stands
+// shade: in the same box, over the same ease, the soft light from all round is taken to the row's share (as SOFT
+// takes it), whatever group is drawn.
+const sidePars = (count: number) => (count > 0 ? `#define LOOK_SIDE_PLACES ${count}\nuniform vec3 uSfSideAt[LOOK_SIDE_PLACES];\nuniform vec4 uSfSideHalf[LOOK_SIDE_PLACES];\nuniform vec3 uSfSideTo[LOOK_SIDE_PLACES];\nuniform vec3 uSfSideLight[LOOK_SIDE_PLACES];\nuniform float uSfSideShade[LOOK_SIDE_PLACES];\nuniform float uSfSideOn;\n` : '');
+const SIDE = /* glsl */ `
+#if defined( LOOK_SIDE_PLACES ) && defined( RE_Direct )
+{
+  for (int i = 0; i < LOOK_SIDE_PLACES; i++) {
+    float sfOff = length(max(abs(vLookWorld - uSfSideAt[i]) - uSfSideHalf[i].xyz, 0.0));
+    float sfHere = 1.0 - smoothstep(0.0, uSfSideHalf[i].w, sfOff);
+    float sfShade = mix(1.0, uSfSideShade[i], sfHere);
+    #if defined( RE_IndirectDiffuse )
+      irradiance *= sfShade;
+      iblIrradiance *= sfShade;
+    #endif
+    #if defined( RE_IndirectSpecular )
+      radiance *= sfShade;
+    #endif
+    float sfIn = sfHere * uSfSideOn;
+    if (sfIn > 0.0) {
+      IncidentLight sfSide;
+      sfSide.color = uSfSideLight[i] * sfIn;
+      sfSide.direction = normalize((viewMatrix * vec4(uSfSideTo[i], 0.0)).xyz);
+      sfSide.visible = true;
+      RE_Direct( sfSide, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+    }
+  }
+}
+#endif
+`;
+/** The lines of the shader that lay a place's side light, for the tests. */
+export const sideLines: string = SIDE;
 
 // What a wet surface mirrors of the sun (`surfaces.wetSunMirror01`): three.js adds up what every light that falls
 // straight on a surface is mirrored by; here the part the sun (the lights of one direction) adds is kept apart and,
@@ -906,6 +992,18 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       uSfRoomTimes: { value: rooms.map((r) => new THREE.Vector2(r.times, r.easeM)) },
     });
   }
+  // A place's side light falls on the one surface its row names, and on no other that stands in the box.
+  const side = (facts.side ?? []).filter((p) => p.surface === name);
+  if (side.length > 0) {
+    Object.assign(uniforms, {
+      uSfSideAt: { value: side.map((p) => new THREE.Vector3(...p.at)) },
+      uSfSideHalf: { value: side.map((p) => new THREE.Vector4(...p.half, p.reachM)) },
+      uSfSideTo: { value: side.map((p) => new THREE.Vector3(...p.toLight)) },
+      uSfSideLight: { value: side.map((p) => new THREE.Vector3(...p.light)) },
+      uSfSideShade: { value: side.map((p) => p.shade01) },
+      uSfSideOn: facts.sideOn ?? { value: 1 },
+    });
+  }
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
   if (field) {
@@ -923,14 +1021,14 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
       .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
-      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
+      .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${wetSun ? '-wetsun' : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}${rooms.length > 0 ? `-rooms${rooms.length}` : ''}${side.length > 0 ? `-side${side.length}` : ''}${wetSun ? '-wetsun' : ''}`;
   material.name = name ?? '';
   return material;
 }
