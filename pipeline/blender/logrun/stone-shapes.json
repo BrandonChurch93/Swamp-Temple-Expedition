@@ -42,25 +42,26 @@
   "leanM": 0.02,
   "masks": {
    "wornLine01": 0.0,
-   "lowOverM": 2.4,
+   "lowOverM": 3.2,
    "patchM": 0.7,
-   "jointHigh01": 0.35,
-   "faceLow01": 0.3,
-   "faceUp01": 0.08,
+   "jointHigh01": 0.6,
+   "faceLow01": 0.6,
+   "faceUp01": 0.2,
    "poolM": 1.3,
    "poolTimes": 3.0,
-   "floorWet01": 0.8,
-   "wallLowWet01": 0.7,
+   "floorWet01": 0.95,
+   "wallLowWet01": 1.0,
    "runM": 0.35,
    "runLong": 9.0,
    "run01": 0.9,
    "shut01": 0.85,
    "stainM": 1.1,
    "stainLong": 2.5,
-   "stainFrom01": 0.25,
+   "stainFrom01": 0.1,
    "stainWet01": 1.0,
    "stainMoss01": 1.0
   },
+  "masksTake2Note": "Take 2 (the lead's note n2990 of Dec 5, 2026, point 4b: the stone toward S06): S06's walls are dark, wet from the roof down and green in streaks and in the joints, its floor wet all over. So the wet and the moss reach the whole height of the wall (lowOverM, wallLowWet01, stainFrom01), more moss stands on the faces and in the joints (faceLow01, faceUp01, jointHigh01), and the paving is wetter (floorWet01). Take 1 had the heart's numbers: 2.4, 0.35, 0.3, 0.08, 0.8, 0.7, 0.25. The stone's own colour and the light of the hall are the look's.",
   "growth": {
    "belowM": 2.4,
    "perM": 3.0,
@@ -80,14 +81,18 @@
   "wall": {
    "material": "Wet wall block stone",
    "courseM": [
-    0.3,
-    0.5
+    0.7,
+    0.95
    ],
    "blockM": [
-    0.5,
-    1.1
+    0.8,
+    1.5
    ],
-   "note": "S12's wall is laid in courses of large blocks, about eight to its height."
+   "jointM": [
+    0.01,
+    0.03
+   ],
+   "note": "Take 2 (the lead's note n2990, point 4b): S06's walls are laid in about four courses of large blocks to their height, close jointed. Take 1 had the heart's wall: courses 0.3 to 0.5, blocks 0.5 to 1.1, about eight to the height, joints 0.02 to 0.05."
   },
   "floor": {
    "material": "Wet wall block stone",
@@ -121,8 +126,45 @@
    "wearM": 0.008,
    "note": "The chamber is paved with large worn slabs (world/layout.json; S12). No surface of the look is the chamber's own paving yet: it wears the temple's wall stone."
   },
-  "faces": [],
-  "facesNote": "No solid of the log run is faced by name in this first pass: each is laid by its kind in the layout, as the hall of roots lays its own.",
+  "faces": [
+   {
+    "match": "^Left wall$",
+    "of": {
+     "rings": {
+      "rings": 5,
+      "pitchM": 0.1,
+      "deepM": 0.024,
+      "cellM": 0.028,
+      "moss01": 0.7,
+      "at": [
+       { "along01": 0.14, "up01": 0.6 },
+       { "along01": 0.32, "up01": 0.33 },
+       { "along01": 0.57, "up01": 0.6 },
+       { "along01": 0.79, "up01": 0.35 }
+      ]
+     }
+    }
+   },
+   {
+    "match": "^Right wall$",
+    "of": {
+     "rings": {
+      "rings": 5,
+      "pitchM": 0.1,
+      "deepM": 0.024,
+      "cellM": 0.028,
+      "moss01": 0.7,
+      "at": [
+       { "along01": 0.2, "up01": 0.35 },
+       { "along01": 0.4, "up01": 0.6 },
+       { "along01": 0.63, "up01": 0.33 },
+       { "along01": 0.85, "up01": 0.6 }
+      ]
+     }
+    }
+   }
+  ],
+  "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
   "pier": {
    "material": "Ripple-ring carved stone",
    "courseM": [
@@ -148,7 +190,7 @@
   },
   "film": {
    "cellM": 0.3,
-   "ringCellM": 0.024
+   "ringCellM": 0.028
   }
  },
  "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser."
