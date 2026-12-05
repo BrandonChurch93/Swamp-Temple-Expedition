@@ -1,6 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:50 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:18 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 7:18 AM MT, Dec 5: `e84230bd` is green by its four (the alligator's head, take 14, on the rig)
+
+**The four, alone on `e84230bd`**, the second whole run, 6:49:31 to 7:17:27 AM MT, MEASURED: `npx tsc --noEmit -p .` exit 0, no output; `npm run build` exit 0, "built in 7.04s"; `npm test` exit 0, "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1604.37s"; `npm run determinism` exit 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `tests/tools/determinism.test.mjs` took 204.4 s as a file in this run. The first whole run (the entry after this one) was red by time alone in that file's first test and the file passed alone; both results are named to the lead and to tools_builder (7:17 AM MT) with this head. The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`.
+
+**Next** (the lead's notes n2940, point 5, and n2990; limit 8:50 AM MT): the spider's legs, take 3 toward T-E, baking on the bake's tree; then the fore body.
 
 ## 6:50 AM MT, Dec 5: the four on `e84230bd` (the alligator's head, take 14): one red by time alone; the page beside S02; slip 104
 
