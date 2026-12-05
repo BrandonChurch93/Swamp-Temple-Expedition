@@ -313,7 +313,16 @@ def lantern():
             rot = Quaternion(Z, a).to_matrix() @ Matrix.Rotation(math.pi / 2, 3, 'Y')
             sh.lathe([(0, -0.004 * R), (Ho['radius01'] * R, -0.004 * R), (Ho['radius01'] * R, 0.012 * R), (0, 0.012 * R)], 'rust', 8, base + d * (Ho['at01'] * R) + Z * (z * H), rot)
     Rg = N['ring']; c = base + Z * (Rg['at01'] * H + Rg['radius01'] * R * 0.8)
-    sh.tube([c + Vector((math.cos(a) * Rg['radius01'] * R, 0, math.sin(a) * Rg['radius01'] * R)) for a in [k / Rg['around'] * 2 * math.pi for k in range(Rg['around'])]], 'tin', Rg['wire01'] * R, Rg['wire01'] * R, Rg['sides'], up=Y, closed_path=True, worn=Rg['handled'])
+    Bl = N.get('bail'); rr = Rg['radius01'] * R; wr = Rg['wire01'] * R
+    if Bl:       # the wire bail: from each tube's shoulder up and in over the cap, its top the ring's upper half, an eye for the hook and the finger
+        half = Rg['around'] // 2; eye = [c + Vector((math.cos(a) * rr, 0, math.sin(a) * rr)) for a in [k / half * math.pi for k in range(half + 1)]]
+        for side in (1, -1):
+            leg = smooth_path([base + Vector((side * x * R, 0, z * H)) for x, z in Bl['path']] + [eye[0 if side > 0 else -1]], Bl['smooth'])
+            sh.tube(leg, 'tin', wr, wr, Rg['sides'], up=Y)
+            sh.lathe([(0, -wr * Bl['pin01']), (wr * Bl['pin01'], -wr * Bl['pin01']), (wr * Bl['pin01'], wr * Bl['pin01']), (0, wr * Bl['pin01'])], 'tin', 8, leg[0], Matrix.Rotation(math.pi / 2, 3, 'X'))
+        sh.tube(eye, 'tin', wr, wr, Rg['sides'], up=Y, worn=Rg['handled'])
+    else:
+        sh.tube([c + Vector((math.cos(a) * rr, 0, math.sin(a) * rr)) for a in [k / Rg['around'] * 2 * math.pi for k in range(Rg['around'])]], 'tin', wr, wr, Rg['sides'], up=Y, closed_path=True, worn=Rg['handled'])
     Tu = N['tubes']
     for side in (1, -1):                                                  # the two tubes at its sides, from the tank up to the hood
         path = smooth_path([base + Vector((side * r * R, 0, z * H)) for r, z in Tu['path']], Tu['smooth'])

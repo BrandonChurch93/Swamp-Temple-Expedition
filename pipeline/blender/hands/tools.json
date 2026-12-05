@@ -1434,6 +1434,37 @@
    "from01": 0.866,
    "to01": 0.918,
    "sides": 6
+  },
+  "bail": {
+   "path": [
+    [
+     1.1,
+     0.7
+    ],
+    [
+     1.1,
+     0.8
+    ],
+    [
+     1.0,
+     0.89
+    ],
+    [
+     0.78,
+     0.945
+    ],
+    [
+     0.5,
+     0.972
+    ],
+    [
+     0.3,
+     0.979
+    ]
+   ],
+   "smooth": 3,
+   "pin01": 1.6,
+   "note": "The wire bail (the lead's note n2610 of Dec 4, 2026, point 6, and n3010 of Dec 5, 2026, point 6; the landing's picture hangs the lantern by a wire bail from its two tubes): one leg from each tube's shoulder up and in over the cap, [across as a share of the lantern's radius, how high as a share of its height], its last point the foot of the ring's upper half, which stands as the bail's eye: the hook and the forefinger take it where they took the ring, so the top of the file's box, the wire and the place it hangs by are the ring's. pin01: the round head of the pin at each leg's foot, in radii of the wire. A first form: the bail is low, since the place the lantern hangs by stays where the ring had it, a wire's breadth over the cap; a bail as tall as the picture's would lift that place over the body."
   }
  },
  "render": {
