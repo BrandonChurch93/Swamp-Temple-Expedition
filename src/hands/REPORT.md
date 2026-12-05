@@ -1,3 +1,43 @@
+# The hands: report for the lead's note n2940
+
+Written 6:31 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol and the disc each wear a colour sheet of their own, made by script from their pictures' stones (the idol a dark grey-green crust with the jade's green through it, veins, stains and lichen; the disc a dark grey with a little olive, cracks, chips and pits); how dark each stands stays the look's row. The whole take is the same. The two reds the engine names are my tests as main has them, mended on this branch.
+
+## Point 4 of the note: the two reds
+
+- `tests/hands/emulator.test.mjs:245` and `tests/hands/reading.test.mjs:596` are my tests as main has them. On this branch both are mended since `0d7b2e41`, `52362531`, `3fac2f2b` and `682b2e24`, all in `b18f0e64`.
+- In a scratch tree, never committed: `b18f0e64` with the engine's `agent/core-state` `19c5cb44` merged in (clean; `engine.desktopHandFarM` 0.9): `tests/hands/emulator.test.mjs` green (53 s), `tests/hands/reading.test.mjs` green (223 s), `tests/scenes/hands-on-desk.test.ts` green (13 s), 6:03 to 6:08 AM MT. engine_builder was told at 6:08 AM MT, the lead at 6:09 AM MT.
+
+## Point 5 of the note: which stone
+
+- Found: neither the idol nor the disc had a colour sheet, so the look drew its own grain in the row's two colours and both read as one even tone. The look's rule is that a maker's colour sheet is the surface's own colour (the row's `sheetTint` times it).
+- Built: `pipeline/blender/hands/tools.py` on `agent/hands-bake` `ef344753` unwraps the idol and the disc each onto one square and bakes the wear layers of their swatches (`--things more --sheets <folder>`); a new layer key `vein` draws a thin line where the noise crosses the layer's value. `handin.py` puts each sheet beside its file and names it in `public/models/hands/models.json` under `mapsByFile` by the file's name and under `maps` by the material's, marked with the thing it is of.
+- Files: `public/models/hands/idol-stone-mottled-green.colour.png` (736,122 bytes) and `disc-stone-pitted-grey.colour.png` (470,808 bytes), 1,024 px square each; `idol.glb` 364,876 bytes and `disc.glb` 2,133,744 bytes, the same shapes with places for the sheet. Rows in `ASSETS.md`. No picture was generated.
+- Two views: the first sheets read pale cream with a net of thin lines (idol) and a mid grey with graphic cracks (disc); the second, kept, are darker with fewer, softer veins and with pale patches of lichen.
+- Tests: `src/hands/built.test.ts` now holds that a plain thing's sheet, where the table names one, is its own: under its file's name and its material's, marked with the thing, a square PNG of the size its row says, in the record, the file's faces inside the square, and no other file of the table wearing the material. Broken copy B61: the idol's row marked as the disc's turns it red. `tests/hands/sheets.test.mjs` reads the corners of both things on their sheets' drawn places.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves).
+- `src/hands` with `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts`: 14 files, 93 tests, green; tsc 0.
+
+## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
+
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a green stone with paler grey patches, darker green fields, a few dark veins, pale flecks and a brown stain low at the back. Its three largest gaps: (1) the stone stands lighter and more yellow-green than T-D's dark blue-green jade, and the warm light of the heart turns its grey crust tan; (2) no weathering by form: T-D's crust lies on the tops and the green in the hollows, the built patches lie where the noise puts them; (3) the shape: the ears are flat plates where T-D has round lumps, the head runs into the back without a dip at the neck, the limbs are even blocks.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) T-C's stone is rougher: chipped edges, a broken rim and mud, where the built rim is a clean round; (3) the cracks read as drawn lines, not as breaks with depth.
+
+## Slips
+
+- An eleventh time the re-read after a cut came late (about 6:10 AM MT): four commands came before it (a read of a test, the edit of `src/hands/built.test.ts`, a read of `ASSETS.md`, one wait). Then all sixteen notes and the state's tail were read.
+
+## Open
+
+- The idol: the ears as lumps, a dip at the neck, a sharper elbow; wear that follows the form.
+- The disc: the rim's chips; the orange of the lantern on it is the look's.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top).
+- The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
+- `tests/scenes/hands-on-desk.test.ts` is red on this branch alone until main holds the engine's 0.9.
+
 # The hands: report at the limit of the lead's note n2930
 
 Written 5:03 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.

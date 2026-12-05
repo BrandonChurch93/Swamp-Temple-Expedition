@@ -232,12 +232,12 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 2134360,
-    "sha256": "dd2530c68b79d6ac5fce51dd5be894a256a7cd76667641c189e4b033cfe89b8a"
+    "bytes": 2133744,
+    "sha256": "22808a7a90f7b195e99d9d8f5d5045891f7e6197e7319355bb79ec9bf1ecca02"
    },
    "idol": {
-    "bytes": 364260,
-    "sha256": "56663595d452a426cde1087648d2d899a45a50f03463d209bf5c3c6daf22f90b"
+    "bytes": 364876,
+    "sha256": "24808f44fbfeefb40b85a00416e1505c2b506df395f7adb6798ececa9598ec43"
    }
   },
   "sheets": {
@@ -268,11 +268,19 @@
    "rusted-tin.colour.png": {
     "bytes": 17378,
     "sha256": "2e91b9e108c5ead7951344161b2d645ba495086702e9e4feda59dcd32c5b28d2"
+   },
+   "disc-stone-pitted-grey.colour.png": {
+    "bytes": 470808,
+    "sha256": "9233657a8375e8d6e5d5a1eb1846e17041535dcf8b172ce3964e78509c2710a3"
+   },
+   "idol-stone-mottled-green.colour.png": {
+    "bytes": 736122,
+    "sha256": "974f7a1e74eb5f5ebb5168664d851817ed36c5785c6864cb7825cd7d7a5390bd"
    }
   },
   "table": {
-   "bytes": 6992,
-   "sha256": "1503662831ae4f3b4ec59208648fec2509b83d7ebfdb2b9a0130d582e7f2fcda",
+   "bytes": 8212,
+   "sha256": "e9597785acdb387dfa734135d607ef9c877b8c0693d0dc994dc797f8134d9176",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -478,7 +486,7 @@
      "lugHighM": 0.018,
      "lugHalfWideM": 0.032
     },
-    "bytes": 2134360
+    "bytes": 2133744
    },
    "idol": {
     "triangles": 6184,
@@ -510,12 +518,12 @@
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 364260
+    "bytes": 364876
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "b4f25d37",
+   "commit": "ef344753",
    "things": [
     "beltHook",
     "postHook",
@@ -523,7 +531,7 @@
     "idol"
    ],
    "commands": [
-    "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>",
+    "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take> --sheets <take>",
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
    "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
