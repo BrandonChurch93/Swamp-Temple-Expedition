@@ -837,3 +837,14 @@ Each was run by a script of mine under `out/work/perform/` (git-ignored), on the
 
 - MEASURED, takes b6557987 and 4e9b88c5 tick by tick in the side room: his feet and his head are the same at every tick up to 28,406. The table steps into `sideroom.read` 11 ticks sooner (tick 27,897 for 27,908). His head comes up from the reading 7 ticks sooner (from tick 28,407 for 28,414), and he walks on 7 ticks sooner (tick 30,038 for 30,045).
 - Which one act of his hand comes sooner is not told apart further: the hand at his left starts 0.4 m lower and is sooner where the lantern lies.
+
+### walk_builder's places 1, 2, 4 and 5 as they stand now (note n2610, point 5; NOT DONE, measured only)
+
+The five places were measured by walk_builder on take af867e30 (38,788 ticks). MEASURED again here on take 4e9b88c5 (40,316 ticks), a stand being the feet still for 1 s or more, to say which are still open. None is mended by this.
+
+- Place 1, the hall of roots, the near end: still open. He stands 41.4 s at [-0.44, 0, -13.45] (38.3 s before), where the layout has 6 s at [0, 0, -14.6]. The table steps to `roots.murals` at tick 16,576 with his look 47 degrees to the left and 27 down, as before.
+- Place 2, the causeway and the gate with the disc: still open. Causeway: 4.6 s at z 19.96, 26.5 s at z 17.50, then 3.8 s at z 18.95 with his back to the temple. Gate: 4.6 s at z 3.69, 14.8 s at z 1.35, 4.1 s at [0.13, 0, 2.75] turned about, 15.0 s at [0.14, 0, 0.54]. The walk back and the turned back are there as before.
+- Place 3, the boat against S01's camera: done before this section (his feet at rest at [3.1, -1.1, 67.61], the look along the picture's line; the sections above).
+- Place 4, the webs at the hall's far end: still open. He cuts from [2.19, 0, -26.20], 2.27 m from the layout's stop at [0, 0, -25.6], his head at its limit (42 degrees up, 70 to the left), for 3.9 s.
+- Place 5, the crossing: still open, in part. By the take's own count (`told.stops`, the ticks within reach of a stop) the stop at the foot of the broken end, [0, -2.2, 39.4], is held 13.9 s where the layout has 4 s; by a stand of the feet it is not held at all: he stands 8.0 s above it at [0, -0.7, 40.6] and next at [0.6, -2.2, 28]. In the shallows he stands 2.5 s at [0.94, -2.2, 25.74] and 3.8 s at [1.23, -2.2, 23.56] looking down; his head is never nearer than 1.14 m to S04's camera in plan (every sixth tick asked).
+- All 22 stops of the way are held for their seconds or longer by the take's own count; the least to spare is 0.02 s (the boardwalk's end, 8 s).
