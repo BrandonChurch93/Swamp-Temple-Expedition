@@ -1363,11 +1363,11 @@
   "kinds": [
    {
     "name": "gripping roots",
-    "count": 4,
+    "count": 5,
     "material": "hanging-root-curtain",
     "radiusM": [
-     0.026,
-     0.036
+     0.036,
+     0.05
     ],
     "tip01": 0.75,
     "sides": 8,
@@ -1393,8 +1393,8 @@
     "count": 10,
     "material": "hanging-root-curtain",
     "radiusM": [
-     0.006,
-     0.012
+     0.01,
+     0.018
     ],
     "tip01": 0.4,
     "sides": 4,
@@ -1445,7 +1445,8 @@
     0.35,
     0.55
    ]
-  }
+  },
+  "take2Note": "Take 2 (Dec 4, 2026, after the pair of take 6 beside S12, seen by the builder): the gripping roots read as thin strings at the view's distance. Five of them, 0.07 to 0.10 m thick (an arm's thickness, the lead's note n2620, point 3), and the hair roots half again as thick. The build's own starting numbers."
  },
  "wallGrowth": {
   "note": "Moss on the chamber wall's top and roots down the wall (the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, point 3), a first pass, as dressing: no thing of the layout. The runs beside the way in are left bare, so that nothing comes near the walker's way. Metres. The build's own starting numbers, by eye beside S12; nothing here is judged.",
