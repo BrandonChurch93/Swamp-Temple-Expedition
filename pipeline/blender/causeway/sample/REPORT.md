@@ -889,3 +889,7 @@ What is furthest from the approved pictures now (STATED by eye, each pair above 
 2. The head before the causeway against `S03`: pale, smooth and dotted where `S03` has a dark, cracked block with moss in its cracks; and from the camera of `S03` it shows more crown than face.
 3. The eyes: there as form (lids, ball, a cut line), weak in the even shade.
 4. The near right standing head (on `main`, `hero_builder`'s take): its fringe is bitten off by the same break and bites; open, an ask for the lead.
+
+Seen again, nearer (written 2:23 PM MT, Dec 5; the right head's part of the two film frames made larger, unmarked, beside each other): from the camera of `S04` the right fallen head lies as the picture's does, chin low at the left, crown up at the right. In take 15 the bars of its fringe and three ribs of its disc read at its upper right, where take 14 was a smooth lump; a root of the near right standing head and that head's plinth stand before the eyes and half the fringe. Still wrong there against `S04`: the lips read as two straight slabs where the picture's are full and soft; the foot's cut end shows as a flat board where the picture's chin goes under the water; the stone is pale and even where the picture's is darker with a lit rim.
+
+The four on `74399ac5` (take 15; it holds `main` `5efbdfc0`): started 2:21:39 PM MT, Dec 5, 2026, alone on the machine. Its end follows here.
