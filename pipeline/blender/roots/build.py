@@ -1712,6 +1712,18 @@ def build_top_roots():
         for i, p in enumerate(pts):                                                                                # after the smoothing no point lies lower on the stone than it may
             g = top_at(p.x, p.z, radii[i])
             if g is not None and 0 < i < len(pts) - 1: p.y = max(p.y, g - K['sunk01'] * radii[i])
+        RD = K.get('round')                                                                                        # take 2: the root bends over each edge and into each step's foot in a round, not in a knee (a knee folds a thick tube); never lower and never farther back than the way it had, so the stone stays under and behind it
+        if RD:
+            first = [(p.y, p.z) for p in pts]; S = list(first)
+            sm = lambda Q: [Q[0]] + [((Q[i - 1][0] + 2 * Q[i][0] + Q[i + 1][0]) / 4, (Q[i - 1][1] + 2 * Q[i][1] + Q[i + 1][1]) / 4) for i in range(1, len(Q) - 1)] + [Q[-1]]
+            for _ in range(RD['passes']): S = sm(S)
+            D = [(max(f[0] - q[0], 0.0), max(f[1] - q[1], 0.0)) for f, q in zip(first, S)]; rp = RD['reachPts']
+            E2 = [(max(d[0] for d in D[max(0, i - rp):i + rp + 1]), max(d[1] for d in D[max(0, i - rp):i + rp + 1])) for i in range(len(D))]
+            for _ in range(RD['passes'] // 2): E2 = sm(E2)
+            for i, p in enumerate(pts):
+                if 0 < i < len(pts) - 1: p.y = max(S[i][0] + E2[i][0], first[i][0]); p.z = max(S[i][1] + E2[i][1], first[i][1])
+                g = top_at(p.x, p.z, radii[i])
+                if g is not None and 0 < i < len(pts) - 1: p.y = max(p.y, g - K['sunk01'] * radii[i])
         if tip: radii = [r * lerp(1.0, K['tip01'], max(0.0, (i / n - K['tipFrom01']) / (1 - K['tipFrom01']))) for i, r in enumerate(radii)]
         KN = K['knot']; kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']}
         tube(sh, [tuple(p) for p in pts], radii, ss, K['tileM'], both=True, tone=False, knot=kn)
