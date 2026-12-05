@@ -149,4 +149,24 @@ describe('a room that stands open to the sky', () => {
     for (const s of plain) expect(s.halfWidthM).toBe(look.inside.shaftHalfWidthM);
     expect(row.shaftHalfWidthM).not.toBe(look.inside.shaftHalfWidthM);
   });
+
+  it('lays its shaft on the middle of its own floor, so that the room\'s own light carries the view when the carried light is at rest', () => {
+    // The lead's note n2650 of Dec 4, 2026, 8:52 PM MT: at the heart's first sight the walker's lantern stays at rest.
+    const floors = floorsOf(layout);
+    for (const id of openIds) {
+      const room = areas.find((a) => a.id === id)!;
+      const middle = [(room.bounds.min[0] + room.bounds.max[0]) / 2, floors[id], (room.bounds.min[2] + room.bounds.max[2]) / 2];
+      expect(typeof middle[1]).toBe('number');
+      const mine = shaftsOf(layout, look.inside).filter((s) => s.area === id && !s.opening);
+      expect(mine.length).toBeGreaterThan(0);
+      for (const s of mine) {
+        expect(s.along[1]).toBeLessThan(0);
+        const to = middle.map((c, i) => c - s.through[i]);
+        const run = to[0] * s.along[0] + to[1] * s.along[1] + to[2] * s.along[2];
+        const off = Math.hypot(...to.map((c, i) => c - s.along[i] * run));
+        expect(run).toBeGreaterThan(0);
+        expect(off).toBeLessThanOrEqual(s.halfWidthM);
+      }
+    }
+  });
 });

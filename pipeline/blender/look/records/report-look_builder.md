@@ -1,8 +1,37 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2620
+# Report of look_builder: the rounds of the lead's notes n2480 to n2650
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 9:20:57 PM MT, Dec 4, 2026 (the clock): the round of the note n2650
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so.
+
+### The heads
+
+- MEASURED: `c7252ae6477d0b7a4461ee7ebb39d019bc020695` is green in the four, run alone from 8:41:23 to 9:14:00 PM MT, Dec 4, 2026, merged with main `88b4c33c`. Printed ends: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; "Test Files  199 passed (199)"; "Tests  2175 passed | 1 expected fail | 2 skipped (2178)"; "Duration  1899.59s". Mailed to the lead and to tools_builder at 9:14 PM MT for batch 33. The red of `e7298731` is mended on it (the part below).
+- The commit that first holds this writing: the four have NOT run on it.
+
+### The heart's own light, without the carried light (n2650)
+
+- STATED by the lead: at the heart's first sight the walker's lantern stays at rest; the heart's own light must carry the view: the tree, the altar, the lower left with the fallen slab and the ferns.
+- MEASURED (view heart.test, rough tier, 1280 by 720, a scratch tree with agent/scenes-far `87fb9451`, never pushed; mean colour of 255 in like boxes of the frame; S12's like parts beside): before (`c7252ae6`): the trunk 34, 31, 20 (S12 81, 73, 49); the altar 71, 65, 53 (88, 76, 50); the lower left with the ferns 23, 21, 13 (70, 68, 37); the left wall 29, 25, 18 (92, 88, 64). The shaft fell right of the trunk alone and the left of the frame stood near black.
+- Changed, each a number of an existing key in `config/look.json`, each with its LOG: `inside.shaftAlongByFire["Open sky over the heart"].along` [-0.15,-0.98,0.08] to [-0.30,-0.945,-0.12] (from the opening toward the altar under the tree); `inside.openSkyByArea["8"].shaftHalfWidthM` 0.9 to 2.4; `inside.openSkyByArea["8"].mistTimes` 1.2 to 0.4; `inside.shaftTintByFire["Open sky over the heart"].tint` [3.2,2.5,1.6] to [1.9,1.6,1.1].
+- MEASURED after (trial HI): the trunk 91, 79, 48; the altar 135, 119, 90; the lower left 128, 116, 71; the left wall 69, 57, 37. Trials beside it: 2.8 m half wide with mist 1.2 or 0.7 times washed the wall and the tree to one pale tan; tint [3.2,2.5,1.6] at 2.4 m left the floor at 161, 144, 90.
+- SEEN beside S12: the tree stands lit from its roots to the crown, the altar and the paving before it are lit, the ferns at the left are seen, the wall's blocks read. No carried light is in the frame.
+- The three largest gaps, named by me: (1) one tan over all: S12's wall is grey-green and mossy, its floor dark with a lit puddle; ours is one warm tan, and the floor and the altar stand over the picture's (135 against 88) while the wall stands under it. (2) No rays: S12's light is cut by the crown into separate rays that fan down from the upper right through haze; ours is one soft round with no cut. (3) The frame's foot is burnt pale (a band at the bottom, 208, 194, 159 against S12's 83, 69, 42), and a pale plain box stands before the trunk where S12 has the idol in its roots (the box is not mine; the band is the nearest paving in the light: mine to lower).
+- What I mend next: the crown's cut of the shaft into rays (the shapes' shadow on this light, with engine_builder's hook); a daylight's share for the wall apart from the sun's (a new key by room: named to the lead before it is built); the foot's band.
+- Test: `tests/world/open-sky.test.ts`, "lays its shaft on the middle of its own floor, so that the room's own light carries the view when the carried light is at rest". MEASURED: it fails on a broken copy (the numbers before: along [-0.15,-0.98,0.08], half width 0.9), log `out/work/broken/heart-own.log` on my machine; own tests 173 of 173, tsc 0.
+
+### The spider's coat (creatures_builder's measure, 8:56 PM MT; nothing asked)
+
+- STATED by creatures_builder, MEASURED on its machine: with `_COAT` against without, 61,813 of 921,600 points move, by 5.03 of 765 in the mean; "To my eye the two stills are one: a smooth orange-brown skin, no fur." Its attached pair is not opened by me.
+- A gap of mine: the coat as `surfaces.coatByName` draws it (a sheen and a softening) reads as no fur beside T-E. Not begun: a darker colour by `_COAT`, a stronger rim.
+
+### Slips of this round
+
+- Slip 47: after the memory cut at about 9:16 PM MT the brief was read again after steps (a pair made and opened, four trials drawn), and not whole: lines 1 to 62 and from the note n2620 to the end at full length, the middle by summary (the file's length, named at 8:18 and 9:14).
 
 ## Written anew at 8:40:29 PM MT, Dec 4, 2026 (the clock): the round of the note n2620
 
