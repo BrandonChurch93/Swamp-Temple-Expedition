@@ -355,6 +355,32 @@ describe('the lights of the inside', () => {
     expect(cell[0].fromM).toBeLessThan(n.shaftFromM / 4);
   });
 
+  it('gives the flooded room one warm beam from the hole in its roof, slanting down across the room onto the water (beside S09)', () => {
+    const area = layout.areas.find((a) => a.unit === views['flooded.test'].unit)!;
+    const names = fires.filter((f) => f.area === String(area.id)).map((f) => f.fire.name);
+    const beams = shaftsOf(layout, n).filter((s) => names.includes(s.name));
+    expect(beams).toHaveLength(1);
+    const beam = beams[0];
+    const warm = n.shaftTintByFire[beam.name];
+    expect(warm, beam.name).toBeDefined();
+    expect(warm[0]).toBeGreaterThan(warm[1]);
+    expect(warm[1]).toBeGreaterThan(warm[2]);
+    expect(warm[0]).toBeGreaterThan(1);
+    expect(n.shaftAlongByFire[beam.name], beam.name).toBeDefined();
+    // It falls, and slants: more than a quarter of its way goes sideways.
+    expect(beam.along[1]).toBeLessThan(-0.5);
+    expect(Math.hypot(beam.along[0], beam.along[2])).toBeGreaterThan(0.25);
+    // Followed from the hole down to the water's line it lands on the water, inside the room's walls.
+    const fire = fires.find((f) => f.fire.name === beam.name)!.fire;
+    const way = ((area as { water_level_y?: number }).water_level_y! - fire.p[1]) / beam.along[1];
+    expect(way).toBeGreaterThan(0);
+    for (const k of [0, 2]) {
+      const at = fire.p[k] + beam.along[k] * way;
+      expect(at).toBeGreaterThan(area.bounds.min[k]);
+      expect(at).toBeLessThan(area.bounds.max[k]);
+    }
+  });
+
   it('throws back a small share of the daylight from all round, from below by its own number, and nothing else lights', () => {
     const inside = new InsideLook({ look, layout, openings });
     const light = look.lightGroups[openings];
