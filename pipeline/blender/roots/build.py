@@ -1244,8 +1244,8 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
         if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
         tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, lies=lies if 'shutAtSkin01' in K else None)
         facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
-    for kind in ('thick', 'thin'):
-        G = K[kind]
+    for kind in K.get('kinds', ('thick', 'thin')):                                                          # take 10: the shapes may name further kinds (stout roots low on the trunk)
+        G = K[kind]; facts.setdefault(kind, 0)
         while facts[kind] < G['count'] and facts['tried'] < K['tries']:
             facts['tried'] += 1; a0 = rr.uniform(0, 2 * math.pi); y0 = floor + rr.uniform(*G['fromM']); r0 = rr.uniform(*G['radiusM']); drift = rr.uniform(-K['driftRadPerM'], K['driftRadPerM']); sv = rr.uniform(0, 1000); lg = rr.uniform(*G['groundM'])
             got = one(G, a0, y0, r0, drift, sv, lg, G['top01'])
