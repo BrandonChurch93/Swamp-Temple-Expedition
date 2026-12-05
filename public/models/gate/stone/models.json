@@ -2109,11 +2109,12 @@
    "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
    "materials": [
     "hanging-root-curtain",
+    "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 25167,
-   "bytes": 1164140,
-   "sha256": "e555d0be8813034e01d6228bf1808b824f932cbafb63f0688ce7f28f6b68ff07"
+   "triangles": 35627,
+   "bytes": 1588448,
+   "sha256": "afb8705eff777d7e6e6db58e60c59bea97839aa5cede91a1ab796973d40bb528"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2238,7 +2239,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 136485,
+ "triangles": 146945,
  "dressing": [
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2250,13 +2251,13 @@
    ],
    "min": [
     -5.5302,
-    0.0046,
+    -0.0274,
     -2.7075
    ],
    "max": [
     5.4143,
     5.6727,
-    0.4653
+    1.7963
    ]
   }
  ],
@@ -2283,7 +2284,9 @@
    "pads": 397,
    "longestM": 4.75,
    "forks": 22,
-   "runOn": 12
+   "runOn": 12,
+   "stout": 7,
+   "stoutLongestM": 7.62
   },
   "cutVines": {
    "strands": 27,

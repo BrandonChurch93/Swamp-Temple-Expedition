@@ -638,6 +638,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-WALL5: it is seen in the same pair at `heart.test` as takes 18 and 19, drawn after the four on `b7b6a4c4` has ended.
 - Nothing here is judged.
 
+## The gate: roots and moss over the tiers, take 3: stout roots down every step to the paving (n2500, Brandon's word; after the pair of take 1 beside S05; Dec 4, 2026, 11:47 PM MT)
+
+- Why: in take 1's pair beside S05 the pale roots of the roof tree (not this builder's file) ended at the second tier, where S05's thick roots run on down over every step to the paving. Take 2 let thin roots run on over one step; this take lays roots as thick as an arm the whole way down.
+- What changed, on the bake branch at `4a8f8aa8`: `build_wall_growth` in `pipeline/blender/roots/build.py` reads `stout` (a list; each a chain of walls from the top down, a count, radii and the numbers of its way): a root starts on the first wall's top, comes over every edge and down every face to the last wall's foot, and runs out over the floor, bending and thinning. Shapes without the key are made as before. The gate's shapes (`wallGrowth.stout`, `take3Note`): two chains (the third, second and base tier, left and right), 4 and 3 roots, radius 0.09 to 0.16 m, in `Pale root bark of the temple tree`, the surface the roof tree's own roots wear (a row of `config/look.json` on main; none added, none changed).
+- MEASURED: `roots-and-moss-over-the-tiers-of-the-temple-front.glb` 35,627 triangles (25,167 before), 1,588,448 bytes (1,164,140), sha256 `afb8705eff777d7e6e6db58e60c59bea97839aa5cede91a1ab796973d40bb528`; the smaller set 10,270 (8,460), 583,348 bytes. 7 stout roots, the longest 7.62 m; the 38 thin roots, 22 forks and 397 pads as in take 2. By code from the file: the stout roots' points lie between x -4.17 and 3.59, from y 4.0 down to the paving, out to z 1.8; none within 1.6 m of the middle line, where the door, the vines and the walker's way lie. The gate's 18 other files keep their bytes in both sets; two bakes one after another gave the same bytes for all 19. The gate's full set 146,945 triangles, the smaller 69,886. Rows 28, built 23; the row reads stand-in and names its file.
+- Check bakes with that script, MEASURED: the heart's 41 files and the hall's 54 keep their bytes in both sets.
+- No test changed and no key added. Local, MEASURED: the gate's tests with the words' and the parts' tests, 6 files, 69 passed; `tsc` 0.
+- PAIR-PENDING-GROWTH3: it is seen in the same pair at `gate.test` as take 2, drawn after the four on `b7b6a4c4` has ended.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
