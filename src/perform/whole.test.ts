@@ -24,6 +24,7 @@ import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
+import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import { bodyWatch, motionWatch, skinWatch, touchWatch, type SkinRow } from './checks.ts';
 import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
@@ -76,7 +77,7 @@ const laterRows = world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]).f
  */
 const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
 const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
-  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0, firstTicks: 0 }))
+  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0, firstTicks: 0, upLast: -1 }))
   .filter((stop) => stop.seconds > 0));
 const stopNear = stopNearM(world, n);
 /**
@@ -618,6 +619,100 @@ function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: numb
 }
 const lantern = lanternWatch(world);
 
+/**
+ * The lantern at rest until his look up is done (the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3: "From
+ * the heart's doorway until his look up at the crown is done, the lantern is at rest"): at a stop whose first look
+ * is the picture's, no tick of its area up to the last tick his head is up at the stop has the hand that holds the
+ * lantern raised by any share. One line for each stop that has such a tick.
+ */
+function restFaults(stops: { at: number[]; unit: string; upLast: number; first: Vec3 | null }[], rows: { tick: number; unit: string; share: number }[]): string[] {
+  const out: string[] = [];
+  for (const stop of stops) {
+    if (stop.first === null) continue;
+    if (stop.upLast < 0) { out.push(`at the stop [${stop.at.join(', ')}] his head is never up at what the words name`); continue; }
+    const up = rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast && row.share > 0);
+    if (up.length > 0) out.push(`at the stop [${stop.at.join(', ')}] the lantern is raised at ${up.length} ticks (the first ${up[0].tick}) before his look up is done (tick ${stop.upLast}): not at rest`);
+  }
+  return out;
+}
+
+/**
+ * The look from where the picture of a place was taken, and the hand at his right while he reads (the lead's note
+ * n2650, point 2: "At the top of the steps he stops and looks where S11's camera looks: the slab with the journal,
+ * the skeleton, the bedroll and the lying lantern in his view, as long as his other first looks. Then he steps in.
+ * ... While he reads, the right hand lower, out of the slab's way"). Read here from world/layout.json on its own:
+ * an area with a picture's camera, none of whose stops sends his look up, and the first point of its way that has
+ * no stop of its own and lies within performer.build.passWithinM over the ground of that camera; the things are the
+ * solids of the area whose names hold the words of the note. `looks`: the ticks at which his feet stand still by
+ * that point in the state he came into the area in, and which of the things stand in his frame. `reads`: the ticks
+ * in that area at which his feet stand still, the thing of the area that can be moved (the journal) is in his frame
+ * and his head is tilted down as far as it tilts but one degree: his head and the hand at his right.
+ */
+const PICTURED_WORDS = ['slab', 'journal', 'skeleton', 'bedroll', 'lantern'];
+function picturedWatch(of: typeof world) {
+  type Area = { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number; note?: string }[]; solids?: { name: string; centre: number[]; moves?: boolean }[] };
+  const places = of.table.areas.slice(0, -1).flatMap((area) => {
+    const found = of.sources.layout.areas.find((a) => a.unit === area.unit) as unknown as Area | undefined;
+    const camera = found?.cameras?.[0];
+    const path = found?.path ?? [];
+    if (found === undefined || camera?.p === undefined || path.some((point) => (point.stop_s ?? 0) > 0 && lookedUpAt({ unit: area.unit, words: point.note ?? '' }) !== null)) return [];
+    const from = camera.p;
+    const point = path.find((one) => !((one.stop_s ?? 0) > 0) && Math.hypot(one.p[0] - from[0], one.p[2] - from[2]) <= n.passWithinM);
+    if (point === undefined) return [];
+    const things = PICTURED_WORDS.flatMap((word) => (found.solids ?? []).filter((solid) => solid.name.toLowerCase().split(/[^a-z]+/).includes(word)).map((solid) => ({ name: solid.name, at: solid.centre as Vec3 })));
+    const moved = (found.solids ?? []).find((solid) => solid.moves === true)?.centre as Vec3 | undefined;
+    return [{ unit: area.unit, at: point.p, things: things.filter((thing, k) => things.findIndex((other) => other.name === thing.name) === k), moved }];
+  });
+  const looks: { tick: number; unit: string; seen: boolean[] }[] = [];
+  const reads: { tick: number; unit: string; head: Pose; hand: Vec3 }[] = [];
+  const came: Record<string, string> = {};
+  const tiltDeg: number | undefined = n.headMaxPitchDeg;
+  return {
+    places, looks, reads,
+    /** The hand at his right (src/capture/hand-side.ts). */
+    right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
+    see(was: WorldState, state: WorldState): void {
+      const w = state.walker;
+      const unit = w.table.at.split('.')[0];
+      const place = places.find((one) => one.unit === unit);
+      if (place === undefined) return;
+      if (came[unit] === undefined) came[unit] = w.table.at;
+      const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
+      if (!still) return;
+      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))) });
+      const [qx, qy, qz, qw] = w.head.q;
+      const downDeg = (-Math.asin(Math.max(-1, Math.min(1, -2 * (qy * qz - qw * qx)))) * 180) / Math.PI;
+      if (place.moved !== undefined && typeof tiltDeg === 'number' && downDeg >= tiltDeg - 1 && inFrame(framed(of, w.head, place.moved))) reads.push({ tick: state.tick, unit, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, hand: [...w.hands[this.right].p] as Vec3 });
+    },
+  };
+}
+const pictured = picturedWatch(world);
+/** What the look from the picture's place holds against him, one line for each: every thing of the note in his frame at once for no less than a longest look, as long as his other first looks. */
+function picturedFaults(places: typeof pictured.places, looks: typeof pictured.looks, dt: number): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = looks.filter((row) => row.unit === place.unit);
+    const all = rows.filter((row) => row.seen.every((seen) => seen)).length;
+    if (place.things.length < PICTURED_WORDS.length - 1) out.push(`the area \`${place.unit}\` has ${place.things.length} of the things of the note in world/layout.json`);
+    if (all * dt < n.lookSeconds[1]) {
+      const lacks = place.things.filter((_thing, k) => rows.filter((row) => row.seen[k]).length * dt < n.lookSeconds[1]).map((thing) => thing.name);
+      out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` he stands with every thing of the picture in his frame for ${(all * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)${lacks.length > 0 ? `; not in his frame that long: ${lacks.join(', ')}` : ''}`);
+    }
+  }
+  return out;
+}
+/** What the reading holds against him, one line for each place: he reads for a longest look at least, and the hand at his right stands in his frame at no more than a tenth of those ticks (its way down and up). */
+function readFaults(places: typeof pictured.places, reads: typeof pictured.reads, dt: number): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = reads.filter((row) => row.unit === place.unit);
+    const inView = rows.filter((row) => inFrame(framed(world, row.head, row.hand))).length;
+    if (rows.length * dt < n.lookSeconds[1]) out.push(`in \`${place.unit}\` he reads, bent over the thing, for ${(rows.length * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s`);
+    else if (inView > rows.length / 10) out.push(`in \`${place.unit}\` the hand at his right stands in his frame at ${inView} of the ${rows.length} ticks he reads: over a tenth, so it is not out of the way`);
+  }
+  return out;
+}
+
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
@@ -638,11 +733,12 @@ beforeAll(() => {
         if (state.walker.table.at !== rideIn.first) rideIn.left = true;
       }
     }
+    pictured.see(was, state);
     if (!wayOut.has(state.walker.table.at)) handsIn.push(state.tick, ...state.walker.hands.main.p, ...state.walker.hands.other.p);
     if (!wayOut.has(state.walker.table.at)) for (const stop of stopsIn) if (Math.hypot(state.walker.feet[0] - stop.at[0], state.walker.feet[2] - stop.at[2]) <= stopNear) {
       stop.byTicks += 1;
       const top = lookedUpAt(stop);
-      if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
+      if (top !== null && looksUpAt(state.walker.head, top)) { stop.lookTicks += 1; stop.upLast = state.tick; }
       else if (top !== null && stop.lookTicks === 0) { const first = firstSeenAt(stop); if (first !== null && inFrame(framed(world, state.walker.head, first), 1 / 2)) stop.firstTicks += 1; }
     }
     if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
@@ -748,6 +844,61 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${[...atOnce, ...short].join('; ')}`);
     expect(atOnce.some((line) => line.includes('before his head goes up: not'))).toBe(true);
     expect(short.some((line) => line.includes('his head is up at the top for'))).toBe(true);
+  });
+
+  it('keeps the lantern at rest from the doorway until his look up is done, where the first look is the picture\'s (the lead\'s note n2650, point 3): at such a stop no tick of its area, up to the last tick his head is up at the stop, has the hand that holds the lantern raised', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
+    for (const stop of named) console.log(`the stop of the way at [${stop.at.join(', ')}] in \`${stop.unit}\`: his look up is done at tick ${stop.upLast}; the lantern is in a hand at ${lantern.rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast).length} ticks of the area before that, raised at ${lantern.rows.filter((row) => row.unit === stop.unit && row.tick <= stop.upLast && row.share > 0).length}`);
+    expect(named.filter((stop) => stop.first !== null).length).toBeGreaterThan(0);
+    expect(restFaults(named, lantern.rows)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who has the lantern up at one tick before his look up is done is named at the stop', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
+    const stop = named.find((one) => one.first !== null);
+    expect(stop).toBeDefined();
+    if (stop === undefined) return;
+    const broken = restFaults(named, [...lantern.rows.map((row) => ({ tick: row.tick, unit: row.unit, share: row.share })), { tick: stop.upLast - 1, unit: stop.unit, share: 1 }]);
+    console.info(`the whole take, broken: ${broken.join('; ')}`);
+    expect(broken.some((line) => line.includes('before his look up is done'))).toBe(true);
+  });
+
+  it('looks from where the picture of the place was taken before he steps in (the lead\'s note n2650, point 2): by the point of the way from which the picture of an area was taken (the top of the side room\'s steps) he stands, in the state he came into the area in, with every thing of the note (the slab, the journal, the skeleton, the bedroll, the lying lantern) in his frame at once for no less than a longest look (performer.build.lookSeconds)', () => {
+    const dt = run.performer.dt;
+    for (const place of pictured.places) {
+      const rows = pictured.looks.filter((row) => row.unit === place.unit);
+      console.log(`the look from the picture's place in \`${place.unit}\`, the point [${place.at.join(', ')}]: he stands by it at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; every thing in his frame at ${rows.filter((row) => row.seen.every((seen) => seen)).length} ticks (${(rows.filter((row) => row.seen.every((seen) => seen)).length * dt).toFixed(1)} s); ${place.things.map((thing, k) => `${thing.name}: ${rows.filter((row) => row.seen[k]).length}`).join('; ')}`);
+    }
+    expect(pictured.places.length).toBeGreaterThan(0);
+    expect(picturedFaults(pictured.places, pictured.looks, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks in without the look is named at the point, and one who never has one of the things in his frame is named with that thing', () => {
+    const dt = run.performer.dt;
+    const none = picturedFaults(pictured.places, [], dt);
+    const lacking = picturedFaults(pictured.places, pictured.looks.map((row) => ({ ...row, seen: row.seen.map((seen, k) => (k === 0 ? false : seen)) })), dt);
+    console.info(`the whole take, broken: ${[...none, ...lacking].join('; ')}`);
+    expect(none.some((line) => line.includes('for 0.0 s'))).toBe(true);
+    expect(lacking.some((line) => line.includes('not in his frame that long') && line.includes(pictured.places[0].things[0].name))).toBe(true);
+  });
+
+  it('has the hand at his right lower while he reads, out of the way (the lead\'s note n2650, point 2): at the ticks he reads, bent over the thing with his feet still, that hand stands in his frame at no more than a tenth of them, and he reads for a longest look at least', () => {
+    const dt = run.performer.dt;
+    for (const place of pictured.places) {
+      const rows = pictured.reads.filter((row) => row.unit === place.unit);
+      const inView = rows.filter((row) => inFrame(framed(world, row.head, row.hand)));
+      const lowest = rows.reduce((least, row) => Math.min(least, framed(world, row.head, row.hand).y), Infinity);
+      console.log(`he reads in \`${place.unit}\` at ${rows.length} ticks (${(rows.length * dt).toFixed(1)} s) from tick ${rows[0]?.tick ?? -1}: the hand at his right is in his frame at ${inView.length} of them; at its lowest it stands at ${lowest.toFixed(2)} of the frame's height (the lower edge at -1)`);
+    }
+    expect(readFaults(pictured.places, pictured.reads, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is at the height it has without the lowering is named', () => {
+    const dt = run.performer.dt;
+    const up = 2 * n.glanceCarryLowerM;
+    const broken = readFaults(pictured.places, pictured.reads.map((row) => ({ ...row, hand: [row.hand[0], row.hand[1] + up, row.hand[2]] as Vec3 })), dt);
+    console.info(`the whole take, broken: ${broken.join('; ')}`);
+    expect(broken.some((line) => line.includes('so it is not out of the way'))).toBe(true);
   });
 
   it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
