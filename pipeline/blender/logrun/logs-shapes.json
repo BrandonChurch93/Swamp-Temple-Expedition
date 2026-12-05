@@ -69,13 +69,15 @@
   "pastM": 0.02,
   "lashTurns": 2,
   "lashProud": 0.35,
-  "lashThin": 0.8,
-  "lashStray": 0.7,
+  "lashThin": 0.55,
+  "lashStray": 0.4,
+  "lashDeep": 0.7,
+  "lashTake7Note": "Take 7 (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 6: 'the rope's turns'): in the still of take 6 the turns read as a wide tan band. Now thinner (lashThin 0.55, before 0.8), closer (lashPitch 0.75, before 1.3), straying less (lashStray 0.4, before 0.7), and read deep by the look (lashDeep: the blue of their points is 1 less this, as the log's own deep), so that the look darkens them: the turns, the knot and the tail, not the two ropes up to the roof.",
   "knot": {"turns": 2, "cuts": 12, "lowOfRope": 0.3, "riseOfRope": 1.6, "outOfRope": 1.25, "thin": 0.75},
   "tail": {"drapeDeg": [78, 12], "cuts": 8, "proud": 0.3, "dropM": [0.06, 0.14], "hangCuts": 4, "asideOfRope": 2.2, "swayOfRope": 0.8, "thin": 0.7, "frayOfThin": 0.5},
   "lashNote": "Take 3 (the lead's note n2590, point 2a): the turns round the log read as baskets in the still of take 2 (three turns standing a whole rope out of the bark). Now two turns pressed into the bark (lashProud: how much of the rope's half thickness their middle stands out; lashThin: their thickness as a share of the rope's), straying along the log (lashStray, in half thicknesses); knot: turns of the rope on the log where the rope comes down to it (how many, cuts a turn, how high over the bark it starts and rises and how far out it lies, in half thicknesses, and its thickness as a share); tail: the rope's loose end from the knot over the log's side (drapeDeg: from where to where round the log, 90 its top), then hanging (dropM, between the two), beside the turns (asideOfRope), thinner to its end (frayOfThin). All of it lies in the log's file and inside the walk's box of the log (the girth and the spikes' reach).",
   "lashCuts": 18,
-  "lashPitch": 1.3,
+  "lashPitch": 0.75,
   "lashOfRadius": 1.03,
   "note": "atOfLength: where each rope holds the log, from its middle, as a share of its length; strands, strandOff, strandOfRope, twistPerM: a rope as strands twisted about its line (how many, how far from the line and how thick as shares of the rope's half thickness, how many turns to the metre); cutsPerM, segs: its cuts along and its sides; intoRoofM: how far it goes up into the roof; pastM: how far it ends past the place the swing's widest asks, inside the log; lashTurns, lashCuts, lashPitch, lashOfRadius: the turns of rope round the log (how many, cuts a turn, how close they lie, how far out from the bark)."
  }
