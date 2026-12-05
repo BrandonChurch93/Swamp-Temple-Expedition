@@ -85,6 +85,8 @@ export class Performer {
   private readonly streams: Record<string, Stream> = {};
   private readonly seed: number;
   private headYaw = 0; private headYawV = 0; private headPitch = 0; private headPitchV = 0;
+  /** The head as the last tick's inputs had it: its height, its turn and its tilt, each to the grain of the inputs. */
+  private headWas: number[] | null = null;
   private aimYaw: number; private aimPitch = 0; private easedYaw: number; private easedPitch = 0;
   private asideWas = 0;
   private turnRate = 0;
@@ -680,7 +682,14 @@ export class Performer {
 
     // 5. The head and the hands of this tick.
     const headPose = this.headPose();
-    const head: Pose = { p: [0, this.round(headPose.p[1]), 0], q: turnOf(this.round(this.headYaw), this.round(this.headPitch)) };
+    // A pause is never frozen. Where his look lies at the limit of his neck the drift of its tilt is taken up by the
+    // limit, and where the sway of his head then turns at a tick at which his breath turns too, the three stand
+    // alike to the grain of the inputs (`roundTo`) for one tick (the lead's note n2630, point 2: tick 7,027 of the
+    // take from the new place on the deck). The turn of his head is carried one grain on then, the way it was going.
+    const headNow = [this.round(headPose.p[1]), this.round(this.headYaw), this.round(this.headPitch)];
+    if (this.headWas !== null && this.headWas.every((v, i) => v === headNow[i])) headNow[1] = this.round(headNow[1] + (this.headYawV < 0 ? -1 : 1) / this.n.roundTo);
+    this.headWas = headNow;
+    const head: Pose = { p: [0, headNow[0], 0], q: turnOf(headNow[1], headNow[2]) };
     const hands = {} as Record<HandName, Pose>;
     for (const name of HAND_NAMES) {
       const h = this.hands[name];
