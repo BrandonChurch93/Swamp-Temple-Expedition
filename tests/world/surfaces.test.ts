@@ -1642,4 +1642,39 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
       expect(sideShareAt(places[rows.indexOf(name)], head.at), name).toBe(0);
     }
   });
+
+  it('falls on the near wall of the way into the heart, which stands dark where S12 has its near pier: one row, pale and soft, on the wall\'s own stone (the lead\'s note n3030 of Dec 5, point 4c)', () => {
+    const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
+    // The room: the one area of the inside that the look file opens to the sky.
+    const open = Object.keys(look.inside.openSkyByArea);
+    expect(open.length).toBe(1);
+    const heart = layout.areas.find((a) => String(a.id) === open[0])!;
+    const mine = rows.filter((name) => areaOf(name) === heart);
+    expect(mine.length).toBe(1);
+    const row = file[mine[0]] as Row;
+    const place = places[rows.indexOf(mine[0])];
+    // The wall's own stone, and a wall on the left of the way in (its middle left of the room's middle line).
+    expect(row.surface).toBe('wet-wall-block-stone');
+    const solid = (heart.solids ?? []).find((s) => s.name === mine[0])!;
+    expect(/wall/i.test(solid.name)).toBe(true);
+    expect(solid.centre[0]).toBeLessThan(0);
+    // From the room's middle (+x from a left wall), from above, and from before the faces the eyes see (+z).
+    expect(row.toLight[0]).toBeGreaterThan(0);
+    expect(row.toLight[1]).toBeGreaterThan(0);
+    expect(row.toLight[2]).toBeGreaterThan(0);
+    expect(place.toLight[0]).toBeGreaterThan(0.3);
+    // Pale daylight: warm by a little (red over green over blue), and far less warm than the light on the gate.
+    expect(row.colour[0]).toBeGreaterThanOrEqual(row.colour[1]);
+    expect(row.colour[1]).toBeGreaterThan(row.colour[2]);
+    const gateRow = file[rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!] as Row;
+    expect(row.colour[2] / row.colour[0]).toBeGreaterThan(gateRow.colour[2] / gateRow.colour[0] + 0.2);
+    // Soft: no shade with it, and no stronger than the gate's stone takes.
+    expect(row.shade01).toBe(1);
+    expect(row.strength).toBeGreaterThan(0);
+    expect(row.strength).toBeLessThanOrEqual(4);
+    // It stays on the wall: nothing of it at the tree's trunk, the altar or either pier of the room.
+    const others = (heart.solids ?? []).filter((s) => /trunk|altar|pier/i.test(s.name));
+    expect(others.length).toBeGreaterThan(3);
+    for (const other of softPlacesOf(layout, Object.fromEntries(others.map((s) => [s.name, 1])))) expect(sideShareAt(place, other.at), other.name).toBe(0);
+  });
 });
