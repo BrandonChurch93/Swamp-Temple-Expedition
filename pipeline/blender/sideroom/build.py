@@ -63,6 +63,19 @@ def disc(sh, c, n, ahead, r, sides, mask=OPEN):
         base = len(sh.v); V = [tuple(c[i] + sgn * n[i] * 0.0004 for i in range(3))] + [tuple(c[i] + sgn * n[i] * 0.0004 + r * (math.cos(2 * math.pi * k / sides) * u[i] + math.sin(2 * math.pi * k / sides) * w[i]) for i in range(3)) for k in range(sides)]
         sh.add(V, [[0, 1 + k, 1 + (k + 1) % sides] if sgn > 0 else [0, 1 + (k + 1) % sides, 1 + k] for k in range(sides)], [(v[0], v[2]) for v in V], [mask] * len(V))
 
+def flat(sh, pts, inside, mask=OPEN):
+    """One flat face with corners of its own, wound so that it looks away from `inside`."""
+    n = cross(tuple(pts[1][i] - pts[0][i] for i in range(3)), tuple(pts[2][i] - pts[0][i] for i in range(3))); mid = tuple(sum(p[i] for p in pts) / len(pts) for i in range(3))
+    if sum(n[i] * (mid[i] - inside[i]) for i in range(3)) < 0: pts = pts[::-1]
+    base = len(sh.v); sh.add(list(pts), [[base_i for base_i in range(len(pts))]], [(p[0], p[2]) for p in pts], [mask] * len(pts))
+
+def sheet(sh, rows, mask=OPEN):
+    """A grid of points that share their corners, so that it is shaded round, wound so that it looks up."""
+    base = len(sh.v); nr, nc = len(rows), len(rows[0]); V = [p for row in rows for p in row]
+    a, b, c = rows[0][0], rows[0][1], rows[1][0]; n = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3))); up = n[1] > 0
+    F = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] if up else [i * nc + j, (i + 1) * nc + j, (i + 1) * nc + j + 1, i * nc + j + 1] for i in range(nr - 1) for j in range(nc - 1)]
+    sh.add(V, F, [(p[0], p[2]) for p in V], [mask] * len(V))
+
 def things():
     """The cell's things that are no laid stone, each inside its own box of the layout."""
     SH, AREA, UNIT, TIER, ST = G['SH'], G['AREA'], G['UNIT'], G['TIER'], G['ST']; shape, slug, box_of, rng_for, block = G['shape'], G['slug'], G['box_of'], G['rng_for'], G['block']
@@ -97,6 +110,32 @@ def things():
     arc = [(p[0], p[1] + h * 0.5 + math.sin(f) * h * 0.3, p[2] + r - 0.003 + math.cos(f) * c['handleOutM']) for f in [math.radians(-100 + 200 * i / 8) for i in range(9)]]
     tube(sh, arc, c['handleR'], 4 if rough else 6, ref=(1.0, 0.0, 0.0))
     facts['tins'] = {'cans': len(K['cans']), 'mug': 1, 'sides': n}
+
+    K = T['journal']; s = solids[K['thing']]; lo, hi = box_of(s); c = s['centre']; H = s['size'][1]; turn = math.radians(K['turnDeg'])
+    sp = (math.sin(turn), 0.0, math.cos(turn)) if K['spineAlong'] == 'z' else (math.cos(turn), 0.0, -math.sin(turn)); ac = cross((0.0, 1.0, 0.0), sp)   # the spine's way and the way across both pages, flat on the slab
+    A = K['acrossM'] / 2; S = K['tallM'] / 2; cov = K['coverM']; at = lambda a, y, z: (c[0] + ac[0] * a + sp[0] * z, lo[1] + y, c[2] + ac[2] * a + sp[2] * z)
+    paper = shape(part(s), slug(K['paper'])); leather = shape(part(s), slug(K['cover'])); cuts = 2 if rough else K['cuts']
+    for side in (-1, 1):
+        top = [(side * A * a, cov + (H - cov) * h) for a, h in K['pageProfile']]; inside = at(side * A * 0.5, cov + 0.004, 0.0)
+        sheet(paper, [[at(a, y, -S + 2 * S * k / cuts) for a, y in top] for k in range(cuts + 1)])
+        for z in (-S, S):   # the paper's edge at head and foot, in four-cornered pieces
+            for (a0, y0), (a1, y1) in zip(top, top[1:]): flat(paper, [at(a0, y0, z), at(a1, y1, z), at(a1, cov, z), at(a0, cov, z)], inside)
+        flat(paper, [at(top[-1][0], top[-1][1], -S), at(top[-1][0], top[-1][1], S), at(top[-1][0], cov, S), at(top[-1][0], cov, -S)], inside)   # and its fore edge
+    e = K['coverOutM']; inside = at(0.0, cov / 2, 0.0); B = [(-A - e, -S - e), (A + e, -S - e), (A + e, S + e), (-A - e, S + e)]
+    flat(leather, [at(a, cov, z) for a, z in B], inside)
+    for k in range(4): (a0, z0), (a1, z1) = B[k], B[(k + 1) % 4]; flat(leather, [at(a0, 0.0, z0), at(a1, 0.0, z1), at(a1, cov, z1), at(a0, cov, z0)], inside)
+    facts['journal'] = {'acrossM': K['acrossM'], 'tallM': K['tallM'], 'spineAlong': K['spineAlong'], 'turnDeg': K['turnDeg']}
+
+    K = T['bedroll']; s = solids[K['thing']]; lo, hi = box_of(s); cell = K['roughCellM'] if rough else K['cellM']; H = s['size'][1]; noise, Vector = G['noise'], G['Vector']
+    nx, nz = max(2, round(s['size'][0] / cell)), max(2, round(s['size'][2] / cell)); step = lambda x: max(0.0, min(1.0, x)) ** 2 * (3 - 2 * max(0.0, min(1.0, x)))
+    def high(x, z):
+        u, v = (x - lo[0]) / s['size'][0], (z - lo[2]) / s['size'][2]; rim = step(min(u, 1 - u) * s['size'][0] / K['rimM']) * step(min(v, 1 - v) * s['size'][2] / K['rimM'])
+        wob = noise.noise(Vector((x * 2.1, 3.3, z * 2.1))) * K['foldWobble01']
+        h = K['base01'] + sum(f['rise01'] * step((((u if f['along'] == 'x' else v) - f['at01'] + wob) * f['side']) / K['foldSoft01'] + 0.5) for f in K['folds'])
+        h += K['wrinkle01'] * abs(noise.noise(Vector((x / K['wrinkleM'], 7.1, z / (K['wrinkleM'] * K['wrinkleLong'])))))
+        return lo[1] + K['edgeM'] + (H - K['edgeM']) * min(1.0, h) * rim
+    sheet(shape(part(s), slug(K['material'])), [[(lo[0] + s['size'][0] * i / nx, high(lo[0] + s['size'][0] * i / nx, lo[2] + s['size'][2] * j / nz), lo[2] + s['size'][2] * j / nz) for j in range(nz + 1)] for i in range(nx + 1)])
+    facts['bedroll'] = {'cells': [nx, nz]}
     return facts
 
 laid_stone = G['build']

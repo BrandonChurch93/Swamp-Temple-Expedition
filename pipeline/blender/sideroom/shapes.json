@@ -257,7 +257,7 @@
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds."
  },
  "things": {
-  "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
+  "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in. The skeleton is not built yet.",
   "slab": {
    "thing": "Raised slab",
    "material": "Wet wall block stone",
@@ -408,6 +408,74 @@
     "material": "Lantern tin"
    },
    "note": "Two standing cans (the far one with its lid bent up) and the tin mug with its handle, each at a share of the box's floor (x, z), with its radius and height in metres and the kit's surface name. The candle stub is not built: the look holds no wax."
+  },
+  "journal": {
+   "thing": "Journal on the raised slab",
+   "paper": "Stained paper",
+   "cover": "Journal leather",
+   "spineAlong": "z",
+   "turnDeg": 0,
+   "acrossM": 0.43,
+   "tallM": 0.33,
+   "coverM": 0.005,
+   "coverOutM": 0.008,
+   "cuts": 6,
+   "pageProfile": [
+    [
+     0.02,
+     0.3
+    ],
+    [
+     0.1,
+     0.62
+    ],
+    [
+     0.25,
+     0.8
+    ],
+    [
+     0.55,
+     0.74
+    ],
+    [
+     0.85,
+     0.62
+    ],
+    [
+     1.0,
+     0.55
+    ]
+   ],
+   "note": "The journal lying open on the slab: two blocks of pages that rise from the gutter and fall to the fore edge (pageProfile: share of half the width across, share of the box's height over the cover), on a cover that shows round them. spineAlong: the layout's box is 0.45 across (x) and 0.35 along z, and the inventory has it 'ESTIMATED 0.45 across both pages', so the spine lies along z and the pages open along x; S11 shows the spine pointing at the camera (the pages left and right of it): the two disagree, and the lead rules which holds. Not handed in: the look holds no surface for paper or for this leather."
+  },
+  "bedroll": {
+   "thing": "Bedroll",
+   "material": "Khaki canvas",
+   "cellM": 0.04,
+   "roughCellM": 0.1,
+   "rimM": 0.05,
+   "edgeM": 0.004,
+   "base01": 0.3,
+   "foldSoft01": 0.06,
+   "foldWobble01": 0.05,
+   "folds": [
+    {
+     "along": "x",
+     "at01": 0.42,
+     "side": -1,
+     "rise01": 0.28
+    },
+    {
+     "along": "z",
+     "at01": 0.55,
+     "side": 1,
+     "rise01": 0.2
+    }
+   ],
+   "wrinkle01": 0.2,
+   "wrinkleM": 0.09,
+   "wrinkleLong": 4,
+   "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas."
   }
  },
  "fullTier": "film",
