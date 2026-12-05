@@ -202,9 +202,13 @@ describe('the built things the hands hold', () => {
     }
     // Every row of the table is worn by a thing, and every sheet of the record is a row's.
     // (The hands' own row, the sheet of their skin, lies in the same table: ./rig.test.ts holds it.)
-    const ofThings = Object.keys(table.maps).filter((name) => name !== (record as unknown as { skinSheet?: { material: string } }).skinSheet?.material);
+    // A plain thing's own sheet (the stone disc's, the idol's) lies there as well, its row marked with the thing it is of: the test of the plain things below holds it.
+    const rows = table.maps as Record<string, { sizePx: number; of?: string }>;
+    const skin = (record as unknown as { skinSheet?: { material: string } }).skinSheet?.material;
+    const ofThings = Object.keys(rows).filter((name) => name !== skin && rows[name].of === undefined);
+    const ofPlain = Object.keys(rows).filter((name) => name !== skin && rows[name].of !== undefined);
     expect([...sheeted].sort()).toEqual(ofThings.sort());
-    expect(Object.keys(tools.sheets).sort()).toEqual(ofThings.map((name) => sheetsOf(table, name)?.colour).sort());
+    expect(Object.keys(tools.sheets).sort()).toEqual([...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour).sort());
     // What the look does with a name it does not know: no surface is made, and the name is said. So no file of the hands may wear one.
     const strange = `${[...worn][0]}-of-no-look`;
     expect(known).not.toContain(strange);
@@ -471,7 +475,27 @@ describe('the built things the hands hold', () => {
       expect([...new Set(primitivesOf(bytes).map((p) => p.material))]).toEqual(thingMaterials(tool.id));
       for (const material of thingMaterials(tool.id)) {
         expect(known, `${tool.id}: ${material}`).toContain(material);
-        expect(sheetsOf(table, material, path), `${tool.id}: ${material}`).toBeNull();
+        // A plain thing wears the look's own surface, or a colour sheet of its own (the lead's note n2940, point 5: the
+        // stone's pattern is the maker's, how dark it stands the look's). Its own, and no other thing's: the row stands
+        // under the file's own name and under the material's, marked with this thing; the sheet is a square picture of
+        // the size its row says, in the record; this file's faces lie inside its one square, and no other file of the
+        // table wears the material.
+        const own = sheetsOf(table, material, path);
+        if (own === null) continue;
+        expect(own.colour, `${tool.id}: ${material}`).not.toBeNull();
+        expect([own.normal, own.height, own.alpha], `${tool.id}: ${material}`).toEqual([null, null, false]);
+        expect(sheetsOf(table, material)?.colour, `${tool.id}: ${material}`).toBe(own.colour);
+        const row = (table.maps as Record<string, { sizePx: number; of?: string }>)[material];
+        expect(row.of, `${tool.id}: ${material}`).toBe(tool.id);
+        const picture = readFileSync(resolve(folder, own.colour as string));
+        expect([...picture.subarray(0, PNG.length)]).toEqual(PNG);
+        expect(pngSize(picture), `${tool.id}: ${material}`).toEqual([row.sizePx, row.sizePx]);
+        expect(Object.keys(tools.sheets), `${tool.id}: ${material}`).toContain(own.colour);
+        for (const part of primitivesOf(bytes).filter((p) => p.material === material)) {
+          expect(part.placesMin, `${tool.id}: ${material}`).not.toBeNull();
+          for (const v of [...(part.placesMin as number[]), ...(part.placesMax as number[])]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+        }
+        expect((table.parts as unknown as { thing: string; materials: string[] }[]).filter((part) => part.materials.includes(material)).map((part) => part.thing), `${tool.id}: ${material}`).toEqual([tool.id]);
       }
       const size = sizeOf(w.world, tool);
       const points = pointsOf(bytes);

@@ -1,3 +1,137 @@
+# The hands: report for the lead's note n2940
+
+Written 6:31 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol and the disc each wear a colour sheet of their own, made by script from their pictures' stones (the idol a dark grey-green crust with the jade's green through it, veins, stains and lichen; the disc a dark grey with a little olive, cracks, chips and pits); how dark each stands stays the look's row. The whole take is the same. The two reds the engine names are my tests as main has them, mended on this branch.
+
+## Point 4 of the note: the two reds
+
+- `tests/hands/emulator.test.mjs:245` and `tests/hands/reading.test.mjs:596` are my tests as main has them. On this branch both are mended since `0d7b2e41`, `52362531`, `3fac2f2b` and `682b2e24`, all in `b18f0e64`.
+- In a scratch tree, never committed: `b18f0e64` with the engine's `agent/core-state` `19c5cb44` merged in (clean; `engine.desktopHandFarM` 0.9): `tests/hands/emulator.test.mjs` green (53 s), `tests/hands/reading.test.mjs` green (223 s), `tests/scenes/hands-on-desk.test.ts` green (13 s), 6:03 to 6:08 AM MT. engine_builder was told at 6:08 AM MT, the lead at 6:09 AM MT.
+
+## Point 5 of the note: which stone
+
+- Found: neither the idol nor the disc had a colour sheet, so the look drew its own grain in the row's two colours and both read as one even tone. The look's rule is that a maker's colour sheet is the surface's own colour (the row's `sheetTint` times it).
+- Built: `pipeline/blender/hands/tools.py` on `agent/hands-bake` `ef344753` unwraps the idol and the disc each onto one square and bakes the wear layers of their swatches (`--things more --sheets <folder>`); a new layer key `vein` draws a thin line where the noise crosses the layer's value. `handin.py` puts each sheet beside its file and names it in `public/models/hands/models.json` under `mapsByFile` by the file's name and under `maps` by the material's, marked with the thing it is of.
+- Files: `public/models/hands/idol-stone-mottled-green.colour.png` (736,122 bytes) and `disc-stone-pitted-grey.colour.png` (470,808 bytes), 1,024 px square each; `idol.glb` 364,876 bytes and `disc.glb` 2,133,744 bytes, the same shapes with places for the sheet. Rows in `ASSETS.md`. No picture was generated.
+- Two views: the first sheets read pale cream with a net of thin lines (idol) and a mid grey with graphic cracks (disc); the second, kept, are darker with fewer, softer veins and with pale patches of lichen.
+- Tests: `src/hands/built.test.ts` now holds that a plain thing's sheet, where the table names one, is its own: under its file's name and its material's, marked with the thing, a square PNG of the size its row says, in the record, the file's faces inside the square, and no other file of the table wearing the material. Broken copy B61: the idol's row marked as the disc's turns it red. `tests/hands/sheets.test.mjs` reads the corners of both things on their sheets' drawn places.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves).
+- `src/hands` with `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts`: 14 files, 93 tests, green; tsc 0.
+
+## Point 5 of the note: the idol's tenth form
+
+- The two ears are round lumps on the crown, broad and low, in the place of flat plates (the cap's new key `round` in `pipeline/blender/hands/tools.json`; `agent/hands-bake` `de8150cd`); the back's three top rings stand lower than the head's top. `public/models/hands/idol.glb`: 381,644 bytes, 6,664 triangles, 0.2568 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap. Row in `ASSETS.md`.
+- Two views: the first ears stood as narrow knobs; the second, kept, are broader and lower. The dip at the neck does not show from the left quarter.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` 21 of 21, tsc 0.
+- A correction: the rows of 4:01 and 4:29 AM MT in `ASSETS.md` and the reports before name the ninth form 0.27 m high and 0.2867 m deep; by the file's bytes it is 0.2867 m high and 0.27 m deep.
+
+## Point 5 of the note: the idol's stone, darker, and its wear by its form
+
+- Written 7:01 AM MT, Dec 5, 2026, under the lead's note n2990 (the new limit 8:50 AM MT; n2940's list in its order).
+- The crust and the greens of the idol's sheet stand darker and cooler (`agent/hands-bake` `8a15ffdb`): the stone stood lighter and more yellow-green than T-D's dark blue-green jade.
+- A layer of wear may carry the new key `up` in `pipeline/blender/hands/tools.json` ([from, to, how much] of the face's upward share is added to the layer's noise; `tools.py`, `agent/hands-bake` `6fa370bc`): the pale grey crust lies more on the faces that look up, the brown stains more under the overhangs. The disc's layers carry no such key; its sheet and its file did not change a byte.
+- `public/models/hands/idol-stone-mottled-green.colour.png` 784,797 bytes; `idol.glb` 381,648 bytes, the same shape. Row in `ASSETS.md`.
+- Two views beside T-D: the darker stone alone; then the wear by form, kept: pale crust on the head's top, the shoulder and the knees, brown under the arm and at the foot.
+- A third view, kept (`agent/hands-bake` `1e707f91`; sheet 1,024 px, the shape the same): the brown a dull earth brown (it read orange-red in the heart's warm light), the crust's rims ragged, black mottling a centimetre or two across in the green, a fine grey grain over all of it. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## Point 5 of the note: the idol's eleventh form
+
+- Written 7:31 AM MT, Dec 5, 2026. The gap named beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh; the built arm fell straight down at the side and ran forward as a flat bar.
+- Built: the arm's path in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `7267fca4`): the elbow well forward and low, two points close together so that the corner stays sharp. `public/models/hands/idol.glb` 6,664 triangles, 0.2587 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap; its box in `src/hands/things.json` follows. Row in `ASSETS.md`.
+- One view beside T-D, kept: the arm comes down from the shoulder at a slant to an elbow on the thigh, and the forearm runs on across the knees.
+- A second view (7:40 AM MT; `agent/hands-bake` `8d0f2a82`), kept: the gap named beside T-D was that its limbs are cut planes with hard edges where the built ones read as rounded bars. The arm, the thigh and the shin are squarer in their sections (`square` 9, 16 sides). `idol.glb` 7,000 triangles, 384,056 bytes, 0.2606 m wide, 0.2882 m high, 0.27 m deep. Seen beside T-D: the upper arm and the legs show flat faces that meet at edges; the gain is small. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## Point 5 of the note: the disc's stone, its rim chipped
+
+- Written 7:19 AM MT, Dec 5, 2026. The gap named beside T-C: its rim chipped and broken where the built rim was a clean round.
+- Built: the table `chips` of the disc in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `8cce2676`): ten places between the lugs, drawn by rule from a seed, where the upper edge is broken down. The lugs stay whole; the outer wall under a break and the underside do not change; the disc fills its box as before.
+- `public/models/hands/disc.glb` and `disc-stone-pitted-grey.colour.png` (baked again on the new shape; the same swatch and layers). Row in `ASSETS.md`.
+- One view beside T-C, kept: from the eyes set up and back the rim's outline is broken in notches; from his own eyes one break shows at the rim's upper edge.
+- A second view, kept (`agent/hands-bake` `dba4ac8d`): each ripple ring broader and deeper (0.015 m), since T-C's bands are broad rolls between deep grooves; the grooves read darker from the eyes set up and back. Row in `ASSETS.md`.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
+## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
+
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a darker green stone with black mottling, pale grey crust with ragged rims on the head's top, the shoulder and the knees, pale flecks, a dull brown low at the back; the arm at a slant from the shoulder to an elbow on the thigh, the limbs with flat faces. Its three largest gaps: (1) the shape: the limbs are separate blocks set against one another where T-D's cut planes run into one another in one mass, its elbow a sharp point and its hand a flat block over the knee; the built view stands more front-on than T-D's side-on fold, and no root holds it; (2) the crust is laid on in a few large pale patches where T-D's is a thin grainy skin over most of the stone with the green through it in streaks; (3) the green is a clearer, lighter green than T-D's, and the dark veins hardly show.
+- `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields, its rim broken in notches. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) the carving is shallow beside T-C's: its bands are broad raised rolls with deep grooves and its lugs tall blocks, the built rings thin cuts and the lugs low; (3) the cracks read as drawn lines, not as breaks with depth, and no mud or moss lies on the stone.
+
+## Slips
+
+- An eleventh time the re-read after a cut came late (about 6:10 AM MT): four commands came before it (a read of a test, the edit of `src/hands/built.test.ts`, a read of `ASSETS.md`, one wait). Then all sixteen notes and the state's tail were read.
+- A twelfth time (about 6:54 AM MT): one command came before it (a helper script written under /tmp and one wait on the take's measure). Then all seventeen notes and the state's tail were read.
+- A thirteenth time (about 7:32 AM MT): one wait on the take's measure came before it. Then all seventeen notes, the engine's line of 6:58 AM MT and the state's tail were read.
+
+## Open
+
+- The idol: a sharper elbow, limbs that run into one another; wear that follows the form; a darker, bluer green.
+- The disc: the rim's chips; the orange of the lantern on it is the look's.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top).
+- The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
+- `tests/scenes/hands-on-desk.test.ts` is red on this branch alone until main holds the engine's 0.9.
+
+# The hands: report at the limit of the lead's note n2930
+
+Written 5:03 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol is folded as its picture has it (the lean, the folded arm, the shin tucked under, the head a rounded block) and wears the look's green stone; the disc wears the look's pitted grey stone; the whole take is the same. The four on the newest head is red by the one desktop test that waits on the engine's 0.9, and green in all else.
+
+## Branch and commits
+
+- `agent/hands` `32d4e0980c43348d6ea1ef3e61fd3b93ebf86b90`: the four alone, 4:31:38 to 5:02:40 AM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone. Build 0; 203 files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,788.03 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc 0. With `engine.desktopHandFarM` 0.9 in the tree, uncommitted and put back, that test green (9.21 s, 5:03 AM MT).
+- It holds, over `643c5852` (= `99ea395a`, which note n2930 point 3 puts into batch 38, and the report before, alone): `44c74ff0` (the idol's ninth form), `c56cf0f6` (the ninth form after its fifth view), `aa1d8c71` (a merge of `agent/look` `2535bb07`, which look_builder names green by its four, STATED: it brings the rows `idol-stone-mottled-green` and `disc-stone-pitted-grey`), `9f47f947` (the idol and the disc baked under those rows), and a merge of main `5d7d5179` (the kit's texts alone).
+- This head holds the look's `2535bb07` and can be laid only after it or with it. `c56cf0f6` is the last head of the hands without the look's.
+- `agent/hands-bake` `b4f25d37`: the two names in the table `materials` of `pipeline/blender/hands/tools.json`. Before it `ee092f74` and `c5442c57` (the ninth form's fifth and fourth views), `79d5349a`, `008ef242`, `ed6573e4` (its third, second and first).
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole` on `9f47f947`'s tree (4:29 AM MT): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte as before the ninth form, before the look's merge and before the two rows.
+
+## The idol (n2930, point 4)
+
+- `public/models/hands/idol.glb`: 6,184 triangles, 364,260 bytes, 0.2568 m wide, 0.27 m high, 0.2867 m deep, in the look's row `idol-stone-mottled-green`.
+- The ninth form, in five views beside T-D, nearly side-on and from the left quarter: the whole figure leans forward, its back one slope from the seat up and over to the head; the head a rounded block with a round chin, tipped, its two ears low lumps on the crown; the shoulders' hump behind the head; the upper arm one slope from the shoulder to an elbow over the thigh, the forearm flat along the thigh to the knee; the shin tucked back under the thigh to a wedge of a foot under the seat.
+- Gaps beside T-D: the ears are flat round plates against T-D's rounded lumps, and the head runs into the back with no dip of a neck; no wear, chips or roots, and the feet end in flat cuts; under the green row no film frame was drawn (below), so the mottling is unseen: at the rough tier the idol is one even pale green, lighter than T-D's dark jade.
+
+## The disc (n2700, point 1)
+
+- `public/models/hands/disc.glb`: 49,916 triangles, 2,134,360 bytes, the same shape, in the look's row `disc-stone-pitted-grey`.
+- Gaps beside T-C, from rough frames alone: the stone reads grey-green with soft blotches, not T-C's neutral dark grey with crisp cracks, chips and specks of moss; the riding lantern lights its face orange (the look's light); T-C's slab is seen thick, with bold square lugs, where the built one is 0.10 m thick by the ruling of n2620 and its lugs are low; from his own eyes the frame cuts the disc.
+
+## Frames under the look's head
+
+- With `agent/look` `2535bb07` merged, a frame of the world at the heart at the film tier, 2,720 by 1,530, took 149.6 s for the first on this machine (beside a take's measure), and the browser closed during the second; at the preview tier and that size twelve frames were not done in 240 s; at the rough tier, 1,280 by 720, a frame took 1.4 s. Before the merge the two film frames of the idol with their walk took about a minute together. So the looks under the two rows are rough frames, and the film looks in `out/look/` are those of the forms before the rows. Cause UNKNOWN to me; look_builder has the line.
+- Added 5:09 AM MT: with nothing else running, one film-tier frame at 1,280 by 720 (the preview format) came for each: the disc in 75 s, the idol in 185 s for the whole run of the tool. These two are now the looks `out/look/hands-idol-left-quarter-film.png` and `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`, replaced in place. Seen in them: the idol a mid yellow-green with faint darker clouding, far lighter and more even than T-D's dark jade with white flecks and rust; the disc grey-green with broad dark blotches and its rings lit orange, against T-C's neutral dark grey with crisp cracks. The third look, the disc from his own eyes, is still of before the rows.
+
+## Free disk
+
+- 3,480 MB at the start of the four, 3,478 MB at its end.
+
+## Open
+
+- The idol: its ears as lumps, a neck's dip, wear; a film frame under its green row. The disc: a film frame under its grey row beside T-C; the lantern's orange on its face.
+- The reach: the fingers shut from half to whole in the one tick he closes; at a plain thing the drawn hands go back to the device's place in that tick; in the desktop take at 0.90 the drawn hands end 0.218 and 0.353 m over the disc's top. Not touched under n2930.
+- The hook's form with the tall wire bail (n2610, point 6): not begun; it moves the lantern's ring and with it numbers the performer reads, so it needs a head and a four of its own. The cords of the hand and the wrist, the tone: not begun. The post's hook from scenes_near_builder's datum (not on main).
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+
+## Slips
+
+- A tenth late re-read: after the memory cut near 5:07 AM MT one wait on the film frames' command came before the notes were read again (5:08 AM MT). Nothing was changed in that step.
+- A ninth late re-read: after the memory cut near 3:51 AM MT one wait on the take's measure came before the notes were read again (3:53 AM MT). Nothing was changed in that step.
+- A word the rules forbid stood in a note of the bake's table for the minutes between writing and the check before the bake; it was changed before any commit.
+- Once a command of mine was refused by the machine's tool (two short waits in a row in the place of one check); I waited by one check after that. No turn was blocked.
+
 # The hands: report at the limit of the lead's note n2920
 
 Written 2:44 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.

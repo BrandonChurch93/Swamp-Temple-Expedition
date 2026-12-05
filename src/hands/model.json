@@ -232,12 +232,12 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 2134360,
-    "sha256": "dd2530c68b79d6ac5fce51dd5be894a256a7cd76667641c189e4b033cfe89b8a"
+    "bytes": 2146344,
+    "sha256": "888f687e1cc56b24c9a8cdf5c58a859af1eb97396310d03c7cf7f29bf39856d2"
    },
    "idol": {
-    "bytes": 364260,
-    "sha256": "56663595d452a426cde1087648d2d899a45a50f03463d209bf5c3c6daf22f90b"
+    "bytes": 384056,
+    "sha256": "883cbcdb5e231a8f5118306232ca626060edb0fa307ae2fb3eff4926d6d8e412"
    }
   },
   "sheets": {
@@ -268,11 +268,19 @@
    "rusted-tin.colour.png": {
     "bytes": 17378,
     "sha256": "2e91b9e108c5ead7951344161b2d645ba495086702e9e4feda59dcd32c5b28d2"
+   },
+   "disc-stone-pitted-grey.colour.png": {
+    "bytes": 476672,
+    "sha256": "5607c699b381158ac85edf704a1cccbe618fd79c0f0519557de70192121f7932"
+   },
+   "idol-stone-mottled-green.colour.png": {
+    "bytes": 1020483,
+    "sha256": "ea920d73f9f4998772de4eddb8c26f1e3e957b5947b755f216b75688ed100155"
    }
   },
   "table": {
-   "bytes": 6992,
-   "sha256": "1503662831ae4f3b4ec59208648fec2509b83d7ebfdb2b9a0130d582e7f2fcda",
+   "bytes": 8214,
+   "sha256": "2aa7033dc7000094809f79bead95e4b2836b7ac99d2193d49103c2eb53762c6e",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -472,20 +480,21 @@
      "bodyRadiusM": 0.2,
      "highM": 0.1,
      "faceM": 0.032,
-     "ringDeepM": 0.009,
+     "ringDeepM": 0.015,
      "pitDeepM": 0.02,
      "lugFromM": 0.152,
      "lugHighM": 0.018,
-     "lugHalfWideM": 0.032
+     "lugHalfWideM": 0.032,
+     "chips": 10
     },
-    "bytes": 2134360
+    "bytes": 2146344
    },
    "idol": {
-    "triangles": 6184,
+    "triangles": 7000,
     "boxM": [
-     0.2568,
+     0.2606,
      0.27,
-     0.2867
+     0.2882
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -497,25 +506,25 @@
       0.3
      ],
      "leastM": [
-      -0.128423,
+      -0.130288,
       -0.141,
       -0.14723
      ],
      "mostM": [
-      0.128423,
+      0.130288,
       0.129,
-      0.1395
+      0.141
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 364260
+    "bytes": 384056
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "b4f25d37",
+   "commit": "8d0f2a82",
    "things": [
     "beltHook",
     "postHook",
@@ -523,7 +532,7 @@
     "idol"
    ],
    "commands": [
-    "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>",
+    "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take> --sheets <take>",
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
    "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
