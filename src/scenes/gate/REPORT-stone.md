@@ -171,6 +171,22 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The tree's surface and the ground: an even red-brown trunk and bare paving, where the picture has grey bark under moss and vines, ferns, litter and mossed fallen carvings.
 - What I mend next: the roots round the idol as made roots in the place of the white box, by the method its row plans.
 
+## The heart: the roots round the idol, a first built pass (written 6:15 PM MT)
+
+- On the lead's note n2590, point 4a, and my own second gap of take 4 (the white box before the trunk).
+- What: one new made file, `public/models/heart/stone/roots-round-the-idol.glb` (3,936 triangles; in the smaller set 3,040), under the layout's own thing "Roots round the idol" and inside its box (MEASURED from the file: x -0.493 to 0.294, y -0.059 to 0.497, z -46.75 to -46.6): four roots that grip across the box (the layout's note names one gripping root 0.06 m thick and a thick root across the knees) and 15 hair roots from its top. It is drawn through `units.heart.build.stone` in the place of the thing's white stand-in, so it is gone when the state has the roots cut. Every other file of the stone is the same bytes (MEASURED). The set: 37 models, 124,379 triangles (smaller set 59,795).
+- Not made, and said so in the recipe and in ASSETS.md: the method of its row (`kit/03-METHOD.md`, The hands and the tools) plans short lengths that part at the cut and cut pieces that fall. This file is whole: it is there, then gone. The row reads `built` by script on my word (n2530, point 4) with that lack named; the row's method is unchanged.
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` (`tree.clasp`), `build_tree` of `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at a88bd218. No key of the config is added. Rows built 39 of 41.
+- The test changed, `src/scenes/heart/stone.test.ts`: the one that held every handed-in file drawn at every state now holds the file of a thing that the state has taken away (read from the state's own slot) not drawn, and that the route takes such a thing away at some state. Shown red once: 1 failed on a `draw.ts` that draws the cut roots' file at every state.
+- Locally: tsc 0; the heart, the escape, the landing, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 11 files, 163 passed.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 242.89 s to draw beside a running four, sha256 3ece9edb...8730 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-idol-roots-take1-a88bd218-left-beside-S12-right.png` (a copy). The still reads: STAND-IN in part (165 built models, 165 stand-in pieces).
+- Seen: the white box before the trunk is gone; thin red-brown roots cross there before a small white cube, which is the idol (the hands' thing, a stand-in, not drawn by my folder). Above the wall, the trunk and the foot of the frame are as in take 4.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The roots round the idol are thin lines of the trunk's own red-brown, and the idol behind them is a white cube: the picture has heavy grey roots that clasp a seated figure. The white sheet at the frame's foot (the waters) stands as it was.
+  3. The trunk and the ground: an even red-brown trunk and bare paving, where the picture has mossed grey bark, ferns and litter.
+- What I mend next: the hall's far end (take 41); then heavier roots of the tree at the altar's two ends.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
