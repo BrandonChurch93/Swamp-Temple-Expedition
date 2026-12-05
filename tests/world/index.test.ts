@@ -14,7 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -26,6 +26,8 @@ const facts = { config, layout, inventory: null, lookFile };
 const areas = areasOf(layout);
 // The places where less of the soft light from all round reaches a thing, as the page hands them to every surface.
 const soft = softPlacesOf(layout, look.surround.softLightByPlace);
+// The rooms that throw back their daylight by a number of their own, as the page hands them to every surface.
+const rooms = roomSoftOf(layout, look.inside.bounceTimesByArea);
 const middle = (a: { bounds: { min: readonly number[]; max: readonly number[] } }) => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2);
 const outsideArea = areas.find((a) => a.outside)!;
 const insideArea = areas.find((a) => !a.outside && areaAt(areas, middle(a))?.id === a.id)!;
@@ -344,7 +346,7 @@ describe('the tone of a built shape', () => {
     // The mesh without it: no define, no attribute, and the same text as a surface made with no word of a tone.
     expect(sb.fragmentShader).not.toContain('#define LOOK_TONE');
     expect(sb.vertexShader).not.toContain(TONE_ATTRIBUTE);
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', own));
     expect(sb.fragmentShader).toBe(plain.fragmentShader);
     expect(sb.vertexShader).toBe(plain.vertexShader);
     // Take the define away and the two fragment texts are one: the tone is that one line and nothing else.
@@ -732,7 +734,7 @@ describe('the tint and the field of a built shape', () => {
     // Both at once.
     expect(sb.fragmentShader).toContain('#define LOOK_FIELD\n#define LOOK_TINT\n');
     // The mesh without them: no define, no attribute, and the same text as a surface made with no word of either.
-    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'up', own));
+    const plain = compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', own));
     expect(sw.fragmentShader).toBe(plain.fragmentShader);
     expect(sw.vertexShader).toBe(plain.vertexShader);
     expect(sw.vertexShader).not.toContain(TINT_ATTRIBUTE);
@@ -837,5 +839,43 @@ describe('the wakes the look reads from a picture', () => {
     const hands = source.indexOf('outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));');
     expect(hands).toBeGreaterThan(0);
     expect(source.indexOf('outside.setTime(seconds);')).toBeGreaterThan(hands);
+  });
+});
+
+describe('the places where the sun\'s light comes round to a thing from the side', () => {
+  // The lead's note n3010 of Dec 5, 2026, point 5 (`surround.sideLightByPlace` of the look file, ./surfaces.ts).
+  const pass = { uLookWaterY: { value: 0 }, uLookSee: { value: 1 }, uLookOn: { value: 1 }, uLookPlain: { value: 0 } };
+  const compiled = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('are read by the page: a mesh of the surface a row names takes the row\'s light and shade, and a mesh of another surface is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const places = sidePlacesOf(layout, look.surround.sideLightByPlace);
+    expect(places.length).toBeGreaterThan(0);
+    const worn = places[0].surface;
+    const mine = places.filter((p) => p.surface === worn);
+    const other = surfaceNames(look).find((n) => !places.some((p) => p.surface === n))!;
+    const ownOther = new THREE.MeshStandardMaterial({ name: other });
+    const a = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ name: worn }));
+    const b = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), ownOther);
+    hook.dressModel(null, new THREE.Group().add(a, b));
+    const [sa, sb] = [compiled(a.material as THREE.MeshStandardMaterial), compiled(b.material as THREE.MeshStandardMaterial)];
+    expect(sa.fragmentShader).toContain(`#define LOOK_SIDE_PLACES ${mine.length}\n`);
+    expect(sa.fragmentShader.split(sideLines).length).toBe(2);
+    expect((a.material as THREE.MeshStandardMaterial).customProgramCacheKey()).toContain(`-side${mine.length}`);
+    expect((sa.uniforms.uSfSideLight.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(mine.map((p) => p.light));
+    expect((sa.uniforms.uSfSideTo.value as THREE.Vector3[]).map((v) => v.toArray())).toEqual(mine.map((p) => p.toLight));
+    expect(sa.uniforms.uSfSideShade.value).toEqual(mine.map((p) => p.shade01));
+    // All the groups are drawn until one is asked for alone: the light is on.
+    expect((sa.uniforms.uSfSideOn as { value: number }).value).toBe(1);
+    // The other surface: no word of a place, and the text of a surface made with no places at all.
+    expect(sb.fragmentShader).not.toContain('LOOK_SIDE_PLACES');
+    expect(Object.keys(sb.uniforms).filter((k) => k.startsWith('uSfSide'))).toEqual([]);
+    const plain = compiled(surfaceMaterial(other, look, { seed: config.seed, waterY: 0, pass, soft, rooms }, 'up', ownOther));
+    expect(sb.fragmentShader).toBe(plain.fragmentShader);
+    expect(sb.vertexShader).toBe(plain.vertexShader);
   });
 });

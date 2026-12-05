@@ -20,7 +20,7 @@ import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater } from './pool.ts';
 import { shoreFeet } from './shore.ts';
-import { softPlacesOf } from './surfaces.ts';
+import { roomSoftOf, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -237,7 +237,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, openings, lantern] = groups as string[];
   const inside = new InsideLook({ look, layout: facts.layout, openings });
-  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
+  const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
   // from its own floor up, with the outside's sun.
