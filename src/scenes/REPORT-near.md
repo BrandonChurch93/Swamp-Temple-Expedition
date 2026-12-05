@@ -2,6 +2,30 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the logs, the landing's posts, the crossing's rest (n2590 point 2)
+
+Written Dec 4, 2026, 5:55 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part (2a) lies in `src/scenes/logrun/REPORT-near.md`.
+
+MEASURED
+- 2a, the logs: take 4; the near log's side is less than half as bright as in take 2 (36, 27, 16 of 255 against 77, 47, 25, by code in the stills of the same view); ropes inside the layout's 0.05 m; thin dark spikes. See the log run's report.
+- 2b, the boat: not drawn. scenes_far_builder's `src/scenes/escape/made.ts` is not on `main` (`128c56ce`, read at 5:40 PM MT), and n2570 lays the drawing in when that commit is on `main`. No second boat is built; the landing's boat is still the grey slab. My question of 5:29 PM MT (wait, or take far's files from its head) has no answer when this is written.
+- 2c, the crossing's rest: the five old posts, the sunken plank on the path and the pale roots under the surface are built files now, in the place of their grey stand-ins (seven files; the roots 6,224 triangles and 431,128 bytes, every post 204 triangles). 14 of the crossing's 17 rows are built; the water, the bed and the fallen head stay. `src/scenes/crossing/models.test.ts` lets a surface of the look by its own name stand (the pale roots wear no sheet), as the landing's test does.
+- 2c, the landing: its seven posts are made again with moss in their points (takes 70 and 71 of the boardwalk's bake at `2e156378` on `agent/scenes-near-bake`). The mooring post's faces stand where they stood (same girth, same top; its signed volume is 0.2192 cubic metres as before), so `hands.build.postHookOutM` needs no new number. The landing's roots, the bow step and the water's edge are not begun.
+- Tests: `src/scenes tests/scenes tests/world`, 49 files, 500 passed; tsc clean; `npm run build` 0.
+
+The pair, unmarked: `out/work/near/mail/landing-test-S01-and-take-71-film.jpg` (view `landing.test`, tick 600, film tier, 1360 by 765; still sha256 `ce6998de…`).
+- Seen: the dock's posts stand as thick square red-brown timbers with clean faces; no moss shows on them; the boat is the pale flat slab; the lantern shows small to the left of the mooring post.
+- The three largest gaps: (1) the boat is a pale slab, where the picture has grey wet boards, a seat and a coiled rope; (2) the posts are clean, even and red-brown with sharp edges and flat tops, where the picture's are grey, mossy, split and worn, and the moss I gave them in takes 70 and 71 does not show (why is UNKNOWN); (3) no roots at the water's edge, no bow step, the water flat and dark with orange weed, no warm rays or haze (the last is the look's).
+- Mend next: far's boat in the slab's place; find why the posts' moss does not show and grey their wood; then the roots at the water's edge.
+
+The pair, unmarked: `out/work/near/mail/crossing-test-S03-and-take-71-film.jpg` (view `crossing.test`, film tier, 1360 by 765; still sha256 `a0403fad…`).
+- Seen: four square red-brown posts stand out of the water before the steps where grey boxes stood; the sunken plank and the pale roots do not show through the dark water.
+- The three largest gaps: (1) the posts are thick, square, even and red-brown, where the picture's are thin, grey, split and of uneven height; (2) the pale roots and the plank cannot be seen: the water is dark and closed, where the picture's is clear and brown with the roots and the plank bright under it; (3) the temple, the heads and the steps are grey stand-ins and there is no green weed on the water (not this folder's).
+- Mend next: thinner, grey, split old posts; then ask look_builder how clear the water over the path can be, so that the roots and the plank show.
+
+STATED
+- The four have not run on this head when this is written; the mail says what they gave.
+
 ## agent/scenes-near-logrun: the mooring post, the pale roots, the three logs (n2570 points 1 and 4, n2550)
 
 Written Dec 4, 2026, 4:54 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part lies in `src/scenes/logrun/REPORT-near.md`.

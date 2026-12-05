@@ -168,7 +168,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "b6e06a95",
+          "commit": "fe095b0c",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -188,7 +188,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "b6e06a95",
+          "commit": "fe095b0c",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -208,7 +208,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "b6e06a95",
+          "commit": "fe095b0c",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }

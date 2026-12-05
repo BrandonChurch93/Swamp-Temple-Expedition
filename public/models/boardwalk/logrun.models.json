@@ -83,23 +83,22 @@
    "piece": "log",
    "file": "logrun-spiked-log-1.log.glb",
    "materials": [
-    "broken-plank-wood",
-    "hanging-root-curtain",
-    "rusted-tin",
+    "cracked-grey-root-bark",
+    "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 3948,
-   "bytes": 284616
+   "triangles": 4476,
+   "bytes": 320940
   },
   {
    "part": "logrun.spiked-log-1",
    "piece": "ropes",
    "file": "logrun-spiked-log-1.ropes.glb",
    "materials": [
-    "hanging-root-curtain"
+    "cracked-grey-root-bark"
    ],
-   "triangles": 4752,
-   "bytes": 340604,
+   "triangles": 7128,
+   "bytes": 510100,
    "pivot": [
     0.0,
     3.2,
@@ -111,23 +110,22 @@
    "piece": "log",
    "file": "logrun-spiked-log-2.log.glb",
    "materials": [
-    "broken-plank-wood",
-    "hanging-root-curtain",
-    "rusted-tin",
+    "cracked-grey-root-bark",
+    "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 3948,
-   "bytes": 284612
+   "triangles": 4476,
+   "bytes": 320936
   },
   {
    "part": "logrun.spiked-log-2",
    "piece": "ropes",
    "file": "logrun-spiked-log-2.ropes.glb",
    "materials": [
-    "hanging-root-curtain"
+    "cracked-grey-root-bark"
    ],
-   "triangles": 5136,
-   "bytes": 367992,
+   "triangles": 7704,
+   "bytes": 551188,
    "pivot": [
     0.0,
     3.2,
@@ -139,23 +137,22 @@
    "piece": "log",
    "file": "logrun-spiked-log-3.log.glb",
    "materials": [
-    "broken-plank-wood",
-    "hanging-root-curtain",
-    "rusted-tin",
+    "cracked-grey-root-bark",
+    "lantern-tin",
     "swamp-trunk-bark"
    ],
-   "triangles": 3948,
-   "bytes": 284612
+   "triangles": 4476,
+   "bytes": 320936
   },
   {
    "part": "logrun.spiked-log-3",
    "piece": "ropes",
    "file": "logrun-spiked-log-3.ropes.glb",
    "materials": [
-    "hanging-root-curtain"
+    "cracked-grey-root-bark"
    ],
-   "triangles": 4416,
-   "bytes": 316636,
+   "triangles": 6624,
+   "bytes": 474144,
    "pivot": [
     0.0,
     3.2,

@@ -4323,6 +4323,27 @@
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
    }
+  },
+  "logrun-spiked-log-1.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "logrun-spiked-log-2.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
+  },
+  "logrun-spiked-log-3.log.glb": {
+   "swamp-trunk-bark": {
+    "colour": "swamp-trunk-bark-grey.colour.png",
+    "normal": "swamp-trunk-bark.normal.png",
+    "height": "swamp-trunk-bark.height.png"
+   }
   }
  }
 }

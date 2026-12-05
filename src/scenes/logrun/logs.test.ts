@@ -1,6 +1,7 @@
 // The log run's made logs (the lead's note n2550 of Dec 4, 2026, 4:07 PM MT, point 5): the three spiked logs with
 // their ropes as files of the bake, each in the place of its grey stand-in, posed by the walk's state as the
 // stand-in is. Each check here finds a broken copy of what it holds.
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { BuiltModel, DrawList } from '../../core/draw.ts';
@@ -10,7 +11,8 @@ import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { buildOf } from '../area.ts';
-import { modelsFolder } from '../boardwalk/models.ts';
+import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
+import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
 import { areaOf, withSink } from './blockout.ts';
 import { drawing, stone } from './draw.ts';
 import { logFaults, logRows, logsOfTable, PIECES, pivotOf, ropesPose, turn, type LogRow, type LogState } from './logs.ts';
@@ -154,5 +156,32 @@ describe('the log run\'s made logs', () => {
       expect(ropeFaults({ min: ropes.min.map((v, k) => (k === 0 ? v + log.solid.size![0] : v)), max: ropes.max.map((v, k) => (k === 0 ? v + log.solid.size![0] : v)) })).not.toEqual([]);
       expect(ropeFaults({ min: ropes.min, max: [ropes.max[0], pivot[1] - 0.1, ropes.max[2]] })).not.toEqual([]);
     });
+  });
+
+  it('wears on each log a colour sheet of its own for its bark, with the folder\'s own relief; a copy with a log\'s row lost wears the folder\'s colour again and is found', () => {
+    // The lead's note n2590 (Dec 4, 2026, 5:14 PM MT), point 2a: "the logs are bright orange ... Bring the logs to the
+    // picture's dark wet wood". The folder's bark sheet is the swamp's red-brown; the logs' files wear the grey one the
+    // folder holds, named under each file's own name in the folder's table (`mapsByFile`, src/world/maps.ts).
+    const json = <T>(path: string): T => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
+    const units = json<{ units: Record<string, { build?: { models?: string } } | string> }>('config/showcase.json').units;
+    const beside = Object.values(units).flatMap((unit) => (typeof unit === 'object' && unit.build?.models && modelsFolder(unit.build.models) === modelsFolder(tablePath) && Object.keys(json<ModelTable>(unit.build.models).maps ?? {}).length > 0 ? [unit.build.models] : []));
+    expect(beside.length).toBe(1);
+    const folder = json<ModelTable & { [MAPS_BY_FILE]?: Record<string, Record<string, unknown>> }>(beside[0]);
+    /** The files of the logs whose bark wears the folder's own colour, or a sheet that is not in the folder, or another relief than the folder's. */
+    const faults = (table: typeof folder): string[] => logRows.filter((row) => row.piece === PIECES.log).flatMap((row) => row.materials.filter((material) => sheetsOf(table, material) !== null).flatMap((material) => {
+      const own = sheetsOf(table, material, row.file); const common = sheetsOf(table, material);
+      if (own === null || own.colour === null || own.colour === common?.colour) return [`${row.file}: ${material} wears the folder's own colour`];
+      if (!existsSync(pathOf(own.colour))) return [`${row.file}: the colour sheet ${own.colour} is not in the folder`];
+      return own.normal === common?.normal && own.height === common?.height ? [] : [`${row.file}: the relief of ${material} is not the folder's own`];
+    }));
+    const barked = logRows.filter((row) => row.piece === PIECES.log && row.materials.some((material) => sheetsOf(folder, material) !== null));
+    expect(barked.length).toBe(logs.length);
+    expect(faults(folder)).toEqual([]);
+    // The broken copies: one log's row lost; a sheet that is not there.
+    const lost = JSON.parse(JSON.stringify(folder)) as typeof folder; delete lost[MAPS_BY_FILE]![barked[0].file];
+    expect(faults(lost).length).toBe(1);
+    const missing = JSON.parse(JSON.stringify(folder)) as typeof folder;
+    for (const row of Object.values(missing[MAPS_BY_FILE]![barked[0].file])) (row as { colour: string }).colour = 'no-sheet-of-the-folder.colour.png';
+    expect(faults(missing).length).toBe(1);
   });
 });
