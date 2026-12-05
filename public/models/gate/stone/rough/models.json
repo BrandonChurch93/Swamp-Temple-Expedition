@@ -2166,9 +2166,9 @@
    "materials": [
     "gate-front-stone"
    ],
-   "triangles": 544,
-   "bytes": 42284,
-   "sha256": "30db5f97f9ad271122e73858c0c50fd62a64495b58fd1421e18891bdc9138cd8"
+   "triangles": 952,
+   "bytes": 72780,
+   "sha256": "02e824cb6f3fda057bfeaeeab154eb6cf6cffb82d11f41b2bc8037e6a1d6a4db"
   },
   {
    "part": "gate.temple-front-base-tier-left",
@@ -2283,7 +2283,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 134610,
+ "triangles": 135018,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2352,13 +2352,13 @@
    ],
    "min": [
     -1.5,
-    2.3,
+    0.0,
     -0.52
    ],
    "max": [
     1.5,
     3.0,
-    -0.333
+    -0.3322
    ]
   }
  ],
@@ -2524,17 +2524,45 @@
    "fullCylinderM3": 1.5928
   },
   "doorCorners": {
-   "corners": 2,
-   "stones": 4,
+   "corners": 4,
+   "stones": 7,
    "frontZ": -0.32,
    "backZ": -0.52,
    "made": [
     "upper left",
-    "upper right"
-   ],
-   "notMade": [
+    "upper right",
     "lower left",
     "lower right"
+   ],
+   "notMade": [],
+   "lower": [
+    {
+     "side": "left",
+     "fromX": -1.17,
+     "toX": -1.5,
+     "topM": [
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "side": "right",
+     "fromX": 0.35,
+     "toX": 1.15,
+     "topM": [
+      0.167,
+      0.782
+     ]
+    },
+    {
+     "side": "right",
+     "fromX": 1.17,
+     "toX": 1.5,
+     "topM": [
+      0.8,
+      0.8
+     ]
+    }
    ]
   }
  }
