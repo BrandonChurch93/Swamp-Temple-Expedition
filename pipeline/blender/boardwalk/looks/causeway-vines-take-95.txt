@@ -1,0 +1,18 @@
+The causeway's thick vines, take 95 (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, point d).
+
+Changed against take 94 (shapes.json, the vines' leaves): count 28 to 20, massOf 0.6 to 0.5, and a new span
+underM [0.3, 2.6]: each leaf mass has a floor of its own (build.py: floor0 and underM), so no two masses end at one
+height. No solid moved, none added; no cut file (n2690).
+
+MEASURED (the bake's own line, run about 3:55 PM MT): 20 masses, the lowest 4.549 m and the highest 7.473 m over the
+paving, the solid's top 3.5 m over it; 35,746 triangles of sprigs, 6,400 of masses.
+
+Seen in the two pairs at the film tier, each beside its approved picture, unmarked:
+- causeway-test-S04-and-take-95-...: take 94's two slabs with one straight under-edge are gone from the frame; a thin,
+  broken line of leaves stands at the frame's top and the two great heads are free of leaves. The picture has no
+  leaves here at all, its vines are few and thick; ours are many and thin (the stems are not this point).
+- boardwalk-look-LOOK-and-take-95-...: the round clumps that sat on the two great heads in take 94 are gone; the
+  leaves stand over the heads as a broken dark band. From this far the masses of both sides read as one band, so the
+  middle is less open here than in the causeway's view. The picture's middle is open to the temple's tree.
+
+Not done: the look from the deck's edge to the causeway's right fallen head (the still tool draws named views only).

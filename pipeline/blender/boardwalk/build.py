@@ -1522,8 +1522,15 @@ def way_vines(s, part, rng):
         csh = shape(part, Lv['material']); lsh = shape(part, SH['curtain']['leafMaterial']); V2, F2 = ico(Lv.get('massSteps', 2)); r = rng_for(f"{part}:way-vine:leaves"); lp, _lr = limb; floor = top + Lv['clearM']; low = 1e9; hi_ = -1e9
         Sl = Lv.get('shell'); rs = rng_for(f"{part}:way-vine:shell")
         over = [p_ for p_ in lp if abs((p_ - c).dot(ax)) <= w / 2 + Lv['pastWayM']]; keep = lambda q_: min(v_[1] for v_ in q_) > top + Lv['sprigClearM']
+        floor0 = floor
         for i in range(Lv['count']):
             a = over[r.randrange(len(over))]; R = r.uniform(*Lv['radiusM']); k = r.random() * 100
+            # Take 95 (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, point d: "thin the vines' leaf masses, break their under-edge, lift them off the two
+            # great heads, the middle open"): underM: each mass has a floor of its own, the masses' floor raised by a height drawn from this span (a source of
+            # its own, so that the masses stand where they stood along the limb). With one floor for all, the masses that the open way pushed down and aside
+            # lay on it side by side: two slabs with one straight under-edge, low on the heads at the way's two sides. All that follows reads `floor` as this
+            # mass's own.
+            floor = floor0 + (rng_for(f"{part}:way-vine:under:{i}").uniform(*Lv['underM']) if Lv.get('underM') else 0.0)
             m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = max(a.y + r.uniform(*Lv['aboutLimbM']), floor + R * Lv['squash'] * Lv.get('liftedBy', 0.0)); out = []
             # Take 92 (the lead's note n3030, point 4, the boardwalk's canopy; the pair LOOK beside the frame of take 91: the leaves are one flat roof that
             # stands before the temple's top and its roof tree): openOverWay: a mass whose middle lies within withinM of the way's middle line reaches no
