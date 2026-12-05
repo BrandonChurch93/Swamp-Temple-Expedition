@@ -1,6 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:27 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:34 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:34 AM MT, Dec 5: slip 108; what the alligator's eye wears on the page (read, nothing run)
+
+**Slip 108.** After a second cut of memory at about 9:27 AM MT I again went on before the reread: the text of entry 42 written, committed and pushed (`5d57189d`, text alone), a line in my state file, two of my own alligator pairs opened, reads of the bake's numbers for the alligator's eye. No Blender, no edit or run in the tree the four run in, no mail. Reread done 9:29 AM MT.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT; their ends follow in the next entry. Nothing ran beside them; this entry is text.
+
+**Point 4c of n3010, read from the files (STATED until the takes are drawn).**
+- The body on the rig is written with one material, `alligator-hide` (the build's flag `--materials one`). So the ball of the eye wears the hide's sheet times its tone (0.35 on the ball, 0.06 on the slit), and on the page the look's lift of the hide's sheet with it. That is why the eye reads pale. I chose one material on Dec 3, 2026, 3:18 PM MT, when `config/look.json` knew `alligator-hide` alone and its drawer refused an unknown name. The look's table has since gained `alligator-eye` (a dark wet ball) and `alligator-teeth`: a body of three materials would reach them. Not taken in this limit: my lay script, my record and my tests hold one material; it is named to the lead as the step after this one.
+- Beside T-F (my own pair of the two eyes, opened 9:31 AM MT): the sheet has a round dark brown eye with a thin tan rim under a heavy brow, in a hide that is near black down to the lip; mine has a long pale almond in a mid grey hide with pale creases.
+- First tries, written and not yet run (the bake branch, after the four): the ball rounder (1.15 long for 1 tall, 1.5 before) and dark (tone 0.12), the slit darker; the dark of the back reaching further down the flank and the head's sides, the pale kept to the low rows.
 
 ## 9:27 AM MT, Dec 5: the spider's takes 5, 6 and 7 on the rig, one at a time; its file under 10,000,000 bytes with every hair kept; slip 107
 
