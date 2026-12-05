@@ -249,3 +249,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `pipeline/blender/roots/build.py`, `build_clasp_roots`: a root may carry `knots` (`amp01`, `scaleM`): its thickness swells and narrows by that share of itself over that length along its way; without the key a root is made as before (the gate's and the hall's files keep their bytes). Shapes (`claspRoots`, with the `take5Note`): `knots` {"amp01": 0.5, "scaleM": 0.24}, `strands` {"minRadiusM": 0.035, "count": [2, 2], "from01": [0.62, 0.85], "partOverM": 0.35, "spreadM": 0.17, "windScaleM": 0.45, "radius01": 0.6, "over01": 0.7, "groundM": [0.5, 1.5], "tip01": 0.25}; on `agent/scenes-far-bake` at `a0c4e698`.
 - `roots-that-clasp-the-pier-at-the-near-right.glb`: 6,784 triangles (the smaller set 1,272); 3 roots, 6 strands, 8 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, first flutes (Dec 5, 2026, 1:50 AM MT)
+
+- `pipeline/blender/roots/build.py`, `block`: a solid's stones may carry `flute` (from `flutes` in the solid's row of `stone.faces`: `count`, `deepM`, `marginM`, `groove01`, `moss01`, `shut01`, `leastM`): upright grooves in the four upright faces, counted from the solid's own middle; a point stands at each break of a groove's shape; without the key a stone is made as before (the gate's and the hall's files keep their bytes). Shapes: `flutes` {"count": 4, "deepM": 0.06, "marginM": 0.09, "groove01": [0.55, 0.9], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012}; on `agent/scenes-far-bake` at `e72ddd73`.
+- `fluted-pier-near-left.glb`: 5,946 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.

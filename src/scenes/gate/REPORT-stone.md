@@ -826,6 +826,17 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-VINES4: one still shows this take and the growth's take 8; it is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
 - Nothing here is judged.
 
+## The heart: the fluted pier at the near left, first flutes (n2810, point 1; after the pair of the pier's roots, take 5, beside S12; Dec 5, 2026, 1:50 AM MT)
+
+- Why: in S12 the pier at the left has deep upright grooves between flat bands, running on from course to course. Ours was a plain pier of courses without one groove (762 triangles), so the row's name said more than the file held.
+- What changed, MEASURED: `block` in `pipeline/blender/roots/build.py` reads an optional `flute` for a solid's stones (from `flutes` in the solid's row of `stone.faces` in `pipeline/blender/heart/stone-shapes.json`: count 4, deepM 0.06, marginM 0.09, groove01 [0.55, 0.9], moss01 0.5, shut01 0.9, leastM 0.012): four grooves down each of the four upright faces, counted from the solid's own middle so that they run on over the joints; green and shade gather in them. Bake `e72ddd73` on `agent/scenes-far-bake`.
+- MEASURED: `fluted-pier-near-left.glb` 5,946 triangles (762 before), 232,220 bytes, sha256 `ac0504f3c68f3d3095fe5f20a705b9a4dd03865af3f7809544cce637cf40f350`; the smaller set 4,842, 193,336 bytes. The heart's full set 349,798 triangles (344,614 before), the smaller 152,720 (148,160). Two bakes one after another gave the same bytes for all 84 files of both sets; against the handed-in set only the pier's file and the tables differ. With this script the gate's 42 files and the hall's 110 files of both sets came out with the bytes that are handed in (the held door apart, which is not handed in).
+- MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68). The test that holds each stone inside its solid of the layout (by `proudM`) is among them.
+- The row's word is as it was; it names the bake's commit now.
+- The pier lies behind the passage's wall in `heart.test` (it is not in that frame), so its pair is the file alone beside S12.
+- PAIR-PENDING-FLUTES: the file alone is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
+- STATED: nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -871,3 +882,6 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 94: a line of my memory file written at 1:04 AM MT, Dec 5, first carried "1:06 AM", a guessed time, though the clock had answered 1:04 AM in the call before. Mended in the next call. No other file carried it.
 - 95: the report's section on the gate's take 6 and the recipe's line of take 6 said "a `taut` without `sag01` is made as in take 5". I wrote it without measuring it, and by the code as it stood it was not so (the bow's line stood before the choice between slant, edge, tread and face). Found at 1:36 AM MT, Dec 5, on reading the script for take 8; mended in bake `de8225a0`; no handed-in file rested on it.
 - 96: after the memory cut of about 1:36 AM MT, Dec 5, seven calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the gate's tests on triangles and the hall's knot shapes read; the stout roots' loop of the script read; take 8 written into the script and the gate's shapes on the bake branch; its bakes started; the hand-in script of take 6 read and that of take 8 written; a wait on the bakes. Then all of them were read whole (by 1:39 AM MT).
+- 97: after the memory cut of about 1:43 AM MT, Dec 5, three calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the bakes of the hung vines' take 4 compared and the vines' file checked by code; the bake commit `80a59954`, the hand-in and the gate's tests; the report's section of take 4, the commit `5bbd9d98` and the pushes of both branches. Then all of them were read whole (by 1:45 AM MT).
+- 98: after the memory cut of about 1:48 AM MT, Dec 5, six calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: an older bake script read; the bakes of the fluted pier started (the heart twice, the gate, the hall) and their ends read; the look script and an older hand-in script read; the pier's hand-in script written; the bakes compared; the bake commit `e72ddd73`. Then all of them were read whole (by 1:50 AM MT).
+- 99: the line of slip 98 first carried "by 1:51 AM MT", a time I wrote without the clock; the clock had answered 1:50 AM MT when the reading ended. Mended in the next call; no other file carried it.
