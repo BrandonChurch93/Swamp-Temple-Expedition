@@ -2135,9 +2135,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 37407,
-   "bytes": 1679876,
-   "sha256": "c0c6c947e5a914d966cf04b9796ec566bb6fe7a39aba2d4497c2ecfb492dfa0a"
+   "triangles": 49542,
+   "bytes": 2169784,
+   "sha256": "6a2345fd9805c1d69e38a783d66c17e1797791860c90add2a60db68eea622dca"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2263,7 +2263,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 195048,
+ "triangles": 207183,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2313,13 +2313,13 @@
    ],
    "min": [
     -5.5302,
-    -0.0132,
-    -2.7075
+    -0.0275,
+    -2.6931
    ],
    "max": [
-    5.4143,
-    5.6727,
-    2.8971
+    5.4992,
+    5.7249,
+    2.8972
    ]
   }
  ],
@@ -2448,11 +2448,11 @@
   ],
   "wallGrowth": {
    "walls": 9,
-   "roots": 38,
-   "pads": 397,
-   "longestM": 4.75,
-   "forks": 22,
-   "runOn": 12,
+   "roots": 53,
+   "pads": 398,
+   "longestM": 4.7,
+   "forks": 29,
+   "runOn": 13,
    "stout": 7,
    "stoutLongestM": 7.43,
    "stoutEnds": 17
