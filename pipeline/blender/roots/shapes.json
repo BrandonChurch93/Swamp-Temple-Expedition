@@ -1370,9 +1370,7 @@
       0.25
      ],
      "stepM": 0.06,
-     "tip01": 0.5,
-     "proud01": 0.6,
-     "tuckPower": 3.0,
+     "tip01": 0.2,
      "reach01": 0.35,
      "bendM": 0.06,
      "bendScaleM": 0.3,
@@ -1382,9 +1380,10 @@
       "pillar",
       "prop",
       "void"
-     ]
+     ],
+     "clearM": 0.003
     },
-    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying on the stones (clearM off the face; no part of the dressing reaches into its wall, which the page's test holds) and thinning to tip01 of its radius, bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
    },
    {
     "name": "Roots that grip the stones of the left wall, beyond the web sheets",
@@ -1433,9 +1432,7 @@
       0.25
      ],
      "stepM": 0.06,
-     "tip01": 0.5,
-     "proud01": 0.6,
-     "tuckPower": 3.0,
+     "tip01": 0.2,
      "reach01": 0.35,
      "bendM": 0.06,
      "bendScaleM": 0.3,
@@ -1445,9 +1442,10 @@
       "pillar",
       "prop",
       "void"
-     ]
+     ],
+     "clearM": 0.003
     },
-    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying on the stones (clearM off the face; no part of the dressing reaches into its wall, which the page's test holds) and thinning to tip01 of its radius, bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
    },
    {
     "name": "Roots that grip the stones of the right wall",
@@ -1496,9 +1494,7 @@
       0.25
      ],
      "stepM": 0.06,
-     "tip01": 0.5,
-     "proud01": 0.6,
-     "tuckPower": 3.0,
+     "tip01": 0.2,
      "reach01": 0.35,
      "bendM": 0.06,
      "bendScaleM": 0.3,
@@ -1508,9 +1504,10 @@
       "pillar",
       "prop",
       "void"
-     ]
+     ],
+     "clearM": 0.003
     },
-    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying on the stones (clearM off the face; no part of the dressing reaches into its wall, which the page's test holds) and thinning to tip01 of its radius, bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
    }
   ],
   "companions": [

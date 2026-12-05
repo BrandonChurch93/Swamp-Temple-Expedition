@@ -486,13 +486,13 @@ def build_wall_strands():
         P = G.get('grip'); rng_g = rng_for('strands:' + G['name'] + ':grip')                                       # a group whose thick roots grip the wall's stones (take 43)
         keep_off = [box_of(o) for o in AREA['solids'] if o is not s and o['kind'] in P['keepOffKinds']] if P else []
         def fingers(pts, radii, m, foot):
-            """Fingers off a thick root along the wall's face, to one side or the other, each lying on the stones and tucked into the wall at its tip; none into a thing the shapes say to keep off."""
+            """Fingers off a thick root along the wall's face, to one side or the other, each lying on the stones and thinning to a point; none into the wall, none into a thing the shapes say to keep off."""
             g = P['keepOffM']; y = top - rng_g.uniform(*P['everyM'])
             while y > foot + P['overFloorM']:
                 i = min(m, max(0, round((top - y) / (top - foot) * m))); q = pts[i]; side = rng_g.choice((-1, 1)); L = rng_g.uniform(*P['lengthM']); rf = radii[i] * rng_g.uniform(*P['radius01']); drop = rng_g.uniform(*P['dropM']); sv = rng_g.uniform(0, 1000)
                 k = max(3, round(L / P['stepM'])); fp, fr = [], []
                 for j in range(k + 1):
-                    t = j / k; r = rf * lerp(1.0, P['tip01'], t); lie = face + inward * r * (P['proud01'] - (1 + P['proud01']) * t ** P['tuckPower'])
+                    t = j / k; r = rf * lerp(1.0, P['tip01'], t); lie = face + inward * (r + P['clearM'])
                     fp.append([lerp(q[0], lie, min(1.0, t / P['reach01'])), q[1] - drop * t * t + noise.noise(Vector((sv, t * L / P['bendScaleM'], 3.3))) * P['bendM'] * t, q[2] + side * L * t]); fr.append(r)
                 if lo[2] + g < fp[-1][2] < hi[2] - g and not any(b0[0] - g < f[0] < b1[0] + g and b0[1] - g < f[1] < b1[1] + g and b0[2] - g < f[2] < b1[2] + g for f in fp for b0, b1 in keep_off):
                     tube(sh, fp, fr, max(4, sides_for(max(fr))), SH['roots']['tileM']); facts['fingers'] = facts.get('fingers', 0) + 1
