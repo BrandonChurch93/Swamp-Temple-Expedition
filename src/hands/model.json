@@ -232,8 +232,8 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 1249288,
-    "sha256": "164c35af02a6598e1f30cbd26094f90832d2bdec12cb53706458e4927ca52401"
+    "bytes": 1440080,
+    "sha256": "f3c1aa99b34e86db80d13b31d20e3fcf6289d456768fb5bceab46c135a59380f"
    }
   },
   "sheets": {
@@ -268,7 +268,7 @@
   },
   "table": {
    "bytes": 6741,
-   "sha256": "0e246de5187322641ae47d10abfd8bca354d8ff211b9deccfb8e33a60a136e59",
+   "sha256": "f68e28b5d89b36cee06ec81b4d4523650b8c5243c8cbc7e5ff59f7cadb44c0bc",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -453,9 +453,9 @@
    "disc": {
     "triangles": 33276,
     "boxM": [
-     0.85,
-     0.85,
-     0.12
+     0.4,
+     0.4,
+     0.1
     ],
     "materials": [
      "ripple-ring-carved-stone"
@@ -464,19 +464,19 @@
      "lugs": 4,
      "pits": 4,
      "rings": 4,
-     "radiusM": 0.425,
-     "bodyRadiusM": 0.39525,
-     "highM": 0.12,
-     "faceM": 0.036,
-     "ringDeepM": 0.0108,
-     "pitDeepM": 0.0192
+     "radiusM": 0.2,
+     "bodyRadiusM": 0.186,
+     "highM": 0.1,
+     "faceM": 0.03,
+     "ringDeepM": 0.009,
+     "pitDeepM": 0.016
     },
-    "bytes": 1249288
+    "bytes": 1440080
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "9f22c759",
+   "commit": "d9e77756",
    "things": [
     "beltHook",
     "postHook",
@@ -486,7 +486,7 @@
     "<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>",
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
-   "note": "The things named here (the two hooks, the stone disc) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
+   "note": "The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above."
   }
  }
 }

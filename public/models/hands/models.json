@@ -84,7 +84,7 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 33276,
-   "bytes": 1249288
+   "bytes": 1440080
   }
  ],
  "maps": {
@@ -184,24 +184,6 @@
   }
  },
  "mapsByFile": {
-  "belt-hook.glb": {
-   "sheath-leather": {
-    "of": "beltHook"
-   },
-   "tool-brass": {
-    "of": "beltHook"
-   }
-  },
-  "post-hook.glb": {
-   "rusted-tin": {
-    "of": "postHook"
-   }
-  },
-  "disc.glb": {
-   "ripple-ring-carved-stone": {
-    "of": "disc"
-   }
-  },
   "hand-right.rough.glb": {
    "walker-skin": {
     "colour": "walker-skin.colour.rough.png",
@@ -224,6 +206,24 @@
      "height": 617739
     },
     "of": "hand"
+   }
+  },
+  "belt-hook.glb": {
+   "sheath-leather": {
+    "of": "beltHook"
+   },
+   "tool-brass": {
+    "of": "beltHook"
+   }
+  },
+  "post-hook.glb": {
+   "rusted-tin": {
+    "of": "postHook"
+   }
+  },
+  "disc.glb": {
+   "ripple-ring-carved-stone": {
+    "of": "disc"
    }
   }
  }

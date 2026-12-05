@@ -5,13 +5,14 @@
 // The rows of ./parts.json say which is which: built by script, or staging in code (addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
 import { beltHookModel, bladeModel, hasFile, lightModel, plainModel, postHookModel, sheathModel } from './built.ts';
-import { HANDS, HAND_NAMES } from './numbers.ts';
+import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';
 import { isRound, kindOf, postHook, sizeOf } from './places.ts';
 import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
 import type { ToolPlace } from '../walk/types.ts';
-import type { HandsSlot } from './slot.ts';
+import { handsHolding, type HandsSlot } from './slot.ts';
+import { facing, quatTimes, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
@@ -19,6 +20,27 @@ const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => (
 });
 
 /** The part id of a thing of the hands, of a hand, or of a riding place: the same strings ./parts.json lists. */
+/**
+ * A TRIAL (the lead's note n2610 of Dec 4, 2026, point 3; the head agent/hands-disc-trial alone): where a plain
+ * thing carried in two hands is drawn while `hands.build.discTrial` stands in the config. It lies on
+ * the two hands, its middle the key's metres before them, lifted by half its trial height and half a hand's
+ * thickness, its far edge tipped up toward the eyes by the key's degrees about the line of the hands. Drawn so only: the state's pose, the layout's size and the gate's fitting are untouched,
+ * and the hands' places stay the performer's.
+ */
+function trialPose(world: World, slot: HandsSlot, id: string, place: ToolPlace, pose: Pose): Pose | null {
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { discTrial?: { breadthM: number; highM: number; tipDeg: number; beforeHandsM: number } };
+  if (!n.discTrial || place !== 'hand' || handsHolding(slot, id).length < 2) return null;
+  const tip = (n.discTrial.tipDeg * Math.PI) / 180;
+  // The disc lies on the hands, its middle the key's metres before them.
+  const out = n.discTrial.beforeHandsM;
+  const [fx, fz] = facing(yawOf(pose.q));
+  const up = n.discTrial.highM / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
+  return {
+    p: [pose.p[0] + fx * Math.cos(tip) * out, pose.p[1] + up, pose.p[2] + fz * Math.cos(tip) * out],
+    q: quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]),
+  };
+}
+
 export const partOf = (name: string): string => `${HANDS}.${name}`;
 
 /**
@@ -73,7 +95,7 @@ export const drawing: HandsDrawing = {
       const part = partOf(tool.id);
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
-      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, thing.pose));
+      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, trialPose(world, slot, tool.id, thing.place, thing.pose) ?? thing.pose));
       else if (isRound(world, tool)) {
         list.push({ is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'cylinder', size: sizeOf(world, tool), axis: 'y' }, pose: { p: [...thing.pose.p], q: [...thing.pose.q] } });
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
