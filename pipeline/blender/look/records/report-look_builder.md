@@ -1,8 +1,41 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2770
+# Report of look_builder: the rounds of the lead's notes n2480 to n2810
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 12:22:00 AM MT, Dec 5, 2026 (the clock): the round of the note n2810
+
+This part is the newest and stands over the parts below where they differ; where the part of n2750 and n2770 below names the landing's row as [16.5, 20] with 0.7, this part replaces it. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 2:01 AM MT, Dec 5 (n2810).
+
+### A red of my own, found by me, and its mend
+
+- MEASURED: `c9acf9d0` (pushed 12:02 AM MT; the landing's row whole at the arrival alone, `skyScatter` 0.7) is red in `tests/hands/reading.test.mjs` on batch 34's 442cfb2b, alone: "machete.take.past: letters 0.7530 against 0.1483 round them (ground 0.2310): expected 4.049 to be greater than or equal to 4.5". The messages of the start are read on the platform itself, toward the sun; the narrow row freed the far case only. `c9acf9d0` was offered to no one.
+- MEASURED there, the same message, the dark round the letters and the test's number: 0.0842 and 5.93 with `skyScatter` 0.28; 0.1483 and 4.049 with 0.7; 0.1371 and 4.259 with 0.5 and `sunScatter` 0.8; 0.1245 and 4.558 with 0.47 and 0.5; 0.1192 and 4.701 with 0.44 and 0.5 (kept). The far cases with the kept numbers: 5.410 and 5.434.
+- STATED from those five: the sky's share and the sun's share buy about the same brightness of the picture's top third for each step of the dark round the letters, so on batch 34's tree this test caps the landing's top third near 110 of 255. More waits for the words' own deeper shadow (the engine's key, n2810, point 3); then the row's numbers rise again, and its place can go back toward the whole landing.
+
+### The sun's share in the mist by place (n2810, point 4)
+
+- The key `fog.byArea.<id>.sunScatter`, read in `src/world/look.ts`, carried by place in `src/world/outside.ts` and laid into the fog's pass. A row without the key has the file's own `fog.sunScatter`.
+- Why it was needed, MEASURED: the sky's dome by place (`sky.byArea` row "1" strength 3, and 4 with a warmer horizon) moves no pixel of `landing.test`.
+- The landing's row now: `fromEdgeM` [12, 20], `skyScatter` 0.44, `sunScatter` 0.5 (the file's own 0.285), `densityPerM` 0.05 as before (under the cap of n2680).
+- MEASURED at `landing.test`, rough tier, on batch 34's tree: top third 109.8 of 255 (S01 140.4; it was 102.7 at the head before the words' mend and 92.4 at `398c6a3e`); middle third 80.7 (S01 92.9); left quarter of the upper two thirds 85.5 (S01 122.2).
+- The key's default leaves the frames as they are, MEASURED by sha256 of rough draws on batch 34's tree with the row of `c9acf9d0` (no key), the code before and after: `boardwalk.test` equal (da8ee23b...); `roots.test` equal (69aa3221...); `landing.test` equal to the take L8 (3550b7e4...). Three views, not every view: the rest STATED from the code (where the place has the file's own number the pass is handed the file's own object).
+- MEASURED: the engine's greys test at the start (`tests/core/page.test.mjs`, the one case, alone) with the kept row: green.
+- No take's sum moves: STATED until the four's determinism line is printed for this head; the performer's take does not read the look file.
+- Cases in `tests/world/by-place.test.ts` (the arrival's case; the sun's share); `tests/world/outside.test.ts` follows the pass's new line. Broken copies, each fails (seven): `fromEdgeM` [4, 14], [20.5, 24], [19.9, 20]; the pass with the file's own share again; the reader deaf to the key; the place not mixing it; the landing's row without the key.
+- Three largest gaps beside S01, as the pair shows them: the mist behind the trunks is pale grey and about 30 of 255 under S01's gold in the top third; no low golden sun with its fan of rays at the upper right (at `sunScatter` 1.6 a beam comes there, white and coarse: not kept); the trunks red-brown and the water a flat green pattern where S01 has grey trunks and wide dark ripples.
+
+### Open, in the order of the notes
+
+- The heart's moss by height and its rays (`inside.openSkyByArea.<id>.crownShade01`, named by n2720, not built); the webs' sheet in the hall of roots beside S07; the side room's light beside S11: prepared as text, not drawn.
+- creatures_builder, 11:43 PM MT: the alligator's body under the water stands above the water round it: the look's fault, not traced. scenes_near_builder: the lifted plank at the crossing reads pale where wet. The spider's coat reads as no fur.
+
+### Slips of this round
+
+- Slip 55: after the memory cut at about 12:00 AM the brief was read again late (after a commit, a merge and a push) and not whole: lines 1 to 62 and 1915 to the end; the rest is held by summary (the file's length, named before).
+- Slip 56: before the commit `501f3a91` the staged list and its byte sizes were printed in the same command that committed; I read them after it. The list was the five files meant.
+- A head pushed red by a test I had not run to its end on it (`c9acf9d0`): pushed as the heartbeat, named as not run, offered to no one; said here plainly.
 
 ## Written anew at 12:01:45 AM MT, Dec 5, 2026 (the clock): the round of the notes n2750 and n2770
 
