@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
+import { PIECES } from '../boardwalk/models.ts';
 import { standInOf } from '../standins.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
@@ -17,6 +18,7 @@ import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
 import { stoneOf } from './stone.ts';
+import { vinesOf } from './vines.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -77,7 +79,10 @@ describe('the gate', () => {
     // And the stone the bake laid (./stone.ts; `stone.test.ts` holds each file to its thing's box).
     const stone = new Set(stoneOf(sources).map((m) => m.part));
     expect(stone.size).toBeGreaterThan(0);
-    expect(built.filter((solid) => !stone.has(partOf(UNIT, solid.name))).map((solid) => solid.kind)).toEqual(['tree']);
+    // And the vines over the door, in their made files (./vines.ts; `vines.test.ts` holds them to the thing's box).
+    const vines = new Set(vinesOf(sources).map((m) => m.part));
+    expect(vines.size).toBe(1);
+    expect(built.filter((solid) => !stone.has(partOf(UNIT, solid.name)) && !vines.has(partOf(UNIT, solid.name))).map((solid) => solid.kind)).toEqual(['tree']);
     expect(layoutFaults(UNIT, [...standInsOf(list), ...built.map((solid) => standInOf(UNIT, solid))])).toEqual([]);
     // And no thing of the layout is left out without a model: the stand-ins alone lack exactly those.
     expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(built.length);
@@ -124,7 +129,9 @@ describe('the gate', () => {
   });
 
   it('has the vines whole before the cut and cut from it on, at every state the route stands in', () => {
-    expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines)).toEqual([]);
+    // The vines are made files (./vines.ts): the one piece the state names is drawn, and no other and no stand-in.
+    const standing = (things: DrawList, cut: boolean) => things.length === 1 && things[0].is === 'model' && things[0].piece === (cut ? PIECES.cut : PIECES.whole);
+    expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines, standing)).toEqual([]);
   });
 
   it('hands over nothing to do at the socket while the walker is on the way back for the disc', () => {
