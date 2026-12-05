@@ -457,7 +457,7 @@
  },
  "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets), as the hall's: the same things in the same places; the smaller set cuts a stone's faces coarser.",
  "things": {
-  "note": "The room's things that are no laid stone (the lead's note n2880, Dec 5, 2026, points 4 and 6): what lies under the water, and the two carved heads on the right wall, which are part of the walls. Each is built inside its own box of world/layout.json. The back wall's ray and its three carved heads are not here: that step is stopped until the lead's word. The two fallen heads on the pool's floor lie face up as reliefs of the same making. The rings and the ring head under the surface are not built yet.",
+  "note": "The room's things that are no laid stone (the lead's note n2880, Dec 5, 2026, points 4 and 6): what lies under the water, and the two carved heads on the right wall, which are part of the walls. Each is built inside its own box of world/layout.json. The back wall's ray and its three carved heads are not here: that step is stopped until the lead's word. Take 5 (the lead's note n2930): the four rings, the ring head with its eyes open, the toppled head on its side, the near wall head out of its box over the walker, and the frame about the left doorway as dressing.",
   "blocks": [
    {
     "thing": "Sunken plank",
@@ -550,7 +550,13 @@
     "lid01": 0.085,
     "wornM": 0.012,
     "wornScaleM": 0.14,
-    "pitFrom01": 0.25
+    "pitFrom01": 0.25,
+    "out": {
+     "M": 0.4,
+     "riseM": 0.3,
+     "note": "Take 5 (the lead's note n2930, point 3): the near head stands out of its 0.35 m box toward the room, as S09's heads stand out of the wall as whole heads: its face comes forward by `M` at its brow and crown, by eye beside S09, and its sides fall back to the wall (`full01`: how soon inside the outline the whole of `M` is reached). It leaves its box only over the walker: nothing of it below `units.flooded.build.leavesOverEyeM` over his eye (world/layout.json: `eye_height_m` over the area's `floor_y`) stands out of the box, so the ledge keeps its clear width (`ledge.clear_past_right_wall_heads_m`) at every height a walker has. From there up it leans out over `riseM`.",
+     "full01": 2.2
+    }
    },
    {
     "thing": "Carved head on the right wall, far (ring half in the water)",
@@ -576,7 +582,7 @@
     "streakLong": 6.0,
     "moss01": 0.4,
     "wet01": 0.6,
-    "note": "The far head: broader in the jaw and the nose, its mouth open (its ring is not built yet).",
+    "note": "The far head: broader in the jaw and the nose, its mouth open. Take 5: its ring is built (`rings`). It keeps to its box: the whole of it stands at the heights a walker has (its box's top lies 0.3 m over his eye), where the ledge's clear width is the ruled 0.9 m with the head 0.35 m proud; standing out there would make the walker's way narrower (the lead's note n2930, point 3).",
     "lips01": 0.09,
     "chin01": 0.2,
     "socket01": 0.17,
@@ -610,9 +616,9 @@
     "lips01": 0.08,
     "chin01": 0.16,
     "thing": "Sunken head, toppled, wrapped in roots",
-    "lies": true,
-    "tall01": 0.72,
-    "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone): it lies on its back along its box's long way, its face up, and takes 0.72 of the box's length. Take 4: the roots that wrap it are built (`wraps`).",
+    "lies": "side",
+    "tall01": 0.6,
+    "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone). Take 5 (the lead's note n2930, point 5): on its side, as S10 has it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way, a whole head with `back01` of its depth behind the face's plane. The roots that wrap it (`wraps`) come up from the floor, over its face and to its upper side.",
     "socket01": 0.17,
     "lid01": 0.085,
     "wornM": 0.012,
@@ -634,7 +640,10 @@
      "wave01": 0.08,
      "lift01": 0.7,
      "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye."
-    }
+    },
+    "faceSign": 1.0,
+    "deep01": 0.92,
+    "back01": 0.42
    },
    {
     "material": "Causeway head stone pitted with lichen",
@@ -677,7 +686,7 @@
    {
     "thing": "Ring head under the surface, in the pool",
     "material": "Causeway head stone pitted with lichen",
-    "cellM": 0.02,
+    "cellM": 0.01,
     "roughCellM": 0.045,
     "standM": 0.004,
     "wide01": 0.76,
@@ -697,7 +706,7 @@
     "streakLong": 6.0,
     "moss01": 0.55,
     "wet01": 0.6,
-    "note": "Take 4: the ring head that stands in the pool at the edge of the ledge (the layout's ruling: 1.3 tall, its ring at its brow on the near side; S10 and T-I show it): a whole head, its face toward the near end (+z), its mouth open, on one worn block from the pool's floor. It is no head of the back wall. Its ring is not built yet (no surface of green bronze in the look). Its eyes are shut like the wall heads'; T-I's are open.",
+    "note": "Take 4: the ring head that stands in the pool at the edge of the ledge (the layout's ruling: 1.3 tall, its ring at its brow on the near side; S10 and T-I show it): a whole head, its face toward the near end (+z), its mouth open, on one worn block from the pool's floor. It is no head of the back wall. Take 5: its eyes are open (`eyes`), and its ring is built (`rings`).",
     "lips01": 0.09,
     "chin01": 0.2,
     "socket01": 0.17,
@@ -728,7 +737,73 @@
       "chipShare01": 0.6,
       "brokenShare01": 0.0
      }
+    },
+    "eyes": {
+     "tall": 1.25,
+     "wide01": 0.13,
+     "open01": 0.06,
+     "ball01": 0.11,
+     "lid01": 0.1,
+     "ring01": 0.075,
+     "ringAt01": 0.1,
+     "ringWide01": 0.024,
+     "pupil01": 0.13,
+     "pupilWide01": 0.045,
+     "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line."
     }
+   }
+  ],
+  "rings": [
+   {
+    "things": [
+     "Ring, back wall left head",
+     "Ring, back wall right head",
+     "Ring, right wall far head (half in the water)",
+     "Ring under the surface"
+    ],
+    "material": "Green bronze ring",
+    "around": 28,
+    "roughAround": 14,
+    "sides": 10,
+    "roughSides": 6,
+    "wornShare01": 0.14,
+    "wornScaleM": 0.03,
+    "wet01": 0.5,
+    "note": "Take 5 (the lead's note n2930, point 6): the four pull rings, each of the layout's width and thickness (0.3 across, 0.05 thick), hanging upright as T-I's ring hangs in the mouth, its flat toward the way the layout pulls it. Each is one file, built where the layout has the ring at rest; the page moves it by what the stand-in is moved, as it moves the far door's block. The look's green bronze (`green-bronze-ring`). The heads of the back wall that two of them hang before are not built: that step is stopped."
+   }
+  ],
+  "frames": [
+   {
+    "above": "Left wall, above the doorway",
+    "sides": [
+     "Left wall, near part",
+     "Left wall, beyond the doorway"
+    ],
+    "material": "Wet wall block stone",
+    "wideM": [
+     0.24,
+     0.1
+    ],
+    "proudM": [
+     0.06,
+     0.11
+    ],
+    "inM": 0.02,
+    "jambCuts01": [
+     0.36,
+     0.7
+    ],
+    "of": {
+     "edgeM": [
+      0.012,
+      0.02
+     ],
+     "leanM": 0.0,
+     "wearM": 0.012,
+     "chipShare01": 0.5,
+     "brokenShare01": 0.0
+    },
+    "note": "Take 5 (the lead's note n2930, point 5; S09 shows a moulded frame about the doorway at the left): dressing, no thing of the layout. Two bands of worn blocks on each jamb and over the head of the doorway in the left wall: an outer band 0.24 wide and 0.06 proud of the wall's face, an inner one 0.1 wide and 0.11 proud. Each block is built into the file of the wall it lies on (the near part, the part beyond the doorway, the part above it), beside the opening and over it and never in it: the doorway keeps its width and height. Proud of the wall's box by less than `proudM`."
    }
   ]
  }

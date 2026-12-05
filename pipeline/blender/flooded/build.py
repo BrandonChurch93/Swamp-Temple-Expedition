@@ -61,14 +61,19 @@ def relief(u, v, P):
     cheek = 0.05 * bell(a - 0.42, 0.2) * bell(v + 0.1, 0.2)
     lips = P['lips01'] * (bell(u, 0.26) * bell(v + 0.43, 0.045) + bell(u, 0.22) * bell(v + 0.6, 0.05)) + 0.5 * P['chin01'] * bell(u, 0.3) * bell(v + 0.5, 0.2)   # the lips, on a muzzle that carries them forward
     mouth = bell(u, P['mouthWide01']) * bell(v + 0.515, P['mouthTall01']); chin = P['chin01'] * bell(u, 0.2) * bell(v + 0.78, 0.12)
+    E = P.get('eyes')   # open eyes (T-I): the ball of the eye between two lids, a ring cut into it and the pupil sunk in its middle, in the place of the shut lid
+    if E:
+        rr = math.hypot(a - 0.31, (v - 0.10) * E['tall']); almond = bell(a - 0.31, E['wide01']) * bell(v - 0.10, E['open01'])
+        lid = E['ball01'] * almond + E['lid01'] * bell(a - 0.31, E['wide01'] * 1.25) * (bell(v - 0.10 - 1.6 * E['open01'], E['open01'] * 0.45) + 0.7 * bell(v - 0.10 + 1.6 * E['open01'], E['open01'] * 0.45)) \
+            - E['ring01'] * bell(rr - E['ringAt01'], E['ringWide01']) - E['pupil01'] * bell(rr, E['pupilWide01'])
     d += on * (brow - P['socket01'] * socket + lid + nose + cheek + lips - P['mouth01'] * mouth + chin)
     ear = bell(a - P['earAt01'], 0.065) * bell(v - 0.02, 0.2); d = max(d, P['ear01'] * ear)
-    open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid) * clamp(0.35 + e * 5.0 + ear * 3.0)
+    open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid - (3.0 * bell(rr, E['pupilWide01']) if E else 0.0)) * clamp(0.35 + e * 5.0 + ear * 3.0)
     return clamp(d, 0.0, 0.98), open01, (e > 0.004 or ear > 0.08)
 
 def things():
     """The room's things that are no laid stone, each inside its own box of the layout."""
-    SH, AREA, UNIT, TIER, ST = G['SH'], G['AREA'], G['UNIT'], G['TIER'], G['ST']; shape, slug, box_of, rng_for, block, noise, Vector = (G[k] for k in ('shape', 'slug', 'box_of', 'rng_for', 'block', 'noise', 'Vector'))
+    SH, AREA, UNIT, TIER, ST, MID = G['SH'], G['AREA'], G['UNIT'], G['TIER'], G['ST'], G['MID']; shape, slug, box_of, rng_for, block, noise, Vector = (G[k] for k in ('shape', 'slug', 'box_of', 'rng_for', 'block', 'noise', 'Vector'))
     T = SH.get('things')
     if not T: return {}
     solids = {s['name']: s for s in AREA['solids']}; rough = 'folder' in TIER; facts = {}
@@ -102,6 +107,41 @@ def things():
             strand(start, way, s['size'][long] * rng.uniform(*K['long01']), rng.uniform(*K['thickM']), K['tipM'], K['swingM'], 1)
         facts['roots'] = {'strands': made, 'sides': n}
 
+    for K in T.get('rings', ()):   # the pull rings: each a round ring of the layout's width and thickness, hanging upright, its flat toward the way it is pulled
+        for name in K['things']:
+            s = solids[name]; c = s['centre']; ax = max(range(3), key=lambda a: abs(s['travel'][a])); e1, e2 = [a for a in range(3) if a != ax]
+            r = min(s['size']) / 2; R = max(s['size']) / 2 - r; n = K['roughAround'] if rough else K['around']; m = K['roughSides'] if rough else K['sides']
+            sh = shape(part(s), slug(K['material'])); rng = rng_for(name); off = rng.uniform(0, 1000); V, UV, M, F = [], [], [], []
+            for i in range(n):
+                a = 2 * math.pi * i / n; ca, sa = math.cos(a), math.sin(a)
+                for k in range(m):
+                    b = 2 * math.pi * k / m; q = [0.0, 0.0, 0.0]; mid = [c[0], c[1], c[2]]; mid[e1] += R * ca; mid[e2] += R * sa
+                    rv = r * (1.0 - K['wornShare01'] * abs(noise.noise(Vector((mid[0] / K['wornScaleM'], mid[1] / K['wornScaleM'], mid[2] / K['wornScaleM'] + off + k)))))
+                    q[e1] = mid[e1] + rv * math.cos(b) * ca; q[e2] = mid[e2] + rv * math.cos(b) * sa; q[ax] = mid[ax] + rv * math.sin(b)
+                    V.append(tuple(q)); UV.append((R * a, r * b)); M.append((0.0, K['wet01'], 1.0))
+                    i1, k1 = (i + 1) % n, (k + 1) % m; F.append([i * m + k, i1 * m + k, i1 * m + k1, i * m + k1])
+            a_, b_, c_ = (V[k] for k in F[0][:3]); nrm = cross(tuple(b_[i] - a_[i] for i in range(3)), tuple(c_[i] - a_[i] for i in range(3)))
+            mid = [c[0], c[1], c[2]]; mid[e1] += R
+            if sum(nrm[i] * (a_[i] - mid[i]) for i in range(3)) < 0: F = [q[::-1] for q in F]
+            sh.add(V, F, UV, M); facts.setdefault('rings', []).append({'thing': name, 'acrossM': round(2 * (R + r), 4), 'thickM': round(2 * r, 4), 'flatAlong': 'xyz'[ax]})
+
+    for K in T.get('frames', ()):   # a moulded frame about a doorway in a wall (S09): two bands of worn blocks on each jamb and over the head, each in its own wall's file, proud of the wall's face
+        near, far = (solids[n] for n in K['sides']); top = solids[K['above']]; ax = min((0, 2), key=lambda a: top['size'][a]); al = 2 - ax
+        tlo, thi = box_of(top); sgn = 1.0 if MID[ax] > top['centre'][ax] else -1.0; face = thi[ax] if sgn > 0 else tlo[ax]
+        def band(s, lo_l, hi_l, lo_y, hi_y, proud, key):
+            lo, hi = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]; lo[al], hi[al], lo[1], hi[1] = lo_l, hi_l, lo_y, hi_y
+            lo[ax], hi[ax] = sorted((face - sgn * K['inM'], face + sgn * proud))
+            block(shape(part(s), slug(K['material'])), lo, hi, rng_for(s['name'] + key), seen=((1, 1), (1, -1)) + tuple(f for f in SIDES if f != (ax, -int(sgn))), unseen=((ax, -int(sgn)),), of={**ST['floor'], **K['of']})
+        made = 0
+        for wide, proud in zip(K['wideM'], K['proudM']):
+            for s in (near, far):
+                slo, shi = box_of(s); at = slo[al] if abs(slo[al] - thi[al]) < 1e-6 else shi[al]; way = 1.0 if at == slo[al] else -1.0   # the wall's end at the doorway
+                y = slo[1]; cuts = [slo[1] + (tlo[1] + wide - slo[1]) * f for f in K['jambCuts01']] + [tlo[1] + wide]
+                for i, y1 in enumerate(cuts):
+                    band(s, *sorted((at, at + way * wide)), y, y1, proud, f' frame {wide} {i}'); y = y1; made += 1
+            band(top, tlo[al], thi[al], tlo[1], tlo[1] + wide, proud, f' frame {wide}'); made += 1
+        facts.setdefault('frames', []).append({'above': K['above'], 'blocks': made})
+
     heads = 0
     for K in T.get('heads', ()):   # a carved head on a wall: a relief that stands out of the wall's face inside its own box
         s = solids[K['thing']]; lo, hi = box_of(s)
@@ -116,6 +156,11 @@ def things():
             sgn = -1.0 if wall['centre'][ax] > s['centre'][ax] else 1.0; base = hi[ax] if sgn < 0 else lo[ax]
         D = s['size'][ax] * K.get('deep01', 1.0); back = K.get('back01', 0.0) * D; base += sgn * back; D -= back   # `back01`: that share of the depth is the back of the head, a plain dome behind the face's own plane
         W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
+        O = K.get('out') if av == 1 else None   # a wall head that stands out of its box toward the room (the lead's note n2930, point 3): only over the walker, from `leavesOverEyeM` over his eye up
+        over_y = AREA['floor_y'] + G['LAY']['eye_height_m'] + G['CFG']['units'][UNIT]['build']['leavesOverEyeM'] if O else 0.0
+        def out_at(y):
+            if not O: return 0.0
+            f = clamp((y - over_y) / O['riseM']); return O['M'] * f * f * (3.0 - 2.0 * f)
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
         sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []
@@ -136,7 +181,8 @@ def things():
                 p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = cv + crown * v * H2
                 field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
                 worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
-                p[ax] = base + sgn * (0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)))
+                lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
+                p[ax] = base + sgn * (0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)) + lean)
                 run = max(0.0, noise.noise(Vector((p[au] / K['streakM'], p[av] / (K['streakM'] * K['streakLong']), off + 7.0))))   # green runs down the face, as S09 shows them
                 V.append(tuple(p)); UV.append((p[au], p[av])); AT.append((u, v, k in rim))
                 M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - open01)), K['wet01'], open01))
