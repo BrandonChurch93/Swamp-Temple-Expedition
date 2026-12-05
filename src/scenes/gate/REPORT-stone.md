@@ -201,6 +201,23 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The roots are straight, alike and pale tan; the picture has darker roots that twist, cross and grip the wall, and one heavy mass at the near left as thick as a trunk.
 - What I mend next: the heart's wall (ripple-ring reliefs, below); in the hall, roots that cross and twist at the near left.
 
+## The heart: ripple-ring reliefs on the wall (takes 1 and 2) and fallen leaves on the paving (take 1) (written 6:35 PM MT)
+
+- On the lead's note n2590, point 4a. `world/layout.json` names "Large ripple-ring reliefs 1.4 to 2 across on the runs behind the tree"; `world/inventory.json`, area 8, names "Fallen leaves on the paving", many. Both were missing: plain blocks and bare paving.
+- The rings: the seven runs of the chamber's wall behind the tree (runs 5 to 11) made again, each with one relief of rings cut into the stones' own faces about the run's middle, 1.75 m over the paving, running on over the joints. Take 1: six rings of 0.14 m, 0.04 m deep (bake 7cc82c7e). Take 2, after take 1's pair: five rings of 0.17 m, 0.075 m deep (bake 8bd6c4d2). A run now has about 17,000 triangles (about 2,200 before).
+- The leaves: the hall's way of strewing leaves and twigs (`build_litter`), run on the heart's three floors: 1,537 leaves and 142 twigs in the surface `leaf-litter`, lying on the stones as laid, none under a thing that stands on the floor and none beyond the round of the wall. They lie in the floors' own files (`chamber-paving.glb` 28,073 triangles, 18,221 before); no row is added. The hall's 51 files of each set come out of the changed script the same bytes (MEASURED).
+- The set: 37 models, 239,309 triangles (smaller set 105,913). Rows built 39 of 41, as before. No key of the config is added.
+- Script: `pipeline/blender/heart/stone.py` with `stone-shapes.json` (`stone.wallRings`, the seven rows of `stone.faces`, `litter`), `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at 8bd6c4d2 (holds 7cc82c7e and f0dabb96).
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pairs, view `heart.test` (the camera of S12), half size 1360x765, film tier, beside the picture S12, unmarked, as copies. Take 1 of the rings: `out/work/mail/heart-wall-rings-take1-7cc82c7e-left-beside-S12-right.png` (278.95 s to draw, sha256 f8b1043a...ddf5). Take 2 with the leaves: `out/work/mail/heart-leaves-take1-rings-take2-8bd6c4d2-left-beside-S12-right.png` (264.07 s, sha256 36699e55...d4d2). Both stills read: STAND-IN in part (167 built models, 165 stand-in pieces).
+- Seen, take 1: the rings read only in a few stones, as loose arcs; in most stones they are too faint under the chamber's flat light.
+- Seen, take 2: three whole reliefs stand on the wall behind the tree, one left of the trunk and two right of it, each about as wide as the picture's. Their grooves read near black, as drawn lines, where the picture's are soft and mossed. The leaves are small dark red-brown flecks and a few twigs on dark paving; at the frame's size they hardly read.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The white cube (the idol, the hands' stand-in) with thin roots over it, and the white sheet at the frame's foot (the waters): the picture has a seated figure in heavy roots, and a brown puddle with leaves round it.
+  3. The ground: sparse dark flecks on bare dark paving, where the picture has drifts of orange leaves, ferns and orchids. The ferns and the orchids of the inventory have no row and no file yet. The rings' grooves are too dark and sharp.
+- What I mend next: the hall's roots at the far end made to wind and cross (take 42, below); then ferns on the heart's paving (the look holds a surface `fern`), and shallower, wider grooves for the rings.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
