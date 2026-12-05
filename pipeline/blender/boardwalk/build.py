@@ -1402,26 +1402,49 @@ def way_vines(s, part, rng):
     def held(p, r):
         q = p - c; lim = lambda v, half: max(-max(half - r, 0.0), min(max(half - r, 0.0), v))
         return c + ax * lim(q.dot(ax), w / 2) + az * lim(q.dot(az), d / 2) + up * q.y
-    # Take 80 (the pair of take 78 beside S04: a straight, even row that begins at a level top in mid air, light between its stems): the heavy stems come from the two
-    # SIDES of the way, by turns, from the top and from under it, and sweep across it down to the paving on the far side, so that they cross one another; the lesser
-    # stems hang from them, each from under the sweep that passes over its place, and lean. Nothing begins in mid air but at the two top corners.
-    lines = []; Sw = V.get('sweeps')
+    # Take 80 (the pair of take 78 beside S04: a straight, even row that begins at a level top in mid air, light between its stems) and the lead's note n2690
+    # (Dec 4, 2026, 9:38 PM MT, points 1 to 3: the stems may rise over the top of the layout's solid; they hang from something, drawn only; curves and uneven spacing):
+    # a LIMB of the tree the shapes name reaches from its trunk out over the way, over the frame of the unit's test view; the heavy stems come down from it in curves,
+    # at uneven places, and cross one another down to the paving; the lesser stems hang from the limb or from a heavy stem that passes over their place, and lean.
+    # Under the solid's top every middle line is held inside the solid; over it nothing is held (no solid is there, none is added).
+    lines = []; Sw = V.get('sweeps'); Li = V.get('limb'); smooth = lambda v: v * v * (3 - 2 * v)
+    def dense(pts_, rad_, by=5):
+        # The line between its rings too, so that what hangs from it hangs at a place of its own, not at a ring.
+        return ([pts_[i_].lerp(pts_[i_ + 1], f_ / by) for i_ in range(len(pts_) - 1) for f_ in range(by)] + [pts_[-1]], [rad_[i_] + (rad_[i_ + 1] - rad_[i_]) * f_ / by for i_ in range(len(pts_) - 1) for f_ in range(by)] + [rad_[-1]])
+    if Li:
+        tree = next(t for a_ in LAY['areas'] for t in a_['solids'] if t['name'] == Li['tree']); tc = Vector(tree['centre']); key = f"{part}:way-vine:limb"; r = rng_for(key); k = r.random() * 40
+        y0 = c.y - h / 2 + Li['fromTrunkOverPavingM']; y1 = c.y - h / 2 + Li['overWayOverPavingM']; to = (c - tc); to.y = 0; reach = to.length + w / 2 + Li['pastWayM']; to.normalize()
+        x_end = c + ax * (w / 2 + Li['pastWayM']) * (1 if to.dot(ax) > 0 else -1); start = tc + to * (tree['size'][0] / 2 * Li['inTrunk']); pts, rad = [], []
+        for j in range(Li['cuts'] + 1):
+            t = j / Li['cuts']; p = start.lerp(x_end, t); q = smooth(min(1.0, t / Li['turnsInBy']))
+            p = p + az * ((c - start).dot(az) * (q - t)); p.y = y0 + (y1 - y0) * q - Li['droopM'] * t * t + Li['wanderM'] * math.sin(math.pi * t) * nz(k, t * Li['bends'], 0.7)
+            pts.append(p); rad.append(Li['radiusM'][0] + (Li['radiusM'][1] - Li['radiusM'][0]) * t)
+        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0}, None)
+        limb = dense(pts, rad); made['limb'] = 1
+        print('WAY VINES LIMB', json.dumps({'tree': Li['tree'], 'fromY': round(pts[0].y, 3), 'overWayY': [round(min(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3), round(max(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3)], 'lengthM': round(sum((pts[i_ + 1] - pts[i_]).length for i_ in range(len(pts) - 1)), 2), 'solidTopY': top}))
+    def on_limb(x):
+        pts_, rad_ = limb; j_ = min(range(len(pts_)), key=lambda q: abs((pts_[q] - c).dot(ax) - x)); return pts_[j_] - up * (rad_[j_] * V['hangsUnder'])
     for i in range(Sw['count'] if Sw else 0):
         side = -1 if i % 2 == 0 else 1; key = f"{part}:way-vine:sweep:{i}"; r = rng_for(key); r0 = r.uniform(*Sw['radiusM']); k = r.random() * 40
-        twin = r.uniform(*Sw['twin']) if r.random() < Sw['twinShare'] else 0.0
-        y0 = top - h * (0.0 if i < 2 else r.uniform(*Sw['fromTopOfHigh'])); u = r.uniform(*Sw['footAcross']); fall = r.uniform(*Sw['fall'])
-        z0 = r.uniform(-1, 1) * d / 2; z1 = r.uniform(-1, 1) * d / 2; pts, rad = [], []
-        for j in range(V['cuts'] + 1):
-            t = j / V['cuts']; rr = r0 * (1 - (1 - Sw['tipOfBase']) * t); env = math.sin(math.pi * t)
-            p = c + ax * (side * w * (0.5 - u * t) + Sw['wanderM'] * env * nz(k, t * Sw['bends'], 0.3)) + az * (z0 + (z1 - z0) * t + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = y0 - (y0 - (top - h)) * t ** fall
-            pts.append(held(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
+        twin = r.uniform(*Sw['twin']) if r.random() < Sw['twinShare'] else 0.0; fall = r.uniform(*Sw['fall']); n = Sw['cuts']
+        if Li:
+            # From the limb, at a place of its own across the way; its foot at another: the first two stand at the two sides, so that the way is closed from side to side.
+            A = on_limb(r.uniform(-0.5, 0.5) * w); xe = side * (w / 2 - r0 * 2) if i < 2 else r.uniform(-0.5, 0.5) * w; xs = (A - c).dot(ax); zs = (A - c).dot(az); ys = A.y
+        else:
+            xs = side * w / 2; xe = side * w * (0.5 - r.uniform(*Sw['footAcross'])); zs = r.uniform(-1, 1) * d / 2; ys = top - h * (0.0 if i < 2 else r.uniform(*Sw['fromTopOfHigh']))
+        z1 = r.uniform(-1, 1) * d / 2; bow = r.uniform(*Sw['bowM']) * r.choice((-1, 1)); pts, rad = [], []
+        for j in range(n + 1):
+            t = j / n; rr = r0 * (1 - (1 - Sw['tipOfBase']) * t); env = math.sin(math.pi * t)
+            p = c + ax * (xs + (xe - xs) * smooth(t) + env * (bow + Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3))) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
+            pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
         woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
-        lines.append((pts, rad)); made['sweep'] = made.get('sweep', 0) + 1
+        lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1
+    if Li: lines.append(limb)
     for cls in V['classes']:
         for i in range(cls['count']):
             key = f"{part}:way-vine:{cls['name']}:{i}"; r = rng_for(key); r0 = r.uniform(*cls['radiusM']); k = r.random() * 40
             twin = r.uniform(*cls['twin']) if cls.get('twin') and r.random() < cls['twinShare'] else 0.0
-            x = ((i + r.uniform(0.15, 0.85)) / cls['count'] - 0.5) * w; z0 = r.uniform(-1, 1) * d / 2; lean = r.uniform(-1, 1) * cls['leanM']; y0 = top; hung = None; pts, rad = [], []
+            x = (r.uniform(-0.5, 0.5) if cls.get('uneven') else (i + r.uniform(0.15, 0.85)) / cls['count'] - 0.5) * w; z0 = r.uniform(-1, 1) * d / 2; lean = r.uniform(-1, 1) * cls['leanM']; y0 = top; hung = None; pts, rad = [], []
             if lines and cls.get('hangs'):
                 # From under the sweep that passes over its place: one of those that do, by its own stream; never from one that is as low as hangMinM over the paving there.
                 for pts_, rad_ in lines:
@@ -1429,11 +1452,11 @@ def way_vines(s, part, rng):
                     if pts_[j_].y - (top - h) < V['hangMinM']: score += 1e3
                     if hung is None or score < hung[0]: hung = (score, pts_[j_], rad_[j_])
                 a = hung[1] - up * (hung[2] * V['hangsUnder']); x = (a - c).dot(ax); z0 = (a - c).dot(az); y0 = a.y
-            n = max(6, round(V['cuts'] * (y0 - (top - h)) / h))
+            n = max(6, min(V.get('cutsAtMost', 10 ** 6), round(V['cuts'] * (y0 - (top - h)) / h)))
             for j in range(n + 1):
                 t = j / n; rr = r0 * (1 - (1 - cls['tipOfBase']) * t); env = min(1.0, 3 * t) if hung else 1.0
                 p = c + ax * (x + env * (lean * t + cls['wanderM'] * nz(k, t * cls['bends'], 0.3))) + az * (z0 + env * V['depthWanderM'] * nz(1.9, t * cls['bends'], k)); p.y = y0 - (y0 - (top - h)) * t
-                pts.append(held(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
+                pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
             woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
             made[cls['name']] = made.get(cls['name'], 0) + 1
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
