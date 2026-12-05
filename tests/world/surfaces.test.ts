@@ -264,6 +264,12 @@ describe('a surface of the look', () => {
     // More moss than the door's own face, on its ledges and in its joints.
     expect(front.moss01).toBeGreaterThan(door.moss01);
     expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+    // Laid in courses, as S05 has the tiers: a seam between courses, each a block high (between a hand and a stride),
+    // where the door is one round slab with no seam (the lead's note n3040 of Dec 5: the gate's side light and bark; the
+    // light showed a flat face).
+    expect(front.seamM).toBeGreaterThan(0.25);
+    expect(front.seamM).toBeLessThan(1);
+    expect(door.seamM).toBe(0);
   });
 
   it('gives the escape\'s torrents a surface of their own: brown running water, glossier than any stone, streaked along the flow, nothing growing on it, foam where the files mark it (the lead\'s note n2610 of Dec 4)', () => {
@@ -681,6 +687,13 @@ describe('a surface of the look', () => {
     expect(bark.wetGloss01).toBe(1);
     expect(bark.lichen01).toBeLessThan(0.1);
     expect(bark.lichen01).toBeLessThan(pale.lichen01);
+    // Bark that reads as bark from the paving before the gate: its furrows run along the root, wider and deeper than
+    // the pale bark's fine grain, and most of its relief is furrow (the lead's note n3040 of Dec 5).
+    expect(bark.grainM[0]).toBeGreaterThan(bark.grainM[1] * 4);
+    expect(bark.grainM[1]).toBeGreaterThan(pale.grainM[1] * 2);
+    expect(bark.reliefM).toBeGreaterThan(pale.reliefM * 2);
+    expect(bark.furrow01).toBeGreaterThan(pale.furrow01);
+    expect(bark.furrow01).toBeLessThanOrEqual(1);
     // Wood: no metal, no light of its own, none through it; it stands still in the world.
     expect(bark.metal01).toBe(0);
     expect(bark.glow).toBe(0);
@@ -1639,6 +1652,10 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
       expect(row.strength, name).toBeGreaterThan(0);
       expect(row.strength, name).toBeLessThan((file[rows[0]] as Row).strength);
     }
+    // The courses of the front take a light less red than the door's: S05's right tier is a warm grey (78, 62, 42 of
+    // 255), the door a gold (109, 81, 50): the stone rows' blue share stands over the door row's.
+    const doorRow = file[door] as Row;
+    for (const name of stone) expect((file[name] as Row).colour[2] / (file[name] as Row).colour[0], name).toBeGreaterThan(doorRow.colour[2] / doorRow.colour[0] + 0.1);
     // The left side of the front lies in shade: at the middle of each left solid of the gate no place of the front
     // has any share, and none of the front's places reaches the crossing's fallen head or the other way round.
     const left = (gate.solids ?? []).filter((solid) => /, left$/.test(solid.name) && solid.name !== door);
