@@ -56,6 +56,7 @@ class Shape:
         self.f += [[base + i for i in f] for f in F]
 
 PARTS = {}  # part id -> material name -> Shape
+FACES = {}  # part id -> the faces of a squared post as it is made: where each stands and which way it looks (written into the part's row of its table)
 NODES = {}  # part id of a node of a file ('<part>#<piece>@<node>') -> its name, its pivot, where it rests and how it moves
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 ENDS = {}  # by a shape of the deck's wood: the shape of the same part that wears the surface of its break faces and cut ends
@@ -1300,6 +1301,14 @@ def dock_post(s, part, rng, about=None):
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - (DECK_Y if about is None else about)))
     plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=3)
+    if P.get('faces'):
+        # The post's four drawn faces, for what hangs on one (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 5: the lantern's hook): the middle of each face
+        # at the height of the solid's top, the way the face looks (out of the wood), and the way the post runs up, so that a place lower on a face is found along it.
+        top = c.y + hgt / 2; on_axis = mid + along * ((top - mid.y) / along.y)
+        FACES[part] = {'along': [round(v, 6) for v in along], 'topM': round(y1, 6), 'faces': [
+            {'at': [round(v, 6) for v in on_axis + n * half], 'facing': [round(v, 6) for v in n]}
+            for n, half in ((across, w * g / 2), (-across, w * g / 2), (thick, d * g * thin / 2), (-thick, d * g * thin / 2))]}
+        print('FACES', part, json.dumps(FACES[part]))
 
 def flat_boat(s, part, rng, floor_y):
     """The flat boat at its rest in the layout (the same note; its picture shows grey boards along its floor, sides that lean out, a square bow with a board across it
@@ -1683,7 +1692,7 @@ def export(objects, out):
                                   export_active_vertex_color_when_no_material=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
         (table if own else others.setdefault(part.split('.', 1)[0], [])).append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine if o.type == 'MESH'}),
                       'triangles': sum(len(p.vertices) - 2 for o in mine if o.type == 'MESH' for p in o.data.polygons), 'bytes': os.path.getsize(file),
-                      **({'nodes': nodes_of(part)} if nodes_of(part) else {})})
+                      **({'nodes': nodes_of(part)} if nodes_of(part) else {}), **({'post': FACES[part]} if part in FACES else {})})
     made_maps = maps(out) if flag('maps') else json.load(open(os.path.join(out, 'models.json'), encoding='utf8')).get('maps', {}) if os.path.exists(os.path.join(out, 'models.json')) else {}
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose", 'vertexColour': 'red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open, 0 deep in a hollow): below 1 only in the valleys between the flutes of the trunks, from the bed up to the top of the buttress, and there no lower than 1 less trunk.hollowDeep of shapes.json of the bake; 1 at every other vertex', 'parts': table, 'maps': made_maps}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     for unit, rows in others.items():
