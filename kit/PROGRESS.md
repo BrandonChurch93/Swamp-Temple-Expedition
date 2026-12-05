@@ -19,7 +19,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: walk's 4c ruling; disk room; batches 28 to 31: look, then merge; cue list's ten readings; a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; E15's helper.
+- Open step: owed: walk's 4c ruling; creatures' two asks; disk room; batches 28 to 31: look, then merge; cue list's ten readings; a third scene builder's brief; far's E09 to E11; Blocked turns' last three things; E15's helper.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -201,6 +201,8 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 8:05 PM MT, given to Brandon in this chat: two pictures from `scenes_near_builder`'s mail of 7:46 PM MT, not opened by the lead, under their builder's words; copies under `out/work/share/s2489/`: Swamp Temple Expedition - Landing Test View, Take 73, Brown Boards from the Frame's Foot to the Dock's Edge, Red-Brown Posts without Moss, beside Its Picture, Its Builder Says, Film Tier, Working Frame, Unreviewed - 2008x560; Swamp Temple Expedition - Crossing Test View, Take 73, the Plank and Pale Roots Not Seen through the Water, Stair and Wall Grey Stand-Ins, beside Its Picture, Its Builder Says, Film Tier, Working Frame, Unreviewed - 2008x560.
 - Dec 4, 2026, 8:05 PM MT, given to Brandon in this chat: five pictures from `look_builder`'s mail of 7:48 PM MT, not opened by the lead, under their builder's words; copies under `out/work/share/s2493/`: Swamp Temple Expedition - Heart's Open Sky by Place, Take H10, the Heart's Test View, As Built, Now and Its Picture, Working Frame, Unreviewed - 1940x360; Swamp Temple Expedition - Landing's Mist by Place, Take L4, Tick 600, Without the Row, With It and Its Picture, Rough Tier, Working Frame, Unreviewed - 1940x360; Swamp Temple Expedition - Landing, the Wake's Bright V, Take G10, Tick 600, Glint at 0, Glint at 1 and Its Picture, Rough Tier, Working Frame, Unreviewed - 1940x360; Swamp Temple Expedition - Causeway's Flight of Steps Darker, Take C2, Before, After and Its Picture, Rough Tier, Working Frame, Unreviewed - 1940x360; Swamp Temple Expedition - Hall of Roots, the Carried Light's Least Distance, Take N1, the Raise at Tick 16410, Before, After and Its Picture, Rough Tier, Working Frame, Unreviewed - 1940x360.
 - Dec 4, 2026, 8:05 PM MT, given to Brandon in this chat: two pictures from `hands_builder`'s mail of 7:50 PM MT, not opened by the lead, under their builder's words; copies under `out/work/share/s2495/`: Swamp Temple Expedition - Idol's First Form, Left Quarter View, Its Picture Then the Built Idol, Its Builder Says, Film Tier, Working Frame, Unreviewed - 1741x700; Swamp Temple Expedition - Carried Disc, a Trial at 0.40 m Across, Tick 11078, Its Picture Then the Walker's View, Not for a Batch, Its Builder Says, Film Tier, Working Frame, Unreviewed - 2512x700.
+- Dec 4, 2026, 8:19 PM MT, given to Brandon in this chat: three pictures from `scenes_far_builder`'s mail of 8:06 PM MT, not opened by the lead, under their builder's words; copies under `out/work/share/s2499/`: Swamp Temple Expedition - Hall of Roots, Take 43, on the Page beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Gate's Vines, Take 1, on the Page beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Causeway's View with the Gate's Vines, Take 1, beside Its Picture, a Grey Stand-In Slab Where Thick Vines Close the Way, Its Builder Says, Working Frame, Unreviewed - 2720x765.
+- Dec 4, 2026, 8:19 PM MT, given to Brandon in this chat: four pictures from `creatures_builder`'s mail of 8:13 PM MT, not opened by the lead, under their builder's words; copies under `out/work/share/s2501/`: Swamp Temple Expedition - Alligator at the Landing, Resting Higher, Take 1, Tick 600, from Its Picture's Camera beside Its Picture, Head and Back's Ridge over the Water, Its Builder Says, Working Frame, Unreviewed - 2560x720; Swamp Temple Expedition - Escape, the Second Alligator Making Off with Dark Plates, Take 3, Tick 38120, from the Walker's Eyes Turned, beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2560x720; Swamp Temple Expedition - Escape, the Big Alligator Making Off with Dark Plates, Take 3, Tick 38120, the Eyes Raised, Not His View, beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2560x720; Swamp Temple Expedition - Spider's Legs, a Trial at 3.0, 0.9 and 0.85, Clay, beside Its Design Sheet, Not on the Rig, Its Builder Says, Working Frame, Unreviewed - 1568x441.
 
 ## Clock
 
@@ -679,6 +681,8 @@ none
 - Dec 4, 2026, 8:06 PM MT: A fallen head is the standing carving lying, about 2.5 m long, dressed larger than its layout box; the box stays for the walk.
 - Dec 4, 2026, 8:06 PM MT: The walker's place on the boat stays; its head joins no batch until the fight plays its acts from any start; the tools' builder alone writes the kept take.
 - Dec 4, 2026, 8:06 PM MT: Tests run with two workers from now, after the browser was ended twice for memory; a batch red on memory is run once more, then its red files alone.
+- Dec 4, 2026, 8:20 PM MT: A test holding another builder's number is its owner's to mend, read from the source where it can be; kept frames and sums are written again in the batch that takes the move.
+- Dec 4, 2026, 8:20 PM MT: A row's word stays stand-in until the lead has looked at the take; the causeway's thick vines stay the near scenes' row.
 
 ## Calls by the manager
 
@@ -833,7 +837,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 908 MB free on the lead's machine (MEASURED Dec 4, 8:06 PM MT), under `work.freeDiskGb`; the lead's to cure.
+- Disk: 884 MB free on the lead's machine (MEASURED Dec 4, 8:20 PM MT), under `work.freeDiskGb`; the lead's to cure.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -875,15 +879,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 9:54 PM MT, Dec 4 | `agent/core` | Note n2620: its order of n2610 stands; a test worker's memory cost to tools | `f8f5fd6c` in batch 31; `98d36d88` pushed; `90ec0edd` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 9:54 PM MT, Dec 4 | `agent/walk` | Note n2620: its four on `e6deb160`; his place set at the wall; 4c's ruling owed | `e6deb160` out of a batch until the fight is mended |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 9:54 PM MT, Dec 4 | `agent/walk` | Note n2630: its reds mailed to their owners; 4c's ruling owed | `8fd6d429` red by its four, out of a batch until the fight is mended |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 9:54 PM MT, Dec 4 | `agent/tools` | Note n2620: batch 32 again, two workers; then batch 33 | 28 to 31 green: merge `009f0b45`, `06609568`, `b922932a`; batch 32 red on `fbafc1af` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/scenes-near` | Note n2620: the boat first; plank and roots break the water; dock-post-wood laid | `e70ee00e` under its four, for batch 33 |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/scenes-far` | Note n2620: roots down the trunk and round the idol, the fallen slab, moss on the wall | `87fb9451` under its four, for batch 33 |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/scenes-near` | Note n2630: the boat first; plank and roots break the water; then the causeway's thick vines | `e70ee00e` green, for batch 33 |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/scenes-far` | Note n2630: roots round the idol, the fallen slab, moss; the gate's vines stay stand-in | `87fb9451` green, for batch 33; `e17fb397` under its four |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/hands` | Note n2620: the disc at 0.40 m; the idol's stone; each move of the take said | `e694c7db` under its four, first in batch 33; its move meant |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/creatures` | Note n2620: the alligator seen at the landing; three pairs; the legs' pair; then the coat | `4fe48593` green, for batch 33; `8b519700` laid in batch 32 |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 9:54 PM MT, Dec 4 | `agent/creatures` | Note n2640: the coat; its two asks wait for the lead's look | `cc1ab536` green, for batch 33; `8b519700` laid in batch 32 |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 9:54 PM MT, Dec 4 | `agent/perform` | Note n2620: the fight's acts from any start, on walk's head; his first look | `60866e36` green, laid in batch 32 |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 9:54 PM MT, Dec 4 | `agent/look` | Quality team, note n2620: the heart's sky and shafts; four new rows; the landing's mist | `e7298731` under its four, for batch 33; `19959f9d` green |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 9:54 PM MT, Dec 4 | `agent/look` | Quality team, note n2620: the heart's sky and shafts; four new rows; the landing's mist | `e7298731` red by its four, not offered, in mending; `19959f9d` green |
 | `hero_builder` | Dec 3, 2026, 8:18 AM MT | 9:54 PM MT, Dec 4 | `agent/hero` | Quality team, note n2620: fallen heads at the carving's size; the risers' row | `4101aeb2` not green; `656031c8` laid in batch 32 |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
@@ -1960,6 +1964,16 @@ none
 - Dec 4, 2026, 8:06 PM MT: Note n2620 sent to the ten builders, 8:05 PM MT: limits 9:54 PM MT; rulings on their asks; the disc ruled 0.40 m across; the fight is mended on walk's head.
 - Dec 4, 2026, 8:06 PM MT: Given to Brandon unopened, 8:05 PM MT to 8:05 PM MT: seventeen pictures in seven sets (Latest pictures). The status follows this push.
 - Dec 4, 2026, 8:14 PM MT: compaction, the two-hundred-and-forty-first. The check of the approved pictures passed, 26 of 26. After the summary stands one step: two mails logged, a note made, not sent; side of the cut: UNKNOWN.
+- Dec 4, 2026, 8:20 PM MT: `walk_builder` (8:06 PM MT): `8fd6d429` red: 12 tests in 6 files, none under its own code: 11 hold his old start place, one a frozen head; it asks who mends them.
+- Dec 4, 2026, 8:20 PM MT: `scenes_far_builder` (8:06 PM MT): `87fb9451` green by its four; `e17fb397` under its four: the gate's vines take 1, the hall's take 43; three pictures given unopened.
+- Dec 4, 2026, 8:20 PM MT: Note n2630 sent to six builders, 8:19 PM MT, limits stand: a test's owner mends a held start place; the frozen head is perform's; the gate's vines stay stand-in until looked at.
+- Dec 4, 2026, 8:20 PM MT: Given to Brandon unopened, 8:19 PM MT: three pictures in one set (Latest pictures).
+- Dec 4, 2026, 8:20 PM MT: `scenes_near_builder` (8:16 PM MT): `e70ee00e` green by its four, for batch 33, mailed to tools; in work: the boat's thwart and rope, plank and roots over the water; no ask.
+- Dec 4, 2026, 8:20 PM MT: `look_builder` (8:18 PM MT): `e7298731` red by its four: one page test fails, the session's greys at the start, cause the landing's air by place; not offered; it mends; `19959f9d` stays its green.
+- Dec 4, 2026, 8:20 PM MT: `creatures_builder` (8:13 PM MT): `cc1ab536` green by its four: the alligator rests higher at the landing; it asks the legs' trial onto the rig and the escape's heights; four pictures given unopened.
+- Dec 4, 2026, 8:20 PM MT: Note n2640 sent to `creatures_builder`, 8:19 PM MT, limit stands: its two asks wait for the lead's look at its pairs; the coat meanwhile; `cc1ab536` for batch 33.
+- Dec 4, 2026, 8:20 PM MT: Given to Brandon unopened, 8:19 PM MT: four pictures in one set (Latest pictures). The status follows this push.
+- Dec 4, 2026, 8:26 PM MT: compaction, the two-hundred-and-forty-second. The check of the approved pictures passed, 26 of 26. After the summary stand three steps: two mails logged, a commit, a status made; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
