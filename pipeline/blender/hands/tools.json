@@ -1625,9 +1625,9 @@
     0.42,
     0.66
    ],
-   "wide01": 0.03,
-   "deep01": 0.09,
-   "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height."
+   "wide01": 0.042,
+   "deep01": 0.15,
+   "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height. After the view of Dec 5, 2026 beside T-C (its bands broad rolls between deep grooves, the built rings thin cuts): each ring broader and deeper."
   },
   "pits": {
    "count": 30,
