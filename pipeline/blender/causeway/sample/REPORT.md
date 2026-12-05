@@ -632,3 +632,11 @@ Open: the four on the head that holds take 10 and `main` as it stands (n2930, po
 The four on `f0377e49884b05d28f8ce6801cfdfbc5814bfcb8` (take 10, merged with `main` at `5d7d5179`, which it holds as it stood when the four ended), alone on the machine, clean tree, 3:52:28 to 4:26:45 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2174 tests passed, 1 expected fail, 2 skipped, 1995.14 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as on `9e4f0a6d`. The first open line above is closed by this. Named to the lead and to tools_builder at 4:27 AM MT. This section came after that head; the four has not run on it.
 
 Still open: the amount of moss on the rest of each head (a share for the face alone waits for the lead's word); the bar of `S04`.
+
+### The pale faces, held by a test (written 4:29 AM MT, Dec 5; the ruling of n2930, point 3, is the look it follows)
+
+`head.json` has a new number, `fallenFaceMoss` [0.09, 0.12]: the band the ruling names, a starting number. `checks.ts`: `mossOf` (the moss on a head's face and on its whole stone, a mean by area of the point colour's red; the face as the builder's measure reads it, the stone's triangles within `fallenCoverFaceDeg` of the file's +z) and `paleFaults`. `fallen.test.ts` holds for each fallen head's file at every tier that the face's moss lies inside the band. The bake does not read the number; the first of `fallenMoss` sets the moss.
+
+Shown once that it fails on a broken copy: with take 9's four files in the place of take 10's the test is red, "the face carries moss 0.238 by area: the data keeps the faces pale, 0.12 at most." (the left head's preview file); with take 10's files back, 8 of 8 of the file and 64 of 64 of the sample's six files pass, `tsc` 0. Inside the test itself: a face with twice the moss, one with half, and a file read with an angle that leaves no face.
+
+The four has not run on the head that holds this test.

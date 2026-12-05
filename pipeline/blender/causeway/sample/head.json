@@ -2163,6 +2163,13 @@
    ],
    "note": "Starting number. The fallen heads, take 3 (the lead's note n2620, point 2). The count of the fringe's rods (the first number of fringe) for the fallen head left of the walker's way, then for the one right of it."
   },
+  "fallenFaceMoss": {
+   "v": [
+    0.09,
+    0.12
+   ],
+   "note": "Starting number. The lead's note n2930 of Dec 5, 2026, point 3: the faces stay pale; the moss on each face stands about where take 8 had it, 0.09 to 0.12 by the builder's measure. The least and the most of the moss (the point colour's red) on a fallen head's face, a mean by area over the triangles of its stone that look within fallenCoverFaceDeg degrees of the head's front, at any height. Held by fallen.test.ts at every tier; the bake does not read it: the first number of fallenMoss is what sets the moss."
+  },
   "fallenMoss": {
    "v": [
     0.23,
