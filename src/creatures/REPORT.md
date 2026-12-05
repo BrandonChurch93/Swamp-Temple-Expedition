@@ -1,7 +1,43 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:55 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:40 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
+## 7:40 PM MT: the alligator's body, the take with the darker plates and the eyes' mark, laid; the grey box at the escape named (note n2610, points 4, 5 and 1)
+
+- Branch `agent/creatures`. GREEN: head `4fe48593c124ca7d0cd0344e50db37a50abdb61f` (main `b41bb516` in it). Over `8b519700` (green at 6:54 PM MT, on batch 32's list) it holds the report's entry of 6:55 PM MT and one commit of its own, `a54966b7`, the alligator's body.
+- THE FOUR, alone on that head, MEASURED 7:12:11 to 7:37:12 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.74s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2138 passed | 1 expected fail | 2 skipped (2141)"; "Duration  1442.91s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-4fe48593/`.
+- THE PERFORMER'S WHOLE TAKE, MEASURED before the commit: `npm run perform -- --take whole` with the body laid gives the file of `8b519700` byte for byte (19,325,664 bytes, sha256 `be4ec5d0…`). The commit moves no tick.
+
+### Point 4: the alligator's body, the take of bake `0964453e` (commit `a54966b7`)
+
+- `public/models/alligator/alligator.glb`: 1,338,092 bytes, sha256 `40898902…`, 13,614 points in the file, one skin over the same 21 bones, one material `alligator-hide`. New in it: `_EYE`, one float a point, 1 on the ball of an eye and 0 elsewhere (228 points), for the look's light on the eyes; and the back's plates darker (`hide.back` `keelLift01` 1.1 to 0.2, `padLift01` 0.35 to 0.1; `_TONE` now 0.0531 to 3.2975, 5.2774 before). With it `body.json`, `model.json`, `parts.json`, `RECIPE.md` and the row in `ASSETS.md`.
+- MEASURED before the commit: tsc 0; near tests 12 files, 97 passed; the heavy two (`alligator-gives-way.test.ts`, `whole-take.test.ts`) 27 passed in 337 s.
+- The pair of the bake, unmarked, was mailed at 6:24 PM MT (`alligator-body-take-4-plates-tone-beside-T-F.jpg`). No frame of the escape with this body is drawn yet: it follows with the next head.
+
+### Point 5: the grey box that hides the big alligator from the performer's own eye height
+
+- MEASURED by a probe (never committed) on this head's tree at tick 38,120 of the performer's whole take: every folder's drawing was asked for its list at that tick, and each stand-in was tested against the straight line from his eyes [1.94, 0.55, 36.61] to the big one's mark [5.86, -1.20, 35.76]. One thing lies on it: part `hands.idol`, unit `hands`, from `src/hands/draw.ts`, a stand-in box 0.30 x 0.30 x 0.30 m at [2.28, 0.25, 36.46], from 0.09 to 0.13 of the way along the line. It is the idol he carries, drawn as a grey box about half a metre before his eyes. No stand-in of the escape's scene lies on that line, and none on the line to the second one. Said to `scenes_far_builder` at 7:08 PM MT and to the lead with this head's mail.
+
+### Point 1: the take's move across `9270d9b1`, stated to `tools_builder` (7:04 PM MT)
+
+- On my tree: 387 ticks, 38,036 to 38,439, turns only (the head's and the hands'), no place; sha256 `1398c4c7…` to `be4ec5d0…`. On its tree (batch 30 with the others' heads): 688 ticks, 38,548 to 39,245, by its own measure of 5:40 PM MT.
+
+### Slip 89
+
+- After a cut of my memory at about 7:07 PM MT my first steps were a read of `src/creatures/alligator/system.ts`, wait loops on three logs, the line to `scenes_far_builder` of 7:08 PM MT and a line in my state, before the reread of my brief. No commit, push or edit of the tree lay in it. The reread was done at 7:10 PM MT. Slips 1 to 88 were said before.
+
+### Slip 90
+
+- After a cut of my memory at about 7:37 PM MT my first steps were the mail of 7:38 PM MT to the lead and to `tools_builder`, a view of the legs' pair, a commit and a push on `agent/creatures-bake` (`15c095b6`), an edit of `tests/creatures/alligator-skin.test.ts` and the start of a run, before the reread of my brief. The reread was done at 7:40 PM MT. Slips 1 to 89 were said before.
+
+### The spider's legs, a trial (n2610, point 2)
+
+- On `agent/creatures-bake` `15c095b6` alone: `upperLegM` 0.9, `lowerLegM` 0.85 beside `legSpanM` 3.0. MEASURED: the highest knee 0.852 m to 0.772 m over the floor; the lowest point 0.008 m under the floor, as before. The rig's numbers on `agent/creatures` and `main` stay 0.7 and 1.05 until the lead has looked.
 ## 6:55 PM MT: the spider's body, take 4, laid; the escape's animal from a clear side; the plates' tone and the eyes' mark on the bake branch (note n2590, points 4 and 5)
 
 - Branch `agent/creatures`. GREEN: head `8b5197008bbd00a25f1f1c65ddd1c003efca99a5` (main `bde8dab1` in it). Over `0a987e90` (green at 6:17 PM MT) it holds the report's entry of 6:17 PM MT and one commit of its own, the spider's body, take 4. Like `0a987e90` it is offered only once the lead has ruled on the take's move across `9270d9b1` (the entry below).
