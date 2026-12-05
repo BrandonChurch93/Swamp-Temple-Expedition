@@ -70,9 +70,13 @@ def relief(u, v, P):
             q = math.sqrt(((a - 0.31) / E['wide01']) ** 2 + ((v - 0.10) / E['open01']) ** 2)
             lid += E['rim01'] * bell(q - E['rimAt'], E['rimWide']) - E['groove01'] * bell(q - E['grooveAt'], E['grooveWide'])
     d += on * (brow - P['socket01'] * socket + lid + nose + cheek + lips - P['mouth01'] * mouth + chin)
+    BA = P.get('band'); band = 0.0   # take 13 (S10): a flat band over the brow, squared at both its ends, with upright cuts across it: part of the head's own stone, no block laid on it
+    if BA:
+        band = clamp((BA['tall'] / 2 - abs(v - BA['at'])) / BA['edge']) * clamp((BA['wide'] - a) / BA['edge']); fr = (u / BA['wide'] * BA['cuts'] / 2) % 1.0
+        d = max(d, band * (BA['top01'] - BA['cut01'] * clamp((0.1 - abs(fr - 0.5)) / 0.04)))
     ear = bell(a - P['earAt01'], 0.065) * bell(v - 0.02, 0.2); d = max(d, P['ear01'] * ear)
     open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid - (3.0 * bell(rr, E['pupilWide01']) if E else 0.0)) * clamp(0.35 + e * 5.0 + ear * 3.0)
-    return clamp(d, 0.0, 0.98), open01, (e > 0.004 or ear > 0.08)
+    return clamp(d, 0.0, 0.98), open01, (e > 0.004 or ear > 0.08 or band > 0.02)
 
 def things():
     """The room's things that are no laid stone, each inside its own box of the layout."""
