@@ -280,9 +280,12 @@ describe('the lights of the inside', () => {
       expect(n.shaftTintByFire[name]).toHaveLength(3);
       for (const t of n.shaftTintByFire[name]) expect(t).toBeGreaterThanOrEqual(0);
     }
-    // A table with one more name, so that the test stands whatever the look file names today.
-    const other = fires.map((f) => f.fire.name).find((name) => !named.includes(name))!;
+    // A table with one name given a share of this test's own, so that the test stands whatever the look file names
+    // today: a shaft the file does not name where there is one, and the file's last name where it names every shaft
+    // (since Dec 5, 2026, with the log run's row, it names all seven).
+    const other = fires.map((f) => f.fire.name).find((name) => !named.includes(name)) ?? named[named.length - 1];
     expect(other).toBeDefined();
+    expect(fires.map((f) => f.fire.name)).toContain(other);
     const tints: Record<string, readonly [number, number, number]> = { ...n.shaftTintByFire, [other]: [2, 1.5, 0.25] };
     const inside = new InsideLook({ look: { ...look, inside: { ...n, shaftTintByFire: tints } }, layout, openings });
     const plain = new InsideLook({ look: { ...look, inside: { ...n, shaftTintByFire: {} } }, layout, openings });
@@ -298,6 +301,8 @@ describe('the lights of the inside', () => {
       // The tint is in the colour alone: the strength stays the group's, so the view of one light group still switches it.
       expect(inside.cones[i].intensity).toBe(group.strength);
     }
+    // A table of one name alone: that shaft has its share, and every shaft the table does not name the group's own.
+    for (const s of shaftsOf(layout, { ...n, shaftTintByFire: { [other]: [2, 1.5, 0.25] } })) expect(s.tint, s.name).toEqual(s.name === other ? [2, 1.5, 0.25] : [1, 1, 1]);
     // The cones do not share one colour: a tint on one shaft leaves its neighbour alone.
     const j = inside.shafts.findIndex((s) => s.name === other);
     inside.cones[j].color.setRGB(0, 0, 0);
@@ -391,6 +396,46 @@ describe('the lights of the inside', () => {
       expect(at).toBeGreaterThan(area.bounds.min[k]);
       expect(at).toBeLessThan(area.bounds.max[k]);
     }
+  });
+
+  it('gives the log run one pale gold shaft from the hole in its roof, slanting down to the walker\'s right onto the paving, spread below the hole and seen in the passage\'s haze (the lead\'s note n2990, point 3, beside S06)', () => {
+    const area = layout.areas.find((a) => a.unit === views['logrun.test'].unit)!;
+    const names = fires.filter((f) => f.area === String(area.id)).map((f) => f.fire.name);
+    const beams = shaftsOf(layout, n).filter((s) => names.includes(s.name));
+    expect(beams).toHaveLength(1);
+    const beam = beams[0];
+    // Pale gold: red over green over blue, every share over the group's own, and paler than the hall's gold beam.
+    const gold = n.shaftTintByFire[beam.name];
+    expect(gold, beam.name).toBeDefined();
+    expect(gold[0]).toBeGreaterThan(gold[1]);
+    expect(gold[1]).toBeGreaterThan(gold[2]);
+    for (let i = 0; i < 3; i += 1) expect(gold[i]).toBeGreaterThan(1);
+    expect(gold[0] / gold[2]).toBeLessThan(2.5);
+    // It falls, and slants to the right as the walker comes in (the layout's +x; he walks toward -z) and toward him.
+    expect(n.shaftAlongByFire[beam.name], beam.name).toBeDefined();
+    expect(beam.along[1]).toBeLessThan(-0.5);
+    expect(beam.along[0]).toBeGreaterThan(0.25);
+    expect(beam.along[2]).toBeGreaterThan(0);
+    // Followed from the hole down to the paving it lands on the floor, inside the passage's walls, right of its middle.
+    const fire = fires.find((f) => f.fire.name === beam.name)!.fire;
+    const floor = (area as { floor_y?: number }).floor_y!;
+    const way = (floor - fire.p[1]) / beam.along[1];
+    expect(way).toBeGreaterThan(0);
+    for (const k of [0, 2]) {
+      const at = fire.p[k] + beam.along[k] * way;
+      expect(at).toBeGreaterThan(area.bounds.min[k]);
+      expect(at).toBeLessThan(area.bounds.max[k]);
+    }
+    expect(fire.p[0] + beam.along[0] * way).toBeGreaterThan((area.bounds.min[0] + area.bounds.max[0]) / 2);
+    // Its sides part below the hole: the light starts nearer behind it than the common length, and not in it.
+    expect(n.shaftFromMByFire[beam.name], beam.name).toBeDefined();
+    expect(beam.fromM).toBeLessThan(n.shaftFromM / 2);
+    expect(beam.fromM).toBeGreaterThan(1);
+    // More of it is seen in the air than of a shaft with no row, and less than of the hall's beam: a shaft in haze, no wall of light.
+    const air = n.shaftMistTimesByFire[beam.name];
+    expect(air, beam.name).toBeDefined();
+    expect(air).toBeGreaterThan(1);
+    expect(air).toBeLessThan(Math.max(...Object.values(n.shaftMistTimesByFire)));
   });
 
   it('throws back a small share of the daylight from all round, from below by its own number, and nothing else lights', () => {
