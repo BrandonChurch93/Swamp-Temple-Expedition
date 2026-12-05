@@ -374,3 +374,59 @@ Each was drawn by `npm run still`, scene world, film tier, from the take 5a6963b
   - Gaps: (1) the lantern is still near and large, its wire meets the foot of the trunk at the bottom edge; (2) the flame is below the frame; (3) the tree is a grey stand-in, so the light has nothing to show.
   - Next: a place further to the left at steep looks, so that nothing of the lantern comes near the trunk.
 - The four, alone, on this head: MEASURED, gate32, 3:59 to 4:28 PM MT, Dec 4, 2026 (log `out/work/perform/gates/gate32-96e21184.log`, git-ignored): `npx tsc --noEmit` clean; `npm run build` exit 0; `npx vitest run --exclude tests/hands/reading.test.mjs` 195 files passed of 195, 2121 tests passed, 1 expected fail, 2 skipped, of 2124; `npm run determinism` PASS (9 draws in 4 fresh browser processes); `npm run perform -- --take whole` the take above. `tests/hands/reading.test.mjs` was left out, as the lead asked, and was not run alone this time.
+
+## Notes n2550 (points 4 and 6) and n2590: the raised lantern further out and lower; the performer's deciding sooner (Dec 4, 2026)
+
+### What changed (STATED)
+
+- The heart's first sight and the webs (his look 42 degrees up; head 374a15dd): where the place stays behind his look it now stands lower and further to the side. `performer.build.lanternLook.nearestM` 0.38 -> 0.415 (its note told). The fist and the lantern's top alone stand in the lower left corner; the tree holds the view.
+- The hall (note n2550, point 4; head b9d4e8f2): `leftM` 0.21 -> 0.28, `belowM` -0.09 -> -0.04, `aheadM` 0.5 -> 0.66 (the same key, its note told): the same line to the left of his look, as far out as his arm reaches at a look down at a wall, and the hand only a little over the line of his look, so that the lantern hangs whole below it.
+- The performer's deciding (note n2550, point 6; head 175b0714): `gapAt` passes by every solid whose round in the plan lies further off than the least gap found, `carriedIn` asks for no gap beyond `clearHandsM`, and `moving()` is read once a state. No tick of the take moved: MEASURED, the take's bytes were the same before and after (hash of the take c6a376c1f727c008 both times).
+
+### MEASURED (the take of this head, played alone)
+
+- The take: 39302 ticks (655.03 s, 10.92 min), 77 of 77 acts, 0 set-backs, 479 cues, 200 steps of the table, 0 refused; `whole.take.json` sha256 350ba372eda3d60f5d2c3b64afe9b58c5d7e1cdc76a45c91c8248cfe3491d75b, `whole.inputs.json` 1d7481c942a3261ca983579b06a1e24010171fbfba4aefe57d777b1400e4e588. The length is that of 89f4eef0; the hash is another (the lantern stands elsewhere at each raise).
+- The raises (my test's own print): `roots.murals` 3.52 s and 3.33 s in the lower left, `roots.webs` 2.42 s, `sideroom.read` 3.22 s, `heart.chamber` 2.60 s, `heart.freed` 3.17 s; across the line of his look at 0 ticks at each.
+- Where the lantern stands in the frame (half the frame = 1, from its middle; from the take's inputs by code):
+  - the hall, tick 16410 (look 26 degrees down): the hand at (-0.61, +0.15), 0.66 m out (was (-0.60, +0.46), 0.50 m); the lantern's top at -0.02, its foot at -0.85: inside the frame.
+  - the side room, tick 27492 (look 10 degrees down): the hand at (-0.52, -0.39), 0.42 m out (was (-0.53, +0.17), 0.51 m); top -0.68, the foot far below the frame. NEARER, not further: he stands close before the wall there and the rule that keeps a hand clear of a wall (`clearHandsM`) carries the hand in.
+  - the heart, tick 30182 (look 42 degrees up): the hand at (-0.76, -0.59), 0.40 m out (was (-0.59, -0.15), 0.39 m); the lantern's top at -0.90, the rest below the frame.
+- The bounds (MEASURED by code from the arm: `armReachM` 0.62 from a shoulder 0.2 m to the side and 0.3 m under his eyes; the lantern hangs 0.35 m under the hand; half the frame's height is tan 0.394):
+  - at a look 42 degrees up nothing in the frame can be held further than about 0.42 m from his eyes; "out" is at its bound there, "down" is what was left.
+  - at a look near level (the side room, the second mural) the lantern's foot comes inside the frame only with the hand at the frame's top edge; at a look 26 degrees down (the hall) it comes inside with the hand low, and does now.
+- Times (point 6), MEASURED:
+  - the whole take, played in one process: 79 s where it took 99 s; `npm run perform -- --take whole`: 80 s.
+  - `src/perform/whole.test.ts`: run beside `perform.test.ts` and nothing else, 337 s of tests after a kept take of about 85 s (the two files together 437 s by the clock; 442 s on the head before these two mends); inside the run of all the tests, 490 s. walk_builder counted 394 s; how it was counted is UNKNOWN to me, so I claim no gain for the file. Its longest: the two broken copies of the glance at the alligators 74 s and 73 s, the same take byte for byte 68 s, the broken copy of the pool 40 s, that of the lantern 23 to 28 s.
+  - `src/perform/perform.test.ts`: 14 s of tests beside the other file; 18 s inside the run of all the tests.
+- The profile before the mend (MEASURED): his tick 89% of the run; of it the walk's own step 51.5% (the spider 22%, the hands' settling 14%: other folders'), the performer's `carriedIn` -> `gapAt` 15.5%, the check of the skins each tick 10.4% (the creatures' code), `movingOf` read again and again about 6%. `lookAt` itself is small; its time is the wait inside it. UNKNOWN: the shares after the mend (no second profile was taken).
+
+### The pictures (copies in `out/work/perform/send/mail-n2590/`, git-ignored; each built frame beside its approved picture, unmarked)
+
+1. `pair-heart-first-sight-tick-30182-take-350ba372-beside-approved-S12.png`
+   - Seen: the grey trunk and crown of the stand-in tree fill the view; a fist and the rim of the lantern's top in the bottom left corner.
+   - Gaps: (1) his look goes 42 degrees up at the crown, where the picture looks level at the trunk with the idol in its roots; (2) the tree and the chamber are grey stand-ins on black: no walls, no shafts of light, no idol; (3) a fist stands in the corner where the picture has no hand, and it is near (0.40 m: the arm's bound at this look).
+   - Next: the first sight as the picture has it: his look at the foot of the tree and the idol first, then up.
+2. `pair-hall-murals-tick-16410-take-350ba372-beside-approved-S07.png`
+   - Seen: the lantern whole in the lower left, lit, its foot inside the frame, the fist over it and the forearm coming up from the lower left; the wall's blocks, the floor with leaves and the hanging roots; the tool in the right hand at the lower right.
+   - Gaps: (1) his look rests on the foot of a plain pillar, 26 degrees down, where the picture looks level down the long hall to the webs; (2) the lantern is still about a quarter of the frame's width and half its height (at the arm's full reach), where the picture shows only its orange light on the near wall; (3) no warm light of it lies on the wall (the look's).
+   - Next: the stop's look at a mural once one is built there; nothing more is to be had from the arm.
+3. `pair-sideroom-read-tick-27492-take-350ba372-beside-approved-S11.png`
+   - Seen: grey stand-in walls close before him; a fist and forearm from the lower left and the lantern's top at the bottom edge; the tool's tip at the lower right.
+   - Gaps: (1) the room is unbuilt: no skeleton, no bedroll, no journal; (2) the lantern is nearer (0.42 m) and only its top shows: its foot is not inside the frame, as was asked; (3) his look rests on the bare wall, not down on the journal at the lower right of the picture.
+   - Next: a ruling (below).
+
+### Not done, or open
+
+- NOT DONE as asked: the side room. The lantern is lower there but nearer, and its foot is out of the frame. He stands close before the wall, and a place further out lies in the wall.
+- OPEN, a ruling asked: the side room. Either he stands further back from the wall as he reads, or his look goes down at the journal there (at a look down the arm reaches further and the foot comes inside, as in the hall), or the lantern stays as it is until the room is built.
+- NOT DONE: the time of `src/perform/whole.test.ts`. No check could be dropped and none shortened: the broken copies end as soon as their fault is seen (they stop by a throw), but each plays from tick 0, and the two longest (the alligators making off, 73 s each) have their stretch at the end of the take. A copy over its stretch only needs the state at a tick saved and set again (the walk's, the world's, the creatures' and the performer's: other folders' with mine). The copies gained what the take gained.
+- NOT DONE: ring 1's faults of the whole take (note n2590, point 2, last): not reached within the limit.
+
+### The four, alone (MEASURED, gate33 on head 60866e36, 5:45:59 to 6:13:21 PM MT, Dec 4, 2026; log `out/work/perform/gates/gate33-60866e36.log`, git-ignored)
+
+- `npx tsc --noEmit`: clean. `npm run build`: exit 0.
+- `npx vitest run --exclude tests/hands/reading.test.mjs`: 195 files passed of 195; 2121 tests passed, 1 expected fail, 2 skipped, of 2124; 1502.53 s.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order.
+- `npm run perform -- --take whole`: the take above, the same bytes as the take the pictures were drawn from.
+- `tests/hands/reading.test.mjs` was left out of the run of the tests, as the lead asked; it was NOT run alone this time.
+- Head 60866e36 is b9d4e8f2 with main merged (kit files only). The heads between (175b0714, 374a15dd) were not run alone by the four; my two test files passed on 175b0714's tree (2 files, 65 tests).

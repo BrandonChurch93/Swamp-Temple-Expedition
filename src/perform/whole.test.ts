@@ -76,7 +76,7 @@ const laterRows = world.table.areas.flatMap((a) => a.mechanisms as LaterRow[]).f
  */
 const wayOut = new Set(world.table.areas[world.table.areas.length - 1].states.map((row) => row.id));
 const stopsIn = world.table.areas.slice(0, -1).flatMap((area) => (world.sources.layout.areas.find((a) => a.unit === area.unit)?.path ?? [])
-  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0 }))
+  .map((point) => ({ area: area.area, unit: area.unit, at: point.p, seconds: (point as { stop_s?: number }).stop_s ?? 0, words: (point as { note?: string }).note ?? '', byTicks: 0, lookTicks: 0, firstTicks: 0 }))
   .filter((stop) => stop.seconds > 0));
 const stopNear = stopNearM(world, n);
 /**
@@ -89,6 +89,34 @@ const lookedUpAt = (stop: { unit: string; words: string }): Vec3 | null => {
   const highest = solids.reduce<{ kind?: string; centre: number[]; size: number[] } | null>((a, b) => (a === null || top(b) > top(a) ? b : a), null);
   return highest !== null && highest.kind !== undefined && stop.words.toLowerCase().split(/[^a-z]+/).includes(highest.kind) ? [highest.centre[0], top(highest), highest.centre[2]] : null;
 };
+/**
+ * What he looks at first at such a stop, before his head goes up (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT,
+ * point 1), read here from world/layout.json on its own: where the stop's own area has a picture's camera
+ * (`cameras`), the point of that camera's line of sight, from `p` through `look_at`, that lies as far from the
+ * camera over the ground as the solid the words name (in the heart: the foot of the tree and the idol, as the
+ * picture frames them).
+ */
+const firstSeenAt = (stop: { unit: string; words: string }): Vec3 | null => {
+  const top = lookedUpAt(stop);
+  const camera = ((world.sources.layout.areas.find((a) => a.unit === stop.unit) as unknown as { cameras?: { p?: number[]; look_at?: number[] }[] } | undefined)?.cameras ?? [])[0];
+  if (top === null || camera?.p === undefined || camera.look_at === undefined) return null;
+  const [from, to] = [camera.p, camera.look_at];
+  const k = Math.hypot(top[0] - from[0], top[2] - from[2]) / Math.hypot(to[0] - from[0], to[2] - from[2]);
+  return [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
+};
+/**
+ * What such a stop holds against him, one line for each (n2610, point 1): the first sight stands in the middle half
+ * of the frame drawn from his head for no less than a longest look (performer.build.lookSeconds) before his head
+ * goes up, and his head is then up at the top for no less than the stop's seconds.
+ */
+function firstSightFaults(stops: { at: number[]; seconds: number; lookTicks: number; firstTicks: number; first: Vec3 | null }[], dt: number): string[] {
+  const out: string[] = [];
+  for (const stop of stops) {
+    if (stop.first !== null && stop.firstTicks * dt < n.lookSeconds[1]) out.push(`at the stop [${stop.at.join(', ')}] what the picture of the place frames stands in the middle of his view for ${(stop.firstTicks * dt).toFixed(1)} s before his head goes up: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)`);
+    if (stop.lookTicks * dt < stop.seconds) out.push(`at the stop [${stop.at.join(', ')}] his head is up at the top for ${(stop.lookTicks * dt).toFixed(1)} s of ${stop.seconds} s`);
+  }
+  return out;
+}
 /**
  * Whether a head looks up at such a top: the point of the line that stands under the top, as far up it as a head
  * tilts (performer.build.headMaxPitchDeg) and no further than the top, lies in the middle half of the frame drawn
@@ -393,7 +421,7 @@ const glance = glanceWatch(world);
 const LANTERN_SECONDS: [number, number] = [2, 4];
 const LANTERN_LOOK_M = 30;
 function lanternWatch(of: typeof world) {
-  type Row = { tick: number; unit: string; at: string; share: number; seen: boolean; low: boolean; across: boolean; turnDeg: number; x: number; y: number };
+  type Row = { tick: number; unit: string; at: string; share: number; seen: boolean; low: boolean; across: boolean; turnDeg: number; x: number; y: number; head: Pose; far: Vec3; feet: [number, number] };
   const rows: Row[] = [];
   const key = (of.sources.config as unknown as { performer: { build: { lanternLook?: { units?: string[] } } } }).performer.build.lanternLook;
   const units = key?.units ?? [];
@@ -432,6 +460,9 @@ function lanternWatch(of: typeof world) {
         turnDeg: (Math.acos(Math.max(-1, Math.min(1, up[1]))) * 180) / Math.PI,
         x: f.x,
         y: f.y,
+        head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] },
+        far,
+        feet: [w.feet[0], w.feet[2]],
       });
     },
   };
@@ -439,18 +470,27 @@ function lanternWatch(of: typeof world) {
 }
 /** The raises of the watch: each with its first tick, its ticks, its area and state, the ticks at which the lantern stands in the lower left of his view, those at which it lies across the line of his look, the most its hand is turned, and where it stands in the frame at the raise's height. */
 function lanternRaises(watch: ReturnType<typeof lanternWatch>) {
-  const raises: { from: number; ticks: number; unit: string; at: string; low: number; across: number; turnDeg: number; most: number; x: number; y: number }[] = [];
+  const raises: { from: number; ticks: number; unit: string; at: string; low: number; across: number; turnDeg: number; most: number; x: number; y: number; full: number; away: number; rows: (typeof watch.rows)[number][] }[] = [];
   let last = -2;
   for (const row of watch.rows) {
     if (!(row.share > 0)) continue;
     let raise = raises[raises.length - 1];
-    if (raise === undefined || row.tick !== last + 1) { raise = { from: row.tick, ticks: 0, unit: row.unit, at: row.at, low: 0, across: 0, turnDeg: 0, most: 0, x: row.x, y: row.y }; raises.push(raise); }
+    if (raise === undefined || row.tick !== last + 1) { raise = { from: row.tick, ticks: 0, unit: row.unit, at: row.at, low: 0, across: 0, turnDeg: 0, most: 0, x: row.x, y: row.y, full: 0, away: 0, rows: [] }; raises.push(raise); }
+    raise.rows.push(row);
     raise.ticks += 1;
     raise.low += row.low ? 1 : 0;
     raise.across += row.across ? 1 : 0;
     raise.turnDeg = Math.max(raise.turnDeg, row.turnDeg);
     if (row.share >= raise.most) [raise.most, raise.x, raise.y] = [row.share, row.x, row.y];
     last = row.tick;
+  }
+  // While the lantern is fully up and his feet stand, his look stays on what he raised it for (the lead's note
+  // n2610, point 2): the point his look went to as the lantern came fully up stays in the middle half of the frame
+  // drawn from his head. (Where he steps aside under a thing over him, his look turns with his way round it.)
+  for (const raise of raises) {
+    const full = raise.rows.filter((row, k) => row.share >= raise.most && k > 0 && Math.hypot(row.feet[0] - raise.rows[k - 1].feet[0], row.feet[1] - raise.rows[k - 1].feet[1]) < 1e-3);
+    raise.full = full.length;
+    raise.away = full.filter((row) => !inFrame(framed(world, row.head, full[0].far), 1 / 2)).length;
   }
   return raises;
 }
@@ -468,6 +508,7 @@ function lanternFaults(watch: ReturnType<typeof lanternWatch>, tickSeconds: numb
     const seconds = raise.low * tickSeconds;
     if (!good(seconds)) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`, ${raise.ticks} ticks) the lantern stands in the lower left of his view for ${seconds.toFixed(2)} s: not ${LANTERN_SECONDS[0]} to ${LANTERN_SECONDS[1]} s`);
     if (raise.across > 0) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) the lantern lies across the line of his look at ${raise.across} of its ${raise.ticks} ticks`);
+    if (raise.away > 0) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) his look leaves what he raised the lantern for at ${raise.away} of the ${raise.full} ticks it is fully up and his feet stand`);
     if (raise.turnDeg > watch.turnMostDeg) out.push(`at the raise from tick ${raise.from} (\`${raise.at}\`) the hand that holds the lantern is turned ${raise.turnDeg.toFixed(1)} degrees from level: over hands.build.lanternHoldTurnDeg (${watch.turnMostDeg})`);
   }
   return out;
@@ -499,6 +540,7 @@ beforeAll(() => {
       stop.byTicks += 1;
       const top = lookedUpAt(stop);
       if (top !== null && looksUpAt(state.walker.head, top)) stop.lookTicks += 1;
+      else if (top !== null && stop.lookTicks === 0) { const first = firstSeenAt(stop); if (first !== null && inFrame(framed(world, state.walker.head, first), 1 / 2)) stop.firstTicks += 1; }
     }
     if (state.walker.table.at !== lookBack.lastState) { lookBack.lastState = state.walker.table.at; lookBack.ticks = 0; }
     if (lookBack.at !== null && inFrame(framed(world, state.walker.head, lookBack.at))) lookBack.ticks += 1;
@@ -586,12 +628,23 @@ describe('the first whole take', () => {
     expect(short.map((stop) => `[${stop.at.join(', ')}]: ${(stop.byTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
   });
 
-  it('looks up at what the words of a stop name: where they name the kind of the solid that stands highest in the stop\'s own area (the heart\'s tree), his head is turned up to its top, as far as a head tilts, for no less than the stop\'s seconds while his feet stand by its point', () => {
-    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ stop, top }]; });
+  it('looks first at what the picture of the place frames, then up at what the words of a stop name (the lead\'s note n2610, point 1): where the words name the kind of the solid that stands highest in the stop\'s own area (the heart\'s tree), he first has in the middle half of his view where the area\'s picture looks at it (the foot of the tree and the idol), for no less than a longest look (performer.build.lookSeconds); then his head is turned up to its top, as far as a head tilts, for no less than the stop\'s seconds, while his feet stand by its point', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
     const dt = run.performer.dt;
-    for (const { stop, top } of named) console.log(`the stop of the way at [${stop.at.join(', ')}] (${stop.seconds} s): his head is up at [${top.map((v) => v.toFixed(2)).join(', ')}] for ${(stop.lookTicks * dt).toFixed(1)} s of the ${(stop.byTicks * dt).toFixed(1)} s he is by it.`);
+    for (const stop of named) console.log(`the stop of the way at [${stop.at.join(', ')}] (${stop.seconds} s): first [${(stop.first ?? []).map((v) => v.toFixed(2)).join(', ')}] is in the middle of his view for ${(stop.firstTicks * dt).toFixed(1)} s; then his head is up at [${stop.top.map((v) => v.toFixed(2)).join(', ')}] for ${(stop.lookTicks * dt).toFixed(1)} s of the ${(stop.byTicks * dt).toFixed(1)} s he is by it.`);
     expect(named.length).toBeGreaterThan(0);
-    expect(named.filter(({ stop }) => stop.lookTicks * dt < stop.seconds).map(({ stop }) => `[${stop.at.join(', ')}]: ${(stop.lookTicks * dt).toFixed(1)} s of ${stop.seconds} s`)).toEqual([]);
+    expect(named.filter((stop) => stop.first !== null).length).toBeGreaterThan(0);
+    expect(firstSightFaults(named, dt)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose head goes up at once, with no tick of the first sight before it, is named at the stop; and one whose head is up for less than the stop\'s seconds is named', () => {
+    const named = stopsIn.flatMap((stop) => { const top = lookedUpAt(stop); return top === null ? [] : [{ ...stop, top, first: firstSeenAt(stop) }]; });
+    const dt = run.performer.dt;
+    const atOnce = firstSightFaults(named.map((stop) => ({ ...stop, firstTicks: 0 })), dt);
+    const short = firstSightFaults(named.map((stop) => ({ ...stop, lookTicks: Math.round(stop.seconds / dt) - 1 })), dt);
+    console.info(`the whole take, broken: ${[...atOnce, ...short].join('; ')}`);
+    expect(atOnce.some((line) => line.includes('before his head goes up: not'))).toBe(true);
+    expect(short.some((line) => line.includes('his head is up at the top for'))).toBe(true);
   });
 
   it('looks back at the last: in the last state of the table, as the boat carries him on, what the words of the last stop name (the crown of the tree, as far down as the temple has settled) stands in the frame drawn from his head for no less than the stop\'s seconds', () => {
@@ -890,26 +943,38 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('he looks on as it goes under'))).toBe(true);
   }, NO_CLOCK);
 
-  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
+  it('raises the lantern into the lower left of his view where he stops to look (the lead\'s note n2500, point 1): in each area performer.build.lanternLook names he raises it at one stop to look at least; at each raise the lantern (its top, its middle or its foot) stands inside his frame, left of the frame\'s middle and below it, for 2 to 4 s; at no tick of a raise does the lantern lie across the line of his look; while it is fully up and his feet stand his look stays on what he raised it for (the lead\'s note n2610, point 2: the point his look went to stays in the middle half of his view); and the hand that holds it is turned no further from level than hands.build.lanternHoldTurnDeg', () => {
     const dt = world.tickSeconds;
     const raises = lanternRaises(lantern);
     const apart = lantern.rows.filter((row) => row.low && !(row.share > 0)).length;
     console.info(`the whole take: the lantern is in a hand at ${lantern.rows.length} ticks of ${lantern.units.join(', ')}; he raises it ${raises.length} times (in the frame, left and below are under 0 and the edges at 1):`);
-    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: in the lower left of his view (its top, its middle or its foot) at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), its middle at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; the hand turned ${raise.turnDeg.toFixed(1)} degrees from level at the most.`);
+    for (const raise of raises) console.info(`  from tick ${raise.from}, ${raise.ticks} ticks, in \`${raise.at}\`: in the lower left of his view (its top, its middle or its foot) at ${raise.low} ticks (${(raise.low * dt).toFixed(2)} s), its middle at [${raise.x.toFixed(2)}, ${raise.y.toFixed(2)}] of the frame at its height; across the line of his look at ${raise.across} ticks; his look away from what he raised it for at ${raise.away} of the ${raise.full} ticks it is fully up and his feet stand; the hand turned ${raise.turnDeg.toFixed(1)} degrees from level at the most.`);
     console.info(`  apart from the raises the lantern stands in the lower left of his view at ${apart} ticks (the hand at its rest, his look down).`);
     expect(lanternFaults(lantern, dt)).toEqual([]);
   });
 
-  it('a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand\'s breadth to its right) is named twice at a raise: the lantern lies across the line of his look, and it does not stand in the lower left of his view for 2 to 4 s', () => {
+  it('a broken copy fails: a performer who raises the lantern to the middle of his view (the place he is given dropped for one on the line of his look, a hand\'s breadth to its right) and who looks away to his side a second after it is fully up, is named three times at a raise: the lantern lies across the line of his look, it does not stand in the lower left of his view for 2 to 4 s, and his look leaves what he raised it for', () => {
     class Enough extends Error {}
     const dt = world.tickSeconds;
     const watch = lanternWatch(world);
+    let him: { raised: Record<'main' | 'other', number>; gaze: unknown } | null = null;
+    let fullTicks = 0;
+    let aside: Vec3 | null = null;
     try {
       perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
         watch.see(was, inputs, state);
         if (lanternRaises(watch).length > 0 && !(watch.performer !== null && watch.performer.raised.other > 0)) throw new Enough();
+        // Broken, too: a second (half of the least the lantern is to be seen) after it is fully up, his look goes 90 degrees to his side and stays there.
+        if (him !== null && him.raised.other >= 1) fullTicks += 1;
+        if (him !== null && aside === null && fullTicks * dt >= LANTERN_SECONDS[0] / 2) {
+          const [qx, qy, qz, qw] = state.walker.head.q;
+          const ahead: Vec3 = [-2 * (qx * qz + qw * qy), 0, -(1 - 2 * (qx * qx + qy * qy))];
+          aside = [state.walker.head.p[0] - ahead[2] * LANTERN_LOOK_M, state.walker.head.p[1], state.walker.head.p[2] + ahead[0] * LANTERN_LOOK_M];
+        }
+        if (him !== null && aside !== null) him.gaze = aside;
       }, (performer) => {
         watch.performer = performer;
+        him = performer;
         const middle: Vec3 = [-0.05, -sizeOf(world, world.table.tools.find((one) => one.id === handsBuildOf(world).lightThing) as Parameters<typeof sizeOf>[1])[1] / 2, performer.raisedTo[2] || 0.5];
         Object.defineProperty(performer, 'raisedTo', { get: () => middle, set: () => undefined });
       });
@@ -920,6 +985,7 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('the lantern lies across the line of his look at'))).toBe(true);
     expect(faults.some((line) => line.includes('the lantern stands in the lower left of his view for') && line.includes('not 2 to 4 s'))).toBe(true);
+    expect(faults.some((line) => line.includes('his look leaves what he raised the lantern for at'))).toBe(true);
   }, NO_CLOCK);
 
   it('keeps the hands clear of the world: a hand touches a solid only where an act of the table has it touch that thing, and it is inside none', () => {
