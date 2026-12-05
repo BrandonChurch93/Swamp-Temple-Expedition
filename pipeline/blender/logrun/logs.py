@@ -68,14 +68,14 @@ def spiked_log(s):
         line = [mid + along * ((t / m - 0.5) * turns * 2 * rr * Rp['lashPitch'] + rr * Rp['lashStray'] * nz(ph, t * 0.3, sgn))
                 + (across * math.cos(2 * math.pi * turns * t / m) + UP * math.sin(2 * math.pi * turns * t / m)) * (r * Rp['lashOfRadius'] + rr * Rp['lashProud']) for t in range(m + 1)]
         deep = Rp.get('lashDeep', 0.0)  # take 7: how deep the look reads the turns, the knot and the tail (darker than the ropes)
-        B.tube(lash, line, [rr * Rp['lashThin']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[deep] * (m + 1))
+        B.tube(lash, line, [rr * Rp['lashThin']] * (m + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('lashSkin', Rp.get('skin')), hollow=[deep] * (m + 1))
         kn = Kn['turns'] * Kn['cuts']; foot = r * Rp['lashOfRadius']
         knot = [mid + UP * (foot + rr * (Kn['lowOfRope'] + Kn['riseOfRope'] * t / kn)) + (across * math.cos(ph + 2 * math.pi * Kn['turns'] * t / kn) + along * math.sin(ph + 2 * math.pi * Kn['turns'] * t / kn)) * (rr * Kn['outOfRope']) for t in range(kn + 1)]
-        B.tube(lash, knot, [rr * Kn['thin']] * (kn + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[deep] * (kn + 1))
+        B.tube(lash, knot, [rr * Kn['thin']] * (kn + 1), segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('lashSkin', Rp.get('skin')), hollow=[deep] * (kn + 1))
         side = 1 if rng.random() < 0.5 else -1; a0, a1 = (math.radians(v) for v in Tl['drapeDeg']); drop = rng.uniform(*Tl['dropM']); off = along * (sgn * rr * Tl['asideOfRope'])
         tail = [mid + off + (across * (side * math.cos(a0 + (a1 - a0) * t / Tl['cuts'])) + UP * math.sin(a0 + (a1 - a0) * t / Tl['cuts'])) * (foot + rr * Tl['proud']) for t in range(Tl['cuts'] + 1)]
         tail += [tail[-1] - UP * (drop * t / Tl['hangCuts']) + along * (rr * Tl['swayOfRope'] * nz(ph, t * 0.7, 3)) for t in range(1, Tl['hangCuts'] + 1)]
-        B.tube(lash, tail, [rr * Tl['thin'] * (1 - Tl['frayOfThin'] * t / (len(tail) - 1)) for t in range(len(tail))], segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('skin'), hollow=[deep] * len(tail))
+        B.tube(lash, tail, [rr * Tl['thin'] * (1 - Tl['frayOfThin'] * t / (len(tail) - 1)) for t in range(len(tail))], segs=Rp['segs'], tile=Rp['tileM'], grain_along=True, skin=Rp.get('lashSkin', Rp.get('skin')), hollow=[deep] * len(tail))
     # The two ropes: each two strands twisted, from inside the roof down into the log, past its middle by what the
     # swing asks: turned about the point on the roof over the log's middle, they still end inside the log at the swing's widest.
     roof = roof_over(s); D = roof - c.y; widest = max(abs(v) for v in s['travel']); past = math.hypot(D, widest) - D + Rp['pastM']
