@@ -124,9 +124,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         return tuple(w + n * wear_m)
     def fluted(q, a):
         """How deep a flute is cut at a point, 0 to 1, into the upright faces that look along the axis `a`: `count` grooves side by side over the solid's width less a margin at each corner, flat bands between them."""
-        o = 2 - a; half = flute['half'][o] - flute['marginM']; u = c[o] + q[o] - flute['centre'][o]
-        if abs(u) >= half: return 0.0
-        lo_w, hi_w = flute['groove01']; wave = 0.5 - 0.5 * math.cos(math.pi * flute['count'] * (u + half) / half)
+        o = 2 - a; half = flute['half'][o] - flute['marginM']; u = c[o] + q[o] - flute['centre'][o]; cnt = flute.get('countAcross', {}).get(str(o), flute['count'])   # a long wall: its own count across each way, none (0) on its ends (an absent key: `count` on all four faces, as before)
+        if abs(u) >= half or not cnt: return 0.0
+        lo_w, hi_w = flute['groove01']; wave = 0.5 - 0.5 * math.cos(math.pi * cnt * (u + half) / half)
         v = max(0.0, min(1.0, (wave - lo_w) / (hi_w - lo_w)))
         if flute.get('wornM'): v *= 1 - flute['worn01'] * (0.5 + 0.5 * noise.noise(Vector(((c[o] + q[o]) / flute['wornM'], (c[1] + q[1]) / (3 * flute['wornM']), a * 5.3))))   # worn: a channel is silted up and its bed stands less deep in places, in long patches up the pier (an absent key: every channel at its full depth, as before)
         return v
@@ -168,9 +168,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             if a1 > a0:
                 n = max(1, round((a1 - a0) / carve['cellM'])); fine = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
                 t = sorted([v for v in t if not (a0 - carve['cellM'] * 0.5 < v < a1 + carve['cellM'] * 0.5)] + fine)
-        if flute and axis != 1:   # a point at each break of a flute's shape: the two lips, the two ends of its bed and its middle; the same on every face that shares the edge
-            half = flute['half'][axis] - flute['marginM']; P = 2 * half / flute['count']; x = [P * math.acos(1 - 2 * w) / (2 * math.pi) for w in flute['groove01']]
-            fine = [u + flute['centre'][axis] - c[axis] for k in range(flute['count']) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]))]
+        if flute and axis != 1 and flute.get('countAcross', {}).get(str(axis), flute['count']):   # a point at each break of a flute's shape: the two lips, the two ends of its bed and its middle; the same on every face that shares the edge
+            cnt = flute.get('countAcross', {}).get(str(axis), flute['count']); half = flute['half'][axis] - flute['marginM']; P = 2 * half / cnt; x = [P * math.acos(1 - 2 * w) / (2 * math.pi) for w in flute['groove01']]
+            fine = [u + flute['centre'][axis] - c[axis] for k in range(cnt) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]))]
             fine = [v for v in fine if abs(v) < h[axis] - r - flute['leastM']]
             t = sorted([v for v in t if abs(v) >= h[axis] - r - 1e-9 or all(abs(v - f) > flute['leastM'] for f in fine)] + fine)
         if broke and axis == 1:   # rows of points down the sides of a stone with a broken top, so that the break's line shows on them
@@ -354,6 +354,7 @@ def build():
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
         if kind == 'floor' and 'seedStones' in ST['floor']: shift += ST['floor']['seedStones'] - (facts['blocks'] - before)
+        if ov and ov.get('seedStones'): shift += ov['seedStones'][s['name']] - (facts['blocks'] - before)   # a solid whose stones were laid anew counts as it did before (the unit's rule names the count for each solid), so that what grows in the joints of the solids after it stays the same bytes
         core = [(list(lo), list(hi))]
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
@@ -1610,13 +1611,13 @@ def build_wall_growth():
                 if every > 1: keep = sorted(set(range(0, len(fp), every)) | {len(fp) - 1}); fp = [fp[i] for i in keep]; fr = [fr[i] for i in keep]
                 tube(sh_r, fp, fr, sides, R['tileM'], both=True, tone=False); facts['forks'] = facts.get('forks', 0) + 1
     for G in K.get('stout', []):                                                                                    # the gate's take 3: stout roots that come down over every step of a stepped front, to its foot, and run out over the floor; shapes without the key are made as before
-        sh_s = shape(part, slug(G['material'])); rgs = rng_for('wallGrowth:stout:' + G['chain'][0]); chain = [frame_of(solids[n2]) for n2 in G['chain']]; ss = max(4, round(G['sides'] * TIER.get('treeSides01', 1)))
+        sh_s = shape(part, slug(G['material'])); rgs = rng_for('wallGrowth:stout:' + G['chain'][0] + G.get('seed', '')); chain = [frame_of(solids[n2]) for n2 in G['chain']]; ss = max(4, round(G['sides'] * TIER.get('treeSides01', 1)))
         O = chain[0][0]; Lw, Tw = chain[0][2], chain[0][3]                                                         # the chain's own frame: along the front and out of it, from the first wall's centre
         rows = [((c2[0] - O[0]) * Lw[0] + (c2[2] - O[2]) * Lw[2], (c2[0] - O[0]) * Tw[0] + (c2[2] - O[2]) * Tw[2] + h2[2], c2[1] + h2[1], c2[1] - h2[1], h2[0]) for c2, h2, l2, t2 in chain]   # each wall: its middle along, its face out, its top, its foot, its half length
         lo = max(a - h for a, d, top, bot, h in rows); hi = min(a + h for a, d, top, bot, h in rows)             # where every wall of the chain stands
         far = (pav['centre'][0] - O[0]) * Tw[0] + (pav['centre'][2] - O[2]) * Tw[2] + pav['size'][2] / 2          # the floor's far edge, out of the front
-        rgk = rng_for('wallGrowth:stout:knot:' + G['chain'][0]) if G.get('knot') else None                        # the gate's take 8: a stout root is no round pipe: cords wind round it and it is lumpy, drawn from a seed of its own
-        rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0]) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
+        rgk = rng_for('wallGrowth:stout:knot:' + G['chain'][0] + G.get('seed', '')) if G.get('knot') else None                        # the gate's take 8: a stout root is no round pipe: cords wind round it and it is lumpy, drawn from a seed of its own
+        rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0] + G.get('seed', '')) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
         over = G.get('floorOverM')                                                                                 # how far a root may run along the front past the chain's walls once it lies on the floor
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
         for _ in range(G['count']):
