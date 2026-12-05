@@ -62,7 +62,10 @@ export function curlOf(world: World, slot: HandsSlot, hand: HandName): number {
   const curl = buildOf(world).gripCurl01;
   const part = slot.hands[hand];
   if (part.holds !== null) return curl[kindOf(world, part.holds)];
-  return part.closed ? 1 : 0;
+  if (part.closed) return 1;
+  // An open hand that reaches to a thing (reachOf, a trial): half shut round it as it arrives.
+  const reach = reachOf(world, slot, hand);
+  return reach ? (curl[kindOf(world, reach.tool.id)] / 2) * reach.share01 : 0;
 }
 
 /** Whether a hand carries the light, and so holds its forefinger bent to a hook through the ring of wire the light hangs by. */
@@ -158,22 +161,35 @@ export function onRing(hook: { at: number[]; into: number[]; across: number[] },
 /** The places a thing waits at off the walker: where it was found, or where he set it down. */
 const WAITS: readonly string[] = ['found', 'down'];
 
+/** What reachOf finds for a hand: the thing it reaches to, how far it has arrived (0 at the edge of taking distance, 1 at the thing), and the pose of its skin as drawn. */
+export interface Reach { tool: World['table']['tools'][number]; share01: number; pose: Pose }
+
+/** The skin of a free hand: it lies along its hold, its middle at the hold's place, so its wrist stands half its length behind. */
+function freePose(world: World, at: Vec3, q: Quat): Pose {
+  const behind = turnedBy([0, 0, buildOf(world).handSizeM[2] / 2], q);
+  return { p: [at[0] + behind[0], at[1] + behind[1], at[2] + behind[2]], q: [q[0], q[1], q[2], q[3]] };
+}
+
 /**
- * A trial (the lead's note n2700 of Dec 4, 2026, 9:46 PM MT, point 2): where an open, empty hand is drawn while a
- * thing that waits lies within taking distance of it. Taking distance is the state's own measure (./systems.ts,
- * `close`): the gap from the hand to the thing no more than `hands.build.reachM`, and for a thing of two hands
- * both hands empty and that near. The hand is drawn reached out to the nearest such thing: at its grip (a blade,
- * a light), or at the nearest point of a plain thing's solid, and no further from where the device has the hand
- * than `hands.build.reachM`. Null where the hand is shut, holds a thing, or no such thing is that near: it is
- * drawn where the device has it. The drawing alone: the state's hand, the taking and every take stay as they
- * are; whether the table lets him take the thing in the state he is in is not read here.
+ * A trial behind the key `hands.build.reachTrial` (the lead's notes n2700 of Dec 4, 2026, 9:46 PM MT, point 2, and
+ * n2740 of 10:25 PM MT, point 2): how an open, empty hand is drawn while a thing that waits lies within taking
+ * distance of it. Taking distance is the state's own measure (./systems.ts, `close`): the gap from the hand to the
+ * thing no more than `hands.build.reachM`, and for a thing of two hands both hands empty and that near. The hand
+ * is drawn on its way to the nearest such thing, as far ahead of where the device has it as the device's hand has
+ * come inside the taking distance: at the edge it is drawn where the device has it, and it has arrived when the
+ * gap is half the reach or less, so that it neither starts nor ends in one tick. Arrived, it lies where it lies
+ * at the tick he closes on a grip (a blade, a light), its palm at the grip's surface; at a plain thing its
+ * middle stands half a hand's thickness off the nearest point of the thing's solid. Null where the key is off,
+ * the hand is shut, holds a thing, or no such thing is that near: it is drawn where the device has it. The
+ * drawing alone: the state's hand, the taking and every take stay as they are; whether the table lets him take
+ * the thing in the state he is in is not read here.
  */
-export function reachedTo(world: World, slot: HandsSlot, hand: HandName): Vec3 | null {
-  const n = buildOf(world);
+export function reachOf(world: World, slot: HandsSlot, hand: HandName): Reach | null {
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { reachTrial?: boolean };
   const part = slot.hands[hand];
-  if (part.closed || part.holds !== null) return null;
+  if (n.reachTrial !== true || part.closed || part.holds !== null) return null;
   const from = part.pose.p as unknown as Vec3;
-  let best: { gap: number; to: Vec3 } | null = null;
+  let best: { gap: number; tool: Reach['tool']; pose: Pose } | null = null;
   for (const tool of world.table.tools) {
     const thing = slot.things[tool.id];
     if (!thing?.pose || !WAITS.includes(thing.place)) continue;
@@ -181,24 +197,47 @@ export function reachedTo(world: World, slot: HandsSlot, hand: HandName): Vec3 |
     const gap = gapToThing(world, tool, pose, from);
     if (gap > n.reachM || (best !== null && gap >= best.gap)) continue;
     if (tool.hands > 1 && !HAND_NAMES.every((h) => slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p as unknown as Vec3) <= n.reachM)) continue;
-    let to = gripPoint(world, tool, pose);
-    if (kindOf(world, tool.id) === 'plain') {
-      // The nearest point of its solid, in the thing's own frame: a round thing's is a disc lying flat, another's a box.
-      const size = sizeOf(world, tool);
-      const own = turnedBy(less(from, pose.p as unknown as Vec3), back(pose.q as unknown as Quat));
-      const y = Math.max(-size[1] / 2, Math.min(size[1] / 2, own[1]));
-      const flat = Math.hypot(own[0], own[2]);
-      const near: Vec3 = isRound(world, tool)
-        ? (flat > size[0] / 2 ? [(own[0] / flat) * (size[0] / 2), y, (own[2] / flat) * (size[0] / 2)] : [own[0], y, own[2]])
-        : [Math.max(-size[0] / 2, Math.min(size[0] / 2, own[0])), y, Math.max(-size[2] / 2, Math.min(size[2] / 2, own[2]))];
-      to = plus(pose.p as unknown as Vec3, turnedBy(near, pose.q as unknown as Quat));
-    }
-    best = { gap, to };
+    best = { gap, tool, pose };
   }
   if (best === null) return null;
-  const way = less(best.to, from);
-  const far = length(way);
-  return far <= n.reachM ? best.to : plus(from, way, n.reachM / far);
+  const { tool, pose, gap } = best;
+  const side = sideOfHand(hand);
+  const kind = kindOf(world, tool.id);
+  const own = part.pose.q as unknown as Quat;
+  let arrived: Pose;
+  if (kind === 'plain') {
+    // The nearest point of its solid, in the thing's own frame: a round thing's is a disc lying flat, another's a box.
+    const size = sizeOf(world, tool);
+    const inThing = turnedBy(less(from, pose.p as unknown as Vec3), back(pose.q as unknown as Quat));
+    const y = Math.max(-size[1] / 2, Math.min(size[1] / 2, inThing[1]));
+    const flat = Math.hypot(inThing[0], inThing[2]);
+    const near: Vec3 = isRound(world, tool)
+      ? (flat > size[0] / 2 ? [(inThing[0] / flat) * (size[0] / 2), y, (inThing[2] / flat) * (size[0] / 2)] : [inThing[0], y, inThing[2]])
+      : [Math.max(-size[0] / 2, Math.min(size[0] / 2, inThing[0])), y, Math.max(-size[2] / 2, Math.min(size[2] / 2, inThing[2]))];
+    const on = plus(pose.p as unknown as Vec3, turnedBy(near, pose.q as unknown as Quat));
+    const out = less(from, on);
+    const far = length(out);
+    // The palm at the surface: the hand's middle half its thickness off it, on the side the hand comes from.
+    arrived = freePose(world, far > 0 ? plus(on, out, n.handSizeM[1] / 2 / far) : on, own);
+  } else {
+    // As at the tick he closes (skinPose): the grip of the file on the thing's grip, or the forefinger at the ring of wire.
+    const q = quatTimes(own, kind === 'blade' ? gripTurn(side) : ringTurn(world, side));
+    const on = gripPoint(world, tool, pose);
+    const of = SKINS[side].grip;
+    if (kind === 'light') arrived = onRing(of.hook, q, on, pose.q as Quat);
+    else {
+      const off = turnedBy(of.centre as unknown as Vec3, q);
+      arrived = { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
+    }
+  }
+  const free = freePose(world, from, own);
+  const share01 = gap <= 0 ? 1 : Math.min(1, (n.reachM - gap) / gap);
+  const q = between(free.q as unknown as Quat, arrived.q as unknown as Quat, share01);
+  return {
+    tool,
+    share01,
+    pose: { p: [0, 1, 2].map((i) => free.p[i] + (arrived.p[i] - free.p[i]) * share01) as unknown as Pose['p'], q: [q[0], q[1], q[2], q[3]] },
+  };
 }
 
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
@@ -219,10 +258,8 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
   }
   // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
-  // An open, empty hand near a thing that waits is drawn reached out to it (reachedTo, a trial).
-  const at = reachedTo(world, slot, hand) ?? part.pose.p;
-  const behind = turnedBy([0, 0, n.handSizeM[2] / 2], part.pose.q);
-  return { p: [at[0] + behind[0], at[1] + behind[1], at[2] + behind[2]], q: [part.pose.q[0], part.pose.q[1], part.pose.q[2], part.pose.q[3]] };
+  // An open, empty hand near a thing that waits is drawn on its way to it (reachOf, a trial behind its key).
+  return reachOf(world, slot, hand)?.pose ?? freePose(world, part.pose.p as unknown as Vec3, part.pose.q as unknown as Quat);
 }
 
 const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];

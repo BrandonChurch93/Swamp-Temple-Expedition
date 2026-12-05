@@ -1867,6 +1867,8 @@
         "beforeHandsM": 0.06
       },
       "discCarryNote": "How the stone disc is drawn while two hands carry it (ruled by the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, points 1 to 3, and named by note n2650 of 8:52 PM MT, point 3; before that the trial key of note n2610, point 3; its size is the layout's, 0.40 by 0.10 m, and no number of it stands here). tipDeg: how far the carried disc's far edge is tipped up toward the eyes, about the line of the two hands. beforeHandsM: how far before the two hands the carried disc's middle stands, in metres: the hands hold the rim at its left and right, that far behind its middle. Drawn so only: the state's pose of the carried disc stays the middle of the two hands, flat, and the gate's fitting reads that; the hands' places are the performer's. The builder's starting numbers (addendum 005, rule 23), free to tune.",
+      "reachTrial": false,
+      "reachTrialNote": "A trial, off as it stands here (the lead's notes n2700 of Dec 4, 2026, 9:46 PM MT, point 2, and n2740 of 10:25 PM MT, points 2 and 3): whether an open, empty hand is drawn reaching to a thing that waits within taking distance of it (src/hands/rig.ts, reachOf). On, the drawn hand eases out to the thing over the outer part of the taking distance by hands.build.reachM alone, its fingers half shut round the thing as it arrives, its palm at the thing's surface. The drawing alone: off or on, the state's hand, the taking and every take are the same.",
       "gripCurl01": {
         "blade": 1,
         "light": 1,
