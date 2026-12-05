@@ -1,7 +1,34 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:06 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:42 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
+## 12:42 AM MT, Dec 5: the spider's coat and tone as working takes on the bake branch (the weakest look: the spider in the fight beside S08); slip 96
+
+Nothing in this entry lies on the rig or on `agent/creatures` beyond this text. The offered head stays `d695d957` (entry 20). The four have not run on the head that holds this entry. The performer's whole take does not move (38,788 ticks, sum `ce21cbc7...`).
+
+**Slip 96.** After a cut of my memory (about 12:12 AM MT) I went on before the reread: two reads of code, one scratch script, an uncommitted edit of the spider's bake script and its numbers on the bake branch, one bake. No commit, push or mail lay in it. The reread was done whole at 12:14 AM MT. Said to the lead at 12:36 AM MT.
+
+**The weakest look of the folder (n2810, point 1): the spider in the fight beside S08.** Working takes on `agent/creatures-bake`, all off the rig, each drawn in a scratch tree at tick 512, film tier, from the walker's eyes, beside S08 and T-E, unmarked:
+
+| take | bake commit | what | hairs | triangles | bytes |
+|---|---|---|---|---|---|
+| fur 5 | `ae581217` | finer, longer hairs at take 4's count | 27,659 | 93,689 | 9,526,872 |
+| fur 6 | `e99944b4` | the hairs lie closer, shorter guard hairs | 27,659 | 93,689 | 9,526,872 |
+| tone 1 | `99a3ffa4` | `_TONE` a point: skin 0.45, hair 0.45 at the root, 1.1 at the tip | 27,659 | 93,689 | 9,993,240 |
+| tone 2 | `aa3e125d` | a step darker: skin 0.3, hair 0.3 and 0.95 | 27,659 | 93,689 | 9,993,240 |
+| fur 7 | `86c4d6ba` | hairs down to the feet, none more than 0.006 m into the floor at the stand | 30,234 | 101,414 | 10,868,744 |
+
+MEASURED: the counts and bytes above; the lowest point 0.006 m under the floor in each. A frame at the rough tier (the fight, tick 512, six frames, alone, scratch tree): no fur 6.28 s (6.13 to 6.41), 323,834 triangles in the frame; fur 7 7.38 s (7.26 to 7.49), 411,536 triangles: +17.5 percent. So fur 7 on the rig would owe a thinner coat for the rough and the preview tier (n2710, point 2).
+
+MEASURED by reading, nothing changed: the look multiplies a mesh's `_tone` onto the surface's own colour wherever the mesh has it (`src/world/outside.ts`, `src/world/surfaces.ts` `toneOf`), so the tone needs no code of the page. Without it the drawn colour is the look's row `surfaces.byName.spider-hair-and-fangs` alone, one tone over skin and hair.
+
+STATED (my eye, no measure): fur 7 with tone 2 is the nearest so far to S08's dark furred animal: furred to the tips of its raised feet, dark between the hairs, warm at the tips, the fangs pale. Nothing is called finished.
+
+**The three largest gaps (STATED).** 1. The spider: on the rig bristled and one bright orange-brown (take 3); legs thick even tubes where T-E and S08 have slender tapering legs (the legs wait for the lead's look); in the fight's still it is cut by the frame's foot where S08 shows it whole. 2. The escape's two: pale through the water (the look's, in its order), no lit eyes, no wake drawn. 3. The alligator at the landing: small near the frame's edge, no wake drawn.
+
+**Asked of the lead (12:36 AM MT).** Whether `_TONE` may go onto the rig, and which take; whether fur 7 goes onto the rig or take 3 stays; whose the thinner coat for rough and preview is. Cheaper ways to the same coat, named, none taken: one triangle a hair; the hairs last in the triangle list so that rough and preview draw to the skin's end; no hairs where the walker never looks.
+
+**UNKNOWN.** The film tier's frame time of fur 7.
 ## 12:06 AM MT, Dec 5: the escape's two drawn 0.02 m lower, on the branch and green by its four (its second run); a denser coat as a working take; slip 95
 
 - Branch `agent/creatures`. Head offered: `d695d9572d23f6872b6b29823382fd308bfd15c9` (commit `3271c815` over `9cca33af` and the report's entries, with main merged). Its four, alone, on its second run, MEASURED 11:35 PM to 12:03 AM MT:
