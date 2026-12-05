@@ -117,6 +117,11 @@ export interface AlligatorNumbers {
    */
   escapeRestUpM: number;
   /**
+   * How far lower than it floats each of the two of the escape is drawn, at its rest and as it makes off (the lead's
+   * note n2710, Dec 4, 2026, point 4). The pose's alone (`drawnDeepM`): no state holds it.
+   */
+  escapeDrawnDownM: number;
+  /**
    * How far higher than its gliding height the one at the landing is drawn while it swims in to its rest and lies
    * there (the lead's note n2610, Dec 4, 2026, point 3). The pose's alone (`drawnDeepM`): no state holds it.
    */
@@ -292,9 +297,11 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     underDepthM,
     eyesDepthM: n('eyesDepthM'),
     escapeRestUpM: n('escapeRestUpM'),
+    escapeDrawnDownM: n('escapeDrawnDownM'),
     restUpM: n('restUpM'),
   };
   if (!(out.escapeRestUpM >= 0)) fail('creatures.alligator.build.escapeRestUpM is under 0: the two of the escape float no lower at their rests than the one at the landing.');
+  if (!(out.escapeDrawnDownM >= 0 && out.escapeDrawnDownM <= out.escapeRestUpM)) fail('creatures.alligator.build.escapeDrawnDownM is under 0 or over escapeRestUpM: the two of the escape are drawn no higher than they float and no lower than they glide.');
   if (!(out.restUpM >= 0)) fail('creatures.alligator.build.restUpM is under 0: the one at the landing is drawn no lower at its rest than it glides.');
   if (out.restM + restFadeM(out) > out.toM.wake) fail('creatures.alligator.build.restUpM is not lost by the first corner of its line: the pass would begin with it drawn higher than it glides.');
   if (!(out.swimInM >= 0)) fail('creatures.alligator.build.swimInM is under 0: it swims in from behind its rest.');
@@ -326,10 +333,17 @@ export function restFadeM(n: Pick<AlligatorNumbers, 'restUpM' | 'glideTickM' | '
  * Dec 4, 2026, point 3). The number is the pose's alone: the state keeps its depth. It has the whole of the number
  * afloat, at its rest or short of it; less by the share it lies under, and none wholly under; past its rest less by
  * what it could have sunk at its own speed on the way it has glided (`restFadeM`), and from there on it is drawn
- * exactly as its state has it. No clock is read.
+ * exactly as its state has it. Each of the two of the escape is drawn lower than it floats by
+ * creatures.alligator.build.escapeDrawnDownM (the lead's note n2710, Dec 4, 2026, point 4), the pose's alone as
+ * well: the whole of the number at its full float (creatures.alligator.build.escapeRestUpM), less by the share of
+ * that float it has lost, and none from its gliding height down. No clock is read.
  */
 export function drawnDeepM(animal: Animal, n: AlligatorNumbers): number {
-  if (animal.line !== 0 || !(n.restUpM > 0)) return animal.deepM;
+  if (animal.line !== 0) {
+    if (!(n.escapeDrawnDownM > 0) || !(n.escapeRestUpM > 0) || !(animal.deepM < 0)) return animal.deepM;
+    return animal.deepM + n.escapeDrawnDownM * Math.min(1, -animal.deepM / n.escapeRestUpM);
+  }
+  if (!(n.restUpM > 0)) return animal.deepM;
   const pastM = Math.max(0, animal.alongM - n.restM);
   const upM = n.restUpM - (pastM / n.glideTickM) * n.sinkTickM;
   if (!(upM > 0)) return animal.deepM;

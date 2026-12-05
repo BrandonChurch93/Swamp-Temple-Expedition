@@ -94,7 +94,8 @@ export function skinOf(animal: Animal, n: AlligatorNumbers, record: SpineRecord)
   const line = n.lines[animal.line];
   const long = spineLengthM(record);
   const middle = onLine(line, animal.alongM + record.nose[2]);
-  // As deep as it is drawn: as its state has it, and the one of the landing higher at its rest (creatures.alligator.build.restUpM).
+  // As deep as it is drawn: as its state has it, the one of the landing higher at its rest (creatures.alligator.build.restUpM),
+  // and each of the two of the escape lower than it floats (creatures.alligator.build.escapeDrawnDownM).
   const deepM = drawnDeepM(animal, n);
   const pose: BuiltPose = { p: add(middle.p, [0, n.liftM - deepM, 0]), q: bodyTurn(middle.yawDeg, 0, 0) };
   const intoBody = back(pose.q);
