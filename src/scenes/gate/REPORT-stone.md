@@ -502,7 +502,11 @@ Bake `204b2ce9` on `agent/scenes-far-bake` (the script's `build_tree` and the he
 - MEASURED: the same shape, triangles and lengths (trunk 33,376 triangles, 1,159,584 bytes; flare 5,376, 197,716 bytes); two files change in each set, the other 39 of 41 keep their bytes. Three bakes one after another (`models42`, `models43`, `models44`) gave the same bytes for every file of both sets; the trunk's tangents stay rounded to 2 places. The sums stand in the row of `ASSETS.md`.
 - Local: `npx tsc --noEmit -p .` 0; the heart's, the hall's, the words' and the parts' tests: 8 files, 105 passed.
 - The gate's and the hall's files with this script, MEASURED by a check bake each (`models-check15`, `models-check67`): 18 of 18 and 54 of 54 files the same bytes as handed in, in both sets.
-- PAIR-PENDING-12: the still at `heart.test` is drawn when the four on `69dcf326` has ended; the pair, what is seen, the three largest gaps and what I mend next follow here.
+- The pair (Dec 4, 2026, 10:43 PM MT), one still for takes 12, 13 and 14, the openings in the leaves and the slab's rings, drawn from the tree of `857c424e` after the four on `69dcf326` had ended: `out/work/mail/heart-tree-take12-13-14-crown-gaps-66d78bdb-left-beside-S12-right.png` (a copy, unmarked; ours left, S12 right). The still: `heart.test`, 1360 by 765, film tier, 105.68 s to draw, sha256 `5f93dc4bf6d41eea21ed81457e86ce354b011e2c33019cffc55672706fa1bacb`.
+  - Seen in ours: the passage's wall fills the left quarter. The trunk stands orange-brown from the paving to the leaves, and broad root bands of the same colour lie over most of its front, so little of the bark between them shows; a darker, greener tone low on the trunk's left is all I can read of the moss cover. A white upright box stands in the trunk's middle (the idol's stand-in) and a white sheet lies at the frame's foot (the water). The leaves hang dark green across the top. Pale orange roots hang down the wall and the right pier. Ferns stand green at the left foot and the lower right. The wall's rings read on the stones right of the trunk.
+  - Seen in S12: a grey trunk with deep dark furrows and green moss over its lower half; few pale roots, each a cord apart from the bark; bright sky above the wall and rays down from the upper right; the wall's ring reliefs large and lit; the carved slab large at the lower left; a puddle with orange leaves.
+  - The three largest gaps: (1) the trunk and its roots are one orange-brown mass where S12 has grey bark, green moss and pale cords (the colour is the look's, on `agent/look`, not on main; the shape of the roots is mine: too broad, too many, too close); (2) no sky and no rays: leaves and dark where S12 is bright (the look's light; my openings wait for it); (3) the white box and the white sheet (the idol is hands_builder's, the water's surface the look's), and the slab missing from the lower left (the view's, ruled in n2690).
+  - What I mend next: the roots on the trunk as fewer, thinner cords with bark between them, so that takes 12 and 14 show; then the slab's rings without their saw-teeth.
 
 ## The heart's tree roots, take 13: little moss on the roots (n2620, point 3; Dec 4, 2026, 10:17 PM MT)
 
@@ -510,7 +514,7 @@ Bake `a5efbbcd` on `agent/scenes-far-bake` (shapes only: `tree.roots.moss01` 0.3
 
 - Why: my second gap of take 11's pair was that the roots read as flat bands of the trunk's own colour and not as cords apart from the bark. With take 12 the trunk's moss is a whole cover up to 2.5 m; roots that carry little moss lie over it as bare bark. The colour is the look's.
 - MEASURED in the handed-in file by code (`out/work/bark/moss.py`): the roots' moss mask has a mean of 0.12 to 0.18 at every height (0.43 to 0.51 before). The same shape, triangles (18,898; the smaller set 3,824) and lengths; one file changes in each set, the other 40 of 41 keep their bytes.
-- PAIR-PENDING-13: it is seen in the same still as take 12.
+- The pair is take 12's, above. Seen: the roots do not read apart from the trunk in this frame; on main's look both wear the same orange-brown. Not judged.
 
 ## The heart's tree, take 14: the trunk's bark, furrows that wander and cracks across the plates (n2690, point 7; Dec 4, 2026, 10:22 PM MT)
 
@@ -520,7 +524,7 @@ Bake `3d4dbed2` on `agent/scenes-far-bake` (`build_tree` in `pipeline/blender/ro
 - What changed: the trunk's rings lie 0.1 m apart up to 8 m over its foot (0.3 m above, as before), so a furrow's wander shows (`barkWander` 4.5, was 3.5); each plate of bark between two furrows is cracked across about every 0.55 m, each plate at its own heights, a crack 0.12 m from lip to lip and 0.8 of a furrow's depth. The moss mask is take 12's.
 - MEASURED in the baked file by code: along one upright line of the trunk's skin the radius dips by about 3 to 6 cm about every half metre (at the world's heights 0.7, 1.2, 1.7, 3.1 and 3.6 m on the line read). The trunk: 57,120 triangles (33,376 before), 1,969,852 bytes (1,159,584); in the smaller set, which leaves the bark out, 7,224 triangles (4,200), 255,728 bytes. The flare keeps its triangles (5,376) and length. The full set 357,774 triangles, the smaller set 151,100.
 - Three bakes one after another gave the same bytes for all 82 files of both sets (`models47`, `models48`, `models49`); the trunk's tangents stay rounded to 2 places. Three files differ from the set handed in before (the trunk in both sets, the flare in the full set); the other 79 keep their bytes. With this script the gate's 18 files and the hall's 54 keep their bytes in both sets (MEASURED, `models-check16`, `models-check68`).
-- PAIR-PENDING-14: it is seen in the same still as takes 12 and 13.
+- The pair is take 12's, above. Seen: the cracks and the wander of the furrows do not read in this frame; the root bands cover most of the trunk's front. Not judged.
 
 ## The heart's tree: openings in its leaves for the light (n2720, point 2; Dec 4, 2026, 10:33 PM MT)
 
@@ -532,7 +536,7 @@ Bakes `fcab39f7` (the openings) and `66d78bdb` (the table names what they are cl
 - The test: `src/scenes/heart/crown.test.ts`, "keeps the openings for the light clear of leaves", reads the openings from the table and the leaf points from both files. Shown red once: with the crown's old file in its place it failed (a leaf point in each of the 8 openings).
 - No key added to the config: the openings stand in the bake's table (`lightGaps`), beside the files.
 - Not known to me: whether the rays now show. The light and its shadow are look_builder's and stand on `agent/look`, not on main; on my head the heart's view has no such light, so the pair below can show at most the missing leaves in the boughs at the frame's top.
-- PAIR-PENDING-G: it is seen in the same still as takes 12 to 14.
+- The pair is take 12's, above. Seen: no opening can be told in the leaves at the frame's top, and no ray: as said, the light stands on `agent/look`. Whether the rays show is UNKNOWN to me until look_builder draws them.
 
 ## The heart's fallen slab: its ripple rings, take 2 (n2690, point 3; Dec 4, 2026, 10:36 PM MT)
 
@@ -541,7 +545,7 @@ Bake `7b372721` on `agent/scenes-far-bake` (shapes only: the face `^Fallen slab`
 - The slab stays where the layout has it (centre [-2.6, -0.5, -43.6], its size and turn kept); no solid moved. Its five rings now lie 0.095 m apart and 0.045 m deep, as deep as the chamber wall's (0.085 m apart and 0.025 m deep before).
 - MEASURED: the slab's file 7,420 triangles (6,462 before), 271,660 bytes; in the smaller set 2,126 (1,962), 83,876 bytes. The 40 other files of both sets keep their bytes (one bake). The set: 358,732 triangles; the smaller 151,264.
 - Local: 8 files, 106 passed; `tsc` 0. No test added or changed: the slab's box and row are held by `src/scenes/heart/stone.test.ts` as before.
-- Not seen yet: the slab does not stand in the frame of `heart.test` (the passage's wall covers the lower left, see the section on the slab above), so the pair shows nothing of it. From the walker's eyes it shows only at ticks 29719 to 29770 of the performer's take (MEASURED before, same place). PAIR-PENDING-SLAB: the file alone beside S12, if the time holds.
+- Not seen yet: the slab does not stand in the frame of `heart.test` (the passage's wall covers the lower left, see the section on the slab above), so the pair shows nothing of it. From the walker's eyes it shows only at ticks 29719 to 29770 of the performer's take (MEASURED before, same place). The file alone beside S12 (10:43 PM MT; my own look by Blender, no marks): `out/work/mail/heart-slab-file-alone-take2-7b372721-left-beside-S12-right.png`. Seen in ours: a plain slab with five round rings and a boss in the middle, each ring a soft ridge; along the rings' slanted runs at the upper right the edges step like saw-teeth, and thin dark slits lie on some crests at the upper left. Seen in S12: the rings as sharp-edged flat bands with dark grooves, the slab's edges broken, moss in the grooves, the slab leaning on a block. Gaps: soft ridges for flat bands; the saw-teeth; whole edges. Next: flat-topped bands (a groove as wide as a third of the pitch) and a finer cell.
 
 ## Slips of this round
 
