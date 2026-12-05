@@ -10,3 +10,5 @@ On agent/scenes-near-logrun from 6cd38eef, src/scenes/crossing/models.test.ts ha
 
 MEASURED: the files of take 88 fail it (skin 0.000 open under the water, 0.164 over it, on the plank); the files of take 90 pass. The four of 6cd38eef have not run when this is written.
 So: a take that changes overWaterM, waterline.bandM, waterline.deep or waterline.underM is run against that test before it is laid.
+
+Added Dec 5, 2026, 05:21 AM MT (clock): the four ran whole and alone on agent/scenes-near-logrun d823f4cd (6cd38eef with main 35176d39 merged), 4:49:52 to 5:20:21 AM MT: build 0; npm test 0, 202 of 202 files, 2,149 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS. MEASURED.
