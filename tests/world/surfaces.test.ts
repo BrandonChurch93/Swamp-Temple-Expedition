@@ -246,6 +246,35 @@ describe('a surface of the look', () => {
     expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
   });
 
+  it('gives the escape\'s torrents a surface of their own: brown running water, glossier than any stone, streaked along the flow, nothing growing on it, foam where the files mark it (the lead\'s note n2610 of Dec 4)', () => {
+    const torrent = look.surfaces.byName['torrent-water'];
+    const wall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(names).toContain('torrent-water');
+    expect(surfaceMaterial('torrent-water', look, facts, 'attribute').name).toBe('torrent-water');
+    expect(torrent).not.toBe(wall);
+    // Water, not stone: glossy, and nothing in it gives light (only a flame and a firefly do).
+    expect(torrent.roughness01).toBeLessThan(0.3);
+    expect(torrent.roughness01).toBeLessThan(wall.roughness01);
+    expect(torrent.metal01).toBe(0);
+    expect(torrent.glow).toBe(0);
+    // Muddy brown: red over green over blue, and dark.
+    expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
+    expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
+    expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
+    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
+    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    expect(torrent.furrow01).toBeGreaterThan(0.5);
+    // Nothing grows on running water.
+    expect(torrent.moss01).toBe(0);
+    expect(torrent.lichen01).toBe(0);
+    expect(torrent.mossMaskTimes).toBe(0);
+    // Foam where the files mark a point: paler than the brown, near grey, and no brighter than white paper.
+    const foam = torrent.colour.map((c, i) => c * torrent.secondTint[i]);
+    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
+    expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
+    expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];

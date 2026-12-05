@@ -65,11 +65,14 @@ export function carriedPlaceOf(picture: WorldPicture): Triple | null {
  * The carried light as the drawer of models takes it: a point light at the flame, colour, strength and reach from
  * the look's file, and its least distance where the file has one (a surface nearer the flame than `leastM` metres is
  * lit as if it stood that far away). With no least distance the light is handed as it was before the key stood.
- * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`.
+ * Inside, where the lantern is the walker's own light, its strength is the file's times `inside.lanternTimes`, and
+ * its least distance is `inside.lanternLeastM`: nearer than outside, so that the light falls off across a wall
+ * beside him and leaves a pool, not an even flood.
  */
 export function carriedLightOf(look: LookNumbers, at: Triple, inside = false): GroupLightOut {
   const light = { kind: 'point' as const, at, colour: look.lantern.colour, strength: look.lantern.strength * (inside ? look.inside.lanternTimes : 1), reachM: look.lantern.reachM };
-  return look.lantern.leastM > 0 ? { ...light, leastM: look.lantern.leastM } : light;
+  const leastM = inside ? look.inside.lanternLeastM : look.lantern.leastM;
+  return leastM > 0 ? { ...light, leastM } : light;
 }
 
 /** The hook the page is handed. */

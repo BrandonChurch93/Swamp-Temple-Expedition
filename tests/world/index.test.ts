@@ -159,7 +159,7 @@ describe('the look\'s hook', () => {
     const within = middle(insideArea) as [number, number, number];
     const without = middle(outsideArea) as [number, number, number];
     expect(areaAt(areas, without)?.outside).toBe(true);
-    expect(hook.lights(0, null, within)[lantern]).toEqual({ ...carriedLightOf(look, within), strength: strength * times });
+    expect(hook.lights(0, null, within)[lantern]).toEqual({ ...carriedLightOf(look, within), strength: strength * times, leastM: lookFile.inside.lanternLeastM });
     expect(hook.lights(0, null, within)[lantern]).toEqual(carriedLightOf(look, within, true));
     expect(hook.lights(0, null, without)[lantern]).toEqual(carriedLightOf(look, without));
     expect((hook.lights(0, null, without)[lantern] as { strength: number }).strength).toBe(strength);
@@ -167,10 +167,35 @@ describe('the look\'s hook', () => {
     const nowhere: [number, number, number] = [0, 1e6, 0];
     expect(areaAt(areas, nowhere)).toBeNull();
     expect((hook.lights(0, null, nowhere)[lantern] as { strength: number }).strength).toBe(strength);
-    // Nothing else of the light changes with the place: colour, reach and least distance are the file's.
-    const { strength: _a, at: _b, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
-    const { strength: _c, at: _d, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
+    // Nothing else of the light changes with the place but its least distance: colour and reach are the file's.
+    const { strength: _a, at: _b, leastM: _e, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
+    const { strength: _c, at: _d, leastM: _f, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
     expect(inside).toEqual(outside);
+  });
+
+  it('gives the carried light a nearer least distance inside, by the look file\'s one number, so that it falls off across a wall beside the walker; outside the lantern\'s own stands', () => {
+    // The lead's note n2610 of Dec 4, 2026, 6:51 PM MT: inside.lanternLeastM, start 1.5.
+    const hook = makeLook(facts);
+    const least: number = lookFile.inside.lanternLeastM;
+    const own: number = lookFile.lightGroups[lantern].leastM;
+    expect(look.inside.lanternLeastM).toBe(least);
+    // Nearer than outside, and still a distance: a light with none burns a surface out that touches the flame.
+    expect(least).toBeGreaterThan(0);
+    expect(least).toBeLessThan(own);
+    const within = middle(insideArea) as [number, number, number];
+    const without = middle(outsideArea) as [number, number, number];
+    expect((hook.lights(0, null, within)[lantern] as { leastM?: number }).leastM).toBe(least);
+    expect((hook.lights(0, null, without)[lantern] as { leastM?: number }).leastM).toBe(own);
+    expect((hook.lights(0, null, [0, 1e6, 0])[lantern] as { leastM?: number }).leastM).toBe(own);
+    // By the falloff the drawer carries (inverse square beyond the least distance, flat within it): a wall 1 m
+    // from the flame against one 3 m away. Inside the near wall is lit more; under the lantern's own number, alike.
+    const lit = (d: number, l: number): number => 1 / Math.max(d, l) ** 2;
+    expect(lit(1, least) / lit(3, least)).toBeGreaterThan(2);
+    expect(lit(1, own) / lit(3, own)).toBe(1);
+    // A number under 0 is no distance: a loud failure.
+    const broken = JSON.parse(JSON.stringify(lookFile));
+    broken.inside.lanternLeastM = -1;
+    expect(() => readLook(broken, config.look.lightGroups, layout.areas.map((x) => String(x.id)))).toThrow(/lanternLeastM/);
   });
 
   it('gives the grade with the exposure of the area the eyes stand in, and none where they stand inside', () => {
