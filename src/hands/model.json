@@ -232,12 +232,12 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 2146344,
-    "sha256": "888f687e1cc56b24c9a8cdf5c58a859af1eb97396310d03c7cf7f29bf39856d2"
+    "bytes": 2075840,
+    "sha256": "6aa722afbcee6a61e42cab2002aaffd58184a487e64a89e2ba0c1951f4d2a6e3"
    },
    "idol": {
-    "bytes": 361800,
-    "sha256": "81501f47aad0c33fde444e97c25cd166c950282545d84ec61496389ad26f5835"
+    "bytes": 368744,
+    "sha256": "fb66a7d833e88e57f0c614069a5b91ceb654bf36986cd4b4933176c837d92c35"
    }
   },
   "sheets": {
@@ -270,17 +270,17 @@
     "sha256": "98d21e6e4a17d7d6c4e46ca96f798432e6b2598fbf38926d5ebce818c15ef609"
    },
    "disc-stone-pitted-grey.colour.png": {
-    "bytes": 476672,
-    "sha256": "5607c699b381158ac85edf704a1cccbe618fd79c0f0519557de70192121f7932"
+    "bytes": 485112,
+    "sha256": "61f81fff770c835a6d822b0f73ca87b4294e23b3e3499b8ac4e81128c84cb006"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 1297832,
-    "sha256": "6127fb2485665ef2928f198526dcb789fec635cc9b164a875276dc7910837c0c"
+    "bytes": 1252835,
+    "sha256": "390c4ec1cba382adb74060e24072318b460d989971f96b9f9e2495226410d7f2"
    }
   },
   "table": {
    "bytes": 8214,
-   "sha256": "a548baef73950f49de250abf98c87875038fd5d3c7365fb86d14ca4920ab258d",
+   "sha256": "5d56309eea70a6c572bd395f3093939e04894913936126a44090ef2f52dbcb8f",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -479,20 +479,20 @@
      "radiusM": 0.2,
      "bodyRadiusM": 0.2,
      "highM": 0.1,
-     "faceM": 0.032,
-     "ringDeepM": 0.015,
+     "faceM": 0.024,
+     "ringDeepM": 0.019,
      "pitDeepM": 0.02,
      "lugFromM": 0.152,
-     "lugHighM": 0.018,
+     "lugHighM": 0.026,
      "lugHalfWideM": 0.032,
      "chips": 10
     },
-    "bytes": 2146344
+    "bytes": 2075840
    },
    "idol": {
     "triangles": 6464,
     "boxM": [
-     0.254,
+     0.2549,
      0.27,
      0.2882
     ],
@@ -506,12 +506,12 @@
       0.3
      ],
      "leastM": [
-      -0.127014,
+      -0.127447,
       -0.141,
       -0.14723
      ],
      "mostM": [
-      0.127014,
+      0.127447,
       0.129,
       0.141
      ],
@@ -519,12 +519,12 @@
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 361800
+    "bytes": 368744
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "bc236d6a",
+   "commit": "2a83f822",
    "things": [
     "beltHook",
     "postHook",
