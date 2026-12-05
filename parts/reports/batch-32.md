@@ -1,7 +1,7 @@
 # Batch 32: the report
 
 Written by tools_builder, Dec 4, 2026, 8:00 PM MT, by the lead's note n2610 (6:51 PM MT); the second run and the
-lead's word of n2620 (7:54 PM MT) written in at 8:41 PM MT.
+lead's word of n2620 (7:54 PM MT) written in at 8:40 PM MT.
 Every line is MEASURED on this machine unless it says STATED or UNKNOWN. The logs are kept aside, outside git, under
 `out/work/kept-runs/b32-fbafc1a/` (`run/`, `run2/`, `alone/`, `pre/`, `bis/`, `oom.txt`).
 
