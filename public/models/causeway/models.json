@@ -108,7 +108,7 @@
     "height": "fallen-head-in-the-water-left.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1436674
+     "height": 1440134
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -118,7 +118,7 @@
     "height": "fallen-head-in-the-water-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 498256
+     "height": 497723
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -128,7 +128,7 @@
     "height": "fallen-head-in-the-water-right.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1465923
+     "height": 1446908
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -138,7 +138,7 @@
     "height": "fallen-head-in-the-water-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 525781
+     "height": 527457
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -148,7 +148,7 @@
     "height": "fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
-     "height": 1240108
+     "height": 1243824
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -158,7 +158,7 @@
     "height": "fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
-     "height": 445609
+     "height": 447239
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
@@ -1546,8 +1546,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1730328,
-     "sha256": "f466b2641053ef63ce0854cf1446219ca96b4ba07c17cf560706c89dcd58ad02",
+     "bytes": 1736860,
+     "sha256": "14596bbb370bdfe9172a86a049efadd81c31036aa8bf11b93b9b405b0937fd52",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1558,8 +1558,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8380,
-       "points": 4052
+       "triangles": 8381,
+       "points": 4046
       }
      ],
      "plantFeet": [],
@@ -1614,6 +1614,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -1639,8 +1640,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 498256,
-      "sha256": "4a804d75b719a3eed8220873878209c97619b3dd0a27162e8138e56e7018dbab",
+      "bytes": 497723,
+      "sha256": "1305331ca7cb8343fb198abc4246d2c9c80235c962c95e26efb34121570f1b6b",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1648,8 +1649,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4991704,
-     "sha256": "cc4e484e06120dee11e4c0c09f5309c7040da8f0f24d6d4e9fa59a351db6dd15",
+     "bytes": 4976516,
+     "sha256": "a0e05a1d9b235e1dcab7e94cf1398e6b6c0d7c507d9915e9e029332e0daefe8e",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1660,8 +1661,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25818,
-       "points": 12771
+       "triangles": 25819,
+       "points": 12765
       }
      ],
      "plantFeet": [],
@@ -1716,6 +1717,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -1741,8 +1743,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1436674,
-      "sha256": "1eadb554e216061d0287605e7a2b7343f96f95c8d29a226cee853b2a23b7f03e",
+      "bytes": 1440134,
+      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1750,8 +1752,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4991704,
-     "sha256": "cc4e484e06120dee11e4c0c09f5309c7040da8f0f24d6d4e9fa59a351db6dd15",
+     "bytes": 4976516,
+     "sha256": "a0e05a1d9b235e1dcab7e94cf1398e6b6c0d7c507d9915e9e029332e0daefe8e",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1762,8 +1764,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25818,
-       "points": 12771
+       "triangles": 25819,
+       "points": 12765
       }
      ],
      "plantFeet": [],
@@ -1818,6 +1820,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -1843,8 +1846,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1436674,
-      "sha256": "1eadb554e216061d0287605e7a2b7343f96f95c8d29a226cee853b2a23b7f03e",
+      "bytes": 1440134,
+      "sha256": "f8aace489a74ba05554c2dfaedd669c8a1e794e88ad875ab0104f42e76b1def2",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1856,15 +1859,15 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
-     "bytes": 816112,
-     "sha256": "ce8a4f878bc1a6057fd54d66e52b2c18515260f7e735331511f27ec14d00b46d",
+     "bytes": 821696,
+     "sha256": "0819f2dbdb55ceaf413e0a56da8ab5e0f1476888244433f081bedfbe532a3c8d",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 10736,
-       "points": 5355
+       "triangles": 10735,
+       "points": 5349
       }
      ],
      "plantFeet": [],
@@ -1923,6 +1926,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -1948,8 +1952,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 525781,
-      "sha256": "646ba66543a9875969b5c7c29e8ae21428c98ae4894dd2677040d1134032bc65",
+      "bytes": 527457,
+      "sha256": "eab975262f6ddb37851a8283141c914ff390d489f3dbcbbb484c4c9bef679713",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -1957,15 +1961,15 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2319184,
-     "sha256": "efcc1fc5f9035c3df0735f91fcda314f1855aeb9d8bbf53170d90e661ce11d5a",
+     "bytes": 2305840,
+     "sha256": "3c47c418d6a7e073e82d7cd91fa54843ae3670e58ccaaa91d6e50a0ddd3275d9",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32932,
-       "points": 16452
+       "triangles": 32931,
+       "points": 16446
       }
      ],
      "plantFeet": [],
@@ -2024,6 +2028,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -2049,8 +2054,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1465923,
-      "sha256": "6512e60cc7bff8c5e2fbdc664c0da9eafb1c415030755d5eeaa92a1873b8b33a",
+      "bytes": 1446908,
+      "sha256": "b62ad6fd1ab7e5d1f6dfdc76db6a24af1c2f1e63c71b6870dae9fa3c483ff9d1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2058,15 +2063,15 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
-     "bytes": 2319184,
-     "sha256": "efcc1fc5f9035c3df0735f91fcda314f1855aeb9d8bbf53170d90e661ce11d5a",
+     "bytes": 2305840,
+     "sha256": "3c47c418d6a7e073e82d7cd91fa54843ae3670e58ccaaa91d6e50a0ddd3275d9",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
       {
        "material": "fallen-causeway-head-stone-pale-with-lichen",
-       "triangles": 32932,
-       "points": 16452
+       "triangles": 32931,
+       "points": 16446
       }
      ],
      "plantFeet": [],
@@ -2125,6 +2130,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -2150,8 +2156,8 @@
       "file": "public/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1465923,
-      "sha256": "6512e60cc7bff8c5e2fbdc664c0da9eafb1c415030755d5eeaa92a1873b8b33a",
+      "bytes": 1446908,
+      "sha256": "b62ad6fd1ab7e5d1f6dfdc76db6a24af1c2f1e63c71b6870dae9fa3c483ff9d1",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2166,8 +2172,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb",
-     "bytes": 770844,
-     "sha256": "8938628365df99517fda7ebd1a8decbce87843a4d9c3f6cd0684d189b0b077c3",
+     "bytes": 776260,
+     "sha256": "9544e8570ef4057cba72e1593ba64289cf35cdc73f43b92de9cfb98dbc285d9a",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
@@ -2232,6 +2238,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -2255,8 +2262,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 1024,
-      "bytes": 445609,
-      "sha256": "e299f398735a5ea6fb949eecefe025357af122fc8b2fb3e424d2013cfebb63e3",
+      "bytes": 447239,
+      "sha256": "24dd4a955ef7f5a5738f6e1797d77e9a2e1f945e75faba8e319b3e94f9164250",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2264,8 +2271,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2329536,
-     "sha256": "22b526da8920d06028b407f58a7a3b2bfa1d974b71b8dec624a731101d1e0596",
+     "bytes": 2343308,
+     "sha256": "78a6a3084e4257473de0057613cb21961bb6199cf41819b1af6e99bacaabf3d8",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
@@ -2330,6 +2337,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -2353,8 +2361,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1240108,
-      "sha256": "34eb7506beb50dcef1bc9618639736c0f2e3c42c0b969b82dfed049808c154a8",
+      "bytes": 1243824,
+      "sha256": "872a04657f51e03c7555e58f458f0f240295d295bd5e6aed41d628e2a8b55f99",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
@@ -2362,8 +2370,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
-     "bytes": 2329536,
-     "sha256": "22b526da8920d06028b407f58a7a3b2bfa1d974b71b8dec624a731101d1e0596",
+     "bytes": 2343308,
+     "sha256": "78a6a3084e4257473de0057613cb21961bb6199cf41819b1af6e99bacaabf3d8",
      "layoutSolid": "Fallen head lying in the water, left of the steps",
      "sheetKey": "T-G",
      "meshes": [
@@ -2428,6 +2436,7 @@
        "eyeCornerPit",
        "eyeSinkM",
        "eyeSlit",
+       "lidBallM",
        "lidInnerM",
        "lidLine",
        "lidOuterM",
@@ -2451,8 +2460,8 @@
       "file": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
       "material": "fallen-causeway-head-stone-pale-with-lichen",
       "sizePx": 2048,
-      "bytes": 1240108,
-      "sha256": "34eb7506beb50dcef1bc9618639736c0f2e3c42c0b969b82dfed049808c154a8",
+      "bytes": 1243824,
+      "sha256": "872a04657f51e03c7555e58f458f0f240295d295bd5e6aed41d628e2a8b55f99",
       "depthM": 0.03,
       "pitShadeUnder": 0.0
      }
