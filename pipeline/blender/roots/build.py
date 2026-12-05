@@ -1883,12 +1883,14 @@ def build_fallen_block():
             l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; t = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
             best = min(best, math.hypot(x - (a[0] + t * (b[0] - a[0])), z - (a[2] + t * (b[2] - a[2]))))
         return best
-    def stone(at, half, lean, turn, rings, rng, cell):
+    def stone(at, half, lean, turn, rings, rng, cell, roll=0.0):
         hx, hy, hz = half; nx, ny = max(2, round(2 * hx / cell)), max(2, round(2 * hy / cell)); seed = rng.uniform(0, 100); cut = [rng.uniform(*K['cornerCut01']) for _ in range(4)]
         if K.get('brokenCorner01') and rings: cut[rng.randrange(2) + 2] = K['brokenCorner01']   # one upper corner broken off
         cb, sb = math.cos(math.radians(lean)), math.sin(math.radians(lean)); ct, st = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-        def place(q):   # laid back about its own x (its top away, its face up), then turned about the upright
-            x, y, z = q[0], q[1] * cb + q[2] * sb, -q[1] * sb + q[2] * cb
+        cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+        def place(q):   # turned in its own face by `rollDeg` (an absent key: none), laid back about its own x (its top away, its face up), then turned about the upright
+            qx, qy = q[0] * cr - q[1] * sr, q[0] * sr + q[1] * cr
+            x, y, z = qx, qy * cb + q[2] * sb, -qy * sb + q[2] * cb
             return (x * ct + z * st, y, -x * st + z * ct)
         def outline(u, v):   # how far the stone reaches at this place of its square, 0 to 1: less at each corner and where it is chipped
             t = max(abs(u), abs(v))
@@ -1926,7 +1928,7 @@ def build_fallen_block():
             if any(all(lo[a] < q[a] < hi[a] for a in range(3)) for lo, hi in keep): raise SystemExit(f'{K["name"]}: a point {q} in a box it keeps clear of')
         facts['stones'] += 1; facts['points'] += len(every); return every
     cell = K['smallerCellM'] if TIER.get('folder') else K['cellM']; rng = rng_for('fallenBlock'); B = K['block']   # the smaller sets: the same block of a coarser net
-    pts = stone(B['at'], B['halfM'], B['leanDeg'], B['turnDeg'], K['rings'], rng, cell); facts['rings'] = K['rings']
+    pts = stone(B['at'], B['halfM'], B['leanDeg'], B['turnDeg'], K['rings'], rng, cell, B.get('rollDeg', 0.0)); facts['rings'] = K['rings']
     for R in K['rubble']: pts += stone(R['at'], R['halfM'], R['leanDeg'], R['turnDeg'], 0, rng_for('fallenBlock:' + json.dumps(R['at'])), max(cell, K['rubbleCellM']))
     facts['min'] = [round(min(p[a] for p in pts), 3) for a in range(3)]; facts['max'] = [round(max(p[a] for p in pts), 3) for a in range(3)]
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
