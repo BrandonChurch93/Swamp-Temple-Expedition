@@ -109,13 +109,14 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if broke:   # the heart's fluted pier: its uppermost stone is broken off on a slant, lower at one side, rough; what lies above the line `y0` is drawn down between that line and the break
             y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM'])
             if p[1] > y0:
-                gx, gz = c[0] + p[0], c[2] + p[2]
+                gx, gz = c[0] + p[0], c[2] + p[2]; rx, rz = gx, gz
                 if broke.get('cellM'):   # broken by whole blocks: the break is read at the middle of a square of cellM, so that each square of the top stands at one height (an absent key leaves the slant as it was)
                     gx = broke['centre'][0] + (math.floor((gx - broke['centre'][0]) / broke['cellM']) + 0.5) * broke['cellM']; gz = broke['centre'][2] + (math.floor((gz - broke['centre'][2]) / broke['cellM']) + 0.5) * broke['cellM']
                 u = (gx - broke['centre'][0]) / broke['half'][0] * broke['toward'][0] + (gz - broke['centre'][2]) / broke['half'][2] * broke['toward'][1]
                 f = (0.5 + 0.5 * max(-1.0, min(1.0, u))) * (1 - broke['rough01']) + broke['rough01'] * (0.5 + 0.5 * noise.noise(Vector((gx / broke['roughM'], 7.7, gz / broke['roughM']))))
                 if broke.get('from01'): f = max(0.0, (f - broke['from01']) / (1 - broke['from01']))   # nothing breaks away under this share: only the side the break looks to loses stone (an absent key: as before)
                 if broke.get('steps'): f = round(f * broke['steps']) / broke['steps']   # and the heights fall in whole steps
+                if broke.get('grainM') and f > 0: f -= broke['grain01'] * (0.5 + 0.5 * noise.noise(Vector((rx / broke['grainM'], 2.9, rz / broke['grainM']))))   # a broken face is no plane: it stands up to grain01 of deepM less deep from place to place, read at the point itself (an absent key: planes, as before)
                 p[1] = y0 + (p[1] - y0) * (h[1] - min(broke['deepM'], h[1] - y0 - broke['keepM']) * max(0.0, min(1.0, f)) - y0) / (h[1] - y0)
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
@@ -125,7 +126,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         o = 2 - a; half = flute['half'][o] - flute['marginM']; u = c[o] + q[o] - flute['centre'][o]
         if abs(u) >= half: return 0.0
         lo_w, hi_w = flute['groove01']; wave = 0.5 - 0.5 * math.cos(math.pi * flute['count'] * (u + half) / half)
-        return max(0.0, min(1.0, (wave - lo_w) / (hi_w - lo_w)))
+        v = max(0.0, min(1.0, (wave - lo_w) / (hi_w - lo_w)))
+        if flute.get('wornM'): v *= 1 - flute['worn01'] * (0.5 + 0.5 * noise.noise(Vector(((c[o] + q[o]) / flute['wornM'], (c[1] + q[1]) / (3 * flute['wornM']), a * 5.3))))   # worn: a channel is silted up and its bed stands less deep in places, in long patches up the pier (an absent key: every channel at its full depth, as before)
+        return v
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
         b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
