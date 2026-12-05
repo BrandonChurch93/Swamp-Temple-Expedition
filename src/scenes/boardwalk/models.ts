@@ -5,7 +5,16 @@ import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
 import { poseOfNode } from './moves.ts';
 
 /** A row of the bake's table: one file of one part, and the piece of the part it is where a part has more than one. */
-export interface ModelRow { part: string; piece?: string; file: string; materials: string[]; triangles: number; bytes: number; nodes?: NodeRow[] }
+export interface ModelRow { part: string; piece?: string; file: string; materials: string[]; triangles: number; bytes: number; nodes?: NodeRow[]; post?: PostRow }
+
+/**
+ * The drawn faces of a squared post, where the bake writes them into the post's row (the lead's note n2610 of Dec 4,
+ * 2026, 6:51 PM MT, point 5: the near mooring post, for the lantern's hook), in the frame of the layout: `along` is
+ * the way the post runs up (it leans a little), `topM` the height of its top, and each face has `at`, the middle of
+ * the face at the height of the top of the post's solid of the layout, and `facing`, the way it looks, out of the wood.
+ * A place lower on a face lies from `at` back along `along`.
+ */
+export interface PostRow { along: number[]; topM: number; faces: { at: number[]; facing: number[] }[] }
 
 /**
  * A node of a file that is in pieces: its name in the file, and where it rests there (`at`: its place and its turn

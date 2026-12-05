@@ -33,7 +33,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13788
+   "bytes": 13792
   },
   {
    "part": "landing.dock-post-centre-far",
@@ -43,7 +43,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13820
+   "bytes": 13812
   },
   {
    "part": "landing.dock-post-far-left",
@@ -73,7 +73,7 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13824
+   "bytes": 13828
   },
   {
    "part": "landing.dock-post-right-far",
@@ -84,6 +84,18 @@
    ],
    "triangles": 204,
    "bytes": 13812
+  },
+  {
+   "part": "landing.flat-boat",
+   "piece": "dressing",
+   "file": "landing-flat-boat.dressing.glb",
+   "materials": [
+    "broken-plank-wood",
+    "cracked-grey-root-bark",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 1200,
+   "bytes": 88464
   },
   {
    "part": "landing.giant-trunk-beside-the-dock-left-of-the-boardwalk",
@@ -115,7 +127,65 @@
     "dock-and-boardwalk-wood"
    ],
    "triangles": 204,
-   "bytes": 13868
+   "bytes": 13868,
+   "post": {
+    "along": [
+     0.00222,
+     0.999985,
+     -0.004994
+    ],
+    "topM": 0.295,
+    "faces": [
+     {
+      "at": [
+       3.93222,
+       0.299689,
+       64.375
+      ],
+      "facing": [
+       0.999998,
+       -0.00222,
+       1.1e-05
+      ]
+     },
+     {
+      "at": [
+       3.65222,
+       0.300311,
+       64.375
+      ],
+      "facing": [
+       -0.999998,
+       0.00222,
+       -1.1e-05
+      ]
+     },
+     {
+      "at": [
+       3.79222,
+       0.299301,
+       64.235001
+      ],
+      "facing": [
+       0.0,
+       -0.004994,
+       -0.999987
+      ]
+     },
+     {
+      "at": [
+       3.79222,
+       0.300699,
+       64.514999
+      ],
+      "facing": [
+       -0.0,
+       0.004994,
+       0.999987
+      ]
+     }
+    ]
+   }
   },
   {
    "part": "landing.pale-roots-under-the-surface-beside-the-dock",
@@ -125,6 +195,16 @@
    ],
    "triangles": 5808,
    "bytes": 402424
+  },
+  {
+   "part": "landing.step-off",
+   "file": "landing-step-off.glb",
+   "materials": [
+    "broken-plank-wood",
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 560,
+   "bytes": 34052
   },
   {
    "part": "landing.sunken-plank-beside-the-dock",
