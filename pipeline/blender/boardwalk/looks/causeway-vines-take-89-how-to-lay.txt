@@ -1,0 +1,16 @@
+Written Dec 5, 2026, 5:04 AM MT (clock), by scenes_near_builder, for whoever lays take 89 of the causeway's thick vines.
+
+Where take 89 stands
+- Made by this branch at 82f338df (shapes.json: wayVines.material is thick-hanging-vine-bark; the shapes are take 88's). RUN Dec 5, 2026, 3:39 to 3:47 AM MT.
+- Its two files: causeway-thick-vines-that-close-the-way.glb (43,084 triangles, 4,134,820 bytes, sha256 e815e5195111c947310a45d9f64eb69d2ed9067a16dc21ef324c85c7020f2339) and causeway.models.json (the row's material and the byte count change; nothing else).
+- It is on no scene branch. At 5:03 AM MT origin/main (74d5a801) does not hold the look's row thick-hanging-vine-bark of config/look.json (it is on agent/look, 2535bb07 and cb20b991), and a name the look file lacks stops the scene.
+
+To lay it, once main holds the row
+1. On agent/scenes-near-logrun: merge origin/main.
+2. Make the two files again by this branch's script (HOW-A-TAKE-IS-RUN.md beside this folder) or take them from the take's own folder, and put them into public/models/boardwalk/.
+3. Run tests/scenes/causeway-vines.test.ts (3 tests; they passed on a scratch tree that held the row).
+4. A line in ASSETS.md after the line of take 90, a section at the top of src/scenes/REPORT-near.md, then the four, alone.
+
+What was seen and measured (the judged view causeway.test and the walker's eyes under the vines, each beside S04, unmarked)
+- The stems near black, no red-brown left. Median linear colour on the stems 0.0097, 0.0075, 0.0037; the darkest tenth of the vines' part of the frame 0.0076, S04 0.0857.
+- look_builder, 4:30 AM MT, STATED after its own measure: the black is the light and the air at the causeway, not the row (a row three times as light moves the darkest tenth from 0.0052 to 0.0086; S04 0.0997). The row stays; the mist by place at the causeway is the look's next. Nothing more of the stems' colour is to be mended in this bake.
