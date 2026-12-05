@@ -73,3 +73,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree.clasp`), on the branch `agent/scenes-far-bake` at `a88bd218`; `build_tree` of `pipeline/blender/roots/build.py`. Run as the stone is run; every other file of the stone comes out the same bytes.
 - One file, `roots-round-the-idol.glb` (3,936 triangles, 185,084 bytes, sha256 `57c3ac3700f78630dd461552d8269228504ba56c1dbca7f2251002a7d5bb528c`), under the layout's own thing "Roots round the idol" and inside its box: four roots that grip across the box and 15 hair roots that hang from its top. Drawn through `units.heart.build.stone` in the place of the thing's stand-in, so it is gone when the state has the roots cut.
 - Not made yet: the short lengths that part at the cut, and the cut pieces that fall (`kit/03-METHOD.md`, The hands and the tools).
+
+## The chamber's wall, take 2: ripple-ring reliefs on the runs behind the tree (Dec 4, 2026, 6:20 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `stone.wallRings` and the seven rows of `stone.faces` written from it), on the branch `agent/scenes-far-bake` at `7cc82c7e`. Run as the stone is run; every file but the seven runs' comes out the same bytes.
+- Runs 5 to 11 (`world/layout.json`: the runs behind the tree): one relief each, six rings of 0.14 m pitch, 0.04 m deep, about the run's middle and 1.75 m over the paving, on the face toward the chamber's middle.
