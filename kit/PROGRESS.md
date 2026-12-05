@@ -2071,6 +2071,7 @@ none
 - Dec 4, 2026, 10:27 PM MT: Removed to make room (addendum 004, rule 10): 437 picture copies under `out/work/share`, each with the same bytes in the attachments folder; 409 MB freed, 719 MB free.
 - Dec 4, 2026, 10:27 PM MT: `perform_builder` (10:26 PM MT): head `8172e4e7`, ten reds, all others'; its take moves from tick 1 against `35f219c7`, 39,776 to 40,112; four asks; four pictures wait.
 - Dec 4, 2026, 10:27 PM MT: Given to Brandon unopened, 10:26 PM MT: eleven pictures in six sets (Latest pictures). The status follows this push.
+- Dec 4, 2026, 10:33 PM MT: compaction, the two-hundred-and-fifty-third. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: notes sent, pictures given, PROGRESS pushed, a status made; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
