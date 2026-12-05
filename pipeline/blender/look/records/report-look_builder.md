@@ -12,7 +12,8 @@ This part is the newest and stands over the parts below where they differ. Nothi
 
 - MEASURED: `dccd583ffd338360c694e5fb6a4b6f1b1797d031` passed the four, run alone from 4:39:42 to 5:09:33 PM MT (tsc 0, build 0, determinism 0, test 0); mailed at 5:10 PM MT; STATED by the lead (n2590, point 1): it goes into batch 31.
 - MEASURED: pushed after it, the four not run on any of them: cf01a961 (the spider's coat and the carried light's glow in the mist, 5:13 PM MT), b78bf619 (the plinths' own row, 5:17 PM MT), 8e019863 (the hall's second beam, merged with main 128c56ce, 5:31 PM MT), e3d298a9 (the second beam narrower, merged with main ca710ac2, 5:49 PM MT).
-- MEASURED: the head under this round's four is the commit that holds this writing, merged with main; the four start alone with its push; their printed ends go by mail and into this file's next writing.
+- MEASURED: `bba63c6871dd1e0c1b776f7bccd93861e7b1dcf3` (the round door's row, the still, this part's first writing; merged with main bf44cf91) passed the four, run alone from 6:01:56 to 6:32:24 PM MT: tsc 0; build 0 ("built in 2.65s"); determinism "PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81; test "Test Files  197 passed (197)", "Tests  2153 passed | 1 expected fail | 2 skipped (2156)". Mailed to the lead and to tools_builder at 6:33 PM MT. Main had moved after it to bde8dab1 by `kit/PROGRESS.md` and `kit/CLOCK.json` alone.
+- These lines on the four were written in at 6:33:55 PM MT, Dec 4, 2026 (the clock); the four have not run on the commit that holds them: it changes this file alone.
 
 ### The gate's round door (n2590, point 2)
 
@@ -61,6 +62,17 @@ This part is the newest and stands over the parts below where they differ. Nothi
 - Its three largest gaps beside S01, by my eye: (1) no bright golden mist behind the trunks; (2) the trunks saturated orange-brown and dark against grey-brown in mist; (3) no silver ripple shine on the water, and duckweed in blocks where S01 has open rippled water.
 - TRIALS, not taken: `fog.densityPerM` 0.09 with `nearShare01` 0.3: the top third 68; `sunScatter` 0.6, `skyScatter` 0.06 and a greyer bark: the top third 81, the left trunks 51: both only whiten the one shaft. The fog, the sky and the row `swamp-trunk-bark` are common to every outdoor place and were set beside LOOK. ASKED of the lead at 5:45 PM MT: move them for both and show both pairs, or a key by place.
 - NOT OPENED: `logrun.test` is judged beside S06, a picture not in my list; no pass of the log run is made.
+- STATED by scenes_near_builder (6:28 PM MT), a newer pass on agent/scenes-near-logrun 5c92b47a: the posts of the landing and the crossing carry red 0.9 in their points and no moss shows on them (`dock-and-boardwalk-wood` has `moss01` 0.1); at the crossing the pale roots and the plank lie 0.85 m under the water and are not seen through it, where S03 shows them bright under clear brown water. Both are mine to judge; see the next part.
+
+### The crossing and the posts under the look (after the mail of 6:33 PM MT; written at 6:39:10 PM MT, Dec 4, the clock)
+
+- All of this is drawn at the rough tier, 1280x720, on a scratch of b3e0404f with agent/scenes-near-logrun 5c92b47a (never pushed). No number is taken; `config/look.json` is as on bba63c68.
+- THE SUNKEN ROOTS AND THE PLANK, `crossing.test`: `water.seeIntoM` 0.3 (as built) against 1.2: MEASURED 24,116 points move by more than 12 of 255. SEEN in the pair ours | the trial | S03: no sunken root and no plank shows in either; ours is a dark mirror with blocky yellow duckweed, S03 has clear brown water with bright pale roots and a plank under it and rings on it. Not taken.
+- TWO LINES DIFFER, named to the lead: the note of `water.seeIntoM` rests on the kit ("a hand's depth", kit/04-LOOK.md, 2 and 3), while S03 shows roots and a plank bright under the water, which the layout lays 0.85 m down (STATED by scenes_near_builder). UNKNOWN which holds: the depth of sight, or the depth at which the things lie.
+- THE POSTS' MOSS: `surfaces.byName.dock-and-boardwalk-wood.mossMaskTimes` 1 (as built) against 3 and 1.8, at `crossing.test` and at `boardwalk.look`. MEASURED at 3: 17,659 points move at the crossing, their mean from (71,57,49) to (47,43,29); 54,506 points move at the boardwalk, from (99,82,63) to (73,65,41); `npm run measure` beside LOOK: colour distance 32.32 to 34.47, unsigned light 0.0428 to 0.0450. At 1.8: 4,370 points at the crossing, 26,022 at the boardwalk; colour distance 33.43, unsigned light 0.0441.
+- SEEN in the pairs (as built | trial | S03, and as built | trial | LOOK): at 3 the posts turn from plain red-brown to a dark olive, nearer S03's dark mossed posts; the same number darkens and greens LOOK's planks, which the picture shows pale grey-brown with little green on them. Not taken: the row is shared, and the measure beside LOOK rises at both trials.
+- What would mend it without moving the planks: a row of the posts' own. The surface's name on the posts is scenes_near_builder's to give; none is added by me. ASKED of the lead.
+- Three largest gaps of the crossing beside S03, by my eye: (1) nothing shows under the water and no rings lie on it; (2) the temple front, the stair and the standing head are grey stand-ins where S03 has carved, rooted stone in warm light; (3) the posts are plain and whole where S03's are mossed, split and leaning, and the duckweed lies in blocks.
 
 ### Not begun in this round
 
@@ -74,6 +86,7 @@ This part is the newest and stands over the parts below where they differ. Nothi
 - 40: after the cut of about 4:52 PM MT two mails of hero_builder saved, a clock read, the answer of 4:53 PM MT to hero_builder and two polls of the four came before the reading.
 - 41: after the cut of about 5:03 PM MT one command of reads and one poll of the four came before the reading.
 - 42: after the cut of about 5:30 PM MT a rough trial and its pair, the near hole's two numbers, own tests, the commit, the merge, the push of 8e019863, the start of two film draws and a note came before the reading. Named to the lead at 5:37 PM MT.
+- 43: after the cut of about 6:36 PM MT the start of three rough trials (the posts' moss) and a note came before the reading; the reading ended at 6:37:17 PM MT.
 - A slip of the clock: two mails carried a time not read from the clock immediately before: to creatures_builder "5:54 PM" (the clock stood near 5:53) and to scenes_far_builder "5:56 PM" (the clock stood near 5:54:30).
 - MEASURED: pushes of this round at 5:13, 5:17, 5:31 and 5:49 PM MT; none later than 20 minutes after the one before.
 
