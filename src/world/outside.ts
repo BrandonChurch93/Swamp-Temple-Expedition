@@ -778,6 +778,42 @@ const FAR_TRUNK_UNDER = 1.15;
 const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
+
+/** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
+export interface OutsideAt { densityPerM: number; skyScatter: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+
+/**
+ * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
+ * `fromEdgeM` inside it, all of it from the second depth on, smooth between. The depth is the distance on the ground
+ * to the nearest side wall of the box. So the air changes over a stretch of the way, a function of the place alone,
+ * and a camera that stands near a box's edge in a neighbour's ground is not moved at all.
+ */
+export function placeShare(bounds: { min: readonly number[]; max: readonly number[] }, fromEdgeM: readonly [number, number], p: readonly number[]): number {
+  const depth = Math.min(p[0] - bounds.min[0], bounds.max[0] - p[0], p[2] - bounds.min[2], bounds.max[2] - p[2]);
+  const t = Math.min(1, Math.max(0, (depth - fromEdgeM[0]) / (fromEdgeM[1] - fromEdgeM[0])));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * The outside's air and sky where the eyes stand: the look file's own numbers, mixed toward the row of each area
+ * that has one (`fog.byArea`, `sky.byArea`) by that row's share at the place. Where no row holds, the file's own
+ * numbers come back as they are.
+ */
+export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  for (const id of Object.keys(look.fog.byArea)) {
+    const area = areas.find((a) => a.id === id);
+    if (!area) continue;
+    const fog = look.fog.byArea[id];
+    const sky = look.skySeen.byArea[id];
+    const w = placeShare(area.bounds, fog.fromEdgeM, p);
+    if (w === 0) continue;
+    const mix = (a: number, b: number) => a + (b - a) * w;
+    const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+  }
+  return at;
+}
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
 /** The outside, lit: the stand-ins of a picture under the sun and the sky, the water, and the fog with its shafts. */
@@ -802,6 +838,8 @@ export class OutsideLook implements DrawableScene {
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
+  /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */
+  private at: OutsideAt | null = null;
   private readonly solid: THREE.Mesh;
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
@@ -1084,6 +1122,11 @@ export class OutsideLook implements DrawableScene {
     this.place();
   }
 
+  /** Says what the outside's air and sky are where the eyes stand now (`outsideAtOf`). */
+  setPlace(at: OutsideAt): void {
+    this.at = at;
+  }
+
   /** Says where the carried light is now, or that nobody carries one (null). */
   setLantern(at: Triple | null): void {
     this.lampAt = at;
@@ -1155,7 +1198,12 @@ export class OutsideLook implements DrawableScene {
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
     fu.uSunColor.value.copy(vec(fogSunLight(s, look.fog), on(sun)));
-    fu.uAmbient.value.copy(vec(k.colour, k.strength * look.fog.skyScatter * on(sky)));
+    const at = this.at ?? outsideAtOf(look, [], [0, 0, 0]);
+    fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
+    fu.uDensity.value = at.densityPerM;
+    const du = this.skyMaterial.uniforms;
+    du.uHorizon.value.copy(vec(at.horizonColour, at.skyStrength));
+    du.uZenith.value.copy(vec(look.skySeen.zenithColour, at.skyStrength));
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;
     const flame = this.lampAt ? l.strength * (1 + l.flickerShare01 * Math.sin(2 * Math.PI * l.flickerHz * this.seconds)) * on(lantern) : 0;

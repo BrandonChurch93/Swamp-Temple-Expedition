@@ -321,7 +321,27 @@
     "nearShare01": 0.08,
     "nearShare01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share of the fog's density that stands in the air round the eye: 1 is fog alike near and far.",
     "sunPale01": 0.72,
-    "sunPale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share by which the fog gives the sun's light back paler than the sun's own colour, toward a grey of the same brightness: 0 is the sun's colour, 1 a grey."
+    "sunPale01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The share by which the fog gives the sun's light back paler than the sun's own colour, toward a grey of the same brightness: 0 is the sun's colour, 1 a grey.",
+    "byArea": {
+      "note": "The outside's air by place: a row by an area's id in world/layout.json holds where the eyes stand well inside that area's box, and comes in over a stretch of the way (fromEdgeM), a function of the place alone. Where no row holds, the fog's own numbers above stand. sky.byArea has the same areas. Row 1, the landing: S01 shows a golden mist behind the trunks that LOOK, at the boardwalk, has not.",
+      "1": {
+        "densityPerM": 0.05,
+        "densityPerMNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The landing's fog density, in place of fog.densityPerM (0.05 there).",
+        "skyScatter": 0.07,
+        "skyScatterNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The share of the sky's light the landing's air turns toward the eyes, in place of fog.skyScatter (0.028): the mist behind the trunks is lit.",
+        "ambientTint": [
+          1.3,
+          1.0,
+          0.6
+        ],
+        "ambientTintNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. What the sky's light in the landing's air is multiplied by, red, green and blue: gold, as S01's mist is.",
+        "fromEdgeM": [
+          4,
+          14
+        ],
+        "fromEdgeMNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. Two depths inside the area's box, in metres from its nearest side wall: none of the row at the first, all of it at the second, smooth between. LOOK's camera stands 2 m inside the landing's box (its z 46 against the box's 44) and takes none of it; S01's stands over 20 m inside and takes all; the walker on the boardwalk passes from the one to the other over ten metres of the way."
+      }
+    }
   },
   "shadow": {
     "note": "The shadow map of the canopy and the trunks, drawn from the sun's direction (the key sun of world/layout.json): it cuts the sun on surfaces and in the fog.",
@@ -368,7 +388,20 @@
     "domeRadiusM": 300,
     "domeRadiusMNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The radius of the dome the sky is drawn on, in metres: beyond everything that stands in the world.",
     "domeSides": 48,
-    "domeSidesNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The count of sides round the dome of the sky; half as many from top to bottom."
+    "domeSidesNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. The count of sides round the dome of the sky; half as many from top to bottom.",
+    "byArea": {
+      "note": "What is seen where nothing stands, by place: a row by an area's id in world/layout.json, with the share of fog.byArea's row of the same area. Row 1, the landing: S01's bank behind the trunks is bright gold.",
+      "1": {
+        "horizonColour": [
+          0.95,
+          0.72,
+          0.42
+        ],
+        "horizonColourNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The bank's colour at the horizon over the landing, in place of sky.horizonColour: gold, by eye from S01.",
+        "strength": 1.1,
+        "strengthNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The strength of what is seen of the sky over the landing, in place of sky.strength (0.6): S01's top third measures 141 grey where ours stood at 61."
+      }
+    }
   },
   "surround": {
     "note": "What stands around a surface and comes back from it where it is wet, metal or glass: the sunlit fog bank at eye height, the dark canopy above, the black water below. It belongs to the light group of the sky and is made from the fog bank's own colour, so it is no light of its own.",

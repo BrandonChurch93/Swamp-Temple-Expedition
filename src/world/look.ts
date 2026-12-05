@@ -45,6 +45,13 @@ export interface LookNumbers {
     noiseOctaveShares: Triple; noiseContrast: readonly [number, number];
     nearClearM: number; nearFullM: number; nearShare01: number;
     sunPale01: number;
+    /**
+     * `fog.byArea`: the outside's air where the eyes stand well inside one area's box, by the area's id in
+     * world/layout.json: its density, the share of the sky's light it turns toward the eyes, and what that light is
+     * multiplied by. `fromEdgeM` is the pair of depths inside the box, in metres from its nearest side wall, between
+     * which the row comes in: none of it at the first, all of it at the second. `sky.byArea` has the same areas.
+     */
+    byArea: Record<string, { densityPerM: number; skyScatter: number; ambientTint: Triple; fromEdgeM: readonly [number, number] }>;
   };
   shadow: { mapSize: number; bias: number; normalBias: number; marginM: number; fogBias: number; sunDistanceM: number };
   /** What stands around a surface and comes back from it where it is wet, metal or glass. */
@@ -52,7 +59,7 @@ export interface LookNumbers {
   surround: { strength: number; aboveColour: Triple; belowColour: Triple; bankUp01: number; awayShare01: number; sidePx: number; softLightByPlace: Record<string, number> };
   /** The far trunks beyond the areas: how many, how far, how thick, how high, and the surface they wear. */
   farTrunks: { count: number; nearM: number; farM: number; girthM: readonly [number, number]; heightM: number; flare: number; flareHeightM: number; sinkM: number; topShare01: number; sides: number; surface: string };
-  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number };
+  skySeen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number; byArea: Record<string, { horizonColour: Triple; strength: number }> };
   water: {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
@@ -215,6 +222,21 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
   const tintByFire = inside.child('shaftTintByFire');
+  const fogByArea = top.child('fog').child('byArea');
+  const skyByArea = top.child('sky').child('byArea');
+  for (const id of [...fogByArea.names(), ...skyByArea.names()]) if (!areaIds.includes(id)) throw new Error(`\`fog.byArea\` or \`sky.byArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
+  if (!sameSet(fogByArea.names(), skyByArea.names())) throw new Error(`\`fog.byArea\` of the look file has the areas ${fogByArea.names().join(', ') || 'none'} and \`sky.byArea\` the areas ${skyByArea.names().join(', ') || 'none'}: a place has a row in both.`);
+  const fogRow = (r: Reader) => {
+    const row = { densityPerM: r.number('densityPerM'), skyScatter: r.number('skyScatter'), ambientTint: r.triple('ambientTint'), fromEdgeM: r.pair('fromEdgeM') };
+    if (!(row.densityPerM >= 0) || !(row.skyScatter >= 0) || row.ambientTint.some((n) => !(n >= 0))) throw new Error('A row of `fog.byArea` of the look file has a number under 0.');
+    if (!(row.fromEdgeM[0] >= 0 && row.fromEdgeM[1] > row.fromEdgeM[0])) throw new Error('`fromEdgeM` of a row of `fog.byArea` of the look file is not two depths, the second the larger.');
+    return row;
+  };
+  const skyRow = (r: Reader) => {
+    const row = { horizonColour: r.triple('horizonColour'), strength: r.number('strength') };
+    if (!(row.strength >= 0)) throw new Error('`strength` of a row of `sky.byArea` of the look file is under 0.');
+    return row;
+  };
   const openSky = inside.child('openSkyByArea');
   for (const id of openSky.names()) if (!areaIds.includes(id)) throw new Error(`\`inside.openSkyByArea\` of the look file names the area "${id}"; world/layout.json has the areas ${areaIds.join(', ')}.`);
   const openSkyRow = (r: Reader): OpenSky => {
@@ -304,6 +326,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       noiseSide: whole(fog, 'noiseSide', 8), noiseOctaveShares: fog.triple('noiseOctaveShares'), noiseContrast: fog.pair('noiseContrast'),
       nearClearM: fog.number('nearClearM'), nearFullM: fog.number('nearFullM'), nearShare01: fog.number('nearShare01'),
       sunPale01: fog.number('sunPale01'),
+      byArea: Object.fromEntries(fogByArea.names().map((id) => [id, fogRow(fogByArea.child(id))])),
     },
     shadow: { mapSize: whole(shadow, 'mapSize', 16), bias: shadow.number('bias'), normalBias: shadow.number('normalBias'), marginM: shadow.number('marginM'), fogBias: shadow.number('fogBias'), sunDistanceM: shadow.number('sunDistanceM') },
     surround: {
@@ -318,6 +341,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     skySeen: {
       horizonColour: seen.triple('horizonColour'), zenithColour: seen.triple('zenithColour'), zenithAtUp01: seen.number('zenithAtUp01'),
       strength: seen.number('strength'), sunGlow: seen.list('sunGlow', 6), domeRadiusM: seen.number('domeRadiusM'), domeSides: whole(seen, 'domeSides', 8),
+      byArea: Object.fromEntries(skyByArea.names().map((id) => [id, skyRow(skyByArea.child(id))])),
     },
     water: {
       deepColour: water.triple('deepColour'), deepSun01: water.number('deepSun01'), weedSlant: water.pair('weedSlant'), weedFleck: water.triple('weedFleck'), weedFlecksPerLength: water.number('weedFlecksPerLength'),

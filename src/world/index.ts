@@ -17,7 +17,7 @@ import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, skyDomeOf, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
 
@@ -248,6 +248,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));
       area = areaAt(areas, picture.eyes.p);
+      // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
+      outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
       const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin'));
