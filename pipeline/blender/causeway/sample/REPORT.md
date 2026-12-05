@@ -820,3 +820,13 @@ Open:
 - The roots' module on the left causeway head reads the eye's marks in the standing head's metres on the scaled field: 3 parts in a hundred off.
 - The least of `fallenFaceMoss` (0.085): the lead's to rule.
 - The layout's patch (the box up 0.35 m, the note): sent to tools_builder, not laid; MEASURED as scratch at 11:45 AM MT: alone it stops every test, since the config holds the layout's sha256; with that key set, 3 of 80 tests of this folder and the crossing's are red (`fallenRiseM` would go down by 0.35, `floors.json` and the standing head's film tier would want baking again). Asked of the lead: the layout stays and the rise bears the lift (taken until ruled), or a batch of its own.
+
+### After the push of take 13 (written 12:38 PM MT, Dec 5; text alone, not run by the four)
+
+- The four runs alone on `56937e5e` (take 13 with `main` `ca2e0313`) since 12:25 PM MT; its result goes under this line when it is whole. This commit changes this file alone and is pushed between runs.
+- The hour's mail went to the lead at 12:26 PM MT with four looks. Three asks in it, each with the choice, the recommendation and its cost; by n3030, B, the recommendation holds until the lead rules:
+  1. The least of `fallenFaceMoss`: 0.085 (taken), where n2930 has the band as 0.09 to 0.12. The right face carries 0.089 at the preview tier with the new eye, the left 0.118; one number sets both. The other way: the band stays and the right head gets a moss number of its own (a bake and a four).
+  2. The mound, which the walker sees from nowhere: left as it is (taken). The other ways: some of its broken stones stand out of the water by the chin (a bake, a test, a box asked of walk_builder if he can reach them); or water that is seen through near the walker (the look's).
+  3. The layout: untouched, the rise bears the lift (taken; asked at 11:47 AM MT, not ruled).
+- One line to scenes_near_builder at 12:26 PM MT: from the deck's edge nearest the right fallen head the vines' stems stand before it. Nothing of the vines is changed here.
+- Tried by code and not kept: a measure on the built files that would hold a fallen head's carving at its own size (the nose's and the lips' width over the stone's height, from the frontmost points of a band). At the rough tier it gives 0.019 to 0.077 for the same carving: too coarse to hold a test. A measure by the triangles, or the share written into the record by the bake, is the next way; open.
