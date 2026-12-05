@@ -136,7 +136,7 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
                 p += tang[ii] * (edge * scale ** heart['faceEdgePow'] - heart['faceBack'] * radii[ii] * (1 - scale) + heart['faceRough'] * radii[ii] * nz(p.x * fp, p.y * fp + 3.3, p.z * fp))
                 uv_ = ((j / segs + turn(run)) * max(1, round(2 * math.pi * radii[ii] / tile)) if tile else j / segs, (run + (1 - scale) * radii[ii]) / (tile or 1.0))
                 row.append(tuple(p)); uvr.append((uv_[1], uv_[0]) if grain_along else uv_); cr.append((0.0, heart['wet'], heart['faceDark'] * (1 - scale))); continue
-            if i == n: p += tang[ii] * (radii[ii] * 0.3)
+            if i == n: p += tang[ii] * (radii[ii] * start_out)  # the closed end stands out as the closed start does
             if i == -1: p -= tang[ii] * (radii[ii] * start_out)  # how far the closed start stands out, in girths' halves (0.3 as ever; a cut log's end is nearly flat)
             if broken_end and i >= n - 1:
                 q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 else core))
