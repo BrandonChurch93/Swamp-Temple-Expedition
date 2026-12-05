@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 4,596 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 9,516 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 13's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 15's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -240,3 +240,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The skeleton (`things.skeleton.joints`, `skullLean`): he slumps, as S11 has him: the chest 0.05 m lower and 0.05 m farther out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down.
 - He leaves his box by 0.8802 m at the most, as in take 12 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 35,468 triangles and 2,040,852 bytes, the smaller set 25,103 triangles and 1,551,664 bytes.
+
+## Takes 14 and 15, handed in as one (Dec 5, 2026, 1:37 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `6e5d439f`; the same command as take 1.
+- On the lead's note n3040 of Dec 5, 2026, 1:16 PM MT (worst first: the side room's skeleton), for gap 2 of the still of take 13 (`a smooth doll; the jacket a plain tube`).
+- Take 14, the jacket as a body (`things.skeleton.body`): in the place of the turned tube, at each share of the line from pelvis to chest half its width across the shoulders and half its depth from breast to back: the hips, the waist drawn in, the shoulders broad and flat, the collar drawn in to the neck; its two ends shut by fans of triangles. The ribs, the breastbone and the dark of the open jacket lie on this body's own round.
+- Take 15, the open jacket (`body.front`): on either side of the opening a front turned back, a breast pocket with its flap and a lower pocket, each a raised piece on the body's round, and a collar, a roll round the neck that dips toward the breast. The opening is narrower (`face.ribs.halfDeg` 30, `face.chest.halfDeg` 33). The sleeves and the trouser legs (`folds`): rings every 0.022 m whose girth swells and draws in, which sag a little off their line.
+- He leaves his box by 0.8802 m at the most, as in take 13 (MEASURED from the made file against the layout's box; `units.sideroom.build.leavesM` allows 0.881 m). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 40,388 triangles and 2,247,512 bytes, the smaller set 26,021 triangles and 1,599,244 bytes.
