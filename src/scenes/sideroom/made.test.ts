@@ -116,9 +116,11 @@ describe('the made shapes of the side room', () => {
   });
   it('holds every file of both sets in its own thing\'s box of the layout, with no pose, wearing only surfaces the look holds', () => {
     const things = thingsOf(sources, UNIT);
-    const faults = (proudM: number, known: readonly string[], boxOf = (part: string) => things.find((t) => t.part === part)?.solid): { faults: string[]; most: number } => {
+    const faults = (proudM: number, known: readonly string[], boxOf = (part: string) => things.find((t) => t.part === part)?.solid, leavesM: Record<string, number> = build.leavesM ?? {}): { faults: string[]; most: number } => {
       const out: string[] = [];
       let most = 0;
+      // A thing the config names (`leavesM`) is held to its own allowance, and every other thing to `proudM`.
+      for (const part of Object.keys(leavesM)) if (!things.some((t) => t.part === part)) out.push(`leavesM names ${part}, which is no thing of the layout`);
       for (const path of [tablePath, ...Object.values(build.files ?? {})]) {
         const dir = path.slice(0, path.lastIndexOf('/'));
         for (const row of (JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as typeof bake).parts) {
@@ -128,8 +130,9 @@ describe('the made shapes of the side room', () => {
           if (glb.posed) out.push(`${dir}/${row.file}: a node of it is posed`);
           for (const m of [...glb.materials, ...row.materials]) if (!known.includes(m)) out.push(`${dir}/${row.file}: it wears ${m}, which the look does not hold`);
           const proud = outOf(glb, solid);
-          most = Math.max(most, proud);
-          if (proud > proudM) out.push(`${dir}/${row.file}: it stands ${proud.toFixed(3)} m out of its thing's box`);
+          const mayM = leavesM[row.part] ?? proudM;
+          if (!(row.part in leavesM)) most = Math.max(most, proud);
+          if (proud > mayM) out.push(`${dir}/${row.file}: it stands ${proud.toFixed(3)} m out of its thing's box`);
         }
       }
       return { faults: out, most };
@@ -140,6 +143,13 @@ describe('the made shapes of the side room', () => {
     // The broken copies: a look that lacks the stone's surface; each file held to the box of the thing after it.
     expect(faults(build.proudM, surfaces.filter((s) => s !== bake.parts[0].materials[0])).faults).not.toEqual([]);
     expect(faults(build.proudM, surfaces, (part) => things[(things.findIndex((t) => t.part === part) + 1) % things.length].solid).faults).not.toEqual([]);
+    // The broken copies of the allowance: one that names no thing of the layout; one of nothing for a thing whose file
+    // stands out of its box, which `proudM` would let pass.
+    expect(faults(build.proudM, surfaces, undefined, { [`${UNIT}.no-such-thing`]: 1 }).faults).toEqual([`leavesM names ${UNIT}.no-such-thing, which is no thing of the layout`]);
+    const proudest = bake.parts.map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), things.find((t) => t.part === row.part)!.solid) })).sort((p, q) => q.proud - p.proud)[0];
+    expect(proudest.proud).toBeGreaterThan(0);
+    expect(faults(build.proudM, surfaces, undefined, { [proudest.part]: 0 }).faults.some((f) => f.includes('out of its thing\'s box'))).toBe(true);
+    for (const [part, m] of Object.entries(build.leavesM ?? {})) expect(m, part).toBeGreaterThan(build.proudM);
   });
   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const rowFaults = (rows: Row[]): string[] => rows.flatMap((row) => {

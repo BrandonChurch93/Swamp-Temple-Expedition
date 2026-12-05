@@ -35,7 +35,7 @@ export const handedIn: Made[] = handedInBy(rows);
 const folderOf = (tablePath: string): string => tablePath.slice(0, tablePath.lastIndexOf('/'));
 
 /** The unit's keys of the config that name the made files: the full set's table, a smaller set's table by the name of its tier, and how far a made point may stand out of its thing's box. */
-export interface MadeBuild { models: string; files?: Record<string, string>; proudM: number }
+export interface MadeBuild { models: string; files?: Record<string, string>; proudM: number; leavesM?: Record<string, number> }
 
 /** The unit's own keys of the config (`units.sideroom.build`). Loud where the config has none. */
 export function madeBuildOf(sources: WalkSources): MadeBuild {
