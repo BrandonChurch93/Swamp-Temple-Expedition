@@ -732,6 +732,7 @@ none
 - Dec 4, 2026, 10:27 PM MT: The drawn reach stays a trial behind its key: eased in by `reachM`, fingers half shut round the thing; the whole take's sum must not move.
 - Dec 4, 2026, 10:27 PM MT: Hands' looks may lie under `out/look/` on its own branch, the newest of each thing only; whether that folder comes onto `main` is ruled at the merge.
 - Dec 4, 2026, 10:27 PM MT: Hero's fallen heads slide by its own `fallenReachM` 1.8, the layout's boxes unmoved; a seen stone the walker can touch must keep a solid.
+- Dec 4, 2026, 10:41 PM MT: On Brandon's word of 10:35 PM MT the prompt question leaves the status's first line and stands under its Open items as his to bring; the rhythm question takes the first line.
 
 ## Calls by the manager
 
@@ -861,6 +862,7 @@ Later calls:
 - Dec 4, 2026, 12:12 AM MT, in this chat, after the notice that a turn was blocked: "Please continue with the build until it's finished". Applied: his message lifted the stop of the blocked turn; the build carries on, and no step waits for him but the prompt text.
 - Dec 4, 2026, 12:49 PM MT, in this chat: "I have fired your manager. Now I will communicate with you directly. Can you please give me an update on where you are in the process, what's left to build, if you're missing anything, and what your ETA is on completion? Are you still in the quality phase? If so, how many more hours do you have approved??" Applied: no mail goes to the manager from that minute; his questions are answered in this chat; what waited for the manager is the lead's call, or asked of him.
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
+- Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here; the prompt question left the first line.
 
 ## Blocked turns
 
@@ -886,7 +888,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 694 MB free on the lead's machine (MEASURED Dec 4, 10:27 PM MT), under `work.freeDiskGb`; the lead's to cure.
+- Disk: 686 MB free on the lead's machine (MEASURED Dec 4, 10:41 PM MT), under `work.freeDiskGb`; the lead's to cure.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2073,6 +2075,9 @@ none
 - Dec 4, 2026, 10:27 PM MT: Given to Brandon unopened, 10:26 PM MT: eleven pictures in six sets (Latest pictures). The status follows this push.
 - Dec 4, 2026, 10:33 PM MT: compaction, the two-hundred-and-fifty-third. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: notes sent, pictures given, PROGRESS pushed, a status made; side UNKNOWN.
 - Dec 4, 2026, 10:33 PM MT: `scenes_far_builder` (10:28 PM MT): head `ee890c54`; four runs on `69dcf326`; bark takes 12 to 14; one ask; three pictures wait.
+- Dec 4, 2026, 10:41 PM MT: Brandon (10:35 PM MT): the prompt text comes later in the build; he asks whether the sound waits for his review. Answered in this chat.
+- Dec 4, 2026, 10:41 PM MT: The status made 10:33 PM MT is delivered with the eleven pictures' names; Brandon answered it.
+- Dec 4, 2026, 10:41 PM MT: Read for that answer, the heads of their lines, not the whole of rule 6: Sound in this file, addendum 010.
 
 ## From planning (Dec 1, 2026)
 
