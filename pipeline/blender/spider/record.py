@@ -5,7 +5,8 @@
 # body outward; the foot's rule the bake stood the ankles by; and what the file's points carry of the coat and of the tone. It imports no bpy.
 #   python3 pipeline/blender/spider/record.py <the folder build.py wrote into>
 #   python3 pipeline/blender/spider/record.py <the folder build.py wrote into> --thin <the folder build.py --thin wrote into, its record written first>
-# With --thin the record also holds, under thin, the bytes of the thinner file (the same skin, skeleton and material with fewer hairs: refused if they differ).
+# With --thin the record also holds, under thin, the bytes of the thinner file (the same skin, skeleton and material with fewer hairs: refused if they differ)
+# and the names of the tiers that draw it, read from config/showcase.json.
 # Writes <folder>/spider.body.json: what src/creatures/spider/body.json on agent/creatures holds, with the bytes and
 # the sha256 of the file of the body for its record.
 import hashlib, json, math, os, struct, sys
@@ -76,6 +77,11 @@ if THIN:
     for k in ('skin', 'skeleton', 'material', 'bones', 'body', 'abdomen', 'fangs', 'fangAt', 'legs', 'foot', 'standsOverFloorM'):
         if thin[k] != out[k]: raise SystemExit(f'the thinner file differs from the full one in {k}; the two differ in how fine they are and in nothing else.')
     out['thin'] = {k: thin[k] for k in ('bytes', 'sha256', 'restSpanM', 'coat', 'tone') if k in thin}
+    # The tiers that draw the thinner file: every tier of the config that takes fewer samples than its fullest, the fewest
+    # first. The page carries a cut of the config without its tiers, so the record holds their names, read here by code.
+    CONFIG = json.load(open(os.path.join(HERE, '..', '..', '..', 'config', 'showcase.json'), encoding='utf8'))
+    by = sorted(((t['samples'], n) for n, t in CONFIG['tiers'].items() if isinstance(t, dict) and isinstance(t.get('samples'), (int, float))), key=lambda p: p[0])
+    out['thin']['tiers'] = [n for samples, n in by if samples < by[-1][0]]
 with open(os.path.join(folder, f'{UNIT}.body.json'), 'w', encoding='utf8') as f:
     json.dump(out, f, indent=1)
     f.write('\n')
