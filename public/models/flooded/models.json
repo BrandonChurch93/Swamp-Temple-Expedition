@@ -75,6 +75,126 @@
    "sha256": "5bd25cfacd14979702cd66a81a2c3b0dd81c9db4968558521afbb995ab3b6045"
   },
   {
+   "part": "flooded.floor-of-the-deep-pool-far-part",
+   "file": "floor-of-the-deep-pool-far-part.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 412,
+   "bytes": 25124,
+   "sha256": "edab0e6ac33e1016e04551ca4193f7a8c89d5fae4f9f5991c70a1117e41e1126"
+  },
+  {
+   "part": "flooded.floor-of-the-deep-pool-main-part",
+   "file": "floor-of-the-deep-pool-main-part.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1548,
+   "bytes": 87392,
+   "sha256": "117f190b1855783b18ec0fb62e8e1b1a0066ebe7f273a29a7a0f7243ec7664ba"
+  },
+  {
+   "part": "flooded.kerb-along-the-back-ledge",
+   "file": "kerb-along-the-back-ledge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 328,
+   "bytes": 18844,
+   "sha256": "99d2887a5b3c30e921f14a32c5a70b20ce0848965578fe9fe41f581cf3f795a4"
+  },
+  {
+   "part": "flooded.kerb-along-the-landing",
+   "file": "kerb-along-the-landing.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1008,
+   "bytes": 53720,
+   "sha256": "58955b09549206996676f8bb3571bef42b6371906d4ca02197a3aae686c89228"
+  },
+  {
+   "part": "flooded.kerb-along-the-right-ledge",
+   "file": "kerb-along-the-right-ledge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1618,
+   "bytes": 84392,
+   "sha256": "4b0ae141a7a57a95472026eedcd03c382f8e6bfab2eafcbd9205607749c483b3"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-front",
+   "file": "kerb-along-the-widened-left-end-front.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 654,
+   "bytes": 36384,
+   "sha256": "04db3e50768065a863709670142e75cf015bde99e89bb57269748eddf06e845b"
+  },
+  {
+   "part": "flooded.kerb-along-the-widened-left-end-side",
+   "file": "kerb-along-the-widened-left-end-side.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 600,
+   "bytes": 32816,
+   "sha256": "7bc61eb25c6e74fb6c49e566a421c528319559aefb8dc11456f3e34e57a16005"
+  },
+  {
+   "part": "flooded.left-wall-above-the-doorway",
+   "file": "left-wall-above-the-doorway.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 604,
+   "bytes": 32936,
+   "sha256": "4039a51670335ebad3051ce907ed0e8cf26731a8d75b0a9b675126e1bcb601f5"
+  },
+  {
+   "part": "flooded.left-wall-beyond-the-doorway",
+   "file": "left-wall-beyond-the-doorway.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 2514,
+   "bytes": 128132,
+   "sha256": "a179a098086a79d050a8f8a5d6f1fde5cef4a825097c636c710d7e719a9ab359"
+  },
+  {
+   "part": "flooded.left-wall-near-part",
+   "file": "left-wall-near-part.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6152,
+   "bytes": 308092,
+   "sha256": "0c8e40bb9abf6b9288705329e91de29de8395b737592c50f4db09b31c30a59f9"
+  },
+  {
+   "part": "flooded.right-wall",
+   "file": "right-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 6298,
+   "bytes": 351060,
+   "sha256": "152b67fb7922fa19aef4cac144f7a2b847863250bde018de3c4c932ce2f927fe"
+  },
+  {
+   "part": "flooded.roof-slabs-back-left-edge",
+   "file": "roof-slabs-back-left-edge.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 584,
+   "bytes": 34944,
+   "sha256": "420e841a3b6481cb183814f4b6cda47db6749fb95d54d1c59bb5e59517148f16"
+  },
+  {
    "part": "flooded.roof-slabs-back-strip",
    "file": "roof-slabs-back-strip.glb",
    "materials": [
@@ -223,18 +343,59 @@
    "triangles": 12,
    "bytes": 2984,
    "sha256": "a4679a1ccfcf347d7bf15a9e306fba86a412b75c844c7e0887f8876d64466f3f"
+  },
+  {
+   "part": "flooded.wading-ledge-along-the-right-wall",
+   "file": "wading-ledge-along-the-right-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1258,
+   "bytes": 71320,
+   "sha256": "c559ed3d8eb6fd8cffaba9877bfc513768f6ba67366fc1505ab74517f68c70e4"
+  },
+  {
+   "part": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
+   "file": "wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 428,
+   "bytes": 25844,
+   "sha256": "5a04f5a540c5d11a3813a343eaf198568ea3d4458142e39ba5f3eb921d6a5b31"
+  },
+  {
+   "part": "flooded.wading-ledge-in-front-of-the-back-wall",
+   "file": "wading-ledge-in-front-of-the-back-wall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1342,
+   "bytes": 78208,
+   "sha256": "6864490d7ef219db692528ba153474ec60dcfeeee5d62c72378f12a5d3462dab"
+  },
+  {
+   "part": "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
+   "file": "wading-ledge-landing-at-the-foot-of-the-stair.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 910,
+   "bytes": 52592,
+   "sha256": "c4b805cad941815d217fdb01bb11a35557c92a66aae977eb5e14719cf25eab90"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 19498,
+ "triangles": 45756,
  "dressing": [],
  "stone": {
-  "solids": 22,
-  "blocks": 166,
+  "solids": 38,
+  "blocks": 382,
   "leftOpen": [
    "Hole in the roof, back left"
   ],
-  "plain": 12
+  "plain": 12,
+  "paving": 65
  }
 }

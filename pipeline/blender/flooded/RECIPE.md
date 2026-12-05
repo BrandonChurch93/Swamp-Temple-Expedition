@@ -32,3 +32,47 @@ blender -b --python pipeline/blender/flooded/build.py -- --out <folder>
 ## What this file is not
 
 A shape with no surface of its own: the surfaces, the light and the fog are `look_builder`'s.
+
+## What a sheet would hold
+
+Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 5): "Put what a sheet would hold at the head of each room's RECIPE.md: the judged view and its tick, the parts and their rows, the gaps beside the picture. The kit's sheets are mine to add." It stands here, under the recipe of `scenes_far_builder`, whose words above are kept as they were. Nothing here is called approved or finished.
+
+### The judged view
+
+- View `flooded.test` of `config/showcase.json`: world/layout.json, the camera of S09, beside `S09`, in the state it names: the preset `flooded` at tick 0.
+- The unit's pictures (`units.flooded.keys`): `S09`, `S10`, `T-I`.
+- Drawn with `npm run build`, then `npm run still -- --scene world --view flooded.test --out <png>` (the film tier), then `npm run compare -- --view flooded.test --still <png>`: the still beside the picture, unmarked.
+
+### The parts and their rows
+
+`src/scenes/flooded/parts.json` holds 57 rows. 38 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 16 of this take, which read `stand-in`: a row's word changes on the lead's word only. 19 are drawn grey.
+
+| Row | Made file (full set) | Triangles |
+|---|---|---|
+| Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
+| Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
+| Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
+| Kerb along the landing | `kerb-along-the-landing.glb` | 1,008 |
+| Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
+| Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
+| Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 604 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 2,514 |
+| Left wall, near part | `left-wall-near-part.glb` | 6,152 |
+| Right wall | `right-wall.glb` | 6,298 |
+| Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
+| Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
+| Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
+| Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
+| Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
+
+Drawn grey: Water of the flooded room; Carved head on the back wall, left (ring); Carved head on the back wall, middle (no ring); Carved head on the back wall, right (ring); Carved head on the right wall, far (ring half in the water); Carved head on the right wall, near (no ring); Ring head under the surface, in the pool; Ring, back wall left head; Ring, back wall right head; Ring, right wall far head (half in the water); Ring under the surface; Sunken head, toppled, wrapped in roots; Sunken head, pitted, on its side; Sunken boulder or broken piece; Sunken plank; Pale roots on the floor under the water; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+
+The back wall is plain stone. Its ray and its three carved heads are not made: that step is stopped until the lead's word (n2650, n2700 point 4).
+
+## Take 1 of `walk_builder` (Dec 5, 2026, 12:04 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `69ac9396`; the same command as above, in that branch's tree.
+- What changed: `shapes.json` only: `only` names 16 solids more; the ten steps are named one by one in `stone.plain.names`; `stone.faces` holds a row for the ledges, the kerbs, the left wall's pieces, the right wall and the roof's back left edge.
+- 38 files: 22 the same bytes as `scenes_far_builder`'s in both sets (MEASURED), 16 made anew. The full set 45,756 triangles and 2,511,452 bytes, the smaller set 29,362 triangles and 1,796,248 bytes. No made file stands more than 0.012 m out of its thing's box (MEASURED).
+
