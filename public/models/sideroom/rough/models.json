@@ -10,9 +10,9 @@
    "materials": [
     "khaki-cloth"
    ],
-   "triangles": 252,
-   "bytes": 11472,
-   "sha256": "a0f3f1ffcf12cfee8e619a00832c53b67c66246c45e00cd7ec60f183833548a8"
+   "triangles": 412,
+   "bytes": 18652,
+   "sha256": "7c996e5b76c831770475ed05cfdc6783f55c5e06a19badd1a113bda0a522b561"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -30,11 +30,12 @@
    "part": "sideroom.cell-back-wall",
    "file": "cell-back-wall.glb",
    "materials": [
+    "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 3258,
-   "bytes": 195956,
-   "sha256": "ee9d19d9c1d98662b6ee6bb6ab5b745d897a66c35556f4dca639c29d1fcdfd44"
+   "triangles": 3458,
+   "bytes": 210848,
+   "sha256": "6e83dfa6bd7a2be3c1baaf4c364e1bff980ec5d0c273c18bd618dc0fd276b20f"
   },
   {
    "part": "sideroom.cell-floor",
@@ -70,11 +71,13 @@
    "part": "sideroom.cell-wall-left-of-the-camera",
    "file": "cell-wall-left-of-the-camera.glb",
    "materials": [
+    "bracket-fungus",
+    "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 2907,
-   "bytes": 174960,
-   "sha256": "77350725257ca9a0a139bf5cd751608220ff64e3667e06293cea23d026c41401"
+   "triangles": 3147,
+   "bytes": 190272,
+   "sha256": "092c9993d768cc9f8c0c912683c86cc31f136c5e78116d18df80fb8f179cfe99"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -121,11 +124,12 @@
    "part": "sideroom.raised-slab",
    "file": "raised-slab.glb",
    "materials": [
+    "rusted-tin",
     "wet-wall-block-stone"
    ],
-   "triangles": 108,
-   "bytes": 7404,
-   "sha256": "258eb4f7a6b9793c3fe1be6b70974345f01f5503ca05fb83948247ebc694964f"
+   "triangles": 212,
+   "bytes": 16368,
+   "sha256": "f1038af02c4b34bd093298d7f1810c793f0e0b878531211d46195847fa8ecb80"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -253,16 +257,17 @@
    "file": "skeleton-sitting-against-the-back-wall.glb",
    "materials": [
     "bone",
-    "khaki-cloth"
+    "khaki-cloth",
+    "spider-web"
    ],
-   "triangles": 1656,
-   "bytes": 95456,
-   "sha256": "d53f54d0f7e7834da2e8a2cd6194f12cdf89e237b1c36e19e325fe6c3dd95a56"
+   "triangles": 1816,
+   "bytes": 103984,
+   "sha256": "103c0bd6bd6d1c16f5354632cf03f5bc0a9dc2b60640bcbd501cf254a7ebff4f"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 24079,
+ "triangles": 24943,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -312,7 +317,9 @@
    "skeleton": {
     "joints": 17,
     "sides": 5
-   }
+   },
+   "fungi": 7,
+   "webs": 2
   }
  }
 }
