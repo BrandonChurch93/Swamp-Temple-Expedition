@@ -1,6 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:17 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:15 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 6:15 AM MT, Dec 5: the alligator's head, take 14, on the rig (the lead's note n2940, point 4); the four run; slip 103
+
+**Laid**: commit `480f4929` on `agent/creatures`, pushed with main `80613b66` merged as `e84230bd`. `public/models/alligator/alligator.glb` is the file of bake `5927a747`: 1,337,088 bytes, sha256 `441d0f4cf4cbe72d6f6e2d8fee2970258c5804254b4bcd150f2735c28201d736`; 13,605 points, 21,988 triangles; the same 21 bones by name. With it the record (`body.json`), the model's table, the parts, the recipe and a row in `ASSETS.md`.
+
+**Why take 14** (STATED by my eye beside the sheet; the float MEASURED by the bake): of the takes held it stands nearest to T-F in the head's side view (a deeper blunt snout, a waved lip, few uneven teeth, a heavier jowl, a short bare neck), and its float still keeps the eyes, the nostrils and five points of the back's plates over the water. Takes 9 and 15 lost more there than they gained.
+
+**The hide is not the darker one.** On the bake branch take 14 (`dae3c6d3`) stood on top of the darker working hide (`0c5f9986`). The lead's note n2780, point 1, keeps the hide's values as they are, so bake `5927a747` sets the three numbers back (`hide.paleLift01` 1.2, the tail's 1.7, the head's 1.4) and nothing else: the shape of take 14 with the hide of the body laid before (`0964453e`). MEASURED in the file: `_TONE` from 0.0563 to 3.2975 (0.0531 to 3.2975 before), red over nought on 0.0127 of the points, `_TINT` over nought on 5,342 points, `_EYE` 1 on 228.
+
+**MEASURED before the commit**: tsc 0; near tests 8 files, 53 passed (the least room at the pass among them: `alligator-touch.test.ts`); the heavy two (`alligator-gives-way`, `whole-take`) 28 passed. **The performer's whole take does not move**: 38788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, as on `7d52c4b9`. The rest afloat pitches the head 15.04 degrees and the trunk 8.84 (17.43 and 7.24 before); that is the drawing's alone, and no state holds it.
+
+**The four** run alone on `e84230bd` since 6:14 AM MT; their ends stand in the entry after this one. UNKNOWN until then: the other folders' tests on the new file. No picture of the page with the new head is made yet (none beside a four).
+
+**The three largest gaps of the head beside T-F** (STATED): a pale eye under a brow that stands as a lump, where the sheet has a dark eye under a low ridge; the neck dips behind the skull and its knobs are the back's plates made small; the head is lighter against the body than the sheet's.
+
+**Slip 103**: after a cut of my memory at about 6:02 AM MT I went on before the reread: reads, by git and by code, of how the body was laid before, and one bake of take 14's file on the bake's tree (no four ran). No edit in the tree of `agent/creatures`, no commit, push, mail or picture lay in it. Reread done at 6:04 AM MT. Slips 1 to 102 were said before.
 
 ## 5:17 AM MT, Dec 5: the alligator's snout, take 14 (the newest on the bake branch at the limit; it follows the entry before this one)
 
