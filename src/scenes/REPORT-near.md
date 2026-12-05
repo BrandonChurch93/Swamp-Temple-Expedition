@@ -2,6 +2,26 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the flat triangles against the sky of the look view (the lead's note n3010, point 5)
+
+Written Dec 5, 2026, 9:43 AM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- Which shapes they were, by every triangle of the built files through the layout's camera of `boardwalk.look` (by code) and by frames of that view at film, 1360 x 765, on batch 42's tree `c1f8ed36`, with one part hidden at a time: (a) the dark flat shapes at the top middle are the 28 leaf masses of `canopy-leaf` in `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb`, 25 to 32 m from the camera: balls of 80 faces, one-sided, a plain surface with no cut-out (with them hidden 61,341 pixels change by more than 0.04, all lighter; with the sprigs hidden the dark slabs stay); (b) the grey flat shapes in the haze right and left of the far end are the far wall of `public/models/boardwalk/canopy.glb`, 48 to 70 m off: crowns of 80 faces whose triangles each fill up to 0.069 % of the frame, and what the far end's window (`open_far_end.py`, n2260) left of ten crowns it cut. Neither is a card, an alpha or a normal fault: the shapes were too coarse, and the cut left pieces.
+- The mend, files only: (a) take 91 of the boardwalk's bake: each mass a ball of 320 faces at 0.6 of its size with 12 lines of leaf sprigs round it; the file holds 71,092 triangles (before 43,084); (b) `round_far_wall.py` on the canopy's file as it lay: the ten cut pieces left out whole, 35 crowns cut to 1,280 faces each with their outline bent, the sheet left; 79,398 triangles (before 37,829), 65,097 points. No point that was in the canopy's file moves; no solid and nothing of `world/layout.json` moves.
+- On batch 42's tree with both laid (9:38 AM MT): `npx vitest run src/scenes/boardwalk tests/scenes/causeway-vines.test.ts` 6 files, 42 of 42 (the shafts' axes stay free, the far end's window stays open, the wall left of it stands).
+- Seen in the frames after (film, the look picture's camera; pairs in the mail): no flat facet at the top middle, the mass ends in leaves; the haze right and left of the far end holds soft pale forms, no triangle. `causeway.test` at film: the leaves still close the top of the view (n2720).
+
+STATED
+- The stems of the vines wear `thick-hanging-vine-bark`, a row of `config/look.json` that batch 42 holds (look `b4f23035`) and `main` at `7ad3b2dc` does not: this head lies on batch 42.
+- No test of its own holds the mend: a test would need a number (how large a triangle of the wall may be seen), which would be a key of the config, and n3010 has me add none. The two numbers of `round_far_wall.py` stand in the bake's `shapes.json`.
+- Two lines that read against each other, named as n3010's rule 8 asks: the older ruling "Config: only keys added inside my own unit's object, each with a note, named by mail" and n3010's rule 5 "Never change a file under ... `config/`: if you think a key of the config is missing or wrong, tell me and work around it; do not add it". Taken: the newer; no key added.
+
+UNKNOWN
+- Whether the same wall, seen nearer from the causeway (`causeway.test` shows large pale flat shapes right of the middle, behind the vines), is mended by this: the frame of that view was drawn before the canopy's file was laid.
+
+The three largest gaps to LOOK in this view's top: the leaves over the way are one level band where LOOK has bright haze with hanging moss and one soft crown over the temple; no dark trunks with moss stand at the far left as in LOOK; the far right is plain haze where LOOK has tall pale trunks.
+
 ## agent/scenes-near-logrun: the log run's stone toward S06, bark and lashing darker, and what the white shapes are (the lead's note n2990, point 4)
 
 Written Dec 5, 2026, 7:24 AM MT (clock). The four have not run on this head when this is written.
