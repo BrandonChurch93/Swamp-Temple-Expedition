@@ -468,7 +468,17 @@
     "handleOutM": 0.03,
     "material": "Lantern tin"
    },
-   "note": "Two standing cans (the far one with its lid bent up) and the tin mug with its handle, each at a share of the box's floor (x, z), with its radius and height in metres and the kit's surface name. The candle stub is not built: the look holds no wax."
+   "note": "Two standing cans (the far one with its lid bent up) and the tin mug with its handle, each at a share of the box's floor (x, z), with its radius and height in metres and the kit's surface name. The candle stub (take 6, Dec 5, 2026): a short stub with a spread foot and a sunk top, of the look's candle-wax, which came with the merge of agent/look at 398c6a3e.",
+   "candle": {
+    "at": [
+     0.74,
+     0.46
+    ],
+    "r": 0.011,
+    "h": 0.046,
+    "sides": 8,
+    "material": "Candle wax"
+   }
   },
   "journal": {
    "thing": "Journal on the raised slab",

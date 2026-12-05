@@ -111,7 +111,10 @@ def things():
     lathe(sh, p, up, [(0.0, r - 0.003), (0.004, r), (h - 0.003, r), (h, r + 0.002), (h, r - wl), (0.008, r - wl), (0.008, 0.0)], n, closed=False)
     arc = [(p[0], p[1] + h * 0.5 + math.sin(f) * h * 0.3, p[2] + r - 0.003 + math.cos(f) * c['handleOutM']) for f in [math.radians(-100 + 200 * i / 8) for i in range(9)]]
     tube(sh, arc, c['handleR'], 4 if rough else 6, ref=(1.0, 0.0, 0.0))
-    facts['tins'] = {'cans': len(K['cans']), 'mug': 1, 'sides': n}
+    c = K.get('candle')
+    if c:   # take 6: the candle stub, a spread foot of run wax and a sunk top
+        p = foot(c['at']); r, h = c['r'], c['h']; lathe(shape(part(s), slug(c['material'])), p, up, [(0.0, r * 1.5), (0.003, r * 1.35), (0.007, r), (h - 0.004, r * 0.96), (h, r * 0.8), (h - 0.004, r * 0.35), (h - 0.004, 0.0)], c['sides'] if not rough else 5, closed=False)
+    facts['tins'] = {'cans': len(K['cans']), 'mug': 1, 'candle': 1 if c else 0, 'sides': n}
 
     K = T['journal']; s = solids[K['thing']]; lo, hi = box_of(s); c = s['centre']; H = s['size'][1]; turn = math.radians(K['turnDeg'])
     sp = (math.sin(turn), 0.0, math.cos(turn)) if K['spineAlong'] == 'z' else (math.cos(turn), 0.0, -math.sin(turn)); ac = cross((0.0, 1.0, 0.0), sp)   # the spine's way and the way across both pages, flat on the slab
