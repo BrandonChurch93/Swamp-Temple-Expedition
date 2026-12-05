@@ -201,7 +201,40 @@ def things():
         d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
         limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
     L = dist(J['pelvis'], J['chest']); lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
-    tube(bone, [J['chest'], J['skull']], K['neckM'], n); lathe(bone, J['skull'], local(K['skullLean'], origin=False), K['skullProfile'], n if rough else n * 2, smooth=True)
+    tube(bone, [J['chest'], J['skull']], K['neckM'], n); SK = K.get('skull')
+    if not SK: lathe(bone, J['skull'], local(K['skullLean'], origin=False), K['skullProfile'], n if rough else n * 2, smooth=True)
+    else:   # take 8: the skull as one shape, a ball drawn out by a field of its ways: the brain case, the face down to the chin, the hollows of the eyes and the nose, the cheekbones, the line of the teeth
+        sa = unit(local(K['skullLean'], origin=False)); turn = math.radians(SK['turnDeg']); look = local((math.sin(turn), 0.0, math.cos(turn)), origin=False)
+        d_ = sum(look[i] * sa[i] for i in range(3)); fw = unit(tuple(look[i] - d_ * sa[i] for i in range(3))); rt = cross(sa, fw); R = SK['radiusM']
+        c = tuple(J['skull'][i] + sa[i] * SK['upM'] for i in range(3)); nl, nm = SK['roughCuts'] if rough else SK['cuts']
+        def near(x, y, z, e, s):
+            m = math.sqrt(sum(v * v for v in e)); return math.exp(-((x - e[0] / m) ** 2 + (y - e[1] / m) ** 2 + (z - e[2] / m) ** 2) / (s * s))
+        def field(x, y, z):   # x across, y up, z toward the face: how far the bone stands from the middle, as a share of the radius, and how open its skin lies
+            b, dn, f = max(0.0, -z), max(0.0, -y), max(0.0, z)
+            r = 1.0 - SK['narrow01'] * x * x + SK['back01'] * b * b * (1.0 - abs(y)) - SK['tuck01'] * dn * b
+            r += SK['face01'] * near(x, y, z, SK['chinAt'], SK['faceWide'])
+            eye = near(abs(x), y, z, SK['eyeAt'], SK['eyeWide']); nose = near(x, y, z, SK['noseAt'], SK['noseWide'])
+            teeth = math.exp(-((y - SK['teethAt']) / SK['teethWide']) ** 2) * (1.0 if f > 0.15 and abs(x) < SK['teethAcross'] else 0.0)
+            r += SK['brow01'] * math.exp(-((y - SK['browAt']) / 0.08) ** 2) * f * f * math.exp(-(x / 0.6) ** 2) + SK['cheek01'] * near(abs(x), y, z, SK['cheekAt'], 0.2)
+            r -= SK['eye01'] * eye + SK['nose01'] * nose + SK['teeth01'] * teeth + SK['temple01'] * near(abs(x), y, z, SK['templeAt'], 0.25)
+            return r, max(0.0, min(1.0, 1.0 - 1.7 * eye - 1.7 * nose - 0.8 * teeth))
+        V, UV, M, F_ = [], [], [], []
+        for i in range(nl + 1):
+            th = math.pi * i / nl
+            for j in range(nm):
+                ph = 2 * math.pi * j / nm; x, y, z = math.sin(th) * math.sin(ph), math.cos(th), math.sin(th) * math.cos(ph); r, o = field(x, y, z)
+                V.append(tuple(c[k] + R * r * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))); UV.append((R * ph, R * th)); M.append((0.0, 0.0, o))
+                if i in (0, nl): break   # one point at each end
+        ring = lambda i: 0 if i == 0 else 1 + (i - 1) * nm   # the first point of a ring
+        for i in range(nl):
+            for j in range(nm):
+                j1 = (j + 1) % nm
+                if i == 0: F_.append([0, ring(1) + j, ring(1) + j1])
+                elif i == nl - 1: F_.append([ring(i) + j1, ring(i) + j, ring(nl)])
+                else: F_.append([ring(i) + j, ring(i + 1) + j, ring(i + 1) + j1, ring(i) + j1])
+        a_, b_, c_ = (V[k] for k in F_[nm][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
+        if sum(nrm[k] * (a_[k] - c[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
+        bone.add(V, F_, UV, M); facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
     F = K.get('face')
     if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
         dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
@@ -214,14 +247,15 @@ def things():
             tube(bone, pts, rad, 4 if rough else 5)
         sa = unit(local(K['skullLean'], origin=False))
         turn = math.radians(F.get('turnDeg', 0.0)); look = local((math.sin(turn), 0.0, math.cos(turn)), origin=False)   # take 7: the face turned toward the passage, as S11 has it toward the camera
-        for up, r, half, rad in F['arcs']: arc(J['skull'], sa, up, r, half, rad, to=look)
+        for up, r, half, rad in (() if SK else F['arcs']): arc(J['skull'], sa, up, r, half, rad, to=look)
         fw, sd = frame_of(sa, look)
         for name, angles in (('eyes', (-1, 1)), ('noseHole', (0,))):   # take 7: the hollows of the eyes and the nose, flat rounds that stand deep by the look's blue mask
             E = F.get(name)
-            for sg in angles if E else ():
+            for sg in angles if E and not SK else ():
                 a = math.radians(E.get('deg', 0.0)) * sg; nrm = tuple(fw[i] * math.cos(a) + sd[i] * math.sin(a) for i in range(3))
                 disc(bone, tuple(J['skull'][i] + sa[i] * E['up'] + nrm[i] * E['r'] for i in range(3)), nrm, sa, E['M'], E.get('sides', 8), mask=HOLLOW)
-        (u0, r0), (u1, r1) = F['nose']; tube(bone, [tuple(J['skull'][i] + sa[i] * u + fw[i] * r for i in range(3)) for u, r in ((u0, r0), (u1, r1))], F['noseM'], 4)
+        (u0, r0), (u1, r1) = F['nose']
+        if not SK: tube(bone, [tuple(J['skull'][i] + sa[i] * u + fw[i] * r for i in range(3)) for u, r in ((u0, r0), (u1, r1))], F['noseM'], 4)
         ta = way(J['pelvis'], J['chest']); R = K['torso']
         def girth(t):
             for (t0, a), (t1, b) in zip(R, R[1:]):
