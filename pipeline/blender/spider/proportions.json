@@ -7,7 +7,7 @@
     "hangNote": "How much lower than the layout's solid the middle of the body is carried is no number of this file any more: it is creatures.spider.build.standLowerM of config/showcase.json (0.144 m), the one number by which the rig carries the body in the page and this script hangs the skin (the lead's note n2170 of Dec 4, 2026).",
     "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
     "carapace": { "halfWide01": 0.43, "topTall01": 0.18, "bottomTall01": 0.18, "midTall01": -0.08, "round": 2.6 },
-    "abdomen": { "halfWide01": 0.44, "topTall01": 0.5, "bottomTall01": 0.38, "midTall01": 0.08, "round": 2.0 },
+    "abdomen": { "halfWide01": 0.5, "topTall01": 0.62, "bottomTall01": 0.38, "midTall01": 0.08, "round": 2.0 },
     "waistWide01": 0.09, "waistTall01": 0.1, "waistReachLong01": 0.07, "blendLong01": 0.04,
     "rings": 18, "around": 28, "sectionRound": 2.0
   },
