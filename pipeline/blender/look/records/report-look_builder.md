@@ -1,8 +1,66 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2940
+# Report of look_builder: the rounds of the lead's notes n2480 to n3000
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written at 7:55:25 AM MT, Dec 5, 2026 (the clock): the round of the notes n2990 and n3000: the wet plank, wakes and rings, the log run's light, the orchid's row
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 9:10 AM MT, Dec 5 (n3000).
+
+### The head before this part
+
+- MEASURED: `b4f23035f4a6bcfc3a6391e96a7a2a8d071f49a3` green, the four alone, 6:39:09 to 7:15:32 AM MT: tsc 0, build 0, determinism PASS, 201 files, 2201 passed, 1 expected fail, 2 skipped. It holds the part below (the key `inside.shaftMistTimesByFire`, the rows of area 2a, the vines' row, the hall's beam).
+
+### The wet plank: the water's stain on what stands under the swamp's surface (n2940, point 6, third)
+
+- Seen at the walker's place of the crossing (`npm run still -- --scene world --preset crossing`, rough, scratch tree): the sunken plank on the path (y -1.346 to -1.164, the water at -1.2, MEASURED from its file and `world/layout.json`) read pale grey-tan and flat, as a dry board on the surface. Read in `src/world/surfaces.ts`: what stands under the swamp's surface lost its light evenly, grey, where the room's water lays the water's own hue on it.
+- Changed, with no new key and no new number (`waterHue`, `stainUnder`, and the surface's lines): the water's hue (its dark colour over its largest share, as the room's water has it; `poolHue` is now that one function) is laid on a thing under the surface once for each `water.seeIntoM` of water, over the light's way down to it and the bent way up to the eye. `water.seeIntoM` stands at 0.3: nothing is deepened. A thing 0.1 m under the surface keeps red 1, green 0.86, blue 0.61 of what it kept; 0.2 m under: 1, 0.74, 0.37.
+- MEASURED, rough tier, 1280 wide, scratch tree (batch 37 with the hero's branch and this branch's `src/world`), the share of the frame moved by more than 8 of 255 and the mean colour there, before to after: the walker's place of the crossing 0.41 percent, 136/118/95 to 136/113/81; `crossing.test` 0.33 percent, 112/95/76 to 106/90/69; `boardwalk.look` 0.52 percent, 121/98/73 to 121/91/57. Seen: the plank a little browner and warmer; it still reads a pale flat slab on the water. Differs from S03 and LOOK: their planks are dark, wet and broken at the waterline; mine has its shape whole and no wet band where the water meets it. Next: a wet band at the waterline on what stands through the surface (a number of `water` that exists is to be looked for first; a new key is named to the lead, not added).
+- One new case in `tests/world/surfaces.test.ts`; the case of the bent sight holds its lines as they now stand. Broken copies, each fails (eight): `out/work/broken/stain-and-wakes.log`, S1 to S8.
+
+### Wakes on the water of a room (n2940, point 6, fourth)
+
+- Changed (`src/world/pool.ts`, `src/world/index.ts`): the water of a room takes the tick's wakes as the swamp's water does (`setWakes`, the same `wakeSlots`, the same numbers of `water`), and both of its sheets tilt by the crests. No glint on a crest under a roof. No new key.
+- Not done, and said so: a ring on a room's water. A thing that drops into a room's water leaves no ring; the swamp's water takes rings from the page since this round (the section below).
+- MEASURED: `flooded.test` (scratch tree with the dome's files, rough) draws with no shader error with the wakes' lines in the room's water. UNKNOWN to my eye: no view of mine holds a moving thing on a room's water, so no wake of a room has been seen in a frame.
+- One new case in `tests/world/pool.test.ts`, one line more in `tests/world/index.test.ts`. Broken copies, each fails (eight): the same log, W1 to W8.
+
+
+### Rings on the swamp's water (n2940, point 6, fourth)
+
+- Changed (`src/world/index.ts`): the page hands the swamp's water the rings of a picture's water marks (`ringMarksOf`, `ringsAt`): a mark with no heading or no speed is a ring, born at its own tick; a mark born at the picture's own tick is no ring yet (the thing stands there now). The ticks a second are read from the config (`clock.tickHz`); that name is added to `src/world/config-paths.ts`, the look's list of the config's keys it reads on the page. No file of the config is changed.
+- Open: a ring on a room's water is not drawn (the room's sheet takes wakes, no rings).
+- UNKNOWN to my eye: the walker's place of the crossing at frame 90 against frame 0 differs in 4.2 percent of the frame by more than 8 of 255, which the ripples' own motion may explain; no frame of mine shows a ring that I can name as one.
+- Cases in `tests/world/index.test.ts`. Broken copies, each fails (eight): the same log, R1 to R8.
+
+### The log run's light: a row of its own by place, toward S06 (n2990, point 3)
+
+- Laid, with no new key: rows by the name of the hole in the log run's roof in the four tables of the inside: `shaftAlongByFire` (0.406, -0.862, 0.304: down, to the walker's right, a little toward him, landing on the paving before the right wall), `shaftFromMByFire` 6 (the sides part below the hole), `shaftTintByFire` (3.4, 2.8, 1.9: a pale gold), `shaftMistTimesByFire` 2.
+- MEASURED at `logrun.test`, 1280 wide, on a scratch tree of batch 37's log run, mean of 255: the frame / the far end / the left wall / the right wall / the floor / the brightest fiftieth / pixels at 235 or over. Before (rough): 28.1 / 55.6 / 20.7 / 25.9 / 20.9 / 101.9 / 0. After (rough): 42.5 / 124.2 / 20.7 / 25.9 / 57.5 / 188.9 / 24. After (film): 42.7 / 124.9 / 20.8 / 26.0 / 57.8 / 188.2 / 0. S06: 76.0 / 135.1 / 55.2 / 46.7 / 99.6 / 203.8 / 968. The five trials stand in the note of the row.
+- Seen, after: a dark passage; one broad cream-gold slab of light with a slanted left edge fills the far end and lays a lit patch on the paving. Before: a pale flat veil straight down under the hole, white, no ray. (STATED by the lead of the near builder's pair: the page flat and bright with a white far end. My before on batch 37's files is dark, not bright: UNKNOWN why; its tree is another.)
+- Differs from S06: S06 has several narrow rays fanning down to the right in pale haze over a blue-grey far end, walls that can be read (moss, carved rings), a wet floor that mirrors; mine is one slab, an even veil that hides the far end, and walls at 20.7 and 25.9 against 55.2 and 46.7.
+- Next: narrow rays want the hole cut by what hangs in it (roots, bars: a shape, the near builder's); the walls want a soft light by room (`inside.bounce01` is one number for all rooms: a key by room is named to the lead, not added); the wet floor is the stone's row.
+- The row is tuned on batch 37's stone; the near builder's second take of the log run's stone (its head ff59f3c8, STATED in its four) is not in my tree.
+- One new case in `tests/world/inside.test.ts`. Two cases restated, each guarding what it guarded: the tint case (every shaft now has a row of `shaftTintByFire`, so it takes the file's last name where none is unnamed, and one line more: a table of one name leaves every other shaft the group's own) and `tests/world/air.test.ts`, the pass's light (the shaft's own share of the mist's gain is multiplied in). Broken copies, each fails: fifteen of the row (L1 to L15), two of the tint case (T1, T2), two of the pass (A1, A2): `out/work/broken/logrun.log`.
+
+### The orchid's row, and the three that stood already (n3000, point 3)
+
+- MEASURED by reading: `round-door-stone`, `gate-front-stone` and `torrent-water` stand in `config/look.json` on this branch since the green heads 9de8d1ab and b4f23035; the look file on `main` is of Dec 4 midday (41 rows of surfaces against 59 here), which is why scenes_far_builder found none. Told to it at 7:34 AM MT.
+- Laid: `surfaces.byName.orchid`, the blossoms (their leaves and stems wear `vine-leaf`): a pale pink (0.66, 0.46, 0.42), veins a deeper pink, 0.4 of the light through the petal, a soft edge, no moss, no light of its own. MEASURED on S12 at 1280 wide, the three groups of blossoms, lightest quarter: 168/145/108, 233/174/152, 239/203/147.
+- UNKNOWN to the eye: no frame of a built orchid has been drawn under the row (the file is on scenes_far_builder's branch, not in my tree).
+- One new case in `tests/world/surfaces.test.ts`. Broken copies, each fails (twelve): `out/work/broken/orchid.log`.
+
+### The three largest gaps, by my own eye, in order
+
+1. The log run beside S06: walls unread (20.7 and 25.9 against 55.2 and 46.7), one slab of light where S06 has narrow rays, no wet floor.
+2. The wet plank beside S03 and LOOK: still a pale whole slab on the water; no wet band at the waterline, no break.
+3. Rings and wakes: wired and tested by numbers, seen in no frame; a room's water takes no ring.
+
+### Slips of this round
+
+- Slip 60 and 61: named in the mail of 6:53 AM MT.
+- Slip 62: after a memory cut at about 7:34 AM MT I took five steps before reading the brief file again (a poll of a running trial, a scratch script written under /tmp, a second poll, my own trial pair opened, the next trial started); then read lines 1 to 62 and from n3000 to the end, the rest by summary.
 
 ## Written at 6:27:17 AM MT, Dec 5, 2026 (the clock): the round of the note n2940: a shaft's light in the air by its opening, the crossing's own air and sky, the vines' bark
 
