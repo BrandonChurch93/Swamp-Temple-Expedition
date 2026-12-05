@@ -975,6 +975,34 @@
         "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S03). Added Dec 4, 2026, 1:13 AM MT."
       }
     },
+    "crossing.walker": {
+      "unit": "crossing",
+      "camera": "at walk.eyeHeightM over the floor, at the walker's last stop before the steps (world/layout.json: the path point [1.2, -2.2, 23.9], the last stop of the path of area 2a), looking at the middle of the solid \"Fallen head lying in the water, left of the steps\"",
+      "fovDegrees": "formats.captureFovDegrees",
+      "tier": "film",
+      "format": "formats.sceneStill",
+      "beside": "none",
+      "state": {
+        "preset": "crossing",
+        "tick": 0,
+        "note": "The state and the tick of its pair (views.crossing.test.state; the lead's note n2205, a pair has one state and one tick): the world made anew from the preset `crossing` at tick 0, with the config's seed and no inputs. Added 3:57 PM MT, Dec 5, 2026, on the lead's note n3043 of 3:31 PM MT."
+      },
+      "place": {
+        "pathStop": {
+          "area": "2a",
+          "stop": "last"
+        },
+        "lookAtSolid": {
+          "area": "2a",
+          "name": "Fallen head lying in the water, left of the steps"
+        },
+        "note": "Read by code from world/layout.json (src/build/view-cameras.ts), so that no number of the layout stands here twice: the walker stands in plan at the last stop of the path of area 2a, his nearest standing place before the steps, his eyes at walk.eyeHeightM over the floor there, and looks at the centre of the solid named. The place and the target were named by look_builder (3:51 PM MT, Dec 5, 2026), who MEASURED 4.61 m from the eye to the target."
+      },
+      "lookTargets": [
+        "S03"
+      ],
+      "note": "The walker's still of the crossing (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT; the walker's-eyes pair beside S03, granted in n3040): what the walker sees of the fallen head from where he last stands before the steps, while crossing.test stands at the camera of S03. It stands at no picture's camera (beside is \"none\"): lookTargets names the unit's picture, read for the look of the place and of the head in it, not for the camera. His hands, his tools and his light are drawn, as in every walker's still."
+    },
     "causeway.test": {
       "unit": "causeway",
       "camera": "world/layout.json, the camera of S04",
@@ -1202,9 +1230,9 @@
       "camera": "world/layout.json, the camera of S08",
       "beside": "S08",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `setback.roots.cutWebs` at tick 120, with the config's seed and no inputs: the same state and the same tick as the walker's still of its pair (views.spider.walker.state), not the preset `roots`; which state and tick show the spider as S08 has it the lead asks of creatures_builder, and when it is named both views of the pair move to it together. To be checked beside its picture (S08). Added Dec 4, 2026, 1:13 AM MT."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The lead's note n3043 of Dec 5, 2026, 3:31 PM MT: the world made anew from the walk's preset `roots.rears` (the fight: the webs cut, the walker backed to the near end of the hall, the spider down and reared before its strike) at tick 60, with the config's seed and no inputs. The walk gives ticks 24 to 89 for the reared spider (walk_builder, 3:44 PM MT, Dec 5, 2026: risen by tick 24, the strike at tick 90) and the lead rules 60. The same state and the same tick as the walker's still of its pair (views.spider.walker.state). To be checked beside its picture (S08). Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "note": "A low view: the camera stands 0.28 m over the floor, more than 1 m below walk.eyeHeightM. Its still is judged by R1 only; spider.walker is judged by every other critic."
     },
@@ -1216,9 +1244,9 @@
       "format": "formats.sceneStill",
       "beside": "none",
       "state": {
-        "preset": "setback.roots.cutWebs",
-        "tick": 120,
-        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset is the set-back point of the root hall after the webs are cut: the spider drops from tick 90 and from about tick 120 it waits in the open, on the floor of the hall, where a walker's still shows it whole. With the preset `roots` it would sit in its webs at the far end and the still would be the one of roots.walker. spider.test names no state of its own. UNKNOWN: the tick of this moment in the performer's whole take. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "preset": "roots.rears",
+        "tick": 60,
+        "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick: the state and the tick of its pair (views.spider.test.state; the lead's note n2205, a pair has one state and one tick), moved with it by the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, to the walk's preset `roots.rears` at tick 60: the fight, the spider down and reared 2.5 m before the walker. Before it: the preset `setback.roots.cutWebs` at tick 120. Set 3:47 PM MT, Dec 5, 2026."
       },
       "place": {
         "ofView": "spider.test",

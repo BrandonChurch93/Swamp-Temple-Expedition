@@ -30,6 +30,12 @@ export interface WorldSeam<S = unknown, I = unknown> {
   presetBuilt(preset: string): boolean;
   /** The presets of the set-back points, by the names the state's own code gives them, in its order. */
   readonly setBacks: readonly { name: string; what: string }[];
+  /**
+   * The presets that start the world in a state of its own by that state's name, in its order (the lead's notes
+   * n3041 and n3043 of Dec 5, 2026: the world started at the fight, for the still beside S08). They are no
+   * set-back points. Left out where the state has none.
+   */
+  readonly enters?: readonly { name: string; what: string }[];
   /** The whole state, from a seed and a preset. */
   make(seed: number, preset: string): S;
   /** One tick: the state after it and what happened in it. It never changes the state it was given. */

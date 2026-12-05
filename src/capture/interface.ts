@@ -164,9 +164,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // a thing to draw; capture and probe keep the heavy test scene unless the address asks for the world.
   const visitorMode = mode === 'live' || mode === 'autopilot';
   const seam: WorldSeam | null = o.loadWorld ? await o.loadWorld() : null;
-  // The presets: the config's units, and the set-back points by the names the state's own code gives them.
+  // The presets: the config's units, the set-back points by the names the state's own code gives them, and the
+  // states that a preset of their own name starts the world in, by those names.
   const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
-  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? seam.setBacks : []);
+  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? [...seam.setBacks, ...(seam.enters ?? [])] : []);
   const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), START_PRESET);
   if (presetAsked.repaired) note(`preset "${params.get('preset')}" is not a preset; using "${presetAsked.value}".`);
   let preset = presetAsked.value;
@@ -872,7 +873,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // A still beside no picture may name the place it is taken from (`views.<view>.place`): a walker stands
         // there, and the still is his eyes, his hands and tools and his light. Like the state, only where the page draws on request.
         const placeUnread = seam!.viewCameras?.placesWithout?.[view] ?? null;
-        if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }).`);
+        if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }, or the two by the layout's names: { pathStop: { area, stop }, lookAtSolid: { area, name } }).`);
         const place = mode === 'capture' ? seam!.viewCameras?.places?.[view] ?? null : null;
         const pageRun = run;
         viewCamera = camera;
