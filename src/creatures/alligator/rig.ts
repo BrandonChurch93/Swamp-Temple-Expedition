@@ -116,6 +116,11 @@ export interface AlligatorNumbers {
    * neck by that share (./skin.ts).
    */
   escapeRestUpM: number;
+  /**
+   * How far higher than its gliding height the one at the landing is drawn while it swims in to its rest and lies
+   * there (the lead's note n2610, Dec 4, 2026, point 3). The pose's alone (`drawnDeepM`): no state holds it.
+   */
+  restUpM: number;
   /** The file of the built body, as a path under the folder the build copies into the site. */
   model: string;
 }
@@ -287,8 +292,11 @@ export function alligatorNumbers(world: World): AlligatorNumbers {
     underDepthM,
     eyesDepthM: n('eyesDepthM'),
     escapeRestUpM: n('escapeRestUpM'),
+    restUpM: n('restUpM'),
   };
   if (!(out.escapeRestUpM >= 0)) fail('creatures.alligator.build.escapeRestUpM is under 0: the two of the escape float no lower at their rests than the one at the landing.');
+  if (!(out.restUpM >= 0)) fail('creatures.alligator.build.restUpM is under 0: the one at the landing is drawn no lower at its rest than it glides.');
+  if (out.restM + restFadeM(out) > out.toM.wake) fail('creatures.alligator.build.restUpM is not lost by the first corner of its line: the pass would begin with it drawn higher than it glides.');
   if (!(out.swimInM >= 0)) fail('creatures.alligator.build.swimInM is under 0: it swims in from behind its rest.');
   if (!(out.swimInTickM > 0)) fail('creatures.alligator.build.swimInMps is not over 0: it would never come to its rest.');
   if (!(out.giveWayM > 0)) fail('creatures.alligator.build.giveWayM is not over 0.');
@@ -305,6 +313,27 @@ export interface PiecePose { p: Vec3; q: Quat; size: Vec3 }
 /** True where an animal shows at all: it has not slid wholly under. */
 export function shows(animal: Animal, n: AlligatorNumbers): boolean {
   return animal.deepM < n.underDepthM;
+}
+
+/** How far past its rest the one at the landing has lost what it is drawn higher there: the way it glides while it could sink that far at its own speed. */
+export function restFadeM(n: Pick<AlligatorNumbers, 'restUpM' | 'glideTickM' | 'sinkTickM'>): number {
+  return n.restUpM > 0 ? (n.restUpM / n.sinkTickM) * n.glideTickM : 0;
+}
+
+/**
+ * How deep an animal's built body is drawn (./skin.ts): as deep as its state has it, and the one of the landing
+ * higher by creatures.alligator.build.restUpM while it swims in to its rest and lies there (the lead's note n2610,
+ * Dec 4, 2026, point 3). The number is the pose's alone: the state keeps its depth. It has the whole of the number
+ * afloat, at its rest or short of it; less by the share it lies under, and none wholly under; past its rest less by
+ * what it could have sunk at its own speed on the way it has glided (`restFadeM`), and from there on it is drawn
+ * exactly as its state has it. No clock is read.
+ */
+export function drawnDeepM(animal: Animal, n: AlligatorNumbers): number {
+  if (animal.line !== 0 || !(n.restUpM > 0)) return animal.deepM;
+  const pastM = Math.max(0, animal.alongM - n.restM);
+  const upM = n.restUpM - (pastM / n.glideTickM) * n.sinkTickM;
+  if (!(upM > 0)) return animal.deepM;
+  return animal.deepM - upM * Math.min(1, Math.max(0, 1 - animal.deepM / n.underDepthM));
 }
 
 /**

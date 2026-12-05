@@ -13,7 +13,9 @@
 // An animal that floats higher than its gliding height (`deepM` under 0: the two of the escape at their rests,
 // creatures.alligator.build.escapeRestUpM) carries its back and its tail flat behind its neck, by the share of
 // that number it floats higher: so the ridge of its back and the crest of its tail come over the water with the top
-// of its head, where the rest pose afloat lets the tail hang.
+// of its head, where the rest pose afloat lets the tail hang. The one of the landing is drawn so while it swims in to
+// its rest and lies there, by a number of its own that no state holds (creatures.alligator.build.restUpM; ./rig.ts,
+// `drawnDeepM`), and loses it as it glides off: from there on it is drawn exactly as its state has it.
 //
 // The legs lie back along the flanks while the body glides, as a swimming alligator holds them: each bone of a leg
 // is turned the shortest way from its rest to lie along the bone it hangs on, the upper part along the spine toward
@@ -22,7 +24,7 @@
 // animal passes him in the crossing (kit/02-SUBJECT.md: "it is seen, and it never touches the walker").
 import type { Quat, Vec3 } from '../../walk/contract.ts';
 import { add, bodyTurn, cross, len, quatAlong, quatTimes, sub, turned } from '../math.ts';
-import { onLine, type AlligatorNumbers, type Animal, type BuiltPose } from './rig.ts';
+import { drawnDeepM, onLine, type AlligatorNumbers, type Animal, type BuiltPose } from './rig.ts';
 
 const fail = (what: string): never => { throw new Error(`The alligator's skeleton: ${what}`); };
 
@@ -92,7 +94,9 @@ export function skinOf(animal: Animal, n: AlligatorNumbers, record: SpineRecord)
   const line = n.lines[animal.line];
   const long = spineLengthM(record);
   const middle = onLine(line, animal.alongM + record.nose[2]);
-  const pose: BuiltPose = { p: add(middle.p, [0, n.liftM - animal.deepM, 0]), q: bodyTurn(middle.yawDeg, 0, 0) };
+  // As deep as it is drawn: as its state has it, and the one of the landing higher at its rest (creatures.alligator.build.restUpM).
+  const deepM = drawnDeepM(animal, n);
+  const pose: BuiltPose = { p: add(middle.p, [0, n.liftM - deepM, 0]), q: bodyTurn(middle.yawDeg, 0, 0) };
   const intoBody = back(pose.q);
   /** Where a joint lies seen from above, in the body's frame: on the line that far behind the nose as the chain reaches seen from above, swung to a side with the way travelled. */
   const flat = (behindM: number): [number, number] => {
@@ -104,7 +108,8 @@ export function skinOf(animal: Animal, n: AlligatorNumbers, record: SpineRecord)
   };
   // The chain: each joint lies a bone's length from the one before it, as high as the rest pose afloat has it, toward its place on the line.
   // Floating higher than it glides, the joints behind the neck come to the neck's height by that share.
-  const flat01 = n.escapeRestUpM > 0 ? Math.min(1, Math.max(0, -animal.deepM / n.escapeRestUpM)) : 0;
+  const floatM = animal.line === 0 ? n.restUpM : n.escapeRestUpM;
+  const flat01 = floatM > 0 ? Math.min(1, Math.max(0, -deepM / floatM)) : 0;
   const upOf = (k: number): number => (flat01 === 0 || k < 2 ? record.jointsUpM[k] : record.jointsUpM[1] + (record.jointsUpM[k] - record.jointsUpM[1]) * (1 - flat01));
   const first = flat(0);
   const joints: Vec3[] = [[first[0], record.nose[1] + record.jointsUpM[0], first[1]]];

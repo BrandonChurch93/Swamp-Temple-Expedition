@@ -4,6 +4,8 @@
 //   ./alligator-gives-way-take.part.ts   the alligator's giving way against the performer's whole walk
 //   ./spider-falls-aside.part.ts         the spider falls aside of his way; the cues of the stand-off
 //   ./alligator-escape-marks.part.ts     the escape's two hand the water a mark at every tick they make off afloat
+//   ./alligator-rest-up-take.part.ts     the take has the same sum with the alligator's restUpM and with 0 in its place
 import './alligator-gives-way-take.part.ts';
 import './spider-falls-aside.part.ts';
 import './alligator-escape-marks.part.ts';
+import './alligator-rest-up-take.part.ts';
