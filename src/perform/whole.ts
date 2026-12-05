@@ -202,7 +202,7 @@ function viewFirst(p: Performer, r: Route): void {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -465,7 +465,17 @@ function lowTick(p: Performer, r: Route): void {
     p.pointTo(low.hand, () => hangTo(p, low.hand), p.n.handSettleSeconds);
   }
   if (low.until !== null && low.down === true) { low.down = false; p.pointTo(low.hand, null); }
-  if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; r.low = null; }
+  // The hand at his left goes down with it for as long as it holds nothing: its fingers stood in the lower left of
+  // the look from the steps (the gap named beside S11). The share is eased as the hand's own way down is, so that
+  // the hand makes no leap as the lantern comes into it; with the lantern in it the hand keeps its place, since
+  // the lantern hangs under the hand and its place while he reads is the lead's (note n2610, point 2).
+  const other = HAND_NAMES.find((hand) => hand !== low.hand);
+  if (other !== undefined) {
+    const empty = HANDS in p.state.slots && (handsOf(p).hands[other].holds ?? null) === null;
+    low.both = Math.min(1, Math.max(0, (low.both ?? 0) + (empty ? 1 : -1) / ease));
+    p.lowered[other] = p.lowered[low.hand] * glide(low.both);
+  }
+  if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; if (other !== undefined) p.lowered[other] = 0; r.low = null; }
 }
 
 /** The seconds he has held of the stop of a point of the way so far. */

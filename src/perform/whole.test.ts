@@ -679,7 +679,7 @@ function picturedWatch(of: typeof world) {
     const blocks = (found.solids ?? []).filter((solid) => solid.shape === 'box' && solid.moves !== true && solid.kind !== 'water' && solid.kind !== 'void' && Array.isArray(solid.size)).map((solid) => ({ name: solid.name, centre: solid.centre as Vec3, size: solid.size as Vec3, turnDeg: solid.turn_y_deg ?? 0 }));
     return [{ unit: area.unit, at: point.p, things: things.filter((thing, k) => things.findIndex((other) => other.name === thing.name) === k), moved, blocks }];
   });
-  const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number }[] = [];
+  const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number; head: Pose; left: Pose; leftEmpty: boolean }[] = [];
   const reads: { tick: number; unit: string; head: Pose; hand: Vec3; blade: { from: Vec3; tip: Vec3 }; feetY: number }[] = [];
   // Every tick of the area at which his head stands, on the plan, under a box of it that begins over his feet: a roof.
   const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
@@ -689,6 +689,8 @@ function picturedWatch(of: typeof world) {
     places, looks, reads, under,
     /** The hand at his right (src/capture/hand-side.ts). */
     right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
+    /** The hand at his left. */
+    left: (MAIN_HAND_SIDE === 'right' ? 'other' : 'main') as 'main' | 'other',
     see(was: WorldState, state: WorldState): void {
       const w = state.walker;
       const unit = w.table.at.split('.')[0];
@@ -703,7 +705,7 @@ function picturedWatch(of: typeof world) {
       })) under.push({ tick: state.tick, unit, eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
       const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
       if (!still) return;
-      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
+      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1], head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, left: { p: [...w.hands[this.left].p] as Vec3, q: [...w.hands[this.left].q] as Pose['q'] }, leftEmpty: ((state.slots[HANDS] as HandsSlot | undefined)?.hands[this.left].holds ?? null) === null });
       const [qx, qy, qz, qw] = w.head.q;
       const downDeg = (-Math.asin(Math.max(-1, Math.min(1, -2 * (qy * qz - qw * qx)))) * 180) / Math.PI;
       if (place.moved !== undefined && typeof tiltDeg === 'number' && downDeg >= tiltDeg - 1 && inFrame(framed(of, w.head, place.moved))) reads.push({ tick: state.tick, unit, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, hand: [...w.hands[this.right].p] as Vec3, blade: bladeEnds(of, w.hands[this.right]), feetY: w.feet[1] });
@@ -745,6 +747,28 @@ function picturedFaults(places: typeof pictured.places, looks: typeof pictured.l
       const lacks = place.things.filter((_thing, k) => rows.filter((row) => insideOf(place, row.eye) === null && row.seen[k]).length * dt < n.lookSeconds[1]).map((thing) => thing.name);
       out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` he stands with every thing of the picture in his frame for ${(all * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)${lacks.length > 0 ? `; not in his frame that long: ${lacks.join(', ')}` : ''}`);
     }
+  }
+  return out;
+}
+/** True where the hand at his left stands in the frame drawn from his head at a row of the look from a picture's place: its middle, or the ends of its fingers (half the hand's length on, hands.build.handSizeM). */
+function leftSeen(row: (typeof pictured.looks)[number]): boolean {
+  const reach = handsBuildOf(world).handSizeM[2] / 2;
+  const along = turnedBy([0, 0, -1], row.left.q);
+  return inFrame(framed(world, row.head, row.left.p)) || inFrame(framed(world, row.head, [row.left.p[0] + along[0] * reach, row.left.p[1] + along[1] * reach, row.left.p[2] + along[2] * reach]));
+}
+/** True where the head of a row of the look from a picture's place is bent down as far as it goes (performer.build.headMaxPitchDeg, within a degree): there the look is over and he bends to what he reads. */
+function bentDown(row: (typeof pictured.looks)[number]): boolean {
+  const [qx, qy, qz, qw] = row.head.q;
+  const downDeg = (-Math.asin(Math.max(-1, Math.min(1, -2 * (qy * qz - qw * qx)))) * 180) / Math.PI;
+  return typeof n.headMaxPitchDeg === 'number' && downDeg >= n.headMaxPitchDeg - 1;
+}
+/** What the look from a picture's place holds against the hand at his left, one line for each place: where the hand holds nothing it stands in his frame at no more than a tenth of the look's ticks. The look's ticks are those before his head is bent down as far as it goes. */
+function leftFaults(places: typeof pictured.places, looks: typeof pictured.looks): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = looks.filter((row) => row.unit === place.unit && row.leftEmpty && !bentDown(row));
+    const inView = rows.filter(leftSeen).length;
+    if (rows.length > 0 && inView > rows.length / 10) out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` the hand at his left, which holds nothing, stands in his frame at ${inView} of the ${rows.length} ticks of the look: over a tenth, so it lies over the lower left of what the picture shows`);
   }
   return out;
 }
@@ -957,6 +981,23 @@ describe('the first whole take', () => {
     const tall = roofFaults(pictured.places, pictured.under.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })));
     console.info(`the whole take, broken: ${tall.join('; ')}`);
     expect(tall.some((line) => line.includes('his eyes stand inside the solid') && pictured.places.some((place) => place.blocks.some((block) => line.includes(`"${block.name}"`))))).toBe(true);
+  });
+
+  it('keeps the hand at his left out of the look from where the picture of the place was taken, where it holds nothing (the gap named beside S11, the lead\'s note n2810, point 1): at the ticks he stands by that point, before his head is bent down as far as it goes, the hand, its middle and the ends of its fingers, is in his frame at no more than a tenth of them', () => {
+    for (const place of pictured.places) {
+      const rows = pictured.looks.filter((row) => row.unit === place.unit && row.leftEmpty && !bentDown(row));
+      const bent = pictured.looks.filter((row) => row.unit === place.unit && row.leftEmpty && bentDown(row));
+      console.log(`the look from the picture's place in \`${place.unit}\`: the hand at his left holds nothing at ${rows.length} of its ticks and is in his frame at ${rows.filter(leftSeen).length} of them; at the ${bent.length} ticks after it at which his head is bent down as far as it goes, by the same point, the hand is in his frame at ${bent.filter(leftSeen).length} (not held by this test)`);
+    }
+    expect(pictured.looks.some((row) => row.leftEmpty && !bentDown(row))).toBe(true);
+    expect(leftFaults(pictured.places, pictured.looks)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose left hand is at the height it has without the lowering, at the look from the picture\'s place, is named', () => {
+    const up = n.readCarryLowerM;
+    const broken = leftFaults(pictured.places, pictured.looks.map((row) => ({ ...row, left: { p: [row.left.p[0], row.left.p[1] + up, row.left.p[2]] as Vec3, q: row.left.q } })));
+    console.info(`the whole take, broken: ${broken.join('; ')}`);
+    expect(broken.some((line) => line.includes('so it lies over the lower left of what the picture shows'))).toBe(true);
   });
 
   it('has the hand at his right lower while he reads, out of the way (the lead\'s note n2650, point 2), and the blade in it hanging down (the weakest look beside S11, note n2810, point 1): at the ticks he reads, bent over the thing with his feet still, that hand stands in his frame at no more than a tenth of them and so does the blade, the blade\'s tip is at none lower than his feet, and he reads for a longest look at least', () => {
