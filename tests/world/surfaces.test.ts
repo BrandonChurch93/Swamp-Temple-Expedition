@@ -610,6 +610,43 @@ describe('a surface of the look', () => {
     expect(door.clear01).toBe(0);
   });
 
+  it('gives the alligator three rows by part: a dark hide that takes little of the sun\'s rim, a wet glossy eye, dull ivory teeth (the lead\'s note n3030 of Dec 5, point 4b)', () => {
+    const hide = look.surfaces.byName['alligator-hide'];
+    const eye = look.surfaces.byName['alligator-eye'];
+    const teeth = look.surfaces.byName['alligator-teeth'];
+    for (const name of ['alligator-hide', 'alligator-eye', 'alligator-teeth']) {
+      expect(names).toContain(name);
+      expect(surfaceMaterial(name, look, facts, 'attribute').name).toBe(name);
+      const row = look.surfaces.byName[name];
+      // Each moves with the animal, glows by nothing, and nothing grows on it.
+      expect(row.carried01, name).toBe(1);
+      expect(row.glow, name).toBe(0);
+      expect(row.metal01, name).toBe(0);
+      expect(row.moss01, name).toBe(0);
+      expect(row.lichen01, name).toBe(0);
+    }
+    // The hide: dark olive-brown; its sheet is not lifted over its own colour, and the low sun lays no pale band
+    // along the back (S02 has a small dark low shape at the pass).
+    expect(Math.max(...hide.colour)).toBeLessThan(0.15);
+    for (const part of hide.sheetTint) expect(part).toBeLessThanOrEqual(1);
+    for (const part of hide.sheetTint) expect(part).toBeGreaterThan(0.3);
+    expect(hide.rim01).toBeLessThanOrEqual(0.2);
+    // The eye: a dark wet ball, near a mirror, far smoother than the hide.
+    expect(eye.roughness01).toBeLessThan(0.15);
+    expect(eye.roughness01).toBeLessThan(hide.roughness01 / 2);
+    expect(Math.max(...eye.colour)).toBeLessThan(0.15);
+    expect(eye.wetGloss01).toBe(1);
+    expect(eye.rim01).toBe(0);
+    // The teeth: ivory, pale and warm (red over green over blue), and dull: rougher than the hide, no mirror.
+    expect(teeth.colour[0]).toBeGreaterThan(0.4);
+    expect(teeth.colour[0]).toBeLessThan(0.7);
+    expect(teeth.colour[0]).toBeGreaterThan(teeth.colour[1]);
+    expect(teeth.colour[1]).toBeGreaterThan(teeth.colour[2]);
+    expect(teeth.roughness01).toBeGreaterThanOrEqual(0.5);
+    expect(teeth.roughness01).toBeGreaterThan(hide.roughness01);
+    expect(teeth.rim01).toBe(0);
+  });
+
   it('gives the roots over the gate a bark of their own: dark warm brown and wet, never the stone\'s colour, apart from the pale bark of the temple tree (the lead\'s note n3030 of Dec 5, point 4a)', () => {
     const bark = look.surfaces.byName['gate-root-bark'];
     const pale = look.surfaces.byName['pale-root-bark-of-the-temple-tree'];
