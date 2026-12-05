@@ -1,0 +1,14 @@
+The causeway's thick vines, take 89, two pairs beside S04 (left: the approved picture; right: the still at the film tier), unmarked.
+Written Dec 5, 2026, 3:48 AM MT (clock). Nothing here is called finished: his eye judges.
+Take 89 changes one thing over take 88: the stems wear the look's own row thick-hanging-vine-bark (before: swamp-trunk-bark). The shapes are those of take 88.
+The stills were drawn on a scratch tree that is on no remote: agent/scenes-near-logrun 66cfc620 with agent/look 2535bb07 merged into it (the lead's note n2930, point 4), because main does not hold the look's row yet.
+
+causeway-test-S04-and-vines-take-89-film.jpg (the judged view, views.causeway.test)
+- Seen: the stems are near black now, no red-brown left; against the pale light they stand as thin dark lines, as the picture's hanging vines do against its sky.
+- Differs from the picture: the stems are one flat black with no lighter flank; the picture's vines are dark grey-brown and take a little light on the side of the sun. The vines still stand as one flat curtain in one plane; the picture's hang at many depths. The band of leaves still ends in a nearly straight lower edge. All about the vines is plain grey solids.
+- Mend next: nothing in the shapes before main holds the look's row; then take 89 goes onto the branch with the four. Whether the stems are too black is the look's number (the row's colour), not the bake's.
+
+causeway-walkers-eyes-under-the-vines-S04-and-take-89-film.jpg (a working view, units.boardwalk.build.workingViews["causeway.vines.up"]; no judged view)
+- Seen: as in take 88: leaves over the whole view, lit yellow-green; the stems come up into them as black lines at the lower edge.
+- Differs from the picture: the picture has no such view; it shows vines hanging from a tree's limbs against a bright sky, not a closed roof of leaves.
+- Mend next: nothing in this view before the lead's own look at it.
