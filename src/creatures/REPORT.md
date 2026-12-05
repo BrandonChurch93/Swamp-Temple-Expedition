@@ -1,6 +1,32 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:42 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:22 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 1:22 AM MT, Dec 5: the spider's fur take 7 with a tone a point on the rig, and a thinner file for the tiers that draw fewer (a head of its own); slips 97 and 98
+
+On the lead's note n2900 (Dec 5, 12:43 AM MT, points 3 to 5). The head is `db8e8076` on `agent/creatures` (the commit `abce335e` and a merge of main). Its four run alone on it as this entry is written; their ends stand in the next entry. The head that holds the fur's take 3, `d695d957` (entry 20), stays as it is and stays offered: which of the two is laid on main is the lead's call. The four have not run on the head that holds this entry's text.
+
+**What the head holds (drawing alone).**
+
+- `public/models/spider/spider.glb`: the fur's take 7 with the tone's take 2, bake `b5765db8`. MEASURED: 28,041 hairs, 94,835 triangles, 118,083 points, 10,123,124 bytes, sha256 `627a3732...c4b8`; lowest point 0.006 m under the floor. `_TONE` is one number a point (0.28 to 1.0): the skin dark, each hair dark at its root and paler at its tip. The look lays it onto its own row's colour (`src/world/outside.ts`, `src/world/surfaces.ts` `toneOf`); no code of the page changed for it. STATED from that code: a mesh without the tone is drawn with the row's colour alone, as before.
+- `public/models/spider/spider.rough.glb`: the same skin, skeleton, bones and material with fewer, broader hairs (the bake's flag `--thin`). MEASURED: 7,881 hairs, 34,355 triangles, 3,062,580 bytes, sha256 `1ded13a4...35b0`. `src/creatures/spider/draw.ts` (`lighterFiles`) hands it to every tier of the config that takes fewer samples than the fullest, through the engine's files by tier (`src/core/draw.ts`, `BuiltModel.files`).
+- `src/creatures/spider/body.json` names the tone and the thinner file (`thin`); `tests/creatures/spider-model.test.ts` holds both, each red once on its broken copies. Three checks of `tests/creatures/model.ts` fold over the points now: a spread of 126,855 numbers into one call overflowed.
+
+**The size.** The take 7 shown to the lead at 12:36 AM MT was 10,868,744 bytes, over the config's `repo.hostedFileMaxMb`. The laid file has 17 bristles in a round of a leg for 19 (7.3 percent fewer hairs), a number of the bake's own. A cheaper way, named to the lead and not taken: the file without its tangents (2.03 MB less; no map reads them today).
+
+**The config.** It holds no key for the thinner file's path. Worked around inside the folder: the path is the config's model path with the name of the lightest tier before its ending. The clean form would be a key as the hands have it (`hands.build.lighterModels`); named to the lead, none added.
+
+**The cost (MEASURED, the fight, tick 512, scratch tree, same machine, alone).** Rough tier, six frames each: no fur 6.28 s; the full take 7 as first shown 7.38 s (+17.5 percent); the thinner file 6.56 s (+4.5 percent). Film tier, the mean of two frames after a first: no fur 143.09 s; the take 7 as first shown 161.85 s (+13.1 percent). UNKNOWN: the laid file's own film time.
+
+**The performer's whole take.** STATED until the four end: no tick moves (38,788 ticks, sum `ce21cbc7...`); the file is read by the drawing alone.
+
+**Files changed outside `src/creatures/`.** `ASSETS.md` (one row), `pipeline/blender/spider/RECIPE.md`, `public/models/spider/` (two files), `tests/creatures/` (two files).
+
+**Slip 97.** After a cut of my memory (about 1:06 AM MT) I went on before the reread: lines in my state file, one bake on the bake branch, reads of code, an uncommitted edit of the bake's record script. No commit, push or mail lay in it. Reread whole at 1:09 AM MT.
+
+**Slip 98.** After a cut (about 1:17 AM MT) I went on before the reread: tsc and four near test files, the commit `abce335e`, the merge of main and the push of `db8e8076`, a wait on a scratch still. No mail lay in it. Reread whole at 1:20 AM MT, before the four were started.
+
+**The three largest gaps (STATED).** 1. The spider: thick even legs where T-E and S08 have slender tapering ones (the legs wait for the lead's look); in the fight's still cut by the frame's foot where S08 shows it whole; redder and more bristled than T-E's soft dark coat. 2. The escape's two: pale through the water (the look's, in its order), no lit eyes, no wake drawn. 3. The alligator at the landing: small near the frame's edge, no wake drawn.
 
 ## 12:42 AM MT, Dec 5: the spider's coat and tone as working takes on the bake branch (the weakest look: the spider in the fight beside S08); slip 96
 
