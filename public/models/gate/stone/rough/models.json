@@ -2123,9 +2123,9 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 26851,
-   "bytes": 1745092,
-   "sha256": "e85ec3529af64417a0391649a4d07bd0e6a3c61f1b40e5f51e5302cc776ae232"
+   "triangles": 33563,
+   "bytes": 2112300,
+   "sha256": "0ae9610ffadc837dadf77c1a08ce1c0645f0342cecd24e74a95c883e43e92dc9"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2135,9 +2135,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 10730,
-   "bytes": 615564,
-   "sha256": "ca954d47855f53fca998063fff47614b9267a19d80690b61367c2e76f4ffa73f"
+   "triangles": 13384,
+   "bytes": 746452,
+   "sha256": "af6696ded3e34225f6cf1c779aa4d34ca9c8b694bf0ffef543dcc6ecf275d566"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2263,7 +2263,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 116669,
+ "triangles": 126035,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2293,14 +2293,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.0135,
-    0.0365,
-    -1.696
+    -4.8669,
+    0.002,
+    -1.7847
    ],
    "max": [
-    3.2461,
-    3.8279,
-    0.8653
+    3.4432,
+    3.8299,
+    0.9661
    ]
   },
   {
@@ -2312,14 +2312,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.5,
-    -0.0038,
-    -2.7075
+    -5.4845,
+    -0.0135,
+    -2.6931
    ],
    "max": [
-    5.4154,
-    5.6538,
-    2.8971
+    5.4987,
+    5.6603,
+    2.8972
    ]
   }
  ],
@@ -2431,10 +2431,10 @@
    ]
   },
   "hungVines": {
-   "strands": 88,
-   "leaves": 1703,
+   "strands": 118,
+   "leaves": 1899,
    "notMade": 0,
-   "longestM": 3.996
+   "longestM": 4.181
   },
   "trees": [
    {
@@ -2448,11 +2448,11 @@
   ],
   "wallGrowth": {
    "walls": 9,
-   "roots": 38,
-   "pads": 397,
+   "roots": 53,
+   "pads": 398,
    "longestM": 4.63,
-   "forks": 22,
-   "runOn": 12,
+   "forks": 29,
+   "runOn": 13,
    "stout": 7,
    "stoutLongestM": 7.32,
    "stoutEnds": 17
