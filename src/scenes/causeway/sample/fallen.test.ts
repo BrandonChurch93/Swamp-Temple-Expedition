@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
@@ -175,6 +176,14 @@ describe('the fallen heads of the causeway: their places', () => {
         expect(has(faults({ ...thing, pose: { ...thing.pose, p: [p[0] + 0.3, p[1], p[2]] } }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, tiltDeg: 0 }), /does not lie as the data has it/), `${name} ${t}`).toBe(true);
+        // take 6: the turn about the upright is the layout's and the data's together; told from a head left at the layout's turn alone and from a head turned by another number
+        expect(lim.turnDeg, `${name} ${t}`).not.toBe(0);
+        const back = turnAboutY(-lim.turnDeg);  // the data's turn taken off again: the head as the layout alone turns its thing
+        const [ax, ay, az, aw] = back;
+        const [bx, by, bz, bw] = thing.pose.q;
+        const alone: [number, number, number, number] = [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
+        expect(has(faults({ ...thing, pose: { p, q: alone } }), /is not turned as the data has it/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, turnDeg: lim.turnDeg + 10 }), /is not turned as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, outXM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, outZM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         // left over the middle of its box, the larger head meets the far head or its plinth on its side

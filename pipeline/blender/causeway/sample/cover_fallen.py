@@ -1,7 +1,7 @@
 """What a fallen head hides of the far head behind it (the lead's note n2680 of Dec 4, 2026, point 2), by code:
 which share of the far head's face and of its plinth the fallen head on its side covers, from the camera of the unit's
 approved picture and from the walker's eyes at the nearest place he can stand to each fallen head.
-Run from the repo's root, after measure_fallen.py: python3 pipeline/blender/causeway/sample/cover_fallen.py <tier> <the text measure_fallen.py printed> [slide]
+Run from the repo's root, after measure_fallen.py: python3 pipeline/blender/causeway/sample/cover_fallen.py <tier> <the text measure_fallen.py printed> [slide|turn]
 
 How: the far head, its plinth and the water's top are drawn into a frame of depths (which triangle is nearest at the
 middle of each pixel); the fallen head, stone and roots, into a second one from the same camera. A pixel of the face
@@ -13,7 +13,14 @@ over the water's top. The eye places are read from measure_fallen.py's text (its
 can stand to it"); the eye looks at the middle of the far head's box, in a frame of fallenCoverEyeFovDeg.
 With "slide": the share of the face from the picture's camera at every place along z within fallenReachM (steps of
 fallenOutStepM) and whether that place keeps fallenApartM from every other box and fallenClearM from the path's line.
-It makes no file and changes none: the numbers it prints are set by hand into head.json (fallenAlongM), with their note."""
+With "turn" (take 6): at every turn about the upright within fallenTurnMostDeg of the turn as set (steps of
+fallenTurnStepDeg), the head left where it lies: the share of the far face covered; how far the fallen head's own
+front, seen from above, looks past the picture's camera; how many pixels of its own face (its stone within
+fallenCoverFaceDeg of its front, under the band) that camera sees, the boxes of every other thing of the area and
+the water counting as shut; and whether the turn keeps fallenApartM from every other box and fallenClearM from the
+path's line.
+It makes no file and changes none: the numbers it prints are set by hand into head.json (fallenAlongM, fallenTurnDeg),
+with their note."""
 import json, math, re, struct, sys
 import numpy as np
 
@@ -21,7 +28,8 @@ C = json.load(open("config/showcase.json")); L = json.load(open("world/layout.js
 D = json.load(open("pipeline/blender/causeway/sample/head.json")); N = lambda k: D["numbers"][k]["v"]
 T = json.load(open(B["models"]))
 FACE_DEG, EYE_VFOV, THIRD = N("fallenCoverFaceDeg"), N("fallenCoverEyeFovDeg"), N("fallenCoverMost")
-TIER = sys.argv[1]; MEAS = open(sys.argv[2]).read(); SLIDE = len(sys.argv) > 3
+TIER = sys.argv[1]; MEAS = open(sys.argv[2]).read(); MODE = sys.argv[3] if len(sys.argv) > 3 else ""; SLIDE = MODE == "slide"; TURN = MODE == "turn"
+assert MODE in ("", "slide", "turn"), MODE
 view = next(v for v in C["views"].values() if isinstance(v, dict) and v.get("unit") == "causeway" and v.get("beside"))
 key = C["keys"][view["beside"]]
 area = next(a for a in L["areas"] if any(s["name"] == B["sampleHead"]["solid"] for s in a["solids"]))
@@ -178,3 +186,33 @@ for i, name in enumerate(T.get("fallen", {})):
             print("  over the bound at the place as set; nearest allowed place along z at or under it: " + (str(min(good, key=lambda r: abs(r[0] - along))[:2]) if good else "none"))
         else:
             print("  at or under the bound at the place as set: it stays")
+    if TURN:
+        cm, dA, iA, r0 = kept; px = iA == FACE
+        rest = [b for b in area["solids"] if "size" in b and b["name"] != name and b["kind"] not in B["kinds"]["waters"] and b["name"] not in B.get("noFloor", [])]
+        # the boxes of every other thing, as the layout has them, shut the sight: twelve triangles each
+        bt = []
+        for b in rest:
+            a_ = math.radians(b.get("turn_y_deg", 0)); hx, hy, hz = np.array(b["size"]) / 2
+            cn = [np.array(b["centre"]) + np.array([math.cos(a_) * x_ + math.sin(a_) * z_, y_, -math.sin(a_) * x_ + math.cos(a_) * z_]) for x_ in (-hx, hx) for y_ in (-hy, hy) for z_ in (-hz, hz)]
+            for q0, q1, q2, q3 in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)):
+                bt += [[cn[q0], cn[q1], cn[q2]], [cn[q0], cn[q2], cn[q3]]]
+        bt = np.array(bt); dBox, _ = raster(bt, np.zeros(len(bt), np.int32), cm)
+        # the fallen head's own face, in its file: as the far head's is read above
+        fl = load(rec["file"]); fs = fl[stone]; ftop = fs[:, :, 1].max()
+        fn = np.cross(fs[:, 1] - fs[:, 0], fs[:, 2] - fs[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]
+        own = (fn[:, 2] * front > math.cos(math.radians(FACE_DEG))) & (fs[:, :, 1].mean(axis=1) < mz["bandBottomZ"]["v"] * ftop)
+        Fm = np.concatenate([fs[own], fs[~own]] + [t_ for k_, t_ in fl.items() if k_ != stone]); own_id = np.concatenate([np.full(int(own.sum()), FACE), np.full(len(Fm) - int(own.sum()), REST)]).astype(np.int32)
+        set_turn = N("fallenTurnDeg")[side] if "fallenTurnDeg" in D["numbers"] else 0
+        step, most = N("fallenTurnStepDeg"), N("fallenTurnMostDeg"); rows = []
+        for j_ in range(-int(most / step), int(most / step) + 1):
+            tn = set_turn + j_ * step; ty_ = math.radians(s.get("turn_y_deg", 0) + tn) / 2; q_ = mul((0, math.sin(ty_), 0, math.cos(ty_)), lie)
+            half_ = turned(q_, np.array([0, rec["lying"]["tall"] / 2, 0]))
+            Q = turned(q_, Fm.reshape(-1, 3)) - half_ + c + np.array([out * shift, rise, along])
+            gap = min(float(np.linalg.norm(np.clip(in_box(Q, b), 0, None), axis=1).min()) for b in rest)
+            clear = min(off(p_) for p_ in Q[::8][:, [0, 2]])
+            dB, iB = raster(Q.reshape(-1, 3, 3), own_id, cm); cv = int((px & (dB < dA)).sum())
+            see = int(((iB == FACE) & (dB < dA) & (dB < dBox)).sum())
+            fr = turned(q_, np.array([0.0, 0.0, float(front)])); mid = c + np.array([out * shift, rise, along]); to = np.array(cam["p"]) - mid
+            past = math.degrees(math.atan2(fr[0], fr[2]) - math.atan2(to[0], to[2])); past = (past + 180) % 360 - 180
+            rows.append((tn, cv / max(1, int(px.sum())), past, see, gap, clear, gap >= N("fallenApartM") and clear >= N("fallenClearM")))
+        print("  turn about the upright, from the picture's camera (turn in degrees, share of the far face covered, how far its own front looks past the camera seen from above in degrees, pixels of its own face the camera sees, least gap to another box, least way to the path's line, allowed): " + "; ".join(f"{tn}: {sh:.3f}, {pa:.1f}, {se}, {g:.3f} m, {cl:.3f} m, {'yes' if ok else 'no'}" for tn, sh, pa, se, g, cl, ok in rows))
