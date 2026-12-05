@@ -731,6 +731,24 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - The pair: PAIR-PENDING-GROWTH5 (the still is drawn after this push).
 - Nothing here is judged.
 
+## The heart: the pier's roots, take 4: three thicker cords that turn round the pier (n2810, point 1; after the pair of take 3 beside S12; Dec 5, 2026, 12:49 AM MT)
+
+- Why: in the pair of take 3 beside S12 six roots came straight down side by side and filled the pier's face as flat strips. S12 has one dark round twisting cord and a few thin strands, with bare stone between.
+- What changed, on the bake branch at `9b8a71e7`, shapes only (`claspRoots`, `take4Note`): `count` 3 (6), `radiusM` 0.035 to 0.085 (0.014 to 0.06), `turnRadPerM` 0.12 to 0.45 (0.03 to 0.22), `swayRad` 0.3 (0.2), two strands a root lying closer (`spreadM` 0.07). The script is not changed.
+- MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 7,488 triangles (12,048 before), 325,820 bytes (522,860), sha256 `187a99010c373c402810cf75c08b8dccf3ac10d39cfb97c3e25f829a522a6d62`; the smaller set 1,392 (2,248), 78,004 bytes. 3 roots, 6 strands, 8 thin ends, the longest 4.71 m. Two bakes one after another gave the same bytes for all 41 files of both sets; the 40 others keep their bytes. The heart's full set 345,318 triangles, the smaller 148,280. Rows 44, built 39; the row reads stand-in and names its file.
+- No test changed and no key added. Local, MEASURED: the heart's tests with the words' and the parts' tests, 6 files, 71 passed; `tsc` 0.
+- The pair: PAIR-PENDING-PIER4.
+- Nothing here is judged.
+
+## The gate: the ferns in uneven groups and the hung vines' strands that lean and cross, take 2 of each (n2810, point 1; after the pair of the first passes beside S05; Dec 5, 2026, 12:49 AM MT)
+
+- Why: in the pair of 12:39 AM MT the ferns stood as small tufts in an even row, and the leafy curtain's strands hung as straight separate columns. S05 has the ferns in twos and threes with bare stone between, and its vines lean and cross in a tangle.
+- What changed, on the bake branch at `e0cb83b6`, shapes only (`stepFerns` and `hungVines`, each with its `take2Note`): the ferns' places fewer and narrower (`x01`), their ferns closer together (`apartM` 0.3 on the tiers, 0.4 on the paving): 3 and 2 on the base tiers, 2 and 1 on the second, 1 and 1 on the third, 1 on each top block, 3 and 2 at the foot. The vines: `swayM` 0.24 (0.1), `swayDeepM` 0.1 (0.07), `swayScaleM` 0.9 (0.6). The script is not changed.
+- MEASURED: `ferns-on-the-steps-of-the-temple-front.glb` 6,448 triangles (8,240 before), 1,123,600 bytes, sha256 `acb3df5e9128df690e49601ee2fb91563816eff9e6093d05c92a7c29c8dbb5be`; the same in the smaller set (6,448). 17 ferns (22), 166 fronds (212). `leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb` 23,404 triangles (23,374), 1,541,056 bytes, sha256 `ad43998783a43451aa5cd1373d0f12a9cc94bb16ef2bfcb93cc902167af1c39a`; the smaller set 23,404. 72 strands, 1,562 leaves (1,516), the longest 3.996 m. By code from the vines' file: 24,930 points, none inside a solid of the layout; 14 lie in the box of the layout's "Pocket for the round door", a void, where that box stands in open air over the base tier's top (15 in the first pass). Two bakes one after another gave the same bytes for all 21 files of both sets; the 19 others keep their bytes. The gate's full set 191,681 triangles, the smaller 113,222. Rows 30, built 23.
+- No test changed and no key added. Local, MEASURED: the gate's and the heart's tests with the words' and the parts' tests, 10 files, 102 passed; `tsc` 0.
+- The pair: PAIR-PENDING-GATE2.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

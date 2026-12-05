@@ -1208,9 +1208,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 2248,
-   "bytes": 124696,
-   "sha256": "80135d7ae23b30191fd10db221532ffa619eb36437e616ae3f8329d9158b94fb"
+   "triangles": 1392,
+   "bytes": 78004,
+   "sha256": "780a9bac7c612430d810c928372e6e41d2c12e27dbe72422f32a6c5723eb37ff"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 149136,
+ "triangles": 148280,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1364,14 +1364,14 @@
     "Roots round the idol"
    ],
    "min": [
-    2.4746,
-    -1.0207,
-    -48.6809
+    3.2146,
+    -1.0296,
+    -49.0904
    ],
    "max": [
-    4.5925,
-    2.2805,
-    -45.5015
+    4.6541,
+    2.3145,
+    -45.8353
    ]
   }
  ],
@@ -1514,9 +1514,9 @@
   },
   "claspRoots": {
    "Pier with roots, near right": {
-    "roots": 6,
-    "longestM": 4.96,
-    "fingers": 15,
+    "roots": 3,
+    "longestM": 4.63,
+    "fingers": 8,
     "strands": 6
    }
   },

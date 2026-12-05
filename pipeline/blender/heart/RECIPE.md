@@ -239,3 +239,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `build_clasp_roots` reads two more keys, each optional (shapes without them are made as before): `roundTop` (a root comes over the top's edge in a round) and `strands` (a root parts on its way down into strands that wind about it and each run out over the floor; they draw from a seed of their own). Shapes (`claspRoots`, with the `take3Note`): `count` 6, `radiusM` [0.014, 0.06], `turnRadPerM` [0.03, 0.22], `swayRad` 0.2, `strands` {"minRadiusM": 0.035, "count": [2, 3], "from01": [0.4, 0.65], "partOverM": 0.5, "spreadM": 0.11, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25}; on `agent/scenes-far-bake` at `561436ff`.
 - `roots-that-clasp-the-pier-at-the-near-right.glb`: 12,048 triangles (the smaller set 2,248); 6 roots, 6 strands, 15 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 4 (Dec 5, 2026, 12:47 AM MT)
+
+- Shapes only (`claspRoots`, with the `take4Note`); the script is not changed: `count` 3, `radiusM` [0.035, 0.085], `turnRadPerM` [0.12, 0.45], `swayRad` 0.3, `strands` {"minRadiusM": 0.035, "count": [2, 2], "from01": [0.45, 0.7], "partOverM": 0.5, "spreadM": 0.07, "windScaleM": 0.45, "radius01": 0.55, "over01": 0.7, "groundM": [0.4, 1.4], "tip01": 0.25}; on `agent/scenes-far-bake` at `9b8a71e7`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 7,488 triangles (the smaller set 1,392); 3 roots, 6 strands, 8 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
