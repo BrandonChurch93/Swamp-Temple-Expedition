@@ -228,16 +228,16 @@
     "sha256": "128bf7ce357782a01016883a1d6d0e1d4d77143920cd2cfab793fdcbd579e52e"
    },
    "postHook": {
-    "bytes": 70172,
-    "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
+    "bytes": 72748,
+    "sha256": "453771de063771aaa15d0380e2a5c648b226bfd7e48f134b5dd69c3b73258019"
    },
    "disc": {
     "bytes": 2092192,
-    "sha256": "c96a7719716a8916879a5297e633f8a6043ed0f53ef026e1e9d2fd6d7eae1ba5"
+    "sha256": "6efb743362c513743d57d3155f2f060ff664fb8de21f6de8c85d0ec28ff2f9a8"
    },
    "idol": {
-    "bytes": 362920,
-    "sha256": "1b9eecb62d68ccbba3679d70d2302c3ff2fa60141a16507602ec4c3c318d0690"
+    "bytes": 360736,
+    "sha256": "3ba02069120ca7b69c2f702050366c38144d741cee7d2824cc12aa18feaddb4c"
    }
   },
   "sheets": {
@@ -274,13 +274,13 @@
     "sha256": "a717e3f137cd80665fb4b8b0954579dd27a2854b70baa4f7c01f16a40995b12a"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 880478,
-    "sha256": "5b14beef4557be1d0fd528f8623c62967aa59b249ba6a51023de06e8aa197b45"
+    "bytes": 885071,
+    "sha256": "f5cc6dc489326103c2d3fc0df43548fddc0bd40a1d5c2514cf78da3b8da5b8fb"
    }
   },
   "table": {
-   "bytes": 8212,
-   "sha256": "938d4e6f5919f5db76feb7657e0374e431dba4a8b7a512aee70c21728c6ffc1b",
+   "bytes": 8214,
+   "sha256": "cc46b1c84cc12ace47a9b120f0311e5af15ca7282153a8027e9901497cd86e85",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -443,25 +443,25 @@
    "post-hook": {
     "triangles": 1332,
     "boxM": [
-     0.0312,
-     0.143,
-     0.1122
+     0.0328,
+     0.1438,
+     0.1138
     ],
     "materials": [
-     "rusted-tin"
+     "lantern-tin"
     ],
     "bar": {
      "ringHoleTopM": 0.013108,
-     "barAxisM": -0.000492,
-     "barHalfM": 0.0036,
-     "barAcrossM": 0.0132,
+     "barAxisM": -0.001292,
+     "barHalfM": 0.0044,
+     "barAcrossM": 0.01,
      "crookOutM": 0.125,
-     "eyeAtM": 0.092508,
+     "eyeAtM": 0.091708,
      "eyeRadiusM": 0.012,
      "tipRiseM": 0.036,
      "crookM": 0.015
     },
-    "bytes": 70172
+    "bytes": 72748
    },
    "disc": {
     "triangles": 49916,
@@ -494,7 +494,7 @@
    "idol": {
     "triangles": 6464,
     "boxM": [
-     0.2847,
+     0.2705,
      0.267,
      0.2882
     ],
@@ -508,12 +508,12 @@
       0.3
      ],
      "leastM": [
-      -0.142343,
+      -0.135265,
       -0.141,
-      -0.14723
+      -0.147199
      ],
      "mostM": [
-      0.142343,
+      0.135265,
       0.126,
       0.141
      ],
@@ -521,12 +521,12 @@
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 362920
+    "bytes": 360736
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "f3e63c4c",
+   "commit": "edaf5077",
    "things": [
     "beltHook",
     "postHook",
