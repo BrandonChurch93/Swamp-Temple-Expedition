@@ -1,6 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:46 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:07 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:07 AM MT, Dec 5: the four on `5c2b0a14` (one red by time, alone green); the alligator's eye, take 16, on the rig (`299e5a85`); the tone measured
+
+**The four on `5c2b0a14`**, alone, 9:26 to 9:55 AM MT, MEASURED: tsc exit 0; build exit 0; determinism PASS, take hash `03a35478…dd81`; npm test exit 1: "Test Files  1 failed | 197 passed (198)", "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)", "Duration  1681.21s". The one red is a red by time alone in a test of the tools' folder (the lead's note n2450): `tests/tools/determinism.test.mjs`, the world's draw, "Test timed out in 240000ms" after 330.4 s inside the whole run. Run once alone on the same head, 9:55 to 9:58 AM MT, 1,863 MB free: 3 passed, that test 124.9 s. I changed no file for it. Mailed to the lead and named to tools_builder at 9:59 AM MT with four looks. tools_builder's line of 10:03 AM MT (data): it holds the head back as not green by its own four and asks the lead's word.
+
+**Point 4c of n3010, the eye.** Take 16 on the bake branch (`301c30f2`, committed 10:00 AM MT; `proportions.json` alone): the ball of the eye rounder (1.15 long for 1 tall, 1.5 before) and dark (tone 0.12, 0.35 before), the slit darker (0.02, 0.06 before). By my eye beside T-F it reads nearer: a round dark glossy ball in a pale ring, where take 14 had a long pale almond. Laid on the rig as `299e5a85` (the file, the record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`): the same skin, 21 bones, 13,605 points, 21,988 triangles, 1,337,088 bytes; the record's reach and rest do not move. Before the commit, MEASURED: tsc 0; seven near test files, 47 passed; build 0; the judged still at the broken end, tick 479, film tier. Drawing alone: no state reads the file's tone. Its four run alone since 10:05 AM MT; this entry is text, and the four have not run on the commit that holds it.
+
+**Point 4c, the tone.** MEASURED by code on my clay render beside T-F (the animal's pixels, mean of 255; my lamp, not the page's): the sheet's body 70.4, head 75.2; take 16's body 66.3, head 66.1. A darker try (the back's dark further down the flank and the head's sides) came to 63.4 and 61.1, was hardly seen by my eye and is not kept. So the hide in the file is about as dark as its sheet; what differs in clay is that my creases read pale where the sheet's are dark. On the page at the pass the back still draws pale grey where S02 has a dark low shape: STATED from `config/look.json`, the look lifts the hide's sheet by 2.2 and rims it by 0.6. I left my hide's values where they are (n2780) and sent look_builder one line of data.
+
+**A minute not read from the clock.** That line to look_builder is headed 10:07 AM MT; I wrote the minute without a read of the clock in the same step, and the clock read 10:06:59 after it.
+
+**Open, asked of the lead in the limit mail:** a body of three materials (hide, eye, teeth), now that the look's table holds `alligator-eye` and `alligator-teeth`; the brow as a low ridge.
 
 ## 9:46 AM MT, Dec 5: slip 109 (text alone; the four still run on `5c2b0a14`)
 
