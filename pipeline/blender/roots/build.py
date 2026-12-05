@@ -114,6 +114,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                     gx = broke['centre'][0] + (math.floor((gx - broke['centre'][0]) / broke['cellM']) + 0.5) * broke['cellM']; gz = broke['centre'][2] + (math.floor((gz - broke['centre'][2]) / broke['cellM']) + 0.5) * broke['cellM']
                 u = (gx - broke['centre'][0]) / broke['half'][0] * broke['toward'][0] + (gz - broke['centre'][2]) / broke['half'][2] * broke['toward'][1]
                 f = (0.5 + 0.5 * max(-1.0, min(1.0, u))) * (1 - broke['rough01']) + broke['rough01'] * (0.5 + 0.5 * noise.noise(Vector((gx / broke['roughM'], 7.7, gz / broke['roughM']))))
+                if broke.get('from01'): f = max(0.0, (f - broke['from01']) / (1 - broke['from01']))   # nothing breaks away under this share: only the side the break looks to loses stone (an absent key: as before)
                 if broke.get('steps'): f = round(f * broke['steps']) / broke['steps']   # and the heights fall in whole steps
                 p[1] = y0 + (p[1] - y0) * (h[1] - min(broke['deepM'], h[1] - y0 - broke['keepM']) * max(0.0, min(1.0, f)) - y0) / (h[1] - y0)
         w = Vector(c) + p; s = ST['wearScaleM']
