@@ -816,3 +816,24 @@ Written Dec 4, 2026, late evening MT. MEASURED where a number stands.
 - `npx vitest run`: 4 files failed, 194 passed (198); 10 tests failed, 2,146 passed, 1 expected fail, 2 skipped (2,159: two tests more than on 4ed80354, the left hand's and its broken copy). The 10 reds are the same 10 as on 4ed80354 and e116c710, each another folder's, none under `src/perform/`: `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `tests/core/page.test.mjs` (1), `src/hands/messages.test.ts` (7). None came of a full disk, an ended browser or a signal.
 - `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes.
 - `npm run perform -- --take whole`: ended in `escape.away` after 40,316 ticks; sha256 of `whole.take.json` 4e9b88c5663bd68d0cc387486fb446f71cead72a8a29c9509305c048ea8a8696, of `whole.inputs.json` 36120c5eb4b9d675faca953383287f32dcabe4856eab65cdc0b766d3520ee864: the sums measured before the run.
+
+## Three measures on head b1d5939c (no code; notes n2620 and n2850)
+
+Each was run by a script of mine under `out/work/perform/` (git-ignored), on the tree of b1d5939c. Nothing of the build changed.
+
+### The logs with a later first step (note n2620, "the logs the same way if they slip"; NOT DONE until now)
+
+- The whole take was performed four more times, each standing longer before its first step, as the fight's test does: 23, 80, 137 and 301 ticks.
+- MEASURED: each of the four passes all 77 of the 77 acts, ends in `escape.away`, with 0 set-backs; the kept take the same.
+- MEASURED at the log run: he comes to the sill at tick 14,374 on the kept take, at 14,447, 14,474, 14,575 and 14,712 on the four. He steps among the logs (`logrun.logs1`) at tick 15,530 on the kept take and with 23 and 80 ticks more, and at tick 15,710, one turn of the logs later (180 ticks), with 137 and 301 ticks more; he is past them 335 ticks later in every one. He waits for the logs' turn; in none of the five does an act of the logs fall.
+- The length of the take, in ticks: 40,316 (kept), 40,448, 40,380, 40,546, 40,632.
+- UNKNOWN still: every tick between. Five starts are five starts, not every one; no test holds this yet (a test of five whole performances would add about six minutes to my test file).
+
+### What stands at his right while he reads (UNKNOWN in the section on the blade)
+
+- MEASURED at tick 27,992: his hand is 0.275 m over his feet less the blade's width, so the tip is asked 0.441 m off on the plan. To his right the tip would stand 0.073 m inside the solid `Cans, mug and candle stub` of `world/layout.json`; behind that, to his right and back, 0.008 m inside `Side passage wall, south`; behind him both the tip and the middle are clear by 0.025 m. So the blade points behind him.
+
+### Why the take is 8 ticks shorter with the left hand lower (UNKNOWN in the section before)
+
+- MEASURED, takes b6557987 and 4e9b88c5 tick by tick in the side room: his feet and his head are the same at every tick up to 28,406. The table steps into `sideroom.read` 11 ticks sooner (tick 27,897 for 27,908). His head comes up from the reading 7 ticks sooner (from tick 28,407 for 28,414), and he walks on 7 ticks sooner (tick 30,038 for 30,045).
+- Which one act of his hand comes sooner is not told apart further: the hand at his left starts 0.4 m lower and is sooner where the lantern lies.
