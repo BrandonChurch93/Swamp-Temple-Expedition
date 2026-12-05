@@ -1115,7 +1115,7 @@
    ]
   },
   "heaps": {
-   "note": "Take 3 of the leaves (the lead's note n2610, point 4: drifts of orange leaves; the colour is the look's). Heaps as the hall of roots has them (pipeline/blender/roots/shapes.json, litter.heaps), here against the things `places` names: count heaps at the foot of each, offM from its box, on the floor `on`; none nearer the walker's way than clearOfWayM, no leaf in a thing or beyond the walls. The build's own starting numbers, by eye beside S12.",
+   "note": "Take 3 of the leaves (the lead's note n2610, point 4: drifts of orange leaves; the colour is the look's). Heaps as the hall of roots has them (pipeline/blender/roots/shapes.json, litter.heaps), here against the things `places` names: count heaps at the foot of each, offM from its box, on the floor `on`; none nearer the walker's way than clearOfWayM, no leaf in a thing or beyond the walls. The build's own starting numbers, by eye beside S12. The drifts stay low (highM to 0.055 m, leaves tilted by a fifth of their length at most): the paving's file may stand no more out of its box than the config's units.heart.build.stone.proudM, which the page's test holds.",
    "on": "Chamber paving",
    "places": [
     {
@@ -1165,12 +1165,12 @@
     0.75
    ],
    "highM": [
-    0.02,
-    0.1
+    0.015,
+    0.055
    ],
    "leavesPerSquareM": 260,
    "fill01": 0.15,
-   "tiltOfLength": 0.35,
+   "tiltOfLength": 0.2,
    "gatherPower": 0.7,
    "clearOfWayM": 0.1,
    "sizePower": 1.4
