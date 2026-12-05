@@ -1,8 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:38 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:54 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 2:54 PM MT, Dec 5: the scratch four died by a full disk and runs again (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893` (the kit's progress and clock alone). The four have not run on it.
+
+The scratch four on the pose's three numbers (local head `093d9942`, not pushed, not offered) ran from 2:15 PM MT and died at 2:39 PM MT by a full disk: 0 MB free, the test files ended with no test run, the last line stopped on the write. By the lead's note n2780 that is no red and no green. MEASURED before it died: tsc 0, build 0.
+
+Room is made from scratch that a command makes again: the tests' builds under `out/work` of two trees, the tests' folders under `/tmp`, 264 scratch bakes of before noon. Free after: 4,200 MB. The four runs again, alone, on the same head since 2:41 PM MT. Its ends, or how far it came, go into my mail at the limit, 3:20 PM MT.
 
 ## 2:38 PM MT, Dec 5: heartbeat; the scratch four still runs (the four have not run on this commit)
 
