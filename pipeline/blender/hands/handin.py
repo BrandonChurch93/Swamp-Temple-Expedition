@@ -319,10 +319,10 @@ def tools_in(tools, root, under, served, config, branch, commit):
             'files': files, 'sheets': sheets, 'table': dict(facts(os.path.join(folder, table_name)), file=os.path.join(served, os.path.relpath(os.path.join(folder, table_name), under)).replace(os.sep, '/')),
             'record': {k: v for k, v in rec.items() if k != 'unit'}}
 
-MORE_FILES = {'beltHook': 'belt-hook', 'postHook': 'post-hook', 'disc': 'disc'}       # the key of hands.build.toolModels, and the name tools.py --things more gives the thing's file and its row of the record
+MORE_FILES = {'beltHook': 'belt-hook', 'postHook': 'post-hook', 'disc': 'disc', 'idol': 'idol'}       # the key of hands.build.toolModels, and the name tools.py --things more gives the thing's file and its row of the record
 
 def more_in(tools, root, under, served, config, branch, commit, was):
-    """The things beside the three (tools.py --things more: the two hooks, the stone disc): their files to where
+    """The things beside the three (tools.py --things more: the two hooks, the stone disc, the idol): their files to where
     hands.build.toolModels names them, their rows into the folder's table and into src/hands/things.json. A thing
     the config names no file for is left out, and said. The other things, their sheets and their rows stay as the
     tree has them. None of these has a sheet of its own: under mapsByFile its file names none for each material it
@@ -354,7 +354,7 @@ def more_in(tools, root, under, served, config, branch, commit, was):
     dump(table, table_path); dump(things, things_path)
     return dict(was, files=files, record=record, table=dict(facts(table_path), file=was['table']['file']),
                 more={'branch': branch, 'commit': commit, 'things': list(given), 'commands': ['<blender 4.5.17> -b --python pipeline/blender/hands/tools.py -- --things more --out <take>', 'python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>'],
-                      'note': 'The things named here (the two hooks, the stone disc) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'})
+                      'note': 'The things named here (the two hooks, the stone disc, the idol) are of this commit of the bake branch; the machete, the sheath and the lantern stay of the commit named above.'})
 
 def main(hand, tools, root, served, branch, commit):
     hand = None if hand == '-' else hand; tools = None if tools == '-' else tools

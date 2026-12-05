@@ -383,6 +383,10 @@ def post_hook():
 
 def disc_size():
     """The size of the stone disc: that of its solid in world/layout.json, found by the name the config gives the thing."""
+    trial = flag('disc-size')       # --disc-size <across>,<high>: a trial's size in metres in the place of the layout's (the lead's note n2610 of Dec 4, 2026, point 3); the caller reads the two from the trial's key of the config
+    if trial:
+        across, high = [float(v) for v in trial.split(',')]
+        return [across, high, across]
     name = at(T['config']['discName']).lower()
     for area in json.load(open(os.path.join(ROOT, 'world', 'layout.json')))['areas']:
         for solid in area.get('solids', []):
@@ -421,14 +425,54 @@ def disc():
     sh.loft(rings, 'stone', True, (True, True))
     return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(Rb, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6)}
 
+# ---- the idol ------------------------------------------------------------------------------------------------
+
+def solid_size(name):
+    """The size of a thing's solid in world/layout.json, found by the name the config gives the thing."""
+    name = name.lower(); last = name.split()[-1]
+    solids = [solid for area in json.load(open(os.path.join(ROOT, 'world', 'layout.json')))['areas'] for solid in area.get('solids', [])]
+    for test in (lambda s: s.startswith(name), lambda s: name in s, lambda s: s.startswith(last), lambda s: last in s):       # as src/hands/places.ts finds it: by the whole name, then by its last word
+        for solid in solids:
+            if test(solid['name'].lower()): return solid['size']
+    raise SystemExit('world/layout.json holds no solid named as "%s"' % name)
+
+def idol():
+    """The idol the walker lifts out of the roots at the heart and carries out in a hand: its first built form. A
+    squat figure crouched with its head bowed on its knees: a hunched body, the head, a flat cap on the crown, a
+    ring on each side of the head, two arms down to the knees, two legs folded with the feet out in front. Closed
+    forms set into one another, one material. +Z up, facing -Y (the file's +z), its origin the middle of the box
+    of its solid in the layout, which it stands inside."""
+    N = T['idol']; sx, sy, sz = solid_size(at(T['config']['idolName'])); hx, hy, hz = sx / 2, sz / 2, sy / 2; sh = Shape(); A = N['around']
+    def rings_of(part):
+        e = 2.0 / part['square']; bend = lambda v: math.copysign(abs(v) ** e, v)
+        return [[Vector((hx * rx * bend(math.cos(a)), hy * (cy + ry * bend(math.sin(a))), hz * z)) for a in [k / A * 2 * math.pi for k in range(A)]] for z, rx, ry, cy in part['rings']]
+    sh.loft(rings_of(N['body']), 'jade'); sh.loft(rings_of(N['head']), 'jade')
+    C = N['cap']; r = C['radius01'] * hx; h = C['high01'] * hz
+    sh.lathe([(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)], 'jade', A, Vector((0, C['at'][0] * hy, C['at'][1] * hz)))
+    E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
+    for side in (1, -1):
+        mid = Vector((side * side_x, E['at'][0] * hy, E['at'][1] * hz))
+        for r01 in E['radii01']:
+            ring = [mid + Vector((0, r01 * hy * math.cos(a), r01 * hz * math.sin(a))) for a in [k / E['around'] * 2 * math.pi for k in range(E['around'])]]
+            sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True)
+        d = E['dot01'] * hx
+        sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'))
+        for name in ('arm', 'thigh', 'shin', 'foot'):
+            L = N[name]; pts = [Vector((side * x * hx, y * hy, z * hz)) for x, y, z in L['path']]
+            sh.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'])
+    ob = sh.mesh('idol'); lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
+    for i, half in enumerate((hx, hy, hz)):
+        if lo[i] < -half - 1e-9 or hi[i] > half + 1e-9: raise SystemExit('the idol stands out of its box on axis %d: %.5f to %.5f of %.5f' % (i, lo[i], hi[i], half))
+    return ob, {'boxM': [round(sx, 6), round(sy, 6), round(sz, 6)], 'leastM': [round(v, 6) for v in lo], 'mostM': [round(v, 6) for v in hi], 'ears': 2, 'rings': 2 * len(E['radii01']), 'limbs': 8}
+
 def more(out):
     """The things beside the machete, its sheath and the lantern, each a file of its own beside one record: --things
     more. The three are not made again by it, and no sheet is: each of these wears the look's own surface by its
     material's name."""
-    bh = belt_hook(); ph, bar = post_hook(); di, carved = disc()
-    record = {'unit': 'hands', 'belt-hook': count(bh), 'post-hook': dict(count(ph), bar=bar), 'disc': dict(count(di), carved=carved)}
+    bh = belt_hook(); ph, bar = post_hook(); di, carved = disc(); ido, figure = idol()
+    record = {'unit': 'hands', 'belt-hook': count(bh), 'post-hook': dict(count(ph), bar=bar), 'disc': dict(count(di), carved=carved), 'idol': dict(count(ido), figure=figure)}
     os.makedirs(out, exist_ok=True)
-    for name, ob in (('belt-hook', bh), ('post-hook', ph), ('disc', di)): record[name]['bytes'] = write([ob], os.path.join(out, name + '.glb'))
+    for name, ob in (('belt-hook', bh), ('post-hook', ph), ('disc', di), ('idol', ido)): record[name]['bytes'] = write([ob], os.path.join(out, name + '.glb'))
     json.dump(record, open(os.path.join(out, 'more.nodes.json'), 'w'), indent=1)
     print('MORE', json.dumps(record))
 
