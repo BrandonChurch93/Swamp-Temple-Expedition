@@ -203,7 +203,10 @@ def things():
     L = dist(J['pelvis'], J['chest']); BD = K.get('body')
     if not BD: lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
     else:   # take 14 (S11): the jacket is no turned tube: a body, broad across the shoulders and flat from breast to back, drawn in at the waist and to the collar
-        ta_ = way(J['pelvis'], J['chest']); o_ = local((0.0, 0.0, 1.0), origin=False); q_ = sum(o_[i] * ta_[i] for i in range(3)); bf = unit(tuple(o_[i] - q_ * ta_[i] for i in range(3))); bs = cross(ta_, bf)
+        ta_ = way(J['pelvis'], J['chest']); o_ = local((0.0, 0.0, 1.0), origin=False); q_ = sum(o_[i] * ta_[i] for i in range(3)); bf = unit(tuple(o_[i] - q_ * ta_[i] for i in range(3)))
+        if BD.get('twistDeg'):   # take 18 (S11): the chest is turned about the trunk's own line toward the passage, where the judged view stands
+            ac = local((1.0, 0.0, 0.0), origin=False); q2 = sum(ac[i] * ta_[i] for i in range(3)); ac = unit(tuple(ac[i] - q2 * ta_[i] for i in range(3))); tw = math.radians(BD['twistDeg']); bf = unit(tuple(math.cos(tw) * bf[i] + math.sin(tw) * ac[i] for i in range(3)))
+        bs = cross(ta_, bf)
         def oval(t):   # half its width across the shoulders and half its depth, at a share of the line from pelvis to chest
             R_ = BD['rings']
             for (t0, w0, d0), (t1, w1, d1) in zip(R_, R_[1:]):
@@ -384,7 +387,18 @@ def things():
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
         clothes([J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], 'sleeve' + side); pair(el, ha)
         d = way(el, ha); u, w = frame(d)
-        for k in range(K['fingers']):
+        HN = K.get('hand')
+        if HN:   # take 18 (S11): a hand of bones: from the wrist the bones of the palm spread, and on each a finger of three bones that curls toward the floor, a knob at each joint; the first is the thumb, shorter and wider off
+            hd_ = unit(tuple(d[i] * d[1] - (1.0 if i == 1 else 0.0) for i in range(3))) if abs(d[1]) < 0.95 else w; hs_ = cross(d, hd_); nf = len(HN['long01']); low = AREA['floor_y'] + HN['M']
+            for k in range(nf):
+                f = math.radians(HN['spreadDeg']) * (k - (nf - 1) / 2) * (1.0 if side == 'L' else -1.0) - (math.radians(HN['thumbDeg']) * (1.0 if side == 'L' else -1.0) if k == 0 else 0.0)
+                d0 = tuple(d[i] * math.cos(f) + hs_[i] * math.sin(f) for i in range(3)); q = tuple(ha[i] + d0[i] * HN['palmM'] * HN['long01'][k] for i in range(3)); pts = [ha, (q[0], max(q[1], low), q[2])]; ang = 0.0
+                for ln, cd in zip(HN['bonesM'], HN['curlDeg']):
+                    ang += math.radians(cd); dk = tuple(d0[i] * math.cos(ang) + hd_[i] * math.sin(ang) for i in range(3)); q = tuple(pts[-1][i] + dk[i] * ln * HN['long01'][k] for i in range(3)); q = (q[0], max(q[1], low), q[2])
+                    tube(bone, [tuple(pts[-1][i] - dk[i] * HN['knobM'] * 0.7 for i in range(3)), tuple(pts[-1][i] + dk[i] * HN['knobM'] * 0.7 for i in range(3))], HN['knobM'], 4); pts.append(q)
+                tube(bone, pts, HN['M'], 4)
+            facts.setdefault('hands', {})[side] = nf
+        for k in range(0 if HN else K['fingers']):
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
         clothes([J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], 'trouser' + side); pair(kn, an); limb(an, toe, K['boneM'])
     facts['skeleton'] = {'joints': len(J), 'sides': n}

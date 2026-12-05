@@ -626,24 +626,24 @@
      0.25
     ],
     "shoulderL": [
-     -0.18,
+     -0.13,
      0.43,
-     0.2
+     0.31
     ],
     "shoulderR": [
-     0.17,
+     0.1,
      0.44,
-     0.21
+     0.07
     ],
     "elbowL": [
-     -0.25,
-     0.22,
-     0.24
+     -0.2,
+     0.21,
+     0.38
     ],
     "elbowR": [
      0.27,
      0.19,
-     0.2
+     0.12
     ],
     "handL": [
      -0.04,
@@ -1082,7 +1082,8 @@
       "inM": 0.012,
       "M": 0.0055
      }
-    }
+    },
+    "twistDeg": 50
    },
    "folds": {
     "seed": 15,
@@ -1095,7 +1096,33 @@
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked."
    },
    "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked.",
-   "take17Note": "Take 17 (Dec 5, 2026, the lead's note n3043: the skull's sockets and teeth first; gap 2 of take 16: `the skull has no sockets and no teeth cut into it`). In `skull`: `cuts` finer, so that a hollow has points enough to stand; `sharp` (a hollow's floor is flat and its wall steep: the power its fall is raised to); `rim01`, `rimWide` (the bone standing up round each eye's hollow, a share of the radius and of the hollow's width); `noseWide` as [across, up]; `hollow01`, `hollowAt`, `hollowWide` (the cheek fallen in under its bone); `teeth` (each tooth a peg of its own: how many in a row, `upper` and `lower` as the ways' heights each row runs between, `acrossDeg` half the sweep of a row round the face, `M` a peg's radius, `proudM` how far it stands off the bone). The build's own starting numbers, by eye beside S11, unmarked."
+   "take17Note": "Take 17 (Dec 5, 2026, the lead's note n3043: the skull's sockets and teeth first; gap 2 of take 16: `the skull has no sockets and no teeth cut into it`). In `skull`: `cuts` finer, so that a hollow has points enough to stand; `sharp` (a hollow's floor is flat and its wall steep: the power its fall is raised to); `rim01`, `rimWide` (the bone standing up round each eye's hollow, a share of the radius and of the hollow's width); `noseWide` as [across, up]; `hollow01`, `hollowAt`, `hollowWide` (the cheek fallen in under its bone); `teeth` (each tooth a peg of its own: how many in a row, `upper` and `lower` as the ways' heights each row runs between, `acrossDeg` half the sweep of a row round the face, `M` a peg's radius, `proudM` how far it stands off the bone). The build's own starting numbers, by eye beside S11, unmarked.",
+   "take18Note": "Take 18 (Dec 5, 2026; gap 2 of the still of take 17 beside S11: `he sits side on to the judged view, where S11 has him turned to the viewer with his chest open toward it`): `body.twistDeg`: the chest is turned by this many degrees about the trunk's own line toward the passage; the shoulders and the elbows go round with it (joints). He stays seated against the left wall with his legs toward -z, as the lead's note n2700 has him. By eye beside S11, unmarked.",
+   "hand": {
+    "note": "Take 18 (gap 2 of the still of take 17: `his hands are four straight pins`): a hand of bones. From the wrist the bones of the palm spread by `spreadDeg` from one to the next (`palmM` long), on each a finger of three bones (`bonesM`), each bent on by `curlDeg` toward the floor, a knob (`knobM`) at each joint; `long01`: each finger's share of those lengths, the first the thumb, set `thumbDeg` wider off. `M`: a finger bone's radius. No finger goes under the floor. The four pins of `fingers` are not built while this key stands. By eye beside S11, unmarked.",
+    "long01": [
+     0.62,
+     0.95,
+     1.05,
+     0.98,
+     0.8
+    ],
+    "spreadDeg": 13,
+    "thumbDeg": 32,
+    "palmM": 0.05,
+    "bonesM": [
+     0.03,
+     0.022,
+     0.016
+    ],
+    "curlDeg": [
+     18,
+     30,
+     28
+    ],
+    "M": 0.0042,
+    "knobM": 0.0058
+   }
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
