@@ -454,9 +454,8 @@ describe('the built things the hands hold', () => {
     expect(filed.some((t) => isRound(w.world, t))).toBe(true);
     expect(filed.some((t) => !isRound(w.world, t))).toBe(true);
     /** How many runs of angles a set of points makes round the file's y: points nearer than a twentieth of a turn are one run. */
-    const runsRound = (points: Vec3[]): number => {
+    const runsRound = (points: Vec3[], gap = (2 * Math.PI) / 20): number => {
       const angles = points.map((p) => Math.atan2(p[2], p[0])).sort((a, b) => a - b);
-      const gap = (2 * Math.PI) / 20;
       let runs = 0;
       for (let i = 0; i < angles.length; i += 1) if ((i === 0 ? angles[0] + 2 * Math.PI - angles[angles.length - 1] : angles[i] - angles[i - 1]) > gap) runs += 1;
       return runs;
@@ -537,12 +536,13 @@ describe('the built things the hands hold', () => {
       expect(carved.faceM).toBeLessThan(size[1] / 2);
       const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < Math.min(carved.bodyRadiusM * 0.85, carved.lugFromM));
       expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + 1e-5);
-      // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own.
+      // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own, told
+      // apart by half the angle from one pit to the next.
       expect(carved.rings).toBeGreaterThan(0);
       expect(runsRound(face.filter((p) => p[1] < carved.faceM - carved.ringDeepM / 2))).toBe(0);
       expect(face.some((p) => p[1] < carved.faceM - carved.ringDeepM / 2)).toBe(true);
       expect(carved.pitDeepM).toBeGreaterThan(carved.ringDeepM);
-      expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2))).toBe(carved.pits);
+      expect(runsRound(face.filter((p) => p[1] < carved.faceM - (carved.ringDeepM + carved.pitDeepM) / 2), Math.PI / carved.pits)).toBe(carved.pits);
       // The underside is flat: it lies on a floor.
       expect(points.filter((p) => p[1] < -size[1] / 2 + 1e-5).some((p) => out(p) > carved.bodyRadiusM * 0.9)).toBe(true);
       }
