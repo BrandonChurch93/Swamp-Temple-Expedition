@@ -36,14 +36,14 @@
       "guardNote": "Hairs of two lengths (the fur trial, take 3; S08: long lit hairs on the animal's rim): guardShare01 of the bristles are guard hairs, guardTimes as long as the rest. The same two numbers in body.hair. The builder's starting numbers, by the pair beside T-E.",
       "guardShare01": 0.12, "guardTimes": 1.3
     },
-    "upper01": [[0, 0.72], [0.08, 1.0], [0.35, 0.92], [0.8, 0.7], [0.93, 0.72], [1, 0.84]],
+    "upper01": [[0, 0.72], [0.08, 1.0], [0.35, 0.9], [0.75, 0.62], [0.9, 0.5], [0.96, 0.62], [1, 0.78]],
     "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
     "rings": 9, "around": 12, "bandRadii": 1.0, "bandMost01": 0.2, "capInside01": 0.3,
     "sideNames": ["left", "right"],
     "footNote": "The lead's note of Dec 3, 2026, 10:50 AM MT: three bones a leg, the foot's part set by rule. The rule: the foot's part is footLong01 of the config's lower leg long and stands footSteepDeg steep to the floor over the foot, leaning in toward the hip; the knee is then found between the hip and the ankle as the rig finds it, with the thigh and what is left of the lower leg. shin01 and foot01: the radius along the shin and along the foot's part, as upper01. lower01 stays for the feelers. The builder's starting numbers, by eye beside the sheet.",
     "footLong01": 0.4, "footSteepDeg": 70,
-    "shin01": [[0, 0.86], [0.07, 0.8], [0.5, 0.72], [0.9, 0.64], [0.96, 0.66], [1, 0.68]],
-    "foot01": [[0, 0.68], [0.1, 0.6], [0.6, 0.5], [0.86, 0.42], [0.95, 0.33], [1, 0.13]]
+    "shin01": [[0, 0.8], [0.06, 0.78], [0.3, 0.7], [0.7, 0.56], [0.88, 0.42], [0.95, 0.5], [1, 0.6]],
+    "foot01": [[0, 0.6], [0.08, 0.54], [0.6, 0.4], [0.86, 0.32], [0.95, 0.26], [1, 0.12]]
   },
   "thin": {
     "note": "The thinner coat (a trial on the bake branch; the lead's note n2710, point 2: where a frame's time at the rough tier rises by more than a tenth, a thinner coat for the rough and the preview tier): what the flag --thin of build.py changes of the hairs, for a second file over the same skin, skeleton and material. legsAround and legsBetween: the bristles round a leg and the rounds between two rings, in the place of legs.hair's. bodyApartTimes: how many times further apart the body's bristles stand, along and round. wideTimes: how many times broader each hair is, so that the fewer still cover. The builder's starting numbers, by the time of a rough frame.",
