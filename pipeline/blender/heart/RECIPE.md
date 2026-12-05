@@ -138,3 +138,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - The shapes (`claspRoots` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_clasp_roots`), on `agent/scenes-far-bake` at `990da5a8`. Run as above.
 - One file, `roots-that-clasp-the-pier-at-the-near-right.glb`: 5,600 triangles (the smaller set 984). The page draws it as dressing; its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 8 (Dec 4, 2026, 8:44 PM MT)
+
+- Shapes (`tree.roots.fork`, `driftRadPerM` 0.3, with the `take8Note`) and the script (`tree_roots` of `pipeline/blender/roots/build.py`: a root forks on the skin; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `a218f66c`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.

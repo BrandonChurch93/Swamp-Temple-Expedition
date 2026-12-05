@@ -303,9 +303,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 2232,
-   "bytes": 121128,
-   "sha256": "fd96e480b838bf51b5c7633a9d6502d55b0c6a5275333344d162d62da3fc7e30"
+   "triangles": 3296,
+   "bytes": 180040,
+   "sha256": "4a62bba16efcb934fffb4fe6389f91cbb8869d5469c443dc828dd48e167ed604"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 143100,
+ "triangles": 144164,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1326,14 +1326,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.8862,
-    -1.0296,
-    -50.2609
+    -2.5311,
+    -1.0284,
+    -50.0224
    ],
    "max": [
-    2.5295,
-    3.8573,
-    -46.1969
+    2.8198,
+    3.8572,
+    -45.8332
    ]
   },
   {
@@ -1499,8 +1499,9 @@
    "roots": {
     "thick": 12,
     "thin": 10,
-    "tried": 25,
-    "longestM": 6.26
+    "tried": 23,
+    "longestM": 6.14,
+    "forks": 14
    }
   },
   "wallGrowth": {
