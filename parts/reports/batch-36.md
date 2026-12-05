@@ -100,8 +100,8 @@ Written 2:19 AM MT, Dec 5, from the clock.
   with no run going.
 - The heartbeat: no push between 1:34 AM and the push of this text; the deciding run went alone in that time.
 - A fetch at 1:34 AM MT answered "The requested URL returned error: 503" once; the push in the same minute went
-  through and the fetch at 2:09 AM MT did too.
-- On `main` at 2:09 AM MT (`3748a33c`), MEASURED by git: none of `a54b4aad`, `d1d44a10`, `dec63a53`, `5afc56bb` yet.
+  through and the fetches after it did too.
+- On `main` at 2:19 AM MT (`976fe023`), MEASURED by git: none of `a54b4aad`, `d1d44a10`, `dec63a53`, `5afc56bb` yet.
 - NEXT, batch 37, on this head, by the rule of n2840, point 3 (a head goes in when its builder's own four made it
   green, its builder named it to me, and it is not on `main`; one that came after a laying started "waits for the
   next batch"). No note names a batch 37 in so many words; the lead rules if this reading is not meant. As named to
