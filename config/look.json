@@ -3422,6 +3422,134 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 4, 2026, as the causeway head's stone has it (the same temple's stone, out in the weather), before any frame of the plinths was measured beside S04; it is tuned by measuring, and every change is logged."
+      },
+      "dock-post-wood": {
+        "note": "Dock post wood: the squared posts of the dock at the landing and the old posts of the crossing, standing in the water. The name is scenes_near_builder's (its mail of 7:24 PM MT, Dec 4, 2026), given a row of its own by the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, so that the planks' row does not move with the posts: a trial of the planks' moss at 3 and 1.8 greened the posts and LOOK's planks alike. S01 and S03 show the posts greyer and paler than the planks, with moss in patches up the sides, dark and wet at the water line.",
+        "colour": [
+          0.2,
+          0.185,
+          0.165
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the dock and boardwalk wood (the planks) ([0.21, 0.16, 0.125] there); it is tuned by measuring, and every change is logged. Greyer and paler than the planks, as S01 and S03 show the posts.",
+        "darkColour": [
+          0.03,
+          0.026,
+          0.02
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.7,
+        "roughness01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "grainM": [
+          0.9,
+          0.03
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "furrow01": 0.3,
+        "furrow01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.002,
+        "reliefMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "seamM": 0.21,
+        "seamMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.5,
+        "moss01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the dock and boardwalk wood (the planks) (0.1 there); it is tuned by measuring, and every change is logged. Moss in patches up the sides of a post, where the planks carry little.",
+        "lichen01": 0.1,
+        "lichen01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          0.33,
+          0.255,
+          0.275
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the dock and boardwalk wood (the planks) (1 there); it is tuned by measuring, and every change is logged. How many times the look's moss mask this surface takes: 1.8 and 3 on the shared row turned the posts toward S03's mossed posts (rough tier, crossing.test, 6:37 PM MT, Dec 4, 2026).",
+        "rim01": 0.2,
+        "rim01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the dock and boardwalk wood (the planks) has it, before any frame of it was measured beside S01 and S03; it is tuned by measuring, and every change is logged."
+      },
+      "gate-front-stone": {
+        "note": "Gate front stone: the stone of the temple's front at the gate, its tiers, jambs and lintel round the round door, large weathered blocks, warm grey in the low sun with moss on the ledges and in the joints (S05). The name is the build's, given a row of its own by the lead's notes n2590 and n2610 of Dec 4, 2026: on scenes_far_builder's head the front wore the hall's wet-wall-block-stone, dark and without lichen, where S05 shows it out in the weather. The maker lays the name on the front's built files.",
+        "colour": [
+          0.27,
+          0.24,
+          0.195
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "darkColour": [
+          0.07,
+          0.062,
+          0.05
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.9,
+        "roughness01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "grainM": [
+          0.5,
+          0.5
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the round door's stone (measured from S05) ([0.12, 0.12] there); it is tuned by measuring, and every change is logged. The grain of large laid blocks, as the hall's wall blocks have it.",
+        "furrow01": 0.32,
+        "furrow01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.015,
+        "reliefMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.6,
+        "moss01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the round door's stone (measured from S05) (0.45 there); it is tuned by measuring, and every change is logged. More moss than the door's own face: S05 shows it thick on the ledges of the tiers and in the joints.",
+        "lichen01": 0.25,
+        "lichen01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, apart from the round door's stone (measured from S05) (1 there); it is tuned by measuring, and every change is logged. How many times the look's moss mask this surface takes: more than the door's own face.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 0.3,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "wetGloss01": 0.6,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 7:25 PM MT, Dec 4, 2026, as the round door's stone (measured from S05) has it, before any frame of it was measured beside S05; it is tuned by measuring, and every change is logged."
       }
     },
     "mossMask01": 0.5,

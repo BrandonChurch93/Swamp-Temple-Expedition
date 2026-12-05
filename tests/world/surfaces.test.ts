@@ -201,6 +201,51 @@ describe('a surface of the look', () => {
     expect(plinth.wetGloss01).toBeLessThanOrEqual(1);
   });
 
+  it('gives the posts of the dock and the crossing a surface of their own, apart from the planks\': greyer and paler wood with more moss, and nothing in it of metal or light (the lead\'s note n2610 of Dec 4, 6:51 PM MT)', () => {
+    const post = look.surfaces.byName['dock-post-wood'];
+    const plank = look.surfaces.byName['dock-and-boardwalk-wood'];
+    expect(names).toContain('dock-post-wood');
+    expect(surfaceMaterial('dock-post-wood', look, facts, 'attribute').name).toBe('dock-post-wood');
+    // A row of its own: a change of the planks' row does not move it.
+    expect(post).not.toBe(plank);
+    // Greyer (its three parts nearer each other) and paler than the planks.
+    expect(Math.min(...post.colour) / Math.max(...post.colour)).toBeGreaterThan(Math.min(...plank.colour) / Math.max(...plank.colour));
+    expect(post.colour[1] + post.colour[2]).toBeGreaterThan(plank.colour[1] + plank.colour[2]);
+    for (let i = 0; i < 3; i += 1) expect(post.darkColour[i]).toBeLessThan(post.colour[i]);
+    // More moss up its sides than the planks carry, and the planks' row keeps its own.
+    expect(post.moss01).toBeGreaterThan(plank.moss01);
+    expect(post.mossMaskTimes).toBeGreaterThan(plank.mossMaskTimes);
+    // Wood standing in water: it takes the wet's gloss whole, and it is no metal and no light.
+    expect(post.wetGloss01).toBe(1);
+    expect(post.metal01).toBe(0);
+    expect(post.glow).toBe(0);
+    expect(post.through01).toBe(0);
+  });
+
+  it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
+    const front = look.surfaces.byName['gate-front-stone'];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('gate-front-stone');
+    expect(surfaceMaterial('gate-front-stone', look, facts, 'attribute').name).toBe('gate-front-stone');
+    expect(front).not.toBe(hall);
+    expect(front).not.toBe(door);
+    // Stone: no metal, matte, grey, darker than chalk, and nothing in it gives light or lets light through.
+    expect(front.metal01).toBe(0);
+    expect(front.glow).toBe(0);
+    expect(front.through01).toBe(0);
+    expect(front.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...front.colour) / Math.max(...front.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...front.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(front.darkColour[i]).toBeLessThan(front.colour[i]);
+    // Out in the weather: paler than the hall's wall in the dark, with lichen, which that wall has not.
+    expect(front.colour[0]).toBeGreaterThan(hall.colour[0]);
+    expect(front.lichen01).toBeGreaterThan(hall.lichen01);
+    // More moss than the door's own face, on its ledges and in its joints.
+    expect(front.moss01).toBeGreaterThan(door.moss01);
+    expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];
