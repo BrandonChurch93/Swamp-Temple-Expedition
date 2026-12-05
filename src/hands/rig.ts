@@ -10,8 +10,8 @@ import type { BoneSet, BuiltModel, Pose, Quat, Vec3 } from '../core/draw.ts';
 import type { World } from '../walk/contract.ts';
 import { quatTimes, turnedBy } from '../walk/geometry.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from '../capture/hand-side.ts';
-import { HANDS, buildOf, type HandName } from './numbers.ts';
-import { gripPoint, kindOf, onBody, type ThingKind } from './places.ts';
+import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { gapToThing, gripPoint, isRound, kindOf, onBody, sizeOf, type ThingKind } from './places.ts';
 import type { HandsSlot } from './slot.ts';
 import { PUBLIC_DIR } from '../core/public-dir.ts';
 import skin from './skin.json';
@@ -155,6 +155,52 @@ export function onRing(hook: { at: number[]; into: number[]; across: number[] },
   return { p: [top[0] + up[0] * wire - lies[0], top[1] + up[1] * wire - lies[1], top[2] + up[2] * wire - lies[2]], q: turned };
 }
 
+/** The places a thing waits at off the walker: where it was found, or where he set it down. */
+const WAITS: readonly string[] = ['found', 'down'];
+
+/**
+ * A trial (the lead's note n2700 of Dec 4, 2026, 9:46 PM MT, point 2): where an open, empty hand is drawn while a
+ * thing that waits lies within taking distance of it. Taking distance is the state's own measure (./systems.ts,
+ * `close`): the gap from the hand to the thing no more than `hands.build.reachM`, and for a thing of two hands
+ * both hands empty and that near. The hand is drawn reached out to the nearest such thing: at its grip (a blade,
+ * a light), or at the nearest point of a plain thing's solid, and no further from where the device has the hand
+ * than `hands.build.reachM`. Null where the hand is shut, holds a thing, or no such thing is that near: it is
+ * drawn where the device has it. The drawing alone: the state's hand, the taking and every take stay as they
+ * are; whether the table lets him take the thing in the state he is in is not read here.
+ */
+export function reachedTo(world: World, slot: HandsSlot, hand: HandName): Vec3 | null {
+  const n = buildOf(world);
+  const part = slot.hands[hand];
+  if (part.closed || part.holds !== null) return null;
+  const from = part.pose.p as unknown as Vec3;
+  let best: { gap: number; to: Vec3 } | null = null;
+  for (const tool of world.table.tools) {
+    const thing = slot.things[tool.id];
+    if (!thing?.pose || !WAITS.includes(thing.place)) continue;
+    const pose = thing.pose;
+    const gap = gapToThing(world, tool, pose, from);
+    if (gap > n.reachM || (best !== null && gap >= best.gap)) continue;
+    if (tool.hands > 1 && !HAND_NAMES.every((h) => slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p as unknown as Vec3) <= n.reachM)) continue;
+    let to = gripPoint(world, tool, pose);
+    if (kindOf(world, tool.id) === 'plain') {
+      // The nearest point of its solid, in the thing's own frame: a round thing's is a disc lying flat, another's a box.
+      const size = sizeOf(world, tool);
+      const own = turnedBy(less(from, pose.p as unknown as Vec3), back(pose.q as unknown as Quat));
+      const y = Math.max(-size[1] / 2, Math.min(size[1] / 2, own[1]));
+      const flat = Math.hypot(own[0], own[2]);
+      const near: Vec3 = isRound(world, tool)
+        ? (flat > size[0] / 2 ? [(own[0] / flat) * (size[0] / 2), y, (own[2] / flat) * (size[0] / 2)] : [own[0], y, own[2]])
+        : [Math.max(-size[0] / 2, Math.min(size[0] / 2, own[0])), y, Math.max(-size[2] / 2, Math.min(size[2] / 2, own[2]))];
+      to = plus(pose.p as unknown as Vec3, turnedBy(near, pose.q as unknown as Quat));
+    }
+    best = { gap, to };
+  }
+  if (best === null) return null;
+  const way = less(best.to, from);
+  const far = length(way);
+  return far <= n.reachM ? best.to : plus(from, way, n.reachM / far);
+}
+
 /** Where the skin of a hand stands at this tick: the place and the turn of its file's origin, the wrist. */
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
@@ -173,8 +219,10 @@ export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
     return { p: [on[0] - off[0], on[1] - off[1], on[2] - off[2]], q: [q[0], q[1], q[2], q[3]] };
   }
   // Free, or at a plain thing: the hand lies along its hold, its middle at the hold's place, so its wrist stands half its length behind.
-  const back = turnedBy([0, 0, n.handSizeM[2] / 2], part.pose.q);
-  return { p: [part.pose.p[0] + back[0], part.pose.p[1] + back[1], part.pose.p[2] + back[2]], q: [part.pose.q[0], part.pose.q[1], part.pose.q[2], part.pose.q[3]] };
+  // An open, empty hand near a thing that waits is drawn reached out to it (reachedTo, a trial).
+  const at = reachedTo(world, slot, hand) ?? part.pose.p;
+  const behind = turnedBy([0, 0, n.handSizeM[2] / 2], part.pose.q);
+  return { p: [at[0] + behind[0], at[1] + behind[1], at[2] + behind[2]], q: [part.pose.q[0], part.pose.q[1], part.pose.q[2], part.pose.q[3]] };
 }
 
 const back = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
