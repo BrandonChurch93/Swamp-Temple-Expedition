@@ -1,3 +1,40 @@
+# The hands: report at the limit of the lead's note n2990
+
+Written 8:19 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The report for the note n2940 stands below with what was built under both notes, section by section; the reports before it stand as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The four on `220c8e76` is red by `tests/scenes/hands-on-desk.test.ts` alone, as on every head since main holds the desktop reach at 0.75; that test is green with the engine's 0.9. Since the four before it the idol and the disc each wear a colour sheet of their own, the idol has its tenth and eleventh forms, and the disc a chipped rim and broader, deeper rings. The whole take is the same.
+
+## Branch and commits
+
+- `agent/hands`; the four ran alone on `220c8e7628cca23205f0e642e5a7549f67968c4f`, 7:44:41 to 8:18:42 AM MT; this report's lines alone lie on top of it.
+- Over `b18f0e64` it holds `260fc147` (the stones' own colour sheets), `59736fb6` (the idol's tenth form), `32087fc6` (the idol's stone darker, its wear by its form), `c21b72be` (the emulator's kept pair drawn again at the engine's ask; the lead is asked whether it stands beside n2630, point 2), `e83db49b` (the idol's sheet, a third view; the disc's rim chipped), `5713c839` (the idol's eleventh form; the disc's rings broader and deeper), `1defd82f` (the idol's limbs squarer), and two merges of main (`e48f8fe3`, `220c8e76`: the kit's progress and clock texts alone).
+- It holds the look's `2535bb07`. No line of `config/` is changed by it.
+
+## The four
+
+- Red by `tests/scenes/hands-on-desk.test.ts` alone (its one case, from a desktop): 203 test files, 202 passed; 2,222 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,965.28 s; build exit 0; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc exit 0.
+- `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 9.02 s, at 8:19 AM MT.
+- The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
+
+## The whole take
+
+- 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after each change of the files (last at 7:44 AM MT). No tick moves.
+
+## Free disk
+
+- 3,214 MB free after the four.
+
+## Open, top first
+
+- The idol: the limbs as one mass with cut planes, the hand a flat block over the knee; a thin grainy crust in the place of large patches; a darker green with veins that show; the lean of the whole figure.
+- The disc: a deeper carving and taller lugs; cracks with depth; the lantern's orange on it is the look's.
+- The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top): not built in this stretch.
+- The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
+- `tests/scenes/hands-on-desk.test.ts` is red on this branch alone until main holds the engine's 0.9.
+- A correction: in the step on `1defd82f` the path given for the maps test was wrong, so `tests/hands/sheets.test.mjs` ran there and `tests/world/maps.test.ts` did not; the four on `220c8e76` ran both: `tests/hands/sheets.test.mjs` 1 of 1 and `tests/world/maps.test.ts` 20 of 20 passed.
+
 # The hands: report for the lead's note n2940
 
 Written 6:31 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
