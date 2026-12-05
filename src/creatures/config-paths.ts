@@ -5,11 +5,8 @@
 // The smallest thing read is named: of a creature its unit, the area of that unit, the lines of its `does` and each number of
 // its `build`. What the hands hand over (../hands/shapes.ts) reads the hands' own keys, which the hands' list names.
 // A key that a `build` gains goes in here as it comes: ./config-paths.test.ts holds the list to the config and to what the code reads.
-// The tiers are read whole, by their names and their samples: the spider hands a thinner file to each tier that takes
-// fewer samples than the fullest (./spider/draw.ts, `lighterFiles`).
 export const configPaths: readonly string[] = [
   'clock.tickHz',
-  'tiers',
   'creatures.spider.unit',
   'units.spider.area',
   'creatures.spider.does',

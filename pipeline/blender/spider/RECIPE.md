@@ -9,7 +9,7 @@ The script imports `bpy`, so it is not on this branch. It lies on the branch `ag
 - branch `agent/creatures-bake`, commit `b5765db8`: the fur's take 7 (28,041 finer hairs that lie along the legs, the body and the feelers, down to the feet, about one in eight of them a guard hair 1.5 times as long, none whose root or tip would stand more than 0.006 m under the floor at the stand: `ae581217`, `e99944b4`, `86c4d6ba`; one bristle fewer in each round of a leg than the take of `86c4d6ba`, 18 for 19, so that the file stays under the config's `repo.hostedFileMaxMb`: `b5765db8`), the tone a point, its take 2 (`_TONE`: the skin, the legs, the feelers and the jaws dark, each hair dark at its root and paler at its tip, the fangs and the eyes as they are: `99a3ffa4`, `aa3e125d`), and the thinner coat by the flag `--thin` (7,881 broader hairs over the same skin and skeleton: `ba45fbd5`); laid on the lead's note n2900 of Dec 5, 2026, 12:43 AM MT, points 3 to 5. Under them, as before: the leg lengths of the config (`creatures.spider.build` `legSpanM` 3.0, `upperLegM` 0.9, `lowerLegM` 0.85; the lead's note n2710 of Dec 4, 2026, 9:57 PM MT), the legs thicker to a blunt foot (`a8e47dc1`), fur in the skin itself, 14,620 hairs on the legs, the body and the feelers (`4783a5e4`, `14bf17c9`), about one in eight of them a guard hair 2.2 times as long (`6a8d3101`: the fur's take 3, which the takes named above replace); before those, the legs thinner with a swell at each joint and a blunt foot (`2ace9d8b`), the fang holders smaller and the feelers thinner (`df4878e6`), the fore body broader and carried lower, the feelers short thick limbs held forward and the hind body rounder (`e915965d`), the feelers of three parts, jointed like short legs (`ea21f292`), the hind body larger and higher (`2c0565dc`); the body hangs under the layout's stand by `creatures.spider.build.standLowerM`
 - `pipeline/blender/spider/build.py`: the script
 - `pipeline/blender/spider/proportions.json`: every shape number the script uses, each the build's starting number
-- `pipeline/blender/spider/record.py` (no `bpy`): writes the record of the skeleton that the page reads, as it stands since commit `6b04f28c` of the same branch (it names the tone, and with `--thin` the thinner file's bytes)
+- `pipeline/blender/spider/record.py` (no `bpy`): writes the record of the skeleton that the page reads, as it stands since commit `5107aef6` of the same branch (it names the tone, and with `--thin` the thinner file's bytes and the tiers that draw it, read from `config/showcase.json`)
 
 ## What it reads
 
@@ -17,7 +17,7 @@ The script imports `bpy`, so it is not on this branch. It lies on the branch `ag
 
 ## The command
 
-Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), unpacked under `.tools/`. On the bake branch at `b5765db8` (`record.py` as at `6b04f28c`; it reads what the build wrote and runs no Blender):
+Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), unpacked under `.tools/`. On the bake branch at `b5765db8` (`record.py` as at `5107aef6`; it reads what the build wrote and runs no Blender):
 
 ```
 .tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out <folder>

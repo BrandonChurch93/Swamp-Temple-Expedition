@@ -196,6 +196,17 @@ describe('the thinner file of the spider\'s built body', () => {
     expect(coatFaults(bare.json, bare.bin, body.thin.coat).join(' ')).toMatch(/holds no attribute/);
     expect(toneFaults(bare.json, bare.bin, body.thin.tone).join(' ')).toMatch(/holds no attribute/);
   });
+
+  it('is named in the record for the tiers of the whole config that take fewer samples than its fullest, the fewest first, and is told from a record that names another', () => {
+    // The page carries a cut of the config without its tiers, so the drawing reads the tiers' names from the record; here the record is held to the whole config.
+    const tierFaults = (named: readonly string[]): string[] => (JSON.stringify(named) === JSON.stringify(lighter.map((tier) => tier.name)) ? [] : [`the record names the tiers ${named.join(', ')}, the config has ${lighter.map((tier) => tier.name).join(', ')}`]);
+    expect(lighter.length).toBeGreaterThan(0);
+    expect(tierFaults((body.thin as unknown as { tiers: string[] }).tiers)).toEqual([]);
+    // Broken: a record that also names the fullest tier, one that names none, and one in another order.
+    expect(tierFaults([...lighter.map((tier) => tier.name), fullest.name]).join(' ')).toMatch(/the record names the tiers/);
+    expect(tierFaults([]).join(' ')).toMatch(/the record names the tiers/);
+    if (lighter.length > 1) expect(tierFaults(lighter.map((tier) => tier.name).reverse()).join(' ')).toMatch(/the record names the tiers/);
+  });
 });
 
 describe('the drawing of the spider\'s built body', () => {

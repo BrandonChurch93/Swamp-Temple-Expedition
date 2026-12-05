@@ -61,19 +61,21 @@ describe('the keys of the config the creatures read', () => {
     expect(made(cut(configPaths))).toBe(made(whole));
   });
 
-  it('the spider hands its thinner file from the page\'s cut of the config as from the whole, and a cut without the tiers stops no drawing: it names no thinner file', () => {
+  it('the spider hands its thinner file from the page\'s cut of the config as from the whole: the cut holds no tiers, and none is read from it', () => {
     const worldOf = (config: WalkConfig) => makeWorld({ ...sources, config }, systems);
+    const page = cut(configPaths);
+    expect((page as unknown as { tiers?: unknown }).tiers).toBeUndefined();
     const files = lighterFiles(worldOf(whole));
     expect(Object.keys(files).length).toBeGreaterThan(0);
-    expect(lighterFiles(worldOf(cut(configPaths)))).toEqual(files);
-    // Broken: the list as it stood, without the tiers. The page then stopped at the read; now it draws the whole file at every tier.
-    const ofTiers = configPaths.filter((path) => (cutToPaths(whole, [path]) as unknown as { tiers?: unknown }).tiers !== undefined);
-    expect(ofTiers.length).toBe(1);
-    const without = cut(configPaths.filter((path) => !ofTiers.includes(path)));
-    expect((without as unknown as { tiers?: unknown }).tiers).toBeUndefined();
-    expect(() => lighterFiles(worldOf(without))).not.toThrow();
-    expect(lighterFiles(worldOf(without))).toEqual({});
-    expect(lighterFiles(worldOf(without))).not.toEqual(files);
+    expect(lighterFiles(worldOf(page))).toEqual(files);
+    // Broken: the old way, which read the tiers from the config. On the whole config it names the same tiers; on the page's cut it stops.
+    const theOldWay = (config: WalkConfig): string[] => {
+      const tiers = Object.entries((config as unknown as { tiers: Record<string, { samples?: number }> }).tiers).filter(([, tier]) => typeof tier === 'object' && typeof tier.samples === 'number');
+      const most = Math.max(...tiers.map(([, tier]) => tier.samples as number));
+      return tiers.filter(([, tier]) => (tier.samples as number) < most).map(([name]) => name);
+    };
+    expect(theOldWay(whole).sort()).toEqual(Object.keys(files).sort());
+    expect(() => theOldWay(page)).toThrow();
   });
 
   it('a list that lacks one of its paths does not: each path of the creatures\' own is read', () => {

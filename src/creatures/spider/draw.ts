@@ -30,27 +30,22 @@ export function modelFile(world: World): string {
 }
 
 /**
- * The thinner file of the built body by tier (../../core/draw.ts, `files`): for every tier of the config that takes
- * fewer samples than its fullest one, the one thinner file, whose path is the body's own with the name of the
- * lightest tier before its ending. The fullest tier is not named, so it draws the body's own file. The config holds
- * no key for the thinner file's path (the lead's note n2900, point 5: the spider's own file for that tier), so the
- * path is made of what the config does hold; ./body.json holds the file's bytes under `thin`. The page carries a
- * cut of the config (../config-paths.ts names the tiers for it); a config without its tiers names no thinner file,
- * and every tier then draws the body's own file.
+ * The thinner file of the built body by tier (../../core/draw.ts, `files`): for every tier the body's record names
+ * under `thin` (./body.json: the tiers of the config that take fewer samples than its fullest, the fewest first,
+ * written by the record's script from the config), the one thinner file, whose path is the body's own with the name
+ * of the first of them before its ending. The fullest tier is not named, so it draws the body's own file. The
+ * config holds no key for the thinner file's path (the lead's note n2900, point 5: the spider's own file for that
+ * tier), and the page carries a cut of the config without its tiers, so nothing of the tiers is read from the
+ * config here; tests/creatures/spider-model.test.ts holds the record's names to the whole config. A record that
+ * names no tier names no thinner file, and every tier then draws the body's own file.
  */
 export function lighterFiles(world: World): Record<string, string> {
-  const named = (world.sources.config as unknown as { tiers?: unknown }).tiers;
-  if (typeof named !== 'object' || named === null) return {};
-  const tiers = Object.entries(named as Record<string, unknown>)
-    .flatMap(([name, tier]) => (typeof tier === 'object' && tier !== null && typeof (tier as { samples?: unknown }).samples === 'number' ? [{ name, samples: (tier as { samples: number }).samples }] : []))
-    .sort((a, b) => a.samples - b.samples);
-  const fullest = tiers.length === 0 ? 0 : tiers[tiers.length - 1].samples;
-  const lighter = tiers.filter((tier) => tier.samples < fullest);
+  const lighter = (body as unknown as { thin?: { tiers?: readonly string[] } }).thin?.tiers ?? [];
   if (lighter.length === 0) return {};
   const whole = modelFile(world);
   const ending = whole.slice(whole.lastIndexOf('.'));
-  const thin = `${whole.slice(0, whole.length - ending.length)}.${lighter[0].name}${ending}`;
-  return Object.fromEntries(lighter.map((tier) => [tier.name, thin]));
+  const thin = `${whole.slice(0, whole.length - ending.length)}.${lighter[0]}${ending}`;
+  return Object.fromEntries(lighter.map((tier) => [tier, thin]));
 }
 
 export const drawing: FolderDrawing<SpiderSlot> = {

@@ -475,6 +475,10 @@
    "count": 37443,
    "least": 0.28,
    "most": 1.0
-  }
+  },
+  "tiers": [
+   "rough",
+   "preview"
+  ]
  }
 }

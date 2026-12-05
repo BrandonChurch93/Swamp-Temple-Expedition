@@ -7,7 +7,7 @@
   },
   "recordScript": {
     "branch": "agent/creatures-bake",
-    "commit": "6b04f28cae961c3a23bb63baccbc11d4c1a265b9",
+    "commit": "5107aef6f410f4173d6765a4e0fee3be2e4bbaf4",
     "path": "pipeline/blender/spider/record.py"
   },
   "recipe": "pipeline/blender/spider/RECIPE.md",
