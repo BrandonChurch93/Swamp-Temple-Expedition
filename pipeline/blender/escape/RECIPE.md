@@ -15,3 +15,15 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 - The same script and shapes file on the branch `agent/scenes-far-bake` at `dcb90899`: the shapes' `boards` name the flat boat's boards, and the hall's script lays them (`build_boards`): each board one worn box, set in the boat's box of the layout by shares of it; the deck's top is the height the layout's path has the walker stand at inside the boat's plan. 26 boards (the script's own count).
 - The same run writes the falling block and the boat; the block's file is the same bytes as in take 1 of the stone.
 - Not made yet: the rake of the boat's ends, a pole, rope, nails.
+
+## Torrents through the side walls of the hall, a first pass (Dec 5, 2026, 7:33 AM MT)
+
+- The shapes (`torrents` of `pipeline/blender/escape/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_torrents`), on `agent/scenes-far-bake` at `49dcd0b9`. Run as above; the block and the boat come out the same bytes, and the gate's, the heart's and the hall's files too (the function runs only where the shapes hold the key).
+- One file, `torrents-through-the-side-walls-of-the-hall.glb`: 2 torrents, each one sheet round across, wider and thicker the farther it has fallen, with streaks along its flow, 20 thin jets beside them and 28 low rough domes of foam at their feet; 6,800 triangles. Each leaves its wall between the heights `torrents.fromYM` gives over the hall's floor, through the hole the layout has in the wall where `each` names one and at `atZ` where it names none, at `outMps`, and falls by `gravityMps2` to the floor; no point of it comes nearer the middle of the hall than `wayClearM`.
+- Surfaces: `bracket-fungus` (the water, wet mask full) and `pale-fungus` (the foam), which `main` holds; `torrents.material` and `torrents.foamMaterial` are the two lines to change when the look has `torrent-water`. The page draws the file as dressing from the escape's first state on; its row reads stand-in until the lead has looked.
+
+## The torrents, a second pass (Dec 5, 2026, 8:09 AM MT)
+
+- The shapes (`torrents.rag` and `torrents.spray` of `pipeline/blender/escape/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_torrents`), on `agent/scenes-far-bake` at `0cf0b549`. Run as above; the block and the boat come out the same bytes.
+- `rag`: each sheet's two edges are torn in and out by up to `edgeM` at the floor, in tongues along its fall; its face is broken into lumps up to `lumpM` deep at the floor. `spray`: `offTheSheet` drops thrown off each sheet and `atTheFoot` drops thrown up where it lands, each caught somewhere on its flight, each a small solid on the foam's surface; 920 drops in the file; none comes nearer the middle of the hall than `wayClearM`. 14,160 triangles.
+- Surfaces and row as in the first pass.
