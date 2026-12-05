@@ -22,16 +22,16 @@ const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => (
 /**
  * Where the stone disc is drawn while two hands carry it (the lead's notes n2610, point 3, and n2620, points 1 to
  * 3, of Dec 4, 2026): a round plain thing held in both hands lies on the two hands, its middle
- * `hands.build.discTrial.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
+ * `hands.build.discCarry.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
  * half a hand's thickness, its far edge tipped up toward the eyes by `tipDeg` about the line of the hands. Drawn
  * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
  * hands' places are the performer's. Null for any other thing and any other hold.
  */
 function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPlace, pose: Pose): Pose | null {
-  const n = buildOf(world) as ReturnType<typeof buildOf> & { discTrial?: { tipDeg: number; beforeHandsM: number } };
-  if (!n.discTrial || place !== 'hand' || !isRound(world, tool) || handsHolding(slot, tool.id).length < 2) return null;
-  const tip = (n.discTrial.tipDeg * Math.PI) / 180;
-  const out = n.discTrial.beforeHandsM;
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
+  if (!n.discCarry || place !== 'hand' || !isRound(world, tool) || handsHolding(slot, tool.id).length < 2) return null;
+  const tip = (n.discCarry.tipDeg * Math.PI) / 180;
+  const out = n.discCarry.beforeHandsM;
   const [fx, fz] = facing(yawOf(pose.q));
   const up = sizeOf(world, tool)[1] / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
   return {

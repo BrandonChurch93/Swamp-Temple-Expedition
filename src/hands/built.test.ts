@@ -544,7 +544,7 @@ describe('the built things the hands hold', () => {
           // In two hands the round thing is drawn lying on them, tipped (the lead's notes n2610, point 3, and n2620,
           // points 1 to 3, of Dec 4, 2026): seen from the drawn thing's own frame the middle of the two hands (the
           // state's pose) lies under it and behind its middle, where the config's key says, and its far edge is up.
-          const key = (buildOf(w.world) as unknown as { discTrial: { tipDeg: number; beforeHandsM: number } }).discTrial;
+          const key = (buildOf(w.world) as unknown as { discCarry: { tipDeg: number; beforeHandsM: number } }).discCarry;
           const drawn = modelsOf(list, partOf(tool.id));
           expect(drawn.map((m) => m.file)).toEqual([path]);
           const at = drawn[0].pose;
