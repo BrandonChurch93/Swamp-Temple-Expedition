@@ -210,9 +210,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 1344,
-   "bytes": 51208,
-   "sha256": "b5f36dfd1a0bcd69a3aec3688c4d5d871140ca753caf112bd368817d174de197"
+   "triangles": 2688,
+   "bytes": 100048,
+   "sha256": "edbf64ad0677a6bc829e164dd5e3815bbb833b5e7f3c8daab82d8525c3396943"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -220,9 +220,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 8344,
-   "bytes": 294372,
-   "sha256": "432e9a3c762f0b15f479526d0e13d7cbe1ffc8ade298c72af19f4ca4cb269ef8"
+   "triangles": 16688,
+   "bytes": 582776,
+   "sha256": "72d26806ec5d3eb7a7c67a9ce82924cee900b2bae8eabbc796a50384cbce0b73"
   },
   {
    "part": "heart.passage-landing",
@@ -273,6 +273,26 @@
    "triangles": 812,
    "bytes": 42592,
    "sha256": "4fb9c680829eff0501caae92611a073e86713f189d65eeed0be934d8a438323a"
+  },
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "file": "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 27736,
+   "bytes": 1239500,
+   "sha256": "3620f332ed941d0419dbceb90800e65ef70d02fd031fab70f267c77cfc7f9a1f"
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "file": "roots-round-the-idol.glb",
+   "materials": [
+    "bark-of-the-heart-tree"
+   ],
+   "triangles": 3936,
+   "bytes": 185084,
+   "sha256": "57c3ac3700f78630dd461552d8269228504ba56c1dbca7f2251002a7d5bb528c"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -357,18 +377,48 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 83019,
- "dressing": [],
+ "triangles": 124379,
+ "dressing": [
+  {
+   "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+   "name": "Roots of the tree down its trunk and over the altar",
+   "at": "Giant tree of the heart, trunk",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -2.783,
+    -1.0666,
+    -50.4826
+   ],
+   "max": [
+    2.48,
+    3.9682,
+    -46.2526
+   ]
+  }
+ ],
  "stone": {
   "solids": 32,
   "blocks": 598,
   "leftOpen": [],
   "paving": 185,
   "tree": {
-   "sides": 56,
+   "sides": 112,
    "flareRings": 13,
    "trunkRings": 75,
-   "lying": 3
+   "lying": 3,
+   "clasp": {
+    "grips": 4,
+    "hairs": 15
+   },
+   "roots": {
+    "thick": 26,
+    "thin": 36,
+    "tried": 71,
+    "longestM": 6.89
+   }
   }
  }
 }

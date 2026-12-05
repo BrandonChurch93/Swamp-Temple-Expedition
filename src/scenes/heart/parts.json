@@ -588,7 +588,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8ad1c838",
+          "commit": "a7ca276b",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -608,7 +608,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8ad1c838",
+          "commit": "a7ca276b",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -637,12 +637,20 @@
       "id": "heart.roots-round-the-idol",
       "name": "Roots round the idol",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/roots-round-the-idol.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "a88bd218",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -741,12 +749,60 @@
       "id": "heart.giant-tree-of-the-heart-crown",
       "name": "Giant tree of the heart, crown",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/giant-tree-of-the-heart-crown.glb",
+          "public/models/heart/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/crown.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "18cf65ae",
+          "path": "pipeline/blender/heart/build.py"
+        }
+      }
+    },
+    {
+      "id": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
+      "name": "Low boughs of the giant tree, with their leaves",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb",
+          "public/models/heart/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/crown.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "18cf65ae",
+          "path": "pipeline/blender/heart/build.py"
+        }
+      }
+    },
+    {
+      "id": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+      "name": "Roots of the tree down its trunk and over the altar",
+      "method": "Scenery from the pictures",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/heart/stone/roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "a7ca276b",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     }
   ]
