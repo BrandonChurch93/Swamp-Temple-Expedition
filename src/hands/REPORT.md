@@ -42,6 +42,7 @@ Both stand as reported below (my mail of 5:40 PM MT); nothing of them moved in t
 - What is seen: the disc's carved face fills the whole view: a round boss in the middle and rings round it as low soft rolls, dark olive, running out past every edge of the frame. One hand lies on it at the upper right as a shut lump. The other hand, the rim and the four lugs are not seen. The state at that tick: his eyes 1.099 m over his feet and turned 42 degrees down, the two hands 0.87 and 0.91 m up and 0.33 m before him.
 - The three largest gaps: (1) it is carried flat and so near under his eyes that it fills the view and reads as rippled water; T-C shows it whole, with its thick rim and its four lugs, and none of that is ever seen in the hands; (2) its face is soft and smooth: no ring of drilled dots, no chipped edge, no crack, no grain of stone, no moss, no wet; (3) the hand lies on the face as a shut fist where it should grip the rim, and it reads as a lump at that nearness.
 - What I mend next: where and how the disc sits between the two hands (lower, further off, tipped so that the rim and a lug show, the hands on the rim), then the stone's face. UNKNOWN: whether the hands' places at those ticks are the performer's to move or mine; I read it before I change a number.
+- Added 6:45 PM MT, read out of the code and the data, no run and nothing changed: the disc is 0.85 m across and 0.12 m thick, the size of its solid in `world/layout.json`. Carried, its middle is the point midway between the two hands and it lies flat, turned only about the upright (`heldPose` in `src/hands/places.ts`, mine). Where the two hands are is the performer's input (`src/perform`, not my folder): at tick 11,078 they are 0.23 m apart, 0.31 to 0.33 m before his eyes and 0.19 to 0.23 m under them. So the hands lie on the middle of the face and not at the rim, and the disc reaches back past where he stands; that is why its face fills the view. STATED by the config (the manager's ruling SP3): a carried disc is sized to be carried in two hands, and the pictures' larger estimate is the carved surround.
 - The frame of tick 7,460 shows the face alone, nearer still.
 
 ## Not done
@@ -53,7 +54,8 @@ Both stand as reported below (my mail of 5:40 PM MT); nothing of them moved in t
 
 ## What I ask
 
-- The ask of my mail of 5:40 PM MT stands, and no new one: where the post's hook shall read the post's drawn face from, a number scenes_near_builder writes in the landing's data, or one key of mine.
+- The ask of my mail of 5:40 PM MT stands: where the post's hook shall read the post's drawn face from, a number scenes_near_builder writes in the landing's data, or one key of mine.
+- Added 6:45 PM MT, one more: which way the carried disc shall be mended. (a) Mine alone: the disc sits before the hands and tipped up toward his eyes, its near rim at the two hands, so that the face, the rim and a lug show as in T-C; it moves the disc's place in the state while it is carried, so the take's hash moves and the gate's fitting must be read again. (b) The performer's: the hands go to the rim, as far apart as the disc is broad; my side stays. (c) The size: if 0.85 m is the carved surround and the carried disc is to be smaller, the number is the layout's and not mine to change. I change nothing of this without the lead's word.
 
 ---
 
