@@ -1,8 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:40 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:49 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 4:49 PM MT, Dec 5: the spider's trial 7 packed and on the rig's own pose; the limit mail is made ready (the four have not run on this commit)
+
+A heartbeat. The four have not run on this head; it is text alone over `1cc681d3`, whose four are green.
+
+MEASURED, in scratch and on the bake tree alone (nothing of it on this branch):
+
+- Trial 7's file packed by the bake's own `pack.py`: 9,924,540 to 8,998,516 bytes (the rig's file: 9,323,736). Laid uncommitted in the scratch tree, packed, `tests/creatures/spider-model.test.ts`, `spider-skin.test.ts`, `spider-table.test.ts`, `spider.test.ts` and `world.test.ts` pass: 5 files, 50 tests, 33.64 s. With the raw file one case of `spider-model.test.ts` is red (the weights not packed), as it should be.
+- Trial 7 drawn on the rig's own pose (35 degrees, lift 0.3) in the fight at tick 512, film tier, from the scratch camera set back, beside S08 and beside my earlier pair of the rig's body. SEEN: heavier, shaggy legs where the rig's are thin, a darker coat with depth, the fore body a dark part of its own. Both stand low and wide, far under S08's reared height.
+
+The three largest gaps to S08 now, by my eye: the short stance (the legs' length, the lead's); straight raised legs and standing legs that drop straight where S08's bend and arch over a knee; the fore body as broad as the hind body, with no eyes read in it. Around it the hall's even pale light is the look's.
+
+The limit mail (5:30 PM MT) asks three things, each with its choice, my recommendation and its cost: the stepped-down pose onto the rig; trial 7's body onto the rig as a head of its own; a longer leg as a trial.
 
 ## 4:40 PM MT, Dec 5: the spider's body, two working trials beside S08; slip 121 (the four have not run on this commit)
 
