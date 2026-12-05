@@ -1,8 +1,25 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:39 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:56 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 3:56 PM MT, Dec 5: where the spider's reared pose lands in scratch; a scratch look at the alligator's head (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+The spider's reared pose (the lead's note n3043, ask 1 (d)), in the scratch tree alone, nothing of it on this branch. MEASURED by the scratch probe and by `tests/creatures/spider.test.ts`:
+
+| pitch, degrees | lift, m | worst of the four strikes (the frame's edge is 1.0) | the rig's tests |
+|---|---|---|---|
+| 55 | 0.34 | 0.955 | 31 passed |
+| 54 | 0.36 | 0.967 | 31 passed |
+| 52 | 0.38 | 0.974 | 31 passed |
+| 57 | 0.3 | 0.955 | one red |
+
+The pose lands at 55 degrees and 0.34 m (the rig has 35 degrees and 0.3 m), with the raised feet as in the trial before. A whole four runs on it alone in the scratch tree since 3:55 PM MT; its ends follow. It moves the performer's whole take (the count and the sum come with the four), so it is offered for no batch before the lead's word.
+
+The alligator's head (ask 2 (b)): a scratch camera 1.9 m from the head's middle, at its side, 0.6 m over its top, at the judged view's own state (`views.boardwalk.test.state`), film tier. The drawn frame is tick 480, the capture's nearest frame to tick 479. A working look alone, beside T-F: the head's skin reads as one even quilt of small scales where the sheet has large plates on the skull; no line of the jaw and no teeth show; the hide under the water reads pale olive where the sheet's is near black.
 
 ## 3:39 PM MT, Dec 5: slip 119; the pose's steps measured in scratch (the four have not run on this commit)
 
