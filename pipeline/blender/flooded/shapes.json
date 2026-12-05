@@ -612,12 +612,29 @@
     "thing": "Sunken head, toppled, wrapped in roots",
     "lies": true,
     "tall01": 0.72,
-    "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone): it lies on its back along its box's long way, its face up, and takes 0.72 of the box's length. The roots that wrap it are not built yet.",
+    "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone): it lies on its back along its box's long way, its face up, and takes 0.72 of the box's length. Take 4: the roots that wrap it are built (`wraps`).",
     "socket01": 0.17,
     "lid01": 0.085,
     "wornM": 0.012,
     "wornScaleM": 0.14,
-    "pitFrom01": 0.25
+    "pitFrom01": 0.25,
+    "wraps": {
+     "material": "Pale root bark of the temple tree",
+     "count": 7,
+     "sides": 6,
+     "roughSides": 4,
+     "cuts": 28,
+     "roughCuts": 12,
+     "thickM": [
+      0.035,
+      0.06
+     ],
+     "tipM": 0.02,
+     "slant01": 0.35,
+     "wave01": 0.08,
+     "lift01": 0.7,
+     "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye."
+    }
    },
    {
     "material": "Causeway head stone pitted with lichen",
@@ -647,14 +664,71 @@
     "lies": "side",
     "crownSign": -1.0,
     "tall01": 0.66,
-    "note": "The second fallen head, deeper pitted, its crown the other way. Take 3: on its side, as the layout names it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way; it stands 0.5 of the box's short way out of the box's far face. Its back is open: from the far wall, under the water, the back of a shell would show.",
+    "note": "The second fallen head, deeper pitted, its crown the other way. Take 3: on its side, as the layout names it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way. Take 4: a whole head: `back01` of its depth is the back of the head, a plain dome behind the face's plane, so that no open shell shows from the far wall.",
     "socket01": 0.17,
     "lid01": 0.085,
     "wornM": 0.012,
     "wornScaleM": 0.14,
     "pitFrom01": 0.25,
     "faceSign": 1.0,
-    "deep01": 0.5
+    "deep01": 0.9,
+    "back01": 0.4
+   },
+   {
+    "thing": "Ring head under the surface, in the pool",
+    "material": "Causeway head stone pitted with lichen",
+    "cellM": 0.02,
+    "roughCellM": 0.045,
+    "standM": 0.004,
+    "wide01": 0.76,
+    "jaw01": 0.24,
+    "dome01": 0.6,
+    "brow01": 0.16,
+    "nose01": 0.33,
+    "noseWide01": 0.085,
+    "mouthWide01": 0.26,
+    "mouthTall01": 0.07,
+    "mouth01": 0.26,
+    "earAt01": 0.86,
+    "ear01": 0.14,
+    "pitM": 0.0176,
+    "pitScaleM": 0.022,
+    "streakM": 0.12,
+    "streakLong": 6.0,
+    "moss01": 0.55,
+    "wet01": 0.6,
+    "note": "Take 4: the ring head that stands in the pool at the edge of the ledge (the layout's ruling: 1.3 tall, its ring at its brow on the near side; S10 and T-I show it): a whole head, its face toward the near end (+z), its mouth open, on one worn block from the pool's floor. It is no head of the back wall. Its ring is not built yet (no surface of green bronze in the look). Its eyes are shut like the wall heads'; T-I's are open.",
+    "lips01": 0.09,
+    "chin01": 0.2,
+    "socket01": 0.17,
+    "lid01": 0.085,
+    "wornM": 0.012,
+    "wornScaleM": 0.14,
+    "pitFrom01": 0.25,
+    "faces": [
+     2,
+     1
+    ],
+    "back01": 0.45,
+    "tall01": 0.62,
+    "up01": 1.0,
+    "plinth": {
+     "overM": 0.06,
+     "inset01": [
+      0.12,
+      0.2
+     ],
+     "of": {
+      "edgeM": [
+       0.03,
+       0.05
+      ],
+      "leanM": 0.0,
+      "wearM": 0.02,
+      "chipShare01": 0.6,
+      "brokenShare01": 0.0
+     }
+    }
    }
   ]
  }

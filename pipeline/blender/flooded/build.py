@@ -43,12 +43,16 @@ def taper(sh, pts, radii, sides, mask=OPEN):
     for i in range(len(rings) - 1):
         for k in range(sides): k1 = (k + 1) % sides; sh.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
 
+def outline(u, v, P):
+    """How far inside a head's outline a point of its box's face lies: 1 at its middle, 0 at its edge and beyond. The jaw narrows toward the chin."""
+    jaw = P['wide01'] - P['jaw01'] * (clamp((-v - 0.1) / 0.85) ** 1.3)
+    return max(0.0, 1.0 - (u / jaw) ** 2 - (v / 0.95) ** 2)
+
 def relief(u, v, P):
     """A carved head as a relief on a wall: how far it stands out at a point of its box's face, as a share of the box's depth,
     how open its skin lies there (the look's blue mask), and whether the point belongs to the head at all.
     u: across, -1 to 1; v: up, -1 to 1. A bald head: brow, closed eyes in their hollows, a broad nose, cheeks, lips, the mouth, the chin, the ears."""
-    a = abs(u); jaw = P['wide01'] - P['jaw01'] * (clamp((-v - 0.1) / 0.85) ** 1.3)
-    e = max(0.0, 1.0 - (u / jaw) ** 2 - (v / 0.95) ** 2); on = clamp(e * 8.0)
+    a = abs(u); e = outline(u, v, P); on = clamp(e * 8.0)
     d = P['dome01'] * math.sqrt(e)
     brow = P['brow01'] * bell(v - 0.24, 0.07) * (1.0 - 0.35 * bell(u, 0.1)) * bell(max(0.0, a - 0.5), 0.12)
     socket = bell(a - 0.31, 0.16) * bell(v - 0.11, 0.085); lid = P['lid01'] * bell(a - 0.31, 0.11) * bell(v - 0.10, 0.04)
@@ -103,14 +107,18 @@ def things():
         s = solids[K['thing']]; lo, hi = box_of(s)
         if K.get('lies') == 'side':   # a fallen head on its side: its face looks along the floor, across its box's short way, its crown along the long way
             ax = 2 if s['size'][0] >= s['size'][2] else 0; av = 2 - ax; au = 1; sgn = K.get('faceSign', 1.0); base = lo[ax] if sgn > 0 else hi[ax]
+        elif K.get('faces'):   # a head that stands free in the room: `faces` names the way its face looks, as an axis (0: x, 2: z) and a sign
+            ax = K['faces'][0]; sgn = float(K['faces'][1]); au, av = 2 - ax, 1; base = lo[ax] if sgn > 0 else hi[ax]
         elif K.get('lies'):   # a fallen head on the pool's floor: it lies on its back along its box's long way and stands up out of the floor
             ax, sgn, base = 1, 1.0, lo[1]; av = 0 if s['size'][0] >= s['size'][2] else 2; au = 2 - av
         else:               # a head on a wall: it stands out of the wall's face, its crown up
             wall = solids[K['against']]; ax = min((0, 2), key=lambda a: s['size'][a]); au, av = 2 - ax, 1
             sgn = -1.0 if wall['centre'][ax] > s['centre'][ax] else 1.0; base = hi[ax] if sgn < 0 else lo[ax]
-        D = s['size'][ax] * K.get('deep01', 1.0); W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
+        D = s['size'][ax] * K.get('deep01', 1.0); back = K.get('back01', 0.0) * D; base += sgn * back; D -= back   # `back01`: that share of the depth is the back of the head, a plain dome behind the face's own plane
+        W2, H2 = s['size'][au] / 2, s['size'][av] / 2 * K.get('tall01', 1.0); crown = K.get('crownSign', 1.0)
+        cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
-        sh = shape(part(s), slug(K['material'])); V, UV, M = [], [], []
+        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []
         at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
         F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
         rim = {k for q in F for k in q if not IN[k]}
@@ -125,16 +133,45 @@ def things():
                         else: t1 = tm
                     u, v = u * t1, v * t1
                 d, open01, inside = relief(u, v, K)
-                p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = s['centre'][av] + crown * v * H2
+                p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = cv + crown * v * H2
                 field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
                 worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
                 p[ax] = base + sgn * (0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)))
                 run = max(0.0, noise.noise(Vector((p[au] / K['streakM'], p[av] / (K['streakM'] * K['streakLong']), off + 7.0))))   # green runs down the face, as S09 shows them
-                V.append(tuple(p)); UV.append((p[au], p[av]))
+                V.append(tuple(p)); UV.append((p[au], p[av])); AT.append((u, v, k in rim))
                 M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - open01)), K['wet01'], open01))
         if F:   # wound so that it looks out of the wall
             a, b, c = (V[k] for k in F[0][:3]); nrm = cross(tuple(b[i] - a[i] for i in range(3)), tuple(c[i] - a[i] for i in range(3)))
             if nrm[ax] * sgn < 0: F = [q[::-1] for q in F]
+        if F and back > 0:   # the back of the head: the same cells, drawn back from the face's plane as a dome, wound the other way; the two meet along the outline
+            n0 = len(V)
+            for k in range(n0):
+                u, v, on_rim = AT[k]; p = list(V[k]); e = outline(u, v, K)
+                worn = K['wornM'] * noise.noise(Vector((p[au] / K['wornScaleM'], p[av] / K['wornScaleM'], off + 11.0)))
+                p[ax] = base - sgn * (0.0 if on_rim or e <= 0 else min(back * 0.99, max(0.0, back * e ** K.get('backRound', 0.4) + worn)))
+                V.append(tuple(p)); UV.append((p[au] + 2 * W2, p[av])); M.append((clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
+            F = F + [[k + n0 for k in q[::-1]] for q in F]
+        B = K.get('plinth')
+        if B and av == 1:   # what a standing head stands on: one worn block from the floor up to under its chin, drawn in from the box's sides
+            blo, bhi = list(lo), list(hi); bhi[1] = cv - H2 + B['overM']
+            for a, share in ((au, B['inset01'][0]), (ax, B['inset01'][1])): blo[a] += share * s['size'][a]; bhi[a] -= share * s['size'][a]
+            block(sh, blo, bhi, rng, seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **B['of']})
+        R = K.get('wraps')
+        if R and F:   # roots that wrap the head: strands that come up from the floor at one side of its box, cross over the face and go down at the other
+            rs = shape(part(s), slug(R['material'])); n = R['roughSides'] if rough else R['sides']; m = R['roughCuts'] if rough else R['cuts']; made = 0
+            def height(u, v):
+                d, _, inside = relief(u, v, K); return min(D * 0.99, max(K['standM'], d * D)) if inside else 0.0
+            for c in range(R['count']):
+                v0 = -0.85 + 1.7 * (c + rng.uniform(0.2, 0.8)) / R['count']; slant = rng.uniform(-1, 1) * R['slant01']; ph = rng.uniform(0, 2 * math.pi); way = 1 if c % 2 == 0 else -1
+                r0 = rng.uniform(*R['thickM']); pts, radii = [], []
+                for i in range(m + 1):
+                    f = i / m; r = r0 + (R['tipM'] - r0) * f; u = way * (-1.0 + 2.0 * f); v = clamp(v0 + slant * u + R['wave01'] * math.sin(ph + 5.0 * f), -1.0, 1.0)
+                    h = max(height(u, v), height(u - 0.06, v), height(u + 0.06, v))   # the strand rides on the highest stone under its width
+                    q = [0.0, 0.0, 0.0]; q[au] = clamp(s['centre'][au] + u * W2, lo[au] + r, hi[au] - r); q[av] = clamp(cv + crown * v * H2, lo[av] + r, hi[av] - r)
+                    q[ax] = base + sgn * min(D - r, h + r * R['lift01'])
+                    pts.append(tuple(q)); radii.append(r)
+                taper(rs, pts, radii, n); made += 1
+            facts.setdefault('wraps', []).append({'thing': K['thing'], 'strands': made, 'sides': n})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
         facts.setdefault('heads', []).append({'thing': K['thing'], 'cells': [nu, nv], 'faces': len(F)})
