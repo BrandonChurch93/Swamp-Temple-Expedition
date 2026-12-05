@@ -1,6 +1,58 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:55 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:36 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:36 PM MT: point 7 (the pose once a tick, one stepped take, the pass's standing shared); S01's own camera beside S01; the escape's two at the glance (note n2550)
+
+- Branch `agent/creatures`. Offered, GREEN: head `d12285d2ee2783fbfab8303e726cbabce6698529` (main `a909f836` in it). Over `ff959719` (green at 4:53 PM MT) it holds one commit of code, `c7de849c`: point 7.
+- THE FOUR, alone on that head, MEASURED 5:09:46 to 5:35:59 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.79s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2135 passed | 1 expected fail | 2 skipped (2138)"; "Duration  1512.29s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-d12285d2/`.
+
+### Point 7: what was mended, and what each takes after
+
+- THE POSE. `src/creatures/spider/system.ts` made the spider's pose twice at every tick: once itself and once more inside `spiderShapes`. It now makes it once, and only at a tick that needs it: where a cue or an act is sent from the body's place, where a blade swings, or where a light is held up. `spiderShapes` (`src/creatures/reach.ts`) takes the made pose as a last argument; left out, it makes it as before (the performer's code calls it so). The pose is the answer of a pure function of the slot, the tick and the world, so no tick moves.
+- NO TICK OF THE TAKE MOVES, MEASURED: `npm run perform -- --take whole` on `ff959719` and again with the mend gives the same file, byte for byte (19,325,664 bytes, sha256 `be4ec5d0…`).
+- ONE STEPPED TAKE. `tests/creatures/whole-take.ts` plays the performer's whole take once and hands each tick to every watcher. The two tests that each played it for themselves are now parts of one file that vitest runs, `tests/creatures/whole-take.test.ts`: `alligator-gives-way-take.part.ts` (8 tests) and `spider-falls-aside.part.ts` (11 tests), renamed by `git mv`; every test and every broken copy in them stands word for word. Broken once: with the take not played both parts fail (with no tick handed to the watchers 15 of the 19 tests fail, in both parts).
+- THE PASS'S LISTS. `tests/creatures/alligator-gives-way.test.ts` plays no take of the performer: it drives its own lists from the pass's set-back, and most begin by standing there for their own count of ticks. That standing is now one stepped take for each world, shared by its lists (`stood`). No check is lost and one is added: the shared standing is the state and the watch of a walker stepped alone from the preset, as text, in two worlds; its broken copy, a standing one tick short, is another.
+- WHAT EACH TAKES, MEASURED in the whole run of `npm test` (my four on `ff959719` against my four on this head; seconds):
+
+| file | before | after |
+|---|---|---|
+| `alligator-gives-way.test.ts` | 387.1 | 192.4 |
+| `alligator-gives-way-take.test.ts` | 392.6 | in `whole-take.test.ts` |
+| `spider-falls-aside.test.ts` | 208.6 | in `whole-take.test.ts` |
+| `whole-take.test.ts` | | 357.5 |
+| the three together | 988.3 | 549.8 |
+| the whole `npm test` | 1872.25 | 1512.29 |
+
+- For tools_builder's tables: the two names `alligator-gives-way-take.test.ts` and `spider-falls-aside.test.ts` are gone from the list of files; `whole-take.test.ts` stands for both.
+- NOT DONE: walk_builder's `each(name, state)` of `rideLists` and `flightLists` (note n2510, point 4) is not in my tree's `src/walk/boats.ts` yet; the take's part still plays the escape's lists itself.
+
+### Point 3: the still from S01's own camera, beside S01
+
+- `npm run still -- --scene world --view landing.test --tier film` on `ff959719` (the view's own state: the preset `start`, tick 600; 2720 x 1530, 16 samples; sha256 `050d0f18…`). The pair, unmarked: `alligator-at-the-landing-take-2-S01-camera-tick-600-film-beside-S01.jpg`.
+- Seen: dark water over the left third with one small dark mark low at the far left, the animal's head; no V behind it; grey stand-ins for the trunks, a pale stand-in dock with its posts, the lantern and the machete in their places.
+- Where it differs from S01, the three largest gaps of mine (STATED): no wake is seen (S01 has a long bright V up the channel; the moving mark is handed, heading and speed, and nothing of it shows at this distance); the mark lies about 8% of the width left of the picture's place and a little lower (point 2, asked); the animal reads as a dark dot with no back, ridge or light on it.
+- Next: the back's ridge and the head's shape over the water at this distance (note n2590, point 2); the V wake is look_builder's to draw from the moving mark.
+
+### Point 4: the escape's two, beside picture 14
+
+- The key `creatures.alligator.build.escapeRestUpM` 0.04 (on `ff959719`, green at 4:53 PM MT). The still: the performer's whole take at his glance, tick 38,120, film tier, 1280 x 720 (sha256 `da001dcd…`). The pair, unmarked: `alligators-higher-float-at-the-escape-take-1-tick-38120-film-beside-S14.jpg`.
+- Seen: from the boat, past a grey stand-in block, one animal afloat mid-frame: the rows of its back's plates and the tail's crest stand over dark amber water as a pale ridged shape; its head lies behind the block.
+- The three largest gaps (STATED): the head, where the three specks stood, is hidden in this frame, so the mend is MEASURED by code and not shown (1,663 of 13,614 points over the water, was 180); the plates read pale and bright where picture 14 has dark low shapes with lit eyes; the view is not picture 14's (the glance looks down and aside, the second animal is out of the frame).
+- Next: a still at this tick from a clear side; the plates' tone in the body's next take; the eyes with look_builder.
+
+### Open, and slips
+
+- Point 2, RULED (b) by the lead's note n2590 (5:14 PM MT): the gap at the arrival stays the layout's. Its measure, MEASURED by code: at tick 600 the animal's nose lies at [-3.07, 56.30], 4.0% across and 49.7% down in S01's frame, where the picture has its mark at about 12% across and 46% down, the place [-2.88, 53.99] on the water: 8.0% of the width to the left, 3.7% of the height lower, 2.3 m on the water. Next by that note: at S01's distance the back's ridge and the head's shape over the water.
+- Next, by note n2590, in its order: the test of the escape's marks as a third part of `whole-take.test.ts`; the spider's body take 2 (bake `e915965d`) laid; a still of the escape's animal from a clear side and its plates' tone; then the ridge at the landing.
+- The escape's two and their wake marks: MEASURED by walk_builder (its mail of 5:06 PM MT, a probe over the performer's whole take): both hand a mark at each of the 180 ticks of their making off (38,034 to 38,213) and none before or after. No test of mine holds it yet. The lead's note n2590, point 3, names the test mine: it comes as a third part of `whole-take.test.ts`.
+- `config/showcase.json`, the note of `creatures.spider.build.fallAsideM`, names `tests/creatures/spider-falls-aside.test.ts`; the test is now `spider-falls-aside.part.ts` under `whole-take.test.ts`. The note's words are not changed (the config is changed only where a note of the lead names the key): named here for the lead.
+- Slip 86: after a cut at about 5:05 PM MT I started a run of the performer's take, wrote text and viewed the escape's pair before the reread; no commit, push or mail in it. Reread done at 5:07 PM MT. Said in the mail of 5:10 PM MT.
 
 ## 4:55 PM MT: the front's take laid; the escape's two float higher at their rests; the open point of S01 measured; S01's own camera (note n2550)
 
