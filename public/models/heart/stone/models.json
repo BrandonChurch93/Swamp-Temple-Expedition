@@ -286,7 +286,7 @@
    ],
    "triangles": 6232,
    "bytes": 298540,
-   "sha256": "f07c0af40ecc37c6954aaaf692d5bb1e312cfa8248b4cc262c7dfbd34083e502"
+   "sha256": "3b8c7889e235955278204e38683f3a7df447d1d5e39b144c1e2b85ad5b80744b"
   },
   {
    "part": "heart.passage-wall-right",
@@ -296,7 +296,7 @@
    ],
    "triangles": 6176,
    "bytes": 294624,
-   "sha256": "f869deb2027e2e7e3eb72b2f94b4e2f8606bd96f44237e6777ca0f3dbb3d2f1c"
+   "sha256": "55e8bd35fa6b52e9e6d980759e861f6ea0cbe480ee2ae61960870d73f3fabdca"
   },
   {
    "part": "heart.pier-with-roots-near-right",
