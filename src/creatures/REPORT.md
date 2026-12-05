@@ -1,6 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:09 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:36 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 2:36 AM MT, Dec 5: the four green on `45b183b9` (the spider's fur take 7, the tone a point, the thinner file)
+
+The four ran alone on `45b183b95ae6e5e21b97721f725fccb3a97ca7c4`, 2:08:49 to 2:35:08 AM MT, 2,558 MB free before. MEASURED:
+
+- `npx tsc --noEmit -p .`: exit 0, no output.
+- `npm run build`: exit 0.
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1518.94s".
+- `npm run determinism`: exit 0; PASS; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+
+The performer's whole take does not move: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, MEASURED by the whole-take test in that run. Named at 2:35 AM MT to the lead and to tools_builder as a second head for a laying, beside `d695d957` (the fur's take 3, green, untouched); which of the two is laid is the lead's call. The four have not run on the head that holds this entry's text, nor on the merge of main `976fe023` under it (main moved by `kit/PROGRESS.md` and `kit/CLOCK.json` alone).
+
+Open, as entry 23 has it: a key of the config for the thinner file and its tiers, or the record as it stands (asked of the lead); the laid file's frame time at the film tier and a rough still through the files by tier (UNKNOWN as this is written); the file without its tangents as a cheaper way, named and not taken; the legs' shape and the place of S08's still (the lead's).
 
 ## 2:09 AM MT, Dec 5: two reds of the head with the spider's fur take 7, their causes and the head that follows; slip 99
 
