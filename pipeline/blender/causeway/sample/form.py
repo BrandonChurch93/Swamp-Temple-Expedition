@@ -86,6 +86,14 @@ class Grid:
         self.ax = [(lo[i] + vox * np.arange(self.n[i])).astype(np.float32) for i in range(3)]
         self.F = np.full(self.n, 1.0e3, np.float32)
 
+    def scaled(self, share):
+        """The same field, every length by one share: the same carving at another size (a fallen head that is smaller than a standing one)."""
+        self.vox = self.vox * float(share)
+        self.lo = self.lo * float(share)
+        self.ax = [(a * np.float32(share)).astype(np.float32) for a in self.ax]
+        self.F = (self.F * np.float32(share)).astype(np.float32)
+        return self
+
     def box(self, lo, hi):
         sl = []
         for i in range(3):
@@ -206,7 +214,16 @@ def face_planes(N, H, x, z, upto=None):
         # the eye leans: its upper lid lies back under the brow, its lower lid forward toward the cheek
         lean = N("lidLeanM") * np.clip((z - ez) / lo_[1], -1.0, 1.0)
         eye = mix(ball, fold, a2, e) + lean
+        if "eyeSlit" in N.n:  # the lids meet in a cut line across the ball, bowed down toward its ends: how deep, how wide, how far it bows, in metres
+            sl_ = N("eyeSlit")
+            zs = ez - sl_[2] * ((ax - ex) / li_[0]) ** 2
+            eye = eye - sl_[0] * np.exp(-((z - zs) / sl_[1]) ** 2) * sstep(-a2 / e)
+        if "eyeSinkM" in N.n:  # the whole eye lies deeper in its hollow, so that the brow stands over it
+            eye = eye - N("eyeSinkM")
         rel = mix(eye, rel, a1, e)
+        if "lidLine" in N.n:  # a cut line round the lids, where they meet the hollow: how deep, how wide, in metres
+            ll = N("lidLine")
+            rel = rel - ll[0] * np.exp(-(a1 / ll[1]) ** 2)
         # the inner corner lies deep
         cp = N("eyeCornerPit")
         qc = ((ax - (ex - lo_[0] * cp[0])) / cp[1]) ** 2 + ((z - (ez + cp[2])) / cp[1]) ** 2

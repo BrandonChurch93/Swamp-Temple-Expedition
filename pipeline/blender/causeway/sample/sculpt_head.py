@@ -174,6 +174,17 @@ def stand_ins(N, foot):
         bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
 
 
+def build_at(N, size, vox, upto=None, seed=0):
+    """The head's field at its own size. A fallen head whose data names its share of a standing head (lyingShare, written by
+    variants.py) is the same carving at another size: every number of the shape that is in metres was set for the standing
+    head, so the field is built at the standing head's size, with the cell as much larger, and brought to the head's own
+    size whole, every length by that share. The count of cells is the same as a build at the head's own size."""
+    share = N.j.get("lyingShare")
+    if not share or share == 1:
+        return form.build(N, size, vox, upto=upto, seed=seed)
+    return form.build(N, tuple(v / share for v in size), vox / share, upto=upto, seed=seed).scaled(share)
+
+
 def mesh_from_field(g, name):
     grid = vdb.FloatGrid(background=1.0e3)
     grid.copyFromArray(g.F)
@@ -340,7 +351,7 @@ def main():
             floors = json.load(f)["units"][os.path.basename(os.path.dirname(HERE))]["build"]["kinds"]["floors"]
         g = stone.build(N, (W, H, D), vox, seed=seed, walked=solid["kind"] in floors)  # a floor of the walk is trodden
     else:
-        g = form.build(N, (W, H, D), vox, upto=a.upto, seed=seed)
+        g = build_at(N, (W, H, D), vox, upto=a.upto, seed=seed)
     print("FIELD cells %s in %.1fs" % (g.n, time.time() - t))
     t = time.time()
     ob = mesh_from_field(g, "head")
@@ -367,14 +378,14 @@ def main():
         ob.hide_render = True
         parts, fern_feet, unseen_facts = [lo], [], None
         if a.lying and N.j.get("lyingRoots"):  # a fallen head in a net of roots (the lead's note n2620, point 2): the trunk's knot on its crown and the roots over its stone, as on a standing head; no fern, no lean
-            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
+            gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)
             foot = lying_footing(N, (W, H, D))
             t = time.time()
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
             print("ROOTS %d lines, triangles %d in %.1fs (a fallen head: the roots end at its foot, the break)" % (nroots, len(rt.data.polygons), time.time() - t))
             parts = [lo, rt]
         if not a.lying and not a.plinth and not a.stone:
-            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
+            gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)  # the roots are laid over the coarser field
             foot = footing(a.repo, solid, body_width(a.repo))
             t = time.time()
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine, kept=True, out_dir=a.out, stem=a.name)
@@ -466,7 +477,7 @@ def main():
         if a.roots:
             import bake
             t = time.time()
-            gc = g if not a.fine else form.build(N, (W, H, D), N("voxelM"), seed=seed)
+            gc = g if not a.fine else build_at(N, (W, H, D), N("voxelM"), seed=seed)
             foot = footing(a.repo, solid, body_width(a.repo))
             rt, nroots = bake.roots_object(N, gc, (W, H, D), seed, foot, mesh_from_field, fine=a.fine)
             print("ROOTS %d lines, triangles %d in %.1fs" % (nroots, len(rt.data.polygons), time.time() - t))
