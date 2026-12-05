@@ -737,7 +737,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[] }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -975,11 +975,16 @@ function setDown(p: Performer, thing: string): void {
   const [fx, fz] = facing(p.state.walker.rig.yawDeg);
   const [rx, rz] = facing(p.state.walker.rig.yawDeg - 90);
   const low = p.feet[1] + 0.25;
+  // A thing of two hands goes down as far before his feet as he stops from a thing to reach it
+  // (performer.build.standOffM): there it stands well inside his frame as he sets it down and as he bends for it
+  // again, and he takes it up without a step (the look of the lead's note n2930, point 3 (5): nearer his feet it
+  // lay at the frame's lower edge, further down than a head tilts).
+  const ahead = hands.length > 1 ? p.n.standOffM : 0.42;
   bendFor(p, low);
-  p.gaze = [p.feet[0] + fx * 0.5, low, p.feet[2] + fz * 0.5];
+  p.gaze = [p.feet[0] + fx * Math.max(0.5, ahead), low, p.feet[2] + fz * Math.max(0.5, ahead)];
   hands.forEach((hand, i) => {
     const side = (hand === 'main' ? 1 : -1) * (hands.length > 1 ? 0.16 : 0.1);
-    const at: Vec3 = [p.feet[0] + fx * 0.42 + rx * side, low, p.feet[2] + fz * 0.42 + rz * side];
+    const at: Vec3 = [p.feet[0] + fx * ahead + rx * side, low, p.feet[2] + fz * ahead + rz * side];
     p.reach(hand, at, { slow: 1.5 + 0.2 * i });
     if (i === 0 && hands.length > 1) p.wait(0.12);
   });
@@ -1037,7 +1042,7 @@ function pickUp(p: Performer, thing: string): void {
  * begins it and lets it go at (`Performer.wayLooks.log`): the tests judge his looks aside by it; it is no part of
  * the take. Every number is of performer.build.
  */
-function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void; end: () => void } {
+function looksOnTheWay(p: Performer, to: readonly number[], standM = 0): { look: () => void; end: () => void } {
   const s = p.stream('way');
   const n = p.n;
   const walk = p.world.sources.config.walk;
@@ -1173,26 +1178,38 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
     return best;
   };
   // The thing he carries in both hands, as a thing to look at (the lead's note n2410, point 2): its middle, where it is at each tick; once in the take for each such thing.
-  const onHeld = (id: string, tick: number): (() => Vec3) | null => {
-    if (kept.held.has(id)) return null;
-    // Not before he has carried it for as long as the longest look of a stop and the longest gap between two looks last: he looked at it as he took it up.
-    if (p.holding === null || p.holding.id !== id || (tick - p.holding.from) * p.dt < n.lookSeconds[1] + n.wayLookGapSeconds[1]) return null;
+  // It is due once he has carried it for as long as the longest look of a stop and the longest gap between two looks last, and not before: he looked at it as he took it up.
+  const heldDue = (id: string, tick: number): boolean => !kept.held.has(id) && p.holding !== null && p.holding.id === id && (tick - p.holding.from) * p.dt >= n.lookSeconds[1] + n.wayLookGapSeconds[1];
+  /**
+   * The look at the thing he carries has its own place in time (the lead's note n2930, point 3 (5)): it begins once
+   * it is due, where a look may begin at all, and waits for no turn among the looks at what stands tall, which go
+   * on in their turn as before. As short as a look at his footing; begun only where the leg he walks is long
+   * enough for the whole of it, so that no act at the leg's end cuts it short.
+   */
+  const beginHeld = (id: string, tick: number): void => {
     kept.held.add(id);
-    return () => { const pose = handsOf(p).things[id]?.pose; return pose ? [pose.p[0], pose.p[1], pose.p[2]] : [p.feet[0], p.feet[1], p.feet[2]]; };
+    const at = (): Vec3 => { const pose = handsOf(p).things[id]?.pose; return pose ? [pose.p[0], pose.p[1], pose.p[2]] : [p.feet[0], p.feet[1], p.feet[2]]; };
+    mine = at;
+    p.gaze = at;
+    aside = null;
+    p.paceNow = between(n.wayLookFootingPaceTimes);
+    until = tick + ticksOf(between(n.wayLookFootingSeconds));
+    kept.log.push({ tick, until: -1, kind: 'held' });
   };
   /**
    * Begins the next look in turn that is there, from the kind `kept.turn` on; `second` where he turns to it from a
    * look cut short. While both of his hands carry one thing before his chest (the stone disc) he looks down at
    * nothing beside or below him (the lead's note n2410, point 1): the thing would fill his view, and the look would
-   * show neither the water nor his footing. Then his looks go to what stands tall, and, in the turn of the look at
-   * the water, once to the thing he carries itself, as short as a look at his footing (the same note, point 2).
+   * show neither the water nor his footing. Then his looks in turn go to what stands tall alone; the one look at the
+   * thing he carries itself, as short as a look at his footing (the same note, point 2), has its own time
+   * (`beginHeld`).
    */
   const begin = (h: [number, number], tick: number, seconds: number, second: boolean): void => {
     const held = p.carried();
     for (let i = 0; i < 3 && mine === null; i += 1) {
       const kind = (kept.turn + i) % 3;
-      if (held !== null && kind === 2) continue;
-      const at = kind === 0 ? tall(h) : kind === 1 ? (held !== null ? onHeld(held, tick) : water(h)) : footing();
+      if (held !== null && kind !== 0) continue;
+      const at = kind === 0 ? tall(h) : kind === 1 ? water(h) : footing();
       if (at === null) continue;
       const short = typeof at === 'function';
       mine = at;
@@ -1200,7 +1217,7 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
       aside = typeof at === 'function' ? null : { at, own, from: tick, second };
       p.paceNow = between(short ? n.wayLookFootingPaceTimes : n.wayLookAsidePaceTimes);
       until = tick + ticksOf(short ? between(n.wayLookFootingSeconds) : seconds);
-      kept.log.push({ tick, until: -1, kind: kind === 0 ? 'trunk' : kind === 2 ? 'footing' : held !== null ? 'held' : 'water' });
+      kept.log.push({ tick, until: -1, kind: kind === 0 ? 'trunk' : kind === 2 ? 'footing' : 'water' });
       kept.turn = kind + 1;
     }
   };
@@ -1248,12 +1265,29 @@ function looksOnTheWay(p: Performer, to: readonly number[]): { look: () => void;
     }
     if (tick < next) return;
     // He keeps his look for a carved head that comes beside him, on this leg and far enough before its end, before another look and the least gap after it would be over.
+    // The thing he carries in both hands, once it is due: in its own time, before the looks in turn; and before he
+    // keeps his look for a carved head, where the whole of this look and the least gap after it are over before
+    // that head comes beside him.
+    const held = p.carried();
+    const heldNow = held !== null && heldDue(held, tick) && farTo(to) - standM >= walk.walkSpeedMps * (n.wayLookFootingSeconds[1] + n.wayLookSeconds[0]);
+    if (held !== null && heldNow && (head === null || head.untilM >= walk.walkSpeedMps * (n.wayLookFootingSeconds[1] + n.wayLookGapSeconds[0]))) { beginHeld(held, tick); return; }
     if (head !== null && head.untilM < walk.walkSpeedMps * (n.wayLookSeconds[1] + n.wayLookGapSeconds[0]) && farTo(to) - head.untilM >= walk.walkSpeedMps * (n.lookSeconds[1] + n.wayLookSeconds[0])) return;
+    if (held !== null && heldNow) { beginHeld(held, tick); return; }
     const seconds = between(n.wayLookSeconds);
     if (farTo(to) < walk.walkSpeedMps * (seconds + n.wayLookSeconds[0])) return;
     begin(heading, tick, seconds, false);
     // Where there is nothing to look at now (he carries a thing in both hands and nothing stands tall beside the way), he looks again after the gap between two looks.
-    if (mine === null) next = tick + ticksOf(between(n.wayLookGapSeconds));
+    if (mine === null) {
+      next = tick + ticksOf(between(n.wayLookGapSeconds));
+      // Where the thing he carries comes due before that gap is over, the gap ends at the tick it is due: no look
+      // was begun here, so the least gap since his last look is over already, and the look at the carried thing
+      // waits for no turn (the lead's note n2930, point 3 (5)).
+      if (held !== null && !kept.held.has(held) && p.holding !== null && p.holding.id === held) {
+        let due = Math.max(tick, p.holding.from);
+        while (!heldDue(held, due)) due += 1;
+        if (due > tick) next = Math.min(next, due);
+      }
+    }
   };
   return { look, end };
 }
@@ -1274,7 +1308,7 @@ function alongTo(p: Performer, r: Route, shape: Shape, standM = 0): void {
   r.goal = r.points[last];
   r.next = last + 1;
   // On the way to it he looks at what stands beside the way; near it, at the thing itself.
-  const looks = p.gaze === null ? looksOnTheWay(p, shape.centre) : null;
+  const looks = p.gaze === null ? looksOnTheWay(p, shape.centre, standM) : null;
   p.until(() => { looks?.look(); return !p.walking; }, p.n.comeSeconds);
   looks?.end();
 }
@@ -2185,6 +2219,31 @@ function headAct(c: Ctx, row: ActRow, done: () => boolean): void {
   if (!p.until(done, p.n.headActSeconds)) throw new Missed('he put his head under the water and the table does not have it');
 }
 
+/**
+ * Where the first act of the way after setting a thing down is a cut of a scene's shape, he goes to his stand before that shape first
+ * and sets the thing down there: it lies at his feet while he cuts, and he neither walks back for it nor turns his
+ * back to the way (walk_builder's place 2, note n2610, point 5). Where the next act is no such cut nothing is done.
+ */
+function toCutStand(c: Ctx): void {
+  const { p, r } = c;
+  // The first act ahead that is none of the hands' own (taking the tool up comes between).
+  const then = (c.ahead ?? []).find((a) => !(HAND_VERBS as readonly string[]).includes(a.verb));
+  if (then?.thing === undefined) return;
+  const found = shapesFor(p, then)[0];
+  if (!found) return;
+  const units = p.world.sources.config.units as unknown as Record<string, { build?: { cut?: { verb?: string; thing?: string; reachM?: number } } }>;
+  const near = units[found.unit]?.build?.cut;
+  if (!near || near.verb !== then.verb || near.thing !== then.thing) return;
+  const stand = p.n.curtainStandBackM - (near.reachM ?? 0);
+  alongTo(p, r, found.shape, stand);
+  const first = pointIn(p, found.shape, 0);
+  const off = p.flatTo(first);
+  if (off > stand) {
+    p.walk([[first[0] + ((p.feet[0] - first[0]) / off) * stand, first[2] + ((p.feet[2] - first[2]) / off) * stand]], { share: 0.5 });
+    p.arrive(p.n.comeSeconds);
+  }
+}
+
 /** Plays one act of the route. `done` says whether the table has it. */
 function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boolean): void {
   const { p, r } = c;
@@ -2211,7 +2270,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
   if (act.verb === 'take' && p.state.walker.table.tools[thing] === 'found') { pickUp(p, thing); return; }
   if (act.verb === STOW) { stow(p, thing); return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
-  if (act.verb === HAND_VERBS[2]) { setDown(p, thing); return; }
+  if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) { pickUp(p, thing); return; }
   const found = shapesFor(p, act)[0];
   if (!found) { onward(p, r, done, run); return; }
@@ -2277,6 +2336,7 @@ export function wholeRoute(p: Performer): Told {
       const seen = linger !== undefined && act.thing !== undefined ? shapesFor(p, act)[0]?.shape : undefined;
       const row = rowOf(p, act);
       c.after = after;
+      c.ahead = acts.slice(n + 1);
       // First the look from where the picture of the place was taken, where the way has such a point in the area he is in.
       viewFirst(p, c.r);
       // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the

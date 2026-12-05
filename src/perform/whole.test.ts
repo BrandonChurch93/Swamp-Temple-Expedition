@@ -30,7 +30,7 @@ import { buildOf } from './numbers.ts';
 import { clearOf } from './performer.ts';
 import { skinRowsOf, worldOf } from './perform-node.ts';
 import { perform, type Performed } from './take.ts';
-import { asideSpanFaults, carryFaults, carryWatch, framed, headLookFaults, headLooks, inFrame, passFaults, passWatch, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
+import { asideSpanFaults, carryFaults, carryWatch, downFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch } from './view.ts';
 import { middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -1459,10 +1459,62 @@ describe('the first whole take', () => {
     }
     const faults = carryFaults(world, watch, (his as Performed['performer'] | null)?.wayLooks?.log ?? []);
     console.info(`the whole take, broken: ${faults.join('; ')}`);
-    expect(faults.some((line) => line.includes('he looks down at the water from tick'))).toBe(true);
-    expect(faults.some((line) => line.includes('he looks down at his footing from tick'))).toBe(true);
+    // A look down while he carries it is named, at the water or at his footing, whichever his turns bring on this stretch (the look at the carried thing has its own time since the lead's note n2930, point 3 (5), and the turns fall otherwise).
+    expect(faults.some((line) => line.includes('he looks down at the water from tick') || line.includes('he looks down at his footing from tick'))).toBe(true);
     expect(faults.some((line) => line.includes('his record has 0 looks on the way at'))).toBe(true);
   }, NO_CLOCK);
+
+  it('sets the thing both of his hands carry down at his stand before what he cuts, and takes it up there again (walk_builder\'s place 2; the lead\'s note n2930, point 3 (5)): from the tick it is out of his hands to the tick both hold it again, with a step of the table between, his feet go no further than walk.stepLengthM from where they stood, and it lies no further from his feet than that step and performer.build.armReachM', () => {
+    for (const one of carry.downs) console.info(`the whole take: \`${one.thing}\` out of his hands from tick ${one.from} (in \`${carry.states.filter((state) => state.tick <= one.from).pop()?.at}\`), ${one.to < 0 ? 'not taken up again' : `in both hands again at tick ${one.to} (in \`${carry.states.filter((state) => state.tick <= one.to).pop()?.at}\`)`}: his feet go ${one.wentM.toFixed(2)} m from where they stood at the most, and it lies ${one.layM.toFixed(2)} m from his feet at the most.`);
+    expect(downFaults(world, carry)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks on to his stand after he set the thing down, by performer.build.curtainStandBackM more, is named for his feet and for where it lies; and one who never sets it down about a step of the table is named', () => {
+    const on = { ...carry, downs: carry.downs.map((one) => ({ ...one, wentM: one.wentM + n.curtainStandBackM, layM: one.layM + n.curtainStandBackM })) };
+    const faults = downFaults(world, on);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('further than a step ('))).toBe(true);
+    expect(faults.some((line) => line.includes('further than a step and an arm\'s reach'))).toBe(true);
+    expect(downFaults(world, { ...carry, downs: [] })).toEqual(['at no place does he set down the thing both of his hands carry, have the table step on, and take it up again']);
+  });
+
+  it('has the thing he set down at his stand well inside his frame as he takes it up again (the lead\'s note n2930, point 3 (5), its look): at the tick his hands take it, its grip stands in his frame no nearer the edge than a quarter of the way from the middle', () => {
+    for (const one of carry.downs.filter((d) => d.to >= 0)) for (const s of view.pickUps.filter((s) => s.what === one.thing && s.tick > one.from && s.tick <= one.to)) console.info(`the whole take: \`${s.what}\`, set down at tick ${one.from}, taken up again at tick ${s.tick}: its grip in his frame at x ${s.framed.x.toFixed(2)}, y ${s.framed.y.toFixed(2)} (1 is the edge).`);
+    expect(retakeFaults(view.pickUps, carry)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): one who takes the thing up from right before his feet, its grip at the lower edge of his frame as the take before this test had it (y -0.98), is named at each place; and one who takes up again no thing he set down is named', () => {
+    const low = view.pickUps.map((s) => ({ ...s, framed: { ...s.framed, y: -0.98 } }));
+    const faults = retakeFaults(low, carry);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.length).toBe(carry.downs.filter((d) => d.to >= 0).length);
+    expect(faults.every((line) => line.includes('nearer the edge than a quarter'))).toBe(true);
+    expect(retakeFaults(view.pickUps, { ...carry, downs: [] })).toEqual(['he takes up again no thing that both of his hands set down']);
+  });
+
+  it('looks at the thing he carries in its own time (the lead\'s note n2930, point 3 (5)): the look begins no sooner than he has carried it for the longest look of a stop and the longest gap between two looks, no look in turn at what stands tall is begun between the tick it is due and the tick it begins, and it is let go no later than the shortest look beside the way before his hands let the thing go', () => {
+    const log = run.performer.wayLooks?.log ?? [];
+    const dt = world.tickSeconds;
+    for (const one of log.filter((look) => look.kind === 'held')) {
+      const span = carry.spans.find((s) => s.from <= one.tick && one.tick <= s.to);
+      console.info(`the whole take: the look at the thing he carries, ticks ${one.tick} to ${one.until}: begun ${(((one.tick - (span?.from ?? one.tick))) * dt).toFixed(2)} s after both hands took it up (due at ${(n.lookSeconds[1] + n.wayLookGapSeconds[1]).toFixed(2)} s), let go ${(((span?.to ?? one.until) - one.until) * dt).toFixed(2)} s before his hands let it go.`);
+    }
+    expect(log.some((look) => look.kind === 'held')).toBe(true);
+    expect(heldTimeFaults(world, carry, log)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of his record, not a second performance): a look at the carried thing that waits for its turn until the last ticks before he sets the thing down is named for the turn it waited for and for its end at the brink of the setting down, and its face is not in the middle of his view for long enough; one begun as he takes it up is named too soon', () => {
+    const log = run.performer.wayLooks?.log ?? [];
+    const dt = world.tickSeconds;
+    const late = log.map((one) => { if (one.kind !== 'held') return one; const to = carry.spans.find((s) => s.from <= one.tick && one.tick <= s.to)?.to ?? one.until; return { ...one, tick: to - 4, until: to }; });
+    const soon = log.map((one) => { if (one.kind !== 'held') return one; const span = carry.spans.find((s) => s.from <= one.tick && one.tick <= s.to); return { ...one, tick: (span?.from ?? one.tick) + 1, until: (span?.from ?? one.tick) + 1 + (one.until - one.tick) }; });
+    const faults = [...heldTimeFaults(world, carry, late), ...carryFaults(world, carry, late)];
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('is let go') && line.includes('before his hands let the thing go'))).toBe(true);
+    expect(faults.some((line) => line.includes('it waited for a turn'))).toBe(true);
+    expect(faults.some((line) => line.includes('has the middle of his view on its face for'))).toBe(true);
+    expect(heldTimeFaults(world, carry, soon).some((line) => line.includes('sooner than it is due'))).toBe(true);
+  });
 
   it('looks into the pool with his head under the water, and not long (the lead\'s note n2440, point 2, faults 1, 2, 4 and 5): his eyes are under for 12 s at most; each second shows a sunken thing; the furthest sunken thing stands in the middle third of his view before his hand closes; his head turns no faster than 103.5 degrees a second; and through the pull the ring stands within the middle third of his view, where it lay and where the scene has it', () => {
     for (const line of poolSeconds(world, pool)) console.info(`the whole take, under the water: ${line}.`);
