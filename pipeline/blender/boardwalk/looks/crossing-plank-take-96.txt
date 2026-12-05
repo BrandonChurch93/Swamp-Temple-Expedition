@@ -15,4 +15,12 @@ The mend (script commit 505badd1067866c2871cd555af60c28256348220, not run when t
 `crossing.planksWithDeckTop` names the board; `sunken_plank` then gives its top the moss and the wet of a deck board's top (deck.topSkin:
 moss in the seams, at the ends and in patches). Its sides and its underside keep what they had. No solid moves.
 
-The run's numbers and what is seen beside the crossing's approved picture follow in this file when the take has run.
+The run (4:49 to 4:52 PM MT, Dec 5, 2026; the bake ended with 0), MEASURED by code on the laid file: 216 triangles and 14,028 bytes as
+before; on the wood the points' red (moss) has a mean of 0.21 (least 0, most 1), green (wet) 0.95 (least 0.6), blue (open) 0.73; on the torn
+end's surface red stays 0. Laid on agent/scenes-near-logrun as 2c74edb8 (the four have not run on that head).
+
+Seen in the walker's view at the film tier beside the crossing's approved picture, unmarked
+(crossing-walkers-view-S03-and-take-96-plank-with-moss-film.jpg): hardly a change to the eye; the plank still reads as a pale board lying on
+the water. In the picture the plank is a pale board too, mottled green and seen through rippled water, with pale roots beside it. So the
+board's paleness is not the gap; the gaps are the water (ours a flat mirror with no ripples and no sight into it near the walker), the pale
+roots (ours hardly seen), and the plank's lie (ours flat on the surface, the picture's dips under it).
