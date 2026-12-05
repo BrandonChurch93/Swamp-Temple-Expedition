@@ -40,6 +40,12 @@ export const headTable = table as unknown as {
    */
   fallen?: Record<string, { tiers: Record<string, HeadRecord> }>;
   /**
+   * The fallen heads of the unit before the causeway on the route (the lead's note n2940, Dec 5, 2026, point 6; the
+   * bake's data, `fallenBefore`): the same form, their files in this folder; `fallenBeforeHead` lays each over its
+   * own box in that unit's area.
+   */
+  fallenBefore?: Record<string, { tiers: Record<string, HeadRecord> }>;
+  /**
    * The plinths of the causeway's heads (the same note, point 3): the things of the layout an upright head stands
    * on. Each file holds courses of cut stone inside the layout's box, the stone alone; `plinth` sets it at the box's foot.
    */
@@ -192,10 +198,11 @@ export function turnedBy(q: Quat, v: Vec3): Vec3 {
  * (counted outward of the walker's way in the data; `outXM`, signed in the world's x) and along z (`outZM`); and `fallenTurnDeg`,
  * how far the dressed head is turned about the upright beyond the layout's turn of its thing (`turnDeg`); and `fallenFaceUpDeg`, how far it is first turned about its own long line so that its face looks up (`rollDeg`). No point and no solid of the layout moves: the box stays what the walk reads.
  */
-export function fallenPose(outward: number): { tiltDeg: number; riseM: number; outXM: number; outZM: number; turnDeg: number; rollDeg: number } {
+export function fallenPose(outward: number, own?: Record<string, unknown>): { tiltDeg: number; riseM: number; outXM: number; outZM: number; turnDeg: number; rollDeg: number } {
   const numbers = headData.numbers as unknown as Record<string, { v: unknown } | undefined>;
   const of = (name: string): number => {
-    const v = (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
+    // `own`: the numbers of a head that has its own in the place of the ones a side (the data's `fallenBefore`)
+    const v = own !== undefined ? own[name] : (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
     return typeof v === 'number' && Number.isFinite(v) ? v : fail(`the bake's data file has no number ${name} for a fallen head on that side.`);
   };
   // a standing head's size laid over the middle of its box reaches into the far head's box and its plinth's: the dressed shape stands off the box's middle, by the data's `fallenOutM` along x and `fallenAlongM` along z (the lead's note n2620, point 1); the box does not move
@@ -212,28 +219,71 @@ export function fallenPose(outward: number): { tiltDeg: number; riseM: number; o
  * stands over the middle of the layout's box, raised by the data's rise (`fallenPose`). The pose never scales it.
  */
 export function fallenHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
-  const area = areaOf(sources, UNIT);
+  return laid(sources, UNIT, name, (t) => fallenHeadRecord(sources, name, t), tier);
+}
+
+/** A fallen head of a unit laid over its box of the layout, as `fallenHead` says; `own`: its own numbers in the place of the ones a side. */
+function laid(sources: WalkSources, unit: string, name: string, record: (tier?: string) => HeadRecord, tier?: string, own?: Record<string, unknown>): BuiltModel {
+  const area = areaOf(sources, unit);
   const solid = solidOf(area, name);
   // the head's own height, upright as its file holds it: a fallen head is a standing head's size, larger than its box (the lead's note n2620)
-  const long = fallenHeadRecord(sources, name, tier).lying?.tall;
+  const long = record(tier).lying?.tall;
   if (long === undefined) return fail(`the record of the fallen head "${solid.name}" does not say how tall the head is.`);
-  if (area.path.length === 0) return fail(`the area of the unit ${UNIT} has no path.`);
+  if (area.path.length === 0) return fail(`the area of the unit ${unit} has no path.`);
   const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
   const outward = solid.centre[0] < way ? -1 : 1;
-  const { tiltDeg, riseM, outXM, outZM, turnDeg, rollDeg } = fallenPose(outward);
+  const { tiltDeg, riseM, outXM, outZM, turnDeg, rollDeg } = fallenPose(outward, own);
   const over = (-outward * (Math.PI / 2 - (tiltDeg * Math.PI) / 180)) / 2;
   const lie: Quat = [0, 0, Math.sin(over), Math.cos(over)];
   const q = turnsOf(turnAboutY((solid.turn_y_deg ?? 0) + turnDeg), turnsOf(lie, turnAboutY(rollDeg)));
   const half = turnedBy(q, [0, long / 2, 0]);
   return {
     is: 'model',
-    part: partOf(UNIT, solid.name),
-    unit: UNIT,
+    part: partOf(unit, solid.name),
+    unit,
     standIn: false,
-    file: fallenHeadRecord(sources, name, tier).file,
-    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((t) => [t, fallenHeadRecord(sources, name, t).file])) } : {}),
+    file: record(tier).file,
+    ...(tier === undefined ? { files: Object.fromEntries(tierNames(sources).map((t) => [t, record(t).file])) } : {}),
     pose: { p: [solid.centre[0] + outXM - half[0], solid.centre[1] + riseM - half[1], solid.centre[2] + outZM - half[2]], q },
   };
+}
+
+/**
+ * The unit before the causeway on the route: the one named before it among the config's units. Its fallen head
+ * is built from the causeway's fallen-head form (the lead's note n2940, Dec 5, 2026, point 6).
+ */
+export function unitBefore(sources: WalkSources): string {
+  const names = Object.keys(sources.config.units as Record<string, unknown>);
+  const at = names.indexOf(UNIT);
+  return at > 0 ? names[at - 1] : fail(`the config names no unit before ${UNIT}.`);
+}
+
+/** The fallen heads of the unit before the causeway that have a built form: the things of the layout the table names under `fallenBefore`, in the table's order. */
+export function fallenBeforeSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, unitBefore(sources));
+  return Object.keys(headTable.fallenBefore ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of the file drawn for such a head at a tier; left out, the heaviest tier's. */
+export function fallenBeforeRecord(sources: WalkSources, name: string, tier: string = fullTier(sources)): HeadRecord {
+  if (!tierNames(sources).includes(tier)) return fail(`"${tier}" is not a tier of the config.`);
+  return headTable.fallenBefore?.[name]?.tiers[tier] ?? fail(`the table of the made models has no record of the fallen head "${name}" of the unit before for the tier "${tier}".`);
+}
+
+/**
+ * A fallen head of the unit before the causeway as a thing to draw: a part of that unit, laid over its own box
+ * there as `fallenHead` lays the causeway's, by the data's `fallenBefore` in the place of the numbers a side.
+ * That unit's drawing hands it in, in the place of the part's stand-in.
+ */
+export function fallenBeforeHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  const own = (headData.numbers as unknown as Record<string, { v: Record<string, unknown> } | undefined>).fallenBefore?.v;
+  if (own === undefined) return fail("the bake's data file has no fallenBefore.");
+  return laid(sources, unitBefore(sources), name, (t) => fallenBeforeRecord(sources, name, t), tier, own);
+}
+
+/** Every thing of the unit before the causeway that this folder has built: its fallen heads. */
+export function builtBefore(sources: WalkSources, tier?: string): BuiltModel[] {
+  return fallenBeforeSolids(sources).map((solid) => fallenBeforeHead(sources, solid.name, tier));
 }
 
 /** The plinths that have a built form: the things of the layout the table names under `plinths`, in the table's order. */
@@ -302,6 +352,8 @@ function recordOfPart(sources: WalkSources, part: string, tier: string): HeadRec
   const other = otherHeadSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
   const lies = fallenHeadSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
   if (lies) return fallenHeadRecord(sources, lies.name, tier);
+  const before = fallenBeforeSolids(sources).find((solid) => partOf(unitBefore(sources), solid.name) === part);
+  if (before) return fallenBeforeRecord(sources, before.name, tier);
   const bears = plinthSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
   if (bears) return plinthRecord(sources, bears.name, tier);
   const paves = stoneSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);

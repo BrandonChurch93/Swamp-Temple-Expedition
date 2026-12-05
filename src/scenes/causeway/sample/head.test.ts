@@ -511,8 +511,8 @@ describe('the sample causeway head: a file for each tier', () => {
       const b = new Uint8Array(readFileSync(join(ROOT, file)));
       return { bytes: b, sha256: sha(b) };
     };
-    // the files of the other heads, the plinths, the fallen heads and the stone floors and walls of the table (./others.test.ts, ./plinth.test.ts, ./fallen.test.ts and ./stone.test.ts hold their sheets): their rows stand beside the sample head's
-    const ofOthers = [...new Set([...Object.values(headTable.others ?? {}), ...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => last(r.file))))];
+    // the files of the other heads, the plinths, the fallen heads, the fallen head of the unit before and the stone floors and walls of the table (./others.test.ts, ./plinth.test.ts, ./fallen.test.ts, ./before.test.ts and ./stone.test.ts hold their sheets): their rows stand beside the sample head's
+    const ofOthers = [...new Set([...Object.values(headTable.others ?? {}), ...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.fallenBefore ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => last(r.file))))];
     const faults = (table: SheetTable = whole, reader = read): string[] => sheetFaults(table, TIERS, stone, ending, limits.hostedFileMaxMb, reader, ofOthers);
     const fresh = (): SheetTable => JSON.parse(JSON.stringify(headTable)) as SheetTable;
     const rowsOfTable = (table: SheetTable) => table.mapsByFile as Record<string, Record<string, { height: string; sizePx: number }>>;

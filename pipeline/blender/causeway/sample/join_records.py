@@ -21,10 +21,13 @@ others = {}  # the other heads (the lead's note n2500 of Dec 4, 2026, point 2), 
 stones = {}  # the stone floors and walls (sculpt_head.py --stone), by their names in the layout: a record a tier, each the stone alone
 plinths = {}  # the plinths the heads stand on (sculpt_head.py --plinth), by their names in the layout: a record a tier, each the stone alone
 fallen = {}  # the fallen heads, by their names in the layout: a record a tier, each the stone alone
+before = {}  # the fallen heads of the unit before this one on the route (variants.py, before), by their names in the layout: a record a tier
+with open(os.path.join(ROOT, "world", "layout.json")) as f:
+    here = [s["name"] for a in json.load(f)["areas"] if a.get("unit") == unit for s in a["solids"]]  # the things of this unit's own area
 for path in sys.argv[1:]:
     with open(path) as f:
         r = json.load(f)
-    into = tiers if r["layoutSolid"] == sample else (fallen if r.get("lying") else plinths if r.get("plinth") else stones if r.get("stone") else others).setdefault(r["layoutSolid"], {})
+    into = tiers if r["layoutSolid"] == sample else ((fallen if r["layoutSolid"] in here else before) if r.get("lying") else plinths if r.get("plinth") else stones if r.get("stone") else others).setdefault(r["layoutSolid"], {})
     if r["tier"] in into:
         raise SystemExit("two records of " + r["layoutSolid"] + " for the tier " + r["tier"])
     with open(os.path.join(ROOT, r["file"]), "rb") as f:
@@ -40,12 +43,12 @@ for path in sys.argv[1:]:
 missing = [t for t in names if t not in tiers]
 if missing:
     raise SystemExit("no record for: " + ", ".join(missing))
-for name, made in list(others.items()) + list(fallen.items()) + list(plinths.items()) + list(stones.items()):  # a tier another head has no file for draws the file of the next lighter tier that has one (the far heads may be lighter files)
+for name, made in list(others.items()) + list(fallen.items()) + list(before.items()) + list(plinths.items()) + list(stones.items()):  # a tier another head has no file for draws the file of the next lighter tier that has one (the far heads may be lighter files)
     if heavy[-1] not in made:
         raise SystemExit("no record of " + name + " for the lightest tier, " + heavy[-1])
     for i in range(len(heavy) - 2, -1, -1):
         made.setdefault(heavy[i], made[heavy[i + 1]])
-every = list(tiers.values()) + [r for made in list(others.values()) + list(fallen.values()) + list(plinths.values()) + list(stones.values()) for r in {id(x): x for x in made.values()}.values()]
+every = list(tiers.values()) + [r for made in list(others.values()) + list(fallen.values()) + list(before.values()) + list(plinths.values()) + list(stones.values()) for r in {id(x): x for x in made.values()}.values()]
 table = {
     "what": "The table of the made models of the sample causeway head: a record for each tier of the config, each written by the bake (sculpt_head.py --export --record --tier) and joined by join_records.py. It lies beside the files it names. Read by code by src/scenes/" + unit + "/sample/ and its test.",
     "maps": {},
@@ -63,6 +66,9 @@ if others:
 if fallen:
     table["fallen"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in fallen.items()}
     table["fallenNote"] = "The fallen heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is the stone of a variant of the sample head, upright in its file (the record's lying: its height, width and depth in metres); the scene lays it on its side inside its box of the layout. No roots and no ferns yet. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
+if before:
+    table["fallenBefore"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in before.items()}
+    table["fallenBeforeNote"] = "The fallen heads of the unit before this one on the route that have a built form (the data's fallenBefore; the lead's note n2940 of Dec 5, 2026, point 6), by their names in world/layout.json: for each, the record of the file drawn at each tier of the config, as under fallen. The files lie in this unit's folder, whose bake makes them; the scene lays each over its own box in that unit's area (src/scenes/" + unit + "/sample/head.ts, fallenBeforeHead)."
 if plinths:
     table["plinths"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in plinths.items()}
     table["plinthsNote"] = "The plinths of the unit's heads that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is courses of cut stone inside the layout's own box of the plinth (the record's plinth: its width, height and depth in metres), the stone alone, by plinth.py on the bake branch; the scene sets it at that box's foot. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."

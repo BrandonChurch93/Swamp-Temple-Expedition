@@ -133,7 +133,7 @@ describe('the other heads of the causeway: their files', () => {
       const b = new Uint8Array(readFileSync(join(ROOT, file)));
       return { bytes: b, sha256: sha(b) };
     };
-    const all = [...Object.values(headTable.tiers).map((r) => last(r.file)), ...made.map((m) => last(m.record.file)), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => last(r.file)))];
+    const all = [...Object.values(headTable.tiers).map((r) => last(r.file)), ...made.map((m) => last(m.record.file)), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.fallenBefore ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => last(r.file)))];
     for (const name of names) {
       const mine = TIERS.map((t) => last(others[name].tiers[t].file));
       const table = (): SheetTable => JSON.parse(JSON.stringify({ maps: headTable.maps, mapsByFile: headTable.mapsByFile, tiers: others[name].tiers })) as SheetTable;
