@@ -705,6 +705,11 @@
   "hide": {
     "note": "The hide's tone and its wet, written into the file (the lead, Dec 3, 2026, 4:52 PM MT, point 4; the name agreed with look_builder the same day, 4:57 PM MT). TONE: one number a point in an attribute of its own (attribute), which the look multiplies onto the sheet's colour: 1 is the sheet as it is, under 1 darker, over 1 lighter. After the sheet (T-F): near black on the back, paler bands on flank and tail, pale under the jaw. By how high a point lies in the body's own section at its place along the length (0 the underside, 1 the top): from darkFrom01 up to darkTo01 the tone falls to darkest01; from paleTo01 down to paleFrom01 it rises by up to paleLift01, in so many bands along the body from bandsFrom01 of the length to the tail's tip, a band's gap keeping bandLow01 of the rise; before bandsFrom01 (the head and the throat) the rise is whole. A kind named in byKind has one tone on all its points; a kind named in dryKinds is never wet. WET: the green of the look's masks (masks: the colour attribute's name in Blender, written as COLOR_0; red no moss, blue open): patches of wetMost01 where a field of three waves over the skin (waves: turns a metre along, across and up, and a shift, each) stands over wetFrom01, eased in up to wetTo01. The builder's starting numbers, by eye beside the sheet.",
     "attribute": "_TONE",
+    "eye": {
+      "attribute": "_EYE",
+      "on": ["ball", "pupil"],
+      "note": "The lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 5 (the eyes with look_builder), and look_builder's mails of 5:47 and 5:54 PM MT: one float a point, 1 on the ball of an eye and its slit, 0 elsewhere, as _COAT marks the spider's coat. The look reads it for the eye's answer to the carried light; a file without it has no eye shine."
+    },
     "masks": "Color",
     "tint": {
       "attribute": "_TINT",
@@ -769,8 +774,9 @@
       "shift": 2.1,
       "mottle01": 0.55,
       "plate01": 0.3,
-      "keelLift01": 1.1,
-      "padLift01": 0.35,
+      "keelLift01": 0.2,
+      "padLift01": 0.1,
+      "liftNote": "The lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 5: the plates' tone, dark low shapes as picture 14 has them. keelLift01 0.2 (was 1.1) and padLift01 0.1 (was 0.35): at the escape's glance the ridges stood pale against the dark water. The builder's starting numbers, by the pair beside picture 14.",
       "note": "The lead's note of Dec 3, 2026, 11:00 PM MT, point 3 (e): the back is not one dark grey. Three things lift and lower the tone on it: slow patches (the hide's waves, scale times as fine, shifted by shift), up to mottle01 of the tone to each side, most where the hide is darkest; each plate's own tone, up to plate01 to each side, the same at every run; and a plate's ridge, worn paler than its foot by keelLift01 (its slab by padLift01 of that). The builder's starting numbers, by the pair beside T-F; how they read in the page is the look's."
     },
     "wetMost01": 0.8,

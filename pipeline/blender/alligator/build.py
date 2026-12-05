@@ -945,12 +945,16 @@ def make_objects(sh, bones):
     masks = me.color_attributes.new(HIDE['masks'], 'FLOAT_COLOR', 'POINT')
     # The tint, one number a point, in an attribute of its own (hide.tint), as the look reads it: only where the table has it.
     tint = me.attributes.new(HIDE['tint']['attribute'], 'FLOAT', 'POINT') if HIDE.get('tint') else None
+    # The eye, one number a point, in an attribute of its own (hide.eye): 1 on the ball of an eye and its slit, 0 elsewhere, for the look's light on the eyes.
+    eye = me.attributes.new(HIDE['eye']['attribute'], 'FLOAT', 'POINT') if HIDE.get('eye') else None
     # Each is fetched again by its name once all are made: a handle taken before a later one was made no longer holds.
     tone, masks = me.attributes[HIDE['attribute']], me.color_attributes[HIDE['masks']]
     if tint: tint = me.attributes[HIDE['tint']['attribute']]
+    if eye: eye = me.attributes[HIDE['eye']['attribute']]
     for i, (p, tag) in enumerate(zip(sh.v, sh.t)):
         tone.data[i].value = tone_of(p, tag) * (1 + sh.l[i])
         if tint: tint.data[i].value = tint_of(p, tag)
+        if eye: eye.data[i].value = 1.0 if tag in HIDE['eye']['on'] else 0.0
         masks.data[i].color = (fleck_of(p, tag), 0.0 if tag in HIDE['dryKinds'] else wet_of(p), 1.0, 1.0)
     me.color_attributes.active_color = masks; me.color_attributes.render_color_index = 0
     skin_ob = bpy.data.objects.new(UNIT, me)
@@ -1016,6 +1020,9 @@ def file_hide(file):
                 acc, v = numbers(prim['attributes'][HIDE['tint']['attribute']])
                 row['tint'] = {'type': acc['type'], 'component': acc['componentType'], 'count': acc['count'], 'least': min(x[0] for x in v), 'most': max(x[0] for x in v),
                                'over0': sum(1 for x in v if x[0] > 0), 'overHalf': sum(1 for x in v if x[0] > 0.5)}
+            if HIDE.get('eye') and HIDE['eye']['attribute'] in prim['attributes']:
+                acc, v = numbers(prim['attributes'][HIDE['eye']['attribute']])
+                row['eye'] = {'type': acc['type'], 'count': acc['count'], 'on': sum(1 for x in v if x[0] > 0.5)}
             if MASKS_IN_FILE in prim['attributes']:
                 acc, v = numbers(prim['attributes'][MASKS_IN_FILE])
                 row['masks'] = {'type': acc['type'], 'component': acc['componentType'], 'normalized': bool(acc.get('normalized')), 'count': acc['count'],
