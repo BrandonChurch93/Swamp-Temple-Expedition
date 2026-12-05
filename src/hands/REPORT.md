@@ -1,3 +1,66 @@
+# The hands: report for the lead's notes n2750 and n2770
+
+Written 12:20 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol has its sixth form, the disc's four lugs stand lower and worn, and the reaching hand turns to the grip ahead of its way, behind its key, off as the head stands. The whole take is the same after each. The four ran alone on `8c15fe69` and are red by `tests/scenes/hands-on-desk.test.ts` alone, the test that waits on the engine's desktop reach; with the engine's 0.9 that test is green.
+
+## Branch and commits
+
+- `agent/hands` `8c15fe69f8af6af8af15ccdeb8110a3d7efc1074`: the four alone, 11:50:53 PM, Dec 4, to 12:19:38 AM, Dec 5, MT: RED by `tests/scenes/hands-on-desk.test.ts` alone ("can be done from a desktop"). The build ended with 0; 197 files, 196 passed; 2,139 tests passed, 1 failed, 1 expected fail, 2 skipped; 1665.54 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `tsc` 0. That one test alone at 12:20 AM MT with `engine.desktopHandFarM` set to 0.9 in the tree (not committed, put back after it): green, 6.95 s.
+- It holds, over `33f348cc` (the head for the laying beside the engine's `2c4b93e4`, by n2770; its four of 10:46 PM MT, Dec 4, red by `tests/scenes/hands-on-desk.test.ts` alone, green with the engine's 0.9): `864a1d59` (the report before), `39c39f74` and `489d1303` (the idol's sixth form and its second view), `f44cc36c` (the disc's lugs lower and worn), `5ec78dc0` (the reach's turn), and a merge of main `8bbf79a0` (the kit's texts alone).
+- `agent/hands-bake` `08c6ecc06a59f048a6794f2bf4b02b88e7844640`: the numbers of `idol` and `disc` in `pipeline/blender/hands/tools.json`.
+- `33f348cc` is not changed, and `tests/scenes/hands-on-desk.test.ts` is not changed (n2770).
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole`, after the idol's sixth form, after the lower lugs, and after the reach's turn with the key on and with the key off: 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte each time.
+- After the idol's second view (`489d1303`): STATED no move, since its box and `src/hands/things.json` are unchanged; the take measured after it, on the reach's turn, is the same.
+
+## The idol's sixth form
+
+- `public/models/hands/idol.glb`: 6,876 triangles, 389,352 bytes, 0.249 m wide, 0.295 m high, 0.243 m deep. The head stands at the top, narrower than the shoulders, with two low lumps for ears; the arm is one broad slope to the knee; the knees are drawn up and the shins stand.
+- Gaps beside T-D: tan against mottled green jade (the look's row is not on main); the limbs are blocks with seams and a cuff at the forearm against one carved mass; no wear, no roots, the face flat against a jaw line.
+- The idol's solid in `world/layout.json` is a cube of 0.3 m and `src/hands/built.test.ts` holds the built file to more than three quarters of it on each axis: the figure cannot be slimmer than 0.225 m in depth inside what stands.
+
+## The disc's lugs
+
+- `public/models/hands/disc.glb`: 49,916 triangles, 2,134,360 bytes. The four lugs stand lower on the face at the rim, their ends softer.
+- Gaps beside T-C: no pitting, cracks or moss (the look's row `disc-stone-pitted-grey` is not on main; the disc keeps the grey wall stone, n2700, point 1); dark grey-green and orange where it faces him (cause UNKNOWN); from his eyes the frame cuts the disc.
+
+## The reach's turn (trial, behind `hands.build.reachTrial`, false)
+
+- `src/hands/rig.ts`, `reachOf`: the turn's share is 1 - (1 - share)^2 of the way's share, so half of the way there three quarters of the turn is done. No new number. `src/hands/reach.test.ts` holds it.
+- Seen at tick 1320 of the whole take, from his eyes at `landing.dock`, film tier: the palm stands more upright toward the grip than before; the change is small.
+- Gaps: the fingers shut from half to whole in the one tick he closes; at a plain thing the hands go back to the device's place as he closes; in the desktop take at the engine's 0.90 the drawn hands stay 0.218 m and 0.353 m over the disc's top.
+- Into a batch only after the lead's look (n2700, point 2).
+
+## Free disk (n2770)
+
+- 339 MB free at the start and at the end of the four on `8c15fe69` (started before n2810 came). No red of that run came from a full disk, an ended browser or a signal. After it, by n2810, point 5: old build folders and old tests' build copies in six old work trees of mine and the package cache were removed (all made again by a command or a download; no commit and no file of work among them): 2,508 MB free at 12:20 AM MT.
+
+## Looks
+
+- `out/look/` holds the newest look of each of the hands' things only, replaced in place, each under 1 MB: the idol, the carried disc from his eyes and from eyes set up and back, the reach at the landing.
+
+## Broken copies
+
+- B58 in `out/work/hands/broken.log` (not in git): the turn's share set to the way's share: the key-on test of `src/hands/reach.test.ts` red ("expected 0.9797770528876434 to be less than 0.9797760528876419"). Put back, green.
+
+## Open
+
+- The tall wire bail and the hook's form; the cords of the hand and the wrist; the tone; the post's hook from scenes_near_builder's datum (not on main); the disc's pitted stone and the idol's green stone (both wait on the look's rows); the reach's gaps above; the seams of the idol's limbs.
+
+## Slips
+
+- After the cut near 11:42 PM MT, Dec 4, four steps (the turn's assertion, its broken copy, the start of its run, one wait) were taken before the saved notes were read whole; they were read at 11:43 PM MT. The sixth time on Dec 4.
+
 # The hands: report for the lead's notes n2700, n2710, n2730, n2740 and n2750
 
 Written 11:18 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
