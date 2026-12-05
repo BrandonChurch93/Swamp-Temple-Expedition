@@ -109,8 +109,12 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if broke:   # the heart's fluted pier: its uppermost stone is broken off on a slant, lower at one side, rough; what lies above the line `y0` is drawn down between that line and the break
             y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM'])
             if p[1] > y0:
-                u = (c[0] + p[0] - broke['centre'][0]) / broke['half'][0] * broke['toward'][0] + (c[2] + p[2] - broke['centre'][2]) / broke['half'][2] * broke['toward'][1]
-                f = (0.5 + 0.5 * max(-1.0, min(1.0, u))) * (1 - broke['rough01']) + broke['rough01'] * (0.5 + 0.5 * noise.noise(Vector(((c[0] + p[0]) / broke['roughM'], 7.7, (c[2] + p[2]) / broke['roughM']))))
+                gx, gz = c[0] + p[0], c[2] + p[2]
+                if broke.get('cellM'):   # broken by whole blocks: the break is read at the middle of a square of cellM, so that each square of the top stands at one height (an absent key leaves the slant as it was)
+                    gx = broke['centre'][0] + (math.floor((gx - broke['centre'][0]) / broke['cellM']) + 0.5) * broke['cellM']; gz = broke['centre'][2] + (math.floor((gz - broke['centre'][2]) / broke['cellM']) + 0.5) * broke['cellM']
+                u = (gx - broke['centre'][0]) / broke['half'][0] * broke['toward'][0] + (gz - broke['centre'][2]) / broke['half'][2] * broke['toward'][1]
+                f = (0.5 + 0.5 * max(-1.0, min(1.0, u))) * (1 - broke['rough01']) + broke['rough01'] * (0.5 + 0.5 * noise.noise(Vector((gx / broke['roughM'], 7.7, gz / broke['roughM']))))
+                if broke.get('steps'): f = round(f * broke['steps']) / broke['steps']   # and the heights fall in whole steps
                 p[1] = y0 + (p[1] - y0) * (h[1] - min(broke['deepM'], h[1] - y0 - broke['keepM']) * max(0.0, min(1.0, f)) - y0) / (h[1] - y0)
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
