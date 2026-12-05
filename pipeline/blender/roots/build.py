@@ -1452,6 +1452,7 @@ def build_clasp_roots():
         s = solids[K['on']]; c = s['centre']; hx, hy, hz = (v / 2 for v in s['size']); top = c[1] + hy; pav = solids[K['within']]; foot = pav['centre'][1] + pav['size'][1] / 2
         part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); rng = rng_for('claspRoots:' + K['on']); DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
         sides = max(4, round(K['sides'] * TIER.get('treeSides01', 1))); made = 0; longest = 0.0; fingers = 0; rgf = rng_for('claspRoots:' + K['on'] + ':fingers')   # the thin ends draw from a seed of their own
+        SK = K.get('strands'); rgs = rng_for('claspRoots:' + K['on'] + ':strands') if SK else None; strands = 0                                  # take 3: a root parts into strands on its way down, from a seed of their own
         def skin(a): return 1.0 / max(abs(math.cos(a)) / hx, abs(math.sin(a)) / hz)                                    # the pier's face, from its middle line, at an angle
         for _ in range(K['count']):
             r0 = rng.uniform(*K['radiusM']); a0 = rng.uniform(0, 2 * math.pi); turn = rng.choice((-1, 1)) * rng.uniform(*K['turnRadPerM']); sv = rng.uniform(0, 1000); lg = rng.uniform(*K['groundM'])
@@ -1460,7 +1461,8 @@ def build_clasp_roots():
             for i in range(n + 1):
                 t = i / n; y = top - (top - foot) * t; a = a0 + turn * (top - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 2.2)))
                 r = r0 * lerp(K['top01'], 1.0, min(1.0, t * 3)); d = skin(a) + r * K['proud01'] + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
-                pts.append([c[0] + math.cos(a) * d, max(y, foot + r * K['sunk01']) + (r if i == 0 else 0.0), c[2] + math.sin(a) * d]); radii.append(r)
+                if K.get('roundTop') and i == 0: pts.append([c[0] + math.cos(a) * (skin(a) - r * 0.9), top + r * 0.85, c[2] + math.sin(a) * (skin(a) - r * 0.9)]); radii.append(r); d = skin(a) + r * K['proud01'] * 0.45   # take 3: over the top's edge in a round, not a square knee
+                pts.append([c[0] + math.cos(a) * d, max(y, foot + r * K['sunk01']) + (r * (0.55 if K.get('roundTop') else 1.0) if i == 0 else 0.0), c[2] + math.sin(a) * d]); radii.append(r)
             run = 0.0; x, z = pts[-1][0], pts[-1][2]; xf, zf, af = x, z, a                                          # where the root comes to the ground
             while run < lg:
                 run += K['stepM']; phi = a + K['turnRad'] * noise.noise(Vector((sv + 5.5, run / K['turnScaleM'], 1.7))); x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; r = r0 * lerp(1.0, K['tip01'], run / lg)
@@ -1468,6 +1470,21 @@ def build_clasp_roots():
                 pts.append([x, foot + r * K['sunk01'], z]); radii.append(r)
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             tube(sh, pts, radii, sides, K['tileM'], both=True, tone=False); made += 1; longest = max(longest, round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
+            for k in range(rgs.randint(*SK['count']) if SK and r0 >= SK['minRadiusM'] else 0):                       # take 3: strands that leave the root part way down, wind about it and each run out over the floor
+                m = max(2, k + 1); f = rgs.uniform(*SK['from01']); ys = top - (top - foot) * f; svs = rgs.uniform(0, 1000); side = rgs.choice((-1, 1)) * rgs.uniform(0.35, 1.0); r1 = r0 * SK['radius01']; lgs = rgs.uniform(*SK['groundM']); sp, sr = [], []
+                ns = max(3, round((ys - foot) / K['stepM']))
+                for i in range(ns + 1):
+                    y = ys - (ys - foot) * i / ns; am = a0 + turn * (top - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 2.2))); ramp = min(1.0, (ys - y) / SK['partOverM'])
+                    a = am + ramp * SK['spreadM'] * (side + 1.4 * noise.noise(Vector((svs, y / SK['windScaleM'], 3.1)))) / skin(am)
+                    d = skin(a) + r1 * (K['proud01'] + ramp * SK['over01'] * (k % 2)) + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
+                    sp.append([c[0] + math.cos(a) * d, max(y, foot + r1 * K['sunk01']), c[2] + math.sin(a) * d]); sr.append(r1 * lerp(0.6, 1.0, ramp))
+                run = 0.0; x, z = sp[-1][0], sp[-1][2]
+                while run < lgs:
+                    run += K['stepM']; phi = a + K['turnRad'] * noise.noise(Vector((svs + 5.5, run / K['turnScaleM'], 1.7))); x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; r = r1 * lerp(1.0, SK['tip01'], run / lgs)
+                    if near_way(x, z, K['offWayM'] + r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM']: break
+                    sp.append([x, foot + r * K['sunk01'], z]); sr.append(r)
+                if every > 1: keep = sorted(set(range(0, len(sp), every)) | {len(sp) - 1}); sp = [sp[i] for i in keep]; sr = [sr[i] for i in keep]
+                tube(sh, sp, sr, sides, K['tileM'], both=True, tone=False); strands += 1
             for _ in range(rgf.randint(*K['fingers']['count']) if 'fingers' in K else 0):                            # take 2: at the pier's foot a root parts into thin ends that spread over the floor
                 F = K['fingers']; phi0 = af + rgf.uniform(-F['spreadRad'], F['spreadRad']); svf = rgf.uniform(0, 1000); lf = rgf.uniform(*F['lengthM']); r1 = r0 * F['radius01']; fx, fz = xf, zf; fp, fr = [[xf, foot + r1 * K['sunk01'], zf]], [r1]; run = 0.0
                 while run < lf:
@@ -1478,6 +1495,7 @@ def build_clasp_roots():
                 if every > 1: keep = sorted(set(range(0, len(fp), every)) | {len(fp) - 1}); fp = [fp[i] for i in keep]; fr = [fr[i] for i in keep]
                 tube(sh, fp, fr, sides, K['tileM'], both=True, tone=False); fingers += 1
         facts[K['on']] = {'roots': made, 'longestM': longest, 'fingers': fingers}
+        if SK: facts[K['on']]['strands'] = strands
     return facts
 
 def build_cut_vines():
