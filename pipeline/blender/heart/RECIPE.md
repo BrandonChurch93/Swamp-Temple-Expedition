@@ -175,3 +175,10 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The number of digits: 2. The three parts of each tangent's direction are rounded to 2 places, a rounded nothing is written as +0; the hand (the fourth number) stays; the file keeps its length.
 - `giant-tree-of-the-heart-trunk.glb` in both sets made again; three bakes gave the same bytes (sha256 `59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df`; the smaller set `6be4502fa9ea19d867d47eab5dfc41d3170f8afa2a030911a607c12dbc5ac44b`); every other file of the set the same bytes as before.
 - The hall's and the gate's shapes name no file yet: their files take the rounding when each is next baked for its own work.
+
+## The trunk's bark, take 12: where the moss lies (Dec 4, 2026, 10:13 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take12Note`): `mossFullToM` 2.5, `mossGoneByM` 4.2, patches of `mossScaleM` 0.55 and `mossFineScaleM` 0.22 between `mossPatchFrom01` 0.36 and `mossPatchTo01` 0.48, `mossHoles01` 0.75 over `mossHolesOverM` 0.5 from the flare's top, `mossHigh01` 0.25 fading at `mossOverM` 7.0, `mossInFurrow01` 0.15; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `204b2ce9`.
+- A tree whose shapes have no `mossFullToM` is made as before: the heart's set with the old shapes and the new script gave the same bytes, 82 of 82 files.
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+- The mask is measured by code from the file, by height over the paving and round the trunk; the numbers stand in the row of `ASSETS.md`.
