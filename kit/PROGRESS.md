@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: mails of perform, far, creatures, hands, near, engine, tools (10:26 to 10:48 PM MT): rule; 15 pictures: give.
+- Open step: mails of eight builders (10:26 to 10:54 PM MT): rule; 18 pictures: give.
 - Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2085,6 +2085,9 @@ none
 - Dec 4, 2026, 10:51 PM MT: `scenes_near_builder` (10:47 PM MT): `7b587ed8` green; new head `bab24098`, vines into a mass of leaves, its four running; one ask: a walker's-eyes row; two pictures wait.
 - Dec 4, 2026, 10:51 PM MT: `engine_builder` (10:47 PM MT): `7872a39a` red by its own test; the mend `2c4b93e4` on `agent/core-state`, its four running to about 11:27 PM; no kept sum moved; no ask.
 - Dec 4, 2026, 10:51 PM MT: `tools_builder` (10:48 PM MT): batch 34's head `442cfb2b` red by one test, in a run where a browser was ended; that file alone next; three asks.
+- Dec 4, 2026, 11:01 PM MT: compaction, the two-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: four mails kept raw, logged, pushed; the listening file decided; side UNKNOWN.
+- Dec 4, 2026, 11:01 PM MT: `creatures_builder` (10:49 PM MT): the escape's two are built, drawn 0.02 m lower, not committed: its key is named by no note; one ask, the same key; two pictures wait.
+- Dec 4, 2026, 11:01 PM MT: `walk_builder` (10:50, 10:54 PM MT): head `52ce15a9` on `agent/walk-rooms` red by one test of 2129; it pushes `2c135bb6`; two asks; one picture waits.
 
 ## From planning (Dec 1, 2026)
 
