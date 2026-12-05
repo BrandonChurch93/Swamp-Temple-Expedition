@@ -1157,17 +1157,17 @@
       "causeway-paving": {
         "note": "Causeway paving: worn grey stone.",
         "colour": [
-          0.26,
-          0.25,
-          0.22
+          0.169,
+          0.1625,
+          0.143
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.26, 0.25, 0.22] -> [0.169, 0.1625, 0.143] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
         "darkColour": [
-          0.06,
-          0.058,
-          0.05
+          0.039,
+          0.0377,
+          0.0325
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
         "roughness01": 0.85,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -1221,17 +1221,17 @@
       "mossy-kerb-stone": {
         "note": "Mossy kerb stone.",
         "colour": [
-          0.25,
-          0.245,
-          0.21
+          0.1625,
+          0.1593,
+          0.1365
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.25, 0.245, 0.21] -> [0.1625, 0.1593, 0.1365] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
         "darkColour": [
-          0.06,
-          0.058,
-          0.05
+          0.039,
+          0.0377,
+          0.0325
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
         "roughness01": 0.88,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
