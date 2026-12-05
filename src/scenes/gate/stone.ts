@@ -12,6 +12,9 @@
 // not handed in, and its thing keeps its stand-in (the lead's note of Dec 3, 2026, 6:45 PM MT, point 2: no row is
 // written before the page draws its part). The stone is the walk's solid and floor as the layout has it
 // (src/scenes/area.ts): no point and no solid moves. Nothing here is judged: his eye judges.
+// With them stands the front's dressing: the roots and the moss over the edges of the tiers, one made file that
+// is no thing of the layout (the table names it under `dressing` too, with its box and what it keeps clear of).
+// No point and no solid moves for it, it carries no state, is never cut and stops nobody; it has no stand-in.
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
@@ -21,8 +24,11 @@ import rows from './parts.json';
 /** One row of the bake's table: a part and its made file. */
 export interface Made { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }
 
-/** The bake's table of the made stone: the unit, and a made file for each thing it laid. A thing in pieces (the vines over the door: one file whole, one cut) is not among them; `./vines.ts` reads its rows. */
-export const bake: { unit: string; parts: Made[]; triangles: number } = { ...table, parts: (table.parts as (Made & { piece?: string })[]).filter((row) => row.piece === undefined) };
+/** One part of the dressing as the bake built it: its id and name, the layout's solid it clings to, the things it keeps clear of, and its box in the layout's frame, in metres. */
+export interface Dressed { part: string; name: string; at: string; clearOf: string[]; min: number[]; max: number[] }
+
+/** The bake's table of the made stone: the unit, a made file for each thing it laid and for each part of the dressing, and where each part of the dressing lies. A thing in pieces (the vines over the door: one file whole, one cut) is not among them; `./vines.ts` reads its rows. */
+export const bake: { unit: string; parts: Made[]; triangles: number; dressing: Dressed[] } = { ...table, parts: (table.parts as (Made & { piece?: string })[]).filter((row) => row.piece === undefined) };
 
 /** The unit's keys of the config that name the made stone: the full set's table, and a smaller set's table by the name of its tier. */
 export type StoneBuild = UnitBuild & { stone: { models: string; files?: Record<string, string> } };

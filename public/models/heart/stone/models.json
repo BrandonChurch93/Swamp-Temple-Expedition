@@ -191,9 +191,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 6462,
-   "bytes": 238024,
-   "sha256": "17b82d9353060d4e770eab14c36a3ad02b255b963f0af37dd9773cb900ff0012"
+   "triangles": 7420,
+   "bytes": 271660,
+   "sha256": "ef4f78aae0e0a10c6ef0fac78a138188f5b66e46faac44d7fd38e83ff735d446"
   },
   {
    "part": "heart.ferns-on-the-paving",
@@ -223,7 +223,7 @@
    ],
    "triangles": 5376,
    "bytes": 197716,
-   "sha256": "33085e6a0f0edb4c1f4ab8e19f54ad2d7de0ac1a17d3fbf056ce888a4d5aea27"
+   "sha256": "05d48e783125a3a5465ad25522316908421e39635485e3d664a78c4a54d13af8"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -231,9 +231,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 33376,
-   "bytes": 1159584,
-   "sha256": "59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df"
+   "triangles": 57120,
+   "bytes": 1969848,
+   "sha256": "0eecdc1c8b658288314aa2d9cd1e6d97ec98f76b123996de7a36c577da7ae1fc"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -242,9 +242,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 39198,
-   "bytes": 1813716,
-   "sha256": "41de6be83ee3711ab2ad06ff26b56f317156a398137faa911e3aee2ce61a24a3"
+   "triangles": 34458,
+   "bytes": 1586360,
+   "sha256": "896a6e0803bdd409ecb8abdd0cbf6d36ffb5698fa01d12f0fc4d62a7e99266aa"
   },
   {
    "part": "heart.passage-landing",
@@ -303,9 +303,9 @@
    "materials": [
     "bark-of-the-heart-tree"
    ],
-   "triangles": 18898,
-   "bytes": 830476,
-   "sha256": "e33579ab10e5c2e0bda79677d9c0fa44dd967ebf2177628dd44a9ec6398b33d8"
+   "triangles": 11664,
+   "bytes": 516192,
+   "sha256": "5ac61ab9ef5ab22240150438bbe34919b6dd290594ad5b1aca49985b87b6b0fb"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 334030,
+ "triangles": 346758,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1326,14 +1326,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5698,
-    -1.0571,
-    -50.0578
+    -2.5127,
+    -1.0185,
+    -49.9622
    ],
    "max": [
-    2.848,
-    3.8596,
-    -45.8093
+    2.8006,
+    3.8334,
+    -45.9499
    ]
   },
   {
@@ -1345,14 +1345,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -5.4195,
-    -0.9991,
-    -51.9556
+    -5.4187,
+    -0.9984,
+    -51.9543
    ],
    "max": [
     5.2506,
     2.3375,
-    -43.6602
+    -43.7088
    ]
   },
   {
@@ -1494,23 +1494,23 @@
   "tree": {
    "sides": 224,
    "flareRings": 13,
-   "trunkRings": 75,
+   "trunkRings": 128,
    "lying": 3,
    "roots": {
-    "thick": 12,
-    "thin": 10,
-    "tried": 31,
-    "longestM": 6.2,
-    "forks": 14,
-    "stout": 7
+    "thick": 7,
+    "thin": 8,
+    "tried": 19,
+    "longestM": 6.22,
+    "forks": 9,
+    "stout": 4
    }
   },
   "wallGrowth": {
    "walls": 11,
    "roots": 33,
    "pads": 638,
-   "longestM": 3.88,
-   "forks": 63
+   "longestM": 4.08,
+   "forks": 35
   },
   "claspRoots": {
    "Pier with roots, near right": {

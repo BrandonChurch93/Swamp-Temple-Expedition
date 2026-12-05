@@ -17,7 +17,7 @@ import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
-import { stoneOf } from './stone.ts';
+import { bake as stoneBake, stoneOf } from './stone.ts';
 import { pieces as vinePieces, vinesOf } from './vines.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
@@ -27,8 +27,8 @@ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, 
 interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
 const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
-/** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts). */
-const wordWaits = new Set(vinePieces.map((row) => row.part));
+/** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), and the front's dressing in the stone's table (./stone.ts). */
+const wordWaits = new Set([...vinePieces.map((row) => row.part), ...stoneBake.dressing.map((d) => d.part)]);
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
 const travel = door.travel as number[];
@@ -107,7 +107,7 @@ describe('the gate', () => {
       expect(row.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), row.id).toEqual([]);
       expect(partsOf.madeBy[row.state], `${row.id}: ${row.state}`).toContain(row.madeOf.by);
       if (files.length && wordWaits.has(row.id)) {
-        // The thing in pieces (the vines over the door): its made files are laid and drawn, and its row's word waits for the lead's look
+        // The thing in pieces (the vines over the door) and the front's dressing (the roots and the moss over the tiers): its made files are laid and drawn, and its row's word waits for the lead's look
         // (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT, point 1): it reads a stand-in, names the files the page draws, and names no script.
         expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);

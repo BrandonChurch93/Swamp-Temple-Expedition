@@ -3,22 +3,26 @@
 // its bytes the table's, its surfaces the look's; every file lies in its own thing's box of world/layout.json,
 // within the share the config lets a block stand proud; the page draws each handed-in file at every state of the
 // route in the place of its thing's grey box and never both; the smaller set names the same things; and a made
-// file whose row of parts.json does not name it is not handed in. Nothing here judges how the stone looks.
+// file whose row of parts.json does not name it is not handed in. The front's dressing (the roots and the moss
+// over the tiers) is no thing of the layout and is held to its own rule: its box is the table's, it stands inside
+// the area, no point of it lies in the box of the door or of the vines over it, and none in the walker's way.
+// Nothing here judges how the stone looks.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
-import { areaOf, partOf } from '../area.ts';
+import { areaOf, partOf, thingOf } from '../area.ts';
 import { ROOT, drawn, sources, stateIn, wayStates } from '../../../tests/scenes/checks.ts';
-import { boundsOf, readGlb } from '../../../tests/scenes/glb.ts';
+import { boundsOf, pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
 import { bake, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
 import { UNIT } from './system.ts';
+import { pieces as vinePieces } from './vines.ts';
 import rows from './parts.json';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[] }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; look: { file: string }; units: Record<string, { build: { stone: { models: string; files: Record<string, string>; proudM: number } } }> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; look: { file: string }; walk: { bodyWidthM: number }; units: Record<string, { build: { stone: { models: string; files: Record<string, string>; proudM: number } } }> }>('config', 'showcase.json');
 const stone = config.units[UNIT].build.stone;
 const surfaces = json<{ surfaces: { byName: Record<string, unknown> } }>(config.look.file).surfaces.byName;
 const solids = areaOf(sources, UNIT).solids as Solid[];
@@ -36,6 +40,31 @@ function boxFaults(row: Made, min: number[], max: number[], proudM: number): str
   // And it fills its box: no side of the box is left bare by more than the same share.
   const short = [0, 1, 2].map((i) => Math.max(min[i] - (solid.centre[i] - solid.size![i] / 2), (solid.centre[i] + solid.size![i] / 2) - max[i]));
   return [...faults, ...short.flatMap((v, i) => (v > proudM ? [`${row.part}: falls ${v} m short of its box on axis ${i}`] : []))];
+}
+
+/** Every point of a file as it stands there. */
+const allPoints = (glb: Glb): number[][] => {
+  const nodes = glb.json.nodes ?? [];
+  const children = new Set(nodes.flatMap((node) => node.children ?? []));
+  return nodes.flatMap((node, i) => (children.has(i) ? [] : pointsOf(glb, node.name ?? '')));
+};
+
+/**
+ * The faults of the dressing's points: a point in the box of a thing it must keep clear of (the door that rolls,
+ * the vines that are cut), or nearer to the walker's way of the layout than half the body's width, seen from above.
+ */
+function dressingFaults(points: number[][], clear: Solid[], way: number[][], bodyWidthM: number): string[] {
+  const inBox = (p: number[], s: Solid): boolean => [0, 1, 2].every((i) => Math.abs(p[i] - s.centre[i]) < s.size![i] / 2);
+  const offWay = (p: number[]): number => Math.min(...way.slice(1).map((b, i) => {
+    const a = way[i];
+    const l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / l2));
+    return Math.hypot(p[0] - (a[0] + t * (b[0] - a[0])), p[2] - (a[2] + t * (b[2] - a[2])));
+  }));
+  return [
+    ...clear.flatMap((s) => (points.some((p) => inBox(p, s)) ? [`a point in the box of ${s.name}`] : [])),
+    ...(points.some((p) => offWay(p) < bodyWidthM / 2) ? ['a point in the walker\'s way'] : []),
+  ];
 }
 
 describe('the made stone of the gate', () => {
@@ -77,17 +106,58 @@ describe('the made stone of the gate', () => {
   it('lays every file in its own thing\'s box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing\'s id is caught', () => {
     const folder = dirname(stone.models);
     expect(stone.proudM).toBeGreaterThan(0);
-    const bounds = new Map(bake.parts.map((row) => [row.part, boundsOf(readGlb(resolve(ROOT, folder, row.file)))]));
-    for (const row of bake.parts) {
+    // The dressing is no thing of the layout and has no box of its own there: it is held by its own test below.
+    const things = bake.parts.filter((row) => !bake.dressing.some((d) => d.part === row.part));
+    expect(things.length).toBe(bake.parts.length - bake.dressing.length);
+    const bounds = new Map(things.map((row) => [row.part, boundsOf(readGlb(resolve(ROOT, folder, row.file)))]));
+    for (const row of things) {
       const b = bounds.get(row.part)!;
       expect(boxFaults(row, b.min, b.max, stone.proudM), row.part).toEqual([]);
     }
     // Red on broken copies: the file a metre to one side; the file under another thing's part id; a part id of no thing.
-    const [a, other] = [bake.parts[0], bake.parts[bake.parts.length - 1]];
+    const [a, other] = [things[0], things[things.length - 1]];
     const b = bounds.get(a.part)!;
     expect(boxFaults(a, b.min.map((v, i) => v + (i === 0 ? 1 : 0)), b.max.map((v, i) => v + (i === 0 ? 1 : 0)), stone.proudM)).not.toEqual([]);
     expect(boxFaults({ ...a, part: other.part }, b.min, b.max, stone.proudM)).not.toEqual([]);
     expect(boxFaults({ ...a, part: `${a.part}-of-no-thing` }, b.min, b.max, stone.proudM)).not.toEqual([]);
+  });
+
+  it('holds the front\'s dressing to its own rule: no thing of the layout, its box the table\'s and inside the area, clear of the door that rolls and of the vines that are cut and off the walker\'s way, drawn with the stone at every state and with no grey box; a point in the door\'s box or on the way is caught', () => {
+    const folder = dirname(stone.models);
+    const area = areaOf(sources, UNIT) as unknown as { bounds: { min: number[]; max: number[] }; path: { p: number[] }[] };
+    const way = area.path.map((q) => q.p);
+    // What moves or is cut at the gate: the round door, and the thing in pieces (the vines over the door).
+    const moved = [thingOf(sources, UNIT, 'door').name, ...solids.filter((solid) => vinePieces.some((row) => row.part === partOf(UNIT, solid.name))).map((solid) => solid.name)];
+    expect(moved.length).toBeGreaterThan(1);
+    expect(bake.dressing.length).toBeGreaterThan(0);
+    const lists = wayStates().map((state) => drawn(UNIT, stateIn(UNIT, state)));
+    for (const d of bake.dressing) {
+      const row = bake.parts.find((r) => r.part === d.part);
+      expect(row, d.part).toBeDefined();
+      expect(solidOfPart(d.part), d.part).toBeUndefined();
+      expect(solids.some((solid) => solid.name === d.at), d.at).toBe(true);
+      const points = allPoints(readGlb(resolve(ROOT, folder, row!.file)));
+      expect(points.length, d.part).toBeGreaterThan(0);
+      [0, 1, 2].forEach((i) => {
+        const [lo, hi] = [Math.min(...points.map((p) => p[i])), Math.max(...points.map((p) => p[i]))];
+        expect(lo, `${d.part} min ${i}`).toBeCloseTo(d.min[i], 3);
+        expect(hi, `${d.part} max ${i}`).toBeCloseTo(d.max[i], 3);
+        expect(lo, `${d.part} min ${i}`).toBeGreaterThanOrEqual(area.bounds.min[i]);
+        expect(hi, `${d.part} max ${i}`).toBeLessThanOrEqual(area.bounds.max[i]);
+      });
+      const clear = d.clearOf.map((name) => solids.find((solid) => solid.name === name));
+      expect(clear.every((solid) => solid !== undefined && solid.size !== undefined), d.part).toBe(true);
+      expect(moved.filter((name) => !d.clearOf.includes(name)), d.part).toEqual([]);
+      expect(dressingFaults(points, clear as Solid[], way, config.walk.bodyWidthM), d.part).toEqual([]);
+      // Red on broken copies: one point more in the middle of a thing it keeps clear of; one point more on the walker's way.
+      expect(dressingFaults([...points, (clear[0] as Solid).centre], clear as Solid[], way, config.walk.bodyWidthM)).not.toEqual([]);
+      expect(dressingFaults([...points, way[way.length - 1]], clear as Solid[], way, config.walk.bodyWidthM)).not.toEqual([]);
+      // Drawn with the stone at every state, where the layout has it, and never as a grey box.
+      for (const list of lists) {
+        expect(modelsOf(list).filter((m) => m.part === d.part).map((m) => m.pose), d.part).toEqual([{ p: [0, 0, 0], q: [0, 0, 0, 1] }]);
+        expect(standInsOf(list).some((t) => t.part === d.part), d.part).toBe(false);
+      }
+    }
   });
 
   it('is drawn at every state of the route: each handed-in file once, under its thing\'s part id, with no pose, and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in', () => {

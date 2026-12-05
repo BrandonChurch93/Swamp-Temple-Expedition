@@ -12,9 +12,9 @@
     "canopy-leaf",
     "hanging-moss"
    ],
-   "triangles": 49791,
-   "bytes": 3474864,
-   "sha256": "ba23f9e5205ccf3a4a64b653fb8064cfdeddd22c2796a6af2cf6fd85476fa4ce"
+   "triangles": 49213,
+   "bytes": 3424260,
+   "sha256": "c1db534fbc3092e3e35f24c6a78f920b163bafce79a5e6eaa39f612eaeb18a61"
   },
   {
    "part": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
@@ -23,9 +23,9 @@
     "bark-of-the-heart-tree",
     "canopy-leaf"
    ],
-   "triangles": 36579,
-   "bytes": 2796756,
-   "sha256": "541b114d4a0cbb3d1c8bec511fafd0ba839002dcd43a54332ebe771470a96af6"
+   "triangles": 35463,
+   "bytes": 2683692,
+   "sha256": "c62d5e67d89675fd8cfd4d26d562da92199018f00754ad50408eb9716a27ea27"
   }
  ],
  "maps": {},
@@ -47,7 +47,7 @@
   "sprays": 124,
   "leafPieces": 11537,
   "twigs": 874,
-  "mossStrands": 110,
+  "mossStrands": 108,
   "built": {
    "lowestM": 10.983431816101074,
    "highestM": 22.0,
@@ -58,7 +58,7 @@
  "boughs": {
   "limbs": 12,
   "sprays": 48,
-  "leafPieces": 9432,
+  "leafPieces": 8874,
   "hangers": 187,
   "lowestM": 1.65,
   "clearM": 1.65
@@ -69,5 +69,86 @@
    "name": "Low boughs of the giant tree, with their leaves",
    "at": "Giant tree of the heart, trunk"
   }
- ]
+ ],
+ "lightGaps": {
+  "openings": [
+   {
+    "through": [
+     4.235,
+     19.458,
+     -43.847
+    ],
+    "acrossM": 0.476
+   },
+   {
+    "through": [
+     4.837,
+     19.311,
+     -44.191
+    ],
+    "acrossM": 0.307
+   },
+   {
+    "through": [
+     5.203,
+     19.141,
+     -43.77
+    ],
+    "acrossM": 0.341
+   },
+   {
+    "through": [
+     5.743,
+     18.98,
+     -43.851
+    ],
+    "acrossM": 0.622
+   },
+   {
+    "through": [
+     6.278,
+     18.842,
+     -44.098
+    ],
+    "acrossM": 0.764
+   },
+   {
+    "through": [
+     6.819,
+     18.693,
+     -44.278
+    ],
+    "acrossM": 0.352
+   },
+   {
+    "through": [
+     6.792,
+     18.57,
+     -43.244
+    ],
+    "acrossM": 0.427
+   },
+   {
+    "through": [
+     6.929,
+     18.448,
+     -42.627
+    ],
+    "acrossM": 0.342
+   }
+  ],
+  "along": [
+   -0.3004,
+   -0.9462,
+   -0.1202
+  ],
+  "clearOf": [
+   "canopy-leaf"
+  ],
+  "leftOut": {
+   "crown": 224,
+   "crown moss": 2,
+   "boughs": 558
+  }
+ }
 }

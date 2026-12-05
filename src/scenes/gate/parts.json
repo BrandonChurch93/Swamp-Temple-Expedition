@@ -337,6 +337,21 @@
       }
     },
     {
+      "id": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
+      "name": "Roots and moss over the tiers of the temple front",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/gate/stone/roots-and-moss-over-the-tiers-of-the-temple-front.glb",
+          "public/models/gate/stone/models.json",
+          "src/scenes/gate/draw.ts",
+          "src/scenes/gate/stone.ts"
+        ]
+      }
+    },
+    {
       "id": "gate.giant-tree-on-the-roof-front-trunk",
       "name": "Giant tree on the roof (front trunk)",
       "method": "The places",

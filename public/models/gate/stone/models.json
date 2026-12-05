@@ -2105,6 +2105,18 @@
    "sha256": "ff27ccde31b0dd628983cd4c5580be33702ff1916dadfbdf6de7519a7620159b"
   },
   {
+   "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
+   "file": "roots-and-moss-over-the-tiers-of-the-temple-front.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "pale-root-bark-of-the-temple-tree",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 35627,
+   "bytes": 1588448,
+   "sha256": "afb8705eff777d7e6e6db58e60c59bea97839aa5cede91a1ab796973d40bb528"
+  },
+  {
    "part": "gate.sill-slabs-under-the-door",
    "file": "sill-slabs-under-the-door.glb",
    "materials": [
@@ -2227,8 +2239,28 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 111318,
- "dressing": [],
+ "triangles": 146945,
+ "dressing": [
+  {
+   "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
+   "name": "Roots and moss over the tiers of the temple front",
+   "at": "Temple front, base tier, left",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -5.5302,
+    -0.0274,
+    -2.7075
+   ],
+   "max": [
+    5.4143,
+    5.6727,
+    1.7963
+   ]
+  }
+ ],
  "stone": {
   "solids": 14,
   "blocks": 264,
@@ -2246,6 +2278,16 @@
     "rings": 50
    }
   ],
+  "wallGrowth": {
+   "walls": 9,
+   "roots": 38,
+   "pads": 397,
+   "longestM": 4.75,
+   "forks": 22,
+   "runOn": 12,
+   "stout": 7,
+   "stoutLongestM": 7.62
+  },
   "cutVines": {
    "strands": 27,
    "leaves": 718,

@@ -175,3 +175,62 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The number of digits: 2. The three parts of each tangent's direction are rounded to 2 places, a rounded nothing is written as +0; the hand (the fourth number) stays; the file keeps its length.
 - `giant-tree-of-the-heart-trunk.glb` in both sets made again; three bakes gave the same bytes (sha256 `59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df`; the smaller set `6be4502fa9ea19d867d47eab5dfc41d3170f8afa2a030911a607c12dbc5ac44b`); every other file of the set the same bytes as before.
 - The hall's and the gate's shapes name no file yet: their files take the rounding when each is next baked for its own work.
+
+## The trunk's bark, take 12: where the moss lies (Dec 4, 2026, 10:13 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take12Note`): `mossFullToM` 2.5, `mossGoneByM` 4.2, patches of `mossScaleM` 0.55 and `mossFineScaleM` 0.22 between `mossPatchFrom01` 0.36 and `mossPatchTo01` 0.48, `mossHoles01` 0.75 over `mossHolesOverM` 0.5 from the flare's top, `mossHigh01` 0.25 fading at `mossOverM` 7.0, `mossInFurrow01` 0.15; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `204b2ce9`.
+- A tree whose shapes have no `mossFullToM` is made as before: the heart's set with the old shapes and the new script gave the same bytes, 82 of 82 files.
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+- The mask is measured by code from the file, by height over the paving and round the trunk; the numbers stand in the row of `ASSETS.md`.
+
+## The tree's roots, take 13: little moss on the roots (Dec 4, 2026, 10:16 PM MT)
+
+- `tree.roots.moss01` 0.3 (was 0.85) in `pipeline/blender/heart/stone-shapes.json` (see `take13Note`), on `agent/scenes-far-bake` at `a5efbbcd`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
+
+## The trunk's bark, take 14: closer rings, furrows that wander, cracks across the plates (Dec 4, 2026, 10:21 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take14Note`): `trunkFineStepM` 0.1 up to `trunkFineToM` 8.0, `barkWander` 4.5, `barkBreakM` 0.55, `barkBreakWideM` 0.12, `barkBreak01` 0.8; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `3d4dbed2`.
+- A tree whose shapes have neither `trunkFineToM` nor `barkBreakM` is made as before (the gate's two trunks: the same bytes by a check bake).
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
+
+## Openings in the tree's leaves for the light (Dec 4, 2026, 10:31 PM MT)
+
+- `lightGaps` in `pipeline/blender/heart/shapes.json` (see its note): the light's line (`from`, `along`, `halfWideM`; look_builder's numbers), `count` [8, 8], `acrossM` [0.3, 0.8], `spreadM` [-1.6, 2.0], `deepM` 0.9; read by `light_gaps` and `in_gap` in `pipeline/blender/heart/build.py`, on `agent/scenes-far-bake` at `66d78bdb`. The openings have a seed of their own; shapes without the key are made as before.
+- Both files of `public/models/heart/` made again; two bakes gave the same bytes; the table names each opening (`lightGaps.openings`: a point it passes through and its width) and how many pieces were left out.
+
+## The fallen slab's ripple rings, take 2 (Dec 4, 2026, 10:35 PM MT)
+
+- The face `^Fallen slab` in `pipeline/blender/heart/stone-shapes.json`: `rings` 5, `pitchM` 0.095, `deepM` 0.045 (see its note), on `agent/scenes-far-bake` at `7b372721`. The script is unchanged.
+- `fallen-slab-carved-with-ripple-rings-near-left.glb` in both sets made again; every other file keeps its bytes.
+
+## The tree's roots, take 15: fewer and thinner cords (Dec 4, 2026, 10:44 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take15Note`): `thick.count` 7, `thick.radiusM` [0.05, 0.1], `thin.count` 8, `stout.count` 4, `stout.radiusM` [0.09, 0.14]; on `agent/scenes-far-bake` at `0eb67e5c`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
+
+## The trunk's bark, take 16, and the tree's foot, take 17 (Dec 4, 2026, 10:58 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take16Note`, `take17Note`): `barkRibs` 18, `barkCut01` 0.17; `flarePower` 1.3, `above01` 0.74, `thinsOverM` 3.2; on `agent/scenes-far-bake` at `b673ab56`.
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
+- The fallen slab's rings, take 3: `groove01` [0.45, 0.85] in the face `^Fallen slab`; read by `groove` in `pipeline/blender/roots/build.py`; `fallen-slab-carved-with-ripple-rings-near-left.glb` made again in both sets.
+
+## The trunk's tangents: 3 places (Dec 4, 2026, 11:06 PM MT)
+
+- `roundTangents.digits` 3 (2 before) in `pipeline/blender/heart/stone-shapes.json`, by the lead's note n2750, point 1; on `agent/scenes-far-bake` at `1b48c33a`.
+- `giant-tree-of-the-heart-trunk.glb` made again in both sets: 1,969,848 bytes before, 1,969,848 after; three bakes gave the same bytes.
+
+## The trunk, take 18 (Dec 4, 2026, 11:30 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take18Note`): `ribsFadeOverM` 4.0, `trunkCut01` 0.2, `highCut01` 0.05, `wander` 1.1, `barkCut01` 0.13, `barkWander` 6.5; on `agent/scenes-far-bake` at `dd577ef1`.
+- `giant-tree-of-the-heart-trunk.glb`, `giant-tree-of-the-heart-root-flare.glb` and `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes; the trunk's tangents rounded to 3 places.
+
+## The tree's roots, take 19 (Dec 4, 2026, 11:34 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take19Note`): `gnarl01` 0.28, `gnarlScaleM` 0.3; on `agent/scenes-far-bake` at `3527c95e`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` made again in both sets; two bakes gave the same bytes.
+
+## The wall's moss and roots, take 5 (Dec 4, 2026, 11:41 PM MT)
+
+- Shapes only (`wallGrowth.roots`, with the `take5Note`): `radiusM` [0.02, 0.055], `windM` 0.45, `fork` count [0, 2], `radius01` 0.5, `driftM` [0.15, 0.6], `lengthM` [0.4, 1.6]; on `agent/scenes-far-bake` at `14a620e1`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 34,458 triangles (the smaller set 12,024); 33 roots, 35 forks, 638 pads, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
