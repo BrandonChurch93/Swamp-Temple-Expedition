@@ -177,13 +177,14 @@ def things():
             t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
         fw, sd = frame_of(ta); tube(bone, [tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3)) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
         facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
+    part_way = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))   # take 5: the cloth runs on past the elbow and the knee
     for side in 'LR':
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
-        tube(cloth, [J['chest'], sh, el], K['sleeveM'], n); pair(el, ha)
+        tube(cloth, [J['chest'], sh, el] + ([part_way(el, ha, K['sleeveLong01'])] if K.get('sleeveLong01') else []), K['sleeveM'], n); pair(el, ha)
         d = way(el, ha); u, w = frame(d)
         for k in range(K['fingers']):
             f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], AREA['floor_y'] + K['fingerM']), tip[2])], K['fingerM'], 4)
-        tube(cloth, [J['pelvis'], hip, kn], K['trouserM'], n); pair(kn, an); limb(an, toe, K['boneM'])
+        tube(cloth, [J['pelvis'], hip, kn] + ([part_way(kn, an, K['trouserLong01'])] if K.get('trouserLong01') else []), K['trouserM'], n); pair(kn, an); limb(an, toe, K['boneM'])
     facts['skeleton'] = {'joints': len(J), 'sides': n}
     return facts
 
