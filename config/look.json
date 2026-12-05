@@ -325,8 +325,8 @@
     "byArea": {
       "note": "The outside's air by place: a row by an area's id in world/layout.json holds where the eyes stand well inside that area's box, and comes in over a stretch of the way (fromEdgeM), a function of the place alone. Where no row holds, the fog's own numbers above stand. sky.byArea has the same areas. Row 1, the landing: S01 shows a golden mist behind the trunks that LOOK, at the boardwalk, has not.",
       "1": {
-        "densityPerM": 0.07,
-        "densityPerMNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The landing's fog density, in place of fog.densityPerM (0.05 there). LOG 7:38 PM MT, Dec 4, 2026: 0.05 -> 0.07. MEASURED at landing.test, tick 600, rough tier, 1280 wide, on a scratch tree with the built landing (agent/scenes-near-logrun 5c92b47a) and the alligator (agent/creatures 4fe48593), never pushed; the top third of the frame, grey of 255: S01 141 (165,142,115); no row 61 (75,62,47); the first numbers 67; these 111 (122,111,98); the left trunks' part S01 117, no row 36, these 86. A trial with skyScatter 0.6 and strength 2.4 gave 125 and washed the near left trunk out; not taken.",
+        "densityPerM": 0.05,
+        "densityPerMNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The landing's fog density, in place of fog.densityPerM (0.05 there). LOG 7:38 PM MT, Dec 4, 2026: 0.05 -> 0.07. MEASURED at landing.test, tick 600, rough tier, 1280 wide, on a scratch tree with the built landing (agent/scenes-near-logrun 5c92b47a) and the alligator (agent/creatures 4fe48593), never pushed; the top third of the frame, grey of 255: S01 141 (165,142,115); no row 61 (75,62,47); the first numbers 67; these 111 (122,111,98); the left trunks' part S01 117, no row 36, these 86. A trial with skyScatter 0.6 and strength 2.4 gave 125 and washed the near left trunk out; not taken. LOG 8:34 PM MT, Dec 4, 2026: 0.07 -> 0.05, the file's own density (the four on e7298731 was red in one test of the drawer's, tests/core/page.test.mjs, the greys of the stand-ins in a session: at the preset start an eye's most frequent darks, near things under 6 m that its wider field sees, stood 2 steps of 255 under the flat view's nearest colour, where the test allows 1; MEASURED by trials of that one test: 0.07 with skyScatter 0.4, 0.2: red; 0.06 with 0.4: green by 10 pixels of rank; 0.05 with 0.4: green, each of the eye's twelve most frequent colours within 1; without the row the same test stands at 1 too. The landing's mist is thinner by this than trial L4 drew it: a gap, named to the lead).",
         "skyScatter": 0.4,
         "skyScatterNote": "The build's starting number, set by the quality team at 7:32 PM MT, Dec 4, 2026 (the key by place of the lead's note n2610 of that day, point (h): LOOK and S01 are not moved together); it is tuned by measuring, and every change is logged. The share of the sky's light the landing's air turns toward the eyes, in place of fog.skyScatter (0.028): the mist behind the trunks is lit. LOG 7:38 PM MT, Dec 4, 2026: 0.07 -> 0.4. MEASURED at landing.test, tick 600, rough tier, 1280 wide, on a scratch tree with the built landing (agent/scenes-near-logrun 5c92b47a) and the alligator (agent/creatures 4fe48593), never pushed; the top third of the frame, grey of 255: S01 141 (165,142,115); no row 61 (75,62,47); the first numbers 67; these 111 (122,111,98); the left trunks' part S01 117, no row 36, these 86. A trial with skyScatter 0.6 and strength 2.4 gave 125 and washed the near left trunk out; not taken.",
         "ambientTint": [
@@ -1157,17 +1157,17 @@
       "causeway-paving": {
         "note": "Causeway paving: worn grey stone.",
         "colour": [
-          0.169,
-          0.1625,
-          0.143
+          0.26,
+          0.25,
+          0.22
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.26, 0.25, 0.22] -> [0.169, 0.1625, 0.143] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.26, 0.25, 0.22] -> [0.169, 0.1625, 0.143] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built. LOG 8:31 PM MT, Dec 4, 2026: [0.169, 0.1625, 0.143] -> [0.26, 0.25, 0.22] (the lead's note n2620, point 3: a row of the risers' own, causeway-riser-stone, takes the dark; the deck stays pale beside S04. Until a file of hero_builder wears the new name the flight is pale again, as before 7:41 PM MT).",
         "darkColour": [
-          0.039,
-          0.0377,
-          0.0325
+          0.06,
+          0.058,
+          0.05
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built. LOG 8:31 PM MT, Dec 4, 2026: [0.039, 0.0377, 0.0325] -> [0.06, 0.058, 0.05] (the lead's note n2620, point 3: a row of the risers' own, causeway-riser-stone, takes the dark; the deck stays pale beside S04. Until a file of hero_builder wears the new name the flight is pale again, as before 7:41 PM MT).",
         "roughness01": 0.85,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -1221,17 +1221,17 @@
       "mossy-kerb-stone": {
         "note": "Mossy kerb stone.",
         "colour": [
-          0.1625,
-          0.1593,
-          0.1365
+          0.25,
+          0.245,
+          0.21
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.25, 0.245, 0.21] -> [0.1625, 0.1593, 0.1365] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 7:41 PM MT, Dec 4, 2026: [0.25, 0.245, 0.21] -> [0.1625, 0.1593, 0.1365] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built. LOG 8:31 PM MT, Dec 4, 2026: [0.1625, 0.1593, 0.1365] -> [0.25, 0.245, 0.21] (the lead's note n2620, point 3: a row of the risers' own, causeway-riser-stone, takes the dark; the deck stays pale beside S04. Until a file of hero_builder wears the new name the flight is pale again, as before 7:41 PM MT).",
         "darkColour": [
-          0.039,
-          0.0377,
-          0.0325
+          0.06,
+          0.058,
+          0.05
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 7:41 PM MT, Dec 4, 2026: [0.06, 0.058, 0.05] -> [0.039, 0.0377, 0.0325] (times 0.65; the lead's note n2610, point 5: the causeway's risers and side walls dark and wet). MEASURED at causeway.test, rough tier, 1280 wide, on a scratch tree with agent/hero 4101aeb2 (the flight, kerbs and side walls as cut stone; never pushed), the median of the frame's lower part, grey of 255, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; these 38 / 30 / 36; a trial at times 0.5 gave 33 / 28 / 31. The deck wears the same row and darkens with the flight; the water running over the risers in S04 is not built. LOG 8:31 PM MT, Dec 4, 2026: [0.039, 0.0377, 0.0325] -> [0.06, 0.058, 0.05] (the lead's note n2620, point 3: a row of the risers' own, causeway-riser-stone, takes the dark; the deck stays pale beside S04. Until a file of hero_builder wears the new name the flight is pale again, as before 7:41 PM MT).",
         "roughness01": 0.88,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -3077,17 +3077,17 @@
       "bark-of-the-heart-tree": {
         "note": "Bark of the heart tree: the giant tree that stands in the heart, its crown through the roof; furrowed grey-brown bark, the same family as the swamp's trunks. A working name, as the heart's file gives it: no surface stood for it until Dec 3, 2026 (found by the test of the tables, named to the lead). Dressed from the swamp trunk's numbers, not from a picture.",
         "colour": [
-          0.2,
-          0.11,
-          0.06
+          0.15,
+          0.135,
+          0.115
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 8:34 PM MT, Dec 4, 2026: [0.2, 0.11, 0.06] -> [0.15, 0.135, 0.115] (the lead's note n2620, point 4, and scenes_far_builder's words of 8:06 PM MT beside S12: the trunk read orange-brown where S12 shows it grey, deeply furrowed, with moss over the lower half; set beside the key S12 by eye and by words, NOT yet drawn on the heart's file at this number).",
         "darkColour": [
-          0.025,
-          0.018,
-          0.012
+          0.026,
+          0.023,
+          0.019
         ],
-        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
+        "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows. LOG 8:34 PM MT, Dec 4, 2026: [0.025, 0.018, 0.012] -> [0.026, 0.023, 0.019] (the lead's note n2620, point 4, and scenes_far_builder's words of 8:06 PM MT beside S12: the trunk read orange-brown where S12 shows it grey, deeply furrowed, with moss over the lower half; set beside the key S12 by eye and by words, NOT yet drawn on the heart's file at this number).",
         "roughness01": 0.9,
         "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
         "grainM": [
@@ -3101,8 +3101,8 @@
         "reliefMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The depth of its relief, in metres.",
         "seamM": 0,
         "seamMNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The width of a plank between two seams, in metres; 0 where it has none.",
-        "moss01": 0.6,
-        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
+        "moss01": 0.75,
+        "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it. LOG 8:34 PM MT, Dec 4, 2026: 0.6 -> 0.75 (the lead's note n2620, point 4, and scenes_far_builder's words of 8:06 PM MT beside S12: the trunk read orange-brown where S12 shows it grey, deeply furrowed, with moss over the lower half; set beside the key S12 by eye and by words, NOT yet drawn on the heart's file at this number).",
         "lichen01": 0.35,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
         "metal01": 0,
@@ -3110,17 +3110,17 @@
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
-          0.7,
-          0.42,
-          0.26
+          0.5,
+          0.46,
+          0.4
         ],
-        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is.",
+        "sheetTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What a maker's colour sheet is multiplied by on this surface, red, green and blue: the sheet gives the pattern, the look gives how light the surface is; 1 leaves the sheet as it is. LOG 8:34 PM MT, Dec 4, 2026: [0.7, 0.42, 0.26] -> [0.5, 0.46, 0.4] (the lead's note n2620, point 4, and scenes_far_builder's words of 8:06 PM MT beside S12: the trunk read orange-brown where S12 shows it grey, deeply furrowed, with moss over the lower half; set beside the key S12 by eye and by words, NOT yet drawn on the heart's file at this number).",
         "through01": 0,
         "through01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the light that falls on the far face of this surface comes through it to the near one: a leaf held against the sun is lit from behind; 0 for everything that is not thin.",
         "carried01": 0,
         "carried01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. 1 where the shape that wears this surface is carried or moves by itself (a hand, a tool, a creature): its grain is laid in the shape's own space and goes with it. 0 where the shape stands still in the world.",
-        "mossMaskTimes": 1,
-        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface.",
+        "mossMaskTimes": 2,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How many times the look's one weight of a model's moss mask (surfaces.mossMask01) counts on this surface. LOG 8:34 PM MT, Dec 4, 2026: 1 -> 2 (the lead's note n2620, point 4, and scenes_far_builder's words of 8:06 PM MT beside S12: the trunk read orange-brown where S12 shows it grey, deeply furrowed, with moss over the lower half; set beside the key S12 by eye and by words, NOT yet drawn on the heart's file at this number).",
         "rim01": 1,
         "rim01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of the look's rim of sunlight (surfaces.rimGain) this surface takes at its edge when it is seen against the sun: 1 for a surface with a fuzz, 0 for one with none.",
         "clear01": 0,
@@ -3649,6 +3649,134 @@
           7.2
         ],
         "secondTintNote": "The build's starting number, set by the quality team at 7:29 PM MT, Dec 4, 2026, before any frame of a built torrent was measured beside S13; it is tuned by measuring, and every change is logged. Where the maker's files mark a point with _TINT 1 the brown turns to the pale grey-white of foam and spray (the colour times these three: about 0.72, 0.64, 0.54); between 0 and 1 it is mixed. So foam at the lip, at the foot and on the crests is the maker's to mark, a point at a time."
+      },
+      "causeway-riser-stone": {
+        "note": "Causeway riser stone: the stone of the risers and side walls of the causeway's flight, dark and wet with water running over it (S04). The name is the build's, given a row of its own by the lead's note n2620, point 3, of Dec 4, 2026, 7:54 PM MT, so that the deck's paving stays pale; hero_builder lays it on the risers and the side walls.",
+        "colour": [
+          0.169,
+          0.1625,
+          0.143
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "darkColour": [
+          0.039,
+          0.0377,
+          0.0325
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.7,
+        "roughness01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, apart from the paving's (0.85 there): wetter stone; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "grainM": [
+          0.6,
+          0.6
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "furrow01": 0.3,
+        "furrow01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.01,
+        "reliefMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.7,
+        "moss01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, apart from the paving's (0.55 there): more moss in the corners of the steps; it is tuned by measuring, and every change is logged. How much moss grows on it.",
+        "lichen01": 0.1,
+        "lichen01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, apart from the paving's (0.4 there): few pale flecks on a dark wet face (the third gap named beside S04 at 7:48 PM MT); it is tuned by measuring, and every change is logged. How much lichen specks it.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, as the causeway's paving had it at that clock (its colours times 0.65 after the frame of take C2 beside S04), before any file wore the name; it is tuned by measuring, and every change is logged."
+      },
+      "idol-stone-mottled-green": {
+        "note": "Idol stone, mottled green: the stone of the idol the walker takes at the heart and carries through the escape. The name is the kit's (kit/02-SUBJECT.md, Materials, Stone), given its row by the lead's note n2620, point 4, of Dec 4, 2026, 7:54 PM MT; hands_builder bakes the idol under it. Mottled by its two colours over a fine grain: patches of a few centimetres.",
+        "colour": [
+          0.13,
+          0.21,
+          0.12
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "darkColour": [
+          0.028,
+          0.055,
+          0.04
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "roughness01": 0.55,
+        "roughness01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "grainM": [
+          0.04,
+          0.04
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "furrow01": 0.1,
+        "furrow01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "reliefM": 0.002,
+        "reliefMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "moss01": 0.1,
+        "moss01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "lichen01": 0.3,
+        "lichen01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "rim01": 0,
+        "rim01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "lichenSizeTimes": 0.25,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 8:31 PM MT, Dec 4, 2026, by the kit's words alone (kit/02-SUBJECT.md, Materials, Stone: \"Idol stone, mottled green\") and by hands_builder's measure of the file (0.25 by 0.30 by 0.29 m, seen from 0.9 m), before any frame of the idol was drawn under it; the kit's own picture of it lies under references/drafts/ and is not a key, so it was not opened; it is tuned by measuring, and every change is logged."
       }
     },
     "mossMask01": 0.5,
