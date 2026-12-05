@@ -1,6 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:13 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:15 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:15 AM MT, Dec 5: the alligator's neck, take 13 (the newest on the bake branch; the state at the limit)
+
+**Take 13** (bake `578a13fb`, on take 12). A short bare neck behind the skull before the first plates (`scutes.from01` 0.24 for take 11's 0.225; 0.255 before it). MEASURED: the head pitched 17.61 degrees, the trunk 7.46; five points of the back's plates 10 mm over the water (take 11: six points, 12 mm). Seen beside T-F (clay): a short bare neck, then plates that rise to the back, with no step right behind the eye; the lip waves; few, uneven teeth; a fuller pouch under the mouth's corner. The three largest gaps of the head: (1) light and wedge-like in front of the eye, where the sheet's snout is deep and nearly even to the nose (a taller snout sank the back in takes 1 to 5: the float's own numbers must move with it; not begun); (2) a pale eye under a brow that stands as a lump, where the sheet has a dark eye under a low ridge; (3) the neck's knobs are the back's plates made small, where the sheet has a few round knobs of their own.
+
+**At the limit of 5:40 AM MT.** Green by its own four alone: `7d52c4b9`, `45b183b9`, `d695d957`. Red: nothing. On the bake branch `578a13fb` holds the head's takes 6 to 13 (take 9 dropped) and the spider's legs, take 2; the head's takes are on no rig. Nothing further is begun.
 
 ## 5:13 AM MT, Dec 5: the alligator's neck and jowl, takes 11 and 12 (the newest on the bake branch at the limit)
 
