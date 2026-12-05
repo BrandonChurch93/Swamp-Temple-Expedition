@@ -593,58 +593,84 @@
    },
    {
     "material": "Causeway head stone pitted with lichen",
-    "cellM": 0.03,
+    "cellM": 0.02,
     "roughCellM": 0.07,
     "standM": 0.004,
     "wide01": 0.8,
     "jaw01": 0.3,
     "dome01": 0.66,
-    "brow01": 0.14,
-    "nose01": 0.24,
+    "brow01": 0.2,
+    "nose01": 0.3,
     "noseWide01": 0.07,
     "mouthWide01": 0.2,
     "mouthTall01": 0.035,
-    "mouth01": 0.12,
+    "mouth01": 0.2,
     "earAt01": 0.86,
-    "ear01": 0.3,
+    "ear01": 0.12,
     "pitM": 0.0176,
     "pitScaleM": 0.022,
     "streakM": 0.12,
     "streakLong": 6.0,
     "moss01": 0.8,
     "wet01": 1.0,
-    "lips01": 0.08,
+    "lips01": 0.11,
     "chin01": 0.16,
     "thing": "Sunken head, toppled, wrapped in roots",
     "lies": "side",
-    "tall01": 0.6,
+    "tall01": 0.7,
     "note": "A fallen head on the pool's floor (the inventory: green algae-covered stone). Take 5 (the lead's note n2930, point 5): on its side, as S10 has it: its face looks along the pool's floor toward the near end (+z), its crown along the box's long way, a whole head with `back01` of its depth behind the face's plane. The roots that wrap it (`wraps`) come up from the floor, over its face and to its upper side.",
-    "socket01": 0.17,
+    "socket01": 0.22,
     "lid01": 0.085,
     "wornM": 0.012,
     "wornScaleM": 0.14,
     "pitFrom01": 0.25,
     "wraps": {
      "material": "Pale root bark of the temple tree",
-     "count": 12,
+     "count": 0,
      "sides": 6,
      "roughSides": 4,
      "cuts": 36,
      "roughCuts": 14,
      "thickM": [
-      0.016,
-      0.03
+      0.02,
+      0.036
      ],
-     "tipM": 0.008,
+     "tipM": 0.01,
      "slant01": 0.5,
-     "wave01": 0.12,
+     "wave01": 0.08,
      "lift01": 0.5,
      "note": "Take 4: the roots that wrap the toppled head (the layout's name; S10 shows them over it): strands that come up from the pool's floor at one side of its box, ride over the face and go down at the other, each thinner toward its end. By eye.",
-     "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave."
+     "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave.",
+     "runs": {
+      "count": 7,
+      "cross": 2,
+      "from01": [
+       0.4,
+       0.9
+      ],
+      "to01": [
+       0.4,
+       0.9
+      ],
+      "crossTo01": [
+       -0.7,
+       -0.25
+      ],
+      "crossThickM": [
+       0.012,
+       0.02
+      ],
+      "hold01": 0.15,
+      "in01": 0.92,
+      "end01": 1.45,
+      "note": "Take 8: S10 has a few roots that come bundled over the crown, run along the head's upper side to its neck, and two that come down across the face. `count` strands from the pool's floor beyond the crown to the floor beyond the chin, inside the head's outline over it (`in01`), `cross` of them thinner and down over the face (`crossTo01`, shares of the face's half width; under 0 is toward the floor). No hoops across (`count` 0). By eye."
+     }
     },
     "faceSign": 1.0,
     "deep01": 0.92,
-    "back01": 0.42
+    "back01": 0.42,
+    "take8Note": "Take 8 (the lead's note n3010, point 5; the working look of take 6 beside S10 showed no face and an even cage of hoops): brow, nose, hollows, mouth and lips deeper, cells of 0.02 m, and the roots run along the head (`wraps.runs`). By eye beside S10. Its crown lies toward -x, as S10 has it (`crownSign` -1), and its ears stand lower (`ear01` 0.12). It is a little longer along its box (`tall01` 0.7; the layout's note has it 1.8 to 2.2 long with its neck).",
+    "crownSign": -1.0
    },
    {
     "material": "Causeway head stone pitted with lichen",
@@ -693,7 +719,7 @@
     "wide01": 0.86,
     "jaw01": 0.1,
     "dome01": 0.6,
-    "brow01": 0.16,
+    "brow01": 0.22,
     "nose01": 0.33,
     "noseWide01": 0.085,
     "mouthWide01": 0.26,
@@ -741,17 +767,24 @@
     },
     "eyes": {
      "tall": 1.25,
-     "wide01": 0.18,
-     "open01": 0.09,
+     "wide01": 0.17,
+     "open01": 0.095,
      "ball01": 0.14,
-     "lid01": 0.13,
+     "lid01": 0.0,
      "ring01": 0.13,
-     "ringAt01": 0.125,
+     "ringAt01": 0.105,
      "ringWide01": 0.03,
      "pupil01": 0.2,
-     "pupilWide01": 0.05,
+     "pupilWide01": 0.045,
      "note": "Take 5 (the lead's note n2930, point 5): the ring head's eyes open, as T-I has them: the ball of the eye between two lids, a ring cut round the pupil and the pupil sunk. Shares of the face's half width and of the box's depth, by eye beside T-I. Its cells are 0.01 m so that the ring and the pupil hold their line.",
-     "take6Note": "Take 6 (the lead's note n2940, point 5, top of the list; the working look of take 5 showed small, lumpy eyes: the ring and the pupil were narrower than a cell): larger eyes, wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper, so that each holds its line at 0.01 m cells, toward T-I's wide ringed eyes."
+     "take6Note": "Take 6 (the lead's note n2940, point 5, top of the list; the working look of take 5 showed small, lumpy eyes: the ring and the pupil were narrower than a cell): larger eyes, wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper, so that each holds its line at 0.01 m cells, toward T-I's wide ringed eyes.",
+     "rim01": 0.11,
+     "rimAt": 1.3,
+     "rimWide": 0.24,
+     "groove01": 0.06,
+     "grooveAt": 0.95,
+     "grooveWide": 0.18,
+     "take8Note": "Take 8 (the lead's note n3010, point 5; the working look of take 7 beside T-I showed small eyes that lay soft in their hollows): one raised rim right round each eye (`rim01`, at `rimAt` of the eye's own half width and half height, `rimWide` broad) with a cut between it and the ball (`groove01`), the two lid bands lower, the eye a little larger, the brow stronger (the head's `brow01` 0.22). By eye beside T-I."
     },
     "take7Note": "Take 7 (the lead's note n2940, point 5; the working look of take 6 beside T-I showed a narrow, pointed oval with large ears where T-I has a broad round head): the head shorter in its box (`tall01` 0.62 to 0.52) and broader (`wide01` 0.76 to 0.86), the jaw broad (`jaw01` 0.24 to 0.1), the chin blunt, the ears smaller and closer, the mouth opener. By eye beside T-I."
    }

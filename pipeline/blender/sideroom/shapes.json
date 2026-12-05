@@ -1010,36 +1010,37 @@
       [
        0.34,
        0.1,
-       0.2,
-       0.05
+       0.23,
+       0.08
       ],
       [
        0.315,
        0.155,
-       0.17,
-       0.045
+       0.196,
+       0.072
       ],
       [
        0.35,
        0.205,
-       0.19,
-       0.045
+       0.218,
+       0.072
       ],
       [
        0.33,
        0.255,
-       0.14,
-       0.04
+       0.161,
+       0.064
       ],
       [
        0.352,
        0.3,
-       0.1,
-       0.03
+       0.115,
+       0.048
       ]
      ],
      "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres).",
-     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`."
+     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye."
     },
     {
      "on": "Cell wall, left of the camera",
@@ -1051,18 +1052,19 @@
       [
        0.6,
        0.37,
-       0.16,
-       0.045
+       0.184,
+       0.072
       ],
       [
        0.63,
        0.31,
-       0.09,
-       0.028
+       0.103,
+       0.045
       ]
      ],
      "note": "The bracket fungus on the left wall beside the skull, toward the passage (S11): one shelf and a small one under it.",
-     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`."
+     "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye."
     }
    ],
    "webs": [
@@ -1101,15 +1103,16 @@
        -36.06
       ]
      ],
-     "rings": 4,
-     "roughRings": 2,
-     "scallop01": 0.18,
-     "sagM": 0.03,
+     "rings": 7,
+     "roughRings": 3,
+     "scallop01": 0.32,
+     "sagM": 0.06,
      "thread01": 0.85,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
-     "strandM": 0.008,
-     "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them."
+     "strandM": 0.005,
+     "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye."
     },
     {
      "of": "Skeleton sitting against the back wall",
@@ -1146,16 +1149,17 @@
        -36.06
       ]
      ],
-     "rings": 4,
-     "roughRings": 2,
-     "scallop01": 0.18,
-     "sagM": 0.03,
+     "rings": 7,
+     "roughRings": 3,
+     "scallop01": 0.32,
+     "sagM": 0.06,
      "thread01": 0.8,
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
-     "strandM": 0.008,
+     "strandM": 0.005,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
-     "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull."
+     "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull.",
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye."
     }
    ]
   }

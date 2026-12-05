@@ -66,6 +66,9 @@ def relief(u, v, P):
         rr = math.hypot(a - 0.31, (v - 0.10) * E['tall']); almond = bell(a - 0.31, E['wide01']) * bell(v - 0.10, E['open01'])
         lid = E['ball01'] * almond + E['lid01'] * bell(a - 0.31, E['wide01'] * 1.25) * (bell(v - 0.10 - 1.6 * E['open01'], E['open01'] * 0.45) + 0.7 * bell(v - 0.10 + 1.6 * E['open01'], E['open01'] * 0.45)) \
             - E['ring01'] * bell(rr - E['ringAt01'], E['ringWide01']) - E['pupil01'] * bell(rr, E['pupilWide01'])
+        if E.get('rim01'):   # take 8 (T-I): one raised rim right round the eye, and a cut between it and the ball, so that the eye reads as open from afar
+            q = math.sqrt(((a - 0.31) / E['wide01']) ** 2 + ((v - 0.10) / E['open01']) ** 2)
+            lid += E['rim01'] * bell(q - E['rimAt'], E['rimWide']) - E['groove01'] * bell(q - E['grooveAt'], E['grooveWide'])
     d += on * (brow - P['socket01'] * socket + lid + nose + cheek + lips - P['mouth01'] * mouth + chin)
     ear = bell(a - P['earAt01'], 0.065) * bell(v - 0.02, 0.2); d = max(d, P['ear01'] * ear)
     open01 = clamp(1.0 - 1.5 * mouth * (P['mouth01'] / 0.2) - 0.8 * socket + 6.0 * lid - (3.0 * bell(rr, E['pupilWide01']) if E else 0.0)) * clamp(0.35 + e * 5.0 + ear * 3.0)
@@ -217,6 +220,21 @@ def things():
                     q[ax] = base + sgn * min(D - r, h + r * R['lift01'])
                     pts.append(tuple(q)); radii.append(r)
                 taper(rs, pts, radii, n); made += 1
+            N = R.get('runs')   # take 8 (S10): roots that run along the head, from the floor beyond its crown over its upper side to beyond its chin; `cross` of them come down over the face
+            for c in range(N['count'] if N else 0):
+                over = c < N['cross']; r0 = rng.uniform(*(N['crossThickM'] if over else R['thickM'])); ph = rng.uniform(0, 2 * math.pi)
+                u0 = rng.uniform(*N['from01']); u1 = rng.uniform(*(N['crossTo01'] if over else N['to01'])); pts, radii, hs = [], [], []
+                for i in range(m + 1):
+                    f = i / m; r = r0 + (R['tipM'] - r0) * f; v = N['end01'] * (1.0 - 2.0 * f); g = clamp((f - N['hold01']) / (1.0 - 2.0 * N['hold01'])); g = g * g * (3.0 - 2.0 * g)
+                    vi = clamp(v, -0.9, 0.9); edge = N['in01'] * (K['wide01'] - K['jaw01'] * clamp((-vi - 0.1) / 0.85) ** 1.3) * math.sqrt(1.0 - (vi / 0.95) ** 2)   # the strand keeps inside the head's outline
+                    u = clamp(u0 + (u1 - u0) * g + R['wave01'] * math.sin(ph + 6.0 * f), -edge, edge)
+                    t = clamp((abs(v) - 0.9) / (N['end01'] - 0.9)); t = t * t * (3.0 - 2.0 * t); u = u + (-1.0 - u) * t   # beyond the head it goes down to the pool's floor
+                    h = max(height(u, vi), height(u - 0.05, vi), height(u + 0.05, vi)) * (1.0 - t)
+                    q = [0.0, 0.0, 0.0]; q[au] = clamp(s['centre'][au] + u * W2, lo[au] + r, hi[au] - r); q[av] = clamp(cv + crown * v * H2, lo[av] + r, hi[av] - r)
+                    pts.append(q); radii.append(r); hs.append(h)
+                top = [max(hs[max(0, i - 2):i + 3]) for i in range(len(hs))]   # a root spans the hollows between brow, nose and lips: it lies on the highest stone near it, and its line is evened
+                for i, q in enumerate(pts): q[ax] = base + sgn * min(D - radii[i], sum(top[max(0, i - 2):i + 3]) / len(top[max(0, i - 2):i + 3]) + radii[i] * R['lift01'])
+                taper(rs, [tuple(q) for q in pts], radii, n); made += 1
             facts.setdefault('wraps', []).append({'thing': K['thing'], 'strands': made, 'sides': n})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
