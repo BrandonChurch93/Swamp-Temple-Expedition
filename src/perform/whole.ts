@@ -4,7 +4,7 @@
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
 import { movingOf, slotOf } from '../walk/state.ts';
-import { facing, gapTo, headingOf, inside, turned } from '../walk/geometry.ts';
+import { facing, gapTo, headingOf, inside, turned, turnedBy } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
@@ -202,7 +202,7 @@ function viewFirst(p: Performer, r: Route): void {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -417,11 +417,38 @@ function lanternTick(p: Performer, r: Route): void {
 }
 
 /**
+ * Where the tip of the blade stands as it hangs from a lowered hand: straight under the hand where the hand is
+ * higher over his feet than the blade is long (the grip's half and the blade, `hands.build`); where it is not, as
+ * far down as the floor lets it, the blade's width over it, and out to his right, away from what he looks at;
+ * where a solid stands there, behind that, and behind him at the last, where he came from. A side is taken where
+ * the blade's middle and its tip are clear of every solid by more than a quarter of its width.
+ */
+function hangTo(p: Performer, hand: HandName): Vec3 {
+  const hands = handsBuild(p.world);
+  const tipM = hands.macheteGripM[2] / 2 + hands.macheteBladeM[2];
+  const half = hands.macheteBladeM[0] / 2;
+  const at = p.state.walker.hands[hand].p;
+  const high = Math.max(0, at[1] - p.feet[1] - 2 * half);
+  const flat = Math.sqrt(Math.max(0, tipM * tipM - high * high));
+  if (flat === 0) return [at[0], p.feet[1], at[2]];
+  // To his right as his head is turned, on the plan; ahead of him is a quarter turn from it.
+  const side = turnedBy([1, 0, 0], p.state.walker.head.q);
+  const wide = Math.hypot(side[0], side[2]);
+  const [rx, rz] = wide > 0 ? [side[0] / wide, side[2] / wide] : [1, 0];
+  const [fx, fz] = [rz, -rx];
+  const ways: [number, number][] = [[rx, rz], [(rx - fx) * Math.SQRT1_2, (rz - fz) * Math.SQRT1_2], [-fx, -fz]];
+  const tips = ways.map(([x, z]): Vec3 => [at[0] + x * flat, at[1] - Math.min(high, tipM), at[2] + z * flat]);
+  const clear = (tip: Vec3): boolean => p.gapAt(tip, half) > half / 2 && p.gapAt([(at[0] + tip[0]) / 2, (at[1] + tip[1]) / 2, (at[2] + tip[2]) / 2], half) > half / 2;
+  return tips.find(clear) ?? tips[tips.length - 1];
+}
+
+/**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
  * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
  * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
  * leaves the hand over the slab in the frame of a head bent over it, twice takes it under the frame's lower edge).
  * It is eased down and eased up again over the ease of the lantern's hand (`lanternLook.easeSeconds`), never at once.
+ * The blade in it hangs down for as long (`hangTo`), turned as fast as a hand settles, so that it keeps pace with the hand's way down.
  */
 function lowTick(p: Performer, r: Route): void {
   const low = r.low;
@@ -430,7 +457,25 @@ function lowTick(p: Performer, r: Route): void {
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
   p.lowered[low.hand] = p.n.readCarryLowerM * share;
-  if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; r.low = null; }
+  // What the hand carries hangs with it (`hangTo`) for as long as the hand is asked down, so that the blade does
+  // not reach up into the frame of a head bent over the slab (the weakest look of this folder beside S11, the
+  // lead's note n2810, point 1), and turns as the arm does again as the hand comes up.
+  if (low.until === null && low.down === undefined) {
+    low.down = true;
+    p.pointTo(low.hand, () => hangTo(p, low.hand), p.n.handSettleSeconds);
+  }
+  if (low.until !== null && low.down === true) { low.down = false; p.pointTo(low.hand, null); }
+  // The hand at his left goes down with it for as long as it holds nothing: its fingers stood in the lower left of
+  // the look from the steps (the gap named beside S11). The share is eased as the hand's own way down is, so that
+  // the hand makes no leap as the lantern comes into it; with the lantern in it the hand keeps its place, since
+  // the lantern hangs under the hand and its place while he reads is the lead's (note n2610, point 2).
+  const other = HAND_NAMES.find((hand) => hand !== low.hand);
+  if (other !== undefined) {
+    const empty = HANDS in p.state.slots && (handsOf(p).hands[other].holds ?? null) === null;
+    low.both = Math.min(1, Math.max(0, (low.both ?? 0) + (empty ? 1 : -1) / ease));
+    p.lowered[other] = p.lowered[low.hand] * glide(low.both);
+  }
+  if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; if (other !== undefined) p.lowered[other] = 0; r.low = null; }
 }
 
 /** The seconds he has held of the stop of a point of the way so far. */
