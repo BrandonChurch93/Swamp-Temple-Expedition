@@ -1,0 +1,20 @@
+{
+ "unit": "causeway",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "vertexColour": "red: where moss gathers; green: where wet gathers; blue: how open the skin is (1 open); as in models.json beside this table",
+ "note": "The files of the unit causeway that the bake of the unit boardwalk makes, and that lie in its folder: their sheets are those of models.json beside this table, by the names of their materials.",
+ "parts": [
+  {
+   "part": "causeway.thick-vines-that-close-the-way",
+   "file": "causeway-thick-vines-that-close-the-way.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 19120,
+   "bytes": 1331800
+  }
+ ],
+ "maps": {}
+}
