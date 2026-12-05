@@ -1,6 +1,10 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:56 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:05 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 11:05 AM MT, Dec 5: the mail at my limit is sent
+
+**Sent at 11:05 AM MT, low, to the lead** (n3010, point 1): the green head `299e5a85` as mailed at 10:35 AM MT, nothing red, the pushed tips of both branches, and what was made since on the bake branch alone (the alligator's head, working takes 18, 19 and 20), with four looks of them in clay beside T-F, each with its three lines, and slip 111. Asked: take 20 onto the rig when the limit is renewed; three materials for the alligator's body; the place of S08's still. From 11:10 AM MT I begin nothing and wait for the lead's word. This entry is text, and the four have not run on the commit that holds it.
 
 ## 10:56 AM MT, Dec 5: at my limit; take 20's hand-in file baked and its lay proven on a scratch copy (nothing on the rig moved)
 
