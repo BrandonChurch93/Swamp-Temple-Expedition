@@ -1,6 +1,23 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:13 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:17 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:17 AM MT, Dec 5: at the limit of 8:50 AM MT (n2990): green, red, open; the bristles' take 6 on the page beside S08; slip 106
+
+**Green**: `1fc3e512` (the spider's legs, take 3, on the rig with its coat; it holds `e84230bd`, the alligator's head, take 14, and `7d52c4b9`). Its four alone, 7:33:15 to 7:59:53 AM MT, stand in the entry of 8:00 AM MT. The performer's whole take does not move with it (38788 ticks, sum `ce21cbc7...`, MEASURED).
+
+**Red**: nothing on a head of mine.
+
+**Open**: the spider's two working takes (the fore body, take 5, bake `5c58b342`; the bristles, take 6, bake `7c728838`) stand on the bake's tree and on no rig; a four of its own would have ended past the limit. Next: take 6 onto the rig, the near tests, the whole take's sum, its four alone. The heads pushed since `1fc3e512` hold text and merges of main alone; the four have not run on them.
+
+**The look, take 6 on the page** (the true page of `77f2c4cc`'s tree with take 6 laid uncommitted, the fight, tick 512, film tier, beside S08; opened by me, unmarked, side by side; the three tracked files put back after it, 0 differ, MEASURED by git). Before the still on the laid tree: tsc 0; two near test files, 12 passed; build 0 (MEASURED).
+- Seen: the spider near and low at the frame's foot, warm brown under a close coat, a furred fore body between two raised fore legs with thick furred ends, the fangs and eyes dark; the hall in even grey light.
+- Differs from S08: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts; here the frame's foot cuts the body, the legs read short and thick, and no joint is seen along them.
+- Next: a narrowing at each joint of a leg; the fore body carried further forward of the hips. Where it stands in S08's still is the lead's (n2900, point 6); the hall's light is the look's and the scene's.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+**Slip 106**: after a cut of my memory (about 8:15 AM MT) I went on before the reread: the limit mail's draft written and mended as a text file under `out/work`, waits on the still's status, one read of git's status. No edit in the tree, no Blender, no commit, push, mail or picture in it. The reread was done at 8:17 AM MT.
 
 ## 8:13 AM MT, Dec 5: two working takes of the spider on the bake's tree (the fore body, take 5; the bristles, take 6), on no rig yet
 
