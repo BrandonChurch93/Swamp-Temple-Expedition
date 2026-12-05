@@ -315,3 +315,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - In the row `^Fluted pier` of `stone.faces`: brokenTop.grainM 0.11, brokenTop.grain01 0.09, flutes.wornM 0.22, flutes.worn01 0.55, with their notes; `block` of `pipeline/blender/roots/build.py` reads them; on `agent/scenes-far-bake` at `ff1c1f5c`.
 - `fluted-pier-near-left.glb`: 8,290 triangles (the smaller set 6,866); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The look's rows laid on the made files (Dec 5, 2026, 9:13 AM MT)
+
+- The orchids' blossoms wear the look's `orchid` (they wore `pale-fungus`); their leaves and stems stay on `vine-leaf` (`orchids.bloomMaterial`, one line of data). On `agent/scenes-far-bake` at `a752d402`; run as above. 1 files of each set change, their shapes the same point for point; the others come out the same bytes.
