@@ -27,10 +27,10 @@ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, 
 interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
 const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
-/** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), and the front's dressing in the stone's table (./stone.ts). */
-const wordWaits = new Set([...vinePieces.map((row) => row.part), ...stoneBake.dressing.map((d) => d.part)]);
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
+/** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
+const wordWaits = new Set([...vinePieces.map((row) => row.part), ...stoneBake.dressing.map((d) => d.part), part]);
 const travel = door.travel as number[];
 const { fit, turn, letGo } = discRows(world);
 const socket = socketShape(sources).centre;
@@ -94,6 +94,7 @@ describe('the gate', () => {
     const lists = wayStates().map((s) => drawn(UNIT, stateIn(UNIT, s)));
     const models = lists.flatMap(modelsOf);
     const standIns = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+    const wholeStandIns = new Set(lists.flatMap((list) => standInsOf(list).filter((t) => t.piece === undefined).map((t) => t.part)));
     const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
     const ids = partsFile.parts.map((p) => p.id);
     expect(partsFile.unit).toBe(UNIT);
@@ -109,7 +110,8 @@ describe('the gate', () => {
       if (files.length && wordWaits.has(row.id)) {
         // The thing in pieces (the vines over the door) and the front's dressing (the roots and the moss over the tiers): its made files are laid and drawn, and its row's word waits for the lead's look
         // (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT, point 1): it reads a stand-in, names the files the page draws, and names no script.
-        expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
+        // (The stone disc in the door's seat is a piece drawn under the door's part and stays a stand-in: the whole thing is what has no stand-in.)
+        expect(wholeStandIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
         expect(row.madeOf.script, row.id).toBeUndefined();
@@ -181,11 +183,12 @@ describe('the gate', () => {
       const centre = door.centre.map((v, k) => v + by[k]);
       expect(doorOf(state).stands, stateId).toBe(shut.has(stateId) ? 'shut for good' : stateId === follows ? 'at the last gap' : wanted === 'home' ? 'aside' : 'shut');
       expect(doorOf(state).offset, stateId).toEqual(by);
-      // The door: drawn once at its place, and solid there for the walk.
+      // The door: drawn once at its place, as its made file moved by its way (./stone.ts) and with no grey stand-in of the whole door, and solid there for the walk.
       const things = standInsOf(drawn(UNIT, state)).filter((t) => t.part === part);
-      const whole = things.filter((t) => t.piece === undefined);
+      expect(things.filter((t) => t.piece === undefined).length, stateId).toBe(0);
+      const whole = modelsOf(drawn(UNIT, state)).filter((t) => t.part === part);
       expect(whole.length, stateId).toBe(1);
-      expect(whole[0].pose.p, stateId).toEqual(centre);
+      expect(whole[0].pose.p, stateId).toEqual(by);
       const solid = movingOf(world, state).filter((m) => m.system === UNIT).flatMap((m) => m.moving.shapes).filter((s) => s.id === part);
       expect(solid.length, stateId).toBe(1);
       expect(solid[0].solid, stateId).toBe(true);

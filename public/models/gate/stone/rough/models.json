@@ -2140,6 +2140,16 @@
    "sha256": "a59d6d303da2ccc362c351ccefff623e5aadb70d73b804894b2b121d45741ceb"
   },
   {
+   "part": "gate.round-stone-door",
+   "file": "round-stone-door.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 5120,
+   "bytes": 328792,
+   "sha256": "93729d2a45ed80627f84f7ea3e22ef525cf105892ff15abc69439264465b598a"
+  },
+  {
    "part": "gate.sill-slabs-under-the-door",
    "file": "sill-slabs-under-the-door.glb",
    "materials": [
@@ -2263,7 +2273,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 127303,
+ "triangles": 132423,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2469,6 +2479,20 @@
    "floorM": 0.0,
    "part": "gate.leafy-vines-and-hanging-roots-over-the-door",
    "lengthM": 0.8
+  },
+  "roundDoor": {
+   "part": "gate.round-stone-door",
+   "acrossM": 2.6,
+   "thickM": 0.3,
+   "surroundAcrossM": 0.85,
+   "seatAcrossM": 0.41,
+   "seatDeepM": 0.1,
+   "keyways": 4,
+   "notches": 4,
+   "sides": 128,
+   "triangles": 5120,
+   "volumeM3": 1.4275,
+   "fullCylinderM3": 1.5928
   }
  }
 }
