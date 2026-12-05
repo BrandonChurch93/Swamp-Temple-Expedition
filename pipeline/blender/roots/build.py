@@ -2301,6 +2301,31 @@ def build_torrents():
             for j in range(SP['atTheFoot']):
                 vy, vx, vz = rng.uniform(*SP['upMps']), rng.uniform(-SP['outMps'], SP['outMps']), rng.uniform(-SP['outMps'], SP['outMps']); tau = rng.uniform(0.05, 2 * vy / g)
                 drop(Vector((foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) + vx * tau, floor + vy * tau - 0.5 * g * tau * tau, z0 + rng.uniform(-1, 1) * foot_half + vz * tau)), rng.uniform(*SP['radiusM']))
+        FR = K.get('froth')
+        if FR:                                                                                                            # froth: pale rough lumps that ride the lower sheet, and low ones run out over the floor toward the middle of the hall
+            fr = rng_for('torrents-froth:' + E['wall']); A, B = max(2, FR['rings'] // coarse), max(5, FR['around'] // coarse)
+            def lump(c, r, h, ex, ey, ez):
+                nonlocal nearest
+                sd = fr.uniform(0, 100); P, UV = [], []
+                for a in range(A + 1):
+                    ph = math.pi / 2 * a / A
+                    for b in range(B):
+                        th = 2 * math.pi * b / B; dirv = Vector((math.cos(ph) * math.cos(th), math.sin(ph), math.cos(ph) * math.sin(th)))
+                        rough = 1 + FR['rough01'] * noise.noise(dirv * FR['roughScale'] + Vector((sd, 0, 0))); q = c + ex * (dirv.x * r * rough) + ey * (dirv.y * h * rough) + ez * (dirv.z * r * rough)
+                        if (q.x - face) * d > 0: q.x = mid - d * max(K['wayClearM'], (mid - q.x) * d); nearest = min(nearest, off_way(q.x, q.z))
+                        q.y = max(floor, q.y); P.append(tuple(q)); UV.append((b / B, a / A))
+                F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + ey * 0.01) for a in range(A) for b in range(B)]
+                foam.add(P, F, UV, [fm] * len(P)); facts['froth'] = facts.get('froth', 0) + 1
+            for j in range(FR['onTheSheet']):
+                s = fr.uniform(FR['fromS'], 1.0); u = fr.uniform(-0.9, 0.9); r = fr.uniform(*FR['radiusM']) * (0.5 + s); tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
+                half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - u * u) ** K['roundPower']
+                c = Vector((x0 + d * v * tau + nx * off, y0 - 0.5 * g * tau * tau + ny * off, z0 + u * half))
+                if (c.x - face) * d <= r: continue
+                lump(c - Vector((nx, ny, 0)) * (r * 0.3), r, r * FR['thick01'], Vector((d * v / L, -g * tau / L, 0)), Vector((nx, ny, 0)), Vector((0, 0, 1)))
+            for j in range(FR['onTheFloor']):
+                r, h = fr.uniform(*FR['floorRadiusM']), fr.uniform(*FR['floorHeightM']); x = foot_x + d * fr.uniform(-0.3, FR['reachM']); z = z0 + fr.uniform(-1, 1) * foot_half * FR['wider']
+                x = mid - d * max(K['wayClearM'] + r * (1 + FR['rough01']), (mid - x) * d)
+                lump(Vector((x, floor, z)), r, h, Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
         facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
     facts['nearestToTheWayM'] = round(nearest, 3); facts['clearOfTheBodyM'] = round(nearest - body, 3)
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})

@@ -286,6 +286,31 @@
    ],
    "longer": 1.8
   },
+  "froth": {
+   "onTheSheet": 44,
+   "fromS": 0.4,
+   "radiusM": [
+    0.09,
+    0.22
+   ],
+   "thick01": 0.5,
+   "onTheFloor": 20,
+   "floorRadiusM": [
+    0.22,
+    0.55
+   ],
+   "floorHeightM": [
+    0.05,
+    0.16
+   ],
+   "reachM": 1.5,
+   "wider": 1.3,
+   "rings": 3,
+   "around": 8,
+   "rough01": 0.3,
+   "roughScale": 3.0
+  },
+  "frothNote": "Froth, a third pass (why: in the still of the second pass in place beside S13, seen by the builder, the sheets were whole tan bodies and the foam a few pale blocks at their feet, where S13's water froths as it falls and runs foaming over the floor). onTheSheet: pale rough lumps that ride each sheet from fromS of its fall on, radiusM wide (wider the farther it has fallen), thick01 of that thick; onTheFloor: low lumps, floorRadiusM wide and floorHeightM high, from the sheet's foot up to reachM toward the middle of the hall and `wider` times its foot's half width along the wall; none nearer the middle than wayClearM. rings, around: how a lump is cut (fewer in a smaller set); rough01, roughScale: how uneven. They wear the foam's surface. The build's starting numbers; nothing here is judged.",
   "wayClearM": 0.45,
   "clearOf": [
    "The way out through the hall"
