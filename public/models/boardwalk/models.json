@@ -4329,6 +4329,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   },
   "logrun-spiked-log-2.log.glb": {
@@ -4336,6 +4341,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   },
   "logrun-spiked-log-3.log.glb": {
@@ -4343,6 +4353,11 @@
     "colour": "swamp-trunk-bark-grey.colour.png",
     "normal": "swamp-trunk-bark.normal.png",
     "height": "swamp-trunk-bark.height.png"
+   },
+   "broken-plank-wood": {
+    "colour": "log-cut-end.colour.png",
+    "normal": "dock-and-boardwalk-wood.normal.png",
+    "height": "dock-and-boardwalk-wood.height.png"
    }
   }
  }

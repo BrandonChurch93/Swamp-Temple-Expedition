@@ -81,6 +81,10 @@ MEASURED on the maker's machine: Python 3.14.8, Pillow 13.0.0, NumPy 2.5.5, SciP
 - A sheet of cards (`cards`): the picture keeps its own size and its own alpha; each sprig (of the moss: each tress) is lifted out alone and the sprigs are laid out again in rows, so that each has a box to itself (in the picture as generated the boxes of leaning sprigs overlap); the colour of the nearest leaf is written under the clear pixels, so that no dark rim shows where the look cuts the alpha. `sheets.json` in the output names the box of each sprig.
 - The bake (`pipeline/blender/boardwalk/build.py` on `agent/scenes-near-bake`, flag `--sheets <that folder>`) copies the sheets a shape wears beside the models and writes their rows into `models.json`; `pipeline/blender/boardwalk/RECIPE.md` holds the whole command.
 
+## Sheets drawn by script
+
+`log-cut-end.colour.png` (Dec 5, 2026; the lead's note n2940 of 6:01 AM MT, point 6: "the log run's logs toward S06") is drawn by `sheets.py` alone (`face`), from no picture and by no service: nothing is generated, nothing paid for, nothing downloaded. The machine has a picture generator; a script was taken because the sheet is plain (rings round a heart) and a script's take is the same every time. It is the cut end of a felled trunk seen flat on: year rings round a dark heart, a few cracks out from the heart, fine grain, darker toward the rim. Every number of it is a row of `faces` in `sheets.params.json`, with a note. Made by `python3 pipeline/generated/boardwalk/sheets.py --out <folder> --only log-cut-end`. It wears no relief of its own: a file that wears it names the relief beside it in its row of `mapsByFile`. Takes: counted in `ASSETS.md` (at most `work.takesPerAsset`).
+
 ## What is not known
 
 - UNKNOWN: whether a second run of `sheets.py` on another machine gives the same bytes (the resampling and the blur are those of the libraries named above).

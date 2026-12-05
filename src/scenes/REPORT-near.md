@@ -2,6 +2,23 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's logs toward S06, their cut ends (the lead's note n2940, point 6)
+
+Written Dec 5, 2026, 6:35 AM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- The landing's drawing hands in one stand-in only: its water sheet, which is the look's. The log run's drawing hands in none. (Counted by code from what each unit's drawing hands to the page; no file of the landing changes here.)
+- The three logs' files are made again (takes 8 to 12 of `pipeline/blender/logrun/logs.py`, bake `43a2a6aa`): each cut end is a face of its own in the look's `broken-plank-wood`, cut in rings from rim to middle, and wears a sheet drawn by script, `public/models/boardwalk/log-cut-end.colour.png` (1024 px, 820,115 bytes; `ASSETS.md`, two lines, the sheet's first), by rows of `mapsByFile`. 6,008 triangles a log; the six files together 39,480 triangles, 2,823,916 bytes. The ropes' files do not change.
+- `src/scenes/logrun/logs.test.ts`, its fourth test: a log's file must wear two colour sheets of its own (its bark's and its cut ends'); the broken copy, a log whose every surface wears the bark's sheet as take 8 had it, is found; the two older broken copies now count one fault for each surface of the file that the folder has sheets for. With take 12's files: that file, `src/scenes/boardwalk/models.test.ts` and `tests/scenes/` together 10 files, 48 of 48 tests pass; `npx tsc --noEmit -p .`: 0.
+
+STATED (seen in the stills at the film tier, `logrun.test`, beside S06; pairs under `out/work/near/mail/`, not in the repo)
+- Before (head `d823f4cd`): the cut ends pale, with a fan of lines from rim to middle. Take 12: the ends are brown with fine rings and a dark heart, no fan. They are still lighter than S06's near-black wet end grain: the lantern lights them flat on.
+- The pale band round the near log's end, which I took for a fault of the end through takes 9 to 11, is the rope's turns round the log, seen close: it does not change with the end.
+- The three largest gaps to S06 as the frame stands: the stone is pale, clean, evenly lit blocks where S06 has dark, wet, mossy stone with carved rings; the light is flat and bright with a white far end where S06 has a dark passage with one shaft of light in haze; the logs' bark reads as light brown stripes and the rope's turns as pale, where S06's logs and ropes are near black and wet.
+
+UNKNOWN
+- What the three white boxes at the frame's lower edge and the white sheet at the far end are (not looked into in this pass).
+
 ## agent/scenes-near-logrun: a test that holds the crossing's plank and pale roots to the lead's note n2620, point 1
 
 Written Dec 5, 2026, 4:37 AM MT (clock). A test only: no file of a model, no row and no line of the scene changes. The four have not run on this head when this is written.

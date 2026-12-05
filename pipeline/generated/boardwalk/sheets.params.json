@@ -7,6 +7,10 @@
   "leafy-door-vines": {"from": "leafy-door-vines.generated.png", "sizePx": 1024, "reliefSizePx": 1024, "tileM": [0.25, 0.5], "reliefM": 0.006, "seamBand": 0.14, "flatten": 0.7, "grainPx": 50},
   "cut-vine-wood": {"from": "cut-vine-wood.generated.png", "sizePx": 512, "reliefSizePx": 512, "tileM": [0.1, 0.1], "reliefM": 0.003, "seamBand": 0.14, "flatten": 0.6, "grainPx": 30}
  },
+ "faces": {
+  "log-cut-end": {"sizePx": 1024, "seed": 6, "rings": 31, "ringWander": 0.03, "ringLobes": [[3, 0.05], [7, 0.025]], "ringSharp": 3.0, "ringDark": 0.26, "heart": [0.15, 0.1, 0.07], "rim": [0.33, 0.24, 0.165], "rimFrom": 0.8, "rimDark": 0.55, "checks": 9, "checkWide": 0.012, "checkLong": [0.35, 0.95], "checkBend": 0.25, "checkDark": 0.3, "grainPx": 1.2, "grain": 0.16, "wanderPx": 60}
+ },
+ "facesNote": "A sheet drawn by this script alone, from no picture (RECIPE.md, Sheets drawn by script): the cut end of a felled trunk, seen flat on, its heart in the sheet's middle and its rim at the sheet's edge; it does not repeat. sizePx: its side. seed: of its own noise. rings: the year rings from heart to rim; ringWander and ringLobes: how far a ring strays from a true round (by slow noise; by so many lobes round the heart, each with its share); ringSharp: how thin the dark line of a ring is; ringDark: what share of its light that line takes. heart, rim: the colour (sRGB, 0 to 1) at the heart and at the rim. rimFrom, rimDark: from this share of the girth outward the wood darkens to this share of its light, as wet bark's edge. checks: the cracks that run out from the heart; checkWide: their width at the heart as a share of the sheet; checkLong: how far they run, as shares of the girth; checkBend: how far a crack may bend aside on its way out; checkDark: the share of its light a crack keeps. grainPx, grain: the size and the strength of the fine grain. wanderPx: the size of the slow noise.",
  "cards": {
   "vine-leaf": {"from": "vine-leaf.generated.png", "solidOver": 0.78, "joinPx": 3, "smallestShare": 0.004, "padPx": 4},
   "hanging-moss": {"from": "hanging-moss.generated.png", "solidOver": 0.6, "joinPx": 6, "smallestShare": 0.01, "padPx": 2}
