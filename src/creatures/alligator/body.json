@@ -7,7 +7,7 @@
     "alligator-hide"
   ],
   "bytes": 1337088,
-  "sha256": "441d0f4cf4cbe72d6f6e2d8fee2970258c5804254b4bcd150f2735c28201d736",
+  "sha256": "885209589320d1f0a3143d49eece3d22d946e6d2b6aa193daaa9d7bffd10ae50",
   "bones": [
     "head",
     "trunk-1",
@@ -278,10 +278,10 @@
     "by": [
       {
         "material": "alligator-hide",
-        "toneFrom": 0.0563,
+        "toneFrom": 0.02,
         "toneTo": 3.2975,
         "wetMost": 0.8,
-        "mossShare": 0.0127
+        "mossShare": 0.0126
       }
     ]
   }

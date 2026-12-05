@@ -170,7 +170,7 @@ export function bent(json: Gltf, bin: Uint8Array, set: Readonly<Record<string, S
   const out: V3[] = [];
   for (const mesh of json.meshes ?? []) for (const prim of mesh.primitives) {
     const points = prim.attributes.POSITION === undefined ? [] : rowsOf(json, bin, prim.attributes.POSITION);
-    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.WEIGHTS_0);
+    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : sharesOf(json, bin, prim.attributes.WEIGHTS_0);
     const acc = json.accessors?.[prim.attributes.JOINTS_0 ?? -1];
     const bv = acc ? json.bufferViews?.[acc.bufferView] : undefined;
     const wide = acc ? ({ 5121: 1, 5123: 2 } as Record<number, number>)[acc.componentType] : undefined;
@@ -269,7 +269,7 @@ export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBa
       if (!(wide(us) > NEAR_M) || !(wide(vs) > NEAR_M)) faults.push('the skin: its UVs lie on one point or one line.');
     }
     const hung = json.accessors?.[prim.attributes.JOINTS_0 ?? -1];
-    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.WEIGHTS_0);
+    const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : sharesOf(json, bin, prim.attributes.WEIGHTS_0);
     if (!hung || hung.count !== points.length || weights.length !== points.length) faults.push('the skin: its points are not each hung on bones with weights.');
     else {
       const off = weights.filter((row) => Math.abs(row.reduce((sum, w) => sum + w, 0) - 1) > NEAR_M).length;

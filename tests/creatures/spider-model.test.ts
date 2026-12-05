@@ -94,6 +94,10 @@ describe('the spider\'s built body', () => {
     expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.NORMAL; }).join(' ')).toMatch(/no normals/);
     expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.TEXCOORD_0; }).join(' ')).toMatch(/no UVs/);
     expect(changed((json) => { delete json.meshes![0].primitives[0].attributes.WEIGHTS_0; }).join(' ')).toMatch(/not each hung on bones/);
+    // Weights held as whole numbers that the file does not mark as shares of their most (pipeline/blender/spider/pack.py writes them as shares).
+    const weightsAt = file.json.meshes![0].primitives[0].attributes.WEIGHTS_0;
+    expect(file.json.accessors![weightsAt].normalized).toBe(true);
+    expect(changed((json) => { delete json.accessors![weightsAt].normalized; }).join(' ')).toMatch(/not each hung on bones/);
     // A record of another span.
     expect(modelFaults(bytes, { ...kept, restSpanM: { low: kept.restSpanM.low.map((v) => v / 2), high: kept.restSpanM.high } }, bar).join(' ')).toMatch(/the span: on axis 0/);
   });
