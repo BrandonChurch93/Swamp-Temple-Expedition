@@ -365,9 +365,10 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None, flat=None):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
+    With `flat` the ring is pressed against what the root lies on: thinner the way `off` looks (off the stone), wider across, its underside where a round root's was.
     With `tone` its corners carry the look's masks, so that the roots are not of one colour: each root is damp or dry as a whole, by the place it starts at,
     damper or drier along its length, and green gathers on it in patches. The same root has the same masks in every set."""
     V, F, UV, C, along = [], [], [], [], 0.0
@@ -400,6 +401,10 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=Non
             if knot:
                 w = (p + out * rr) / knot['lumpM']
                 rr *= max(knot['least01'], 1 + knot['cord01'] * math.cos(knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along) + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
+            if flat:                                                                               # the gate's take 12: a stout root lies pressed on the stone, broader than it is high
+                nf = flat['off'] - d * flat['off'].dot(d)
+                if nf.length > 1e-6:
+                    nf.normalize(); wf = d.cross(nf); V.append(tuple(p - nf * radii[i] * (1 - flat['thin01']) + (nf * out.dot(nf) * flat['thin01'] + wf * out.dot(wf) * flat['wide01']) * rr)); UV.append((k / sides, along / tile)); continue
             V.append(tuple(p + out * rr)); UV.append((k / sides, along / tile))
     for i in range(len(pts) - 1):
         for k in range(sides):
@@ -1575,7 +1580,8 @@ def build_wall_growth():
                     out, y = max(S[i][0] + E[i][0], first[i][0]), max(S[i][1] + E[i][1], first[i][1]); pts[i] = [O[0] + Lw[0] * way[i][0] + Tw[0] * out, y, O[2] + Lw[2] * way[i][0] + Tw[2] * out]
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
-            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn); facts['stout'] = facts.get('stout', 0) + 1
+            FL = G.get('flat')                                                                                      # the gate's take 12: pressed against the stone it lies on (off the stepped front: up and out of it); shapes without the key are made as before
+            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn, flat={'off': Vector((Tw[0], 1.0, Tw[2])).normalized(), 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stout'] = facts.get('stout', 0) + 1
             facts['stoutLongestM'] = max(facts.get('stoutLongestM', 0.0), round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
