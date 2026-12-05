@@ -1326,6 +1326,39 @@ def build_wall_growth():
             facts['longestM'] = max(facts['longestM'], round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
     return facts
 
+def build_clasp_roots():
+    """Roots that clasp a standing pier, as dressing (the lead's note n2620, point 3: roots down the wall; S12's right pier). Each starts on the pier's top, comes over
+    its edge and winds down round its four faces, standing off the stone, to the floor, and runs a short way out over it. Lying on the layout's solid, no solid itself,
+    no state, no cut, no stop of the body; none nearer to the walker's way than offWayM. The same roots in every set."""
+    facts = {}; solids = {s['name']: s for s in AREA['solids']}; way = [q['p'] for q in AREA['path']]; every = TIER.get('treeRootEveryPoint', 1)
+    def near_way(x, z, d):
+        for a, b in zip(way, way[1:]):
+            L2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / L2))
+            if math.hypot(x - (a[0] + t * (b[0] - a[0])), z - (a[2] + t * (b[2] - a[2]))) < d: return True
+        return False
+    for K in SH['claspRoots']:
+        s = solids[K['on']]; c = s['centre']; hx, hy, hz = (v / 2 for v in s['size']); top = c[1] + hy; pav = solids[K['within']]; foot = pav['centre'][1] + pav['size'][1] / 2
+        part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material'])); rng = rng_for('claspRoots:' + K['on']); DRESSING.append({'part': part, 'name': K['name'], 'at': K['on'], 'clearOf': K['clearOf']})
+        sides = max(4, round(K['sides'] * TIER.get('treeSides01', 1))); made = 0; longest = 0.0
+        def skin(a): return 1.0 / max(abs(math.cos(a)) / hx, abs(math.sin(a)) / hz)                                    # the pier's face, from its middle line, at an angle
+        for _ in range(K['count']):
+            r0 = rng.uniform(*K['radiusM']); a0 = rng.uniform(0, 2 * math.pi); turn = rng.choice((-1, 1)) * rng.uniform(*K['turnRadPerM']); sv = rng.uniform(0, 1000); lg = rng.uniform(*K['groundM'])
+            pts, radii = [], []; n = max(3, round((top - foot) / K['stepM']))
+            pts.append([c[0] + math.cos(a0) * skin(a0) * 0.45, top + r0 * 0.6, c[2] + math.sin(a0) * skin(a0) * 0.45]); radii.append(r0 * K['top01'])
+            for i in range(n + 1):
+                t = i / n; y = top - (top - foot) * t; a = a0 + turn * (top - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 2.2)))
+                r = r0 * lerp(K['top01'], 1.0, min(1.0, t * 3)); d = skin(a) + r * K['proud01'] + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
+                pts.append([c[0] + math.cos(a) * d, max(y, foot + r * K['sunk01']) + (r if i == 0 else 0.0), c[2] + math.sin(a) * d]); radii.append(r)
+            run = 0.0; x, z = pts[-1][0], pts[-1][2]
+            while run < lg:
+                run += K['stepM']; phi = a + K['turnRad'] * noise.noise(Vector((sv + 5.5, run / K['turnScaleM'], 1.7))); x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; r = r0 * lerp(1.0, K['tip01'], run / lg)
+                if near_way(x, z, K['offWayM'] + r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM']: break
+                pts.append([x, foot + r * K['sunk01'], z]); radii.append(r)
+            if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+            tube(sh, pts, radii, sides, K['tileM'], both=True, tone=False); made += 1; longest = max(longest, round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
+        facts[K['on']] = {'roots': made, 'longestM': longest}
+    return facts
+
 def build_cut_vines():
     """The vines and roots that hang over a door and are cut by the walker (kit/03-METHOD.md, The hands and the tools, Using: made by script in short lengths, so
     that each parts at the cut, and the cut pieces fall). One thing of the layout, two files of it: `whole`, every strand as it hangs, and `cut`, the same
@@ -1696,6 +1729,7 @@ def build_set(tier):
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     for V in SH.get('vaultRootsToFloor', []): facts = {**facts, 'vaultRoots:' + V['name']: build_vault_roots(V, 'vaultRoots:' + V['name'])}; print('VAULT ROOTS', V['name'], tier, json.dumps(facts['vaultRoots:' + V['name']]))
     if 'wallGrowth' in SH: facts = {**facts, 'wallGrowth': build_wall_growth()}; print('WALL GROWTH', tier, json.dumps(facts['wallGrowth']))
+    if 'claspRoots' in SH: facts = {**facts, 'claspRoots': build_clasp_roots()}; print('CLASP ROOTS', tier, json.dumps(facts['claspRoots']))
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
