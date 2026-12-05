@@ -1472,30 +1472,30 @@
   "rootMaterial": "Hanging root curtain",
   "mossMaterial": "Wet wall block stone",
   "moss": {
-   "topPerM": 9.0,
-   "facePerM": 12.0,
+   "topPerM": 12.0,
+   "facePerM": 14.0,
    "radiusM": [
-    0.09,
-    0.24
+    0.05,
+    0.14
    ],
-   "face01": 0.8,
+   "face01": 0.9,
    "backM": 0.12,
-   "downM": 1.1,
-   "downPower": 2.2,
-   "bulge01": 0.4,
-   "sides": 6,
+   "downM": 0.4,
+   "downPower": 1.6,
+   "bulge01": 0.5,
+   "sides": 9,
    "tileM": 0.5,
    "wet01": 0.3,
    "open01": 0.3
   },
   "roots": {
    "count": [
-    5,
-    8
+    2,
+    4
    ],
    "radiusM": [
-    0.018,
-    0.05
+    0.025,
+    0.07
    ],
    "sides": 6,
    "stepM": 0.1,
@@ -1505,7 +1505,7 @@
     0.15,
     0.45
    ],
-   "driftM": 0.35,
+   "driftM": 0.5,
    "toFloor01": 0.6,
    "endsUpM": [
     0.3,
@@ -1513,11 +1513,12 @@
    ],
    "proud01": 1.1,
    "top01": 0.6,
-   "tip01": 0.45,
-   "windM": 0.12,
-   "windScaleM": 0.7,
-   "kinkM": 0.03,
+   "tip01": 0.35,
+   "windM": 0.3,
+   "windScaleM": 0.55,
+   "kinkM": 0.05,
    "kinkScaleM": 0.25
-  }
+  },
+  "take2Note": "Take 2 (Dec 4, 2026, after the pair of the first pass beside S12, seen by the builder): the pads read as flat dark six-cornered patches across the wall's face and its carved rings, and the roots as straight pale strings. The pads small, of nine corners, close under the top edge (downM 0.4) and on the top; the roots fewer (2 to 4 a run), thicker and winding (windM 0.3). The build's own starting numbers."
  }
 }
