@@ -295,8 +295,8 @@
     4.2
    ],
    "outMps": 1.1,
-   "radiusM": [0.004, 0.011],
-   "longer": 3.5
+   "radiusM": [0.002, 0.005],
+   "longer": 14
   },
   "frothNotHandedIn": {
    "onTheSheet": 44,
@@ -325,6 +325,7 @@
   "frothNote": "Froth, a third pass (why: in the still of the second pass in place beside S13, seen by the builder, the sheets were whole tan bodies and the foam a few pale blocks at their feet, where S13's water froths as it falls and runs foaming over the floor). onTheSheet: pale rough lumps that ride each sheet from fromS of its fall on, radiusM wide (wider the farther it has fallen), thick01 of that thick; onTheFloor: low lumps, floorRadiusM wide and floorHeightM high, from the sheet's foot up to reachM toward the middle of the hall and `wider` times its foot's half width along the wall; none nearer the middle than wayClearM. rings, around: how a lump is cut (fewer in a smaller set); rough01, roughScale: how uneven. They wear the foam's surface. The build's starting numbers; nothing here is judged. SEEN in place at escape.test beside S13 by the builder, the third pass read as large pale faceted boulders stuck on the tan sheets, worse than the second pass: it was NOT handed in. Its numbers stand here under `frothNotHandedIn`, a key the script does not read, so that this file bakes the handed-in second pass; the script's froth code runs only where `torrents.froth` is given.",
   "wayClearM": 0.45,
   "torn": {"ribbons": 6, "acrossSteps": 8, "jitter01": 0.25, "least01": 0.45, "speed01": 0.12, "high01": 0.5, "fill01": 0.7, "partS": 0.3, "wanderM": 0.25, "wanderAlong": 2.5, "narrower01": 0.3, "uneven01": 0.3, "thinner01": 0.35, "white01": 1.0, "whitePower": 0.6},
+  "take7Note": "Take 7 of the torrents (written 12:00 PM MT, Dec 5, 2026, before its bake; why: in the still of take 6 at escape.test beside S13 the drops read as large pale diamonds, where the picture has fine streaks of spray): a drop is thinner and far longer down its fall (radiusM [0.002, 0.005], was [0.004, 0.011]; longer 14, was 3.5), a streak of 6 to 14 cm, 4 to 10 mm wide. Nothing else changes. Nothing here is judged.",
   "take6Note": "Take 6 of the torrents, torn white water (written 11:49 AM MT, Dec 5, 2026, before its bake; the lead's note n3030 of 11:45 AM MT, point 4: the torrents as torn white water, S13; why: in the still at escape.test beside S13 each torrent read as one whole brown body with an even fine grain, where the picture has water torn into white tongues with dark gaps between them). `torn`: the sheet is made as `ribbons` ribbons in place of one body: one body at the lip (they overlap there), each on an arc of its own (its speed off by speed01, its height at the lip by high01 of the sheet's thickness there), each wandering sideways by wanderM over the fall, narrower (fill01 of its share of the width from partS of the fall on, less narrower01 by the foot, uneven by uneven01) and thinner (thinner01 by the foot; least01 the thinnest a ribbon at the sheet's edge is, of the middle's), and whiter the farther it has fallen (white01 at the foot, by the power whitePower; the look's row turns foam pale by _TINT). acrossSteps: a ribbon's quads across. Without `torn` the sheet is one body as in take 5. Spray: more drops (offTheSheet 800, was 420; atTheFoot 500, was 320). Foam at the foot: more, lower and wider (count 22, was 14; radiusM [0.25, 0.7], was [0.2, 0.5]; heightM [0.08, 0.3], was [0.22, 0.55]; alongM 0.8, was 0.45), so that it runs out over the floor as a skirt and no longer stands as domes. The build's own starting numbers, by eye beside S13; nothing here is judged.",
   "clearOf": [
    "The way out through the hall"
