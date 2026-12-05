@@ -1,6 +1,54 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:42 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:42 PM MT: the spider's fur in the skin, on the thicker legs and the leg lengths 3.0 / 0.9 / 0.85, laid as one head (note n2710, points 1 to 3)
+
+- Branch `agent/creatures`. THE HEAD OFFERED: `9cca33afdf9a28dd02a68fe90a42a649c451ce64`, GREEN by its own four, alone, MEASURED 10:15 to 10:42 PM MT:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.66s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2140 passed | 1 expected fail | 2 skipped (2143)"; "Duration  1531.58s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- It holds commit `29ebee18` and the merge of `main` over it. Six files: `public/models/spider/spider.glb` (the bake branch at `6a8d3101`, the fur's take 3), `src/creatures/spider/body.json` and `model.json`, `pipeline/blender/spider/RECIPE.md`, the row in `ASSETS.md`, and `config/showcase.json`: `creatures.spider.build` `upperLegM` 0.7 to 0.9 and `lowerLegM` 1.05 to 0.85, each note renewed (`legSpanM` stays 3.0). No line of code changed. This entry itself is a text commit over that head; the four did not run on it.
+- Which take, and why: take 3. Beside T-E its longer guard hairs break the outline as T-E's shag does, where take 2's hairs of one length read as an even stubble.
+- THE PERFORMER'S WHOLE TAKE DOES NOT MOVE. MEASURED 9:47 to 9:52 PM MT in a scratch tree with the same file and the same two lengths: byte for byte the kept take (19,325,664 bytes, sha256 `be4ec5d0...`); the two heavy test files pass (28 tests, 358 s). A correction: the mail of 9:45 PM MT STATED that the take would move with the trial lengths; that was wrong.
+
+### Measured, before and after (n2680 point 3, n2710 point 2)
+
+"Before" is the thicker legs' file without the fur (bake `a8e47dc1`) on the same lengths, so the difference is the fur alone.
+
+- Hairs in the skin, counted by the bake: 1,000 before, 14,620 after.
+- Triangles in the file: 13,712 before, 54,572 after (the body's take 4, on `main` until now: 13,952).
+- Points in the file, read back out of it: 9,927 before, 64,407 after (the bake's own counts before the file is written: 9,807 and 64,287).
+- The file: 807,628 bytes before, 4,975,368 bytes after.
+- One film-tier frame of the fight at tick 512, 1280 x 720, in the scratch tree: before 139.86 s and 140.32 s (the first frame, with the walk to the tick, 144.74 s); after 148.26 s and 150.84 s (the first 155.22 s). Mean 140.09 s to 149.55 s, 6.8 percent more. Triangles in that frame: 9,237,090 before, 9,890,850 after.
+- One rough-tier frame, the same tick and size, six frames each: before 6.07 to 6.39 s, mean 6.195 s; after 6.57 to 6.80 s, mean 6.658 s, 7.5 percent more. Triangles in that frame: 323,834 before, 364,694 after. Less than a tenth, so no thinner coat is built for the rough and the preview tier.
+- Its lowest point stands 0.006 m under the floor (bound 0.008 m). The coat's mask (`_COAT`) is over 0 on 5,449 points; every hair carries 0.
+- Near tests on the head before the four: tsc exit 0; 4 files, 41 tests pass, 32.65 s.
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked (film tier, tick 512, drawn in the scratch tree with this file, these lengths and `look_builder`'s `19959f9d`)
+
+- `spider-fur-trial-take-3-scratch-in-the-fight-tick-512-film-beside-T-E.jpg`. Seen: from the walker's eyes, low in the stone hall, the spider reared: the fore body from below, two fangs, four legs raised wide with blunt ends; stiff hairs stand out all round the body, the legs and the raised feet; the skin under them is smooth and orange-brown. Differs: T-E's fur is a dense soft shag, dark brown, that hides the skin; built the hairs are thin spikes with bare skin between them, and the tone is orange. Next: more and softer hairs where the eye is nearest, then the knees' arches.
+- `spider-fur-trial-take-3-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the same frame. Differs: S08's animal is tall and whole in the frame, dark, lit from behind; built it is cut by the frame's foot and orange-brown. Next: where it stands in S08's still is not ruled (n2440); the tone is the look's surface.
+
+### The three largest gaps (STATED)
+
+1. The spider: bristled now, not yet furred as T-E is: thin spikes on a smooth orange skin, and straight legs with sharp knees.
+2. The escape's two: at tick 38120 from the walker's eyes the big one shows its whole back and head and a pale flank through the water, where picture 14 has dark low shapes with bright eyes and a wake.
+3. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+
+### Next, and asked
+
+- The escape's two (n2710, point 4): each drawn lower than it floats, by a number of the drawing alone, so that no tick moves; the pair beside picture 14. Asked of the lead with this head: one new key, `creatures.alligator.build.escapeDrawnDownM`.
+- Not built: rounder knees (an edit on the bake branch's tree, unbaked, kept as a patch under `out/work/`).
+
+### Slip 93
+
+After a memory cut at about 10:09 PM MT the first steps were a poll of the film timing and the start of the rough timing run in the scratch tree, before the brief was read again. No edit of a tracked file, no commit, push or mail was in it. The reread followed at 10:12 PM MT.
+
+### Slip 94
+
+After a memory cut at about 10:19 PM MT the first steps were the writing of two text files under `out/work/` (this entry and its filling script), a look at the four's status line, a fetch, and a wait on the running four, before the brief was read again. No edit of a tracked file, no run, commit, push or mail was in it. The reread followed at 10:25 PM MT.
 
 ## 9:45 PM MT: the fur trial's take 3 (hairs of two lengths), mailed 9:45 PM MT; still on the bake branch and in a scratch tree alone
 
