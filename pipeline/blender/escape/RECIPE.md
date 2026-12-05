@@ -35,3 +35,7 @@ The scripts themselves import `bpy` and live only on the bake branch (`agent/sce
 ## The torrents, take 5 (Dec 5, 2026, 10:02 AM MT)
 
 - Why: in the still at `escape.test` beside S13 under the look's `torrent-water`, seen by the builder, each sheet read as one smooth mound and the drops as few large pale diamonds, where S13 has streaked sheets and fine spray. The streaks are deeper and closer (`streakM` 0.12 to 0.2, `streaks` 7 to 9) on a finer net that can carry them (`alongSteps` 20 to 28, `acrossSteps` 16 to 36); the drops are thinner, longer along their fall and more (`spray.radiusM` 0.006-0.016 to 0.004-0.011, `longer` 1.8 to 3.5; 1,480 drops, 920 before). The nearest drop to the way stays 0.45 m off it, 0.25 m clear of the body. Data only (`torrents` of the shapes). On `agent/scenes-far-bake` at `53d57785`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The torrents, take 6, torn white water (Dec 5, 2026, 11:51 AM MT)
+
+- By the lead's note n3030 of 11:45 AM MT, point 4 (the torrents as torn white water, S13): each torrent's sheet is made as six ribbons in place of one body, one body at the lip, apart from each other, thinner and whiter the farther they fall, each on an arc of its own; 2,598 drops (1,480 before); the foam at the foot more, lower and wider (44 mounds, 28 before), so that it runs out over the floor. Nearest to the way 0.45 m as before. On `agent/scenes-far-bake` at `a211f80f`; run as above. 1 files of each set change; the others come out the same bytes.
