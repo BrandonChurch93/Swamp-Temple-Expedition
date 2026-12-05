@@ -1002,7 +1002,7 @@
   }
  },
  "ferns": {
-  "note": "Take 1 of the ferns of the heart (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and my own third gap under the heart's frames: bare ground; world/inventory.json, area 8: 'Ferns', about 10 to 12). One part of the dressing, in the look's surface `fern`: each fern a rosette of `fronds` fronds, each lengthM long at the most (the others down to shortest01 of that), arching by arch01 of its length, reaching out01 of its length outward, width01 of its length wide, cut into `segments` pairs of pointed leaflets that sweep forward (sweep01) and droop (droop01). Ferns stand beside the things `places` names (count of each, fromThing01 of the thing's half diagonal from its middle plus offM), apartM from one another, off the walker's way by offWayM and their own reach, out of every box of notIn (footClear01 of the reach from it) and inside the round of the wall less marginM. clearOf: what the walker cuts or takes, which the dressing keeps clear of. Every number is the build's own starting number, by eye beside S12; nothing here is judged.",
+  "note": "Take 2 of the ferns (take 1: few, small and dark in the frame; now twice as long, fuller, and 12 of them) of the heart (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and my own third gap under the heart's frames: bare ground; world/inventory.json, area 8: 'Ferns', about 10 to 12). One part of the dressing, in the look's surface `fern`: each fern a rosette of `fronds` fronds, each lengthM long at the most (the others down to shortest01 of that), arching by arch01 of its length, reaching out01 of its length outward, width01 of its length wide, cut into `segments` pairs of pointed leaflets that sweep forward (sweep01) and droop (droop01). Ferns stand beside the things `places` names (count of each, fromThing01 of the thing's half diagonal from its middle plus offM), apartM from one another, off the walker's way by offWayM and their own reach, out of every box of notIn (footClear01 of the reach from it) and inside the round of the wall less marginM. clearOf: what the walker cuts or takes, which the dressing keeps clear of. Every number is the build's own starting number, by eye beside S12; nothing here is judged.",
   "name": "Ferns on the paving",
   "material": "Fern",
   "on": "Chamber paving",
@@ -1035,7 +1035,7 @@
    },
    {
     "by": "Fallen fragment carved with ripple rings, near right",
-    "count": 2
+    "count": 3
    },
    {
     "by": "Altar under the tree",
@@ -1062,16 +1062,16 @@
    0.1,
    0.6
   ],
-  "apartM": 0.5,
+  "apartM": 0.7,
   "footClear01": 0.25,
   "tries": 80,
   "fronds": [
-   8,
-   12
+   10,
+   14
   ],
   "lengthM": [
-   0.4,
-   0.8
+   0.8,
+   1.4
   ],
   "shortest01": 0.6,
   "arch01": [
@@ -1080,10 +1080,10 @@
   ],
   "out01": 0.8,
   "width01": [
-   0.16,
-   0.24
+   0.2,
+   0.3
   ],
-  "segments": 10,
+  "segments": 12,
   "sweep01": 0.6,
   "droop01": 0.25,
   "backBelowM": 0.001
