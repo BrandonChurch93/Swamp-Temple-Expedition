@@ -1,6 +1,52 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:40 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:45 PM MT: the alligator of the landing drawn higher at its rest; the take's sum held with the number and with 0; the pairs (notes n2610, point 3, and n2620, point 1)
+
+- Branch `agent/creatures`. GREEN: head `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (main `0db41ce7` in it). It holds `cc1ab536` and one commit over it, `56bdc6ec` (the test of the take's sum).
+- THE FOUR, alone on that head, MEASURED 8:19:38 to 8:44:58 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.69s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2140 passed | 1 expected fail | 2 skipped (2143)"; "Duration  1461.63s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-1a165b3b/`.
+- Before it, `cc1ab536429db50363a5d26a480a47f343a3c6bb` (main `3e05aa28` in it; the commit `fb65d66f`, restUpM) was GREEN by its own four, alone, MEASURED 7:47:28 to 8:12:29 PM MT: tsc exit 0; build exit 0, "built in 1.69s"; "Test Files  198 passed (198)"; "Tests  2139 passed | 1 expected fail | 2 skipped (2142)"; "Duration  1442.23s"; determinism PASS, take hash `03a35478…dd81`. Logs in `out/work/creatures/four-cc1ab536/`. Mailed to the lead and to `tools_builder` at 8:13 PM MT.
+- THE PERFORMER'S WHOLE TAKE: MEASURED with `fb65d66f` laid, before its commit: byte for byte as before (19,325,664 bytes, sha256 `be4ec5d0…`). Neither commit moves a tick.
+
+### Point 3 of n2610: `creatures.alligator.build.restUpM` 0.04 (commit `fb65d66f`)
+
+- STATED: the number is the drawing's alone (`drawnDeepM` in `src/creatures/alligator/rig.ts`, read by `src/creatures/alligator/skin.ts`). The state keeps its depth. The alligator of the landing is drawn that far higher as it swims in and lies at its rest, its back and tail at the neck's height; it loses the number over the first way of its glide (`restFadeM`) and is drawn from there exactly as with 0.
+- MEASURED by the new test in `tests/creatures/alligator-model.test.ts`, on the body of bake `0964453e`: at its rest 1,663 of the skin's 13,614 points stand over the water (the head 760, the back 777, the tail 126), the highest 0.139 m over it; with 0 it is 180 (the head 174, the back 6). The test failed once on a broken copy (the landing's animal never drawn higher).
+- `tests/creatures/alligator-skin.test.ts` held every joint at the rest pose's height; it now lets the joints behind the neck rise by the same share, read from `drawnDeepM`.
+
+### Point 1 of n2620: the take's sum with the number and with 0 (commit `56bdc6ec`)
+
+- The lead's words: "restUpM is a number of the drawing alone: it stays out of the state, and the take stays. Its test holds that the take's sum is the same with it and without it."
+- `tests/creatures/alligator-rest-up-take.part.ts`, a part of `tests/creatures/whole-take.test.ts`: the performer's whole take is played a second time in a world whose config has the number at 0; the count of ticks, the take's sum (the sha256 of the take written with its keys in order, as `tools/lib/kept-take-core.mjs` sums a kept take) and the last state's sum are the same. MEASURED: with 0.04 and with 0 alike 38,788 ticks, sum `ce21cbc7…3696`.
+- Shown failing once on a broken copy, by hand (a scratch file, never committed): with `escapeRestUpM` at 0 in its place, a number the state does hold: the sum is `1dfa74e6…3aed`, and the check fails.
+- What it costs, MEASURED alone: `whole-take.test.ts` 418.9 s in this head's four (350 s before, in the four on `8b519700`).
+
+### The pairs, mailed at 8:13 PM MT as copies from `out/work/creatures/sent/`, unmarked
+
+- `alligator-at-the-landing-restUpM-take-1-tick-600-film-S01-camera-beside-S01.jpg`. Seen: low at the frame's left edge the animal lies in the water, seen from behind and heading away, its head with the two eye bumps and the plated ridge of its back over the water. Differs: picture 01 has it further in (about 12% across, 46% down; built about 4% to 9% across, 50% down: the layout's place, n2590) with a long bright wake; built it has no wake drawn (the look's, from my mark) and one black speck at an eye. Next: the number is free to tune after the lead's look.
+- `alligator-second-making-off-at-the-escape-dark-plates-take-3-tick-38120-film-walkers-eyes-turned-beside-S14.jpg`. Seen: a long dark low shape among the knees, its plates a dark line over the water; a small white box beside it (UNKNOWN whose). Differs: the tone is dark now, as picture 14's shapes; no wake's V and no lit eyes (the look's). Next: the lead's call whether it rides too high.
+- `alligator-big-making-off-at-the-escape-dark-plates-take-3-tick-38120-film-eyes-raised-beside-S14.jpg` (his eyes raised 0.9 m, not his view). Seen: the big one from above and aside, a dark back with rows of plates, a paler flank through the water. Differs: picture 14 shows only dark low shapes with bright eyes. Next: the flank's tone under water, the eyes with `look_builder`.
+- `spider-legs-trial-3.0-0.9-0.85-clay-beside-T-E.jpg` (bake branch `15c095b6` alone). Seen: the knees lower, the upper legs nearly straight out to the side, the lower legs steep. MEASURED: the highest knee 0.852 m to 0.772 m over the floor. Differs: T-E has thick furred arches spread low and wide; built thin, with sharp kinks, no coat. Next: the lead's word on the numbers.
+
+### The coat (n2610, point 6)
+
+- `look_builder` at 7:49 PM MT (STATED by it): its drawer reads `_COAT` as the file has it since its commit `cf01a961` (in its heads `bba63c68` and `19959f9d`; not on main at 8:05 PM MT), row `surfaces.coatByName.spider-hair-and-fangs`; nothing to change in the file; one material stays. MEASURED by me by a read of `public/models/spider/spider.glb`: `_COAT` over 0 on 5,441 of 10,239 points (the fore body's bone 1,531, the hind body 494, the leg bones 3,416); 0 on the fangs 238, the fore body 232, the legs 4,328.
+
+### The three largest gaps (STATED)
+
+1. The spider: no coat is drawn yet, and its legs are thin kinked stilts where T-E has thick arches.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### A fault of mine in a mail
+
+- The body of my mail of 8:13 PM MT to the lead counts 63 words by its spaces, over the 60 of note n2610. I printed the count and sent without holding it.
 
 ## 7:40 PM MT: the alligator's body, the take with the darker plates and the eyes' mark, laid; the grey box at the escape named (note n2610, points 4, 5 and 1)
 
