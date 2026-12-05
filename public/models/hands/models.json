@@ -46,8 +46,8 @@
     "rusted-tin",
     "lantern-flame"
    ],
-   "triangles": 47972,
-   "bytes": 2474620
+   "triangles": 49576,
+   "bytes": 2580900
   },
   {
    "thing": "beltHook",
@@ -95,8 +95,8 @@
    "materials": [
     "idol-stone-mottled-green"
    ],
-   "triangles": 7000,
-   "bytes": 384056
+   "triangles": 6464,
+   "bytes": 361800
   }
  ],
  "maps": {
@@ -140,7 +140,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65386
+    "colour": 65393
    },
    "wornBy": [
     "machete",
@@ -176,7 +176,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 804971
+    "colour": 802356
    },
    "wornBy": [
     "lantern"
@@ -187,7 +187,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17378
+    "colour": 17430
    },
    "wornBy": [
     "lantern"
@@ -210,7 +210,7 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 1020483
+    "colour": 1297832
    },
    "wornBy": [
     "idol"
@@ -272,7 +272,7 @@
     "colour": "idol-stone-mottled-green.colour.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1020483
+     "colour": 1297832
     },
     "of": "idol"
    }
