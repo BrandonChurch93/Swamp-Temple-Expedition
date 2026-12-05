@@ -2135,9 +2135,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 48294,
-   "bytes": 2122988,
-   "sha256": "00a01ae1b74ccf43f9d300fb81b35acfb09015c5d83dd3cfd251fb8e2ffdf26b"
+   "triangles": 61926,
+   "bytes": 2632396,
+   "sha256": "5ca28d08c4f70d2dbc1107cc030a7b0496f7c6d4d687b08eed48f177e7a704d0"
   },
   {
    "part": "gate.round-stone-door",
@@ -2273,7 +2273,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 219177,
+ "triangles": 232809,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2323,13 +2323,13 @@
    ],
    "min": [
     -5.5302,
-    -0.018,
+    -0.0293,
     -2.6931
    ],
    "max": [
     5.4992,
     5.7249,
-    1.9312
+    2.2192
    ]
   }
  ],
@@ -2464,8 +2464,8 @@
    "forks": 29,
    "runOn": 13,
    "stout": 7,
-   "stoutLongestM": 6.64,
-   "stoutEnds": 17
+   "stoutLongestM": 6.71,
+   "stoutEnds": 22
   },
   "cutVines": {
    "strands": 27,
