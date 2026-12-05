@@ -1493,6 +1493,7 @@ def build_wall_growth():
         rows = [((c2[0] - O[0]) * Lw[0] + (c2[2] - O[2]) * Lw[2], (c2[0] - O[0]) * Tw[0] + (c2[2] - O[2]) * Tw[2] + h2[2], c2[1] + h2[1], c2[1] - h2[1], h2[0]) for c2, h2, l2, t2 in chain]   # each wall: its middle along, its face out, its top, its foot, its half length
         lo = max(a - h for a, d, top, bot, h in rows); hi = min(a + h for a, d, top, bot, h in rows)             # where every wall of the chain stands
         far = (pav['centre'][0] - O[0]) * Tw[0] + (pav['centre'][2] - O[2]) * Tw[2] + pav['size'][2] / 2          # the floor's far edge, out of the front
+        rgk = rng_for('wallGrowth:stout:knot:' + G['chain'][0]) if G.get('knot') else None                        # the gate's take 8: a stout root is no round pipe: cords wind round it and it is lumpy, drawn from a seed of its own
         rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0]) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
         over = G.get('floorOverM')                                                                                 # how far a root may run along the front past the chain's walls once it lies on the floor
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
@@ -1522,15 +1523,16 @@ def build_wall_growth():
                     elif over is not None: a = max(lof - over, min(hif + over, a))
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
                     if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
-                    if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed toward the corner of the face above and the step below, never into either
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
+                    if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
                     pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r)
                     if onfloor: lies.append((a, out, r))
                 s += seg
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
-            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False); facts['stout'] = facts.get('stout', 0) + 1
+            KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
+            tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn); facts['stout'] = facts.get('stout', 0) + 1
             facts['stoutLongestM'] = max(facts.get('stoutLongestM', 0.0), round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
