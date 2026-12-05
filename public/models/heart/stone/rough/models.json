@@ -222,8 +222,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 672,
-   "bytes": 28020,
-   "sha256": "2ff5781e2cddef87a416c9c6b277f9ea9239bbe57bb909dfd6e8c32d19387ba8"
+   "bytes": 28024,
+   "sha256": "b0913037f2446b5a1bdf42725728ee06bca58728ceebd4067107d2a82f937eb8"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -233,7 +233,7 @@
    ],
    "triangles": 7224,
    "bytes": 255728,
-   "sha256": "36aeb6ec8e5158041f3d0a665be23e37373f2cd19650efa75ac1e4eef1204a24"
+   "sha256": "a14ff93f42e35e7f3ec5662da01486acbe57a2a5a29e7bfd667e34dd2fd494aa"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -304,8 +304,8 @@
     "bark-of-the-heart-tree"
    ],
    "triangles": 2440,
-   "bytes": 133912,
-   "sha256": "41cfc00de0fabcb6db54e84ca65df7df612d12865226b23067999a3cc629628d"
+   "bytes": 133916,
+   "sha256": "ff4565d1a8d46d29d3005762fbb48fa6f1f52391c42f4a433a812c47005d054e"
   },
   {
    "part": "heart.roots-round-the-idol",
@@ -1326,14 +1326,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.5163,
-    -1.0313,
-    -49.9966
+    -2.5149,
+    -1.0308,
+    -49.991
    ],
    "max": [
-    2.801,
-    3.857,
-    -45.9847
+    2.8009,
+    3.8564,
+    -45.948
    ]
   },
   {
@@ -1500,7 +1500,7 @@
     "thick": 7,
     "thin": 8,
     "tried": 20,
-    "longestM": 6.19,
+    "longestM": 6.17,
     "forks": 8,
     "stout": 4
    }

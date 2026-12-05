@@ -2111,9 +2111,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 27081,
-   "bytes": 1274024,
-   "sha256": "b905570f013bd0ec3010740a82b0aefec8db6c3269c5f111c37b4b9162534f40"
+   "triangles": 25167,
+   "bytes": 1164140,
+   "sha256": "e555d0be8813034e01d6228bf1808b824f932cbafb63f0688ce7f28f6b68ff07"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2238,7 +2238,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 138399,
+ "triangles": 136485,
  "dressing": [
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2249,14 +2249,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.5211,
-    0.0018,
-    -2.6886
+    -5.5302,
+    0.0046,
+    -2.7075
    ],
    "max": [
-    5.4827,
-    5.6579,
-    0.4413
+    5.4143,
+    5.6727,
+    0.4653
    ]
   }
  ],
@@ -2279,10 +2279,11 @@
   ],
   "wallGrowth": {
    "walls": 9,
-   "roots": 44,
-   "pads": 475,
-   "longestM": 2.39,
-   "forks": 45
+   "roots": 38,
+   "pads": 397,
+   "longestM": 4.75,
+   "forks": 22,
+   "runOn": 12
   },
   "cutVines": {
    "strands": 27,

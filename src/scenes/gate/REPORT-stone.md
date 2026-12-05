@@ -599,6 +599,25 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
   - The three largest gaps of this part, by my own eye: (1) the roots are thin strings of one kind that stop at each step, where S05's run on over the steps and differ in thickness; (2) the moss along the tiers' tops and edges is not seen; (3) the forks are alike and stiff. Their orange is the surface's colour on main's look (the look's).
   - What I mend next: fewer and thicker roots that run on over the next tier down, with fewer forks; moss pads larger and along the top edges.
 
+## The gate: roots and moss over the tiers, take 2 (n2500, Brandon's word; after the pair of take 1 beside S05; Dec 4, 2026, 11:32 PM MT)
+
+- Why: in the pair of take 1 the roots read as thin orange strings in stiff forks that end at each step, and the moss was not seen.
+- What changed, on the bake branch at `70f68f15` (`build_wall_growth` in `pipeline/blender/roots/build.py`: `runOn`, a root that reaches its tier's step runs on over the step and down the face of the tier below; a wall without the key is made as before): fewer and thicker roots, fewer forks, larger pads of moss on the steps' edges and tops. The numbers stand in `pipeline/blender/gate/stone-shapes.json`, `wallGrowth`, with `take2Note`.
+- MEASURED: `roots-and-moss-over-the-tiers-of-the-temple-front.glb`: 25,167 triangles, 1,164,140 bytes, sha256 `e555d0be8813034e01d6228bf1808b824f932cbafb63f0688ce7f28f6b68ff07` (take 1: 27,081 and 1,274,024); the smaller set 8,460 and 495,376 (9,604 and 577,112). 38 roots, 22 forks, 397 pads; 12 roots run on over a step, the longest 4.75 m. The gate's full set 136,485 triangles, the smaller 68,076. Rows 28, built 23; the row keeps its word (stand-in, naming its file, drawn).
+- Check bakes with that script, MEASURED: the heart's 41 files and the hall's 54 keep their bytes in both sets, and the gate's 18 other files too.
+- No test changed. Local, MEASURED: the gate's tests with the words' and the parts' tests, 6 files, 69 passed.
+- PAIR-PENDING-GROWTH2: the pair at `gate.test` beside S05 is drawn after the four on `b7b6a4c4` has ended.
+- Nothing here is judged.
+
+## The heart's tree, take 18: the great ribs fade and wander, the bark finer (n2690, point 7; after the pair of takes 16 and 17 beside S12; Dec 4, 2026, 11:32 PM MT)
+
+- Why: in the pair of takes 16 and 17 the trunk read as a bundle of even upright cords from the foot to the frame's top.
+- What changed, shapes only, on the bake branch at `dd577ef1` (`tree` in `pipeline/blender/heart/stone-shapes.json`, `take18Note`): `ribsFadeOverM` 4.0 (9.0 before), `trunkCut01` 0.2 (0.3), `highCut01` 0.05 (0.17), `wander` 1.1 (0.5), `barkCut01` 0.13 (0.17), `barkWander` 6.5 (4.5).
+- MEASURED: the trunk, the root flare and the tree's roots change in both sets, with the triangles they had; `giant-tree-of-the-heart-trunk.glb` 57,120 triangles, 1,969,848 bytes, sha256 `0eecdc1c8b658288314aa2d9cd1e6d97ec98f76b123996de7a36c577da7ae1fc` (the smaller set 7,224, 255,728); two bakes one after another gave the same bytes for all 41 files of both sets; the tangents stay rounded to 3 places. The heart's full set 351,540 triangles, the smaller 149,880. Rows 44, built 39.
+- No test changed. Local, MEASURED: the heart's, the hall's and the gate's tests with the words' and the parts' tests, 12 files, 137 passed; `tsc` 0.
+- PAIR-PENDING-18: the pair at `heart.test` beside S12 is drawn after the four on `b7b6a4c4` has ended.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -631,3 +650,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 81: after the memory cut of about 10:50 PM MT four calls stand before my reading of the notes, the brief, both mails and my memory file: the cause found why the slab's `cellM` did nothing (the tier's `ringCellM` rules the cell) with the key set back and its note mended, one more bake that gave the same bytes, the gate's and the hall's check bakes compared, the bake commit `12565a59` with the merge of main and the push of the bake branch, and the hand-in script `out/work/heart-stone/handin24.py` written, not run. Then all of them read whole (10:52 PM MT, read from the clock; this line written at 10:52 PM MT).
 - 82: after the memory cut of about 11:09 PM MT five calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the gate's and the heart's tests on dressing read, the script's wall growth read and given `footOf`, the gate's shapes given `wallGrowth`, and a first bake of it started. Whether they ran before or after the cut is UNKNOWN; named as a slip. Then all of them read whole, before any hand-in or commit.
 - 83: after the memory cut of about 11:14 PM MT about nine calls stand before my reading of the notes, the brief, both mails and my memory file: the gate's tables compared, `tsc`, the report's section on the gate's growth written, a wide local run of tests (39 files, while the four on `012bae1e` still ran, against my own rule for that time), the commit, the merges of main and the pushes of both branches (`f509117f`, `d975c3c3`). Then all of them read whole (11:17 to 11:18 PM MT).
+- 84: after the memory cut of about 11:29 PM MT six calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: a wait on the gate's tests, the two bakes of the heart's take 18 compared, the bake commit `dd577ef1`, the hand-in script written and run, a line in my memory file, and the local tests with `tsc` started. Then all of them read whole (11:31 PM MT, read from the clock), before any commit.
