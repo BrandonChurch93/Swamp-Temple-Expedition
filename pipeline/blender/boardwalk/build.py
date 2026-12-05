@@ -59,11 +59,11 @@ PARTS = {}  # part id -> material name -> Shape
 NODES = {}  # part id of a node of a file ('<part>#<piece>@<node>') -> its name, its pivot, where it rests and how it moves
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 ENDS = {}  # by a shape of the deck's wood: the shape of the same part that wears the surface of its break faces and cut ends
-def planks(part):
+def planks(part, wood='dock-and-boardwalk-wood'):
     """The wood of the deck for one part. Where the deck names a surface for break faces and cut ends (deck.endMaterial), the part has a second shape for them:
     the ends of its boards and beams and the torn tops of its posts go there, so that the look can dress the bare wood apart from the weathered face."""
-    sh = shape(part, 'dock-and-boardwalk-wood'); name = SH['deck'].get('endMaterial')
-    if name and name != 'dock-and-boardwalk-wood': ENDS[id(sh)] = shape(part, name)
+    sh = shape(part, wood); name = SH['deck'].get('endMaterial')
+    if name and name != wood: ENDS[id(sh)] = shape(part, name)
     return sh
 def ends_of(sh): return ENDS.get(id(sh))
 
@@ -1291,7 +1291,7 @@ def dock_post(s, part, rng, about=None):
     than the deck, mossy, their tops worn): one squared timber of the deck's wood from under the bed to its top in the layout, never plumb and never square to the
     dock, its top a little torn. A post whose name says it leans, leans more. A post the shapes name (byName) has its own numbers over those of all of them: the near
     mooring post is made to the post of the landing's picture, measured there by code (the lead's note n2570, Dec 4, 2026, 4:38 PM MT, point 1)."""
-    P = {**SH['dockPost'], **(SH['dockPost'].get('byName') or {}).get(s['name'], {})}; sh = planks(part); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth']); thin = P['thinOfWide']
+    P = {**SH['dockPost'], **(SH['dockPost'].get('byName') or {}).get(s['name'], {})}; sh = planks(part, P.get('material') or 'dock-and-boardwalk-wood'); c = Vector(s['centre']); w, hgt, d = s['size']; g = rng.uniform(*P['girth']); thin = P['thinOfWide']
     y0, y1 = BED_Y - P['belowBedM'], c.y + hgt / 2 + rng.uniform(*P['topM'])
     a = rng.uniform(0, 2 * math.pi); lean = math.tan(math.radians(rng.uniform(*(P['leaningDeg'] if 'leaning' in s['name'].lower() else P['leanDeg']))))
     way = Vector((math.cos(a), 0, math.sin(a))); along = (Vector((0, 1, 0)) + way * lean).normalized()
@@ -1354,6 +1354,37 @@ def pale_roots(s, part, rng):
         for _ in range(rng.randint(*R['forks'])):
             j = rng.randint(1, len(pts) - 3); a = math.radians(rng.uniform(*R['forkDeg'])) * rng.choice((-1, 1))
             root(pts[j], (way * math.cos(a) + side * math.sin(a)).normalized(), L * rng.uniform(*R['forkLengthOfSolid']), rad[j] * R['forkOfRoot'], max(4, R['cuts'] // 2))
+
+def lift_into_sight(part):
+    """A thing that lies under the water where its picture shows it through the water (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 4: the kit's sight into
+    the water, a hand's depth, holds; what is drawn is raised to within it; no solid of world/layout.json moves): the whole made thing is raised, straight up, until
+    its highest point lies a share of the look's sight into the water under the surface. A thing that lies there already is left as it is."""
+    see = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))['water']['seeIntoM']; U = SH['underWater']
+    top = max(p[1] for shp in PARTS[part].values() for p in shp.v); dy = WATER_Y - see * U['topOfSight'] - top
+    if dy > 0:
+        for shp in PARTS[part].values(): shp.v = [type(p)((p[0], p[1] + dy, p[2])) for p in shp.v]
+    print('LIFTED', json.dumps({'part': part, 'byM': round(max(dy, 0.0), 4), 'topM': round(top + max(dy, 0.0), 4), 'waterM': WATER_Y, 'sightM': see}))
+
+def step_boards(unit, key):
+    """A way of steps of another unit as boards (the lead's note n2610, the same, point 2: the landing's bow step): the stretch the config gives it
+    (units.<unit>.build.stairs.<key>), read as src/scenes/area.ts reads it (lineOf, stairsOf), each step a few short boards side by side along the way, their tops just
+    under the step's footing and no wider than it. The walk's footing stays the steps the config gives."""
+    St = SH['stepBoards']; D = SH['deck']; s = CFG['units'][unit]['build']['stairs'][key]; part = f'{unit}.{key}'; sh = planks(part); rng = rng_for(f'steps:{part}')
+    points, first = [], {}
+    for area in LAY['areas']:
+        if area.get('unit') is not None: first.setdefault(area['unit'], len(points))
+        for at in area.get('path') or []: points.append(Vector(at['p']))
+    i0, i1 = s['path']; a, b = points[first[unit] + i0].copy(), points[first[unit] + i1].copy(); d = Vector((b.x - a.x, 0, b.z - a.z)); d.normalize()
+    a += d * s.get('trimStartM', 0); b -= d * s.get('trimEndM', 0); across = Vector((-d.z, 0, d.x)); steps = s['rises'] - 1; run = Vector((b.x - a.x, 0, b.z - a.z)).length
+    n = St['boards']; w = (s['widthM'] - 2 * St['edgeM'] - (n - 1) * St['gapM']) / n; tops = []
+    for i in range(steps):
+        top = a.y + (b.y - a.y) * (i + 1) / s['rises']; mid = Vector((a.x, 0, a.z)) + d * (run * (i + 0.5) / steps); tops.append(top)
+        for k in range(n):
+            off = -s['widthM'] / 2 + St['edgeM'] + w / 2 + k * (w + St['gapM']); short = rng.uniform(*St['shortM'])
+            plank(sh, Vector((mid.x, top - St['underFootM'], mid.z)) + across * off - d * (short / 2), d, across, run / steps - short - 2 * St['edgeM'], w, D['plankThickM'], rng, ragged=St['raggedM'], nu=St['rows'])
+    pts = [p for shp in PARTS[part].values() for p in shp.v]; wide = max(abs((p[0] - a.x) * across.x + (p[2] - a.z) * across.z) for p in pts); high = max(p[1] for p in pts)
+    print('STEP BOARDS', json.dumps({'part': part, 'steps': steps, 'boards': n, 'boardWidthM': round(w, 3), 'topsM': tops, 'highestM': round(high, 4), 'widestFromTheMiddleM': round(wide, 3), 'halfTheStepsWidthM': s['widthM'] / 2}))
+    if high > max(tops) or wide > s['widthM'] / 2: raise SystemExit(f'a board of {part} lies over the footing or beside the steps')
 
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
@@ -1583,7 +1614,7 @@ def build():
         try:
             trees_ = [s for s in there['solids'] if s['kind'] == 'tree']; known = {s['name'] for s in there['solids']}
             for kind_, names_ in of.items():
-                for name_ in names_:
+                for name_ in (names_ if kind_ != 'steps' else []):
                     if name_ not in known: raise SystemExit(f'{unit_} has no solid named {name_}')
             for s in there['solids']:
                 part_ = f"{unit_}.{slug(s['name'])}"; r_ = rng_for(f"{unit_}:{s['name']}")
@@ -1594,7 +1625,9 @@ def build():
                 elif s['name'] in (of.get('roots') or []): pale_roots(s, part_, r_)
                 elif s['name'] in (of.get('boats') or []): flat_boat(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1])
                 else: continue
+                if s['name'] in (of.get('liftedIntoSight') or []): lift_into_sight(part_)
                 print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
+            for key_ in (of.get('steps') or []): step_boards(unit_, key_)
         finally: AREA = here
     if door and SH.get('climb'): climb(door, AREA['doors'][0]['width'])
     # The curtain last: its cut lengths lie clear of what lies on the planks, so that must be made before them.
