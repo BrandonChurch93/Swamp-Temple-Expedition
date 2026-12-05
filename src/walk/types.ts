@@ -51,6 +51,13 @@ export interface StateRow {
    * on the cell of the side room, whose path starts in the pool of the room before).
    */
   stop?: number;
+  /**
+   * A preset of this state's own id starts the world in it (the lead's note n3041 of Dec 5, 2026, 1:33 PM MT: one
+   * preset that starts the world at the fight, for the still beside S08): the walker as he first stands in it
+   * along the outline, at this stop of the layout's path of its unit, counted from 0, facing along the path. No
+   * other preset reads it: the preset of the unit and the set-backs' presets stand where they stood.
+   */
+  enters?: { stop: number };
   open?: OpenMark;
 }
 
