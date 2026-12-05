@@ -1532,7 +1532,7 @@ def way_vines(s, part, rng):
             # view, whose top lies lower, they close the top as before. sq, fw: this mass's own squash and its own share of floorWanderM.
             # Take 93: topOverFloorM is a span, and each mass draws its own height from it (a source of its own, so that the masses stand where they stood):
             # with one height for all, take 92's leaves over the way were one flat bar.
-            # Written for a take 94, NOT RUN and not switched on (shapes.json holds no gapOverWay; the choice lies with the lead, mail of Dec 5, 2026, 12:37 PM MT):
+            # Take 94 (the lead's note n3040 of Dec 5, 2026, 1:16 PM MT: the leaves over the causeway's middle open, yes; run 1:36 PM MT):
             # gapOverWay: a mass whose edge would come nearer than halfM to the way's middle line is moved aside, to the side it leans to, until ofRadius of its
             # radius stands halfM off that line, so that the sky stays open over the way's middle and the leaves stand at its two sides. Nothing is drawn from
             # a source for it: the masses keep their sizes and their order.
