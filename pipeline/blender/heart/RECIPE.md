@@ -94,3 +94,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The ferns on the paving, take 2 (Dec 4, 2026, 6:48 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `ferns`), on the branch `agent/scenes-far-bake` at `4f7da92f`. Run as the stone is run; only `ferns-on-the-paving.glb` and the table change in each set.
+
+## The wall's rings, take 4 (Dec 4, 2026, 6:51 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `stone.wallRings`, the seven rows of `stone.faces`), on the branch `agent/scenes-far-bake` at `ed7d003e`. Run as the stone is run; only the seven runs behind the tree and the table change in each set.
