@@ -2204,6 +2204,87 @@ def render(mats, png, view):
     sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = png; sc.view_settings.view_transform = 'Standard'
     bpy.ops.render.render(write_still=True)
 
+def build_torrents():
+    """Torrents through the side walls of a hall (world/layout.json, the escape's `changes` for the hall of roots: "torrents burst through both side walls
+    2.5 to 3 m up"; S13 has them as broad brown fans of falling water with pale foam at their feet): one part of the dressing, no thing of the layout, no state,
+    no stop of the body. Each torrent leaves its wall between the heights the shapes give (`fromYM`, over the hall's floor), through the hole the layout has in
+    that wall where the shapes name one (`through`) and at the place along the wall they name where they name none (`atZ`), and falls as thrown water does: out
+    at outMps, down by gravityMps2, to the hall's floor. Its body is one sheet, round across, wider and thicker the farther it has fallen, with streaks that run
+    along the flow; thin jets leave the same hole beside it; foam boils where it lands. No point of it comes nearer the walker's way than wayClearM. The surface
+    is a stand-in until the look holds a water of its own (the lead's note n3000 of Dec 5, 2026, 7:08 AM MT, point 3). The same torrents in every set, cut coarser in a smaller one."""
+    K = SH['torrents']; hall = next(a for a in LAY['areas'] if str(a['id']) == str(K['area'])); solids = {s['name']: s for s in hall['solids']}
+    part = f'{UNIT}.{slug(K["name"])}'; water = shape(part, slug(K['material'])); foam = shape(part, slug(K['foamMaterial'])); J, FO = K['jets'], K['foam']
+    floor = hall['floor_y']; g = K['gravityMps2']; coarse = 2 if TIER.get('folder') else 1; n, k = K['alongSteps'] // coarse, K['acrossSteps'] // coarse
+    way = [q['p'] for q in AREA['path']]; body = CFG['walk']['bodyWidthM'] / 2; mid = (hall['bounds']['min'][0] + hall['bounds']['max'][0]) / 2
+    def off_way(x, z):
+        best = 1e9
+        for a, b in zip(way, way[1:]):
+            l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; u = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
+            best = min(best, math.hypot(x - (a[0] + u * (b[0] - a[0])), z - (a[2] + u * (b[2] - a[2]))))
+        return best
+    def faced(P, quad, toward):
+        """A face wound so that it looks the way `toward` points."""
+        a, b, c = Vector(P[quad[0]]), Vector(P[quad[1]]), Vector(P[quad[2]]); nrm = (b - a).cross(c - a)
+        if nrm.length == 0: nrm = (Vector(P[quad[2]]) - a).cross(Vector(P[quad[3]]) - a)
+        return quad if nrm.dot(Vector(toward)) >= 0 else quad[::-1]
+    wm, fm = tuple(K['masks']), tuple(FO['masks']); facts = {'torrents': 0, 'jets': 0, 'foam': 0, 'each': []}; nearest = 1e9
+    for E in K['each']:
+        wall = solids[E['wall']]; lo, hi = box_of(wall); d = 1 if wall['centre'][0] < mid else -1; face = hi[0] if d > 0 else lo[0]   # d: the way into the hall from this wall
+        y_lo, y_hi, w0, z0 = floor + K['fromYM'][0], floor + K['fromYM'][1], K['widthM'], E.get('atZ')
+        if E.get('through'):
+            glo, ghi = box_of(solids[E['through']]); z0 = solids[E['through']]['centre'][2]; y_lo, y_hi, w0 = max(y_lo, glo[1]), min(y_hi, ghi[1]), min(w0, ghi[2] - glo[2])
+        rng = rng_for('torrents:' + E['wall']); seed = rng.uniform(0, 100); v = rng.uniform(*K['outMps']); y0, h0 = (y_lo + y_hi) / 2, (y_hi - y_lo) / 2
+        x0 = face - d * K['insideM']; T = math.sqrt(2 * (y0 - floor) / g); top, bot, along, was = [], [], 0.0, None
+        for i in range(n + 1):
+            s = i / n; tau = T * s; cx, cy = x0 + d * v * tau, y0 - 0.5 * g * tau * tau; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L   # the sheet's own up: square to its fall, out into the hall and up
+            if was: along += math.hypot(cx - was[0], cy - was[1])
+            was = (cx, cy); half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; up_m, dn_m = lerp(h0, K['upM'], s), lerp(h0, K['downM'], s); ta, ba = [], []
+            for m in range(k + 1):
+                u = -1 + 2 * m / k; prof = max(0.0, 1 - u * u) ** K['roundPower']; z = z0 + u * half
+                streak = K['streakM'] * noise.noise(Vector((u * K['streaks'] + seed, s * K['streakAlong'], seed)))   # streaks run along the flow: fast across it, slow along it
+                up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
+                for row, off in ((ta, up), (ba, -dn)):
+                    x, y = cx + nx * off, max(floor, cy + ny * off)
+                    if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)   # past the wall's face, no point comes nearer the way than wayClearM
+                    row.append(((x, y, z), (z / K['tileM'], along / K['tileM']))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+            top.append(ta); bot.append(ba)
+        for grid, sign in ((top, 1), (bot, -1)):
+            P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (k + 1) + m
+            F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(k)]
+            water.add(P, F, [q[1] for line in grid for q in line], [wm] * len(P))
+        facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
+        for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
+            vj, a, vy = rng.uniform(*J['outMps']), math.radians(rng.uniform(-J['fanDeg'], J['fanDeg'])), rng.uniform(0, J['upMps'])
+            p0 = Vector((x0, rng.uniform(y_lo, y_hi), z0 + rng.uniform(-0.5, 0.5) * w0)); vel = Vector((d * vj * math.cos(a), vy, vj * math.sin(a)))
+            tj = (vy + math.sqrt(vy * vy + 2 * g * (p0.y - floor))) / g; steps = max(3, J['steps'] // coarse); rings, tot = [], 0.0
+            for i in range(steps + 1):
+                tau = tj * i / steps; c = p0 + vel * tau + Vector((0, -0.5 * g * tau * tau, 0)); t = (vel + Vector((0, -g * tau, 0))).normalized()
+                if (c.x - face) * d > 0: c.x = mid - d * max(K['wayClearM'] + J['radiusM'][0], (mid - c.x) * d)
+                e1 = t.cross(Vector((0, 0, 1))).normalized(); e2 = t.cross(e1); r = lerp(J['radiusM'][0], J['radiusM'][1], i / steps)
+                if rings: tot += (c - rings[-1][0]).length
+                rings.append((c, [c + (e1 * math.cos(2 * math.pi * q / J['sides']) + e2 * math.sin(2 * math.pi * q / J['sides'])) * r for q in range(J['sides'])], tot))
+            P = [tuple(p) for _, ring, _ in rings for p in ring]; UV = [(q / J['sides'], tot / K['tileM']) for _, ring, tot in rings for q in range(len(ring))]; S = J['sides']
+            for p in P:
+                if (p[0] - face) * d > 0: nearest = min(nearest, off_way(p[0], p[2]))
+            F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
+            water.add(P, F, UV, [wm] * len(P)); facts['jets'] += 1
+        for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
+            r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
+            x = mid - d * max(K['wayClearM'] + r * (1 + FO['rough01']), (mid - x) * d); x = face + d * max(r * 0.5, (x - face) * d); c = Vector((x, floor, z)); A, B = max(2, FO['rings'] // coarse), max(5, FO['around'] // coarse); sd = rng.uniform(0, 100)
+            P, UV = [], []
+            for a in range(A + 1):
+                ph = math.pi / 2 * a / A
+                for b in range(B):
+                    th = 2 * math.pi * b / B; dirv = Vector((math.cos(ph) * math.cos(th), math.sin(ph), math.cos(ph) * math.sin(th)))
+                    rough = 1 + FO['rough01'] * noise.noise(dirv * FO['roughScale'] + Vector((sd, 0, 0))); q = c + Vector((dirv.x * r * rough, dirv.y * h * rough, dirv.z * r * rough))
+                    P.append(tuple(q)); UV.append((b / B, a / A)); nearest = min(nearest, off_way(q.x, q.z))
+            F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + Vector((0, 0.01, 0))) for a in range(A) for b in range(B)]
+            foam.add(P, F, UV, [fm] * len(P)); facts['foam'] += 1
+        facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
+    facts['nearestToTheWayM'] = round(nearest, 3); facts['clearOfTheBodyM'] = round(nearest - body, 3)
+    DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})
+    return facts
+
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
@@ -2230,6 +2311,7 @@ def build_set(tier):
     if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'roundDoor' in SH: facts = {**facts, 'roundDoor': build_round_door()}; print('ROUND DOOR', tier, json.dumps(facts['roundDoor']))
     if 'doorCorners' in SH: facts = {**facts, 'doorCorners': build_door_corners()}; print('DOOR CORNERS', tier, json.dumps(facts['doorCorners']))
+    if 'torrents' in SH: facts = {**facts, 'torrents': build_torrents()}; print('TORRENTS', tier, json.dumps(facts['torrents']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
