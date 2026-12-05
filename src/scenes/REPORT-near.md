@@ -2,6 +2,21 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the causeway's thick vines, take 87: fewer stems, the bows come down out of the leaves (n2690 point 3, n2720 point 2)
+
+Written Dec 5, 2026, 1:30 AM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges. The four have not run on this head when this is written.
+
+MEASURED
+- The head before this pass, `3a0ef8a6` (take 86), is green: the four whole and alone, 12:50:29 to 1:21:39 AM MT, Dec 5: build 0; npm test 0, 202 of 202 files, 2,148 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `475e990d` (take 85) stays void by the lead's note n2910: its one red was a lost graphics context.
+- Take 87 of the vines, numbers of the bake's `shapes.json` only, no line of its script: the six loose bows hang 3.0 to 5.6 m deep and 1.2 to 2.5 m wide; four middle stems (five in take 86); nine thin stems (fourteen). The bake's print: 28 masses of leaves, 3.747 to 7.504 m over the paving; stems: limb 1, fork 3, sweep 4, swag 6, middle 4, thin 9.
+- The file: `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb`, 42,934 triangles, 4,124,268 bytes, sha256 `b7aa58c521918867c9489d9d36b0259c839e548d7f339fc502db69b83e90e37b`, three materials. `tests/scenes/causeway-vines.test.ts`: 3 passed, unchanged. No solid of `world/layout.json` moves and none is added.
+- Two pictures, each beside S04, unmarked, at the film tier (drawn with the lines of `src/scenes/causeway/draw.ts` that agent/hero holds, laid for the still only): the judged view `causeway.test`, and the working view `causeway.vines.up`.
+
+STATED
+- Seen, judged view: fewer stems than in take 86, standing in loose groups with light between them; the bows now hang down as long loops from the band of leaves to about the middle of the stems' height, and read as vines that hang in curves. Seen, walker's eyes: leaves over the whole view; the stems come up into them as dark lines at the lower edge.
+- Gaps, largest first: the stems are still thin and red-brown where the picture's vines are heavy and grey-brown, some as thick as an arm and running slantwise from the tree to the heads; the loops are much alike in width, a row of the same shape; the band of leaves ends in a straight lower edge across the way where the picture has ragged hanging moss; all about the vines is still plain grey solids.
+- Mend next: two or three of the stems heavier and slantwise, the loops of uneven width and depth; the stems under the look's own row `thick-hanging-vine-bark` once main's `config/look.json` holds it; my row of `src/scenes/causeway/parts.json` once main holds agent/hero's head.
+
 ## agent/scenes-near-logrun: the causeway's thick vines, take 86: the stems hang, they no longer cross as a lattice (n2690 point 3, n2720 point 2)
 
 Written Dec 5, 2026, 12:50 AM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges. The four have not run on this head when this is written.
