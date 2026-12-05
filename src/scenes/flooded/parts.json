@@ -715,7 +715,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -727,7 +730,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -799,7 +805,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -811,7 +820,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-head-pitted-on-its-side.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -823,7 +835,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-boulder-or-broken-piece.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -835,7 +850,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/sunken-plank.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },
@@ -847,7 +865,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/flooded/draw.ts"
+          "src/scenes/flooded/draw.ts",
+          "public/models/flooded/pale-roots-on-the-floor-under-the-water.glb",
+          "public/models/flooded/models.json",
+          "src/scenes/flooded/made.ts"
         ]
       }
     },

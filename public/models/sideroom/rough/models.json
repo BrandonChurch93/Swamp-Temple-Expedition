@@ -94,7 +94,7 @@
    ],
    "triangles": 372,
    "bytes": 23136,
-   "sha256": "e3d63a6ee7917c06674cc9e0059ba94b44ef474cd328e3f1ab088972b6e6a071"
+   "sha256": "897c5c14af356f1721c1ff898213dd3cec38a53501d752e0d5bcf11a22ab5d81"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -103,8 +103,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 444,
-   "bytes": 26256,
-   "sha256": "3749febd7ec96c71a9522f8efd8dde4b720ad1fb7803c605e58313e234c0d85b"
+   "bytes": 26260,
+   "sha256": "82871386e5e344b8af5d59b40402437b93cb2ad2a4bb04090189cb1a8324c138"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -113,9 +113,9 @@
     "journal-leather",
     "journal-paper"
    ],
-   "triangles": 94,
-   "bytes": 11616,
-   "sha256": "41a82fd48d360ad541fad615a78b581a9f82feef3324c5ec0635546abaefa749"
+   "triangles": 606,
+   "bytes": 72056,
+   "sha256": "bb351cb2538fa62218f3455099ffb85afcb8bcfd8b7273bb6d33030cdb40fb26"
   },
   {
    "part": "sideroom.raised-slab",
@@ -236,7 +236,7 @@
    ],
    "triangles": 4443,
    "bytes": 233668,
-   "sha256": "2cb5e8cc59321240dd459b7b156c55a4e761d104db0813e6340e845408553bc8"
+   "sha256": "e52d7057c00349da0e5c6042cc7efcd8af55992de778a05678a8ede326ecd612"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -246,7 +246,7 @@
    ],
    "triangles": 3729,
    "bytes": 194552,
-   "sha256": "29738e92089142c70b5fc457a85e21e99aa87d36a7acba1a695ee6d0d15dc034"
+   "sha256": "f5e623ee5495e027723042ea4ff93259b04c800e3ef045fbfcfdf51d969daeaf"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -255,14 +255,14 @@
     "bone",
     "khaki-cloth"
    ],
-   "triangles": 1418,
-   "bytes": 86300,
-   "sha256": "c97886243f6ec774676b60b06c53d3084e6a95f46e796ae0ecb1abdd121ca8cd"
+   "triangles": 1522,
+   "bytes": 96444,
+   "sha256": "85d78dfc81ae1a0e4991bad88f470c24c40fccd3a2759e0e73ac8848fb498fbb"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 23329,
+ "triangles": 23945,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -282,6 +282,9 @@
     "mug": 1,
     "candle": 1,
     "sides": 8
+   },
+   "journalWriting": {
+    "lines": 21
    },
    "journal": {
     "acrossM": 0.43,

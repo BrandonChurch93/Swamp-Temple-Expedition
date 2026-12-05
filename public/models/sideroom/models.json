@@ -94,7 +94,7 @@
    ],
    "triangles": 444,
    "bytes": 26260,
-   "sha256": "ded7520dad4bec49c00a7b0b9302e40b9d71eec6b9d7b1096a164aef15735d63"
+   "sha256": "f5473a9f93c8cad1ae910923814f6fa18e24d348401d7ce04397c057fe442428"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -104,7 +104,7 @@
    ],
    "triangles": 820,
    "bytes": 42184,
-   "sha256": "10252c86549ee783b11658813b4a0813d85ff43bafe1704fca7cec303b7a7db6"
+   "sha256": "38acb2a039682b23193db3233048929fa12f1b4af39202df891cd0b9e4c5dc20"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -113,9 +113,9 @@
     "journal-leather",
     "journal-paper"
    ],
-   "triangles": 174,
-   "bytes": 14800,
-   "sha256": "e0bf78b66cddb99469ca0b3067f9eac3e3fb88da0712f1890a3b48bd35e8f2e3"
+   "triangles": 686,
+   "bytes": 75232,
+   "sha256": "28a8a6d9cfde8263dcdb507a1e594bafb51b9e22052fa62b033fe79fb60b8ab3"
   },
   {
    "part": "sideroom.raised-slab",
@@ -236,7 +236,7 @@
    ],
    "triangles": 4863,
    "bytes": 252992,
-   "sha256": "d0ee8f8418fd518a5efe8161de7a9b46b21b06b0c02e47d8f0c530e69ba1244d"
+   "sha256": "f176f77eb85c26aa701bf7154a3734fa400dba65ffef34f6b0f39b241db70fb4"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -246,7 +246,7 @@
    ],
    "triangles": 4173,
    "bytes": 214864,
-   "sha256": "63a69354d0d2e50d1464772afa87a35ce1fde0a1d772a6a67de9860e2bcbdceb"
+   "sha256": "a45db937bb45cacd5e0b3209e9512cb1b493955592c16e5741160f25fd33c3f5"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -255,14 +255,14 @@
     "bone",
     "khaki-cloth"
    ],
-   "triangles": 2192,
-   "bytes": 117736,
-   "sha256": "c56f00ce20653d59a7795d96205d62e0337c269abab15df1d1639ad9c52f1934"
+   "triangles": 2296,
+   "bytes": 127880,
+   "sha256": "24a1a0445d2befc4078953b679334ec5afab06906a91390463c477162e280e9a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 30344,
+ "triangles": 30960,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -282,6 +282,9 @@
     "mug": 1,
     "candle": 1,
     "sides": 16
+   },
+   "journalWriting": {
+    "lines": 21
    },
    "journal": {
     "acrossM": 0.43,

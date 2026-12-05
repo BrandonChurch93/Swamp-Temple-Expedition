@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 214 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,192 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,296 |
 | Bedroll | `bedroll.glb` | 1,540 |
-| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 174 |
+| Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 6's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 7's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -148,4 +148,11 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - branch `agent/walk-rooms-bake`, commit `366e2868`; the same command as take 1.
 - What changed (`things.tins.candle`): the candle stub among the cans, a short turned stub with a spread foot and a sunk top, of the look's `candle-wax`.
 - 25 files. The full set 30,344 triangles and 1,690,476 bytes, the smaller set 23,329 triangles and 1,383,440 bytes. 1 file new, 24 the same bytes as take 5 (MEASURED). Held: nothing.
+- Every row stays `stand-in` and names its made files.
+
+## Take 7 (Dec 5, 2026, 1:24 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `745f6c6e`; the same command as take 1.
+- What changed, for the gaps of take 5 beside S11: `things.skeleton.face` (the skull turned toward the passage; the eye and nose hollows as flat rounds whose masks shut the skin, so that the look keeps `surfaces.hollowDarken01` of their light; a dark skin behind the ribs); `things.journal.writing` (lines of writing, an arch on one page and two ringed rounds on the other, as thin strips of the paper just over the pages, dark by the same shut masks); `stone.take7Note` (the passage's walls and jambs: `chipShare01` 0.04, `brokenShare01` 0).
+- 25 files. The full set 30,960 triangles and 1,761,052 bytes, the smaller set 23,945 triangles and 1,454,028 bytes. 6 files new, 19 the same bytes as take 6 (MEASURED). Held: nothing.
 - Every row stays `stand-in` and names its made files.
