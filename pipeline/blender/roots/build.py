@@ -1499,10 +1499,11 @@ def build_wall_growth():
         for _ in range(G['count']):
             r0 = rgs.uniform(*G['radiusM']); a0 = rgs.uniform(lo + G['insideM'], hi - G['insideM']); sv = rgs.uniform(0, 1000); drift = rgs.uniform(-G['driftM'], G['driftM']); back = rgs.uniform(*G['fromBackM'])
             ground = min(rgs.uniform(*G['groundM']), far - rows[-1][1] - r0); turn = rgs.uniform(-G['groundTurnM'], G['groundTurnM'])
-            fo = 0.0
+            fo = 0.0; sag = 0.0
             if TT:                                                                                                  # take 5: it starts toward the door's side of the top wall, drifts away from the door as it comes down, and lands on the floor a little way out of the lowest face
                 sgn = 1.0 if rows[-1][0] > 0 else -1.0; wide = hi - lo - 2 * G['insideM']; a0 = ((lo + G['insideM']) if sgn > 0 else (hi - G['insideM'])) + sgn * rgs.uniform(*TT['from01']) * wide
                 drift = sgn * rgs.uniform(*TT['fanM']); fo = min(rgs.uniform(*TT['footOutM']), (far - rows[-1][1] - r0) * 0.5); ground = min(ground, far - rows[-1][1] - r0 - fo)
+                if TT.get('sag01'): sag = rgs.uniform(*TT['sag01'])                                                # take 6: between two edges it sags toward the inner corner, as a root that lies heavy; drawn only where the key stands
             corners = [(rows[0][1] - back, rows[0][2])]                                                             # the root's way in the upright plane, out and up: over each top to its edge, down each face
             for i, (a, d, top, bot, h) in enumerate(rows if not TT else []):
                 nxt = rows[i + 1][2] if i + 1 < len(rows) else bot
@@ -1521,6 +1522,7 @@ def build_wall_growth():
                     elif over is not None: a = max(lof - over, min(hif + over, a))
                     kink = abs(noise.noise(Vector((sv, sn / G['kinkScaleM'], 8.8)))) * G['kinkM']
                     if slant: out, y = lerp(p0[0] + lift, p1[0], tt), lerp(p0[1], p1[1], tt) + lift              # slanting down over the inner corner, from the face onto the step
+                    if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed toward the corner of the face above and the step below, never into either
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
