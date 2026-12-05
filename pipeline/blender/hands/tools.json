@@ -1662,6 +1662,25 @@
    "deep01": 0.19,
    "note": "at01: where each ripple ring is cut, shares of the radius. wide01: half its width. deep01: how deep it is cut, of the height. After the view of Dec 5, 2026 beside T-C (its bands broad rolls between deep grooves, the built rings thin cuts): each ring broader and deeper. After the view with the lower face: cut a little deeper again (0.19 from 0.15)."
   },
+  "rolls": {
+   "bands01": [
+    [
+     0.2,
+     0.3
+    ],
+    [
+     0.3,
+     0.42
+    ],
+    [
+     0.66,
+     0.76
+    ]
+   ],
+   "high01": 0.075,
+   "round": 0.6,
+   "note": "The rolls (the lead's note n3030 of Dec 5, 2026, point 4; after the view beside T-C with the round boss: the picture's face is broad round rolls between its grooves, the built one a flat face with thin cuts): bands01: each band of the radius, from and to, that swells to a round roll, here between the boss and the first groove, between the first and the second, and outside the third up to the lugs; the band of the pits stays flat. high01: how high a roll's crown stands over the face, of the height. round: the roll's section, sin to this power (1 a plain arch, less a flatter crown with steeper sides)."
+  },
   "pits": {
    "count": 30,
    "at01": 0.54,

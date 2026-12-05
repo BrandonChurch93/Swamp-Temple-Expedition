@@ -427,7 +427,7 @@ def disc():
         d = abs((a * n / (2 * math.pi) + 0.5) % 1.0 - 0.5) * 2 * math.pi / n       # the angle off the nearest lug's own line
         across = abs(r01 * math.sin(d)); along = r01 * math.cos(d)
         return step((L['halfWide01'] - across) / (L['halfWide01'] * L['soft01'])) * step((along - L['from01']) / L['end01'])
-    F = N['face']; Bo = N['boss']; Rg = N['rings']; P = N['pits']; face = H / 2 - F['under01'] * H
+    F = N['face']; Bo = N['boss']; Rg = N['rings']; P = N['pits']; Ro = N.get('rolls'); face = H / 2 - F['under01'] * H
     C = N.get('chips'); chips = []                                        # the rim's chips: where a piece of the upper edge is broken away, between the lugs
     if C:
         rnd = random.Random(C['seed']); span = 2 * math.pi / n
@@ -442,6 +442,8 @@ def disc():
     def top(r01, a):                                                      # how high the upper face is at a share of the radius and an angle
         z = face + (H / 2 - face) * (max(0.0, 1 - (r01 / Bo['radius01']) ** 2) ** Bo['dome'] if Bo.get('dome') else step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01'])))       # dome: a round knob, a half ball at 0.5; without it a flat top with a soft shoulder
         for at01 in Rg['at01']: z -= Rg['deep01'] * H * math.exp(-((r01 - at01) / Rg['wide01']) ** 2)
+        for lo, hi in Ro['bands01'] if Ro else ():                        # the rolls: round bands that stand over the face between the grooves
+            if lo < r01 < hi: z += Ro['high01'] * H * math.sin(math.pi * (r01 - lo) / (hi - lo)) ** Ro['round']
         for k in range(P['count']):
             b = rad(P['turnDeg']) + k * 2 * math.pi / P['count']
             d = math.hypot(r01 * math.cos(a) - P['at01'] * math.cos(b), r01 * math.sin(a) - P['at01'] * math.sin(b))
