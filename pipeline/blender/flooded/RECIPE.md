@@ -32,7 +32,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Right wall | `right-wall.glb` | 6,298 |
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
-| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,344 |
+| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 856 |
 | Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 2,092 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
@@ -47,6 +47,14 @@ The back wall is plain stone. Its ray and its three carved heads are not made: t
 ### The gaps beside the picture
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take1-frame-of-the-page-film-flooded-test-on-091780c8.webp`, the page's still of `walk_builder`'s take 1 at the film tier, at half its size.
+
+Newer looks: `looks/take2-frame-of-the-page-film-flooded-test-on-4a1ada5e.webp`, the page's still of take 2 at the film tier, at half its size; `looks/take3-fallen-heads-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 3's two fallen heads on the pool's floor, never a frame of the page.
+
+Take 2 of `walk_builder` (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `5427d9c1...`), the three largest, by eye, side by side, unmarked:
+
+1. The water is a flat, matt, sand-coloured sheet that hides all under it: the plank, the broken piece, the pale roots and the two fallen heads of takes 2 and 3 lie on the pool's floor and are not seen (S09: clear amber water, the slab and the roots seen through it, the walls and heads mirrored). The water is the look's (its line of Dec 5, 2026, 12:58 AM MT: the amber, the mirror and the light under the roof hole are its own, open, not begun).
+2. The two heads on the right wall are there now, but as shallow dark masks that lie flat on the wall inside their 0.35 m boxes; S09's are whole round heads with necks that stand far out of the wall, pale grey with green runs, lit from the roof hole. Asked of the lead (Dec 5, 2026, 1:24 AM MT): may they leave their boxes toward the room. The far one's ring is not built (no surface of green bronze in `config/look.json`). The three on the back wall are pale cards: that step is stopped.
+3. No ray from the roof hole and no warm pool under it (a white square lies on the water); the walls are dark, even blocks with no moss, no wet runs and no hanging roots; no moulded frame round the doorway at the left (no thing of the layout).
 
 Take 1 of `walk_builder` (Dec 5, 2026, 12:21 AM MT, the still drawn on `091780c8`, sha256 `084fb7b8...`), the three largest, by eye, side by side, unmarked:
 
@@ -100,5 +108,14 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - 45 files. The full set 58,134 triangles and 3,003,052 bytes, the smaller set 32,400 triangles and 1,942,956 bytes. 7 files new, 38 the same bytes as take 1 (MEASURED).
 - Not built: the back wall's ray and its three heads (stopped); the four rings (the look names no surface for their green bronze), the ring head under the surface, the roots round the toppled head; the second fallen head lies face up and not on its side; the water's sheet (the look's drawing, `src/world/outside.ts`).
 - MEASURED from the baked files: no file of this take stands more than 0.0062 m out of its thing's box (the broken piece of stone); the two heads on the right wall stand 0.32 m and 0.34 m out of the wall's face, inside their boxes of 0.35 m. Of the files as they were, `roof-slabs-main.glb` stands 0.013 m out of its box: take 1's line below said 0.012 m for every file, which was 0.001 m short.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 3 of `walk_builder` (Dec 5, 2026, 1:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `22fabd68`; the same command as above, in that branch's tree.
+- What changed: `things.heads`, the fourth entry, `lies` `side`: the second fallen head lies on its side, as the layout names it ("Sunken head, pitted, on its side"): its face looks along the pool's floor toward the near end (+z), its crown along its box's long way; it stands half of the box's short way out of the box's far face. Inside its box (MEASURED). Its back is open: seen from the far wall, under the water, the back of a shell would show.
+- 45 files. The full set 57,646 triangles and 2,985,112 bytes, the smaller set 32,302 triangles and 1,939,004 bytes. 1 file new, 44 the same bytes as take 2 (MEASURED).
+- Seen so far only as a working look in the modelling program, never as a frame of the page: from above, a head in profile on the pool's floor beside the plank and the pale roots.
+- Not built: the back wall's ray and its three heads (stopped); the four rings; the ring head under the surface; the roots that wrap the toppled head; the water's sheet (the look's drawing).
 - Every row of these takes stays `stand-in` and names its made files.
 

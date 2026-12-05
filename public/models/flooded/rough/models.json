@@ -390,9 +390,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 268,
-   "bytes": 12692,
-   "sha256": "4c010474e0408248d3af8eb644981f647da8cc226d4eb63302ba6e468b8561f7"
+   "triangles": 170,
+   "bytes": 8740,
+   "sha256": "5dfcec051ad0e7fa2d7ff3aa6129f5b307fafe103222a385dfbf71cbc0a35dad"
   },
   {
    "part": "flooded.sunken-head-toppled-wrapped-in-roots",
@@ -457,7 +457,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 32400,
+ "triangles": 32302,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -501,10 +501,10 @@
     {
      "thing": "Sunken head, pitted, on its side",
      "cells": [
-      11,
-      16
+      9,
+      13
      ],
-     "faces": 134
+     "faces": 85
     }
    ]
   }

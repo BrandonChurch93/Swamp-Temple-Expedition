@@ -255,14 +255,14 @@
     "bone",
     "khaki-cloth"
    ],
-   "triangles": 2296,
-   "bytes": 127880,
-   "sha256": "24a1a0445d2befc4078953b679334ec5afab06906a91390463c477162e280e9a"
+   "triangles": 4036,
+   "bytes": 183064,
+   "sha256": "b3f7a209fbc06baec5c46bb9b1ea0a2dd0a089814df1140c948e4ada3f471e1e"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 30960,
+ "triangles": 32700,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -297,6 +297,13 @@
      35,
      22
     ]
+   },
+   "skull": {
+    "cuts": [
+     30,
+     40
+    ],
+    "radiusM": 0.082
    },
    "skeletonFace": {
     "arcs": 4,

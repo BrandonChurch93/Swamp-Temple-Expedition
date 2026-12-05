@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 214 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 2,296 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 4,036 |
 | Bedroll | `bedroll.glb` | 1,540 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 7's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 8's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -57,6 +57,14 @@ In S11 and in no row, because `world/layout.json` lists no thing for them in are
 ### The gaps beside the picture
 
 Looks (the lead's note n2770, point 1: small copies, unmarked): `looks/take4-frame-of-the-page-film-sideroom-test-on-03976d3c.webp`, the page's still of take 4 at the film tier, at half its size.
+
+Newer looks: `looks/take7-frame-of-the-page-film-sideroom-test-on-4a1ada5e.webp`, the page's still of take 7 at the film tier, at half its size; `looks/take8-skull-a-working-look-in-the-modelling-program.webp`, a working look in the modelling program at take 8's skull, never a frame of the page.
+
+Take 7 (Dec 5, 2026, 1:42 AM MT, the still drawn on `4a1ada5e`, sha256 `d9ebb3e5...`), the three largest, by eye, side by side, unmarked:
+
+1. The light: flat, warm and sand-coloured over everything, as in take 4. S11 has a cold beam from the roof opening on the skeleton and the journal, dark round it, and an orange wall in the passage at the left edge. The light is the look's.
+2. The stone at the frame's edges: the passage's left wall and the right jamb still fill the left third and the right fifth as pale stepped blocks with dark slots between them (S11: one rough face lit orange at the left, a narrow dark jamb at the right). The blocks carry no moss and no grey-green; the knobs of take 4 are gone.
+3. The things: the skeleton now wears jacket and trousers and shows ribs, but sits like a jointed figure with one knee raised (S11: slumped, legs flat and crossed toward the camera), and its skull reads as a cap over a small face (take 8 builds the skull as one shape; not seen on the page yet). The lantern is a small orange drum at the left jamb's foot (S11: a large rusted lantern with glass and frame before the journal). The tins, the mug and the candle are hidden by the right jamb. The journal's pages show drawings now. S11's hat, webs, bracket fungi and fallen can have no thing of the layout.
 
 Take 4 (Dec 5, 2026, 12:11 AM MT, the still drawn on `03976d3c`, sha256 `964b5c3f...`), the three largest, by eye, side by side, unmarked:
 
@@ -156,3 +164,10 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What changed, for the gaps of take 5 beside S11: `things.skeleton.face` (the skull turned toward the passage; the eye and nose hollows as flat rounds whose masks shut the skin, so that the look keeps `surfaces.hollowDarken01` of their light; a dark skin behind the ribs); `things.journal.writing` (lines of writing, an arch on one page and two ringed rounds on the other, as thin strips of the paper just over the pages, dark by the same shut masks); `stone.take7Note` (the passage's walls and jambs: `chipShare01` 0.04, `brokenShare01` 0).
 - 25 files. The full set 30,960 triangles and 1,761,052 bytes, the smaller set 23,945 triangles and 1,454,028 bytes. 6 files new, 19 the same bytes as take 6 (MEASURED). Held: nothing.
 - Every row stays `stand-in` and names its made files.
+
+## Take 8 (Dec 5, 2026, 1:42 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `55aa403c`; the same command as take 1.
+- What changed, after the working look of take 7 in the modelling program (the turned skull with its bands read as a cap with a brim): `things.skeleton.skull` in `shapes.json`: the skull as one shape, a ball drawn out by a field (the brain case, the face down to the chin, the hollows of the eyes and the nose shut by the mask, the brow, the cheekbones, the temples, the line of the teeth). The turned skull, its arcs and its flat rounds are not built while the key stands.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 32,700 triangles and 1,816,236 bytes, the smaller set 24,079 triangles and 1,453,040 bytes.
+- Not seen yet on the page: the still of take 7 was the newest when this was written; the working look in the modelling program shows two eye hollows and a nose hollow on an egg of bone, still smoother than a skull (no jaw of its own, no teeth apart).
