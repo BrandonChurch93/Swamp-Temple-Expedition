@@ -228,7 +228,7 @@
  "holeRoots": {
   "note": "Roots that hang down through the hole in the roof, as S06 shows them in the light there. They are dressing and no thing of the layout: no solid, no state, no cut, no stop of the body. The hall of roots' own function makes them (build_hole_roots); pipeline/blender/logrun/stone.py then folds them into the made file of the solid `into` names, for the page draws the log run's made files only in the place of a thing of the layout (src/scenes/logrun/stone.ts) and has no row of dressing for this unit yet. That is a first pass, named so to the lead; a row and a file of their own are the next step. Against the hall: they end higher over the floor in shares of the room (2.1 m over a floor whose roof stands at 3.2 m; the hall 2.6 m under 6.5 m), over the walker's head, and they are shorter (thick 0.9 to 1.6 m, thin 0.5 to 1.6 m; the hall 1.6 to 3.9 and 0.8 to 3.6).",
   "name": "Roots through",
-  "into": "Roof slabs, near",
+  "ownNote": "Take 5 (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, point a): no `into` any more. The roots are a part of their own with a file of their own, as the hall's dressing is; the bake's table names it under `dressing`, and the page draws it by a row of its own (src/scenes/logrun/dressing.ts).",
   "thick": [5, 8],
   "thin": [16, 24],
   "thickRadiusM": [0.016, 0.042],

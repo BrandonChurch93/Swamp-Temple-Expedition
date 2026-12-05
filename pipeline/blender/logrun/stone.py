@@ -71,6 +71,10 @@ if 'holeRoots' in G['SH']:
         SH['farEnd'] = {'rims': {}}
         try: facts = hall_hole_roots()
         finally: del SH['farEnd']
+        # Take 5 (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, point a): with no `into` in the shapes the
+        # roots stay a part of their own with a file of their own, as the hall's dressing is, and nothing is
+        # folded: the table names them under `dressing`, and the page draws them by a row of their own.
+        if not H.get('into'): return facts
         into = f"{G['UNIT']}.{G['slug'](H['into'])}"
         if into not in G['PARTS']: raise SystemExit(f'"{H["into"]}": no made part of the unit bears that name; the roots through the hole are folded into one')
         for d in [d for d in G['DRESSING'] if d['part'] not in before]:
