@@ -2239,9 +2239,11 @@ def build_torrents():
             s = i / n; tau = T * s; cx, cy = x0 + d * v * tau, y0 - 0.5 * g * tau * tau; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L   # the sheet's own up: square to its fall, out into the hall and up
             if was: along += math.hypot(cx - was[0], cy - was[1])
             was = (cx, cy); half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; up_m, dn_m = lerp(h0, K['upM'], s), lerp(h0, K['downM'], s); ta, ba = [], []
+            RG = K.get('rag'); rag = [0.0, 0.0] if not RG else [RG['edgeM'] * s * noise.noise(Vector((s * RG['along'] + seed, 7.0 * e, seed))) for e in (-1, 1)]   # its two edges torn: tongues that grow as it falls
             for m in range(k + 1):
-                u = -1 + 2 * m / k; prof = max(0.0, 1 - u * u) ** K['roundPower']; z = z0 + u * half
+                u = -1 + 2 * m / k; prof = max(0.0, 1 - u * u) ** K['roundPower']; z = z0 + u * (half + rag[0 if u < 0 else 1] * abs(u))
                 streak = K['streakM'] * noise.noise(Vector((u * K['streaks'] + seed, s * K['streakAlong'], seed)))   # streaks run along the flow: fast across it, slow along it
+                if RG: streak += RG['lumpM'] * s * noise.noise(Vector((u * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))   # and its face broken into lumps, more the farther it has fallen
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
                 for row, off in ((ta, up), (ba, -dn)):
                     x, y = cx + nx * off, max(floor, cy + ny * off)
@@ -2280,6 +2282,25 @@ def build_torrents():
                     P.append(tuple(q)); UV.append((b / B, a / A)); nearest = min(nearest, off_way(q.x, q.z))
             F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + Vector((0, 0.01, 0))) for a in range(A) for b in range(B)]
             foam.add(P, F, UV, [fm] * len(P)); facts['foam'] += 1
+        SP = K.get('spray')
+        if SP:                                                                                                            # spray: drops thrown off the sheet as it falls, and thrown up where it lands
+            def drop(c, r):
+                nonlocal nearest
+                if (c.x - face) * d <= r: return False
+                c.x = mid - d * max(K['wayClearM'] + r, (mid - c.x) * d); c.y = max(floor + r, c.y)
+                if (c.x - face) * d <= r: return False
+                ax = [Vector((r, 0, 0)), Vector((0, r * SP['longer'], 0)), Vector((0, 0, r))]
+                P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if coarse > 1 else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
+                T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if coarse > 1 else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
+                F = [faced(P, t3 + [t3[0]], Vector(P[t3[0]]) + Vector(P[t3[1]]) + Vector(P[t3[2]]) - 3 * c)[:3] for t3 in T3]
+                foam.add(P, F, [(0.5, 0.5)] * len(P), [fm] * len(P)); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
+            for j in range(SP['offTheSheet']):
+                s = rng.uniform(SP['fromS'], 1.0); u = rng.uniform(-1, 1) * SP['beside']; tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
+                half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - min(1.0, u * u)) ** K['roundPower'] + rng.uniform(0.02, SP['offM']) * s
+                drop(Vector((x0 + d * v * tau + nx * off, y0 - 0.5 * g * tau * tau + ny * off, z0 + u * half)), rng.uniform(*SP['radiusM']))
+            for j in range(SP['atTheFoot']):
+                vy, vx, vz = rng.uniform(*SP['upMps']), rng.uniform(-SP['outMps'], SP['outMps']), rng.uniform(-SP['outMps'], SP['outMps']); tau = rng.uniform(0.05, 2 * vy / g)
+                drop(Vector((foot_x + d * rng.uniform(-FO['alongM'], FO['alongM']) + vx * tau, floor + vy * tau - 0.5 * g * tau * tau, z0 + rng.uniform(-1, 1) * foot_half + vz * tau)), rng.uniform(*SP['radiusM']))
         facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
     facts['nearestToTheWayM'] = round(nearest, 3); facts['clearOfTheBodyM'] = round(nearest - body, 3)
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['each'][0]['wall'], 'area': str(K['area']), 'clearOf': K['clearOf']})

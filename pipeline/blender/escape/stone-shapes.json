@@ -183,7 +183,114 @@
   }
  },
  "tiersNote": "Two sets from one source (kit/06-ASSETS.md, Built assets): the same stones in the same places, drawn from the same seeds; the rough set cuts each face in fewer points and each ring coarser.",
- "torrents": {"note": "Torrents through the side walls of the hall of roots (world/layout.json, the escape's `changes` for area 6: \"torrents burst through both side walls 2.5 to 3 m up\"; the lead's note n3000 of Dec 5, 2026, 7:08 AM MT, point 3: built now, on a surface `main` holds; written 7:29 AM MT). Made by build_torrents of pipeline/blender/roots/build.py. area: the id of the layout's area whose walls they leave. each: a wall of that area by its name; `through` names the hole the layout has in it (the right wall's gap, which stands at these heights), `atZ` the place along a wall with no hole. fromYM: the heights over the hall's floor between which a torrent leaves its wall (the layout's 2.5 to 3 m). widthM: its width at the wall; insideM: how far inside the wall's face it begins. outMps: the speed it leaves at, least and most; gravityMps2: the fall. spreadM over spreadPower: how much wider it is at the floor. upM and downM: how thick its sheet is at the floor, over and under its middle; roundPower: how round it is across. streakM, streaks, streakAlong: the streaks along its flow. alongSteps, acrossSteps: how it is cut (half as many in a smaller set). masks: the look's masks of its points (moss, wet, open). jets: thin jets from the same hole (count, speeds, an upward kick up to upMps, a fan of fanDeg to either side, radius from the wall to the floor). foam: low rough domes where it lands (count, radius, height, alongM to either side of where the sheet lands). wayClearM: no point of it past the wall's face comes nearer the middle of the hall than this. The surfaces are stand-ins until the look holds a water of its own: the body wears `bracket-fungus`, the nearest brown `main` holds, with the wet mask full; the foam wears `pale-fungus`. Dressing: no thing of the layout, no state, no stop of the body. Metres and seconds. The build's own starting numbers, by eye beside S13; nothing here is judged.", "name": "Torrents through the side walls of the hall", "area": "6", "material": "bracket-fungus", "foamMaterial": "pale-fungus", "each": [{"wall": "Left wall", "atZ": -17.25}, {"wall": "Right wall, lower", "through": "Gap high in the right wall"}], "fromYM": [2.5, 3.0], "widthM": 0.9, "insideM": 0.2, "outMps": [1.55, 1.8], "gravityMps2": 9.81, "spreadM": 1.5, "spreadPower": 0.7, "upM": 0.46, "downM": 0.2, "roundPower": 0.5, "streakM": 0.12, "streaks": 7.0, "streakAlong": 1.2, "alongSteps": 20, "acrossSteps": 16, "tileM": 1.0, "masks": [0.0, 1.0, 1.0], "jets": {"count": 10, "outMps": [1.5, 2.1], "upMps": 1.2, "fanDeg": 32, "radiusM": [0.05, 0.02], "steps": 10, "sides": 5}, "foam": {"count": 14, "radiusM": [0.2, 0.5], "heightM": [0.22, 0.55], "alongM": 0.45, "rings": 4, "around": 10, "rough01": 0.22, "roughScale": 2.5, "masks": [0.0, 0.0, 1.0]}, "wayClearM": 0.45, "clearOf": ["The way out through the hall"]},
+ "torrents": {
+  "note": "Torrents through the side walls of the hall of roots (world/layout.json, the escape's `changes` for area 6: \"torrents burst through both side walls 2.5 to 3 m up\"; the lead's note n3000 of Dec 5, 2026, 7:08 AM MT, point 3: built now, on a surface `main` holds; written 7:29 AM MT). Made by build_torrents of pipeline/blender/roots/build.py. area: the id of the layout's area whose walls they leave. each: a wall of that area by its name; `through` names the hole the layout has in it (the right wall's gap, which stands at these heights), `atZ` the place along a wall with no hole. fromYM: the heights over the hall's floor between which a torrent leaves its wall (the layout's 2.5 to 3 m). widthM: its width at the wall; insideM: how far inside the wall's face it begins. outMps: the speed it leaves at, least and most; gravityMps2: the fall. spreadM over spreadPower: how much wider it is at the floor. upM and downM: how thick its sheet is at the floor, over and under its middle; roundPower: how round it is across. streakM, streaks, streakAlong: the streaks along its flow. alongSteps, acrossSteps: how it is cut (half as many in a smaller set). masks: the look's masks of its points (moss, wet, open). jets: thin jets from the same hole (count, speeds, an upward kick up to upMps, a fan of fanDeg to either side, radius from the wall to the floor). foam: low rough domes where it lands (count, radius, height, alongM to either side of where the sheet lands). rag (a second pass, the three largest gaps of the first beside S13: smooth sheets, no spray): edgeM, how far its two edges are torn out and in at the floor, in tongues `along` its fall; lumpM, how deep its face is broken into lumps at the floor, `lumps` across and `lumpsAlong` along. spray: drops, each a small pale solid `longer` than wide, that wear the foam's surface: offTheSheet of them thrown off the sheet from fromS of its fall on, up to offM over it and `beside` its half width to either side; atTheFoot of them thrown up where it lands, at upMps and up to outMps sideways, each caught somewhere on its flight; radiusM their size. wayClearM: no point of it past the wall's face comes nearer the middle of the hall than this. The surfaces are stand-ins until the look holds a water of its own: the body wears `bracket-fungus`, the nearest brown `main` holds, with the wet mask full; the foam wears `pale-fungus`. Dressing: no thing of the layout, no state, no stop of the body. Metres and seconds. The build's own starting numbers, by eye beside S13; nothing here is judged.",
+  "name": "Torrents through the side walls of the hall",
+  "area": "6",
+  "material": "bracket-fungus",
+  "foamMaterial": "pale-fungus",
+  "each": [
+   {
+    "wall": "Left wall",
+    "atZ": -17.25
+   },
+   {
+    "wall": "Right wall, lower",
+    "through": "Gap high in the right wall"
+   }
+  ],
+  "fromYM": [
+   2.5,
+   3.0
+  ],
+  "widthM": 0.9,
+  "insideM": 0.2,
+  "outMps": [
+   1.55,
+   1.8
+  ],
+  "gravityMps2": 9.81,
+  "spreadM": 1.5,
+  "spreadPower": 0.7,
+  "upM": 0.46,
+  "downM": 0.2,
+  "roundPower": 0.5,
+  "streakM": 0.12,
+  "streaks": 7.0,
+  "streakAlong": 1.2,
+  "alongSteps": 20,
+  "acrossSteps": 16,
+  "tileM": 1.0,
+  "masks": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "jets": {
+   "count": 10,
+   "outMps": [
+    1.5,
+    2.1
+   ],
+   "upMps": 1.2,
+   "fanDeg": 32,
+   "radiusM": [
+    0.05,
+    0.02
+   ],
+   "steps": 10,
+   "sides": 5
+  },
+  "foam": {
+   "count": 14,
+   "radiusM": [
+    0.2,
+    0.5
+   ],
+   "heightM": [
+    0.22,
+    0.55
+   ],
+   "alongM": 0.45,
+   "rings": 4,
+   "around": 10,
+   "rough01": 0.22,
+   "roughScale": 2.5,
+   "masks": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "rag": {
+   "edgeM": 0.55,
+   "along": 5.0,
+   "lumpM": 0.3,
+   "lumps": 9.0,
+   "lumpsAlong": 6.0
+  },
+  "spray": {
+   "offTheSheet": 110,
+   "fromS": 0.2,
+   "offM": 0.55,
+   "beside": 1.25,
+   "atTheFoot": 90,
+   "upMps": [
+    1.2,
+    4.2
+   ],
+   "outMps": 1.1,
+   "radiusM": [
+    0.018,
+    0.05
+   ],
+   "longer": 1.5
+  },
+  "wayClearM": 0.45,
+  "clearOf": [
+   "The way out through the hall"
+  ]
+ },
  "boards": {
   "note": "The flat boat, first pass (the lead's note n2500 of Dec 4, 2026, 2:38 PM MT; kit/03-METHOD.md, Hero things: by Blender script). A flat-bottomed boat of boards inside its box of world/layout.json: a bottom of boards, a deck of boards with its top at the height the layout's path has the walker stand at in the boat, ribs between them, two sides of two strakes each, a board across each end, and a rail along each side. Every board is one worn box, set by shares of the thing's box (`from01`, `to01`: x across, y up, z along); a row is cut into `count` boards across the axis `across` with `gapM` between them. `over` holds the wear, chips and edges of a board in the place of a stone's. The ends are square: the boat's rake is not made. Metres. The build's own starting numbers; nothing here is judged.",
   "things": {
