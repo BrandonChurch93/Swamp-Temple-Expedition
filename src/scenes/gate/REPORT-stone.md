@@ -1246,6 +1246,10 @@ The lead's note n3040 of 1:16 PM MT: "Next: the gate's roots (too pale, by your 
 - Local tests of the three units and the world after the hand-ins: 30 files, 425 passed; tsc 0.
 - Furthest from the approved picture in my frames now: the gate's front beside S05 (in this head the roots are still those of the take before the bark row, pale and smooth, until `main` holds the row; front stone near black), then the escape's left torrent, then the heart's light.
 
+## The four on `d251b5be` (Dec 5, 2026, 4:42 PM MT)
+
+MEASURED, the four alone on a scratch tree, 4:02:48 to 4:40:59 PM MT: built in 9.27s; tsc 0; Test Files 207 passed (207); Tests 2244 passed | 1 expected fail | 2 skipped (2247); determinism PASS; take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. It holds `38fa0be5` (the heart's fallen block, takes 1 and 2; the torrents' take 8), `6b7b8b2b` and main `0274f65b`. Named to the tools builder at 4:41 PM MT. The heads pushed after it hold the report's text alone and have no four.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
