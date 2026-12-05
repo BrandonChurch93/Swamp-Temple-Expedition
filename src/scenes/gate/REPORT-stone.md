@@ -816,6 +816,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-GROWTH8: the still of this take is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
 - Nothing here is judged.
 
+## The gate: the hung vines, take 4: leaves in no ladder, of more sizes; more leafy strands toward the door (n2810, point 1; after the pair of take 3 beside S05; Dec 5, 2026, 1:43 AM MT)
+
+- Why: in the pair of take 3 beside S05, and in the still at twice its size, the leaves stood in a ladder down each strand, one size, all turned one way, and the green lay thin on the left tiers. S05 has a wide leafy tangle over the left of the front, thickest toward the door (the third of the three largest gaps named under take 7).
+- What changed, on the bake branch at `80a59954`. The script (`build_hung_vines`): the leaves of a kind may carry `scatter` (`skip01`, `rollRad`): that share of the places down a strand stays bare, a leaf starts anywhere between two points and is rolled about its own length; without the key the leaves are made as before. The shapes (`hungVines` with its `take4Note`): the leaves' `everyM` 0.1 (0.11), `at` 1 to 4 (2 to 3), `lengthM` 0.09 to 0.3 (0.1 to 0.2), `width01` 0.55 to 0.9 (0.6 to 0.85), `droop01` 0.15 to 0.9 (0.3 to 0.7), `scatter` 0.3 and 1.1 rad; four more places, leafy strands only: the third tier's left, `x01` 0.6 to 1.0, 7; the second, 0.55 to 1.0, 9; the base, 0.5 to 1.0, 9; the lintel's left end, 0 to 0.3, 5. The strands still keep out of the door's box and the cut vines' box and off the walker's way.
+- MEASURED: `leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb` 33,563 triangles (26,851 in take 3), 2,112,296 bytes, sha256 `85939f8b62a812d78a8f36336ffc01134e90efffc96c0ec5630f50ae1df233a0`; the smaller set 33,563, 2,112,300 bytes. 118 strands (88), 1,899 leaves (1,703), the longest 4.181 m, none not made. The gate's full set 213,895 triangles (207,183), the smaller 126,035 (119,323). Two gate bakes one after another (`models36`, `models37`) gave the same bytes for all 46 files of both sets; against the handed-in set only this file and the tables differ. With this commit's script the heart's 84 files and the hall's 110 are the same bytes as handed in.
+- MEASURED by code (`out/work/gate-stone/inside-check.py`, margin 1 mm): of the file's 34,042 points none lies more than 1 mm inside a layout box.
+- No test changed and no key added. Local, MEASURED, while the four ran on `514174ea`: the gate's tests with the parts' test, 5 files, 66 passed. `tsc` was not run for this step (no script of the page changed).
+- PAIR-PENDING-VINES4: one still shows this take and the growth's take 8; it is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
