@@ -748,3 +748,13 @@ Open
 ### After n2940 (written 6:03 AM MT, Dec 5, from the clock; words alone)
 
 - n2940, point 4, MEASURED by git at 6:02 AM MT, Dec 5: batch 39's head 0a084af4 (origin/agent/tools-batch39) holds bfa13770, and its config has engine.desktopHandFarM 0.9 and engine.wordsStrongerShadowWholeAtGround01 0.55; main 74d5a801 still has 0.75 and no such key. So the 0.9 that tests/scenes/hands-on-desk.test.ts needs reaches main with batch 39. For batch 40 the head of this branch is words alone in this file over bfa13770; the four have not run on it and no code is new. Said in one line to tools_builder at 6:02 AM MT. The trial of sight stays on agent/core-reach bee56007.
+
+### After n2940: boardwalk.look on batch 39's tree (written 6:19 AM MT, Dec 5, from the clock; words alone)
+
+Each line is MEASURED unless it says STATED or UNKNOWN. The tree is origin/agent/tools-batch39 0a084af4 in a scratch tree (never committed), built there anew (npm run build, exit 0), drawn between 6:05 and 6:19 AM MT, Dec 5.
+
+- The preview tier at 1280 by 720 (4 samples, 64.06 s to draw): sha256 dcf7a7375453adf0526cf56f608746853ac77524d851ea1bb07becb133d20345. The film tier at 2720 by 1530 (16 samples, 589.83 s to draw): sha256 ff7f788fea5150b013677a0fc543ce8b6fc4cf22ac0c4a2c79e1542ff2fcd21e. Both files are byte for byte the stills of batch 38's 56d6435a. The record is the same: the preset setback.boardwalk.end at tick 479, 300 built models of 296 parts, 26 stand-in pieces.
+- Why nothing moved: between 56d6435a and 0a084af4 git names 18 files, under out/look (10), src/perform (3), parts/reports (2), kit (2) and tools (1). None of them draws this view at its preset.
+- So the three lines of each still stand as written for batch 38 in the section "boardwalk.look beside LOOK": nothing of my folder to mend in this view.
+- One more number, by a slip of the command and kept as a measure: the preview tier at the film's size (2720 by 1530, 4 samples) took 165.05 s to draw, against 589.83 s at 16 samples.
+- STATED by hands_builder (its line of 6:08 AM MT, Dec 5): the two reds of my five (tests/hands/emulator.test.mjs line 245, tests/hands/reading.test.mjs line 596) are its own as main has them; in its scratch tree its b18f0e64 with my 19c5cb44 merged is green on both and on tests/scenes/hands-on-desk.test.ts. So neither rests on my code (n2940, point 3).
