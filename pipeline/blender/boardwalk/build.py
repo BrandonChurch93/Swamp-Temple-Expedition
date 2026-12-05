@@ -145,9 +145,9 @@ def tube(sh, pts, radii, segs=8, tile=1.0, broken_end=0.0, rng=None, moss=0.0, g
             if i == n: p += tang[ii] * (radii[ii] * start_out * out_)  # the closed end stands out as the closed start does
             if i == -1: p -= tang[ii] * (radii[ii] * start_out * out_)  # how far the closed start stands out, in girths' halves (0.3 as ever; a cut log's end is nearly flat)
             if broken_end and i >= n - 1:
-                q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 or (face and scale == 1.0) else core))
+                q = (pts[ii] + dirn * radii[ii]) if heart else p; p += tang[ii] * (broken_end * (0.5 + nz(q.x * ef, q.y * ef, q.z * ef)) * (1.0 if i == n - 1 or (face and not heart) else core))  # a cut face keeps the rim's own line all over: no bevel round it
             if torn_start and i <= 0:
-                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 or (face and scale == 1.0) else core))
+                p -= tang[ii] * (torn_start * (0.5 + nz(p.x * 40 + 7, p.y * 40, p.z * 40)) * (1.0 if i == 0 or (face and not heart) else core))
             if face and not heart and (i == -1 or i == n):
                 at_ = fr.index(scale) if scale in fr else len(fr); d0, d1 = face['deep']
                 # sheetShare: the face's rim lies at this share of the sheet's side from the sheet's middle (a sheet of one cut end, its heart in the middle); else the sheet is laid flat by its tile.
