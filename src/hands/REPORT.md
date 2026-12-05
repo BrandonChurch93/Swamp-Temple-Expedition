@@ -21,9 +21,16 @@ The idol and the disc each wear a colour sheet of their own, made by script from
 - The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves).
 - `src/hands` with `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts`: 14 files, 93 tests, green; tsc 0.
 
+## Point 5 of the note: the idol's tenth form
+
+- The two ears are round lumps on the crown, broad and low, in the place of flat plates (the cap's new key `round` in `pipeline/blender/hands/tools.json`; `agent/hands-bake` `de8150cd`); the back's three top rings stand lower than the head's top. `public/models/hands/idol.glb`: 381,644 bytes, 6,664 triangles, 0.2568 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap. Row in `ASSETS.md`.
+- Two views: the first ears stood as narrow knobs; the second, kept, are broader and lower. The dip at the neck does not show from the left quarter.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` 21 of 21, tsc 0.
+- A correction: the rows of 4:01 and 4:29 AM MT in `ASSETS.md` and the reports before name the ninth form 0.27 m high and 0.2867 m deep; by the file's bytes it is 0.2867 m high and 0.27 m deep.
+
 ## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
 
-- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a green stone with paler grey patches, darker green fields, a few dark veins, pale flecks and a brown stain low at the back. Its three largest gaps: (1) the stone stands lighter and more yellow-green than T-D's dark blue-green jade, and the warm light of the heart turns its grey crust tan; (2) no weathering by form: T-D's crust lies on the tops and the green in the hollows, the built patches lie where the noise puts them; (3) the shape: the ears are flat plates where T-D has round lumps, the head runs into the back without a dip at the neck, the limbs are even blocks.
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a green stone with paler grey patches, darker green fields, a few dark veins, pale flecks and a brown stain low at the back. Its three largest gaps: (1) the stone stands lighter and more yellow-green than T-D's dark blue-green jade, and the warm light of the heart turns its grey crust tan; (2) no weathering by form: T-D's crust lies on the tops and the green in the hollows, the built patches lie where the noise puts them; (3) the shape: the limbs are even blocks where T-D's are cut planes that run into one another, the built view stands more front-on than T-D's side-on fold, and no root holds it.
 - `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) T-C's stone is rougher: chipped edges, a broken rim and mud, where the built rim is a clean round; (3) the cracks read as drawn lines, not as breaks with depth.
 
 ## Slips
@@ -32,7 +39,7 @@ The idol and the disc each wear a colour sheet of their own, made by script from
 
 ## Open
 
-- The idol: the ears as lumps, a dip at the neck, a sharper elbow; wear that follows the form.
+- The idol: a sharper elbow, limbs that run into one another; wear that follows the form; a darker, bluer green.
 - The disc: the rim's chips; the orange of the lantern on it is the look's.
 - The reach's three gaps (the fingers go from half shut to shut in one tick; a plain thing's hands return to the device's place at the closing; at a desktop with 0.90 the drawn hands stand 0.218 and 0.353 m over the disc's top).
 - The hook's tall wire bail, the cords and the tone (note n2610, point 6): not begun. The post's hook from scenes_near_builder's datum.
