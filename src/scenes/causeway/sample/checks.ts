@@ -935,6 +935,60 @@ export function apartFaults(apart: { leastM: number; nearest: string }, limits: 
 }
 
 /**
+ * How much moss a head's stone carries, read from its point colour (red is moss): on its face and on the whole
+ * stone, each a mean by area, 0 to 1. The face here is the builder's measure that the lead's note n2930 names:
+ * the triangles of the stone whose own flat side looks within `faceDeg` degrees of the head's front, the file's
+ * +z, at any height. A triangle's moss is the mean of its three corners'.
+ */
+export function mossOf(bytes: Uint8Array, stone: string, faceDeg: number): { face: number; whole: number; faceTriangles: number } {
+  const glb = readGlb(bytes);
+  const least = Math.cos((faceDeg * Math.PI) / 180);
+  let faceArea = 0;
+  let faceMoss = 0;
+  let wholeArea = 0;
+  let wholeMoss = 0;
+  let faceTriangles = 0;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      const points = rowsOf(glb, prim.attributes.POSITION);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      const corners = prim.indices === undefined ? points.map((_, i) => i) : cornersOf(glb, prim.indices);
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [points[corners[i]], points[corners[i + 1]], points[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const twice = Math.hypot(n[0], n[1], n[2]);
+        const moss = (colours[corners[i]][0] + colours[corners[i + 1]][0] + colours[corners[i + 2]][0]) / 3;
+        wholeArea += twice;
+        wholeMoss += twice * moss;
+        if (n[2] / Math.max(twice, 1e-12) > least) {
+          faceArea += twice;
+          faceMoss += twice * moss;
+          faceTriangles += 1;
+        }
+      }
+    }
+  }
+  return { face: faceArea > 0 ? faceMoss / faceArea : NaN, whole: wholeArea > 0 ? wholeMoss / wholeArea : NaN, faceTriangles };
+}
+
+/**
+ * What is wrong with the moss on a fallen head's face (the lead's note n2930 of Dec 5, 2026, point 3: the faces
+ * stay pale; the moss on each face stands about where take 8 had it). Nothing where the face's moss lies inside
+ * the band the data file names (`fallenFaceMoss`: the least and the most).
+ */
+export function paleFaults(moss: { face: number; faceTriangles: number }, band: readonly number[]): string[] {
+  const faults: string[] = [];
+  if (!(moss.faceTriangles > 0) || !Number.isFinite(moss.face)) return ['the head has no triangle that reads as its face: its moss cannot be measured.'];
+  if (moss.face > band[1]) faults.push(`the face carries moss ${moss.face.toFixed(3)} by area: the data keeps the faces pale, ${band[1]} at most.`);
+  if (moss.face < band[0]) faults.push(`the face carries moss ${moss.face.toFixed(3)} by area: the data keeps ${band[0]} at least, about where take 8 had it.`);
+  return faults;
+}
+
+/**
  * What is wrong with a fallen head as a thing to draw against the layout's thing (the lead's note n2570 of Dec 4,
  * 2026, ASK 2: it may rise and tilt out of its box as a dressed shape while the walker's path stays clear):
  * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the

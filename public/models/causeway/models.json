@@ -1526,8 +1526,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1722340,
-     "sha256": "00344acb909ad6b932ab15e390ad874b30397fd7f0303f712211cc603674ac80",
+     "bytes": 1722368,
+     "sha256": "8ead33ab7d5f62109180a7cc0332ba041d9fdee7cf25c55f9bf86cdfa845ff59",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1618,7 +1618,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 4974504,
-     "sha256": "d233ff5d518eb3784b98390923e4af4bf4415d5d8923eb01e8b7e79643515402",
+     "sha256": "d07ed8317e59674ec8bc516ecac91e0d994ad1467109969fba8a363b84b8ce70",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1709,7 +1709,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
      "bytes": 4974504,
-     "sha256": "d233ff5d518eb3784b98390923e4af4bf4415d5d8923eb01e8b7e79643515402",
+     "sha256": "d07ed8317e59674ec8bc516ecac91e0d994ad1467109969fba8a363b84b8ce70",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1804,7 +1804,7 @@
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-right.rough.glb",
      "bytes": 799508,
-     "sha256": "684ce75e231764ac2fd947d0d4d099093df48f0e749f61f023abd4bd3054e56c",
+     "sha256": "1ec31890a14bd2a6fcdb2305eeed95eb2c1a14324e17c3f785fd198edef3779e",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -1894,7 +1894,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
      "bytes": 2249664,
-     "sha256": "4a27afbf4ae7e620cac585720c3b9eb5def18cb98df4ed2aaec42405eb245912",
+     "sha256": "a446ff2565883d8eea7e96d608ec4a4563d8d4fee3b403cd8ac1ae21f6238087",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -1984,7 +1984,7 @@
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-right.preview.glb",
      "bytes": 2249664,
-     "sha256": "4a27afbf4ae7e620cac585720c3b9eb5def18cb98df4ed2aaec42405eb245912",
+     "sha256": "a446ff2565883d8eea7e96d608ec4a4563d8d4fee3b403cd8ac1ae21f6238087",
      "layoutSolid": "Fallen head in the water, right",
      "sheetKey": "T-G",
      "meshes": [

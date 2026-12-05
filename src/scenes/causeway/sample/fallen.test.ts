@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, fallenFaults, lyingFaults, modelFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, fallenFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -120,6 +120,24 @@ describe('the fallen heads of the causeway: their files', () => {
       if (rooted(name)) expect(has(modelFaults(bytes, sha(bytes), record, box, limits(true)), /it holds the stone alone/), record.file).toBe(true);
       else expect(has(modelFaults(bytes, sha(bytes), record, box, limits(false, true)), /has no mesh of the material/), record.file).toBe(true);
       expect(has(modelFaults(bytes, sha(bytes), record, box, limits(false)), /has no mesh of the material/), record.file).toBe(true);
+    }
+  });
+
+  it('keeps each face pale: the moss on it, by area, lies inside the data\'s fallenFaceMoss at every tier; told from a face with twice the moss, from one with half and from a file that shows no face', () => {
+    // the lead's note n2930, point 3: the faces stay pale, the moss on each about where take 8 had it
+    const band = numberOf<number[]>('fallenFaceMoss');
+    const faceDeg = numberOf('fallenCoverFaceDeg');
+    expect(band.length).toBe(2);
+    expect(band[0]).toBeGreaterThan(0);
+    expect(band[1]).toBeGreaterThan(band[0]);
+    for (const { record } of made) {
+      const moss = mossOf(bytesOf(record.file), data.materials.stone, faceDeg);
+      expect(paleFaults(moss, band), record.file).toEqual([]);
+      expect(moss.faceTriangles, record.file).toBeGreaterThan(0);
+      expect(has(paleFaults({ ...moss, face: moss.face * 2 }, band), /keeps the faces pale/), record.file).toBe(true);
+      expect(has(paleFaults({ ...moss, face: moss.face / 2 }, band), /at least, about where take 8 had it/), record.file).toBe(true);
+      // a face told by a narrower angle than any triangle keeps: nothing reads as a face, and that is said
+      expect(has(paleFaults(mossOf(bytesOf(record.file), data.materials.stone, 0), band), /no triangle that reads as its face/), record.file).toBe(true);
     }
   });
 
