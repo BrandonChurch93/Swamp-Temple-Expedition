@@ -232,6 +232,22 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The roots: thin pale-tan strands of one thickness that hang clear of the walls; the picture has darker roots that cross, grip the stones and stand at the near left as one mass as thick as a trunk, with thin hair-roots between.
 - What I mend next: in the hall, roots laid on the wall's stones at the near right and hair-thin roots between the thick ones; before that the heart's ground (ferns, below).
 
+## The heart: ferns on the paving (take 1) and the wall's rings (take 3) (written 6:47 PM MT)
+
+- On the lead's note n2590, point 4a, and my own third gap of the pass before (the ground is bare; the rings' grooves are too dark and sharp). `world/inventory.json`, area 8, names ferns; the look holds a surface `fern`.
+- The ferns: one new made file of the tree's dressing, `heart.ferns-on-the-paving`: 11 ferns of 101 fronds, 4,040 triangles (the same in the smaller set), in the surface `fern`, standing on the paving off the walker's way by half a body and clear of the idol and of the roots round it (MEASURED from the file: x -3.89 to 4.17, y -1.02 to -0.75, z -50.01 to -42.73). Its row stands with the paving's method (The places), as the heart's test of the parts list asks of a dressing by the thing it stands on.
+- The rings, take 3: the seven runs behind the tree with grooves 0.06 m deep (0.075 before) and moss in them.
+- The set: 38 models, 243,349 triangles (smaller set 109,953). Rows built 40 of 42. No key of the config is added. The hall's 51 files of each set come out of the changed script the same bytes (MEASURED).
+- Script: `pipeline/blender/roots/build.py` (`build_ferns`) with `pipeline/blender/heart/stone-shapes.json` (`ferns`, `stone.wallRings`), on `agent/scenes-far-bake` at 8d371ae2.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed (the first run: 1 failed, the new row stood at the wrong place of the list with the wrong method; mended in the row, no test changed). The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 249.42 s to draw, sha256 7a2c31fd...8a69 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-ferns-take1-rings-take3-8d371ae2-left-beside-S12-right.png` (a copy). The still reads: STAND-IN in part (168 built models, 165 stand-in pieces).
+- Seen: one fern reads, blue-green fronds at the frame's lower right; two or three more are small dark-green tufts by the roots' ends and at the altar's foot. The rings on the wall read as before, their grooves still near black. The trunk is a smooth orange-brown cone with a white box in it; the frame's foot holds a white sheet.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall and behind the boughs where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The trunk and the idol: a smooth orange cone with thin flat roots and a white box (the hands' stand-in) in a dark slot; the picture has grey furrowed bark with moss, heavy roots that hold a seated figure, and roots that run over the altar as thick as an arm.
+  3. The ground: the ferns are few, small and dark, the leaves hardly read, no orchids (no row, no file), and the white sheet of the waters at the frame's foot where the picture has a brown puddle. The rings' grooves stay near black where the picture's are soft and mossed.
+- What I mend next: ferns twice as large and more of them near the altar and the fallen pieces; then the rings' grooves wider and shallower by their shape, since less depth alone did not lighten them.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
