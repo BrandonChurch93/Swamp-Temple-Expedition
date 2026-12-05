@@ -57,9 +57,10 @@ class Shape:
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
         self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False))
-    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None):
+    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None):
         """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
-        `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does."""
+        `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
+        the share of its section at its first point and at its last, even between them along the path's points."""
         rings = []; n = len(path)
         for i, p in enumerate(path):
             a = path[(i - 1) % n] if (closed_path or i > 0) else p; b = path[(i + 1) % n] if (closed_path or i < n - 1) else p
@@ -67,7 +68,8 @@ class Shape:
             ring = []
             for k in range(sides):
                 an = k / sides * 2 * math.pi; c, sn = math.cos(an), math.sin(an)
-                e = 2.0 / square; ring.append(p + s * (wide * math.copysign(abs(c) ** e, c)) + u * (deep * math.copysign(abs(sn) ** e, sn)))
+                e = 2.0 / square; f = (taper[0] + (taper[1] - taper[0]) * i / max(1, n - 1)) if taper else 1.0
+                ring.append(p + s * (f * wide * math.copysign(abs(c) ** e, c)) + u * (f * deep * math.copysign(abs(sn) ** e, sn)))
             rings.append(ring)
         if closed_path: rings.append(rings[0])
         self.loft(rings, kind, True, (not closed_path, not closed_path), worn=[worn] * sides if worn else None)
@@ -462,7 +464,7 @@ def idol():
         sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'))
         for name in ('arm', 'thigh', 'shin', 'foot'):
             L = N[name]; pts = [Vector((side * x * hx, y * hy, z * hz)) for x, y, z in L['path']]
-            sh.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'])
+            sh.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'], taper=L.get('taper'))
     ob = sh.mesh('idol'); lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):
         if lo[i] < -half - 1e-9 or hi[i] > half + 1e-9: raise SystemExit('the idol stands out of its box on axis %d: %.5f to %.5f of %.5f' % (i, lo[i], hi[i], half))
