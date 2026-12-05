@@ -46,13 +46,15 @@ Seen in the still at the film tier beside S06 (STATED): about four courses of la
 
 Take 3 and the logs' take 14 were run at 1:36 PM MT, Dec 5, 2026, from commit `d70d6952` and laid on `agent/scenes-near-logrun` as `4b9118ad`: see `logrun-stone-take-3-ropes-take-14.txt` beside this file, and the look beside S06 under `../boardwalk/looks/`.
 
-## Take 4: written, NOT RUN (Dec 5, 2026, about 2:00 PM MT; no file of it exists yet)
+## Take 4: written about 2:00 PM MT, RUN 2:41 PM MT, Dec 5, 2026
 
 Beside S06 the floor was dry and bare and nothing hung in the roof's hole. `stone-shapes.json` now holds three blocks of the hall of roots' shapes, read by the hall's own script (`take4Note`): `litter` (leaves, heaps along the walls' feet and thin splinters, in the floor's own file as in the hall), `roots` (only what a root's tube reads; the log run has no root solid) and `holeRoots` (roots through the hole in the roof, ending 2.1 m over the floor at the lowest). `stone.py` runs the hall's script in two halves and folds the hole's roots into the made file of the solid `holeRoots.into` names (the near roof slabs): the page draws the log run's made files only in the place of a thing of the layout, and the unit has no row of dressing. That is a first pass and is named so to the lead; a row and a file of the roots' own are the next step. Not a line of the hall's script is changed.
 
 It was written by hand while a test run held the machine, so it is not baked and no look of it exists. Whoever runs it: `blender -b --python pipeline/blender/logrun/stone.py -- --out <folder>`, lay the stone, then the stone's rows, then the logs last (take 14, commit `d70d6952`), then the frame of `logrun.test` beside S06.
 
-The head the take is laid on (2:25 PM MT, Dec 5; MEASURED from the logs): `agent/scenes-near-logrun` `4b9118ad` (vines take 94, stone take 3, ropes take 14). Its four ran alone 1:51 to 2:19 PM MT: build 0, tsc 0, determinism 0, test 1 with 5 red of 2,411 in five files (`tests/core/page`, `tests/core/site`, `tests/hands/page`, `tests/hands/reading`, `tests/tools/preset`); the five files run alone since 2:19 PM MT and their result is not in yet.
+The head the take is laid on (2:25 PM MT, Dec 5; MEASURED from the logs): `agent/scenes-near-logrun` `4b9118ad` (vines take 94, stone take 3, ropes take 14). Its four ran alone 1:51 to 2:19 PM MT: build 0, tsc 0, determinism 0, test 1 with 5 red of 2,411 in five files (`tests/core/page`, `tests/core/site`, `tests/hands/page`, `tests/hands/reading`, `tests/tools/preset`); the five files run alone since 2:19 PM MT and their result came at 2:40 PM MT: all five green alone, 107 of 107 (so the one failed assertion of the four, in `tests/hands/reading`, did not come again alone; by the lead's rule a failed assertion stays red, so the head is not called green here).
+
+The run (2:41 PM MT, Dec 5; MEASURED from the bake's log): the bake ended with 0. Litter: 1,274 pieces, 140 twigs, 12 heaps with 716 leaves, in the floor's file (film tier 15,159 triangles, 1,004,364 bytes). Roots through the roof's hole: 23 made, 3 not made, the lowest 2.155 m over the floor, the longest 1.719 m, folded into the near roof slabs' file (4,610 triangles, 224,788 bytes). The walls are as in take 3. The unit's own tests on the laid files: 10 files, 59 of 59. The look of it beside S06 is judged in the page's branch, not here.
 
 ## Not made here (take 1; the logs and ropes are made by `logs.py` since)
 
