@@ -185,6 +185,9 @@ MASKS_IN_FILE = 'COLOR_0'  # glTF's own name for the first colour of a point: th
 def tone_of(p, tag):
     """The hide's tone at a point: the number the look multiplies onto the sheet's colour (1 the sheet as it is). Near black on the back, paler
     bands on flank and tail, pale under the jaw: read by how high the point lies in the body's own section at its place along the length."""
+    # A kind that wears a material of its own (material.own; not with --materials one) has its colour from the look's row of that name:
+    # its tone is counted on that colour, not on the hide's sheet (hide.byKindOwn).
+    if flag('materials') != 'one' and tag != 'note' and tag in HIDE.get('byKindOwn', {}): return HIDE['byKindOwn'][tag]
     if tag in HIDE['byKind']: return HIDE['byKind'][tag]
     ease = lambda t: t * t * (3 - 2 * t)
     s = clamp((p[2] + LONG / 2) / LONG)
