@@ -224,7 +224,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2561/`: Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Judged View at the Rough Tier beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Middle Part at Its Own Size, Rough Tier, Its Builder Says, Working Frame, Unreviewed - 1480x600.
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2563/`: Swamp Temple Expedition - Drawn Reach, a Trial, the Landing from the Walker's Eyes at Tick 1340, Before beside with the Reach, Film Tier, Its Builder Says, Working Frame, Unreviewed - 3224x900.
 - Dec 4, 2026, 11:33 PM MT, for that minute's status: 24 working looks from seven builders, given unopened as copies; names in `out/work/share/s2591/shared.txt`; their faults not yet named by the lead.
-- Dec 5, 2026, 2:13 AM MT, for that minute's status: 23 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
+- Dec 5, 2026, 3:46 AM MT, for that minute's status: 34 working looks of the builders' newest mails, given unopened as copies; names in `out/work/share/s2613/shared.txt`; their faults not yet named by the lead.
 
 ## Clock
 
@@ -2201,6 +2201,10 @@ none
 - Dec 5, 2026, 3:31 AM MT: compaction, the two-hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: eighteen mails kept raw and logged, a commit pushed; side UNKNOWN.
 - Dec 5, 2026, 3:37 AM MT: Note n2930 to the ten builders: limits 5:40 AM MT; rulings in Decisions; batches 38 and 39 named.
 - Dec 5, 2026, 3:39 AM MT: compaction, the two-hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands two steps: a note sent to ten builders; rows and rulings pushed; side UNKNOWN.
+- Dec 5, 2026, 3:40 AM MT: `engine_builder` (3:39 AM MT, hourly): n2930 saved; heads unchanged, `bfa13770` and `bee56007`; nothing new green; in hand: the words over the landing's bright mist; no ask; one picture.
+- Dec 5, 2026, 3:44 AM MT: compaction, the two-hundred-and-seventy-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of two steps, 32 pictures given and a clock tick; side UNKNOWN.
+- Dec 5, 2026, 3:45 AM MT: `creatures_builder` (3:44 AM MT): no new head, `45b183b9` stays green; the spider's legs, take 1, off the rig; next: take 2, the alligator's head; no ask; two pictures.
+- Dec 5, 2026, 3:46 AM MT: 34 working looks of the builders' newest mails (to 3:44 AM MT) given to Brandon unopened, as copies.
 
 ## From planning (Dec 1, 2026)
 
