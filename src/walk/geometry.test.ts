@@ -1,0 +1,101 @@
+// The three questions of a point and a shape (./geometry.ts: inside, gapTo, gapOrDepth) are asked many times a
+// tick, and lay the point into the box's frame themselves (the lead's notes of Dec 4, 2026, 2:59 and 4:13 PM MT:
+// the whole test's time). Here they are held, to the last bit, against the plain form that lays the point with
+// `turned`: over boxes turned and not turned, round shapes, and points inside, on the sides, at the corners and
+// outside. The numbers of the shapes and the points are the test's own; nothing of the layout is in it.
+// The broken copy: a form that takes every box as not turned is caught on the turned ones and on no other.
+import { describe, expect, it } from 'vitest';
+import type { Shape } from './contract.ts';
+import { gapOrDepth, gapTo, inside, turned } from './geometry.ts';
+
+/** The plain form: the point laid into the box's frame by `turned`. */
+const plain = {
+  inside(s: Shape, x: number, z: number): boolean {
+    const dx = x - s.centre[0];
+    const dz = z - s.centre[2];
+    if (s.kind === 'round') return dx * dx + dz * dz <= s.radiusM * s.radiusM;
+    const [lx, lz] = turned(dx, dz, -s.turnYDeg);
+    return Math.abs(lx) <= s.size[0] / 2 && Math.abs(lz) <= s.size[2] / 2;
+  },
+  gapTo(s: Shape, x: number, z: number): number {
+    const dx = x - s.centre[0];
+    const dz = z - s.centre[2];
+    if (s.kind === 'round') return Math.max(0, Math.hypot(dx, dz) - s.radiusM);
+    const [lx, lz] = turned(dx, dz, -s.turnYDeg);
+    return Math.hypot(Math.max(0, Math.abs(lx) - s.size[0] / 2), Math.max(0, Math.abs(lz) - s.size[2] / 2));
+  },
+  gapOrDepth(s: Shape, x: number, z: number): number {
+    const dx = x - s.centre[0];
+    const dz = z - s.centre[2];
+    if (s.kind === 'round') return Math.hypot(dx, dz) - s.radiusM;
+    if (!plain.inside(s, x, z)) return plain.gapTo(s, x, z);
+    const [lx, lz] = turned(dx, dz, -s.turnYDeg);
+    return -Math.min(s.size[0] / 2 - Math.abs(lx), s.size[2] / 2 - Math.abs(lz));
+  },
+};
+
+/** The turns of the test's boxes, in degrees: none, none written with its sign, a quarter, a half, a whole, and four that are no quarter. */
+const TURNS = [0, -0, 90, -90, 180, 360, 37.5, -120, 0.001, 271.3];
+/** The middles and the sizes of the test's boxes, in metres. */
+const MIDDLES: [number, number][] = [[0, 0], [3.1, 67.2], [-12.75, 4.5]];
+const SIZES: [number, number][] = [[1.2, 4.5], [2, 2], [0.02, 46]];
+const boxes: Shape[] = TURNS.flatMap((turnYDeg) => MIDDLES.flatMap(([x, z]) => SIZES.map(([w, l]): Shape => ({ kind: 'box', centre: [x, 0.5, z], size: [w, 1, l], turnYDeg }))));
+const rounds: Shape[] = MIDDLES.map(([x, z]): Shape => ({ kind: 'round', centre: [x, 0.5, z], radiusM: 1.5, heightM: 1 }));
+
+/** The points asked of a shape: its middle, a lattice about it, and for a box its corners and the middles of its sides as `turned` lays them. */
+function pointsOf(s: Shape): [number, number][] {
+  const out: [number, number][] = [[s.centre[0], s.centre[2]]];
+  const STEPS = 9;
+  const reach = s.kind === 'box' ? Math.max(s.size[0], s.size[2]) : s.radiusM * 2;
+  for (let i = -STEPS; i <= STEPS; i += 1) for (let j = -STEPS; j <= STEPS; j += 1) out.push([s.centre[0] + (i * reach) / STEPS, s.centre[2] + (j * reach) / (STEPS + 2)]);
+  if (s.kind === 'box') {
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [0, 1], [-1, 0], [0, -1]]) {
+      const [x, z] = turned((a * s.size[0]) / 2, (b * s.size[2]) / 2, s.turnYDeg);
+      out.push([s.centre[0] + x, s.centre[2] + z]);
+    }
+  }
+  return out;
+}
+
+type Form = typeof plain;
+/** How many of the points of some shapes a form answers otherwise than the plain form, bit for bit. */
+function differing(form: Form, shapes: Shape[]): number {
+  let n = 0;
+  for (const s of shapes) {
+    for (const [x, z] of pointsOf(s)) {
+      if (form.inside(s, x, z) !== plain.inside(s, x, z) || !Object.is(form.gapTo(s, x, z), plain.gapTo(s, x, z)) || !Object.is(form.gapOrDepth(s, x, z), plain.gapOrDepth(s, x, z))) n += 1;
+    }
+  }
+  return n;
+}
+
+describe('a point and a shape', () => {
+  const built: Form = { inside, gapTo, gapOrDepth };
+
+  it('inside, gapTo and gapOrDepth answer as the plain form does, to the last bit, of every box, turned or not, and every round shape', () => {
+    expect(boxes.length).toBe(TURNS.length * MIDDLES.length * SIZES.length);
+    expect(differing(built, boxes)).toBe(0);
+    expect(differing(built, rounds)).toBe(0);
+    // The points are no empty asking: some lie inside, some on the outline or outside, some deep in.
+    const all = boxes.flatMap((s) => pointsOf(s).map(([x, z]) => gapOrDepth(s, x, z)));
+    expect(all.some((g) => g < 0)).toBe(true);
+    expect(all.some((g) => g > 0)).toBe(true);
+    expect(boxes.some((s) => pointsOf(s).some(([x, z]) => inside(s, x, z) && gapTo(s, x, z) === 0))).toBe(true);
+  });
+
+  it('a form that takes every box as not turned is caught on the turned boxes, and on none that is not turned', () => {
+    const flat = (s: Shape): Shape => (s.kind === 'box' ? { ...s, turnYDeg: 0 } : s);
+    const broken: Form = {
+      inside: (s, x, z) => plain.inside(flat(s), x, z),
+      gapTo: (s, x, z) => plain.gapTo(flat(s), x, z),
+      gapOrDepth: (s, x, z) => plain.gapOrDepth(flat(s), x, z),
+    };
+    const unturned = boxes.filter((s) => s.kind === 'box' && s.turnYDeg === 0);
+    const turnedOnes = boxes.filter((s) => s.kind === 'box' && s.turnYDeg !== 0);
+    expect(unturned.length).toBeGreaterThan(0);
+    expect(differing(broken, unturned)).toBe(0);
+    expect(differing(broken, turnedOnes)).toBeGreaterThan(0);
+    // And each turn that is no whole or half turn is caught by itself.
+    for (const t of TURNS.filter((d) => d % 180 !== 0)) expect(differing(broken, boxes.filter((s) => s.kind === 'box' && s.turnYDeg === t)), `${t}`).toBeGreaterThan(0);
+  });
+});

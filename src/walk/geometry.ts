@@ -61,13 +61,20 @@ export const topOf = (s: Shape): number => (s.kind === 'box' ? s.centre[1] + s.s
 /** The underside of a shape. */
 export const bottomOf = (s: Shape): number => (s.kind === 'box' ? s.centre[1] - s.size[1] / 2 : s.centre[1] - s.heightM / 2);
 
-/** Whether a point of the floor plan lies inside a shape, seen from above. */
+/**
+ * Whether a point of the floor plan lies inside a shape, seen from above. This and the two below are asked many
+ * times a tick, of every floor and every solid: the point is laid into the box's own frame here, by the sum that
+ * `turned` makes and in its order, with no pair made for it; a box that is not turned is its own frame. The
+ * answers are the ones `turned` gives, to the last bit (./geometry.test.ts).
+ */
 export function inside(s: Shape, x: number, z: number): boolean {
   const dx = x - s.centre[0];
   const dz = z - s.centre[2];
   if (s.kind === 'round') return dx * dx + dz * dz <= s.radiusM * s.radiusM;
-  const [lx, lz] = turned(dx, dz, -s.turnYDeg);
-  return Math.abs(lx) <= s.size[0] / 2 && Math.abs(lz) <= s.size[2] / 2;
+  if (s.turnYDeg === 0) return Math.abs(dx) <= s.size[0] / 2 && Math.abs(dz) <= s.size[2] / 2;
+  const c = Math.cos(-s.turnYDeg * RAD);
+  const n = Math.sin(-s.turnYDeg * RAD);
+  return Math.abs(dx * c + dz * n) <= s.size[0] / 2 && Math.abs(-dx * n + dz * c) <= s.size[2] / 2;
 }
 
 /** How far a point of the floor plan lies from a shape, seen from above: 0 inside it. */
@@ -75,8 +82,10 @@ export function gapTo(s: Shape, x: number, z: number): number {
   const dx = x - s.centre[0];
   const dz = z - s.centre[2];
   if (s.kind === 'round') return Math.max(0, Math.hypot(dx, dz) - s.radiusM);
-  const [lx, lz] = turned(dx, dz, -s.turnYDeg);
-  return Math.hypot(Math.max(0, Math.abs(lx) - s.size[0] / 2), Math.max(0, Math.abs(lz) - s.size[2] / 2));
+  if (s.turnYDeg === 0) return Math.hypot(Math.max(0, Math.abs(dx) - s.size[0] / 2), Math.max(0, Math.abs(dz) - s.size[2] / 2));
+  const c = Math.cos(-s.turnYDeg * RAD);
+  const n = Math.sin(-s.turnYDeg * RAD);
+  return Math.hypot(Math.max(0, Math.abs(dx * c + dz * n) - s.size[0] / 2), Math.max(0, Math.abs(-dx * n + dz * c) - s.size[2] / 2));
 }
 
 /**
@@ -87,7 +96,19 @@ export function gapOrDepth(s: Shape, x: number, z: number): number {
   const dx = x - s.centre[0];
   const dz = z - s.centre[2];
   if (s.kind === 'round') return Math.hypot(dx, dz) - s.radiusM;
-  if (!inside(s, x, z)) return gapTo(s, x, z);
-  const [lx, lz] = turned(dx, dz, -s.turnYDeg);
-  return -Math.min(s.size[0] / 2 - Math.abs(lx), s.size[2] / 2 - Math.abs(lz));
+  let ax: number;
+  let az: number;
+  if (s.turnYDeg === 0) {
+    ax = Math.abs(dx);
+    az = Math.abs(dz);
+  } else {
+    const c = Math.cos(-s.turnYDeg * RAD);
+    const n = Math.sin(-s.turnYDeg * RAD);
+    ax = Math.abs(dx * c + dz * n);
+    az = Math.abs(-dx * n + dz * c);
+  }
+  const hx = s.size[0] / 2;
+  const hz = s.size[2] / 2;
+  if (!(ax <= hx && az <= hz)) return Math.hypot(Math.max(0, ax - hx), Math.max(0, az - hz));
+  return -Math.min(hx - ax, hz - az);
 }
