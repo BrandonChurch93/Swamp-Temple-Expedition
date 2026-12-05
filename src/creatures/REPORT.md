@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:36 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:03 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:03 AM MT, Dec 5: `7d52c4b9` green by its four (the spider's legs, take 2, laid); the alligator's head, take 7
+
+**The four on `7d52c4b9`, third whole run** (alone, 4:35:17 to 5:01:50 AM MT, MEASURED; free 2399 MB). tsc exit 0, no output; build exit 0, "built in 2.24s"; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1531.29s"; `npm run determinism` exit 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The performer's whole take: 38788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`, as on `45b183b9`: the head moves no tick. Mailed to the lead and to the tools at 5:02 AM MT as a third head for a laying, beside `45b183b9` and `d695d957`; which is laid is the lead's call.
+
+**The runs before it on the same head** (the entry before this one): one red by time in `tests/tools/determinism.test.mjs` (288.3 s against its 240 s), that test green alone (111.7 s), one run ended by a signal. In the green run the same test took 197.0 s: its time swings with the whole run on this machine and stands near its bound. Named to the tools, whose test it is; nothing of it was changed.
+
+**The alligator's head, take 7** (bake `80b39a0e`, a working take, not on the rig). A heavier jowl behind the corner of the mouth (`jowl.deep01` 0.8 for 0.5, `out01` 0.2 for 0.13) and fewer teeth (`toothGaps01` 0.35 for 0.12). MEASURED by the bake: the float as on take 6 (six points of the back's plates 10 mm over the water, the eye 43 mm, a nostril 12 mm). Seen beside T-F (clay): few, uneven teeth along the mouth's line, as the sheet has them; the jowl a little fuller. The three largest gaps of the head: (1) it is shorter and lighter against the body and the neck sags behind it, where the sheet's head is long and heavy and runs thick into the back; (2) the brow is a round lump with a pale eye, where the sheet has a low ridge over a dark eye; (3) the jowl is still slight and the lip's line runs straight, where the sheet's lip waves over a deep jowl. Open: a lay of the body on the rig (its near and heavy tests, a four of its own).
 
 ## 4:36 AM MT, Dec 5: the four on `7d52c4b9`, red by time in one test and that test green alone; a run ended by a signal; the alligator's head, six working takes; slip 101
 
