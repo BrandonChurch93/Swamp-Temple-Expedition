@@ -4,6 +4,35 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 4:42:40 AM MT, Dec 5, 2026 (the clock): after the green cb20b991: the sight under the water, the hall's floor patch measured, the vines' black measured
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 5:40 AM MT, Dec 5 (n2930).
+
+### The head before this part
+
+- MEASURED: `cb20b991387a3a99e4ccc1f37210ddf3854a2a7a`, its four alone, 3:52:53 to 4:25:18 AM MT, Dec 5: tsc 0; build 0; determinism PASS, take hash 03a35478...dd81; "Test Files  201 passed (201)"; "Tests  2198 passed | 1 expected fail | 2 skipped (2201)"; "Duration  1850.44s".
+
+### The wet plank and the pale roots under the water (n2930, point 6; scenes_near_builder's measure of 3:59 AM MT)
+
+- What was wrong, MEASURED by scenes_near_builder and read in my code: the light of a thing under the surface was lost by its depth divided by the sine of the straight line from the eye. A wading walker's sight falls by a sine of 0.09 to 0.17, so a root 0.1 m under the water kept 0.03 to 0.14 of its light, as under 1 m of water.
+- Changed (`src/world/surfaces.ts`: `sightBendOf`, `sightDownUnder`, `seenUnder`, and the surface's lines): the sight bends at the surface toward the plumb line, by the index that mirrors `water.fresnelFloor01` straight down (1.5 at 0.04). No new key and no new number: `water.seeIntoM` stands at 0.3. The same root keeps 0.64; 0.3 m down a thing keeps 0.27, 0.6 m down 0.07, 1.2 m down under 0.01. Seen straight down nothing changes.
+- MEASURED, rough tier, 1280 by 720, scratch tree, before and after: `boardwalk.look` frame 72.30 and 72.89, 2.88 hundredths of the frame moved by more than 12 of 255 (there 56.3 and 67.7); `crossing.test` 83.18 and 83.64, 2.07 hundredths; `causeway.test` 62.40 and 62.40, 0.01 hundredths.
+- Seen beside LOOK and S03: the feet of the trunks and posts go on a little way under the surface where they were cut off black at the water line; the water stays dark. The plank and the roots themselves lie under the lower edge of `crossing.test` (scenes_near_builder's word): UNKNOWN to my eye until a walker's view of them is drawn.
+- Still open there: under the water line the surface's wet band takes half the colour more (`surfaces.wetDarken01` 0.5); not changed.
+- One case in `tests/world/surfaces.test.ts`. Broken copies, each fails (seven): the straight line again; no bend handed to the surface; the bend by the index, not its square; the index of no mirror; the sight under the water as over it; the loss by the depth alone; the sine not held in the lines.
+
+### The hall of roots' burnt-out floor patch (n2930, point 6): measured, three ways tried, none laid
+
+- MEASURED at `roots.test`, rough tier, scratch tree, the brightest fiftieth of the frame's lower third (the patch), the count in the lower third at 235 of 255 and over, and the brightest tenth of the middle band (the beam in the air): as it stands, patch 232.0, colour 242/235/218, 1047 px, beam 149.7 (177/154/119); S07: patch 217.3, colour 250/227/175, beam 178.1 (201/179/154). The unlit floor (median of the lower third): ours 42.7, S07 77.7.
+- (a) The beam's tint more gold (`inside.shaftTintByFire`, the gap in the right wall, [12.8, 9.0, 4.8]): patch 224.5, 242/233/199, 15 px; the beam in the air turns orange and falls to 138.5 (176/146/93), away from S07's pale 178. Not laid: the tint was made paler on Dec 4 for the beam's sake, by measure.
+- (b) A darker, wetter stone for the paving alone (a trial row, the floor's file renamed on the scratch tree; the floor wears the walls' `wet-wall-block-stone` today), colour [0.055, 0.044, 0.027]: patch 210.0, 230/216/184, 44 px, the beam unchanged; but the unlit floor falls from 42.7 to 26.3 where S07's is 77.7. Not laid.
+- (c) STATED: the patch is some five times over white, and one tint gives the beam in the air and the patch on the stone alike; `inside.shaftMistTimes` is one number for every shaft. What would mend it is a share for one shaft's light in the air apart from its light on the stone (a key by the opening's name, beside `shaftTintByFire`): named to the lead, not added.
+- Also seen: our patch is one wide flat quad on smooth slabs; S07's is a narrow streak on broken, wet paving with puddles: shape and paving are not the look's.
+
+### The stems of the thick hanging vines (scenes_near_builder's measure: flat black)
+
+- MEASURED at `causeway.test`, rough, the vines' part of the frame (x 500 to 780, y 60 to 300), darkest tenth, linear: the row as it stands 0.0052; three times as light 0.0086; S04 there 0.0997. STATED: the black is the light and the air (stems in the leaves' shade, no mist before them), not the row. The row stays.
+
 ## Written at 3:51:54 AM MT, Dec 5, 2026 (the clock): the round of the note n2930: the fallen heads' pale stone, the carried light by room
 
 This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 5:40 AM MT, Dec 5 (n2930).

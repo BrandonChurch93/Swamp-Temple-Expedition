@@ -134,6 +134,7 @@ uniform vec4 uSfTone;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
+uniform float uSfSeeBend;
 uniform float uSfFace;
 uniform vec3 uSfSecondTint;
 #ifdef LOOK_TINT
@@ -446,11 +447,39 @@ export function rimShare(normalToEye: number, sunBehind: number, normalToSun: nu
   return Math.pow(1 - Math.min(1, Math.max(0, normalToEye)), power) * Math.max(sunBehind, 0) * round;
 }
 
-// What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the way under the surface.
+/**
+ * How much the sight bends where it goes into the water: one over the square of the water's index, and the index is
+ * the one that mirrors `water.fresnelFloor01` of the light seen straight down (a surface that mirrors the share F
+ * straight down has the index (1 + sqrt F) / (1 - sqrt F)). No number of its own: the mirror and the bend are one fact.
+ */
+export function sightBendOf(fresnelFloor01: number): number {
+  const root = Math.sqrt(Math.min(Math.max(fresnelFloor01, 0), 0.999));
+  const index = (1 + root) / (1 - root);
+  return 1 / (index * index);
+}
+
+/**
+ * How steeply the sight runs down under the surface (the sine of its fall there), for a sight that falls by
+ * `downSine` over it: at the surface the sight bends toward the plumb line, so a sight that skims the water still
+ * dives under it, and the way to a thing a hand's depth down is little longer than that depth.
+ */
+export function sightDownUnder(downSine: number, bend: number): number {
+  const d = Math.min(Math.max(downSine, 0), 1);
+  return Math.sqrt(1 - (1 - d * d) * bend);
+}
+
+/** The share of its light a thing keeps that stands `depthM` under the surface, seen from over it. */
+export function seenUnder(depthM: number, downSine: number, seeIntoM: number, bend: number): number {
+  return Math.exp(-Math.max(depthM, 0) / (sightDownUnder(downSine, bend) * seeIntoM));
+}
+
+// What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the
+// way under the surface, and that way is the bent one (`sightDownUnder`), not the straight line from the eye.
 const SEE_INTO = /* glsl */ `
 if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
   vec3 lookV = normalize(cameraPosition - vLookWorld);
-  gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (max(lookV.y, 0.001) * uLookSee));
+  float sfDown = clamp(lookV.y, 0.0, 1.0);
+  gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend) * uLookSee));
 }
 `;
 
@@ -734,6 +763,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
+    // The bend of the sight at the water's surface, for what stands under it (`sightBendOf`).
+    uSfSeeBend: { value: sightBendOf(look.water.fresnelFloor01) },
     // Read only under a height sheet of the maker's: the share of the colour its face takes (faceShareOf).
     uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
