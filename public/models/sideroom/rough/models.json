@@ -8,11 +8,12 @@
    "part": "sideroom.bedroll",
    "file": "bedroll.glb",
    "materials": [
-    "khaki-cloth"
+    "khaki-cloth",
+    "sheath-leather"
    ],
    "triangles": 412,
-   "bytes": 18652,
-   "sha256": "7c996e5b76c831770475ed05cfdc6783f55c5e06a19badd1a113bda0a522b561"
+   "bytes": 19996,
+   "sha256": "f49a4ad3b55e8bc5ca1b499dc82347fbe58bb48da4cb8bc0a18d6fd2f7a23039"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -35,7 +36,7 @@
    ],
    "triangles": 3458,
    "bytes": 210848,
-   "sha256": "6e83dfa6bd7a2be3c1baaf4c364e1bff980ec5d0c273c18bd618dc0fd276b20f"
+   "sha256": "2b192d4abdfaeb59061f1553a3e6976af9f4febb6e00ad8194114c3f43506dcf"
   },
   {
    "part": "sideroom.cell-floor",
@@ -77,7 +78,7 @@
    ],
    "triangles": 3147,
    "bytes": 202028,
-   "sha256": "15641f01fcd6eb9d770b800277efb82fd7862dd37f29b71c696ba744f0887df7"
+   "sha256": "f18407b734b4b61514e160be8b420080bdd4b6a5357489becbbdf6aa41a27602"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -262,7 +263,7 @@
    ],
    "triangles": 1816,
    "bytes": 115748,
-   "sha256": "7323fc26ebc1486d2cdc7ac0633c144554788e6154287faf969bd15feb22f87c"
+   "sha256": "65389c4cab0232c9330fc55151789e59f3421868642fc67c58f9238fdda7f5f5"
   }
  ],
  "held": [],
