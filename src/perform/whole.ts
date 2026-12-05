@@ -129,7 +129,7 @@ function firstSightOf(area: unknown, point: unknown): Vec3 | null {
 }
 
 /** A look from the place a picture was taken from: what he looks at there, and the unit of the area it stands in. */
-interface View { to: Vec3; unit: string }
+interface View { to: Vec3; unit: string; eyeY: number }
 
 /**
  * Where the picture of an area was taken from a point of the area's own way (the lead's note n2650 of Dec 4, 2026,
@@ -151,7 +151,7 @@ function viewFrom(area: unknown, point: unknown, unit: string, withinM: number):
   const first = path.find((other) => !((other.stop_s ?? 0) > 0) && Math.hypot(other.p[0] - from[0], other.p[2] - from[2]) <= withinM);
   if (first === undefined || first !== point || !(from[1] > to[1]) || !(from[1] > found.floor_y)) return null;
   const k = (from[1] - found.floor_y) / (from[1] - to[1]);
-  return { to: [from[0] + (to[0] - from[0]) * k, found.floor_y, from[2] + (to[2] - from[2]) * k], unit };
+  return { to: [from[0] + (to[0] - from[0]) * k, found.floor_y, from[2] + (to[2] - from[2]) * k], unit, eyeY: from[1] };
 }
 
 /**
@@ -159,6 +159,11 @@ function viewFrom(area: unknown, point: unknown, unit: string, withinM: number):
  * comes to that point of the way, stops, and looks at what the picture looks at for a longest look
  * (performer.build.lookSeconds) once his head has come to it, as long as his other first looks (`standOut`); once.
  * Then the act is played from there, so the cues of the place keep their order. Not while a creature is after him.
+ *
+ * Where the camera stands lower than his standing eyes he lowers his head to its height as he comes by the point,
+ * and keeps it there until the act of the place bends or raises him (`eyeY`, from the layout's camera; no key):
+ * the picture of the side room was taken at 1.25 m over the landing, under a roof that stands 1.5 m over it, and
+ * a standing head (walk.eyeHeightM) would stand inside that roof and see nothing of the room.
  */
 function viewFirst(p: Performer, r: Route): void {
   if (afterHim(p) !== null || aboard(p) !== null) return;
@@ -169,7 +174,20 @@ function viewFirst(p: Performer, r: Route): void {
   r.looked[i] = true;
   r.goal = r.points[i];
   r.next = Math.max(r.next, i + 1);
-  if (p.flatTo(r.points[i]) > p.n.passWithinM) { p.walk([r.points[i]], { stop: true }); p.until(() => !p.walking, p.n.comeSeconds); }
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
+  const lower = Math.min(Math.max(0, r.points[i][1] + cfg.walk.eyeHeightM - view.eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
+  // With his head lowered his hands stand higher in his view: the hand at his right goes lower with it, as it does
+  // while he reads (`lowTick`), so that it does not lie over the things the picture shows; until the act's stay ends.
+  const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
+  if (p.flatTo(r.points[i]) > p.n.passWithinM) {
+    p.walk([r.points[i]], { stop: true });
+    p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
+    p.duckM = Math.max(p.duckM, lower);
+    if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
+    p.until(() => !p.walking, p.n.comeSeconds);
+  }
+  p.duckM = Math.max(p.duckM, lower);
+  if (lower > 0 && right !== undefined && r.low === null) r.low = { hand: right, from: p.state.tick, until: null };
   halt(p);
   p.gaze = view.to;
   p.wait(p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);

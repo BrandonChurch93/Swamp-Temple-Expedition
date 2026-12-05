@@ -650,7 +650,7 @@ function restFaults(stops: { at: number[]; unit: string; upLast: number; first: 
  */
 const PICTURED_WORDS = ['slab', 'journal', 'skeleton', 'bedroll', 'lantern'];
 function picturedWatch(of: typeof world) {
-  type Area = { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number; note?: string }[]; solids?: { name: string; centre: number[]; moves?: boolean }[] };
+  type Area = { unit?: string; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number; note?: string }[]; solids?: { name: string; kind?: string; shape?: string; centre: number[]; size?: number[]; turn_y_deg?: number; moves?: boolean }[] };
   const places = of.table.areas.slice(0, -1).flatMap((area) => {
     const found = of.sources.layout.areas.find((a) => a.unit === area.unit) as unknown as Area | undefined;
     const camera = found?.cameras?.[0];
@@ -661,9 +661,11 @@ function picturedWatch(of: typeof world) {
     if (point === undefined) return [];
     const things = PICTURED_WORDS.flatMap((word) => (found.solids ?? []).filter((solid) => solid.name.toLowerCase().split(/[^a-z]+/).includes(word)).map((solid) => ({ name: solid.name, at: solid.centre as Vec3 })));
     const moved = (found.solids ?? []).find((solid) => solid.moves === true)?.centre as Vec3 | undefined;
-    return [{ unit: area.unit, at: point.p, things: things.filter((thing, k) => things.findIndex((other) => other.name === thing.name) === k), moved }];
+    // The solids of the area a head can stand inside: its boxes that stand still and are neither water nor a void.
+    const blocks = (found.solids ?? []).filter((solid) => solid.shape === 'box' && solid.moves !== true && solid.kind !== 'water' && solid.kind !== 'void' && Array.isArray(solid.size)).map((solid) => ({ name: solid.name, centre: solid.centre as Vec3, size: solid.size as Vec3, turnDeg: solid.turn_y_deg ?? 0 }));
+    return [{ unit: area.unit, at: point.p, things: things.filter((thing, k) => things.findIndex((other) => other.name === thing.name) === k), moved, blocks }];
   });
-  const looks: { tick: number; unit: string; seen: boolean[] }[] = [];
+  const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number }[] = [];
   const reads: { tick: number; unit: string; head: Pose; hand: Vec3 }[] = [];
   const came: Record<string, string> = {};
   const tiltDeg: number | undefined = n.headMaxPitchDeg;
@@ -679,7 +681,7 @@ function picturedWatch(of: typeof world) {
       if (came[unit] === undefined) came[unit] = w.table.at;
       const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
       if (!still) return;
-      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))) });
+      if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
       const [qx, qy, qz, qw] = w.head.q;
       const downDeg = (-Math.asin(Math.max(-1, Math.min(1, -2 * (qy * qz - qw * qx)))) * 180) / Math.PI;
       if (place.moved !== undefined && typeof tiltDeg === 'number' && downDeg >= tiltDeg - 1 && inFrame(framed(of, w.head, place.moved))) reads.push({ tick: state.tick, unit, head: { p: [...w.head.p] as Vec3, q: [...w.head.q] as Pose['q'] }, hand: [...w.hands[this.right].p] as Vec3 });
@@ -687,15 +689,28 @@ function picturedWatch(of: typeof world) {
   };
 }
 const pictured = picturedWatch(world);
+/** The solid of a place his eyes stand inside, by name; null where they stand in the open. */
+function insideOf(place: (typeof pictured.places)[number], eye: Vec3): string | null {
+  for (const block of place.blocks) {
+    const [dx, dz] = [eye[0] - block.centre[0], eye[2] - block.centre[2]];
+    const turn = (block.turnDeg * Math.PI) / 180;
+    const [lx, lz] = [dx * Math.cos(turn) - dz * Math.sin(turn), dx * Math.sin(turn) + dz * Math.cos(turn)];
+    if (Math.abs(lx) <= block.size[0] / 2 && Math.abs(eye[1] - block.centre[1]) <= block.size[1] / 2 && Math.abs(lz) <= block.size[2] / 2) return block.name;
+  }
+  return null;
+}
 /** What the look from the picture's place holds against him, one line for each: every thing of the note in his frame at once for no less than a longest look, as long as his other first looks. */
 function picturedFaults(places: typeof pictured.places, looks: typeof pictured.looks, dt: number): string[] {
   const out: string[] = [];
   for (const place of places) {
     const rows = looks.filter((row) => row.unit === place.unit);
-    const all = rows.filter((row) => row.seen.every((seen) => seen)).length;
+    // A head that stands inside a solid sees nothing of the place, whatever lies along its look.
+    const inside = rows.filter((row) => insideOf(place, row.eye) !== null);
+    if (inside.length > 0) out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` his eyes stand inside the solid "${insideOf(place, inside[0].eye)}" at ${inside.length} ticks (the first ${inside[0].tick}): he sees nothing of the place from there`);
+    const all = rows.filter((row) => insideOf(place, row.eye) === null && row.seen.every((seen) => seen)).length;
     if (place.things.length < PICTURED_WORDS.length - 1) out.push(`the area \`${place.unit}\` has ${place.things.length} of the things of the note in world/layout.json`);
     if (all * dt < n.lookSeconds[1]) {
-      const lacks = place.things.filter((_thing, k) => rows.filter((row) => row.seen[k]).length * dt < n.lookSeconds[1]).map((thing) => thing.name);
+      const lacks = place.things.filter((_thing, k) => rows.filter((row) => insideOf(place, row.eye) === null && row.seen[k]).length * dt < n.lookSeconds[1]).map((thing) => thing.name);
       out.push(`by the point [${place.at.join(', ')}] of \`${place.unit}\` he stands with every thing of the picture in his frame for ${(all * dt).toFixed(1)} s: not ${n.lookSeconds[1]} s (performer.build.lookSeconds, the longest look)${lacks.length > 0 ? `; not in his frame that long: ${lacks.join(', ')}` : ''}`);
     }
   }
@@ -863,21 +878,23 @@ describe('the first whole take', () => {
     expect(broken.some((line) => line.includes('before his look up is done'))).toBe(true);
   });
 
-  it('looks from where the picture of the place was taken before he steps in (the lead\'s note n2650, point 2): by the point of the way from which the picture of an area was taken (the top of the side room\'s steps) he stands, in the state he came into the area in, with every thing of the note (the slab, the journal, the skeleton, the bedroll, the lying lantern) in his frame at once for no less than a longest look (performer.build.lookSeconds)', () => {
+  it('looks from where the picture of the place was taken before he steps in (the lead\'s note n2650, point 2): by the point of the way from which the picture of an area was taken (the top of the side room\'s steps) he stands, in the state he came into the area in, with every thing of the note (the slab, the journal, the skeleton, the bedroll, the lying lantern) in his frame at once for no less than a longest look (performer.build.lookSeconds), his eyes inside no solid of the place', () => {
     const dt = run.performer.dt;
     for (const place of pictured.places) {
       const rows = pictured.looks.filter((row) => row.unit === place.unit);
-      console.log(`the look from the picture's place in \`${place.unit}\`, the point [${place.at.join(', ')}]: he stands by it at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; every thing in his frame at ${rows.filter((row) => row.seen.every((seen) => seen)).length} ticks (${(rows.filter((row) => row.seen.every((seen) => seen)).length * dt).toFixed(1)} s); ${place.things.map((thing, k) => `${thing.name}: ${rows.filter((row) => row.seen[k]).length}`).join('; ')}`);
+      console.log(`the look from the picture's place in \`${place.unit}\`, the point [${place.at.join(', ')}]: he stands by it at ${rows.length} ticks from tick ${rows[0]?.tick ?? -1}; his eyes ${rows.length > 0 ? (rows[Math.floor(rows.length / 2)].eye[1] - rows[Math.floor(rows.length / 2)].feetY).toFixed(2) : '?'} m over his feet, inside a solid at ${rows.filter((row) => insideOf(place, row.eye) !== null).length} ticks; every thing in his frame at ${rows.filter((row) => row.seen.every((seen) => seen)).length} ticks (${(rows.filter((row) => row.seen.every((seen) => seen)).length * dt).toFixed(1)} s); ${place.things.map((thing, k) => `${thing.name}: ${rows.filter((row) => row.seen[k]).length}`).join('; ')}`);
     }
     expect(pictured.places.length).toBeGreaterThan(0);
     expect(picturedFaults(pictured.places, pictured.looks, dt)).toEqual([]);
   });
 
-  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks in without the look is named at the point, and one who never has one of the things in his frame is named with that thing', () => {
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who walks in without the look is named at the point, one who never has one of the things in his frame is named with that thing, and one who stands there at his full height (walk.eyeHeightM) is named with the solid his eyes stand in', () => {
     const dt = run.performer.dt;
     const none = picturedFaults(pictured.places, [], dt);
     const lacking = picturedFaults(pictured.places, pictured.looks.map((row) => ({ ...row, seen: row.seen.map((seen, k) => (k === 0 ? false : seen)) })), dt);
-    console.info(`the whole take, broken: ${[...none, ...lacking].join('; ')}`);
+    const tall = picturedFaults(pictured.places, pictured.looks.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })), dt);
+    console.info(`the whole take, broken: ${[...none, ...lacking, ...tall].join('; ')}`);
+    expect(tall.some((line) => line.includes('his eyes stand inside the solid'))).toBe(true);
     expect(none.some((line) => line.includes('for 0.0 s'))).toBe(true);
     expect(lacking.some((line) => line.includes('not in his frame that long') && line.includes(pictured.places[0].things[0].name))).toBe(true);
   });
