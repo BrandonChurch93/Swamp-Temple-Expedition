@@ -852,9 +852,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/scenes-far` | Note n2590: the heart's tree, the hall's far end, the escape | `88033d3d` in batch 30; `5bd1fb95` laid in 31; `76ae4619` under its four; `979e78ee` pushed |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/hands` | Note n2590: the fade's side, the post hook's new form, then forearm and fist | `881dd6ed` in batch 30; `89489297` laid in 31; `83d41a9f` green |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 7:14 PM MT, Dec 4 | `agent/creatures` | Note n2590: the alligator's ridge and head at the landing; the marks' test | `66a42503` in batch 30; `d12285d2` green, moves the take; `0a987e90` under its four |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 7:14 PM MT, Dec 4 | `agent/perform` | Note n2590: the lantern at the heart's tree out and down; then n2550's list | `96e21184` in batch 30; `89f4eef0` green, for batch 31 |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 7:14 PM MT, Dec 4 | `agent/perform` | Note n2590: the lantern at the heart's tree; then n2550's list | `96e21184` in batch 30; `89f4eef0` green, for batch 31 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 7:14 PM MT, Dec 4 | `agent/look` | Quality team, note n2590: plinths' row, hall's carried light, spider's coat | `3d6f0b2a` in batch 29; `dccd583f` green, for 31; `8e019863` pushed |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 7:14 PM MT, Dec 4 | `agent/hero` | Quality team, note n2590: the causeway's steps, deck and wings; plinths; unlike heads | `b7408b8d` in batch 30; `57b42e3f` green, for 31; `66a24b09` under its four |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 7:14 PM MT, Dec 4 | `agent/hero` | Quality team, note n2590: the causeway's stone; plinths; unlike heads | `b7408b8d` in batch 30; `57b42e3f` green, for 31; `66a24b09` under its four |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
@@ -1881,6 +1881,7 @@ none
 - Dec 4, 2026, 6:09 PM MT: compaction, the two-hundred-and-thirtieth. The check of the approved pictures passed, 26 of 26. After the summary stand eleven pictures given, one commit, a status made, not given; side of the cut: UNKNOWN.
 - Dec 4, 2026, 6:14 PM MT: compaction, the two-hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After the summary stand five mails logged, one picture copied, two scripts written; side of the cut: UNKNOWN.
 - Dec 4, 2026, 6:27 PM MT: compaction, the two-hundred-and-thirty-second. The check of the approved pictures passed, 26 of 26. After the summary stand five mails logged, five pictures copied, four scripts changed; side of the cut: UNKNOWN.
+- Dec 4, 2026, 6:40 PM MT: compaction, the two-hundred-and-thirty-third. The check of the approved pictures passed, 26 of 26. After the summary stand one mail logged, two pictures copied, two scripts changed; side of the cut: UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
