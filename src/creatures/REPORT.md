@@ -1,6 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:00 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:13 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:13 AM MT, Dec 5: two working takes of the spider on the bake's tree (the fore body, take 5; the bristles, take 6), on no rig yet
+
+Both stand on the legs' take 3 (`1fc3e512`, green). Neither is on `agent/creatures`: a four of its own would end past the limit of 8:50 AM MT. MEASURED by the bake unless said otherwise.
+
+- **The fore body, take 5**, bake `5c58b342`: taller and wider (`topTall01` 0.36 for 0.18, `halfWide01` 0.46 for 0.43), its fur begun nearer the eyes, the jaws shorter, the fangs and the eyes dark by the tone (0.42 and 0.2, where they stood at 1), the body's bristles 0.0195 m apart for 0.018 m so that the file stays inside the hosted bound. 10,238,496 bytes, 28,382 hairs, 95,858 triangles; the thinner file 3,082,620 bytes, 7,945 hairs.
+- **The bristles, take 6**, bake `7c728838`, on take 5: the legs' bristles 0.55 radii long for 0.7, leaning 86 degrees for 83, their guard hairs 1.3 times for 1.5; the body's 0.1 m long for 0.13 m, leaning 80 degrees for 74. 10,262,636 bytes, 28,453 hairs, 96,071 triangles; the thinner file 3,090,668 bytes, 7,970 hairs. The lowest point of the hair lies 0.006 m under the floor in both.
+
+**The looks** (opened by me, unmarked, side by side):
+- Take 5, clay beside T-E. Seen: a furred hump of the fore body between the legs' roots, shorter jaws. Differs: the fore body is still mostly hidden behind the thick thighs where the sheet shows it large and in plain sight; the jaws are a bare lump. Next: the fore body carried further forward of the hips.
+- Take 6, clay beside T-E. Seen: a smoother, closer coat along the legs, fewer spikes at the outline. Differs: the outline is still bristly where the sheet is plush; no segments along a leg; the fore body as in take 5. Next: a narrowing at each joint of a leg.
+- Takes 5 and 6 in the fight, tick 512, film tier, beside S08, drawn in my scratch tree, which holds an older head of the look (so its hall is darker and hazier than the page of `1fc3e512`). Seen: the fangs dark, no pale horns; a furred fore body between the raised fore legs; in take 6 a closer outline with a short lit rim. Differs: the picture has the spider further off, reared tall and whole in the frame; here it stands near and the frame's foot cuts it. Next: take 6 onto the rig with a four of its own.
+
+**The three largest gaps of my folder now**: (1) the spider's fore body, mostly hidden behind the legs' roots, its jaws a bare lump; (2) no segments along the spider's legs, and an outline still bristly against the sheet's plush coat; (3) the alligator's pale eye under a lump of a brow where its sheet has a dark eye under a low ridge.
+
+From perform_builder (8:03 AM MT, data): `agent/perform` `0ba6713a` moves the performer's whole take once more (39,766 ticks). When it comes onto main, my take's count and sum move by it, not by a commit of mine.
 
 ## 8:00 AM MT, Dec 5: `1fc3e512` is green by its four (the spider's legs, take 3, on the rig)
 
