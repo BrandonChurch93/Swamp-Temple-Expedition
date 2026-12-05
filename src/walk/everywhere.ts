@@ -3,7 +3,7 @@
 // Sources: kit/02-SUBJECT.md, What the walker can do; kit/12-SOUND.md; the sound list (elevenlabs.list.file); hands.items.
 // A cue is named by its name in the sound list and looked up there: an id is never written here.
 import { HEAD_CUES, HEAD_VERBS, STEP_VERB, SURFACES } from './steps.ts';
-import { fail, type TableBuilder } from './table.ts';
+import { fail, WORKING_PICK, WORKING_PICKS, type TableBuilder } from './table.ts';
 
 export function everywhere(t: TableBuilder): void {
   const machete = t.tool('machete');
@@ -70,11 +70,13 @@ export function everywhere(t: TableBuilder): void {
   // each where it is met; no state of the table holds whether the lantern is up. The two times are the config's (hands.items):
   // the seconds within which the swarm has gathered, and the least seconds between two taps.
   const times = t.times();
+  const pick = WORKING_PICK;
+  const picks = WORKING_PICKS;
   const gather = times.within.find((x) => x.thing === lantern)?.seconds ?? fail(`\`hands.items.${lantern}\` has no \`swarmGatherSeconds\` in the config.`);
   const gap = times.leastGap.find((x) => x.thing === lantern)?.seconds ?? fail(`\`hands.items.${lantern}\` has no \`mothTapLeastGapSeconds\` in the config.`);
   t.hand(
     'hold', lantern,
-    `unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within ${gather} seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in ${gap} seconds, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act`,
+    `unclipped from the belt and held up. Wherever it is held up outside, in the hall of roots or in the heart, a small swarm of moths and gnats gathers at the glass within ${gather} seconds and circles it, lit by it; the bed of the swarm comes up and dies away with it, on the lantern. While the swarm is at the glass, now and then and not more than once in ${gap} seconds, one moth flies into the glass and taps it. It is the same from the moment the lantern is taken up into a hand by any other act. Three ${picks}: "outside" is every area under the sky; the taps come at uneven gaps drawn from the seed, none of them shorter than ${gap} seconds; and a lantern set down alight loses its swarm as one clipped to the belt does`,
     ['Lantern unclipped'],
     [
       ['held up outside, in the hall of roots or in the heart: the swarm at the glass', 'Insects at the lantern', { withinSeconds: gather }],
@@ -83,23 +85,25 @@ export function everywhere(t: TableBuilder): void {
   );
   t.hand('stow', lantern, 'clipped to the belt; the swarm at the glass thins away, and its bed dies away with it', ['Lantern clipped to the belt']);
   const soft: [string, string][] = [
-    ['soft mud under a skin of water, by the causeway steps', 'Tool set down or dropped in mud and shallows'],
+    [`soft mud under a skin of water, by the causeway steps: told by the place and not by the water's depth (${pick})`, 'Tool set down or dropped in mud and shallows'],
     ['reeds at the waterside, or leaf litter in the hall of roots and the heart', 'Something lands in reeds or leaf litter'],
   ];
   const macheteDown: [string, string][] = [['wood', 'Machete dropped on wood'], ['stone', 'Machete dropped on stone'], ['water', 'Machete dropped into water'], ...soft];
   const lanternDown: [string, string][] = [
     ['wood', 'Lantern set down or dropped on wood'], ['stone', 'Lantern set down or dropped on stone'],
-    ['water, in the crossing and the flooded room', 'Lantern set down or dropped into water'], ...soft,
+    [`water: in the crossing and the flooded room, and in every other water (${pick})`, 'Lantern set down or dropped into water'], ...soft,
   ];
   const stoneInWater: [string, string] = ['water: the shallows, the crossing and the water of the escape', 'Heavy stone thing dropped into water'];
   for (const verb of ['set down', 'lose']) {
     t.hand(verb, machete, `the machete meets what it is put or let fall on. ${met}`, [], macheteDown);
-    t.hand(verb, lantern, `the lantern meets what it is put or let fall on. ${met}`, [], lanternDown);
-    t.hand(verb, disc, `the disc meets what it is put or let fall on. ${met}`, [], [['stone or wood', 'Stone disc knocks'], stoneInWater]);
-    t.hand(verb, idol, `the idol meets what it is put or let fall on. ${met}`, [], [['stone, or the wood of the boat', 'Idol set down or dropped on stone'], stoneInWater]);
+    t.hand(verb, lantern, `the lantern meets what it is put or let fall on. ${met}. Set down alight, it loses the swarm at its glass as one clipped to the belt does (${pick})`, [], lanternDown);
+    t.hand(verb, disc, `the disc meets what it is put or let fall on. ${met}`, [], [[`stone or wood, and the reeds or the leaf litter that lie over them (${pick})`, 'Stone disc knocks'], stoneInWater]);
+    t.hand(verb, idol, `the idol meets what it is put or let fall on. ${met}`, [], [[`stone, or wood, the boat's or any other, and the reeds or the leaf litter that lie over them (${pick})`, 'Idol set down or dropped on stone'], stoneInWater]);
   }
   t.hand('pick up', machete, 'taken up from where it lies', ['Machete picked up']);
-  for (const stone of [disc, idol]) t.hand('pick up', stone, 'lifted by hand off the stone or the wood it lay on, where it was set down', ['Stone disc or idol picked up again']);
+  const offTheGround = 'lifted by hand off the stone or the wood it lay on, where it was set down';
+  t.hand('pick up', disc, `${offTheGround}. Lifted again out of the shallows, it has the cue of the mud letting go, as at its first lifting, and not this one (${pick})`, ['Stone disc or idol picked up again']);
+  t.hand('pick up', idol, offTheGround, ['Stone disc or idol picked up again']);
 
   // The cues that no act of the walker and no event of the walk sets off.
   t.silent(

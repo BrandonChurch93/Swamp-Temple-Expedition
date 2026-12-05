@@ -52,6 +52,13 @@ export function timesOf(config: WalkSources['config'], strict = false): ConfigTi
   return out;
 }
 
+// Where the cue list of addendum 006 reads two ways and no ruling has come yet, a row carries the walk's working pick
+// and says so in these words (the lead's notes n2590 and n2600 of Dec 4, 2026, 5:14 and 5:20 PM MT): words of rows
+// only. No row's cue, state or time goes by a pick, so no tick of a take moves with one.
+const PICK_UNTIL = 'until the ruling on the cue list of kit/addenda/006-a-status-and-its-turn-cue-list.md';
+export const WORKING_PICK = `a working pick, ${PICK_UNTIL}`;
+export const WORKING_PICKS = `working picks, ${PICK_UNTIL}`;
+
 export function fail(message: string): never {
   throw new Error(`The walk's table: ${message}`);
 }
@@ -379,6 +386,19 @@ export class AreaBuilder {
     const solids = this.layoutArea.solids.filter((x) => x.moves && x.line !== undefined && x.line_2 !== undefined);
     if (solids.length !== 1) return fail(`${solids.length} solids of area ${this.rows.area} move and have a \`line\` and a \`line_2\` in world/layout.json; the two alligators are the one.`);
     return { unit: this.rows.unit, startBoatM: keys.startBoatM, boatSpeedMps, speedsMps: [solids[0].line!, solids[0].line_2!].map((line) => (lineLengthM(line) / keys.runBoatM) * boatSpeedMps) };
+  }
+
+  /**
+   * The walk's timetable of the landing's arrival (./arrival.ts) as the config and the layout have it, for the
+   * words of its beat: the seconds of `walk.build.arrival`, and the length of the one `line_before` of the area's
+   * solids that move. The timetable itself reads the same key and the same line, and fails where either is wrong.
+   */
+  arrivalTold(): { lengthM: number; crossSeconds: number; underSeconds: number; hiddenSeconds: number; upSeconds: number } {
+    const keys = this.t.src.config.walk.build.arrival;
+    if (keys === undefined) return fail('the config has no `walk.build.arrival`.');
+    const solids = this.layoutArea.solids.filter((x) => x.moves && x.line_before !== undefined);
+    if (solids.length !== 1) return fail(`${solids.length} solids of area ${this.rows.area} move and have a \`line_before\` in world/layout.json; the animal of the arrival is the one.`);
+    return { lengthM: lineLengthM(solids[0].line_before!), crossSeconds: keys.crossSeconds, underSeconds: keys.underSeconds, hiddenSeconds: keys.hiddenSeconds, upSeconds: keys.upSeconds };
   }
 
   private pushBeat(row: BeatRow): BeatRow {
