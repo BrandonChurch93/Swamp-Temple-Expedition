@@ -1150,22 +1150,25 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
             facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
     return facts
 
-def build_vault_roots():
+def build_vault_roots(V=None, seed='vaultRoots'):
     """Roots hanging from the vault across the far end, before the webs, as dressing (take 39; the lead's notes n2550, point 4, and n2570, point 2: the roots in front).
     Each starts at the underside of the vault's stone over it (read from the layout by code) and hangs free; none ends lower than the clear height the roots through
-    the holes keep over the floor; over a thing of the area a root ends above it. No solid of the layout, no state, no cut, no stop of the body."""
-    V = SH['vaultRoots']; H = SH['holeRoots']; mat = slug(SH['roots']['material']); floor = AREA['floor_y']; solids = {s['name']: s for s in AREA['solids']}; grow = H['keepClearM']
-    b_lo, b_hi = box_of(solids[V['before']]); w_lo, w_hi = box_of(solids[V['at']]); left = w_hi[0]; right = min(box_of(s)[0][0] for s in AREA['solids'] if s['kind'] == 'wall' and s['centre'][0] > MID[0] and box_of(s)[0][2] < b_hi[2] < box_of(s)[1][2] and s['size'][2] > s['size'][0])
+    the holes keep over the floor; over a thing of the area a root ends above it. No solid of the layout, no state, no cut, no stop of the body.
+    Take 41: a part of `vaultRootsToFloor` hangs at one side of the walker's way (`side`, `offWayM`) and has a clear height of its own (`clearOverFloorM`), so that
+    its roots may reach the floor where no way runs; it draws from a seed of its own, and the first part comes out the same bytes."""
+    V = V or SH['vaultRoots']; H = SH['holeRoots']; mat = slug(SH['roots']['material']); floor = AREA['floor_y']; solids = {s['name']: s for s in AREA['solids']}; grow = H['keepClearM']
+    b_lo, b_hi = box_of(solids[V['before']]); w_lo, w_hi = box_of(solids[V.get('leftWall', V['at'])]); left = w_hi[0]; right = min(box_of(s)[0][0] for s in AREA['solids'] if s['kind'] == 'wall' and s['centre'][0] > MID[0] and box_of(s)[0][2] < b_hi[2] < box_of(s)[1][2] and s['size'][2] > s['size'][0])
     stone = [box_of(s) for s in AREA['solids'] if s['kind'] == 'ceiling']; things = [box_of(s) for s in AREA['solids'] if s['kind'] not in ('wall', 'ceiling', 'floor', 'void')]
     inside = lambda b, x, z, g=0.0: b[0][0] - g < x < b[1][0] + g and b[0][2] - g < z < b[1][2] + g
-    rng = rng_for('vaultRoots'); rng_k = rng_for('vaultRoots:knots'); part = f'{UNIT}.{slug(V["name"])}'; sh = shape(part, mat); facts = {'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
+    x_lo, x_hi = (left, MID[0] - V['offWayM']) if V.get('side') == 'left' else (MID[0] + V['offWayM'], right) if V.get('side') == 'right' else (left, right)   # a part at one side of the walker's way keeps offWayM off the hall's middle line
+    rng = rng_for(seed); rng_k = rng_for(seed + ':knots'); part = f'{UNIT}.{slug(V["name"])}'; sh = shape(part, mat); facts = {'roots': 0, 'notMade': 0, 'leastOverFloorM': None, 'longestM': 0.0}
     for thick in (True, False):
         for _ in range(rng.randint(*V['thick' if thick else 'thin'])):
             r0 = rng.uniform(*V['thickRadiusM' if thick else 'thinRadiusM']); length = rng.uniform(*V['thickLengthM' if thick else 'thinLengthM']); seedv = rng.uniform(0, 1000)
-            reach = r0 * (1 + H['gnarl01']) + H['swayM'] + H['kinkM'] + V['offWallM']; x = rng.uniform(left + reach, right - reach); z = b_hi[2] + rng.uniform(*V['beforeM'])
+            reach = r0 * (1 + H['gnarl01']) + H['swayM'] + H['kinkM'] + V['offWallM']; x = rng.uniform(max(left + reach, x_lo + reach), min(right - reach, x_hi - reach)); z = b_hi[2] + rng.uniform(*V['beforeM'])
             over = [b[0][1] for b in stone if inside(b, x, z)]
             if not over: facts['notMade'] += 1; continue                                                            # under an open place of the roof: the roots through the holes hang there
-            top = min(over); foot = max([top - length, floor + H['clearOverFloorM']] + [b[1][1] + H['overM'] for b in things if inside(b, x, z, grow)])
+            top = min(over); foot = max([top - length, floor + (V['clearOverFloorM'] + r0 * V['tip01'] if 'clearOverFloorM' in V else H['clearOverFloorM'])] + [b[1][1] + H['overM'] for b in things if inside(b, x, z, grow)])
             if top - foot < H['leastLengthM']: facts['notMade'] += 1; continue
             m = max(3, round((top - foot) / H['stepM'])); pts, radii = [], []
             for i in range(m + 1):
@@ -1463,6 +1466,7 @@ def build_set(tier):
     if 'tree' in SH: facts = {**facts, 'tree': build_tree(SH['tree'])}; print('TREE', tier, json.dumps(facts['tree']))
     if 'trees' in SH: facts = {**facts, 'trees': [build_tree({**SH['trees']['each'], 'trunk': name}, 'tree:' + name) for name in SH['trees']['trunks']]}; print('TREES', tier, json.dumps(facts['trees']))
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
+    for V in SH.get('vaultRootsToFloor', []): facts = {**facts, 'vaultRoots:' + V['name']: build_vault_roots(V, 'vaultRoots:' + V['name'])}; print('VAULT ROOTS', V['name'], tier, json.dumps(facts['vaultRoots:' + V['name']]))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()
