@@ -304,7 +304,7 @@ What was asked: in the hall of roots, the flooded room, the side room and the he
 
 The take has 6 raises (in the frame, left and below are under 0 and the edges at 1):
 
-| from tick | state | ticks of the raise | lantern's middle in the lower left of his view | where in the frame at its height | across the line of his look | hand turned from level, most |
+| from tick | state | ticks of the raise | lantern's middle in the lower left of his view | where in the frame at its height | across the line of his look | hand turned from flat, most |
 |---|---|---|---|---|---|---|
 | 16296 | `roots.murals` (the stay at the murals) | 228 | 183 ticks, 3.05 s | [-0.36, -0.53] | 0 ticks | 13.0 degrees |
 | 18625 | `roots.murals` (the stop of the way by the murals) | 245 | 183 ticks, 3.05 s | [-0.67, -0.44] | 0 ticks | 3.5 degrees |
@@ -328,7 +328,7 @@ The take has 6 raises (in the frame, left and below are under 0 and the edges at
 
 ### The test and its broken copy
 
-- `raises the lantern into the lower left of his view where he stops to look`: which ticks are a raise is the performer's own share; where the lantern's block stands in the frame drawn from his head, whether it lies across the line of his look, and the turn of the holding hand from level are measured from the state at each of those ticks.
+- `raises the lantern into the lower left of his view where he stops to look`: which ticks are a raise is the performer's own share; where the lantern's block stands in the frame drawn from his head, whether it lies across the line of his look, and the turn of the holding hand from flat are measured from the state at each of those ticks.
 - Broken copy (MEASURED): a performer who raises the lantern to the middle of his view is named twice: "at the raise from tick 16296 (`roots.murals`, 228 ticks) the lantern stands in the lower left of his view for 1.65 s: not 2 to 4 s" and "at the raise from tick 16296 (`roots.murals`) the lantern lies across the line of his look at 178 of its 228 ticks". (That copy is stopped after its first raise, so it also names the side room and the heart as having none.)
 
 ### The pictures (film tier, unmarked; no approved picture of these stops is in my hands, so the gaps are named against the words of the note)
@@ -393,7 +393,7 @@ Each was drawn by `npm run still`, scene world, film tier, from the take 5a6963b
   - the heart, tick 30182 (look 42 degrees up): the hand at (-0.76, -0.59), 0.40 m out (was (-0.59, -0.15), 0.39 m); the lantern's top at -0.90, the rest below the frame.
 - The bounds (MEASURED by code from the arm: `armReachM` 0.62 from a shoulder 0.2 m to the side and 0.3 m under his eyes; the lantern hangs 0.35 m under the hand; half the frame's height is tan 0.394):
   - at a look 42 degrees up nothing in the frame can be held further than about 0.42 m from his eyes; "out" is at its bound there, "down" is what was left.
-  - at a look near level (the side room, the second mural) the lantern's foot comes inside the frame only with the hand at the frame's top edge; at a look 26 degrees down (the hall) it comes inside with the hand low, and does now.
+  - at a look near straight ahead (the side room, the second mural) the lantern's foot comes inside the frame only with the hand at the frame's top edge; at a look 26 degrees down (the hall) it comes inside with the hand low, and does now.
 - Times (point 6), MEASURED:
   - the whole take, played in one process: 79 s where it took 99 s; `npm run perform -- --take whole`: 80 s.
   - `src/perform/whole.test.ts`: run beside `perform.test.ts` and nothing else, 337 s of tests after a kept take of about 85 s (the two files together 437 s by the clock; 442 s on the head before these two mends); inside the run of all the tests, 490 s. walk_builder counted 394 s; how it was counted is UNKNOWN to me, so I claim no gain for the file. Its longest: the two broken copies of the glance at the alligators 74 s and 73 s, the same take byte for byte 68 s, the broken copy of the pool 40 s, that of the lantern 23 to 28 s.
@@ -404,11 +404,11 @@ Each was drawn by `npm run still`, scene world, film tier, from the take 5a6963b
 
 1. `pair-heart-first-sight-tick-30182-take-350ba372-beside-approved-S12.png`
    - Seen: the grey trunk and crown of the stand-in tree fill the view; a fist and the rim of the lantern's top in the bottom left corner.
-   - Gaps: (1) his look goes 42 degrees up at the crown, where the picture looks level at the trunk with the idol in its roots; (2) the tree and the chamber are grey stand-ins on black: no walls, no shafts of light, no idol; (3) a fist stands in the corner where the picture has no hand, and it is near (0.40 m: the arm's bound at this look).
+   - Gaps: (1) his look goes 42 degrees up at the crown, where the picture looks straight at the trunk with the idol in its roots; (2) the tree and the chamber are grey stand-ins on black: no walls, no shafts of light, no idol; (3) a fist stands in the corner where the picture has no hand, and it is near (0.40 m: the arm's bound at this look).
    - Next: the first sight as the picture has it: his look at the foot of the tree and the idol first, then up.
 2. `pair-hall-murals-tick-16410-take-350ba372-beside-approved-S07.png`
    - Seen: the lantern whole in the lower left, lit, its foot inside the frame, the fist over it and the forearm coming up from the lower left; the wall's blocks, the floor with leaves and the hanging roots; the tool in the right hand at the lower right.
-   - Gaps: (1) his look rests on the foot of a plain pillar, 26 degrees down, where the picture looks level down the long hall to the webs; (2) the lantern is still about a quarter of the frame's width and half its height (at the arm's full reach), where the picture shows only its orange light on the near wall; (3) no warm light of it lies on the wall (the look's).
+   - Gaps: (1) his look rests on the foot of a plain pillar, 26 degrees down, where the picture looks straight down the long hall to the webs; (2) the lantern is still about a quarter of the frame's width and half its height (at the arm's full reach), where the picture shows only its orange light on the near wall; (3) no warm light of it lies on the wall (the look's).
    - Next: the stop's look at a mural once one is built there; nothing more is to be had from the arm.
 3. `pair-sideroom-read-tick-27492-take-350ba372-beside-approved-S11.png`
    - Seen: grey stand-in walls close before him; a fist and forearm from the lower left and the lantern's top at the bottom edge; the tool's tip at the lower right.
@@ -472,7 +472,7 @@ The lead's note n2610 of Dec 4, 2026, 6:51 PM MT. MEASURED where a number stands
 ### The pictures (copies in `out/work/perform/send/mail-n2610/`, git-ignored; each built frame beside its approved picture, unmarked)
 
 1. pair-heart-first-look-tick-30340-take-b55d1201-beside-approved-S12.png
-   - Seen: his look level at the stand-in trunk; the idol's block on the altar at the frame's middle, the root flare under it, the chamber's walls round it; the lantern whole and lit in the lower left, the fist over it, the forearm from the left edge; the tool's tip at the lower right.
+   - Seen: his look straight at the stand-in trunk; the idol's block on the altar at the frame's middle, the root flare under it, the chamber's walls round it; the lantern whole and lit in the lower left, the fist over it, the forearm from the left edge; the tool's tip at the lower right.
    - Gaps: (1) the lantern and the fist fill the lower left third of the frame, where the picture has the carved fallen slab and the ferns, and no hand; (2) his eyes stand 1.8 m nearer the tree and 0.42 m higher than the picture's camera and his view is wider (43 degrees high, the picture's 34.6), so the altar and the idol stand smaller and more of the floor shows; (3) the chamber is grey stand-ins on black: no roots round the idol, no shafts of light, no carved rings.
    - Next: on the lead's word only, the lantern lower or not raised at this first sight.
 2. pair-heart-crown-tick-30560-take-b55d1201-beside-approved-S12.png
@@ -848,3 +848,10 @@ The five places were measured by walk_builder on take af867e30 (38,788 ticks). M
 - Place 4, the webs at the hall's far end: still open. He cuts from [2.19, 0, -26.20], 2.27 m from the layout's stop at [0, 0, -25.6], his head at its limit (42 degrees up, 70 to the left), for 3.9 s.
 - Place 5, the crossing: still open, in part. By the take's own count (`told.stops`, the ticks within reach of a stop) the stop at the foot of the broken end, [0, -2.2, 39.4], is held 13.9 s where the layout has 4 s; by a stand of the feet it is not held at all: he stands 8.0 s above it at [0, -0.7, 40.6] and next at [0.6, -2.2, 28]. In the shallows he stands 2.5 s at [0.94, -2.2, 25.74] and 3.8 s at [1.23, -2.2, 23.56] looking down; his head is never nearer than 1.14 m to S04's camera in plan (every sixth tick asked).
 - All 22 stops of the way are held for their seconds or longer by the take's own count; the least to spare is 0.02 s (the boardwalk's end, 8 s).
+
+### Place 4, the webs: why he stands by the right wall, and two lines that read against each other (read only; no code)
+
+- MEASURED on take 4e9b88c5: he comes to the webs at [0.44, 0, -26.20] (tick 20,700) and then steps sideways, his look held up, to [2.19, 0, -26.20] (tick 21,110). The body that waits over the webs, as the creatures hand it in, is a ball of 0.85 m about [0, 4.5, -27.0]: 2.85 m over his eyes and 0.8 m beyond him on the plan.
+- STATED from the code (`standToSee` in `src/perform/whole.ts`): he stands "where he sees what waits over the thing (the lead's ruling of Dec 3, 2026, 6:38 AM MT)": along the thing's near side, as far to the side of the body as brings the whole ball into his view with his head raised as far as it goes, and no further than the thing is wide less his own width. The shape the scene hands in for the webs is 5.4 m wide, so the room to the side is 2.3 m, and that is where he ends. The side step is that ruling, not a fault of the walk to the cut.
+- TWO LINES, named and not settled by me (rule 8): (a) the lead's ruling of Dec 3, 6:38 AM MT, as the code cites it: he stands where he sees the whole of what waits over the webs; (b) walk_builder's mend for place 4 (data, note n2590 point 5): "stand on the path's line to cut; the webs reach from wall to wall". From the path's line the ball's middle is 74 degrees over his look's plane (2.85 m up, 0.8 m off) and his head goes 42 up: it would not be in his view as he cuts.
+- What a mend would need, if (b) is to hold in part: a ruling by name. One way that keeps both: he looks from the side as now, then steps back to the path's line and cuts there. It adds a walk of about 2.2 m and moves every tick after 21,110.
