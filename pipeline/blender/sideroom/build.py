@@ -154,6 +154,29 @@ def things():
         limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
     L = dist(J['pelvis'], J['chest']); lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
     tube(bone, [J['chest'], J['skull']], K['neckM'], n); lathe(bone, J['skull'], local(K['skullLean'], origin=False), K['skullProfile'], n if rough else n * 2, smooth=True)
+    F = K.get('face')
+    if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
+        dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
+        def frame_of(axis): fw = unit(tuple(out[i] - dot(out, axis) * axis[i] for i in range(3))); return fw, cross(axis, fw)
+        def arc(o, axis, up, r, half_deg, rad, droop=0.0, m=7):
+            fw, sd = frame_of(axis); pts = []
+            for k in range(m):
+                a = math.radians(half_deg) * (2 * k / (m - 1) - 1); h = up - droop * math.cos(a)
+                pts.append(tuple(o[i] + axis[i] * h + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * r for i in range(3)))
+            tube(bone, pts, rad, 4 if rough else 5)
+        sa = unit(local(K['skullLean'], origin=False))
+        for up, r, half, rad in F['arcs']: arc(J['skull'], sa, up, r, half, rad)
+        fw, sd = frame_of(sa); (u0, r0), (u1, r1) = F['nose']; tube(bone, [tuple(J['skull'][i] + sa[i] * u + fw[i] * r for i in range(3)) for u, r in ((u0, r0), (u1, r1))], F['noseM'], 4)
+        ta = way(J['pelvis'], J['chest']); R = K['torso']
+        def girth(t):
+            for (t0, a), (t1, b) in zip(R, R[1:]):
+                if t0 <= t <= t1: return a + (b - a) * (t - t0) / max(t1 - t0, 1e-9)
+            return R[-1][1]
+        rb = F['ribs']
+        for k in range(rb['count']):
+            t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
+        fw, sd = frame_of(ta); tube(bone, [tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3)) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
+        facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
     for side in 'LR':
         sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
         tube(cloth, [J['chest'], sh, el], K['sleeveM'], n); pair(el, ha)

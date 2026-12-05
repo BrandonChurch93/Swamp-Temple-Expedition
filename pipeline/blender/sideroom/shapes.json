@@ -623,11 +623,15 @@
     ],
     [
      0.085,
+     0.055
+    ],
+    [
+     0.105,
      0.06
     ],
     [
-     0.12,
-     0.082
+     0.125,
+     0.078
     ],
     [
      0.16,
@@ -651,7 +655,7 @@
     1,
     0.2
    ],
-   "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). No eye is cut yet.",
+   "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). The eyes are the hollow between two bands of bone (face.arcs).",
    "sleeveM": 0.046,
    "trouserM": 0.06,
    "boneM": 0.013,
@@ -666,7 +670,59 @@
    "against": "Cell wall, left of the camera",
    "axis": 2,
    "seatUpM": 0.05,
-   "againstNote": "The lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3): \"the layout's boxes stay; no solid moves, in size or in place. What is drawn follows S11: the skeleton seated against the left wall with his legs toward -z, the journal with its spine toward the camera, each from the centre of its box. What is drawn may leave its box.\" He is drawn with his back at the face of this wall of the layout, at the middle of his box the other way; axis is the way out from the wall (2 is z). seatUpM: he sits this high over the floor, on the bedroll."
+   "againstNote": "The lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 3): \"the layout's boxes stay; no solid moves, in size or in place. What is drawn follows S11: the skeleton seated against the left wall with his legs toward -z, the journal with its spine toward the camera, each from the centre of its box. What is drawn may leave its box.\" He is drawn with his back at the face of this wall of the layout, at the middle of his box the other way; axis is the way out from the wall (2 is z). seatUpM: he sits this high over the floor, on the bedroll.",
+   "face": {
+    "arcs": [
+     [
+      0.132,
+      0.08,
+      72,
+      0.011
+     ],
+     [
+      0.088,
+      0.058,
+      68,
+      0.01
+     ],
+     [
+      0.055,
+      0.05,
+      50,
+      0.006
+     ],
+     [
+      0.02,
+      0.042,
+      85,
+      0.009
+     ]
+    ],
+    "arcsNote": "Four bands of bone round the front of the skull: the brow, the cheekbones, the teeth, the jaw's edge. Each: metres up from the chin, radius from the skull's line, half its sweep in degrees, its own radius. Between the brow and the cheekbones the turned skull stands back: the eyes' hollows.",
+    "nose": [
+     [
+      0.128,
+      0.082
+     ],
+     [
+      0.094,
+      0.072
+     ]
+    ],
+    "noseM": 0.006,
+    "ribs": {
+     "count": 6,
+     "from01": 0.42,
+     "to01": 0.9,
+     "halfDeg": 62,
+     "M": 0.007,
+     "proudM": 0.002,
+     "droopM": 0.03,
+     "breastM": 0.009
+    },
+    "ribsNote": "The ribs seen in the open jacket, as S11 shows them: bands of bone round the front of the jacket's turned shape, each drooping toward the breastbone. Shares of the line from pelvis to chest; metres.",
+    "note": "Take 2 of the skeleton (Dec 4, 2026, after the first working look showed a head with no face). The build's own starting numbers, by eye beside S11, unmarked."
+   }
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/."
  },
