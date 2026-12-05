@@ -146,8 +146,28 @@ const SHADOW: Vec3 = [0, 0, 0];
  */
 export function sheetRead(sharperSteps: number): { uniform: string; read: string } {
   if (!(sharperSteps > 0)) return { uniform: '', read: 'texture(uLetters, vUv)' };
-  return { uniform: 'uniform float uSharper;  // how many sizes sharper the sheet is read than the drawer would choose\n', read: 'texture(uLetters, vUv, -uSharper)' };
+  return { uniform: SHARPER_GLSL, read: 'sheetSharper(vUv)' };
 }
+
+/**
+ * The sharper read of the sheet. One read a pixel of a sharper copy would miss parts of it: a thin stroke would gain
+ * and lose light as it crosses a pixel, and the line would flicker as the head turns (MEASURED in the emulator's
+ * view: the whole light of a line changed by 2.2% to 2.5% of itself from one frame to the next, against 0.8% to
+ * 1.2% with the drawer's own read). So the sharper copy is read at four places spread over the pixel, each in a row
+ * and a column of its own, and the mean is taken: the whole pixel is covered, and no more than the pixel.
+ * The four places are a pattern of the reading and no number of the world: eighths of a pixel from its middle.
+ */
+const SHARPER_GLSL = /* glsl */ `uniform float uSharper;  // how many sizes sharper the sheet is read than the drawer would choose
+vec4 sheetSharper(vec2 at) {
+  vec2 across = dFdx(at);
+  vec2 down = dFdy(at);
+  float finer = exp2(-uSharper);
+  vec2 one = 0.125 * across + 0.375 * down;
+  vec2 other = 0.375 * across - 0.125 * down;
+  return 0.25 * (textureGrad(uLetters, at + one, across * finer, down * finer) + textureGrad(uLetters, at - one, across * finer, down * finer)
+    + textureGrad(uLetters, at + other, across * finer, down * finer) + textureGrad(uLetters, at - other, across * finer, down * finer));
+}
+`;
 
 /** The two fragment shaders of a line (among the things, and alone) as they are compiled for a number of sharper sizes. */
 export function wordsFragments(sharperSteps: number): { among: string; alone: string } {

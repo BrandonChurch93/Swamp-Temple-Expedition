@@ -401,13 +401,22 @@ describe('how sharp the letters\' sheet is read', () => {
     const sharper = wordsFragments(Math.max(1, e.wordsSheetSharperSteps));
     const read = sheetRead(1);
     expect(read.read).not.toBe(sheetRead(0).read);
-    // The third number of the read is a size taken off: under 0, so nearer to the full sheet.
-    expect(read.read).toBe('texture(uLetters, vUv, -uSharper)');
+    // The sharper read is a mean of four reads of the sheet, spread over the pixel (one read a pixel flickers on
+    // thin strokes as the head turns), each that many sizes nearer to the full sheet: the size goes in as a number.
+    expect(read.read).toBe('sheetSharper(vUv)');
     expect(read.uniform).toContain('uniform float uSharper;');
+    expect(read.uniform).toContain('exp2(-uSharper)');
+    expect(times(read.uniform, 'textureGrad(uLetters,')).toBe(4);
+    expect(read.uniform).toContain('0.25 * (');
+    // The four places lie about the pixel's middle, two and two across from each other: their mean is the middle.
+    expect(times(read.uniform, 'at + ')).toBe(2);
+    expect(times(read.uniform, 'at - ')).toBe(2);
     for (const [before, after] of [[plain.among, sharper.among], [plain.alone, sharper.alone]] as const) {
       expect(after).not.toBe(before);
       expect(times(after, read.read)).toBe(1);
       expect(times(after, read.uniform)).toBe(1);
+      // Nothing of the plain read is left in it.
+      expect(times(after, 'texture(uLetters,')).toBe(0);
       // Taken back to the plain read, it is the shader of 0 to the letter.
       expect(after.replace(read.uniform, '').replace(read.read, sheetRead(0).read)).toBe(before);
     }
