@@ -1,9 +1,27 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:14 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:29 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:29 PM MT, Dec 5: the scratch four on the stepped-down reared pose has ended (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `e5da77c9` (two kit text files moved there since `4759d893`). The four have not run on it.
+
+The scratch head (local, not pushed, not offered): `9130d676` = this branch's tree with `creatures.spider.build` `rearPitchDegrees` 55, `rearLiftM` 0.34 and `rearFeetM` [[0.95, 0.58, -1.39], [0.5, -0.41, -0.7]] in the scratch tree's config alone. Its own four, alone, whole, 3:55:31 to 4:26:08 PM MT. MEASURED, the printed ends:
+
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0.
+- npm test : exit 1; "Test Files  1 failed | 197 passed (198)"; "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1771.46s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+
+The one red is a red by a time limit alone: `tests/tools/determinism.test.mjs`, the world's draw case, "Test timed out in 240000ms" (302.9 s in the whole run). Run alone on the same head (4:26:34 to 4:28:59 PM MT) the file is green, 3 passed, that case in 116.9 s. By the lead's note n3030, point C, that counts as green; both times are given.
+
+`src/perform/whole.test.ts` is green in it: at each of the four strikes (ticks 21,329, 21,530, 21,812, 22,060) the spider's body is in the performer's frame at 30 of 30 ticks and its eyes at 30 of 30.
+
+The pose moves the performer's whole take: 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4` (on this branch: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`). So nothing of it is pushed for a batch before the lead's word (n3043).
+
+Now, in the scratch tree and on the bake tree alone: a trial of thicker legs, a fore body narrower than the hind body and more long hairs on the legs, beside S08.
 ## 4:14 PM MT, Dec 5: heartbeat (the four have not run on this commit)
 
 This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
