@@ -113,6 +113,19 @@ export function beamGainOf(look: LookNumbers): number {
   return look.inside.shaftMistTimes / (4 * Math.PI);
 }
 
+/**
+ * The air of a room that stands open to the sky (`inside.openSkyByArea` of the look file, by the area's id): how
+ * many times the common mist it holds, and what its mist sends on of the sky's light from all round (the sky's
+ * colour at the horizon, times its strength, times the row's share). A room without a row keeps the common mist
+ * and takes nothing of the sky.
+ */
+export function openAirOf(look: LookNumbers, id: string): { mistTimes: number; sky: Triple } {
+  const row = look.inside.openSkyByArea[id];
+  if (!row) return { mistTimes: 1, sky: [0, 0, 0] };
+  const by = row.strength * row.mistSky01;
+  return { mistTimes: row.mistTimes, sky: [row.horizonColour[0] * by, row.horizonColour[1] * by, row.horizonColour[2] * by] };
+}
+
 /** The mist's pass: `steps` steps of the way inside the room's box, `shafts` beams. */
 export const airFrag = (steps: number, shafts: number) => /* glsl */ `
 precision highp float;
@@ -350,14 +363,15 @@ export class InsideAir {
     // on the look file's one plain grey (the room's own grey has no number of its own).
     const back = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 / Math.PI * look.standIn.albedo01;
     const floor = this.facts.floors[id] ?? box.min[1];
+    const open = openAirOf(look, id);
     const pass = passMaterial(airFrag(this.steps, beams.length), {
       tColor: { value: null }, tDepth: { value: null }, tNoise: { value: noise },
       uInvViewProj: { value: new THREE.Matrix4() }, uCamPos: { value: new THREE.Vector3() }, uResolution: { value: new THREE.Vector2(1, 1) },
       uTime: { value: 0 }, uDither: { value: 0 }, uWeight: { value: 1 },
       uNoiseScale: { value: vec(look.fog.noiseScalePerM) }, uDrift: { value: vec(look.fog.driftPerSecond) }, uNoise: { value: new THREE.Vector2(look.fog.noiseFloor01, look.fog.noiseGain) },
       uBoxMin: { value: vec(box.min) }, uBoxMax: { value: vec(box.max) },
-      uMist: { value: new THREE.Vector4(n.mistPerM, n.lowMistPerM, n.lowMistHeightM, floor) },
-      uAmbient: { value: vec(light.colour, back) }, uSoftM: { value: n.shaftEdgeSoftM },
+      uMist: { value: new THREE.Vector4(n.mistPerM * open.mistTimes, n.lowMistPerM * open.mistTimes, n.lowMistHeightM, floor) },
+      uAmbient: { value: vec(light.colour, back).add(vec(open.sky)) }, uSoftM: { value: n.shaftEdgeSoftM },
       uLampPos: { value: new THREE.Vector3() }, uLampColor: { value: new THREE.Vector3() }, uLamp: { value: new THREE.Vector2(look.lantern.nearM, look.lantern.reachM) },
       uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
       uFaceAt: { value: list((b) => vec(b.face ? b.face.at : none), vec(none)) }, uFaceOut: { value: list((b) => vec(b.face ? b.face.out : none), vec(none)) },

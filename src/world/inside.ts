@@ -132,7 +132,8 @@ export function shaftsOf(layout: unknown, inside: LookNumbers['inside']): Shaft[
       const tint = inside.shaftTintByFire[fire.name] ?? [1, 1, 1];
       if (!tint.every((t) => t >= 0) || !tint.some((t) => t > 0)) throw new Error(`The shaft "${fire.name}" has the tint ${tint.join(', ')} in the look file: a light's share is 0 or more, and one of the three is over 0.`);
       let through: Triple = p;
-      let halfWidthM = inside.shaftHalfWidthM;
+      // A room that stands open to the sky has the sky for its opening: its shaft is as wide as its row says (`inside.openSkyByArea`).
+      let halfWidthM = inside.openSkyByArea[String(area.id)]?.shaftHalfWidthM ?? inside.shaftHalfWidthM;
       let opening: Shaft['opening'];
       if (holds) {
         const centre = holds.centre as Triple;

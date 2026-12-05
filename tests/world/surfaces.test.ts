@@ -201,6 +201,147 @@ describe('a surface of the look', () => {
     expect(plinth.wetGloss01).toBeLessThanOrEqual(1);
   });
 
+  it('gives the heart tree a bark apart from the swamp trunks\': grey where theirs is orange-brown, in its colour and in the tint of its sheet, with more moss (the lead\'s note n2620 of Dec 4, beside S12)', () => {
+    const heart = look.surfaces.byName['bark-of-the-heart-tree'];
+    const swamp = look.surfaces.byName['swamp-trunk-bark'];
+    expect(heart).not.toBe(swamp);
+    const greyOf = (c: readonly number[]): number => Math.min(...c) / Math.max(...c);
+    // Grey: its three parts stand nearer each other than the swamp trunk's, in the colour and in the sheet's tint.
+    expect(greyOf(heart.colour)).toBeGreaterThan(0.7);
+    expect(greyOf(heart.colour)).toBeGreaterThan(greyOf(swamp.colour));
+    expect(greyOf(heart.sheetTint)).toBeGreaterThan(0.7);
+    expect(greyOf(heart.sheetTint)).toBeGreaterThan(greyOf(swamp.sheetTint));
+    for (let i = 0; i < 3; i += 1) expect(heart.darkColour[i]).toBeLessThan(heart.colour[i]);
+    // More moss than the swamp's trunks carry, and the swamp's row keeps its own.
+    expect(heart.moss01).toBeGreaterThan(swamp.moss01);
+    expect(heart.mossMaskTimes).toBeGreaterThan(swamp.mossMaskTimes);
+    // Bark: no metal, no light of its own, nothing through it.
+    expect(heart.metal01).toBe(0);
+    expect(heart.glow).toBe(0);
+    expect(heart.through01).toBe(0);
+  });
+
+  it('gives the posts of the dock and the crossing a surface of their own, apart from the planks\': greyer and paler wood with more moss, and nothing in it of metal or light (the lead\'s note n2610 of Dec 4, 6:51 PM MT)', () => {
+    const post = look.surfaces.byName['dock-post-wood'];
+    const plank = look.surfaces.byName['dock-and-boardwalk-wood'];
+    expect(names).toContain('dock-post-wood');
+    expect(surfaceMaterial('dock-post-wood', look, facts, 'attribute').name).toBe('dock-post-wood');
+    // A row of its own: a change of the planks' row does not move it.
+    expect(post).not.toBe(plank);
+    // Greyer (its three parts nearer each other) and paler than the planks.
+    expect(Math.min(...post.colour) / Math.max(...post.colour)).toBeGreaterThan(Math.min(...plank.colour) / Math.max(...plank.colour));
+    expect(post.colour[1] + post.colour[2]).toBeGreaterThan(plank.colour[1] + plank.colour[2]);
+    for (let i = 0; i < 3; i += 1) expect(post.darkColour[i]).toBeLessThan(post.colour[i]);
+    // More moss up its sides than the planks carry, and the planks' row keeps its own.
+    expect(post.moss01).toBeGreaterThan(plank.moss01);
+    expect(post.mossMaskTimes).toBeGreaterThan(plank.mossMaskTimes);
+    // Wood standing in water: it takes the wet's gloss whole, and it is no metal and no light.
+    expect(post.wetGloss01).toBe(1);
+    expect(post.metal01).toBe(0);
+    expect(post.glow).toBe(0);
+    expect(post.through01).toBe(0);
+  });
+
+  it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
+    const front = look.surfaces.byName['gate-front-stone'];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('gate-front-stone');
+    expect(surfaceMaterial('gate-front-stone', look, facts, 'attribute').name).toBe('gate-front-stone');
+    expect(front).not.toBe(hall);
+    expect(front).not.toBe(door);
+    // Stone: no metal, matte, grey, darker than chalk, and nothing in it gives light or lets light through.
+    expect(front.metal01).toBe(0);
+    expect(front.glow).toBe(0);
+    expect(front.through01).toBe(0);
+    expect(front.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...front.colour) / Math.max(...front.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...front.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(front.darkColour[i]).toBeLessThan(front.colour[i]);
+    // Out in the weather: paler than the hall's wall in the dark, with lichen, which that wall has not.
+    expect(front.colour[0]).toBeGreaterThan(hall.colour[0]);
+    expect(front.lichen01).toBeGreaterThan(hall.lichen01);
+    // More moss than the door's own face, on its ledges and in its joints.
+    expect(front.moss01).toBeGreaterThan(door.moss01);
+    expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+  });
+
+  it('gives the escape\'s torrents a surface of their own: brown running water, glossier than any stone, streaked along the flow, nothing growing on it, foam where the files mark it (the lead\'s note n2610 of Dec 4)', () => {
+    const torrent = look.surfaces.byName['torrent-water'];
+    const wall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(names).toContain('torrent-water');
+    expect(surfaceMaterial('torrent-water', look, facts, 'attribute').name).toBe('torrent-water');
+    expect(torrent).not.toBe(wall);
+    // Water, not stone: glossy, and nothing in it gives light (only a flame and a firefly do).
+    expect(torrent.roughness01).toBeLessThan(0.3);
+    expect(torrent.roughness01).toBeLessThan(wall.roughness01);
+    expect(torrent.metal01).toBe(0);
+    expect(torrent.glow).toBe(0);
+    // Muddy brown: red over green over blue, and dark.
+    expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
+    expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
+    expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
+    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
+    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    expect(torrent.furrow01).toBeGreaterThan(0.5);
+    // Nothing grows on running water.
+    expect(torrent.moss01).toBe(0);
+    expect(torrent.lichen01).toBe(0);
+    expect(torrent.mossMaskTimes).toBe(0);
+    // Foam where the files mark a point: paler than the brown, near grey, and no brighter than white paper.
+    const foam = torrent.colour.map((c, i) => c * torrent.secondTint[i]);
+    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
+    expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
+    expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
+  });
+
+  it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
+    const riser = look.surfaces.byName['causeway-riser-stone'];
+    const paving = look.surfaces.byName['causeway-paving'];
+    const kerb = look.surfaces.byName['mossy-kerb-stone'];
+    expect(names).toContain('causeway-riser-stone');
+    expect(surfaceMaterial('causeway-riser-stone', look, facts, 'attribute').name).toBe('causeway-riser-stone');
+    expect(riser).not.toBe(paving);
+    // Darker than the deck's paving and than the kerb in each part, in the light and in the cracks.
+    for (let i = 0; i < 3; i += 1) {
+      expect(riser.colour[i]).toBeLessThan(0.8 * paving.colour[i]);
+      expect(riser.colour[i]).toBeLessThan(0.8 * kerb.colour[i]);
+      expect(riser.darkColour[i]).toBeLessThan(paving.darkColour[i]);
+      expect(riser.darkColour[i]).toBeLessThan(riser.colour[i]);
+    }
+    // Wet with running water: it takes the wet's gloss whole and is smoother than the paving; fewer pale flecks.
+    expect(riser.wetGloss01).toBe(1);
+    expect(riser.roughness01).toBeLessThan(paving.roughness01);
+    expect(riser.lichen01).toBeLessThan(paving.lichen01);
+    // Stone: no metal, no light of its own, nothing through it.
+    expect(riser.metal01).toBe(0);
+    expect(riser.glow).toBe(0);
+    expect(riser.through01).toBe(0);
+  });
+
+  it('gives the idol a stone of its own, mottled green: green over red and blue in both its colours, the mottling a few centimetres wide, smoother than the kerb it wore, and no light of its own (the lead\'s note n2620 of Dec 4)', () => {
+    const idol = look.surfaces.byName['idol-stone-mottled-green'];
+    const kerb = look.surfaces.byName['mossy-kerb-stone'];
+    expect(names).toContain('idol-stone-mottled-green');
+    expect(surfaceMaterial('idol-stone-mottled-green', look, facts, 'attribute').name).toBe('idol-stone-mottled-green');
+    expect(idol).not.toBe(kerb);
+    // Green: the green part over the red and the blue, in the light patches and in the dark ones.
+    for (const c of [idol.colour, idol.darkColour]) {
+      expect(c[1]).toBeGreaterThan(1.2 * c[0]);
+      expect(c[1]).toBeGreaterThan(1.2 * c[2]);
+    }
+    // Mottled: the dark patches well under the light ones, and a patch a few centimetres wide on a thing a quarter of a metre wide.
+    for (let i = 0; i < 3; i += 1) expect(idol.darkColour[i]).toBeLessThan(0.5 * idol.colour[i]);
+    for (const g of idol.grainM) { expect(g).toBeGreaterThanOrEqual(0.01); expect(g).toBeLessThanOrEqual(0.08); }
+    // Carved and handled stone: smoother than the kerb, its colour its own and not a mat of moss; no metal, no light.
+    expect(idol.roughness01).toBeLessThan(kerb.roughness01);
+    expect(idol.moss01).toBeLessThan(kerb.moss01);
+    expect(Math.max(...idol.colour)).toBeLessThan(0.4);
+    expect(idol.metal01).toBe(0);
+    expect(idol.glow).toBe(0);
+    expect(idol.through01).toBe(0);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];

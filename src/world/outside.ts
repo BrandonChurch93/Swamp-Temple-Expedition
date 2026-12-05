@@ -80,6 +80,28 @@ export function wakeSlots(wakes: readonly Wake[], max: number, lifeSeconds: numb
 }
 
 /**
+ * The share, 0 to 1, of the bright bank low at the horizon that a wake's crests show at a place on the water, in
+ * plain numbers for the tests: the shader (`waterFrag`, Wakes) mixes the water's colour toward the sky's colour at
+ * the horizon by this share. It lies on the crests' faces alone (where the slope's cosine is over nought), in the
+ * same band, the same fade and the same arms as the slope, times the look file's `water.wakeGlint01`.
+ */
+export function wakeGlintAt(x: number, z: number, slot: WakeSlot, w: { wakeHalfAngleDeg: number; wakeCrestWidthM: number; wakeCrests: number; wakeGlint01: number }): number {
+  const [armM, strong] = slot.run;
+  if (armM <= 0 || strong <= 0) return 0;
+  const off = [x - slot.at[0], z - slot.at[1]];
+  const behind = -(off[0] * slot.at[2] + off[1] * slot.at[3]);
+  if (behind <= 0) return 0;
+  const aside = [-slot.at[3], slot.at[2]];
+  const side = off[0] * aside[0] + off[1] * aside[1] < 0 ? -1 : 1;
+  const half = (w.wakeHalfAngleDeg * Math.PI) / 180;
+  const out = [side * aside[0] * Math.cos(half) + slot.at[2] * Math.sin(half), side * aside[1] * Math.cos(half) + slot.at[3] * Math.sin(half)];
+  const u = off[0] * out[0] + off[1] * out[1];
+  const bandM = (w.wakeCrests * w.wakeCrestWidthM) / 2;
+  const rise = Math.min(1, Math.max(0, behind / w.wakeCrestWidthM));
+  return Math.min(1, w.wakeGlint01 * strong * Math.exp(-(u * u) / (bandM * bandM)) * Math.exp(-behind / armM) * rise * rise * (3 - 2 * rise) * Math.max(Math.cos((2 * Math.PI * u) / w.wakeCrestWidthM), 0));
+}
+
+/**
  * How high a wake's crests stand at a place on the water, from -1 to 1 times the strength, in plain numbers for
  * the tests: the shader (`waterFrag`, Wakes) lays the slope of this height across the arm (its cosine is this
  * sine's slope), with the same band, the same fade and the same arms. Nought before the mark; behind it two arms
@@ -141,6 +163,27 @@ void main() {
 }
 `;
 
+/**
+ * The sky's dome: the upper half of a sphere, seen from within, in the colours and the sun's glow the numbers give.
+ * The outside has one from the water's line up; a room of the inside that stands open to the sky has its own
+ * (`inside.openSkyByArea` of the look file), with the same sun.
+ */
+export function skyDomeOf(seen: { horizonColour: Triple; zenithColour: Triple; zenithAtUp01: number; strength: number; sunGlow: readonly number[]; domeRadiusM: number; domeSides: number }, toSun: Triple, sunColour: Triple): THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial> {
+  const material = new THREE.ShaderMaterial({
+    vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      uSunDir: { value: new THREE.Vector3(toSun[0], toSun[1], toSun[2]).normalize() }, uSunColor: { value: new THREE.Vector3(sunColour[0], sunColour[1], sunColour[2]) },
+      uHorizon: { value: new THREE.Vector3(seen.horizonColour[0], seen.horizonColour[1], seen.horizonColour[2]).multiplyScalar(seen.strength) },
+      uZenith: { value: new THREE.Vector3(seen.zenithColour[0], seen.zenithColour[1], seen.zenithColour[2]).multiplyScalar(seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
+      uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
+    },
+  });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), material);
+  dome.frustumCulled = false;
+  dome.renderOrder = -10;
+  return dome;
+}
+
 const WATER_VERT = /* glsl */ `
 varying vec3 vWorld;
 void main() {
@@ -184,6 +227,7 @@ uniform vec4 uWakes[${wakes}];
 uniform vec2 uWakeRun[${wakes}];
 uniform vec4 uWake;
 uniform vec2 uWakeCrest;
+uniform vec4 uWakeGlint;
 uniform vec4 uUnder;
 uniform vec3 uMurk;
 varying vec3 vWorld;
@@ -218,6 +262,7 @@ void main() {
   }
   // Wakes: behind each thing that moves through the water two arms of crests open as a V and fade with the way
   // it has come. The mark gives the place, the heading, the speed and the strength; the water draws the rest.
+  float glint = 0.0;
   for (int i = 0; i < ${wakes}; i++) {
     vec4 wake = uWakes[i];
     vec2 run = uWakeRun[i];
@@ -234,7 +279,11 @@ void main() {
     float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
     g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+    // The face of each crest that leans away from the arm is steep enough to mirror the bright bank low at the
+    // horizon, whatever dark thing the flat water mirrors there: the share of it the look file gives.
+    glint += uWakeGlint.w * run.y * band * max(cos(6.2831853 * u / uWakeCrest.x), 0.0) * (1.0 - smoothstep(uFade.x, uFade.y, fine));
   }
+  glint = min(glint, 1.0);
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   float cosV = max(dot(n, V), 0.0);
   float fres = uFresnel.x + (1.0 - uFresnel.x) * pow(1.0 - cosV, uFresnel.y);
@@ -257,6 +306,7 @@ void main() {
   // a shaded stretch seen steeply from going flat black.
   vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
   vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
+  col = mix(col, uWakeGlint.rgb, glint);
   // Duckweed in drifts, with loose specks near a drift.
   // Each field crosses the noise's cube on a slanted plane (the look file's slant): read flat, the cube came back
   // after one field's length and the drifts stood as a regular net of squares on the water.
@@ -277,7 +327,7 @@ void main() {
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
-  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed));
+  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed) * (1.0 - glint));
 }
 `;
 
@@ -728,6 +778,42 @@ const FAR_TRUNK_UNDER = 1.15;
 const FAR_TRUNK_KNEE: readonly [number, number] = [0.3, 0.38];
 
 const vec = (t: Triple, by = 1) => new THREE.Vector3(t[0] * by, t[1] * by, t[2] * by);
+
+/** The outside's air and sky at one place: the numbers that a row of `fog.byArea` and `sky.byArea` may move. */
+export interface OutsideAt { densityPerM: number; skyScatter: number; ambientTint: Triple; horizonColour: Triple; skyStrength: number }
+
+/**
+ * How much of an area's row holds where the eyes stand: nothing outside the area's box and up to the first depth of
+ * `fromEdgeM` inside it, all of it from the second depth on, smooth between. The depth is the distance on the ground
+ * to the nearest side wall of the box. So the air changes over a stretch of the way, a function of the place alone,
+ * and a camera that stands near a box's edge in a neighbour's ground is not moved at all.
+ */
+export function placeShare(bounds: { min: readonly number[]; max: readonly number[] }, fromEdgeM: readonly [number, number], p: readonly number[]): number {
+  const depth = Math.min(p[0] - bounds.min[0], bounds.max[0] - p[0], p[2] - bounds.min[2], bounds.max[2] - p[2]);
+  const t = Math.min(1, Math.max(0, (depth - fromEdgeM[0]) / (fromEdgeM[1] - fromEdgeM[0])));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * The outside's air and sky where the eyes stand: the look file's own numbers, mixed toward the row of each area
+ * that has one (`fog.byArea`, `sky.byArea`) by that row's share at the place. Where no row holds, the file's own
+ * numbers come back as they are.
+ */
+export function outsideAtOf(look: LookNumbers, areas: readonly { id: string; bounds: { min: readonly number[]; max: readonly number[] } }[], p: readonly number[]): OutsideAt {
+  let at: OutsideAt = { densityPerM: look.fog.densityPerM, skyScatter: look.fog.skyScatter, ambientTint: [1, 1, 1], horizonColour: look.skySeen.horizonColour, skyStrength: look.skySeen.strength };
+  for (const id of Object.keys(look.fog.byArea)) {
+    const area = areas.find((a) => a.id === id);
+    if (!area) continue;
+    const fog = look.fog.byArea[id];
+    const sky = look.skySeen.byArea[id];
+    const w = placeShare(area.bounds, fog.fromEdgeM, p);
+    if (w === 0) continue;
+    const mix = (a: number, b: number) => a + (b - a) * w;
+    const mix3 = (a: Triple, b: Triple) => [mix(a[0], b[0]), mix(a[1], b[1]), mix(a[2], b[2])] as unknown as Triple;
+    at = { densityPerM: mix(at.densityPerM, fog.densityPerM), skyScatter: mix(at.skyScatter, fog.skyScatter), ambientTint: mix3(at.ambientTint, fog.ambientTint), horizonColour: mix3(at.horizonColour, sky.horizonColour), skyStrength: mix(at.skyStrength, sky.strength) };
+  }
+  return at;
+}
 const colour = (t: Triple) => new THREE.Color().setRGB(t[0], t[1], t[2], THREE.LinearSRGBColorSpace);
 
 /** The outside, lit: the stand-ins of a picture under the sun and the sky, the water, and the fog with its shafts. */
@@ -752,6 +838,8 @@ export class OutsideLook implements DrawableScene {
   private readonly surfaces = new Map<string | null, THREE.MeshStandardMaterial>();
   private readonly sky: THREE.Mesh;
   private readonly skyMaterial: THREE.ShaderMaterial;
+  /** The outside's air and sky where the eyes stand; the look file's own until a place is said. */
+  private at: OutsideAt | null = null;
   private readonly solid: THREE.Mesh;
   private readonly water: THREE.Mesh;
   private readonly waterMaterial: THREE.ShaderMaterial;
@@ -850,20 +938,11 @@ export class OutsideLook implements DrawableScene {
     }
 
     // The sky: a dome that also stands in the water's mirror.
-    const seen = look.skySeen;
-    this.skyMaterial = new THREE.ShaderMaterial({
-      vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: {
-        uSunDir: { value: this.sunDir.clone() }, uSunColor: { value: vec(sun.colour) }, uHorizon: { value: vec(seen.horizonColour, seen.strength) },
-        uZenith: { value: vec(seen.zenithColour, seen.strength) }, uZenithAt: { value: seen.zenithAtUp01 },
-        uGlow: { value: [0, 1, 2].map((i) => new THREE.Vector3(seen.sunGlow[2 * i], seen.sunGlow[2 * i + 1], 0)) },
-      },
-    });
     // The upper half alone, from the water's line up: under the water there is no sky, and the water's mirror turns this half over.
-    this.sky = new THREE.Mesh(new THREE.SphereGeometry(seen.domeRadiusM, seen.domeSides, seen.domeSides / 2, 0, 2 * Math.PI, 0, Math.PI / 2), this.skyMaterial);
+    const dome = skyDomeOf(look.skySeen, [this.sunDir.x, this.sunDir.y, this.sunDir.z], sun.colour);
+    this.sky = dome;
+    this.skyMaterial = dome.material;
     this.sky.position.y = facts.waterY;
-    this.sky.frustumCulled = false;
-    this.sky.renderOrder = -10;
     this.world.add(this.sky);
 
     // The water.
@@ -903,6 +982,8 @@ export class OutsideLook implements DrawableScene {
         uWakeRun: { value: Array.from({ length: w.wakeMax }, () => new THREE.Vector2(0, 0)) },
         uWake: { value: new THREE.Vector4(Math.tan(w.wakeHalfAngleDeg * Math.PI / 180), w.wakeSlope, Math.cos(w.wakeHalfAngleDeg * Math.PI / 180), Math.sin(w.wakeHalfAngleDeg * Math.PI / 180)) },
         uWakeCrest: { value: new THREE.Vector2(w.wakeCrestWidthM, w.wakeCrests * w.wakeCrestWidthM / 2) },
+        // What a crest's steep face mirrors: the sky low at the horizon, as the dome shows it, and the look file's share of it.
+        uWakeGlint: { value: new THREE.Vector4(look.skySeen.horizonColour[0] * look.skySeen.strength, look.skySeen.horizonColour[1] * look.skySeen.strength, look.skySeen.horizonColour[2] * look.skySeen.strength, w.wakeGlint01) },
         uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
       },
     });
@@ -1041,6 +1122,11 @@ export class OutsideLook implements DrawableScene {
     this.place();
   }
 
+  /** Says what the outside's air and sky are where the eyes stand now (`outsideAtOf`). */
+  setPlace(at: OutsideAt): void {
+    this.at = at;
+  }
+
   /** Says where the carried light is now, or that nobody carries one (null). */
   setLantern(at: Triple | null): void {
     this.lampAt = at;
@@ -1112,7 +1198,12 @@ export class OutsideLook implements DrawableScene {
     wu.uSkyColor.value.copy(vec(k.colour, k.strength * on(sky)));
     const fu = this.fogMaterial.uniforms;
     fu.uSunColor.value.copy(vec(fogSunLight(s, look.fog), on(sun)));
-    fu.uAmbient.value.copy(vec(k.colour, k.strength * look.fog.skyScatter * on(sky)));
+    const at = this.at ?? outsideAtOf(look, [], [0, 0, 0]);
+    fu.uAmbient.value.copy(vec(k.colour, k.strength * at.skyScatter * on(sky))).multiply(vec(at.ambientTint));
+    fu.uDensity.value = at.densityPerM;
+    const du = this.skyMaterial.uniforms;
+    du.uHorizon.value.copy(vec(at.horizonColour, at.skyStrength));
+    du.uZenith.value.copy(vec(look.skySeen.zenithColour, at.skyStrength));
     // The carried light: its flame gives and takes a little, as a function of the time alone.
     const l = look.lantern;
     const flame = this.lampAt ? l.strength * (1 + l.flickerShare01 * Math.sin(2 * Math.PI * l.flickerHz * this.seconds)) * on(lantern) : 0;

@@ -83,7 +83,8 @@ describe('the shafts of daylight of the inside', () => {
       const s = shafts[i];
       if (!holds) {
         expect(s.through).toEqual(f.fire.p);
-        expect(s.halfWidthM).toBe(n.shaftHalfWidthM);
+        // A room that stands open to the sky gives its shaft the width of its own row (tests/world/open-sky.test.ts).
+        expect(s.halfWidthM).toBe(n.openSkyByArea[s.area]?.shaftHalfWidthM ?? n.shaftHalfWidthM);
         continue;
       }
       inOne += 1;
