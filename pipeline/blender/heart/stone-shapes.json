@@ -696,10 +696,11 @@
        ]
       ],
       "rings": 5,
-      "pitchM": 0.085,
-      "deepM": 0.025,
+      "pitchM": 0.095,
+      "deepM": 0.045,
       "cellM": 0.024,
-      "moss01": 0.6
+      "moss01": 0.6,
+      "note": "Take 2 of the fallen slab's rings (the lead's note n2690 of Dec 4, 2026, 9:38 PM MT, point 3: built where the layout has it, carved with ripple rings as S12 has them): five rings 0.095 m apart and 0.045 m deep, as deep as the chamber wall's (0.085 m apart and 0.025 m deep before, which hardly read). The build's starting numbers, written Dec 4, 2026, 10:35 PM MT."
      },
      "edgeM": [
       0.03,
