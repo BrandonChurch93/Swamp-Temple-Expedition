@@ -313,6 +313,18 @@ By the lead's note n2610 of 6:51 PM MT, point 4, second of its four. The colour 
   3. The ground: leaves dark red-brown, not orange; small ferns hardly read; the fallen carved slab does not read large at the near left.
 - What I mend next: the hall's roots that grip the wall's stones, then the gate's hanging vines (n2610, point 4). On the tree after those: roots paler and thicker round the idol's place, when the look has set the bark.
 
+## The hall of roots, take 43: roots that grip the stones of the side walls (Dec 4, 2026, 7:41 PM MT)
+
+The lead's note n2610, point 4, third in its order. Bake commits `07187423`, `249339f1`, `de82432b` on `agent/scenes-far-bake`; page commit `aae5585c`.
+
+- MEASURED: three new dressing parts, groups of `wallStrands.groups` in `pipeline/blender/roots/shapes.json` with a `grip` of their own (short fingers that leave a strand and lie on the stones): the left wall near (13,437 triangles), the left wall beyond the web sheets (10,726), the right wall (29,284); 89 fingers. The 51 files that stood come out the same bytes.
+- MEASURED, red twice before it was green: the first bake tucked the fingers' tips into the wall and `src/scenes/roots/dressing.test.ts` failed ("it reaches 0.03 to 0.043 m into"); the fingers now lie on the stones (`clearM` 0.003). The rough set then came to 216,357 triangles, over the tier's 200,000, and the tiers test failed; `tiers.rough.everyPoint` is 3 (was 2), 22 rough files were made again, the rough set is 191,473.
+- MEASURED: the film set is 54 models, 449,053 triangles; rows 56, built 54; `src/scenes/roots` 4 files, 72 passed; `npx tsc --noEmit -p .` 0. No key added.
+- MEASURED: with the script of the heart's tree, take 5, the hall's 51 files and the gate's 16 came out the same bytes (`models-check55`, `models-check4`); with this take's script the heart's 38 and the gate's 16, in both sets (`models-check20`, `models-check5`).
+- The pair (`out/work/mail/hall-of-roots-take43-de82432b-left-beside-S07-right.png`; still 461.33 s, sha256 `9510d140...dfb6`), SEEN: strands with fingers now lie down the near left wall and the right wall where take 42 had bare stone; they read as thin pale strands, a curtain, not as the heavy mass that grips the near left pier in S07.
+- The three largest gaps: 1. the light: no shafts and no dark; the stone is pale grey where S07 is dark, wet and mossed (the look's). 2. The near left pier: S07 has arm-thick roots grown together that clasp the pier and run out over the floor; ours are thin strands side by side. 3. The far end: a flat pale sheet where S07 is deep and dark behind the web.
+- What I mend next: at the near left pier a few thick roots that clasp the stone and fork over the floor, in place of many thin ones.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
