@@ -1,6 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:36 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:45 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 2:45 AM MT, Dec 5: the laid file's frame time at the film tier; what stands at the limit (3:04 AM MT)
+
+**MEASURED** (the fight, tick 512, film tier, 1280 by 720, scratch tree, same machine, alone, 2:36 to 2:45 AM MT): the laid file (bake folder `fur11`, 28,041 hairs) takes 165.65 s for the first frame and 161.12 s and 161.13 s for the next two, mean of the two 161.13 s, with 10,535,058 triangles in the frame. Without fur: 143.09 s, 9,237,090 triangles. So the laid coat costs +12.6 percent at the film tier (the take 7 as first shown: +13.1 percent; the fur's take 3: +6.8 percent). At the rough tier the thinner file costs +4.5 percent (entry 22).
+
+**Green.** `45b183b9` (the fur's take 7, the tone a point, the thinner file; entry 24) and `d695d957` (the fur's take 3; entry 20). Both offered; which is laid is the lead's call.
+
+**Red.** Nothing on either head. The two reds on the way to `45b183b9` stand in entry 23.
+
+**Open.** A key of the config for the thinner file and its tiers, or the record as it stands (asked of the lead at 2:35 AM MT). UNKNOWN: a rough still drawn through the files by tier on the head itself. The film tier's cost is over a tenth: a cheaper way is named, not taken (the file without its tangents, 2.03 MB less; fewer hairs is the other). The legs' shape and the place of S08's still are the lead's. The escape's two pale under the water are the look's. No wake is drawn yet from the marks.
 
 ## 2:36 AM MT, Dec 5: the four green on `45b183b9` (the spider's fur take 7, the tone a point, the thinner file)
 
