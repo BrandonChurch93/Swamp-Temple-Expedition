@@ -547,6 +547,18 @@ Bake `7b372721` on `agent/scenes-far-bake` (shapes only: the face `^Fallen slab`
 - Local: 8 files, 106 passed; `tsc` 0. No test added or changed: the slab's box and row are held by `src/scenes/heart/stone.test.ts` as before.
 - Not seen yet: the slab does not stand in the frame of `heart.test` (the passage's wall covers the lower left, see the section on the slab above), so the pair shows nothing of it. From the walker's eyes it shows only at ticks 29719 to 29770 of the performer's take (MEASURED before, same place). The file alone beside S12 (10:43 PM MT; my own look by Blender, no marks): `out/work/mail/heart-slab-file-alone-take2-7b372721-left-beside-S12-right.png`. Seen in ours: a plain slab with five round rings and a boss in the middle, each ring a soft ridge; along the rings' slanted runs at the upper right the edges step like saw-teeth, and thin dark slits lie on some crests at the upper left. Seen in S12: the rings as sharp-edged flat bands with dark grooves, the slab's edges broken, moss in the grooves, the slab leaning on a block. Gaps: soft ridges for flat bands; the saw-teeth; whole edges. Next: flat-topped bands (a groove as wide as a third of the pitch) and a finer cell.
 
+## The heart's tree roots, take 15: fewer and thinner cords (n2620, point 3; Dec 4, 2026, 10:46 PM MT)
+
+Bake `0eb67e5c` on `agent/scenes-far-bake` (shapes only: `tree.roots`, see `take15Note`), handed in by `out/work/heart-stone/handin22.py`.
+
+- Why: in the pair of takes 12 to 14 the roots lay over most of the trunk's front as broad bands, so neither the bark's cracks nor its moss showed.
+- What changed: thick roots 7 of radius 0.05 to 0.1 m (12 of 0.075 to 0.15 before), thin 8 (10), stout 4 of 0.09 to 0.14 m (7 of 0.12 to 0.2). MEASURED: the roots' file 11,722 triangles (18,898), 518,612 bytes; in the smaller set 2,448 (3,824), 134,300 bytes; the 40 other files of both sets keep their bytes (one bake). The set 351,556 triangles, the smaller 149,888. Local: 8 files, 106 passed; `tsc` 0.
+- The pair (10:46 PM MT): `out/work/mail/heart-tree-take15-0eb67e5c-left-beside-S12-right.png` (a copy, unmarked; ours left, S12 right). The still: `heart.test`, 1360 by 765, film tier, 90.24 s to draw, sha256 `14943a9b2d5bb27aca06d994a7b7f4faf80a0510b90c49bb525a2c3a1c49fc5f`.
+  - Seen in ours: the trunk now reads as a column with upright furrows between narrower cords; its foot is slimmer than in take 14's still, the cords run down it singly and spread over the altar's front. All of it still one orange-brown. The white box, the white sheet, the leaves at the top, the roots on the wall and the ferns stand as before.
+  - Seen in S12: as under take 12: a grey trunk, wide at its foot, moss over its lower half, a few pale cords winding round the idol.
+  - The three largest gaps: (1) one colour for bark, moss and roots where S12 has three (the look's row, on `agent/look`); (2) the foot is now too slim: S12's trunk widens strongly into its roots at the altar; (3) the furrows run straight and even in the frame; the wander and the cracks of take 14 still do not read at this size.
+  - What I mend next: the flare wider and taller at the foot with the stout roots running out of it, and deeper, fewer, wider furrows on the trunk.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

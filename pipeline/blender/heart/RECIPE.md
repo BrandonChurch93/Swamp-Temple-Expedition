@@ -203,3 +203,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - The face `^Fallen slab` in `pipeline/blender/heart/stone-shapes.json`: `rings` 5, `pitchM` 0.095, `deepM` 0.045 (see its note), on `agent/scenes-far-bake` at `7b372721`. The script is unchanged.
 - `fallen-slab-carved-with-ripple-rings-near-left.glb` in both sets made again; every other file keeps its bytes.
+
+## The tree's roots, take 15: fewer and thinner cords (Dec 4, 2026, 10:44 PM MT)
+
+- `tree.roots` in `pipeline/blender/heart/stone-shapes.json` (see `take15Note`): `thick.count` 7, `thick.radiusM` [0.05, 0.1], `thin.count` 8, `stout.count` 4, `stout.radiusM` [0.09, 0.14]; on `agent/scenes-far-bake` at `0eb67e5c`; shapes only.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
