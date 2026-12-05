@@ -294,7 +294,7 @@ def export(objects, out, facts):
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
                'parts': table, 'maps': {}, 'crown': facts[0], 'boughs': facts[1], 'dressing': DRESSING,
-               **({'lightGaps': {'openings': [{'through': [round(v, 3) for v in o], 'acrossM': round(2 * r, 3)} for o, d, r in GAPS], 'along': [round(v, 4) for v in GAPS[0][1]], 'leftOut': LEFT_OUT}} if GAPS else {})}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               **({'lightGaps': {'openings': [{'through': [round(v, 3) for v in o], 'acrossM': round(2 * r, 3)} for o, d, r in GAPS], 'along': [round(v, 4) for v in GAPS[0][1]], 'clearOf': ['canopy-leaf'], 'leftOut': LEFT_OUT}} if GAPS else {})}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def rough_solids(trunk_only=False):
