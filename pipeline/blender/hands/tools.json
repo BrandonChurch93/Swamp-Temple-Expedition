@@ -632,15 +632,15 @@
    "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin.",
    "wear": [
     {
-     "note": "the green jade showing through the crust in broad patches",
+     "note": "the green jade showing through the crust in broad patches; after the view of the twelfth form beside T-D (broad zones of green, not a fine mottle): the patches broader",
      "colour": [
       0.02,
       0.046,
       0.035
      ],
-     "perMetre": 9.0,
+     "perMetre": 6.0,
      "detail": 5.0,
-     "from": 0.42,
+     "from": 0.4,
      "to": 0.54
     },
     {
@@ -668,7 +668,7 @@
      "to": 0.68
     },
     {
-     "note": "dark veins of the stone",
+     "note": "dark veins of the stone; after the view of the twelfth form beside T-D (its veins are the stone's clearest marks, the built ones hardly showed): broader and stronger",
      "colour": [
       0.005,
       0.012,
@@ -676,9 +676,9 @@
      ],
      "perMetre": 12.0,
      "detail": 3.0,
-     "vein": 0.02,
+     "vein": 0.035,
      "from": 0.5,
-     "to": 0.6
+     "to": 0.8
     },
     {
      "note": "brown stains in a few broad patches; more of them under the overhangs; a dull earth brown (the first read orange-red in the heart's warm light)",
@@ -698,16 +698,16 @@
      ]
     },
     {
-     "note": "pale grey patches of the weathered crust and of lichen, a few centimetres across; more of it on the faces that look up, so the crust lies on the tops as the picture has it; its rims broken and ragged, not soft",
+     "note": "the pale grey chalky skin of the weathered crust, on the faces that look up, so that it lies on the crown, the shoulders and the tops of the limbs as the picture has it; after the view of the twelfth form beside T-D (a soft chalky skin over the tops in broad zones, not small patches with hard rims): broader, its rims soft",
      "colour": [
       0.15,
       0.16,
       0.14
      ],
-     "perMetre": 32.0,
-     "detail": 10.0,
-     "from": 0.655,
-     "to": 0.69,
+     "perMetre": 13.0,
+     "detail": 4.0,
+     "from": 0.64,
+     "to": 0.78,
      "up": [
       0.1,
       0.85,
@@ -727,16 +727,16 @@
      "to": 0.68
     },
     {
-     "note": "pale flecks of lichen",
+     "note": "pale flecks of lichen; after the view of the twelfth form beside T-D (the built stone read as one even speckle of pale dots, the picture has a few flecks): fewer of them and duller",
      "colour": [
-      0.4,
-      0.41,
-      0.36
+      0.27,
+      0.28,
+      0.25
      ],
      "perMetre": 140.0,
      "detail": 2.0,
-     "from": 0.7,
-     "to": 0.74
+     "from": 0.775,
+     "to": 0.8
     },
     {
      "note": "fine dark pits",
@@ -1884,8 +1884,8 @@
      0.0
     ]
    ],
-   "wide01": 0.17,
-   "deep01": 0.07,
+   "wide01": 0.13,
+   "deep01": 0.09,
    "sides": 14,
    "square": 9.0,
    "smooth": 0,
@@ -1893,7 +1893,7 @@
     1.0,
     0.9
    ],
-   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub."
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut). After its first view: the block shorter, lower and bent down over the knee's round, so that it lies on the knee and does not stand out before it as a stub. After the second view of the twelfth form beside T-D (the built hands stood as broad flat blocks, wider than the forearms; the picture's forearm and hand run as one bar onto the knee): the hand's section nearer the forearm's end, narrower and thicker."
   },
   "thigh": {
    "path": [
