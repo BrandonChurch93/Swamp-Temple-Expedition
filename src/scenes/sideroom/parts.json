@@ -9,7 +9,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-1.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -21,7 +24,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-2.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -33,7 +39,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-3.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -45,7 +54,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-4.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -57,7 +69,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-5.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -69,7 +84,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-step-up-6.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -81,7 +99,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-floor-wet-end.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -93,7 +114,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-landing.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -105,7 +129,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-wall-north.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -117,7 +144,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-wall-south.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -129,7 +159,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/side-passage-roof.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -153,7 +186,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-floor.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -165,7 +201,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-back-wall.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -177,7 +216,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-wall-left-of-the-camera.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -189,7 +231,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-wall-right-of-the-camera.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -201,7 +246,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/jamb-left-of-the-camera.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -213,7 +261,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/jamb-right-of-the-camera.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -225,7 +276,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-roof-main.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -237,7 +291,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cell-roof-edge.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -273,7 +330,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/raised-slab.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -297,7 +357,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/rusted-lantern-on-its-side.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     },
@@ -309,7 +372,10 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/sideroom/draw.ts"
+          "src/scenes/sideroom/draw.ts",
+          "public/models/sideroom/cans-mug-and-candle-stub.glb",
+          "public/models/sideroom/models.json",
+          "src/scenes/sideroom/made.ts"
         ]
       }
     }
