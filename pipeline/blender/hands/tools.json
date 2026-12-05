@@ -629,14 +629,14 @@
     0.058
    ],
    "rough": 0.55,
-   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it.",
+   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's. After the second view beside T-D: the crust and the greens darker and cooler (the stone stood lighter and more yellow-green than the picture's dark blue-green jade). After the third view: the pale crust lies more on the faces that look up and the brown stains more on those that look down (the layer key up), since the picture's wear follows the form. After the fourth view: the brown a dull earth brown, the crust's rims ragged, black mottling in the green and a fine grey grain over all of it. After the fifth view (the eleventh form beside T-D): the greens duller and greyer (the stone stood a clear emerald where the picture's is a dull grey-green), the veins darker so that they show, the pale crust in fewer, smaller and greyer patches, and the fine grey grain over more of the stone, a thin grainy skin.",
    "wear": [
     {
      "note": "the green jade showing through the crust in broad patches",
      "colour": [
-      0.018,
-      0.062,
-      0.04
+      0.02,
+      0.046,
+      0.035
      ],
      "perMetre": 9.0,
      "detail": 5.0,
@@ -647,8 +647,8 @@
      "note": "deeper green in the middles of the patches",
      "colour": [
       0.008,
-      0.03,
-      0.02
+      0.022,
+      0.017
      ],
      "perMetre": 9.0,
      "detail": 5.0,
@@ -670,9 +670,9 @@
     {
      "note": "dark veins of the stone",
      "colour": [
+      0.005,
       0.012,
-      0.03,
-      0.018
+      0.009
      ],
      "perMetre": 12.0,
      "detail": 3.0,
@@ -700,14 +700,14 @@
     {
      "note": "pale grey patches of the weathered crust and of lichen, a few centimetres across; more of it on the faces that look up, so the crust lies on the tops as the picture has it; its rims broken and ragged, not soft",
      "colour": [
-      0.21,
-      0.22,
-      0.19
+      0.15,
+      0.16,
+      0.14
      ],
      "perMetre": 32.0,
      "detail": 10.0,
-     "from": 0.635,
-     "to": 0.675,
+     "from": 0.655,
+     "to": 0.69,
      "up": [
       0.1,
       0.85,
@@ -723,8 +723,8 @@
      ],
      "perMetre": 260.0,
      "detail": 3.0,
-     "from": 0.6,
-     "to": 0.72
+     "from": 0.52,
+     "to": 0.68
     },
     {
      "note": "pale flecks of lichen",
@@ -1839,52 +1839,61 @@
   "arm": {
    "path": [
     [
-     0.3,
-     0.2,
-     0.56
+     0.44,
+     0.22,
+     0.58
     ],
     [
-     0.58,
-     0.2,
-     0.46
+     0.64,
+     0.1,
+     0.42
     ],
     [
      0.7,
-     -0.3,
+     -0.16,
      0.0
     ],
     [
-     0.69,
-     -0.37,
-     0.0
-    ],
-    [
-     0.5,
-     -0.62,
+     0.56,
+     -0.6,
      0.12
-    ],
-    [
-     0.2,
-     -0.68,
-     0.16
-    ],
-    [
-     -0.14,
-     -0.5,
-     0.04
     ]
    ],
    "wide01": 0.15,
    "deep01": 0.15,
    "sides": 16,
    "square": 9.0,
-   "smooth": 1,
-   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections.",
+   "smooth": 0,
+   "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets). taper: the share of its section at the shoulder and at the wrist (a limb with none is of one thickness). The eleventh form (Dec 5, 2026, beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh): the elbow stands well forward and low, two points close together so that the corner stays sharp. The same morning, a second view of the eleventh form (beside T-D: its limbs are cut planes with hard edges, the built ones read as rounded bars): the arm, the thigh and the shin squarer in their sections. Twelfth form (the lead's note n3010 of Dec 5, 2026, point 6: the eleventh form and on), after the eleventh beside T-D: the upper arm comes down from the shoulder to a sharp elbow at the figure's side, and the forearm runs forward from it to the knee of its own side, as the picture's does; the two forearms no longer cross before the knees, and the path is not rounded.",
    "up": "z",
    "taper": [
     1.3,
     0.8
    ]
+  },
+  "hand": {
+   "path": [
+    [
+     0.56,
+     -0.55,
+     0.13
+    ],
+    [
+     0.54,
+     -0.84,
+     0.1
+    ]
+   ],
+   "wide01": 0.19,
+   "deep01": 0.09,
+   "sides": 14,
+   "square": 9.0,
+   "smooth": 0,
+   "taper": [
+    1.0,
+    0.9
+   ],
+   "note": "the hand, a flat block laid over the knee at the forearm's end (twelfth form: T-D's hand is one flat block, no fingers cut)."
   },
   "thigh": {
    "path": [

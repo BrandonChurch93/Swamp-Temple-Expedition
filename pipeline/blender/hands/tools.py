@@ -493,13 +493,13 @@ def idol():
             sh.tube(ring, 'jade', wire, wire, E['sides'], up=X, closed_path=True)
         d = E['dot01'] * hx
         sh.lathe([(0, 0), (d, 0), (d * 0.7, wire * 0.8), (0, wire)], 'jade', E['sides'] * 2, mid, Matrix.Rotation(side * math.pi / 2, 3, 'Y'))
-        for name in ('arm', 'thigh', 'shin', 'foot'):
+        for name in [n for n in ('arm', 'hand', 'thigh', 'shin', 'foot') if n in N]:
             L = N[name]; pts = [Vector((side * x * hx, y * hy, z * hz)) for x, y, z in L['path']]
             sh.tube(smooth_path(pts, L['smooth']) if L['smooth'] else pts, 'jade', L['wide01'] * hx, L['deep01'] * hz, L['sides'], up=Z if L.get('up') == 'z' else X, square=L['square'], taper=L.get('taper'))
     ob = sh.mesh('idol'); lo = [min(v.co[i] for v in ob.data.vertices) for i in range(3)]; hi = [max(v.co[i] for v in ob.data.vertices) for i in range(3)]
     for i, half in enumerate((hx, hy, hz)):
         if lo[i] < -half - 1e-9 or hi[i] > half + 1e-9: raise SystemExit('the idol stands out of its box on axis %d: %.5f to %.5f of %.5f' % (i, lo[i], hi[i], half))
-    return ob, {'boxM': [round(sx, 6), round(sy, 6), round(sz, 6)], 'leastM': [round(v, 6) for v in lo], 'mostM': [round(v, 6) for v in hi], 'ears': 2, 'rings': 2 * len(E['radii01']), 'limbs': 8}
+    return ob, {'boxM': [round(sx, 6), round(sy, 6), round(sz, 6)], 'leastM': [round(v, 6) for v in lo], 'mostM': [round(v, 6) for v in hi], 'ears': 2, 'rings': 2 * len(E['radii01']), 'limbs': 2 * len([n for n in ('arm', 'hand', 'thigh', 'shin', 'foot') if n in N])}
 
 def more(out):
     """The things beside the machete, its sheath and the lantern, each a file of its own beside one record: --things
