@@ -205,7 +205,7 @@
  },
  "tools": {
   "branch": "agent/hands-bake",
-  "commit": "39dec104",
+  "commit": "ef8b9d77",
   "commands": [
    "sh pipeline/blender/hands/render-tools.sh <blender 4.5.17> <tools take> --sheets <tools take>/model",
    "python3 pipeline/blender/hands/handin.py - <tools take>/model <root> <served folder> <branch> <commit>"
@@ -262,8 +262,8 @@
     "sha256": "577f3f3c223aed1ffb7bf7f90f39fce50301f0931dc541074646d55d2dfb3746"
    },
    "lantern-tin.colour.png": {
-    "bytes": 801098,
-    "sha256": "4685717c66bdf62e010480f70e2d14a876befd2faced92b39f1554897f3dc450"
+    "bytes": 756286,
+    "sha256": "f72769a4b69959008c53a060a5724c3466ada75bca99e31713ef38a5575f9c62"
    },
    "rusted-tin.colour.png": {
     "bytes": 17400,
@@ -280,7 +280,7 @@
   },
   "table": {
    "bytes": 8212,
-   "sha256": "36e71bb530c31976a7c3ddb0f2c9324b4241000cab8aa48e764c47d9b139af0b",
+   "sha256": "938d4e6f5919f5db76feb7657e0374e431dba4a8b7a512aee70c21728c6ffc1b",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -408,7 +408,7 @@
      "colour": "lantern-tin.colour.png",
      "sizePx": 1024,
      "bytes": {
-      "colour": 873534
+      "colour": 806983
      },
      "wornBy": [
       "lantern"

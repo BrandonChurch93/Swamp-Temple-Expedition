@@ -18,6 +18,12 @@ The four on `615c3f2c` is red by `tests/scenes/hands-on-desk.test.ts` alone, as 
 - `tests/scenes/hands-on-desk.test.ts` alone, with the engine's 0.9 set in the tree for the run and taken out again: green, 1 of 1, 8.65 s, at 1:05 PM MT. The head goes as a pair with the engine's `fd3d85b3` (`agent/core-state`), as the lead's note n3030, point 3, has it for the heads before.
 - The logs are kept under `out/work/hands/logs-kept/` (git ignores them).
 
+## After the four
+
+- The lantern's tin darker, its rust less and duller (the bake's `ef8b9d77`; `public/models/hands/lantern-tin.colour.png` alone changes, the lantern's file not a byte). Beside the landing's picture the tin stood rust-orange in broad patches. The four has not run on it. Measured on it: the whole take the same, byte for byte (1:18 PM MT); `src/hands` 12 files, 72 tests green; tsc exit 0; build exit 0 (1:16 PM MT).
+- Its looks, `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` and `out/look/hands-lantern-bail-held-near-film.png`: the tin reads dark grey with a green cast on the cap, the foot no longer orange. Largest gaps beside the landing's picture: (1) the post's hook, a straight pale bar that reads as wood with its eye far up the post; (2) the tin's green cast and its even dull face, where the picture's steel is cold grey with bright worn edges; (3) the bail's arch, broad and round where the picture's runs up narrow.
+- A line of this report corrected: under Open, the post's hook. A hook's row under `mapsByFile` in `public/models/hands/models.json` names no sheet for each material the hook wears (the hand-in writes it, and `src/hands/built.test.ts` holds it), so the hook can wear the name of the lantern's tin and is drawn in the look's flat colour of that name; no sheet of the lantern is laid on it. What I wrote to the lead at 1:06 PM MT, that the name alone would bind the lantern's sheet, was wrong.
+
 ## The whole take
 
 - 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before, measured after the bail (12:01 PM MT) and after the idol and the disc (12:30 PM MT). No tick moves.
@@ -43,7 +49,7 @@ The four on `615c3f2c` is red by `tests/scenes/hands-on-desk.test.ts` alone, as 
 
 ## Open
 
-- The post's hook in a dark iron. It cannot take the name of the lantern's tin alone: by `sheetsOf` in `src/world/maps.ts` that name binds the lantern's own sheet, the hook's faces have no places on a sheet, and `src/hands/built.test.ts` holds a sheet to one thing. The way is a small sheet of the hook's own, made by script.
+- The post's hook in a dark iron: first the look's flat colour of the lantern's tin (see After the four), later a small sheet of the hook's own, made by script.
 - The lantern's height on the post (`hands.build.postHookBelowTopM`, the lead's to change): asked.
 - UNKNOWN: `disc.glb` of the bake `f3e63c4c` has the same length and other bytes than the one of `2a10597d` from the same table; the cause is not found.
 - The reach's three gaps; the idol's lean and round back and its stone's skin; the disc's stone, the boss's height, the lugs; the tin's colour; the cords; the tone.
