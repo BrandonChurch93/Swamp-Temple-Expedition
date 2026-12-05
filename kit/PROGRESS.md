@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: `perform_builder`'s mail of 10:26 PM MT: rule; its four pictures: give.
+- Open step: mails of `perform_builder` and `scenes_far_builder` (10:26, 10:28 PM MT): rule; seven pictures: give.
 - Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -932,7 +932,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:57 PM MT, Dec 4 | `agent/tools` | Notes n2710, n2730: batch 34 on `4d4705a0`; the engine's and hands' pair laid second | 33's first laying `4d4705a0` green: merge; 34's head `442cfb2b` under its four |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `3a640ac2` green, for batch 34; `7b587ed8` under its four |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `d69e78d3` green, for batch 34; `4cddea42`, no four yet |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `d69e78d3` green, for batch 34; `69dcf326` under its four |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/hands` | Notes n2700 to n2740: the reach trial eased in; the disc's stone; the idol | `4ec429f9` red by the desktop test alone; `707793a9`, four not run |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `1a165b3b` green, for batch 33; tip `d4138270`, its four not run |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:57 PM MT, Dec 4 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green, for batch 33; newest `8172e4e7`, ten reds, others' |
@@ -2072,6 +2072,7 @@ none
 - Dec 4, 2026, 10:27 PM MT: `perform_builder` (10:26 PM MT): head `8172e4e7`, ten reds, all others'; its take moves from tick 1 against `35f219c7`, 39,776 to 40,112; four asks; four pictures wait.
 - Dec 4, 2026, 10:27 PM MT: Given to Brandon unopened, 10:26 PM MT: eleven pictures in six sets (Latest pictures). The status follows this push.
 - Dec 4, 2026, 10:33 PM MT: compaction, the two-hundred-and-fifty-third. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: notes sent, pictures given, PROGRESS pushed, a status made; side UNKNOWN.
+- Dec 4, 2026, 10:33 PM MT: `scenes_far_builder` (10:28 PM MT): head `ee890c54`; four runs on `69dcf326`; bark takes 12 to 14; one ask; three pictures wait.
 
 ## From planning (Dec 1, 2026)
 
