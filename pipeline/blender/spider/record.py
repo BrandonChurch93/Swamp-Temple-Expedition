@@ -2,14 +2,18 @@
 # skeleton: every bone with the bone it hangs on, its length and its turn at rest in the frame of the bone it hangs on;
 # which bone is the body, which the abdomen, which the two fangs and where each fang hangs in the body's frame; the eight legs in the rig's order (the left side's four
 # from the front to the back, then the right side's), each with its hip in the body's frame and its three bones from the
-# body outward; the foot's rule the bake stood the ankles by; and what the file's points carry of the coat. It imports no bpy.
+# body outward; the foot's rule the bake stood the ankles by; and what the file's points carry of the coat and of the tone. It imports no bpy.
 #   python3 pipeline/blender/spider/record.py <the folder build.py wrote into>
+#   python3 pipeline/blender/spider/record.py <the folder build.py wrote into> --thin <the folder build.py --thin wrote into, its record written first>
+# With --thin the record also holds, under thin, the bytes of the thinner file (the same skin, skeleton and material with fewer hairs: refused if they differ).
 # Writes <folder>/spider.body.json: what src/creatures/spider/body.json on agent/creatures holds, with the bytes and
 # the sha256 of the file of the body for its record.
 import hashlib, json, math, os, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UNIT = os.path.basename(HERE) if len(sys.argv) < 3 else sys.argv[2]
+UNIT = os.path.basename(HERE) if len(sys.argv) < 3 or sys.argv[2].startswith('--') else sys.argv[2]
+THIN = os.path.abspath(sys.argv[sys.argv.index('--thin') + 1]) if '--thin' in sys.argv else None
+PR = json.load(open(os.path.join(HERE, 'proportions.json'), encoding='utf8'))
 folder = os.path.abspath(sys.argv[1])
 made = json.load(open(os.path.join(folder, f'{UNIT}.skeleton.json'), encoding='utf8'))
 by_name = {b['name']: b for b in made['bones']}
@@ -43,6 +47,14 @@ doc = json.loads(glb[20:20 + size].decode('utf8'))
 spans = [doc['accessors'][prim['attributes']['POSITION']] for mesh in doc['meshes'] for prim in mesh['primitives']]
 low = [round(min(a['min'][i] for a in spans), 5) for i in range(3)]
 high = [round(max(a['max'][i] for a in spans), 5) for i in range(3)]
+def floats(name):
+    """One float a point under an attribute's name, read out of the file itself; None where the mesh holds none."""
+    prim = doc['meshes'][0]['primitives'][0]
+    if name not in prim['attributes']: return None
+    acc = doc['accessors'][prim['attributes'][name]]
+    view = doc['bufferViews'][acc['bufferView']]
+    start, step = 20 + size + 8 + view.get('byteOffset', 0) + acc.get('byteOffset', 0), view.get('byteStride', 4)
+    return [struct.unpack_from('<f', glb, start + i * step)[0] for i in range(acc['count'])]
 out = {
     'skin': made['skin'], 'skeleton': made['skeleton'], 'material': made['material'],
     'bytes': len(glb), 'sha256': hashlib.sha256(glb).hexdigest(),
@@ -55,6 +67,15 @@ out = {
     # The coat as the file holds it: the name of the attribute that holds one number a point, and its range.
     'coat': {k: made['coat'][k] for k in ('attribute', 'count', 'least', 'most', 'over0')},
 }
+# The tone as the file holds it (tone of proportions.json): the name of the attribute that holds one number a point, how many, the least and the most.
+tone = floats(PR['tone']['attribute']) if PR.get('tone') else None
+if tone is not None: out['tone'] = {'attribute': PR['tone']['attribute'], 'count': len(tone), 'least': round(min(tone), 5), 'most': round(max(tone), 5)}
+# The thinner file, where one is named: the same skin, skeleton and material; what differs is its bytes, its span and what its points carry.
+if THIN:
+    thin = json.load(open(os.path.join(THIN, f'{UNIT}.body.json'), encoding='utf8'))
+    for k in ('skin', 'skeleton', 'material', 'bones', 'body', 'abdomen', 'fangs', 'fangAt', 'legs', 'foot', 'standsOverFloorM'):
+        if thin[k] != out[k]: raise SystemExit(f'the thinner file differs from the full one in {k}; the two differ in how fine they are and in nothing else.')
+    out['thin'] = {k: thin[k] for k in ('bytes', 'sha256', 'restSpanM', 'coat', 'tone') if k in thin}
 with open(os.path.join(folder, f'{UNIT}.body.json'), 'w', encoding='utf8') as f:
     json.dump(out, f, indent=1)
     f.write('\n')
