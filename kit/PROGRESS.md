@@ -942,9 +942,9 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `9e588165` green, named to tools; head `0b75b579`, no four yet |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2860: the reach trial eased in; the disc's stone; the idol | `8c15fe69` in batch 35; head `fd5d437c` under its four |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 3:04 AM MT, Dec 5 | `agent/creatures` | Notes n2650 to n2900: tone and fur take 7 onto the rig, a second head; a thinner rough coat; legs: lead's look | `d695d957` green, in batch 35 |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 3:04 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green; head `caaaba02`, ten reds, others': batch 36 |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 3:04 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green; head `1b715e91`, ten reds, others': batch 36 |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 3:04 AM MT, Dec 5 | `agent/look` | Quality team, notes n2700 to n2730: the words over the mist first; six rows; webs' sheet | `4bbd5281` green by its four, named to tools and walk |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 3:04 AM MT, Dec 5 | `agent/hero` | Quality team, brief n2800, note n2870: take 6; a face that reads on the fallen heads | `7c50cd16` pushed, take 8; no four yet; no face reads |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 3:04 AM MT, Dec 5 | `agent/hero` | Quality team, brief n2800, note n2870: take 6; a face that reads on the fallen heads | `b6315f72` green by its files; `7c50cd16` under its four |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2160,6 +2160,9 @@ none
 - Dec 5, 2026, 1:06 AM MT: Notes sent: n2900 to `creatures_builder` (tone and fur take 7 onto the rig); n2910 to `scenes_near_builder` (the four again, whole).
 - Dec 5, 2026, 1:06 AM MT: Note n2920 sent to all ten builders: limits now 3:04 AM MT, Dec 5; mails to the lead only for a green head, a ruling or the limit, else hourly, low.
 - Dec 5, 2026, 1:06 AM MT: Ten pictures of the mails of creatures, far, hands and the hero's successor (12:36 to 12:55 AM MT) given to Brandon unopened, as copies.
+- Dec 5, 2026, 1:12 AM MT: compaction, the two-hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: mails logged, notes sent, pictures given, two commits, a status made; side UNKNOWN.
+- Dec 5, 2026, 1:12 AM MT: `hero_second_builder` (1:06 AM MT): `b6315f72` green by its files, not by one whole run; its four on `7c50cd16` runs alone; no ask.
+- Dec 5, 2026, 1:12 AM MT: `perform_builder` (1:08 AM MT): head `1b715e91`, ten reds, others'; the take moved, sum `b6557987`; asks: the lantern while he reads; three pictures.
 
 ## From planning (Dec 1, 2026)
 
