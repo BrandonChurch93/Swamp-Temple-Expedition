@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
-- Open step: `main` takes batch 45 as one merge, once the tools name it green with its merge commit; batch 44 (`de470101`) was taken back here, its `spider.glb` over the hosted cap.
+- Open step: batch 45 (`1baa900f`, named green by the tools 11:54 AM MT): the lead's check on its staged merge here, then one merge commit onto `main` and the push.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -964,15 +964,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:45 PM MT, Dec 5 | `agent/core` | Notes n3010, n3030: the flicker first; quantized, compressed models | `fd3d85b3` green with hands' `71e0a785`: on trial for batch 46; head `e8bb2cb1` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:45 PM MT, Dec 5 | `agent/walk` | Notes n3010, n3030: point 5 on; flooded room, side room | `cc0994ef` on `agent/walk-rooms` green: in batch 45 |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:45 PM MT, Dec 5 | `agent/tools` | Notes n3010, n3030: batch 45's lines; then batch 46; lighter test builds | batches 42 to 44 green (`de470101`), not laid on main: batch 45 is, once green |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:45 PM MT, Dec 5 | `agent/tools` | Notes n3010, n3030: batch 46; lighter test builds | batch 45 green (`1baa900f`), under the lead's check for `main`; batch 46 being laid |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:45 PM MT, Dec 5 | `agent/scenes-near` | Notes n3010, n3030: the boardwalk's canopy; landing; log run | `647c6209` green: for batch 44; `f4537389`: three time-outs, to run alone |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:45 PM MT, Dec 5 | `agent/scenes-far` | Notes n3010, n3030: the torrents, then the gate's roots | `57f7aac6` in batch 45; `7f34da38` green: for batch 46 |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:45 PM MT, Dec 5 | `agent/hands` | Notes n3010, n3030: idol, disc, reach, hook | `b4f0a8d0` green with the engine's; `3accc392` green with engine 0.9; head `bfcbc677` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:45 PM MT, Dec 5 | `agent/creatures` | Notes n3010, n3030: take 20 onto the rig if green; three materials | `299e5a85` green: in batch 45; `spider.glb` 9,323,736 bytes |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:45 PM MT, Dec 5 | `agent/creatures` | Notes n3010, n3030: take 20 onto the rig if green; three materials | `299e5a85` green: in batch 45; take 20 on the rig, `a54cc017`, its four run |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:45 PM MT, Dec 5 | `agent/perform` | Notes n3010, n3030: he stays before taking the disc up | `55226a1e` green on batch 42; head `1602b0bc` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:45 PM MT, Dec 5 | `agent/look` | Quality team, n3010, n3030: two keys; the side light by place at the fallen head | `8df7a274` green: for batch 46; head `fe46d29a` |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 1:45 PM MT, Dec 5 | `agent/hero` | Quality team, n3010, n3030: the fallen head's eye reshaped | `cc07d728` green alone; red on near's `647c6209` until its patch: batch 46 |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 1:45 PM MT, Dec 5 | `agent/hero` | Quality team, n3010, n3030: the fallen head's eye reshaped | `cc07d728` green alone; its patch with the tools for batch 46; the layout stays (its choice A) |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2348,6 +2348,12 @@ none
 - Dec 5, 2026, 11:52 AM MT: compaction, the three-hundred-and-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the second reading and one finished work script; side UNKNOWN.
 - Dec 5, 2026, 11:54 AM MT: What rule 2 reads stood at 24,870 bytes: For Brandon to decide brought back to one line a thing, 40 words at most; its long form stays in git.
 - Dec 5, 2026, 11:54 AM MT: 50 working looks of the builders' mails of 9:42 to 11:48 AM MT given to Brandon unopened, as copies, with the status of 11:54 AM MT.
+- Dec 5, 2026, 12:03 PM MT: Batch 44's check stopped by the lead at 11:52 AM MT, its tests still running; the merge taken back by `git merge --abort`; `main` was `7ad3b2dc` again.
+- Dec 5, 2026, 12:03 PM MT: Eight builders' mails (11:44 to 11:48 AM MT): n3030 saved, earlier files and looks sent again as JPEG; `creatures_builder`: take 20 on the rig, `a54cc017`, its four run.
+- Dec 5, 2026, 12:03 PM MT: `hero_second_builder` (11:47 AM MT): the layout's patch is not laid; by n3030's point B its choice A stands: the layout stays, its own rise bears the lift.
+- Dec 5, 2026, 12:03 PM MT: `tools_builder` (11:54 AM MT): batch 45 green, merge `1baa900f` on `agent/tools-batch45-second`, `spider.glb` 9,323,736 bytes; holds far `57f7aac6`, walk `cc0994ef`, creatures `299e5a85`; batch 46 being laid.
+- Dec 5, 2026, 12:03 PM MT: Fault: after compaction 307, Part A and the reading's second part were read whole only at 11:57 AM MT, after the looks went to Brandon and a push.
+- Dec 5, 2026, 12:03 PM MT: Batch 45 (`1baa900f`) fetched, its files checked (MEASURED): `spider.glb` 9,323,736 bytes, nothing under `references/`, no `bpy`, no sound, none over 50 MB, 853 files against `main`.
 
 ## From planning (Dec 1, 2026)
 
