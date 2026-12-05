@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon: one status an hour?
-- Open step: batch 39 (`0a084af4`, holds batch 38, green by the tools' five): the lead's check and merge onto `main`.
+- Open step: batch 39 (`0a084af4`): the lead's check and merge onto `main`.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -751,6 +751,9 @@ none
 - Dec 5, 2026, 6:09 AM MT: n2940, the near scenes: the plank and the pale roots are judged in the walker's view at the crossing, at the film tier beside `S03`; `crossing.test` stays as it is. The stems wait for the look's row `thick-hanging-vine-bark`.
 - Dec 5, 2026, 6:09 AM MT: n2940, the performer: the spider over the frame 1.2 s at the cut stays as built this round (ruled next from the cue list's line and its frame); `readCarryLowerM` is 0.53 and no room is added; the 8 s above the crossing's foot stay until the lead has judged the stop in a preview of the whole take.
 - Dec 5, 2026, 6:09 AM MT: n2940, the creatures and the batch: `7d52c4b9` is the head laid; the alligator's head take nearest sheet `T-F` goes onto the rig. Batch 40 on `0a084af4`, in order: look, hero, near, far, walk, creatures, engine, hands, perform last; a head that keeps the batch red for 20 minutes is left out and named.
+- Dec 5, 2026, 6:47 AM MT: The lead's call on `hero_second_builder`'s three asks (6:30 AM MT): `scenes_near_builder` lays the crossing's two lines and the part's state from hero's patch; hero may open S03; the layout's head size holds, 1.794 m.
+- Dec 5, 2026, 6:47 AM MT: The lead's call on `scenes_near_builder`'s rule 6 question (6:38 AM MT): the generator is allowed, not required; a sheet by script is allowed on any machine, with its row and recipe; the look decides.
+- Dec 5, 2026, 6:48 AM MT: The lead's call on `engine_builder`'s ask (6:44 AM MT): yes to one key, `engine.wordsSheetSharperSteps`; 0 draws as today; the lead sees the pair before the batch that carries it reaches `main`.
 
 ## Calls by the manager
 
@@ -906,7 +909,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1,254 MB free (MEASURED Dec 5, 6:22 AM MT), under `work.freeDiskGb`; no Blender on the lead's machine now.
+- Disk: 1,223 MB free (MEASURED Dec 5, 6:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2254,6 +2257,12 @@ none
 - Dec 5, 2026, 6:27 AM MT: removed for room (004, rule 10): Blender's unpacked download under `.tools`, 1,128 MB; 67 double mail files hard-linked, 66 MB; 1,254 MB free.
 - Dec 5, 2026, 6:30 AM MT: compaction, the two-hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step, two mails kept, the disk line set, one push; side UNKNOWN.
 - Dec 5, 2026, 6:34 AM MT: `hero_second_builder` (6:30 AM MT): take 11 at `086f871a`, its four runs; asks: the crossing's drawing, S03, the head's size; two pictures.
+- Dec 5, 2026, 6:38 AM MT: compaction, the two-hundred-and-eighty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail kept, the clock ticked; side UNKNOWN.
+- Dec 5, 2026, 6:38 AM MT: `walk_builder` (6:36 AM MT): its four run on `8a065e53`; two takes wait as data; no ask.
+- Dec 5, 2026, 6:40 AM MT: `scenes_near_builder` (6:38 AM MT): log run head `30f7ee21` pushed, its four run until about 7:07; logs take 12; a rule question on script sheets; three pictures.
+- Dec 5, 2026, 6:41 AM MT: 8 working looks of the mails of 6:19 to 6:38 AM MT given to Brandon unopened, as copies.
+- Dec 5, 2026, 6:44 AM MT: compaction, the two-hundred-and-eighty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail of two steps: a mail kept, eight looks given; side UNKNOWN.
+- Dec 5, 2026, 6:48 AM MT: `engine_builder` (6:44 AM MT): `agent/core-state` `6eaa8ba1`, four not run; asks one key for a sharper letters' sheet; two pictures.
 
 ## From planning (Dec 1, 2026)
 
