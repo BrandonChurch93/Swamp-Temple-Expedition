@@ -2,6 +2,27 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's stone take 4, leaf litter on the floor and roots through the roof's hole (the lead's note n3040)
+
+Written Dec 5, 2026, 2:47 PM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- Stone take 4 (script `pipeline/blender/logrun/stone.py` with `stone-shapes.json` at `5a767b62` on `agent/scenes-near-bake`; the hall of roots' own script is read, not a line of it changed): litter in the floor's own file, material `leaf-litter` (1,274 pieces: 140 twigs, 12 heaps with 716 leaves); `logrun-floor-slabs.glb` 15,159 triangles, 1,004,364 bytes (take 3: 332,184 bytes). Roots through the hole in the roof, material `hanging-root-curtain`: 23 made, 3 not made, the lowest 2.155 m over the floor, the longest 1.719 m, folded into `logrun-roof-slabs-near.glb` (4,610 triangles, 224,788 bytes; take 3: 152,076 bytes). The walls, the far roof slabs, the beam, the piers, the logs and the ropes keep their bytes. The unit's table: 14 files, 130,229 triangles, 7,064,044 bytes. No solid and nothing of `world/layout.json` is moved or added.
+- `npx vitest run src/scenes/logrun` with all laid (2:41 PM MT): 10 files, 59 of 59. `npm run parts` ended with 0.
+- The four on the head before this one, `4b9118ad` (1:51 to 2:19 PM MT, alone): build 0, tsc 0, determinism 0 with the hash expected, test 1: 5 red of 2,411 in five files: `tests/core/page.test.mjs` (the graphics context was lost), `tests/core/site.test.mjs` (time limit of 120 s), `tests/hands/page.test.mjs` (a page error in `onDeviceFrame`), `tests/hands/reading.test.mjs` (a failed assertion: "machete.take: the first letter: expected 43.09 to be less than 21.33"), `tests/tools/preset.test.mjs` (time limit of 240 s). The five files alone (2:19 to 2:40 PM MT): 5 of 5 files, 107 of 107. `tests/hands/reading.test.mjs` passed in the four on `4ad73258` (take 93).
+
+STATED
+- By the lead's rules a red by a time limit alone that is green alone is green, a lost graphics context voids, and a failed assertion stays red: `4b9118ad` is therefore not called green here, though all five files are green alone. Whether take 94's open bright middle moved the reading of the machete's line under the load of the four is not known.
+- Seen in `logrun.test` beside S06 (film, 1360 x 765; the pair is in the mail and under `pipeline/blender/boardwalk/looks/` on the bake branch): thin roots hang as short strokes under the roof at the far middle; the litter reads as a few dim brown marks on the dark floor. Differs from S06: S06's roots hang long and pale in a shaft of light, its floor is wet with bright chips and lengths; ours has no light from the hole, so both additions are nearly lost in the dark. Mend next: the look's shaft and dust (the look builder's by n2482, point 3); the roots as a part with its own row.
+- The roots ride in the near roof slabs' file and have no row of their own: a first pass, named to the lead as an ask.
+- The far end's flat brown sheet is, by the layout's line and the frame, the hall of roots' "Hanging roots, thin, across the hall" (4.4 x 5.7 x 0.3 m at z -20.45; `public/models/roots/hanging-roots-thin-across-the-hall.glb`, `scenes_far_builder`'s). Not measured by a draw without it. Nothing of it is touched here.
+- look_builder (2:28 PM MT): the crossing's sunken plank file carries no sheets and so reads pale tan. Not mended in this step; next.
+
+UNKNOWN
+- Why `tests/hands/reading.test.mjs` failed its assertion in the four and not alone.
+
+What is furthest from its picture now, by my own word: still the log run. The three largest gaps to S06: no shaft of light, dust or haze from the roof's hole, so the hall is a dark box; the walls are plain dark slabs whose rings and moss do not read; the far end is a flat brown sheet where S06 is bright haze.
+
 ## agent/scenes-near-logrun: the leaves open over the causeway's middle, take 94; the log run's stone take 3 and ropes take 14 (the lead's note n3040)
 
 Written Dec 5, 2026, 1:49 PM MT (clock). The four have not run on this head when this is written.

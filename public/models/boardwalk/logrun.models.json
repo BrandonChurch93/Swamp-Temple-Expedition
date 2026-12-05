@@ -19,10 +19,11 @@
    "part": "logrun.floor-slabs",
    "file": "logrun-floor-slabs.glb",
    "materials": [
+    "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 6063,
-   "bytes": 332184
+   "triangles": 15159,
+   "bytes": 1004364
   },
   {
    "part": "logrun.left-wall",
@@ -55,10 +56,11 @@
    "part": "logrun.roof-slabs-near",
    "file": "logrun-roof-slabs-near.glb",
    "materials": [
+    "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 3308,
-   "bytes": 152076
+   "triangles": 4610,
+   "bytes": 224788
   },
   {
    "part": "logrun.wall-pier-left",

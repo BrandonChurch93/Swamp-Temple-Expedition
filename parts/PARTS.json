@@ -4995,7 +4995,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5004,11 +5004,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/logrun-floor-slabs.glb",
-              "sha256": "dbab05a0024428f087f625a7bb86daa044d7e56de9cd21578bd387697b78f3bd"
+              "sha256": "9418ef21ac8ec02d6a2b317d67600333d736c27b931a2bcccacb4311af283023"
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5033,7 +5033,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5046,7 +5046,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5071,7 +5071,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5084,7 +5084,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5109,7 +5109,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5118,11 +5118,11 @@
           "files": [
             {
               "path": "public/models/boardwalk/logrun-roof-slabs-near.glb",
-              "sha256": "0081380fecfd7a59ea3479419326eb3c50e14cf44febd72334105655a7c19b23"
+              "sha256": "474eef7e3e001ab1b841fb868b68dc5f64b51d1f3d8bd6486de75ab41006ac84"
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5147,7 +5147,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5160,7 +5160,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5185,7 +5185,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5198,7 +5198,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5223,7 +5223,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5236,7 +5236,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5261,7 +5261,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d70d69520e85d7369afc632a849a150ba1a27f01",
+              "commit": "5a767b6250331ecef95450637a5a9887626fec56",
               "path": "pipeline/blender/logrun/stone.py"
             },
             "planned": null,
@@ -5274,7 +5274,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5316,7 +5316,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5358,7 +5358,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
@@ -5400,7 +5400,7 @@
             },
             {
               "path": "public/models/boardwalk/logrun.models.json",
-              "sha256": "800e4616bb5d9e4ecafb637bce39da6b882f2c04a915d9615e4015edad827b7f"
+              "sha256": "d455338b642470b94df9e8a6a482e06ffeb3a528eaed72218664172565990aa7"
             },
             {
               "path": "src/scenes/logrun/draw.ts",
