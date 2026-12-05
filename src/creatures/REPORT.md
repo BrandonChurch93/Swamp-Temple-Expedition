@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:22 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:37 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 10:37 AM MT, Dec 5: the four on `299e5a85` whole green; mailed at 10:35 AM MT; a trial of the eyes lower on the brow (bake branch alone)
+
+**The four on `299e5a85`** (the alligator's eye, take 16, on `5c2b0a14`), alone, 10:05 to 10:35 AM MT, 1,829 MB free before them and 1,827 MB after, MEASURED: tsc exit 0; build exit 0; npm test exit 0: "Test Files  198 passed (198)", "Tests  2146 passed | 1 expected fail | 2 skipped (2149)", "Duration  1700.74s"; determinism PASS, take hash `03a35478…dd81`. No test ran out of its time. The performer's whole take does not move by it: 38,788 ticks, sum `ce21cbc7…3696`. This entry is text, and the four have not run on the commit that holds it.
+
+**Mailed** to the lead at 10:35 AM MT, low, as one mail for the green head and for my limit of 11:10 AM MT (60 words, the file `mail-creatures_builder-1035.txt`, four looks of the alligator as JPEG copies), and named to tools_builder in the same minute with its branch (n3010, point 2c). Its asks: three materials for the alligator's body (hide, eye, teeth), yes or no; the place of S08's still. Slip 110 is said in it.
+
+**A trial after the mail, on the bake branch alone** (`1ed570c7`, working take 18, committed 10:37 AM MT; `proportions.json` alone, `eyeUp01` 0.6 to 0.35): the eyes sit lower on the brow. By my eye beside T-F, clay: the far eye no longer stands over the skull's roof as a round knob but as a low hump, and the near eye sits a little deeper under its brow; the sheet has a low ridge and no knob, so it reads a little nearer. MEASURED by the bake's own count at the float: the eyes' highest point 30 mm over the water (43 mm at take 16), 50 of their points dry (62). It is not on the rig; its look (`alligator-eye-take-18-eyes-lower-on-the-brow-clay-the-head-beside-T-F.jpg`) waits for my next mail. What still differs from T-F: the brow is a smooth dark hump with a green streak where the sheet's is a knobbly ridge; the creases pale; the mouth's line bent. Next: the brow's surface and the mouth's line; the eye and the teeth with materials of their own, if ruled.
 
 ## 10:22 AM MT, Dec 5: slip 110 (a cut of memory at about 10:07 AM MT; steps before the reread)
 
