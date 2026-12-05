@@ -223,7 +223,7 @@
    ],
    "triangles": 5376,
    "bytes": 197716,
-   "sha256": "4a2e7f6ff8a28c9c3f7b108353e1c6ecd8127858f4aa05f3272221db3dbacf33"
+   "sha256": "33085e6a0f0edb4c1f4ab8e19f54ad2d7de0ac1a17d3fbf056ce888a4d5aea27"
   },
   {
    "part": "heart.giant-tree-of-the-heart-trunk",
@@ -233,7 +233,7 @@
    ],
    "triangles": 33376,
    "bytes": 1159584,
-   "sha256": "82fc64d82cd5ec77a647810845d746a57aeb5262ed604793f30acc00a1badf73"
+   "sha256": "59665007e4df58b8b3989471f84ed69c911316547718f2c01f6ded4d57a9e3df"
   },
   {
    "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
@@ -301,11 +301,11 @@
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
    "file": "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
    "materials": [
-    "hanging-root-curtain"
+    "bark-of-the-heart-tree"
    ],
    "triangles": 18898,
    "bytes": 830476,
-   "sha256": "a1ae58144b04f27bcd17543340853627503fac82a6565d8039a979c9e86d9f68"
+   "sha256": "e33579ab10e5c2e0bda79677d9c0fa44dd967ebf2177628dd44a9ec6398b33d8"
   },
   {
    "part": "heart.roots-round-the-idol",

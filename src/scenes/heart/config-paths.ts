@@ -5,8 +5,6 @@ export const configPaths: readonly string[] = [
   'units.heart.area',
   'units.heart.build',
   'units.logrun.build',
-  // The time the cut pieces of the roots round the idol take to their rest: the gate's (`units.gate.build.cut.fallSeconds`), until the heart has a key of its own (./roots.ts).
-  'units.gate.build',
   'clock.tickHz',
   'walk.bodyWidthM',
   'walk.build.stepRiseM',
