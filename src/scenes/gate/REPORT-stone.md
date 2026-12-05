@@ -781,6 +781,14 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - The pair: PAIR-PENDING-GATE3 (the still is drawn when the four on `e2137be0` have ended).
 - Nothing here is judged.
 
+## The gate: the flat dark pieces at the upper right of `gate.test`, by code (Dec 5, 2026, 1:03 AM MT)
+
+- The sections above call it UNKNOWN whose file reads as the flat dark mass at the upper right of the gate's still. MEASURED now by code, `out/work/gate-stone/big-in-frame.py` (the triangles of the model files under `public/models/gate/` and of `public/models/boardwalk/canopy.glb`, put through the camera of S05 in `world/layout.json`; no picture is opened or marked):
+- In the part of the frame from 0.72 to 1.0 across and 0 to 0.5 down, the twelve largest triangles are all of `public/models/boardwalk/canopy.glb`, surface `canopy-leaf`, 18.2 to 21.2 m from the camera (behind the temple front), each 0.33 to 0.53 percent of the whole frame. Summed with overlaps and both faces counted, that file covers 0.33 of the frame there; `hanging-moss.glb` 0.11, `more-trunks-in-the-fog.glb` 0.07, `roots-over-the-temple-top.glb` 0.05.
+- In the part from 0 to 0.18 across and 0 to 0.55 down (the pale flat pieces at the upper left), the largest are of `public/models/gate/hanging-moss.glb` at 13.8 m, each 0.14 percent of the frame; summed, `far-canopy.glb` 0.14 and `hanging-moss.glb` 0.10.
+- None of these files is this builder's (the boardwalk's canopy and the gate's files baked on `agent/scenes-near-bake`); nothing is changed. It is told to the lead.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
