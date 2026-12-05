@@ -1,6 +1,10 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:08 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:10 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:10 AM MT, Dec 5: the alligator's head, take 10 (the newest on the bake branch at the limit)
+
+**Take 10** (bake `db07a734`, on take 8; a working take, not on the rig). The brow over each eye a longer, narrower ridge along the skull (`head.browLong01` 0.14 for 0.085, `browWide01` 0.22 for 0.26); its height is kept, since the float rests on it. MEASURED by the bake: the float as on takes 6 to 8 (the head pitched 17.61 degrees, the trunk 7.46; six points of the back's plates 10 mm over the water; the eye 43 mm, a nostril 12 mm). Seen beside T-F (clay): the lip waves, the teeth are few and uneven, the brow runs a little longer along the skull: a small gain over take 8. The three largest gaps of the head stay: (1) short and light against the body, the neck dipping behind it, where the sheet's head is long and heavy and runs thick into the back; (2) a pale eye under a brow that still stands as a lump, where the sheet has a dark eye under a low ridge; (3) a slight jowl. STATED: (1) cannot be closed by the body's height alone (takes 1 to 5 and 9 sank the back); it needs the float's own numbers moved with it, which is the next step and is not begun.
 
 ## 5:08 AM MT, Dec 5: at the limit of 5:40 AM MT; the alligator's head, takes 8 and 9; slip 102
 
