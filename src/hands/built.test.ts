@@ -38,7 +38,7 @@ const tools = record.tools as unknown as {
   sheets: Record<string, { bytes: number; sha256: string }>;
   table: { bytes: number; sha256: string; file: string };
   more: { branch: string; commit: string; things: string[] };
-  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
+  record: Record<string, { boxM: number[]; figure?: { boxM: number[]; ears: number; rings: number; limbs: number }; carved?: { lugs: number; pits: number; rings: number; radiusM: number; bodyRadiusM: number; highM: number; faceM: number; ringDeepM: number; rollHighM?: number; pitDeepM: number; lugFromM: number; lugHighM: number; lugHalfWideM: number } }>;
 };
 const sha = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const toolOf = (w: Walk, kind: 'blade' | 'light'): ToolRow => w.world.table.tools.find((t) => kindOf(w.world, t.id) === kind) as ToolRow;
@@ -570,7 +570,12 @@ describe('the built things the hands hold', () => {
       expect(Math.max(...points.filter((p) => out(p) < carved.bodyRadiusM / 10).map((p) => p[1]))).toBeCloseTo(size[1] / 2, 4);
       expect(carved.faceM).toBeLessThan(size[1] / 2);
       const face = points.filter((p) => p[1] > 0 && out(p) > carved.bodyRadiusM * 0.3 && out(p) < Math.min(carved.bodyRadiusM * 0.85, carved.lugFromM));
-      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + 1e-5);
+      // The rolls: round bands that stand over the face between the grooves, no higher than the record says and under the lugs' tops.
+      const rollHighM = carved.rollHighM ?? 0;
+      expect(rollHighM).toBeGreaterThanOrEqual(0);
+      expect(rollHighM).toBeLessThan(carved.lugHighM);
+      expect(Math.max(...face.map((p) => p[1]))).toBeLessThanOrEqual(carved.faceM + rollHighM + 1e-5);
+      if (rollHighM > 0) expect(Math.max(...face.map((p) => p[1]))).toBeGreaterThan(carved.faceM + rollHighM / 2);
       // The rings: cut under the face all the way round; the pits: deeper than a ring, each a run of its own, told
       // apart by half the angle from one pit to the next.
       expect(carved.rings).toBeGreaterThan(0);
