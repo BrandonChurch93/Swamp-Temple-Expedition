@@ -766,6 +766,61 @@ def build_step_ferns():
     if feet: DRESSING.append({'part': part, 'name': K['name'], 'at': K['places'][0]['on'], 'clearOf': K['clearOf']})
     return {'ferns': len(feet), 'fronds': fronds, 'notMade': not_made, 'feet': [[round(v, 3) for v in f] for f in feet]}
 
+def build_hung_vines():
+    """Leafy vines and thin roots that hang over the edges of a stepped front (S05 has a curtain of them from the lintel's left end and the left tiers down
+    to the paving): one part of the dressing, no thing of the layout, and nothing the walker cuts (the vines he cuts are build_cut_vines'). A place names a
+    solid of the layout, the share of its width a strand may start in, and how many strands of each kind. A strand lies a little way on that solid's top,
+    bends over its front edge and hangs before the face below, down to the top of whatever stands under it there, or a share of that drop; it sways to the
+    sides and only outward from the face. Its leaves grow as the cut vines' do and stay before the face. A strand keeps out of every box of clearOf, off
+    the walker's way and inside the area's bounds. They stop nobody. The same strands in every set."""
+    K = SH['hungVines']; rng = rng_for('hungVines'); part = f'{UNIT}.{slug(K["name"])}'; solids = {s['name']: s for s in AREA['solids']}
+    keep = [box_of(solids[n]) for n in K['clearOf']]; boxes = [(o, box_of(o)) for o in AREA['solids'] if 'size' in o and o['kind'] not in ('void', 'water')]; B = AREA['bounds']
+    way = [q['p'] for q in AREA['path']]; body = CFG['walk']['bodyWidthM'] / 2
+    def off_way(x, z):
+        best = 1e9
+        for a, b in zip(way, way[1:]):
+            l2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; u = 0 if l2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l2))
+            best = min(best, math.hypot(x - (a[0] + u * (b[0] - a[0])), z - (a[2] + u * (b[2] - a[2]))))
+        return best
+    facts = {'strands': 0, 'leaves': 0, 'notMade': 0, 'longestM': 0.0}; kinds = {k['name']: k for k in K['kinds']}
+    for place in K['places']:
+        s = solids[place['on']]; lo, hi = box_of(s); zf = hi[2]; top = hi[1]
+        for kname, count in place['counts'].items():
+            kind = kinds[kname]; mat = slug(kind['material']); L = kind.get('leaves')
+            for _ in range(count):
+                for _try in range(K['tries']):
+                    r0 = rng.uniform(*kind['radiusM']); off = r0 + rng.uniform(*K['offM']); g = r0 + K['swayM'] + (max(L['lengthM']) if L else 0.0); zh = zf + off; z_out = zh + K['swayDeepM'] + g
+                    x = lerp(lo[0], hi[0], rng.uniform(*place['x01']))
+                    if not (lo[0] + r0 + K['swayM'] <= x <= hi[0] - r0 - K['swayM']) or z_out > B['max'][2] or off_way(x, zh) < body + K['offWayM'] + g: continue
+                    if any(b0[0] - g < x < b1[0] + g and b0[2] < z_out and zh - r0 < b1[2] and b0[1] < top for b0, b1 in keep): continue
+                    under = [b1[1] for o, (b0, b1) in boxes if o is not s and b0[0] <= x <= b1[0] and b0[2] <= zh <= b1[2] and b1[1] < top - 1e-6]
+                    if any(o is not s and b0[0] - g < x < b1[0] + g and b0[2] < zh + r0 and zh - r0 < b1[2] and b0[1] < top - 1e-6 and b1[1] > top - 1e-6 for o, (b0, b1) in boxes): continue   # a solid stands where it would hang
+                    below = max(under) if under else max(b1[1] for o, (b0, b1) in boxes if o['kind'] == 'floor'); drop = top - below
+                    if drop < K['leastDropM']: continue
+                    foot = below + r0 + drop * (1 - rng.uniform(*kind['reach01'])); seedv = rng.uniform(0, 1000); back = rng.uniform(*K['backM'])
+                    pts = [(x, top + r0, zf - back), (x, top + r0, zf - back * 0.4), (x, top + r0 * 0.8, zf + off * 0.45), (x, top - off * 0.9, zh)]; start = top - off * 0.9
+                    m = max(6, round((start - foot) / K['stepM']))
+                    for i in range(1, m + 1):
+                        y = start - (start - foot) * i / m; free = min(1.0, (start - y) / K['swayAfterM']); n = lambda a: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / K['swayScaleM'], a)))))
+                        pts.append((x + free * K['swayM'] * n(1.3), y, zh + free * K['swayDeepM'] * abs(n(6.1))))
+                    radii = [r0 * lerp(1.0, kind['tip01'], i / (len(pts) - 1)) for i in range(len(pts))]
+                    masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
+                    tube(shape(part, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
+                    if L:
+                        step = max(1, round(L['everyM'] / ((start - foot) / m)))
+                        for i in range(3 + step, len(pts) - 1, step):
+                            for _l in range(rng.randint(*L['at'])):
+                                a = rng.uniform(0, 2 * math.pi); ln = rng.uniform(*L['lengthM']); w = ln * rng.uniform(*L['width01']); dr = rng.uniform(*L['droop01']); p = Vector(pts[i])
+                                out = Vector((math.cos(a), 0, abs(math.sin(a)))); side = Vector((-out.z, 0, out.x)); b = p + out * radii[i]; tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
+                                nrm = (tip - b).cross(side).normalized(); V = [b, mid - side * w / 2, tip, mid + side * w / 2]; V = V + [v - nrm * L['backBelowM'] for v in V]
+                                V = [(v.x, max(below + L['backBelowM'], v.y), max(zf + K['leafOffFaceM'], v.z)) for v in V]                # no leaf goes into the face it hangs before, nor under what the strand ends on
+                                shape(part, slug(L['material'])).add(V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2); facts['leaves'] += 1
+                    facts['strands'] += 1; facts['longestM'] = max(facts['longestM'], round(sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(len(pts) - 1)), 3))
+                    break
+                else: facts['notMade'] += 1
+    if facts['strands']: DRESSING.append({'part': part, 'name': K['name'], 'at': K['places'][0]['on'], 'clearOf': K['clearOf']})
+    return facts
+
 def gauze(nu, nv, over, place):
     """One layer of gauze: a net of nu by nv cells with its torn edge cut on the slant. over(i, j) says how far the gauze's cover stands over the layer's own at a
     corner of the net; the gauze stands where that is not under nothing. A cell that the edge crosses keeps the piece on the gauze's side of it, cut where the
@@ -1973,6 +2028,7 @@ def build_set(tier):
     if 'litter' in SH: facts = {**facts, 'litter': build_litter()}; print('LITTER', tier, json.dumps(facts['litter']))
     if 'ferns' in SH: facts = {**facts, 'ferns': build_ferns()}; print('FERNS', tier, json.dumps(facts['ferns']))
     if 'stepFerns' in SH: facts = {**facts, 'stepFerns': build_step_ferns()}; print('STEPFERNS', tier, json.dumps(facts['stepFerns']))
+    if 'hungVines' in SH: facts = {**facts, 'hungVines': build_hung_vines()}; print('HUNGVINES', tier, json.dumps(facts['hungVines']))
     if 'webs' in SH: facts = {**facts, 'webs': build_webs()}; print('WEBS', tier, json.dumps(facts['webs']))
     if 'veil' in SH.get('webs', {}): facts = {**facts, 'veil': build_veil()}; print('VEIL', tier, json.dumps(facts['veil']))
     if 'murals' in SH: facts = {**facts, 'murals': build_murals()}; print('MURALS', tier, json.dumps(facts['murals']))
