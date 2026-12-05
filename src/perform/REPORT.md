@@ -635,5 +635,13 @@ The lead's notes n2650 (8:52 PM MT) and n2660 (9:00 PM MT) of Dec 4, 2026. MEASU
 
 ### The four, alone (MEASURED)
 
-- As this was committed the four had NOT run on this head: my two test files passed on its tree (76 of 76). The run of the four, alone, follows; its result is added in a commit of this report alone.
-- Reds expected in it, another folder's each (n2630, point 3): `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `src/hands/messages.test.ts` (7), `tests/core/page.test.mjs` (1), and `tests/hands/reading.test.mjs` (1), which is left out of my runs as the lead asked.
+- The four ran alone on 53a5bb07, from 9:56:41 to 10:24:25 PM MT, Dec 4, 2026 (nothing beside them on the machine; the log copied aside before any later run). This commit changes this report alone.
+- `tsc`: no fault. `build`: ended with 0.
+- `vitest` (with `tests/hands/reading.test.mjs` left out, as the lead asked; it was not run alone either): 198 files, 194 passed, 4 failed; 2,154 tests, 2,141 passed, 10 failed, 1 expected fail, 2 skipped.
+- The 10 reds are another folder's each, the reds 1 to 9 and 11 of n2630, point 3 (they hold the old start place; I changed none of them). None stands beside them, and none is under `src/perform/`:
+  - `src/scenes/landing/landing.test.ts`: "stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run".
+  - `tests/core/world-run.test.ts`: "says a preset is built where the walker stands on a floor that moves in the state it makes, with no floor of the ground under it".
+  - `src/hands/messages.test.ts`, 7 tests: "grow no larger in the view past the reading place ..."; "are placed when he comes within messages.readDistanceM of the solid that shuts it ..."; "name each thing the walker lacks ..."; "stand one over the other in every pair ..."; "nearer than messages.readDistanceM keep their size in his view ..."; "go to a place that moved at hands.build.wordsMoveMps and no faster ..."; "are brought before a solid ...".
+  - `tests/core/page.test.mjs`: "an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255 ...".
+- Determinism: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order.
+- The performer's whole take: ended in `escape.away` after 40,112 ticks (11.14 min), 0 set-backs, 77 of the 77 acts, 0 refused; sha256 of `whole.take.json` 31a22d371e84c322b7babdc47a5a0c84758acb9388f86d90ca9bb5d8d9670166, of `whole.inputs.json` 1bcce3662151c20ba715f032a67aa15f4f00ea2b897465ce982883eb9dfc0ff0.
