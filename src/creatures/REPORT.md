@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:19 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 12:32 PM MT, Dec 5: `a54cc017` is green by my four (one red by its time limit alone, green alone); the spider whole from a scratch camera; the brow's trial
+
+**The four on `a54cc017`** (the alligator's head, take 20, on the rig), alone, 11:47 AM to 12:23 PM MT, MEASURED: tsc exit 0; build exit 0; determinism PASS, take hash `03a35478...dd81`; tests "Test Files  1 failed | 197 passed (198)", "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)", "Duration  2061.17s". The one red is by its time limit alone: `tests/tools/determinism.test.mjs`, the case that draws the world's frames (limit 240 s), 419.3 s inside the whole run. Run alone on the same head, 12:23:31 to 12:25:49 PM MT: 3 passed, that case 110.3 s. By the lead's note n3030, point C, it counts as green. Mailed to the lead and named to tools_builder at 12:26 PM MT. The performer's whole take does not move by it (38,788 ticks, the same sum).
+
+**The spider whole, from a scratch camera** (n3030, point 2; a working look, not a view of the build): the fight at tick 512, film tier, drawn once from the walker's eyes and once from a camera 1 m behind them and 0.4 m higher, where every point of the spider lies inside the frame (MEASURED by code; 4.21 m from the body's middle). Beside S08, by my own eye: mine squats low and wide, the legs go out sideways and drop short, the two raised fore legs point outward; S08's stands tall on long arched legs with the knees over the back and two fore legs lifted over its head. Part by part, what reads as made: the legs' joints (straight furred tubes with one bend, no knee standing over the body: the worst); the feet (thick blunt ends, the nearer ones read as hanging over the floor); the lie of the coat (one length everywhere, a bristly rim); the eyes (not made out).
+
+**The alligator's brow, a trial on the bake branch** (n3030, point 4): no moss on the brow (the green bar on it is gone: kept); small knobs along its top (not made out beside T-F: dropped). The brow still reads as a smooth dark cap over the eye where T-F has rough hide with the eye under a low ridge.
 
 ## 12:19 PM MT, Dec 5: a heartbeat; the four on take 20's head still run
 
