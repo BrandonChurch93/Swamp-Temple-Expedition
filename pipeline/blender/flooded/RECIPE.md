@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 9, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 10, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -38,7 +38,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 10,304 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 13,412 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -214,5 +214,14 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The far head of the right wall carries a ring (half in the water), so it is a ring head too: its eyes are open as the pool's ring head has them (`eyes`: ball, ring, pupil, one raised rim), its brow stronger, its cells 0.014 m so that ring and pupil hold their line. It keeps to its box. The three heads of the back wall stay stopped and are not touched.
 - The toppled head: the working look of take 8 beside S10 showed no eye. Now it has a lidded eye on each side of its nose (`eyes` with no ring and no pupil: the ball between a raised rim, as S10's has it). A tried form is not taken: a narrow cut inside the rim broke into steps at cells of 0.02 m.
 - 50 files. The full set 83,830 triangles and 4,015,416 bytes, the smaller set 36,656 triangles and 2,168,884 bytes. 2 files new or changed, 48 the same bytes as take 8 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 8.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 10 of `walk_builder` (Dec 5, 2026, 12:12 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `e4b2a2f5`; the same command as above, in that branch's tree.
+- On the lead's note n3030 of Dec 5, 2026, 11:45 AM MT (A; point 4), for gap 1 of the working look of take 9 beside S10 (`roots even tubes without forks`).
+- The toppled head's roots (`wraps.runs`): nine in the place of seven, of more unlike thickness (`thickM`), and each forks twice: a fork leaves its root at a share of its length, runs beside it, goes off to one side, thinner, and thins out (`forks`, `forkFrom01`, `forkLong01`, `forkOut01`, `forkThick01`). New lines of the bake's code; the forks draw from a seed of their own (`forkSeed`), so that no other strand of the room moves.
+- 50 files. The full set 86,938 triangles and 4,159,060 bytes, the smaller set 37,432 triangles and 2,212,864 bytes. 1 files new or changed, 49 the same bytes as take 9 (MEASURED). The frames stand 0.138 m out at most, the near head of the right wall 0.2996 m, both as in take 9.
+- A scratch camera at S10's place (the layout's second camera of the room, read by code) in the modelling program shows the room by the layout's places: the toppled head lies at the bottom edge and the pool's ring head under the eye, where S10 has the one in the middle distance and the other at the right edge. Named to the lead; no solid moves.
 - Every row of these takes stays `stand-in` and names its made files.
 
