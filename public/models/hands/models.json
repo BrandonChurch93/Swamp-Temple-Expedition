@@ -71,8 +71,8 @@
    "materials": [
     "rusted-tin"
    ],
-   "triangles": 664,
-   "bytes": 35916
+   "triangles": 1332,
+   "bytes": 70172
   },
   {
    "thing": "disc",
@@ -93,8 +93,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3104457,
-    "height": 2104349
+    "colour": 3129375,
+    "height": 2120442
    },
    "wornBy": [
     "hand"
@@ -184,30 +184,6 @@
   }
  },
  "mapsByFile": {
-  "hand-right.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1002498,
-     "height": 611649
-    },
-    "of": "hand"
-   }
-  },
-  "hand-left.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1002498,
-     "height": 611649
-    },
-    "of": "hand"
-   }
-  },
   "belt-hook.glb": {
    "sheath-leather": {
     "of": "beltHook"
@@ -224,6 +200,30 @@
   "disc.glb": {
    "ripple-ring-carved-stone": {
     "of": "disc"
+   }
+  },
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1015993,
+     "height": 617739
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1015993,
+     "height": 617739
+    },
+    "of": "hand"
    }
   }
  }

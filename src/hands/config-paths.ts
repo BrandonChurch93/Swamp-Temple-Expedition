@@ -17,4 +17,6 @@ export const configPaths: readonly string[] = [
   'messages.items',
   'messages.neededLater',
   'engine.wordsLetterHeightM',
+  'engine.wordsFadeInSeconds',
+  'engine.wordsFadeOutSeconds',
 ];

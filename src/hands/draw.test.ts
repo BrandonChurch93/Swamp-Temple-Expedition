@@ -131,17 +131,23 @@ describe('the drawing of the hands', () => {
     const w = new Walk({ sources: withLetterHeight(letterM) });
     const check = (): number => {
       const showing = w.hands.messages.filter((m) => m.showing);
+      // A line that shows no longer is handed in still while it goes (the engine lets it go softly), and no longer.
+      const going = w.hands.messages.filter((m) => !m.showing && m.goesInTicks !== null && m.at !== null);
       const words = wordsIn(draw(w));
-      expect(words.map((x) => x.id).sort()).toEqual(showing.map((m) => m.id).sort());
-      for (const m of showing) {
+      expect(words.map((x) => x.id).sort()).toEqual([...showing, ...going].map((m) => m.id).sort());
+      for (const m of [...showing, ...going]) {
         const line = words.find((x) => x.id === m.id) as Words;
         expect(line.text).toBe(m.text);
         expect(line.at).toEqual(m.at);
-        expect(line.letterHeightM).toBe(letterM);
+        expect(line.letterHeightM).toBe(m.showing ? letterM : m.letterHeightM);
         expect(line.unit).toBe(HANDS);
+        // How long it has stood, and in how many ticks it is gone where it goes: the state's two counts.
+        expect(line.shownTicks).toBe(m.shownTicks);
+        expect(line.goesInTicks).toBe(m.goesInTicks ?? undefined);
+        expect(Object.hasOwn(line, 'goesInTicks')).toBe(m.goesInTicks !== null);
       }
       expect(faultsOf(draw(w), units)).toEqual([]);
-      return words.length;
+      return showing.length;
     };
     expect(check()).toBe(carried(w).length);
     const [first, second] = carried(w);

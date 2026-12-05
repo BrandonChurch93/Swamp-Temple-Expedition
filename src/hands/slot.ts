@@ -137,7 +137,7 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   }
 
   // 4. The messages.
-  const words = wordsOf(world, table, slot.things, walker.head.p, before?.messages ?? [], slot.far, sameTick);
+  const words = wordsOf(world, table, slot.things, walker.head.p, before?.messages ?? [], slot.far, sameTick, before === null);
   slot.messages = words.messages;
   slot.far = words.far;
   return slot;

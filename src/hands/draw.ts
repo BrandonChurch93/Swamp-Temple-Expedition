@@ -81,8 +81,11 @@ export const drawing: HandsDrawing = {
 
     // One line of words for each message that shows, at the letter height its message has (the engine's, or
     // less for the words beside a thing nearer than reading distance); a message that does not show is left out.
+    // With each line, how long it has stood and, where it goes, in how many ticks it is gone: the engine lets
+    // it come and go softly by them (engine.wordsFadeInSeconds, engine.wordsFadeOutSeconds). A line that shows
+    // no longer is handed in still while it goes.
     for (const m of slot.messages) {
-      if (m.showing && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM: m.letterHeightM, why: m.why });
+      if ((m.showing || m.goesInTicks !== null) && m.at) list.push({ is: 'words', id: m.id, unit: HANDS, text: m.text, at: [m.at[0], m.at[1], m.at[2]], letterHeightM: m.letterHeightM, why: m.why, shownTicks: m.shownTicks, ...(m.goesInTicks === null ? {} : { goesInTicks: m.goesInTicks }) });
     }
     return list;
   },

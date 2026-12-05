@@ -377,41 +377,67 @@ describe('the built things the hands hold', () => {
     expect(riding.p[1] + ringTop).toBeGreaterThan(ride[1] + belt.min[1]);
     expect(riding.p[1] + ringTop).toBeLessThan(ride[1] + belt.max[1]);
 
-    // The post's hook. Its bar: the points of its file between the quarters of the box's length, clear of the
-    // plate at the post and of the turned-up end.
+    // The post's hook (the lead's note n2560, point 2, Dec 4, 2026): a short stout forged hook lying flat down the
+    // post's face, an eye with a nail at its top, its foot bent out and up; the lantern hangs in its crook, as
+    // far out from the post as the config hangs it. In the file +z is the post's side and -z is out.
     const hook = postHook(w.world, light) as PostHook;
     const size = n.postHookM;
-    const bar = points.postHook.filter((p) => Math.abs(p[2]) < size[2] / 4);
-    expect(bar.length).toBeGreaterThan(0);
-    const [barLow, barHigh] = [Math.min(...bar.map((p) => p[1])), Math.max(...bar.map((p) => p[1]))];
-    const barHalfAcross = Math.max(...bar.map((p) => Math.abs(p[0])));
-    // It is a bar, not the box: thinner than the box across and up.
-    expect(barHigh - barLow).toBeLessThan(size[1]);
-    expect(barHalfAcross * 2).toBeLessThan(size[0]);
-    // It comes out of the wood (+z of the file is the post's side) and reaches past the outer end of the box, where its end turns up over the bar.
     const post = thingBox('postHook');
-    expect(post.max[2]).toBeGreaterThanOrEqual(size[2] / 2);
-    expect(post.min[2]).toBeLessThan(-size[2] / 2);
-    expect(post.max[1]).toBeGreaterThan(barHigh + (barHigh - barLow));
-    const end = points.postHook.filter((p) => p[1] > barHigh + (barHigh - barLow) / 2 && p[2] < 0);
-    expect(Math.max(...end.map((p) => p[2]))).toBeLessThan(-size[2] / 2);
-    // The lantern where it waits: its ring stands across the bar (the ring in the plane of its file's x and y,
-    // the bar along the hook's z, both turned alike), the bar inside the ring's hole and up against the hole's top.
+    const face = size[2] / 2;
     const hung = lightPose(w.world, foundPose(w.world, light));
     expect(hung.q).toEqual(quatOfYaw(hook.turnYDeg));
-    const holeTop = hung.p[1] + ringTop - ring.wireM;
-    const holeLow = holeTop - ring.innerM;
-    expect(hook.centre[1] + barHigh).toBeLessThanOrEqual(holeTop + 1e-4);
-    expect(holeTop - (hook.centre[1] + barHigh)).toBeLessThan(ring.wireM);
-    expect(hook.centre[1] + barLow).toBeGreaterThan(holeLow);
-    expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
-    // The ring is on the bar's length, between the post and the turned-up end, and on its middle line.
     const out = turnedBy([0, 0, -1], quatOfYaw(hook.turnYDeg));
     const along = (hung.p[0] - hook.centre[0]) * out[0] + (hung.p[2] - hook.centre[2]) * out[2];
     const aside = (hung.p[0] - hook.centre[0]) * out[2] - (hung.p[2] - hook.centre[2]) * out[0];
+    // The lantern hangs on the hook's middle line, hands.build.postHookOutM out from the post's side.
     expect(Math.abs(aside)).toBeLessThan(1e-6);
-    expect(-along).toBeLessThan(post.max[2]);
-    expect(-along).toBeGreaterThan(Math.max(...end.map((p) => p[2])));
+    const crookAt = -along;
+    expect(face - crookAt).toBeCloseTo(n.postHookOutM, 9);
+    // The crook: the points of the file under the lantern's ring.
+    const bar = points.postHook.filter((p) => Math.abs(p[2] - crookAt) < size[0] / 8);
+    expect(bar.length).toBeGreaterThan(0);
+    const [barLow, barHigh] = [Math.min(...bar.map((p) => p[1])), Math.max(...bar.map((p) => p[1]))];
+    const barHalfAcross = Math.max(...bar.map((p) => Math.abs(p[0])));
+    const thick = barHigh - barLow;
+    // Stout and forged flat: thicker than the wire of the lantern's ring, broader than thick, and thinner than the box across and up.
+    expect(thick).toBeGreaterThan(1.5 * ring.wireM);
+    expect(barHalfAcross * 2).toBeGreaterThan(thick);
+    expect(thick).toBeLessThan(size[1]);
+    expect(barHalfAcross * 2).toBeLessThan(size[0]);
+    // Flat down the post's face: it lies on the face and nowhere in the wood, and what lies on the face runs up
+    // from the crook several times as far as the bar is broad.
+    expect(post.max[2]).toBeLessThanOrEqual(face + 1e-6);
+    expect(post.max[2]).toBeGreaterThan(face - 1e-4);
+    const onFace = points.postHook.filter((p) => p[2] > face - thick * 1.5);
+    const top = Math.max(...onFace.map((p) => p[1]));
+    expect(Math.abs(top - post.max[1])).toBeLessThan(1e-6);
+    expect(top - barHigh).toBeGreaterThan(3 * barHalfAcross * 2);
+    // The eye at its top is broader than the bar, and the nail's head stands out of it, farther from the face than the bar is thick.
+    const eye = points.postHook.filter((p) => p[1] > top - barHalfAcross * 4);
+    expect(Math.max(...eye.map((p) => Math.abs(p[0])))).toBeGreaterThan(barHalfAcross * 1.3);
+    expect(face - Math.min(...eye.map((p) => p[2]))).toBeGreaterThan(thick * 1.2);
+    expect(face - Math.min(...eye.map((p) => p[2]))).toBeLessThan((face - crookAt) / 2);
+    // The foot: bent out to the crook, its lowest stretch, and its end turned up past the crook, over the bar.
+    expect(post.min[1]).toBeGreaterThan(barLow - 1e-6);
+    const end = points.postHook.filter((p) => p[2] < crookAt - barHalfAcross);
+    expect(end.length).toBeGreaterThan(0);
+    expect(Math.max(...end.map((p) => p[1]))).toBeGreaterThan(barHigh + 2 * thick);
+    // Between the face and the crook the foot lies higher than in the crook: what hangs in it stays in it.
+    const foot = points.postHook.filter((p) => p[2] < face - thick * 1.5 && p[2] > crookAt + barHalfAcross * 2);
+    expect(foot.length).toBeGreaterThan(0);
+    expect(Math.max(...foot.map((p) => p[1]))).toBeGreaterThan(barHigh);
+    // Short: no higher than the lantern, and it ends less than half as far again from the post as the lantern hangs.
+    expect(post.max[1] - post.min[1]).toBeLessThan(n.lanternBodyM[1]);
+    expect(face - post.min[2]).toBeLessThan(n.postHookOutM * 1.5);
+    // The lantern where it waits: its ring stands across the crook's bar (the ring in the plane of its file's x
+    // and y, the bar along the hook's z, both turned alike), the bar inside the ring's hole and up against the hole's top.
+    const holeTop = hung.p[1] + ringTop - ring.wireM;
+    const holeLow = holeTop - ring.innerM;
+    // (The bar's rounded bend may stand a fifth of the ring's wire into the wire, less than the eye finds.)
+    expect(hook.centre[1] + barHigh).toBeLessThanOrEqual(holeTop + ring.wireM / 5);
+    expect(holeTop - (hook.centre[1] + barHigh)).toBeLessThan(ring.wireM);
+    expect(hook.centre[1] + barLow).toBeGreaterThan(holeLow);
+    expect(barHalfAcross * 2).toBeLessThan(ring.innerM);
     // Each hook is drawn at its box's place: the belt's at the riding place when the lantern rides or is in a hand, the post's at the place of ./places.ts.
     const list = drawing.draw(placed(w, light, 'rides'), 0, w.world);
     expect(modelsOf(list, partOf('beltHook')).map((m) => [m.file, m.pose])).toEqual([[thingFile(w.world, 'beltHook'), { p: ride, q: quatOfYaw(body.yawDeg) }]]);
