@@ -31,12 +31,16 @@ export const drawing: FolderDrawing<LandingSlot> = {
     // it is drawn under the landing's own part, moved from that box to this boat's place at the tick; both boxes
     // are the layout's, of one size and one turn (`boat.test.ts` holds that). Where no file is handed in for it,
     // the grey stand-in is drawn as before.
+    // What lies in the boat (the lead's note n2620, Dec 4, 2026, 7:54 PM MT, point 3: a thwart and a coil of rope)
+    // is a file of the landing's own table, a piece of the boat's part, made in the boat's box at its rest: it is
+    // drawn moved with the boat, beside the boat's file or its stand-in, and not after the boat has gone.
     const waiting = waitingBoatOf(world.sources);
+    const whole = models.some((model) => model.part === boatPart && model.piece === undefined);
     const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
     return [
       ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)),
-      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !built.has(boatPart) ? [standInOf(UNIT, boat, { by: away })] : []),
-      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || made !== undefined ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
+      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !whole ? [standInOf(UNIT, boat, { by: away })] : []),
+      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || (made !== undefined && model.piece === undefined) ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
     ];
   },
 };

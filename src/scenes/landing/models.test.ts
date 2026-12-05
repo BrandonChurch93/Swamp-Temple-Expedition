@@ -19,9 +19,12 @@ const config = sources.config as unknown as { repo: { hostedFileMaxMb: number };
 const json = <T>(path: string): T => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
 const tablePath = buildOf<UnitBuild & { models: string }>(sources, UNIT).models;
 const table = json<ModelTable>(tablePath);
-const things = table.parts.map((row) => ({ part: row.part, file: `${modelsFolder(tablePath)}/${row.file}` }));
 /** The part of the area that no file of this table may stand for: the boat, which moves (the escape's one made file is drawn for it, ./boat.test.ts). */
 const moving = [partOf(UNIT, thingOf(sources, UNIT, 'boat').name)];
+/** What lies in the boat and moves with it (a piece of the boat's part: its thwart and its coil of rope, ./boat.test.ts holds it): no still thing. */
+const lying = table.parts.filter((row) => moving.includes(row.part) && row.piece !== undefined);
+/** The still things of the table: every row but those. A row that is the boat itself (its part with no piece) stays among them, and is found as a fault. */
+const things = table.parts.filter((row) => !lying.includes(row)).map((row) => ({ part: row.part, file: `${modelsFolder(tablePath)}/${row.file}` }));
 /** The unit's ways of steps: no things of the layout; a file of the table stands for one as boards under its footing. */
 const ways = ownParts(sources, UNIT);
 
@@ -108,8 +111,8 @@ describe('the landing\'s first built pass', () => {
     const unknown = (names: string[]): string[] => names.filter((name) => !sheets.includes(name) && !bare.includes(name) && !surfaces.includes(name));
     expect(unknown([...sheets, ...bare, ...surfaces, 'a material of no table'])).toEqual(['a material of no table']);
     expect(table.parts.flatMap((row) => row.materials).some((name) => !sheets.includes(name) && !bare.includes(name))).toBe(true);
-    things.forEach((thing, i) => {
-      const row = table.parts[i];
+    // Every file of the table, what lies in the boat with the still things.
+    table.parts.map((row) => ({ row, thing: { part: row.part, file: `${modelsFolder(tablePath)}/${row.file}` } })).forEach(({ row, thing }) => {
       expect(thing.file).toMatch(/^public\/([A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.glb$/);
       const path = resolve(ROOT, thing.file);
       expect(existsSync(path), thing.file).toBe(true);

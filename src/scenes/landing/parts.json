@@ -82,6 +82,8 @@
           "public/models/escape/made/flat-boat-waiting.glb",
           "public/models/escape/made/models.json",
           "src/scenes/escape/made.ts",
+          "public/models/boardwalk/landing-flat-boat.dressing.glb",
+          "public/models/boardwalk/landing.models.json",
           "src/scenes/landing/draw.ts"
         ],
         "script": {

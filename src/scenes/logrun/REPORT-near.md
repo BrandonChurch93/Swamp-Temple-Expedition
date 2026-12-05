@@ -2,6 +2,15 @@
 
 Written Dec 4, 2026, 3:55 PM MT (clock). It lies beside `REPORT-far.md` by the lead's note n2510, point 1. Nothing here is called finished: it is a first pass, shown rough.
 
+## agent/scenes-near-logrun: the rope's turns (n2610 point 6), take 7
+
+Written Dec 4, 2026, 8:38 PM MT (clock). A pass, shown rough; nothing here is called finished.
+
+MEASURED
+- Take 7 (bake `0f339b71`): the turns round each log are thinner (`lashThin` 0.55, before 0.8), closer (`lashPitch` 0.75, before 1.3), stray less (`lashStray` 0.4, before 0.7) and are read deep by the look (`lashDeep` 0.7: the turns, the knot and the tail; not the two ropes up to the roof). Three `.log.glb` files made again; the three `.ropes.glb` files are the same bytes as take 6's. 38,304 triangles, 2,742,208 bytes in the table.
+- The pair `out/work/near/mail/logrun-test-S06-and-logs-take-7-film.jpg` (`logrun.test`, tick 135): seen, gaps and what is mended next stand in `src/scenes/REPORT-near.md`, the newest section.
+- The four have NOT run on this commit.
+
 ## agent/scenes-near-logrun: the logs darker, the spikes stout and dark (n2590 point 2a), takes 5 and 6
 
 Written Dec 4, 2026, 6:39 PM MT (clock). A pass, shown rough; nothing here is called finished.
