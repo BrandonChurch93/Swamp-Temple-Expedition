@@ -1402,6 +1402,14 @@ def way_vines(s, part, rng):
     def held(p, r):
         q = p - c; lim = lambda v, half: max(-max(half - r, 0.0), min(max(half - r, 0.0), v))
         return c + ax * lim(q.dot(ax), w / 2) + az * lim(q.dot(az), d / 2) + up * q.y
+    def eased(p, r):
+        # Take 85 (the two pairs of take 84: where a stem that bows aside over the solid's top comes down to that top it is drawn into the solid at once, a sharp
+        # bend): over the top it is drawn in little by little, from holdEaseM over the top down to the top; at and under the top it is held as before.
+        if p.y <= top: return held(p, r)
+        e = V.get('holdEaseM', 0.0)
+        return p.lerp(held(p, r), (lambda v: v * v * (3 - 2 * v))(1 - (p.y - top) / e)) if e and p.y < top + e else p
+    # The stems' own skin over the curtain's (take 85: read deeper by the look along their whole length, so darker; the colour itself is the look's).
+    stem_skin = {'skinOf': V['stemSkin']} if V.get('stemSkin') else {}
     # Take 80 (the pair of take 78 beside S04: a straight, even row that begins at a level top in mid air, light between its stems) and the lead's note n2690
     # (Dec 4, 2026, 9:38 PM MT, points 1 to 3: the stems may rise over the top of the layout's solid; they hang from something, drawn only; curves and uneven spacing):
     # a LIMB of the tree the shapes name reaches from its trunk out over the way, over the frame of the unit's test view; the heavy stems come down from it in curves,
@@ -1445,8 +1453,8 @@ def way_vines(s, part, rng):
         for j in range(n + 1):
             t = j / n; rr = r0 * (1 - (1 - Sw['tipOfBase']) * t); env = math.sin(math.pi * t)
             p = c + ax * (xs + (xe - xs) * smooth(t) + math.sin(math.pi * t ** Sw.get('bowAt', 1.0)) * bow + env * Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3)) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
-            pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
+            pts.append(eased(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
+        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
         lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1; ups.append((key, pts, rad))
     Sg = V.get('swags') if Li else None
     for i in range(Sg['count'] if Sg else 0):
@@ -1457,8 +1465,8 @@ def way_vines(s, part, rng):
         for j in range(n + 1):
             t = j / n; p = A.lerp(B, t); env = 4 * t * (1 - t)
             p = p + az * ((zb - (p - c).dot(az)) * env) + ax * (Sg['wanderM'] * env * nz(k, t * Sg['bends'], 0.3)); p.y = A.y + (B.y - A.y) * t - sag * env
-            pts.append(held(p, r0 + V['skinM']) if p.y <= top else p); rad.append(r0)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0}, None)
+            pts.append(eased(p, r0 + V['skinM'])); rad.append(r0)
+        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **stem_skin}, None)
         lines.append(dense(pts, rad)); made['swag'] = made.get('swag', 0) + 1; ups.append((key, pts, rad))
     if Li: lines.append(limb)
     for cls in V['classes']:
@@ -1477,8 +1485,8 @@ def way_vines(s, part, rng):
             for j in range(n + 1):
                 t = j / n; rr = r0 * (1 - (1 - cls['tipOfBase']) * t); env = min(1.0, 3 * t) if hung else 1.0
                 p = c + ax * (x + env * (lean * t + cls['wanderM'] * nz(k, t * cls['bends'], 0.3))) + az * (z0 + env * V['depthWanderM'] * nz(1.9, t * cls['bends'], k)); p.y = y0 - (y0 - (top - h)) * t
-                pts.append(held(p, rr * (1 + 2 * twin) + V['skinM']) if p.y <= top else p); rad.append(rr)
-            woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM'])}, None)
+                pts.append(eased(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
+            woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
             made[cls['name']] = made.get(cls['name'], 0) + 1
     Lv = V.get('leaves') if Li else None
     if Lv:
