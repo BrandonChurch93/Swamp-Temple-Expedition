@@ -1187,6 +1187,13 @@ The eleventh four ran on `b853f12c` alone on the machine's scratch tree from 6:4
 - `heart.test` beside S12 (`heart-orchids-take2-in-place-left-beside-S12-right.png`): a close cluster of pink blossoms stands left of the altar at the tree's foot, with single plants right of it and by the roots; they read as flowers from here. The three largest gaps, in one line: the blossoms are one flat pink with no darker throat and no light on them (the colour and the light are the look's); their strap leaves hardly show under them; the cluster stands on bare paving, where S12 has it among ferns and roots.
 - Head: `374a89ed` holds both takes; its four is to run on the pushed head.
 
+## The four on `7f34da38`: green; where this round stands at its limit (n3010, point 1; Dec 5, 2026, 10:44 AM MT)
+
+- MEASURED, the four alone on the machine on a scratch tree: `7f34da38` (the torrents' take 5 and the orchids' take 2 over `57f7aac6`), 10:11:20 to 10:43:17 AM MT, build 0, tsc 0, 207 test files, 2243 passed, 1 expected fail, 2 skipped, determinism PASS. Named to `tools_builder` with its branch at 10:44 AM MT.
+- Green by this builder's four in this round: `be89eb4c`, `f5bc8351`, `8737ad20`, `57f7aac6`, `7f34da38`. Red: none. Not judged: `b853f12c` (a worker ended; held by `f5bc8351`).
+- Open, as its builder sees it: the gate's stout pale roots (the near's script; the colour is the look's); the gate's front stone near black under its row at `gate.test` (told to `look_builder`, data); the lower corners of the round door's opening (the lead's ruling, n3010, point 5; nothing handed in); the pier from the walker's eyes dark against a dark wall, and S12's rough block on its top not built; the torrents whole bodies with an even grain and drops like small diamonds, no churn over the floor; the orchids' blossoms one flat pink.
+- Not changed in this round's last hours and not taken up: the flooded room's back wall (stopped, n2930), the canopy's file (n3000), every file under `references/`, `world/`, `sound/`, `kit/`, `config/`, `src/world/` and `src/scenes/logrun/`.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
