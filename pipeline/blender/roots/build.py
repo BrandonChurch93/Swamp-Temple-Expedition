@@ -1052,6 +1052,7 @@ def build_tree(T, seed_of='tree'):
             a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
             cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']                                                      # 1 in a furrow, 0 on a rib
             q = Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed)); r = R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(q))
+            if T.get('barkRibs') and not TIER.get('treeNoBark'): r *= 1 - T['barkCut01'] * (0.5 + 0.5 * math.cos(T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3)))))   # the bark's own furrows, finer, between the ribs
             p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
             moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM']))))))
             V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2]))
@@ -1077,6 +1078,58 @@ def build_tree(T, seed_of='tree'):
                 pts.append([lerp(lo[0] + r, hi[0] - r, u), lo[1] + r + (hi[1] - lo[1] - 2 * r) * lift * hump, zc + (half - r0) * math.sin(ph + 2 * math.pi * K['weaves'] * u) * (1 if n else 0)]); radii.append(min(r, half))
             tube(sh, pts, radii, max(6, round(K['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False)
         facts['lying'] = facts.get('lying', 0) + len(K['strands'])
+    if 'roots' in T: facts['roots'] = tree_roots(T, T['roots'], seed_of, solids, mat, (cx, cz), f_lo, f_hi, t_foot, H, Rf, Rt, seed, turn0)
+    return facts
+
+def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, seed, turn0):
+    """Roots of a standing tree that run down its trunk's skin, over its flare and out over the ground, as dressing (the lead's note n2590, point 4a: the flared
+    foot with its roots over the altar). Each starts on the trunk at a height, clings to the skin on its way down (the rings' own numbers, without the bark's fine
+    furrows), wanders round it, and where it meets the ground or a thing the shapes name (`over`) it runs outward over that, draped down its edge. No root enters
+    the box of a thing the shapes say to keep clear of (`clearOf`: what the hands cut and take), none comes nearer to the walker's way than offWayM, none
+    leaves the round floor (`within`) or enters a thing that stands on it. No solid of the layout, no state, no cut, no stop of the body. The same roots in every set."""
+    cx, cz = mid; smooth = lambda v: v * v * (3 - 2 * v); floor = f_lo[1]
+    def skin(a, y):
+        if y < f_hi[1] - 1e-9:
+            s = max(0.0, (y - f_lo[1]) / (f_hi[1] - f_lo[1])); R = lerp(Rf, Rt, 1 - (1 - s) ** T['flarePower']); A = lerp(T['skirtCut01'], T['flareCut01'], s / T['deepestAt01']) if s < T['deepestAt01'] else lerp(T['flareCut01'], T['trunkCut01'], (s - T['deepestAt01']) / (1 - T['deepestAt01']))
+        else:
+            h = y - t_foot; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
+        w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2))); cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']
+        return R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed))))
+    part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, mat); DRESSING.append({'part': part, 'name': K['name'], 'at': T['trunk'], 'clearOf': K['clearOf']})
+    rr = rng_for(seed_of + ':roots'); raised = [box_of(solids[n]) for n in K['over']]; clear = [box_of(solids[n]) for n in K['clearOf']]; way = [p['p'] for p in AREA['path']]; pav = solids[K['within']]
+    stops = [(s['centre'][0], s['centre'][2], math.hypot(s['size'][0], s['size'][2]) / 2) for s in AREA['solids'] if s['kind'] in K['stopAtKinds']]
+    def ground(x, z, r):
+        h = floor
+        for lo, hi in raised:
+            d = math.hypot(max(lo[0] - x, 0.0, x - hi[0]), max(lo[2] - z, 0.0, z - hi[2])); h = max(h, floor + (hi[1] - floor) * max(0.0, 1 - max(0.0, d - r) / K['drapeM']))
+        return h
+    def near_way(x, z, r):
+        for a, b in zip(way, way[1:]):
+            L2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / L2))
+            if math.hypot(x - (a[0] + t * (b[0] - a[0])), z - (a[2] + t * (b[2] - a[2]))) < K['offWayM'] + r: return True
+        return False
+    in_clear = lambda p, r: any(all(lo[i] - r - K['clearM'] < p[i] < hi[i] + r + K['clearM'] for i in range(3)) for lo, hi in clear)
+    facts = {'thick': 0, 'thin': 0, 'tried': 0, 'longestM': 0.0}; every = TIER.get('treeRootEveryPoint', 1)
+    for kind in ('thick', 'thin'):
+        G = K[kind]
+        while facts[kind] < G['count'] and facts['tried'] < K['tries']:
+            facts['tried'] += 1; a0 = rr.uniform(0, 2 * math.pi); y0 = floor + rr.uniform(*G['fromM']); r0 = rr.uniform(*G['radiusM']); drift = rr.uniform(-K['driftRadPerM'], K['driftRadPerM']); sv = rr.uniform(0, 1000); lg = rr.uniform(*G['groundM'])
+            pts, radii = [], []; y = y0
+            while True:                                                                                         # down the skin
+                a = a0 + drift * (y0 - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 3.3))); r = r0 * lerp(G['top01'], 1.0, min(1.0, (y0 - y) / (y0 - floor)))
+                d = skin(a, y) + r * K['proud01']; x = cx + math.cos(a) * d; z = cz + math.sin(a) * d
+                if y <= ground(x, z, r) + r * K['sunk01']: break
+                pts.append([x, y, z]); radii.append(r); y -= K['stepM']
+            run = 0.0
+            while run < lg:                                                                                     # outward over the ground and what lies on it
+                r = r0 * lerp(1.0, G['tip01'], run / lg); phi = a + K['turnRad'] * noise.noise(Vector((sv + 5.5, run / K['turnScaleM'], 1.7)))
+                x += math.cos(phi) * K['stepM']; z += math.sin(phi) * K['stepM']; run += K['stepM']
+                if near_way(x, z, r) or math.hypot(x - pav['centre'][0], z - pav['centre'][2]) > pav['size'][0] / 2 - K['insideM'] or any(math.hypot(x - sx, z - sz) < sr + r for sx, sz, sr in stops): break
+                pts.append([x, ground(x, z, r) + r * K['sunk01'], z]); radii.append(r)
+            if len(pts) < K['leastPoints'] or any(in_clear(p, r) for p, r in zip(pts, radii)): continue
+            if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
+            tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False); facts[kind] += 1
+            facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
     return facts
 
 def build_vault_roots():

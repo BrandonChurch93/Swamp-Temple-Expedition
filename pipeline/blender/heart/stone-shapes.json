@@ -451,8 +451,10 @@
    "cellM": 0.8,
    "ringCellM": 0.05,
    "cushionSides": 3,
-   "treeSides01": 0.5,
-   "treeEveryRing": 2
+   "treeSides01": 0.25,
+   "treeEveryRing": 2,
+   "treeNoBark": true,
+   "treeRootEveryPoint": 3
   },
   "film": {
    "cellM": 0.3,
@@ -465,15 +467,15 @@
   "material": "Bark of the heart tree",
   "flare": "Giant tree of the heart, root flare",
   "trunk": "Giant tree of the heart, trunk",
-  "sides": 56,
+  "sides": 112,
   "ribs": 9,
-  "furrowPower": 1.6,
+  "furrowPower": 2.2,
   "skirtCut01": 0.1,
-  "flareCut01": 0.42,
+  "flareCut01": 0.5,
   "deepestAt01": 0.45,
-  "trunkCut01": 0.14,
-  "highCut01": 0.06,
-  "ribsFadeOverM": 6.0,
+  "trunkCut01": 0.3,
+  "highCut01": 0.17,
+  "ribsFadeOverM": 9.0,
   "twistPerM": 0.22,
   "wander": 0.5,
   "wanderScaleM": 1.6,
@@ -481,7 +483,7 @@
   "above01": 0.8,
   "thinsOverM": 2.2,
   "top01": 0.85,
-  "bump01": 0.045,
+  "bump01": 0.07,
   "bumpScaleM": 0.35,
   "flareStepM": 0.075,
   "trunkStepM": 0.3,
@@ -519,6 +521,79 @@
     "sides": 12
    }
   },
-  "lyingNote": "A root of the tree that lies along a box of the layout, under the box's own name (the thick root across the altar front, a white stand-in till now): strands side by side along the box, each [its radius as a share of half the box's depth, how high of the box's height it climbs]; the first runs straight along the box's middle, the others weave beside it `weaves` times; all rise in one hump between humpFrom01 and humpTo01 of the length, and thin to end01 at the two ends. The build's own starting numbers, by eye beside S12; nothing here is judged."
+  "lyingNote": "A root of the tree that lies along a box of the layout, under the box's own name (the thick root across the altar front, a white stand-in till now): strands side by side along the box, each [its radius as a share of half the box's depth, how high of the box's height it climbs]; the first runs straight along the box's middle, the others weave beside it `weaves` times; all rise in one hump between humpFrom01 and humpTo01 of the length, and thin to end01 at the two ends. The build's own starting numbers, by eye beside S12; nothing here is judged.",
+  "barkRibs": 26,
+  "barkCut01": 0.07,
+  "barkWander": 2.5,
+  "barkScaleM": 0.5,
+  "take2Note": "Take 2 (this builder's gap 1 of the tree's take 1 beside S12: the trunk reads as a smooth, even post where the picture's is deeply furrowed): the ribs cut deeper (trunkCut01 0.3 from 0.14, highCut01 0.17 from 0.06, flareCut01 0.5 from 0.42, fading over 9 m from 6, furrowPower 2.2 from 1.6), the bumps stronger (bump01 0.07 from 0.045), and the bark has furrows of its own between the ribs (barkRibs round the trunk, each barkCut01 of the radius deep, wandering by barkWander over barkScaleM); sides 112 from 56 so that they show. A smaller set leaves the bark's furrows out (tiers, treeNoBark).",
+  "roots": {
+   "note": "Roots of the tree down its trunk, over its flare, over the altar and out over the paving, as dressing (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a: the flared foot with its roots over the altar). No thing of the layout. thick and thin: how many, from what height over the paving each starts (fromM), how thick at its foot (radiusM), how thin at its start (top01) and at its tip (tip01) as shares of that, how far it runs over the ground (groundM), its sides. over: the things a root rides over, draped down their edges over drapeM. clearOf: the things no root enters (what the hands cut and take), by clearM. offWayM: how near a root's middle may come to the walker's way of the layout. within, insideM: the round floor no root leaves, and how far inside its rim it ends. stopAtKinds: the kinds of standing things a root ends at. proud01, sunk01: how far of its own radius a root's middle stands off the skin, and over the ground. driftRadPerM, swayRad, swayScaleM: how a root winds round the trunk on its way down. turnRad, turnScaleM: how it turns on the ground. The build's own starting numbers, by eye beside S12; metres. Nothing here is judged.",
+   "name": "Roots of the tree down its trunk and over the altar",
+   "over": [
+    "Altar under the tree",
+    "Thick root across the altar front",
+    "Stepping slabs in front of the altar"
+   ],
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "within": "Chamber paving",
+   "insideM": 0.9,
+   "stopAtKinds": [
+    "pillar",
+    "rock"
+   ],
+   "offWayM": 0.45,
+   "clearM": 0.03,
+   "drapeM": 0.1,
+   "proud01": 0.3,
+   "sunk01": 0.55,
+   "stepM": 0.1,
+   "driftRadPerM": 0.14,
+   "swayRad": 0.22,
+   "swayScaleM": 0.9,
+   "turnRad": 0.7,
+   "turnScaleM": 0.6,
+   "tries": 800,
+   "leastPoints": 6,
+   "thick": {
+    "count": 20,
+    "fromM": [
+     1.6,
+     6.0
+    ],
+    "radiusM": [
+     0.05,
+     0.11
+    ],
+    "top01": 0.4,
+    "tip01": 0.3,
+    "groundM": [
+     0.5,
+     2.2
+    ],
+    "sides": 8
+   },
+   "thin": {
+    "count": 30,
+    "fromM": [
+     0.8,
+     5.0
+    ],
+    "radiusM": [
+     0.015,
+     0.035
+    ],
+    "top01": 0.5,
+    "tip01": 0.3,
+    "groundM": [
+     0.2,
+     1.2
+    ],
+    "sides": 5
+   }
+  }
  }
 }
