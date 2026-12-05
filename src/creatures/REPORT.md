@@ -1,6 +1,38 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:57 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:57 PM MT: the spider's coat as the look draws it, measured in a scratch tree (note n2640, point 3)
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (its four in the entry below). This entry is a text commit over it; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…` (19,325,664 bytes).
+
+### What was drawn
+
+- A scratch tree, never pushed: `agent/creatures` `1a165b3b` with `look_builder`'s green head `19959f9d` merged (it holds its commit `cf01a961`, the drawer's reading of `_COAT`; not on main). `npx tsc --noEmit -p .` exit 0, `npm run build` exit 0 there. The fight's take of `tests/creatures/world.test.ts` (preset `setback.roots.cutWebs`), ticks 512 and 570, film tier, 1280x720, by `src/creatures/show.mjs`.
+- MEASURED, the coat alone: the same tree, the same tick 512, once as built and once with the name `_COAT` hidden from the drawer in the built copy of the file under `dist/` (no tracked file changed; the built copy was put back and compared equal). With against without: 61,813 of 921,600 points move, by 5.03 of 765 in the mean, the largest 77; 1,261 points move by more than 24. The mean colour of the moved points is [62, 37, 21] with and [65, 39, 22] without.
+- MEASURED, the mask in `public/models/spider/spider.glb`: `_COAT` is over 0 on 5,441 of 10,239 points, their mean 0.794, 4,989 over 0.5. The mask is not what holds the coat back.
+- STATED from a read of `src/world/surfaces.ts` in that tree (`coatSheen`, `coatLines`): the look's coat is a brighter edge where the skin turns from the eye and a softer light; it draws no strands.
+- A first compare, the scratch tree's still against a still of the same tick from `agent/creatures` alone, was no measure of the coat: 920,796 of 921,600 points differ, since the look's head changes the whole frame. It is named here so that nobody rests on it.
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked
+
+- `spider-coat-drawn-by-the-look-take-1-in-the-fight-tick-512-film-beside-T-E.jpg` and `…-beside-S08.jpg`. Seen: the spider rears low in the frame's middle in the stone hall, its fore legs raised wide, a smooth orange-brown fore body with two fangs, sparse hard hairs along the legs. Differs: T-E and S08 have a dark brown animal thick with fur, thick legs, and in S08 a lit rim of hair against the light; built it is smooth, orange and thin-legged, and no fur is seen. Next: the measure went to `look_builder` at 8:56 PM MT; the legs' numbers wait for the lead's word.
+- `spider-coat-take-1-without-beside-with-in-the-fight-tick-512-film.jpg` (left without, right with). Seen: to my eye the two halves are one picture. Differs: against T-E both lack the fur. Next: as above; the skin's own hard hairs stay few (note n2155).
+
+### The three largest gaps (STATED)
+
+1. The spider: the coat as drawn changes the picture by 5 of 765 in the mean and shows no fur; its legs are thin kinked stilts where T-E has thick arches (the trial 3.0 / 0.9 / 0.85 lies on the bake branch `15c095b6`, off the rig until the lead rules).
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### A correction of the entry below
+
+- The entry of 8:45 PM MT says "What it costs, MEASURED alone: `whole-take.test.ts` 418.9 s in this head's four". That time was read inside the four's whole run, beside the other files, not alone. Run by itself beside the broken copy before the commit it took 384.6 s.
+
+### Slip 91
+
+- After a memory cut at about 8:52 PM MT my first step was a wait on the status file of a still's run and a small read of two stills by code (a measure and an unmarked crop), before I had read my brief again. No commit, push, mail or edit of a tree was in it. The reread followed at once (8:53 PM MT).
 
 ## 8:45 PM MT: the alligator of the landing drawn higher at its rest; the take's sum held with the number and with 0; the pairs (notes n2610, point 3, and n2620, point 1)
 
