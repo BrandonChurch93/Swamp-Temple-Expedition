@@ -16,7 +16,7 @@ import { Random } from '../core/random.ts';
 import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
 import type { Shaft } from './inside.ts';
-import type { LookNumbers, Triple } from './look.ts';
+import { lanternTimesAt, type LookNumbers, type Triple } from './look.ts';
 
 /** A box of the layout: an area's bounds. */
 export interface AirBox { min: Triple; max: Triple }
@@ -224,12 +224,13 @@ void main() {
 
 /**
  * What the flame of the carried light gives the mist of a room to send on: its colour, times its strength inside
- * (the look file's `inside.lanternTimes`), times the share the air near a flame turns toward the eyes
+ * (the look file's `inside.lanternTimes`, or the room's own number of `inside.lanternTimesByArea` where the room
+ * whose mist it is, `areaId`, has a row), times the share the air near a flame turns toward the eyes
  * (`lightGroups.lantern.fogScatter`, the fog's own number). Nothing where no light is carried.
  */
-export function lampGlowOf(look: LookNumbers, carried: boolean): Triple {
+export function lampGlowOf(look: LookNumbers, carried: boolean, areaId: string | null = null): Triple {
   const l = look.lantern;
-  const k = carried ? l.strength * look.inside.lanternTimes * l.fogScatter : 0;
+  const k = carried ? l.strength * lanternTimesAt(look, areaId) * l.fogScatter : 0;
   return [l.colour[0] * k, l.colour[1] * k, l.colour[2] * k];
 }
 
@@ -454,7 +455,7 @@ export class InsideAir {
     u.uDither.value = ctx.sample.dither;
     u.uTime.value = ctx.time ?? 0;
     if (this.lampAt) u.uLampPos.value.set(...this.lampAt);
-    u.uLampColor.value.set(...lampGlowOf(this.facts.look, this.lampAt !== null));
+    u.uLampColor.value.set(...lampGlowOf(this.facts.look, this.lampAt !== null, id));
     return this.room(id, box).pass;
   }
 }

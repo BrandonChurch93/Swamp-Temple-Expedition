@@ -4,6 +4,34 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 3:51:54 AM MT, Dec 5, 2026 (the clock): the round of the note n2930: the fallen heads' pale stone, the carried light by room
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 5:40 AM MT, Dec 5 (n2930).
+
+### The head before this part
+
+- MEASURED: `2535bb079e7df7444aeb95ea04ef3a2ca0064e2e`, its four alone, 2:31:52 to 3:02:44 AM MT, Dec 5: tsc 0; build 0; determinism PASS with the take hash 03a35478...dd81; "Test Files  201 passed (201)"; "Tests  2196 passed | 1 expected fail | 2 skipped (2199)"; "Duration  1793.12s".
+
+### The causeway's two fallen heads beside S04 (n2930, point 5)
+
+- New row `surfaces.byName.fallen-causeway-head-stone-pale-with-lichen`: the standing heads' row with the colour [0.34, 0.315, 0.27] (theirs [0.085, 0.105, 0.11]), the dark colour [0.1, 0.094, 0.083] and `moss01` 0.25 (theirs 0.8). A row by a material's name, as the others: no new kind of key.
+- STATED, a thing for the lead to rule: a row is worn by the name of a file's material. The two heads' files (`agent/hero`) name `causeway-head-stone-pitted-with-lichen`, the standing heads' stone. Until their files name the new row (hero_second_builder's files; I send it no mail), or a key binds a row to a thing of the layout by its name, the row is worn by nothing on `main`.
+- MEASURED on a scratch tree never pushed (batch 37 with `agent/hero` 0e4b8862, which holds 9e4f0a6d, and my head; the material of the two heads' files renamed there, with its height sheet's line in the unit's table), `causeway.test`, in the part of the frame the right head's box of `world/layout.json` is thrown to over the water line by S04's camera (a box, not the head's outline: it holds some water and a standing head), mean of 255 and mean colour: as it stood 42.6, 45/46/38; with the row, rough tier 59.1, 65/62/50; film tier 61.4, 68/65/52; S04 there 65.2, 74/68/54. The left head's box holds sunlit roots of the near plinth: 77.0 before, 87.5 rough, 84.4 film; S04 53.0: left out, as hero_second_builder left it out.
+- Seen, rough and film, beside S04: the two fallen heads lie pale warm grey before the dark standing heads and the dark water, the eyes, the nose and the mouth told by soft shade; before, they were dark lumps on dark.
+- One case in `tests/world/surfaces.test.ts`. Broken copies, each fails (seven): no row; the standing heads' colour; a pale cool grey; blue over red; the standing heads' moss; hollows as pale as the stone; a colour over a half.
+- Three largest gaps beside S04: the whole place is dark stone under a green roof of leaves with dark water, where S04 is a bright golden mist with the sun behind the temple's tree and pale water that mirrors it, so its heads stand soft and pale in haze; the fallen heads are small and low in our frame (the layout's boxes rise 0.6 m over the water) where S04's rise about twice as high; our near plinths and steps fill the lower frame where S04 has open water falling over the steps.
+- What I would mend next there: the air by place for the eyes at S04's camera (it stands in the crossing's box, 2.8 m from the causeway's: a row of `fog.byArea` and `sky.byArea` for the area 2a moves S03 with it, so it wants a pair and a word first).
+
+### The carried light by room (n2930, point 3)
+
+- New key, named by the lead: `inside.lanternTimesByArea.<id>`, a row `{ times }` by an area's id. Where the flame stands in a room with a row, the carried light burns its own strength times the row's number in place of `inside.lanternTimes`; the glow in that room's mist goes by the same number. A room with no row: `inside.lanternTimes`, as before. An id the layout does not carry and a number under 0 are loud failures.
+- MEASURED: with an empty table `sideroom.test` (rough, scratch tree) draws the same bytes as before the key stood (sha256 1d05cb51c772...).
+- The side room's row, `7a`: 0.5. MEASURED at `sideroom.test`, rough tier, mean of 255 of the top third and the middle third: with no row 72.6 and 65.5; 0.5: 56.3 and 45.7; 0.3: 52.4 and 40.9; S11: 60.4 and 57.0.
+- Seen at 0.5 beside S11: the cell is dark, the cold beam lies on the back wall and the skeleton, the near walls stand dim and warm.
+- STATED: the number steps at the room's wall (the flame's area); it is no function of the way through the door. An ease by place would want a length, a key not named.
+- Tests: one case in `tests/world/index.test.ts`, lines in `tests/world/air.test.ts`. Broken copies, each fails (eleven): the table never read; the light takes no room; the hook hands none; a row holds outside too; the glow takes no room; the pass hands none; a room nobody built passes; a number under 0 passes; no row for the side room; the side room as bright as the rest; the side room out.
+- Three largest gaps beside S11: the walls are smooth tan blocks where S11 has dark grey-green mossed blocks and a rust-orange near wall lit by the lantern on the floor; the beam has no shaft in the air and no soft edge; the journal and the things round it are not lit warm from the lantern that stands beside them in S11.
+
 ## Written at 1:55:08 AM MT, Dec 5, 2026 (the clock): the water that stands in a room, the flooded room's beam, the rings' bronze
 
 This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 3:04 AM MT, Dec 5 (n2920).

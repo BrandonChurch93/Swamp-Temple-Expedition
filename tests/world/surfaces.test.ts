@@ -433,6 +433,34 @@ describe('a surface of the look', () => {
     expect(ring.through01).toBe(0);
   });
 
+  it('has a row for the stone of the causeway\'s two fallen heads: pale warm grey with little moss, where the standing heads\' stone is dark and mossed (the lead\'s note n2930, point 5, beside S04)', () => {
+    const fallen = look.surfaces.byName['fallen-causeway-head-stone-pale-with-lichen'];
+    const standing = look.surfaces.byName['causeway-head-stone-pitted-with-lichen'];
+    expect(names).toContain('fallen-causeway-head-stone-pale-with-lichen');
+    expect(surfaceMaterial('fallen-causeway-head-stone-pale-with-lichen', look, facts, 'attribute').name).toBe('fallen-causeway-head-stone-pale-with-lichen');
+    expect(fallen).not.toBe(standing);
+    // Pale: each share over twice the standing heads', the three together over three times, and still a stone's, under a half.
+    const sum = (t: readonly number[]) => t[0] + t[1] + t[2];
+    expect(sum(fallen.colour)).toBeGreaterThan(3 * sum(standing.colour));
+    for (let i = 0; i < 3; i += 1) {
+      expect(fallen.colour[i]).toBeGreaterThan(2 * standing.colour[i]);
+      expect(fallen.colour[i]).toBeLessThan(0.5);
+      expect(fallen.darkColour[i]).toBeLessThan(fallen.colour[i] / 2);
+      expect(fallen.darkColour[i]).toBeGreaterThan(standing.darkColour[i]);
+    }
+    // Warm: red over green over blue, where the standing heads' stone is cool.
+    expect(fallen.colour[0]).toBeGreaterThan(fallen.colour[1]);
+    expect(fallen.colour[1]).toBeGreaterThan(fallen.colour[2]);
+    expect(standing.colour[2]).toBeGreaterThan(standing.colour[0]);
+    // Little moss: under half of the standing heads', and not none. The lichen and the stone's own grain stay.
+    expect(fallen.moss01).toBeLessThan(standing.moss01 / 2);
+    expect(fallen.moss01).toBeGreaterThan(0);
+    expect(fallen.lichen01).toBe(standing.lichen01);
+    expect(fallen.grainM).toEqual(standing.grainM);
+    expect(fallen.reliefM).toBe(standing.reliefM);
+    expect(fallen.glow).toBe(0);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];

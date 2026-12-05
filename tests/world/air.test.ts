@@ -235,6 +235,13 @@ describe('the mist\'s pass', () => {
     expect(l.strength * n.lanternTimes * l.fogScatter).toBeGreaterThan(0);
     for (let k = 0; k < 3; k += 1) expect(u.uLampColor.value.toArray()[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimes * l.fogScatter, 12);
     expect(u.uLamp.value.toArray()).toEqual([l.nearM, l.reachM]);
+    // In the mist of a room that has a number of its own (inside.lanternTimesByArea) the glow goes by that number.
+    const dim = Object.keys(n.lanternTimesByArea)[0];
+    expect(dim).toBeDefined();
+    expect(dim).not.toBe(room.id);
+    expect(n.lanternTimesByArea[dim]).not.toBe(n.lanternTimes);
+    const dimmed = air.passOf(dim, room.bounds, ctx).uniforms.uLampColor.value.toArray();
+    for (let k = 0; k < 3; k += 1) expect(dimmed[k]).toBeCloseTo(l.colour[k] * l.strength * n.lanternTimesByArea[dim] * l.fogScatter, 12);
     // It is put down again: the glow goes.
     air.setLantern(null);
     expect(air.passOf(room.id, room.bounds, ctx).uniforms.uLampColor.value.toArray()).toEqual([0, 0, 0]);
