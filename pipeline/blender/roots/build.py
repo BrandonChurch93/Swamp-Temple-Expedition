@@ -1139,7 +1139,11 @@ def build_tree(T, seed_of='tree'):
             a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
             cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']                                                      # 1 in a furrow, 0 on a rib
             q = Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed)); r = R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(q))
-            bark = (0.5 + 0.5 * math.cos(T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3))))) ** T.get('barkPower', 1.0) if T.get('barkRibs') else 0.0   # 1 in a furrow of the bark, 0 on a plate
+            ph = T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3))) if T.get('barkRibs') else 0.0
+            bark = (0.5 + 0.5 * math.cos(ph)) ** T.get('barkPower', 1.0) if T.get('barkRibs') else 0.0   # 1 in a furrow of the bark, 0 on a plate
+            if T.get('barkRibs') and T.get('barkBreakM'):                                                    # a plate of bark does not run whole up the trunk: a crack lies across it every so often, at its own heights
+                idx = math.floor(ph / (2 * math.pi)) % T['barkRibs']; ln = T['barkBreakM'] * (1 + 0.5 * noise.noise(Vector((idx * 2.11 + 0.25, 4.4, seed * 0.01))))
+                v = (y / ln + 7.0 * noise.noise(Vector((idx * 1.37 + 0.5, seed * 0.01 + 3.3, 9.1)))) % 1.0; bark = max(bark, T['barkBreak01'] * max(0.0, 1 - min(v, 1 - v) * ln / (T['barkBreakWideM'] / 2)))
             if T.get('barkRibs') and not TIER.get('treeNoBark'): r *= 1 - T['barkCut01'] * bark   # the bark's own furrows, finer, between the ribs
             p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
             if 'mossFullToM' in T:                                                                             # the moss as a cover that is whole low on the tree, broken into patches up the trunk and gone higher up
@@ -1162,7 +1166,7 @@ def build_tree(T, seed_of='tree'):
         sh.add(V, F, UV, C); return len(ys)
     def heights(lo, hi, step):
         m = max(2, round((hi - lo) / step)); ys = [lerp(lo, hi, i / m) for i in range(m + 1)]; keep = sorted(set(range(0, m + 1, every)) | {m}); return [ys[i] for i in keep]
-    if fl: facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
+    if fl: facts = {'sides': sides, 'flareRings': loft(f'{UNIT}.{slug(fl["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']), False), 'trunkRings': loft(f'{UNIT}.{slug(tr["name"])}', (heights(t_lo[1], t_lo[1] + T['trunkFineToM'], T['trunkFineStepM']) + heights(t_lo[1] + T['trunkFineToM'], t_hi[1], T['trunkStepM'])[1:]) if 'trunkFineToM' in T else heights(t_lo[1], t_hi[1], T['trunkStepM']), True)}
     else: facts = {'sides': sides, 'rings': loft(f'{UNIT}.{slug(tr["name"])}', heights(f_lo[1], f_hi[1], T['flareStepM']) + heights(f_hi[1], t_hi[1], T['trunkStepM'])[1:], True)}
     for name, K in T.get('lying', {}).items():                                                                  # a root of the tree that lies along its own box of the layout: strands side by side, humped where the shapes say
         s = solids[name]; lo, hi = box_of(s); sh = shape(f'{UNIT}.{slug(name)}', mat); rl = rng_for('tree:' + name); zc = s['centre'][2]; half = (hi[2] - lo[2]) / 2; L = hi[0] - lo[0]
