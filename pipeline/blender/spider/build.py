@@ -221,6 +221,9 @@ def hairs(sh, rows, row, across):
             # A guard hair: one in so many stands longer than the rest, where its tip then still stands over the floor.
             if chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m * H['guardTimes']).y > GROUND: long_m *= H['guardTimes']
             wide = H['wideRadii'] * radius
+            # No hair into the floor (legs.hair.underFloorM): one whose tip or root would stand lower than that under the floor at the stand is left out.
+            tip_at = foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m
+            if 'underFloorM' in H and min(tip_at.y, foot.y - wide / 2) < GROUND - H['underFloorM']: continue
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
             sh.tip = True
