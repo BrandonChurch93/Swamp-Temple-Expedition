@@ -664,6 +664,17 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-GROWTH4: the pair beside S05 is drawn when the four on `9e588165` has ended (no still is drawn while a four runs).
 - Nothing here is judged.
 
+## The heart: the pier's roots, take 3: round cords that part into strands (n2810, point 1; after the pair of takes 18 and 19 beside S12; Dec 5, 2026, 12:13 AM MT)
+
+- Why: in the pair of takes 18 and 19 beside S12 the roots on the pier at the near right stood as broad bands (up to 0.16 m across) that crossed in one large X and came over the pier's top in square knees. S12's are round cords: one comes nearly straight down the pier, parts into thinner strands that wind about each other in the lower half, and those run out over the paving; hair-thin roots hang beside it.
+- What changed, on the bake branch at `561436ff`: `build_clasp_roots` in `pipeline/blender/roots/build.py` reads two more keys, each optional: `roundTop` (a root comes over the top's edge in a round) and `strands` (a root of at least a given thickness parts, from a share of the height down, into two or three strands that leave it, wind about it, every second one standing farther off the stone so that they cross over each other, and each runs out over the floor; drawn from a seed of their own). The heart's shapes (`claspRoots`, `take3Note`): 6 roots (7 before), radius 0.014 to 0.06 m (0.03 to 0.08), turning 0.03 to 0.22 rad a metre (0.15 to 0.7), swaying less.
+- MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 12,048 triangles (8,928 before), 522,860 bytes (392,924), sha256 `c5b2ef00094bb46261e23c92deb027792c692af90290e78fa4068412084ef3ae`; the smaller set 2,248 (1,680), 124,696 bytes. 6 roots, 6 strands, 15 thin ends at the foot, the longest root 5.03 m. By code from the file: 8,016 points, none that is not a number; between x 2.475 and 4.593, y -1.022 and 2.291, z -48.681 and -45.501; 306 points lie inside the pier's box, the deepest 0.014 m (a root's inner side touching the stone), none deeper than 0.03 m. The heart's 40 other files keep their bytes in both sets; two bakes one after another gave the same bytes for all 41. The full set 349,878 triangles, the smaller 149,136. Rows 44, built 39; the row reads stand-in and names its file.
+- Check bakes with that script, MEASURED: with the old shapes the heart's 41 files came out with the same bytes as before (the new keys absent); the gate's 19 files and the hall's 54 keep their bytes in both sets.
+- No test changed and no key added. Local, MEASURED: the heart's tests with the words' and the parts' tests, 6 files, 71 passed; `tsc` 0.
+- This head has no four (the third four runs on `9e588165`).
+- PAIR-PENDING-PIER3: the pair beside S12 is drawn when the four on `9e588165` has ended.
+- Nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
