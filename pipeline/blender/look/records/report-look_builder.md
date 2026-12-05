@@ -1,8 +1,47 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2610
+# Report of look_builder: the rounds of the lead's notes n2480 to n2620
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 8:40:29 PM MT, Dec 4, 2026 (the clock): the round of the note n2620
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so.
+
+### The heads
+
+- MEASURED: `e729873178b249cb1be6a0ffefd257b22de520ac` was RED in the four, run alone from 7:47:37 to 8:16:53 PM MT: tsc 0; build 0; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81; "Test Files  1 failed | 198 passed (199)"; "Tests  1 failed | 2171 passed | 1 expected fail | 2 skipped (2175)". Mailed red at 8:18 PM MT. It is not offered. The last green head stays `19959f9d68486f09d7fff265de55caf02d09b9b6`.
+- MEASURED: pushed after it, the four not run on either when pushed: b24f7f1c (the mend of the red, the rows of n2620, the bark's first numbers; 8:35 PM MT) and the commit that holds this writing (the bark's numbers from trial K2, this report).
+
+### The red test, its cause and its mend
+
+- MEASURED: the one test is the drawer's, `tests/core/page.test.mjs`, "an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255": "start: 30,28,21 fills 4120 pixels of an eye and is no colour of the flat view: expected 2 to be less than or equal to 1". It holds each of an eye's four most frequent colours within 1 step of a colour that fills 16 pixels or more of the flat view, at the presets start and roots.
+- MEASURED by runs of that one test alone, the landing's row changed and put back each time (logs under out/work/, not committed): without `fog.byArea` and `sky.byArea` it is green; with the sky's row alone taken back it is red as before; `densityPerM` 0.07 with `skyScatter` 0.4 or 0.2: red; 0.07 with 0.1: green; 0.06 with 0.4: green, with a colour 2 off ten pixels under the fourth rank; 0.05 with 0.3: green, a colour 2 off at the seventh rank; 0.05 with 0.4: green, each of the eye's twelve most frequent colours within 1. Without my rows the same test already stands at 1 for two of the four colours.
+- MEASURED: an eye and the flat view are handed the same place, density and fog light (logged from the fog's pass in a scratch: the eyes stand 0.03 m left and right of the flat view's camera). A trial that changed the march only beyond 6 m from the eye left the counts of the eye's darks the same to the pixel: the eye's most frequent darks are things nearer than 6 m.
+- STATED, not proved: an eye's wider field shows near, dark water that the flat view's frame does not hold; thicker air at the landing lifts the flat view's farther darks and leaves the eye's near ones. No fault was found in `src/world`.
+- The mend: `fog.byArea` row "1" `densityPerM` 0.07 to 0.05, the file's own, logged in its note; `skyScatter` 0.4, the tint and `sky.byArea` stand. MEASURED after it: that one test alone is green on the tree. I changed no test and no file of `src/core/`.
+- What it costs, MEASURED at landing.test, rough tier, tick 600, on a scratch of b24f7f1c with agent/scenes-near-logrun 5c92b47a and agent/creatures 4fe48593, never pushed (take L5), grey of 255: the top third S01 141, no row 61, trial L4 (0.07) 111, now 103; the left trunks' part S01 117, no row 36, L4 86, now 79. SEEN (L4 | L5 | S01): nearly the same frame, the pale haze behind the dock a little thinner. Gaps beside S01: no gold from the sun in the mist (ours is grey-white); the water is dark green with yellow-green specks where S01's is black with bright ripples; the trunks are orange-red where S01's stand grey-brown in haze. Mend next: the sun's gold by place (bank, mirror and surroundings with it).
+- OPEN, named to the lead: the landing's mist as trial L4 drew it needs a density over the file's own, and that test of the drawer's stands 1 step from red at the landing without any row.
+
+### The rows of n2620
+
+- MEASURED: `surfaces.byName` holds `causeway-riser-stone` (point 3: the paving's dark numbers of 7:41 PM MT, roughness 0.7, lichen 0.1, moss 0.7) and `causeway-paving` and `mossy-kerb-stone` are pale again; no file wears the new name yet, so the flight is pale until hero_builder lays it (mailed 8:37 PM MT). NOT DRAWN.
+- MEASURED: `idol-stone-mottled-green` (point 4; the kit's name): colour [0.13,0.21,0.12], dark [0.028,0.055,0.04], mottling 0.04 m, roughness 0.55. STATED: set by the kit's words and hands_builder's measures; the picture of `world/inventory.json` is no key and was not opened. NOT DRAWN: no file wears it (mailed 8:37 PM MT).
+- MEASURED: `bark-of-the-heart-tree` (point 4): colour [0.2,0.11,0.06] to [0.27,0.245,0.21], sheetTint [0.7,0.42,0.26] to [0.62,0.58,0.52], moss01 0.6 to 0.7, mossMaskTimes 1 to 2, in two steps logged in the notes. Drawn at heart.test, rough tier, on a scratch of b24f7f1c with agent/scenes-far 87fb9451, never pushed (takes K0, K1, K2); a box of the trunk, mean of 255: before (35,21,10), now (30,27,16). SEEN (K0 | K2 | S12): the trunk was orange-red; now grey-brown with a green band of moss down its middle. Gaps beside S12: the trunk is far darker than S12's, which stands pale in the sun; the moss lies in an upright band, not over the lower half; the furrows show no pale ridges. Mend next: moss by height on the trunk; the crown's cut of the shaft so the sun reaches the trunk.
+- `dock-post-wood` stands since 1a0e7891.
+- Tests: three new in `tests/world/surfaces.test.ts`; nine broken copies (S1 to S3, I1 to I3, K1 to K3) each fail in the test that guards them. Own tests 172 of 172.
+
+### Not begun in this round
+
+- The crown's cut of the heart's shaft into rays and trees in haze above its wall; the sun's gold in the landing's mist; the gate front's stone drawn on a file; the eye's key; the roots' shade across the hall's shaft; the floor slabs' row; S06 and the log run (S06 not opened); swamp-trunk-bark by place.
+
+### Slips of this round
+
+- The forty-fifth late reading: after the memory cut at about 7:48 PM MT the brief was read again from 7:50:22 PM MT, after a mail, a note and two answers.
+- The forty-sixth: after the memory cut at about 8:21 PM MT the brief was read again from 8:23:53 PM MT, after four trials of the red test.
+- A fact, MEASURED: the saved brief is 1,960 lines and more; its lines 1 to 1260 alone are 326,479 bytes. One whole reading no longer fits between two cuts of my memory (the reading of 7:50 brought a second cut). Since then I read lines 1 to 62 and the last 170 lines and more at full length and hold the middle by a summary. Named to the lead at 8:18 PM MT.
+- At 8:32 PM MT two runs of the broken copies ran at once and left `config/look.json` with a broken copy in it (the risers pale); found by reading the numbers back, put back from the copy taken after the rows were laid, run again alone.
+- Before the commit 69ea34b8 I read the staged list and its line counts; the byte sizes only after it (526,490 and 57,574).
 
 ## Written anew at 7:42:01 PM MT, Dec 4, 2026 (the clock): the round of the note n2610
 
@@ -12,6 +51,7 @@ This part is the newest and stands over the parts below where they differ. Nothi
 
 - MEASURED: `19959f9d68486f09d7fff265de55caf02d09b9b6` (the report's text and merges of main since bba63c68) passed the four, run alone from 6:40:02 to 7:10:05 PM MT: tsc 0; build 0; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81; "Test Files  197 passed (197)"; "Tests  2153 passed | 1 expected fail | 2 skipped (2156)". Mailed at 7:11 PM MT in the form of n2610.
 - MEASURED: pushed after it, the four not run on any of them when pushed: 85bf8b07 (the heart's open sky, 7:19 PM MT), 19037756 (the wake's bright V), 1a0e7891 (the posts' row and the gate front's row), 13d8dc73 (the carried light's least distance inside, torrent-water), 47136c8d (the air and sky by place), 9f5a8e49 (the landing's numbers from a trial), and the commit that holds this writing (the causeway's flight darker).
+- MEASURED: `e729873178b249cb1be6a0ffefd257b22de520ac` (the commit that first held this writing, 340df344, merged with main 3e05aa28) and the four, run alone from 7:47:37 PM MT: RED: tsc 0; build 0; determinism PASS, take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81; "Test Files  1 failed | 198 passed (199)"; "Tests  1 failed | 2171 passed | 1 expected fail | 2 skipped (2175)" (ended 8:16:53 PM MT; the one test and its mend stand in the part of n2620 above). This line and the corrections marked "written in at 8:40:29 PM MT" below were written in at 8:40:29 PM MT, Dec 4, 2026 (the clock); the four have not run on the commit that holds them: it changes this file alone.
 - The still and the record of roots.test in the tree: `out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png` and its `.record.json`, drawn on e3d298a9. STATED: the commits after it change the hall's picture by `inside.lanternTimes` and `inside.lanternLeastM` only where a light is carried; the still was not drawn anew.
 
 ### 1. The heart's sky, haze and shafts (n2610, new)
@@ -24,10 +64,10 @@ This part is the newest and stands over the parts below where they differ. Nothi
 ### 2. The landing's golden mist (n2610, point (h): a key by place)
 
 - BUILT (47136c8d, numbers in 9f5a8e49): the tables `fog.byArea` and `sky.byArea` (named to the lead at 7:11 PM MT; no answer came, and (h) said a key by place), row "1", the landing. A row holds where the eyes stand well inside the area's box and comes in between two depths from the box's nearest side wall (`fromEdgeM` [4, 14]), a function of the place alone. `tests/world/by-place.test.ts`, 5 tests; broken copies P1 to P6 each fail.
-- MEASURED by code from the layout's cameras: LOOK's camera stands 2 m inside the landing's box and takes none of the row (as do S02's and S03's); S01's takes all of it. LOOK was NOT drawn anew to show it unmoved: STATED from the test, not seen in a frame.
+- MEASURED by code from the layout's cameras: LOOK's camera stands 2 m inside the landing's box and takes none of the row (as do S02's and S03's); S01's takes all of it. MEASURED after the first writing (written in at 8:40:29 PM MT): boardwalk.look drawn at the rough tier, 1280 wide, with and without the landing's row and the paving change of point 5: the same bytes (sha256 aa2a7350ed7659ddf06f0ae40bf5b24bc9ffa2206b1a0e6fd33f7db811e5f59a both; 0 of 921600 points differ).
 - MEASURED at landing.test, tick 600, rough tier, 1280 wide, on a scratch with agent/scenes-near-logrun 5c92b47a and agent/creatures 4fe48593 (never pushed), grey of 255, the frame's top third: S01 141 (165,142,115); no row 61 (75,62,47); the row 111 (122,111,98). The left trunks' part: S01 117; no row 36; the row 86.
 - SEEN in the pair no row | row | S01 (take L4): with the row a pale haze stands behind the near trunks and far trunks fade into it as grey shapes, where before the gaps between the trunks were dark.
-- The three largest gaps beside S01: (1) no gold glow and no rays round the sun at the upper right: ours is a pale grey-white bank and one white shaft; (2) the near trunks are orange-brown and furrowed where S01's are grey-brown with moss; (3) the water is dark with duckweed in blocks where S01's is silver and rippled. Mend next: the sun's gold in the mist toward the sun (the row has no sunScatter of its own yet).
+- The three largest gaps beside S01: (1) no gold glow and no rays round the sun at the upper right: ours is a pale grey-white bank and one white shaft; (2) the near trunks are orange-brown and furrowed where S01's are grey-brown with moss; (3) the water is dark with duckweed in blocks where S01's is silver and rippled. Mend next: the sun's gold in the mist toward the sun (the row has no sunScatter of its own yet). TRIED AND TAKEN BACK at 7:47 PM MT, not committed (written in at 8:40:29 PM MT): a sunScatter and a sunPale01 in the row; `tests/world/outside.test.ts` pins the fog's sun light to one place, and the bank's colour, the mirror and the surroundings take the fog's own numbers, not the place's. UNKNOWN whether a seam shows between the landing's mist and the bank; none was seen in the frame of take L4.
 
 ### 3. The gate front's stone, 7. the posts' row, 6. torrent-water
 
@@ -46,11 +86,11 @@ This part is the newest and stands over the parts below where they differ. Nothi
 - CHANGED (the commit that holds this writing): `causeway-paving` and `mossy-kerb-stone`, colour and darkColour times 0.65, logged in their notes. MEASURED at causeway.test, rough tier, on a scratch with agent/hero 4101aeb2 (never pushed), the median of the frame's lower part, middle / left / right: S04 39 / 27 / 31; before 50 / 35 / 45; after 38 / 30 / 36.
 - SEEN in the pair before | after | S04 (take C2): the flight's treads and risers go from olive-brown with pale patches to a darker brown-green.
 - The three largest gaps beside S04: (1) no water runs over the risers (S04 has white threads of water on each); (2) the deck wears the same row and darkens with the flight, where S04's deck is pale and wet under the sky; (3) pale flecks still stand on the treads. Mend next: the flight's water as made files in `torrent-water` (the maker's), or a row of the risers' own.
-- UNKNOWN: whether the two rows show in LOOK's frame; LOOK was not measured after this change.
+- MEASURED (written in at 8:40:29 PM MT): LOOK's frame at the rough tier is the same bytes with and without this change (the line under point 2).
 
 ### The carried light inside (n2610, (a))
 
-- BUILT (13d8dc73): `inside.lanternLeastM` 1.5, read with its test (broken copies L1 to L3 each fail); `inside.lanternTimes` 3 to 1.5 with it, logged. MEASURED only on a scratch before the key stood (5:23 to 5:26 PM MT, trials T1 and T2). NOT DRAWN on this head: no raise was drawn with the two numbers as they stand.
+- BUILT (13d8dc73): `inside.lanternLeastM` 1.5, read with its test (broken copies L1 to L3 each fail); `inside.lanternTimes` 3 to 1.5 with it, logged. MEASURED on a scratch before the key stood (5:23 to 5:26 PM MT, trials T1 and T2), and after the first writing (written in at 8:40:29 PM MT) at the raise of tick 16410, rough tier, on a scratch of 9f5a8e49 with agent/hero 4101aeb2 (never pushed), lit against the lantern out, added grey of the left / middle / right third: 29.3 / 27.0 / 18.4 at 3 m and times 3; 38.6 / 27.0 / 18.8 as the file stands; the wall's median (75,55,33) to (82,60,36); the roots' (44,28,15) to (35,24,13); nothing over 250. SEEN (take N1, before | after | S07): the wall beside the lantern is brighter near it and falls off to the right. Gaps beside S07: the light is pale tan where S07's is deep orange; the roots take less of it; the pool is still broad.
 
 ### Not begun in this round
 
