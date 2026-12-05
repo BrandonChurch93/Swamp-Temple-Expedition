@@ -38,23 +38,32 @@ The idol and the disc each wear a colour sheet of their own, made by script from
 - A third view, kept (`agent/hands-bake` `1e707f91`; sheet 1,024 px, the shape the same): the brown a dull earth brown (it read orange-red in the heart's warm light), the crust's rims ragged, black mottling a centimetre or two across in the green, a fine grey grain over all of it. Row in `ASSETS.md`.
 - The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
 
+## Point 5 of the note: the idol's eleventh form
+
+- Written 7:31 AM MT, Dec 5, 2026. The gap named beside T-D: its upper arm slants forward and down from the shoulder to a sharp elbow that rests on the thigh; the built arm fell straight down at the side and ran forward as a flat bar.
+- Built: the arm's path in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `7267fca4`): the elbow well forward and low, two points close together so that the corner stays sharp. `public/models/hands/idol.glb` 6,664 triangles, 0.2587 m wide, 0.2882 m high, 0.27 m deep; its sheet baked again on the new unwrap; its box in `src/hands/things.json` follows. Row in `ASSETS.md`.
+- One view beside T-D, kept: the arm comes down from the shoulder at a slant to an elbow on the thigh, and the forearm runs on across the knees.
+- The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
+
 ## Point 5 of the note: the disc's stone, its rim chipped
 
 - Written 7:19 AM MT, Dec 5, 2026. The gap named beside T-C: its rim chipped and broken where the built rim was a clean round.
 - Built: the table `chips` of the disc in `pipeline/blender/hands/tools.json` (`agent/hands-bake` `8cce2676`): ten places between the lugs, drawn by rule from a seed, where the upper edge is broken down. The lugs stay whole; the outer wall under a break and the underside do not change; the disc fills its box as before.
 - `public/models/hands/disc.glb` and `disc-stone-pitted-grey.colour.png` (baked again on the new shape; the same swatch and layers). Row in `ASSETS.md`.
 - One view beside T-C, kept: from the eyes set up and back the rim's outline is broken in notches; from his own eyes one break shows at the rim's upper edge.
+- A second view, kept (`agent/hands-bake` `dba4ac8d`): each ripple ring broader and deeper (0.015 m), since T-C's bands are broad rolls between deep grooves; the grooves read darker from the eyes set up and back. Row in `ASSETS.md`.
 - The whole take: 38,788 ticks, sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, byte for byte the take before (no tick moves). `src/hands` 72 of 72, `tests/hands/sheets.test.mjs` and `tests/world/maps.test.ts` green, tsc 0.
 
 ## The looks, each from the walker's eyes at the film tier (1,280 by 720), beside its picture
 
-- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a darker green stone with black mottling, pale grey crust with ragged rims on the head's top, the shoulder and the knees, pale flecks, a dull brown low at the back. Its three largest gaps: (1) the shape: the limbs are even blocks where T-D's are cut planes that run into one another, with a sharp elbow and a hand laid over the knee; the built view stands more front-on than T-D's side-on fold, and no root holds it; (2) the crust is laid on in a few large pale patches where T-D's is a thin grainy skin over most of the stone with the green through it in streaks; (3) the green is a clearer, lighter green than T-D's, and the dark veins hardly show.
+- `out/look/hands-idol-left-quarter-film.png` (beside T-D): a darker green stone with black mottling, pale grey crust with ragged rims on the head's top, the shoulder and the knees, pale flecks, a dull brown low at the back; the arm at a slant from the shoulder to an elbow on the thigh. Its three largest gaps: (1) the shape: the limbs are rounded bars where T-D's are cut planes with hard edges that run into one another, its elbow a sharp point and its hand a flat block over the knee; the built view stands more front-on than T-D's side-on fold, and no root holds it; (2) the crust is laid on in a few large pale patches where T-D's is a thin grainy skin over most of the stone with the green through it in streaks; (3) the green is a clearer, lighter green than T-D's, and the dark veins hardly show.
 - `out/look/hands-disc-carried-eyes-set-up-and-back-film.png` and `out/look/hands-disc-carried-from-his-eyes-film.png` (beside T-C): a dark grey stone with a little olive, thin cracks, pits and paler worn fields, its rim broken in notches. Its three largest gaps: (1) the rings and the studs glow orange where the riding lantern lights them (the look's light, 0.39 m from the disc); (2) the carving is shallow beside T-C's: its bands are broad raised rolls with deep grooves and its lugs tall blocks, the built rings thin cuts and the lugs low; (3) the cracks read as drawn lines, not as breaks with depth, and no mud or moss lies on the stone.
 
 ## Slips
 
 - An eleventh time the re-read after a cut came late (about 6:10 AM MT): four commands came before it (a read of a test, the edit of `src/hands/built.test.ts`, a read of `ASSETS.md`, one wait). Then all sixteen notes and the state's tail were read.
 - A twelfth time (about 6:54 AM MT): one command came before it (a helper script written under /tmp and one wait on the take's measure). Then all seventeen notes and the state's tail were read.
+- A thirteenth time (about 7:32 AM MT): one wait on the take's measure came before it. Then all seventeen notes, the engine's line of 6:58 AM MT and the state's tail were read.
 
 ## Open
 
