@@ -1647,9 +1647,10 @@
    "note": "under01: how far the upper face lies under the top of the box, of the height. rim01: how far the rim round the face rises back toward the top, of that drop; rimFrom01: from which share of the radius it rises. bevel01: the worn edge, of the height. After the view of Dec 5, 2026 beside T-C with the deeper rings (the lead's note n3010, point 6): the face lies lower (0.26 from 0.18), so that the boss and the lugs stand higher over it, as the picture's blocks do."
   },
   "boss": {
-   "radius01": 0.2,
+   "radius01": 0.19,
    "soft01": 0.55,
-   "note": "radius01: how wide the boss in the middle is; it rises to the top of the box. soft01: how much of its radius its shoulder takes."
+   "dome": 0.5,
+   "note": "radius01: how wide the boss in the middle is; it rises to the top of the box. soft01: how much of its radius its shoulder takes. dome: where it is given, the boss is a round dome: its height falls from the middle as (1 - (r / radius)^2)^dome, a half ball at 0.5 (the lead's note n3030, point 4: the disc's boss; T-C's boss is a round knob, the built one was a flat-topped button with a soft shoulder), and soft01 is not read."
   },
   "rings": {
    "at01": [
@@ -1702,37 +1703,37 @@
    "rings": [
     [
      -0.98,
-     0.302,
-     0.3,
-     0.3
+     0.42,
+     0.42,
+     0.12
     ],
     [
      -0.9,
-     0.518,
-     0.46,
-     0.3
+     0.64,
+     0.62,
+     0.12
     ],
     [
      -0.6,
-     0.648,
-     0.56,
-     0.3
+     0.77,
+     0.71,
+     0.13
     ],
     [
      -0.2,
-     0.691,
-     0.58,
-     0.26
+     0.79,
+     0.7,
+     0.14
     ],
     [
      0.2,
-     0.67,
-     0.56,
-     0.16
+     0.73,
+     0.62,
+     0.12
     ],
     [
      0.5,
-     0.62,
+     0.63,
      0.5,
      0.04
     ],
@@ -1755,7 +1756,7 @@
      -0.16
     ]
    ],
-   "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round)."
+   "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round). After the view of the twelfth form beside T-D on Dec 5, 2026 (the lead's note n3030, point 4: the idol's mass; the built figure read as a bundle of bars with hollows between them, the picture's as one stone with its limbs cut on it): the body broader and deeper from the seat to the chest and its middle farther forward, so that it fills the lap between the knees and the hollows under the arms, and the thighs, the shins and the arms lie half sunk in it as a relief."
   },
   "head": {
    "square": 3.2,

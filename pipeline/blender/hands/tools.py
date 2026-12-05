@@ -440,7 +440,7 @@ def disc():
             down = max(down, d * min(1.0, C['steep'] * max(0.0, 1 - off / w)))
         return down * step((r01 - (1 - C['reach01'])) / C['reach01']) if down else 0.0
     def top(r01, a):                                                      # how high the upper face is at a share of the radius and an angle
-        z = face + (H / 2 - face) * step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01']))
+        z = face + (H / 2 - face) * (max(0.0, 1 - (r01 / Bo['radius01']) ** 2) ** Bo['dome'] if Bo.get('dome') else step((Bo['radius01'] - r01) / (Bo['radius01'] * Bo['soft01'])))       # dome: a round knob, a half ball at 0.5; without it a flat top with a soft shoulder
         for at01 in Rg['at01']: z -= Rg['deep01'] * H * math.exp(-((r01 - at01) / Rg['wide01']) ** 2)
         for k in range(P['count']):
             b = rad(P['turnDeg']) + k * 2 * math.pi / P['count']
