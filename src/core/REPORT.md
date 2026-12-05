@@ -742,3 +742,4 @@ Open
 - Notes that never reached me: n2690, n2700, n2720, n2730, n2740, n2760, n2770.
 - For a headset every line is UNKNOWN: the emulator alone was used.
 - Slips 54 to 59 are logged outside the repo and told to the lead in the mails of 4:39 AM MT and of the limit.
+- Four notes of views in config/showcase.json name ticks of the performer's take as it stood at n2300 D (312736d0); no state and no test reads them: causeway.head 7192, roots.walker 16035, escape.walker 32413, hands.test 2573. MEASURED from the walk's own line on bee56007 (take of 38788 inputs; written 4:59 AM MT, Dec 5, from the clock), the areas are first entered today at: boardwalk 2547, causeway 7161, roots 16014, escape 31901. Each note's own words are of the same moment ("enters the causeway", "enters the root hall", "the escape begins", "enters the boardwalk"), so each stands 31, 21, 512 and 26 ticks past today's take. Not changed: the word of n2300 D was for that one move of the take.
