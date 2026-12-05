@@ -1,7 +1,11 @@
 // The trial of engine.reachNeedsSight01 (the lead's note n2710 of Dec 4, 2026, point 2): ./sight.ts.
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../core/config-facts.ts';
 import type { Shape, System, TickContext, Vec3, World } from '../walk/contract.ts';
-import { keptOut, sighted, solidBetween, type AimOf, type Sight } from './sight.ts';
+import { keptOut, sighted, solidBetween, trialOn, type AimOf, type Sight } from './sight.ts';
+
+const CONFIG = readRawConfig(resolve(__dirname, '..', '..')) as { engine: { reachNeedsSight01: number } };
 
 const box = (centre: Vec3, size: Vec3, turnYDeg = 0): Shape => ({ kind: 'box', centre, size, turnYDeg });
 const round = (centre: Vec3, radiusM: number, heightM: number): Shape => ({ kind: 'round', centre, radiusM, heightM });
@@ -106,6 +110,17 @@ describe('sighted: the systems step with an act that asks for sight of its thing
   it('with the trial off and nobody to tell, is the list itself', () => {
     const list = [system];
     expect(sighted(list, { on: false, aim })).toBe(list);
+  });
+
+  it('with the key as the config has it the trial is off, and the walk is handed the list itself: no tick of a take and no frame of a view can differ by the trial', () => {
+    // The lead's note n2890 of Dec 5, 2026, point 2 (a). src/capture/walked.ts lays the seam over `sighted(systems, { on: trialOn(config.engine), ... })`
+    // and tells nobody: with the key off that is the very list of the systems, the same object, so the walk steps what it stepped before the trial.
+    expect(trialOn(CONFIG.engine)).toBe(false);
+    const list = [system];
+    expect(sighted(list, { on: trialOn(CONFIG.engine), aim })).toBe(list);
+    // And the key is what turns it: over 0 the trial is on, and the list is another one.
+    expect(trialOn({ ...CONFIG.engine, reachNeedsSight01: 1 })).toBe(true);
+    expect(sighted(list, { on: trialOn({ ...CONFIG.engine, reachNeedsSight01: 1 }), aim })).not.toBe(list);
   });
 
   it('with the trial on, refuses an act on a thing behind a solid, and the table is not asked', () => {

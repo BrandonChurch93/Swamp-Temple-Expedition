@@ -164,6 +164,11 @@ export interface SightOptions {
   tell?: (sight: Sight) => void;
 }
 
+/** Whether the trial is on, by its key of the config: off at 0, its default. */
+export function trialOn(engine: { reachNeedsSight01: number }): boolean {
+  return engine.reachNeedsSight01 > 0;
+}
+
 /** The systems, each stepping with an `act` that asks for sight of its thing first. With the trial off and nobody to tell, the list itself. */
 export function sighted(systems: readonly System[], options: SightOptions): readonly System[] {
   const { on, aim, tell } = options;

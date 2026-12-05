@@ -11,7 +11,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
-import { aimIn, sighted } from './sight.ts';
+import { aimIn, sighted, trialOn } from './sight.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
 
 /** The keys an input of a list may hold beside its tick: the inputs of a tick, as the contract of src/walk/ has them. */
@@ -286,7 +286,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
 /** Makes the world of the walk from its sources and the systems, and lays the seam over it. */
 export function seamFrom(sources: WalkSources, systems: readonly System[], drawings: readonly FolderDrawing[], config: PageConfig, rigSlots: readonly string[] = [], look: LookHook | null = null, viewCameras: ViewCameras | null = null, handsSlots: readonly string[] = []): WorldSeam {
   // A trial, off by default (engine.reachNeedsSight01; ./sight.ts): with it off the systems are the list itself.
-  const stepping = sighted(systems, { on: config.engine.reachNeedsSight01 > 0, aim: aimIn(handsSlots) });
+  const stepping = sighted(systems, { on: trialOn(config.engine), aim: aimIn(handsSlots) });
   return walkSeam(makeWorld(sources, stepping), drawings, { roundSides: config.engine.standInRoundSidesCount, rigSlots, look, viewCameras, handsSlots }) as WorldSeam;
 }
 
