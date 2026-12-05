@@ -157,6 +157,20 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The roots' shape: ours hang straight, of like thickness, evenly spaced; the picture's are few heavy twisting trunks at the near left that grip the pier, single cords of many lengths, and a mat of roots and litter over the floor.
 - What I mend next: the roots before the webs down to the floor at the two sides of the far end, off the walker's way, so that the open pale width is narrowed to the way itself; then the near left's trunks fewer, heavier and twisting.
 
+## The heart: the tree, take 4: the low boughs all round the trunk (written 6:04 PM MT)
+
+- On the lead's note n2590, point 4a (then the crown), and my own first gap of take 3 (leaves few and at one corner).
+- What changed, one file: `public/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb` (36,579 triangles, 2,796,756 bytes; 20,528 before): 12 limbs all round the trunk in the place of 8 on one side, 48 sprays, 9,432 leaf pieces, 187 hanging twigs; the limbs fork 4.2 to 5.8 m over the floor and end 2.75 to 3.4 m over it. The reason, MEASURED by code from the camera of S12 in `world/layout.json`: that camera sees a leaf only where it hangs low and near or behind the trunk. No point lies under y 1.65 and none outside the area's bounds (the table's `boughs`, held by `crown.test.ts`). The crown's file is the same bytes.
+- Script: `pipeline/blender/heart/build.py` with `shapes.json` (`boughs`, numbers only) on `agent/scenes-far-bake` at 18cf65ae; a second bake gave the same bytes (MEASURED). No key of the config is added; no row added or changed in state (38 of 41 built).
+- Locally: tsc 0; `src/scenes/heart`, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed.
+- The pair: view `heart.test` (the camera of S12), half size 1360x765, film tier, 201.92 s to draw beside a running four, sha256 4c4b9787...d9f9 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-tree-take4-18cf65ae-left-beside-S12-right.png` (a copy). The still reads: STAND-IN in part (164 built models, 166 stand-in pieces).
+- Seen: leaves now hang across the whole top of the frame, left of the trunk, behind it and right of it, over the wall's top; they are dark green on black. Below them nothing is changed: the red-brown trunk with its roots over the altar, a white box before the trunk, a white sheet at the frame's foot.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Above the wall it is black where the picture has open sky, far trees in haze and shafts of light through the leaves; the leaves have nothing behind them to stand against. The sky and the shafts are drawn in `src/world/`, not in my folders (asked of the lead at 5:32 PM MT, no word yet).
+  2. The white box before the trunk (the roots round the idol, a stand-in) and the white sheet at the foot (the waters, stand-ins): the picture has roots that clasp a small idol on the altar, and a shallow brown pool with fallen leaves.
+  3. The tree's surface and the ground: an even red-brown trunk and bare paving, where the picture has grey bark under moss and vines, ferns, litter and mossed fallen carvings.
+- What I mend next: the roots round the idol as made roots in the place of the white box, by the method its row plans.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.

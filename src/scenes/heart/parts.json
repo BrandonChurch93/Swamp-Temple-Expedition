@@ -752,7 +752,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "0b1b77a5",
+          "commit": "18cf65ae",
           "path": "pipeline/blender/heart/build.py"
         }
       }
@@ -772,7 +772,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "0b1b77a5",
+          "commit": "18cf65ae",
           "path": "pipeline/blender/heart/build.py"
         }
       }
