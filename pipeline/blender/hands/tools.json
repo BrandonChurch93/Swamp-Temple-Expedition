@@ -552,19 +552,19 @@
   "note": "wear: layers laid over a swatch for the working renders (tools.py, wear): each a patch of noise in the thing's own space, perMetre features to a metre, stretch per axis, drawn in between the noise's from and to, with its colour, roughness and share of metal; height01 holds a layer to a band of the lantern's height from its foot, least01 is the least of it inside the band; band01 holds a layer to a band with both its ends (in over the first pair of heights, out over the second): a seam or a rim. A model file carries none of it yet.",
   "stone": {
    "colour": [
-    0.085,
-    0.085,
-    0.08
+    0.055,
+    0.057,
+    0.048
    ],
    "rough": 0.85,
-   "note": "The disc's stone as T-C has it: a neutral dark grey, paler where it is worn, dark stains, thin dark cracks, pale chips and fine pits. No moss in it: the moss is the look's. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it).",
+   "note": "The disc's stone as T-C has it: a dark grey with a little olive in it, paler where it is worn, dark stains, thin dark cracks, pale chips and fine pits. No moss in it: the moss is the look's. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it).",
    "wear": [
     {
      "note": "paler worn patches",
      "colour": [
-      0.16,
-      0.16,
-      0.15
+      0.11,
+      0.11,
+      0.1
      ],
      "perMetre": 8.0,
      "detail": 6.0,
@@ -574,9 +574,9 @@
     {
      "note": "dark stains",
      "colour": [
-      0.03,
-      0.03,
-      0.03
+      0.02,
+      0.02,
+      0.018
      ],
      "perMetre": 5.0,
      "detail": 7.0,
@@ -590,23 +590,23 @@
       0.012,
       0.012
      ],
-     "perMetre": 14.0,
+     "perMetre": 9.0,
      "detail": 4.0,
      "vein": 0.008,
      "from": 0.5,
-     "to": 0.9
+     "to": 0.55
     },
     {
      "note": "pale chips",
      "colour": [
-      0.3,
-      0.3,
-      0.28
+      0.2,
+      0.2,
+      0.185
      ],
      "perMetre": 70.0,
      "detail": 2.0,
-     "from": 0.72,
-     "to": 0.76
+     "from": 0.74,
+     "to": 0.78
     },
     {
      "note": "fine dark pits",
@@ -624,31 +624,31 @@
   },
   "jade": {
    "colour": [
-    0.2,
-    0.235,
-    0.18
+    0.075,
+    0.095,
+    0.07
    ],
    "rough": 0.55,
-   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a pale grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's.",
+   "note": "The idol's stone as T-D has it (the lead's note n2940, point 5: which stone): a dark grey-green weathered crust, the green jade showing through it in broad patches, dark veins in the green, brown stains, pale flecks of lichen and fine pits. The swatch is the crust; the layers lie over it. On the page the colour sheet baked from these layers is the surface's own colour (the look's sheetTint times it); roughness, relief and moss stay the look's.",
    "wear": [
     {
      "note": "the green jade showing through the crust in broad patches",
      "colour": [
-      0.045,
-      0.115,
-      0.055
+      0.03,
+      0.09,
+      0.042
      ],
      "perMetre": 9.0,
      "detail": 5.0,
-     "from": 0.44,
-     "to": 0.56
+     "from": 0.42,
+     "to": 0.54
     },
     {
      "note": "deeper green in the middles of the patches",
      "colour": [
-      0.02,
-      0.06,
-      0.03
+      0.014,
+      0.045,
+      0.022
      ],
      "perMetre": 9.0,
      "detail": 5.0,
@@ -662,18 +662,18 @@
       0.03,
       0.018
      ],
-     "perMetre": 22.0,
+     "perMetre": 12.0,
      "detail": 3.0,
-     "vein": 0.012,
+     "vein": 0.02,
      "from": 0.5,
-     "to": 0.85
+     "to": 0.6
     },
     {
      "note": "brown stains in a few broad patches",
      "colour": [
-      0.15,
-      0.085,
-      0.04
+      0.1,
+      0.06,
+      0.03
      ],
      "perMetre": 6.0,
      "detail": 7.0,
@@ -681,11 +681,23 @@
      "to": 0.74
     },
     {
+     "note": "pale grey patches of the weathered crust and of lichen, a few centimetres across",
+     "colour": [
+      0.21,
+      0.22,
+      0.19
+     ],
+     "perMetre": 32.0,
+     "detail": 6.0,
+     "from": 0.62,
+     "to": 0.7
+    },
+    {
      "note": "pale flecks of lichen",
      "colour": [
-      0.55,
-      0.56,
-      0.5
+      0.4,
+      0.41,
+      0.36
      ],
      "perMetre": 140.0,
      "detail": 2.0,
