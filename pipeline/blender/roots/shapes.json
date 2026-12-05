@@ -1322,6 +1322,195 @@
      0.11,
      0.18
     ]
+   },
+   {
+    "name": "Roots that grip the stones of the left wall, near",
+    "at": "Left wall",
+    "zFrom": -13.2,
+    "zTo": -16.4,
+    "thick": [
+     5,
+     7
+    ],
+    "thin": [
+     6,
+     9
+    ],
+    "topM": 5.5,
+    "flareM": [
+     0.2,
+     0.5
+    ],
+    "thickRadiusM": [
+     0.04,
+     0.1
+    ],
+    "thickRadiusPower": 1.0,
+    "feet": false,
+    "offWallM": [
+     0.1,
+     0.16
+    ],
+    "grip": {
+     "everyM": [
+      0.45,
+      1.0
+     ],
+     "overFloorM": 0.5,
+     "lengthM": [
+      0.3,
+      0.8
+     ],
+     "radius01": [
+      0.35,
+      0.55
+     ],
+     "dropM": [
+      0.0,
+      0.25
+     ],
+     "stepM": 0.06,
+     "tip01": 0.5,
+     "proud01": 0.6,
+     "tuckPower": 3.0,
+     "reach01": 0.35,
+     "bendM": 0.06,
+     "bendScaleM": 0.3,
+     "keepOffM": 0.05,
+     "keepOffDepthM": 0.5,
+     "keepOffKinds": [
+      "pillar",
+      "prop",
+      "void"
+     ]
+    },
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
+   },
+   {
+    "name": "Roots that grip the stones of the left wall, beyond the web sheets",
+    "at": "Left wall",
+    "zFrom": -22.5,
+    "zTo": -23.5,
+    "thick": [
+     3,
+     4
+    ],
+    "thin": [
+     4,
+     6
+    ],
+    "topM": 5.5,
+    "flareM": [
+     0.2,
+     0.5
+    ],
+    "thickRadiusM": [
+     0.04,
+     0.1
+    ],
+    "thickRadiusPower": 1.0,
+    "feet": false,
+    "offWallM": [
+     0.1,
+     0.16
+    ],
+    "grip": {
+     "everyM": [
+      0.45,
+      1.0
+     ],
+     "overFloorM": 0.5,
+     "lengthM": [
+      0.3,
+      0.8
+     ],
+     "radius01": [
+      0.35,
+      0.55
+     ],
+     "dropM": [
+      0.0,
+      0.25
+     ],
+     "stepM": 0.06,
+     "tip01": 0.5,
+     "proud01": 0.6,
+     "tuckPower": 3.0,
+     "reach01": 0.35,
+     "bendM": 0.06,
+     "bendScaleM": 0.3,
+     "keepOffM": 0.05,
+     "keepOffDepthM": 0.5,
+     "keepOffKinds": [
+      "pillar",
+      "prop",
+      "void"
+     ]
+    },
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
+   },
+   {
+    "name": "Roots that grip the stones of the right wall",
+    "at": "Right wall, lower",
+    "zFrom": -18.9,
+    "zTo": -24.4,
+    "thick": [
+     9,
+     12
+    ],
+    "thin": [
+     10,
+     16
+    ],
+    "topM": 5.5,
+    "flareM": [
+     0.2,
+     0.5
+    ],
+    "thickRadiusM": [
+     0.04,
+     0.1
+    ],
+    "thickRadiusPower": 1.0,
+    "feet": false,
+    "offWallM": [
+     0.1,
+     0.16
+    ],
+    "grip": {
+     "everyM": [
+      0.45,
+      1.0
+     ],
+     "overFloorM": 0.5,
+     "lengthM": [
+      0.3,
+      0.8
+     ],
+     "radius01": [
+      0.35,
+      0.55
+     ],
+     "dropM": [
+      0.0,
+      0.25
+     ],
+     "stepM": 0.06,
+     "tip01": 0.5,
+     "proud01": 0.6,
+     "tuckPower": 3.0,
+     "reach01": 0.35,
+     "bendM": 0.06,
+     "bendScaleM": 0.3,
+     "keepOffM": 0.05,
+     "keepOffDepthM": 0.5,
+     "keepOffKinds": [
+      "pillar",
+      "prop",
+      "void"
+     ]
+    },
+    "note": "Take 43 (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the hall's roots that grip the wall's stones): thick roots down this wall's face where its stones stood bare, as dressing like the strands (never cut, no state, no stop of the body; no solid of the layout). grip: every everyM down a thick root a finger leaves it to one side along the face, lengthM long, radius01 of the root's radius there, dropping by dropM, lying proud01 of its own radius off the stones and tucked into the wall at its tip (tuckPower), bent by bendM over bendScaleM; it reaches the face over reach01 of its length; none comes within keepOffM of a thing of keepOffKinds, and no thick root of the group stands behind such a thing at the face (keepOffDepthM). feet false keeps the floor's litter and the mushrooms where they lie. The build's own starting numbers, by eye beside S07; metres."
    }
   ],
   "companions": [

@@ -483,6 +483,20 @@ def build_wall_strands():
         DRESSING.append({'part': part, 'name': G['name'], 'at': G['at']})
         inward = 1 if s['centre'][0] < MID[0] else -1; face = hi[0] if inward > 0 else lo[0]                       # the face toward the hall's middle
         z0 = G.get('zFrom', box_of(solids[G['runsOnFrom']])[0][2] if 'runsOnFrom' in G else hi[2]); z1 = G.get('zTo', lo[2]); top = floor + G['topM']
+        P = G.get('grip'); rng_g = rng_for('strands:' + G['name'] + ':grip')                                       # a group whose thick roots grip the wall's stones (take 43)
+        keep_off = [box_of(o) for o in AREA['solids'] if o is not s and o['kind'] in P['keepOffKinds']] if P else []
+        def fingers(pts, radii, m, foot):
+            """Fingers off a thick root along the wall's face, to one side or the other, each lying on the stones and tucked into the wall at its tip; none into a thing the shapes say to keep off."""
+            g = P['keepOffM']; y = top - rng_g.uniform(*P['everyM'])
+            while y > foot + P['overFloorM']:
+                i = min(m, max(0, round((top - y) / (top - foot) * m))); q = pts[i]; side = rng_g.choice((-1, 1)); L = rng_g.uniform(*P['lengthM']); rf = radii[i] * rng_g.uniform(*P['radius01']); drop = rng_g.uniform(*P['dropM']); sv = rng_g.uniform(0, 1000)
+                k = max(3, round(L / P['stepM'])); fp, fr = [], []
+                for j in range(k + 1):
+                    t = j / k; r = rf * lerp(1.0, P['tip01'], t); lie = face + inward * r * (P['proud01'] - (1 + P['proud01']) * t ** P['tuckPower'])
+                    fp.append([lerp(q[0], lie, min(1.0, t / P['reach01'])), q[1] - drop * t * t + noise.noise(Vector((sv, t * L / P['bendScaleM'], 3.3))) * P['bendM'] * t, q[2] + side * L * t]); fr.append(r)
+                if lo[2] + g < fp[-1][2] < hi[2] - g and not any(b0[0] - g < f[0] < b1[0] + g and b0[1] - g < f[1] < b1[1] + g and b0[2] - g < f[2] < b1[2] + g for f in fp for b0, b1 in keep_off):
+                    tube(sh, fp, fr, max(4, sides_for(max(fr))), SH['roots']['tileM']); facts['fingers'] = facts.get('fingers', 0) + 1
+                y -= rng_g.uniform(*P['everyM'])
         def strand(r0, sides, z, foot, flare=0.0, off=None):
             seedv = rng.uniform(0, 1000); off = rng.uniform(*G.get('offWallM', W['offWallM'])) if off is None else off; m = max(3, round((top - foot) / W['stepM'])); pts, radii = [], []
             for i in range(m + 1):
@@ -496,6 +510,7 @@ def build_wall_strands():
                 for i in range(1, k + 1):
                     t = i / k; r = r0 * lerp(1.0, 0.3, t); pts.append([x + inward * run * t, foot + r, z + bend * run * t]); radii.append(r)
             tube(sh, pts, radii, max(sides, sides_for(max(radii))) if flare else sides, SH['roots']['tileM'], knot=knot_for(rng_k) if flare else None); facts['strands'] += 1
+            if flare and P: fingers(pts, radii, m, foot)
             if flare:                                                                                              # a thick trunk is a few stems grown together: thinner ones wind round it
                 for _c in range(rng.randint(*W['companions'])):
                     share = rng.uniform(*W['companionRadius01']); a0 = rng.uniform(0, 2 * math.pi); turns = rng.uniform(*W['companionTurns']) * rng.choice((-1, 1)); cp, cr = [], []
@@ -514,6 +529,7 @@ def build_wall_strands():
                 tube(sh, pts, radii, 4, SH['roots']['tileM']); facts['strands'] += 1
             continue
         holes = [v for v in VOIDS if v[0][2] < max(z0, z1) and v[1][2] > min(z0, z1)] if G.get('letThrough') else []
+        if P: holes = holes + [b for b in keep_off if min(b[0][0], b[1][0]) < face + inward * P['keepOffDepthM'] and max(b[0][0], b[1][0]) > face - inward * P['keepOffDepthM'] and b[0][2] < max(z0, z1) and b[1][2] > min(z0, z1)]   # no thick root of such a group behind a pier or over a thing at the face
         for _ in range(rng.randint(*G['thick'])):
             z = rng.uniform(min(z0, z1), max(z0, z1))
             for _try in range(20):
