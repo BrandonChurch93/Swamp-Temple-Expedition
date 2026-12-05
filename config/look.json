@@ -4442,6 +4442,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
+      },
+      "orchid": {
+        "note": "Orchid: the blossoms of the small orchids that stand at the foot of the tree of the heart, pale pink on thin stems, as S12 has them left and right of the roots (the name is the lead's, note n3000 of Dec 5, 2026, point 3, for scenes_far_builder's made file of the orchids; their leaves and stems wear vine-leaf). Pale because they are pale and lit, never because they shine: nothing in it gives light by itself.",
+        "colour": [
+          0.66,
+          0.46,
+          0.42
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The petal's colour: a pale pink. MEASURED on S12 at 1280 wide, the pink parts of the three groups of blossoms at the foot of the tree, their lightest quarter of 255: 168/145/108 (left, in shade), 233/174/152 (right), 239/203/147 (in the low sun).",
+        "darkColour": [
+          0.4,
+          0.14,
+          0.18
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The colour in the petal's veins and toward its throat: a deeper pink. MEASURED on S12, the darkest quarter of the same parts: 139/117/83, 160/118/77, 169/120/72.",
+        "roughness01": 0.6,
+        "roughness01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How matte the petal is: a soft sheen, no mirror.",
+        "grainM": [
+          0.004,
+          0.03
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The veins' width and length, m: fine and long, along the petal.",
+        "furrow01": 0.5,
+        "furrow01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How much of the petal the veins' darker colour takes.",
+        "reliefM": 0.0005,
+        "reliefMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The depth of the veins, m: next to none; a petal is thin and smooth.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No seams.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No moss grows on a blossom.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No lichen.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No metal.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Nothing in it gives light by itself: a blossom is pale because it is pale and lit, never because it shines.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No sheet is made for it; a sheet would be laid as it is.",
+        "through01": 0.4,
+        "through01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The share of the light that comes through the thin petal from behind: more than a mushroom's cap lets through, so that a blossom against the low sun is lit from within its edge.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The carried light falls on it as on any thing.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The file's red point colour marks no moss here.",
+        "rim01": 0.25,
+        "rim01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. The soft pale edge a thin petal shows against the light.",
+        "clear01": 0,
+        "clear01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Not clear: a petal is no glass.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Unused without lichen; the common size.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. Unused without lichen.",
+        "wetGloss01": 0.3,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. How much of the wet shine the file's green point colour may lay on it: dew, a little.",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 7:37 AM MT, Dec 5, 2026 (the lead's note n3000 of that day, point 3: a row asked for scenes_far_builder's orchids at the foot of the heart's tree), from S12 by code and by eye, before any frame of a built orchid was drawn under the look; it is tuned by measuring beside S12 in the view heart.test, and every change is logged. No second colour by the file's mark; the maker may ask for one for the blossom's throat."
       }
     },
     "mossMask01": 0.5,

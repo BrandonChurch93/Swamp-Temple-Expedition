@@ -560,6 +560,37 @@ describe('a surface of the look', () => {
     expect(fallen.glow).toBe(0);
   });
 
+  it('has a row for the blossoms of the orchids at the foot of the heart\'s tree: pale pink, thin enough for the light to come through, and no light of their own (the lead\'s note n3000 of Dec 5, point 3, beside S12)', () => {
+    const orchid = look.surfaces.byName.orchid;
+    const cap = look.surfaces.byName['pale-fungus'];
+    const leaf = look.surfaces.byName['vine-leaf'];
+    expect(names).toContain('orchid');
+    expect(surfaceMaterial('orchid', look, facts, 'attribute').name).toBe('orchid');
+    expect(orchid).not.toBe(cap);
+    // Pink: red over green and over blue, by more than the pale cap's cream has; and pale, its red over a half, under chalk.
+    expect(orchid.colour[0]).toBeGreaterThan(orchid.colour[1]);
+    expect(orchid.colour[0]).toBeGreaterThan(orchid.colour[2]);
+    expect(orchid.colour[0] / orchid.colour[1]).toBeGreaterThan(cap.colour[0] / cap.colour[1]);
+    expect(orchid.colour[0]).toBeGreaterThan(0.5);
+    expect(Math.max(...orchid.colour)).toBeLessThan(0.8);
+    // No leaf: never green over red.
+    expect(leaf.colour[1]).toBeGreaterThan(leaf.colour[0]);
+    expect(orchid.colour[1]).toBeLessThan(orchid.colour[0]);
+    // The veins and the throat are a deeper pink: darker in every part, and redder.
+    for (let i = 0; i < 3; i += 1) expect(orchid.darkColour[i]).toBeLessThan(orchid.colour[i]);
+    expect(orchid.darkColour[0] / orchid.darkColour[1]).toBeGreaterThan(orchid.colour[0] / orchid.colour[1]);
+    // A thin petal: more of the light comes through than through a mushroom's cap, less than all; a soft edge against the light.
+    expect(orchid.through01).toBeGreaterThan(cap.through01);
+    expect(orchid.through01).toBeLessThan(1);
+    expect(orchid.rim01).toBeGreaterThan(0);
+    // Nothing grows on it, it is no metal and no glass, and it gives no light by itself.
+    expect(orchid.moss01).toBe(0);
+    expect(orchid.lichen01).toBe(0);
+    expect(orchid.metal01).toBe(0);
+    expect(orchid.clear01).toBe(0);
+    expect(orchid.glow).toBe(0);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];
