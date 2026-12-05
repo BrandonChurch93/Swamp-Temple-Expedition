@@ -1994,6 +1994,14 @@
   "stoneOutM": {
    "v": 0.01,
    "note": "Starting number. The stone floors and walls. How far a thing's stone may stand outside the layout's box of the thing, in metres (the test beside the scene's code): it is cut inside its box."
+  },
+  "stoneMossTop": {
+   "v": 0.15,
+   "note": "Starting number. The stone floors and walls. How much of the moss of a face that looks up a floor's or wall's top keeps (the heads keep all of it): its top is walked and washed, so the moss keeps to joints, hollows and patches, as S04 has its steps."
+  },
+  "stoneWetTop": {
+   "v": 0.7,
+   "note": "Starting number. The stone floors and walls. How wet a face that looks straight up is, added to the wet of the upright faces: water stands and runs on the steps of S04."
   }
  },
  "sheet": {

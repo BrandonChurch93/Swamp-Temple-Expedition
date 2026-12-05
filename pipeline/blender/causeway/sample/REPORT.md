@@ -206,17 +206,18 @@ What the notes asked: n2550, point 3: "Then the plinths and the steps of the cau
 ### What stands
 
 - The plinths' head `57b42e3f` is green by its four #45, run alone (16:33:33 to 17:03:34 MT: 199 files; 2137 passed, 1 expected fail, 2 skipped; TEST, TSC, BUILD, DETERMINISM EXIT 0; hostcheck exit 0). MEASURED. It goes into batch 31 (n2590).
-- The stone floors and walls, take 1, rough tier only: the ten steps of the flight, the paved deck, the two kerbs, the two side walls of the flight and the two wings of the head platform, 17 things, each cut as stone inside its own box of the layout by `sculpt_head.py --stone` with `stone.py` (`agent/hero-bake` `e88fef2c9855a9378ebd3d434b6a61f0ac8f966e`): slabs on the top, courses of blocks on the upright faces, joints, sunk slabs, a worn hollow where feet went, bites off the edges. A floor wears `causeway-paving`, a wall `mossy-kerb-stone` (rows of the look that stood already). MEASURED from the files: 17 files, 9,440,920 bytes together, the largest 697,552 (bound 10,485,760); 54,548 triangles together; 17 height sheets, 8,536,542 bytes together. The film and preview tiers draw the rough file until a bake of their own.
+- The stone floors and walls, takes 1 and 2, rough tier only: the ten steps of the flight, the paved deck, the two kerbs, the two side walls of the flight and the two wings of the head platform, 17 things, each cut as stone inside its own box of the layout by `sculpt_head.py --stone` with `stone.py` (`agent/hero-bake` `e88fef2c9855a9378ebd3d434b6a61f0ac8f966e`; take 2's files by `8feb160d488555fe414dcccc29d9ff60794d3da6`, whose `bake.py` turns the moss of a stone's upward faces down by `stoneMossTop` 0.15 and adds wet by `stoneWetTop` 0.7 where a face looks up, both numbers of `head.json` with their notes): slabs on the top, courses of blocks on the upright faces, joints, sunk slabs, a worn hollow where feet went, bites off the edges. A floor wears `causeway-paving`, a wall `mossy-kerb-stone` (rows of the look that stood already). MEASURED from the files: take 2: 17 files, 9,440,920 bytes together, the largest 697,552 (bound 10,485,760); 54,548 triangles together; 17 height sheets, 8,536,542 bytes together. The film and preview tiers draw the rough file until a bake of their own.
 - Their 17 rows of `src/scenes/causeway/parts.json` read `built` on this branch on my word (n2530, point 3). The register: 203 stand-in, 112 built, 2 ended.
 - The check `modelFaults` gained `slab` for a floor or wall: its skin is held to face away from the nearest face of its own box, since over a 16 m floor the small slopes of the top lean every way from the middle. Shown red on a copy with its skin turned inside out (`stone.test.ts`).
 
 ### The pictures (the page's own frames of the judged view `causeway.test`, preset causeway, tick 0; unmarked, beside `S04`)
 
 - `out/work/hero/mail/causeway-stone-steps-deck-wings-take1-rough-beside-S04.jpg` (rough tier, drawn from the working tree of this commit, 5:13 PM MT). Seen: the steps, the wings and the kerbs are stone with joints and bitten edges; every tread is bright moss green over its whole top, the risers are sandy tan. Against `S04`: its steps are dark wet grey slabs with water running over them and moss only along edges and joints; its deck is long, pale and wet. Mend next: far less moss on the tops, then the wet.
+- `out/work/hero/mail/causeway-stone-steps-deck-wings-take2-rough-beside-S04.jpg` (rough tier, drawn from the working tree of take 2's commit, 5:23 PM MT). Seen: the treads are dark with moss in broken patches and along the joints, no longer green all over; the risers and the side walls are still sandy tan; the kerbs' tops stay mossy. Against `S04`: its treads are darker, wetter grey with water running over the risers and a pale wet deck beyond; ours ends at the grey slab of the vines. Mend next: the risers' colour is the look's row (`mossy-kerb-stone`), named to look_builder; mine is the plinths' ring and courses.
 
 ### The three largest gaps, by my own eye
 
-1. The treads are green all over and the risers tan, where `S04` has dark wet grey stone; no running water.
+1. The risers and side walls are sandy tan and dry, where `S04` has dark wet grey stone with running water; the treads (take 2) are nearer.
 2. The plinths are plain blocks without the carved ring, and the grey slab of the vines still closes the far end where `S04` shows the temple.
 3. The five upright heads read as one head repeated; the fallen heads are hidden in the judged view.
 
@@ -225,10 +226,12 @@ What the notes asked: n2550, point 3: "Then the plinths and the steps of the cau
 30. POSSIBLE (UNKNOWN whether before or after a memory cut): three light reads at 4:34 to 4:35 PM MT before the brief was read whole at 4:36 PM MT.
 31. After the memory cut of about 4:43 PM MT, three commands (scratch files, light reads, a dry check) before the brief was read whole again (4:44 to 4:45 PM MT).
 32. After the memory cut of about 4:56 PM MT, one poll of the wait on four #45 before the brief was read whole again (4:59 to 5:00 PM MT). Nothing was written or mailed.
+34. After the memory cut of about 5:21 PM MT, one poll of the wait on the bakes before the brief was read whole again (5:22 PM MT). Nothing was written or mailed by it.
 33. No push of `agent/hero` from 4:33 PM MT to the push that brings this file: four #45 ran until 5:03 PM MT and the head could not move under it.
 
 ### Open points, mine unless named
 
+- The commit of take 1 (`c82a2e37`) says in its recipe text that the stones carry no moss: wrong, they carried the bake's moss on every upward face; take 2's recipe names the two numbers.
 - The stone floors and walls are rough files only; their 1024 sheets are coarse over the 16 m deck; slabs are rectangles; no wet, no running water. Whether the rough tier stays inside `budgets.rough` (textureMb 256) with 17 more sheets: not measured by me; the four's tests decide.
 - `Thick vines that close the way` (kind `prop`) stays a grey stand-in; `Bed beside the causeway` and the two waters are not mine to cut as stone.
 - The fallen heads' rise and tilt (n2570, ASK 2, a to d): not built yet.

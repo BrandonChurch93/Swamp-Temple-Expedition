@@ -2703,7 +2703,7 @@
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
      "bytes": 697552,
-     "sha256": "b8789c5b3a9901005076793d444f53b2f9fdee03814e1829e51cd9d0ccd2e7ec",
+     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2775,7 +2775,7 @@
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
      "bytes": 697552,
-     "sha256": "b8789c5b3a9901005076793d444f53b2f9fdee03814e1829e51cd9d0ccd2e7ec",
+     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2847,7 +2847,7 @@
      "tier": "rough",
      "file": "public/models/causeway/causeway-deck-paved-way.rough.glb",
      "bytes": 697552,
-     "sha256": "b8789c5b3a9901005076793d444f53b2f9fdee03814e1829e51cd9d0ccd2e7ec",
+     "sha256": "5b000129cd17b6b67215b38418fa495d49edc7370aa86fba5a48dc665ff75880",
      "layoutSolid": "Causeway deck (paved way)",
      "sheetKey": "T-G",
      "meshes": [
@@ -2923,7 +2923,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
      "bytes": 549692,
-     "sha256": "76d9a690bec9172df1e0871ad0ee0ba391f0d761162be7f93dad959ef2bf28e3",
+     "sha256": "ecf3104d3a4853bb5a55ee2c9408cf3989434642a117f371ca0562b9612914d5",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2992,7 +2992,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
      "bytes": 549692,
-     "sha256": "76d9a690bec9172df1e0871ad0ee0ba391f0d761162be7f93dad959ef2bf28e3",
+     "sha256": "ecf3104d3a4853bb5a55ee2c9408cf3989434642a117f371ca0562b9612914d5",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -3061,7 +3061,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
      "bytes": 549692,
-     "sha256": "76d9a690bec9172df1e0871ad0ee0ba391f0d761162be7f93dad959ef2bf28e3",
+     "sha256": "ecf3104d3a4853bb5a55ee2c9408cf3989434642a117f371ca0562b9612914d5",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -3134,7 +3134,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
      "bytes": 511520,
-     "sha256": "5253b3a18c28708acdeaa63cb931359d53106a4cf9fc730b9a99b417902f0e66",
+     "sha256": "fd27f40c44db457fd8357b455d1608bb595f6aab8a3c2bb1bc3b2adaddcd7820",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -3202,7 +3202,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
      "bytes": 511520,
-     "sha256": "5253b3a18c28708acdeaa63cb931359d53106a4cf9fc730b9a99b417902f0e66",
+     "sha256": "fd27f40c44db457fd8357b455d1608bb595f6aab8a3c2bb1bc3b2adaddcd7820",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -3270,7 +3270,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
      "bytes": 511520,
-     "sha256": "5253b3a18c28708acdeaa63cb931359d53106a4cf9fc730b9a99b417902f0e66",
+     "sha256": "fd27f40c44db457fd8357b455d1608bb595f6aab8a3c2bb1bc3b2adaddcd7820",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -3342,7 +3342,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
      "bytes": 553224,
-     "sha256": "eef26752bf20d0df8aaafb3f1910ac223d6b061081c05d6c04a27c8f89107268",
+     "sha256": "c63035b3dc6103c9f73d75974e0f6315ea7d0fb44de32f26a58a71417fbe0faa",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
@@ -3411,7 +3411,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
      "bytes": 553224,
-     "sha256": "eef26752bf20d0df8aaafb3f1910ac223d6b061081c05d6c04a27c8f89107268",
+     "sha256": "c63035b3dc6103c9f73d75974e0f6315ea7d0fb44de32f26a58a71417fbe0faa",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
@@ -3480,7 +3480,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
      "bytes": 553224,
-     "sha256": "eef26752bf20d0df8aaafb3f1910ac223d6b061081c05d6c04a27c8f89107268",
+     "sha256": "c63035b3dc6103c9f73d75974e0f6315ea7d0fb44de32f26a58a71417fbe0faa",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
@@ -3553,7 +3553,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
      "bytes": 486936,
-     "sha256": "2d625d90a6a1dafe46bd1e1c4fe4e366a08ce03913aa7e214d1f72d60c221dcb",
+     "sha256": "cba3ab676afea57330ec5c6a3b2aa78e1d69505fed28c7dbdeb020c2bd6a6247",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
@@ -3627,7 +3627,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
      "bytes": 486936,
-     "sha256": "2d625d90a6a1dafe46bd1e1c4fe4e366a08ce03913aa7e214d1f72d60c221dcb",
+     "sha256": "cba3ab676afea57330ec5c6a3b2aa78e1d69505fed28c7dbdeb020c2bd6a6247",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
@@ -3701,7 +3701,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
      "bytes": 486936,
-     "sha256": "2d625d90a6a1dafe46bd1e1c4fe4e366a08ce03913aa7e214d1f72d60c221dcb",
+     "sha256": "cba3ab676afea57330ec5c6a3b2aa78e1d69505fed28c7dbdeb020c2bd6a6247",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
@@ -3779,7 +3779,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
      "bytes": 578932,
-     "sha256": "2ab8455297fd4ebaa7d55153af219eae94d7be277666045a96942af9473ac337",
+     "sha256": "88230b64daa914a2360fd63f64f72ef20d4d0d8f9103596c6230dfc8fdbbc636",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
@@ -3850,7 +3850,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
      "bytes": 578932,
-     "sha256": "2ab8455297fd4ebaa7d55153af219eae94d7be277666045a96942af9473ac337",
+     "sha256": "88230b64daa914a2360fd63f64f72ef20d4d0d8f9103596c6230dfc8fdbbc636",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
@@ -3921,7 +3921,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
      "bytes": 578932,
-     "sha256": "2ab8455297fd4ebaa7d55153af219eae94d7be277666045a96942af9473ac337",
+     "sha256": "88230b64daa914a2360fd63f64f72ef20d4d0d8f9103596c6230dfc8fdbbc636",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
@@ -3996,7 +3996,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
      "bytes": 539080,
-     "sha256": "7dc9075160685ae67f5560390dfbb2f81fc107950987849148a0f0df9b3b30e4",
+     "sha256": "3304af657da79989250ccb0abdadaa335a2ff1552f32df388a38b64f194fc4c1",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
@@ -4069,7 +4069,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
      "bytes": 539080,
-     "sha256": "7dc9075160685ae67f5560390dfbb2f81fc107950987849148a0f0df9b3b30e4",
+     "sha256": "3304af657da79989250ccb0abdadaa335a2ff1552f32df388a38b64f194fc4c1",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
@@ -4142,7 +4142,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
      "bytes": 539080,
-     "sha256": "7dc9075160685ae67f5560390dfbb2f81fc107950987849148a0f0df9b3b30e4",
+     "sha256": "3304af657da79989250ccb0abdadaa335a2ff1552f32df388a38b64f194fc4c1",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
@@ -4219,7 +4219,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
      "bytes": 527936,
-     "sha256": "f137222ee4da14829aca67070a58f58ada6abaa5517df13bbdee6ce6ccd42f1e",
+     "sha256": "1a1e0548df06a56a6c54aa7bea4d16f2260244a6283413c777f672aa0df14caf",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
@@ -4288,7 +4288,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
      "bytes": 527936,
-     "sha256": "f137222ee4da14829aca67070a58f58ada6abaa5517df13bbdee6ce6ccd42f1e",
+     "sha256": "1a1e0548df06a56a6c54aa7bea4d16f2260244a6283413c777f672aa0df14caf",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
@@ -4357,7 +4357,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
      "bytes": 527936,
-     "sha256": "f137222ee4da14829aca67070a58f58ada6abaa5517df13bbdee6ce6ccd42f1e",
+     "sha256": "1a1e0548df06a56a6c54aa7bea4d16f2260244a6283413c777f672aa0df14caf",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
@@ -4430,7 +4430,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
      "bytes": 544356,
-     "sha256": "e037502a710c38894fea823078527c9aea6ccde284a98f78f1028a1f28865a31",
+     "sha256": "4bdcd01336bd63cdae2104ea06ebabd9e83419f9fc39b5f4c0c78128986f5570",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
@@ -4497,7 +4497,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
      "bytes": 544356,
-     "sha256": "e037502a710c38894fea823078527c9aea6ccde284a98f78f1028a1f28865a31",
+     "sha256": "4bdcd01336bd63cdae2104ea06ebabd9e83419f9fc39b5f4c0c78128986f5570",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
@@ -4564,7 +4564,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
      "bytes": 544356,
-     "sha256": "e037502a710c38894fea823078527c9aea6ccde284a98f78f1028a1f28865a31",
+     "sha256": "4bdcd01336bd63cdae2104ea06ebabd9e83419f9fc39b5f4c0c78128986f5570",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
@@ -4635,7 +4635,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
      "bytes": 546844,
-     "sha256": "b2d0f3c27828fac306e48ca196f50debd404ffb172d1a6b8184f543617f431cf",
+     "sha256": "5554a60798175a467d1a310e96bb334d6858ca990fbc98df8d1d4c5978541c42",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
@@ -4706,7 +4706,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
      "bytes": 546844,
-     "sha256": "b2d0f3c27828fac306e48ca196f50debd404ffb172d1a6b8184f543617f431cf",
+     "sha256": "5554a60798175a467d1a310e96bb334d6858ca990fbc98df8d1d4c5978541c42",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
@@ -4777,7 +4777,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
      "bytes": 546844,
-     "sha256": "b2d0f3c27828fac306e48ca196f50debd404ffb172d1a6b8184f543617f431cf",
+     "sha256": "5554a60798175a467d1a310e96bb334d6858ca990fbc98df8d1d4c5978541c42",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
@@ -4852,7 +4852,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
      "bytes": 538712,
-     "sha256": "056dad778001cf5f84e8197a32bdb8bee7802c9c64b87004cab52d7348beaaf7",
+     "sha256": "20349f5ffa3f90a0594ede1cd4b8dcbb810a2d0fab0939801ed227db3d3f9317",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
@@ -4925,7 +4925,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
      "bytes": 538712,
-     "sha256": "056dad778001cf5f84e8197a32bdb8bee7802c9c64b87004cab52d7348beaaf7",
+     "sha256": "20349f5ffa3f90a0594ede1cd4b8dcbb810a2d0fab0939801ed227db3d3f9317",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
@@ -4998,7 +4998,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
      "bytes": 538712,
-     "sha256": "056dad778001cf5f84e8197a32bdb8bee7802c9c64b87004cab52d7348beaaf7",
+     "sha256": "20349f5ffa3f90a0594ede1cd4b8dcbb810a2d0fab0939801ed227db3d3f9317",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
@@ -5075,7 +5075,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
      "bytes": 438652,
-     "sha256": "20e1672cc846b839076f60665c5886f263370c16a6fa37315525aad162bed7e0",
+     "sha256": "176dcb067bce15453c8f40ef0bcbebf3984e782e67635dcf8332ee4ea2279dfb",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
@@ -5142,7 +5142,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
      "bytes": 438652,
-     "sha256": "20e1672cc846b839076f60665c5886f263370c16a6fa37315525aad162bed7e0",
+     "sha256": "176dcb067bce15453c8f40ef0bcbebf3984e782e67635dcf8332ee4ea2279dfb",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
@@ -5209,7 +5209,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
      "bytes": 438652,
-     "sha256": "20e1672cc846b839076f60665c5886f263370c16a6fa37315525aad162bed7e0",
+     "sha256": "176dcb067bce15453c8f40ef0bcbebf3984e782e67635dcf8332ee4ea2279dfb",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
@@ -5280,7 +5280,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
      "bytes": 508304,
-     "sha256": "606d845ef19263361dffe4288aada5f73d22adb5d30d4e9aafc0ce35a7e2cd77",
+     "sha256": "ffc570b0a67f2de6f77c30a3f5411dc7f967dc156f1e273531d881f38599adf5",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
@@ -5350,7 +5350,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
      "bytes": 508304,
-     "sha256": "606d845ef19263361dffe4288aada5f73d22adb5d30d4e9aafc0ce35a7e2cd77",
+     "sha256": "ffc570b0a67f2de6f77c30a3f5411dc7f967dc156f1e273531d881f38599adf5",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
@@ -5420,7 +5420,7 @@
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
      "bytes": 508304,
-     "sha256": "606d845ef19263361dffe4288aada5f73d22adb5d30d4e9aafc0ce35a7e2cd77",
+     "sha256": "ffc570b0a67f2de6f77c30a3f5411dc7f967dc156f1e273531d881f38599adf5",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
@@ -5494,7 +5494,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
      "bytes": 600188,
-     "sha256": "be436316fea41801756c62f66338e3c7bd31c67c7813f0b7b11cf5869294840d",
+     "sha256": "05b0fd30134be279b9ef3d7cc6d1c53c08405e17cdcc9067dcafb5c8fb310623",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5567,7 +5567,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
      "bytes": 600188,
-     "sha256": "be436316fea41801756c62f66338e3c7bd31c67c7813f0b7b11cf5869294840d",
+     "sha256": "05b0fd30134be279b9ef3d7cc6d1c53c08405e17cdcc9067dcafb5c8fb310623",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5640,7 +5640,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-left-wing.rough.glb",
      "bytes": 600188,
-     "sha256": "be436316fea41801756c62f66338e3c7bd31c67c7813f0b7b11cf5869294840d",
+     "sha256": "05b0fd30134be279b9ef3d7cc6d1c53c08405e17cdcc9067dcafb5c8fb310623",
      "layoutSolid": "Head platform, left wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5717,7 +5717,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
      "bytes": 602780,
-     "sha256": "fc86daacc2cfd2c2f5f968016a225cb1be0ee516a1180580b48b9d5d828b4959",
+     "sha256": "b8a1fa960ce57350a92aed3bde7aa09503bfff87d3386fd94b0c9c94ecc95995",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5789,7 +5789,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
      "bytes": 602780,
-     "sha256": "fc86daacc2cfd2c2f5f968016a225cb1be0ee516a1180580b48b9d5d828b4959",
+     "sha256": "b8a1fa960ce57350a92aed3bde7aa09503bfff87d3386fd94b0c9c94ecc95995",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5861,7 +5861,7 @@
      "tier": "rough",
      "file": "public/models/causeway/head-platform-right-wing.rough.glb",
      "bytes": 602780,
-     "sha256": "fc86daacc2cfd2c2f5f968016a225cb1be0ee516a1180580b48b9d5d828b4959",
+     "sha256": "b8a1fa960ce57350a92aed3bde7aa09503bfff87d3386fd94b0c9c94ecc95995",
      "layoutSolid": "Head platform, right wing",
      "sheetKey": "T-G",
      "meshes": [
@@ -5937,7 +5937,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
      "bytes": 623136,
-     "sha256": "6e6abca0fc9d66e7c2405e9fbb0e9805a18a5d893f4a8cb5ffa4bc3bac6d6fe0",
+     "sha256": "86f62cb6ab476c12b132cdde1d9ff4112a2e93c80cc8c7dcbce39536efb0c457",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -6007,7 +6007,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
      "bytes": 623136,
-     "sha256": "6e6abca0fc9d66e7c2405e9fbb0e9805a18a5d893f4a8cb5ffa4bc3bac6d6fe0",
+     "sha256": "86f62cb6ab476c12b132cdde1d9ff4112a2e93c80cc8c7dcbce39536efb0c457",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -6077,7 +6077,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-left.rough.glb",
      "bytes": 623136,
-     "sha256": "6e6abca0fc9d66e7c2405e9fbb0e9805a18a5d893f4a8cb5ffa4bc3bac6d6fe0",
+     "sha256": "86f62cb6ab476c12b132cdde1d9ff4112a2e93c80cc8c7dcbce39536efb0c457",
      "layoutSolid": "Kerb, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -6151,7 +6151,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
      "bytes": 593076,
-     "sha256": "1c0e989f58942f8a546e067ab610ef9854f225071470a42ee00897c3c9b6cd12",
+     "sha256": "aa65f3e8b0808f2e53fcba3de91ca01ef1b11439689d7f59516487e374f1fcde",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -6219,7 +6219,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
      "bytes": 593076,
-     "sha256": "1c0e989f58942f8a546e067ab610ef9854f225071470a42ee00897c3c9b6cd12",
+     "sha256": "aa65f3e8b0808f2e53fcba3de91ca01ef1b11439689d7f59516487e374f1fcde",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
@@ -6287,7 +6287,7 @@
      "tier": "rough",
      "file": "public/models/causeway/kerb-right.rough.glb",
      "bytes": 593076,
-     "sha256": "1c0e989f58942f8a546e067ab610ef9854f225071470a42ee00897c3c9b6cd12",
+     "sha256": "aa65f3e8b0808f2e53fcba3de91ca01ef1b11439689d7f59516487e374f1fcde",
      "layoutSolid": "Kerb, right",
      "sheetKey": "T-G",
      "meshes": [
