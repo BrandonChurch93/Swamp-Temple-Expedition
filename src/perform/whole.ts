@@ -295,8 +295,14 @@ function counts(p: Performer, r: Route): void {
     if (!(r.stops[i] > 0)) continue;
     const at = r.points[i];
     const by = Math.hypot(feet[0] - at[0], feet[2] - at[2]) <= within;
+    // The foot of a climb: every tick by it counts (the lead's note n2930, point 3 (4): at the crossing he stands the
+    // stop's seconds at the foot; the time he stands above it, before the climb, is no part of them).
     const climb = i > 0 && Math.abs(at[1] - r.points[i - 1][1]) >= stepM;
-    if ((by && (still || r.hands || climb)) || (fight && (i === r.next - 1 || i === r.next))) r.held[i] += 1;
+    // Where that climb is steep (further down or up than along: the crossing's broken end, no stair), he is at its
+    // foot only once his feet are at its height, within a step, and its seconds are those he stands there.
+    const steep = climb && Math.abs(at[1] - r.points[i - 1][1]) > Math.hypot(at[0] - r.points[i - 1][0], at[2] - r.points[i - 1][2]);
+    const there = !steep || Math.abs(feet[1] - at[1]) < stepM;
+    if ((by && there && (still || r.hands || (climb && !steep))) || (fight && (i === r.next - 1 || i === r.next))) r.held[i] += 1;
   }
 }
 
@@ -531,6 +537,27 @@ function standOut(p: Performer, r: Route, i: number, run: boolean): void {
     p.gaze = null;
   }
   const [least, most] = p.n.lookSeconds;
+  // At the foot of a climb down into water (the crossing's first stop; n2930, point 3 (4)): his look goes down at
+  // the water before his feet, as far down as a head tilts, and then across, along the way he will wade, half of
+  // what is left of the stop each.
+  const waterY = p.state.walker.waterYM;
+  const on = r.points[i + 1];
+  // A climb, not a stair: the point lies a step's length or more below the point before it, and further below it than ahead of it.
+  const fall = i > 0 ? r.points[i - 1][1] - at[1] : 0;
+  const steep = i > 0 && fall >= p.world.sources.config.walk.stepLengthM && fall > Math.hypot(at[0] - r.points[i - 1][0], at[2] - r.points[i - 1][2]);
+  if (sight === null && steep && typeof waterY === 'number' && on !== undefined && r.stops[i] - stoodBy(p, r, i) > 0) {
+    const left = r.stops[i] - stoodBy(p, r, i);
+    const far = Math.hypot(on[0] - p.feet[0], on[2] - p.feet[2]);
+    if (far > 0) {
+      const eyesOver = Math.max(0, p.state.walker.head.p[1] - waterY);
+      const [ux, uz] = [(on[0] - p.feet[0]) / far, (on[2] - p.feet[2]) / far];
+      p.gaze = [p.feet[0] + ux * eyesOver, waterY, p.feet[2] + uz * eyesOver];
+      p.wait(left / 2);
+      p.gaze = [on[0], p.state.walker.head.p[1], on[2]];
+      p.wait(left / 2);
+      p.gaze = null;
+    }
+  }
   for (let left = r.stops[i] - stoodBy(p, r, i); left > 0; left = r.stops[i] - stoodBy(p, r, i)) {
     const it = showsItself(p);
     if (it) { p.gaze = it; p.wait(Math.min(left, least)); continue; }
@@ -1262,6 +1289,23 @@ function backsAway(p: Performer, r: Route, shape: Shape): boolean {
   return (on[0] - p.feet[0]) * (shape.centre[0] - p.feet[0]) + (on[2] - p.feet[2]) * (shape.centre[2] - p.feet[2]) < 0;
 }
 
+/** The place on the line of the way (its points joined, one to the next) nearest to a point, seen from above; null where the way has no stretch. */
+function onTheWay(r: Route, at: readonly number[]): [number, number] | null {
+  let best: [number, number] | null = null;
+  let least = Infinity;
+  for (let i = 1; i < r.points.length; i += 1) {
+    const [a, b] = [r.points[i - 1], r.points[i]];
+    const [dx, dz] = [b[0] - a[0], b[2] - a[2]];
+    const long = dx * dx + dz * dz;
+    if (!(long > 0)) continue;
+    const t = Math.min(1, Math.max(0, ((at[0] - a[0]) * dx + (at[2] - a[2]) * dz) / long));
+    const foot: [number, number] = [a[0] + dx * t, a[2] + dz * t];
+    const far = Math.hypot(at[0] - foot[0], at[2] - foot[1]);
+    if (far < least) { least = far; best = foot; }
+  }
+  return best;
+}
+
 /**
  * The body that waits over what he comes to, in plain sight (addendum 008, rule 10: the spider up in the webs): where
  * it is, tick by tick, or null where none stands above his eyes over the thing.
@@ -1610,7 +1654,21 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   approach(p, found.shape, 0.5, done);
   const away = backsAway(p, c.r, found.shape);
   const over = waitsOver(p, found.shape);
-  if (over) { const took = lanternUp(p, c.r, `over ${p.state.walker.table.at}`, p.n.lookSeconds[1]); standToSee(p, found.shape, over); lanternBack(p, c.r, took); }
+  if (over) {
+    const came: Vec3 = [p.feet[0], p.feet[1], p.feet[2]];
+    const took = lanternUp(p, c.r, `over ${p.state.walker.table.at}`, p.n.lookSeconds[1]);
+    standToSee(p, found.shape, over);
+    lanternBack(p, c.r, took);
+    // Then back to the line of the way, and the cut there (the lead's note n2930, point 3 (3): "He looks from the
+    // side as now, then steps back to the path's line and cuts there; so both lines hold"): the nearest place of
+    // the way's line to where he came to the thing, stepped to without turning from it, his look on what he cuts.
+    const line = onTheWay(c.r, came);
+    if (line !== null && p.flatTo(line) > p.n.arriveWithinM) {
+      p.gaze = pointIn(p, found.shape, 0.1);
+      p.walk([line], { share: 0.5, look: false, back: true });
+      p.arrive(p.n.comeSeconds);
+    }
+  }
   const s = p.stream('tool');
   const at = pointIn(p, found.shape, 0.1);
   // What waits over it holds his look: he sees it strain as he cuts.
@@ -2025,7 +2083,7 @@ function stopSecondsHere(p: Performer): number {
  * play): he stands and looks, at the thing and about him by turns, each look as far and as long as the seed
  * draws. He is not slowed, nothing is added, and the pause is never frozen: the head, the breath and the hands go on.
  */
-function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined): void {
+function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] | undefined, reads = false): void {
   const p = c.p;
   settle(p, c.r);
   const sunk = shape === undefined ? sunken(p) : [];
@@ -2047,7 +2105,10 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       const at = pointIn(p, shape, 0.1);
       // The first look, the lantern up (n2610, point 2): he bends to a thing that lies low, as he does to reach it
       // (the journal on its slab), and his look stays on it until the hand is down again.
-      if (i === 0) { took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
+      // Not while he reads (the lead's note n2930, point 3 (1)): over a thing that lies low and that his hands take
+      // without a tool the hand at his left stays down, the lantern where he carries it, so that it does not stand
+      // over what the picture of the place shows beside the slab. At his other stays the raise holds.
+      if (i === 0) { if (!reads) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
       lookAt(p, at, times);
       if (i === 0) { lanternDown(p, c.r); p.duckM = 0; }
     }
@@ -2221,7 +2282,8 @@ export function wholeRoute(p: Performer): Told {
       // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the
       // hand at his right goes lower as he comes to it, out of its way, until he turns from it (n2650, point 2).
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
-      if (seen !== undefined && right !== undefined && c.r.low === null && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM) c.r.low = { hand: right, from: p.state.tick, until: null };
+      const reads = seen !== undefined && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM;
+      if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
@@ -2229,7 +2291,7 @@ export function wholeRoute(p: Performer): Told {
       if (lasts !== null && p.until(done, 3)) { const on = c.r.points[c.r.next]; if (on) p.gaze = [on[0], p.state.walker.head.p[1], on[2]]; p.wait(lasts * p.dt); p.gaze = null; }
       if (!p.until(done, 3)) throw new Missed(`the table stands in \`${p.state.walker.table.at}\`, not in \`${next.walker.at}\`, or a thing is not where the act leaves it`);
       c.want = step(table, c.want, act).walker;
-      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen);
+      if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
       if (c.r.low !== null && c.r.low.until === null) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
