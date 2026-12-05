@@ -254,3 +254,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `pipeline/blender/roots/build.py`, `block`: a solid's stones may carry `flute` (from `flutes` in the solid's row of `stone.faces`: `count`, `deepM`, `marginM`, `groove01`, `moss01`, `shut01`, `leastM`): upright grooves in the four upright faces, counted from the solid's own middle; a point stands at each break of a groove's shape; without the key a stone is made as before (the gate's and the hall's files keep their bytes). Shapes: `flutes` {"count": 4, "deepM": 0.06, "marginM": 0.09, "groove01": [0.55, 0.9], "moss01": 0.5, "shut01": 0.9, "leastM": 0.012}; on `agent/scenes-far-bake` at `e72ddd73`.
 - `fluted-pier-near-left.glb`: 5,946 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The pier's roots, take 6 (Dec 5, 2026, 1:52 AM MT)
+
+- Shapes only (`claspRoots`, with the `take6Note`): `count` 5, `radiusM` [0.02, 0.05], `turnRadPerM` [0.2, 0.75], `swayRad` 0.5, `swayScaleM` 0.6, `strands.minRadiusM` 0.03; on `agent/scenes-far-bake` at `5fb2ed8d`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 8,480 triangles (the smaller set 1,592); 5 roots, 4 strands, 13 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.

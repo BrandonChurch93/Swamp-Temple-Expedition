@@ -837,6 +837,16 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - PAIR-PENDING-FLUTES: the file alone is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
 - STATED: nothing here is judged.
 
+## The heart: the pier's roots, take 6: five thin roots that wind and cross (n2810, point 1; after the pair of take 5 beside S12; Dec 5, 2026, 1:53 AM MT)
+
+- Why: in the pair of take 5 beside S12 the pier at the right carries one thick root that reads as a flat band; S12 has thin wiry roots there that wind and cross, with bare stone between.
+- What changed, shapes only (`claspRoots` in `pipeline/blender/heart/stone-shapes.json`, with its `take6Note`): five roots in place of three, radius 0.02 to 0.05 m (0.035 to 0.085 before), turning 0.2 to 0.75 rad a metre round the pier (0.12 to 0.45), swaying 0.5 rad over 0.6 m (0.3 over 1.0); a root parts into strands from 0.03 m of thickness on. Bake `5fb2ed8d` on `agent/scenes-far-bake`.
+- MEASURED: `roots-that-clasp-the-pier-at-the-near-right.glb` 8,480 triangles (6,784 before), 371,532 bytes; the smaller set 1,592, 90,408 bytes. 5 roots, 4 strands, 13 thin ends, the longest root 4.73 m. The heart's full set 351,494 triangles, the smaller 153,040. Two bakes one after another gave the same bytes for all 84 files of both sets; against the handed-in set only this file and the tables differ. By `out/work/gate-stone/inside-check.py`: 3 of 5,696 points lie more than 1 cm inside the pier, the deepest 0.012 m.
+- MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68).
+- The row reads stand-in and names the file, as before.
+- PAIR-PENDING-PIER6: the still of this take is drawn when the four on `514174ea` have ended; the pair and what is seen in it follow in this place.
+- STATED: nothing here is judged. The roots' colour is the look's.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
