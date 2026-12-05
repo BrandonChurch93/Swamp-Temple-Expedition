@@ -127,3 +127,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `wallGrowth`), with the hall's script (`pipeline/blender/roots/build.py`: `build_wall_growth` reads each wall in its own frame, so that the turned runs of the round chamber take it), on `agent/scenes-far-bake` at `89731eb7`. Run as above.
 - One file, `moss-on-the-chamber-wall-and-roots-down-it.glb`: 36,342 triangles (the smaller set 12,244); pads of moss on the top's inner edge and on the face below it, roots from the top over the edge and down the face. The two runs on each side of the way in are left bare.
 - The page draws it as dressing (`src/scenes/heart/stone.ts`, `dressingOf`). Its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 7, and the wall's moss and roots, take 2 (Dec 4, 2026, 8:38 PM MT)
+
+- Shapes (`tree.roots`: 12 thick, 10 thin, `proud01` 1.5, `swayRad` 0.45, with the `take7Note`; `wallGrowth` with its `take2Note`) and one change of the script (`build_wall_growth`: a pad's own draws), on `agent/scenes-far-bake` at `e095a110`. Run as above.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 10,376 triangles (the smaller set 2,232). `moss-on-the-chamber-wall-and-roots-down-it.glb`: 29,418 triangles (the smaller set 10,632), 33 roots and 638 pads in both sets.
+- The roots round the idol, take 2 (`cutVines.kinds`, with the `take2Note`): `roots-round-the-idol.whole.glb` 2,232 triangles, `roots-round-the-idol.cut.glb` 2,552 triangles in 30 nodes.
