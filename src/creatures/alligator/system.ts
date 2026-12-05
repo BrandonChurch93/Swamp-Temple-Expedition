@@ -77,8 +77,8 @@ function depthIn(beat: AlligatorBeat, animal: Animal, n: AlligatorNumbers): numb
   if (beat === 'wake') return 0;
   if (beat === 'pass') return animal.alongM >= n.passAtM + n.underAfterPassM ? n.underDepthM : 0;
   if (beat === 'eyes') return n.eyesDepthM;
-  // The two of the escape lie afloat, as the one at the landing lies, until they are at the ends of their lines.
-  return animal.alongM >= n.lines[animal.line].lengthM ? n.underDepthM : 0;
+  // The two of the escape lie afloat, higher by their own number than the one at the landing lies, until they are at the ends of their lines.
+  return animal.alongM >= n.lines[animal.line].lengthM ? n.underDepthM : 0 - n.escapeRestUpM;
 }
 
 /** How far along its line a beat takes an animal. */
@@ -98,9 +98,9 @@ function afterBeat(index: number, n: AlligatorNumbers): Animal[] {
   });
 }
 
-/** The animals as a beat finds them: as the beat before left them; the two of the escape at the starts of their lines, afloat as the one at the landing lies. */
+/** The animals as a beat finds them: as the beat before left them; the two of the escape at the starts of their lines, afloat, higher by their own number than the one at the landing lies. */
 function beginBeat(index: number, n: AlligatorNumbers): AlligatorSlot {
-  if (BEATS[index] === 'scatter') return { beat: index, animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: 0 })) };
+  if (BEATS[index] === 'scatter') return { beat: index, animals: n.scatterLines.map((line) => ({ line, alongM: 0, deepM: 0 - n.escapeRestUpM })) };
   return { beat: index, animals: afterBeat(index - 1, n) };
 }
 
@@ -129,9 +129,16 @@ function laid(at: ArrivalAt, n: AlligatorNumbers, world: World, tick: number): A
   return at.where === 'line' ? { line: n.crossLine, alongM: at.alongM, deepM } : { line: WAY, alongM: n.restM - shortOfRestM(world, tick, n), deepM };
 }
 
-/** One of the two of the escape as the walk's timetable has it: so far along its own line, and from afloat at its rest (eyes, nostrils and the tips of its plates over the water) to wholly under by the timetable's share. */
+/**
+ * One of the two of the escape as the walk's timetable has it: so far along its own line, and from afloat at its
+ * rest to wholly under by the timetable's share. At its rest it floats higher than the one at the landing, by
+ * creatures.alligator.build.escapeRestUpM (the lead's ruling n2550, Dec 4, 2026, point 4): the top of its head, the
+ * ridge of its back and the crest of its tail over the water. It keeps that float as it makes off, until the
+ * timetable takes it under.
+ */
 function scattered(line: number, at: ScatterAt, n: AlligatorNumbers): Animal {
-  const deepM = at.drawn ? Math.min(Math.max(at.under01, 0), 1) * n.underDepthM : n.underDepthM;
+  const under01 = Math.min(Math.max(at.under01, 0), 1);
+  const deepM = at.drawn && under01 < 1 ? under01 * (n.underDepthM + n.escapeRestUpM) - n.escapeRestUpM : n.underDepthM;
   return { line, alongM: at.where === 'under' ? n.lines[line].lengthM : Math.min(at.alongM, n.lines[line].lengthM), deepM };
 }
 
