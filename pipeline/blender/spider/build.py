@@ -293,7 +293,9 @@ def build():
             bones.append((name + SK['foot'], ankle, foot, name + SK['lower']))
     for side in SIDES:
         sh.tag = 'palp'
-        limb(sh, [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']], [BODY, BODY], thick * PL['thick01'], row, (LG['upper01'], LG['lower01'])); row += 1
+        # A feeler of three parts is jointed as a short leg is (its thigh, its shin and its foot's part, with the legs' own outlines); one of two parts as before.
+        reach = [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']]
+        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01'])); row += 1
     for side in SIDES:
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
