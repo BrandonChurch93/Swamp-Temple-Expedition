@@ -869,39 +869,45 @@
     "upM": 0.14,
     "turnDeg": 50,
     "cuts": [
-     30,
-     40
+     56,
+     72
     ],
     "roughCuts": [
-     14,
-     18
+     18,
+     24
     ],
     "narrow01": 0.1,
     "back01": 0.16,
     "tuck01": 0.3,
-    "face01": 0.5,
+    "face01": 0.62,
     "chinAt": [
      0,
      -1.3,
-     0.65
+     0.6
     ],
-    "faceWide": 0.5,
+    "faceWide": 0.52,
     "eyeAt": [
-     0.38,
-     -0.16,
-     0.9
+     0.42,
+     -0.12,
+     0.88
     ],
-    "eyeWide": 0.21,
-    "eye01": 0.34,
+    "eyeWide": [
+     0.235,
+     0.215
+    ],
+    "eye01": 0.38,
     "noseAt": [
      0,
-     -0.52,
-     0.85
+     -0.44,
+     0.88
     ],
-    "noseWide": 0.12,
-    "nose01": 0.22,
+    "noseWide": [
+     0.09,
+     0.15
+    ],
+    "nose01": 0.3,
     "browAt": 0.0,
-    "brow01": 0.09,
+    "brow01": 0.02,
     "cheekAt": [
      0.62,
      -0.45,
@@ -914,15 +920,51 @@
      0.45
     ],
     "temple01": 0.08,
-    "teethAt": -0.8,
-    "teethWide": 0.035,
-    "teethAcross": 0.45,
-    "teeth01": 0.05
+    "teethAt": -0.665,
+    "teethWide": 0.014,
+    "teethAcross": 0.3,
+    "teeth01": 0.06,
+    "sharp": 2.0,
+    "rim01": 0.05,
+    "rimWide": 0.35,
+    "hollow01": 0.1,
+    "hollowAt": [
+     0.62,
+     -0.7,
+     0.6
+    ],
+    "hollowWide": 0.2,
+    "teeth": {
+     "count": 12,
+     "roughCount": 6,
+     "upper": [
+      -0.585,
+      -0.655
+     ],
+     "lower": [
+      -0.675,
+      -0.735
+     ],
+     "acrossDeg": 24,
+     "M": 0.003,
+     "proudM": 0.0015,
+     "sides": 6,
+     "roughSides": 4
+    },
+    "more": [
+     [
+      0.5,
+      -0.88,
+      0.3,
+      0.24,
+      0.09
+     ]
+    ]
    },
    "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them.",
    "take13Note": "Take 13 (the lead's note n3030, A; the still of take 12 beside S11: `a smooth stiff doll, bolt upright`): he slumps, as S11 has him: the chest lower and out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down. Joints and `skullLean` only. By eye.",
    "body": {
-    "sides": 16,
+    "sides": 24,
     "roughSides": 8,
     "cuts": 14,
     "roughCuts": 7,
@@ -973,8 +1015,8 @@
      "lapel": {
       "from01": 0.3,
       "to01": 0.99,
-      "fromDeg": 33,
-      "toDeg": 50,
+      "fromDeg": 45,
+      "toDeg": 60,
       "rollM": 0.016,
       "proudM": 0.005
      },
@@ -982,22 +1024,22 @@
       {
        "from01": 0.52,
        "to01": 0.72,
-       "fromDeg": 54,
-       "toDeg": 80,
+       "fromDeg": 63,
+       "toDeg": 86,
        "proudM": 0.006
       },
       {
        "from01": 0.69,
        "to01": 0.76,
-       "fromDeg": 53,
-       "toDeg": 81,
+       "fromDeg": 62,
+       "toDeg": 87,
        "proudM": 0.011
       },
       {
        "from01": 0.1,
        "to01": 0.3,
-       "fromDeg": 52,
-       "toDeg": 82,
+       "fromDeg": 61,
+       "toDeg": 88,
        "proudM": 0.006
       }
      ],
@@ -1008,6 +1050,38 @@
       "M": 0.009
      },
      "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked."
+    },
+    "cage": {
+     "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
+     "from01": 0.34,
+     "to01": 0.99,
+     "halfDeg": 45,
+     "rows": 10,
+     "cols": 10,
+     "roughRows": 4,
+     "roughCols": 3,
+     "deepM": 0.11,
+     "bowl": 0.35,
+     "spineBackM": 0.082,
+     "spineM": 0.015,
+     "spinePitchM": 0.03,
+     "halfWideM": 0.135,
+     "breast": [
+      0.6,
+      0.95
+     ],
+     "breastM": 0.011,
+     "ribs": {
+      "count": 10,
+      "from01": 0.4,
+      "to01": 0.93,
+      "frontDeg": 6,
+      "freeDeg": 24,
+      "backDeg": 95,
+      "droopM": 0.05,
+      "inM": 0.012,
+      "M": 0.0055
+     }
     }
    },
    "folds": {
@@ -1020,7 +1094,8 @@
     "ridge01": 0.07,
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked."
    },
-   "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked."
+   "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked.",
+   "take17Note": "Take 17 (Dec 5, 2026, the lead's note n3043: the skull's sockets and teeth first; gap 2 of take 16: `the skull has no sockets and no teeth cut into it`). In `skull`: `cuts` finer, so that a hollow has points enough to stand; `sharp` (a hollow's floor is flat and its wall steep: the power its fall is raised to); `rim01`, `rimWide` (the bone standing up round each eye's hollow, a share of the radius and of the hollow's width); `noseWide` as [across, up]; `hollow01`, `hollowAt`, `hollowWide` (the cheek fallen in under its bone); `teeth` (each tooth a peg of its own: how many in a row, `upper` and `lower` as the ways' heights each row runs between, `acrossDeg` half the sweep of a row round the face, `M` a peg's radius, `proudM` how far it stands off the bone). The build's own starting numbers, by eye beside S11, unmarked."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {

@@ -214,8 +214,13 @@ def things():
         for i in range(cuts + 1):
             t = t0_ + (t1_ - t0_) * i / cuts
             for k in range(m_): a = math.pi + 2 * math.pi * k / m_; V.append(shell(t, a)); UV.append((k / m_ * 0.9, t * L))
+        CG = BD.get('cage'); hole = []   # take 17 (S11): the jacket stands open over the chest: its faces there are left out, and the ribs stand free before the dark inside
+        wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi; t_of = lambda i: t0_ + (t1_ - t0_) * i / cuts
         for i in range(cuts):
-            for k in range(m_): k1 = (k + 1) % m_; F_.append([i * m_ + k, i * m_ + k1, (i + 1) * m_ + k1, (i + 1) * m_ + k])
+            for k in range(m_):
+                k1 = (k + 1) % m_
+                if CG and abs(wrap(math.pi + 2 * math.pi * (k + 0.5) / m_)) < math.radians(CG['halfDeg']) and CG['from01'] < t_of(i + 0.5) < CG['to01']: hole.append((i, k)); continue
+                F_.append([i * m_ + k, i * m_ + k1, (i + 1) * m_ + k1, (i + 1) * m_ + k])
         a_, b_, c_ = (V[k] for k in F_[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3))); mid = along(J['pelvis'], ta_, t0_ * L)
         if sum(nrm[k] * (a_[k] - mid[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
         flip = F_[0][1] != 1   # its two ends are shut by fans about a point of their own, wound as the body is
@@ -223,6 +228,26 @@ def things():
             V.append(along(J['pelvis'], ta_, t * L)); UV.append((0.45, t * L)); c0 = len(V) - 1
             for k in range(m_): k1 = (k + 1) % m_; q = [c0, i * m_ + k1, i * m_ + k] if i == 0 else [c0, i * m_ + k, i * m_ + k1]; F_.append(q[::-1] if flip else q)
         cloth.add(V, F_, UV, [OPEN] * len(V)); facts['body'] = {'sides': m_, 'cuts': cuts}
+        if hole:
+            tlo, thi = t_of(min(i for i, _ in hole)), t_of(max(i for i, _ in hole) + 1); half = max(abs(wrap(math.pi + 2 * math.pi * (k + e) / m_)) for _, k in hole for e in (0, 1)); rows_, cols_ = (CG['roughRows'], CG['roughCols']) if rough else (CG['rows'], CG['cols'])
+            def sunk(u, v):   # the dark inside: a bowl sunk from the opening's own edge
+                p = shell(tlo + (thi - tlo) * u, half * (2 * v - 1)); dp = CG['deepM'] * max(0.0, math.sin(math.pi * u) * math.sin(math.pi * v)) ** CG['bowl']; return tuple(p[i] - bf[i] * dp for i in range(3))
+            V = [sunk(i / rows_, j / cols_) for i in range(rows_ + 1) for j in range(cols_ + 1)]; nc = cols_ + 1
+            Fq = [[i * nc + j, i * nc + j + 1, (i + 1) * nc + j + 1, (i + 1) * nc + j] for i in range(rows_) for j in range(cols_)]
+            a_, b_, c_ = (V[k] for k in Fq[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
+            if sum(nrm[k] * bf[k] for k in range(3)) < 0: Fq = [q[::-1] for q in Fq]   # wound so that it looks out of the chest
+            cloth.add(V, Fq, [(q[0], q[1]) for q in V], [OPEN if i in (0, rows_) or j in (0, cols_) else HOLLOW for i in range(rows_ + 1) for j in range(cols_ + 1)])
+            def within(t, a, inM): w_, d_ = oval(t); w_ = min(w_, CG['halfWideM']); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ - inM) + bs[i] * math.sin(a) * (w_ - inM) for i in range(3))
+            sp = lambda t: tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * (oval(t)[1] - CG['spineBackM']) for i in range(3)); r_ = CG['spineM']
+            nv = max(2, int(round((thi - tlo) * L / CG['spinePitchM']))); h_ = (thi - tlo) * L / nv * 0.72
+            for k in range(nv): lathe(bone, sp(tlo + (thi - tlo) * (k + 0.14) / nv), ta_, [(0.0, r_ * 0.7), (h_ * 0.5, r_), (h_, r_ * 0.7)], 5 if rough else 8, smooth=True)   # the bones of the back, one over another
+            tube(bone, [sp(tlo), sp(thi)], r_ * 0.5, 4 if rough else 6)
+            rb = CG['ribs']; b0, b1 = CG['breast']; ms = 5 if rough else 10; back = math.radians(rb['backDeg'])
+            for k in range(rb['count']):   # each rib from the back round to the breastbone, falling as it goes round; the lowest end free
+                t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); a0 = math.radians(rb['frontDeg'] + (rb['freeDeg'] - rb['frontDeg']) * max(0.0, min(1.0, (b0 - t) / max(b0 - rb['from01'], 1e-9))))
+                for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * (a - a0) / (back - a0) / L, sg * a, rb['inM']) for a in (a0 + (back - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6)
+            tube(bone, [within(b0, 0.0, rb['inM'] - rb['M']), within((b0 + b1) / 2, 0.0, rb['inM'] - rb['M'] * 1.5), within(b1, 0.0, rb['inM'] - rb['M'])], CG['breastM'], 4 if rough else 6)
+            facts['cage'] = {'hole': len(hole), 'ribs': 2 * rb['count'], 'backBones': nv}
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
             def piece(t0, t1, a0, a1, proud, rows, cols, proud_in=None):   # `proud_in`: how far it stands at `a0`, where a front is rolled back
@@ -251,13 +276,18 @@ def things():
         sa = unit(local(K['skullLean'], origin=False)); turn = math.radians(SK['turnDeg']); look = local((math.sin(turn), 0.0, math.cos(turn)), origin=False)
         d_ = sum(look[i] * sa[i] for i in range(3)); fw = unit(tuple(look[i] - d_ * sa[i] for i in range(3))); rt = cross(sa, fw); R = SK['radiusM']
         c = tuple(J['skull'][i] + sa[i] * SK['upM'] for i in range(3)); nl, nm = SK['roughCuts'] if rough else SK['cuts']
-        def near(x, y, z, e, s):
-            m = math.sqrt(sum(v * v for v in e)); return math.exp(-((x - e[0] / m) ** 2 + (y - e[1] / m) ** 2 + (z - e[2] / m) ** 2) / (s * s))
+        def far(x, y, z, e, s, sy=None):   # how far a way lies from the way `e`, in widths: `s` across and toward the face, `sy` up
+            m = math.sqrt(sum(v * v for v in e)); return ((x - e[0] / m) ** 2 + (z - e[2] / m) ** 2) / (s * s) + (y - e[1] / m) ** 2 / ((sy or s) ** 2)
+        def near(x, y, z, e, s, p=1.0, sy=None): return math.exp(-far(x, y, z, e, s, sy) ** p)
+        cut = SK.get('sharp', 1.0); nw = SK['noseWide']; nwx, nwy = nw if isinstance(nw, list) else (nw, nw); ew = SK['eyeWide']; ewx, ewy = ew if isinstance(ew, list) else (ew, ew)   # take 17: a hollow with a flat floor and a steep wall, the nose's taller than wide
         def field(x, y, z):   # x across, y up, z toward the face: how far the bone stands from the middle, as a share of the radius, and how open its skin lies
             b, dn, f = max(0.0, -z), max(0.0, -y), max(0.0, z)
             r = 1.0 - SK['narrow01'] * x * x + SK['back01'] * b * b * (1.0 - abs(y)) - SK['tuck01'] * dn * b
             r += SK['face01'] * near(x, y, z, SK['chinAt'], SK['faceWide'])
-            eye = near(abs(x), y, z, SK['eyeAt'], SK['eyeWide']); nose = near(x, y, z, SK['noseAt'], SK['noseWide'])
+            eye = near(abs(x), y, z, SK['eyeAt'], ewx, cut, ewy); nose = near(x, y, z, SK['noseAt'], nwx, cut, nwy)
+            if 'rim01' in SK: r += SK['rim01'] * math.exp(-((math.sqrt(far(abs(x), y, z, SK['eyeAt'], ewx, ewy)) - 1.0) / SK['rimWide']) ** 2)   # take 17: the bone stands up round each eye's hollow
+            for ex, ey, ez, wide, by in SK.get('more', []): r += by * near(abs(x), y, z, (ex, ey, ez), wide)   # take 17: more of the bone's rises and falls, each a way, a width and a share of the radius, the same on both sides
+            if 'hollow01' in SK: r -= SK['hollow01'] * near(abs(x), y, z, SK['hollowAt'], SK['hollowWide'])   # take 17: the cheek falls in under its bone, above the jaw
             teeth = math.exp(-((y - SK['teethAt']) / SK['teethWide']) ** 2) * (1.0 if f > 0.15 and abs(x) < SK['teethAcross'] else 0.0)
             r += SK['brow01'] * math.exp(-((y - SK['browAt']) / 0.08) ** 2) * f * f * math.exp(-(x / 0.6) ** 2) + SK['cheek01'] * near(abs(x), y, z, SK['cheekAt'], 0.2)
             r -= SK['eye01'] * eye + SK['nose01'] * nose + SK['teeth01'] * teeth + SK['temple01'] * near(abs(x), y, z, SK['templeAt'], 0.25)
@@ -279,6 +309,18 @@ def things():
         a_, b_, c_ = (V[k] for k in F_[nm][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
         if sum(nrm[k] * (a_[k] - c[k]) for k in range(3)) < 0: F_ = [q[::-1] for q in F_]   # wound so that it looks outward
         bone.add(V, F_, UV, M); facts['skull'] = {'cuts': [nl, nm], 'radiusM': R}
+        T = SK.get('teeth')
+        if T:   # take 17: the teeth, each a peg of its own on the bone, an upper row and a lower one with the dark line of the bite between them
+            def on(y, ph, proud):
+                q = math.sqrt(max(0.0, 1.0 - y * y)); x, z = q * math.sin(ph), q * math.cos(ph); r = field(x, y, z)[0]
+                return tuple(c[k] + (R * r + proud) * (x * rt[k] + y * sa[k] + z * fw[k]) for k in range(3))
+            m = T['roughCount'] if rough else T['count']
+            for k in range(m):
+                ph = math.radians(T['acrossDeg']) * (2 * (k + 0.5) / m - 1)
+                for (y0, y1), root in ((T['upper'], 0), (T['lower'], 1)):   # a peg from its root in the bone to its flat biting end
+                    ends = [on(y0, ph, T['proudM']), on(y1, ph, T['proudM'])]; a_, b_ = ends[root], ends[1 - root]; ln = dist(a_, b_)
+                    lathe(bone, a_, way(a_, b_), [(0.0, T['M'] * 0.75), (ln * 0.35, T['M']), (ln, T['M'] * 0.9)], T['roughSides'] if rough else T['sides'], smooth=True)
+            facts['skull']['teeth'] = 2 * m
     F = K.get('face')
     if F:   # take 2 of the skeleton: the bones of the face over the turned skull, and the ribs in the open jacket
         dot = lambda a, b: sum(a[i] * b[i] for i in range(3)); out = local((0.0, 0.0, 1.0), origin=False)
@@ -306,18 +348,19 @@ def things():
                 if t0 <= t <= t1: return a + (b - a) * (t - t0) / max(t1 - t0, 1e-9)
             return R[-1][1]
         rb = F['ribs']
-        for k in range(rb['count']):
+        caged = bool(BD and BD.get('cage'))   # take 17: the cage has ribs, a breastbone and a dark of its own
+        for k in range(0 if caged else rb['count']):
             t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1)
             if not BD: arc(J['pelvis'], ta, t * L, girth(t) + rb['proudM'], rb['halfDeg'], rb['M'], droop=rb['droopM'])
             else: tube(bone, [shell(t - rb['droopM'] * math.cos(a) / L, a, rb['proudM']) for a in (math.radians(rb['halfDeg']) * (2 * j / 8 - 1) for j in range(9))], rb['M'], 4 if rough else 5)   # on the body's own round
         fw, sd = frame_of(ta)
         C = F.get('chest')
-        if C:   # take 7: the dark of the open jacket behind the ribs, a skin just over the jacket's turned shape that stands deep by the look's blue mask
+        if C and not caged:   # take 7: the dark of the open jacket behind the ribs, a skin just over the jacket's turned shape that stands deep by the look's blue mask
             at_ = (lambda t, a: shell(t, a, C['proudM'])) if BD else (lambda t, a: tuple(J['pelvis'][i] + ta[i] * t * L + (fw[i] * math.cos(a) + sd[i] * math.sin(a)) * (girth(t) + C['proudM']) for i in range(3)))
             ts = [C['from01'] + (C['to01'] - C['from01']) * k / C['rows'] for k in range(C['rows'] + 1)]; aa = [math.radians(C['halfDeg']) * (2 * k / C['cols'] - 1) for k in range(C['cols'] + 1)]
             for t0, t1 in zip(ts, ts[1:]):
                 for a0, a1 in zip(aa, aa[1:]): flat(cloth, [at_(t0, a0), at_(t0, a1), at_(t1, a1), at_(t1, a0)], tuple(J['pelvis'][i] + ta[i] * (t0 + t1) / 2 * L for i in range(3)), mask=HOLLOW)
-        tube(bone, [(shell(t - rb['droopM'] / L, 0.0, rb['proudM'] + rb['M']) if BD else tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3))) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
+        if not caged: tube(bone, [(shell(t - rb['droopM'] / L, 0.0, rb['proudM'] + rb['M']) if BD else tuple(J['pelvis'][i] + ta[i] * (t * L - rb['droopM']) + fw[i] * (girth(t) + rb['proudM'] + rb['M']) for i in range(3))) for t in (rb['from01'] + 0.12, (rb['from01'] + rb['to01']) / 2 + 0.06, rb['to01'])], rb['breastM'], 4)
         facts['skeletonFace'] = {'arcs': len(F['arcs']), 'ribs': rb['count']}
     FO = K.get('folds')
     def clothes(pts, r, key):   # take 15: a sleeve or a trouser leg is no smooth pipe: its girth swells and draws in along its way, and it sags a little off its line
