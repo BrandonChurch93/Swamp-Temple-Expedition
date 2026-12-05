@@ -13,7 +13,7 @@ import { configPaths } from '../../src/world/config-paths.ts';
 import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
 import { headingOf } from '../../src/walk/geometry.ts';
 import { readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, FIELD_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -159,7 +159,7 @@ describe('the look\'s hook', () => {
     const within = middle(insideArea) as [number, number, number];
     const without = middle(outsideArea) as [number, number, number];
     expect(areaAt(areas, without)?.outside).toBe(true);
-    expect(hook.lights(0, null, within)[lantern]).toEqual({ ...carriedLightOf(look, within), strength: strength * times });
+    expect(hook.lights(0, null, within)[lantern]).toEqual({ ...carriedLightOf(look, within), strength: strength * times, leastM: lookFile.inside.lanternLeastM });
     expect(hook.lights(0, null, within)[lantern]).toEqual(carriedLightOf(look, within, true));
     expect(hook.lights(0, null, without)[lantern]).toEqual(carriedLightOf(look, without));
     expect((hook.lights(0, null, without)[lantern] as { strength: number }).strength).toBe(strength);
@@ -167,10 +167,35 @@ describe('the look\'s hook', () => {
     const nowhere: [number, number, number] = [0, 1e6, 0];
     expect(areaAt(areas, nowhere)).toBeNull();
     expect((hook.lights(0, null, nowhere)[lantern] as { strength: number }).strength).toBe(strength);
-    // Nothing else of the light changes with the place: colour, reach and least distance are the file's.
-    const { strength: _a, at: _b, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
-    const { strength: _c, at: _d, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
+    // Nothing else of the light changes with the place but its least distance: colour and reach are the file's.
+    const { strength: _a, at: _b, leastM: _e, ...inside } = carriedLightOf(look, within, true) as Record<string, unknown>;
+    const { strength: _c, at: _d, leastM: _f, ...outside } = carriedLightOf(look, without) as Record<string, unknown>;
     expect(inside).toEqual(outside);
+  });
+
+  it('gives the carried light a nearer least distance inside, by the look file\'s one number, so that it falls off across a wall beside the walker; outside the lantern\'s own stands', () => {
+    // The lead's note n2610 of Dec 4, 2026, 6:51 PM MT: inside.lanternLeastM, start 1.5.
+    const hook = makeLook(facts);
+    const least: number = lookFile.inside.lanternLeastM;
+    const own: number = lookFile.lightGroups[lantern].leastM;
+    expect(look.inside.lanternLeastM).toBe(least);
+    // Nearer than outside, and still a distance: a light with none burns a surface out that touches the flame.
+    expect(least).toBeGreaterThan(0);
+    expect(least).toBeLessThan(own);
+    const within = middle(insideArea) as [number, number, number];
+    const without = middle(outsideArea) as [number, number, number];
+    expect((hook.lights(0, null, within)[lantern] as { leastM?: number }).leastM).toBe(least);
+    expect((hook.lights(0, null, without)[lantern] as { leastM?: number }).leastM).toBe(own);
+    expect((hook.lights(0, null, [0, 1e6, 0])[lantern] as { leastM?: number }).leastM).toBe(own);
+    // By the falloff the drawer carries (inverse square beyond the least distance, flat within it): a wall 1 m
+    // from the flame against one 3 m away. Inside the near wall is lit more; under the lantern's own number, alike.
+    const lit = (d: number, l: number): number => 1 / Math.max(d, l) ** 2;
+    expect(lit(1, least) / lit(3, least)).toBeGreaterThan(2);
+    expect(lit(1, own) / lit(3, own)).toBe(1);
+    // A number under 0 is no distance: a loud failure.
+    const broken = JSON.parse(JSON.stringify(lookFile));
+    broken.inside.lanternLeastM = -1;
+    expect(() => readLook(broken, config.look.lightGroups, layout.areas.map((x) => String(x.id)))).toThrow(/lanternLeastM/);
   });
 
   it('gives the grade with the exposure of the area the eyes stand in, and none where they stand inside', () => {
@@ -183,7 +208,7 @@ describe('the look\'s hook', () => {
     expect(hook.grade).toBeUndefined();
   });
 
-  it('draws the drawer\'s own plain pass where the eyes stand inside, and leaves the drawer\'s things as they were', () => {
+  it('draws the group once where the eyes stand inside and adds the sample once (the room\'s air is its last pass: tests/world/air.test.ts), and leaves the drawer\'s things as they were', () => {
     const hook = makeLook(facts);
     hook.setPicture(eyesAt(middle(insideArea)));
     const group = new THREE.Scene();
@@ -193,7 +218,7 @@ describe('the look\'s hook', () => {
     const calls: string[] = [];
     const camera = new THREE.PerspectiveCamera();
     const renderer = { setRenderTarget: () => calls.push('target'), setClearColor: () => calls.push('colour'), clear: () => calls.push('clear'), render: (s: unknown, c: unknown) => calls.push(s === group && c === camera ? 'render the group' : 'render another') };
-    const ctx = { frame: { renderer }, camera, sceneTarget: null, diagnostic: null, lightGroup: null, accumulate: () => calls.push('accumulate') } as unknown as SampleContext;
+    const ctx = { frame: { renderer }, camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 1, height: 1, diagnostic: null, lightGroup: null, accumulate: () => calls.push('accumulate') } as unknown as SampleContext;
     hook.drawSample(ctx, { group, camera, picture: eyesAt(middle(insideArea)) });
     expect(calls).toEqual(['target', 'colour', 'clear', 'render the group', 'accumulate']);
     expect(standIn.visible).toBe(true);
@@ -266,6 +291,86 @@ describe('the tone of a built shape', () => {
     expect(sb.vertexShader).toBe(plain.vertexShader);
     // Take the define away and the two fragment texts are one: the tone is that one line and nothing else.
     expect(sa.fragmentShader.replace('#define LOOK_TONE\n', '')).toBe(sb.fragmentShader);
+  });
+
+  it('reads the maker\'s thinness where a mesh of a surface that lets the carried light through has it: the light comes through by it, and a mesh without it, or of another surface, is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const lets = Object.keys(look.surfaces.lanternThroughByName);
+    expect(lets.length).toBeGreaterThan(0);
+    const other = surfaceNames(look).find((s) => !lets.includes(s))!;
+    const skin = new THREE.MeshStandardMaterial({ name: lets[0] });
+    const plainOwn = new THREE.MeshStandardMaterial({ name: other });
+    const thinBox = () => {
+      const g = new THREE.BoxGeometry(1, 1, 1);
+      g.setAttribute(THIN_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count).fill(0.5), 1));
+      return g;
+    };
+    const withThin = new THREE.Mesh(thinBox(), skin);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), skin);
+    const another = new THREE.Mesh(thinBox(), plainOwn);
+    hook.dressModel(null, new THREE.Group().add(withThin, without, another));
+    const a = withThin.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    const c = another.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    const [sa, sb, sc] = [compiled(a), compiled(b), compiled(c)];
+    // The mesh with the value: the file's number reaches the pixel, and the light that comes through is multiplied by it, held from 0 to 1.
+    expect(sa.vertexShader).toContain(`attribute float ${THIN_ATTRIBUTE};`);
+    expect(sa.vertexShader).toContain(`vLookThin = ${THIN_ATTRIBUTE};`);
+    expect(sa.fragmentShader).toContain('#define LOOK_THIN');
+    expect(lampThroughLines.split('#ifdef LOOK_THIN\n    sfThin = clamp(vLookThin, 0.0, 1.0);\n  #endif')).toHaveLength(2);
+    expect(lampThroughLines.split('reflectedLight.directDiffuse += sfThin * uSfLampThrough * max(')).toHaveLength(2);
+    // Without the value the share stands whole at every point.
+    expect(lampThroughLines).toContain('float sfThin = 1.0;');
+    expect(lampThroughLines.indexOf('float sfThin = 1.0;')).toBeLessThan(lampThroughLines.indexOf('#ifdef LOOK_THIN'));
+    // The mesh without it: no define, no attribute, the text of a surface made with no word of it.
+    expect(sb.fragmentShader).not.toContain('#define LOOK_THIN');
+    expect(sb.vertexShader).not.toContain(THIN_ATTRIBUTE);
+    expect(sa.fragmentShader.replace('#define LOOK_THIN\n', '')).toBe(sb.fragmentShader);
+    // A surface with no row takes nothing of it, though its mesh has the value.
+    expect(sc.fragmentShader).not.toContain('#define LOOK_THIN');
+    expect(sc.vertexShader).not.toContain(THIN_ATTRIBUTE);
+    expect(c.customProgramCacheKey()).not.toContain('thin');
+    // The name on the page is the file's `_THIN` in small letters, as the reader of the file hands it on.
+    expect(THIN_ATTRIBUTE).toBe('_THIN'.toLowerCase());
+  });
+
+  it('reads the maker\'s coat where a mesh of a surface with a row of the coats\' table has it, and a mesh without it, or of another surface, is drawn as before, letter for letter', () => {
+    const hook = makeLook(facts);
+    const coated = Object.keys(look.surfaces.coatByName);
+    expect(coated.length).toBeGreaterThan(0);
+    const other = surfaceNames(look).find((s) => !coated.includes(s))!;
+    const hair = new THREE.MeshStandardMaterial({ name: coated[0] });
+    const plainOwn = new THREE.MeshStandardMaterial({ name: other });
+    const coatBox = () => {
+      const g = new THREE.BoxGeometry(1, 1, 1);
+      g.setAttribute(COAT_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count).fill(0.8), 1));
+      return g;
+    };
+    const withCoat = new THREE.Mesh(coatBox(), hair);
+    const without = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), hair);
+    const another = new THREE.Mesh(coatBox(), plainOwn);
+    hook.dressModel(null, new THREE.Group().add(withCoat, without, another));
+    const a = withCoat.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    const c = another.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    expect(a.customProgramCacheKey()).toContain('-coat');
+    const [sa, sb, sc] = [compiled(a), compiled(b), compiled(c)];
+    // The mesh with the value: the file's number reaches the pixel under its own name.
+    expect(sa.vertexShader).toContain(`attribute float ${COAT_ATTRIBUTE};`);
+    expect(sa.vertexShader).toContain(`vLookCoat = ${COAT_ATTRIBUTE};`);
+    expect(sa.fragmentShader).toContain('#define LOOK_COAT');
+    // The mesh without it: no define, no attribute, and but for the define the same text.
+    expect(sb.fragmentShader).not.toContain('#define LOOK_COAT');
+    expect(sb.vertexShader).not.toContain(COAT_ATTRIBUTE);
+    expect(sa.fragmentShader.replace('#define LOOK_COAT\n', '')).toBe(sb.fragmentShader);
+    // A surface with no row takes nothing of it, though its mesh has the value.
+    expect(sc.fragmentShader).not.toContain('#define LOOK_COAT');
+    expect(sc.vertexShader).not.toContain(COAT_ATTRIBUTE);
+    expect(c.customProgramCacheKey()).not.toContain('coat');
   });
 
   it('is the number itself onto the colour: 1 leaves it, a half halves it, more than 1 makes it paler, nothing is clamped', () => {

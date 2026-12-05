@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -100,7 +100,9 @@ describe('the rim of sunlight', () => {
     expect(rimUnderShadow(0, 0)).toBe(0);
     expect(rimUnderShadow(0, 1)).toBe(1);
     expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
-    expect(source.match(/\$\{THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
+    // The rim comes after the light through a leaf, after the carried light through the skin's thin parts and after
+    // the coat's sheen, which multiplies what the lights have laid and so must not multiply the rim.
+    expect(source.match(/\$\{THROUGH\}\\n\$\{LAMP_THROUGH\}\\n\$\{COAT_SHEEN\}\\n\$\{RIM\}/g)).toHaveLength(1);
     let withRim = 0;
     for (const name of names) {
       const m = surfaceMaterial(name, look, facts, 'attribute');
@@ -146,6 +148,288 @@ describe('a surface of the look', () => {
     expect(reed.darkColour[1]).toBeGreaterThanOrEqual(reed.darkColour[0]);
     // Light comes through a blade as through a fern's.
     expect(reed.through01).toBeGreaterThan(0);
+  });
+
+  it('gives the giant spider a surface of its own: dark warm brown hair, matte, with a fringe that catches the light, carried with the body, and no light of its own (the lead\'s note n2483 of Dec 4, 1:48 PM MT)', () => {
+    // The name is the build's, as the spider's built file carries it.
+    const spider = look.surfaces.byName['spider-hair-and-fangs'];
+    expect(names).toContain('spider-hair-and-fangs');
+    expect(surfaceMaterial('spider-hair-and-fangs', look, facts, 'attribute').name).toBe('spider-hair-and-fangs');
+    // Warm brown, as T-E has it: red over green over blue, and dark.
+    expect(spider.colour[0]).toBeGreaterThan(spider.colour[1]);
+    expect(spider.colour[1]).toBeGreaterThan(spider.colour[2]);
+    expect(Math.max(...spider.colour)).toBeLessThan(0.25);
+    // Between the hairs it is far darker.
+    for (let i = 0; i < 3; i += 1) expect(spider.darkColour[i]).toBeLessThan(spider.colour[i] / 4);
+    // A coat of hair: matte, no metal, nothing clear, a fuzz that takes the rim of light.
+    expect(spider.roughness01).toBeGreaterThanOrEqual(0.8);
+    expect(spider.metal01).toBe(0);
+    expect(spider.clear01).toBe(0);
+    expect(spider.rim01).toBeGreaterThan(0.5);
+    // The hairs are long and fine: longer along than across.
+    expect(spider.grainM[0]).toBeGreaterThan(spider.grainM[1] * 3);
+    // It moves by itself: its grain goes with the body.
+    expect(spider.carried01).toBe(1);
+    // Nothing in this world glows by itself except a flame and a firefly; no moss grows on it.
+    expect(spider.glow).toBe(0);
+    expect(spider.moss01).toBe(0);
+    expect(spider.mossMaskTimes).toBe(0);
+  });
+
+  it('gives the causeway\'s plinths a surface of their own, apart from the heads\': the same stone with smaller, fewer and dimmer flecks of lichen and a little more of the wet\'s sheen (the lead\'s note n2590 of Dec 4, 5:14 PM MT)', () => {
+    const plinth = look.surfaces.byName['causeway-plinth-stone'];
+    const head = look.surfaces.byName['causeway-head-stone-pitted-with-lichen'];
+    expect(names).toContain('causeway-plinth-stone');
+    expect(surfaceMaterial('causeway-plinth-stone', look, facts, 'attribute').name).toBe('causeway-plinth-stone');
+    // A row of its own: a change of the heads' row does not move it, so it is no second name for the same object.
+    expect(plinth).not.toBe(head);
+    // Stone: no metal, matte, grey, and nothing in it gives light or lets light through.
+    expect(plinth.metal01).toBe(0);
+    expect(plinth.glow).toBe(0);
+    expect(plinth.through01).toBe(0);
+    expect(plinth.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...plinth.colour) / Math.max(...plinth.colour)).toBeGreaterThan(0.7);
+    for (let i = 0; i < 3; i += 1) expect(plinth.darkColour[i]).toBeLessThan(plinth.colour[i]);
+    // The flecks: smaller, fewer and dimmer than the heads', and still there.
+    expect(plinth.lichenSizeTimes).toBeLessThan(head.lichenSizeTimes);
+    expect(plinth.lichenSizeTimes).toBeGreaterThan(0);
+    expect(plinth.lichenMore).toBeLessThan(head.lichenMore);
+    expect(plinth.lichen01).toBeLessThan(head.lichen01);
+    expect(plinth.lichen01).toBeGreaterThan(0);
+    // A little more of the wet's sheen than the heads', and no more than everywhere.
+    expect(plinth.wetGloss01).toBeGreaterThan(head.wetGloss01);
+    expect(plinth.wetGloss01).toBeLessThanOrEqual(1);
+  });
+
+  it('gives the heart tree a bark apart from the swamp trunks\': grey where theirs is orange-brown, in its colour and in the tint of its sheet, with more moss (the lead\'s note n2620 of Dec 4, beside S12)', () => {
+    const heart = look.surfaces.byName['bark-of-the-heart-tree'];
+    const swamp = look.surfaces.byName['swamp-trunk-bark'];
+    expect(heart).not.toBe(swamp);
+    const greyOf = (c: readonly number[]): number => Math.min(...c) / Math.max(...c);
+    // Grey: its three parts stand nearer each other than the swamp trunk's, in the colour and in the sheet's tint.
+    expect(greyOf(heart.colour)).toBeGreaterThan(0.7);
+    expect(greyOf(heart.colour)).toBeGreaterThan(greyOf(swamp.colour));
+    expect(greyOf(heart.sheetTint)).toBeGreaterThan(0.7);
+    expect(greyOf(heart.sheetTint)).toBeGreaterThan(greyOf(swamp.sheetTint));
+    for (let i = 0; i < 3; i += 1) expect(heart.darkColour[i]).toBeLessThan(heart.colour[i]);
+    // More moss than the swamp's trunks carry, and the swamp's row keeps its own.
+    expect(heart.moss01).toBeGreaterThan(swamp.moss01);
+    expect(heart.mossMaskTimes).toBeGreaterThan(swamp.mossMaskTimes);
+    // Bark: no metal, no light of its own, nothing through it.
+    expect(heart.metal01).toBe(0);
+    expect(heart.glow).toBe(0);
+    expect(heart.through01).toBe(0);
+  });
+
+  it('gives the posts of the dock and the crossing a surface of their own, apart from the planks\': greyer and paler wood with more moss, and nothing in it of metal or light (the lead\'s note n2610 of Dec 4, 6:51 PM MT)', () => {
+    const post = look.surfaces.byName['dock-post-wood'];
+    const plank = look.surfaces.byName['dock-and-boardwalk-wood'];
+    expect(names).toContain('dock-post-wood');
+    expect(surfaceMaterial('dock-post-wood', look, facts, 'attribute').name).toBe('dock-post-wood');
+    // A row of its own: a change of the planks' row does not move it.
+    expect(post).not.toBe(plank);
+    // Greyer (its three parts nearer each other) and paler than the planks.
+    expect(Math.min(...post.colour) / Math.max(...post.colour)).toBeGreaterThan(Math.min(...plank.colour) / Math.max(...plank.colour));
+    expect(post.colour[1] + post.colour[2]).toBeGreaterThan(plank.colour[1] + plank.colour[2]);
+    for (let i = 0; i < 3; i += 1) expect(post.darkColour[i]).toBeLessThan(post.colour[i]);
+    // More moss up its sides than the planks carry, and the planks' row keeps its own.
+    expect(post.moss01).toBeGreaterThan(plank.moss01);
+    expect(post.mossMaskTimes).toBeGreaterThan(plank.mossMaskTimes);
+    // Wood standing in water: it takes the wet's gloss whole, and it is no metal and no light.
+    expect(post.wetGloss01).toBe(1);
+    expect(post.metal01).toBe(0);
+    expect(post.glow).toBe(0);
+    expect(post.through01).toBe(0);
+  });
+
+  it('gives the temple\'s front at the gate a surface of its own, apart from the hall\'s wall and from the round door: weathered stone with lichen and more moss, matte, no light of its own (the lead\'s notes n2590 and n2610 of Dec 4)', () => {
+    const front = look.surfaces.byName['gate-front-stone'];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('gate-front-stone');
+    expect(surfaceMaterial('gate-front-stone', look, facts, 'attribute').name).toBe('gate-front-stone');
+    expect(front).not.toBe(hall);
+    expect(front).not.toBe(door);
+    // Stone: no metal, matte, grey, darker than chalk, and nothing in it gives light or lets light through.
+    expect(front.metal01).toBe(0);
+    expect(front.glow).toBe(0);
+    expect(front.through01).toBe(0);
+    expect(front.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...front.colour) / Math.max(...front.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...front.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(front.darkColour[i]).toBeLessThan(front.colour[i]);
+    // Out in the weather: paler than the hall's wall in the dark, with lichen, which that wall has not.
+    expect(front.colour[0]).toBeGreaterThan(hall.colour[0]);
+    expect(front.lichen01).toBeGreaterThan(hall.lichen01);
+    // More moss than the door's own face, on its ledges and in its joints.
+    expect(front.moss01).toBeGreaterThan(door.moss01);
+    expect(front.mossMaskTimes).toBeGreaterThan(door.mossMaskTimes);
+  });
+
+  it('gives the escape\'s torrents a surface of their own: brown running water, glossier than any stone, streaked along the flow, nothing growing on it, foam where the files mark it (the lead\'s note n2610 of Dec 4)', () => {
+    const torrent = look.surfaces.byName['torrent-water'];
+    const wall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(names).toContain('torrent-water');
+    expect(surfaceMaterial('torrent-water', look, facts, 'attribute').name).toBe('torrent-water');
+    expect(torrent).not.toBe(wall);
+    // Water, not stone: glossy, and nothing in it gives light (only a flame and a firefly do).
+    expect(torrent.roughness01).toBeLessThan(0.3);
+    expect(torrent.roughness01).toBeLessThan(wall.roughness01);
+    expect(torrent.metal01).toBe(0);
+    expect(torrent.glow).toBe(0);
+    // Muddy brown: red over green over blue, and dark.
+    expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
+    expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
+    expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
+    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
+    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    expect(torrent.furrow01).toBeGreaterThan(0.5);
+    // Nothing grows on running water.
+    expect(torrent.moss01).toBe(0);
+    expect(torrent.lichen01).toBe(0);
+    expect(torrent.mossMaskTimes).toBe(0);
+    // Foam where the files mark a point: paler than the brown, near grey, and no brighter than white paper.
+    const foam = torrent.colour.map((c, i) => c * torrent.secondTint[i]);
+    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
+    expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
+    expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
+  });
+
+  it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
+    const riser = look.surfaces.byName['causeway-riser-stone'];
+    const paving = look.surfaces.byName['causeway-paving'];
+    const kerb = look.surfaces.byName['mossy-kerb-stone'];
+    expect(names).toContain('causeway-riser-stone');
+    expect(surfaceMaterial('causeway-riser-stone', look, facts, 'attribute').name).toBe('causeway-riser-stone');
+    expect(riser).not.toBe(paving);
+    // Darker than the deck's paving and than the kerb in each part, in the light and in the cracks.
+    for (let i = 0; i < 3; i += 1) {
+      expect(riser.colour[i]).toBeLessThan(0.8 * paving.colour[i]);
+      expect(riser.colour[i]).toBeLessThan(0.8 * kerb.colour[i]);
+      expect(riser.darkColour[i]).toBeLessThan(paving.darkColour[i]);
+      expect(riser.darkColour[i]).toBeLessThan(riser.colour[i]);
+    }
+    // Wet with running water: it takes the wet's gloss whole and is smoother than the paving; fewer pale flecks.
+    expect(riser.wetGloss01).toBe(1);
+    expect(riser.roughness01).toBeLessThan(paving.roughness01);
+    expect(riser.lichen01).toBeLessThan(paving.lichen01);
+    // Stone: no metal, no light of its own, nothing through it.
+    expect(riser.metal01).toBe(0);
+    expect(riser.glow).toBe(0);
+    expect(riser.through01).toBe(0);
+  });
+
+  it('gives the idol a stone of its own, mottled green: green over red and blue in both its colours, the mottling a few centimetres wide, smoother than the kerb it wore, and no light of its own (the lead\'s note n2620 of Dec 4)', () => {
+    const idol = look.surfaces.byName['idol-stone-mottled-green'];
+    const kerb = look.surfaces.byName['mossy-kerb-stone'];
+    expect(names).toContain('idol-stone-mottled-green');
+    expect(surfaceMaterial('idol-stone-mottled-green', look, facts, 'attribute').name).toBe('idol-stone-mottled-green');
+    expect(idol).not.toBe(kerb);
+    // Green: the green part over the red and the blue, in the light patches and in the dark ones.
+    for (const c of [idol.colour, idol.darkColour]) {
+      expect(c[1]).toBeGreaterThan(1.2 * c[0]);
+      expect(c[1]).toBeGreaterThan(1.2 * c[2]);
+    }
+    // Mottled: the dark patches well under the light ones, and a patch a few centimetres wide on a thing a quarter of a metre wide.
+    for (let i = 0; i < 3; i += 1) expect(idol.darkColour[i]).toBeLessThan(0.5 * idol.colour[i]);
+    for (const g of idol.grainM) { expect(g).toBeGreaterThanOrEqual(0.01); expect(g).toBeLessThanOrEqual(0.08); }
+    // Carved and handled stone: smoother than the kerb, its colour its own and not a mat of moss; no metal, no light.
+    expect(idol.roughness01).toBeLessThan(kerb.roughness01);
+    expect(idol.moss01).toBeLessThan(kerb.moss01);
+    expect(Math.max(...idol.colour)).toBeLessThan(0.4);
+    expect(idol.metal01).toBe(0);
+    expect(idol.glow).toBe(0);
+    expect(idol.through01).toBe(0);
+  });
+
+  it('gives the side room its five surfaces as its picture has them: bone, khaki cloth, the journal\'s paper and leather, the candle\'s wax; and the carried disc a grey pitted stone of its own (the lead\'s note n2700 of Dec 4)', () => {
+    const row = (name: string) => {
+      expect(names).toContain(name);
+      expect(surfaceMaterial(name, look, facts, 'attribute').name).toBe(name);
+      const r = look.surfaces.byName[name];
+      // Nothing of these gives light by itself, none is metal, and none grows moss or lichen but the disc from the water.
+      expect(r.glow).toBe(0);
+      expect(r.metal01).toBe(0);
+      for (let i = 0; i < 3; i += 1) expect(r.darkColour[i]).toBeLessThan(r.colour[i]);
+      return r;
+    };
+    const [bone, cloth, paper, leather, wax, disc] = ['bone', 'khaki-cloth', 'journal-paper', 'journal-leather', 'candle-wax', 'disc-stone-pitted-grey'].map(row);
+    const top = (r: typeof bone) => Math.max(...r.colour);
+    for (const r of [bone, cloth, paper, leather, wax]) { expect(r.moss01).toBe(0); expect(r.lichen01).toBe(0); expect(r.carried01).toBe(0); }
+    // Bone: a yellowed ivory, pale, red over green over blue, with a fine grain.
+    expect(top(bone)).toBeGreaterThan(0.4);
+    expect(bone.colour[0]).toBeGreaterThan(bone.colour[1]);
+    expect(bone.colour[2]).toBeLessThan(0.75 * bone.colour[0]);
+    expect(Math.min(...bone.grainM)).toBeLessThanOrEqual(0.05);
+    // Khaki cloth: a dull olive, far darker than bone, its blue well under its red and green, matte, a fine weave.
+    expect(top(cloth)).toBeLessThan(0.6 * top(bone));
+    expect(cloth.colour[2]).toBeLessThan(0.7 * Math.min(cloth.colour[0], cloth.colour[1]));
+    expect(cloth.roughness01).toBeGreaterThanOrEqual(0.9);
+    expect(Math.max(...cloth.grainM)).toBeLessThanOrEqual(0.02);
+    // Paper: the palest thing of the room, cream, browner at its edges, matte.
+    for (const r of [bone, cloth, leather]) expect(top(paper)).toBeGreaterThan(top(r));
+    expect(paper.colour[0]).toBeGreaterThan(paper.colour[2]);
+    expect(paper.darkColour[2]).toBeLessThan(0.5 * paper.darkColour[0]);
+    expect(paper.roughness01).toBeGreaterThanOrEqual(0.8);
+    // The journal's leather: a dark red-brown, a third of the paper at most, smoother than the cloth.
+    expect(top(leather)).toBeLessThan(top(paper) / 3);
+    expect(leather.colour[0]).toBeGreaterThan(1.5 * leather.colour[2]);
+    expect(leather.roughness01).toBeLessThan(cloth.roughness01);
+    // Wax: pale, the smoothest of the five, and a little of the light comes through it.
+    expect(top(wax)).toBeGreaterThan(0.4);
+    for (const r of [bone, cloth, paper, leather]) expect(wax.roughness01).toBeLessThan(r.roughness01);
+    expect(wax.through01).toBeGreaterThan(0);
+    // The disc: grey (its three parts near one another, not the idol's green), pitted and rough, wet from the water, carried.
+    const idol = look.surfaces.byName['idol-stone-mottled-green'];
+    expect(disc).not.toBe(idol);
+    expect(Math.min(...disc.colour)).toBeGreaterThan(0.8 * top(disc));
+    expect(disc.colour[1]).toBeLessThan(1.2 * disc.colour[0]);
+    expect(disc.furrow01).toBeGreaterThanOrEqual(0.4);
+    expect(disc.roughness01).toBeGreaterThan(idol.roughness01);
+    expect(disc.wetGloss01).toBe(1);
+    // Both are carried in the hand: the grain goes with the shape.
+    expect(disc.carried01).toBe(1);
+    expect(idol.carried01).toBe(1);
+    expect(disc.through01).toBe(0);
+  });
+
+  it('gives the thick hanging vines a bark of their own, nearly black against the light, apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture)', () => {
+    const vine = look.surfaces.byName['thick-hanging-vine-bark'];
+    const trunk = look.surfaces.byName['swamp-trunk-bark'];
+    expect(names).toContain('thick-hanging-vine-bark');
+    expect(surfaceMaterial('thick-hanging-vine-bark', look, facts, 'attribute').name).toBe('thick-hanging-vine-bark');
+    expect(vine).not.toBe(trunk);
+    // A third of the trunk's light at most, on the row's own colour and on a maker's sheet alike; less of the sun's rim.
+    for (let i = 0; i < 3; i += 1) {
+      expect(vine.colour[i]).toBeLessThan(trunk.colour[i] / 3 + 0.02);
+      expect(vine.sheetTint[i]).toBeLessThan(0.7 * trunk.sheetTint[i]);
+      expect(vine.darkColour[i]).toBeLessThan(vine.colour[i]);
+    }
+    expect(Math.max(...vine.colour)).toBeLessThan(0.08);
+    // Less red than the trunk: red over blue well under the trunk's.
+    expect(vine.colour[0] / vine.colour[2]).toBeLessThan(0.7 * trunk.colour[0] / trunk.colour[2]);
+    expect(vine.rim01).toBeLessThan(trunk.rim01);
+    expect(vine.glow).toBe(0);
+    expect(vine.metal01).toBe(0);
+  });
+
+  it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
+    // The name is the build's, as the gate's built files carry it.
+    const door = look.surfaces.byName['round-door-stone'];
+    expect(names).toContain('round-door-stone');
+    expect(surfaceMaterial('round-door-stone', look, facts, 'attribute').name).toBe('round-door-stone');
+    // Stone: no metal in it, matte, and grey (its three parts near each other), darker than chalk.
+    expect(door.metal01).toBe(0);
+    expect(door.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...door.colour) / Math.max(...door.colour)).toBeGreaterThan(0.7);
+    expect(Math.max(...door.colour)).toBeLessThan(0.4);
+    for (let i = 0; i < 3; i += 1) expect(door.darkColour[i]).toBeLessThan(door.colour[i]);
+    // Out in the weather it carries lichen, which the hall's stone in the dark does not.
+    expect(door.lichen01).toBeGreaterThan(look.surfaces.byName['wet-wall-block-stone'].lichen01);
+    // Nothing in this world glows by itself except a flame and a firefly; stone lets no light through.
+    expect(door.glow).toBe(0);
+    expect(door.through01).toBe(0);
+    expect(door.clear01).toBe(0);
   });
 
   it('gives the pale mushrooms of the hall a surface of their own: pale cream beside the bracket fungus\'s tan, a little light through the cap, and no light of its own (the lead\'s note n2390 of Dec 4, 5:20 AM MT)', () => {
@@ -491,5 +775,142 @@ describe('the soft light from all round, by place', () => {
     expect(share.map((v) => [v.x, v.y])).toEqual(places.map((p) => [p.share01, p.reachM]));
     expect(at.map((v) => v.toArray())).toEqual(places.map((p) => p.at));
     expect(half.map((v) => v.toArray())).toEqual(places.map((p) => p.half));
+  });
+});
+
+describe('the carried light through the thin parts of the walker\'s skin', () => {
+  // The lead's note n2490 of Dec 4, 2026, point 1: the lantern's light passes through the thin parts of the skin; until
+  // hands_builder's thinness value at each point is on a branch the term stands on a number by surface, and no other
+  // surface takes the term.
+  const file = read(config.look.file).surfaces.lanternThroughByName as Record<string, { share01: number; share01Note: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file with one row, the walker\'s skin: a share over 0 and at most 1 with its note, and no other surface takes the term', () => {
+    expect(rows).toEqual(['walker-skin']);
+    expect(Object.keys(look.surfaces.lanternThroughByName)).toEqual(rows);
+    const row = file['walker-skin'] as { share01: number; share01Note: string };
+    expect(row.share01).toBeGreaterThan(0);
+    expect(row.share01).toBeLessThanOrEqual(1);
+    expect(row.share01Note).toContain('The build\'s starting number');
+    expect(lampThroughOf(look, 'walker-skin')).toBe(row.share01);
+    for (const name of names) if (name !== 'walker-skin') expect(lampThroughOf(look, name), name).toBe(0);
+    expect(lampThroughOf(look, null)).toBe(0);
+  });
+
+  it('hands the share to the skin\'s shader and none to another surface\'s, and lets through each point light\'s light on the far face, read by the drawer\'s own lines', () => {
+    const skin = compile(surfaceMaterial('walker-skin', look, facts, 'attribute'));
+    expect(skin.uniforms.uSfLampThrough.value).toBe(look.surfaces.lanternThroughByName['walker-skin']);
+    expect(skin.fragmentShader.split(lampThroughLines)).toHaveLength(2);
+    expect(skin.fragmentShader).toContain('uniform float uSfLampThrough;');
+    for (const name of names) if (name !== 'walker-skin') expect(compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfLampThrough.value, name).toBe(0);
+    // Only where a point light stands and the surface has a share; every point light is asked, by the drawer's own count.
+    expect(lampThroughLines).toContain('#if NUM_POINT_LIGHTS > 0');
+    expect(lampThroughLines).toContain('uSfLampThrough > 0.0');
+    expect(lampThroughLines).toContain('for (int sfJ = 0; sfJ < NUM_POINT_LIGHTS; sfJ++)');
+    expect(lampThroughLines).toContain('getPointLightInfo(pointLights[sfJ], geometryPosition, sfLamp);');
+    expect(lampThroughLines).toContain('if (sfLamp.visible)');
+    // The far face, the light's own direction and colour, the surface's share and its own colour.
+    expect(lampThroughLines.split('uSfLampThrough * max(dot(-geometryNormal, sfLamp.direction), 0.0) * sfLamp.color * BRDF_Lambert(material.diffuseColor)')).toHaveLength(2);
+    expect(THREE.ShaderChunk.lights_pars_begin).toContain('void getPointLightInfo( const in PointLight pointLight, const in vec3 geometryPosition, out IncidentLight light )');
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, and on a share that is not from 0 to 1', () => {
+    const unknown = read(config.look.file);
+    unknown.surfaces.lanternThroughByName['a surface that is not there'] = { ...unknown.surfaces.lanternThroughByName['walker-skin'] };
+    expect(() => readLook(unknown, config.look.lightGroups, areaIds)).toThrow(/lanternThroughByName.*a surface that is not there.*no surface of that name/);
+    const over = read(config.look.file);
+    over.surfaces.lanternThroughByName['walker-skin'].share01 = 1.5;
+    expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/share01/);
+  });
+});
+
+describe('the spider\'s coat of hair', () => {
+  // The lead's note n2570 of Dec 4, 2026, point 1: the table surfaces.coatByName, one row spider-hair-and-fangs with
+  // two numbers, sheen and soft01, each with its note; the reading of the file's `_COAT`, then the drawing.
+  const file = read(config.look.file).surfaces.coatByName as Record<string, { sheen: number; sheenNote: string; soft01: number; soft01Note: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file with one row, the spider\'s surface: a sheen of 0 or more and a softness from 0 to 1, each with its note, and no other surface has a coat', () => {
+    expect(rows).toEqual(['spider-hair-and-fangs']);
+    expect(Object.keys(look.surfaces.coatByName)).toEqual(rows);
+    const row = file['spider-hair-and-fangs'] as { sheen: number; sheenNote: string; soft01: number; soft01Note: string };
+    expect(row.sheen).toBeGreaterThan(0);
+    expect(row.soft01).toBeGreaterThan(0);
+    expect(row.soft01).toBeLessThanOrEqual(1);
+    expect(row.sheenNote).toContain('The build\'s starting number');
+    expect(row.soft01Note).toContain('The build\'s starting number');
+    expect(coatOf(look, 'spider-hair-and-fangs')).toEqual({ sheen: row.sheen, soft01: row.soft01 });
+    for (const name of names) if (name !== 'spider-hair-and-fangs') expect(coatOf(look, name), name).toBeNull();
+    expect(coatOf(look, null)).toBeNull();
+  });
+
+  it('hands both numbers to the spider\'s shader and noughts to another surface\'s, softens the skin before the lights and multiplies the light that fell after them', () => {
+    const spider = compile(surfaceMaterial('spider-hair-and-fangs', look, facts, 'attribute'));
+    const got = spider.uniforms.uSfCoat.value as THREE.Vector2;
+    expect([got.x, got.y]).toEqual([look.surfaces.coatByName['spider-hair-and-fangs'].sheen, look.surfaces.coatByName['spider-hair-and-fangs'].soft01]);
+    for (const name of names) if (name !== 'spider-hair-and-fangs') {
+      const other = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfCoat.value as THREE.Vector2;
+      expect([other.x, other.y], name).toEqual([0, 0]);
+    }
+    const text = spider.fragmentShader;
+    expect(text).toContain('uniform vec2 uSfCoat;');
+    expect(text.split(coatLines.soft)).toHaveLength(2);
+    expect(text.split(coatLines.sheen)).toHaveLength(2);
+    // The soft part stands after the surface's own body and before the lights; the sheen after every light has been laid, and before the rim.
+    const at = (s: string) => text.indexOf(s);
+    expect(at(coatLines.soft)).toBeGreaterThan(at('roughnessFactor = sfRough;'));
+    expect(at(coatLines.soft)).toBeLessThan(at('#include <lights_fragment_begin>'));
+    expect(at(coatLines.sheen)).toBeGreaterThan(at('#include <lights_fragment_end>'));
+    expect(at(coatLines.sheen)).toBeLessThan(at('uSfRim.x > 0.0'));
+    // No coat where the surface is not drawn or has no row; whole where the file says nothing; the file's own value held from 0 to 1.
+    expect(coatLines.soft).toContain('float sfCoat = 0.0;');
+    expect(coatLines.soft).toContain('if (uSfOn > 0.5 && uLookPlain < 0.5 && (uSfCoat.x > 0.0 || uSfCoat.y > 0.0)) {\n  sfCoat = 1.0;\n  #ifdef LOOK_COAT\n    sfCoat = clamp(vLookCoat, 0.0, 1.0);\n  #endif');
+    expect(coatLines.soft).toContain('roughnessFactor = mix(roughnessFactor, 1.0, sfCoat * uSfCoat.y);');
+    expect(coatLines.soft).toContain('normal = normalize(mix(normal, nonPerturbedNormal, sfCoat * uSfCoat.y));');
+    expect(THREE.ShaderChunk.normal_fragment_begin).toContain('vec3 nonPerturbedNormal = normal;');
+    // The sheen multiplies light that is there, direct and soft alike, and adds none of its own.
+    expect(coatLines.sheen).toContain('float sfSheen = 1.0 + sfCoat * uSfCoat.x * pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y);');
+    expect(coatLines.sheen).toContain('reflectedLight.directDiffuse *= sfSheen;');
+    expect(coatLines.sheen).toContain('reflectedLight.indirectDiffuse *= sfSheen;');
+    expect(coatLines.sheen).not.toMatch(/\+=/);
+    expect(COAT_ATTRIBUTE).toBe('_COAT'.toLowerCase());
+  });
+
+  it('raises the light by the coat, the sheen and how far the skin turns from the eye, by this file\'s own arithmetic', () => {
+    const { sheen } = look.surfaces.coatByName['spider-hair-and-fangs'];
+    const power = look.surfaces.rimPower;
+    expect(coatSheen(1, 1, sheen, power)).toBe(1);
+    expect(coatSheen(0, 1, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0, 0, sheen, power)).toBe(1);
+    expect(coatSheen(0, 0.5, sheen, power)).toBeCloseTo(1 + 0.5 * sheen, 12);
+    expect(coatSheen(0.5, 1, sheen, power)).toBeCloseTo(1 + sheen * 0.5 ** power, 12);
+    expect(coatSheen(0.5, 0.8, 2, 3)).toBeCloseTo(1 + 0.8 * 2 * 0.125, 12);
+    // Held where a number leaves its span: a coat over 1 or under 0, a face turned from the eye.
+    expect(coatSheen(0, 3, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0, -1, sheen, power)).toBe(1);
+    expect(coatSheen(-0.4, 1, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0.2, 1, sheen, power)).toBeGreaterThan(coatSheen(0.6, 1, sheen, power));
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, on a sheen under 0 and on a softness that is not from 0 to 1', () => {
+    const unknown = read(config.look.file);
+    unknown.surfaces.coatByName['a surface that is not there'] = { ...unknown.surfaces.coatByName['spider-hair-and-fangs'] };
+    expect(() => readLook(unknown, config.look.lightGroups, areaIds)).toThrow(/coatByName.*a surface that is not there.*no surface of that name/);
+    const under = read(config.look.file);
+    under.surfaces.coatByName['spider-hair-and-fangs'].sheen = -0.1;
+    expect(() => readLook(under, config.look.lightGroups, areaIds)).toThrow(/sheen/);
+    const over = read(config.look.file);
+    over.surfaces.coatByName['spider-hair-and-fangs'].soft01 = 1.2;
+    expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/soft01/);
   });
 });

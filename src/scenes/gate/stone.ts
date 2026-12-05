@@ -1,0 +1,55 @@
+// The made stone of the gate: the things of world/layout.json that the bake lays as stone (the temple front's
+// tiers, top blocks, jambs, lintel and the wall above it, the forecourt's paving and the sill; kit/03-METHOD.md,
+// The places and Hero things: by Blender script; and with them, since the same day, the two trunks in the fog
+// beside the front, two files of bark that the same run writes into the same table), a first built pass in place of their grey stand-ins (the lead's
+// note n2500 of Dec 4, 2026, 2:38 PM MT). The bake's table names one made file for each such thing, under the
+// thing's own part id; each file stands in the layout's own frame, inside its thing's box, so it is drawn with no
+// turn at the layout's origin. The files lie in the folder of the table that the config names
+// (`units.gate.build.stone.models`), a smaller set of the same files in the folder of the table that
+// `units.gate.build.stone.files` names for a tier, both written by the script that the recipe beside the bake
+// names (`stone.test.ts` holds this file's import to the config's path). The page draws a thing as its made file
+// where this folder's `parts.json` names that file in the part's row; a made file whose row does not name it is
+// not handed in, and its thing keeps its stand-in (the lead's note of Dec 3, 2026, 6:45 PM MT, point 2: no row is
+// written before the page draws its part). The stone is the walk's solid and floor as the layout has it
+// (src/scenes/area.ts): no point and no solid moves. Nothing here is judged: his eye judges.
+import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
+import type { WalkSources } from '../../walk/sources.ts';
+import { buildOf, type UnitBuild } from '../area.ts';
+import table from '../../../public/models/gate/stone/models.json';
+import rows from './parts.json';
+
+/** One row of the bake's table: a part and its made file. */
+export interface Made { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }
+
+/** The bake's table of the made stone: the unit, and a made file for each thing it laid. */
+export const bake: { unit: string; parts: Made[]; triangles: number } = table;
+
+/** The unit's keys of the config that name the made stone: the full set's table, and a smaller set's table by the name of its tier. */
+export type StoneBuild = UnitBuild & { stone: { models: string; files?: Record<string, string> } };
+
+/** The folder a table lies in, from the root of the repo: the files a table names lie beside it. */
+const folderOf = (tablePath: string): string => tablePath.slice(0, tablePath.lastIndexOf('/'));
+
+/** The rows of the bake's table that a list of parts hands in: those whose part's row names the made file among the files it is made of. */
+export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files: readonly string[] } }[] }, made: readonly Made[] = bake.parts): Made[] =>
+  made.filter((m) => list.parts.some((row) => row.id === m.part && row.madeOf.files.some((f) => f.endsWith(`/${m.file}`))));
+
+/** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
+export const handedIn: Made[] = handedInBy(rows);
+
+const made = new WeakMap<WalkSources, BuiltModel[]>();
+
+/** The made stone as the page draws it: each handed-in file under its thing's part id, at the layout's origin, with the same file of a smaller set for each tier the config names one for. */
+export function stoneOf(sources: WalkSources): BuiltModel[] {
+  let list = made.get(sources);
+  if (!list) {
+    const { stone } = buildOf<StoneBuild>(sources, bake.unit);
+    list = handedIn.map((row) => ({
+      is: 'model' as const, part: row.part, unit: bake.unit, standIn: false as const, file: `${folderOf(stone.models)}/${row.file}`,
+      files: Object.fromEntries(Object.entries(stone.files ?? {}).map(([tier, path]) => [tier, `${folderOf(path)}/${row.file}`])),
+      pose: { p: [0, 0, 0], q: [...NO_TURN] },
+    }));
+    made.set(sources, list);
+  }
+  return list;
+}

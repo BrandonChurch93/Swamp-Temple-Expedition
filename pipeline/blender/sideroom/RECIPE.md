@@ -1,0 +1,116 @@
+# The side room: how its made files are made again
+
+Written Dec 4, 2026, 9:24 PM MT, by `walk_builder`, as the third scene builder (the lead's note n2650 of Dec 4, 2026, 8:52 PM MT, point 3). `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe." The recipe is `scenes_far_builder`'s (its mail of Dec 4, 2026, 9:16 PM MT), followed step by step.
+
+The made files lie in `public/models/sideroom/` with their table `models.json` (the config's `units.sideroom.build.models`), a smaller set for the tier `rough` in `public/models/sideroom/rough/` with its own table (`units.sideroom.build.files`), with a line in `ASSETS.md`. The page draws them: `src/scenes/sideroom/draw.ts` hands in each thing of the layout whose row in `src/scenes/sideroom/parts.json` names a made file as that file, in the place of its grey stand-in (`src/scenes/sideroom/made.ts`). Every row reads stand-in: a row's word is the lead's.
+
+## What a sheet would hold
+
+Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM MT, point 5): "Put what a sheet would hold at the head of each room's RECIPE.md: the judged view and its tick, the parts and their rows, the gaps beside the picture. The kit's sheets are mine to add." Nothing here is called approved or finished.
+
+### The judged view
+
+- View `sideroom.test` of `config/showcase.json`: world/layout.json, the camera of S11, beside `S11`, in the state it names: the preset `sideroom` at tick 0.
+- The unit's pictures (`units.sideroom.keys`): `S11`.
+- Drawn with `npm run build`, then `npm run still -- --scene world --view sideroom.test --out <png>` (the film tier), then `npm run compare -- --view sideroom.test --still <png>`: the still beside the picture, unmarked.
+
+### The parts and their rows
+
+`src/scenes/sideroom/parts.json` holds 26 rows. Every row reads `stand-in`: a row's word changes on the lead's word only. 22 rows name a made file, which the page draws; 4 are drawn grey.
+
+| Row | Made file (full set) | Triangles |
+|---|---|---|
+| Side passage step up 1 | `side-passage-step-up-1.glb` | 130 |
+| Side passage step up 2 | `side-passage-step-up-2.glb` | 206 |
+| Side passage step up 3 | `side-passage-step-up-3.glb` | 152 |
+| Side passage step up 4 | `side-passage-step-up-4.glb` | 282 |
+| Side passage step up 5 | `side-passage-step-up-5.glb` | 174 |
+| Side passage step up 6 | `side-passage-step-up-6.glb` | 320 |
+| Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 236 |
+| Side passage landing | `side-passage-landing.glb` | 124 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 2,776 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 2,247 |
+| Side passage roof | `side-passage-roof.glb` | 774 |
+| Cell floor | `cell-floor.glb` | 1,170 |
+| Cell back wall | `cell-back-wall.glb` | 1,979 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 1,676 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 1,581 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
+| Cell roof, main | `cell-roof-main.glb` | 812 |
+| Cell roof, edge | `cell-roof-edge.glb` | 220 |
+| Raised slab | `raised-slab.glb` | 214 |
+| Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
+| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 656 |
+
+Drawn grey:
+
+- Water in the side passage: not begun.
+- Skeleton sitting against the back wall: baked and held: the look's rows `bone` and `khaki-cloth` are on no head this branch can merge yet.
+- Bedroll: baked and held: `khaki-cloth`.
+- Journal on the raised slab: baked and held: `journal-paper`, `journal-leather`.
+
+In S11 and in no row, because `world/layout.json` lists no thing for them in area 7a: the hat beside the skeleton, the bracket fungi on the walls, the webs, the fallen can on the floor. The candle stub belongs to the row of the cans and is not built yet.
+
+### The gaps beside the picture
+
+Take 2 (Dec 4, 2026, 9:41 PM MT, the still drawn on `3c36ba3d`), the three largest, by eye, side by side, unmarked:
+
+1. The stone is sand-coloured and even, with no moss and no grey-green; S11's blocks are grey-green, wet and mossed. MEASURED on `52ce15a9`: `tests/world/tables.test.ts` is red with "sideroom/: no unit names a table": the look's list of the units' tables (`src/world/config-paths.ts`) does not name this unit's yet, so these files are drawn without their sheets. UNKNOWN how much of this gap that is until the line stands.
+2. No cold beam from the roof opening, no dark, no orange wall in the passage: the room is lit flat and warm. The light is the look's.
+3. The skeleton, the bedroll and the journal are grey boxes (held, above). The blocks of the near jamb and of the passage stand large in the frame, 0.7 m from the camera.
+
+Take 1 (9:32 PM MT, on `f2807bb1`): the blocks were large and pillow-round with wide dark joints; take 2 made the joints tighter and the faces flatter.
+
+What is drawn outside its box, by the same note's point 3 (MEASURED from the baked files, bake `b7ae33f2`, held): the skeleton sits against the left wall with his legs toward -z and leaves his box by 0.880 m toward -z; the journal lies with its spine toward the camera and leaves its box by 0.048 m toward +z and toward -z. The walker's rig, through the whole take played on `52ce15a9`, comes no nearer than 1.605 m to the skeleton and 0.532 m to the journal (flat distance); nothing is bent in.
+
+## Where the script lies
+
+The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/walk-rooms-bake`, which is never merged into `main`. That branch was begun from `agent/scenes-far-bake` at `d07864b1`, for the hall's script.
+
+- branch `agent/walk-rooms-bake`, commit `d5b6469d` (take 1)
+- `pipeline/blender/sideroom/build.py`: the script. It runs the hall's script (`pipeline/blender/roots/build.py`, of `scenes_far_builder`, as it stands at that commit) as a file of its own folder for the stone, and hands it the cell's things (the raised slab, the lantern, the cans and the mug) between its stone and its writing, so that one table names every file.
+- `pipeline/blender/sideroom/shapes.json`: every shape number the script uses, each the build's starting number, each with a note.
+
+## What it reads
+
+`config/showcase.json` (the seed, the path of the layout, the tiers), `world/layout.json` (the area of the unit: every solid's box), `world/inventory.json` and `config/look.json` (the surface names the look holds: a file that would wear another is written into `held/` and is not handed in). It opens no picture.
+
+## The command
+
+Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/, the archive `pipeline/blender/boardwalk/RECIPE.md` names), unpacked under `.tools/`, which git ignores. In the bake branch's worktree:
+
+```
+blender -b --python pipeline/blender/sideroom/build.py -- --out <folder>
+```
+
+`<folder>` lies outside git (`out/work/sideroom/models1`). About 2 seconds. One run writes both sets. MEASURED (Dec 4, 2026, 9:24 PM MT): two runs on one machine wrote the same bytes of 44 of 44 files. UNKNOWN: the same bytes on another machine.
+
+## What it writes
+
+- `models.json`: the table. Each file with its part, its surface names, its triangles, its bytes and its sha256.
+- 22 files, one for each thing: the full set 17,054 triangles and 1,002,120 bytes, the smaller set 12,534 triangles and 791,932 bytes.
+- Every file is binary glTF 2.0, in the frame of `world/layout.json`, metres, +y up, standing at its place with no pose, inside its own thing's box (the most a point stands out of it: 0.080 m, MEASURED; `units.sideroom.build.proudM` holds every file).
+
+## What is not built
+
+The skeleton, the bedroll, the journal and the candle stub: `config/look.json` holds no surface for bone, canvas, paper or wax. The water in the passage. The bracket fungi on the back wall and the webs that S11 shows are dressing and no thing of the layout: not begun.
+
+## What these files are not
+
+Shapes with a surface name and masks, no colour of their own: the surfaces and the light are the look's. No point and no solid of the layout moves; the walk reads the layout's boxes as before.
+
+## Take 2 (Dec 4, 2026, 9:36 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `40e4e6e3`; the same command as take 1.
+- What changed: the side room's own stone numbers in `shapes.json` (`stone.take2Note`): tighter joints, flatter faces, smaller worn edges, fewer chips.
+- 22 files, one for each thing: the full set 17,713 triangles and 1,032,168 bytes, the smaller set 12,653 triangles and 797,680 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`. Their surfaces (`khaki-canvas`, `stained-paper`, `journal-leather`) are no names of `config/look.json` yet.
+- Later the same evening (bake `b7ae33f2`): the look's own names, as `look_builder` gave them at 10:01 PM MT: `bone`, `khaki-cloth`, `journal-paper`, `journal-leather`, `candle-wax`. The held files wear them: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`. The 44 handed-in files keep their bytes.
+
+## Take 3 (Dec 4, 2026, 10:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `d5e540db`; the same command as take 1.
+- What changed: one row more in `shapes.json` (`stone.faces`, `^Cell (back wall|wall,)`): the cell's three walls in courses of 0.24 to 0.3 m and blocks of 0.35 to 0.65 m. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high. The passage's walls keep the inventory's larger blocks.
+- 22 files: three made anew (`cell-back-wall.glb`, `cell-wall-left-of-the-camera.glb`, `cell-wall-right-of-the-camera.glb`), the other 19 the same bytes in both sets (MEASURED). The full set 22,331 triangles and 1,312,944 bytes, the smaller set 17,505 triangles and 1,088,940 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`, as before.

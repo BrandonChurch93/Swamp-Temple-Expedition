@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
-import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, wakeCrestAt, wakeSlots, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
+import { LUMA, airNearTheEye, farTrunks, fogBankColour, fogFrag, fogNear, fogSunLight, noiseCube, ripples, sunFrame, surroundColour, surroundPicture, wakeCrestAt, wakeGlintAt, wakeSlots, weedCubePlace, weedFleck } from '../../src/world/outside.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -462,5 +462,53 @@ describe('the wake behind what moves through the water', () => {
     expect(source).toContain('wakeSlots(wakes, at.length, this.facts.look.water.wakeLifeSeconds)');
     // No shape is made for a wake: the word stands in no geometry and no mesh.
     expect(source.match(/new THREE\.(Mesh|[A-Za-z]*Geometry)\([^)]*[Ww]ake/g)).toBeNull();
+  });
+
+  it('shows the bright bank low at the horizon on the faces of its crests alone, by the look\'s share: none before the mark, none at a share of nought, never over the share', () => {
+    const [slot] = wakeSlots([{ x: 2, z: -5, heading: [0, -1], speedMps: 1, strong01: 1 }], 1, w.wakeLifeSeconds);
+    expect(w.wakeGlint01).toBeGreaterThan(0);
+    expect(w.wakeGlint01).toBeLessThanOrEqual(1);
+    // Before the mark and at it the water shows what it showed.
+    for (let aside = -4; aside <= 4; aside += 0.05) expect(wakeGlintAt(2 + aside, -6, slot, w)).toBe(0);
+    expect(wakeGlintAt(2, -5, slot, w)).toBe(0);
+    // Behind it the share lies where a crest's face is (the slope's cosine over nought) and nowhere else, as high as
+    // the crests stand there, and never over the look's share.
+    let most = 0;
+    let lit = 0;
+    let dark = 0;
+    for (let aside = 0.005; aside <= 4; aside += 0.005) {
+      const share = wakeGlintAt(2 + aside, -2, slot, w);
+      expect(share).toBeGreaterThanOrEqual(0);
+      expect(share).toBeLessThanOrEqual(w.wakeGlint01);
+      most = Math.max(most, share);
+      if (share > 0) lit += 1; else dark += 1;
+    }
+    expect(most).toBeGreaterThan(0.3 * w.wakeGlint01);
+    // Bright faces and dark troughs side by side: both are there in number.
+    expect(lit).toBeGreaterThan(50);
+    expect(dark).toBeGreaterThan(50);
+    // Both arms alike.
+    expect(wakeGlintAt(2 - 1, -2, slot, w)).toBeCloseTo(wakeGlintAt(2 + 1, -2, slot, w), 9);
+    // The share follows the look's number and the mark's strength: half of either is half the brightness, nought is none.
+    const at = (() => { let best = 0; for (let aside = 0.005; aside <= 4; aside += 0.005) if (wakeGlintAt(2 + aside, -2, slot, w) === most) best = aside; return best; })();
+    expect(wakeGlintAt(2 + at, -2, slot, { ...w, wakeGlint01: w.wakeGlint01 / 2 })).toBeCloseTo(most / 2, 9);
+    expect(wakeGlintAt(2 + at, -2, slot, { ...w, wakeGlint01: 0 })).toBe(0);
+    const [weak] = wakeSlots([{ x: 2, z: -5, heading: [0, -1], speedMps: 1, strong01: 0.5 }], 1, w.wakeLifeSeconds);
+    expect(wakeGlintAt(2 + at, -2, weak, w)).toBeCloseTo(most / 2, 9);
+  });
+
+  it('mixes the water toward the sky\'s colour at the horizon in the water\'s own shader, by the look file\'s share and no number of the code', () => {
+    const source = readFileSync(resolve(root, 'src/world/outside.ts'), 'utf8');
+    const start = source.indexOf('const waterFrag = (waves: number, rings: number, wakes: number) =>');
+    const frag = source.slice(start, source.indexOf('`;', start));
+    const loop = frag.indexOf('for (int i = 0; i < ${wakes}; i++) {');
+    // The share is gathered in the wakes' own loop, on the faces of the crests, with the slope's band and fade.
+    expect(frag.indexOf('glint += uWakeGlint.w * run.y * band * max(cos(6.2831853 * u / uWakeCrest.x), 0.0) * (1.0 - smoothstep(uFade.x, uFade.y, fine));', loop)).toBeGreaterThan(loop);
+    expect(frag).toContain('glint = min(glint, 1.0);');
+    // It mixes toward what stands at the horizon: nothing is added, so no water is brighter than that sky.
+    expect(frag).toContain('col = mix(col, uWakeGlint.rgb, glint);');
+    expect(frag).not.toMatch(/col \+= [^;]*glint/);
+    // The bank's colour and the share reach it from the look file.
+    expect(source).toContain('uWakeGlint: { value: new THREE.Vector4(look.skySeen.horizonColour[0] * look.skySeen.strength, look.skySeen.horizonColour[1] * look.skySeen.strength, look.skySeen.horizonColour[2] * look.skySeen.strength, w.wakeGlint01) }');
   });
 });
