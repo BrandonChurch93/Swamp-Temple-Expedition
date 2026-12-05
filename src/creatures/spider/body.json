@@ -1,13 +1,13 @@
 {
- "note": "What the page and the tests read of the spider's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/spider/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.spider.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file, with the bone it hangs on, its length in metres and its turn at rest in the frame of the bone it hangs on (a bone runs from its joint along its own +y). body, abdomen, fangs: which bone is which. fangAt: where each fang hangs, its joint in the body's frame (metres), the left one first. legs: the eight legs in the rig's order (the left side's four from the front to the back, then the right side's), each with its hip in the body's frame (metres, +y up, ahead toward -z, the origin at the middle of the body) and its three bones from the body outward: the thigh, the shin and the foot's part. foot: the rule the bake stood each ankle by over its foot (long01 of the config's lower leg long, steepDeg steep to the floor, leaning in toward the hip); the rig lays the foot's part by the same rule (./skin.ts). standsOverFloorM: how high the body's middle stands over the floor at rest. restSpanM: the lowest and the highest of the mesh's points at rest on each axis. coat: what the file's own points carry of the coat: the name of the attribute that holds one number a point (0 none, 1 the coat's full length), how many points, the least and the most of it and on how many it is over nought, as the bake read them back out of the file.",
+ "note": "What the page and the tests read of the spider's built body (kit/06-ASSETS.md, Built assets): the folder the file lies under, and the file's skeleton as its bake wrote it down. Every number here is written by pipeline/blender/spider/record.py on the bake branch from what the bake script wrote beside the file (./model.json names the branch and the commits); none is set by hand. under: the folder the build copies into the site; the file's path under it is creatures.spider.build.model of the config. skin and skeleton: the names of the node of the one mesh and of the node the bones hang under. material: the kit's name the look dresses the mesh by. bones: every bone by its name in the file, with the bone it hangs on, its length in metres and its turn at rest in the frame of the bone it hangs on (a bone runs from its joint along its own +y). body, abdomen, fangs: which bone is which. fangAt: where each fang hangs, its joint in the body's frame (metres), the left one first. legs: the eight legs in the rig's order (the left side's four from the front to the back, then the right side's), each with its hip in the body's frame (metres, +y up, ahead toward -z, the origin at the middle of the body) and its three bones from the body outward: the thigh, the shin and the foot's part. foot: the rule the bake stood each ankle by over its foot (long01 of the config's lower leg long, steepDeg steep to the floor, leaning in toward the hip); the rig lays the foot's part by the same rule (./skin.ts). standsOverFloorM: how high the body's middle stands over the floor at rest. restSpanM: the lowest and the highest of the mesh's points at rest on each axis. coat: what the file's own points carry of the coat: the name of the attribute that holds one number a point (0 none, 1 the coat's full length), how many points, the least and the most of it and on how many it is over nought, as the bake read them back out of the file. tone: what the file's own points carry of the tone: the name of the attribute that holds one number a point, which the look lays onto the surface's own colour (1 the colour as it is; a file without it is drawn in the surface's colour alone), how many points, and the least and the most of it. thin: the thinner file, for the tiers that draw fewer (./draw.ts hands it by tier; its path is the file's own with the name of the config's lightest tier before its ending): the same skin, skeleton, material and bones with fewer and broader hairs; its bytes, its span and what its points carry, written by the same record.py with --thin.",
  "under": "public",
  "skin": "spider",
  "skeleton": "spider-skeleton",
  "material": [
   "spider-hair-and-fangs"
  ],
- "bytes": 4975368,
- "sha256": "bb0bb799f4ba4b2f4d7e8d289e9c26ef0b2d781e26c646e3f0eb2824a12810db",
+ "bytes": 10123124,
+ "sha256": "627a3732487d0e94c46bb6598ac162b98ade8a6756086d826a2f50d95b58c4b8",
  "bones": [
   {
    "name": "body",
@@ -425,21 +425,56 @@
  "standsOverFloorM": 0.456,
  "restSpanM": {
   "low": [
-   -1.54018,
+   -1.55617,
    -0.46198,
-   -1.34508
+   -1.32801
   ],
   "high": [
-   1.57059,
-   0.71126,
-   1.09274
+   1.57104,
+   0.65055,
+   1.08116
   ]
  },
  "coat": {
   "attribute": "_COAT",
-  "count": 64407,
+  "count": 118083,
   "least": 0.0,
   "most": 1.0,
-  "over0": 5449
+  "over0": 5441
+ },
+ "tone": {
+  "attribute": "_TONE",
+  "count": 118083,
+  "least": 0.28,
+  "most": 1.0
+ },
+ "thin": {
+  "bytes": 3062580,
+  "sha256": "1ded13a46da19d909f43e3bfcae6693b2d39ff8119ca9731f4b0ad42318f35b0",
+  "restSpanM": {
+   "low": [
+    -1.56693,
+    -0.46198,
+    -1.32209
+   ],
+   "high": [
+    1.54441,
+    0.65419,
+    1.10867
+   ]
+  },
+  "coat": {
+   "attribute": "_COAT",
+   "count": 37443,
+   "least": 0.0,
+   "most": 1.0,
+   "over0": 5441
+  },
+  "tone": {
+   "attribute": "_TONE",
+   "count": 37443,
+   "least": 0.28,
+   "most": 1.0
+  }
  }
 }

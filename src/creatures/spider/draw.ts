@@ -2,6 +2,8 @@
 // file handed in once, with where the file's frame stands at the tick and its bones as the rig sets them
 // (./skin.ts). No action of the file is played and no clock is read: the tick's state is all it is drawn from. The
 // body's surface is the look's, put on by the name of the file's material; nothing here stands for a look.
+// Beside the whole file a thinner one is handed for the tiers that draw fewer (`lighterFiles`): the same skin over
+// the same skeleton with fewer hairs, so the same bones of the tick lay it.
 //
 // The grey boxes the spider was drawn as before its body was built stay as what they always were beside the
 // picture: the body in two boxes, two fangs and two boxes a leg, each at its pose of the tick, every size the
@@ -27,12 +29,32 @@ export function modelFile(world: World): string {
   return `${body.under}/${spiderNumbers(world).model}`;
 }
 
+/**
+ * The thinner file of the built body by tier (../../core/draw.ts, `files`): for every tier of the config that takes
+ * fewer samples than its fullest one, the one thinner file, whose path is the body's own with the name of the
+ * lightest tier before its ending. The fullest tier is not named, so it draws the body's own file. The config holds
+ * no key for the thinner file's path (the lead's note n2900, point 5: the spider's own file for that tier), so the
+ * path is made of what the config does hold; ./body.json holds the file's bytes under `thin`.
+ */
+export function lighterFiles(world: World): Record<string, string> {
+  const tiers = Object.entries(world.sources.config.tiers as unknown as Record<string, unknown>)
+    .flatMap(([name, tier]) => (typeof tier === 'object' && tier !== null && typeof (tier as { samples?: unknown }).samples === 'number' ? [{ name, samples: (tier as { samples: number }).samples }] : []))
+    .sort((a, b) => a.samples - b.samples);
+  const fullest = tiers.length === 0 ? 0 : tiers[tiers.length - 1].samples;
+  const lighter = tiers.filter((tier) => tier.samples < fullest);
+  if (lighter.length === 0) return {};
+  const whole = modelFile(world);
+  const ending = whole.slice(whole.lastIndexOf('.'));
+  const thin = `${whole.slice(0, whole.length - ending.length)}.${lighter[0].name}${ending}`;
+  return Object.fromEntries(lighter.map((tier) => [tier.name, thin]));
+}
+
 export const drawing: FolderDrawing<SpiderSlot> = {
   slot: SPIDER,
   draw(slot, tick, world): DrawList {
     const n = spiderNumbers(world);
     const skin = spiderSkin(spiderPose(slot, tick, world), n, body, world);
-    const model: BuiltModel = { is: 'model', part: SPIDER_PART, unit: n.unit, standIn: false, file: modelFile(world), pose: skin.pose, bones: skin.bones };
+    const model: BuiltModel = { is: 'model', part: SPIDER_PART, unit: n.unit, standIn: false, file: modelFile(world), files: lighterFiles(world), pose: skin.pose, bones: skin.bones };
     return [model];
   },
 };

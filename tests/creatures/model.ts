@@ -264,7 +264,9 @@ export function modelFaults(bytes: Uint8Array, record: ModelRecord, bar: ModelBa
       if (uvs.some((uv) => uv.length !== 2 || uv.some((v) => !Number.isFinite(v)))) faults.push('the skin: a UV is no pair of numbers.');
       const us = uvs.map((uv) => uv[0]);
       const vs = uvs.map((uv) => uv[1]);
-      if (!(Math.max(...us) - Math.min(...us) > NEAR_M) || !(Math.max(...vs) - Math.min(...vs) > NEAR_M)) faults.push('the skin: its UVs lie on one point or one line.');
+      // By a fold, not by a spread of the list: a body with fur in its skin has more points than a call takes arguments.
+      const wide = (all: number[]): number => all.reduce((a, b) => Math.max(a, b), -Infinity) - all.reduce((a, b) => Math.min(a, b), Infinity);
+      if (!(wide(us) > NEAR_M) || !(wide(vs) > NEAR_M)) faults.push('the skin: its UVs lie on one point or one line.');
     }
     const hung = json.accessors?.[prim.attributes.JOINTS_0 ?? -1];
     const weights = prim.attributes.WEIGHTS_0 === undefined ? [] : rowsOf(json, bin, prim.attributes.WEIGHTS_0);
@@ -417,7 +419,7 @@ export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
       else {
         const values = rowsOf(json, bin, toneAt).map((row) => row[0]);
         if (!values.every((v) => Number.isFinite(v) && v > 0)) faults.push(`the tone: ${hide.tone} of ${name} holds a number that is not over nought.`);
-        const [least, most] = [Math.min(...values), Math.max(...values)];
+        const [least, most] = [values.reduce((a, b) => Math.min(a, b), Infinity), values.reduce((a, b) => Math.max(a, b), -Infinity)];
         if (said && (Math.abs(least - said.toneFrom) > NEAR_M || Math.abs(most - said.toneTo) > NEAR_M)) faults.push(`the tone: ${hide.tone} of ${name} runs from ${least.toFixed(4)} to ${most.toFixed(4)}, its record says ${said.toneFrom} to ${said.toneTo}.`);
       }
       const masksAt = prim.attributes[hide.masks];
@@ -431,7 +433,7 @@ export function hideFaults(bytes: Uint8Array, hide: HideRecord): string[] {
       if (rows.some((row) => Math.abs(row[2] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} is not open everywhere (its blue is not one).`);
       if (rows.some((row) => row.length > 3 && Math.abs(row[3] - 1) > NEAR_MASK)) faults.push(`the masks: ${hide.masks} of ${name} holds a fourth number that is not one: the page would let the hide show through.`);
       if (rows.some((row) => row[1] < -NEAR_MASK || row[1] > 1 + NEAR_MASK)) faults.push(`the masks: the wet of ${name} leaves nought to one.`);
-      const wettest = Math.max(...rows.map((row) => row[1]));
+      const wettest = rows.reduce((a, row) => Math.max(a, row[1]), -Infinity);
       if (said && Math.abs(wettest - said.wetMost) > NEAR_MASK) faults.push(`the masks: the wet of ${name} reaches ${wettest.toFixed(4)}, its record says ${said.wetMost}.`);
     }
   }

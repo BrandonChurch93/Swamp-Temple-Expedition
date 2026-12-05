@@ -1,15 +1,15 @@
 # The built body of the spider: how it is made again
 
-Written Dec 4, 2026, by `creatures_builder`, for the take of `6a8d3101` (the fur's take 3 over the thicker legs' take 3, `a8e47dc1`, on the leg lengths 3.0 / 0.9 / 0.85; it holds the takes before it: `14bf17c9`, `4783a5e4`, `2c0565dc`, `ea21f292`, `e915965d`, `df4878e6` and `6bf1031e`). `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
+Written Dec 4, 2026, by `creatures_builder`, and on Dec 5, 2026, for the take of `b5765db8` (the fur's take 7 with the tone's take 2, and the thinner file beside it, over the thicker legs' take 3, `a8e47dc1`, on the leg lengths 3.0 / 0.9 / 0.85; it holds the takes before it: `6a8d3101`, `14bf17c9`, `4783a5e4`, `2c0565dc`, `ea21f292`, `e915965d`, `df4878e6` and `6bf1031e`). `kit/06-ASSETS.md`, Built assets, Recipes: "The script is the recipe."
 
 ## Where the script lies
 
 The script imports `bpy`, so it is not on this branch. It lies on the branch `agent/creatures-bake`, which is never merged into `main`:
 
-- branch `agent/creatures-bake`, commit `6a8d3101`: the leg lengths of the config (`creatures.spider.build` `legSpanM` 3.0, `upperLegM` 0.9, `lowerLegM` 0.85; the lead's note n2710 of Dec 4, 2026, 9:57 PM MT), the legs thicker to a blunt foot (`a8e47dc1`), fur in the skin itself, 14,620 hairs on the legs, the body and the feelers (`4783a5e4`, `14bf17c9`), about one in eight of them a guard hair 2.2 times as long (`6a8d3101`), each hair's tip no further than 0.008 m under the floor; before those, the legs thinner with a swell at each joint and a blunt foot (`2ace9d8b`), the fang holders smaller and the feelers thinner (`df4878e6`), the fore body broader and carried lower, the feelers short thick limbs held forward and the hind body rounder (`e915965d`), the feelers of three parts, jointed like short legs (`ea21f292`), the hind body larger and higher (`2c0565dc`); the body hangs under the layout's stand by `creatures.spider.build.standLowerM`
+- branch `agent/creatures-bake`, commit `b5765db8`: the fur's take 7 (28,041 finer hairs that lie along the legs, the body and the feelers, down to the feet, about one in eight of them a guard hair 1.5 times as long, none whose root or tip would stand more than 0.006 m under the floor at the stand: `ae581217`, `e99944b4`, `86c4d6ba`; one bristle fewer in each round of a leg than the take of `86c4d6ba`, 18 for 19, so that the file stays under the config's `repo.hostedFileMaxMb`: `b5765db8`), the tone a point, its take 2 (`_TONE`: the skin, the legs, the feelers and the jaws dark, each hair dark at its root and paler at its tip, the fangs and the eyes as they are: `99a3ffa4`, `aa3e125d`), and the thinner coat by the flag `--thin` (7,881 broader hairs over the same skin and skeleton: `ba45fbd5`); laid on the lead's note n2900 of Dec 5, 2026, 12:43 AM MT, points 3 to 5. Under them, as before: the leg lengths of the config (`creatures.spider.build` `legSpanM` 3.0, `upperLegM` 0.9, `lowerLegM` 0.85; the lead's note n2710 of Dec 4, 2026, 9:57 PM MT), the legs thicker to a blunt foot (`a8e47dc1`), fur in the skin itself, 14,620 hairs on the legs, the body and the feelers (`4783a5e4`, `14bf17c9`), about one in eight of them a guard hair 2.2 times as long (`6a8d3101`: the fur's take 3, which the takes named above replace); before those, the legs thinner with a swell at each joint and a blunt foot (`2ace9d8b`), the fang holders smaller and the feelers thinner (`df4878e6`), the fore body broader and carried lower, the feelers short thick limbs held forward and the hind body rounder (`e915965d`), the feelers of three parts, jointed like short legs (`ea21f292`), the hind body larger and higher (`2c0565dc`); the body hangs under the layout's stand by `creatures.spider.build.standLowerM`
 - `pipeline/blender/spider/build.py`: the script
 - `pipeline/blender/spider/proportions.json`: every shape number the script uses, each the build's starting number
-- `pipeline/blender/spider/record.py` (no `bpy`): writes the record of the skeleton that the page reads, as it stands since commit `32f894e4` of the same branch
+- `pipeline/blender/spider/record.py` (no `bpy`): writes the record of the skeleton that the page reads, as it stands since commit `6b04f28c` of the same branch (it names the tone, and with `--thin` the thinner file's bytes)
 
 ## What it reads
 
@@ -17,18 +17,23 @@ The script imports `bpy`, so it is not on this branch. It lies on the branch `ag
 
 ## The command
 
-Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), unpacked under `.tools/`. On the bake branch at `6a8d3101` (`record.py` as at `32f894e4`; it reads what the build wrote and runs no Blender):
+Blender 4.5.17 LTS for Linux (`blender-4.5.17-linux-x64.tar.xz`, sha256 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`, from https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/), unpacked under `.tools/`. On the bake branch at `b5765db8` (`record.py` as at `6b04f28c`; it reads what the build wrote and runs no Blender):
 
 ```
 .tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out <folder>
-python3 pipeline/blender/spider/record.py <folder>
+.tools/blender-4.5.17-linux-x64/blender -b --python pipeline/blender/spider/build.py -- --out <thin folder> --thin
+python3 pipeline/blender/spider/record.py <thin folder>
+python3 pipeline/blender/spider/record.py <folder> --thin <thin folder>
 ```
+
+MEASURED Dec 5, 2026: a second run of the first line at `ba45fbd5` wrote the same bytes as the first (the take of `86c4d6ba`, sha256 `4127e404a498dd7fbe50276bbdf00e2039da4d327adeaf1f0bc5f2d6499b881c`).
 
 `--render <png> --view <a name of render.views>` adds a plain render of the shape, for a working look only. The file here is one take of that commit, copied as it was written.
 
 ## What it writes
 
-- `spider.glb` (binary glTF 2.0, no packing, no map inside, no action), which lies here as `public/models/spider/spider.glb`: 4,975,368 bytes, sha256 `bb0bb799f4ba4b2f4d7e8d289e9c26ef0b2d781e26c646e3f0eb2824a12810db`; 64,407 points and 54,572 triangles in the file. One mesh, `spider`, of one material, `spider-hair-and-fangs`, with positions, normals, one set of UVs, tangents and the coat (`_COAT`, one float a point: 0 none, 1 the coat's full length; over nought on 5,449 points; nought on the eyes, the fangs, the bristles and the tips of the feet), hung on one skeleton, `spider-skeleton`, of 28 bones: `body`, `abdomen`, `fang-left`, `fang-right`, and three bones a leg (`leg-left-1-upper`, `-lower`, `-foot` to `leg-right-4-foot`; the legs count from the front to the back). The frame is the layout's: metres, +y up, ahead toward -z, the origin at the middle of the body, which stands 0.456 m over the floor at rest.
+- `spider.glb` (binary glTF 2.0, no packing, no map inside, no action), which lies here as `public/models/spider/spider.glb`: 10,123,124 bytes, sha256 `627a3732487d0e94c46bb6598ac162b98ade8a6756086d826a2f50d95b58c4b8`; 118,083 points and 94,835 triangles in the file. One mesh, `spider`, of one material, `spider-hair-and-fangs`, with positions, normals, one set of UVs, tangents and the coat (`_COAT`, one float a point: 0 none, 1 the coat's full length; over nought on 5,441 points; nought on the eyes, the fangs, the bristles and the tips of the feet) and the tone (`_TONE`, one float a point, which the look lays onto the surface's own colour: 0.28 at the least, 1.0 at the most, 1 the colour as it is), hung on one skeleton, `spider-skeleton`, of 28 bones: `body`, `abdomen`, `fang-left`, `fang-right`, and three bones a leg (`leg-left-1-upper`, `-lower`, `-foot` to `leg-right-4-foot`; the legs count from the front to the back). The frame is the layout's: metres, +y up, ahead toward -z, the origin at the middle of the body, which stands 0.456 m over the floor at rest.
+- with `--thin`, a second `spider.glb` in its own folder, which lies here as `public/models/spider/spider.rough.glb`: 3,062,580 bytes, sha256 `1ded13a46da19d909f43e3bfcae6693b2d39ff8119ca9731f4b0ad42318f35b0`; 37,443 points and 34,355 triangles. The same mesh, material, skeleton and bones with fewer and broader hairs (`thin` of `proportions.json`). `src/creatures/spider/draw.ts` hands it to every tier of the config that takes fewer samples than the fullest (today `rough` and `preview`), and the body's own file to the fullest; its name is the body's with the name of the lightest tier before its ending, since the config holds no key for it.
 - `spider.skeleton.json`: every bone with its ends and its rest, the rule the ankles were stood by (`foot`: 0.32 of the config's lower leg long, 62 degrees steep to the floor, leaning in toward the hip). It stays on the machine of the bake.
 - `spider.body.json`, by `record.py`: what `src/creatures/spider/body.json` holds, with the folder `under` and a note added.
 

@@ -14,11 +14,12 @@
           "src/creatures/spider/skin.ts",
           "src/creatures/spider/body.json",
           "src/creatures/spider/model.json",
-          "public/models/spider/spider.glb"
+          "public/models/spider/spider.glb",
+          "public/models/spider/spider.rough.glb"
         ],
         "script": {
           "branch": "agent/creatures-bake",
-          "commit": "6bf1031ef5f4506bcdc86363138f7e6334cd6906",
+          "commit": "b5765db854acfeca2ce71261baaa0e05b96de9da",
           "path": "pipeline/blender/spider/build.py"
         }
       }
