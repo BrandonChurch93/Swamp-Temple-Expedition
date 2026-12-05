@@ -1111,26 +1111,26 @@
   "roundStepM": 0.02
  },
  "vaultRoots": {
-  "note": "Take 39 (the lead's notes n2550 of Dec 4, 2026, 4:07 PM MT, point 4, and n2570 of 4:38 PM MT, point 2: heavier root masses at the far end; build the roots in front). Roots hanging from the vault across the hall's whole width, before the webs: this builder's gap 2 of take 38 (the picture S07 has many lit roots hanging across the far end; ours had a bare web). As dressing: no solid of the layout, no state, never cut, stopping no body. Where they hang is read from the layout by code: between the two side walls' faces, beforeM in front of the near face of the solid `before`, each from the underside of the vault's stone over it; under an open place of the roof none is made (the roots through the holes hang there). They keep the clear height over the floor, the distance over and beside a thing of the area, the sway and the gnarl of the roots through the holes (holeRoots). `at` is the solid whose face the part starts from, for the table's row. The build's own starting numbers, by eye beside S07; metres; a range is drawn from by the seed.",
+  "note": "Take 39 (the lead's notes n2550 of Dec 4, 2026, 4:07 PM MT, point 4, and n2570 of 4:38 PM MT, point 2: heavier root masses at the far end; build the roots in front). Roots hanging from the vault across the hall's whole width, before the webs: this builder's gap 2 of take 38 (the picture S07 has many lit roots hanging across the far end; ours had a bare web). As dressing: no solid of the layout, no state, never cut, stopping no body. Where they hang is read from the layout by code: between the two side walls' faces, beforeM in front of the near face of the solid `before`, each from the underside of the vault's stone over it; under an open place of the roof none is made (the roots through the holes hang there). They keep the clear height over the floor, the distance over and beside a thing of the area, the sway and the gnarl of the roots through the holes (holeRoots). `at` is the solid whose face the part starts from, for the table's row. Take 40 (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4b: the far end is still flat and pale where S07 is dark and deep): more than twice as many, the thick ones thicker and longer, in a band of 3.1 m before the webs in the place of 1.15 m, so that the far end is seen through rows of roots one behind another. The build's own starting numbers, by eye beside S07; metres; a range is drawn from by the seed.",
   "name": "Roots hanging from the vault before the webs",
   "at": "Left wall",
   "before": "Webs across the far end",
   "beforeM": [
-   0.45,
-   1.6
+   0.3,
+   3.4
   ],
   "offWallM": 0.03,
   "thick": [
-   20,
-   26
-  ],
-  "thin": [
-   44,
+   46,
    56
   ],
+  "thin": [
+   70,
+   90
+  ],
   "thickRadiusM": [
-   0.02,
-   0.06
+   0.025,
+   0.085
   ],
   "thinRadiusM": [
    0.006,
@@ -1138,7 +1138,7 @@
   ],
   "tip01": 0.35,
   "thickLengthM": [
-   1.6,
+   2.2,
    3.9
   ],
   "thinLengthM": [
