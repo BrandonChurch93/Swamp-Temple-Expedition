@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 90,
-    "built": 244,
+    "stand-in": 89,
+    "built": 245,
     "fallback": 0,
     "ended": 2
   },
@@ -1641,7 +1641,7 @@
           "files": [
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -1669,7 +1669,7 @@
           "files": [
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -1709,7 +1709,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1748,7 +1748,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1787,7 +1787,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1826,7 +1826,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1865,7 +1865,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1881,25 +1881,52 @@
           "unit": "crossing",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/hero-bake",
+              "commit": "d100ba8de30e45359f62828767f624c57580771e",
+              "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
-              "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "path": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb",
+              "sha256": "19b2d272a7a00b559183b5f94f369e1dbab576da7f90c6554f4643a447b579d6"
             },
             {
-              "path": "src/scenes/standins.ts",
-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+              "path": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
+              "sha256": "8046c0355a2395e9fae8da9b25f39a88d7c63bcd6aace6907cd545c44dc8339c"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
+              "sha256": "7b14e55ac981911b8a91220e6425e8cb86f9469e9732f554a67fbd2b74faef56"
+            },
+            {
+              "path": "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
+              "sha256": "0610ea4fcf78cfa4596c48b9b4d144174be6e26739061bb1d7d2504db52ea1d5"
+            },
+            {
+              "path": "public/models/causeway/models.json",
+              "sha256": "3b8b7bf4f84e92826c2f2db4bfd8871b025e591c22fd4ac069d30fcd158b5230"
+            },
+            {
+              "path": "src/scenes/causeway/sample/head.ts",
+              "sha256": "7ba6c0a2e5cbdbafc7b87c3bcf09d74dc424344e8d87464741420251f933deb0"
+            },
+            {
+              "path": "src/scenes/crossing/draw.ts",
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/crossing/draw.ts": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -1932,7 +1959,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -1971,7 +1998,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2010,7 +2037,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2049,7 +2076,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2088,7 +2115,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2127,7 +2154,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2166,7 +2193,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2205,7 +2232,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -2244,7 +2271,7 @@
             },
             {
               "path": "src/scenes/crossing/draw.ts",
-              "sha256": "ca70f09e82f9a651831eefaec6defc8f179fccd800ce5a7f0f5e389719a046b6"
+              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
             }
           ],
           "standInSha256": {
@@ -12745,7 +12772,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/hand-right.glb",
@@ -12795,7 +12822,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/hand-left.glb",
@@ -12841,11 +12868,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -12888,11 +12915,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -12935,11 +12962,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -12965,7 +12992,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "b4f25d37",
+              "commit": "8d0f2a82",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -12986,11 +13013,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -13018,7 +13045,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "b4f25d37",
+              "commit": "8d0f2a82",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13039,11 +13066,11 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -13072,7 +13099,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "b4f25d37",
+              "commit": "8d0f2a82",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13093,15 +13120,15 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/disc.glb",
-              "sha256": "dd2530c68b79d6ac5fce51dd5be894a256a7cd76667641c189e4b033cfe89b8a"
+              "sha256": "888f687e1cc56b24c9a8cdf5c58a859af1eb97396310d03c7cf7f29bf39856d2"
             }
           ],
           "standInSha256": {
@@ -13126,7 +13153,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "b4f25d37",
+              "commit": "8d0f2a82",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13147,15 +13174,15 @@
             },
             {
               "path": "src/hands/things.json",
-              "sha256": "36b1d31d0bfa7e238972f24a1b2def4a458794ae450b48db4837ac686a719419"
+              "sha256": "71f132a06fd1bf4d616cfe57f176179199012c15e19f3af98049ee3d3ab19f2a"
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "5917c6b51e4234b1adb819e6af6c17ea16b2006691d4c8e7e8cc86808f8b541c"
+              "sha256": "7b7e6b20bfe398bccc2084904a98dc245950f00026355e8efe74cdb5aaf66043"
             },
             {
               "path": "public/models/hands/idol.glb",
-              "sha256": "56663595d452a426cde1087648d2d899a45a50f03463d209bf5c3c6daf22f90b"
+              "sha256": "883cbcdb5e231a8f5118306232ca626060edb0fa307ae2fb3eff4926d6d8e412"
             }
           ],
           "standInSha256": {
