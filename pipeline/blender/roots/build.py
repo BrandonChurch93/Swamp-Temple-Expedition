@@ -1544,7 +1544,7 @@ def build_wall_growth():
                 b = min(rgs.uniform(*G['bridgeM']), (top - nxt) * 0.45, ((rows[i + 1][1] - d) if i + 1 < len(rows) else ground) * 0.6) if G.get('bridgeM') else 0.0
                 corners += [(d, top), (d, nxt + b), (d + b, nxt)] if b > 0 else [(d, top), (d, nxt)]              # take 4: a root leaves the face above the step and comes slanting down onto it, as a root bridges an inner corner
             if TT: corners += [(d, top) for a, d, top, bot, h in rows] + [(rows[-1][1] + fo, rows[-1][3])]         # from edge to edge, then down to the floor
-            corners.append((rows[-1][1] + fo + ground, rows[-1][3])); total = sum(math.dist(p0, p1) for p0, p1 in zip(corners, corners[1:])) - ground; pts, radii = [], []; s = 0.0; lies = []; slant = False
+            corners.append((rows[-1][1] + fo + ground, rows[-1][3])); total = sum(math.dist(p0, p1) for p0, p1 in zip(corners, corners[1:])) - ground; pts, radii = [], []; s = 0.0; lies = []; slant = False; way = []
             for j, (p0, p1) in enumerate(zip(corners, corners[1:])):
                 seg = math.dist(p0, p1); n = max(2, round(seg / G['stepM'])); flat = p0[1] == p1[1]; last = j == len(corners) - 2; was = slant; slant = not flat and p0[0] != p1[0]
                 for i in range(0 if flat and not was else 1, n + 1):
@@ -1560,9 +1560,19 @@ def build_wall_growth():
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
                     if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
-                    pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r)
+                    pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r); way.append((a, out, y, onfloor))
                     if onfloor: lies.append((a, out, r))
                 s += seg
+            RD = G.get('round')                                                                                     # the gate's take 11: a root bends over a step's edge in a round, not in a knee; shapes without the key are made as before, and no number is drawn for it
+            if RD:
+                nw = next((i for i, w in enumerate(way) if w[3]), len(way)); first = [(w[1], w[2]) for w in way[:nw]]; S = list(first)   # the root's way down the front, out and up, before it lies on the floor
+                sm = lambda Q: [Q[0]] + [((Q[i - 1][0] + 2 * Q[i][0] + Q[i + 1][0]) / 4, (Q[i - 1][1] + 2 * Q[i][1] + Q[i + 1][1]) / 4) for i in range(1, len(Q) - 1)] + [Q[-1]] if len(Q) > 2 else Q
+                for _ in range(RD['passes']): S = sm(S)
+                D = [(max(f[0] - q[0], 0.0), max(f[1] - q[1], 0.0)) for f, q in zip(first, S)]; rp = RD['reachPts']    # where the rounding would cut into the stone, and by how much: the root is lifted off by that, over a reach, so that it stands off the edge as a bent root does
+                E = [(max(d[0] for d in D[max(0, i - rp):i + rp + 1]), max(d[1] for d in D[max(0, i - rp):i + rp + 1])) for i in range(len(D))]
+                for _ in range(RD['passes'] // 2): E = sm(E)
+                for i in range(nw):                                                                                 # never lower and never farther in than the way it had: the stone lies down and in of every point of that way
+                    out, y = max(S[i][0] + E[i][0], first[i][0]), max(S[i][1] + E[i][1], first[i][1]); pts[i] = [O[0] + Lw[0] * way[i][0] + Tw[0] * out, y, O[2] + Lw[2] * way[i][0] + Tw[2] * out]
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
             tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn); facts['stout'] = facts.get('stout', 0) + 1
