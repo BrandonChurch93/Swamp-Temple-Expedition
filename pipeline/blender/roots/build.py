@@ -1313,6 +1313,13 @@ def build_wall_growth():
     part = f'{UNIT}.{slug(K["name"])}'; sh_r = shape(part, slug(K['rootMaterial'])); sh_m = shape(part, slug(K['mossMaterial'])); rng = rng_for('wallGrowth'); R, M = K['roots'], K['moss']
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['walls'][0], 'clearOf': K['clearOf']}); facts = {'walls': 0, 'roots': 0, 'pads': 0, 'longestM': 0.0}
     rgf = rng_for('wallGrowth:forks')                                                                      # the forks draw from a seed of their own: the roots and the pads stay as they were
+    rgo = rng_for('wallGrowth:runOn') if K.get('runOn') else None                                        # the gate's take 2: the roots that run on over a step draw from a seed of their own
+    def frame_of(s2):
+        """A wall's own frame: its centre, its half sizes, the way along it and the way out of its face toward the middle of the floor."""
+        c2 = s2['centre']; h2 = [v / 2 for v in s2['size']]; d2 = s2.get('turn_y_deg', 0); a2 = turned((c2[0] + 1, c2[1], c2[2]), c2, d2); l2 = (a2[0] - c2[0], 0.0, a2[2] - c2[2]); z2 = turned((c2[0], c2[1], c2[2] + 1), c2, d2); t2 = (z2[0] - c2[0], 0.0, z2[2] - c2[2])
+        if (mid[0] - c2[0]) * t2[0] + (mid[1] - c2[2]) * t2[2] < 0: t2 = (-t2[0], 0.0, -t2[2])
+        if l2[2] * t2[0] - l2[0] * t2[2] < 0: l2 = (-l2[0], 0.0, -l2[2])
+        return c2, h2, l2, t2
     n = max(3, round(M['sides'] * TIER.get('wallGrowthSides01', 1))); every = TIER.get('treeRootEveryPoint', 1); sides = max(4, round(R['sides'] * TIER.get('treeSides01', 1)))
     def pad(at, nrm, t1, t2, r):
         """One pad of moss: a low uneven dome on a face, bulging along the face's way out. Its corners carry the moss mask full."""
@@ -1341,15 +1348,36 @@ def build_wall_growth():
             r0 = rng.uniform(*R['radiusM']); u0 = rng.uniform(-half[0] + R['insideM'], half[0] - R['insideM']); sv = rng.uniform(0, 1000); back = rng.uniform(*R['fromBackM']); drift = rng.uniform(-R['driftM'], R['driftM'])
             base = c[1] - half[1] if K.get('footOf') == 'wall' else foot                                               # a stepped front: a root ends on the step its own tier stands on, not at the floor
             end = base if rng.random() < R['toFloor01'] else base + rng.uniform(*R['endsUpM']); lift = r0 * R['proud01']; pts, radii, face = [], [], []
+            on = None; tip = R['tip01']
+            if rgo is not None and end == base and rgo.random() < K['runOn']['share01']:                             # a root that reaches its tier's step may run on over the step and down the face of the tier below
+                for name2 in K['walls']:
+                    if name2 == name or abs(solids[name2]['centre'][1] + solids[name2]['size'][1] / 2 - base) > K['runOn']['stepTolM']: continue
+                    c2, h2, l2, t2 = frame_of(solids[name2]); W0 = at(u0, 0.0, 0.0)                                  # the tier below is the one whose top lies at this root's foot and under where the root starts
+                    if abs((W0[0] - c2[0]) * l2[0] + (W0[2] - c2[2]) * l2[2]) <= h2[0] - R['insideM']: on = solids[name2]; tip = K['runOn']['tipFirst01']; break
             k = max(2, round(back / R['stepM']))
             for i in range(k): t = i / k; pts.append(at(u0, top + lift * lerp(0.4, 1.0, t), -back * (1 - t))); radii.append(r0 * lerp(R['top01'], 1.0, t))
             pts.append(at(u0, top + lift * 0.7, lift * 0.7)); radii.append(r0)                                           # round the edge
             m = max(3, round((top - end) / R['stepM']))
             for i in range(1, m + 1):
-                t = i / m; y = top - (top - end) * t; r = r0 * lerp(1.0, R['tip01'], t)
+                t = i / m; y = top - (top - end) * t; r = r0 * lerp(1.0, tip, t)
                 u = u0 + drift * t + noise.noise(Vector((sv, y / R['windScaleM'], 1.3))) * R['windM'] * min(1.0, t * 4)
                 out = r * R['proud01'] + abs(noise.noise(Vector((sv, y / R['kinkScaleM'], 8.8)))) * R['kinkM']
                 pts.append(at(max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), out)); radii.append(r); face.append((max(-half[0] + r, min(half[0] - r, u)), max(y, end + r), r))
+            if on is not None:
+                c2, h2, l2, t2 = frame_of(on); P = pts[-1]; r1 = radii[-1]; top2 = c2[1] + h2[1]; RO = K['runOn']
+                ua = (P[0] - c2[0]) * l2[0] + (P[2] - c2[2]) * l2[2]; da = (P[0] - c2[0]) * t2[0] + (P[2] - c2[2]) * t2[2] - h2[2]   # where the root stands on the lower tier's top: along it, and how far behind its front edge (negative)
+                if abs(ua) <= h2[0] - R['insideM'] and -RO['mostStepM'] <= da <= -RO['leastStepM']:
+                    def at2(u, y, out): return [c2[0] + l2[0] * u + t2[0] * (h2[2] + out), y, c2[2] + l2[2] * u + t2[2] * (h2[2] + out)]
+                    sv2 = rgo.uniform(0, 1000); dr2 = rgo.uniform(-R['driftM'], R['driftM']); lift2 = r1 * R['proud01']
+                    end2 = c2[1] - h2[1] if rgo.random() < RO['toFloor01'] else c2[1] - h2[1] + rgo.uniform(*R['endsUpM']); k2 = max(2, round(-da / R['stepM']))
+                    def u_at(tt, y): return max(-h2[0] + r1, min(h2[0] - r1, ua + dr2 * tt + (noise.noise(Vector((sv2, y / R['windScaleM'], 1.3))) - noise.noise(Vector((sv2, top2 / R['windScaleM'], 1.3)))) * R['windM']))
+                    for i in range(1, k2): tt = i / k2; pts.append(at2(ua + noise.noise(Vector((sv2, tt * -da / R['windScaleM'], 5.1))) * R['windM'] * 0.4 * math.sin(math.pi * tt), top2 + lift2, da * (1 - tt))); radii.append(r1)
+                    pts.append(at2(ua, top2 + lift2 * 0.7, lift2 * 0.7)); radii.append(r1)                                   # round the lower tier's edge
+                    m2 = max(3, round((top2 - end2) / R['stepM']))
+                    for i in range(1, m2 + 1):
+                        tt = i / m2; y = top2 - (top2 - end2) * tt; r = r1 * lerp(1.0, RO['tip01'], tt)
+                        pts.append(at2(u_at(tt, y), max(y, end2 + r), r * R['proud01'] + abs(noise.noise(Vector((sv2, y / R['kinkScaleM'], 8.8)))) * R['kinkM'])); radii.append(r)
+                    facts['runOn'] = facts.get('runOn', 0) + 1
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             tube(sh_r, pts, radii, sides, R['tileM'], both=True, tone=False); facts['roots'] += 1
             facts['longestM'] = max(facts['longestM'], round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
