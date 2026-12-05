@@ -47,7 +47,7 @@
     "lantern-flame"
    ],
    "triangles": 49576,
-   "bytes": 2580900
+   "bytes": 2581516
   },
   {
    "thing": "beltHook",
@@ -140,7 +140,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65393
+    "colour": 65337
    },
    "wornBy": [
     "machete",
@@ -176,7 +176,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 802356
+    "colour": 801098
    },
    "wornBy": [
     "lantern"
@@ -187,7 +187,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17430
+    "colour": 17400
    },
    "wornBy": [
     "lantern"

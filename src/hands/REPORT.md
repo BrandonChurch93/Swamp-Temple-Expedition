@@ -1100,3 +1100,14 @@ One ruling: from the walker's eyes the back of the hand covers the hooked forefi
 ## Main since the run began
 
 Main stood at `0f826b62` at 12:41 PM MT, 46 commits past `610c1239`; it holds `e9d567fb` of this branch. It is not merged here: the four have not run on it.
+
+## The tall bail (n3030, point 2), Dec 5, 2026, 12:02 PM MT
+
+The lead's note n3030 of Dec 5, 2026, point 2: the lantern's body keeps its place; the hand and the belt's hook go higher by the bail's height; on the post the landing's picture decides.
+
+- Built, MEASURED: the lantern's wire bail is a tall arch; its eye stands 0.084 m higher over the cap than before (`ring.riseM` in `src/hands/things.json`, read by `hangRiseM()` in `src/hands/built.ts`). In the hand and on the belt the body keeps its place; the drawn hand closes that much higher (it follows the top of the thing's own box) and the belt's hook is drawn that much higher. On the post the hook and the place the lantern hangs by stay where they were, and the body hangs 0.084 m lower under them.
+- The whole take does not move, MEASURED: 38,788 ticks, sha256 `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same file as before the change. The place the performer closes on at the post is reckoned as before the tall bail, to the last bit (`hangsAtY` in `src/hands/places.ts`).
+- `src/hands`: 12 files, 72 tests green; `tsc` 0; build 0. The four have not run on this head as this is written.
+- Looks, from the walker's own eyes at the film tier: `out/look/hands-lantern-on-the-post-from-his-eyes-film.png` (tick 1,600 of the whole take), `out/look/hands-lantern-bail-held-near-film.png`.
+- Beside the landing's picture the three largest gaps, by my own eye: (1) the post's hook reads as a straight pale bar of wood with its eye far up the post, where the picture has a short dark hook of rusted iron whose crook holds the bail at the post's shoulder; (2) the lantern's tin is rust-orange and green in patches, where the picture's is dark grey steel with little rust; (3) the bail's arch is broad and round at its top, where the picture's runs up narrow to the crook, and the post behind is a blank pale solid (not mine).
+- Two lines that read against each other, named: the config's note on `hands.build.postHookBelowTopM` (0.15: "How far below the top of the mooring post the top of the lantern hangs") and n3030 point 2 (on the post the picture decides: hook and body where the picture has them). I read the key as the place the lantern hangs by, the bail's eye; the body's top hangs 0.084 m under it. By my eye on an unmarked cut of the picture (STATED) the crook lies near 0.20 m and the cap near 0.30 m under the post's top. The config's note on `hands.build.beltHookAtM` likewise names the hook's place, and the belt's hook is drawn 0.084 m over it. No key is changed or added.
