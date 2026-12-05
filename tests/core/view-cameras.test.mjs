@@ -82,7 +82,10 @@ describe('the stills that sit beside a picture', () => {
     // the look sample's view beside the look pick; the stills beside none and the film are not among them.
     const [sample] = Object.entries(CONFIG.units).find(([, unit]) => unit.lookSample === true);
     expect(handsLeftOut).toContain(`${sample}.look`);
-    expect(handsLeftOut.filter((view) => view !== `${sample}.look`).every((view) => view.endsWith('.test'))).toBe(true);
+    // Each other one is a view of its own unit, named after it: `<unit>.test` at the unit's first picture, and
+    // `<unit>.<another word>` where the unit has a second picture with a camera of its own in the layout.
+    for (const view of handsLeftOut.filter((name) => name !== `${sample}.look`)) expect(view.startsWith(`${CONFIG.views[view].unit}.`), view).toBe(true);
+    for (const unit of new Set(handsLeftOut.map((view) => CONFIG.views[view].unit))) expect(handsLeftOut, unit).toContain(`${unit}.test`);
     const none = names.filter((view) => besideOf(view) === 'none');
     const film = names.filter((view) => besideOf(view) === undefined);
     expect(none.length).toBeGreaterThan(0);
