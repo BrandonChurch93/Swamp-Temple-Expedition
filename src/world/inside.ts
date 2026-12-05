@@ -8,8 +8,8 @@
 //
 // The grey stand-ins take this light on the look file's one plain grey (`lightStandIns`).
 // Not here yet, and said so: the cone casts no shadow (a root in the shaft does not shade the floor under it);
-// the shaft in the mist and the dust; the lantern; the heart's sun through the leaves; the net of light on the
-// roof of the flooded room.
+// the heart's sun through the leaves; the net of light on the roof of the flooded room. The shaft in the mist, the
+// low mist and the dust are the room's air (./air.ts).
 import * as THREE from 'three';
 import type { LookNumbers, Triple } from './look.ts';
 

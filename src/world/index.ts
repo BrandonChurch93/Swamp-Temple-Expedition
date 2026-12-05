@@ -13,8 +13,9 @@ import type * as THREE from 'three';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
+import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
-import { readLook, type LookNumbers, type Triple } from './look.ts';
+import { marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, type Wake } from './outside.ts';
 import { shoreFeet } from './shore.ts';
@@ -191,6 +192,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const inside = new InsideLook({ look, layout: facts.layout, openings });
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace) });
   outside.shadowWithSample = true;
+  // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
+  const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
   const unitTables = unitTablesOf(facts.config);
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
@@ -225,6 +228,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       outside.setPicture(picture);
     },
     beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {
+      // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
+      air.setSteps(marchStepsOf(look.fog, tier));
       if (!area?.outside) return;
       outside.setTime(seconds);
       outside.beginFrame(frame, seconds, tierSamples, tier);
@@ -246,18 +251,24 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         // The stand-ins take the inside's light on the look file's one plain grey, as they do outside: the drawer's
         // own fixed pale greys stood unlit in the dark of a room.
         const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);
+        // The air belongs to the clean picture of a room: the dust drifts in the scene, the mist is the sample's last pass.
+        const room = area !== null && ctx.diagnostic === null ? area : null;
+        const specks = room ? air.dustOf(room.id, room.bounds, ctx) : null;
         scene.group.add(inside.rig);
+        if (specks) scene.group.add(specks);
         try {
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
           r.render(scene.group, ctx.camera);
         } finally {
+          if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);
           asTheyWere();
           for (const o of dark) o.visible = true;
         }
-        ctx.accumulate();
+        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx));
+        else ctx.accumulate();
         return;
       }
       // The drawer's things stand in the look's world for this sample: its stand-ins and its own lights are hidden
