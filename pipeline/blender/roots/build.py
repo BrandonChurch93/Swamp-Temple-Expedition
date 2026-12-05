@@ -2227,6 +2227,10 @@ def build_torrents():
         a, b, c = Vector(P[quad[0]]), Vector(P[quad[1]]), Vector(P[quad[2]]); nrm = (b - a).cross(c - a)
         if nrm.length == 0: nrm = (Vector(P[quad[2]]) - a).cross(Vector(P[quad[3]]) - a)
         return quad if nrm.dot(Vector(toward)) >= 0 else quad[::-1]
+    FT = K.get('foamTint')   # where the shapes give it, every point says how far it wears the surface's second tint (`_TINT`): the look's torrent water turns to foam there
+    def lay(sh, P, F, UV, C, t):
+        sh.add(P, F, UV, C)
+        if FT: sh.tint += t if isinstance(t, list) else [t] * len(P)
     wm, fm = tuple(K['masks']), tuple(FO['masks']); facts = {'torrents': 0, 'jets': 0, 'foam': 0, 'each': []}; nearest = 1e9
     for E in K['each']:
         wall = solids[E['wall']]; lo, hi = box_of(wall); d = 1 if wall['centre'][0] < mid else -1; face = hi[0] if d > 0 else lo[0]   # d: the way into the hall from this wall
@@ -2245,15 +2249,17 @@ def build_torrents():
                 streak = K['streakM'] * noise.noise(Vector((u * K['streaks'] + seed, s * K['streakAlong'], seed)))   # streaks run along the flow: fast across it, slow along it
                 if RG: streak += RG['lumpM'] * s * noise.noise(Vector((u * RG['lumps'] + seed, s * RG['lumpsAlong'] + seed, 3.0)))   # and its face broken into lumps, more the farther it has fallen
                 up = max(0.0, up_m * prof + streak * min(1.0, 3 * prof)); dn = dn_m * prof
+                tw = 0.0 if not FT else min(1.0, max(0.0, max(1 - s / FT['lipS'], (s - FT['footS']) / (1 - FT['footS']), (abs(u) - FT['edge01']) / (1 - FT['edge01']), FT['crest'] * s * streak / K['streakM'])
+                                                    * (1 + FT['patch01'] * noise.noise(Vector((u * FT['patches'] + seed, s * FT['patchesAlong'], 11.0))))))   # foam at the lip, at the foot, along the torn edges and on the crests, in patches
                 for row, off in ((ta, up), (ba, -dn)):
                     x, y = cx + nx * off, max(floor, cy + ny * off)
                     if (x - face) * d > 0: x = face + d * max(0.0, (x - face) * d); x = mid - d * max(K['wayClearM'], (mid - x) * d)   # past the wall's face, no point comes nearer the way than wayClearM
-                    row.append(((x, y, z), (z / K['tileM'], along / K['tileM']))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
+                    row.append(((x, y, z), (z / K['tileM'], along / K['tileM']), tw if row is ta else tw * (FT['under01'] if FT else 0))); nearest = min(nearest, off_way(x, z)) if (x - face) * d > 0 else nearest
             top.append(ta); bot.append(ba)
         for grid, sign in ((top, 1), (bot, -1)):
             P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (k + 1) + m
             F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(k)]
-            water.add(P, F, [q[1] for line in grid for q in line], [wm] * len(P))
+            lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
             vj, a, vy = rng.uniform(*J['outMps']), math.radians(rng.uniform(-J['fanDeg'], J['fanDeg'])), rng.uniform(0, J['upMps'])
@@ -2269,7 +2275,7 @@ def build_torrents():
             for p in P:
                 if (p[0] - face) * d > 0: nearest = min(nearest, off_way(p[0], p[2]))
             F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
-            water.add(P, F, UV, [wm] * len(P)); facts['jets'] += 1
+            lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0); facts['jets'] += 1
         for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
             r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
             x = mid - d * max(K['wayClearM'] + r * (1 + FO['rough01']), (mid - x) * d); x = face + d * max(r * 0.5, (x - face) * d); c = Vector((x, floor, z)); A, B = max(2, FO['rings'] // coarse), max(5, FO['around'] // coarse); sd = rng.uniform(0, 100)
@@ -2281,7 +2287,7 @@ def build_torrents():
                     rough = 1 + FO['rough01'] * noise.noise(dirv * FO['roughScale'] + Vector((sd, 0, 0))); q = c + Vector((dirv.x * r * rough, dirv.y * h * rough, dirv.z * r * rough))
                     P.append(tuple(q)); UV.append((b / B, a / A)); nearest = min(nearest, off_way(q.x, q.z))
             F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + Vector((0, 0.01, 0))) for a in range(A) for b in range(B)]
-            foam.add(P, F, UV, [fm] * len(P)); facts['foam'] += 1
+            lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['foam'] += 1
         SP = K.get('spray')
         if SP:                                                                                                            # spray: drops thrown off the sheet as it falls, and thrown up where it lands
             def drop(c, r):
@@ -2293,7 +2299,7 @@ def build_torrents():
                 P = [tuple(c + q) for q in ((ax[1], ax[0], ax[2], -ax[0]) if coarse > 1 else (ax[1], -ax[1], ax[0], ax[2], -ax[0], -ax[2]))]
                 T3 = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] if coarse > 1 else [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 2, 5]]
                 F = [faced(P, t3 + [t3[0]], Vector(P[t3[0]]) + Vector(P[t3[1]]) + Vector(P[t3[2]]) - 3 * c)[:3] for t3 in T3]
-                foam.add(P, F, [(0.5, 0.5)] * len(P), [fm] * len(P)); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
+                lay(foam, P, F, [(0.5, 0.5)] * len(P), [fm] * len(P), 1.0); nearest = min(nearest, off_way(c.x, c.z) - r); facts['drops'] = facts.get('drops', 0) + 1; return True
             for j in range(SP['offTheSheet']):
                 s = rng.uniform(SP['fromS'], 1.0); u = rng.uniform(-1, 1) * SP['beside']; tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
                 half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - min(1.0, u * u)) ** K['roundPower'] + rng.uniform(0.02, SP['offM']) * s
@@ -2315,7 +2321,7 @@ def build_torrents():
                         if (q.x - face) * d > 0: q.x = mid - d * max(K['wayClearM'], (mid - q.x) * d); nearest = min(nearest, off_way(q.x, q.z))
                         q.y = max(floor, q.y); P.append(tuple(q)); UV.append((b / B, a / A))
                 F = [faced(P, [a * B + b, a * B + (b + 1) % B, (a + 1) * B + (b + 1) % B, (a + 1) * B + b], (Vector(P[a * B + b]) + Vector(P[(a + 1) * B + (b + 1) % B])) / 2 - c + ey * 0.01) for a in range(A) for b in range(B)]
-                foam.add(P, F, UV, [fm] * len(P)); facts['froth'] = facts.get('froth', 0) + 1
+                lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['froth'] = facts.get('froth', 0) + 1
             for j in range(FR['onTheSheet']):
                 s = fr.uniform(FR['fromS'], 1.0); u = fr.uniform(-0.9, 0.9); r = fr.uniform(*FR['radiusM']) * (0.5 + s); tau = T * s; L = math.hypot(v, g * tau); nx, ny = d * g * tau / L, v / L
                 half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; off = lerp(h0, K['upM'], s) * max(0.0, 1 - u * u) ** K['roundPower']
