@@ -2200,6 +2200,7 @@ none
 - Dec 5, 2026, 3:28 AM MT: `scenes_far_builder` (2:49 AM MT): `6cf63fa7` green, named to tools; head `e0712fec`, no four; open: round door, gate's roots, pier's top; no ask; three pictures.
 - Dec 5, 2026, 3:31 AM MT: compaction, the two-hundred-and-seventy-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: eighteen mails kept raw and logged, a commit pushed; side UNKNOWN.
 - Dec 5, 2026, 3:37 AM MT: Note n2930 to the ten builders: limits 5:40 AM MT; rulings in Decisions; batches 38 and 39 named.
+- Dec 5, 2026, 3:39 AM MT: compaction, the two-hundred-and-seventy-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands two steps: a note sent to ten builders; rows and rulings pushed; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
