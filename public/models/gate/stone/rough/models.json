@@ -2136,8 +2136,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 10730,
-   "bytes": 615564,
-   "sha256": "4f55e08cf0f1dfdf8ab9c2502b507f26e2891437e50d0308d06d5c0aac52e7e5"
+   "bytes": 615568,
+   "sha256": "da263729f984797ba4d05e41fc549a6f43b5b02f4141aa0b1c613cdbc13688c7"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2313,13 +2313,13 @@
    ],
    "min": [
     -5.5,
-    -0.003,
+    -0.0043,
     -2.7075
    ],
    "max": [
     5.4154,
     5.6538,
-    2.7654
+    2.8965
    ]
   }
  ],
@@ -2454,7 +2454,7 @@
    "forks": 22,
    "runOn": 12,
    "stout": 7,
-   "stoutLongestM": 7.06,
+   "stoutLongestM": 7.4,
    "stoutEnds": 17
   },
   "cutVines": {
