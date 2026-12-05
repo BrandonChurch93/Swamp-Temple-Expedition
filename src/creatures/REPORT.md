@@ -1,6 +1,37 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:16 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:30 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:30 PM MT: a fur trial for the spider, in the skin, on the bake branch and in a scratch tree alone (note n2660: "The coat goes on")
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48` (in batch 33 by note n2660). This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- Nothing below lies on the rig or on `agent/creatures`: note n2155 keeps the skin's hairs few, and the lead's word on the legs has not come. It is a trial for the lead's look.
+
+### What was baked (branch `agent/creatures-bake`, never merged)
+
+- Why: the look's coat draws no strands (the entry of 8:57 PM MT: 5 of 765 in the mean). Fur that is to be seen must stand in the skin.
+- `4783a5e4`, take 1: `legs.hair` denser, shorter and finer (`around` 5 to 11, `between` 0 to 2, `longRadii` 1.0 to 0.5, `longThick01` 0.5 to 0.25, `wideRadii` 0.14 to 0.07, `leanDeg` 62 to 74); a new `body.hair` with its function `body_hairs` in `pipeline/blender/spider/build.py` (rounds of short bristles over the body's skin from behind the eyes to the hind body's end, each strayed round and along the body, held as the skin under it is held); `palps.hairy`. MEASURED by the script: 3,976,892 bytes, 51,235 points, 44,783 triangles, lowest point 0.006 m under the floor.
+- `14bf17c9`, take 2: longer and denser (`legs.hair` `around` 13, `longRadii` 0.7, `longThick01` 0.3, `leanDeg` 70; `body.hair` `stepM` and `aroundM` 0.024, `longM` 0.1). MEASURED by the script: 4,975,368 bytes, one skin of 64,287 points and 54,572 triangles; the animal spans 2.978 x 1.087 x 2.281 m; its lowest point 0.006 m under the floor (bound 0.008 m); the coat's mask over nought on 5,449 points (the hairs carry nought).
+- Both stand on the thicker legs of `a8e47dc1` and the trial lengths 3.0 / 0.9 / 0.85 of `15c095b6`.
+- In the scratch tree of the entries below (my `1a165b3b` with `look_builder`'s `19959f9d`, never pushed), take 2's file and the two trial lengths laid uncommitted, MEASURED: tsc exit 0; the spider's four near test files pass (`spider-model`, `spider-skin`, `spider-table`, `spider.test`: 41 tests, 31.8 s); build exit 0; the fight's take made; tick 512 drawn at the film tier; then every tracked file put back (0 differ).
+- UNKNOWN: what 54,572 triangles cost the page in a frame's time; the heavy tests and the four with it. STATED: the performer's whole take would move with the trial lengths, since the rig's legs change.
+
+### The pairs, as copies under `out/work/creatures/sent/`, unmarked
+
+- `spider-fur-trial-take-2-longer-denser-bristles-clay-beside-T-E.jpg`. Seen: the whole animal bristled: the hind body, the fore body, the feelers and the legs down to bare blunt feet. Differs: T-E's fur is a thick soft shag that hides the skin, dark brown; built the clay skin shows between thin spikes; the legs are straight parts with sharp knees where T-E's bend in arches. Next: by the lead's word onto the rig; then rounder knees; hairs of two lengths.
+- `spider-fur-trial-take-2-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the spider reared low in the stone hall, fore legs raised wide; a furred outline round the fore body, the legs and the raised feet against the pale light; orange-brown. Differs: S08's animal is tall and whole in the frame, dark, with long lit hairs on its rim; built it is cut by the frame's foot, orange, its hairs shorter. Next: the lead's word.
+- Take 1's two pairs lie beside them (`spider-fur-trial-take-1-…`): the same with a thinner coat.
+
+### The three largest gaps (STATED)
+
+1. The spider on main: no fur is seen and its legs are thin kinked stilts, where T-E is a thick furred animal on arched legs. The trial answers the fur and the thickness, off the rig.
+2. The alligator at the landing: small and near the frame's edge, with no wake, where picture 01 has it further in with a long bright wake.
+3. The escape's two: the pale flank shows through the water and no eye is lit, where picture 14 has dark low shapes with bright eyes.
+
+### Slip 92
+
+After a memory cut at about 9:17 PM MT my first steps were a read of the bake's script, an edit of two files in the bake branch's tree (uncommitted), two bakes and a view of one pair, before the reread of my brief. No commit, push or mail was in it. The reread followed at 9:20 PM MT. Slips 1 to 91 are said to the lead; this one goes into the next mail's file.
 
 ## 9:16 PM MT: a trial of thicker legs for the spider, on the bake branch and in a scratch tree alone (notes n2640, point 3, n2650 and n2660)
 
