@@ -17,7 +17,7 @@ import { InsideAir, floorsOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { softPlacesOf } from './surfaces.ts';
@@ -54,6 +54,25 @@ export function wakesOf(marks: WorldPicture['waterMarks']): Wake[] {
     const turn = ((mark.headingDeg as number) * Math.PI) / 180;
     return { x: mark.at[0], z: mark.at[2], heading: [-Math.sin(turn), -Math.cos(turn)], speedMps: mark.speedMps as number, strong01: mark.strength };
   });
+}
+
+/** A ring's mark of a tick's picture: where it started, how many ticks ago, and how strong. */
+export interface RingMark { x: number; z: number; ageTicks: number; strength: number }
+
+/**
+ * The rings of a tick's picture: of the marks on the water, those that do not move (a mark with no heading or no
+ * speed: where something met the water and stood), each with its age in ticks at the picture's own tick. A picture
+ * that names no tick has none: a ring without an age would start anew at every picture.
+ */
+export function ringMarksOf(marks: WorldPicture['waterMarks'], tick: number | undefined): RingMark[] {
+  if (tick === undefined) return [];
+  return (marks ?? []).filter((mark) => !(mark.headingDeg !== undefined && (mark.speedMps ?? 0) > 0) && mark.bornTick <= tick)
+    .map((mark): RingMark => ({ x: mark.at[0], z: mark.at[2], ageTicks: tick - mark.bornTick, strength: mark.strength }));
+}
+
+/** Those rings as the water takes them at a time of the drawing: each was born its age before that time, at `tickHz` ticks a second. */
+export function ringsAt(marks: readonly RingMark[], seconds: number, tickHz: number): Ring[] {
+  return marks.map((mark): Ring => ({ x: mark.x, z: mark.z, bornSeconds: seconds - mark.ageTicks / tickHz, strength: mark.strength }));
 }
 
 /** Where the flame of the carried light is, by the picture of a tick: null where the picture names none. */
@@ -229,6 +248,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const unitTables = unitTablesOf(facts.config);
   const sheets = sheetLoader ? new Sheets(sheetLoader, look.surfaces.sheets, unitTables) : null;
 
+  // The fixed clock's ticks a second (`clock.tickHz` of the config, read by code): by it a ring's age in ticks is
+  // an age in seconds. A config that names none draws no ring.
+  const hz = configAt(facts.config, 'clock.tickHz');
+  const tickHz = typeof hz === 'number' && hz > 0 ? hz : null;
+  let ringMarks: RingMark[] = [];
   let area: AreaIn | null = null;
   let thingsKey = '';
   const lights: Readonly<Record<string, GroupLightOut>> = {
@@ -251,6 +275,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The wakes: what moves through the water leaves its mark in the tick's picture (the drawing contract's
       // `marks`), and the water's own surface draws the V behind each. A picture without the field has none.
       outside.setWakes(wakesOf(picture.waterMarks));
+      // The water of a room takes the same wakes: a mark that lies far from it fades before it reaches the room.
+      roomWater.setWakes(wakesOf(picture.waterMarks));
+      // The rings: a mark that does not move is where something met the water (the walker who stands in it); the
+      // swamp's water draws a ring from each, as old as the mark is at this picture's tick (`beginFrame`).
+      ringMarks = ringMarksOf(picture.waterMarks, picture.tick);
       area = areaAt(areas, picture.eyes.p);
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
@@ -265,6 +294,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
       air.setSteps(marchStepsOf(look.fog, tier));
       if (!area?.outside) return;
+      // The rings are handed in before the time: the water places them at the time it is given.
+      outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));
       outside.setTime(seconds);
       outside.beginFrame(frame, seconds, tierSamples, tier);
     },

@@ -135,6 +135,7 @@ uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
 uniform float uSfSeeBend;
+uniform vec3 uSfSeeHue;
 uniform float uSfFace;
 uniform vec3 uSfSecondTint;
 #ifdef LOOK_TINT
@@ -473,13 +474,37 @@ export function seenUnder(depthM: number, downSine: number, seeIntoM: number, be
   return Math.exp(-Math.max(depthM, 0) / (sightDownUnder(downSine, bend) * seeIntoM));
 }
 
+/** The hue the water lays on what is seen through it: the water's own dark colour over its largest share. */
+export function waterHue(deep: readonly number[]): [number, number, number] {
+  const most = Math.max(deep[0], deep[1], deep[2]);
+  if (!(most > 0)) return [1, 1, 1];
+  return [deep[0] / most, deep[1] / most, deep[2] / most];
+}
+
+/**
+ * The stain the water lays on a thing that stands `depthM` under the surface, seen from over it, red, green and
+ * blue: the water's hue (`waterHue`) once for each length of water the look file names (`water.seeIntoM`), over
+ * the two ways the light goes through the water: down to the thing (its depth) and up to the eye (the bent way,
+ * `sightDownUnder`). At the surface it is none; the water's largest share is never stained.
+ */
+export function stainUnder(depthM: number, downSine: number, seeIntoM: number, bend: number, hue: readonly number[]): [number, number, number] {
+  const deep = Math.max(depthM, 0);
+  const lengths = (deep + deep / sightDownUnder(downSine, bend)) / seeIntoM;
+  return [hue[0] ** lengths, hue[1] ** lengths, hue[2] ** lengths];
+}
+
 // What stands in the water is seen a hand's depth into it and no deeper: its light is lost with the length of the
 // way under the surface, and that way is the bent one (`sightDownUnder`), not the straight line from the eye.
+// And the water stains it (`stainUnder`): a pale plank a hand's depth under tea-brown water is a brown plank.
+// Where a room's water lays its own hue and loss on what stands under it, uLookSee is beyond every depth and
+// both lines leave the thing as it is.
 const SEE_INTO = /* glsl */ `
 if (uLookOn > 0.5 && vLookWorld.y < uLookWaterY && cameraPosition.y > uLookWaterY) {
   vec3 lookV = normalize(cameraPosition - vLookWorld);
   float sfDown = clamp(lookV.y, 0.0, 1.0);
-  gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend) * uLookSee));
+  float sfDeep = uLookWaterY - vLookWorld.y;
+  float sfWay = sfDeep / sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend);
+  gl_FragColor.rgb *= exp(-sfWay / uLookSee) * pow(uSfSeeHue, vec3((sfDeep + sfWay) / uLookSee));
 }
 `;
 
@@ -765,6 +790,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
     // The bend of the sight at the water's surface, for what stands under it (`sightBendOf`).
     uSfSeeBend: { value: sightBendOf(look.water.fresnelFloor01) },
+    // The water's hue, for the stain on what stands under the surface (`stainUnder`).
+    uSfSeeHue: { value: new THREE.Vector3(...waterHue(look.water.deepColour)) },
     // Read only under a height sheet of the maker's: the share of the colour its face takes (faceShareOf).
     uSfFace: { value: faceShareOf(n ? n.furrow01 : 0, s.furrowWidth01) },
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },

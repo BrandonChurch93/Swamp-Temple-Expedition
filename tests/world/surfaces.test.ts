@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, seenUnder, sightBendOf, stainUnder, waterHue, sightDownUnder, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -430,9 +430,59 @@ describe('a surface of the look', () => {
     m.onBeforeCompile(shader as never, null as never);
     expect(shader.uniforms.uSfSeeBend.value).toBe(bend);
     expect(shader.fragmentShader).toContain('uniform float uSfSeeBend;');
-    expect(shader.fragmentShader).toContain('gl_FragColor.rgb *= exp(-(uLookWaterY - vLookWorld.y) / (sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend) * uLookSee));');
+    expect(shader.fragmentShader).toContain('float sfDeep = uLookWaterY - vLookWorld.y;');
+    expect(shader.fragmentShader).toContain('float sfWay = sfDeep / sqrt(1.0 - (1.0 - sfDown * sfDown) * uSfSeeBend);');
+    expect(shader.fragmentShader).toContain('gl_FragColor.rgb *= exp(-sfWay / uLookSee)');
     expect(shader.fragmentShader).toContain('float sfDown = clamp(lookV.y, 0.0, 1.0);');
     expect(shader.fragmentShader).not.toContain('max(lookV.y, 0.001) * uLookSee');
+  });
+
+  it('stains what stands under the swamp\'s water with the water\'s own hue, over the light\'s way down and the bent way up to the eye: a pale plank a hand\'s depth under tea-brown water is a brown plank (the lead\'s note n2940 of Dec 5, 2026, point 6: the wet plank)', () => {
+    const w = look.water;
+    const bend = sightBendOf(w.fresnelFloor01);
+    const hue = waterHue(w.deepColour);
+    // The hue is the water's own dark colour over its largest share: tea-brown, red over green over blue.
+    const most = Math.max(...w.deepColour);
+    expect(hue).toEqual([w.deepColour[0] / most, w.deepColour[1] / most, w.deepColour[2] / most]);
+    expect(Math.max(...hue)).toBe(1);
+    expect(hue[0]).toBeGreaterThan(hue[1]);
+    expect(hue[1]).toBeGreaterThan(hue[2]);
+    expect(waterHue([0, 0, 0])).toEqual([1, 1, 1]);
+    // At the surface nothing is stained; the water's largest share never is.
+    expect(stainUnder(0, 0.1, w.seeIntoM, bend, hue)).toEqual([1, 1, 1]);
+    for (const depth of [0.05, 0.1, 0.3, 1]) expect(stainUnder(depth, 0.17, w.seeIntoM, bend, hue)[0], String(depth)).toBe(1);
+    // Seen straight down from over a thing one length of water under the surface, the light went through two lengths.
+    const plumb = stainUnder(w.seeIntoM, 1, w.seeIntoM, bend, hue);
+    for (let c = 0; c < 3; c += 1) expect(plumb[c]).toBeCloseTo(hue[c] ** 2, 12);
+    // A low sight has the longer way up: more stain, by the bent way's length and no more.
+    const low = stainUnder(w.seeIntoM, 0.1, w.seeIntoM, bend, hue);
+    expect(low[2]).toBeLessThan(plumb[2]);
+    expect(low[2]).toBeCloseTo(hue[2] ** (1 + 1 / sightDownUnder(0.1, bend)), 12);
+    // Deeper is browner, at every sight.
+    for (const sine of [0.09, 0.17, 0.5, 1]) {
+      let before = 1;
+      for (const depth of [0.02, 0.05, 0.1, 0.2, 0.4]) {
+        const blue = stainUnder(depth, sine, w.seeIntoM, bend, hue)[2];
+        expect(blue, `${sine} ${depth}`).toBeLessThan(before);
+        before = blue;
+      }
+    }
+    // The sunken plank at a wading walker's sight (a third of the sight's depth down): its blue falls to between
+    // a half and nine tenths of its red, its green less than its blue does: brown, and neither grey nor black.
+    for (const sine of [0.09, 0.17, 0.5]) {
+      const plank = stainUnder(w.seeIntoM / 3, sine, w.seeIntoM, bend, hue);
+      expect(plank[2], String(sine)).toBeGreaterThan(0.5);
+      expect(plank[2], String(sine)).toBeLessThan(0.9);
+      expect(plank[1], String(sine)).toBeGreaterThan(plank[2]);
+      expect(plank[1], String(sine)).toBeLessThan(1);
+    }
+    // The surface's own lines lay that stain, with the hue handed to them, by the same two ways.
+    const m = surfaceMaterial(names[0], look, facts, 'attribute');
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    expect((shader.uniforms.uSfSeeHue.value as THREE.Vector3).toArray()).toEqual(hue);
+    expect(shader.fragmentShader).toContain('uniform vec3 uSfSeeHue;');
+    expect(shader.fragmentShader).toContain('gl_FragColor.rgb *= exp(-sfWay / uLookSee) * pow(uSfSeeHue, vec3((sfDeep + sfWay) / uLookSee));');
   });
 
   it('gives the thick hanging vines a bark of their own, a dark grey-brown apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture, and its line of Dec 5: S04\'s stems are dark grey-brown, not one flat black)', () => {

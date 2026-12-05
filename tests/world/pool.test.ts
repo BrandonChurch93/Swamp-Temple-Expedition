@@ -11,7 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import type { WorldPicture } from '../../src/core/standins.ts';
 import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
-import { LIGHT_VIEW } from '../../src/world/outside.ts';
+import { LIGHT_VIEW, wakeSlots, type Wake } from '../../src/world/outside.ts';
 import { readLook } from '../../src/world/look.ts';
 import { RoomWater, poolHue, poolThrough, roomSheetsOf } from '../../src/world/pool.ts';
 
@@ -118,6 +118,56 @@ describe('what the water lets through', () => {
     expect((u.uRipple.value as THREE.Vector4).x).toBe(w.rippleSlope);
     // The two sheets read the same numbers: one set of uniforms but for which of the two each is.
     for (const name of Object.keys(u)) if (name !== 'uAdds') expect(water.under.uniforms[name]).toBe(u[name]);
+  });
+
+  it('draws behind what moves through a room\'s water the same V of crests as the swamp\'s water: the tick\'s wakes by the look file\'s numbers, the strongest first, and none of a mark that stands still (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
+    const water = new RoomWater(look, sides, 1);
+    const u = water.over.uniforms;
+    const count = Math.max(1, w.wakeMax);
+    const at = u.uWakes.value as THREE.Vector4[];
+    const run = u.uWakeRun.value as THREE.Vector2[];
+    expect(at).toHaveLength(count);
+    expect(run).toHaveLength(count);
+    // The opening's tangent, the crests' slope, the opening's cosine and sine; the crests' width and the half width of their band.
+    const half = (w.wakeHalfAngleDeg * Math.PI) / 180;
+    const wake = (u.uWake.value as THREE.Vector4).toArray();
+    expect(wake[0]).toBeCloseTo(Math.tan(half), 12);
+    expect(wake[1]).toBe(w.wakeSlope);
+    expect(wake[2]).toBeCloseTo(Math.cos(half), 12);
+    expect(wake[3]).toBeCloseTo(Math.sin(half), 12);
+    expect((u.uWakeCrest.value as THREE.Vector2).toArray()).toEqual([w.wakeCrestWidthM, (w.wakeCrests * w.wakeCrestWidthM) / 2]);
+    expect((u.uFade.value as THREE.Vector2).toArray()).toEqual([...w.rippleFade]);
+    // Before a wake is handed in none is drawn: every run is nothing.
+    for (const r of run) expect(r.toArray()).toEqual([0, 0]);
+    // Two that move and one that stands still: the stronger first, as the swamp's water orders them; the still one draws nothing.
+    const wakes: Wake[] = [
+      { x: 1, z: 2, heading: [0, -2], speedMps: 0.5, strong01: 0.4 },
+      { x: 3, z: 4, heading: [3, 4], speedMps: 0.8, strong01: 0.9 },
+      { x: 5, z: 6, heading: [1, 0], speedMps: 0, strong01: 1 },
+    ];
+    water.setWakes(wakes);
+    wakeSlots(wakes, count, w.wakeLifeSeconds).forEach((slot, i) => {
+      expect(at[i].toArray()).toEqual(slot.at);
+      expect(run[i].toArray()).toEqual(slot.run);
+    });
+    expect(at[0].x).toBe(3);
+    expect(at[0].y).toBe(4);
+    expect(at[0].z).toBeCloseTo(3 / 5, 12);
+    expect(at[0].w).toBeCloseTo(4 / 5, 12);
+    expect(run[0].x).toBeCloseTo(0.8 * w.wakeLifeSeconds, 12);
+    expect(run[0].y).toBe(0.9);
+    expect(run.filter((r) => r.x > 0 && r.y > 0)).toHaveLength(Math.min(2, count));
+    // With none handed in the water lies as it lay.
+    water.setWakes([]);
+    for (const r of run) expect(r.toArray()).toEqual([0, 0]);
+    // Both sheets tilt the surface by the crests (what comes through and what is mirrored move together); no crest has a glint under a roof.
+    for (const m of [water.under, water.over]) {
+      expect(m.fragmentShader).toContain(`uniform vec4 uWakes[${count}];`);
+      expect(m.fragmentShader).toContain(`uniform vec2 uWakeRun[${count}];`);
+      expect(m.fragmentShader).toContain('float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);');
+      expect(m.fragmentShader).toContain('g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));');
+      expect(m.fragmentShader).not.toContain('glint');
+    }
   });
 });
 

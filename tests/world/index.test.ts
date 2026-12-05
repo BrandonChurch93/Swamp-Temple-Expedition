@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { configPaths } from '../../src/world/config-paths.ts';
-import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
+import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf, ringsAt, sheetsOfThePage, unitTablesOf, wakesOf } from '../../src/world/index.ts';
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
@@ -807,5 +807,32 @@ describe('the wakes the look reads from a picture', () => {
     expect(wakesOf([])).toEqual([]);
     const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src/world/index.ts'), 'utf8');
     expect(source).toContain('outside.setWakes(wakesOf(picture.waterMarks));');
+    // The water of a room takes them too (the lead's note n2940 of Dec 5, 2026, point 6: rings and wakes).
+    expect(source).toContain('roomWater.setWakes(wakesOf(picture.waterMarks));');
+  });
+
+  it('takes each mark that does not move as a ring, as old as the mark is at the picture\'s tick, and the page hands the rings to the swamp\'s water before each frame\'s time (the lead\'s note n2940 of Dec 5, 2026, point 6: rings and wakes)', () => {
+    const marks = [mark({ bornTick: 30 }), mark({ headingDeg: 30, speedMps: 0.9, bornTick: 40 }), mark({ headingDeg: 30, bornTick: 90, at: [2, -1.2, 7], strength: 0.5 }), mark({ headingDeg: 30, speedMps: 0, bornTick: 120 }), mark({ bornTick: 200 })];
+    // At tick 120: the mark that moves is a wake's; the one born after the picture's tick is not yet; three are rings.
+    const rings = ringMarksOf(marks, 120);
+    expect(rings).toEqual([{ x: 1, z: 5, ageTicks: 90, strength: 0.75 }, { x: 2, z: 7, ageTicks: 30, strength: 0.5 }, { x: 1, z: 5, ageTicks: 0, strength: 0.75 }]);
+    // A picture that names no tick, or carries no marks, has none.
+    expect(ringMarksOf(marks, undefined)).toEqual([]);
+    expect(ringMarksOf(undefined, 120)).toEqual([]);
+    expect(ringMarksOf([], 120)).toEqual([]);
+    // At a time of the drawing each ring was born its age before it, by the config's own ticks a second.
+    const tickHz = (config as unknown as { clock: { tickHz: number } }).clock.tickHz;
+    const at = ringsAt(rings, 7.5, tickHz);
+    expect(at.map((r) => r.bornSeconds)).toEqual([7.5 - 90 / tickHz, 7.5 - 30 / tickHz, 7.5]);
+    expect(at.map((r) => [r.x, r.z, r.strength])).toEqual([[1, 5, 0.75], [2, 7, 0.5], [1, 5, 0.75]]);
+    // No ring is born after the time it is drawn at, and an older mark is an older ring.
+    for (const r of at) expect(r.bornSeconds).toBeLessThanOrEqual(7.5);
+    expect(at[0].bornSeconds).toBeLessThan(at[1].bornSeconds);
+    const source = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src/world/index.ts'), 'utf8');
+    expect(source).toContain('ringMarks = ringMarksOf(picture.waterMarks, picture.tick);');
+    expect(source).toContain("const hz = configAt(facts.config, 'clock.tickHz');");
+    const hands = source.indexOf('outside.setRings(tickHz === null ? [] : ringsAt(ringMarks, seconds, tickHz));');
+    expect(hands).toBeGreaterThan(0);
+    expect(source.indexOf('outside.setTime(seconds);')).toBeGreaterThan(hands);
   });
 });
