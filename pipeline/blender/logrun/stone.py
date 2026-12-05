@@ -50,4 +50,34 @@ if '--shapes' not in sys.argv:
     json.dump(made, open(copy, 'w', encoding='utf8'), indent=1)
     sys.argv += ['--shapes', copy]
 # The hall's script takes its unit from the folder of the file it runs as: it runs as a file of this folder.
-exec(compile(open(HALL, encoding='utf8').read(), HALL, 'exec'), {'__file__': os.path.join(HERE, 'stone.py'), '__name__': '__main__'})
+# Take 4: where the shapes hold `holeRoots`, the hall's own function makes the roots through the roof's hole, and
+# this file folds them into the made file of the solid that `holeRoots.into` names: the page draws the log run's
+# made files only in the place of a thing of the layout (src/scenes/logrun/stone.ts), and the unit has no row of
+# dressing yet. For that the hall's script is run in two halves, cut at the line where it begins to build its
+# sets: its functions first, then the fold laid over its function, then its sets. Not a line of the hall's file
+# is changed. The hall's function reads how one of the hall's holes is rimmed (`farEnd.rims`); the log run has no
+# such rim, so it is handed an empty one for the length of its run and the hall's far end is not built here.
+SOURCE = open(HALL, encoding='utf8').read()
+SETS = '\n# The smaller sets first'
+if SOURCE.count(SETS) != 1: raise SystemExit('the hall\'s script does not hold the line its sets begin at once: ' + SETS.strip())
+FUNCTIONS, BUILDS = SOURCE.split(SETS)
+G = {'__file__': os.path.join(HERE, 'stone.py'), '__name__': '__main__'}
+exec(compile(FUNCTIONS, HALL, 'exec'), G)
+if 'holeRoots' in G['SH']:
+    hall_hole_roots = G['build_hole_roots']
+    def hole_roots_folded():
+        SH = G['SH']; H = SH['holeRoots']; before = {d['part'] for d in G['DRESSING']}
+        if 'farEnd' in SH: raise SystemExit('the log run\'s shapes hold a far end: the fold is written for a unit without one')
+        SH['farEnd'] = {'rims': {}}
+        try: facts = hall_hole_roots()
+        finally: del SH['farEnd']
+        into = f"{G['UNIT']}.{G['slug'](H['into'])}"
+        if into not in G['PARTS']: raise SystemExit(f'"{H["into"]}": no made part of the unit bears that name; the roots through the hole are folded into one')
+        for d in [d for d in G['DRESSING'] if d['part'] not in before]:
+            for mat, sh in G['PARTS'].pop(d['part']).items():
+                if sh.tint: raise SystemExit(f'{d["part"]}: its shape carries a tint, which the fold does not carry over')
+                G['shape'](into, mat).add(sh.v, sh.f, sh.uv, sh.col)
+            G['DRESSING'].remove(d)
+        return {**facts, 'into': H['into']}
+    G['build_hole_roots'] = hole_roots_folded
+exec(compile('\n' * FUNCTIONS.count('\n') + SETS + BUILDS, HALL, 'exec'), G)

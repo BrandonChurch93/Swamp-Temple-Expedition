@@ -181,13 +181,90 @@
    ]
   }
  },
+ "take4Note": "Take 4 (the lead's note n3040 of Dec 5, 2026, 1:16 PM MT: what is furthest from its picture, by the builder's own word; written while the four ran, NOT RUN when written). Beside S06 the log run's floor was dry and bare and nothing hung in the roof's hole. S06's floor is strewn with leaves and splinters of wood, heaped along the walls' feet, and roots hang in the light of the hole. So three blocks of the hall of roots' shapes stand here too, read by the hall's own script: `litter` (leaves, heaps and twigs lie in the floor's file as in the hall), `roots` (only what a root's tube reads: material, tile, sides, knots, tone; the log run has no root solid, so no curtain is made) and `holeRoots` (roots through the hole in the roof). The numbers are the hall's but for those a note names.",
+ "roots": {
+  "material": "Hanging root curtain",
+  "tileM": 0.5,
+  "sidesByRadiusM": [[0.007, 3], [0.012, 4], [0.017, 5], [0.022, 6], [0.03, 8], [0.042, 10], [9.0, 12]],
+  "knots": { "cords": [2, 2, 3], "cord01": [0.22, 0.4], "turnsPerM": [0.4, 1.2], "lump01": 0.4, "lumpM": 0.09, "fromSides": 6, "least01": 0.4 },
+  "tone": { "wet01": [0.0, 0.95], "spread": 1.1, "rootScaleM": 0.045, "alongWet01": 0.3, "alongScaleM": 0.7, "mossFrom01": 0.62, "mossTimes": 3.0, "mossScaleM": 0.5 }
+ },
+ "litter": {
+  "note": "Leaves and thin splinters on the floor's slabs, by eye beside S06, in the floor's own file as in the hall of roots. Against the hall: more pieces a square metre (40; the hall 30), more of them on the middle line (0.5; the hall 0.2: S06's floor is strewn right across), and longer, thicker twigs for the splinters of the logs (to 0.5 long, to 0.009 thick; the hall to 0.36 and 0.006), more of them (8 a square metre; the hall 5). No `feet` and no `bare`: the log run has no roots' feet and no patch of the gap.",
+  "material": "Leaf litter",
+  "perSquareM": 40,
+  "middleShare01": 0.5,
+  "pieceM": [0.05, 0.13],
+  "widthOfLength": [0.35, 0.6],
+  "overFloorM": [0.002, 0.005],
+  "curlM": 0.006,
+  "gatherPower": 1.6,
+  "twigs": {
+   "perSquareM": 8,
+   "lengthM": [0.12, 0.5],
+   "radiusM": [0.003, 0.009],
+   "tip01": 0.55,
+   "bendOfLength": 0.12,
+   "sides": 4,
+   "forkShare01": 0.4,
+   "forkOfLength": [0.3, 0.55],
+   "forkTurn": [0.5, 0.95]
+  },
+  "heaps": {
+   "alongWallGapM": [0.9, 3.4],
+   "fromWallM": [0.08, 0.3],
+   "perFoot": [0, 2],
+   "aroundFootM": 0.15,
+   "radiusM": [0.12, 0.5],
+   "highM": [0.015, 0.09],
+   "leavesPerSquareM": 450,
+   "fill01": 0.15,
+   "tiltOfLength": 0.35,
+   "gatherPower": 0.7,
+   "clearOfMiddleM": 0.6,
+   "sizePower": 2.0
+  }
+ },
+ "holeRoots": {
+  "note": "Roots that hang down through the hole in the roof, as S06 shows them in the light there. They are dressing and no thing of the layout: no solid, no state, no cut, no stop of the body. The hall of roots' own function makes them (build_hole_roots); pipeline/blender/logrun/stone.py then folds them into the made file of the solid `into` names, for the page draws the log run's made files only in the place of a thing of the layout (src/scenes/logrun/stone.ts) and has no row of dressing for this unit yet. That is a first pass, named so to the lead; a row and a file of their own are the next step. Against the hall: they end higher over the floor in shares of the room (2.1 m over a floor whose roof stands at 3.2 m; the hall 2.6 m under 6.5 m), over the walker's head, and they are shorter (thick 0.9 to 1.6 m, thin 0.5 to 1.6 m; the hall 1.6 to 3.9 and 0.8 to 3.6).",
+  "name": "Roots through",
+  "into": "Roof slabs, near",
+  "thick": [5, 8],
+  "thin": [16, 24],
+  "thickRadiusM": [0.016, 0.042],
+  "thinRadiusM": [0.006, 0.014],
+  "tip01": 0.35,
+  "thickLengthM": [0.9, 1.6],
+  "thinLengthM": [0.5, 1.6],
+  "leastLengthM": 0.4,
+  "rimShare01": 0.7,
+  "rimInM": [0.03, 0.22],
+  "aboveM": [0.0, 0.3],
+  "stepM": 0.22,
+  "swayM": 0.07,
+  "swayScaleM": 0.9,
+  "swayAfterM": 1.0,
+  "kinkM": 0.02,
+  "kinkScaleM": 0.25,
+  "gnarl01": 0.35,
+  "gnarlScaleM": 0.16,
+  "thinSides": 3,
+  "clearOverFloorM": 2.1,
+  "keepClearM": 0.15,
+  "overM": 0.15,
+  "roundClearM": 0.05,
+  "roundStepM": 0.02
+ },
  "fullTier": "film",
  "tiers": {
   "rough": {
    "folder": "rough",
    "cellM": 0.8,
    "ringCellM": 0.05,
-   "cushionSides": 3
+   "cushionSides": 3,
+   "twigSides": 3,
+   "capSides": true,
+   "everyPoint": 2
   },
   "film": {
    "cellM": 0.3,
