@@ -23,7 +23,7 @@ import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type Sp
 import { glide } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
-import { apart, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
+import { apart, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import type { PassRow } from './numbers.ts';
 import { STRIKE, carvedHeads, spiderEyes, viewOf } from './view.ts';
 import { gripOf, handFor, landingClip, lookAround, lookAt, Missed, takeThing } from './route.ts';
@@ -200,9 +200,75 @@ function viewFirst(p: Performer, r: Route): void {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; views: (View | null)[]; low: { hand: HandName; from: number; until: number | null } | null; roof: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
+
+/**
+ * Under a roof that stands lower than his head he lowers it, and raises it again past it: the passage to the side
+ * room is roofed 1.5 m over its landing (world/layout.json, "Side passage roof"), and the walk holds no head by a
+ * roof, so that a standing head (walk.eyeHeightM) went through the stone on his way out of the room.
+ *
+ * Each tick: over his feet, over his head and along the way his feet go in the time the lowering takes, he asks
+ * whether a still box of the layout stands within half his body's width (walk.bodyWidthM, the room a head's top takes over its eyes)
+ * over his standing eyes, and how far down the first free place is. Where no lowering frees the place it is a wall
+ * and not a roof: nothing is lowered for it. The lowering is his own until another has asked for more.
+ * `ROOF_AHEAD` is the count of places asked along his way; no number of the experience.
+ */
+const ROOF_AHEAD = 3;
+
+/**
+ * The boxes of world/layout.json that stand still and are neither water nor a void: what a head can stand inside.
+ * Read from the layout itself, since the walk's ground carries no ceiling.
+ */
+type RoofBox = Extract<Shape, { kind: 'box' }>;
+const ROOFS = new WeakMap<object, RoofBox[]>();
+function roofsOf(p: Performer): RoofBox[] {
+  const layout = p.world.sources.layout as unknown as { areas: { solids?: { kind?: string; shape?: string; centre: number[]; size?: number[]; turn_y_deg?: number; moves?: boolean }[] }[] };
+  let kept = ROOFS.get(layout);
+  if (kept === undefined) {
+    kept = layout.areas.flatMap((area) => (area.solids ?? []).filter((solid) => solid.shape === 'box' && solid.moves !== true && solid.kind !== 'water' && solid.kind !== 'void' && Array.isArray(solid.size)).map((solid): RoofBox => ({ kind: 'box', centre: solid.centre as Vec3, size: solid.size as Vec3, turnYDeg: solid.turn_y_deg ?? 0 })));
+    ROOFS.set(layout, kept);
+  }
+  return kept;
+}
+
+function roofTick(p: Performer, r: Route): void {
+  const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number; bodyWidthM: number } };
+  const feet = p.feet;
+  const was = r.roofFeet ?? [feet[0], feet[2]];
+  r.roofFeet = [feet[0], feet[2]];
+  const half = cfg.walk.bodyWidthM / 2;
+  const most = cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM;
+  const eyes = feet[1] + cfg.walk.eyeHeightM;
+  // A box stands over the place between `from` and `to`, two heights of the world.
+  const shut = (x: number, z: number, from: number, to: number): boolean => roofsOf(p).some((roof) => to > roof.centre[1] - roof.size[1] / 2 && from < roof.centre[1] + roof.size[1] / 2 && inside(roof, x, z));
+  const lead = p.n.headSettleSeconds * DUCK_SETTLE_TIMES;
+  // The way his feet go: as they went this tick; where they wait for his head (below), as they went last.
+  const [vx, vz] = [(feet[0] - was[0]) / p.dt, (feet[2] - was[1]) / p.dt];
+  const speed = Math.hypot(vx, vz);
+  if (speed > 0) r.roofAlong = [vx / speed, vz / speed];
+  const along = speed > 0 || (r.roof > 0 && p.walking) ? r.roofAlong : null;
+  const head = p.state.walker.head.p;
+  const over: [number, number][] = [[feet[0], feet[2]], [head[0], head[2]]];
+  // The place half his body's width before him, and the places his feet come to while his head goes down.
+  const before: [number, number] | null = along === null ? null : [feet[0] + along[0] * half, feet[2] + along[1] * half];
+  if (along !== null && before !== null) {
+    over.push(before);
+    for (let k = 1; k <= ROOF_AHEAD; k += 1) over.push([feet[0] + (along[0] * speed * lead * k) / ROOF_AHEAD, feet[2] + (along[1] * speed * lead * k) / ROOF_AHEAD]);
+  }
+  let need = 0;
+  for (const [x, z] of over) {
+    if (!shut(x, z, eyes - need, eyes - need + half)) continue;
+    for (let lower = need + half / 4; lower <= most + 1e-9; lower += half / 4) if (!shut(x, z, eyes - lower, eyes - lower + half)) { need = lower; break; }
+  }
+  if (need > 0) { r.roof = Math.max(r.roof, need); p.duckM = Math.max(p.duckM, r.roof); }
+  else if (r.roof > 0) { if (p.duckM <= r.roof + 1e-9) p.duckM = 0; r.roof = 0; }
+  // His feet wait for his head: where his eyes, as high as they are at this tick, would go into the roof half his
+  // body's width on, he does not walk on until they are under it. Not where they are in it already.
+  const eyesIn = (x: number, z: number): boolean => shut(x, z, head[1], head[1]);
+  p.holdBack = before !== null && r.roof > eyes - head[1] + 1e-3 && !eyesIn(feet[0], feet[2]) && !eyesIn(head[0], head[2]) && eyesIn(before[0], before[1]) ? 0 : 1;
+}
 
 /**
  * Counts, after a tick, what he holds of the stops of the way. A tick counts for a stop where his feet are by its
@@ -2056,7 +2122,7 @@ export function wholeRoute(p: Performer): Told {
   const same = (w: Walker): boolean => p.state.walker.table.at === w.at && Object.keys(w.tools).every((t) => p.state.walker.table.tools[t] === w.tools[t]);
   // The table's walker, stepped along the outline beside the real one: after each act the two must stand alike.
   const way = wayPoints(p);
-  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null }, want: startWalk(table, p.state.seed).walker };
+  const c: Ctx = { p, r: { ...way, looked: way.stops.map(() => false), held: way.stops.map(() => 0), hands: false, feetWas: null, next: 0, goal: null, up: null, upAt: [], light: null, low: null, roof: 0, roofFeet: null, roofAlong: null }, want: startWalk(table, p.state.seed).walker };
   // The lantern taken from where it rides for a look, and put back: acts of the hands the outline does not name.
   const lightThing = handsBuild(p.world).lightThing;
   c.r.light = {
@@ -2068,7 +2134,7 @@ export function wholeRoute(p: Performer): Told {
     },
     stow: () => extra(c, { verb: STOW, thing: lightThing }),
   };
-  p.each = () => { counts(p, c.r); lanternTick(p, c.r); lowTick(p, c.r); };
+  p.each = () => { counts(p, c.r); lanternTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
   let n = 0;
   // A take that begins later begins with what its hands hold held.
   for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);

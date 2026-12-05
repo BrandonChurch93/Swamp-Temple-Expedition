@@ -667,10 +667,12 @@ function picturedWatch(of: typeof world) {
   });
   const looks: { tick: number; unit: string; seen: boolean[]; eye: Vec3; feetY: number }[] = [];
   const reads: { tick: number; unit: string; head: Pose; hand: Vec3 }[] = [];
+  // Every tick of the area at which his head stands, on the plan, under a box of it that begins over his feet: a roof.
+  const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
   const came: Record<string, string> = {};
   const tiltDeg: number | undefined = n.headMaxPitchDeg;
   return {
-    places, looks, reads,
+    places, looks, reads, under,
     /** The hand at his right (src/capture/hand-side.ts). */
     right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
     see(was: WorldState, state: WorldState): void {
@@ -679,6 +681,12 @@ function picturedWatch(of: typeof world) {
       const place = places.find((one) => one.unit === unit);
       if (place === undefined) return;
       if (came[unit] === undefined) came[unit] = w.table.at;
+      if (place.blocks.some((block) => {
+        if (block.centre[1] - block.size[1] / 2 <= w.feet[1]) return false;
+        const [dx, dz] = [w.head.p[0] - block.centre[0], w.head.p[2] - block.centre[2]];
+        const turn = (block.turnDeg * Math.PI) / 180;
+        return Math.abs(dx * Math.cos(turn) - dz * Math.sin(turn)) <= block.size[0] / 2 && Math.abs(dx * Math.sin(turn) + dz * Math.cos(turn)) <= block.size[2] / 2;
+      })) under.push({ tick: state.tick, unit, eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
       const still = was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2];
       if (!still) return;
       if (w.table.at === came[unit] && Math.hypot(w.feet[0] - place.at[0], w.feet[2] - place.at[2]) <= stopNear) looks.push({ tick: state.tick, unit, seen: place.things.map((thing) => inFrame(framed(of, w.head, thing.at))), eye: [...w.head.p] as Vec3, feetY: w.feet[1] });
@@ -698,6 +706,16 @@ function insideOf(place: (typeof pictured.places)[number], eye: Vec3): string | 
     if (Math.abs(lx) <= block.size[0] / 2 && Math.abs(eye[1] - block.centre[1]) <= block.size[1] / 2 && Math.abs(lz) <= block.size[2] / 2) return block.name;
   }
   return null;
+}
+/** What the roofs of a pictured place hold against him, one line for each place: his eyes inside a solid at a tick he is under a roof of it, walking or standing. */
+function roofFaults(places: typeof pictured.places, under: typeof pictured.under): string[] {
+  const out: string[] = [];
+  for (const place of places) {
+    const rows = under.filter((row) => row.unit === place.unit);
+    const inside = rows.filter((row) => insideOf(place, row.eye) !== null);
+    if (inside.length > 0) out.push(`in \`${place.unit}\` his eyes stand inside the solid "${insideOf(place, inside[0].eye)}" at ${inside.length} of the ${rows.length} ticks he is under a roof of the area (the first ${inside[0].tick}): a head goes under a roof, not through it`);
+  }
+  return out;
 }
 /** What the look from the picture's place holds against him, one line for each: every thing of the note in his frame at once for no less than a longest look, as long as his other first looks. */
 function picturedFaults(places: typeof pictured.places, looks: typeof pictured.looks, dt: number): string[] {
@@ -897,6 +915,22 @@ describe('the first whole take', () => {
     expect(tall.some((line) => line.includes('his eyes stand inside the solid'))).toBe(true);
     expect(none.some((line) => line.includes('for 0.0 s'))).toBe(true);
     expect(lacking.some((line) => line.includes('not in his frame that long') && line.includes(pictured.places[0].things[0].name))).toBe(true);
+  });
+
+  it('lowers his head under a roof that stands lower than it, on his way in and on his way out: at every tick his head stands under a roof of an area with a picture\'s place (the roofed passage to the side room, 1.5 m over its landing), walking or standing, his eyes stand inside no solid of the area', () => {
+    for (const place of pictured.places) {
+      const rows = pictured.under.filter((row) => row.unit === place.unit);
+      const least = rows.reduce((low, row) => Math.min(low, row.eye[1] - row.feetY), Infinity);
+      console.log(`the roofs of \`${place.unit}\`: his head stands under one at ${rows.length} ticks, from tick ${rows[0]?.tick ?? -1} to tick ${rows[rows.length - 1]?.tick ?? -1}; his eyes ${Number.isFinite(least) ? least.toFixed(2) : '?'} m over his feet at the least, inside a solid at ${rows.filter((row) => insideOf(place, row.eye) !== null).length} of them`);
+    }
+    expect(pictured.under.length).toBeGreaterThan(0);
+    expect(roofFaults(pictured.places, pictured.under)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer who goes under those roofs at his full height (walk.eyeHeightM) is named with the solid his eyes stand in', () => {
+    const tall = roofFaults(pictured.places, pictured.under.map((row) => ({ ...row, eye: [row.eye[0], row.feetY + world.sources.config.walk.eyeHeightM, row.eye[2]] as Vec3 })));
+    console.info(`the whole take, broken: ${tall.join('; ')}`);
+    expect(tall.some((line) => line.includes('his eyes stand inside the solid') && pictured.places.some((place) => place.blocks.some((block) => line.includes(`"${block.name}"`))))).toBe(true);
   });
 
   it('has the hand at his right lower while he reads, out of the way (the lead\'s note n2650, point 2): at the ticks he reads, bent over the thing with his feet still, that hand stands in his frame at no more than a tenth of them, and he reads for a longest look at least', () => {

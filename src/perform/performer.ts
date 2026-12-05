@@ -28,6 +28,8 @@ function roundOf(shapes: readonly Shape[]): Float64Array {
   return out;
 }
 
+/** The lowering of his head takes this many times the settling of its turn (performer.build.headSettleSeconds): a body's weight goes down slower than a neck turns. */
+export const DUCK_SETTLE_TIMES = 1.6;
 export const HAND_NAMES: readonly HandName[] = ['main', 'other'];
 const RAD = Math.PI / 180;
 const TURN = Math.PI * 2;
@@ -95,6 +97,8 @@ export class Performer {
   gaze: Vec3 | (() => Vec3) | null = null;
   /** A share of his pace for a while: he walks slower while he looks at a thing beside the way. 1 is his pace. */
   paceNow = 1;
+  /** 0 while his feet wait for his head: under a roof lower than it he does not walk on before it is down (src/perform/whole.ts, `roofTick`); 1 otherwise. */
+  holdBack = 1;
   /** What his looks beside the way keep from one leg of a walk to the next: which thing comes next, the side of the water he looks to next, the trunks he has looked at. */
   wayLooks: { turn: number; side: number; seen: Set<Shape>; heads: Set<string>; held: Set<string>; log: { tick: number; until: number; kind: 'trunk' | 'water' | 'footing' | 'head' | 'held' }[] } | null = null;
   /** How far the head is asked to be lowered, in metres. */
@@ -365,6 +369,8 @@ export class Performer {
     this.legFrom = [this.state.walker.feet[0], this.state.walker.feet[2]];
   }
   get walking(): boolean { return this.way.length > 0; }
+  /** The point of the way he goes to next, on the plan; null where he has no way. */
+  get wayNext(): readonly [number, number] | null { return this.way[0] ?? null; }
   /** How many points of the way he was given he has still to come to. */
   get wayLeft(): number { return this.way.length; }
   /** True once the feet stand still. */
@@ -658,7 +664,7 @@ export class Performer {
       const facingIt = this.ask.back === true ? 1 : clamp((100 - off) / 60, 0.15, 1);
       // No speed is held: the pace rises and falls with each step and drifts slowly.
       const pace = 1 - n.paceVary01 * (0.5 + 0.25 * Math.sin(TURN * this.stepPhase) + 0.25 * this.paceDrift[1](t));
-      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow;
+      top = Math.min(here, ahead) * share * facingIt * pace * this.paceNow * this.holdBack;
       if (this.ask.stop !== false) top = Math.min(top, Math.sqrt(2 * n.brakeMps2 * left * n.brakeWayShare01));
       // He brakes before what stops the body, as before a point he stops at, and does not walk into it.
       if (way && way.free < brakeWay) {
@@ -678,7 +684,7 @@ export class Performer {
       move = { forward: this.round((ax * fx + az * fz) * part), right: this.round((ax * rx + az * rz) * part), run };
     }
     this.stepPhase += (this.speed * dt) / cfg.stepLengthM;
-    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * 1.6, dt);
+    [this.duck, this.duckV] = eased(this.duck, this.duckV, this.duckM, n.headSettleSeconds * DUCK_SETTLE_TIMES, dt);
 
     // 5. The head and the hands of this tick.
     const headPose = this.headPose();
