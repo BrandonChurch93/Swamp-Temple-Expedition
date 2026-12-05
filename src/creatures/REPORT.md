@@ -1,6 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:05 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:53 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 11:53 AM MT, Dec 5: the alligator's head, take 20, is on the rig and its four run; three materials are ruled; slip 112
+
+**On the rig, its four not ended.** The lead's note n3030 (11:45 AM MT) renewed my limit to 1:45 PM MT and ruled that take 20 of the alligator's head goes onto the rig. Laid on `agent/creatures` as `a54cc017` (six files: the body's file, its record, the model's note, the parts' commit, the recipe, the row in `ASSETS.md`). MEASURED before the commit: tsc exit 0; the seven near test files, 47 passed; build exit 0; the still at the pass, tick 479, film tier, drawn. The file: 1,350,192 bytes, 13,745 points, 22,116 triangles. My four run alone on `a54cc017` since 11:47:52 AM MT and have not ended; this entry is text on top of it, and the four have not run on the commit that holds it. The performer's whole take is not moved by it (STATED until the four's own test of the take's sum has run).
+
+**Seen at the pass beside S02 (my own eye, the pair unmarked).** Mine: the animal near, at the right, a long pale grey ridged back behind the broken planks. S02: a small dark head far off, in the middle of the water. The three largest gaps of my folder as I see them: the spider's fore body hides behind the roots of its legs; the spider's legs show no plain segments under a bristly outline; the alligator's head (the brow a smooth dark hump where T-F has a low knobbly ridge, the creases pale where T-F's are dark) and its back pale grey on the page at the pass.
+
+**Ruled by n3030, point 1: three materials on the alligator** (hide, eye, teeth). The names are agreed with look_builder (its lines of 11:47 and 11:48 AM MT): `alligator-hide`, `alligator-eye`, `alligator-teeth`; the eye and the teeth wear no sheets and are drawn from the look's rows. Not built yet: after the four. Then the brow and the creases, then the spider whole from a scratch camera set back (point 2).
+
+**Disk.** Under 2 GB were free (1,802 MB): I cleared test builds that a command makes again; 4,731 MB free after.
+
+**Slip 112.** After a cut of my memory at about 11:50 AM MT I went on before I read my brief and my notes again: small reads of my own files and tests, two looks at the four's status, and two scripts written as text under `out/work/`, not run. Nothing was run, changed in the tree, committed, pushed or mailed in it, and no picture was opened. The reread was done at 11:53 AM MT. It goes into my next mail's file.
 
 ## 11:05 AM MT, Dec 5: the mail at my limit is sent
 
