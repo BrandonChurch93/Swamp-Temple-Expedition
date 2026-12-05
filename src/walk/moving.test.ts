@@ -98,7 +98,9 @@ describe('moving', () => {
     const at = walkTo(first(), spot(base, G.wall.forwardM - G.wall.thickM / 2 - half - 0.05, G.wall.rightM)).state;
     const stepIn: TickInputs = { ...still, head: { p: [0, cfg.walk.eyeHeightM, -0.5], q: still.head.q } };
     const s = stepState(world, at, stepIn).state;
-    expect(s.walker.feet).toEqual(at.walker.feet);
+    // His feet stay: to the last bit but one. The rig gives way by the step of the head and the feet are the head's
+    // place again, a sum and its undoing, which may differ in the last bit (n2610: it did, once his place was moved).
+    for (const i of [0, 1, 2]) expect(s.walker.feet[i]).toBeCloseTo(at.walker.feet[i], 12);
     expect(gapTo(wall, s.walker.feet[0], s.walker.feet[2])).toBeGreaterThanOrEqual(half);
     expect(s.walker.head.p[0]).toBeCloseTo(s.walker.feet[0], 12);
     expect(s.walker.head.p[2]).toBeCloseTo(s.walker.feet[2], 12);
