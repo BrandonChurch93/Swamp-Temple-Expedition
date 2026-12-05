@@ -2123,9 +2123,9 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 33563,
-   "bytes": 2112300,
-   "sha256": "0ae9610ffadc837dadf77c1a08ce1c0645f0342cecd24e74a95c883e43e92dc9"
+   "triangles": 38517,
+   "bytes": 2425444,
+   "sha256": "06ab350d0e3ec0a066bca00314168bb8a5b515c2ec2411ed4492ef209469d042"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2263,7 +2263,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 126035,
+ "triangles": 130989,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2295,11 +2295,11 @@
    "min": [
     -4.8669,
     0.002,
-    -1.7847
+    -2.6294
    ],
    "max": [
     3.4432,
-    3.8299,
+    5.5787,
     0.9661
    ]
   },
@@ -2431,8 +2431,8 @@
    ]
   },
   "hungVines": {
-   "strands": 118,
-   "leaves": 1899,
+   "strands": 136,
+   "leaves": 2185,
    "notMade": 0,
    "longestM": 4.181
   },
