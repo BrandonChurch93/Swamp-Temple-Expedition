@@ -324,9 +324,26 @@ def things():
                 q = [hub[k] + (rim[j][k] - hub[k]) * f for k in range(3)]; q[1] -= K['sagM'] * math.sin(math.pi * f)
                 V.append(tuple(q)); UV.append((f * math.cos(2 * math.pi * j / (2 * m)), f * math.sin(2 * math.pi * j / (2 * m))))
                 C.append((OPEN[0], OPEN[1], OPEN[2], K['thread01'] if (i % 2 == 0 or j % 2 == 0) else K['gauze01']))
-        for i in range(2 * rings):
-            for j in range(2 * m):
-                j1 = (j + 1) % (2 * m); F.append([i * 2 * m + j, i * 2 * m + j1, (i + 1) * 2 * m + j1, (i + 1) * 2 * m + j])
+        if K.get('strandM'):   # threads only: a thin strip along each spoke and each ring and nothing between them, since the look draws a whole sheet of this surface as a veil
+            w_P, w_n, w_w = V, 2 * m, K['strandM'] / 2; V, UV, C, F = [], [], [], []
+            def w_unit(a, b):
+                d = [b[k] - a[k] for k in range(3)]; l = math.sqrt(sum(x * x for x in d)) or 1.0; return [x / l for x in d]
+            def strip(a, b, sa, sb):
+                o = len(V)
+                for q, sd in ((a, sa), (b, sb)):
+                    for sg in (-1, 1):
+                        V.append(tuple(q[k] + sg * w_w * sd[k] for k in range(3))); UV.append((0.5 + 0.5 * sg, 0.0)); C.append((OPEN[0], OPEN[1], OPEN[2], K['thread01']))
+                F.append([o, o + 1, o + 3, o + 2])
+            for j in range(0, w_n, 2):   # the spokes to the holds
+                for i in range(2 * rings):
+                    sd = w_unit(w_P[(i + 1) * w_n + j], w_P[(i + 1) * w_n + (j + 1) % w_n]); strip(w_P[i * w_n + j], w_P[(i + 1) * w_n + j], sd, sd)
+            for i in range(2, 2 * rings + 1, 2):   # the rings, hung between the spokes
+                for j in range(w_n):
+                    a, b = w_P[i * w_n + j], w_P[i * w_n + (j + 1) % w_n]; strip(a, b, w_unit(hub, a), w_unit(hub, b))
+        else:
+            for i in range(2 * rings):
+                for j in range(2 * m):
+                    j1 = (j + 1) % (2 * m); F.append([i * 2 * m + j, i * 2 * m + j1, (i + 1) * 2 * m + j1, (i + 1) * 2 * m + j])
         sh.add(V, F, UV, C); sh.add(V, [q4[::-1] for q4 in F], UV, C); made += 1   # seen from both sides
     facts['webs'] = made
     return facts
