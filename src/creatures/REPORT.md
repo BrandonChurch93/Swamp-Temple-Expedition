@@ -1,6 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:30 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:45 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:45 PM MT: the fur trial's take 3 (hairs of two lengths), mailed 9:45 PM MT; still on the bake branch and in a scratch tree alone
+
+- Branch `agent/creatures`. No new head is offered. The newest green head stays `1a165b3bc6c7dfbab9ac089caaca5da9bd9b0c48`. This entry is a text commit; the four did not run on it.
+- THE PERFORMER'S WHOLE TAKE: no file under `src/` or `public/` changes with this entry; the take stays `be4ec5d0…`.
+- `agent/creatures-bake` `6a8d3101`, take 3 over take 2 (`14bf17c9`): `guardShare01` 0.12 of the bristles of `legs.hair` and `body.hair` are guard hairs, `guardTimes` 2.2 as long as the rest; on a leg only where the longer tip still stands over the floor (a first try without that check stood 0.050 m under it). MEASURED by the script: 4,975,368 bytes, one skin of 64,287 points and 54,572 triangles; the animal spans 3.111 x 1.173 x 2.438 m; its lowest point 0.006 m under the floor (bound 0.008 m).
+- In the scratch tree (my `1a165b3b` with `look_builder`'s `19959f9d`, never pushed), take 3's file and the two trial lengths laid uncommitted, MEASURED: tsc exit 0; the spider's four near test files pass (41 tests, 33.5 s); build exit 0; the fight's take made; tick 512 drawn at the film tier; every tracked file put back (0 differ).
+- The pairs, as copies under `out/work/creatures/sent/`, unmarked, mailed 9:45 PM MT with take 2's two:
+  - `spider-fur-trial-take-3-hairs-of-two-lengths-clay-beside-T-E.jpg`. Seen: the whole animal shaggy, with longer hairs standing out of the coat on every rim, down to bare blunt feet. Differs: T-E's fur is a thick soft shag that hides the skin, dark brown; built the clay skin shows between thin spikes; the legs are straight parts with sharp knees where T-E's bend in arches. Next: by the lead's word onto the rig; then the knees.
+  - `spider-fur-trial-take-3-scratch-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the spider reared low in the stone hall, fore legs raised wide; a shaggy outline with long hairs round the fore body, the legs and the raised feet against the pale light; orange-brown. Differs: S08's animal is tall and whole in the frame, dark, lit from behind; built it is cut by the frame's foot and orange-brown. Next: the lead's word.
+- The three largest gaps stand as in the entry below. Asked of the lead at 9:45 PM MT: the fur trial onto the rig, with the thicker legs and the trial lengths? Still open: whether the escape's two ride too high.
+- UNKNOWN: what 54,572 triangles cost the page in a frame's time; the heavy tests and the four with the trial.
 
 ## 9:30 PM MT: a fur trial for the spider, in the skin, on the bake branch and in a scratch tree alone (note n2660: "The coat goes on")
 
