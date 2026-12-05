@@ -56,11 +56,19 @@
    "part": "logrun.roof-slabs-near",
    "file": "logrun-roof-slabs-near.glb",
    "materials": [
-    "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 4610,
-   "bytes": 224788
+   "triangles": 3308,
+   "bytes": 152076
+  },
+  {
+   "part": "logrun.roots-through-hole-in-the-roof",
+   "file": "logrun-roots-through-hole-in-the-roof.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1302,
+   "bytes": 72976
   },
   {
    "part": "logrun.wall-pier-left",
@@ -166,6 +174,24 @@
   }
  ],
  "maps": {},
+ "dressing": [
+  {
+   "part": "logrun.roots-through-hole-in-the-roof",
+   "name": "Roots through: Hole in the roof",
+   "at": "Hole in the roof",
+   "min": [
+    -1.1947,
+    2.1539,
+    -9.6668
+   ],
+   "max": [
+    1.2404,
+    3.9836,
+    -7.7878
+   ]
+  }
+ ],
+ "dressingNote": "The parts of this table that are dressing and no thing of world/layout.json: no solid, no state, no cut, no stop of the body. Each has its made file among the parts above and its box here, in the layout's frame, in metres (src/scenes/logrun/dressing.ts).",
  "pieces": {
   "log": "log",
   "ropes": "ropes"

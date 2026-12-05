@@ -7,6 +7,7 @@ import type { FolderDrawing } from '../../core/draw.ts';
 import { NO_TURN } from '../../core/draw.ts';
 import { lowered } from '../escape/sinking.ts';
 import { drawThings, standIn } from './blockout.ts';
+import { withDressing } from './dressing.ts';
 import { withLogs } from './logs.ts';
 import { withStone } from './stone.ts';
 import { logAt, logsOf, mechanism, UNIT, type LogRunSlot } from './system.ts';
@@ -32,12 +33,18 @@ export const stone: FolderDrawing<LogRunSlot | undefined> = {
   draw: (part, tick, world) => withStone(grey.draw(part, tick, world), world.sources, (part ?? mechanism.rest(world)).sink?.downM ?? 0),
 };
 
-/** The log run as the page draws it: the made stone, and each made log where its stand-in stood, on its ropes while it hangs. */
-export const drawing: FolderDrawing<LogRunSlot | undefined> = {
+/** The log run with its made stone and each made log where its stand-in stood, on its ropes while it hangs: what the dressing is laid after. */
+export const logged: FolderDrawing<LogRunSlot | undefined> = {
   slot: UNIT,
   draw(part, tick, world) {
     const slot = part ?? mechanism.rest(world);
     const logs = logsOf(world.sources).map((log, i) => ({ part: log.part, rest: log.solid.centre, hangs: logAt(slot, i, tick, world).stands !== 'down' }));
     return withLogs(stone.draw(part, tick, world), world.sources, logs);
   },
+};
+
+/** The log run as the page draws it: the made stone, the made logs, and after them the dressing (the roots through the roof's hole: ./dressing.ts), which is no thing of the layout and goes down with the temple as the stone does. */
+export const drawing: FolderDrawing<LogRunSlot | undefined> = {
+  slot: UNIT,
+  draw: (part, tick, world) => withDressing(logged.draw(part, tick, world), world.sources, (part ?? mechanism.rest(world)).sink?.downM ?? 0),
 };

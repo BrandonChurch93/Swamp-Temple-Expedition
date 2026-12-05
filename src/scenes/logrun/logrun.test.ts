@@ -16,6 +16,7 @@ import type { ActRow } from '../../walk/types.ts';
 import { areaOf, groundOf, partRows, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
 import { drawing, grey } from './draw.ts';
+import { dressing, handedIn as dressingRows } from './dressing.ts';
 import { logRows } from './logs.ts';
 import { handedIn } from './stone.ts';
 import { logsOf, mechanism, reachOf, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
@@ -61,14 +62,19 @@ describe('the log run, drawn', () => {
     const list: DrawList = drawing.draw(undefined, 0, world).filter((t, i, all) => t.is !== 'model' || all.findIndex((o) => o.is === 'model' && o.part === t.part) === i).map((t) => (t.is === 'model' ? { ...one!, part: t.part } : t));
     // The rows as they began: a row of a made file with the state and the making that the layout asks of a stand-in
     // (./stone.test.ts holds the built rows themselves).
-    const asked = partRows(sources, UNIT);
-    const made = [...handedIn, ...logRows];
+    // The dressing (./dressing.ts) is the unit's own: no thing of the layout, each part a row after the layout's.
+    expect(dressing.length).toBeGreaterThan(0);
+    const asked = partRows(sources, UNIT, dressing);
+    const made = [...handedIn, ...dressingRows, ...logRows];
     const began = { ...file, parts: file.parts.map((row) => { const was = asked.parts.find((r) => r.id === row.id); return was && made.some((m) => m.part === row.id) ? { ...row, state: was.state, madeOf: was.madeOf } : row; }) };
-    expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, began, list, dressing)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list, dressing)).not.toEqual([]);
     // A broken copy: a drawing that leaves the made parts out, each a row that is not drawn.
     expect(made.length).toBeGreaterThan(0);
-    expect(partsFaults(sources, UNIT, began, list.filter((t) => !('part' in t) || !made.some((m) => m.part === t.part)))).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, began, list.filter((t) => !('part' in t) || !made.some((m) => m.part === t.part)), dressing)).not.toEqual([]);
+    // Two more: the list read with no dressing named (a row that the layout does not give), and a list without the dressing's rows (a part drawn with no row).
+    expect(partsFaults(sources, UNIT, began, list)).not.toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.filter((row) => !dressing.some((d) => d.part === row.id)) }, list, dressing)).not.toEqual([]);
   });
 });
 
