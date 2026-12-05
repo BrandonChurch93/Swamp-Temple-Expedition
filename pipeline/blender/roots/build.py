@@ -86,8 +86,8 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
     r = min(rng.uniform(*of.get('edgeM', ST['edgeM'])), min(h) * 0.45); off = rng.uniform(0, 1000)
-    chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < ST['chipShare01']}
-    if rng.random() < ST['brokenShare01']:   # a broken edge: two corners that share it, knocked off deep
+    chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < of.get('chipShare01', ST['chipShare01'])}
+    if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
     def place(q):
@@ -593,19 +593,35 @@ def build_litter():
         if 'heaps' in K:
             # Heaps: where the leaves have drifted together, at the feet of the roots and along the feet of the walls, they lie on one another.
             H = K['heaps']; h_rng = rng_for(s['name'] + ':litter:heaps'); piers_h = [box_of(o) for o in AREA['solids'] if o['kind'] in ('pillar', 'plinth', 'statue')]; centres = []
-            for side in (-1, 1):                                        # along each wall's foot
+            for side in ((-1, 1) if 'alongWallGapM' in H else ()):      # along each wall's foot (a hall with straight walls; a unit without them names `places`)
                 z = lo[2] + h_rng.uniform(0, H['alongWallGapM'][1])           # take 35: a gap of its own before each heap, short or long
                 while z < hi[2]:
                     centres.append(((lo[0] if side < 0 else hi[0]) - side * h_rng.uniform(*H['fromWallM']), z)); z += h_rng.uniform(*H['alongWallGapM'])
             for x0, z0, x1, z1 in feet:                                 # round each foot of the roots
                 for _ in range(h_rng.randint(*H['perFoot'])): centres.append((h_rng.uniform(x0 - H['aroundFootM'], x1 + H['aroundFootM']), h_rng.uniform(z0 - H['aroundFootM'], z1 + H['aroundFootM'])))
+            for place in (H.get('places', []) if s['name'] == H.get('on', s['name']) else []):   # drifts against the things a unit names: `count` heaps at the foot of each, offM from its box, anywhere round it
+                t_lo, t_hi = box_of(next(o for o in AREA['solids'] if o['name'] == place['by']))
+                for _ in range(place['count']):
+                    off = h_rng.uniform(*H['offM']); x0, x1, z0, z1 = t_lo[0] - off, t_hi[0] + off, t_lo[2] - off, t_hi[2] + off; u = h_rng.uniform(0, 2 * (x1 - x0) + 2 * (z1 - z0))
+                    if u < x1 - x0: centres.append((x0 + u, z0))
+                    elif u < 2 * (x1 - x0): centres.append((x0 + u - (x1 - x0), z1))
+                    elif u < 2 * (x1 - x0) + (z1 - z0): centres.append((x0, z0 + u - 2 * (x1 - x0)))
+                    else: centres.append((x1, z0 + u - 2 * (x1 - x0) - (z1 - z0)))
+            def off_way(x, z):                                          # how far a point lies from the walker's way through the area
+                best = 1e9; way = [q['p'] for q in AREA['path']]
+                for p0, p1 in zip(way, way[1:]):
+                    l2 = (p1[0] - p0[0]) ** 2 + (p1[2] - p0[2]) ** 2; t = 0 if l2 == 0 else max(0.0, min(1.0, ((x - p0[0]) * (p1[0] - p0[0]) + (z - p0[2]) * (p1[2] - p0[2])) / l2))
+                    best = min(best, math.hypot(x - (p0[0] + t * (p1[0] - p0[0])), z - (p0[2] + t * (p1[2] - p0[2]))))
+                return best
             for cx, cz in centres:
                 big = h_rng.random() ** H['sizePower']                    # take 35: most heaps small, a few large; a large one stands higher
                 R = H['radiusM'][0] + (H['radiusM'][1] - H['radiusM'][0]) * big; high = H['highM'][0] + (H['highM'][1] - H['highM'][0]) * big * h_rng.uniform(0.6, 1.0); count = round(H['leavesPerSquareM'] * math.pi * R * R); made = 0
-                if abs(cx - mid) - R < H['clearOfMiddleM']: continue      # the walker's way through the hall stays as it was
+                if 'clearOfMiddleM' in H and abs(cx - mid) - R < H['clearOfMiddleM']: continue      # the walker's way through the hall stays as it was
+                if 'clearOfWayM' in H and off_way(cx, cz) - R < H['clearOfWayM']: continue          # and so does the way through a unit that names its heaps' places
                 for _ in range(count):
                     d = R * h_rng.random() ** H['gatherPower']; a = h_rng.uniform(0, 2 * math.pi); x, z = cx + d * math.cos(a), cz + d * math.sin(a)
                     if not (lo[0] + K['pieceM'][1] / 2 < x < hi[0] - K['pieceM'][1] / 2 and lo[2] + K['pieceM'][1] / 2 < z < hi[2] - K['pieceM'][1] / 2) or any(b0[0] < x < b1[0] and b0[2] < z < b1[2] for b0, b1 in piers_h): continue
+                    if ('notUnder' in K or 'within' in K) and off_floor(s, x, z): continue      # a unit's own shapes: no leaf of a heap in a thing or beyond the walls
                     made += leaf(x, z, h_rng, heap={'lift': high * (1 - (d / R) ** 2) * h_rng.uniform(H['fill01'], 1.0), 'tilt': H['tiltOfLength']})
                 if made: heaps += 1; heaped += made; n += made
         if 'twigs' in K:
@@ -665,15 +681,15 @@ def build_ferns():
         s = solids[place['by']]; lo, hi = box_of(s); r_s = math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2
         for _ in range(place['count']):
             for _try in range(K['tries']):
-                reach = rng.uniform(*K['lengthM']); a = rng.uniform(0, 2 * math.pi); d = r_s * rng.uniform(*K['fromThing01']) + rng.uniform(*place.get('offM', K['offM']))
+                reach = rng.uniform(*place.get('lengthM', K['lengthM'])); a = rng.uniform(0, 2 * math.pi); d = r_s * rng.uniform(*K['fromThing01']) + rng.uniform(*place.get('offM', K['offM']))
                 x, z = s['centre'][0] + d * math.cos(a), s['centre'][2] + d * math.sin(a); g = reach * K['footClear01']
                 if math.hypot(x - cx, z - cz) > wall - reach or off_way(x, z) < body + K['offWayM'] + reach: continue
-                if any(b0[0] - g < x < b1[0] + g and b0[2] - g < z < b1[2] + g for b0, b1 in keep) or any(math.hypot(x - fx, z - fz) < K['apartM'] for fx, fz in feet): continue
+                if any(b0[0] - g < x < b1[0] + g and b0[2] - g < z < b1[2] + g for b0, b1 in keep) or any(math.hypot(x - fx, z - fz) < place.get('apartM', K['apartM']) for fx, fz in feet): continue
                 tops = [b[1][1] for b in PAVING if b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2] and b[1][1] <= f_hi[1] + 1e-6]
                 if not tops: continue
-                y0 = max(tops); feet.append((x, z)); n = rng.randint(*K['fronds']); turn = rng.uniform(0, 2 * math.pi)
+                y0 = max(tops); feet.append((x, z)); n = rng.randint(*place.get('fronds', K['fronds'])); turn = rng.uniform(0, 2 * math.pi)
                 for k in range(n):
-                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*K['arch01']); W = L * rng.uniform(*K['width01']); m = K['segments']
+                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*K['arch01']); W = L * rng.uniform(*K['width01']); m = place.get('segments', K['segments'])
                     fx, fz = math.cos(az), math.sin(az); sx, sz = -fz, fx
                     rib = [(x + fx * L * K['out01'] * (i / m), y0 + L * arch * (1.9 * (i / m) - 1.5 * (i / m) ** 2), z + fz * L * K['out01'] * (i / m)) for i in range(m + 1)]
                     for i in range(m):
