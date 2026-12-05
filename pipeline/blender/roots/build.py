@@ -77,13 +77,14 @@ def ticks(h, r, cell):
 
 def axis_up(axis): return 1                                                                # of a carved face's two ways, the one that is up: y, for a face of a wall
 
-def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None):
+def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, carve=None, flute=None, broke=None):
     """One stone: a box with worn edges, its faces worn in and out by a field of its place, a corner knocked off here and there,
     an edge broken away on a few. A face named in `unseen` (axis, side) lies against the solid's core, or under the stone above, and is not made.
     A face named in `seen` looks into the hall; every other face lies in a joint. Where `deep` (axis, side of the face that is seen) is given,
     a joint face has along that axis only its seen edge, the line where the worn edge begins, and its far end: the eye sees no further into a joint.
     `carve` cuts ripple rings into one face: rings about a point of the hall, so that they run on over the joints from stone to stone.
     `flute` cuts upright grooves into the four upright faces of a pier, counted from the solid's own middle, so that they run on from course to course.
+    `broke` breaks the stone's top off on a slant: every point above a line is drawn down, most at the side the break looks to, roughly, and never out of the box.
     Every corner carries the look's masks: moss gathers in the joints, low on a wall and on what looks up; wet on the paving, low on a wall and in runs down it."""
     M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
@@ -105,6 +106,12 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
         if flute:   # the heart's fluted pier: nothing of the stone stands past a groove's bed, on either of the two faces it is cut into
             for a in (0, 2): reach = h[a] - flute['deepM'] * fluted(q, a); p[a] = max(-reach, min(reach, p[a]))
+        if broke:   # the heart's fluted pier: its uppermost stone is broken off on a slant, lower at one side, rough; what lies above the line `y0` is drawn down between that line and the break
+            y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM'])
+            if p[1] > y0:
+                u = (c[0] + p[0] - broke['centre'][0]) / broke['half'][0] * broke['toward'][0] + (c[2] + p[2] - broke['centre'][2]) / broke['half'][2] * broke['toward'][1]
+                f = (0.5 + 0.5 * max(-1.0, min(1.0, u))) * (1 - broke['rough01']) + broke['rough01'] * (0.5 + 0.5 * noise.noise(Vector(((c[0] + p[0]) / broke['roughM'], 7.7, (c[2] + p[2]) / broke['roughM']))))
+                p[1] = y0 + (p[1] - y0) * (h[1] - min(broke['deepM'], h[1] - y0 - broke['keepM']) * max(0.0, min(1.0, f)) - y0) / (h[1] - y0)
         w = Vector(c) + p; s = ST['wearScaleM']
         n = Vector((noise.noise(Vector((w.x / s, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s + 31.7, w.y / s, w.z / s + off))), noise.noise(Vector((w.x / s, w.y / s + 17.3, w.z / s + off)))))
         return tuple(w + n * wear_m)
@@ -157,6 +164,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             fine = [u + flute['centre'][axis] - c[axis] for k in range(flute['count']) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]))]
             fine = [v for v in fine if abs(v) < h[axis] - r - flute['leastM']]
             t = sorted([v for v in t if abs(v) >= h[axis] - r - 1e-9 or all(abs(v - f) > flute['leastM'] for f in fine)] + fine)
+        if broke and axis == 1:   # rows of points down the sides of a stone with a broken top, so that the break's line shows on them
+            y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM']); n = max(1, round((h[1] - r - y0) / broke['rowM'])); fine = [y0 + (h[1] - r - y0) * i / n for i in range(n)]
+            t = sorted([v for v in t if all(abs(v - f) > broke['rowM'] * 0.4 for f in fine)] + fine)
         return t
     V, F, UV, C = [], [], [], []
     for a in range(3):
@@ -327,6 +337,7 @@ def build():
             elif RG and s['name'] in RG['on']:   # ripple rings on the pier's face toward the hall's middle line, about one point of that face
                 faces['carve'] = {**RG, 'cellM': TIER.get('ringCellM', RG['cellM']), 'axis': 0, 'sgn': inner, 'centre': [0.0, AREA['floor_y'] + RG['centreUpM'], s['centre'][2]]}
             if K.get('flutes'): faces['flute'] = {**K['flutes'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # the heart's fluted pier: grooves down its four faces, counted from the solid's own middle
+            if K.get('brokenTop') and b_hi[1] >= hi[1] - 1e-6: faces['broke'] = {**K['brokenTop'], 'centre': list(s['centre']), 'half': [z / 2 for z in s['size']]}   # and its uppermost stone broken off on a slant
             block(sh, l2, h2, rng, of=K, **faces); facts['blocks'] += 1
             if kind == 'floor': PAVING.append((l2, h2)); facts['paving'] = facts.get('paving', 0) + 1
             grown(sh, kind, l2, h2, j, thin, -away, lo, hi, rng_for(f"{s['name']}:growth:{facts['blocks'] + shift}"))
@@ -335,6 +346,7 @@ def build():
         for v in VOIDS: core = [piece for b in core for piece in without(b[0], b[1], v[0], v[1])]
         for c_lo, c_hi in core:
             l2 = [c_lo[a] + ST['backM'] for a in range(3)]; h2 = [c_hi[a] - ST['backM'] for a in range(3)]
+            if K.get('brokenTop'): h2[1] -= K['brokenTop']['deepM'] + K['brokenTop']['keepM']   # under a broken top the core ends below the break, so that it does not stand through it
             if round_r is not None:   # under a round floor's stones: a round of the same stone, its top where a box's core would have it
                 n = ST.get('roundSides', 32); r = round_r - ST['backM']; top = h2[1]; ring = [(s['centre'][0] + r * math.cos(2 * math.pi * k / n), top, s['centre'][2] - r * math.sin(2 * math.pi * k / n)) for k in range(n)]
                 if top > l2[1]: sh.add(ring + [(s['centre'][0], top, s['centre'][2])], [[k, (k + 1) % n, n] for k in range(n)], [(v[0], v[2]) for v in ring] + [(s['centre'][0], s['centre'][2])], [tuple(ST['behind']['masks'])] * (n + 1))
@@ -823,8 +835,10 @@ def build_hung_vines():
                     masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
                     tube(shape(part, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
                     if L:
+                        bare = rng.uniform(*L['bareTopM']) if 'bareTopM' in L else 0.0   # the gate's take 6: a strand hangs bare for a length of its own below the edge, so that the green begins at uneven heights; without the key as before
                         step = max(1, round(L['everyM'] / ((start - foot) / m))); J = L.get('scatter')                           # the gate's take 4: leaves in no ladder (some places bare, a leaf anywhere between two points, rolled about its own length); without the key as before
                         for i in range(3 + step, len(pts) - 1, step):
+                            if bare and start - pts[i][1] < bare: continue
                             if J and rng.random() < J['skip01']: continue
                             for _l in range(rng.randint(*L['at'])):
                                 a = rng.uniform(0, 2 * math.pi); ln = rng.uniform(*L['lengthM']); w = ln * rng.uniform(*L['width01']); dr = rng.uniform(*L['droop01']); p = Vector(pts[i])
