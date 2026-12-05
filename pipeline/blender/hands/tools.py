@@ -450,7 +450,8 @@ def idol():
         return [[Vector((hx * rx * bend(math.cos(a)), hy * (cy + ry * bend(math.sin(a))), hz * z)) for a in [k / A * 2 * math.pi for k in range(A)]] for z, rx, ry, cy in part['rings']]
     sh.loft(rings_of(N['body']), 'jade'); sh.loft(rings_of(N['head']), 'jade')
     C = N['cap']; r = C['radius01'] * hx; h = C['high01'] * hz
-    sh.lathe([(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)], 'jade', A, Vector((0, C['at'][0] * hy, C['at'][1] * hz)))
+    for side in ((1, -1) if C.get('side01') else (0,)):                    # one knob in the middle, or an ear on each side of the crown
+        sh.lathe([(0, 0), (r, 0), (r, h * 0.8), (r * 0.8, h), (0, h)], 'jade', A, Vector((side * C.get('side01', 0) * hx, C['at'][0] * hy, C['at'][1] * hz)))
     E = N['ear']; wire = E['wire01'] * hx; side_x = max(rx for z, rx, ry, cy in N['head']['rings']) * hx
     for side in (1, -1):
         mid = Vector((side * side_x, E['at'][0] * hy, E['at'][1] * hz))
