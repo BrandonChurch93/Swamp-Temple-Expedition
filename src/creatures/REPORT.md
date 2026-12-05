@@ -1,6 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:17 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:30 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 8:30 AM MT, Dec 5: the spider's legs, working take 7 (a narrowing before each joint, a slimmer shin and foot), on no rig; the limit mail sent at 8:30 AM MT
+
+On the bristles' take 6. Bake `afdbc286` of `agent/creatures-bake`: the thigh narrows before the knee, the shin before the ankle, and the shin and the foot's part run slimmer to the tip. 10,283,520 bytes (hosted bound 10,485,760), 28,518 hairs, 96,266 triangles; the thinner file 3,098,792 bytes, 7,999 hairs; the hair's lowest point 0.006 m under the floor (MEASURED by the bake). It is not on `agent/creatures`: a four of its own would have ended past the limit of 8:50 AM MT.
+
+Two tries beside it are not kept: a milder narrowing (no gain by my eye), and thinner thighs on top of take 7 (no gain: the fore body stays hidden by where the legs' roots stand around it, STATED from the two clay renders).
+
+**The looks** (opened by me, unmarked, side by side):
+- Clay beside T-E. Seen: arched furred legs that taper to slimmer feet, a slight waist before each knee; a round furred hind body; a furred hump of the fore body between the legs' roots. Differs: the legs' roots still hide the fore body, which the sheet shows large and in plain sight; the joints are still not plain segments; the coat is bristly where the sheet's is plush. Next: the fore body carried further forward and higher between the legs' roots; then this take onto the rig.
+- On the true page (laid uncommitted on the tree of `087628ff`, the fight, tick 512, film tier, beside S08; the tree put back after it, 0 tracked files differ; before the still tsc 0, two near test files 12 passed, build 0, MEASURED). Seen: the spider near and low at the frame's foot, two raised fore legs that narrow before their thick furred ends, a furred fore body between them, the fangs and the eyes dark. Differs: the picture has it further off, reared tall and whole in the frame, with long slender jointed legs, in a dark hall under warm shafts. Next: as under the clay pair.
+
+The limit mail went to the lead at 8:30 AM MT (green `1fc3e512`; red none; open the three working takes), with slip 106 in its file.
 
 ## 8:17 AM MT, Dec 5: at the limit of 8:50 AM MT (n2990): green, red, open; the bristles' take 6 on the page beside S08; slip 106
 
