@@ -126,13 +126,23 @@
       "id": "crossing.fallen-head-lying-in-the-water-left-of-the-steps",
       "name": "Fallen head lying in the water, left of the steps",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/crossing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb",
+          "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png",
+          "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb",
+          "public/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/crossing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "d100ba8de30e45359f62828767f624c57580771e",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
