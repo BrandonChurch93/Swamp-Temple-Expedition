@@ -909,8 +909,9 @@ describe('the world on the page', () => {
       found.sort((p, q) => q.red - p.red);
       const faces = found.slice(0, Math.max(1, Math.floor(found.length / 100)));
       const middle = (i) => faces.map((f) => f.rgb[i]).sort((p, q) => p - q)[Math.floor(faces.length / 2)];
-      // What lies behind the line, on the page without the words: just past the sheet, on the side away from the picture's middle.
-      const behind = at(bare.rgb, Math.round(cx), Math.round(cy + (cy < H / 2 ? -1.2 : 1.2) * band));
+      // What lies behind the line, on the page without the words: just past the sheet, on the side away from the picture's middle;
+      // where the sheet's edge lies past the picture's (a sheet is as high as the wide part of the stronger shadow needs), the picture's last row.
+      const behind = at(bare.rgb, Math.round(cx), Math.min(H - 1, Math.max(0, Math.round(cy + (cy < H / 2 ? -1.2 : 1.2) * band))));
       return { changed: found.length, face: [middle(0), middle(1), middle(2)], behind };
     };
     const byte = (linear) => Math.round(255 * (linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055));
@@ -1071,6 +1072,33 @@ describe('the world on the page', () => {
     // Before the dark the letters are as bright as before the bright ground: the shadow takes nothing from them.
     expect(Math.abs(onDark.letters - onBright.letters)).toBeLessThan(0.05);
     expect(onDark.ratio).toBeGreaterThanOrEqual(WORDS_LEAST);
+    // A shadow that lies under the letters, and no line drawn round them (the lead's note n2590 of Dec 4, 2026): outward
+    // from a stroke the light before the bright ground comes back little by little. The middle light of the pixels that
+    // lie 2, 3, 4 ... pixels from the nearest letter, out to half a capital's height: it never falls, from one pixel
+    // to the next it rises by less than a third of the ground, and a third of a capital's height out the ground is
+    // not yet whole.
+    const capitalPx = (band.y1 - band.y0) * (upper.pixelsPerLetterHeight / upper.picturePx[1]);
+    const far = Math.round(capitalPx / 2);
+    const third = Math.round(capitalPx / 3);
+    const isFace = new Set();
+    for (let y = band.y0; y < band.y1; y += 1) for (let x = band.x0; x < band.x1; x += 1) if (lightAt(dark.rgb, x, y) > 0.35) isFace.add(y * W + x);
+    const rings = [[...isFace]];
+    const seen = new Set(isFace);
+    for (let r = 1; r <= far; r += 1) {
+      const next = [];
+      for (const at of rings[r - 1]) {
+        for (const dy of [-W, 0, W]) for (const dx of [-1, 0, 1]) if (!seen.has(at + dy + dx)) { seen.add(at + dy + dx); next.push(at + dy + dx); }
+      }
+      rings.push(next);
+    }
+    const lights = rings.map((ring) => [...ring.map((at) => lightAt(bright.rgb, at % W, Math.floor(at / W)))].sort((a, b) => a - b)[Math.floor(ring.length / 2)]);
+    dumpWords('stronger-rings', bright, { capitalPx, far, third, lights, sizes: rings.map((ring) => ring.length) });
+    expect(third).toBeGreaterThanOrEqual(5);
+    for (let r = 3; r <= far; r += 1) {
+      expect(lights[r], `the light ${r} pixels from a stroke against ${r - 1} pixels: ${lights.map((l) => l.toFixed(3)).join(', ')}`).toBeGreaterThanOrEqual(lights[r - 1] - 0.01);
+      expect(lights[r] - lights[r - 1], `the step from ${r - 1} to ${r} pixels from a stroke: ${lights.map((l) => l.toFixed(3)).join(', ')}`).toBeLessThan(onBright.ground / 3);
+    }
+    expect(lights[third], `the light ${third} pixels from a stroke before a ground of ${onBright.ground}: ${lights.map((l) => l.toFixed(3)).join(', ')}`).toBeLessThan(0.85 * onBright.ground);
   });
 
   test('a line of words comes and goes softly: it shows by how long it has stood and by how soon it is gone, over engine.wordsFadeInSeconds and engine.wordsFadeOutSeconds, and whole it is the same picture as a line that says neither', async () => {

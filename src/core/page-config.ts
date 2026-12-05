@@ -58,6 +58,8 @@ export interface PageConfig {
     wordsStrongerShadow01: number;
     wordsStrongerShadowStrength01: number;
     wordsStrongerShadowSpreadTimes: number;
+    wordsStrongerShadowReachLetterHeights: number;
+    wordsStrongerShadowSoftTimes: number;
     wordsPictureLetterHeightPx: number;
     wordsPictureMaxWidthPx: number;
     wordsFadeInSeconds: number;
@@ -150,6 +152,8 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.wordsStrongerShadow01': 'number',
   'engine.wordsStrongerShadowStrength01': 'number',
   'engine.wordsStrongerShadowSpreadTimes': 'number',
+  'engine.wordsStrongerShadowReachLetterHeights': 'number',
+  'engine.wordsStrongerShadowSoftTimes': 'number',
   'engine.wordsPictureLetterHeightPx': 'number',
   'engine.wordsPictureMaxWidthPx': 'number',
   'engine.wordsFadeInSeconds': 'number',
