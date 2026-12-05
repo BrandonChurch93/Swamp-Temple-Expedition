@@ -28,7 +28,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -47,7 +47,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -66,7 +66,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -74,14 +74,21 @@
     {
       "id": "landing.flat-boat",
       "name": "Flat boat",
-      "method": "The places",
-      "state": "stand-in",
+      "method": "Hero things",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/escape/made/flat-boat-waiting.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/made.ts",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "dcb90899",
+          "path": "pipeline/blender/escape/stone.py"
+        }
       }
     },
     {
@@ -98,7 +105,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -117,7 +124,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -136,7 +143,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -155,7 +162,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -174,7 +181,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -193,7 +200,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -212,7 +219,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -231,7 +238,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -250,7 +257,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -269,7 +276,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -288,7 +295,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -307,7 +314,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -326,7 +333,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -345,7 +352,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -364,7 +371,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -383,7 +390,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "6b46168b",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -392,13 +399,19 @@
       "id": "landing.step-off",
       "name": "The bow of the boat as the step onto the platform (not in the layout: the walk needs it)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/landing/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/landing-step-off.glb",
+          "public/models/boardwalk/landing.models.json",
+          "src/scenes/landing/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "6b46168b",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     }
   ]

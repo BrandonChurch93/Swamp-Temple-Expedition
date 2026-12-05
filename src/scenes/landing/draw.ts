@@ -12,6 +12,8 @@ import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import table from '../../../public/models/boardwalk/landing.models.json';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
+import { madeOf } from '../escape/made.ts';
+import { boatOf as waitingBoatOf } from '../escape/system.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
 import { UNIT, boatAway, boatHere, type LandingSlot } from './system.ts';
 
@@ -24,10 +26,17 @@ export const drawing: FolderDrawing<LandingSlot> = {
     const boatPart = partOf(UNIT, boat.name);
     // One flat boat (addendum 009, rule 12): drawn here until it stands at the foot of the flight, and not after.
     const away = boatHere(slot, world) ? boatAway(slot, tick, world.sources) : null;
+    // The one flat boat is one made file (the lead's notes n2570 and n2610, Dec 4, 2026: build no second boat): the
+    // escape's, as src/scenes/escape/made.ts hands it in, which stands in the box of the escape's waiting boat. Here
+    // it is drawn under the landing's own part, moved from that box to this boat's place at the tick; both boxes
+    // are the layout's, of one size and one turn (`boat.test.ts` holds that). Where no file is handed in for it,
+    // the grey stand-in is drawn as before.
+    const waiting = waitingBoatOf(world.sources);
+    const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
     return [
       ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)),
-      ...(away !== null && !built.has(boatPart) ? [standInOf(UNIT, boat, { by: away })] : []),
-      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
+      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !built.has(boatPart) ? [standInOf(UNIT, boat, { by: away })] : []),
+      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || made !== undefined ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
     ];
   },
 };

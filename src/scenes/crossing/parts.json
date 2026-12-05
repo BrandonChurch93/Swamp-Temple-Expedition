@@ -149,7 +149,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "3410bf89",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
@@ -168,7 +168,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "2e156378",
+          "commit": "3410bf89",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }
