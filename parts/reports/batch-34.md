@@ -329,3 +329,118 @@ UNKNOWN: whether each builder's four is as its mail states (I ran none of them);
 (not measured: two stand, n2620); which of the four laid heads moves the world's drawn sum from `8c19ceb2...` to
 `120936d7...` (they change what the world draws; the sum is printed, not kept); whether the pair moves the kept take
 past tick 6,570 (hands_builder STATES the move; MEASURED only when the pair is laid).
+
+## The pair (n2770, point 2): the engine's `2c4b93e4` with hands' `33f348cc`, its five lines, as printed
+
+Written 12:45 AM MT, Dec 5, from the clock. The second laying's head for `main` is `d1d44a10` (taken by the lead's n2810, point 6,
+after its own check). The pair lies on it, laid together and never one without the other (n2770, point 2):
+the engine's `2c4b93e426e485b9fb223e048d02ab15e1b641d6` (`agent/core-state`, merge `f7226ae2`, clean and unedited;
+its own four STATED red by hands' two files alone, `tests/hands/emulator.test.mjs` and `tests/hands/reading.test.mjs`,
+the known pair of n2710) and hands' `33f348cc6f189e7dab4efb09445231cbc43f7bb5` (`agent/hands`, merge `bfec94b6`; it
+holds `4ec429f9`; its own red by `tests/scenes/hands-on-desk.test.ts` alone is taken as mended by the pair, n2770).
+Each checked by git first: it is the commit its builder mailed, it lies on its builder's branch, no file in its
+diff imports `bpy`, none is over 5 MB. One clash: `ASSETS.md`, mended by hand as n2680, point 1, has it (the rows
+of both sides, at the end, by time: 7 lines more than the tree before). Hands' head changes `world/layout.json`
+(the stone disc's solid, by its `4ee5049a`) and `world.layout.sha256` with it; MEASURED after the merge, by n2650,
+point 3: the merged layout's sha256 is `1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961` and the
+config's key says the same, so it was not written again.
+
+The kept take is written again in a commit of `tools/kept-take.json` alone (`a4c84923`; n2620, n2680 point 4).
+MEASURED: 39,776 ticks before and after; sum `c2a43f0bf1056722b74b0f0a970302f107c4c2762e2d9b25a93db5b994babd6b`
+before, `8c4f49564fdfebb4e4478b5563e18b2d058d56b64b15e9344fa712cf99aff2b2` after. Which head: with the engine's
+`2c4b93e4` alone on the second laying (`f7226ae2`, built and made in a tree of its own) the take is THE SAME as
+kept; with hands' `33f348cc` laid on it, it DIFFERS. Tick against tick, by code: the first tick that differs is
+6,570, the last 39,746; 26,408 ticks differ (the head in 24,696, the hands in 25,441, the turn in 3,381, the move in
+13,044, the grip in 20; the head's place by 0.0398 m at the most, at tick 12,633). STATED by `hands_builder` (its
+mails of 8:11 PM and 10:04 PM MT, Dec 4, and `src/hands/REPORT.md`): the take moves by `4ee5049a` from tick 6,570,
+the performer's hands going to the smaller disc's sides; on its own tree 38,788 ticks, 26,040 inputs differing, the
+last at tick 38,707, sums `429a9a95...01e6` before and `9f21c690...edc9` after (the performer's take of `npm run
+perform`, not the walked one the kept file holds: the two counts are of two different files and are not held
+against each other here). Then the register by `npm run parts` (`081386fe`: 85 stand-in, 243 built, 0 fallback, 2
+ended; `node tools/parts.mjs --check` exit 0) and `origin/main` `503e57b8` merged (`kit/PROGRESS.md` alone).
+
+The four ran once on `358a3cc4` (`358a3cc47eeb5a1da9e9d1fbc356c4ba4017691a`), alone, build first, 12:02:20 AM to 12:35:09 AM MT; the tree unchanged by
+the run (status: 0 changed). By n2750, ASK 3, `tests/core/page.test.mjs` ran by itself, in a process of its own, after
+the others, inside the same four: no test is skipped or changed. MEASURED by this run's own counts: 219 files
+with it, 218 without it.
+
+1. `npm run build`: exit 0. `✓ built in 2.15s`
+2. The whole test, in two processes, exit 0 and exit 0: green.
+   The other 218 files, two workers, `npm test -- --maxWorkers=2 --exclude tests/core/page.test.mjs`: exit 0, 22 min 39 s
+   (12:02:22 AM to 12:25:01 AM MT). `Test Files 218 passed (218)`; `Tests 2234 passed | 1 expected fail (2235)`;
+   `Duration 1357.79s (transform 6.86s, setup 0ms, import 165.13s, tests 2509.88s, environment 22ms)`
+   Then `tests/core/page.test.mjs` ALONE, one worker, `npx vitest run --maxWorkers=1 tests/core/page.test.mjs`: exit 0, 9 min 13 s
+   (12:25:01 AM to 12:34:14 AM MT). `Test Files 1 passed (1)`; `Tests 69 passed (69)`;
+   `Duration 552.20s (transform 1.18s, setup 0ms, import 1.65s, tests 550.37s, environment 0ms)`
+3. `npx tsc --noEmit -p .`: exit 0, 0 bytes.
+4. `npm run determinism`: exit 0.
+   `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order`;
+   `take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`
+5. The world's line (`npm run determinism -- --scene world --take out/work/walk/whole.inputs.take.json --frames 0,45,90`),
+   alone, after the take was made again and held against the kept one (12:35:09 AM to 12:45:25 AM MT): exit 0.
+   `frame 0: the same bytes in all 4 draws`; `frame 45: the same bytes in all 4 draws`; `frame 90: the same bytes in all 4 draws`;
+   `determinism: PASS: 12 draws in 7 fresh browser processes, every frame the same bytes alone, in a run and out of order`;
+   `take hash 120936d72b9358072e2a38c3f89de67bfa43f39a00c26d960e7b4bc960276f54`
+   (the second laying: `120936d72b9358072e2a38c3f89de67bfa43f39a00c26d960e7b4bc960276f54`; the drawn sum is printed, not kept, by n2420
+   point 4.)
+   `npm run perform -- --take whole` exit 0, `npm run walk` exit 0, `npm run take` exit 0: `kept take: THE SAME: 39776 ticks, sum 8c4f49564fdfebb4e4478b5563e18b2d058d56b64b15e9344fa712cf99aff2b2, as tools/kept-take.json keeps it`
+   (`walk: 0 set-backs, 474 cues, 197 steps of the table, 0 refused.`)
+
+Memory, read every 10 s. Under the 218 files with two workers the least free was 2,600 MB at 12:16:13 AM MT (13 chrome processes, 5,269,016 kB together, the largest 1,987,924 kB).
+Under `tests/core/page.test.mjs` alone the least free was 2,435 MB at 12:31:57 AM MT (13 chrome processes, 5,778,680 kB together, the largest 2,395,476 kB).
+The kernel's count of processes ended for want of memory: 3 before the run, 3 after the 218 files, 3 after the file alone:
+no browser was ended in this run. The machine: 7,957 MB, 4 cores, no swap.
+
+Keys in the pair over `d1d44a10`, read by code (n2590, point 2). Added: `hands.build.discCarry.tipDeg` 22 and
+`hands.build.discCarry.beforeHandsM` 0.06 with `hands.build.discCarryNote` (the note names n2620, points 1 to 3, and
+n2650, point 3), `hands.build.reachTrial` false with `hands.build.reachTrialNote` (the note names n2700, point 2, and
+n2740, points 2 and 3). Changed: `engine.desktopHandFarM` 0.75 to 0.9 with its note, `world.layout.sha256` (n2650, point 3),
+`hands.build.lanternHoldTurnDegNote` (words alone). Gone: none.
+
+The times of the slow tests in this run (seconds; beside them the second laying's run, made the same way):
+
+| Test | the pair | second laying |
+|---|---|---|
+| `tests/core/page.test.mjs` | 550.4 (alone) | 599.5 |
+| `tests/hands/reading.test.mjs` | 279.3 | 276.7 |
+| `tests/creatures/whole-take.test.ts` | 270.2 | 271.0 |
+| `src/perform/whole.test.ts` | 230.8 | 233.3 |
+| `tests/tools/determinism.test.mjs` | 187.0 | 185.0 |
+| `tests/tools/seq.test.mjs` | 157.7 | 147.4 |
+| `tests/tools/preset.test.mjs` | 150.2 | 148.6 |
+| `tests/core/site.test.mjs` | 124.6 | 125.9 |
+| `tests/creatures/alligator-gives-way.test.ts` | 111.6 | 111.5 |
+| `tests/core/whole-take-draws.test.ts` | 107.2 | 103.3 |
+| `tests/hands/page.test.mjs` | 75.3 | 71.5 |
+| `tests/hands/emulator.test.mjs` | 62.3 | 62.5 |
+| `src/walk/walk.test.ts` | 57.5 | 58.4 |
+| `src/walk/pass.test.ts` | 40.7 | 40.5 |
+
+The world's line prints the same sum as on the second laying (`120936d7...6f54`) though the take moved. MEASURED: the
+three frames it draws are 0, 45 and 90, and the first tick of the take that differs is 6,570. My reading, not proved
+by a run of its own: those three frames lie before the move.
+
+## After the pair: the rulings, the mails, what is open
+
+Written 12:45 AM MT, Dec 5, from the clock.
+
+- n2840, point 2 (it reached me at 12:35 AM MT; its own time is 12:24 AM MT): the pair was begun at 11:58 PM MT, so it
+  is finished as ruled, `2c4b93e4` with `33f348cc`, and hands' `8c15fe69` goes into batch 35.
+- n2810, point 6: after a cut the rules block at the end of the newest note and the notes whose work is open stand
+  for the whole re-read. `d1d44a10` is taken for `main` after the lead's check; MEASURED at 12:39 AM MT it was not
+  in `origin/main` yet (`4a2f261f`), nor `a54b4aad`.
+- The heartbeat: no push between 12:02 AM and the push of this text. The deciding run went alone from 12:02:20 to
+  12:45:25 AM MT and no commit, merge or checkout is made while one goes. Two lines against each other (a push every
+  20 minutes; a deciding run runs alone on the commit it started on): the run was held, as in the layings before.
+- /tmp between runs: 0 folders of `sound-test-*` older than 30 minutes, before and after: 25G, 18G used, 6.8G free,
+  73%. Free on the disk 6,904 MB; free memory 7,176 MB with no run going. The tree of its own for the take of
+  `f7226ae2` (1,267 MB under /tmp) was removed at 12:01 AM MT.
+- Logs of the run, copied aside: `out/work/kept-runs/b34-358a3cc/run`.
+- Data mails since the second laying's text, each saved first, none a ruling: far 11:57 PM (`b7b6a4c4` green) and
+  12:34 AM (`9e588165` green, holds `b7b6a4c4`); near 11:59 PM (`ca6a6fd4` green, replaces `bab24098`); creatures
+  12:06 AM (`d695d957` green on its second run; the first was red by `tests/core/page.test.mjs`, "Target crashed");
+  perform 12:17 AM (`caaaba02`, ten reds of other folders, the take 40,324 ticks, moves from tick 1); engine 12:28 AM
+  (`a1835840`, a new head with the key `engine.wordsStrongerShadowWholeAtGround01`, not yet green, not offered);
+  hands 12:36 AM (`8c15fe69`, red alone by `tests/scenes/hands-on-desk.test.ts`, green with the engine's 0.9).
+- NEXT, by n2840: batch 35 on this head, one laying: look `398c6a3e`, far's green head, near `ca6a6fd4`, creatures
+  `d695d957`, hands `8c15fe69`; then batch 36, perform's `caaaba02` alone.
