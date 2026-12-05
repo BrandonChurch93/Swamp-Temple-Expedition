@@ -170,9 +170,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 892,
-   "bytes": 47656,
-   "sha256": "a9c02f5be1247454cddf3a2bddc5673ac77d7ef0dc3af81da4d58a93e946c2e6"
+   "triangles": 1036,
+   "bytes": 55024,
+   "sha256": "f0a04fba3beeea92af1cce183de20e90dad2eeb32643d0346760f78662fd8f4d"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -180,9 +180,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 3270,
-   "bytes": 167616,
-   "sha256": "ea7fc1aa167e65d9c13fe6bbb669660fb5594a069e7e605b79da36ac3350d966"
+   "triangles": 3648,
+   "bytes": 187356,
+   "sha256": "5ea606ea7ee6b3e41c2978a9adbd092de7defaa60fa94ac59f35bf8453752d57"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -190,9 +190,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6908,
-   "bytes": 347572,
-   "sha256": "1f7ac819ba0111482b679293a6149cfbc584a7c584b7f6051dd8d7b843715337"
+   "triangles": 7286,
+   "bytes": 367312,
+   "sha256": "f8288b5ae05ce6c62f781b200035cda4854bdd2903d34880bf7979131c7ec4cb"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -242,7 +242,7 @@
    ],
    "triangles": 10290,
    "bytes": 370992,
-   "sha256": "930c75f9f8c1704d15eae0c279e431d01b1734e4197d2c5dfe7984f56e510791"
+   "sha256": "dc1e630b696dd2b3f6c184b7994063143c2717b854b3b8a993b0acbf33d8d964"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
@@ -451,9 +451,9 @@
     "causeway-head-stone-pitted-with-lichen",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 5240,
-   "bytes": 215128,
-   "sha256": "ff4af75e5d47a6c6648b1102b589320bece155f60b0054a923e2686d53b77855"
+   "triangles": 8072,
+   "bytes": 340088,
+   "sha256": "e16aa9575d2b6ba9518c772508396741194fb8548d26fdbe41d91a223c696491"
   },
   {
    "part": "flooded.sunken-plank",
@@ -508,7 +508,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 75980,
+ "triangles": 79712,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -553,7 +553,7 @@
    "frames": [
     {
      "above": "Left wall, above the doorway",
-     "blocks": 14
+     "blocks": 21
     }
    ],
    "heads": [
@@ -601,7 +601,7 @@
    "wraps": [
     {
      "thing": "Sunken head, toppled, wrapped in roots",
-     "strands": 7,
+     "strands": 12,
      "sides": 6
     }
    ]

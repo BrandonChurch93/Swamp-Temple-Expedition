@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 5, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 6, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -25,9 +25,9 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the right ledge | `kerb-along-the-right-ledge.glb` | 1,618 |
 | Kerb along the widened left end, front | `kerb-along-the-widened-left-end-front.glb` | 654 |
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
-| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 892 |
-| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 3,270 |
-| Left wall, near part | `left-wall-near-part.glb` | 6,908 |
+| Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 1,036 |
+| Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 3,648 |
+| Left wall, near part | `left-wall-near-part.glb` | 7,286 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 6,298 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 10,290 |
@@ -38,7 +38,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
 | Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 5,240 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 8,072 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -157,6 +157,19 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - Dressing, no thing of the layout and no row (`things.frames`): the frame about the doorway in the left wall, as S09 shows it at the left: two bands of worn blocks on each jamb and over the doorway's head, the outer 0.24 m wide and 0.06 m proud of the wall's face, the inner 0.1 m wide and 0.11 m proud, built into the files of the three parts of the left wall (near part, beyond the doorway, above the doorway). They lie beside the opening and over it, never in it: the doorway keeps its 1.2 m by 2.7 m.
 - 50 files. The full set 75,980 triangles and 3,719,384 bytes, the smaller set 35,882 triangles and 2,129,072 bytes. 10 files new or changed, 40 the same bytes as take 4 (MEASURED).
 - Seen so far only as working looks in the modelling program, never as a frame of the page.
+- Not built: the back wall's ray and its three heads (stopped); the water's sheet (the look's drawing).
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 6 of `walk_builder` (Dec 5, 2026, 7:07 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ecffabfb`; the same command as above, in that branch's tree.
+- On the lead's note n2940 of Dec 5, 2026, 6:01 AM MT (point 5: n2930's list, top first), beside T-I, S10 and S09. Numbers in `shapes.json` only; no line of the bake's code changes.
+- The ring head's eyes (`things.heads`, `eyes`): larger and wider open, the ring farther out, wider and cut deeper, the pupil wider and deeper. In take 5 the ring and the pupil were narrower than one 0.01 m cell and came out as lumps.
+- The toppled head (`wraps`): twelve thin roots (0.016 to 0.03 m) that lie closer on the stone, with more slant and wave, in the place of seven thick bands that stood off it.
+- The frame about the left doorway (`things.frames`, dressing, no thing of the layout and no row): three steps, 0.30, 0.19 and 0.09 m wide and 0.05, 0.09 and 0.13 m proud of the wall's face. The farthest any of the three wall files stands out of its box is 0.138 m (MEASURED from both sets), under `proudM`. Beside the opening and over it, never in it: the doorway keeps its 1.2 m by 2.7 m.
+- The near head of the right wall is as in take 5: 0.2996 m out of its box (MEASURED), inside `leavesM`. The far head keeps to its box (the lead's ruling, n2940 point 3).
+- 50 files. The full set 79,712 triangles and 3,891,192 bytes, the smaller set 37,184 triangles and 2,198,164 bytes. 5 files new or changed, 45 the same bytes as take 5 (MEASURED).
+- The ring head and the toppled head lie under the water and are not seen from `flooded.test`; they are judged by working looks in the modelling program, each named as that.
 - Not built: the back wall's ray and its three heads (stopped); the water's sheet (the look's drawing).
 - Every row of these takes stays `stand-in` and names its made files.
 

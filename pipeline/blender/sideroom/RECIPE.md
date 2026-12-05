@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 10's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 11's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -205,3 +205,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The web behind the skull stands 0.769 m over his box (MEASURED), inside the 0.881 m of `leavesM`. No thing is added to the layout, no solid moves, no way is made narrower.
 - 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,982,852 bytes, the smaller set 24,943 triangles and 1,531,436 bytes.
 - No four has run on the head that holds take 10; the four of 4:00 to 4:47 AM MT ran on `2058a172`, which holds take 9.
+
+## Take 11 (Dec 5, 2026, 7:07 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ecffabfb`; the same command as take 1.
+- On the lead's note n2940 of Dec 5, 2026, 6:01 AM MT (point 5: the dressing; the side room toward S11), for gap 3 of the still of take 9 and what stayed of the still of take 10. Numbers in `shapes.json` only; no line of the bake's code changes.
+- The skeleton (`things.skeleton.joints`): his left knee lower (0.3 to 0.17 m over the floor) and that leg a little longer along the floor, so that both legs lie nearly flat toward the slab.
+- The bracket fungi (`things.dressing.fungi`): broader shelves (up to 0.2 m along the wall), the stack on the back wall closer together and lower; each stands out of its wall by its radius times `out01`, under `proudM`.
+- The hat (`things.dressing.hat.material`): `sheath-leather`, darker than the bedroll it lies on.
+- The web behind the skull (`things.dressing.webs[1]`): its hub and holds lower, between the left wall, the back wall, his shoulder and his skull.
+- No thing is added to `world/layout.json`, no solid moves, `leavesM` keeps its one entry and its number, no way is made narrower.
+- 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 34,988 triangles and 1,984,196 bytes, the smaller set 24,943 triangles and 1,532,780 bytes.
