@@ -460,7 +460,7 @@ def disc():
     rings += [ring(R - bev, edge_top), ring(R, lambda a: edge_top(a) - bev), ring(R, lambda a: -H / 2 + bev), ring(R - bev, lambda a: -H / 2)]
     rings += [ring(r * R, lambda a: -H / 2) for r in N['under01']]
     sh.loft(rings, 'stone', True, (True, True))
-    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(R, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'pitDeepM': round(P['deep01'] * H, 6), 'lugFromM': round(L['from01'] * R, 6), 'lugHighM': round(H / 2 - face, 6), 'lugHalfWideM': round(L['halfWide01'] * R, 6), 'chips': len(chips)}
+    return sh.mesh('disc'), {'lugs': n, 'pits': P['count'], 'rings': len(Rg['at01']), 'radiusM': round(R, 6), 'bodyRadiusM': round(R, 6), 'highM': round(H, 6), 'faceM': round(face, 6), 'ringDeepM': round(Rg['deep01'] * H, 6), 'rollHighM': round(Ro['high01'] * H, 6) if Ro else 0.0, 'pitDeepM': round(P['deep01'] * H, 6), 'lugFromM': round(L['from01'] * R, 6), 'lugHighM': round(H / 2 - face, 6), 'lugHalfWideM': round(L['halfWide01'] * R, 6), 'chips': len(chips)}
 
 # ---- the idol ------------------------------------------------------------------------------------------------
 
