@@ -1,6 +1,53 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:00 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:06 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 12:06 AM MT, Dec 5: the escape's two drawn 0.02 m lower, on the branch and green by its four (its second run); a denser coat as a working take; slip 95
+
+- Branch `agent/creatures`. Head offered: `d695d9572d23f6872b6b29823382fd308bfd15c9` (commit `3271c815` over `9cca33af` and the report's entries, with main merged). Its four, alone, on its second run, MEASURED 11:35 PM to 12:03 AM MT:
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.99s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2141 passed | 1 expected fail | 2 skipped (2144)"; "Duration  1612.33s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The first run (11:07 to 11:34 PM MT, Dec 4) was red in one test, not of this folder: `tests/core/page.test.mjs`, the autopilot's take packed with gzip, "page.evaluate: Target crashed" (197 of 198 files green, 2140 tests passed, determinism PASS). Run once alone on the same head (11:34:46 to 11:35:37 PM MT) it passed, and it passed in the second run. By your note n2780, point 2: an ended browser, no red and no green. Free at that red, MEASURED: the disk 3,089 MB of 25,189, memory 4,718 MB of 7,957. No room was made before the second run (it had begun at 11:35:47 PM MT, before your note came); free at its end: the disk 3,087 MB of 25,189, memory 4,344 MB. Mailed to the lead as a red at 11:36 PM MT.
+- Mailed to the lead and to `tools_builder` with these ends. This entry is a text commit; the four did not run on it.
+
+### The escape's two, drawn lower (note n2710, point 4; note n2750, ruling 1)
+
+- The key: `creatures.alligator.build.escapeDrawnDownM` = 0.02, with its note (named by the lead's note n2750). Drawing only, the pose alone: `drawnDeepM` in `src/creatures/alligator/rig.ts` reads it; the state keeps `escapeRestUpM` 0.04. Each of the two is drawn 0.02 m lower than it floats, at its rest and as it makes off, and loses the number by the share of its float it has lost as it goes under.
+- The take's sum, MEASURED by `tests/creatures/alligator-rest-up-take.part.ts` in both runs: 38,788 ticks, sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696`.
+- No tick of the performer's whole take moves: the same sum with `restUpM` and `escapeDrawnDownM` as the config has them and with both at 0. The kept take's file (19,325,664 bytes, sha256 `be4ec5d0...`) is not written anew by this head.
+- MEASURED by `tests/creatures/alligator-model.test.ts`: at its rest 783 of the file's 13,614 points stand over the water (430 of the head, 353 behind it), the highest 72 mm; at the float itself 1,663 and 139 mm; with the float at 0, 180. Red once on a copy whose `drawnDeepM` leaves the number out.
+- A step that was stopped: at about 10:48 PM MT the commit and push of this change was stopped, because the key was then named by no note. That step was left, no other way was tried, the tree was put back and the change kept as a patch under `out/work/`. It was committed only after n2750 named the key.
+- The pairs (film tier, tick 38120, unmarked, copies under `out/work/creatures/sent/`) are those of the entry below: take 4 (the lowering) and take 5 (the lowering with the darker hide, scratch).
+
+### The fur's take 4, a denser coat on the round knees: a working take, off the rig
+
+- Bake branch `agent/creatures-bake` `d8ea3e03`: 27,659 hairs (14,620 on the rig), 93,689 triangles (54,572), 116,443 points, 9,526,872 bytes (4,975,368), lowest point 0.006 m under the floor.
+- MEASURED in a scratch tree, one rough-tier frame of the fight at tick 512, six frames each: without fur 6.72 s (a commit and a push ran beside these six; 6.195 s at 10:12 PM MT), take 4 7.61 s: 13 percent more (23 against the earlier measure). Triangles in the frame 323,834 to 403,811. Over a tenth: take 4 on the rig would owe a thinner coat for the rough and the preview tier (note n2710, point 2). Its film-tier time: not measured.
+- Pairs: `spider-fur-take-4-denser-coat-round-knees-clay-beside-T-E.jpg`; in the fight (film tier, tick 512, scratch) `spider-fur-take-4-denser-coat-round-knees-scratch-in-the-fight-tick-512-film-beside-T-E.jpg` and `...-beside-S08.jpg`. Seen: the spider reared, from below: a dense coat on the raised feet and legs, the legs bent in arcs at the knees, two fangs; orange-brown; the fore body low and cut by the frame's foot. Differs: T-E's coat is a soft dark shag that hides the skin everywhere, and its legs taper; S08's animal stands tall, whole and dark, lit from behind. Next: the legs' taper toward the foot; hairs under the fore body.
+
+### A cheaper way to the same coat: named, not taken (note n2750, ruling 2; STATED, nothing measured)
+
+1. One triangle a hair in place of three: the hairs of `9cca33af` would cost 14,620 triangles in place of 43,860.
+2. The hairs last in the file's list of triangles, so that the rough and the preview tier draw the list only up to the skin's end; the count where the skin ends in the body's record. The drawer's side would be the look's or the engine's.
+3. No hairs where the walker never looks: the top of the abdomen and the back of the hind legs.
+
+### The pale body under the water (note n2780, point 1)
+
+- Mailed to `look_builder` once, 11:43 PM MT, Dec 4, with the two values, MEASURED at the escape, tick 38120, film tier, on this head: the hide in the file (the colour sheet's mean sRGB [73.5, 69.3, 62.2] with the file's factor [0.20, 0.21, 0.19]: about 0.016, 0.015, 0.011 linear) and the hide as drawn under the water (over 2,122 pixels mean sRGB [58.2, 46.4, 29.4], linear 0.044, 0.028, 0.013; the water round them [51.5, 38.8, 23.0]).
+- Its answer, 11:48 PM MT, STATED by it: a body under the water is meant to be darkened by its depth and never to stand above the water round it; that it does is the look's fault (not yet traced); the hide's values stay as they are; the change is in its order, not before its limit.
+- The darker hide (bake `0c5f9986`) stays a working take, off the rig.
+
+### The three largest gaps (STATED)
+
+1. The spider: on the rig bristled, not yet furred as T-E is; orange where T-E and S08 are dark; legs as even tubes with sharp knees.
+2. The escape's two: the body pale through the water (the look's tint of the hide's sheet, by the measure of the entry below), no lit eyes, no wake.
+3. The alligator at the landing: small near the frame's edge, with no wake.
+
+### Slip 95
+
+- After a cut of my memory (about 11:10 PM MT) my first step was one poll of the wait on the running four, before the reread of my brief and notes. Nothing came back from it; no edit, run, commit, push or mail lay in it. The reread was done at 11:13 PM MT.
 
 ## 11:00 PM MT: the escape's two drawn lower (built, not committed: its key is not named yet); a darker hide and round knees as working takes on the bake branch
 
