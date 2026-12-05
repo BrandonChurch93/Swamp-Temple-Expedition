@@ -626,3 +626,9 @@ Looks, each unmarked, small copies:
 SEEN, said plainly: in the page's frame take 10 can hardly be told from take 9. Both fallen heads are still dark blocks with no eyes, nose or mouth to read; the right one shows a little less green on its upper side, the left one no change that the eye finds. The faces are pale in the data now and not in the picture: what hides them is the light on them and the stone's colour row, both the look's (n2930, point 4). The bar of `S04` is NOT met.
 
 Open: the four on the head that holds take 10 and `main` as it stands (n2930, point 5); the amount of moss on the rest of each head, as named above.
+
+### The four on `f0377e49` (written 4:27 AM MT, Dec 5)
+
+The four on `f0377e49884b05d28f8ce6801cfdfbc5814bfcb8` (take 10, merged with `main` at `5d7d5179`, which it holds as it stood when the four ended), alone on the machine, clean tree, 3:52:28 to 4:26:45 AM MT, MEASURED: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0, 207 of 207 files, 2174 tests passed, 1 expected fail, 2 skipped, 1995.14 s; `npm run determinism` 0, PASS, 9 draws in 4 fresh browser processes, the take's hash 03a35478…f238dd81 as on `9e4f0a6d`. The first open line above is closed by this. Named to the lead and to tools_builder at 4:27 AM MT. This section came after that head; the four has not run on it.
+
+Still open: the amount of moss on the rest of each head (a share for the face alone waits for the lead's word); the bar of `S04`.
