@@ -1,7 +1,7 @@
 // The trial of engine.reachNeedsSight01 (the lead's note n2710 of Dec 4, 2026, point 2): ./sight.ts.
 import { describe, expect, it } from 'vitest';
 import type { Shape, System, TickContext, Vec3, World } from '../walk/contract.ts';
-import { sighted, solidBetween, type AimOf, type Sight } from './sight.ts';
+import { keptOut, sighted, solidBetween, type AimOf, type Sight } from './sight.ts';
 
 const box = (centre: Vec3, size: Vec3, turnYDeg = 0): Shape => ({ kind: 'box', centre, size, turnYDeg });
 const round = (centre: Vec3, radiusM: number, heightM: number): Shape => ({ kind: 'round', centre, radiusM, heightM });
@@ -53,6 +53,35 @@ describe('the line of sight from the eyes to a thing (a trial: engine.reachNeeds
     expect(solidBetween(ground(['post', round([0.4, 1.65, -2], 0.5, 1)]), EYES, THING)?.id).toBe('post');
     expect(solidBetween(ground(['post', round([0.6, 1.65, -2], 0.5, 1)]), EYES, THING)).toBeNull();
     expect(solidBetween(ground(['post', round([0, 0.4, -2], 0.5, 1)]), EYES, THING)).toBeNull();
+  });
+});
+
+describe('a box that keeps the feet out of a place (the layout\'s walk_keep_out) is no solid to the eyes', () => {
+  /** A ground with a pool's box across the line and the layout that names it as one that keeps feet out. */
+  const POOL: [string, Shape] = ['Deep pool', box([0, 1.65, -2], [4, 1, 0.5])];
+  const withLayout = (areas: unknown[], ...solids: [string, Shape][]): World => ({ ...ground(...solids), sources: { layout: { areas } } }) as unknown as World;
+
+  it('reads their names from every area of the layout, and none from a layout that has none', () => {
+    expect([...keptOut(withLayout([{ walk_keep_out: [{ name: 'Deep pool' }, { name: 'Far pool' }] }, {}, { walk_keep_out: [{ name: 'Third' }] }]))]).toEqual(['Deep pool', 'Far pool', 'Third']);
+    expect(keptOut(withLayout([{}])).size).toBe(0);
+    expect(keptOut(ground()).size).toBe(0);
+  });
+
+  it('is passed over by the line, and a wall behind it is still met', () => {
+    const world = withLayout([{ walk_keep_out: [{ name: 'Deep pool' }] }], POOL);
+    expect(solidBetween(world, EYES, THING)?.id).toBe('Deep pool');
+    expect(solidBetween(world, EYES, THING, keptOut(world))).toBeNull();
+    const walled = withLayout([{ walk_keep_out: [{ name: 'Deep pool' }] }], POOL, ['wall', box([0, 1.65, -3], [4, 1, 0.5])]);
+    expect(solidBetween(walled, EYES, THING, keptOut(walled))?.id).toBe('wall');
+  });
+
+  it('with the trial on, an act on a thing inside such a box goes through, and the same box without the layout\'s word refuses it', () => {
+    const system: System = { name: 'small', make: () => null, step: (_slot, tick) => ({ ok: tick.act({ verb: 'pull', thing: 'ring' }).ok }) };
+    const tickOf = (world: World): TickContext => ({ world, tick: 3, walker: { head: { p: EYES, q: [0, 0, 0, 1] } }, table: () => ({ at: 'here' }), act: () => ({ ok: true, walker: { at: 'there' }, events: [] }) }) as unknown as TickContext;
+    const aim: AimOf = () => ({ what: 'the ring', at: [0, 1.65, -2] });
+    const [stepping] = sighted([system], { on: true, aim });
+    expect((stepping.step(null, tickOf(withLayout([{ walk_keep_out: [{ name: 'Deep pool' }] }], POOL))) as { ok: boolean }).ok).toBe(true);
+    expect((stepping.step(null, tickOf(withLayout([{}], POOL))) as { ok: boolean }).ok).toBe(false);
   });
 });
 

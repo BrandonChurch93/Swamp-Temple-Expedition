@@ -24,6 +24,12 @@
 // The eyes are the head of the walker as moved in this tick. The solids are those of the walk's ground, which
 // come from the layout; a moving shape is none of them.
 //
+// NO SOLID OF THE LAYOUT: a box under an area's `walk_keep_out` in world/layout.json. It keeps the walker's feet
+// out of a place (the deep pool of the flooded room) and is nothing the eyes meet; a scene hands it to the walk's
+// ground as a solid under its name (src/scenes/logrun/blockout.ts). The line of sight leaves out every solid of
+// the ground that bears the name of such a box (`keptOut`). MEASURED Dec 4, 2026 on the performer's whole take:
+// counted as a solid, the pool's box stands between the eyes and ring 1 at tick 23821 and the take ends there.
+//
 // WHAT IT DOES NOT REACH. It acts in a world whose systems went through `sighted`: the engine's own (the page:
 // a walk, a session, a take played, a still). `npm run walk`, the performer and the tests of the other folders
 // make their world from gatherSystems() themselves and do not read the key. For a batch the one call belongs
@@ -82,14 +88,21 @@ export function through(shape: Shape, o: Vec3, d: Vec3): [number, number] | null
 /** The solid a line of sight met first: its id in the walk's ground, how far from the eyes the line goes into it, and the line's whole length. */
 export interface Met { id: string; atM: number; ofM: number }
 
-/** The first solid of the layout that the straight line from `eyes` to `at` meets, or null where it meets none. A point inside a solid is met by that solid. */
-export function solidBetween(world: Pick<World, 'ground'>, eyes: Vec3, at: Vec3): Met | null {
+/** The names of the layout's boxes that keep the walker's feet out of a place (an area's `walk_keep_out`): none of them is a solid to the eyes. */
+export function keptOut(world: Pick<World, 'sources'>): ReadonlySet<string> {
+  const areas = (world.sources?.layout?.areas ?? []) as readonly { walk_keep_out?: readonly { name: string }[] }[];
+  return new Set(areas.flatMap((area) => (area.walk_keep_out ?? []).map((keep) => keep.name)));
+}
+
+/** The first solid of the layout that the straight line from `eyes` to `at` meets, or null where it meets none. A point inside a solid is met by that solid. A solid whose id is in `leave` is passed over. */
+export function solidBetween(world: Pick<World, 'ground'>, eyes: Vec3, at: Vec3, leave?: ReadonlySet<string>): Met | null {
   const v = [at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]];
   const ofM = Math.hypot(v[0], v[1], v[2]);
   if (ofM <= GRAZE_M) return null;
   const d: Vec3 = [v[0] / ofM, v[1] / ofM, v[2] / ofM];
   let first: Met | null = null;
   for (const solid of world.ground.solids) {
+    if (leave?.has(solid.id)) continue;
     const hit = through(solid.shape, eyes, d);
     if (!hit || hit[1] <= GRAZE_M || hit[0] >= ofM - GRAZE_M) continue;
     const atM = Math.max(0, hit[0]);
@@ -162,7 +175,7 @@ export function sighted(systems: readonly System[], options: SightOptions): read
         const found = aim(tick, input, where);
         if (found === null) return tick.act(input, where);
         const eyes = tick.walker.head.p;
-        const met = solidBetween(tick.world, eyes, found.at);
+        const met = solidBetween(tick.world, eyes, found.at, keptOut(tick.world));
         const refused = on && met !== null;
         const result: StepResult = on && met !== null
           ? { ok: false, walker: tick.table(), why: `Not in sight (${found.what}): the solid "${met.id}" stands between the eyes and it (engine.reachNeedsSight01).`, events: [] }
