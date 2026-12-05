@@ -683,5 +683,14 @@ The lead's notes n2650 (8:52 PM MT) and n2660 (9:00 PM MT) of Dec 4, 2026. MEASU
 
 ### The four, alone (MEASURED)
 
-- As this was committed the four had NOT run on this head: my two test files passed on its tree (78 of 78). The run of the four, alone, follows; its result is added in a commit of this report alone.
-- Reds expected in it, another folder's each (n2630, point 3), as on 53a5bb07: `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `src/hands/messages.test.ts` (7), `tests/core/page.test.mjs` (1); `tests/hands/reading.test.mjs` is left out of my runs as the lead asked.
+- The four ran alone on bef6aac7 (the head with this section and main at 1272265b laid in), 10:55:59 to 11:22:53 PM MT, Dec 4, 2026; nothing else on the machine; log `out/work/perform/gates/gate33-bef6aac7.log` (git-ignored). `tests/hands/reading.test.mjs` was left out of the run, as the lead asked.
+- `npx tsc --noEmit`: no error. `npm run build`: exit 0.
+- `npx vitest run`: 4 files failed, 194 passed (198); 10 tests failed, 2,143 passed, 1 expected fail, 2 skipped (2,156). Two tests more than on 53a5bb07 (2,154): the two new ones of this section, both passed.
+- The 10 reds are the same 10 as on 53a5bb07, each another folder's (n2630, point 3, reds 1 to 9 and 11); none is under `src/perform/`, none stands beside them:
+  - `src/scenes/landing/landing.test.ts` (the scenes): "stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run".
+  - `tests/core/world-run.test.ts` (the core): "says a preset is built where the walker stands on a floor that moves in the state it makes, with no floor of the ground under it".
+  - `src/hands/messages.test.ts` (the hands), 7 tests: "grow no larger in the view past the reading place ...", "are placed when he comes within messages.readDistanceM ...", "name each thing the walker lacks ...", "stand one over the other in every pair ...", "nearer than messages.readDistanceM keep their size ...", "go to a place that moved at hands.build.wordsMoveMps ...", "are brought before a solid ...".
+  - `tests/core/page.test.mjs` (the core): "an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255 ...".
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes.
+- `npm run perform`: ended in `escape.away` after 40,086 ticks; sha256 of `whole.take.json` 33f27a4fc7259d89c49450eabc76fe8d72ef8f5bf270f83de0a24392f79d3772, of `whole.inputs.json` 0b079d09735ad062d39529f21138095e004ccd437c5fdf75f7500649872ca585: the same as before the run.
+- The looks of this take lie under `out/look/` on this branch from this commit on (the lead's note n2750, ruling e), each under 1 MB, the built stills alone: `perform-*.png`, the subject, the tick and the take in each name.
