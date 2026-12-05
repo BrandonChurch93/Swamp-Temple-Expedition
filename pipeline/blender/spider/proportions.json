@@ -6,7 +6,7 @@
     "note": "One skin from the front of the carapace to the end of the abdomen, narrow at the waist where the abdomen turns. from/waist/to: where it begins, where the waist stands and where it ends, as shares of the solid's length from its middle (ahead is less than nothing). The carapace is low and wide and covers the hips; the abdomen is round and stands higher. round: how square each lump is along its length (2 is an ellipse). The body passes the solid behind by what to01 says over a half.",
     "hangNote": "How much lower than the layout's solid the middle of the body is carried is no number of this file any more: it is creatures.spider.build.standLowerM of config/showcase.json (0.144 m), the one number by which the rig carries the body in the page and this script hangs the skin (the lead's note n2170 of Dec 4, 2026).",
     "fromLong01": -0.365, "waistLong01": 0.225, "toLong01": 0.56,
-    "carapace": { "halfWide01": 0.46, "topTall01": 0.36, "bottomTall01": 0.18, "midTall01": -0.08, "round": 2.6 },
+    "carapace": { "halfWide01": 0.36, "topTall01": 0.36, "bottomTall01": 0.18, "midTall01": -0.08, "round": 2.6 },
     "abdomen": { "halfWide01": 0.5, "topTall01": 0.62, "bottomTall01": 0.38, "midTall01": 0.08, "round": 2.0 },
     "waistWide01": 0.09, "waistTall01": 0.1, "waistReachLong01": 0.07, "blendLong01": 0.04,
     "rings": 18, "around": 28, "sectionRound": 2.0,
@@ -17,8 +17,8 @@
   },
   "jaws": {
     "note": "The two heavy jaws under the front of the carapace (chelicerae), each a lump held by the body, and under each its fang, a curved horn on a bone of its own. at: the middle of a jaw as shares of the solid (across, up, along); half: its half sizes. The fang hangs from the jaw's lower end and is fangLong01 of the length creatures.spider.build.fangM gives (that length is the stand-in's box); curlLong01 is how far its tip curls back, thick01 its thickness at the root as a share of the config's.",
-    "atWide01": 0.09, "atTall01": -0.11, "atLong01": -0.385, "halfWide01": 0.055, "halfTall01": 0.13, "halfLong01": 0.055,
-    "fangLong01": 0.6, "fangCurlLong01": 0.06, "fangThick01": 0.5, "fangRings": 8, "tip01": 0.08
+    "atWide01": 0.095, "atTall01": -0.12, "atLong01": -0.385, "halfWide01": 0.075, "halfTall01": 0.17, "halfLong01": 0.07,
+    "fangLong01": 0.6, "fangCurlLong01": 0.06, "fangThick01": 0.65, "fangRings": 8, "tip01": 0.08
   },
   "eyes": { "note": "The knot of eyes on the front of the carapace: small bumps in two rows.", "atLong01": -0.27, "rows": [[-0.035, 0.0], [0.035, 0.0], [-0.07, 0.03], [0.07, 0.03], [-0.02, 0.045], [0.02, 0.045], [-0.055, -0.03], [0.055, -0.03]], "radiusWide01": 0.016, "rings": 4, "around": 8 },
   "palps": {
@@ -27,14 +27,14 @@
   },
   "legs": {
     "note": "A leg is one run of skin over three bones: the upper (the thigh, creatures.spider.build.upperLegM long), the lower (the shin) and the foot's part; the shin and the foot's part together are the config's lowerLegM long. At rest it stands as the rig stands it: the hip on the circle of hipRadiusM, the foot at its home on the circle of legSpanM, the knee up and out. radiusThick: the leg's radius at its thickest as a multiple of the config's legThickM (the stand-in's thickness). upper01 and lower01: the radius along each part as [share of the part, share of the thickest], eased: the thick thigh, the swell of the knee, the shin with its joints, the thin foot. shinBow01: how far the middle of the lower part bows away from the body, as a share of its length; its bone runs straight. bandRadii: each part of a leg is hard, held by its own bone alone, but for a short band at a joint where the skin bends: so many of the leg's radii at that joint long, to each side of it, and never more than bandMost01 of the part (addendum 015 and the lead's note of Dec 3, 2026, 9:32 PM MT; kit/04-LOOK.md: joints that work). The builder's starting numbers, by the bent still beside T-E. The legs' take 1 toward T-E (the lead's note n2930 of Dec 5, 2026, point 6; T-E: slender legs that taper from a heavy thigh to a small foot under a close coat): radiusThick 1.35 for 1.6, the shin and the foot's part thinner toward a blunt small foot, and in hair a shorter bristle (longRadii 0.7 for 0.9, longThick01 0.24 for 0.36), so that the coat lies closer to the leg. Take 2: radiusThick 1.6 again with the shin and the foot's part thinner again, so that the thigh is the heavy part and the leg tapers from it, and shinBow01 0.12 for 0.05, a bowed lower leg.",
-    "radiusThick": 1.6, "shinBow01": 0.2,
+    "radiusThick": 2.2, "shinBow01": 0.2,
     "kneeNote": "A round knee (the lead's note n2680 of Dec 4, 2026, point 5; T-E: the legs bend in arches): kneeRound01 is the share of the band at a joint (bandRadii, bandMost01) over which the skin runs through the joint on a curve instead of two straight lines; 0 is the kink as before. The bones and the joints stand where they stood. bandRadii and bandMost01 set how long the band is. The builder's starting numbers, by the pair beside T-E.",
     "kneeRound01": 1.0,
     "hair": {
       "note": "The legs' hair (the lead's note of Dec 3, 2026, 11:00 PM MT, point 4; T-E: every leg is shaggy to the foot). At each ring of a leg, and between the rings, stands a round of bristles, each a thin spike of three sides, part of the one skin and held by the bones of its ring. around: how many to a round, each second round turned half a place; between: how many rounds more stand between two rings. longRadii and longThick01: a bristle's length as a multiple of the leg's radius there plus a share of the leg's thickest radius, so that the thin foot keeps hair that is seen. wideRadii: its width at the root as a multiple of the radius there. leanDeg: how far it leans from square to the leg toward the foot. differ01: how much shorter and less leaning one bristle may be than the next; stray01: how far it may stand from its place in the round, as a share of the place; both the same at every run. sunk01: how deep its root sits in the skin, as a share of the radius. skipFirst and skipLast: the rings at the hip and at the toe that carry none. The legs are not made thicker by it. The builder's starting numbers, by the pair beside T-E.",
-      "around": 17, "between": 3, "longRadii": 0.55, "longThick01": 0.24, "wideRadii": 0.085, "leanDeg": 86, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 1, "underFloorM": 0.006,
+      "around": 17, "between": 3, "longRadii": 0.7, "longThick01": 0.24, "wideRadii": 0.085, "leanDeg": 86, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 1, "underFloorM": 0.006,
       "guardNote": "Hairs of two lengths (the fur trial, take 3; S08: long lit hairs on the animal's rim): guardShare01 of the bristles are guard hairs, guardTimes as long as the rest. The same two numbers in body.hair. The builder's starting numbers, by the pair beside T-E.",
-      "guardShare01": 0.12, "guardTimes": 1.3
+      "guardShare01": 0.2, "guardTimes": 1.6
     },
     "upper01": [[0, 0.72], [0.08, 1.0], [0.35, 0.9], [0.75, 0.62], [0.9, 0.5], [0.96, 0.62], [1, 0.78]],
     "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
@@ -42,8 +42,8 @@
     "sideNames": ["left", "right"],
     "footNote": "The lead's note of Dec 3, 2026, 10:50 AM MT: three bones a leg, the foot's part set by rule. The rule: the foot's part is footLong01 of the config's lower leg long and stands footSteepDeg steep to the floor over the foot, leaning in toward the hip; the knee is then found between the hip and the ankle as the rig finds it, with the thigh and what is left of the lower leg. shin01 and foot01: the radius along the shin and along the foot's part, as upper01. lower01 stays for the feelers. The builder's starting numbers, by eye beside the sheet.",
     "footLong01": 0.4, "footSteepDeg": 70,
-    "shin01": [[0, 0.8], [0.06, 0.78], [0.3, 0.7], [0.7, 0.56], [0.88, 0.42], [0.95, 0.5], [1, 0.6]],
-    "foot01": [[0, 0.6], [0.08, 0.54], [0.6, 0.4], [0.86, 0.32], [0.95, 0.26], [1, 0.12]]
+    "shin01": [[0, 0.8], [0.06, 0.76], [0.3, 0.64], [0.7, 0.48], [0.88, 0.36], [0.95, 0.42], [1, 0.48]],
+    "foot01": [[0, 0.48], [0.08, 0.44], [0.6, 0.32], [0.86, 0.26], [0.95, 0.2], [1, 0.1]]
   },
   "thin": {
     "note": "The thinner coat (a trial on the bake branch; the lead's note n2710, point 2: where a frame's time at the rough tier rises by more than a tenth, a thinner coat for the rough and the preview tier): what the flag --thin of build.py changes of the hairs, for a second file over the same skin, skeleton and material. legsAround and legsBetween: the bristles round a leg and the rounds between two rings, in the place of legs.hair's. bodyApartTimes: how many times further apart the body's bristles stand, along and round. wideTimes: how many times broader each hair is, so that the fewer still cover. The builder's starting numbers, by the time of a rough frame.",
@@ -51,12 +51,12 @@
   },
   "tone": {
     "note": "The tone a point (a trial on the bake branch; T-E and S08: a dark animal whose hairs take the light at their tips): one float a point in an attribute of its own, as the alligator's file has it; the look multiplies it onto the surface's own colour, 1 the colour as it is. byKind: the number by the point's kind (the body's skin, a leg, a feeler, a jaw; the fangs and the eyes keep 1). hairRoot and hairTip: a hair is dark where it stands in the skin and paler at its tip. The builder's starting numbers, by the pair beside S08.",
-    "attribute": "_TONE", "byKind": { "skin": 0.3, "leg": 0.32, "palp": 0.32, "jaw": 0.28, "fang": 0.42, "eye": 0.2 }, "hairRoot": 0.3, "hairTip": 0.95
+    "attribute": "_TONE", "byKind": { "skin": 0.22, "leg": 0.24, "palp": 0.24, "jaw": 0.2, "fang": 0.42, "eye": 0.2 }, "hairRoot": 0.2, "hairTip": 0.95
   },
   "coat": {
     "note": "The coat's mask (the lead's note n2155 of Dec 3, 2026, 11:55 PM MT, point 2; T-E: a dense soft coat over the whole animal). One float a point, carried in the file as the alligator's _TINT is: how long the look draws the coat there, 0 none, 1 its full length. The drawing is the look's (shells over the skin, or a sheet with hair in it); this is only where and how much. byKind: the number by the point's kind: the body, a leg, a feeler, a jaw; nought on the eyes, on the fangs and on the bristles, which are hairs already. tipBareM: on a leg the number falls to nought at the foot's tip over this many metres. Since this note the bristles of legs.hair are few: the long guard hairs over the coat; the dense hair is not made of points. The builder's starting numbers.",
     "attribute": "_COAT",
-    "byKind": { "skin": 1.0, "leg": 0.8, "palp": 0.8, "jaw": 0.5, "eye": 0.0, "fang": 0.0, "hair": 0.0 },
+    "byKind": { "skin": 1.0, "leg": 0.8, "palp": 0.8, "jaw": 0.7, "eye": 0.0, "fang": 0.0, "hair": 0.0 },
     "tipBareM": 0.12,
     "recordNote": "How long the look draws the coat at each point of the skin: 0 none, 1 its full length. Nought on the eyes, the fangs, the bristles and the tips of the feet."
   },
