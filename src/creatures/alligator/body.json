@@ -4,10 +4,12 @@
   "skin": "alligator",
   "skeleton": "alligator-skeleton",
   "material": [
-    "alligator-hide"
+    "alligator-hide",
+    "alligator-teeth",
+    "alligator-eye"
   ],
-  "bytes": 1350192,
-  "sha256": "570156bee9fe5be5f06e8e393e05f5df3a1be8e2314d4f5d9b429dedc6b3d14a",
+  "bytes": 1357004,
+  "sha256": "327e319ce4159cb7666219c159695110c494166661ce052cf36230afe4c964f6",
   "bones": [
     "head",
     "trunk-1",
@@ -278,10 +280,24 @@
     "by": [
       {
         "material": "alligator-hide",
-        "toneFrom": 0.02,
+        "toneFrom": 0.0563,
         "toneTo": 3.2975,
         "wetMost": 0.8,
-        "mossShare": 0.0134
+        "mossShare": 0.0131
+      },
+      {
+        "material": "alligator-teeth",
+        "toneFrom": 1.0,
+        "toneTo": 1.0,
+        "wetMost": 0.0,
+        "mossShare": 0.0
+      },
+      {
+        "material": "alligator-eye",
+        "toneFrom": 0.2,
+        "toneTo": 1.0,
+        "wetMost": 0.8,
+        "mossShare": 0.0
       }
     ]
   }
