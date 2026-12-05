@@ -63,6 +63,8 @@ export interface LookNumbers {
     sheets: { alphaCut01: number; anisotropy: number };
     /** `lanternThroughByName`: the share of the carried light on the far face of a surface that comes through its thin parts, by the surface's name; a surface without a row lets none through. It stands in for a thinness value at each point until the hands' file carries one. */
     lanternThroughByName: Record<string, number>;
+    /** `coatByName`: a coat of hair over a surface, by the surface's name: `sheen`, how much more of the light on it a point sends to the eye where the skin turns from the eye, and `soft01`, how far the coat hides the skin's gleam and fine relief; a surface without a row has no coat. */
+    coatByName: Record<string, { sheen: number; soft01: number }>;
     /** One entry for each material name the look draws. */
     byName: Record<string, SurfaceNumbers>;
   };
@@ -206,6 +208,15 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const surfaces = top.child('surfaces');
   const byName = surfaces.child('byName');
   const lampThrough = surfaces.child('lanternThroughByName');
+  const coats = surfaces.child('coatByName');
+  for (const name of coats.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.coatByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
+  const coatRow = (r: Reader): { sheen: number; soft01: number } => {
+    const sheen = r.number('sheen');
+    const soft01 = r.number('soft01');
+    if (sheen < 0) throw new Error('`sheen` of the look file (surfaces.coatByName) is under 0: a coat takes no light away.');
+    if (soft01 < 0 || soft01 > 1) throw new Error('`soft01` of the look file (surfaces.coatByName) is not a share from 0 to 1.');
+    return { sheen, soft01 };
+  };
   for (const name of lampThrough.names()) if (!byName.names().includes(name)) throw new Error(`\`surfaces.lanternThroughByName\` of the look file names "${name}", and the look file has no surface of that name (surfaces.byName).`);
   const shareOf = (r: Reader, key: string): number => {
     const n = r.number(key);
@@ -300,6 +311,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       furrowWidth01: surfaces.number('furrowWidth01'), plankVary01: surfaces.number('plankVary01'), seamWidth01: surfaces.number('seamWidth01'), seamFaceSin: surfaces.number('seamFaceSin'),
       sheets: { alphaCut01: sheets.number('alphaCut01'), anisotropy: sheets.number('anisotropy') },
       lanternThroughByName: Object.fromEntries(lampThrough.names().map((name) => [name, shareOf(lampThrough.child(name), 'share01')])),
+      coatByName: Object.fromEntries(coats.names().map((name) => [name, coatRow(coats.child(name))])),
       byName: Object.fromEntries(byName.names().map((name) => [name, surface(name)])),
     },
   };

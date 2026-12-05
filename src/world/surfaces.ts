@@ -106,6 +106,9 @@ varying vec3 vLookWorld;
 #ifdef LOOK_THIN
   varying float vLookThin;
 #endif
+#ifdef LOOK_COAT
+  varying float vLookCoat;
+#endif
 #ifdef LOOK_OWN_SPACE
   varying vec3 vLookOwn;
 #endif
@@ -145,6 +148,7 @@ uniform vec3 uSfSecondTint;
 #endif
 uniform vec4 uSfRim;
 uniform float uSfLampThrough;
+uniform vec2 uSfCoat;
 float sfHash(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
   p *= 17.0;
@@ -367,6 +371,51 @@ export const lampThroughLines: string = LAMP_THROUGH;
 /** The share of the carried light that comes through a surface's thin parts: the look file's row for its name, and none where it has no row. */
 export const lampThroughOf = (look: LookNumbers, name: string | null): number => (name !== null && Object.hasOwn(look.surfaces.lanternThroughByName, name) ? look.surfaces.lanternThroughByName[name] : 0);
 
+// A coat of hair over a skin (the spider's): the table `surfaces.coatByName` of the look file gives a surface two
+// numbers, and the mesh's file says how long the coat stands at each point (COAT_ATTRIBUTE: 0 none, 1 full length); a
+// mesh whose file has no such value wears the coat whole. Soft: the hair hides the skin's own gleam and its fine
+// relief, so the roughness goes toward 1 and the bent normal back toward the shape's own, each by `soft01` times the
+// coat. It is laid after the surface's body and before the lights. A surface without a row keeps both as they are.
+const COAT_SOFT = /* glsl */ `
+float sfCoat = 0.0;
+if (uSfOn > 0.5 && uLookPlain < 0.5 && (uSfCoat.x > 0.0 || uSfCoat.y > 0.0)) {
+  sfCoat = 1.0;
+  #ifdef LOOK_COAT
+    sfCoat = clamp(vLookCoat, 0.0, 1.0);
+  #endif
+  roughnessFactor = mix(roughnessFactor, 1.0, sfCoat * uSfCoat.y);
+  normal = normalize(mix(normal, nonPerturbedNormal, sfCoat * uSfCoat.y));
+}
+`;
+
+// The sheen: hairs that stand off a skin are seen from their sides where the skin turns from the eye, and there they
+// send more of the light that falls on them toward the eye. So the light that the lights have laid on the surface, the
+// direct and the soft alike, is multiplied by 1 + coat x sheen x (1 - cosine between normal and eye) ^ power; the
+// power is the rim's own (`surfaces.rimPower`). It makes no light of its own: where none falls, none is added.
+// coatSheen below is the same line.
+const COAT_SHEEN = /* glsl */ `
+if (sfCoat > 0.0 && uSfCoat.x > 0.0) {
+  float sfSheen = 1.0 + sfCoat * uSfCoat.x * pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y);
+  reflectedLight.directDiffuse *= sfSheen;
+  reflectedLight.indirectDiffuse *= sfSheen;
+}
+`;
+
+/** The lines of the shader that draw a coat of hair: the soft part before the lights, the sheen after them. */
+export const coatLines: { readonly soft: string; readonly sheen: string } = { soft: COAT_SOFT, sheen: COAT_SHEEN };
+
+/** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
+export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/**
+ * By how much a coat multiplies the light on a point: `normalToEye` is the cosine between the surface's normal and
+ * the way to the eye (0 at the very edge), `coat` how long the coat stands there (0 to 1), `sheen` the row's number,
+ * `power` how narrow the sheen is. 1 where there is no coat or the face looks straight at the eye.
+ */
+export function coatSheen(normalToEye: number, coat: number, sheen: number, power: number): number {
+  return 1 + Math.min(Math.max(coat, 0), 1) * sheen * Math.pow(1 - Math.min(Math.max(normalToEye, 0), 1), power);
+}
+
 // The rim: where a surface with a fuzz (bark, moss, a vine) is seen against the sun, the sunlight that falls on it
 // catches its edge. It is the sun's own light, under the sun's own shadow: where no sun falls there is no rim.
 // rimShare below is the same line.
@@ -470,6 +519,14 @@ export const TONE_ATTRIBUTE = '_tone';
  * through by it; a mesh without it lets the row's share through at every point.
  */
 export const THIN_ATTRIBUTE = '_thin';
+
+/**
+ * The name, on the page, of the attribute that says how long the coat of hair stands at a point (creatures_builder,
+ * Dec 4, 2026: `_COAT` in the spider's file, one number a point, 0 none, 1 full length; the reader of the file hands
+ * names on in small letters). Where a mesh of a surface with a row of `surfaces.coatByName` has it, the coat is drawn
+ * by it; a mesh without it wears the coat whole.
+ */
+export const COAT_ATTRIBUTE = '_coat';
 
 /**
  * The name, on the page, of the attribute that says which of a surface's two sets of sheets lies at a point (agreed
@@ -625,9 +682,10 @@ const OWN_PLACE = 'vLookOwn = position * vec3(length(modelMatrix[0].xyz), length
  * the mesh has the attribute `${TONE_ATTRIBUTE}` (see toneOf): one number a point, laid onto the surface's own colour.
  * `field` says it has `${FIELD_ATTRIBUTE}` (see fieldOf: which of two sets of sheets lies at a point), and `tint` that it
  * has `${TINT_ATTRIBUTE}` (see tintOf: how far a point wears the surface's second tint). `thin` says it has
- * `${THIN_ATTRIBUTE}`: how thin the shape is at a point, by which the carried light comes through (LAMP_THROUGH).
+ * `${THIN_ATTRIBUTE}`: how thin the shape is at a point, by which the carried light comes through (LAMP_THROUGH). `coat`
+ * says it has `${COAT_ATTRIBUTE}`: how long the coat of hair stands at a point (COAT_SOFT, COAT_SHEEN).
  */
-export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false): THREE.MeshStandardMaterial {
+export function surfaceMaterial(name: string | null, look: LookNumbers, facts: SurfaceFacts, grain: GrainFrom, own: THREE.MeshStandardMaterial | null = null, moves = false, tone = false, field = false, tint = false, thin = false, coat = false): THREE.MeshStandardMaterial {
   const s = look.surfaces;
   const grey = look.standIn.albedo01;
   const material = new THREE.MeshStandardMaterial({ color: colourOf([grey, grey, grey]), roughness: look.standIn.roughness01, metalness: 0 });
@@ -681,6 +739,7 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfSecondTint: { value: new THREE.Vector3(...(n ? n.secondTint : [1, 1, 1])) },
     uSfRim: { value: new THREE.Vector4(n ? s.rimGain * n.rim01 : 0, s.rimPower, s.rimAir01, s.rimWrap) },
     uSfLampThrough: { value: lampThroughOf(look, name) },
+    uSfCoat: { value: new THREE.Vector2(coatOf(look, name)?.sheen ?? 0, coatOf(look, name)?.soft01 ?? 0) },
   };
   const soft = facts.soft ?? [];
   if (soft.length > 0) {
@@ -702,16 +761,16 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}`)
-      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${RIM}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${SURFACE_PARS}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
+      .replace('#include <lights_fragment_end>', `${soft.length > 0 ? SOFT : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n${SEE_INTO}`);
   };
   // One program for each way the grain is found, shared by every surface: the surfaces differ by their numbers alone.
-  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
+  material.customProgramCacheKey = () => `look-surface-${grain}${ownSpace ? '-own' : ''}${tone ? '-tone' : ''}${field ? '-field' : ''}${tint ? '-tint' : ''}${thin ? '-thin' : ''}${coat ? '-coat' : ''}${soft.length > 0 ? `-soft${soft.length}` : ''}`;
   material.name = name ?? '';
   return material;
 }

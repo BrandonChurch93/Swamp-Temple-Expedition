@@ -1,8 +1,81 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2540
+# Report of look_builder: the rounds of the lead's notes n2480 to n2590
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 6:01:29 PM MT, Dec 4, 2026 (the clock): the round of the notes n2570 and n2590
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges.
+
+### The heads
+
+- MEASURED: `dccd583ffd338360c694e5fb6a4b6f1b1797d031` passed the four, run alone from 4:39:42 to 5:09:33 PM MT (tsc 0, build 0, determinism 0, test 0); mailed at 5:10 PM MT; STATED by the lead (n2590, point 1): it goes into batch 31.
+- MEASURED: pushed after it, the four not run on any of them: cf01a961 (the spider's coat and the carried light's glow in the mist, 5:13 PM MT), b78bf619 (the plinths' own row, 5:17 PM MT), 8e019863 (the hall's second beam, merged with main 128c56ce, 5:31 PM MT), e3d298a9 (the second beam narrower, merged with main ca710ac2, 5:49 PM MT).
+- MEASURED: the head under this round's four is the commit that holds this writing, merged with main; the four start alone with its push; their printed ends go by mail and into this file's next writing.
+
+### The gate's round door (n2590, point 2)
+
+- MEASURED: the row `round-door-stone` stands in `config/look.json` on `agent/look` since commit 31ecf9c9 and is in 3d6f0b2a, dccd583f and every later head; main a909f836 held no such row when scenes_far_builder wrote at 4:57 PM MT. The two lines differ (rule 8): the lead's "config/look.json holds no row for it" holds for main at that hour, not for this branch. Both were named to the lead at 5:20 PM MT.
+- MEASURED by reading `src/world/surfaces.ts`: a surface's name without a row is refused loudly when a model is dressed; there is no fallback. scenes_far_builder was mailed the name and that correction (two mails between 5:15 and 5:18 PM MT).
+- CHANGED (the commit that holds this writing), numbers of the row only, each logged in its note with the clock: `colour` [0.085, 0.105, 0.11] to [0.27, 0.24, 0.195]; `darkColour` [0.024, 0.03, 0.032] to [0.07, 0.062, 0.05]; `moss01` 0.8 to 0.45; `lichen01` 1 to 0.25; `mossMaskTimes` 3 to 1; `lichenMore` 0.045 to 0. S05 was opened at 5:52 PM MT by the lead's word ("Add the row from the gate's picture"). MEASURED in S05 at 1280 wide, of 255: the disc's ring, median (121,91,56) in the warm light; the right jamb (164,127,70); the dark wall at the right (91,74,51); the blocks at the top left in shade (58,57,49). SEEN: the door is the palest and warmest stone of the front, a buff pitted disc with moss low and at its rim and a few pale flecks.
+- NOT DONE: no frame of the door is measured beside S05. STATED by scenes_far_builder (5:53 PM MT) and MEASURED on agent/scenes-far 76ae4619: the door is a grey stand-in there until a main with the row is in its tree.
+- The gate under the look, MEASURED, rough tier, `gate.test`, on a scratch of e3d298a9 with agent/scenes-far 76ae4619 (never pushed), of 255 (S05 | ours): the whole frame 77.1 | 67.9; the middle 71 (96,73,44) | 60 (63,62,53); the right part 112 (137,114,84) | 57 (62,61,49); the front's blocks, median: (58,57,49) to (91,74,51) | (29,28,22). SEEN in the pair ours | S05 (take R1): near-black block walls, grey stand-ins for the door, the vines and the water, pale grey roots, no warm light. Its three largest gaps, by my eye: (1) the front's stone is near black where S05's is mossy grey-brown in gold light: its files wear `wet-wall-block-stone`, the hall's dark damp row; (2) no warm low sun and gold mist over the front; (3) the roots pale grey where S05's are warm brown with green vines. NAMED to the lead, not added: a row of its own for the front's stone out in the weather.
+
+### The plinths (n2590, point 3)
+
+- BUILT (b78bf619): the row `causeway-plinth-stone` in `surfaces.byName`: the heads' numbers with `lichenSizeTimes` 0.2, `lichenMore` 0, `lichen01` 0.6, `wetGloss01` 0.85, so the flecks are smaller and dimmer and the wet has a little sheen; the heads' row is not touched. Test in `tests/world/`, red once on a broken copy.
+- STATED by hero_builder (5:18 PM MT): it names the four plinths `causeway-plinth-stone` only on a tree that holds b78bf619 or after the batch that brings it to main; until then they wear the heads' row.
+- MEASURED, rough tier, `causeway.test`, on a scratch of b78bf619 with agent/hero 57b42e3f, the four plinth files' surface renamed in the scratch only: 0.90 % of the frame moves; there the median goes 46.9 to 38.9, the lightest tenth 66.0 to 50.4, the darkest tenth 31.1 to 27.1. The pair without | with | S04 went by mail at 5:20 PM MT (take P1).
+
+### The hall (n2590, point 4)
+
+- The carried light at the raises. MEASURED, rough tier, on a scratch of this branch with agent/perform (never pushed), lit against lamp out: tick 16410: the frame 21.4 to 47.7, the light adds (42,27,14) on 88 % of the frame, left | middle | right 30.9 | 28.6 | 19.3 grey: an even flood, no pool; tick 27492: 67.6 to 113.0, 45.8 | 44.8 | 45.7; tick 30182: 45.1 to 55.4, 22.2 | 4.7 | 4.1. WHY, read in the look file: `lightGroups.lantern.leastM` is 3, so everything nearer than 3 m is lit alike, and it is one number for the outside too. TRIAL (scratch only): colour [1, 0.5, 0.2], least 1.5 m, `inside.lanternTimes` 1.5: at 16410 the wall (82,55,30), the floor (60,39,21), the roots (35,23,12); S07's near-left roots (85,47,23). ASKED of the lead at 5:26 PM MT, not added: the key `inside.lanternLeastM` (start 1.5). No word on it had come when this was written.
+- Its glow in the mist. BUILT (cf01a961): the carried light stands in the air inside as it does outside; tests red once on broken copies.
+- The second beam and the cool haze. CHANGED (8e019863), numbers only, logged in their notes with the clock: the near hole's tint [1.0, 1.0, 1.03] to [1.7, 1.95, 2.8]; its `fromM` 2.5 to 5. MEASURED, film tier, `roots.test`, 1280 wide (S07 | before | after): the haze beside the gap's beam (92,90,89) | (125,116,101) | (128,123,121); the middle air (128,118,110) | (93,84,71) | (85,79,74); the gap's beam 159.7 | 150.8 | 148.9; the left third 60.8 | 40.1 | 38.9; the whole frame 85.1 | 77.3 | 74.7. SEEN in the pair before | after | S07 (take C1, mailed 5:37 PM MT): a second beam at the centre behind the hanging roots, cool white, straight down, beside the gold beam; the haze beside the gold beam turned from tan to grey.
+- The second beam narrower. CHANGED (the commit before e3d298a9), one number, logged in its note: the near hole's `fromM` 5 to 12. MEASURED, rough tier, `roots.test`, 1280 wide, 5 against 12: the haze beside the gap's beam 124.9 to 101.1 (S07 90.6); the far end's box 180.0 to 168.8 (S07 101.8); the middle air 80.0 to 66.9 (S07 120.1, where its second beam stands); the gap's beam 148.5 and the near floor 83.0 unmoved. SEEN (rough, 5 | 12 | S07, opened by me, not mailed): the white column narrower, the haze round it darker. MEASURED, film tier, the still below shrunk to 1280 wide (S07 | 5 | 12): the haze beside the gap's beam 90.6 | 124.7 | 100.7; the far end's box 101.8 | 180.8 | 169.5; the middle air 120.1 | 80.7 | 67.2; the whole frame 85.1 | 74.7 | 72.0. SEEN in the pair 5 | 12 | S07 (take C2): the white column narrower with darker haze round it; at 2720 wide the thin roots in the gold beam at the upper right show lit pale gold.
+- Its three largest gaps beside S07, by my eye: (1) the gold beam lands as a broad, hard-edged, pale slab on the near paving where S07's floor is dark and wet with one narrow warm streak; (2) the second beam stands straight down, white and unstreaked, where S07's is slanting, streaked and warmer; (3) the near-left roots and wall stay dark where S07 has them lit orange (the carried light's part).
+- The floor dark and wet with a narrow streak: NO NUMBER TAKEN. MEASURED, rough tier, `roots.test`, the lower 40 % of the frame (the share over 200 of 255 | the mean of the rest): S07 1.49 % | 76.8; as built 11.82 % | 41.9; `inside.shaftEdgeSoftM` 0.6: 12.26 % | 51.0, and 1.2: 13.11 % | 68.6 (a softer edge widens the slab); `wet-wall-block-stone` at 0.55 of its colour: 10.34 % | 37.9; `surfaces.wetDarken01` 0.75: 10.44 % | 37.3 (the slab stays, the rest darkens, and the rest is already darker than S07's); `inside.bounce01` 0.2 with `bounceBelowTimes` 4.0: the top fifth 74.1 (S07 76.0), the left third 60.5 (S07 60.8), the haze beside the beam 137.4 (S07 90.6): SEEN as an even grey lift, flatter; not taken.
+- LOGGED, not cured (n2400: the camera's): `world/layout.json` puts the gap's patch "about 0.9 m long on the floor near (0.35, 0, -16.95)" and the camera of `roots.test` stands about a metre from it, so the patch fills two thirds of the frame's width.
+- NAMED to the lead at 5:45 PM MT, neither built: the hanging roots' shade across the shaft (the inside's light has no shadow yet); the floor slabs under a row of their own (they wear `wet-wall-block-stone` with the walls; the row `ripple-ring-carved-stone` stands unused).
+- MEASURED: the still of `roots.test`, film tier, 2720 by 1530, drawn on e3d298a9 (627.19 s; sha256 5f86b721…5c9e; its record names the commit e3d298a9cb283de1c7a892f361c9ac516b4fcc54, changed false): `out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png` with `.png.record.json` beside it; the one on 75b4fb33 is removed from the tree. The commit that holds this writing changes after e3d298a9 only the round door's row, which no surface of the hall wears, and this file.
+
+### The alligator's wake at the landing (n2590, point 5)
+
+- MEASURED, rough tier, `landing.test`, tick 600, on a scratch of this branch with agent/creatures d12285d2 (never pushed), points moved by more than 12 of 255 against `water.wakeSlope` 0: slope 0.3 (as built): 0; 1.0: 268; 2.0: 745; all in the band x 4 to 628, y 410 to 463 of 1280 by 720.
+- WHY the wake of take W3 does not show there: the water only bends its mirror picture by the wake's slope, and at the landing the mirror holds dark canopy and shade, so a bent dark picture is still dark; W3 was set where the water mirrored bright sky. The animal also swims in at 1.2 m/s there against the glide's 2.2 m/s.
+- ASKED of the lead at 5:26 PM MT, not added: the key `water.wakeGlint01` (start 0.5): the crest's faces send sky light to the eye. No word on it had come when this was written. The pair no wake | slope 2 | S01 went with that mail (take W4).
+
+### The spider's coat and the lit eyes (n2590, point 6)
+
+- BUILT (cf01a961): the table `surfaces.coatByName` (taken by n2570, point 1), one row `spider-hair-and-fangs` with `sheen` 1.5 and `soft01` 0.6, each with its note; the spider's `_COAT` value at each point says how long the coat stands; a row for a name the look file has no surface for is refused; tests red once on broken copies.
+- MEASURED, rough tier, `spider.test`, without against with: 156 points of 921,600 move by more than 6, all in x 610 to 707, y 265 to 319. SEEN in the pair without | with | S08 (take K1, mailed 5:45 PM MT, drawn before the second beam): the spider is a small pale shape at the far end where S08 has it dark, haired and filling the frame. LOGGED, not cured: the framing or the tick. No film pair is drawn.
+- The lit eyes: NOT BUILT. STATED by creatures_builder (5:52 PM MT): the whole alligator wears `alligator-hide` and no value marks its eye; it can write one float a point, `_EYE`, with the body's next take; the escape's two never face the walker head on; no judged view holds the tick where they lie nearest (about 37,950 to 38,034 of the whole take). NAMED to the lead, not added: a key for the eye's answer to the carried light.
+- The escape's water. STATED by scenes_far_builder (5:53 PM MT): the rising water is handed in as stand-ins of shape kind 'water' and reads as one flat grey sheet at `escape.test`. MEASURED by reading `src/world/outside.ts`: such a stand-in goes to the water's own surface. UNKNOWN: why it reads grey there; not drawn by me in this round. NAMED to the lead, not added: a surface for the torrents (`torrent-water`).
+
+### The landing under the look (n2550, point 7)
+
+- STATED by scenes_near_builder (5:29 PM MT): a pass is on a green head, agent/scenes-near-logrun a25bfc22: `logrun.test` at tick 135 and `landing.test` at tick 600.
+- MEASURED, rough tier, `landing.test`, on a scratch of 8e019863 with a25bfc22 (never pushed), of 255 (S01 | ours): the whole frame 102.0 | 59.2; the top third 141 (165,142,115) | 61 (75,62,47); the left trunks 117 (124,117,111) | 36 (45,36,25); the right trunks 123 | 104; the low water 67 | 57.
+- SEEN in the pair ours | S01 (take N1, mailed 5:45 PM MT): whole posts and planks, the boat a flat pale slab, near orange-brown trunks with a dark wall behind, one grey shaft with specks at the top right, dark water with blocky yellow-green duckweed.
+- Its three largest gaps beside S01, by my eye: (1) no bright golden mist behind the trunks; (2) the trunks saturated orange-brown and dark against grey-brown in mist; (3) no silver ripple shine on the water, and duckweed in blocks where S01 has open rippled water.
+- TRIALS, not taken: `fog.densityPerM` 0.09 with `nearShare01` 0.3: the top third 68; `sunScatter` 0.6, `skyScatter` 0.06 and a greyer bark: the top third 81, the left trunks 51: both only whiten the one shaft. The fog, the sky and the row `swamp-trunk-bark` are common to every outdoor place and were set beside LOOK. ASKED of the lead at 5:45 PM MT: move them for both and show both pairs, or a key by place.
+- NOT OPENED: `logrun.test` is judged beside S06, a picture not in my list; no pass of the log run is made.
+
+### Not begun in this round
+
+- The pass of `causeway-paving` and `mossy-kerb-stone` on hero_builder's newer head; the duckweed's next pass; the left near trunk's light at `boardwalk.look` (n2510, point 4); what the water draws from a mark at rest (n2500, point 3); the alligator at tick 38120 (n2490, point 4); the messages' letters (n2540). The Look picture's lower left corner waits for the lead's look (n2570, point 2): nothing is built there.
+
+### Slips of this round
+
+- 37: after the cut of about 4:39 PM MT the start of the four on dccd583f, a note, three rough frames opened and reads of five files came before the reading.
+- 38: after the cut of about 4:42 PM MT three commands of reads and the coat's text (a file under `out/work/`, not run) came before the reading.
+- 39: after the cut of about 4:45 PM MT reads of five files, two mends of the glow's text under `out/work/`, a note and a wait on the four came before the reading.
+- 40: after the cut of about 4:52 PM MT two mails of hero_builder saved, a clock read, the answer of 4:53 PM MT to hero_builder and two polls of the four came before the reading.
+- 41: after the cut of about 5:03 PM MT one command of reads and one poll of the four came before the reading.
+- 42: after the cut of about 5:30 PM MT a rough trial and its pair, the near hole's two numbers, own tests, the commit, the merge, the push of 8e019863, the start of two film draws and a note came before the reading. Named to the lead at 5:37 PM MT.
+- A slip of the clock: two mails carried a time not read from the clock immediately before: to creatures_builder "5:54 PM" (the clock stood near 5:53) and to scenes_far_builder "5:56 PM" (the clock stood near 5:54:30).
+- MEASURED: pushes of this round at 5:13, 5:17, 5:31 and 5:49 PM MT; none later than 20 minutes after the one before.
 
 ## Written anew at 4:35:28 PM MT, Dec 4, 2026 (the clock): the round of the note n2550
 

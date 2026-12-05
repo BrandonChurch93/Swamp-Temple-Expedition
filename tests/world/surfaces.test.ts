@@ -11,7 +11,7 @@ import { NO_TURN, turnAboutY, type StandIn } from '../../src/core/draw.ts';
 import { LEAST_DISTANCE_CHUNK } from '../../src/core/models.ts';
 import { readLook } from '../../src/world/look.ts';
 import { standInSurfaces, type Worn } from '../../src/world/outside.ts';
-import { clearOpacity, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
+import { COAT_ATTRIBUTE, clearOpacity, coatLines, coatOf, coatSheen, grainOffset, leastDecayOf, mossShare, rimShare, rimUnderShadow, lampThroughLines, lampThroughOf, softLightAt, softPlacesOf, surfaceMaterial, surfaceNames, throughLines } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
@@ -100,8 +100,9 @@ describe('the rim of sunlight', () => {
     expect(rimUnderShadow(0, 0)).toBe(0);
     expect(rimUnderShadow(0, 1)).toBe(1);
     expect(source.match(/reflectedLight\.directDiffuse \+= uSfRim\.x \* sfRim \* directionalLights\[0\]\.color \* BRDF_Lambert\(material\.diffuseColor\);/g)).toHaveLength(1);
-    // The rim comes after the light through a leaf and after the carried light through the skin's thin parts.
-    expect(source.match(/\$\{THROUGH\}\\n\$\{LAMP_THROUGH\}\\n\$\{RIM\}/g)).toHaveLength(1);
+    // The rim comes after the light through a leaf, after the carried light through the skin's thin parts and after
+    // the coat's sheen, which multiplies what the lights have laid and so must not multiply the rim.
+    expect(source.match(/\$\{THROUGH\}\\n\$\{LAMP_THROUGH\}\\n\$\{COAT_SHEEN\}\\n\$\{RIM\}/g)).toHaveLength(1);
     let withRim = 0;
     for (const name of names) {
       const m = surfaceMaterial(name, look, facts, 'attribute');
@@ -173,6 +174,31 @@ describe('a surface of the look', () => {
     expect(spider.glow).toBe(0);
     expect(spider.moss01).toBe(0);
     expect(spider.mossMaskTimes).toBe(0);
+  });
+
+  it('gives the causeway\'s plinths a surface of their own, apart from the heads\': the same stone with smaller, fewer and dimmer flecks of lichen and a little more of the wet\'s sheen (the lead\'s note n2590 of Dec 4, 5:14 PM MT)', () => {
+    const plinth = look.surfaces.byName['causeway-plinth-stone'];
+    const head = look.surfaces.byName['causeway-head-stone-pitted-with-lichen'];
+    expect(names).toContain('causeway-plinth-stone');
+    expect(surfaceMaterial('causeway-plinth-stone', look, facts, 'attribute').name).toBe('causeway-plinth-stone');
+    // A row of its own: a change of the heads' row does not move it, so it is no second name for the same object.
+    expect(plinth).not.toBe(head);
+    // Stone: no metal, matte, grey, and nothing in it gives light or lets light through.
+    expect(plinth.metal01).toBe(0);
+    expect(plinth.glow).toBe(0);
+    expect(plinth.through01).toBe(0);
+    expect(plinth.roughness01).toBeGreaterThanOrEqual(0.6);
+    expect(Math.min(...plinth.colour) / Math.max(...plinth.colour)).toBeGreaterThan(0.7);
+    for (let i = 0; i < 3; i += 1) expect(plinth.darkColour[i]).toBeLessThan(plinth.colour[i]);
+    // The flecks: smaller, fewer and dimmer than the heads', and still there.
+    expect(plinth.lichenSizeTimes).toBeLessThan(head.lichenSizeTimes);
+    expect(plinth.lichenSizeTimes).toBeGreaterThan(0);
+    expect(plinth.lichenMore).toBeLessThan(head.lichenMore);
+    expect(plinth.lichen01).toBeLessThan(head.lichen01);
+    expect(plinth.lichen01).toBeGreaterThan(0);
+    // A little more of the wet's sheen than the heads', and no more than everywhere.
+    expect(plinth.wetGloss01).toBeGreaterThan(head.wetGloss01);
+    expect(plinth.wetGloss01).toBeLessThanOrEqual(1);
   });
 
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
@@ -588,5 +614,91 @@ describe('the carried light through the thin parts of the walker\'s skin', () =>
     const over = read(config.look.file);
     over.surfaces.lanternThroughByName['walker-skin'].share01 = 1.5;
     expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/share01/);
+  });
+});
+
+describe('the spider\'s coat of hair', () => {
+  // The lead's note n2570 of Dec 4, 2026, point 1: the table surfaces.coatByName, one row spider-hair-and-fangs with
+  // two numbers, sheen and soft01, each with its note; the reading of the file's `_COAT`, then the drawing.
+  const file = read(config.look.file).surfaces.coatByName as Record<string, { sheen: number; sheenNote: string; soft01: number; soft01Note: string } | string>;
+  const rows = Object.keys(file).filter((k) => k !== 'note');
+  const compile = (m: THREE.MeshStandardMaterial) => {
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    m.onBeforeCompile(shader as never, null as never);
+    return shader;
+  };
+
+  it('is a table of the look file with one row, the spider\'s surface: a sheen of 0 or more and a softness from 0 to 1, each with its note, and no other surface has a coat', () => {
+    expect(rows).toEqual(['spider-hair-and-fangs']);
+    expect(Object.keys(look.surfaces.coatByName)).toEqual(rows);
+    const row = file['spider-hair-and-fangs'] as { sheen: number; sheenNote: string; soft01: number; soft01Note: string };
+    expect(row.sheen).toBeGreaterThan(0);
+    expect(row.soft01).toBeGreaterThan(0);
+    expect(row.soft01).toBeLessThanOrEqual(1);
+    expect(row.sheenNote).toContain('The build\'s starting number');
+    expect(row.soft01Note).toContain('The build\'s starting number');
+    expect(coatOf(look, 'spider-hair-and-fangs')).toEqual({ sheen: row.sheen, soft01: row.soft01 });
+    for (const name of names) if (name !== 'spider-hair-and-fangs') expect(coatOf(look, name), name).toBeNull();
+    expect(coatOf(look, null)).toBeNull();
+  });
+
+  it('hands both numbers to the spider\'s shader and noughts to another surface\'s, softens the skin before the lights and multiplies the light that fell after them', () => {
+    const spider = compile(surfaceMaterial('spider-hair-and-fangs', look, facts, 'attribute'));
+    const got = spider.uniforms.uSfCoat.value as THREE.Vector2;
+    expect([got.x, got.y]).toEqual([look.surfaces.coatByName['spider-hair-and-fangs'].sheen, look.surfaces.coatByName['spider-hair-and-fangs'].soft01]);
+    for (const name of names) if (name !== 'spider-hair-and-fangs') {
+      const other = compile(surfaceMaterial(name, look, facts, 'attribute')).uniforms.uSfCoat.value as THREE.Vector2;
+      expect([other.x, other.y], name).toEqual([0, 0]);
+    }
+    const text = spider.fragmentShader;
+    expect(text).toContain('uniform vec2 uSfCoat;');
+    expect(text.split(coatLines.soft)).toHaveLength(2);
+    expect(text.split(coatLines.sheen)).toHaveLength(2);
+    // The soft part stands after the surface's own body and before the lights; the sheen after every light has been laid, and before the rim.
+    const at = (s: string) => text.indexOf(s);
+    expect(at(coatLines.soft)).toBeGreaterThan(at('roughnessFactor = sfRough;'));
+    expect(at(coatLines.soft)).toBeLessThan(at('#include <lights_fragment_begin>'));
+    expect(at(coatLines.sheen)).toBeGreaterThan(at('#include <lights_fragment_end>'));
+    expect(at(coatLines.sheen)).toBeLessThan(at('uSfRim.x > 0.0'));
+    // No coat where the surface is not drawn or has no row; whole where the file says nothing; the file's own value held from 0 to 1.
+    expect(coatLines.soft).toContain('float sfCoat = 0.0;');
+    expect(coatLines.soft).toContain('if (uSfOn > 0.5 && uLookPlain < 0.5 && (uSfCoat.x > 0.0 || uSfCoat.y > 0.0)) {\n  sfCoat = 1.0;\n  #ifdef LOOK_COAT\n    sfCoat = clamp(vLookCoat, 0.0, 1.0);\n  #endif');
+    expect(coatLines.soft).toContain('roughnessFactor = mix(roughnessFactor, 1.0, sfCoat * uSfCoat.y);');
+    expect(coatLines.soft).toContain('normal = normalize(mix(normal, nonPerturbedNormal, sfCoat * uSfCoat.y));');
+    expect(THREE.ShaderChunk.normal_fragment_begin).toContain('vec3 nonPerturbedNormal = normal;');
+    // The sheen multiplies light that is there, direct and soft alike, and adds none of its own.
+    expect(coatLines.sheen).toContain('float sfSheen = 1.0 + sfCoat * uSfCoat.x * pow(1.0 - clamp(dot(geometryNormal, geometryViewDir), 0.0, 1.0), uSfRim.y);');
+    expect(coatLines.sheen).toContain('reflectedLight.directDiffuse *= sfSheen;');
+    expect(coatLines.sheen).toContain('reflectedLight.indirectDiffuse *= sfSheen;');
+    expect(coatLines.sheen).not.toMatch(/\+=/);
+    expect(COAT_ATTRIBUTE).toBe('_COAT'.toLowerCase());
+  });
+
+  it('raises the light by the coat, the sheen and how far the skin turns from the eye, by this file\'s own arithmetic', () => {
+    const { sheen } = look.surfaces.coatByName['spider-hair-and-fangs'];
+    const power = look.surfaces.rimPower;
+    expect(coatSheen(1, 1, sheen, power)).toBe(1);
+    expect(coatSheen(0, 1, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0, 0, sheen, power)).toBe(1);
+    expect(coatSheen(0, 0.5, sheen, power)).toBeCloseTo(1 + 0.5 * sheen, 12);
+    expect(coatSheen(0.5, 1, sheen, power)).toBeCloseTo(1 + sheen * 0.5 ** power, 12);
+    expect(coatSheen(0.5, 0.8, 2, 3)).toBeCloseTo(1 + 0.8 * 2 * 0.125, 12);
+    // Held where a number leaves its span: a coat over 1 or under 0, a face turned from the eye.
+    expect(coatSheen(0, 3, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0, -1, sheen, power)).toBe(1);
+    expect(coatSheen(-0.4, 1, sheen, power)).toBeCloseTo(1 + sheen, 12);
+    expect(coatSheen(0.2, 1, sheen, power)).toBeGreaterThan(coatSheen(0.6, 1, sheen, power));
+  });
+
+  it('fails loudly on a row for a surface the look file does not have, on a sheen under 0 and on a softness that is not from 0 to 1', () => {
+    const unknown = read(config.look.file);
+    unknown.surfaces.coatByName['a surface that is not there'] = { ...unknown.surfaces.coatByName['spider-hair-and-fangs'] };
+    expect(() => readLook(unknown, config.look.lightGroups, areaIds)).toThrow(/coatByName.*a surface that is not there.*no surface of that name/);
+    const under = read(config.look.file);
+    under.surfaces.coatByName['spider-hair-and-fangs'].sheen = -0.1;
+    expect(() => readLook(under, config.look.lightGroups, areaIds)).toThrow(/sheen/);
+    const over = read(config.look.file);
+    over.surfaces.coatByName['spider-hair-and-fangs'].soft01 = 1.2;
+    expect(() => readLook(over, config.look.lightGroups, areaIds)).toThrow(/soft01/);
   });
 });
