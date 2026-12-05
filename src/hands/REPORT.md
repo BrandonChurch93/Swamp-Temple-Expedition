@@ -1,3 +1,56 @@
+# The hands: report for the lead's notes n2810 and n2860
+
+Written 1:11 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol, the weakest look of the hands' folder, has its seventh form: one mass in the place of blocks with seams. The whole take is the same. The four on the head that holds it is red by `tests/scenes/hands-on-desk.test.ts` alone, as on the heads before, and that test is green with the engine's 0.9.
+
+## Branch and commits
+
+- `agent/hands` `fd5d437cd77fe3db0761970aa3f6e24578466b97`: the four alone, 12:42:15 to 1:10:16 AM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone. Build 0; 197 files, 196 passed; 2,139 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,623.42 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc 0. With `engine.desktopHandFarM` at 0.9 in the tree, uncommitted and put back, that one test is green (6.98 s, 1:10 AM MT). The test is not changed (n2770).
+- It holds, over `8c15fe69` (its four of 11:50 PM MT, Dec 4, red by `tests/scenes/hands-on-desk.test.ts` alone, green with the engine's 0.9; named to tools_builder at 12:36 AM MT by n2860, point 3): `6ddc0879` (the report before), `05672cff` and `652023d6` (the idol's seventh form and its third view), and a merge of main (the kit's texts alone).
+- `agent/hands-bake` `caa77354`: the numbers of `idol` in `pipeline/blender/hands/tools.json`; no code of the bake changed.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole` on the idol's seventh form and again after its third view: 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte. The idol's box in `src/hands/things.json` changed with its form; the take did not.
+
+## The idol's seventh form (n2810, point 1)
+
+- `public/models/hands/idol.glb`: 6,888 triangles, 379,844 bytes, 0.241 m wide, 0.295 m high, 0.252 m deep. The body broader so that the legs lie inside its outline; the thigh and the shin of one thickness, no ledge at the knee; the shin run into a thicker foot; the two wrists crossed at the middle, no end showing; the head out over the knees; the limbs squarer in their sections.
+- The cuff of the sixth form had this cause: the forearm runs across the figure and its sections were counted across too, so they turned over one another. The arm's depth is counted upward now, by the table's own word.
+- Gaps beside T-D: tan against mottled green jade (the look's row is not on main); the limbs thick even bars against tapered limbs cut in flat planes with sharp ridges, the head smaller and higher than T-D's; no wear, chips or roots, the feet slabs.
+
+## Free disk (n2810, point 5)
+
+- 2,474 MB free at the start of that four and 2,474 MB at its end (339 MB at the four before it; room made at 12:20 AM MT from old build folders, old test scratch and the package cache).
+
+## From engine_builder, named, not acted on
+
+- Its head `agent/core-state` `a1835840` adds `engine.wordsStrongerShadowWholeAtGround01` (0.5). By its measure `tests/hands/reading.test.mjs` is green with it and line 411 of that test stands at its edge (34 px against a most of 34); the kept pair of `tests/hands/emulator.test.mjs` will likely differ (not measured by it or by me). Nothing of mine is changed for it; a kept frame is tools_builder's to write (n2630).
+
+## From scenes_near_builder (1:07 AM MT), named, weighed next
+
+- STATED by it: `tests/hands/reading.test.mjs` ended twice by the machine inside its four (a closed browser at 11:15 PM MT, Dec 4; a lost graphics context at 12:37 AM MT, Dec 5), and passed alone right after both times. By n2770 that is no red of the work and no green. Whether the test draws once more after a lost context is weighed next.
+
+## Open
+
+- The reach: the fingers shut from half to whole in the one tick he closes; at a plain thing the drawn hands go back to the device's place in that tick (a mend needs the tick at which he closed, which the drawing does not hold).
+- The idol: tapered limbs, a larger, lower head; its green stone waits on the look's row. The disc's pitted stone waits on the look's row.
+- The tall wire bail and the hook's form; the cords of the hand and the wrist; the tone; the post's hook from scenes_near_builder's datum (not on main).
+
+## Slips
+
+- A seventh late re-read: after the memory cut near 12:56 AM MT one read of the clock and of the four's log and six waits on the four came before the notes were read again, whole. Nothing was changed in those steps. The notes were read whole at 1:01 AM MT.
+
+---
+
 # The hands: report for the lead's notes n2750 and n2770
 
 Written 12:20 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
