@@ -1565,7 +1565,8 @@ def build_clasp_roots():
             pts.append([c[0] + math.cos(a0) * skin(a0) * 0.45, top + r0 * 0.6, c[2] + math.sin(a0) * skin(a0) * 0.45]); radii.append(r0 * K['top01'])
             for i in range(n + 1):
                 t = i / n; y = top - (top - foot) * t; a = a0 + turn * (top - y) + K['swayRad'] * noise.noise(Vector((sv, y / K['swayScaleM'], 2.2)))
-                r = r0 * lerp(K['top01'], 1.0, min(1.0, t * 3)); d = skin(a) + r * K['proud01'] + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
+                r = r0 * lerp(K['top01'], 1.0, min(1.0, t * 3)) * ((1.0 + K['knots']['amp01'] * noise.noise(Vector((sv + 9.1, y / K['knots']['scaleM'], 4.4)))) if K.get('knots') else 1.0)   # take 5: knots, the root thicker and thinner along its way; only where the key stands
+                d = skin(a) + r * K['proud01'] + (K['flareM'] * max(0.0, 1 - (y - foot) / K['flareOverM']) ** 2)
                 if K.get('roundTop') and i == 0: pts.append([c[0] + math.cos(a) * (skin(a) - r * 0.9), top + r * 0.85, c[2] + math.sin(a) * (skin(a) - r * 0.9)]); radii.append(r); d = skin(a) + r * K['proud01'] * 0.45   # take 3: over the top's edge in a round, not a square knee
                 pts.append([c[0] + math.cos(a) * d, max(y, foot + r * K['sunk01']) + (r * (0.55 if K.get('roundTop') else 1.0) if i == 0 else 0.0), c[2] + math.sin(a) * d]); radii.append(r)
             run = 0.0; x, z = pts[-1][0], pts[-1][2]; xf, zf, af = x, z, a                                          # where the root comes to the ground
