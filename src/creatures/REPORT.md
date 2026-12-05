@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:53 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 12:00 PM MT, Dec 5: the four on take 20's head still run; what is written for the next heads; slip 113
+
+**The four have not ended.** My four run alone on `a54cc017` (the alligator's head, take 20, on the rig) since 11:47:52 AM MT; tsc and the build have ended with exit 0 (MEASURED from the status file); the tests run. This entry is text on top of it, and the four have not run on the commit that holds it.
+
+**Written as text beside the four, not run** (scratch under `out/work/`, nothing in the tree): the steps for three materials on the alligator (hide, eye, teeth: the lead's note n3030, point 1); a trial of the brow (no moss on it; small knobs along its top); a step for the hide's sheets that lays the thin pale lines of the creases dark; a scratch camera set back behind the walker's eyes in the fight, to show the spider whole beside S08 (point 2). Each is tried after the four have ended, one at a time, beside its picture.
+
+**Slip 113.** After a cut of my memory at about 11:58 AM MT I went on before I read my brief and my notes again: four text files written under `out/work/` (a mail's template and three scratch scripts, none run), one line in my state file, small reads of my own tests and of my sheets' numbers, and two looks at the four's status. Nothing was run, changed in the tree, committed, pushed or mailed in it, and no picture was opened. The reread was done at 12:00 PM MT. Slips 112 and 113 go into my next mail's file.
 
 ## 11:53 AM MT, Dec 5: the alligator's head, take 20, is on the rig and its four run; three materials are ruled; slip 112
 
