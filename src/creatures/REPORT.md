@@ -1,6 +1,12 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:34 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:46 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 9:46 AM MT, Dec 5: slip 109 (text alone; the four still run on `5c2b0a14`)
+
+**Slip 109.** After a third cut of memory at about 9:34 AM MT I again went on before the reread: the text of entry 43 written, committed and pushed (`63524a43`, text alone), one line of the next mail's draft mended, a line in my state file, a search for the surfaces' names in the tree's files, a wait on the four's status file. No Blender, no edit or run in the tree the four run in, no mail, no picture. Reread done 9:36 AM MT. What I change: the summary I am handed after a cut names the reread as its first step; I begin with it before the step the summary names as next.
+
+**The four** run alone on `5c2b0a14` since 9:26 AM MT (tsc 0 and build 0 so far); their ends follow.
 
 ## 9:34 AM MT, Dec 5: slip 108; what the alligator's eye wears on the page (read, nothing run)
 
