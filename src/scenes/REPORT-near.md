@@ -2,6 +2,36 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: a test that holds the crossing's plank and pale roots to the lead's note n2620, point 1
+
+Written Dec 5, 2026, 4:37 AM MT (clock). A test only: no file of a model, no row and no line of the scene changes. The four have not run on this head when this is written.
+
+MEASURED
+- The head before this, `64951e21` (take 90), is green: the four whole and alone, 3:58:27 to 4:32:19 AM MT, Dec 5: build 0; npm test 0, 202 of 202 files, 2,148 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- Until now no test held what the note gives for the things the layout sinks ("The plank's top and the crowns of the pale roots break the water by 0.03 to 0.06 m, their sides under it, dark and wet at the waterline"): takes 78 to 89 marked every point under the water deep and no test said so. `src/scenes/crossing/models.test.ts` now has a sixth test. It takes the things of the unit's table whose solid of `world/layout.json` lies whole under the area's water (by code: the plank and the pale roots; no name is written into the test), and finds a fault when a thing's top does not stand 0.03 to 0.06 m over the water (the note's two numbers, written in the test with the note's words: the config holds no key for them and I add none), when no point lies under the water, when its skin is read deeper under the water than over it (the third value of the file's colour, as the look reads it), or when its deepest mark lies farther from the waterline than its top.
+- Its broken copies, each found: the thing left where the layout's solid lies; the thing raised by 0.06 m more; every point under the water marked deep. And the files of take 88 (`66cfc620`), put in the place of take 90's for one run and taken out again: the test fails on them ("its skin is read deeper under the water (0.000 open) than over it (0.164)"); with take 90's files (sha256 `f808b591...`, `037d08ce...`, unchanged) 6 of 6 pass. `npx tsc --noEmit -p .`: 0.
+
+STATED
+- look_builder, 4:30 AM MT, on the stems of take 89: by its own measure the black is the light and the air at the causeway, not the row; the row stays; the mist by place there is its next. Nothing more of the stems' colour is mine in the bake.
+- Open as before: take 89 onto this branch once main holds the look's row; my row of `src/scenes/causeway/parts.json` once main holds agent/hero's head; the water over the plank and the roots is the look's.
+
+## agent/scenes-near-logrun: the crossing's plank and pale roots, take 90: read deep at the waterline only (n2930 point 4); the vines' take 89 seen on a scratch tree
+
+Written Dec 5, 2026, 3:57 AM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges. The four have not run on this head when this is written.
+
+MEASURED
+- The head before this pass, `66cfc620` (take 88), is green: the four whole and alone, 2:10:41 to 2:41:24 AM MT, Dec 5: build 0; npm test 0, 202 of 202 files, 2,148 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- What hid the roots, read by code from take 79's files, `world/layout.json` and `config/look.json` (the water at -1.2): 3.9 hundredths of what an eye over the water can see of the roots lies over the water (crowns 0.030 m over it), 32 lie 0 to 0.05 m under, 60 lie 0.05 to 0.15 m under; the plank: 14.9 over (top 0.036 m), the rest to 0.146 m under. Every point under the water carried the bake's own mark of a deep skin (take 78: "dark and wet at the waterline", laid at the water and all the way down), for which the look takes 0.55 of the light (`surfaces.hollowDarken01` 0.45), on top of the half a wet skin loses (`surfaces.wetDarken01` 0.5) and of the water's own depth.
+- Take 90, one number of the bake's `shapes.json` and one line of its script (`underWater.waterline.underM` 0.06): under the water the deep mark goes out again within 0.06 m; over the water it stands as before (0.12 m). The shapes and their heights are the same: the same triangles and bytes' count, tops 0.0357 and 0.0302 m over the water. The mark's mean over the roots (blue of the file's colour, 1 open): 0.001 before, 0.883 now; over the plank 0.016 before, 0.776 now. The landing's plank and roots are the same bytes as before.
+- `src/scenes/crossing` and `src/scenes/boardwalk/models.test.ts`: 3 files, 29 tests passed, unchanged. `src/scenes/crossing/parts.json`: the two rows name the bake's commit.
+- What the water still takes, worked out by code with the look's own numbers, for the walker wading at the first point of the crossing's path (eyes `walk.eyeHeightM` over the bed: 0.65 m over the water; the plank 4.0 to 6.1 m ahead, the roots 5.2 to 7.9 m): the sight goes slantwise (the sine of the look down 0.09 to 0.17), so with `water.seeIntoM` 0.3 the depth leaves the roots under the water 0.19 of their light (the plank 0.37), the surface lets 0.56 through (the plank 0.64) and the wet takes half. From the judged view's camera (2.37 m over the water) the depth would leave 0.61 and the surface 0.95, but there the plank and the roots lie under the lower edge of the frame by the layout's own camera (the roots from 1.23, the plank from 1.63 frame heights down): in `crossing.test` no number of the look can show them.
+- The vines' take 89 (the stems under the look's row `thick-hanging-vine-bark`; the shapes are take 88's): baked and drawn on a scratch tree that is on no remote (`66cfc620` with `agent/look` `2535bb07` merged), not laid on this branch: main's `config/look.json` does not hold the row, and a name the look file lacks stops the scene. In its still of the judged view, on the stems: median linear red, green, blue 0.0097, 0.0075, 0.0037; the darkest tenth of the vines' box of the frame is 0.0076 in the still and 0.0857 in S04 (light, linear).
+
+STATED
+- Seen, the walker's view at the crossing beside S03 and beside take 79: hardly a change to the eye: the plank a pale flat slab as before; the roots show as thin dark lines where they break the water and not under it. Seen, take 89 beside S04: the stems near black, no red-brown left.
+- Gaps, largest first: the picture's pale roots curve through clear water near the walker, ours are gone a hand's breadth under; the picture's plank is long, warm and lit, ours pale grey and short in the view; the stems of take 89 are one flat black where the picture's vines are dark grey-brown.
+- Mend next: by a line to look_builder, what the look must give under the water (the depth counted along a slanted sight, the wet's half on top of it); take 89 onto this branch once main holds the look's row; my row of `src/scenes/causeway/parts.json` once main holds agent/hero's head.
+
 ## agent/scenes-near-logrun: the causeway's thick vines, take 88: loops of uneven width and depth (n2690 point 3, n2720 point 2)
 
 Written Dec 5, 2026, 2:10 AM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges. The four have not run on this head when this is written.
