@@ -114,3 +114,52 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (Dec 4, 2026, 7:22 PM MT)
 
 - The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree`, `tree.roots`) and `pipeline/blender/roots/build.py`, on the branch `agent/scenes-far-bake` at `4f8927b0`. Run as the stone is run; only the root flare, the trunk, the roots down the trunk and the table change in each set.
+
+## The tree's roots, take 6, and the roots round the idol in pieces (Dec 4, 2026, 8:16 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `tree.roots` with its `take6Note`, and `cutVines`), with the hall's script (`pipeline/blender/roots/build.py`: `tree_roots` gives the roots the surface the shapes name; `build_cut_vines` lays cut lengths on the kinds of solid the shapes name, here the floor and the altar), on `agent/scenes-far-bake` at `5c647d83`. Run as above: `blender -b --python pipeline/blender/heart/stone.py -- --out <folder>`.
+- The tree's roots: 21,544 triangles (the smaller set 4,520), thicker and further off the bark than take 5, of the surface `hanging-root-curtain`.
+- The roots round the idol: `roots-round-the-idol.whole.glb` (1,984 triangles) and `roots-round-the-idol.cut.glb` (2,272 triangles, 28 nodes: 14 stubs that swing, 14 lengths that drop and topple). The file `roots-round-the-idol.glb` of the first pass is removed.
+- The page: `src/scenes/heart/roots.ts` draws the whole file until the cut and the cut file's nodes from the tick of the cut on (`src/scenes/heart/system.ts` keeps that tick in the slot), since the row of `src/scenes/heart/parts.json` names the two files. The row's word stays stand-in until the lead has looked (note n2630, point 1).
+
+## Moss on the chamber wall's top and roots down the wall, a first pass (Dec 4, 2026, 8:27 PM MT)
+
+- The stone's script and shapes file (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`: `wallGrowth`), with the hall's script (`pipeline/blender/roots/build.py`: `build_wall_growth` reads each wall in its own frame, so that the turned runs of the round chamber take it), on `agent/scenes-far-bake` at `89731eb7`. Run as above.
+- One file, `moss-on-the-chamber-wall-and-roots-down-it.glb`: 36,342 triangles (the smaller set 12,244); pads of moss on the top's inner edge and on the face below it, roots from the top over the edge and down the face. The two runs on each side of the way in are left bare.
+- The page draws it as dressing (`src/scenes/heart/stone.ts`, `dressingOf`). Its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 7, and the wall's moss and roots, take 2 (Dec 4, 2026, 8:38 PM MT)
+
+- Shapes (`tree.roots`: 12 thick, 10 thin, `proud01` 1.5, `swayRad` 0.45, with the `take7Note`; `wallGrowth` with its `take2Note`) and one change of the script (`build_wall_growth`: a pad's own draws), on `agent/scenes-far-bake` at `e095a110`. Run as above.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 10,376 triangles (the smaller set 2,232). `moss-on-the-chamber-wall-and-roots-down-it.glb`: 29,418 triangles (the smaller set 10,632), 33 roots and 638 pads in both sets.
+- The roots round the idol, take 2 (`cutVines.kinds`, with the `take2Note`): `roots-round-the-idol.whole.glb` 2,232 triangles, `roots-round-the-idol.cut.glb` 2,552 triangles in 30 nodes.
+
+## Roots that clasp the pier at the near right, a first pass (Dec 4, 2026, 8:40 PM MT)
+
+- The shapes (`claspRoots` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_clasp_roots`), on `agent/scenes-far-bake` at `990da5a8`. Run as above.
+- One file, `roots-that-clasp-the-pier-at-the-near-right.glb`: 5,600 triangles (the smaller set 984). The page draws it as dressing; its row reads stand-in until the lead has looked.
+
+## The tree's roots, take 8 (Dec 4, 2026, 8:44 PM MT)
+
+- Shapes (`tree.roots.fork`, `driftRadPerM` 0.3, with the `take8Note`) and the script (`tree_roots` of `pipeline/blender/roots/build.py`: a root forks on the skin; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `a218f66c`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The wall's moss and roots, take 3 (Dec 4, 2026, 8:48 PM MT)
+
+- Shapes (`wallGrowth.roots.fork`, with the `take3Note`) and the script (`build_wall_growth` of `pipeline/blender/roots/build.py`: a root forks on the face; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `9ceed092`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads, the same in both sets. Every other file of the set the same bytes.
+
+## The tree's roots, take 9 (Dec 4, 2026, 8:54 PM MT)
+
+- Shapes only (`tree.roots.thick`: `radiusM` 0.075 to 0.15, `top01` 0.42, with the `take9Note`); the script is take 8's, on `agent/scenes-far-bake` at `1b101c07`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The pier's roots, take 2, and the wall's roots, take 4 (Dec 4, 2026, 8:56 PM MT)
+
+- Shapes (`claspRoots[0].fingers` with the `take2Note`; `wallGrowth.roots.proud01` 0.7, in the `take3Note`) and the script (`build_clasp_roots` of `pipeline/blender/roots/build.py`: thin ends at the foot, from a seed of their own), on `agent/scenes-far-bake` at `28eea6ad`.
+- `roots-that-clasp-the-pier-at-the-near-right.glb`: 8,928 triangles (the smaller set 1,680); 7 roots, 18 thin ends. `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads. The same things in both sets. Every other file of the set the same bytes.
+
+## The tree's roots, take 10 (Dec 4, 2026, 8:58 PM MT)
+
+- Shapes (`tree.roots.kinds`, `tree.roots.stout`, with the `take10Note`) and the script (`tree_roots`: the shapes may name further kinds of root), on `agent/scenes-far-bake` at `7ad0d6fd`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 18,898 triangles (the smaller set 3,824); 12 thick roots, 10 thin, 7 stout, 14 forks, the same in both sets. Every other file of the set the same bytes.

@@ -119,7 +119,9 @@ describe('the made stone of the gate', () => {
     const full = bake.parts.map((row) => `${row.part} ${row.file}`).sort();
     expect(Object.keys(stone.files).length).toBeGreaterThan(0);
     for (const [tier, path] of Object.entries(stone.files)) {
-      const small = json<{ unit: string; parts: Made[]; triangles: number }>(path);
+      const all = json<{ unit: string; parts: (Made & { piece?: string })[]; triangles: number }>(path);
+      // A thing in pieces (the vines over the door) is `vines.test.ts`'s; the stone is every row that is the whole of its thing.
+      const small = { ...all, parts: all.parts.filter((row) => row.piece === undefined) };
       expect(small.unit, tier).toBe(UNIT);
       expect(small.parts.map((row) => `${row.part} ${row.file}`).sort(), tier).toEqual(full);
       expect(small.parts.slice(1).map((row) => `${row.part} ${row.file}`).sort(), tier).not.toEqual(full);

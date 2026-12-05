@@ -21,8 +21,8 @@ import rows from './parts.json';
 /** One row of the bake's table: a part and its made file. */
 export interface Made { part: string; file: string; materials: string[]; triangles: number; bytes: number; sha256: string }
 
-/** The bake's table of the made stone: the unit, and a made file for each thing it laid. */
-export const bake: { unit: string; parts: Made[]; triangles: number } = table;
+/** The bake's table of the made stone: the unit, and a made file for each thing it laid. A thing in pieces (the vines over the door: one file whole, one cut) is not among them; `./vines.ts` reads its rows. */
+export const bake: { unit: string; parts: Made[]; triangles: number } = { ...table, parts: (table.parts as (Made & { piece?: string })[]).filter((row) => row.piece === undefined) };
 
 /** The unit's keys of the config that name the made stone: the full set's table, and a smaller set's table by the name of its tier. */
 export type StoneBuild = UnitBuild & { stone: { models: string; files?: Record<string, string> } };

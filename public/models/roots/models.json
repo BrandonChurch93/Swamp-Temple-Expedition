@@ -297,6 +297,36 @@
    "sha256": "698d2788a483ec2ca0f20e245661c5e890ad68f7d69a8aa2a323d66198b90171"
   },
   {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets",
+   "file": "roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 10726,
+   "bytes": 471644,
+   "sha256": "f3accf1878b07f768a26d3b347c8b13a30daf5db344b4aff65c045d0845dab98"
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
+   "file": "roots-that-grip-the-stones-of-the-left-wall-near.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 13437,
+   "bytes": 597336,
+   "sha256": "733bfdd27133cd8b999e9c9b66feac30fbb29c46588c791c6eec936335b9e81e"
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-right-wall",
+   "file": "roots-that-grip-the-stones-of-the-right-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 29284,
+   "bytes": 1273372,
+   "sha256": "d837007e76590e44e5b3b11da653816dc6be9c945dff285adc7f6af267ea397d"
+  },
+  {
    "part": "roots.roots-through-hole-in-the-roof-above-the-webs",
    "file": "roots-through-hole-in-the-roof-above-the-webs.glb",
    "materials": [
@@ -520,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 395606,
+ "triangles": 449053,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -625,6 +655,51 @@
     2.3941,
     5.5088,
     -24.5246
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
+   "name": "Roots that grip the stones of the left wall, near",
+   "at": "Left wall",
+   "min": [
+    -2.497,
+    -0.0264,
+    -17.0966
+   ],
+   "max": [
+    -1.3398,
+    5.504,
+    -13.0393
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets",
+   "name": "Roots that grip the stones of the left wall, beyond the web sheets",
+   "at": "Left wall",
+   "min": [
+    -2.497,
+    -0.0116,
+    -24.1904
+   ],
+   "max": [
+    -1.1347,
+    5.5045,
+    -22.0839
+   ]
+  },
+  {
+   "part": "roots.roots-that-grip-the-stones-of-the-right-wall",
+   "name": "Roots that grip the stones of the right wall",
+   "at": "Right wall, lower",
+   "min": [
+    1.1482,
+    -0.0228,
+    -24.3227
+   ],
+   "max": [
+    2.497,
+    5.5057,
+    -18.8387
    ]
   },
   {
@@ -865,8 +940,9 @@
    "trunks": 35
   },
   "wallStrands": {
-   "groups": 7,
-   "strands": 236
+   "groups": 10,
+   "strands": 332,
+   "fingers": 89
   },
   "litter": {
    "pieces": 3968,

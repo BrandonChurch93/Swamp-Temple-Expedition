@@ -328,8 +328,11 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
+          "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.whole.glb",
+          "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb",
+          "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
-          "src/scenes/standins.ts"
+          "src/scenes/gate/vines.ts"
         ]
       }
     },

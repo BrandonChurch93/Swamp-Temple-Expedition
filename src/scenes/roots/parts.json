@@ -490,7 +490,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "d06b5dae",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -509,7 +509,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -528,7 +528,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "6775919e",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -566,7 +566,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -585,7 +585,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "94aa98d0",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -604,7 +604,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "94aa98d0",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -659,7 +659,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -678,7 +678,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -697,7 +697,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -716,7 +716,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -735,7 +735,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -754,7 +754,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "6775919e",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -773,7 +773,64 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "6775919e",
+          "commit": "de82432b",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-that-grip-the-stones-of-the-left-wall-near",
+      "name": "Roots that grip the stones of the left wall, near",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-that-grip-the-stones-of-the-left-wall-near.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "de82432b",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets",
+      "name": "Roots that grip the stones of the left wall, beyond the web sheets",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "de82432b",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-that-grip-the-stones-of-the-right-wall",
+      "name": "Roots that grip the stones of the right wall",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-that-grip-the-stones-of-the-right-wall.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -792,7 +849,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "94aa98d0",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -906,7 +963,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -925,7 +982,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "2dc7ab22",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -944,7 +1001,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "e5fb16f1",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -963,7 +1020,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "0f44d09d",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -982,7 +1039,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "0f44d09d",
+          "commit": "de82432b",
           "path": "pipeline/blender/roots/build.py"
         }
       }

@@ -236,6 +236,17 @@
    "sha256": "82fc64d82cd5ec77a647810845d746a57aeb5262ed604793f30acc00a1badf73"
   },
   {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "file": "moss-on-the-chamber-wall-and-roots-down-it.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 39198,
+   "bytes": 1813716,
+   "sha256": "41de6be83ee3711ab2ad06ff26b56f317156a398137faa911e3aee2ce61a24a3"
+  },
+  {
    "part": "heart.passage-landing",
    "file": "passage-landing.glb",
    "materials": [
@@ -290,21 +301,916 @@
    "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
    "file": "roots-of-the-tree-down-its-trunk-and-over-the-altar.glb",
    "materials": [
-    "bark-of-the-heart-tree"
+    "hanging-root-curtain"
    ],
-   "triangles": 30682,
-   "bytes": 1363856,
-   "sha256": "9102e7e0454df05d4b60b7b43e1fb5551fd1bbba899689207242ddaad7c7b52a"
+   "triangles": 18898,
+   "bytes": 830476,
+   "sha256": "a1ae58144b04f27bcd17543340853627503fac82a6565d8039a979c9e86d9f68"
   },
   {
    "part": "heart.roots-round-the-idol",
-   "file": "roots-round-the-idol.glb",
+   "piece": "cut",
+   "file": "roots-round-the-idol.cut.glb",
    "materials": [
-    "bark-of-the-heart-tree"
+    "cut-vine-wood",
+    "hanging-root-curtain"
    ],
-   "triangles": 3936,
-   "bytes": 185084,
-   "sha256": "57c3ac3700f78630dd461552d8269228504ba56c1dbca7f2251002a7d5bb528c"
+   "triangles": 2552,
+   "bytes": 208268,
+   "sha256": "0f19993be987fbd0967e3b8d9541edd8152b0cda1d08239191433d28c078a4b3",
+   "nodes": [
+    {
+     "node": "hang-00",
+     "at": {
+      "p": [
+       -0.3013,
+       0.5,
+       -46.6889
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.032,
+      "axis": [
+       -0.0809,
+       0.0,
+       0.996722
+      ],
+      "deg": 10.0,
+      "turns": 2.47
+     }
+    },
+    {
+     "node": "fall-00",
+     "at": {
+      "p": [
+       0.4512,
+       -0.4847,
+       -46.6276
+      ],
+      "q": [
+       -0.241192,
+       0.0,
+       0.6647,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.057,
+      "dropShare": 0.541,
+      "from": [
+       -0.3123,
+       -0.0895,
+       -46.6915
+      ],
+      "drop": [
+       -0.3123,
+       -0.4973,
+       -46.6915
+      ]
+     }
+    },
+    {
+     "node": "hang-01",
+     "at": {
+      "p": [
+       0.181,
+       0.5,
+       -46.6699
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.076,
+      "axis": [
+       -0.398827,
+       0.0,
+       0.917026
+      ],
+      "deg": -5.29,
+      "turns": 1.95
+     }
+    },
+    {
+     "node": "fall-01",
+     "at": {
+      "p": [
+       0.5401,
+       -0.4887,
+       -46.4049
+      ],
+      "q": [
+       -0.55969,
+       0.0,
+       0.432142,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.119,
+      "dropShare": 0.524,
+      "from": [
+       0.1612,
+       -0.0524,
+       -46.6712
+      ],
+      "drop": [
+       0.1612,
+       -0.4953,
+       -46.6712
+      ]
+     }
+    },
+    {
+     "node": "hang-02",
+     "at": {
+      "p": [
+       -0.3856,
+       0.5,
+       -46.6891
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.06,
+      "axis": [
+       0.096954,
+       0.0,
+       0.995289
+      ],
+      "deg": 8.96,
+      "turns": 2.4
+     }
+    },
+    {
+     "node": "fall-02",
+     "at": {
+      "p": [
+       -0.449,
+       -0.4816,
+       -46.3435
+      ],
+      "q": [
+       0.041619,
+       0.0,
+       -0.705881,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.081,
+      "dropShare": 0.477,
+      "from": [
+       -0.3802,
+       -0.0488,
+       -46.6898
+      ],
+      "drop": [
+       -0.3802,
+       -0.4985,
+       -46.6898
+      ]
+     }
+    },
+    {
+     "node": "hang-03",
+     "at": {
+      "p": [
+       -0.0661,
+       0.5,
+       -46.6756
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.074,
+      "axis": [
+       -0.361355,
+       0.0,
+       0.932428
+      ],
+      "deg": -5.0,
+      "turns": 2.04
+     }
+    },
+    {
+     "node": "fall-03",
+     "at": {
+      "p": [
+       -0.3096,
+       -0.4929,
+       -46.4224
+      ],
+      "q": [
+       0.466527,
+       0.0,
+       -0.531369,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.008,
+      "dropShare": 0.432,
+      "from": [
+       -0.0572,
+       -0.097,
+       -46.6737
+      ],
+      "drop": [
+       -0.0572,
+       -0.4959,
+       -46.6737
+      ]
+     }
+    },
+    {
+     "node": "hang-04",
+     "at": {
+      "p": [
+       -0.0959,
+       0.5,
+       -46.6751
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.03,
+      "axis": [
+       0.391309,
+       0.0,
+       0.920259
+      ],
+      "deg": -6.9,
+      "turns": 1.68
+     }
+    },
+    {
+     "node": "fall-04",
+     "at": {
+      "p": [
+       -0.2665,
+       -0.4934,
+       -46.6933
+      ],
+      "q": [
+       -0.025555,
+       0.0,
+       0.706645,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.119,
+      "dropShare": 0.53,
+      "from": [
+       -0.1084,
+       -0.0679,
+       -46.6727
+      ],
+      "drop": [
+       -0.1084,
+       -0.4966,
+       -46.6727
+      ]
+     }
+    },
+    {
+     "node": "hang-05",
+     "at": {
+      "p": [
+       -0.1036,
+       0.5,
+       -46.6916
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.049,
+      "axis": [
+       -0.332341,
+       0.0,
+       0.943159
+      ],
+      "deg": -8.29,
+      "turns": 2.1
+     }
+    },
+    {
+     "node": "fall-05",
+     "at": {
+      "p": [
+       -0.0119,
+       -0.5156,
+       -46.5469
+      ],
+      "q": [
+       -0.279445,
+       0.0,
+       0.649546,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.034,
+      "dropShare": 0.443,
+      "from": [
+       -0.0782,
+       0.0473,
+       -46.6918
+      ],
+      "drop": [
+       -0.0782,
+       -0.5255,
+       -46.6918
+      ]
+     }
+    },
+    {
+     "node": "hang-06",
+     "at": {
+      "p": [
+       -0.316,
+       0.5,
+       -46.6924
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.03,
+      "axis": [
+       0.362736,
+       0.0,
+       0.931892
+      ],
+      "deg": -10.39,
+      "turns": 2.02
+     }
+    },
+    {
+     "node": "fall-06",
+     "at": {
+      "p": [
+       -0.0004,
+       -0.5216,
+       -46.6781
+      ],
+      "q": [
+       0.703191,
+       0.0,
+       0.074311,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.062,
+      "dropShare": 0.504,
+      "from": [
+       -0.3127,
+       0.0807,
+       -46.691
+      ],
+      "drop": [
+       -0.3127,
+       -0.5235,
+       -46.691
+      ]
+     }
+    },
+    {
+     "node": "hang-07",
+     "at": {
+      "p": [
+       -0.3687,
+       0.5,
+       -46.6356
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.064,
+      "axis": [
+       0.340782,
+       0.0,
+       0.940142
+      ],
+      "deg": -10.79,
+      "turns": 2.35
+     }
+    },
+    {
+     "node": "fall-07",
+     "at": {
+      "p": [
+       0.2588,
+       -0.5033,
+       -46.326
+      ],
+      "q": [
+       -0.058097,
+       0.0,
+       -0.704716,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.008,
+      "dropShare": 0.532,
+      "from": [
+       -0.3655,
+       -0.0713,
+       -46.6384
+      ],
+      "drop": [
+       -0.3655,
+       -0.5233,
+       -46.6384
+      ]
+     }
+    },
+    {
+     "node": "hang-08",
+     "at": {
+      "p": [
+       -0.1571,
+       0.5,
+       -46.6875
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.063,
+      "axis": [
+       0.071939,
+       0.0,
+       0.997409
+      ],
+      "deg": 11.97,
+      "turns": 1.77
+     }
+    },
+    {
+     "node": "fall-08",
+     "at": {
+      "p": [
+       -0.2786,
+       -0.5214,
+       -46.3554
+      ],
+      "q": [
+       -0.649278,
+       0.0,
+       0.280068,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.085,
+      "dropShare": 0.442,
+      "from": [
+       -0.1549,
+       -0.0326,
+       -46.6893
+      ],
+      "drop": [
+       -0.1549,
+       -0.5253,
+       -46.6893
+      ]
+     }
+    },
+    {
+     "node": "hang-09",
+     "at": {
+      "p": [
+       0.076,
+       0.5,
+       -46.7136
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.067,
+      "axis": [
+       -0.310944,
+       0.0,
+       0.950428
+      ],
+      "deg": -9.38,
+      "turns": 2.0
+     }
+    },
+    {
+     "node": "fall-09",
+     "at": {
+      "p": [
+       -0.0817,
+       -0.5201,
+       -46.3041
+      ],
+      "q": [
+       -0.660914,
+       0.0,
+       0.251381,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.179,
+      "dropShare": 0.387,
+      "from": [
+       0.07,
+       0.15,
+       -46.7133
+      ],
+      "drop": [
+       0.07,
+       -0.5234,
+       -46.7133
+      ]
+     }
+    },
+    {
+     "node": "hang-10",
+     "at": {
+      "p": [
+       -0.1032,
+       0.5,
+       -46.7179
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.01,
+      "axis": [
+       -0.065647,
+       0.0,
+       0.997843
+      ],
+      "deg": -8.24,
+      "turns": 2.18
+     }
+    },
+    {
+     "node": "fall-10",
+     "at": {
+      "p": [
+       0.0261,
+       -0.5121,
+       -46.4128
+      ],
+      "q": [
+       0.364093,
+       0.0,
+       0.606165,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.146,
+      "dropShare": 0.449,
+      "from": [
+       -0.0914,
+       0.1098,
+       -46.7132
+      ],
+      "drop": [
+       -0.0914,
+       -0.5241,
+       -46.7132
+      ]
+     }
+    },
+    {
+     "node": "hang-11",
+     "at": {
+      "p": [
+       -0.2003,
+       0.5,
+       -46.6693
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.014,
+      "axis": [
+       -0.082119,
+       0.0,
+       0.996623
+      ],
+      "deg": 11.81,
+      "turns": 2.23
+     }
+    },
+    {
+     "node": "fall-11",
+     "at": {
+      "p": [
+       -0.298,
+       -0.523,
+       -46.4623
+      ],
+      "q": [
+       -0.645503,
+       0.0,
+       0.288662,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.137,
+      "dropShare": 0.368,
+      "from": [
+       -0.2178,
+       -0.0561,
+       -46.672
+      ],
+      "drop": [
+       -0.2178,
+       -0.5251,
+       -46.672
+      ]
+     }
+    },
+    {
+     "node": "hang-12",
+     "at": {
+      "p": [
+       -0.149,
+       0.5,
+       -46.6832
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.007,
+      "axis": [
+       0.355329,
+       0.0,
+       0.934741
+      ],
+      "deg": -7.72,
+      "turns": 2.03
+     }
+    },
+    {
+     "node": "fall-12",
+     "at": {
+      "p": [
+       0.1226,
+       -0.5167,
+       -46.6496
+      ],
+      "q": [
+       0.546926,
+       0.0,
+       0.448187,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.131,
+      "dropShare": 0.506,
+      "from": [
+       -0.1599,
+       -0.0958,
+       -46.6856
+      ],
+      "drop": [
+       -0.1599,
+       -0.5229,
+       -46.6856
+      ]
+     }
+    },
+    {
+     "node": "hang-13",
+     "at": {
+      "p": [
+       -0.3971,
+       0.5,
+       -46.6611
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.062,
+      "axis": [
+       0.007832,
+       0.0,
+       0.999969
+      ],
+      "deg": 11.63,
+      "turns": 1.8
+     }
+    },
+    {
+     "node": "fall-13",
+     "at": {
+      "p": [
+       -0.217,
+       -0.5214,
+       -46.6769
+      ],
+      "q": [
+       0.571576,
+       0.0,
+       -0.416295,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.123,
+      "dropShare": 0.385,
+      "from": [
+       -0.4054,
+       -0.0881,
+       -46.6562
+      ],
+      "drop": [
+       -0.4054,
+       -0.5239,
+       -46.6562
+      ]
+     }
+    },
+    {
+     "node": "hang-14",
+     "at": {
+      "p": [
+       0.0851,
+       0.5,
+       -46.7165
+      ],
+      "q": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "moves": {
+      "kind": "swing",
+      "startShare": 0.061,
+      "axis": [
+       -0.130403,
+       0.0,
+       0.991461
+      ],
+      "deg": 10.25,
+      "turns": 2.31
+     }
+    },
+    {
+     "node": "fall-14",
+     "at": {
+      "p": [
+       0.4194,
+       -0.5213,
+       -46.4796
+      ],
+      "q": [
+       0.556537,
+       0.0,
+       0.436195,
+       0.707107
+      ]
+     },
+     "moves": {
+      "kind": "fall",
+      "startShare": 0.107,
+      "dropShare": 0.494,
+      "from": [
+       0.0908,
+       -0.0778,
+       -46.7186
+      ],
+      "drop": [
+       0.0908,
+       -0.5249,
+       -46.7186
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "part": "heart.roots-round-the-idol",
+   "piece": "whole",
+   "file": "roots-round-the-idol.whole.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 2232,
+   "bytes": 108852,
+   "sha256": "f21236ccca49ef127e0831d8610552137c1f7bf0ef4b12b015198755e5003a8a"
+  },
+  {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "file": "roots-that-clasp-the-pier-at-the-near-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 8928,
+   "bytes": 392924,
+   "sha256": "799a9fa0f54d9881f7e41902e8fa849ee741cbf00aee20e0dcea816be5728dfb"
   },
   {
    "part": "heart.step-up-to-the-heart-1",
@@ -390,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 296840,
+ "triangles": 334030,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -420,14 +1326,52 @@
     "Roots round the idol"
    ],
    "min": [
-    -2.8165,
-    -1.0483,
-    -50.4849
+    -2.5698,
+    -1.0571,
+    -50.0578
    ],
    "max": [
-    2.485,
-    3.9682,
-    -46.249
+    2.848,
+    3.8596,
+    -45.8093
+   ]
+  },
+  {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "name": "Moss on the chamber wall and roots down it",
+   "at": "Chamber wall, run 8",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -5.4195,
+    -0.9991,
+    -51.9556
+   ],
+   "max": [
+    5.2506,
+    2.3375,
+    -43.6602
+   ]
+  },
+  {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "name": "Roots that clasp the pier at the near right",
+   "at": "Pier with roots, near right",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    1.6767,
+    -1.0296,
+    -49.2182
+   ],
+   "max": [
+    4.6886,
+    2.2932,
+    -46.2559
    ]
   }
  ],
@@ -552,16 +1496,41 @@
    "flareRings": 13,
    "trunkRings": 75,
    "lying": 3,
-   "clasp": {
-    "grips": 4,
-    "hairs": 15
-   },
    "roots": {
-    "thick": 30,
-    "thin": 36,
-    "tried": 76,
-    "longestM": 6.89
+    "thick": 12,
+    "thin": 10,
+    "tried": 31,
+    "longestM": 6.2,
+    "forks": 14,
+    "stout": 7
    }
+  },
+  "wallGrowth": {
+   "walls": 11,
+   "roots": 33,
+   "pads": 638,
+   "longestM": 3.88,
+   "forks": 63
+  },
+  "claspRoots": {
+   "Pier with roots, near right": {
+    "roots": 7,
+    "longestM": 4.53,
+    "fingers": 18
+   }
+  },
+  "cutVines": {
+   "strands": 15,
+   "leaves": 0,
+   "nodes": 30,
+   "longestLengthM": 0.319,
+   "cutOverFloorM": [
+    0.592,
+    0.796
+   ],
+   "floorM": -0.53,
+   "part": "heart.roots-round-the-idol",
+   "lengthM": 0.45
   }
  }
 }

@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
+import { PIECES } from '../boardwalk/models.ts';
 import { standInOf } from '../standins.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
@@ -17,6 +18,7 @@ import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
 import { stoneOf } from './stone.ts';
+import { pieces as vinePieces, vinesOf } from './vines.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -25,6 +27,8 @@ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, 
 interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
 const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
+/** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts). */
+const wordWaits = new Set(vinePieces.map((row) => row.part));
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
 const travel = door.travel as number[];
@@ -77,7 +81,10 @@ describe('the gate', () => {
     // And the stone the bake laid (./stone.ts; `stone.test.ts` holds each file to its thing's box).
     const stone = new Set(stoneOf(sources).map((m) => m.part));
     expect(stone.size).toBeGreaterThan(0);
-    expect(built.filter((solid) => !stone.has(partOf(UNIT, solid.name))).map((solid) => solid.kind)).toEqual(['tree']);
+    // And the vines over the door, in their made files (./vines.ts; `vines.test.ts` holds them to the thing's box).
+    const vines = new Set(vinesOf(sources).map((m) => m.part));
+    expect(vines.size).toBe(1);
+    expect(built.filter((solid) => !stone.has(partOf(UNIT, solid.name)) && !vines.has(partOf(UNIT, solid.name))).map((solid) => solid.kind)).toEqual(['tree']);
     expect(layoutFaults(UNIT, [...standInsOf(list), ...built.map((solid) => standInOf(UNIT, solid))])).toEqual([]);
     // And no thing of the layout is left out without a model: the stand-ins alone lack exactly those.
     expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(built.length);
@@ -99,7 +106,14 @@ describe('the gate', () => {
       expect(row.madeOf.files.length, row.id).toBeGreaterThan(0);
       expect(row.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), row.id).toEqual([]);
       expect(partsOf.madeBy[row.state], `${row.id}: ${row.state}`).toContain(row.madeOf.by);
-      if (files.length) {
+      if (files.length && wordWaits.has(row.id)) {
+        // The thing in pieces (the vines over the door): its made files are laid and drawn, and its row's word waits for the lead's look
+        // (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT, point 1): it reads a stand-in, names the files the page draws, and names no script.
+        expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
+        expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
+        expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+        expect(row.madeOf.script, row.id).toBeUndefined();
+      } else if (files.length) {
         expect(row.madeOf.by, row.id).toBe(partsOf.scriptMade);
         expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
@@ -124,7 +138,9 @@ describe('the gate', () => {
   });
 
   it('has the vines whole before the cut and cut from it on, at every state the route stands in', () => {
-    expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines)).toEqual([]);
+    // The vines are made files (./vines.ts): the one piece the state names is drawn, and no other and no stand-in.
+    const standing = (things: DrawList, cut: boolean) => things.length === 1 && things[0].is === 'model' && things[0].piece === (cut ? PIECES.cut : PIECES.whole);
+    expect(cutFaults(UNIT, (slot) => (slot as GateSlot).vines, standing)).toEqual([]);
   });
 
   it('hands over nothing to do at the socket while the walker is on the way back for the disc', () => {
