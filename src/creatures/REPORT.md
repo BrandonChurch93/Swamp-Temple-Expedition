@@ -1,8 +1,24 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:11 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:27 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 1:27 PM MT, Dec 5: note n3040 taken; a scratch trial of the spider's knees over the back (the four have not run)
+
+This entry is text on top of `1cc681d3`, which is green by my four (the entry below). The four have not run on the commit that holds this entry.
+
+**Note n3040 (1:16 PM MT), taken:** limit 3:20 PM MT; the ask on the spider's knees is ruled yes, as a scratch trial; next the spider's legs and coat beside S08; one mail at the limit.
+
+**MEASURED on the page, `1cc681d3`, the fight at tick 512, film tier, by code:** the spider is reared; its fore two pairs of legs are lifted (feet 1.57 to 1.73 m up, knees 1.46 to 1.61 m); its hind two pairs stand, their knees 0.663 to 0.823 m over the floor; the hind body's top is at 1.063 m, the fore body's top at 1.51 m; the lowest point of the skin is 0.007 m under the floor, so the feet stand on it. S08 has the knees high over the body.
+
+**The scratch trial, nothing of it on this branch or in the config:** in a scratch tree at `1cc681d3` the lower bone of the leg is read as 1.2 m (0.85 on the rig), span and upper bone as they are. MEASURED there: `tests/creatures/spider.test.ts` 31 passed; the fight's test of `tests/creatures/world.test.ts` exit 0; one bake on the bake branch's script with the trial config (120,579 points, 96,791 triangles, 28,693 hairs, 28 bones, 10,343,472 bytes before packing). SEEN in clay beside T-E: the legs stand as tall poles with a sharp bend at the knee high over a small low body; T-E has stout legs with the knees about at the body's height, S08 the tall stance. STATED: 1.2 may be too much; a second length between is tried next. The whole take's test runs on the trial now; its result and the still beside S08 come with the next entry.
+
+**The alligator's creases, tried in scratch, not laid:** with the sheet's pale thin lines laid darker the picture moves little; the sheet's grooves are dark already. UNKNOWN where the pale lines beside T-F come from (a guess: the look's rim on the folds).
+
+**Slip 116:** after a cut of memory about 1:20 PM MT I went on before the reread: small reads, the record of the scratch bake's folder, one text script and its start in the scratch tree, a wait. No edit in the tree of this branch, no commit, push, mail or picture. Reread done 1:26 PM MT.
+
+**Open, by my own eye, the three largest gaps:** the spider's stance and the legs' joints; the spider's coat (one length, a bristly rim) and its blunt feet; the alligator's head beside T-F and its size and nearness at the pass beside S02.
 
 ## 1:11 PM MT, Dec 5: `1cc681d3` (the alligator with three materials) is green by my four, whole
 
