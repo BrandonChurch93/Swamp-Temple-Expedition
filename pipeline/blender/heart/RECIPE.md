@@ -269,3 +269,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes only (`claspRoots`, with the `take7Note`): `sunk01` 0.95, `tip01` 0.4, `groundM` [1.0, 2.4], `fingers.lengthM` [0.8, 2.0], `fingers.radius01` 0.6, `strands.groundM` [0.9, 2.0]. Bake `e01a599c` on `agent/scenes-far-bake`.
 - `roots-that-clasp-the-pier-at-the-near-right.glb`: 9,072 triangles (the smaller set 1,680); 5 roots, 4 strands, 13 thin ends, the same in both sets; two bakes gave the same bytes. Every other file of the set the same bytes.
+
+## The fluted pier, its stones worn and broken, take 3 (Dec 5, 2026, 2:25 AM MT)
+
+- Shapes only: in the row `^Fluted pier` of `stone.faces`, {"edgeM": [0.03, 0.07], "wearM": 0.035, "chipShare01": 0.6, "brokenShare01": 0.55} for the set's {"edgeM": [0.015, 0.045], "wearM": 0.02, "chipShare01": 0.3, "brokenShare01": 0.14}, with their `wornNote`; on `agent/scenes-far-bake` at `e11036db`.
+- `fluted-pier-near-left.glb`: 6,086 triangles (the smaller set 4,842); two bakes gave the same bytes. Every other file of the set the same bytes.

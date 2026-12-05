@@ -889,6 +889,17 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - This head has no four.
 - STATED: nothing here is judged.
 
+## The heart: the fluted pier, its stones worn and broken, take 3 (n2810, point 1; after the pair of the file alone beside S12; Dec 5, 2026, 2:26 AM MT)
+
+- Why: in the pair of the pier's file alone beside S12, seen at 2:11 AM MT, the pier's stones had sharp whole edges and a whole top, where S12's are worn round, with corners knocked off and the top broken.
+- What changed, shapes only, the script is not changed: in the row `^Fluted pier` of `stone.faces`, of this pier's stones alone, `edgeM` 0.03 to 0.07 (the set's 0.015 to 0.045), `wearM` 0.035 (0.02), `chipShare01` 0.6 (0.3), `brokenShare01` 0.55 (0.14), with their `wornNote`. The flutes are as in take 2. Bake `e11036db` on `agent/scenes-far-bake`.
+- MEASURED: `fluted-pier-near-left.glb` 6,086 triangles (6,078 before), 237,592 bytes (237,044), sha256 `f4653d4c2f6475d7c5feb8c0c287d26609d5f7e1c4f571446d0f198e7c944943`; the smaller set's file keeps its bytes (4,842 triangles, 193,336 bytes): the knocked-off corners and the broken edges do not reach the smaller set, which is said here and not mended. The heart's full set 352,226 triangles, the smaller 153,128. Two bakes one after another gave the same bytes for all files of both sets; every other file keeps its bytes.
+- MEASURED: `nice -n 19 npx vitest run src/scenes/heart tests/tools/parts.test.mjs`: Test Files 5 passed (5), Tests 68 passed (68); `tsc` 0.
+- UNKNOWN: a broken top as S12 has it (stones missing from the uppermost courses) is not made by these keys; they wear and chip each stone and take none away.
+- PAIR-PENDING-PIERSTONES3: the pair of the file alone beside S12 is not drawn yet (the four run on `6cf63fa7`; no look by Blender while they run).
+- This head has no four.
+- STATED: nothing here is judged.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -940,3 +951,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 100: after a memory cut shortly before 1:59 AM MT, Dec 5, one call stands after the summary before my reading of the notes, the brief, both mails and my memory file: a poll of the wait on the four of 514174ea, which answered that it still ran. Nothing written, nothing built. Then all of them read whole.
 - 101: after a memory cut of about 2:12 AM MT, Dec 5, about nine calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: a line into my memory file, the gate's knot keys, the script's `tube` and the hung vines' shapes read, the gate front's solids read by code from `world/layout.json`, the shapes of this take written on the bake branch's tree, its bakes started, a hand-in script read. Then all of them were read whole (by 2:14 AM MT by the clock).
 - 102: after a memory cut of about 2:17 AM MT, Dec 5, five calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the section above on the gate's take 9, the hung vines' take 5 and the pier's flutes written with slip 101; `tsc`; the commit, the merge of `main` and the pushes of both branches; a line into my memory file; a waiter for the stills written and started and the heart's `claspRoots` shapes read. Then all of them were read whole (by 2:19 AM MT by the clock).
+- 103: after a memory cut of about 2:23 AM MT, Dec 5, seven calls stand after the summary before my reading of the notes, the brief, both mails and my memory file: the fifth four's logs read again; the script for the limit's mail written and tried; the stone's code for worn and broken edges and the fluted pier's row read; the pier's take 3 written into the shapes, baked twice and compared. Then all of them were read whole (by 2:25 AM MT by the clock).
