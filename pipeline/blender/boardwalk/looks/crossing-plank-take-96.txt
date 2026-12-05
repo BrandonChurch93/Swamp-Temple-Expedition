@@ -1,0 +1,18 @@
+The crossing's sunken plank, take 96 of the boardwalk's bake (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, first point).
+
+Before the take, MEASURED by code on the laid file (Dec 5, 2026, 3:47 PM MT; public/models/boardwalk/crossing-sunken-plank-on-the-path.glb
+on agent/scenes-near-logrun):
+- the unwrap is sound: 1.00 m per unit of the sheet, no flat triangle, v from 0.7 to 1.0;
+- the points' colours: red (moss) 0 at every corner (the boardwalk's runs carry a mean of 0.23 to 0.28); green (wet) 0.86 and 1.0 on its
+  two surfaces (the runs: 0.64 and 0.37); blue (open) 0.78 and 0.69, least 0.003 (the runs: 0.95 and 1.0, least 0.4);
+- its top lies 0.036 m over the water.
+
+The cause, read in build.py: `mask` gives a point at or under the water line no moss; the plank is made where the layout has it, under the
+water, and is lifted into sight afterwards (shapes: crossing.liftedIntoSight). So it kept the colours of a board under water and shows the
+wood's bare sheet (the look builder's word of 3:51 PM MT).
+
+The mend (script commit 505badd1067866c2871cd555af60c28256348220, not run when this was written, 4:22 PM MT): shapes
+`crossing.planksWithDeckTop` names the board; `sunken_plank` then gives its top the moss and the wet of a deck board's top (deck.topSkin:
+moss in the seams, at the ends and in patches). Its sides and its underside keep what they had. No solid moves.
+
+The run's numbers and what is seen beside the crossing's approved picture follow in this file when the take has run.
