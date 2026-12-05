@@ -334,7 +334,7 @@ def knot_for(rng):
     K = SH['roots']['knots']
     return {'cords': rng.choice(K['cords']), 'cord01': rng.uniform(*K['cord01']), 'turnsPerM': rng.uniform(*K['turnsPerM']) * rng.choice((-1, 1)), 'phase': rng.uniform(0, 2 * math.pi), 'lump01': K['lump01'], 'lumpM': K['lumpM'], 'fromSides': K['fromSides'], 'least01': K['least01']}
 
-def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True):
+def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True, lies=None):
     """One root: a tube along its points, a ring of `sides` at each, closed at its tip, and at its start too where that end lies open to the eye (`both`).
     With `knot` and sides enough to show it, the ring is no circle: cords wind round the root and it is lumpy.
     With `tone` its corners carry the look's masks, so that the roots are not of one colour: each root is damp or dry as a whole, by the place it starts at,
@@ -362,9 +362,10 @@ def tube(sh, pts, radii, sides, tile, both=False, knot=None, tone=True):
         p = Vector(p); d = (Vector(pts[min(i + 1, len(pts) - 1)]) - Vector(pts[max(i - 1, 0)])).normalized()
         u = d.cross(Vector((1, 0, 0)) if abs(d.x) < 0.9 else Vector((0, 0, 1))).normalized(); v = d.cross(u)
         if i: along += (p - Vector(pts[i - 1])).length
-        C += [masks_at(p)] * sides
+        if not lies: C += [masks_at(p)] * sides
         for k in range(sides):
             t = 2 * math.pi * k / sides; out = u * math.cos(t) + v * math.sin(t); rr = radii[i]
+            if lies: C.append(lies(p, out))                                                        # a root that lies on a skin: its own masks round the ring
             if knot:
                 w = (p + out * rr) / knot['lumpM']
                 rr *= max(knot['least01'], 1 + knot['cord01'] * math.cos(knot['cords'] * t + knot['phase'] + 2 * math.pi * knot['turnsPerM'] * along) + knot['lump01'] * noise.noise(Vector((w.x + knot['phase'], w.y, w.z))))
@@ -1121,10 +1122,12 @@ def build_tree(T, seed_of='tree'):
             a = 2 * math.pi * (k % sides) / sides; w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2)))
             cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']                                                      # 1 in a furrow, 0 on a rib
             q = Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed)); r = R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(q))
-            if T.get('barkRibs') and not TIER.get('treeNoBark'): r *= 1 - T['barkCut01'] * (0.5 + 0.5 * math.cos(T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3)))))   # the bark's own furrows, finer, between the ribs
+            bark = (0.5 + 0.5 * math.cos(T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3))))) ** T.get('barkPower', 1.0) if T.get('barkRibs') else 0.0   # 1 in a furrow of the bark, 0 on a plate
+            if T.get('barkRibs') and not TIER.get('treeNoBark'): r *= 1 - T['barkCut01'] * bark   # the bark's own furrows, finer, between the ribs
             p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
-            moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM']))))))
-            V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2]))
+            moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM'])))) + T.get('mossInFurrow01', 0.0) * cut))   # green low on the trunk, in patches, and in the furrows between the ribs
+            shut = max(0.0, min(1.0, T.get('shutInFurrow01', 0.0) * cut + T.get('shutInBark01', 0.0) * (0.0 if TIER.get('treeNoBark') else bark)))                               # the look's third mask: the skin lies less open in a furrow
+            V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2] * (1 - shut)))
         return V, UV, C
     def loft(part, ys, cap):
         sh = shape(part, mat); V, UV, C, F = [], [], [], []; n = sides + 1
@@ -1190,6 +1193,12 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
         for lo, hi in raised:
             d = math.hypot(max(lo[0] - x, 0.0, x - hi[0]), max(lo[2] - z, 0.0, z - hi[2])); h = max(h, floor + (hi[1] - floor) * max(0.0, 1 - max(0.0, d - r) / K['drapeM']))
         return h
+    def lies(p, out):
+        """The masks of a root's corner: the skin less open where the corner turns to what the root lies on (the trunk's middle line, the ground), open on its back; green in patches."""
+        to = Vector((cx - p.x, 0.0, cz - p.z)); to = to.normalized() if to.length > 1e-6 else Vector((0.0, -1.0, 0.0))
+        t = max(0.0, min(1.0, (max(out.dot(to), -out.y) - K['shutFrom']) / (K['shutTo'] - K['shutFrom'])))
+        moss = max(0.0, min(1.0, K.get('moss01', 0.0) * (0.5 + 0.5 * noise.noise(Vector((p.x / K['mossScaleM'], p.y / K['mossScaleM'] + 27.4, p.z / K['mossScaleM']))))))
+        return (moss, 0.0, OPEN[2] * (1 - K['shutAtSkin01'] * smooth(t)))
     def near_way(x, z, r):
         for a, b in zip(way, way[1:]):
             L2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2; t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / L2))
@@ -1215,7 +1224,7 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
                 pts.append([x, ground(x, z, r) + r * K['sunk01'], z]); radii.append(r)
             if len(pts) < K['leastPoints'] or any(in_clear(p, r) for p, r in zip(pts, radii)): continue
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
-            tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False); facts[kind] += 1
+            tube(sh, pts, radii, max(4, round(G['sides'] * TIER.get('treeSides01', 1))), T['tileM'], both=True, tone=False, lies=lies if 'shutAtSkin01' in K else None); facts[kind] += 1
             facts['longestM'] = max(facts['longestM'], round(sum(math.dist(p, q) for p, q in zip(pts, pts[1:])), 2))
     return facts
 
