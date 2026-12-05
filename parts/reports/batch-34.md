@@ -323,7 +323,7 @@ the disk 6,947 MB, free memory 7,188 MB at 11:54 PM MT (n2770).
 
 Slips of mine, after the five of the 11:18 PM file: (f) the mail of 11:18 PM MT went out before the whole re-read that
 the cut of about 11:10 PM called for (the re-read ran 11:18:56 to 11:19:22 PM). After the cut of about 11:33 PM the
-whole re-read ran 11:36:46 to 11:37:21 PM, before any commit or mail. The next cut, at about 11:37 PM, came with that reading itself (the saved briefs and notes are about 320 KB), so the whole was read once more, 11:56 to 11:58 PM MT, before this commit and its mail: no commit, push or mail lies between a cut and its re-read this time.
+whole re-read ran 11:36:46 to 11:37:21 PM, before any commit or mail. The next cut, at about 11:37 PM, came with that reading itself (the saved briefs and notes are about 320 KB), so the whole was read once more, at 11:56 PM MT (the commands ran at 11:56:09 PM), before this commit and its mail: no commit, push or mail lies between a cut and its re-read this time.
 
 UNKNOWN: whether each builder's four is as its mail states (I ran none of them); whether three workers hold in memory
 (not measured: two stand, n2620); which of the four laid heads moves the world's drawn sum from `8c19ceb2...` to
