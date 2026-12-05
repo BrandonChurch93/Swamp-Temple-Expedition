@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:56 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:59 PM MT, Dec 5: heartbeat; slip 120; where the reared spider stands by measure (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+Slip 120: after a cut of my memory at about 3:56 PM MT I went on before reading my brief and the lead's notes again: small reads on the bake tree, three reads of the running scratch four's status, two scratch scripts and the next mail's template written under `out/work/`, one line of my state. No edit in a tree, no run, commit, push, mail or picture in it. The reread is done (4:00 PM MT).
+
+The scratch four on the stepped-down pose (55 degrees, 0.34 m; the scratch tree alone) runs alone since 3:55 PM MT; its ends follow in the next entry.
+
+MEASURED by code in the scratch tree, the fight at tick 512, film tier, with that pose: the fore body's top stands 1.78 m over the floor (1.51 m on the rig; 1.91 m with 52 degrees and 0.5 m, the pose whose four was red), the first raised pair's feet reach 2.25 m, the second pair's 1.46 m, and the lowest point of the skin lies 0.007 m under the floor.
+
+Next, once the four has ended: a trial on the bake branch of thicker legs with a longer coat, laid in the scratch tree alone, beside S08.
 ## 3:56 PM MT, Dec 5: where the spider's reared pose lands in scratch; a scratch look at the alligator's head (the four have not run on this commit)
 
 This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
