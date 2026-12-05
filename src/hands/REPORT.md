@@ -31,11 +31,12 @@ The idol is folded as its picture has it (the lean, the folded arm, the shin tuc
 ## The disc (n2700, point 1)
 
 - `public/models/hands/disc.glb`: 49,916 triangles, 2,134,360 bytes, the same shape, in the look's row `disc-stone-pitted-grey`.
-- Gaps beside T-C, from rough frames alone: the stone reads dark grey-green with soft blotches, not T-C's pale grey with crisp pits and chips; the riding lantern lights its face orange (the look's light); from his own eyes the frame cuts the disc.
+- Gaps beside T-C, from rough frames alone: the stone reads grey-green with soft blotches, not T-C's neutral dark grey with crisp cracks, chips and specks of moss; the riding lantern lights its face orange (the look's light); T-C's slab is seen thick, with bold square lugs, where the built one is 0.10 m thick by the ruling of n2620 and its lugs are low; from his own eyes the frame cuts the disc.
 
 ## Frames under the look's head
 
 - With `agent/look` `2535bb07` merged, a frame of the world at the heart at the film tier, 2,720 by 1,530, took 149.6 s for the first on this machine (beside a take's measure), and the browser closed during the second; at the preview tier and that size twelve frames were not done in 240 s; at the rough tier, 1,280 by 720, a frame took 1.4 s. Before the merge the two film frames of the idol with their walk took about a minute together. So the looks under the two rows are rough frames, and the film looks in `out/look/` are those of the forms before the rows. Cause UNKNOWN to me; look_builder has the line.
+- Added 5:09 AM MT: with nothing else running, one film-tier frame at 1,280 by 720 (the preview format) came for each: the disc in 75 s, the idol in 185 s for the whole run of the tool. These two are now the looks `out/look/hands-idol-left-quarter-film.png` and `out/look/hands-disc-carried-eyes-set-up-and-back-film.png`, replaced in place. Seen in them: the idol a mid yellow-green with faint darker clouding, far lighter and more even than T-D's dark jade with white flecks and rust; the disc grey-green with broad dark blotches and its rings lit orange, against T-C's neutral dark grey with crisp cracks. The third look, the disc from his own eyes, is still of before the rows.
 
 ## Free disk
 
@@ -50,6 +51,7 @@ The idol is folded as its picture has it (the lean, the folded arm, the shin tuc
 
 ## Slips
 
+- A tenth late re-read: after the memory cut near 5:07 AM MT one wait on the film frames' command came before the notes were read again (5:08 AM MT). Nothing was changed in that step.
 - A ninth late re-read: after the memory cut near 3:51 AM MT one wait on the take's measure came before the notes were read again (3:53 AM MT). Nothing was changed in that step.
 - A word the rules forbid stood in a note of the bake's table for the minutes between writing and the check before the bake; it was changed before any commit.
 - Once a command of mine was refused by the machine's tool (two short waits in a row in the place of one check); I waited by one check after that. No turn was blocked.
