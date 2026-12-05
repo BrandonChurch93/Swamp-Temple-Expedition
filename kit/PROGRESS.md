@@ -30,7 +30,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon: one status an hour?
-- Open step: batch 39 (`0a084af4`, holds batch 38, green by the tools' five): the lead's check and merge onto `main`.
+- Open step: batch 39 (`0a084af4`): the lead's check and merge onto `main`.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -906,7 +906,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1,254 MB free (MEASURED Dec 5, 6:22 AM MT), under `work.freeDiskGb`; no Blender on the lead's machine now.
+- Disk: 1,223 MB free (MEASURED Dec 5, 6:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2254,6 +2254,8 @@ none
 - Dec 5, 2026, 6:27 AM MT: removed for room (004, rule 10): Blender's unpacked download under `.tools`, 1,128 MB; 67 double mail files hard-linked, 66 MB; 1,254 MB free.
 - Dec 5, 2026, 6:30 AM MT: compaction, the two-hundred-and-eighty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step, two mails kept, the disk line set, one push; side UNKNOWN.
 - Dec 5, 2026, 6:34 AM MT: `hero_second_builder` (6:30 AM MT): take 11 at `086f871a`, its four runs; asks: the crossing's drawing, S03, the head's size; two pictures.
+- Dec 5, 2026, 6:38 AM MT: compaction, the two-hundred-and-eighty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail kept, the clock ticked; side UNKNOWN.
+- Dec 5, 2026, 6:38 AM MT: `walk_builder` (6:36 AM MT): its four run on `8a065e53`; two takes wait as data; no ask.
 
 ## From planning (Dec 1, 2026)
 
