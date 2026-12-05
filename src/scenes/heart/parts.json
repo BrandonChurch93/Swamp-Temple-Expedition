@@ -328,7 +328,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -348,7 +348,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -368,7 +368,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -388,7 +388,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -408,7 +408,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -428,7 +428,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -448,7 +448,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "8bd6c4d2",
+          "commit": "8d371ae2",
           "path": "pipeline/blender/heart/stone.py"
         }
       }
@@ -782,6 +782,26 @@
           "branch": "agent/scenes-far-bake",
           "commit": "18cf65ae",
           "path": "pipeline/blender/heart/build.py"
+        }
+      }
+    },
+    {
+      "id": "heart.ferns-on-the-paving",
+      "name": "Ferns on the paving",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/heart/stone/ferns-on-the-paving.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "8d371ae2",
+          "path": "pipeline/blender/heart/stone.py"
         }
       }
     },
