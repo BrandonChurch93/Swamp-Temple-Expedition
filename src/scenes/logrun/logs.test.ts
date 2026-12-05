@@ -179,9 +179,23 @@ describe('the log run\'s made logs', () => {
     expect(faults(folder)).toEqual([]);
     // The broken copies: one log's row lost; a sheet that is not there.
     const lost = JSON.parse(JSON.stringify(folder)) as typeof folder; delete lost[MAPS_BY_FILE]![barked[0].file];
-    expect(faults(lost).length).toBe(1);
+    // Each surface of that log's file that the folder has sheets for is a fault of its own (its bark, and since take 9 its cut ends).
+    const sheeted = barked[0].materials.filter((material) => sheetsOf(folder, material) !== null).length;
+    expect(faults(lost).length).toBe(sheeted);
     const missing = JSON.parse(JSON.stringify(folder)) as typeof folder;
     for (const row of Object.values(missing[MAPS_BY_FILE]![barked[0].file])) (row as { colour: string }).colour = 'no-sheet-of-the-folder.colour.png';
-    expect(faults(missing).length).toBe(1);
+    expect(faults(missing).length).toBe(sheeted);
+    // The lead's note n2940 (Dec 5, 2026, 6:01 AM MT), point 6: "the log run's logs toward S06". S06's cut ends are dark
+    // end grain: a log's cut ends wear a sheet of their own, not its bark's (take 8 drew the bark across the cut, tan and striped).
+    /** The logs' files that wear fewer than two colour sheets of their own: the cut ends wear the bark's, or the folder's. */
+    const oneSheet = (table: typeof folder): string[] => barked.filter((row) => new Set(row.materials.flatMap((material) => {
+      const own = sheetsOf(table, material, row.file); const common = sheetsOf(table, material);
+      return own !== null && own.colour !== null && own.colour !== common?.colour ? [own.colour] : [];
+    })).size < 2).map((row) => row.file);
+    expect(oneSheet(folder)).toEqual([]);
+    // The broken copy: one log whose every surface wears its bark's sheet, as take 8 had it.
+    const barkAcross = JSON.parse(JSON.stringify(folder)) as typeof folder; const rowsOf = barkAcross[MAPS_BY_FILE]![barked[0].file] as Record<string, { colour: string }>;
+    const first = Object.values(rowsOf)[0].colour; for (const row of Object.values(rowsOf)) row.colour = first;
+    expect(oneSheet(barkAcross)).toEqual([barked[0].file]);
   });
 });
