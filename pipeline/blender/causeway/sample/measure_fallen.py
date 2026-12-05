@@ -95,6 +95,7 @@ for i, name in enumerate(T.get("fallen", {})):
         tilt = tilts[side]; out = -1 if side == 0 else 1
         ang = -out * math.radians(90 - tilt) / 2
         lie = (0, 0, math.sin(ang), math.cos(ang))
+        up = -out * math.radians(N("fallenFaceUpDeg")[side] if "fallenFaceUpDeg" in D["numbers"] else 0) / 2; lie = mul(lie, (0, math.sin(up), 0, math.cos(up)))  # take 7: first turned about its own long line, so that its face looks up
         ty = math.radians(s.get("turn_y_deg", 0) + (N("fallenTurnDeg")[side] if "fallenTurnDeg" in D["numbers"] else 0)) / 2
         q = mul((0, math.sin(ty), 0, math.cos(ty)), lie)
         for tier, rec in T["fallen"][name]["tiers"].items():

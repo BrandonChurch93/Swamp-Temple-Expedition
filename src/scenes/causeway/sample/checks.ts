@@ -777,6 +777,10 @@ export interface LyingLimits {
   /** How far the head's middle stands from its box's middle along the world's x and z, in metres (signed). */
   outXM: number;
   outZM: number;
+  /** How far the dressed head is turned about the upright beyond the layout's own turn of its thing, in degrees. */
+  turnDeg: number;
+  /** How far the head is first turned about its own long line, in degrees, signed as a turn about the file's upright (take 7: the face looks up). */
+  rollDeg: number;
   /** The top of the bed under the water and the water's top, in metres, from the layout. */
   bedTop: number;
   water: number;
@@ -866,7 +870,8 @@ export function posedAgainst(thing: BuiltModel, bytes: Uint8Array, skins: readon
  * What is wrong with a fallen head as a thing to draw against the layout's thing (the lead's note n2570 of Dec 4,
  * 2026, ASK 2: it may rise and tilt out of its box as a dressed shape while the walker's path stays clear):
  * nothing where it is a built model of the unit with the record's file; its pose turns and never scales; the
- * head lies over by the data's tilt (the file's own upright line is lifted from flat by that much and no more);
+ * head lies over by the data's tilt (the file's own upright line is lifted from flat by that much and no more)
+ * and is turned about the upright as the layout turns its thing and on by the data's turn;
  * the middle of its height stands over the middle of the layout's box, raised by the data's rise; the stone's
  * lowest point lies no lower than the bed's top and no higher than `underM` under the water (each within
  * `restM`: it stands on the bed or on the silt over it, never over the water), and the stone stands half out: its top over the water, its
@@ -883,6 +888,15 @@ export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutS
   if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the pose is no plain turn: it would scale the model.');
   const lift = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 1, 0])[1]))) * 180) / Math.PI;
   if (Math.abs(lift - limits.tiltDeg) > near) faults.push(`the head does not lie as the data has it: its own upright line is lifted ${lift.toFixed(3)} degrees from flat, the data's tilt is ${limits.tiltDeg}.`);
+  // the face's own line (the file's +z), seen from above: where the layout turns the thing, and on by the data's turn
+  // (take 7: the head is first turned about its own long line by the data's roll; the line of the file that the roll leaves looking neither up nor down is read here, and it must look so)
+  const roll = (limits.rollDeg * Math.PI) / 180;
+  const face = turnedAs(q, [-Math.sin(roll), 0, Math.cos(roll)]);
+  const up = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 0, 1])[1]))) * 180) / Math.PI;
+  if (Math.abs(face[1]) > 1e-6) faults.push(`the head's face is not turned up as the data has it: it looks ${up.toFixed(3)} degrees up, and the data's turn about its own long line is ${limits.rollDeg}.`);
+  const faces = (Math.atan2(face[0], face[2]) * 180) / Math.PI;
+  const asked = (solid.turn_y_deg ?? 0) + limits.turnDeg;
+  if (Math.abs(((faces - asked + 540) % 360) - 180) > 1e-4) faults.push(`the head is not turned as the data has it: its face's line stands ${faces.toFixed(3)} degrees about the upright, the layout's turn and the data's make ${asked}.`);
   const half = turnedAs(q, [0, limits.tallM / 2, 0]);
   const mid = [thing.pose.p[0] + half[0], thing.pose.p[1] + half[1], thing.pose.p[2] + half[2]];
   if (Math.abs(mid[0] - solid.centre[0] - limits.outXM) > near || Math.abs(mid[2] - solid.centre[2] - limits.outZM) > near || Math.abs(mid[1] - solid.centre[1] - limits.riseM) > near) {
