@@ -938,10 +938,10 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 2:01 AM MT, Dec 5 | `agent/walk` | Notes n2650, n2700: the side room as S11, then the flooded room | `1d597869` green; `091780c8` on `agent/walk-rooms` next, no four yet |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 2:01 AM MT, Dec 5 | `agent/tools` | Notes n2710 to n2810: batch 34 laid twice; next the pair `2c4b93e4` with `33f348cc` | `d1d44a10` green by its five: the lead's check, then main |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `3a640ac2` for 34; `7b587ed8` green; `bab24098` red by a closed browser |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `ca6a6fd4` green on `agent/scenes-near-logrun`, named to tools; `475e990d` under its four |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `b7b6a4c4` green; head `9e588165` under its four |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2740: the reach trial eased in; the disc's stone; the idol | `33f348cc` for the pair; head `8c15fe69` under its four |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `9cca33af` for 34's second laying; `d695d957` red by a crashed browser |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 2:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `d695d957` green on its second run, offered for a laying |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 2:01 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green, for batch 33; newest `184430ae`, ten reds, others' |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 2:01 AM MT, Dec 5 | `agent/look` | Quality team, notes n2700 to n2730: the words over the mist first; six rows; webs' sheet | `398c6a3e` green by its four; the landing's mist next |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 2:01 AM MT, Dec 5 | `agent/hero` | Quality team, brief n2800: carries on from `b6315f72`; fallen heads slid clear of the far faces; near's vines lines | started; its four on `b6315f72` owed |
@@ -2130,6 +2130,9 @@ none
 - Dec 5, 2026, 12:12 AM MT: `hero_builder` (12:02 AM MT): its plan for take 6, in no commit: turn the fallen heads to S04's camera; its helper scripts lie on its dead machine alone.
 - Dec 5, 2026, 12:12 AM MT: `scenes_far_builder` (12:03 AM MT): `b7b6a4c4` green by its four; new head `9e588165` under its four; weakest: the gate beside S05, its roots next; no ask; two pictures.
 - Dec 5, 2026, 12:12 AM MT: `walk_builder` (12:05 AM MT): pushes `agent/walk-rooms` `091780c8` next (side room take 4, flooded take 1; holds look and far); its four on `1d597869` green; none on the new head.
+- Dec 5, 2026, 12:19 AM MT: compaction, the two-hundred-and-sixty-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: two mails kept raw, four looks copied, scripts written, nothing sent; side UNKNOWN.
+- Dec 5, 2026, 12:19 AM MT: `creatures_builder` (12:06 AM MT): `d695d957` green by its four on the second run, offered: the escape's two drawn 0.02 m lower; no tick moves; no ask.
+- Dec 5, 2026, 12:19 AM MT: `scenes_near_builder` (12:08 AM MT): `ca6a6fd4` green on `agent/scenes-near-logrun`, named to tools; head `475e990d`, vines take 85, under its four; two readings asked; four pictures.
 
 ## From planning (Dec 1, 2026)
 
