@@ -1,8 +1,47 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2810
+# Report of look_builder: the rounds of the lead's notes n2480 to n2920
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 1:10:52 AM MT, Dec 5, 2026 (the clock): the round of the note n2920
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 3:04 AM MT, Dec 5 (n2920).
+
+### The head before this part
+
+- MEASURED: `4bbd5281c3599105144ec7957770c24e3121ee14`, its four alone, 12:26:15 to 12:57:21 AM MT: tsc 0; build 0; determinism PASS with the take hash 03a35478...dd81, the same as on `398c6a3e` (no take's sum moves); "Test Files  200 passed (200)"; "Tests  2182 passed | 1 expected fail | 2 skipped (2185)"; "Duration  1807.17s". `tests/hands/reading.test.mjs` alone on batch 34's 442cfb2b with the head's tree laid in: green, machete.take.past 4.701, the far cases 5.410 and 5.434. Named to tools_builder and walk_builder at 12:58 AM MT.
+- STATED by the lead (n2920, point 5): the raised landing row waits until the engine's `a1835840` is green and in a tree that tools_builder lays.
+
+### The far end of the hall of roots beside S07 (n2720, point 2)
+
+- MEASURED at `roots.test`, rough tier, on batch 34's tree, on the patch at 45 to 60 hundredths of the frame's width and 42 to 70 of its height, mean of 255 (S07 there: 99.8): as it stood 150.6. The webs' sheet's `clear01` 0.25 -> 0.6: 147.3; 0.8: 144.8; 0.999, the sheet all but gone: 141.5. So the pale flat middle is not the sheet, which holds 9 of 255 of it at most: it is the mist in the cones of the two holes in the roof.
+- MEASURED there: the far hole's tint [0.5, 0.55, 0.65]: 136.6; [0.3, 0.34, 0.42]: 129.7. The near hole's tint halved: 139.5. `inside.shaftMistTimes` 6 -> 2: 106.7, but it thins the sun's own beam too: not kept.
+- Laid: `inside.shaftTintByFire`, the near hole [1.7, 1.95, 2.8] -> [0.85, 0.98, 1.4]; a row for the hole above the webs, [0.3, 0.34, 0.42]; `surfaces.byName.spider-web.clear01` 0.25 -> 0.6. The patch: 112.1.
+- One case in `tests/world/inside.test.ts`. Broken copies, each fails (five): the near hole at its old tint; the far hole without a row, at the group's own light, warm; the sheet at its old cover.
+- Three largest gaps beside S07, as the pair shows them: S07's roof hole is itself a bright ragged opening with rays fanning down and threads that catch the light as fine gold lines, ours a dim even column; our patch of light on the floor is a wide white square where S07 has a small golden one; S07's roots at the left glow orange in thrown-back light, ours stand flat and darker.
+
+### The side room beside S11 (n2700, point 4)
+
+- MEASURED on a scratch tree never pushed (walk_builder's `agent/walk-rooms` 5a668652 with `4bbd5281` laid in; its real files of the cell), `sideroom.test`, rough tier, mean of 255 of the top third and the middle third (S11: 60.4 and 57.0): as it stood 54.1 and 58.4 with no beam, the room flat and warm. With the beam's rows at tint [2.0, 2.4, 3.4]: 67.1 and 63.1, a cold wash on the back wall and the skeleton, the room still flat and warm. With `inside.lanternTimes` 1.5 -> 0.15 beside it, a trial alone: 43.4 and 34.3, the room dark and the cold beam alone on the back wall and the skull. With `inside.bounce01` 0.12 -> 0.02: 55.4 and 51.2, still flat. So the carried light is what lights the cell flat and warm.
+- Laid: rows for the cell's opening in `inside.shaftAlongByFire` ([-0.301, -0.947, 0.129]: from the opening down to the skeleton at the back wall, read from `world/layout.json`), `inside.shaftFromMByFire` (1.5) and `inside.shaftTintByFire` ([3.0, 3.6, 5.1]). As laid: 72.5 and 65.5.
+- The same case in `tests/world/inside.test.ts`. Broken copies, each fails (four): the cell without a tint, with a warm one, without a direction, with the common far start.
+- NOT laid, a key to be named to the lead first: a share of the carried light by place (`inside.lanternTimesByArea.<id>`), since `inside.lanternTimes` is one number for every room. A trial at a third of it with the tint doubled: 60.8 and 47.5.
+- Three largest gaps beside S11: the room is not dark, the carried light fills it evenly where S11 has a dark cell with warm light on the near left wall and the journal alone; the stones are smooth tan blocks where S11 has dark grey-green mossed blocks and a rust-orange near wall; the beam has no visible shaft in the air and no soft edge on the wall as S11's has.
+
+### The heart's moss (n2680, point 4): a trial not kept
+
+- MEASURED by draws at `heart.test`, rough, beside S12: `moss01` 0.7 with `mossMaskTimes` 2 (as it stands); 0 with 3.2; 0.3 with 3.2. With the row's own share at 0 the trunk goes pale grey with no green; S12's trunk is dark and mossed as far up as the frame shows. By my eye the row as it stands is the nearest of the three: not changed.
+
+### Heard from other builders, open, not begun
+
+- walk_builder, 12:26 and 12:37 AM MT: the flooded room's water is drawn as a flat pale sheet with a white square of sun; the amber, the mirror and the light under the roof hole are the look's (`src/world/outside.ts` draws a sheet at another height as it stands).
+- hero_second_builder, 12:37 AM MT: the fallen heads at `causeway.test` stand in shade at 39 of 255 where S04 has 90, a pale warm grey; the light of the place is the look's.
+- walk_builder's branch carries two lines over my `src/world/config-paths.ts` ('units.flooded.build.models', 'units.sideroom.build.models'); n2750 names one line.
+
+### Slips
+
+- None new by number. After the memory cut at about 12:30 AM MT the brief was read again before any other step, but not whole (lines 1 to 62 and 1915 to the end; the file's length, named before). The rules block of n2920 was first saved by reference to the same block of n2810 and then in full, some minutes later. The last push before this part was at 12:22 AM MT: the four ran alone until 12:57 and no push was made beside it.
 
 ## Written anew at 12:22:00 AM MT, Dec 5, 2026 (the clock): the round of the note n2810
 
