@@ -2133,6 +2133,11 @@ none
 - Dec 5, 2026, 12:19 AM MT: compaction, the two-hundred-and-sixty-third. The check of the approved pictures passed, 26 of 26. After the summary stands one step: two mails kept raw, four looks copied, scripts written, nothing sent; side UNKNOWN.
 - Dec 5, 2026, 12:19 AM MT: `creatures_builder` (12:06 AM MT): `d695d957` green by its four on the second run, offered: the escape's two drawn 0.02 m lower; no tick moves; no ask.
 - Dec 5, 2026, 12:19 AM MT: `scenes_near_builder` (12:08 AM MT): `ca6a6fd4` green on `agent/scenes-near-logrun`, named to tools; head `475e990d`, vines take 85, under its four; two readings asked; four pictures.
+- Dec 5, 2026, 12:30 AM MT: compaction, the two-hundred-and-sixty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail kept raw, notes and a script written, nothing sent; side UNKNOWN.
+- Dec 5, 2026, 12:30 AM MT: `perform_builder` (12:17 AM MT): head `caaaba02`; ten reds, each another folder's; the take now 40,324 ticks; no ask; five pictures.
+- Dec 5, 2026, 12:30 AM MT: `hands_builder` (12:21 AM MT): `8c15fe69` red by one test alone, green with the engine's value; asks its place in the pair.
+- Dec 5, 2026, 12:30 AM MT: `walk_builder` (12:22, 12:24 AM MT): `1d597869` green; `95134840` on `agent/walk-rooms` next, no four; a slip named; three asks; two pictures.
+- Dec 5, 2026, 12:30 AM MT: `hero_second_builder` (12:25 AM MT): its machine silent since 12:21 AM MT under its own load; `f982721c` pushed, take 6, no four; one ask.
 
 ## From planning (Dec 1, 2026)
 
