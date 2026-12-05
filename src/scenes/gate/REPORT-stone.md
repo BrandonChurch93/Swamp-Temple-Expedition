@@ -187,6 +187,20 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The trunk and the ground: an even red-brown trunk and bare paving, where the picture has mossed grey bark, ferns and litter.
 - What I mend next: the hall's far end (take 41); then heavier roots of the tree at the altar's two ends.
 
+## The hall of roots: take 41, roots from the vault to the floor at the two sides before the webs (written 6:24 PM MT)
+
+- On the lead's note n2590, point 4b (the far end is still flat and pale where S07 is dark and deep), and my own first gap of take 40 (below 2.6 m the far end stood open).
+- What: two new made parts, `roots.roots-from-the-vault-to-the-floor-before-the-webs-left` (33 roots, 9,612 triangles; in the smaller set 3,540) and `-right` (29 roots, 7,435; 2,871). They hang from the vault and stand on the floor before the webs, each wholly off the way by half a body (MEASURED from the files: x -2.286 to -0.964 and x 0.949 to 2.315, y 0.0045 to 5.721, z -26.52 to -24.55), so the middle stays open for the walker. The other 49 files of each set are the same bytes (MEASURED). The set: 51 models, 396,272 triangles (smaller set 198,398). Rows 53, built 51. No key of the config is added.
+- Script: `pipeline/blender/roots/build.py` (`build_vault_roots`, now run once for each list of the shapes) with `pipeline/blender/roots/shapes.json` (`vaultRootsToFloor`), on `agent/scenes-far-bake` at 7892475e. Handed in by a script of mine under `out/work/`.
+- Locally: tsc 0; the hall's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 4 files, 72 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `roots.test` (the camera of S07), half size 1360x765, film tier, 416.78 s to draw beside a running four, sha256 86f6fb0b...9944 (MEASURED), beside the picture S07, unmarked: `out/work/mail/hall-of-roots-take41-7892475e-left-beside-S07-right.png` (a copy). The still reads: STAND-IN in part (167 built models, 165 stand-in pieces).
+- Seen: roots now stand from the vault to the floor at the far end's two sides, and the pale rectangle of the webs shows only in the middle, about a third as wide as in take 40. That middle is still a flat pale-grey sheet with pale blocks at its foot.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The middle of the far end is a flat pale sheet where the picture is dark and deep with a bright opening high up. The sheet is the webs (the creature's and the look's), the blocks behind are the stair down (the flooded room's files, n2570); the middle must stay open for the walker's way, so my roots cannot close it.
+  2. No shafts of light and no haze: the hall is evenly lit, pale walls and a pale floor, where the picture has dark mossed stone with warm shafts across it (the light and the surfaces are not my folders).
+  3. The roots are straight, alike and pale tan; the picture has darker roots that twist, cross and grip the wall, and one heavy mass at the near left as thick as a trunk.
+- What I mend next: the heart's wall (ripple-ring reliefs, below); in the hall, roots that cross and twist at the near left.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -196,3 +210,4 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - 58: after the memory cut of about 5:11 PM MT five calls stand before my reading of the notes, the brief and my memory file: the gate view's camera read by code from `world/layout.json`, a difference of two own pairs by code, and an own look at a trunk's file.
 - 59: after the memory cut of about 5:32 PM MT seven calls stand before my reading of the notes, the brief and my memory file: `crown.ts` and its test read, the views listed from the config, the logs of the four on 5bd1fb95 read, the four on 76ae4619 started, and the green mail of 5bd1fb95 written and sent.
 - 60: after the memory cut of about 5:53 PM MT three calls stand before my reading of the notes, the brief and my memory file: the mail on the escape's water to look_builder written and sent, `world/layout.json` and the escape's shapes read by code for the falling block, and the wait for the hall's still with its pair made.
+- 61: after the memory cut of about 6:17 PM MT five calls stand before my reading of the notes, the brief and my memory file: the layout's note on the heart's wall read by code, the wall's ring shapes written and baked, the bake's commit, and the hand-in script written.
