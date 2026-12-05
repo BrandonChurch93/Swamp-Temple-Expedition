@@ -1,6 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:15 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:50 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 6:50 AM MT, Dec 5: the four on `e84230bd` (the alligator's head, take 14): one red by time alone; the page beside S02; slip 104
+
+**The four, alone on `e84230bd`**, 6:14:03 to 6:45:01 AM MT, MEASURED: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0, "built in 3.08s"; `npm test` exit 1, "Test Files  1 failed | 197 passed (198)", "Tests  1 failed | 2145 passed | 1 expected fail | 2 skipped (2149)", "Duration  1794.50s"; `npm run determinism` exit 0, PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. The one red: `tests/tools/determinism.test.mjs`, "draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was": "Test timed out in 240000ms" (it ran 322,674 ms). A red by time alone (the lead's note n2450); the file is the tools'. Run once alone on the same head, 6:45:10 to 6:47:33 AM MT: 3 passed, that test in 115.3 s. No test of the creatures' folders was red. The head is NOT named green by this run: a second whole run alone began at 6:49:31 AM MT; its ends stand in the entry after this one.
+
+**The page beside its picture** (the judged view at the broken end, the state's own tick 479, film tier, drawn by `npm run still` from the page built of `e84230bd`; 1280 by 720, 95.8 s to draw): seen: the alligator passes close under the broken end, right of the middle, its plated back and its head over the water, the head partly behind a standing plank. Where it differs from S02: there the animal lies small and far out on open water, dark, with only the top of the head and a few points of the back over it; here it is near and large, pale in the haze, with much of its flank over the water. What I mend next: nothing of the place, which is the walk's and the kit's; of mine the brow as a low ridge and a darker eye.
+
+**Slip 104**: after a cut of my memory at about 6:16 AM MT I went on before the reread: the hour's mail's body written to a file, small reads (a scratch tree's head, two of my scripts, the config's keys and views, the head of the still tool), one new script under `out/work` (not run), the mail's text file renamed, looks at the four's status. No edit in the tree of `agent/creatures`, no bake, no run, no commit, push, mail or picture lay in it. Reread done at 6:19 AM MT; said to the lead in the mail of 6:19 AM MT with slip 103.
 
 ## 6:15 AM MT, Dec 5: the alligator's head, take 14, on the rig (the lead's note n2940, point 4); the four run; slip 103
 
