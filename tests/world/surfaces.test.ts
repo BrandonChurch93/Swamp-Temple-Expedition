@@ -1197,6 +1197,8 @@ describe('the daylight a room throws back, by the room', () => {
     expect(a.fragmentShader).not.toContain('LOOK_ROOMS');
     expect(a.fragmentShader).not.toContain('sfRoom');
     expect(Object.keys(a.uniforms).filter((k) => k.startsWith('uSfRoom'))).toEqual([]);
+    expect(plain.customProgramCacheKey()).not.toContain('rooms');
+    expect(placed.customProgramCacheKey()).toBe(`${plain.customProgramCacheKey()}-rooms${rooms.length}`);
     expect(plain.customProgramCacheKey()).not.toBe(placed.customProgramCacheKey());
     expect(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute').customProgramCacheKey()).toBe(plain.customProgramCacheKey());
     expect(compile(surfaceMaterial(names[0], look, { ...facts, rooms: [] }, 'attribute')).fragmentShader).toBe(a.fragmentShader);
