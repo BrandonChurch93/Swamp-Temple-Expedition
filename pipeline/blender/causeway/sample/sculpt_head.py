@@ -31,7 +31,7 @@ def args():
     p.add_argument("--record", default=None, help="where the table of the made model is written")
     p.add_argument("--floors", default=None, help="the table of the walk's floors and solids, written by the walk's own code: with it, and the numbers of the thinning in the data, what no eye sees is thinned at the heaviest tier")
     p.add_argument("--solid", default=None, help="another head of the sample head's kind in the layout, by its name there (the driver reads the names from world/layout.json by code): the model is that head's, its file named from that name, made from the data file given by --data (a variant written by variants.py)")
-    p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone is made upright in its file, at the size the head's data names (lyingSizeM), else its height the long side of the layout's box; with the roots of a standing head where the data has lyingRoots, else alone; the scene lays it on its side. No roots, no ferns, no working look (the footing is not worked out for a turned head)")
+    p.add_argument("--lying", action="store_true", help="a head of the sample head's kind that the layout has fallen (turned, its box longer than tall): the stone is made upright in its file, at the size the head's data names (lyingSizeM), else its height the long side of the layout's box; with the roots of a standing head where the data has lyingRoots, else alone; the scene lays it on its side. No ferns, no lean and no working look (the footing is not worked out for a turned head)")
     p.add_argument("--plinth", action="store_true", help="a plinth of the layout, named by --solid: courses of cut stone inside the layout's own box (plinth.py), the stone alone")
     p.add_argument("--stone", action="store_true", help="a stone floor or wall of the layout, named by --solid: slabs, courses and worn edges inside the layout's own box (stone.py), the stone alone")
     p.add_argument("--tier", default=None, help="a tier of the config's `tiers`: the model is made as light as the config has it for that tier; left out, the heaviest (the tier the config gives no count)")
@@ -147,10 +147,13 @@ def footing(repo, solid, body):
 def lying_footing(N, size):
     """What the roots of a fallen head are laid on beside its stone: nothing of the layout (the head lies broken off its
     plinth). The roots run down to the head's own foot, the break, and end there: a low sill of the foot's own plan stands
-    in for the plinth (its height the data's fallenRootSillM), and their reach is that plan."""
+    in for the plinth (its height the data's fallenRootSillM), and their reach is that plan grown on every side by the
+    data's fallenRootReachM: the stone stands wider than the plan at cheeks and ears, and a root that lies there is not
+    ended there."""
     W, H, D = size
     plan = (-W / 2, W / 2, -D / 2, D / 2)
-    return {"plinth": plan + (N("fallenRootSillM"),), "reach": plan, "walked": []}
+    out = N("fallenRootReachM")
+    return {"plinth": plan + (N("fallenRootSillM"),), "reach": (plan[0] - out, plan[1] + out, plan[2] - out, plan[3] + out), "walked": []}
 
 
 def stand_ins(N, foot):
