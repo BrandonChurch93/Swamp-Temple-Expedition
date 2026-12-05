@@ -835,6 +835,21 @@
           "src/scenes/heart/stone.ts"
         ]
       }
+    },
+    {
+      "id": "heart.roots-that-clasp-the-pier-at-the-near-right",
+      "name": "Roots that clasp the pier at the near right",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/heart/stone/roots-that-clasp-the-pier-at-the-near-right.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ]
+      }
     }
   ]
 }

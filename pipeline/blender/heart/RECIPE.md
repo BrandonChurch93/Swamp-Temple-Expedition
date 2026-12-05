@@ -133,3 +133,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - Shapes (`tree.roots`: 12 thick, 10 thin, `proud01` 1.5, `swayRad` 0.45, with the `take7Note`; `wallGrowth` with its `take2Note`) and one change of the script (`build_wall_growth`: a pad's own draws), on `agent/scenes-far-bake` at `e095a110`. Run as above.
 - `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 10,376 triangles (the smaller set 2,232). `moss-on-the-chamber-wall-and-roots-down-it.glb`: 29,418 triangles (the smaller set 10,632), 33 roots and 638 pads in both sets.
 - The roots round the idol, take 2 (`cutVines.kinds`, with the `take2Note`): `roots-round-the-idol.whole.glb` 2,232 triangles, `roots-round-the-idol.cut.glb` 2,552 triangles in 30 nodes.
+
+## Roots that clasp the pier at the near right, a first pass (Dec 4, 2026, 8:40 PM MT)
+
+- The shapes (`claspRoots` of `pipeline/blender/heart/stone-shapes.json`) with the hall's script (`pipeline/blender/roots/build.py`: `build_clasp_roots`), on `agent/scenes-far-bake` at `990da5a8`. Run as above.
+- One file, `roots-that-clasp-the-pier-at-the-near-right.glb`: 5,600 triangles (the smaller set 984). The page draws it as dressing; its row reads stand-in until the lead has looked.

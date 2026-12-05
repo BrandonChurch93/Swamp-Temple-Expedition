@@ -1203,6 +1203,16 @@
    "sha256": "972203205586143befcde365f33776e9ba2fca0446c92f460bd88a80e9179cd2"
   },
   {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "file": "roots-that-clasp-the-pier-at-the-near-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 984,
+   "bytes": 52808,
+   "sha256": "0bb959909c71e39b2d6aafcd62156d04db1e5430c1e8ebd6ca88734a6cb9afdf"
+  },
+  {
    "part": "heart.step-up-to-the-heart-1",
    "file": "step-up-to-the-heart-1.glb",
    "materials": [
@@ -1286,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 142116,
+ "triangles": 143100,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1343,6 +1353,25 @@
     5.2399,
     2.3247,
     -43.6972
+   ]
+  },
+  {
+   "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+   "name": "Roots that clasp the pier at the near right",
+   "at": "Pier with roots, near right",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    2.315,
+    -1.0257,
+    -48.8435
+   ],
+   "max": [
+    4.6581,
+    2.2838,
+    -46.4869
    ]
   }
  ],
@@ -1479,6 +1508,12 @@
    "roots": 33,
    "pads": 638,
    "longestM": 3.76
+  },
+  "claspRoots": {
+   "Pier with roots, near right": {
+    "roots": 7,
+    "longestM": 4.35
+   }
   },
   "cutVines": {
    "strands": 15,
