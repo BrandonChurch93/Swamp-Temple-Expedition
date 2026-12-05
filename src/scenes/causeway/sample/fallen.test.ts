@@ -152,7 +152,7 @@ describe('the fallen heads of the causeway: their places', () => {
         expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 1] } }), /does not lie/), `${name} ${t}`).toBe(true);
         expect(has(faults({ ...thing, pose: { p, q: [thing.pose.q[0] * 2, thing.pose.q[1] * 2, thing.pose.q[2] * 2, thing.pose.q[3] * 2] } }), /would scale/), `${name} ${t}`).toBe(true);
         for (const other of names.filter((n) => n !== name)) expect(faults(thing, solidOf(area, other)).length, `${name} in the box of ${other}`).toBeGreaterThan(0);
-        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot, and the face looks level
+        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot, and the face looks flat
         const crown = turnedBy(thing.pose.q, [0, solid.size![0], 0]);
         expect(Math.abs(p[0] + crown[0] - way), `${name} ${t}`).toBeGreaterThan(Math.abs(p[0] - way));
         expect(Math.abs(turnedBy(thing.pose.q, [0, 0, 1])[1]), `${name} ${t}`).toBeLessThan(1e-9);
