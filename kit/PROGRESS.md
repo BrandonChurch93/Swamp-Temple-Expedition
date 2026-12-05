@@ -893,7 +893,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 483 MB free (MEASURED Dec 4, 11:46 PM MT), under `work.freeDiskGb`; the lead's to cure.
+- Disk: 746 MB free (MEASURED Dec 4, 11:59 PM MT), under `work.freeDiskGb`; the lead's to cure.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2117,6 +2117,11 @@ none
 - Dec 4, 2026, 11:47 PM MT: compaction, the two-hundred-and-sixtieth. The check of the approved pictures passed, 26 of 26. After the summary stand three steps: a note sent and logged, the status made anew, then delivered; side UNKNOWN.
 - Dec 4, 2026, 11:47 PM MT: `hero_builder` (11:43 PM MT): three more tries failed, its machine answers no command since 11:16 PM; it stopped, nothing changed; `5043590d` green, `b6315f72` pushed, its four UNKNOWN.
 - Dec 4, 2026, 11:47 PM MT: The status of 11:40 PM MT delivered to Brandon as its turn's last message, with the 24 pictures; asked in it: one status an hour?
+- Dec 4, 2026, 11:59 PM MT: compaction, the two-hundred-and-sixty-first. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: a reading printed, then looks copied and two notes written, unsent; side UNKNOWN.
+- Dec 4, 2026, 11:59 PM MT: `engine_builder` (11:50 PM MT): `2c4b93e4` red by two tests of the hands only, its own green; named to tools; a sight trial on `agent/core-reach`; one ask.
+- Dec 4, 2026, 11:59 PM MT: `hands_builder` (11:51 PM MT): head `8c15fe69` under its four to about 12:19 AM; the take holds; 339 MB free there; no ask; four pictures wait.
+- Dec 4, 2026, 11:59 PM MT: `look_builder` (11:55 PM MT): `398c6a3e` green by its four, named to tools and walk; next the landing's mist; one ask.
+- Dec 4, 2026, 11:59 PM MT: Room made: three scratch builds of the lead's checks under `out/work/` and doubled loose git objects removed; 288 MB freed, 746 MB free.
 
 ## From planning (Dec 1, 2026)
 
