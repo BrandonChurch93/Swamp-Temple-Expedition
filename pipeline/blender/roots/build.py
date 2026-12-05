@@ -1142,7 +1142,14 @@ def build_tree(T, seed_of='tree'):
             bark = (0.5 + 0.5 * math.cos(T['barkRibs'] * a + T['barkWander'] * noise.noise(Vector((seed + 7.7, y / T['barkScaleM'], math.sin(a) * 3))))) ** T.get('barkPower', 1.0) if T.get('barkRibs') else 0.0   # 1 in a furrow of the bark, 0 on a plate
             if T.get('barkRibs') and not TIER.get('treeNoBark'): r *= 1 - T['barkCut01'] * bark   # the bark's own furrows, finer, between the ribs
             p = (cx + math.cos(a) * r, y, cz + math.sin(a) * r); up = y - f_lo[1]
-            moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM'])))) + T.get('mossInFurrow01', 0.0) * cut))   # green low on the trunk, in patches, and in the furrows between the ribs
+            if 'mossFullToM' in T:                                                                             # the moss as a cover that is whole low on the tree, broken into patches up the trunk and gone higher up
+                env = 1.0 if up <= T['mossFullToM'] else max(0.0, 1 - (up - T['mossFullToM']) / (T['mossGoneByM'] - T['mossFullToM']))
+                patch = 0.5 + 0.5 * (0.6 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM']))) + 0.4 * noise.noise(Vector((p[0] / T['mossFineScaleM'] + 11.3, y / T['mossFineScaleM'], p[2] / T['mossFineScaleM']))))
+                patch = smooth(max(0.0, min(1.0, (patch - T['mossPatchFrom01']) / (T['mossPatchTo01'] - T['mossPatchFrom01']))))   # 1 in a patch, 0 between two
+                holes = T['mossHoles01'] * max(0.0, min(1.0, (up - (f_hi[1] - f_lo[1])) / T['mossHolesOverM']))   # no bare place on the flare; from its top on the cover breaks
+                moss = max(0.0, min(1.0, env * (1 - holes * (1 - patch)) + T['mossHigh01'] * max(0.0, 1 - up / T['mossOverM']) * patch * (1 - env) + T.get('mossInFurrow01', 0.0) * cut * env))
+            else:
+                moss = max(0.0, min(1.0, T['mossLow01'] * max(0.0, 1 - up / T['mossOverM']) + T['moss01'] * (0.5 + 0.5 * noise.noise(Vector((p[0] / T['mossScaleM'], y / T['mossScaleM'] + 27.4, p[2] / T['mossScaleM'])))) + T.get('mossInFurrow01', 0.0) * cut))   # green low on the trunk, in patches, and in the furrows between the ribs
             shut = max(0.0, min(1.0, T.get('shutInFurrow01', 0.0) * cut + T.get('shutInBark01', 0.0) * (0.0 if TIER.get('treeNoBark') else bark)))                               # the look's third mask: the skin lies less open in a furrow
             V.append(p); UV.append((T['tilesRound'] * k / sides, up / T['tileM'])); C.append((moss, max(0.0, min(1.0, T['wetLow01'] * (1 - up / T['wetOverM']))), OPEN[2] * (1 - shut)))
         return V, UV, C
