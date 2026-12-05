@@ -21,9 +21,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1563,
-   "bytes": 95404,
-   "sha256": "614a2d115b58704b77706dec760a02d0296e205ed455e8b3dd2a0689042d75c6"
+   "triangles": 3228,
+   "bytes": 196116,
+   "sha256": "3aaadd4466ae4682c88bad1beeae52ae9be9439b6460e79e86fccacc53c36fe9"
   },
   {
    "part": "sideroom.cell-floor",
@@ -61,9 +61,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1320,
-   "bytes": 81372,
-   "sha256": "736bc4b9cc641a113e752a14d9be489e638c1d2f3ce90ba22499270142e29c85"
+   "triangles": 2913,
+   "bytes": 176112,
+   "sha256": "c62ee59342ec8ae9512cc5ba5696e67bbae80fd9770b8896be7edf4a04e79dd0"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -71,9 +71,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1223,
-   "bytes": 74912,
-   "sha256": "9f41e68ac201bd5e482cc063f3814d57b92caf2b29ce3f0d36ee9c1ba332648a"
+   "triangles": 2817,
+   "bytes": 170720,
+   "sha256": "f987587ee7910597a7bd16f88aa682ee1e9faf8319aca7e9a4d1a0d4f17d4c41"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -232,13 +232,13 @@
    "part": "sideroom.bedroll",
    "file": "bedroll.glb",
    "materials": [
-    "khaki-canvas"
+    "khaki-cloth"
    ],
    "triangles": 252,
-   "bytes": 11476,
-   "sha256": "6107b0ec81794b7f6f000913fccf17a5e61d37dffb8ce110b17ff0c86b7e09e9",
+   "bytes": 11472,
+   "sha256": "a0f3f1ffcf12cfee8e619a00832c53b67c66246c45e00cd7ec60f183833548a8",
    "waitsFor": [
-    "khaki-canvas"
+    "khaki-cloth"
    ]
   },
   {
@@ -246,23 +246,38 @@
    "file": "journal-on-the-raised-slab.glb",
    "materials": [
     "journal-leather",
-    "stained-paper"
+    "journal-paper"
    ],
    "triangles": 94,
-   "bytes": 11604,
-   "sha256": "7016a724c396d61177c54df7b53f9cf887a8c8cc2c0d66caa84f01997f5eb3de",
+   "bytes": 11616,
+   "sha256": "41a82fd48d360ad541fad615a78b581a9f82feef3324c5ec0635546abaefa749",
    "waitsFor": [
     "journal-leather",
-    "stained-paper"
+    "journal-paper"
+   ]
+  },
+  {
+   "part": "sideroom.skeleton-sitting-against-the-back-wall",
+   "file": "skeleton-sitting-against-the-back-wall.glb",
+   "materials": [
+    "bone",
+    "khaki-cloth"
+   ],
+   "triangles": 864,
+   "bytes": 55808,
+   "sha256": "f1e90b6fef64d1ed8788d63dcf43901cb48b5f1450e0e709722d3cc927e069cf",
+   "waitsFor": [
+    "bone",
+    "khaki-cloth"
    ]
   }
  ],
  "maps": {},
- "triangles": 12653,
+ "triangles": 17505,
  "dressing": [],
  "stone": {
   "solids": 19,
-  "blocks": 150,
+  "blocks": 221,
   "leftOpen": [
    "Opening in the cell roof"
   ],
@@ -281,7 +296,7 @@
    "journal": {
     "acrossM": 0.43,
     "tallM": 0.33,
-    "spineAlong": "z",
+    "spineAlong": "x",
     "turnDeg": 0
    },
    "bedroll": {
@@ -289,6 +304,10 @@
      14,
      9
     ]
+   },
+   "skeleton": {
+    "joints": 17,
+    "sides": 5
    }
   }
  }

@@ -107,3 +107,10 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - 22 files, one for each thing: the full set 17,713 triangles and 1,032,168 bytes, the smaller set 12,653 triangles and 797,680 bytes.
 - Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`. Their surfaces (`khaki-canvas`, `stained-paper`, `journal-leather`) are no names of `config/look.json` yet.
 - Later the same evening (bake `b7ae33f2`): the look's own names, as `look_builder` gave them at 10:01 PM MT: `bone`, `khaki-cloth`, `journal-paper`, `journal-leather`, `candle-wax`. The held files wear them: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`. The 44 handed-in files keep their bytes.
+
+## Take 3 (Dec 4, 2026, 10:59 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `d5e540db`; the same command as take 1.
+- What changed: one row more in `shapes.json` (`stone.faces`, `^Cell (back wall|wall,)`): the cell's three walls in courses of 0.24 to 0.3 m and blocks of 0.35 to 0.65 m. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high. The passage's walls keep the inventory's larger blocks.
+- 22 files: three made anew (`cell-back-wall.glb`, `cell-wall-left-of-the-camera.glb`, `cell-wall-right-of-the-camera.glb`), the other 19 the same bytes in both sets (MEASURED). The full set 22,331 triangles and 1,312,944 bytes, the smaller set 17,505 triangles and 1,088,940 bytes.
+- Held, not handed in: `bedroll.glb`, `journal-on-the-raised-slab.glb`, `skeleton-sitting-against-the-back-wall.glb`, as before.
