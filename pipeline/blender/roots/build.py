@@ -116,7 +116,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
             disc = soft(G['discM'] - math.hypot(u - G['discUpM'], v))
             moon = min(soft(G['moonM'] - math.hypot(u - G['moonUpM'], v)), 1.0 - soft(G['moonM'] * G['moonInner01'] - math.hypot(u - G['moonUpM'] - G['moonBiteUpM'], v)))
             return field * (1.0 - max(disc, moon))
-        return 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
+        wave = 0.5 - 0.5 * math.cos(2 * math.pi * rho / carve['pitchM']) if rho < carve['rings'] * carve['pitchM'] else 0.0
+        if not carve.get('groove01'): return wave
+        lo, hi = carve['groove01']; return max(0.0, min(1.0, (wave - lo) / (hi - lo)))   # flat bands with a narrow groove between: the wave is cut off under `lo` and over `hi`
     def masks(q, w, a, sgn):
         b, d = (a + 1) % 3, (a + 2) % 3; joint = (a, sgn) not in seen
         e = max((abs(q[b]) - (h[b] - r)) / r, (abs(q[d]) - (h[d] - r)) / r) if r > 1e-9 else -1.0     # under 0 on the face, 0 where the worn edge begins, 1 at the joint

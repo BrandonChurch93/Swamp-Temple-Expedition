@@ -700,7 +700,8 @@
       "deepM": 0.045,
       "cellM": 0.024,
       "moss01": 0.6,
-      "note": "Take 2 of the fallen slab's rings (the lead's note n2690 of Dec 4, 2026, 9:38 PM MT, point 3: built where the layout has it, carved with ripple rings as S12 has them): five rings 0.095 m apart and 0.045 m deep, as deep as the chamber wall's (0.085 m apart and 0.025 m deep before, which hardly read). The build's starting numbers, written Dec 4, 2026, 10:35 PM MT."
+      "groove01": [0.45, 0.85],
+      "note": "Take 2 of the fallen slab's rings (the lead's note n2690 of Dec 4, 2026, 9:38 PM MT, point 3: built where the layout has it, carved with ripple rings as S12 has them): five rings 0.095 m apart and 0.045 m deep, as deep as the chamber wall's (0.085 m apart and 0.025 m deep before, which hardly read). The build's starting numbers, written Dec 4, 2026, 10:35 PM MT. Take 3 (Dec 4, 2026, 10:49 PM MT, after the file seen alone beside S12 by the builder: soft ridges where S12 has flat bands with dark grooves, and saw-teeth along the rings): groove01: the ring's wave is cut off under its first number and over its second, so that flat bands stand with a narrow groove between. The cell of the carved face stays the tier's (ringCellM), so the saw-teeth are not mended by this take."
      },
      "edgeM": [
       0.03,
