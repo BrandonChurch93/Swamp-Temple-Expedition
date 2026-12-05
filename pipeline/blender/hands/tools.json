@@ -1463,7 +1463,7 @@
   }
  },
  "idol": {
-  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees). A third form on Dec 4, 2026 (the lead's note n2620, point 7; the gaps named beside the picture): the back a higher hump that stands over the head, the head lower and further forward so that its jaw lies on the forearms, the forearms across under it, the knee drawn up under the elbow, the shin folded back tight under a thicker thigh, the foot shorter. The same day, after its first view: the thigh and the shin run into one another at the knee, so that no end of a limb shows there. A fourth form the same day (the lead's note n2700, point 4; the gaps named beside the picture): planes in the place of pipes (the body, the head and the limbs squarer in their sections), the head flat on top with an ear standing on each side of its crown in the place of the one knob, the body narrower, the feet blocks. A fifth form the same night (the gaps named beside the picture in the mail of 10:47 PM MT): the head lower and hung forward, its crown leaning back onto the shoulders, its chin on the forearms; the ears low lumps at the crown's corners in the place of pegs. A sixth form the same night (the gaps named beside the picture in the mail of 11:19 PM MT): the figure less deep, so that it stands higher than it is deep; the head shorter and higher, at the figure's top, its chin on the forearms; the back one curve that leans to the head and ends under its crown; the upper arm one long slope from the shoulder to the elbow on the knee; the knee drawn up, the shin standing. The same night, after its first view: the two ears sunk into the crown so that they stand as low lumps at its corners and not as pads on it, and the arm broader, begun inside the shoulder so that no end of it shows behind the head. After its second view: the head narrower than the shoulders and rounder in its section, the shin slanted back from the knee to a foot tucked under the seat, the thigh thicker so that it runs into the body. A seventh form on Dec 5, 2026 (the lead's note n2810, point 1: the weakest look of the hands' folder; the gaps named beside the picture in the mail of 11:51 PM MT, Dec 4): one mass in the place of blocks with seams: the body broader so that the legs lie inside its outline, the thigh and the shin of one thickness so that no ledge stands at the knee, the shin run into a thicker foot, each arm ended inside the other past the middle line so that no end shows where the hands meet, and the head's underside broad and flat so that its lower edge reads as a jaw line. After its first view: the two wrists cross at a clear slant (lying nearly along one another they showed as broken facets). After its second view: the arm's depth is counted upward, since its forearm runs across.",
+  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees). A third form on Dec 4, 2026 (the lead's note n2620, point 7; the gaps named beside the picture): the back a higher hump that stands over the head, the head lower and further forward so that its jaw lies on the forearms, the forearms across under it, the knee drawn up under the elbow, the shin folded back tight under a thicker thigh, the foot shorter. The same day, after its first view: the thigh and the shin run into one another at the knee, so that no end of a limb shows there. A fourth form the same day (the lead's note n2700, point 4; the gaps named beside the picture): planes in the place of pipes (the body, the head and the limbs squarer in their sections), the head flat on top with an ear standing on each side of its crown in the place of the one knob, the body narrower, the feet blocks. A fifth form the same night (the gaps named beside the picture in the mail of 10:47 PM MT): the head lower and hung forward, its crown leaning back onto the shoulders, its chin on the forearms; the ears low lumps at the crown's corners in the place of pegs. A sixth form the same night (the gaps named beside the picture in the mail of 11:19 PM MT): the figure less deep, so that it stands higher than it is deep; the head shorter and higher, at the figure's top, its chin on the forearms; the back one curve that leans to the head and ends under its crown; the upper arm one long slope from the shoulder to the elbow on the knee; the knee drawn up, the shin standing. The same night, after its first view: the two ears sunk into the crown so that they stand as low lumps at its corners and not as pads on it, and the arm broader, begun inside the shoulder so that no end of it shows behind the head. After its second view: the head narrower than the shoulders and rounder in its section, the shin slanted back from the knee to a foot tucked under the seat, the thigh thicker so that it runs into the body. A seventh form on Dec 5, 2026 (the lead's note n2810, point 1: the weakest look of the hands' folder; the gaps named beside the picture in the mail of 11:51 PM MT, Dec 4): one mass in the place of blocks with seams: the body broader so that the legs lie inside its outline, the thigh and the shin of one thickness so that no ledge stands at the knee, the shin run into a thicker foot, each arm ended inside the other past the middle line so that no end shows where the hands meet, and the head's underside broad and flat so that its lower edge reads as a jaw line. After its first view: the two wrists cross at a clear slant (lying nearly along one another they showed as broken facets). After its second view: the arm's depth is counted upward, since its forearm runs across. After its third view: the head stands further forward, out over the knees, and the limbs are squarer in their sections, so that they show cut planes with edges and not round rolls.",
   "around": 40,
   "body": {
    "square": 2.7,
@@ -1532,50 +1532,50 @@
      0.26,
      0.24,
      0.28,
-     -0.5
+     -0.58
     ],
     [
      0.31,
      0.29,
      0.32,
-     -0.48
+     -0.56
     ],
     [
      0.46,
      0.31,
      0.34,
-     -0.45
+     -0.53
     ],
     [
      0.62,
      0.32,
      0.35,
-     -0.42
+     -0.5
     ],
     [
      0.78,
      0.3,
      0.33,
-     -0.38
+     -0.46
     ],
     [
      0.9,
      0.25,
      0.27,
-     -0.35
+     -0.43
     ],
     [
      0.95,
      0.18,
      0.2,
-     -0.34
+     -0.42
     ]
    ],
    "note": "as the body's, from the jaw up: the head is bowed forward over the knees."
   },
   "cap": {
    "at": [
-    -0.34,
+    -0.42,
     0.9
    ],
    "radius01": 0.11,
@@ -1585,7 +1585,7 @@
   },
   "ear": {
    "at": [
-    -0.42,
+    -0.5,
     0.62
    ],
    "radii01": [
@@ -1634,7 +1634,7 @@
    "wide01": 0.15,
    "deep01": 0.15,
    "sides": 14,
-   "square": 3.4,
+   "square": 4.4,
    "smooth": 2,
    "note": "one arm, from the shoulder down to the hand on the knees, [across, back, high]; the other is its mirror. Its last point lies past the middle line, well back and low, under the other arm: the two wrists cross at the middle at a clear slant, and no end shows. up: z, as the foot's: where the forearm runs across the figure, a depth counted across would lie along its way and its sections would turn over one another (that showed as a cuff, then as broken facets).",
    "up": "z"
@@ -1665,7 +1665,7 @@
    "wide01": 0.2,
    "deep01": 0.2,
    "sides": 14,
-   "square": 3.4,
+   "square": 4.4,
    "smooth": 2,
    "note": "from the hip forward and up to the knee, and on a little way down the shin, so that its end lies inside the shin and no end shows at the knee."
   },
@@ -1695,7 +1695,7 @@
    "wide01": 0.2,
    "deep01": 0.2,
    "sides": 14,
-   "square": 3.4,
+   "square": 4.4,
    "smooth": 2,
    "note": "from inside the thigh above the knee, round the knee, down and back to the ankle: the leg is folded under the figure. As thick as the thigh nearly, so that the thigh's end lies inside it."
   },
