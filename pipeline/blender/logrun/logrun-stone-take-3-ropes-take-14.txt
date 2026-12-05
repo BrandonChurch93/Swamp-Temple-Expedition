@@ -1,0 +1,13 @@
+Log run: stone take 3 and ropes take 14. Written 13:51 MT, Dec 5, 2026 (clock).
+Run 1:36 PM MT from commit d70d69520e85d7369afc632a849a150ba1a27f01 of this branch (stone.py, logs.py); laid on
+agent/scenes-near-logrun as 4b9118ad (pushed 1:50 PM MT; the four start after this note).
+MEASURED: left wall 34,661 triangles, 1,451,644 bytes; right wall 33,857 triangles, 1,430,128 bytes; the three
+ropes files keep their bytes, their colours are new. The unit: 14 files, 119,831 triangles, 6,319,152 bytes.
+The look (film tier, the unit's test view) beside S06 lies in ../boardwalk/looks/ as
+logrun-test-S06-and-stone-3-ropes-14-film.jpg, unmarked.
+Seen: the ropes read dark and wet instead of pale; the rings in the right wall show faintly.
+Differs from S06 (STATED by eye): the walls are plain dark slabs with no moss and no worn edges that read; no
+light falls from the roof and no roots hang in it; the floor is dry and bare; at the far end a flat brown
+sheet hangs whose source is UNKNOWN.
+Mend next: find by code what draws the far end's brown sheet; light and hanging roots at the roof's opening;
+green in the joints that the surface shows.
