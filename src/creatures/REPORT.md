@@ -1,8 +1,29 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:49 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:55 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 4:55 PM MT, Dec 5: the limit mail is sent; the spider's trial 7 is laid on the rig as a head of its own (the four have not run on this commit)
+
+The four have not run on this head. They begin on it now, alone; their ends follow in the next entry.
+
+The limit mail (the lead's note n3043) went at 4:51 PM MT, low, with its file and four looks: the stepped-down pose of the rear from the scratch camera set back, trial 7 on that pose from the scratch camera set back and from the walker's eyes, each beside S08, and the alligator's head at the pass from a scratch camera, beside T-F. It names three asks, each with my recommendation: A, the stepped-down pose onto the rig (it moves the performer's whole take, so it stays in scratch until the lead's word); B, the body of trial 7 onto the rig; C, a trial of longer legs.
+
+Ask B, taken by the lead's notes n3010 (point 4a) and n3030 (point B): commit `daa399a3` lays the spider's body of the bake branch at `e73d0209` on the rig's own pose. What changed: heavier jaws, a fore body narrower than the hind body, thicker legs whose shin and foot's part taper to the foot, more and longer long hairs on the legs, darker tones of the skin, of the legs and of the hairs' roots. The bones, the joints, the leg lengths and the pose stand as they stood.
+
+MEASURED:
+- `public/models/spider/spider.glb`: 8,998,516 bytes where it was 9,323,736; 115,755 points, 93,077 triangles, 27,455 hairs.
+- `public/models/spider/spider.rough.glb`: 2,712,832 bytes where it was 2,795,620; 36,759 points, 33,830 triangles, 7,706 hairs.
+- Near tests on the laid tree: `tests/creatures/spider-model.test.ts`, `spider-skin.test.ts`, `spider-table.test.ts`, `spider.test.ts` and `world.test.ts`: 5 files, 50 tests passed, 33.52 s. `tests/world/surfaces.test.ts`: 21 passed.
+
+STATED, not yet measured: the commit changes the drawing alone, so the performer's whole take should stand at 38,788 ticks with its sum `ce21cbc7...`. The four measure it.
+
+Beside S08, the three largest gaps of the built spider, by my own eye: it stands squat, on short straight legs, where the picture's rears high on long bent legs; the fore body shows no eyes and little shape of its own; the hall behind it is evenly pale where the picture's is dark with one warm light (the last is the look's).
+
+Nothing here is called approved or finished. If the four are red, the head is not offered and the next entry names the test.
+
+Slip 122, logged: after a cut of my memory at about 4:51 PM MT I went on before the reread. I trimmed the mail's body, filled and sent the limit mail, wrote one line of my state, set the scratch tree back, read two older commits, and laid trial 7's seven files in this tree, uncommitted. No commit, push or picture was in it. The reread was done at 4:54 PM MT. The limit mail had gone by then, so this slip stands here and in my next mail to the lead.
 
 ## 4:49 PM MT, Dec 5: the spider's trial 7 packed and on the rig's own pose; the limit mail is made ready (the four have not run on this commit)
 
