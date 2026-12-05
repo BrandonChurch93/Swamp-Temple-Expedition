@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:14 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:14 PM MT, Dec 5: heartbeat (the four have not run on this commit)
+
+This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
+
+A correction of the entry before this one: it says the reread was done at 4:00 PM MT; by the clock it ended at 3:59 PM MT.
+
+The scratch four on the stepped-down pose (55 degrees, 0.34 m) still runs alone in the scratch tree (since 3:55 PM MT): tsc 0, build 0, the tests under way. In its log so far the test of `src/perform/whole.test.ts` prints, for each of the four strikes (ticks 21,329, 21,530, 21,812 and 22,060), the spider's body in the frame at 30 of 30 ticks and its eyes at 30 of 30. Nothing runs beside it.
+
+Drafted meanwhile, as text alone: the next trial on the bake branch (the legs thicker, the fore body narrower than the hind body, more long hairs on the legs), to be laid in the scratch tree and shown beside S08 once the four has ended.
 ## 3:59 PM MT, Dec 5: heartbeat; slip 120; where the reared spider stands by measure (the four have not run on this commit)
 
 This entry is text on top of `1cc681d3`, green by my four; the commit that holds it holds main `4759d893`. The four have not run on it.
