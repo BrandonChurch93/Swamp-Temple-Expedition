@@ -34,10 +34,14 @@ export function modelFile(world: World): string {
  * fewer samples than its fullest one, the one thinner file, whose path is the body's own with the name of the
  * lightest tier before its ending. The fullest tier is not named, so it draws the body's own file. The config holds
  * no key for the thinner file's path (the lead's note n2900, point 5: the spider's own file for that tier), so the
- * path is made of what the config does hold; ./body.json holds the file's bytes under `thin`.
+ * path is made of what the config does hold; ./body.json holds the file's bytes under `thin`. The page carries a
+ * cut of the config (../config-paths.ts names the tiers for it); a config without its tiers names no thinner file,
+ * and every tier then draws the body's own file.
  */
 export function lighterFiles(world: World): Record<string, string> {
-  const tiers = Object.entries(world.sources.config.tiers as unknown as Record<string, unknown>)
+  const named = (world.sources.config as unknown as { tiers?: unknown }).tiers;
+  if (typeof named !== 'object' || named === null) return {};
+  const tiers = Object.entries(named as Record<string, unknown>)
     .flatMap(([name, tier]) => (typeof tier === 'object' && tier !== null && typeof (tier as { samples?: unknown }).samples === 'number' ? [{ name, samples: (tier as { samples: number }).samples }] : []))
     .sort((a, b) => a.samples - b.samples);
   const fullest = tiers.length === 0 ? 0 : tiers[tiers.length - 1].samples;

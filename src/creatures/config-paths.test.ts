@@ -13,6 +13,7 @@ import { configPaths } from './config-paths.ts';
 import { systems } from './systems.ts';
 import { ALLIGATOR, alligatorNumbers } from './alligator/rig.ts';
 import { SPIDER, spiderNumbers } from './spider/rig.ts';
+import { lighterFiles } from './spider/draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const sources = readWalkSources(ROOT);
@@ -22,10 +23,10 @@ const NOTE = 'Note';
 const builds = (id: string): Record<string, unknown> => (whole.creatures[id] as unknown as { build: Record<string, unknown> }).build;
 const numbersOf = (id: string): string[] => Object.keys(builds(id)).filter((key) => !key.endsWith(NOTE) && key !== 'note');
 
-/** All that the creatures read of a config, as bytes: the numbers of both. */
+/** All that the creatures read of a config, as bytes: the numbers of both, and the files the spider hands by tier. */
 function made(config: WalkConfig): string {
   const world = makeWorld({ ...sources, config }, systems);
-  return JSON.stringify({ spider: spiderNumbers(world), alligator: alligatorNumbers(world) });
+  return JSON.stringify({ spider: spiderNumbers(world), alligator: alligatorNumbers(world), files: lighterFiles(world) });
 }
 
 const cut = (paths: readonly string[]): WalkConfig => cutToPaths(whole, [...new Set([...walkPaths, ...paths])]) as unknown as WalkConfig;
@@ -58,6 +59,21 @@ describe('the keys of the config the creatures read', () => {
 
   it('the creatures read the same from the config cut down to the lists as from the whole config', () => {
     expect(made(cut(configPaths))).toBe(made(whole));
+  });
+
+  it('the spider hands its thinner file from the page\'s cut of the config as from the whole, and a cut without the tiers stops no drawing: it names no thinner file', () => {
+    const worldOf = (config: WalkConfig) => makeWorld({ ...sources, config }, systems);
+    const files = lighterFiles(worldOf(whole));
+    expect(Object.keys(files).length).toBeGreaterThan(0);
+    expect(lighterFiles(worldOf(cut(configPaths)))).toEqual(files);
+    // Broken: the list as it stood, without the tiers. The page then stopped at the read; now it draws the whole file at every tier.
+    const ofTiers = configPaths.filter((path) => (cutToPaths(whole, [path]) as unknown as { tiers?: unknown }).tiers !== undefined);
+    expect(ofTiers.length).toBe(1);
+    const without = cut(configPaths.filter((path) => !ofTiers.includes(path)));
+    expect((without as unknown as { tiers?: unknown }).tiers).toBeUndefined();
+    expect(() => lighterFiles(worldOf(without))).not.toThrow();
+    expect(lighterFiles(worldOf(without))).toEqual({});
+    expect(lighterFiles(worldOf(without))).not.toEqual(files);
   });
 
   it('a list that lacks one of its paths does not: each path of the creatures\' own is read', () => {
