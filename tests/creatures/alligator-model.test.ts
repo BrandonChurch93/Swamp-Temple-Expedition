@@ -38,6 +38,8 @@ const file = unpack(bytes);
 const JOINT_M = 5e-4;
 /** How much of the body may lie over the water afloat, as a share of its points, and how far behind the nose the head ends, as a share of the length: the test's own. */
 const DRY_MOST_01 = 0.05;
+/** How much of the body may lie over the water at its rest in the escape, as a share of its points: the test's own. */
+const ESCAPE_DRY_MOST_01 = 0.15;
 const HEAD_01 = 0.3;
 /** How far from 1 the ways of two bones may lie that lie along each other, as the product of their two ways: the test's own. */
 const ALONG_01 = 1e-6;
@@ -205,6 +207,44 @@ describe('the rig on the file\'s skeleton', () => {
     // Broken: the file's plain rest for the rest pose afloat: the back lies dry.
     const flat = dry({ ...body, jointsUpM: body.jointsUpM.map(() => 0) });
     expect(flat.count / flat.all > DRY_MOST_01 || flat.high >= n.eyeM || flat.head === 0).toBe(true);
+  });
+
+  it('at its rest in the escape it floats higher by the config\'s number, its back and tail flat behind its neck: the top of the head, the ridge of the back and the crest of the tail\'s root over the water, and no more', () => {
+    const spine = body.spine.map((bone) => bone.lengthM);
+    const headEnd = body.nose[2] + HEAD_01 * n.size[2];
+    const tailFrom = body.nose[2] + spine.slice(0, spine.length / 2).reduce((sum, m) => sum + m, 0);
+    // How the body lies at its rest in the escape: floating `upM` higher, with the numbers of `m`.
+    const rest = (upM: number, m: typeof n): { count: number; all: number; high: number; head: number; back: number; tail: number; wide: number } => {
+      const animal: Animal = { line: n.scatterLines[0], alongM: 0, deepM: 0 - upM };
+      const points = bent(file.json, file.bin, skinOf(animal, { ...m, waveReachM: 0 }, body).bones);
+      const waterM = body.waterOverMiddleM - upM;
+      const over = points.filter((p) => p[1] > waterM);
+      return {
+        count: over.length, all: points.length, high: Math.max(0, ...over.map((p) => p[1] - waterM)), wide: Math.max(0, ...over.map((p) => Math.abs(p[0]))),
+        head: over.filter((p) => p[2] < headEnd).length, back: over.filter((p) => p[2] >= headEnd && p[2] < tailFrom).length, tail: over.filter((p) => p[2] >= tailFrom).length,
+      };
+    };
+    expect(n.escapeRestUpM).toBeGreaterThan(0);
+    const high = rest(n.escapeRestUpM, n);
+    console.log(`ESCAPE REST floating ${n.escapeRestUpM} m higher: ${high.count} of ${high.all} points over the water (head ${high.head}, back ${high.back}, tail ${high.tail}), the highest ${(high.high * 1000).toFixed(0)} mm, the widest ${(high.wide * 1000).toFixed(0)} mm from the middle line`);
+    expect(high.head).toBeGreaterThan(0);
+    expect(high.back).toBeGreaterThan(0);
+    expect(high.tail).toBeGreaterThan(0);
+    // No more than that: a small share of the skin, no higher than the body's own height over its middle, and nothing of the legs or the flanks' feet (all within the solid's width).
+    expect(high.count / high.all).toBeLessThan(ESCAPE_DRY_MOST_01);
+    expect(high.high).toBeLessThan(n.size[1] / 2);
+    expect(high.wide).toBeLessThan(n.size[0] / 2);
+    // As the one at the landing lies (the number at 0): the specks alone, nothing of the tail.
+    const low = rest(0, { ...n, escapeRestUpM: 0 });
+    console.log(`ESCAPE REST at 0: ${low.count} of ${low.all} points over the water (head ${low.head}, back ${low.back}, tail ${low.tail})`);
+    expect(low.tail).toBe(0);
+    expect(low.count / low.all).toBeLessThan(DRY_MOST_01);
+    // Broken: lifted as far, the back and tail left to hang as the rest pose afloat has them: the tail stays under.
+    const hung = rest(n.escapeRestUpM, { ...n, escapeRestUpM: 0 });
+    expect(hung.tail).toBe(0);
+    // Broken: lifted four times as far: more of it dry than the picture has.
+    const far = rest(4 * n.escapeRestUpM, { ...n, escapeRestUpM: 4 * n.escapeRestUpM });
+    expect(far.count / far.all >= ESCAPE_DRY_MOST_01 || far.high >= n.size[1] / 2 || far.wide >= n.size[0] / 2).toBe(true);
   });
 
   it('gliding, the legs lie back along the flanks: each bone of a leg along the bone it hangs on in the file, and so laid the skin passes its solid to a side by less than half the walker\'s body', () => {

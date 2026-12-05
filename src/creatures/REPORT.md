@@ -1,6 +1,198 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:12 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:17 PM MT, Dec 4, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 6:17 PM MT: the escape's marks held by a test; the spider's second body laid; what moves the performer's take (note n2590, points 3 and 4)
+
+- Branch `agent/creatures`. GREEN: head `0a987e902b9dbd23dd56931f00034f4213020aec` (main `ca710ac2` in it). Over `d12285d2` (green at 5:36 PM MT) it holds two commits: `7b1ee8c3` (point 4) and `987f4072` (point 3). It is offered only once the lead has ruled on the take's move (below).
+- THE FOUR, alone on that head, MEASURED 5:51:22 to 6:16:33 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.69s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2138 passed | 1 expected fail | 2 skipped (2141)"; "Duration  1453.02s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-0a987e90/`. In that run `whole-take.test.ts` (22 tests) took 335.4 s and `alligator-gives-way.test.ts` 199.3 s.
+
+### The performer's whole take: what moves it, MEASURED on my tree (owed since tools_builder's finding of 5:40 PM MT)
+
+- Across `9270d9b1` (the escape's two float 0.04 m higher at their rests, `creatures.alligator.build.escapeRestUpM`) the take MOVES: 38,788 ticks before and after; 387 ticks differ, 38,036 to 38,439; the head's turn in 380 of them, the hands' turns in 378 and 376; no place moves; the largest change of a turn's number is 0.0041 (sha256 `1398c4c7…` to `be4ec5d0…`). STATED cause: the performer's glance aims at the animal, which lies 0.04 m higher. No mail of mine said so before 5:40 PM MT: an omission of mine. tools_builder MEASURED the same commit on batch 30's tree: 688 ticks, 38,548 to 39,245. Whether the move is meant is the lead's to rule (asked 5:51 PM MT); until then `ff959719`, `d12285d2` and this head stay out of a batch.
+- Across `c7de849c` (point 7): no tick moves (the file is the same byte for byte).
+- Across `7b1ee8c3`, `987f4072` and main `ca710ac2` (this head against `d12285d2`): no tick moves; the file is the same byte for byte (19,325,664 bytes, sha256 `be4ec5d0…`).
+- From now on every hand-in of mine says whether and how it moves the take, measured across each commit that could.
+
+### Point 3: a test holds the marks of the escape's two (commit `987f4072`)
+
+- `tests/creatures/alligator-escape-marks.part.ts`, a third part of `tests/creatures/whole-take.test.ts` (22 tests now; 313.2 s alone). On the one stepped take of the performer it holds: each of the two hands the water one mark at every tick the walk's timetable (`scatterAt`) has it draw a wake, none at its rest before, none once it is under; the two runs are equally long, begin at strength 1 and end weak. The bounds come from the take and from `scatterOf`; no tick stands in it as a literal (walk_builder's caution of 5:17 PM MT).
+- MEASURED, printed by the test: the beat of the two runs from tick 37,549 to 38,788; `alligator.big` and `alligator.second` each hand a mark at 180 ticks, 38,034 to 38,213, strength 1.000 falling to 0.011, top speeds 2.848 and 2.672 m/s. walk_builder's probe of 5:06 PM MT gave the same ticks and speeds (its least strength 0.010).
+- Broken once in the source (`wakeOf` gives no mark on the second's line): the Marks test fails, 1 of 22; restored. Two broken copies inside the part fail as well.
+
+### Point 4: the spider's second body is laid (commit `7b1ee8c3`); a third take stands on the bake branch
+
+- `public/models/spider/spider.glb` is the bake of `agent/creatures-bake` `e915965d`: 810,840 bytes, sha256 `89093787…`, 9,993 points, 13,520 triangles; with it `body.json`, `model.json`, `RECIPE.md` and the row in `kit/06-ASSETS.md`. Near tests: 9 files, 92 passed.
+- Body take 3, `agent/creatures-bake` `ea21f292`, NOT laid: each feeler is three parts bent at two joints, as a leg is (831,152 bytes; its lowest point 0.008 m under the floor, as before). The pair, unmarked: `spider-body-take-3-clay-beside-T-E.jpg`.
+- Seen: clay from the sheet's side; each feeler a short limb held forward and down before the broad low fore body; the hind body a round ball behind.
+- The three largest gaps (STATED): the legs stand as tall straight stilts where T-E's are stout and bent low; bare clay with few stiff hairs where T-E has dense fur (the coat is the look's); the hind body small and half hidden where T-E's is large and high.
+- THE LEGS BENT LOW, MEASURED by code, not changed: on main's numbers (`legSpanM` 3.0, `upperLegM` 0.7, `lowerLegM` 1.05, `hipRadiusM` 0.35) the knee stands 0.869 m over the floor and the back's top 0.920 m. The bake's foot rule alone (`footLong01`, `footSteepDeg`) lowers the knee only to about 0.76 to 0.83 m, and it changes the page's foot rule. Lower knees need the rig's three numbers, which note n2300, point 3, keeps. Asked of the lead at 5:51 PM MT: leave them, or a trial of 3.0 / 0.9 / 0.85 on a head of its own.
+
+### Point 5 and the ridge of point 2: where they stand
+
+- The eyes, with look_builder (its mails of 5:47 and 5:54 PM MT): the whole animal wears one surface, `alligator-hide`, with `_TONE` and `_TINT` at each point and nothing that marks an eye. Agreed: one float a point, `_EYE`, 1 on the ball of an eye and its slit, 0 elsewhere, written by the bake with the body's next take. The look's side needs a key of its own, which look_builder names to the lead.
+- The plates' tone and `_EYE` are text on the bake branch's working tree and are being baked as this is written; the still at tick 38,120 from a clear side is being drawn. Both come in the next entry.
+- The ridge at the landing (point 2) waits on the key asked at 5:36 PM MT, `creatures.alligator.build.restUpM` (0.04): not built.
+- The gap at the arrival stays the layout's (note n2590, point 2), MEASURED: at tick 600 the nose lies at [-3.07, 56.30], 4.0% across and 49.7% down in S01's frame, against the picture's about 12% and 46% at [-2.88, 53.99]: 8.0% of the width to the left, 3.7% lower, 2.3 m on the water.
+
+### Slips
+
+- Slip 87: after a cut at about 5:45 PM MT I read tool text, viewed two pictures of my own, edited the bake's feeler numbers and started one bake before the reread. No commit, push or mail in it. Reread done 5:47 PM MT; said in the mail of 5:51 PM MT. Slips 1 to 87 are said.
+
+## 5:36 PM MT: point 7 (the pose once a tick, one stepped take, the pass's standing shared); S01's own camera beside S01; the escape's two at the glance (note n2550)
+
+- Branch `agent/creatures`. Offered, GREEN: head `d12285d2ee2783fbfab8303e726cbabce6698529` (main `a909f836` in it). Over `ff959719` (green at 4:53 PM MT) it holds one commit of code, `c7de849c`: point 7.
+- THE FOUR, alone on that head, MEASURED 5:09:46 to 5:35:59 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.79s".
+  - npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2135 passed | 1 expected fail | 2 skipped (2138)"; "Duration  1512.29s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-d12285d2/`.
+
+### Point 7: what was mended, and what each takes after
+
+- THE POSE. `src/creatures/spider/system.ts` made the spider's pose twice at every tick: once itself and once more inside `spiderShapes`. It now makes it once, and only at a tick that needs it: where a cue or an act is sent from the body's place, where a blade swings, or where a light is held up. `spiderShapes` (`src/creatures/reach.ts`) takes the made pose as a last argument; left out, it makes it as before (the performer's code calls it so). The pose is the answer of a pure function of the slot, the tick and the world, so no tick moves.
+- NO TICK OF THE TAKE MOVES, MEASURED: `npm run perform -- --take whole` on `ff959719` and again with the mend gives the same file, byte for byte (19,325,664 bytes, sha256 `be4ec5d0…`).
+- ONE STEPPED TAKE. `tests/creatures/whole-take.ts` plays the performer's whole take once and hands each tick to every watcher. The two tests that each played it for themselves are now parts of one file that vitest runs, `tests/creatures/whole-take.test.ts`: `alligator-gives-way-take.part.ts` (8 tests) and `spider-falls-aside.part.ts` (11 tests), renamed by `git mv`; every test and every broken copy in them stands word for word. Broken once: with the take not played both parts fail (with no tick handed to the watchers 15 of the 19 tests fail, in both parts).
+- THE PASS'S LISTS. `tests/creatures/alligator-gives-way.test.ts` plays no take of the performer: it drives its own lists from the pass's set-back, and most begin by standing there for their own count of ticks. That standing is now one stepped take for each world, shared by its lists (`stood`). No check is lost and one is added: the shared standing is the state and the watch of a walker stepped alone from the preset, as text, in two worlds; its broken copy, a standing one tick short, is another.
+- WHAT EACH TAKES, MEASURED in the whole run of `npm test` (my four on `ff959719` against my four on this head; seconds):
+
+| file | before | after |
+|---|---|---|
+| `alligator-gives-way.test.ts` | 387.1 | 192.4 |
+| `alligator-gives-way-take.test.ts` | 392.6 | in `whole-take.test.ts` |
+| `spider-falls-aside.test.ts` | 208.6 | in `whole-take.test.ts` |
+| `whole-take.test.ts` | | 357.5 |
+| the three together | 988.3 | 549.8 |
+| the whole `npm test` | 1872.25 | 1512.29 |
+
+- For tools_builder's tables: the two names `alligator-gives-way-take.test.ts` and `spider-falls-aside.test.ts` are gone from the list of files; `whole-take.test.ts` stands for both.
+- NOT DONE: walk_builder's `each(name, state)` of `rideLists` and `flightLists` (note n2510, point 4) is not in my tree's `src/walk/boats.ts` yet; the take's part still plays the escape's lists itself.
+
+### Point 3: the still from S01's own camera, beside S01
+
+- `npm run still -- --scene world --view landing.test --tier film` on `ff959719` (the view's own state: the preset `start`, tick 600; 2720 x 1530, 16 samples; sha256 `050d0f18…`). The pair, unmarked: `alligator-at-the-landing-take-2-S01-camera-tick-600-film-beside-S01.jpg`.
+- Seen: dark water over the left third with one small dark mark low at the far left, the animal's head; no V behind it; grey stand-ins for the trunks, a pale stand-in dock with its posts, the lantern and the machete in their places.
+- Where it differs from S01, the three largest gaps of mine (STATED): no wake is seen (S01 has a long bright V up the channel; the moving mark is handed, heading and speed, and nothing of it shows at this distance); the mark lies about 8% of the width left of the picture's place and a little lower (point 2, asked); the animal reads as a dark dot with no back, ridge or light on it.
+- Next: the back's ridge and the head's shape over the water at this distance (note n2590, point 2); the V wake is look_builder's to draw from the moving mark.
+
+### Point 4: the escape's two, beside picture 14
+
+- The key `creatures.alligator.build.escapeRestUpM` 0.04 (on `ff959719`, green at 4:53 PM MT). The still: the performer's whole take at his glance, tick 38,120, film tier, 1280 x 720 (sha256 `da001dcd…`). The pair, unmarked: `alligators-higher-float-at-the-escape-take-1-tick-38120-film-beside-S14.jpg`.
+- Seen: from the boat, past a grey stand-in block, one animal afloat mid-frame: the rows of its back's plates and the tail's crest stand over dark amber water as a pale ridged shape; its head lies behind the block.
+- The three largest gaps (STATED): the head, where the three specks stood, is hidden in this frame, so the mend is MEASURED by code and not shown (1,663 of 13,614 points over the water, was 180); the plates read pale and bright where picture 14 has dark low shapes with lit eyes; the view is not picture 14's (the glance looks down and aside, the second animal is out of the frame).
+- Next: a still at this tick from a clear side; the plates' tone in the body's next take; the eyes with look_builder.
+
+### Open, and slips
+
+- Point 2, RULED (b) by the lead's note n2590 (5:14 PM MT): the gap at the arrival stays the layout's. Its measure, MEASURED by code: at tick 600 the animal's nose lies at [-3.07, 56.30], 4.0% across and 49.7% down in S01's frame, where the picture has its mark at about 12% across and 46% down, the place [-2.88, 53.99] on the water: 8.0% of the width to the left, 3.7% of the height lower, 2.3 m on the water. Next by that note: at S01's distance the back's ridge and the head's shape over the water.
+- Next, by note n2590, in its order: the test of the escape's marks as a third part of `whole-take.test.ts`; the spider's body take 2 (bake `e915965d`) laid; a still of the escape's animal from a clear side and its plates' tone; then the ridge at the landing.
+- The escape's two and their wake marks: MEASURED by walk_builder (its mail of 5:06 PM MT, a probe over the performer's whole take): both hand a mark at each of the 180 ticks of their making off (38,034 to 38,213) and none before or after. No test of mine holds it yet. The lead's note n2590, point 3, names the test mine: it comes as a third part of `whole-take.test.ts`.
+- `config/showcase.json`, the note of `creatures.spider.build.fallAsideM`, names `tests/creatures/spider-falls-aside.test.ts`; the test is now `spider-falls-aside.part.ts` under `whole-take.test.ts`. The note's words are not changed (the config is changed only where a note of the lead names the key): named here for the lead.
+- Slip 86: after a cut at about 5:05 PM MT I started a run of the performer's take, wrote text and viewed the escape's pair before the reread; no commit, push or mail in it. Reread done at 5:07 PM MT. Said in the mail of 5:10 PM MT.
+
+## 4:55 PM MT: the front's take laid; the escape's two float higher at their rests; the open point of S01 measured; S01's own camera (note n2550)
+
+- Branch `agent/creatures`. Offered, GREEN: head `ff9597199b8e28c61d55c79044a773ac02d628f9` (main `b8f626ed` in it). Over `66a42503` it holds two commits: `0db97e2d` (point 5, the spider's front take) and `9270d9b1` (point 4, the float).
+- THE FOUR, alone on that head, MEASURED 4:20:59 to 4:53:12 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.74s".
+  - npm test : exit 0; "Test Files  199 passed (199)"; "Tests  2134 passed | 1 expected fail | 2 skipped (2137)"; "Duration  1872.25s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-ff959719/`.
+
+### Point 5: the spider's front take is laid (it holds the legs')
+
+- `public/models/spider/spider.glb` is the bake of `agent/creatures-bake` `df4878e6`: 810,532 bytes, sha256 `30b7d8bc…`; with it `src/creatures/spider/body.json`, `public/models/spider/model.json`, the recipe and the row of the assets. MEASURED before the commit: tsc 0; the near tests 9 files, 92 passed; the lowest point of the foot hair 0.008 m under the floor, inside the bound.
+- THE PAIR in the fight (film tier, tick 512 of a fight's take made anew, beside S08, unmarked): `spider-legs-and-front-take-1-in-the-fight-tick-512-film-beside-S08.jpg`. Seen: the spider reared before the doorway, slender legs with a swell at each joint, small fang holders with their fangs, a smooth orange-brown skin with sparse spikes. Its three largest gaps to S08 (STATED): no coat is drawn (S08 has dark fur with a rim of light; the coat is the look's, note n2155); the legs are shorter and stiffer than S08's long front pairs raised high; the body is low and wide with no eyes, and the hind body is hidden. Next: the bake of point 5's second half (fore body broader and lower, feelers short and thick held forward, hind body rounder).
+
+### Point 5, second half: one more bake toward T-E (the bake branch, not laid)
+
+- `agent/creatures-bake` `e915965d`, pushed: `pipeline/blender/spider/proportions.json` alone. The fore body broader and carried lower (`carapace.halfWide01` 0.36 to 0.43, `topTall01` 0.2 to 0.18, `midTall01` -0.02 to -0.08), the feelers short thick limbs held forward (`palps.thick01` 0.8 to 1.35, their joints nearer and further ahead), the hind body rounder (`abdomen.round` 2.2 to 2.0, `bottomTall01` 0.3 to 0.38). MEASURED by the bake: 9,893 points, 13,520 triangles, 28 bones, 810,840 bytes; the lowest point 0.008 m under the floor, as it was.
+- THE PAIR (clay, beside T-E, unmarked): `spider-body-take-2-clay-beside-T-E.jpg`. Seen: the feelers stand out ahead of the fore body as two stout bent limbs, the fore body is broad and low between the legs, the hind body is a round ball behind. Its three largest gaps to T-E (STATED): the feelers end as blunt clubs where the sheet's are jointed, haired limbs like short legs; the legs stand tall and straight as stilts where the sheet's bend low, knees near the back's height; no coat, and the hind body is smaller than the sheet's and half hidden by the legs. Next: the feelers jointed like short legs; the legs' thickness waits for the coat (note n2550).
+
+### Point 4: the higher float at the escape's rests
+
+- THE KEY: `creatures.alligator.build.escapeRestUpM`, 0.04 (metres), with its note; its line in `src/creatures/config-paths.ts`. No other key.
+- WHAT IT DOES. The escape's two lie 0.04 m higher at their rests than the animal of the landing, and at that float the back and the tail lie flat behind the neck, so that the ridge of the back and the tail's crest come over the water with the head. As the walk's timetable takes them under they lose the float with it.
+- MEASURED (`tests/creatures/alligator-model.test.ts`, "at its rest in the escape"): of the skin's 13,614 points 1,663 stand over the water (head 760, back 777, tail 126), the highest 139 mm over it, none further than 279 mm from the middle line. At 0 it was 180 (head 174, back 6, tail 0): the two eye bumps and the nostrils, which were the three specks. A GAP TO NAME: only the first quarter of the tail crests; its further three parts stay under.
+- Near tests 10 files, 60 passed. Broken once in the code (no flat back, no float): 2 tests in 2 files fail; restored.
+- The pair of the two at their rests beside the escape's picture is owed: its stills (the performer's take made anew, the glance and the rest) are being drawn as this is written; they follow with the next entry.
+
+### Point 2: the open point of S01, MEASURED, not built: one question
+
+- MEASURED by code from `world/layout.json` and S01's camera: the picture's place (12% across, 46% down) lies on the water at x -2.88, z 53.99. Today's nose at tick 600 lies at x -3.07, z 56.30 (4.0% / 49.7%). At its rest the nose is at 0.1% / 45.5% and its middle at 2.0% / 47.6%: the layout's rest itself lies left of the picture's place.
+- The picture's place lies 1.5 m to the right of the rest's own line, abreast of the rest's middle. The body lies straight behind its nose on its line, so on any way that ends straight at the layout's rest no tick has the mark there: neither the line's place nor the timing reaches it.
+- What would: the animal comes in from the right, across the view (80 degrees off the camera's look, not heading away as note n2500 asked), and turns 41 degrees as it settles at its rest; and it must come up slower (0.6 m/s) so that its tail stays out from under the boardwalk's first run. Rule 6, line 76 and the walk's row would hold.
+- ASKED: (a) build that cross-wise way with the settling turn, or (b) leave the gap as the layout's. Nothing is built before the word.
+
+### Point 3: the still from S01's own camera
+
+- Being drawn as this is written: `npm run still -- --scene world --view landing.test --tier film` on the head the four built, the view's own state (the preset `start`, tick 600). The pair beside S01 and its lines follow with the next entry.
+
+### Point 7
+
+- In work, not yet run as a whole: the spider's pose made once a tick and only where the tick needs it; the two tests of the performer's whole take as parts of one file, so that the take is stepped once for both; the lists of the pass sharing one standing take. The times of this head's whole run, to measure against (MEASURED, my four on `ff959719`): `alligator-gives-way-take.test.ts` 392.6 s, `alligator-gives-way.test.ts` 387.1 s, `spider-falls-aside.test.ts` 208.6 s.
+
+### Slips
+
+- SLIP 84 (4:11 PM MT): after a cut of my memory I laid the front's take (the edits, tsc, the near tests, the commit `0db97e2d`, a merge of main and a push) before the reread. No mail in it. The reread followed at 4:11 PM MT.
+- SLIP 85 (4:25 PM MT): after the next cut I read code and the four's status and wrote a script in my work folder (not run) before the reread. No run, commit, push or mail in it. The reread followed at 4:25 PM MT.
+
+## 4:01 PM MT: two working takes of the spider's gaps on the bake branch, each beside T-E (note n2500, point 1)
+
+- Branch `agent/creatures-bake`, pushed: the legs' take `2ace9d8b`, the front's take `df4878e6` on top of it. Both change `pipeline/blender/spider/proportions.json` alone. Neither is handed in and neither is in the page: no file of a take lies on `agent/creatures`, its near tests and the four have not run on one.
+- MEASURED by the bake for both: one skin of 9,893 points and 13,520 triangles over 28 bones; the lowest point 0.008 m under the floor, as it was; the rig's numbers untouched.
+- THE LEGS' TAKE: `legs.radiusThick` 1.7 to 1.15 (the thigh's radius 0.136 m to 0.092 m), the outlines of thigh, shin and foot's part with a swell at knee and ankle and a blunt foot, the guard hairs kept at their length. Pair mailed at 4:02 PM MT: `spider-legs-take-1-clay-beside-T-E.jpg`. Its three largest gaps to T-E (STATED, my eye): the sheet's legs are thick with dense fur to the foot, the take's bare and thin under sparse spikes; the sheet's legs arch low and wide with the knees near the back's height, the take's knees stand high over the body and the lower legs drop steep and straight (the rig's numbers, which stay by note n2300); the sheet's feet are soft round tips, the take's narrow pegs.
+- THE FRONT'S TAKE: the fang holders smaller (`jaws.halfWide01` and `halfLong01` 0.075 to 0.055, `halfTall01` 0.21 to 0.17), the feelers thinner (`palps.thick01` to 0.8). Pair mailed with it: `spider-front-take-1-clay-beside-T-E.jpg`. Its three largest gaps to T-E (STATED): the sheet's fore body is a broad furry dome carried low, the take's a smooth narrow wedge held high; the sheet's feelers are short thick furry limbs held forward, the take's thin bent tubes; the hind body is a smooth egg with a few spikes where the sheet has a round furry ball.
+- THE COAT, corrected: in my mail of 3:19 PM MT and in the entry below I wrote that I would lay the coat as hair in the skin. The bake's own note has the coat drawn by the look from the file's `_COAT` and the skin's hairs kept few (it cites the lead's note n2155 of Dec 3; STATED from that note of the file, I did not read n2155 again). So the coat is not baked into the skin without the lead's word. MEASURED: no file under `src/world` or `src/core` reads `_COAT` today.
+- ASKED of the lead at 4:02 PM MT: which take is laid on `agent/creatures` next, and whose the coat is. Also asked at 3:58 PM MT: the batch for `66a42503`, and the word for a still from S01's own camera.
+- SLIP 83 (3:57 PM MT): I pushed the report's commit `4d8312ad` though my check that main was in had not printed (main had moved in that same fetch). Mended within the minute: main merged, pushed again as `55b6c50f`. Said by mail at 3:58 PM MT.
+
+## 3:54 PM MT: the alligator swims in to its rest at the landing; the built spider in the fight beside S08; the three specks (notes n2500 and n2510)
+
+- Branch `agent/creatures`. Offered, GREEN: head `66a42503a63f47a476ed880181a026d50a0cab1a` (main `b6336af5` in it). Over `844a051c` (the spider's body, green at 3:12 PM MT) it holds one commit, `d6c93f04`: the swim in.
+- THE FOUR, alone on that head, MEASURED 3:23:13 to 3:53:40 PM MT: GREEN:
+  - npx tsc --noEmit -p . : exit 0, no output.
+  - npm run build : exit 0; last line "built in 1.88s".
+  - npm test : exit 0; "Test Files  197 passed (197)"; "Tests  2119 passed | 1 expected fail | 2 skipped (2122)"; "Duration  1767.88s".
+  - npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+  The logs lie in `out/work/creatures/four-66a42503/`.
+
+### Point 2: the swim in (S01)
+
+- THE LINES I REST ON. `kit/02-SUBJECT.md`, line 76, the landing: the alligator's wake crosses the water as the boat comes in, and it is seen again ahead and left. `kit/addenda/009`, rule 6: "How it comes up is the builder's, logged." The walk's row of the landing (`src/walk/areas/01-landing.ts`, line 31) has one beat of the animal there and gives no place or number. Note n2500, point 2: the picture rules what is seen in S01's judged view. Note n2510, point 1, names the two keys.
+- WHAT IT DOES NOW, logged. The crossing behind the boat and the going under stay as the walk's timetable has them (under from tick 390). It then lies under, still, 5.9 m short of its rest on its own line carried straight back past its start; it comes up from tick 480 and swims in along that line at 1.2 m/s from tick 481, with a moving mark on the water at every tick (where its nose parts the water, its heading, its speed, stronger as it comes up); at tick 600, the tick of the judged view, it is afloat with its nose 3.5 m short of its rest; it lies at its rest from tick 776 and gives the still mark of `1ee0e7ca` from there. Once at its rest everything is as before: it stays while the walker is at the landing and glides off as he leaves for the boardwalk. Should the pass begin before it is at its rest, it begins from where the animal is (as note n2300 ruled for the corner).
+- THE KEYS, each with its note: `creatures.alligator.build.swimInM` 3.5 and `creatures.alligator.build.swimInMps` 1.2, the numbers note n2510 names, and their two lines in `src/creatures/config-paths.ts`. No other key, no file outside my folders and `config/showcase.json`.
+- MEASURED by the tests:
+  - `tests/creatures/alligator-marks.test.ts`: at tick 600 the moving mark lies in S01's picture 4.0% across and 49.7% down, 10.98 m ahead of the camera, at 1.20 m/s, heading 39.9 degrees off the camera's look (away from it); every mark of the swim in and of the rest lies in that frame; the first tick at its rest is 776 (2.0% across, 47.6% down, 12.19 m ahead).
+  - `tests/creatures/alligator-gives-way-take.test.ts`, Landing: in the performer's whole take the animal lies at its rest from tick 775 (as the take counts its ticks; the marks' test counts the state's own tick, 776) and he stands on the landing's platform from tick 855: 80 ticks, 1.3 s, later. Broken copy: an animal that swims in at a tenth of the speed is still on its way then.
+  - `tests/creatures/world.test.ts`: over every place of the swim in, afloat, eyes up and as far under as it goes, the body goes into no bed and no solid of the world's ground (the giant trunk, the dock and the pale roots beside it among them). Broken copy: a pillar where it comes up.
+  - The depth it goes under (`underDepthM` as the bed's room cuts it, 0.65 m) is the same number as before, MEASURED on both trees: the swim in's stretch has no shallower bed.
+  - Broken once in the code itself (`shortOfRestM` handing 0, an animal that comes up at its rest as before): 6 tests in 3 files fail (the marks' Arrival, S01 and Picture in both marks files, the row of the landing and its print); restored, and all pass again.
+- WHAT THE TAKE'S HASH DOES: MEASURED: the hash that `npm run determinism` prints is what it was on `844a051c` and before, `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`: it is the hash of the take of the heavy test scene, which holds nothing of the alligator. The performer's whole take: STATED from the code, his inputs read nothing of the animal, and the animal's own state differs from before at ticks 390 to 775 of a walk that begins with the arrival, and at no other tick (it is not drawn from 390 to 479); MEASURED, test Second of `tests/creatures/alligator-gives-way.test.ts` is green (with the alligator left out the same inputs move the walker the same way, tick for tick). UNKNOWN: the sum of the kept take made anew (`tools/kept-take.json`); the world's line of the determinism was not run within my limit.
+- OPEN POINT OF THE JUDGED VIEW (the lead's, note n2510, point 2). The picture has the animal about 12% across and 46% down (STATED from the key, opened unmarked); the build has its nose 4.0% across and 49.7% down at tick 600: 8.0% of the width further left and 3.7% of the height lower. The layout's rest is not moved; a longer way in would bring it nearer the picture's place only by coming up nearer the dock.
+
+### Point 1: the built spider in the fight beside S08
+
+- One pair, mailed at 3:19 PM MT as a copy, unmarked: `spider-built-body-in-the-fight-take-1-tick-512-film-beside-S08.jpg` (S08 left, the build right). The still is drawn from the build of `844a051c`, film tier, 1280 by 720, at tick 512 of a fight take made anew by `tests/creatures/world.test.ts` (MEASURED: sha256 of the still `ab211149...`).
+- What is seen: the spider reared before the cut curtain's doorway, one smooth orange-brown body, a front pair of legs raised to the sides, two thick fang holders with a fang each in front, sparse thin spikes. No grey box.
+- ITS THREE LARGEST GAPS (STATED, my eye on the pair): (a) the coat: none is drawn; S08 has dense long dark fur lit at its rim. MEASURED by a search: no file under `src/world` or `src/core` reads the file's `_COAT`. (b) The legs: short fat straight cones in two pieces with pointed ends; S08's are long and slender with many joints, two front pairs raised high over the body. (c) The body and front: wide and low, the fang holders as thick as legs, no eyes, the hind body hidden; S08's body stands upright and small between the legs with the hind body hanging under it.
+- Next, one take each on the bake branch: the legs, the coat (hair as geometry, darker), the front. The legs' take is written as text on the bake tree and not baked: a bake does not run beside a four.
+- THE STILL AT THE LANDING (mailed as a copy, unmarked, beside S01: `alligator-swims-in-at-the-landing-take-1-tick-600-film-beside-S01.jpg`; film tier, 1280 by 720, drawn by `src/creatures/show.mjs` from the build of `66a42503`, preset `start`, tick 600, sha256 `21e8633c...`). It is drawn from the walker's eyes in the boat, not from the camera of S01: my tool has no other camera. Seen: the grey stand-ins of the landing, the lantern and the machete's post with their two lines of words, orange leaves on dark water; the alligator is NOT seen in it: a tall grey stand-in fills the left third of the frame, where S01 has open water and the animal's wake. Its three largest gaps: the animal does not show from the walker's eyes at that tick; nothing of a wake is drawn on the water in the part of it that shows; the water there is flat and dark with no ripple around a body. MEASURED by code for S01's own camera: the mark lies 4.0% across and 49.7% down; STATED by my sum from the layout: from that camera the giant trunk's solid spans about 17% to 46% across, right of the animal. UNKNOWN: what the judged view's own picture shows; I drew none from S01's camera.
+
+### Point 3: the three specks at the escape's glance (tick 38120)
+
+- MEASURED by code (the skin posed as the rig poses it, each of the two at its rest in the escape, afloat): of the 13,614 points of an animal's skin 180 lie over the water, in three groups at the head and a row behind it: the nostrils at the tip of the nose (20 points, up to 13 mm over the water), the two eye bumps (70 points each, 0.45 to 0.60 m behind the nose, 0.13 to 0.28 m to each side of the middle, up to 40 mm), a few points of the skull between them (up to 10 mm), and six single plate tips on the back 1.4 to 1.6 m behind the nose (3 to 10 mm). Nothing else of mine is drawn there: the alligator hands the page one built model for each animal and marks for the water.
+- So the three specks are the animal itself, STATED (I have not opened the picture they were seen in): its two eye bumps and its nostrils, which is all that the pose afloat leaves over the water, as note n2440, point 4, asked ("eyes, nostrils and plate tips over the water"). At 6.7 m from the walker's eyes an eye bump is about 12 pixels wide and 3 high in a picture 1280 wide.
+- NAMED, not mended: they read as specks because 40 mm of dark wet hide is all that shows. Two mends are possible and neither is laid: the head riding higher at its rest in the escape (a number of mine; it would need a key of the lead's naming), or the eyes catching the light (the look's).
+
+- SLIP 82 (3:19 PM MT): after a cut of my memory my first steps were the mail of the spider's pair to the lead, a line to look_builder, reads of a log and this entry's draft, before the reread of my brief and the notes. No run, commit or push lay in it. The reread followed at 3:20 PM MT. Slips 1 to 81 are said in the entries below and by mail.
 
 ## 3:12 PM MT: the spider's built body, handed in as it stands (note n2500, point 1; note n2510, point 3)
 

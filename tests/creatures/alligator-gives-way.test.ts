@@ -15,7 +15,7 @@
 // First: at no tick does a shown alligator meet the walker. Second: with the alligator left out the same inputs
 // move the walker the same way, tick for tick. Fifth: at the tick an alligator comes to be shown, no walker in the
 // water is nearer to it than creatures.alligator.build.giveWayM. Each is shown once failing on the addendum's
-// broken copy. The Fourth and the performer's whole walk are in ./alligator-gives-way-take.test.ts.
+// broken copy. The Fourth and the performer's whole walk are in ./alligator-gives-way-take.part.ts.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -121,18 +121,51 @@ function watch(world: World, state: WorldState, was: AlligatorSlot | null, seen:
 const fresh = (): Seen => ({ ticks: 0, least: null, met: [], cameUp: [], firstDown: null, firstWet: null, gaveTicks: 0, mostDeepM: 0, wentBack: false, lastBeat: -1, feet: [] });
 const slotIn = (state: WorldState): AlligatorSlot | null => (ALLIGATOR in state.slots ? slotOf<AlligatorSlot>(state, ALLIGATOR) : null);
 
+/** A walker who has stood for so many ticks where the preset puts him: the state, the alligator's part of it and what was watched. */
+interface Stood { ticks: number; state: WorldState; was: AlligatorSlot | null; seen: Seen }
+const stoodIn = new Map<World, Stood[]>();
+/**
+ * One stepped take of a world in which the walker stands where the preset puts him, shared by its lists (the lead's
+ * note n2550 of Dec 4, 2026, point 7): every list begins by standing so for its own count of ticks, and the state
+ * and what was watched after so many still ticks are the same in every list of that world. Kept at the counts
+ * that were asked for; another count is stepped on from the nearest kept before it. A list is handed a copy of
+ * what was watched, and goes on from there.
+ */
+function stood(world: World, ticks: number, shortBy = 0): Stood {
+  let kept = stoodIn.get(world);
+  if (kept === undefined) {
+    const state = makeState(world, seed, preset);
+    kept = [{ ticks: 0, state, was: slotIn(state), seen: fresh() }];
+    stoodIn.set(world, kept);
+  }
+  let from = kept[0];
+  for (const k of kept) if (k.ticks <= ticks - shortBy && k.ticks > from.ticks) from = k;
+  let { state, was } = from;
+  const seen = structuredClone(from.seen);
+  // `shortBy`: the broken copy of the test of the standing, a take that hands a list so many ticks fewer than it asked for.
+  for (let t = from.ticks; t < ticks - shortBy; t += 1) {
+    state = stepState(world, state, still).state;
+    was = watch(world, state, was, seen);
+  }
+  if (from.ticks < ticks && shortBy === 0) kept.push({ ticks, state, was, seen: structuredClone(seen) });
+  return { ticks: ticks - shortBy, state, was, seen };
+}
+
 /** Drives a walker through the stretches of a list in the world as built, keeps his inputs, and watches. */
 function drive(name: string, group: List['group'], legs: Leg[]): { list: List; seen: Seen } {
-  let state = makeState(real, seed, preset);
-  let was = slotIn(state);
-  const seen = fresh();
-  const inputs: TickInputs[] = [];
+  // Where the list begins by standing, those ticks are the shared take's, not stepped again.
+  const lead = 'waitTicks' in legs[0] ? legs[0].waitTicks : 0;
+  const begun = stood(real, lead);
+  let state = begun.state;
+  let was = begun.was;
+  const seen = begun.seen;
+  const inputs: TickInputs[] = Array.from({ length: lead }, () => still);
   const step = (input: TickInputs): void => {
     inputs.push(input);
     state = stepState(real, state, input).state;
     was = watch(real, state, was, seen);
   };
-  for (const leg of legs) {
+  for (const leg of 'waitTicks' in legs[0] ? legs.slice(1) : legs) {
     if ('waitTicks' in leg) { for (let i = 0; i < leg.waitTicks; i += 1) step(still); continue; }
     if ('tillTick' in leg) { while (inputs.length < leg.tillTick) step(still); continue; }
     let best = Infinity;
@@ -149,10 +182,14 @@ function drive(name: string, group: List['group'], legs: Leg[]): { list: List; s
 
 /** Plays the kept inputs of a list in another world, and watches. */
 function replay(world: World, list: List): Seen {
-  let state = makeState(world, seed, preset);
-  let was = slotIn(state);
-  const seen = fresh();
-  for (const input of list.inputs) {
+  // The ticks the list begins by standing are that world's shared take, not stepped again.
+  let lead = 0;
+  while (lead < list.inputs.length && list.inputs[lead] === still) lead += 1;
+  const begun = stood(world, lead);
+  let state = begun.state;
+  let was = begun.was;
+  const seen = begun.seen;
+  for (const input of list.inputs.slice(lead)) {
     state = stepState(world, state, input).state;
     was = watch(world, state, was, seen);
   }
@@ -276,6 +313,27 @@ describe('the alligator gives way to a walker in the water or on the way down', 
     }
     const downs = made.filter((m) => m.list.group === 'pass').map((m) => m.seen.firstDown as number);
     expect(Math.max(...downs)).toBeGreaterThan(passStill);
+  });
+
+  it('the shared standing: a list that begins by standing is handed the state and the watch of a walker stepped alone from the preset; broken: a standing one tick short is another', () => {
+    const alone = (world: World, ticks: number): string => {
+      let state = makeState(world, seed, preset);
+      let was = slotIn(state);
+      const seen = fresh();
+      for (let t = 0; t < ticks; t += 1) {
+        state = stepState(world, state, still).state;
+        was = watch(world, state, was, seen);
+      }
+      return JSON.stringify([state, was, seen]);
+    };
+    const shared = (world: World, ticks: number, shortBy = 0): string => {
+      const s = stood(world, ticks, shortBy);
+      return JSON.stringify([s.state, s.was, s.seen]);
+    };
+    const every = ticksOf(OWN.middleEveryS);
+    // In the world as built (kept from the lists) and in a world made here (from its first tick; on from a kept count; a kept count again).
+    for (const world of [real, worldWith(null)]) for (const ticks of [every, 2 * every, every]) expect(shared(world, ticks)).toBe(alone(world, ticks));
+    expect(shared(real, 2 * every, 1)).not.toBe(alone(real, 2 * every));
   });
 
   it('First: in no list does a shown alligator meet the walker; it goes under tick by tick and keeps along its line', () => {

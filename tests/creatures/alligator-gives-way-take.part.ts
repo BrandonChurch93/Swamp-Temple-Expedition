@@ -18,7 +18,9 @@
 //            thicker all round meets the one who presses off the boat's side as it makes off past him.
 //   Second   with the alligator left out the same inputs move each walker the same way, tick for tick. Broken:
 //            that thicker alligator, solid to the walker, stops one who goes down the flight beside the boat.
-// The take is the performer's (src/perform/), read here and not changed.
+// The take is the performer's (src/perform/), read here and not changed. It is stepped once, by ./whole-take.ts,
+// for this part and for ./spider-falls-aside.part.ts (the lead's note n2550, point 7); the file that vitest runs
+// is ./whole-take.test.ts.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -29,13 +31,12 @@ import { arrivalOf } from '../../src/walk/arrival.ts';
 import { flightLists, leavesHere, rideLists, type Ride } from '../../src/walk/boats.ts';
 import { playFree } from '../../src/walk/free.ts';
 import { boarding, boatOf } from '../../src/scenes/escape/system.ts';
-import { buildOf } from '../../src/perform/numbers.ts';
-import { perform } from '../../src/perform/take.ts';
 import { modelFile } from '../../src/creatures/alligator/draw.ts';
 import { ALLIGATOR, BEATS, alligatorNumbers, piecesOf, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
 import { alligatorSystem, alligatorSystemWith, givesWayToNone, type Cause } from '../../src/creatures/alligator/system.ts';
 import { keptSkins, readSkin, skinClearM } from '../../src/creatures/alligator/touch.ts';
 import { ROOT, sources } from './hall.ts';
+import { real, watchWholeTake } from './whole-take.ts';
 
 function worldWith(alligator: System<AlligatorSlot> | null): World {
   return makeWorld(sources, gatherSystems().flatMap((s) => (s.name !== ALLIGATOR ? [s] : alligator === null ? [] : [alligator as System])));
@@ -48,7 +49,6 @@ function worldWith(alligator: System<AlligatorSlot> | null): World {
  */
 const OWN = { brokenNearM: 5, brokenThickerM: 5, brokenSlower: 10, wholeMs: 1500000 } as const;
 
-const real = worldWith(alligatorSystem);
 const n = alligatorNumbers(real);
 const skin = readSkin(new Uint8Array(readFileSync(resolve(ROOT, modelFile(real)))));
 // The skins as they were posed, kept for the world as built: the two of the escape lie still at their rests while the
@@ -93,50 +93,52 @@ const seen = {
   solidMoved: null as string | null,
 };
 
+// What is watched at each tick of his take (./whole-take.ts plays it once for every part), and the worlds beside it.
+const off = worldWith(alligatorSystemWith(givesWayToNone));
+const none = worldWith(null);
+const near: Cause = (at) => at.clearM < OWN.brokenNearM;
+const broken = worldWith(alligatorSystemWith(near));
+let inOff: WorldState | null = null;
+let inNone: WorldState | null = null;
+let inBroken: WorldState | null = null;
+// His state at the last tick a list of the escape may leave his list at, and the same tick with the alligator left out.
+let from: WorldState | null = null;
+let noneFrom: WorldState | null = null;
+const part = (state: WorldState): string => JSON.stringify(slotOf<AlligatorSlot>(state, ALLIGATOR));
+watchWholeTake((was, inputs, state) => {
+  if (inOff === null) {
+    inOff = was;
+    inBroken = was;
+    const slots = { ...was.slots };
+    delete slots[ALLIGATOR];
+    inNone = { ...was, slots };
+  }
+  seen.ticks += 1;
+  const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
+  seen.beats.add(slot.beat);
+  if (slot.animals.some((a) => a.gave !== undefined)) seen.gaveTicks += 1;
+  if (seen.platformAt === null && state.walker.table.at !== real.table.first) seen.platformAt = state.tick;
+  if (seen.restAt === null && slot.arrives !== true && slot.animals.length === 1 && slot.animals[0].line === 0 && slot.animals[0].alongM === n.restM && slot.animals[0].deepM === 0) seen.restAt = state.tick;
+  const clearM = skinClearM(real, state, skin, undefined, kept);
+  if (clearM !== null && (seen.least === null || clearM < seen.least.clearM)) seen.least = { clearM, tick: state.tick };
+  if (clearM !== null && clearM <= 0) seen.met.push(state.tick);
+  const mine = part(state);
+  inOff = stepState(off, inOff, inputs).state;
+  if (seen.offAt === null && part(inOff) !== mine) seen.offAt = state.tick;
+  inNone = stepState(none, inNone as WorldState, inputs).state;
+  const a = state.walker.feet, b = inNone.walker.feet;
+  if (seen.movedAt === null && (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2])) seen.movedAt = state.tick;
+  if (leavesHere(real, ride, state)) {
+    from = state;
+    noneFrom = inNone;
+  }
+  if (seen.brokenAt === null) {
+    inBroken = stepState(broken, inBroken as WorldState, inputs).state;
+    if (part(inBroken) !== mine) seen.brokenAt = state.tick;
+  }
+});
+
 beforeAll(() => {
-  const off = worldWith(alligatorSystemWith(givesWayToNone));
-  const none = worldWith(null);
-  const near: Cause = (at) => at.clearM < OWN.brokenNearM;
-  const broken = worldWith(alligatorSystemWith(near));
-  let inOff: WorldState | null = null;
-  let inNone: WorldState | null = null;
-  let inBroken: WorldState | null = null;
-  // His state at the last tick a list of the escape may leave his list at, and the same tick with the alligator left out.
-  let from: WorldState | null = null;
-  let noneFrom: WorldState | null = null;
-  const part = (state: WorldState): string => JSON.stringify(slotOf<AlligatorSlot>(state, ALLIGATOR));
-  perform(real, buildOf(real).wholeTake, sources.config.seed, (was, inputs, state) => {
-    if (inOff === null) {
-      inOff = was;
-      inBroken = was;
-      const slots = { ...was.slots };
-      delete slots[ALLIGATOR];
-      inNone = { ...was, slots };
-    }
-    seen.ticks += 1;
-    const slot = slotOf<AlligatorSlot>(state, ALLIGATOR);
-    seen.beats.add(slot.beat);
-    if (slot.animals.some((a) => a.gave !== undefined)) seen.gaveTicks += 1;
-    if (seen.platformAt === null && state.walker.table.at !== real.table.first) seen.platformAt = state.tick;
-    if (seen.restAt === null && slot.arrives !== true && slot.animals.length === 1 && slot.animals[0].line === 0 && slot.animals[0].alongM === n.restM && slot.animals[0].deepM === 0) seen.restAt = state.tick;
-    const clearM = skinClearM(real, state, skin, undefined, kept);
-    if (clearM !== null && (seen.least === null || clearM < seen.least.clearM)) seen.least = { clearM, tick: state.tick };
-    if (clearM !== null && clearM <= 0) seen.met.push(state.tick);
-    const mine = part(state);
-    inOff = stepState(off, inOff, inputs).state;
-    if (seen.offAt === null && part(inOff) !== mine) seen.offAt = state.tick;
-    inNone = stepState(none, inNone as WorldState, inputs).state;
-    const a = state.walker.feet, b = inNone.walker.feet;
-    if (seen.movedAt === null && (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2])) seen.movedAt = state.tick;
-    if (leavesHere(real, ride, state)) {
-      from = state;
-      noneFrom = inNone;
-    }
-    if (seen.brokenAt === null) {
-      inBroken = stepState(broken, inBroken as WorldState, inputs).state;
-      if (part(inBroken) !== mine) seen.brokenAt = state.tick;
-    }
-  });
   // The escape's lists, from his state at the tick they leave his list at.
   const left = from as WorldState | null;
   const leftInNone = noneFrom as WorldState | null;

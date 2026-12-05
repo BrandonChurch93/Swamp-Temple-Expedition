@@ -16,17 +16,18 @@
 //            comes at the tick its stand-off begins, and each from the spider's system: the walker's step back
 //            brings none. Broken: the take with the step back's row sending the cue too, as it was; and the take
 //            with one stand-off mute.
-// The take is the performer's (src/perform/), read here and not changed.
+// The take is the performer's (src/perform/), read here and not changed. It is stepped once, by ./whole-take.ts,
+// for this part and for ./alligator-gives-way-take.part.ts (the lead's note n2550, point 7); the file that vitest
+// runs is ./whole-take.test.ts.
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { TickEvent, Vec3, World } from '../../src/walk/contract.ts';
 import { makeWorld, slotOf } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
-import { buildOf } from '../../src/perform/numbers.ts';
-import { perform } from '../../src/perform/take.ts';
 import { SPIDER, SPIDER_DOES, spiderNumbers, spiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { beatOf } from '../../src/creatures/table.ts';
 import { limitsOf, reachFaults, standOffCueFaults, wallFaults, wayFaults, type SpiderTick } from './checks.ts';
 import { sources } from './hall.ts';
+import { real, watchWholeTake, wholeTake } from './whole-take.ts';
 
 /**
  * The tests' own: how far past half the walker's body the fallen spider keeps from his middle line, in metres (the
@@ -47,7 +48,6 @@ function worldWith(other?: { fallAsideM?: number; fallCurlIn01?: number }): Worl
   return makeWorld({ ...sources, config }, gatherSystems());
 }
 
-const real = worldWith();
 const leastM = (sources.config as unknown as { walk: { bodyWidthM: number } }).walk.bodyWidthM / 2 + OWN.besideM;
 
 type Seen = SpiderTick & { feet: Vec3 };
@@ -80,15 +80,18 @@ function stillFaults(world: World, ticks: readonly Seen[]): string[] {
   return ticks[from].tick - ticks[0].tick > settleTicks ? [`tick ${ticks[from - 1].tick}: the spider does not lie as it lies at the end, ${ticks[from - 1].tick - ticks[0].tick} ticks after it came to lie (it settles within ${settleTicks})`] : [];
 }
 
+// What is watched at each tick of his take (./whole-take.ts plays it once for every part).
+watchWholeTake((_was, _inputs, state) => {
+  seen.ticks += 1;
+  const spider = slotOf<SpiderSlot>(state, SPIDER);
+  heard.push({ tick: state.tick, spider, events: [] });
+  const at: Seen = { tick: state.tick, spider, feet: [state.walker.feet[0], state.walker.feet[1], state.walker.feet[2]] };
+  if (spider.action === FALL) seen.falling.push(at);
+  else if (spider.action === FALLEN || seen.lying.length > 0) seen.lying.push(at);
+});
+
 beforeAll(() => {
-  const run = perform(real, buildOf(real).wholeTake, sources.config.seed, (_was, _inputs, state) => {
-    seen.ticks += 1;
-    const spider = slotOf<SpiderSlot>(state, SPIDER);
-    heard.push({ tick: state.tick, spider, events: [] });
-    const at: Seen = { tick: state.tick, spider, feet: [state.walker.feet[0], state.walker.feet[1], state.walker.feet[2]] };
-    if (spider.action === FALL) seen.falling.push(at);
-    else if (spider.action === FALLEN || seen.lying.length > 0) seen.lying.push(at);
-  });
+  const run = wholeTake();
   const at = new Map(heard.map((h) => [h.tick, h]));
   for (const { tick, ...event } of run.performer.events) {
     at.get(tick)?.events.push(event);
