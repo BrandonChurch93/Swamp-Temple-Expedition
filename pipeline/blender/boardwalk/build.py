@@ -1490,7 +1490,7 @@ def way_vines(s, part, rng):
         over = [p_ for p_ in lp if abs((p_ - c).dot(ax)) <= w / 2 + Lv['pastWayM']]; keep = lambda q_: min(v_[1] for v_ in q_) > top + Lv['sprigClearM']
         for i in range(Lv['count']):
             a = over[r.randrange(len(over))]; R = r.uniform(*Lv['radiusM']); k = r.random() * 100
-            m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = a.y + r.uniform(*Lv['aboutLimbM']); out = []
+            m = a + az * r.uniform(*Lv['depthM']) + ax * (r.uniform(-1, 1) * Lv['asideM']); m.y = max(a.y + r.uniform(*Lv['aboutLimbM']), floor + R * Lv['squash'] * Lv.get('liftedBy', 0.0)); out = []
             for v in V2:
                 g = 1 + Lv['rough'] * fbm(v[0] * 1.6 + k, v[1] * 1.6, v[2] * 1.6, 3); x_, z_ = m.x + v[0] * R * g, m.z - v[1] * R * g
                 out.append((x_, max(m.y + v[2] * R * g * Lv['squash'], floor + Lv['floorWanderM'] * (1 + nz(x_ * 1.3, k, z_ * 1.3))), z_))
