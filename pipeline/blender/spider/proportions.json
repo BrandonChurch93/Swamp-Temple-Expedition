@@ -12,7 +12,7 @@
     "rings": 18, "around": 28, "sectionRound": 2.0,
     "hair": {
       "note": "The body's hair: A TRIAL on the bake branch alone (the lead's note n2640 of Dec 4, 2026, point 3: the coat; T-E: the whole animal is thick with fur). Rounds of short bristles over the body's skin, each a thin spike of three sides, part of the one skin, held as the skin under it is held, leaning toward the abdomen's end. stepM: a round every so far along the body; aroundM: a bristle every so far round it; longM and wideM: a bristle's length and its width at the root; leanDeg: how far it leans from square to the skin; differ01: how much shorter and less leaning one may be than the next; stray01: how far one may stand from its place in the round; sunkM: how deep its root sits in the skin; skipFront01 and skipEnd01: the shares of the body's length at the front (the eyes and the jaws) and at the abdomen's end that carry none. The builder's starting numbers, by the pair beside T-E.",
-      "stepM": 0.03, "aroundM": 0.03, "longM": 0.07, "wideM": 0.012, "leanDeg": 62, "differ01": 0.5, "stray01": 0.8, "sunkM": 0.008, "skipFront01": 0.1, "skipEnd01": 0.01
+      "stepM": 0.024, "aroundM": 0.024, "longM": 0.1, "wideM": 0.012, "leanDeg": 62, "differ01": 0.5, "stray01": 0.8, "sunkM": 0.008, "skipFront01": 0.1, "skipEnd01": 0.01
     }
   },
   "jaws": {
@@ -30,7 +30,7 @@
     "radiusThick": 1.6, "shinBow01": 0.05,
     "hair": {
       "note": "The legs' hair (the lead's note of Dec 3, 2026, 11:00 PM MT, point 4; T-E: every leg is shaggy to the foot). At each ring of a leg, and between the rings, stands a round of bristles, each a thin spike of three sides, part of the one skin and held by the bones of its ring. around: how many to a round, each second round turned half a place; between: how many rounds more stand between two rings. longRadii and longThick01: a bristle's length as a multiple of the leg's radius there plus a share of the leg's thickest radius, so that the thin foot keeps hair that is seen. wideRadii: its width at the root as a multiple of the radius there. leanDeg: how far it leans from square to the leg toward the foot. differ01: how much shorter and less leaning one bristle may be than the next; stray01: how far it may stand from its place in the round, as a share of the place; both the same at every run. sunk01: how deep its root sits in the skin, as a share of the radius. skipFirst and skipLast: the rings at the hip and at the toe that carry none. The legs are not made thicker by it. The builder's starting numbers, by the pair beside T-E.",
-      "around": 11, "between": 2, "longRadii": 0.5, "longThick01": 0.25, "wideRadii": 0.07, "leanDeg": 74, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 6
+      "around": 13, "between": 2, "longRadii": 0.7, "longThick01": 0.3, "wideRadii": 0.07, "leanDeg": 70, "differ01": 0.5, "stray01": 0.8, "sunk01": 0.15, "skipFirst": 1, "skipLast": 6
     },
     "upper01": [[0, 0.72], [0.08, 1.0], [0.35, 0.9], [0.8, 0.64], [0.93, 0.68], [1, 0.86]],
     "lower01": [[0, 0.9], [0.1, 0.8], [0.42, 0.74], [0.47, 0.66], [0.53, 0.7], [0.78, 0.6], [0.82, 0.54], [0.86, 0.58], [1, 0.4]],
