@@ -1330,6 +1330,34 @@ def flat_boat(s, part, rng, floor_y):
         plank(sh, c + az * (sz * (L / 2 - hgt * math.tan(r) / 2)), ax, rise, w - hgt * math.tan(f), hgt / math.cos(r), th, rng, ragged=B['raggedM'], up=out, nu=4, nv=3)
         plank(sh, Vector((c.x, rim + B['seatOverRimM'], c.z)) + az * (sz * (L / 2 - B['endSeatM'] / 2)), ax, az, w + B['seatOverhangM'], B['endSeatM'], th * B['seatThick'], rng, ragged=B['raggedM'], nu=6, nv=3)
 
+def boat_dressing(s, part, rng, floor_y, toward):
+    """What lies in the flat boat at the landing (the lead's note n2620, Dec 4, 2026, 7:54 PM MT, point 3: the bow, the thwart and the coil of rope in the walker's
+    first view). The boat itself is the escape's one made file (the lead's note n2570: build no second boat); this file holds no board of the hull: a thwart across
+    the boat near its bow end (the end toward `toward`, the dock), a coil of rope on the floor behind it, and the rope's loose end up over the thwart. It is made in
+    the boat's box of the layout, at its rest; the scene moves it with the boat."""
+    T = SH['boatDressing']; Th, R = T['thwart'], T['rope']; sh = planks(part); c, ax, az = frame_of(s); w, hgt, L = s['size']; up = Vector((0, 1, 0)); rim = c.y + hgt / 2
+    bow = 1 if (Vector(toward) - c).dot(az) > 0 else -1
+    at = c + az * (bow * (L / 2 - Th['fromBowM'])); seat = rim - Th['underRimM']
+    plank(sh, Vector((at.x, seat, at.z)), ax, az, w * Th['ofWidth'], Th['wideM'], Th['thickM'], rng, ragged=Th['raggedM'], nu=6, nv=3)
+    rope = shape(part, R['material']); rr = R['thickM'] / 2; m = R['turns'] * R['cuts']; ph = rng.uniform(0, 30)
+    mid = c + az * (bow * (L / 2 - R['fromBowM'])) + ax * (w * R['asideOfWidth'])
+    line = []
+    for t in range(m + 1):
+        a = ph + 2 * math.pi * t / R['cuts']; rad = R['radiusM'] * (1 + R['wobble'] * nz(ph, t * 0.21, 1.7)) - R['narrowM'] * t / m
+        p = mid + (ax * math.cos(a) + az * math.sin(a)) * rad + ax * (rr * 1.5 * nz(t * 0.05, ph, 4.1))
+        line.append(Vector((p.x, floor_y + rr + 2 * rr * R['stackOfRope'] * t / R['cuts'], p.z)))
+    # The loose end: from the coil's top up to the thwart, over it, and a little down its bow side.
+    last = line[-1]; over = Vector((at.x + (last - at).dot(ax) * 0.5, seat + Th['thickM'] / 2 + rr, at.z)) - az * (bow * Th['wideM'] * 0.3)
+    for u in range(1, R['endCuts'] + 1):
+        f = u / R['endCuts']; p = last.lerp(over, f); line.append(Vector((p.x, last.y + (over.y - last.y) * f ** 1.6, p.z)))
+    line.append(over + az * (bow * Th['wideM'] * 0.6)); line.append(over + az * (bow * (Th['wideM'] * 0.8 + rr)) - up * (rr * 1.5)); line.append(line[-1] - up * R['hangM'] + ax * (rr * 0.8))
+    tube(rope, line, [rr] * len(line), segs=R['segs'], tile=R['tileM'], grain_along=True, skin=R.get('skin'))
+    pts = [p for shp in PARTS[part].values() for p in shp.v]; low = min(p[1] for p in pts); high = max(p[1] for p in pts)
+    wide = max(abs((Vector(p) - c).dot(ax)) for p in pts); far = max(abs((Vector(p) - c).dot(az)) for p in pts)
+    print('BOAT DRESSING', json.dumps({'part': part, 'bowIsToward': bow, 'rimM': round(rim, 4), 'floorM': floor_y, 'thwartFromBowM': Th['fromBowM'], 'coilFromBowM': R['fromBowM'],
+                                      'lowestM': round(low, 4), 'highestM': round(high, 4), 'widestFromTheMiddleM': round(wide, 3), 'halfTheBoatsWidthM': w / 2, 'farthestAlongM': round(far, 3), 'halfTheBoatsLengthM': L / 2}))
+    if low < floor_y - 0.002 or high > rim + T['overRimAtMostM'] or wide > w / 2 or far > L / 2: raise SystemExit(f'{part}: a thing in the boat lies out of the boat')
+
 def sunken_plank(s, part, rng):
     """A board that lies sunk beside a dock (the same note): one board of the deck's wood where the layout has it, long as the solid's longest side, a little askew and tipped, a torn end."""
     sh = planks(part); c, ax, az = frame_of(s); w, th, length = s['size']
@@ -1370,6 +1398,9 @@ def lift_into_sight(part):
     its highest point lies a share of the look's sight into the water under the surface. A thing that lies there already is left as it is."""
     see = json.load(open(os.path.join(ROOT, CFG['look']['file']), encoding='utf8'))['water']['seeIntoM']; U = SH['underWater']
     top = max(p[1] for shp in PARTS[part].values() for p in shp.v); dy = WATER_Y - see * U['topOfSight'] - top
+    # Take 75 (the lead's note n2620, Dec 4, 2026, 7:54 PM MT, point 1: "raise further. The plank's top and the crowns of the pale roots break the water by 0.03 to
+    # 0.06 m, their sides under it"): where the shapes name it, the highest point stands that far over the water, drawn between the two numbers from the part's own stream.
+    if U.get('overWaterM'): dy = WATER_Y + rng_for(f'lift:{part}').uniform(*U['overWaterM']) - top
     if dy > 0:
         for shp in PARTS[part].values(): shp.v = [type(p)((p[0], p[1] + dy, p[2])) for p in shp.v]
     print('LIFTED', json.dumps({'part': part, 'byM': round(max(dy, 0.0), 4), 'topM': round(top + max(dy, 0.0), 4), 'waterM': WATER_Y, 'sightM': see}))
@@ -1633,6 +1664,9 @@ def build():
                 elif s['name'] in (of.get('beds') or []): bed(s, part_, trees_)
                 elif s['name'] in (of.get('roots') or []): pale_roots(s, part_, r_)
                 elif s['name'] in (of.get('boats') or []): flat_boat(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1])
+                elif s['name'] in (of.get('boatDressing') or []):
+                    part_ += '#' + SH['boatDressing']['piece']
+                    boat_dressing(s, part_, r_, there['path'][CFG['units'][unit_]['build']['boatFloorPoint']]['p'][1], next(x for x in there['solids'] if x['name'] == of['decks'][0])['centre'])
                 else: continue
                 if s['name'] in (of.get('liftedIntoSight') or []): lift_into_sight(part_)
                 print('PART OF', unit_, s['name'], sorted(PARTS[part_]))
