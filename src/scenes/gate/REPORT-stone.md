@@ -297,6 +297,22 @@ By the lead's note n2610 of 6:51 PM MT, point 4, first of its four.
   3. The ground's colour and the near things: the leaves dark red-brown, not orange (the colour is the look's); the fallen carved slab does not read large at the near left as in the picture; no moss on the wall's top and no roots down the wall.
 - What I mend next, in the order of n2610, point 4: the trunk's bark (deeper and finer furrows, moss up the trunk by the file's own mask) and arm-thick roots; then the hall's roots that grip the wall's stones; then the gate's hanging vines.
 
+## The heart's tree, take 5: bark of plates and furrows, arm-thick roots (written 7:27 PM MT)
+
+By the lead's note n2610 of 6:51 PM MT, point 4, second of its four. The colour is the look's; the shape and the file's masks are mine.
+
+- The root flare and the trunk: the bark's own furrows narrower and deeper between broad plates (34 round the trunk, 0.11 of the radius deep), 224 sides so that they show (flare 5,376 triangles, trunk 33,376). The file's masks follow the shape now, so that the furrows read where no light models them: green gathers in the furrows between the ribs and higher up the trunk, and the skin lies less open in a furrow of the ribs and of the bark (the look's third mask, which darkens it).
+- The roots down the trunk: 30 thick ones, arm-thick over their whole length (radius 0.05 to 0.11 m at the foot, three quarters of that at the start), prouder of the skin, and 36 thin; each corner carries the masks: less open where it turns to the bark or the ground, so that a dark line stands where a root lies; green in patches. 30,682 triangles.
+- Bake 4f8927b0 on `agent/scenes-far-bake` (`pipeline/blender/roots/build.py`, the heart's shapes: `tree`, `tree.roots`). The set: 38 models, 296,840 triangles (smaller set 134,316). Heart rows built: 39 of 42. No key of the config is added.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test`, half size 1360x765, film tier, 182.42 s to draw, sha256 5e4691b7...a1b8 (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-tree-take5-4f8927b0-left-beside-S12-right.png` (a copy).
+- Seen: the trunk reads as ribbed now: dark furrows run up it between orange-brown ribs, from the flare to the leaves; it is no smooth cone any more. It is still orange-brown where the picture is grey, and no green reads on it. The roots down the trunk do not read as roots of their own: they are the trunk's colour and lie in its furrows' dark.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The trunk's colour and its moss: orange-brown and bare where the picture is grey with green over its lower half (the surface `bark-of-the-heart-tree` is the look's; the file's moss mask is high there now). The roots do not stand off it as pale arm-thick cords.
+  2. Black above the wall, no shafts, the floor in even dark (the look's); the idol's white box (the hands') and the grey box of its roots; the white sheet of the waters.
+  3. The ground: leaves dark red-brown, not orange; small ferns hardly read; the fallen carved slab does not read large at the near left.
+- What I mend next: the hall's roots that grip the wall's stones, then the gate's hanging vines (n2610, point 4). On the tree after those: roots paler and thicker round the idol's place, when the look has set the bark.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
