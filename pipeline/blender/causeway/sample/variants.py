@@ -66,8 +66,11 @@ def stones(config, layout, unit):
     return [s for s in area["solids"] if "size" in s and s["kind"] in kinds and s["kind"] != kind and s["name"] not in bears and s["name"] not in build.get("noFloor", [])]
 
 
-def variant(data, seed, name):
-    """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn)."""
+def variant(data, seed, name, place=None):
+    """The data of one other head: a deep copy of the sample head's with its own draws. Returns (data, what was drawn).
+    `place` is given for an upright other head alone: its place among them in the layout's order, by which it takes
+    its own share of the roots, of their thickness, of the trunk's height and of the band's break (the lists of
+    head.json that end in `Each`); no draw is added for it, so what the chance stream gave a head before stays."""
     d = copy.deepcopy(data)
     n = d["numbers"]
     own = int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
@@ -75,6 +78,9 @@ def variant(data, seed, name):
     v = lambda key: n[key]["v"]
     said = {"head": name, "seedAdd": int(rng.integers(1, v("variantSeedMost") + 1))}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
+    more = 1.0
+    if place is not None:
+        keep, more = v("variantRootKeepEach")[place], v("variantRootThickEach")[place]
     for key in ("roots", "rootsNotHeldOff"):
         gone, moved = [], 0
         rows = v(key)
@@ -91,7 +97,7 @@ def variant(data, seed, name):
                 row[0], row[1] = round(row[0] + by, 2), round(row[1] + by, 2)
                 moved += 1
             by = thick[0] + (thick[1] - thick[0]) * draws[2]
-            row[2], row[3] = round(max(row[2] * by, least), 4), round(max(row[3] * by, least), 4)
+            row[2], row[3] = round(max(row[2] * by * more, least), 4), round(max(row[3] * by * more, least), 4)
         said[key] = {"takenOut": gone, "turned": moved}
     lo, hi = v("variantLeanDeg")
     d["lean"] = [round(float(lo + (hi - lo) * rng.random()), 2), round(float(360 * rng.random()), 1)]
@@ -100,6 +106,12 @@ def variant(data, seed, name):
     lo, hi = v("variantChips")
     n["chipCount"]["v"] = int(rng.integers(lo, hi + 1))
     n["keptTriangles"]["v"] = v("variantKeptTriangles")
+    if place is not None:
+        share = v("variantTrunkEach")[place]
+        tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays
+        tk[3], tk[4] = round(tk[3] * share, 3), round(tk[4] * share, 4)
+        n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * v("variantBandBreakSizeEach")[place], 3)
+        said.update({"place": place, "rootKeep": keep, "rootThick": more, "trunkHighM": tk[3], "bandBreakM": n["bandBreak"]["v"][2]})
     d["seedAdd"] = said["seedAdd"]
     said.update({"lean": d["lean"], "bandBreakAt": n["bandBreak"]["v"][0], "chipCount": n["chipCount"]["v"], "keptTriangles": n["keptTriangles"]["v"]})
     said["note"] = "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's."
@@ -118,8 +130,8 @@ def main():
         data = json.load(f)
     unit = os.path.basename(os.path.dirname(HERE))
     stand, turned = others(config, layout, unit)
-    for s in stand:
-        d, _ = variant(data, config["seed"], s["name"])
+    for place, s in enumerate(stand):
+        d, _ = variant(data, config["seed"], s["name"], place)
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
