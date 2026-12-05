@@ -176,9 +176,66 @@ def crown(part):
     lo = min(v[1] for sh in (leaf, moss) for v in sh.v); hi = max(v[1] for v in leaf.v); xs = [v[0] for v in leaf.v]
     return {**fr, 'limbs': count, 'sprays': len(masses), 'leafPieces': pieces, 'twigs': twigs, 'mossStrands': strands, 'built': {'lowestM': lo, 'highestM': hi, 'leftM': min(xs), 'rightM': max(xs)}}
 
+def boughs(part):
+    """The low boughs of the giant tree, as dressing (the lead's note n2590, point 4a: then the crown): limbs that leave the trunk under the crown, reach out over
+    the round floor toward the way in and droop, each with sprays of leaves along its outer half and thin hanging twigs with leaves under them. No leaf hangs
+    lower than the walker's eye and the shapes' clear height over it; over a wall or a pier a spray hangs clear of its top; no bough leaves the round floor.
+    No solid of the layout, no state, no stop of the body. Its own seeds: the crown's file stays byte for byte what it was."""
+    B = SH['boughs']; t = the_trunk(); rng = rng_for('boughs'); bark, leaf = shape(part, 'bark-of-the-heart-tree'), shape(part, 'canopy-leaf')
+    ax, az = t['centre'][0], t['centre'][2]; r0 = t['size'][0] / 2; floor = AREA['floor_y']; clear = floor + CFG['walk']['eyeHeightM'] + B['overEyeM']
+    pav = max((s for s in AREA['solids'] if s['kind'] == 'floor'), key=lambda s: s['size'][0] * s['size'][2]); px, pz, pr = pav['centre'][0], pav['centre'][2], min(pav['size'][0], pav['size'][2]) / 2
+    stands = [([s['centre'][i] - s['size'][i] / 2 for i in range(3)], [s['centre'][i] + s['size'][i] / 2 for i in range(3)]) for s in AREA['solids'] if s['kind'] in B['clearOfKinds']]
+    def low_at(x, z, r):
+        """The lowest a leaf may hang at a place: the clear height, or over a wall or a pier its top and the shapes' gap."""
+        return max([clear] + [hi[1] + B['overStoneM'] for lo, hi in stands if lo[0] - r < x < hi[0] + r and lo[2] - r < z < hi[2] + r])
+    facts = {'limbs': 0, 'sprays': 0, 'leafPieces': 0, 'hangers': 0, 'lowestM': None, 'clearM': clear}
+    def piece(at, out, up, length, width, low):
+        side = out.cross(up).normalized(); tip = out.normalized() * length / 2
+        V = [at - tip, at + side * width / 2, at + tip, at - side * width / 2]; V = [(v.x, max(v.y, low), v.z) for v in V]
+        leaf.add(V, [(0, 1, 2), (0, 2, 3), (2, 1, 0), (3, 2, 0)], [(0.0, 0.5), (0.5, 0.0), (1.0, 0.5), (0.5, 1.0)]); facts['leafPieces'] += 1   # both faces: seen from under
+        lo = min(v[1] for v in V); facts['lowestM'] = lo if facts['lowestM'] is None else min(facts['lowestM'], lo)
+    count = rng.randint(*B['limbs']); a_lo, a_hi = (math.radians(d) for d in B['fanDeg'])
+    for i in range(count):
+        azim = lerp(a_lo, a_hi, (i + rng.uniform(0.2, 0.8)) / count); y0 = floor + rng.uniform(*B['forkOverFloorM']); k = rng.random() * 50
+        most = max(0.5, -((ax - px) * math.cos(azim) + (az - pz) * math.sin(azim)) + math.sqrt(max(0.0, ((ax - px) * math.cos(azim) + (az - pz) * math.sin(azim)) ** 2 - ((ax - px) ** 2 + (az - pz) ** 2 - (pr - B['insideM']) ** 2))))
+        reach = min(rng.uniform(*B['reachM']), most); y1 = floor + rng.uniform(*B['endOverFloorM']); n = 12; pts, radii = [], []
+        for j in range(n + 1):
+            u = j / n; d = r0 * 0.5 + reach * u; w = B['wanderM'] * u
+            pts.append(Vector((ax + math.cos(azim) * d + w * nz(k, u * 2.3, 0), lerp(y0, y1, u ** B['droopPower']) + B['archM'] * math.sin(math.pi * u) + w * 0.5 * nz(k, 0, u * 2.1), az + math.sin(azim) * d + w * nz(0, k, u * 2.3))))
+            radii.append(lerp(r0 * rng.uniform(*B['radiusOfTrunk']) if j == 0 else radii[0], B['endRadiusM'], u ** 0.8))
+        tube(bark, pts, radii, segs=9, tile=B['uvTileM']); facts['limbs'] += 1
+        for u in B['spraysAt01']:
+            c0 = pts[round(u * n)]; r = rng.uniform(*B['massRadiusM']); low = low_at(c0.x, c0.z, r); c = Vector((c0.x, max(c0.y - r * B['massSquash'] * 0.4, low + r * B['massSquash']), c0.z)); arms = []
+            tube(bark, [c0, c0.lerp(c, 0.5), c], [B['twigRadiusM'][1], B['twigRadiusM'][1], B['twigRadiusM'][0]], segs=4, tile=B['uvTileM'])
+            for q in range(rng.randint(*B['sprayTwigs'])):
+                d = Vector((rng.gauss(0, 1), rng.gauss(-0.1, 0.4), rng.gauss(0, 1))).normalized(); end = c + Vector((d.x * r, d.y * r * B['massSquash'], d.z * r)) * rng.uniform(0.7, 1.0); end.y = max(end.y, low)
+                tube(bark, [c, c.lerp(end, 0.5) + Vector((0, 0.05 * r, 0)), end], [B['twigRadiusM'][0], B['twigRadiusM'][0] * 0.7, B['twigRadiusM'][0] * 0.35], segs=3, tile=B['uvTileM']); arms.append((d, end))
+            for q in range(round(rng.uniform(*B['leafPiecesPerM2']) * r * r)):
+                d, end = rng.choice(arms); tt = rng.uniform(0.2, 1.05) ** 0.7
+                at = c.lerp(end, tt) + Vector((rng.gauss(0, 1), rng.gauss(0, 0.5), rng.gauss(0, 1))) * (B['leafScatterOfRadius'] * r * (0.4 + 0.6 * tt)); at.y = max(at.y, low)
+                tilt = math.radians(B['leafTiltDeg']); up = Vector((math.sin(tilt) * rng.gauss(0, 1), 1.0, math.sin(tilt) * rng.gauss(0, 1))).normalized()
+                out = Vector((d.x + rng.gauss(0, 0.5), 0.0, d.z + rng.gauss(0, 0.5)))
+                if out.length < 1e-3: out = Vector((1, 0, 0))
+                out = (out - up * out.dot(up)).normalized(); length = rng.uniform(*B['leafPieceM']); piece(at, out, up, length, length * rng.uniform(*B['leafPieceWidthOfLength']), low)
+            for q in range(rng.randint(*B['hangers'])):                                                              # thin twigs that hang under the spray, leaves down both sides
+                a = rng.uniform(0, 2 * math.pi); dd = rng.uniform(0.1, 0.8) * r; top = Vector((c.x + math.cos(a) * dd, c.y - r * B['massSquash'] * 0.3, c.z + math.sin(a) * dd))
+                length = min(rng.uniform(*B['hangerLengthM']), top.y - low)
+                if length < B['hangerLeastM']: continue
+                kk = rng.random() * 40; m = max(3, round(length / B['hangerStepM'])); hp = [top + Vector((0.1 * nz(kk, j / m * 3, 0) * j / m, -length * j / m, 0.1 * nz(0, j / m * 3, kk) * j / m)) for j in range(m + 1)]
+                tube(bark, hp, [B['twigRadiusM'][0] * lerp(0.6, 0.2, j / m) for j in range(m + 1)], segs=3, tile=B['uvTileM']); facts['hangers'] += 1
+                for j in range(1, m + 1):
+                    for sgn in (-1, 1):
+                        turn = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(turn) * sgn, -rng.uniform(0.6, 1.4), math.sin(turn) * sgn)).normalized(); up = Vector((-math.sin(turn), 0.25, math.cos(turn))).normalized(); up = (up - out * up.dot(out)).normalized()
+                        length_l = rng.uniform(*B['hangerLeafM']); piece(hp[j] + out * length_l / 2, out, up, length_l, length_l * rng.uniform(*B['leafPieceWidthOfLength']), low)
+            facts['sprays'] += 1
+    DRESSING.append({'part': part, 'name': B['name'], 'at': t['name']})
+    return facts
+
+DRESSING = []   # parts that are no thing of the layout and no part of the crown's own: what hangs on the tree
+
 def build():
     t = the_trunk()
-    return crown(f"{UNIT}.{slug(t['name'].replace(', trunk', ''))}-crown")
+    return crown(f"{UNIT}.{slug(t['name'].replace(', trunk', ''))}-crown"), boughs(f"{UNIT}.{slug(SH['boughs']['name'])}")
 
 def to_blender():
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
@@ -210,7 +267,7 @@ def export(objects, out, facts):
                       'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
                       'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest()})
     json.dump({'unit': UNIT, 'seed': SEED, 'blender': bpy.app.version_string, 'frame': 'the frame of world/layout.json, metres, +y up; every file stands at its place with no pose',
-               'parts': table, 'maps': {}, 'crown': facts}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
+               'parts': table, 'maps': {}, 'crown': facts[0], 'boughs': facts[1], 'dressing': DRESSING}, open(os.path.join(out, 'models.json'), 'w', encoding='utf8'), indent=1)
     return table
 
 def rough_solids(trunk_only=False):
@@ -285,7 +342,7 @@ def render(mats, png, view):
     bpy.ops.render.render(write_still=True)
 
 facts = build()
-print('CROWN', json.dumps(facts))
+print('CROWN', json.dumps(facts[0])); print('BOUGHS', json.dumps(facts[1]))
 objects, mats = to_blender()
 if flag('out'):
     for row in export(objects, flag('out'), facts): print('MADE', row['file'], row['triangles'], 'triangles', row['bytes'], 'bytes', row['materials'])
