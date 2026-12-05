@@ -279,6 +279,24 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The ground and the wall: no drifts, only strewn dark leaves; the rings' grooves near black and cut by the joints; the white sheet of the waters (the look names its surface).
 - What I mend next, in the order of n2610, point 4: small ferns between the four that read; the rings with the joints closed across each relief, then their grooves; drifts of leaves; then the trunk's bark and arm-thick roots.
 
+## The heart's ground: small ferns, drifts of leaves, the carved runs laid tight (written 7:19 PM MT)
+
+By the lead's note n2610 of 6:51 PM MT, point 4, first of its four.
+
+- Ferns: 14 small ferns of 0.28 to 0.5 m between the 10 large ones, beside the altar, the root flare, the two fallen pieces, the thick root and the stepping slabs: 24 ferns, 229 fronds, 9,264 triangles (2 places found no free ground).
+- Drifts: 23 heaps of leaves, 3,428 leaves, against the fallen pieces, the altar, the root flare, the thick root, the puddle and the two near piers, none in the walker's way; 5,392 leaves in all with those strewn before, and 142 twigs; the paving's file 43,277 triangles. A first bake (0bb8a17c) stood 0.172 m out of the paving's box, more than `units.heart.build.stone.proudM` (0.15) lets it, and the heart's own test caught it; the drifts are lower now (to 0.055 m), the file 0.127 m out of the box (MEASURED from the file).
+- The wall's rings: the stones of the seven carved runs behind the tree are laid tight (joints of 4 to 8 mm, faces within 4 mm of one plane, fine edges, no knocked-off corner, no broken edge), five rings of 0.17 m as take 3, grooves 0.045 m deep (0.06 before) with less green in them; 130,260 triangles in the seven files.
+- The script: `pipeline/blender/roots/build.py` (a place of the ferns may carry its own size; heaps against named things; a kind of stone may have its own share of chips) and the heart's shapes, bake af8ee45b on `agent/scenes-far-bake`. The hall of roots and the gate, baked again with the changed script, are the same bytes: 51 of 51 and 16 of 16 files in each set (MEASURED by sha256 against the tables).
+- The set: 38 models, 274,518 triangles (smaller set 131,376). Heart rows built: 39 of 42. No key of the config is added.
+- Locally: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. The four on this head: UNKNOWN when this was written.
+- The pair: view `heart.test`, half size 1360x765, film tier, 277.18 s to draw, sha256 62cd4086...a2fc (MEASURED), beside the picture S12, unmarked: `out/work/mail/heart-ground-af8ee45b-left-beside-S12-right.png` (a copy). The idol's roots are their grey box again in it.
+- Seen: on the wall right of the tree the rings run whole now from stone to stone, three reliefs read as rings, the grooves dark grey, no longer black; the joints still show as a faint net over them. The leaves lie as a dark red-brown cover with darker heaps at the altar's foot and the roots; single leaves read at the frame's lower edge; nothing of it is orange. Large ferns read at the lower right, the lower left and right of the altar; the small ones hardly read in the dark of the floor.
+- Its three largest gaps, by my eye, nothing judged:
+  1. The trunk: a smooth orange-brown cone, where the picture has grey, deeply furrowed, mossed bark with arm-thick roots down it and round the idol; the white box of the idol (the hands') and the grey box of its roots.
+  2. Black above the wall where the picture has sky, haze and shafts; the floor lies in even dark, so that neither the drifts nor the small ferns catch light (the look's, n2610 point 1); the white sheet of the waters (the look names its surface).
+  3. The ground's colour and the near things: the leaves dark red-brown, not orange (the colour is the look's); the fallen carved slab does not read large at the near left as in the picture; no moss on the wall's top and no roots down the wall.
+- What I mend next, in the order of n2610, point 4: the trunk's bark (deeper and finer furrows, moss up the trunk by the file's own mask) and arm-thick roots; then the hall's roots that grip the wall's stones; then the gate's hanging vines.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -290,3 +308,4 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
 - 60: after the memory cut of about 5:53 PM MT three calls stand before my reading of the notes, the brief and my memory file: the mail on the escape's water to look_builder written and sent, `world/layout.json` and the escape's shapes read by code for the falling block, and the wait for the hall's still with its pair made.
 - 61: after the memory cut of about 6:17 PM MT five calls stand before my reading of the notes, the brief and my memory file: the layout's note on the heart's wall read by code, the wall's ring shapes written and baked, the bake's commit, and the hand-in script written.
 - 62: after the memory cut of about 6:41 PM MT four calls stand before my reading of the notes, the brief and my memory file: the heart's red test of the parts list read and its row mended, the hall's check bake compared, the ferns' commit, and the wait for the hall's still with the heart's still started behind it.
+- 63: after the memory cut of about 7:10 PM MT five calls stand before my reading of the notes, the brief and my memory file: the bake script patched once more, the heart's shapes edited and baked, the bake's commit, the hall's and the gate's check bakes started, the hand-in run and the heart's tests run.
