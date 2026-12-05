@@ -187,3 +187,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `tree.roots.moss01` 0.3 (was 0.85) in `pipeline/blender/heart/stone-shapes.json` (see `take13Note`), on `agent/scenes-far-bake` at `a5efbbcd`; shapes only.
 - `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb` in both sets made again; every other file of the set the same bytes as before.
+
+## The trunk's bark, take 14: closer rings, furrows that wander, cracks across the plates (Dec 4, 2026, 10:21 PM MT)
+
+- `tree` in `pipeline/blender/heart/stone-shapes.json` (see `take14Note`): `trunkFineStepM` 0.1 up to `trunkFineToM` 8.0, `barkWander` 4.5, `barkBreakM` 0.55, `barkBreakWideM` 0.12, `barkBreak01` 0.8; read by `build_tree` in `pipeline/blender/roots/build.py`, on `agent/scenes-far-bake` at `3d4dbed2`.
+- A tree whose shapes have neither `trunkFineToM` nor `barkBreakM` is made as before (the gate's two trunks: the same bytes by a check bake).
+- `giant-tree-of-the-heart-trunk.glb` and `giant-tree-of-the-heart-root-flare.glb` in both sets made again; three bakes gave the same bytes; the trunk's tangents rounded to 2 places as before.
