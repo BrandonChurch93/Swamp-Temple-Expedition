@@ -2181,6 +2181,18 @@ none
 - Dec 5, 2026, 2:11 AM MT: `scenes_near_builder` (2:02 AM MT): `409f8d80` green by its four on `agent/scenes-near-logrun`, vines take 87, named to tools; take 88 bakes; no ask; two pictures.
 - Dec 5, 2026, 2:13 AM MT: 23 pictures of nine mails (1:23 to 2:02 AM MT) given to Brandon unopened, as copies.
 - Dec 5, 2026, 2:13 AM MT: `scenes_far_builder` (2:12 AM MT): `514174ea` green; head `6cf63fa7` under its four; no ask; three pictures.
+- Dec 5, 2026, 3:27 AM MT: compaction, the two-hundred-and-seventy-second. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail logged, a tick, a commit, a status delivered; side UNKNOWN.
+- Dec 5, 2026, 3:28 AM MT: Status delivered to Brandon, 2:13 AM MT, with 23 looks attached, unopened, as copies.
+- Dec 5, 2026, 3:28 AM MT: `engine_builder` (2:19, 2:41 AM MT): `3d751fa9` green but for hands' two; with `99ea395a` a scratch witness is green; ask: the drawn frames' hash; one picture.
+- Dec 5, 2026, 3:28 AM MT: `tools_builder` (2:19, 2:58, 3:08 AM MT): batches 36 and 37 green by their five; head `4d1ec4e4` brings 35 to 37: the lead's check, then main; batch 38 waits.
+- Dec 5, 2026, 3:28 AM MT: `look_builder` (2:26, 3:03 AM MT): `2535bb07` green; the flooded room's water and beam; asks: the carried light by area, the landing row's engine head; two pictures.
+- Dec 5, 2026, 3:28 AM MT: `hero_second_builder` (2:29, 2:37 AM MT): `9e4f0a6d` green, take 9's deeper carving; the fallen faces still do not read on the page; ask: moss on the faces; six pictures.
+- Dec 5, 2026, 3:28 AM MT: `walk_builder` (2:32, 2:51, 2:52 AM MT): `e653be0c` green by its four; head `5436cc09`, flooded take 4, no four; asks: the two heads' boxes, the low line; three pictures.
+- Dec 5, 2026, 3:28 AM MT: `creatures_builder` (2:35, 2:45 AM MT): `45b183b9` green: fur take 7, tone take 2, the thinner coat; ask: a key for its tiers; three pictures.
+- Dec 5, 2026, 3:28 AM MT: `scenes_near_builder` (2:43 AM MT): `66cfc620` green on `agent/scenes-near-logrun`, vines take 88; open: stems' colour, plank and pale roots; no ask; two pictures.
+- Dec 5, 2026, 3:28 AM MT: `perform_builder` (2:44 AM MT): code `c3c2f6cd`, ten reds, others'; five asks: lantern while he reads, grip's end, webs, the crossing's stop, place 2; four pictures.
+- Dec 5, 2026, 3:28 AM MT: `hands_builder` (2:47 AM MT): `99ea395a` red by one test alone, green with the engine's 0.9; open: idol, disc's stone, reach, hook's bail; no ask; four pictures.
+- Dec 5, 2026, 3:28 AM MT: `scenes_far_builder` (2:49 AM MT): `6cf63fa7` green, named to tools; head `e0712fec`, no four; open: round door, gate's roots, pier's top; no ask; three pictures.
 
 ## From planning (Dec 1, 2026)
 
