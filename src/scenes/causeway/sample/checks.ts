@@ -648,7 +648,7 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
 }
 
 /**
@@ -696,7 +696,8 @@ export interface FallenRecord extends TierRecord {
 }
 
 /**
- * What is wrong with the band of the fallen heads that bear a fringe (the data's `fallenFringeBand`, take 15: the
+ * What is wrong with the band of the heads that bear a fringe (the data's `fallenFringeBand` for the fallen heads,
+ * take 15, and `variantFringeBand` for the upright other heads: the
  * band's break and the bites out of its lower edge are cut after the fringe is laid and bit it off whole, so
  * such a head keeps a share of the break and bites of its own). `rodsOf` gives the data's count of rods for a
  * head by its name; `breakM` is the break's size on every other head; `keep` the data's share and its count of
