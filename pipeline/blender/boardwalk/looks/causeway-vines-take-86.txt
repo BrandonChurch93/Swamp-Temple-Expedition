@@ -1,0 +1,12 @@
+The causeway's thick vines, take 86, two pairs beside S04 (left: the approved picture; right: the still at the film tier), unmarked.
+Written Dec 5, 2026, 12:52 AM MT (clock). Nothing here is called finished: his eye judges.
+
+causeway-test-S04-and-vines-take-86-film.jpg (the judged view, views.causeway.test)
+- Seen: under the band of leaves the stems hang side by side, most near plumb, a few leaning together in twos; none crosses the whole way now.
+- Differs from the picture: the stems are many and thin, like a row of rods, and still read red-brown; the picture's vines are few, heavy and grey-brown, in long loose bows from the tree. The bows of this take hang high, half hidden in the leaves. All about the vines is plain grey solids.
+- Mend next: fewer stems, the bows longer and lower (take 87, written, not run); the look's own row for the stems once main holds it.
+
+causeway-walkers-eyes-under-the-vines-S04-and-take-86-film.jpg (a working view, units.boardwalk.build.workingViews["causeway.vines.up"]; no judged view)
+- Seen: leaves over the whole view, lit yellow-green; the dark flat faces of take 85 are not seen; the bows show as loops under the leaves.
+- Differs from the picture: the picture has no such view; it shows vines hanging from a tree's limbs against a bright sky, not a closed roof of leaves.
+- Mend next: nothing in this view before the lead's own look at it.
