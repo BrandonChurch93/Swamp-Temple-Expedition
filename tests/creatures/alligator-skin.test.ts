@@ -11,7 +11,7 @@ import type { Quat, Vec3 } from '../../src/walk/contract.ts';
 import { makeWorld } from '../../src/walk/state.ts';
 import { systems } from '../../src/creatures/systems.ts';
 import { add, bodyTurn, dist, quatTimes, sub, turned } from '../../src/creatures/math.ts';
-import { alligatorNumbers, onLine, type AlligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
+import { alligatorNumbers, drawnDeepM, onLine, type AlligatorNumbers, type Animal } from '../../src/creatures/alligator/rig.ts';
 import { laidAlong, skinOf, spineLengthM, type Leg, type SkinPose, type SpineRecord } from '../../src/creatures/alligator/skin.ts';
 import { sources } from './hall.ts';
 
@@ -83,10 +83,15 @@ function skinFaults(animal: Animal, numbers: AlligatorNumbers, record: SpineReco
   if (Object.keys(skin.bones).join() !== names.join()) faults.push(`${at}: the bones handed in are not the spine's, in its order`);
   if (faults.length > 0) return faults;
   const byBones = jointsByBones(skin, record);
+  // An animal drawn higher than it glides (the two of the escape at their rests, by their state; the one of the landing at its rest and as it swims in, by its
+  // pose alone) carries the joints behind its neck toward the neck's height by the share of its own number it is drawn higher; every other lies as the rest pose afloat has it.
+  const floatM = animal.line === 0 ? numbers.restUpM : numbers.escapeRestUpM;
+  const share = floatM > 0 ? Math.min(1, Math.max(0, -drawnDeepM(animal, numbers) / floatM)) : 0;
+  const upOf = (j: number): number => (j < 2 ? record.jointsUpM[j] : record.jointsUpM[1] + (record.jointsUpM[j] - record.jointsUpM[1]) * (1 - share));
   byBones.forEach((p, j) => {
     const off = dist(p, skin.joints[j]);
     if (off > EXACT_M) faults.push(`${at}: by its bones joint ${j} stands ${(off * 1000).toFixed(2)} mm from where the chain has it`);
-    const up = p[1] - record.nose[1] - record.jointsUpM[j];
+    const up = p[1] - record.nose[1] - upOf(j);
     if (Math.abs(up) > EXACT_M) faults.push(`${at}: joint ${j} lies ${(up * 1000).toFixed(2)} mm off the height of the rest pose afloat`);
   });
   record.spine.forEach((bone, k) => {
