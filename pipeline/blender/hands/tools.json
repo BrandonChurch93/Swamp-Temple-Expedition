@@ -1413,7 +1413,7 @@
   "numbersNote": "bar: half its thickness (out from the face) and half its breadth across, each of half the box across; on a box 0.02 m across a bar 7 mm thick and 13 mm broad, stout for a hook that carries a lantern. square: how square its section is. shank01: how high the eye's middle stands over the crook's lowest point; lift01: how high over that point the foot leaves the post's face; crook01: how far past that point the foot's end stands out; rise01: how high the foot's end turns up; each of the box out. footFrom01: where the foot's slope ends, of the way from the face to the crook; dip01: how high it is there, of lift01. eye: its radius, of the box across; how flat its wire is, of the bar's thickness; the nail's head: its radius of the eye's, its height of the bar's half thickness."
  },
  "disc": {
-  "note": "The stone disc (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey round). The thing's words in the plan: a carved stone disc with a centre boss, ripple rings and four pits; four lugs go into the four keyways of the round door; the approved picture has them on the face at the rim. Its size is its solid's in world/layout.json, found by the name the config gives the thing; lengths here are shares of the body's radius (01 of a radius), of the disc's height (01 of a height) or degrees. It wears the look's surface of the hall's wall blocks, a grey stone with no tint of its own: the nearest the look file holds to the approved picture's grey stone (the lead's note n2650 of Dec 4, 2026, point 5; before, the hall's carved floor stone, which read olive on the face and brown on the rim; the causeway heads' pitted stone was tried and read black with white patches); a surface of the disc's own, grey and pitted, would be the look's to add. The builder's starting numbers.",
+  "note": "The stone disc (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey round). The thing's words in the plan: a carved stone disc with a centre boss, ripple rings and four pits; four lugs go into the four keyways of the round door; the approved picture has them on the face at the rim. Its size is its solid's in world/layout.json, found by the name the config gives the thing; lengths here are shares of the body's radius (01 of a radius), of the disc's height (01 of a height) or degrees. It wears the look's surface of the hall's wall blocks, a grey stone with no tint of its own: the nearest the look file holds to the approved picture's grey stone (the lead's note n2650 of Dec 4, 2026, point 5; before, the hall's carved floor stone, which read olive on the face and brown on the rim; the causeway heads' pitted stone was tried and read black with white patches); a surface of the disc's own, grey and pitted, would be the look's to add. The builder's starting numbers. Later the same night (the gaps named beside the picture T-C: the lugs crisp and tall against worn and low): the face nearer the top of the slab, so that a lug stands lower over it, and each lug broader with longer, softer slopes at its sides and its inner end.",
   "around": 240,
   "across": 96,
   "under01": [
@@ -1424,7 +1424,7 @@
   ],
   "underNote": "around: points round the disc. across: rings of points across the upper face, from the middle to the body's edge. under01: the rings of points of the flat underside, shares of the body's radius, from the edge in.",
   "face": {
-   "under01": 0.3,
+   "under01": 0.18,
    "rim01": 0.0,
    "rimFrom01": 0.9,
    "bevel01": 0.08,
@@ -1456,9 +1456,9 @@
   "lug": {
    "count": 4,
    "from01": 0.76,
-   "halfWide01": 0.13,
-   "soft01": 0.3,
-   "end01": 0.05,
+   "halfWide01": 0.16,
+   "soft01": 0.7,
+   "end01": 0.12,
    "note": "count lugs stand on the upper face at the rim, as the approved picture of the disc has them (the lead's notes n2650, point 5, and n2670, point 3, of Dec 4, 2026), the first along +X: each a block that rises from the face to the top of the box and runs from from01 of the radius out to the edge. halfWide01: half its width across, of the radius; soft01: how much of that its flanks take; end01: over what share of the radius its inner end rises. The body is round and as wide as the box: no lug stands out of the edge."
   }
  },
