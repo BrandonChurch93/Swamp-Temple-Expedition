@@ -6,6 +6,8 @@ Seen: three spiked logs on dark wet ropes between plain dark walls; short thin r
 Differs from S06: S06 has great wet blocks with carved rings and moss in a shaft of light from the roof, long pale roots hanging in it, a wet floor with bright chips and lengths, bright haze at the far end. Ours has no light from the roof's hole, so the roots and the litter of this take are nearly lost in the dark: a small gain only.
 Mend next: the shaft of light, dust and haze from the hole (the look's); the roots as a part with a row of their own; the walls' rings and green so that they read; the far end's sheet is a thing of the hall of roots and is not touched here.
 
+The head it lies on: agent/scenes-near-logrun 6edd825c. MEASURED from the logs: its four alone, 2:47:58 to 3:30:11 PM MT, Dec 5: build 0, tsc 0, determinism 0 with the hash expected, test 1 with 4 red of 2,411 in three files, each red a time limit and none a failed assertion (tests/core/page.test.mjs twice at 364 s, tests/creatures/whole-take.test.ts at 120 s, tests/tools/seq.test.mjs at 240 s). The three files run alone since 3:30:33 PM MT; their result is not in when this is written.
+
 The leaf masses of the vines (take 94), from the two other pairs of this folder:
 Seen: in the causeway's test view two masses with a straight under-edge at the top corners; from the look picture's camera a round clump over each of the two great heads.
 Differs: S04 and the look picture have no leaves there: bare bright sky, the temple and its tree far in fog, grey moss hanging.
