@@ -25,7 +25,8 @@ This part is the newest and stands over the parts below where they differ. Nothi
 - `surfaces.wetSunMirror01`: the share of the sun's mirrored light that a wet surface keeps. It stands at 1, and at 1 no line is laid: every place is drawn as before, and a test holds that.
 - MEASURED, a trial at 0.3, view `crossing.test`, rough: the plank's window, lightest quarter, 131.8 to 123.2; the frame 72.6 to 72.4; 0.99% of the frame moved by more than 8 of 255.
 - So the sun's mirror is a small part of the plank's pale. My reading in the mails of 8:42 and 8:46 AM MT ("the rest the sun mirrored off the flat wet top") was STATED and is WRONG.
-- MEASURED, other trials on the same window: `rim01` 0 on `dock-and-boardwalk-wood`: 126.1; `wetDarken01` 0.75: 125.6; the sun out: 54.5; the mist's sun out: 102.7. UNKNOWN: what makes the slab pale under the sun. Not tried: `lichen01` 0 on the row.
+- MEASURED, other trials on the same window: `rim01` 0 on `dock-and-boardwalk-wood`: 126.1; `wetDarken01` 0.75: 125.6; the sun out: 54.5; the mist's sun out: 102.7. UNKNOWN: what makes the slab pale under the sun.
+- MEASURED after the four, 10:58 AM MT, a trial of `lichen01` 0 on `dock-and-boardwalk-wood` (0.1 in the file), `crossing.test`, rough, against the frame of the file as it stands: no pixel moved by more than 8 of 255; the largest move 7; 392 pixels by more than 2. The lichen is not the cause. The file keeps 0.1.
 
 ### The side light by place (n3010, point 5)
 
