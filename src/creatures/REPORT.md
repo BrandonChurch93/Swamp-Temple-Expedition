@@ -1,6 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:03 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:08 AM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+
+## 5:08 AM MT, Dec 5: at the limit of 5:40 AM MT; the alligator's head, takes 8 and 9; slip 102
+
+**What is green** (MEASURED, each by its own four alone): `7d52c4b9` (the spider's legs, take 2, laid; the entry before this one has its ends), `45b183b9` (in batch 38 by the lead's word), `d695d957`. The performer's whole take is 38788 ticks with the sum `ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696` on all three. On top of `7d52c4b9` lie report text and merges of main alone; the four have not run on the branch's tip.
+
+**What is red**: nothing. The one red by time on `7d52c4b9` was the tools' test `tests/tools/determinism.test.mjs` (288.3 s against its 240 s in the first whole run; green alone in 111.7 s; green in the third whole run in 197.0 s). One run was ended by a signal: no red and no green.
+
+**The alligator's head, take 8** (bake `3cf3a8b1`, a working take, not on the rig). The lip's wave taller (`jaw.mouthWave.tall01` 0.26 for 0.17) and the jowl deeper (`jaw.jowl.deep01` 1.1 for 0.8, `out01` 0.28 for 0.2). MEASURED by the bake: the float as on takes 6 and 7 (the head pitched 17.61 degrees, the trunk 7.46; six points of the back's plates 10 mm over the water). Seen beside T-F (clay): the lip's line now waves in a clear S, with few, uneven teeth. The three largest gaps of the head: (1) it is short and light against the body, and the neck dips behind it, where the sheet's head is long and heavy and runs thick into the back; (2) the brow is a round lump with a pale eye, where the sheet has a low ridge over a dark eye; (3) the jowl is still slight under the mouth's corner.
+
+**Take 9, tried and dropped** (not committed; its numbers lie in my notes). The neck behind the skull filled (`body.taller01` 1.08 at 0.2, 1.06 at 0.26, 1.03 at 0.33). MEASURED: the trunk pitched 7.88 degrees for 7.46 and the plates' six points stood 6 mm over the water for 10 mm. Seen: the neck a little fuller, a small gain. Dropped, since it spends the float for little. FOUND over takes 1 to 9: what is added to the body's height in front of the middle sinks the back; a fuller neck and a heavier head need the float's own numbers moved with them.
+
+**Open**: which of the three heads is laid (the lead's); the spider's leg arch (bound by the rig's lengths) and its low fore body with bare jaws; the alligator's head takes 6 to 8 lie on the bake branch and none is on the rig (a lay needs its near and heavy tests and a four of its own); the alligator small at the landing; the escape's two pale under the water, no lit eyes, no wake drawn (the look's); the tools' determinism test near its bound (the tools').
+
+**Slip 102.** After a cut of my memory at about 5:05 AM MT I went on before the reread: a poll on the bake of take 8, a look at my own two pairs of it, its commit and push on the bake branch, two lines of my notes, the bake and the look of take 9 and its drop. No mail and no push to `agent/creatures` lay in it. The reread was done at 5:07 AM MT. Slips 1 to 101 are said before.
 
 ## 5:03 AM MT, Dec 5: `7d52c4b9` green by its four (the spider's legs, take 2, laid); the alligator's head, take 7
 
