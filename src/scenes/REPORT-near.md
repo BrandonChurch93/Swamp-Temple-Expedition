@@ -2,6 +2,23 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the causeway's thick vines, take 80: they hang from a limb, in curves, at uneven places (n2690 points 1 to 3)
+
+Written Dec 4, 2026, 9:59 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.
+
+MEASURED
+- The head before this pass, `3a640ac2`, is green: the four alone, 9:22:34 to 9:52:59 PM MT; 202 files, 2,147 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- What the vines hang from, and at what height (n2690 point 2): a limb, drawn only, of the layout's tree `Trunk behind the platform, left` (the one tree by the causeway's head platforms; its trunk stands 8.5 m left of the way's middle line). The limb leaves the trunk 7.4 m over the paving under the vines and lies 5.98 to 6.10 m over that paving above the way, 2.5 m over the top of the layout's solid (3.5 m); it is 10.23 m long (the bake's print). The limb and the stems are one file, `public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb` (19,120 triangles, 1,331,800 bytes). No solid of `world/layout.json` moves and none is added.
+- The stems: six heavy ones come down from the limb at places of their own and cross one another to their feet (the first two to the two sides of the way); eight of middle girth and fourteen thin ones hang from the limb or from a heavy stem that passes over their place, and lean. Girths thinner than the first take. At and under the solid's top every middle line is held inside the solid.
+- The unit's test view (S04's camera, 8.15 m before the vines, 45.03 degrees high, read from `world/layout.json`) ends about 4.3 m over the paving at the vines: the limb lies over the frame, and in the still the stems come down from over its top edge.
+- `tests/scenes/causeway-vines.test.ts` is changed with it: what stands at or under the solid's top is held to the solid and closes the way; the file rises over the top by a share of the solid's height at least, and a broken copy that ends at the top is found. Run alone before this commit: 2 passed.
+- This head still does not draw the file (`src/scenes/causeway/draw.ts` is unchanged; its builder has the lines since 9:24 PM MT and lays them, with the row and its three tests, once main holds this branch). The row of `src/scenes/causeway/parts.json` is unchanged.
+
+STATED
+- Seen in the pair beside S04 (the view `causeway.test`, film tier, the lines laid in a working copy only): the stems come down from over the frame, lean and cross, unevenly spaced, thinner; light still shows between them; their red-brown is brighter than S04's dark roots (the bark's colour is the look's: asked in one message).
+- Not looked at: the limb from below (no still looks up from the causeway yet), and where it leaves the trunk.
+- No cut file (n2690 point 4: not yet).
+
 ## agent/scenes-near-logrun: the causeway's thick vines, a first take standing whole; the plank and the roots read deep at the waterline (n2630 point 1, n2660 point 3, n2620 point 1)
 
 Written Dec 4, 2026, 9:21 PM MT (clock). A pass, shown rough; nothing here is called finished: his eye judges.

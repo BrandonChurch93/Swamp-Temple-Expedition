@@ -48,12 +48,18 @@ function rowFaults(rows: readonly ModelRow[], of: string, read: (row: ModelRow) 
   return out;
 }
 
-/** How far the points of a file reach in a solid's own frame: across it, up and through its depth, lowest and highest. */
-function reachOf(points: Float32Array, solid: { centre: readonly number[]; turn_y_deg?: number }): { min: number[]; max: number[] } {
+/**
+ * How far the points of a file reach in a solid's own frame: across it, up and through its depth, lowest and highest.
+ * `upTo`: only the points that lie no higher than this over the solid's middle (the lead's note n2690, Dec 4, 2026,
+ * 9:38 PM MT, points 1 and 2: the stems rise over the top of the layout's solid to what they hang from, drawn only;
+ * no solid is there, so only what stands at or under the solid's top is held to the solid).
+ */
+function reachOf(points: Float32Array, solid: { centre: readonly number[]; turn_y_deg?: number }, upTo = Infinity): { min: number[]; max: number[] } {
   const a = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const min = [Infinity, Infinity, Infinity]; const max = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < points.length; i += 3) {
     const dx = points[i] - solid.centre[0]; const dz = points[i + 2] - solid.centre[2];
     const p = [dx * Math.cos(a) - dz * Math.sin(a), points[i + 1] - solid.centre[1], dx * Math.sin(a) + dz * Math.cos(a)];
+    if (p[1] > upTo) continue;
     for (let k = 0; k < 3; k += 1) { min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]); }
   }
   return { min, max };
@@ -74,8 +80,15 @@ function standFaults(reach: { min: number[]; max: number[] }, size: readonly num
   return out;
 }
 
-// Shares of the test, no measure of the world: how far out of the solid's depth a lump of bark may stand, and how much of the way may stay open at an edge.
-const OUT_SHARE = 0.25; const OPEN_SHARE = 0.1;
+/** What is wrong with what the vines hang from: a file whose highest point lies less than a share of the solid's height over its top begins in the air. */
+function hangFaults(whole: { max: number[] }, size: readonly number[], riseShare: number): string[] {
+  const over = whole.max[1] - size[1] / 2;
+  return over < size[1] * riseShare ? [`begins in the air: its highest point lies ${over.toFixed(3)} over the top of the layout's solid`] : [];
+}
+
+// Shares of the test, no measure of the world: how far out of the solid's depth a lump of bark may stand, how much of the way may stay open at an edge,
+// and how far over the solid's top, as a share of its height, the stems rise at least to what they hang from.
+const OUT_SHARE = 0.25; const OPEN_SHARE = 0.1; const RISE_SHARE = 0.25;
 
 describe('the causeway\'s thick vines, standing whole', () => {
   it('have one row in the table the config names, and the file is what the row says', () => {
@@ -99,16 +112,19 @@ describe('the causeway\'s thick vines, standing whole', () => {
     expect(rowFaults([row], part, (r) => ({ ...readOf(r), extensions: ['KHR_texture_basisu'] }), maxBytes)).not.toEqual([]);
   });
 
-  it('stand in the layout\'s solid and close the way from side to side and from the floor to their top', () => {
+  it('stand in the layout\'s solid up to its top, close the way from side to side and from the floor to that top, and rise over it to what they hang from', () => {
     const size = vines.size as number[];
     const points = trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), table.parts[0].file)));
-    const reach = reachOf(points, vines);
+    const reach = reachOf(points, vines, size[1] / 2);
     expect(standFaults(reach, size, OUT_SHARE, OPEN_SHARE)).toEqual([]);
+    // Over the solid's top they rise to what they hang from; a file that ends at the solid's top begins in the air.
+    expect(hangFaults(reachOf(points, vines), size, RISE_SHARE)).toEqual([]);
+    expect(hangFaults(reach, size, RISE_SHARE)).not.toEqual([]);
     // Each broken copy is found: moved a metre along the way, across it, lifted; half as wide; half as high.
     const moved = (k: number, by: number): { min: number[]; max: number[] } => ({ min: reach.min.map((v, i) => (i === k ? v + by : v)), max: reach.max.map((v, i) => (i === k ? v + by : v)) });
     const scaled = (k: number, by: number): { min: number[]; max: number[] } => ({ min: reach.min.map((v, i) => (i === k ? v * by : v)), max: reach.max.map((v, i) => (i === k ? v * by : v)) });
     for (const k of [0, 1, 2]) expect(standFaults(moved(k, 1), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
     for (const k of [0, 1]) expect(standFaults(scaled(k, 0.5), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
-    expect(standFaults(reachOf(points, { ...vines, centre: [vines.centre[0], vines.centre[1], vines.centre[2] + size[2]] }), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
+    expect(standFaults(reachOf(points, { ...vines, centre: [vines.centre[0], vines.centre[1], vines.centre[2] + size[2]] }, size[1] / 2), size, OUT_SHARE, OPEN_SHARE)).not.toEqual([]);
   });
 });
