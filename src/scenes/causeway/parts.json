@@ -636,13 +636,19 @@
       "id": "causeway.thick-vines-that-close-the-way",
       "name": "Thick vines that close the way",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb",
+          "public/models/boardwalk/causeway.models.json",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-near-bake",
+          "commit": "9487d4e0",
+          "path": "pipeline/blender/boardwalk/build.py"
+        }
       }
     }
   ]
