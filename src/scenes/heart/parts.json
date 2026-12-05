@@ -716,7 +716,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "404e0df0",
+          "commit": "7b372721",
           "path": "pipeline/blender/heart/stone.py"
         }
       }

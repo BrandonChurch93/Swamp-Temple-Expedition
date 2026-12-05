@@ -198,3 +198,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - `lightGaps` in `pipeline/blender/heart/shapes.json` (see its note): the light's line (`from`, `along`, `halfWideM`; look_builder's numbers), `count` [8, 8], `acrossM` [0.3, 0.8], `spreadM` [-1.6, 2.0], `deepM` 0.9; read by `light_gaps` and `in_gap` in `pipeline/blender/heart/build.py`, on `agent/scenes-far-bake` at `66d78bdb`. The openings have a seed of their own; shapes without the key are made as before.
 - Both files of `public/models/heart/` made again; two bakes gave the same bytes; the table names each opening (`lightGaps.openings`: a point it passes through and its width) and how many pieces were left out.
+
+## The fallen slab's ripple rings, take 2 (Dec 4, 2026, 10:35 PM MT)
+
+- The face `^Fallen slab` in `pipeline/blender/heart/stone-shapes.json`: `rings` 5, `pitchM` 0.095, `deepM` 0.045 (see its note), on `agent/scenes-far-bake` at `7b372721`. The script is unchanged.
+- `fallen-slab-carved-with-ripple-rings-near-left.glb` in both sets made again; every other file keeps its bytes.

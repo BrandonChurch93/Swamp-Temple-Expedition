@@ -191,9 +191,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 1962,
-   "bytes": 77960,
-   "sha256": "18afb32ba66d14b0e8895a97a83fe21ccd42709079702e0c848ff38dcbea33cf"
+   "triangles": 2126,
+   "bytes": 83876,
+   "sha256": "ae6b9fd3e96752cbd59bc06c8e5b8d347435010f7c1277916325d9a993b66d88"
   },
   {
    "part": "heart.ferns-on-the-paving",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 151100,
+ "triangles": 151264,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",

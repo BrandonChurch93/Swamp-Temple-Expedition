@@ -534,6 +534,15 @@ Bakes `fcab39f7` (the openings) and `66d78bdb` (the table names what they are cl
 - Not known to me: whether the rays now show. The light and its shadow are look_builder's and stand on `agent/look`, not on main; on my head the heart's view has no such light, so the pair below can show at most the missing leaves in the boughs at the frame's top.
 - PAIR-PENDING-G: it is seen in the same still as takes 12 to 14.
 
+## The heart's fallen slab: its ripple rings, take 2 (n2690, point 3; Dec 4, 2026, 10:36 PM MT)
+
+Bake `7b372721` on `agent/scenes-far-bake` (shapes only: the face `^Fallen slab` in `pipeline/blender/heart/stone-shapes.json`), handed in by `out/work/heart-stone/handin21.py`.
+
+- The slab stays where the layout has it (centre [-2.6, -0.5, -43.6], its size and turn kept); no solid moved. Its five rings now lie 0.095 m apart and 0.045 m deep, as deep as the chamber wall's (0.085 m apart and 0.025 m deep before).
+- MEASURED: the slab's file 7,420 triangles (6,462 before), 271,660 bytes; in the smaller set 2,126 (1,962), 83,876 bytes. The 40 other files of both sets keep their bytes (one bake). The set: 358,732 triangles; the smaller 151,264.
+- Local: 8 files, 106 passed; `tsc` 0. No test added or changed: the slab's box and row are held by `src/scenes/heart/stone.test.ts` as before.
+- Not seen yet: the slab does not stand in the frame of `heart.test` (the passage's wall covers the lower left, see the section on the slab above), so the pair shows nothing of it. From the walker's eyes it shows only at ticks 29719 to 29770 of the performer's take (MEASURED before, same place). PAIR-PENDING-SLAB: the file alone beside S12, if the time holds.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
