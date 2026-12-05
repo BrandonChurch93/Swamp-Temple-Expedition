@@ -645,7 +645,45 @@ export function sheetFaults(
 
 /** A record of another head of the unit, with what variants.py drew for it as the bake wrote it down. */
 export interface OtherRecord extends TierRecord {
-  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number };
+  variant?: { head: string; seedAdd: number; lean: [number, number]; bandBreakAt: number; chipCount: number; flatDisc?: number; fringeRods?: number };
+}
+
+/**
+ * How wide the stone of a head's file stands at a share of its box's height, as a share of the box's width: the
+ * span across (the file's x) of the stone's points within `bandM` of that height. Null where the stone has no
+ * point there.
+ */
+export function wideAt(bytes: Uint8Array, stone: string, solid: LayoutSolid, at: number, bandM: number): number | null {
+  const glb = readGlb(bytes);
+  const size = solid.size ?? [0, 0, 0];
+  let low = Infinity;
+  let high = -Infinity;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      for (const point of rowsOf(glb, prim.attributes.POSITION)) {
+        if (Math.abs(point[1] - at * size[1]) > bandM) continue;
+        low = Math.min(low, point[0]);
+        high = Math.max(high, point[0]);
+      }
+    }
+  }
+  return high < low ? null : (high - low) / size[0];
+}
+
+/**
+ * What is wrong with a head's headdress (the lead's note n2610 of Dec 4, 2026, point 5: the near right head's
+ * flat disc). Nothing where a head whose record says it bears a flat disc stands at least `seen[1]` of its box's
+ * width across at `seen[0]` of its height (the disc's rim), and a head without stands narrower there (its crown
+ * closes to a dome). `seen[2]` is how far above and below that height the stone's points are taken, in metres.
+ */
+export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid, disc: boolean, seen: readonly number[]): string[] {
+  let wide: number | null;
+  try { wide = wideAt(bytes, stone, solid, seen[0], seen[2]); } catch (e) { return [(e as Error).message]; }
+  if (wide === null) return ['the stone has no point at the height where a flat disc is looked for.'];
+  if (disc && wide < seen[1]) return [`the head is said to bear a flat disc, and its stone is ${wide.toFixed(3)} of its box across near its top: no disc stands there.`];
+  if (!disc && wide >= seen[1]) return [`the head is said to bear no flat disc, and its stone is ${wide.toFixed(3)} of its box across near its top.`];
+  return [];
 }
 
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
