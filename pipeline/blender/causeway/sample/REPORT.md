@@ -490,3 +490,41 @@ SEEN in them, said plainly: the change is small. Both fallen heads still read as
 - The faces are not read in the judged view (above). What is left to try inside the heads' own numbers: the tilt (the left head's face more up toward the camera) and the size share; the light and the stone's colour are the look's.
 - The turn's own bounds (`fallenTurnMostDeg`, the gap to other boxes at a turn) are held by no test: `cover_fallen.py turn` is run by hand and its numbers are set into `head.json` by hand.
 - The four has not run on `f982721c` (written 12:28 AM MT, Dec 5).
+
+## n2870: the fallen heads takes 7 and 8, each face turned up, and the turn set anew (Dec 5, 12:37 AM MT on; by hero_second_builder)
+
+The lead's note n2870 (Dec 5, 2026, 12:34 AM MT), point 5: "the measure is not the bar; S04 is: pale, lit heads with eyes, nose and mouth. Next, in this order, each shown beside S04: (a) the left head's tilt toward the camera, as you plan; (b) light on the two faces: say to `look_builder` in one line what falls there now and what S04 shows; the light of the place is the look's, the heads' own stone is yours; (c) the faces' stone paler and the carving deep enough to read at that size."
+
+### What was built
+
+- (a) Take 7 (`24d7d245`): `head.json`, `fallenFaceUpDeg` [35, 30]. Each fallen head is first turned about its own long line toward the side that lies up, then laid over and turned as before; `head.ts` (`fallenPose.rollDeg`, `fallenHead`), `checks.ts` and `fallen.test.ts` hold it (red shown once on `head.ts` with the turn left out), and `measure_fallen.py` and `cover_fallen.py` lay the same pose. The left face then looks 26.1 degrees up and the right 28.9 (STATED: the sine of the turn times the cosine of the tilt). No file is baked.
+- Take 8 (`2748a118`): `head.json`, `fallenTurnDeg` [15, -35] ([25, -50] at takes 6 and 7). Take 7's own measure showed a fault: with the face up the left head stood 0.010 m from the box of the far left head's plinth (0.004 m by the preview file), under `fallenApartM` (0.1). No test caught it: the gap at a turn is held by no test yet (open, below). The scan of the turn was run again with the faces up, and the turn that keeps the gap and sets each front toward the picture's camera was taken.
+- (b) One line to `look_builder`, 12:37 AM MT: in the page's frame (rough, `f982721c`) the right fallen head's part of the frame has a mean light of 39 of 255, colour (38, 40, 32); the same part of `S04` 90, (97, 89, 75). MEASURED by code on the two pictures; the part is the same share of each frame.
+- (c) Nothing is built. What was measured for it stands under Measures.
+
+### Measures (take 8, `2748a118`, 12:52 AM MT, Dec 5)
+
+- MEASURED by `cover_fallen.py` (turn), rough files, faces up. Left at 15: its front looks 1.5 degrees past the picture's camera (11.5 at 25), the camera sees 24,486 pixels of its face, least gap 0.164 m; at 20 the gap is 0.071 m and from 30 on it meets a box. Right at -35: 0.5 degrees past the camera (15.5 at -50), 29,286 pixels, least gap 0.776 m.
+- MEASURED by `cover_fallen.py` at the set numbers, rough files, the picture's camera: left 0.242 of the far left head's face (5,812 of 23,977 pixels), 0.226 of its plinth; right 0.241 of the far right head's face (6,817 of 28,241), 0.370 of its plinth. Both under `fallenCoverMost`. `cover.test.ts` holds the same bound at every tier on this head: 1 of 1.
+- MEASURED by `measure_fallen.py`: neither head meets another thing's box. Left: `Plinth of the far left head` 0.164 m (0.165 m by the preview file), the far left head 0.251 m; the nearest place the walker can stand is 2.645 m off seen from above. Right: the far right head 0.776 m, its plinth 0.838 m; the nearest standing place 2.956 m off. Both over the 1.749 m of his hand and blade: he cannot touch either.
+- MEASURED for (c), on the rough files' point colours (red moss, green wet), the face's points against the rest of the stone: fallen left, moss 0.07 and wet 0.07 on the face (0.17 and 0.08 on the rest); fallen right, 0.13 and 0.09 (0.27 and 0.13); the far heads' faces, moss 0.05 to 0.06 and wet 0.20 to 0.21. The fallen faces carry little moss and little wet already: taking the rest off would change the colour by a few parts in a hundred.
+
+### Looks (working frames of the page, rough tier, 1280 by 720, drawn 12:52 AM MT on `2748a118`; unmarked)
+
+1. `pipeline/blender/causeway/sample/looks/fallen-heads-take-8-working-frame-of-the-page-rough-on-agent-hero-2748a118-judged-view-beside-S04.jpg`: the judged view `causeway.test` (left) beside `S04` (right).
+2. `pipeline/blender/causeway/sample/looks/fallen-heads-take-6-f982721c-beside-take-8-2748a118-beside-S04-the-same-part-of-the-rough-frame.jpg`: the same part of the frame about each fallen head: take 6, take 8, `S04`; the left head's part over the right head's.
+
+SEEN in them, said plainly: the change is small again, and the bar is not met. Each front now looks at the picture's camera within 2 degrees and each face looks up by more than 25 degrees, and still neither head shows eyes, nose or mouth in the judged view. The left one is a dark, leaning block beside the far left head; the right one is a low mossy lump, hidden for the most part by the roots on the near right plinth and by the kerb. Three things stand between this and `S04`, none of them a turn:
+
+1. Light. Both heads lie in shade in the page's frame; in `S04` warm light from behind the temple falls across them and the water about them is bright. The light of the place is the look's (the line of 12:37 AM MT).
+2. The stone's own colour. The row `causeway-head-stone-pitted-with-lichen` of `config/look.json` is (0.085, 0.105, 0.11), set by the look on Dec 4 to the shaded cheek of the close head in `S04` ("charcoal, wet stone"). The files' point colours cannot make a face paler than that row: only less moss and less wet, and little of either lies on the fallen faces. A paler fallen face needs either light, or a second colour of the look for points the file marks (the surface's `secondTint` with a `_TINT` in the file, which the look has and no head uses).
+3. What stands before them. In the page's frame the tops of the near plinths, with their roots, lie at the height of the fallen heads and hide the right one's lower half; in `S04` the camera sees both fallen heads whole over open water, and the left one stands higher in the frame than the far head behind it (its top at 1.55 of the height from the water to the far head's top, by `measure_fallen.py`; the page's stands at 0.80). The plinths, the camera and the boxes are the layout's.
+
+### Open, said plainly
+
+- (c) is not built: the faces' stone is no paler and the carving no deeper than at take 5. A deeper carving is a bake (`agent/hero-bake`, Blender), not begun.
+- The moss and the wet of the fallen files were laid for a head whose face looks straight out over the water; with the face up they are not baked again.
+- The gap to other boxes at a turn, and the turn's own bounds, are held by no test: take 7 broke the gap and only the script, run by hand, showed it. n2870 has that test after the look.
+- `cover_fallen.py` has a word `place` that has not run to its end.
+- No film-tier still of takes 6 to 8.
+- The four has run on none of `f982721c`, `8178a2ec`, `5785969d`, `24d7d245`, `2748a118` (written 12:56 AM MT, Dec 5).

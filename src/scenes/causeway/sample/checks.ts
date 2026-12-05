@@ -889,7 +889,7 @@ export function lyingFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutS
   const lift = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 1, 0])[1]))) * 180) / Math.PI;
   if (Math.abs(lift - limits.tiltDeg) > near) faults.push(`the head does not lie as the data has it: its own upright line is lifted ${lift.toFixed(3)} degrees from flat, the data's tilt is ${limits.tiltDeg}.`);
   // the face's own line (the file's +z), seen from above: where the layout turns the thing, and on by the data's turn
-  // (take 7: the head is first turned about its own long line by the data's roll; the line of the file that the roll leaves looking level is read here, and it must look level)
+  // (take 7: the head is first turned about its own long line by the data's roll; the line of the file that the roll leaves looking neither up nor down is read here, and it must look so)
   const roll = (limits.rollDeg * Math.PI) / 180;
   const face = turnedAs(q, [-Math.sin(roll), 0, Math.cos(roll)]);
   const up = (Math.asin(Math.min(1, Math.max(-1, turnedAs(q, [0, 0, 1])[1]))) * 180) / Math.PI;
