@@ -325,12 +325,24 @@ describe('the lights of the inside', () => {
     expect(holes.length).toBeGreaterThanOrEqual(2);
     const gold = n.shaftTintByFire[beam[0].name];
     expect(gold[0]).toBeGreaterThan(gold[2]);
+    // The beam's light on the paving and its light in the air are two numbers (the lead's note n2940 of Dec 5, 2026,
+    // points 4 and 6, beside S07's narrow gold streak): gold on the stone (red over green over blue) and not so
+    // strong that the patch burns out (at 12.8 the patch stood white, 1047 px of the frame's lower third at 235 of
+    // 255 and over; at 6, one), and in the air a share of its own over 1, so that the beam holds.
+    expect(gold[0]).toBeGreaterThan(gold[1]);
+    expect(gold[1]).toBeGreaterThan(gold[2]);
+    expect(Math.max(...gold)).toBeLessThan(8);
+    expect(n.shaftMistTimesByFire[beam[0].name]).toBeGreaterThan(1);
+    // A shaft's light in the air: its tint times its own share of `shaftMistTimes`, where it has a row.
+    const inAir = (name: string) => sum(name) * (n.shaftMistTimesByFire[name] ?? 1);
     for (const hole of holes) {
       const tint = n.shaftTintByFire[hole.name];
       expect(tint, hole.name).toBeDefined();
-      // Cool: more blue than red. Dim: under an eighth of the beam's light.
+      // Cool: more blue than red. Dim: in the air under an eighth of the beam's light (their mist stood as a pale
+      // flat column), and on the stone under a third of it.
       expect(tint[2]).toBeGreaterThan(tint[0]);
-      expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 8);
+      expect(inAir(hole.name)).toBeLessThan(inAir(beam[0].name) / 8);
+      expect(sum(hole.name)).toBeLessThan(sum(beam[0].name) / 3);
     }
     // The hole whose light starts nearest behind it spreads widest, over the webs: a soft glow, under the group's own light.
     const far = holes.reduce((a, b) => (a.fromM <= b.fromM ? a : b));
