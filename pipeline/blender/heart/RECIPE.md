@@ -49,3 +49,9 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - It reads `world/layout.json` and `config/showcase.json` by code and no picture. 32 solids, 598 blocks (the script's own count).
 - The files lie under `public/models/heart/stone/`, apart from the crown's table, and are read by `src/scenes/heart/stone.ts` through `units.heart.build.stone`.
 - Not made yet: the tree's flare and trunk, the roots, the waters, the flutes of the left pier.
+
+## The tree's root flare and trunk (take 1, Dec 4, 2026, 4:48 PM MT)
+
+- The same script and shapes file as the stone of the heart (`pipeline/blender/heart/stone.py` with `pipeline/blender/heart/stone-shapes.json`, its `tree`), on the branch `agent/scenes-far-bake` at `8ad1c838`; `build_tree` of `pipeline/blender/roots/build.py` lofts one skin up the layout's two round solids. Run as the stone is run; the stone's 32 files come out the same bytes.
+- The two files lie in the stone's folder and table, `public/models/heart/stone/`, and are drawn through `units.heart.build.stone`.
+- The thick root across the altar front is laid by the same run (`tree.lying` of the shapes file), from `f83db854` on.

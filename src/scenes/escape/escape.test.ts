@@ -7,16 +7,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList } from '../../core/draw.ts';
+import type { DrawList, FolderDrawing } from '../../core/draw.ts';
 import type { Ground, Shape, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { bottomOf, topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
-import { areaOf, boundsOf, follow, routeAreas, slotAt, statesOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
-import { drawing, risingOf } from './draw.ts';
+import { drawing as page, risingOf } from './draw.ts';
+import { handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
 import { alongOf, begun, boarding, boatFloor, boatLeftLanding, boatOf, comeInto, eased, EASE_PEAK, eyesAhead, fallActs, fallCues, fallCuesBetween, lengthOf, mechanism, pointAlong, reachOf, released, rising, risesAt, roomAt, roomsOf, system, travelBy, travellers, waveAt, waveCues, waveCuesBetween, waveMoments, underWater, UNIT, waterOf, wayOut, type EscapeSlot } from './system.ts';
 import { BY_WALKER, KIND } from '../logrun/words.ts';
@@ -28,6 +29,14 @@ import { shutRows } from '../gate/system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
+// THE MADE STONE (./made.ts; the lead's note n2500 of Dec 4, 2026, 2:38 PM MT). A thing of the layout that the
+// bake made a file for is drawn as that file and no longer as its grey box. The checks of size and place read
+// stand-ins, so each made thing is read here as the grey box of the layout moved by what its file is moved from
+// its place in the layout: the tests below hold the made file to every place they held the box to (the roof's
+// hole, the fall, the room's floor, down with the room). `made.test.ts` holds each made file to its thing's box.
+const boxes = new Map(thingsOf(sources, UNIT).map((thing) => [thing.part, thing]));
+const greyOf = (list: DrawList): DrawList => list.map((t) => (t.is === 'model' && boxes.has(t.part) ? standIn(boxes.get(t.part)!, t.pose.p) : t));
+const drawing: FolderDrawing<EscapeSlot | undefined> = { slot: page.slot, draw: (part, tick, of) => greyOf(page.draw(part, tick, of)) };
 /** The whole world: the way out runs back through every area. */
 const world = makeWorld(sources, systems);
 const seed = sources.config.seed;
@@ -246,7 +255,26 @@ describe('the escape, drawn', () => {
     expect(frameFaults(broken, [0, 7, 240])).not.toEqual([]);
   });
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
-    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: unknown[] };
+    const onDisk = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }[] };
+    // A row of a part that the page draws as its made file reads `built` (addendum 005, rules 54 to 56): made by
+    // script, its files the made file and its table, its script named with its branch and commit; no other row
+    // does. The list of the layout is held with each built row read as the row it began as.
+    const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
+    const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
+    const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
+      const made = handedIn.find((r) => r.part === row.id);
+      if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+      const out: string[] = [];
+      if (!builtStates.includes(row.state) || row.madeOf.by !== partsConfig.scriptMade) out.push(`${row.id}: a made file is drawn for it and its row does not read built by script`);
+      if (!row.madeOf.script?.branch || !row.madeOf.script?.path || !/^[0-9a-f]{7,40}$/.test(row.madeOf.script?.commit ?? '')) out.push(`${row.id}: its script is not named with branch, commit and path`);
+      return out;
+    });
+    expect(handedIn.length).toBeGreaterThan(0);
+    expect(builtFaults(onDisk.parts)).toEqual([]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: builtStates[0] } : row)))).not.toEqual([]);
+    const asked = partRows(sources, UNIT, [rising, swamp]) as { parts: { id: string }[] };
+    const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     // The list with everything of the escape in it: the first slot that has the wave in the scene.
     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
     expect(partsFaults(sources, UNIT, file, list, [rising, swamp])).toEqual([]);

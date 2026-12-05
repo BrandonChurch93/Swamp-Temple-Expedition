@@ -245,7 +245,7 @@ describe('the landing', () => {
   const boat = partOf(UNIT, thingOf(sources, UNIT, 'boat').name);
   const waiting = waitingBoatOf(sources);
   const here = (state: WorldState): number => standInsOf(drawn(UNIT, state)).filter((t) => t.part === boat).length;
-  const there = (state: WorldState): number => standInsOf(drawn(ESCAPE, state)).filter((t) => t.part === waiting.part).length;
+  const there = (state: WorldState): number => drawn(ESCAPE, state).filter((t) => 'part' in t && t.part === waiting.part).length;
   const unitOfState = new Map(allStates(world.table).map((s) => [s.id, s.unit]));
   /** The moment the boat leaves the landing, by the landing's own word: the first state of the route in which it is not here, and the state before it. */
   const trigger = (() => {

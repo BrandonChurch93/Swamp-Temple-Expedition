@@ -4,7 +4,7 @@
 // of stone that the bake's table holds a made file for is drawn as that file (./stone.ts; the lead's note n2500
 // of Dec 4, 2026, 2:38 PM MT, a first built pass): it stands in the layout's own frame, so it is drawn with no
 // turn at the layout's origin, and it goes down with the temple as the stand-ins do. A thing the table holds no
-// file for stays a grey stand-in. Over the tree's trunk stands its crown, a part of the heart's own and no thing
+// file for stays a grey stand-in; the tree's root flare and trunk have one each. Over the tree's trunk stands its crown, a part of the heart's own and no thing
 // of the layout (./crown.ts).
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';

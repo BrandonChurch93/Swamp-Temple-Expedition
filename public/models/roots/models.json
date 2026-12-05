@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 23152,
-   "bytes": 1068792,
-   "sha256": "a5d8ad4b6c5616d66d13dc46cb3108e7a7128cdf598ea1660b4085ebe6ff3c19"
+   "triangles": 49364,
+   "bytes": 2123356,
+   "sha256": "fa2bb1778195d492e3ce484dc5fa4a608a5e6ae412b79205014e095e8f366e04"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 12531,
-   "bytes": 591732,
-   "sha256": "66a6a8bda9864db6876b22864da3d04d27559ca7fa70c408b9a8b7af131866e6"
+   "triangles": 14033,
+   "bytes": 645996,
+   "sha256": "5990876027c78538a57109f200a2be7047611aae01bc47ea92400a812b5b8cf3"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -235,6 +235,36 @@
    "triangles": 1402,
    "bytes": 81960,
    "sha256": "eb20f107b11d287f7fb5c7121ad9e11eca855ddeb2be1ee11cad7f21992bea80"
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "file": "root-mass-down-the-left-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 17850,
+   "bytes": 752008,
+   "sha256": "ea51447552ce689d1d035a89dd413d028aa343d5dca25e3ef49af37075a6a9ff"
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "file": "root-mass-down-the-right-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 15864,
+   "bytes": 687000,
+   "sha256": "1676cce10ed95eb93242494eb596770b7a1497180beb923434d57a5c5505e9cf"
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "file": "roots-hanging-from-the-vault-before-the-webs.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 7331,
+   "bytes": 362624,
+   "sha256": "f59c4e0b8278b6f74b70869de9f0da0e13ff869a3ce539c8c63eb09e9bbb9ecb"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -470,7 +500,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 301691,
+ "triangles": 370450,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -545,6 +575,36 @@
     -1.8613,
     5.504,
     -19.0969
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "name": "Root mass down the left wall at the far end",
+   "at": "Left wall",
+   "min": [
+    -2.4099,
+    -0.027,
+    -26.599
+   ],
+   "max": [
+    -1.1116,
+    5.5132,
+    -24.5192
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "name": "Root mass down the right wall at the far end",
+   "at": "Right wall, lower",
+   "min": [
+    1.1937,
+    -0.0166,
+    -26.6065
+   ],
+   "max": [
+    2.3941,
+    5.5088,
+    -24.5246
    ]
   },
   {
@@ -668,6 +728,21 @@
    ]
   },
   {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "name": "Roots hanging from the vault before the webs",
+   "at": "Left wall",
+   "min": [
+    -2.3322,
+    2.5986,
+    -26.4631
+   ],
+   "max": [
+    2.3169,
+    6.5623,
+    -25.2829
+   ]
+  },
+  {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
    "name": "Pale mushrooms at the foot of the roots",
    "at": "Floor slabs",
@@ -736,11 +811,12 @@
   "paving": 182,
   "roots": {
    "solids": 4,
-   "roots": 353
+   "roots": 353,
+   "trunks": 35
   },
   "wallStrands": {
-   "groups": 5,
-   "strands": 158
+   "groups": 7,
+   "strands": 236
   },
   "litter": {
    "pieces": 3968,
@@ -880,6 +956,12 @@
    "longestM": 3.743,
    "broughtIn": 18
   },
+  "vaultRoots": {
+   "roots": 70,
+   "notMade": 4,
+   "leastOverFloorM": 2.6,
+   "longestM": 3.866
+  },
   "mushrooms": {
    "mushrooms": 11,
    "groups": 3,
@@ -899,7 +981,7 @@
     0,
     0,
     0,
-    0
+    50
    ],
    "stand": [
     {

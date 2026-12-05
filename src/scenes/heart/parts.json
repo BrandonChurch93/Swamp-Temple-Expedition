@@ -577,24 +577,40 @@
       "id": "heart.giant-tree-of-the-heart-root-flare",
       "name": "Giant tree of the heart, root flare",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/giant-tree-of-the-heart-root-flare.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "8ad1c838",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.giant-tree-of-the-heart-trunk",
       "name": "Giant tree of the heart, trunk",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/giant-tree-of-the-heart-trunk.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "8ad1c838",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -633,12 +649,20 @@
       "id": "heart.thick-root-across-the-altar-front",
       "name": "Thick root across the altar front",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/heart/draw.ts"
-        ]
+          "public/models/heart/stone/thick-root-across-the-altar-front.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "f83db854",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
