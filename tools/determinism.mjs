@@ -28,6 +28,11 @@
 // Process 1 draws the frames in a run, in order, then again out of order. Then every frame is drawn
 // alone, each in a fresh browser process of its own, first thing after the load: once, and in the world
 // twice, each time in a process of its own. All must be the same bytes.
+//
+// A lost graphics context (the lead's note n2590, Dec 4, 2026, point 1; tools/lib/redraw-core.mjs): where the page
+// says that the graphics context was lost while a frame was drawn, the process is closed, a fresh one is opened, the
+// take is loaded again and that one draw is made once more. One redraw a draw: each is printed, counted in the last
+// line and written into determinism.json under `redraws`. A second loss on the same draw is red.
 import { readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
@@ -38,6 +43,7 @@ import { ofHead } from './lib/site-head.mjs';
 import { worldFaults } from './lib/seq-core.mjs';
 import { ALONE_PLAIN, MODEL_FILES, ONE_BY_ONE_GAP_MS, ONE_BY_ONE_SETTLE_MS, oneByOne, planOf, readAlone, verdictOf } from './lib/determinism-core.mjs';
 import { KEPT_TAKE_FILE, compareKept, isWholeTake, readKept, sumOf } from './lib/kept-take-core.mjs';
+import { drawOnceMore, isLoss, lostWordsOf, redrawLine, redrawTail } from './lib/redraw-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -118,22 +124,42 @@ async function main() {
   // The draws in their order (tools/lib/determinism-core.mjs): process 1 makes the take and draws the frames in a run,
   // then out of order; then the take is made again in fresh processes, each frame alone, first thing after a fresh load.
   const plan = planOf({ frames, alone });
+  // The process of the plan that is open now, which ends as the count the plan asks; and how many were opened in fact: one more a redraw.
   let processNumber = 0;
-  for (const [n, step] of plan.entries()) {
+  let processesOpened = 0;
+  const redraws = [];
+  // The page's words for a lost graphics context, read once from the file that throws them.
+  const lostWords = lostWordsOf();
+  // A fresh browser process for a step of the plan, with the take loaded.
+  const openFor = async (step) => {
     // In the probe every process holds its model files back and lets them through one after another.
-    const held = probe && step.process !== processNumber ? oneByOne() : null;
+    const held = probe ? oneByOne() : null;
     const before = held ? (page) => page.route(MODEL_FILES, (route) => held.take({ address: new URL(route.request().url()).pathname, go: () => route.continue() })) : null;
-    const session = step.process === processNumber ? null : await openShowcase({ mode: 'capture', width, height, tier, query, before });
+    const session = await openShowcase({ mode: 'capture', width, height, tier, query, before });
+    processesOpened += 1;
+    opened = session;
     if (held) { await held.idle(); letThrough.push({ process: step.process, files: [...held.went], stillHeld: held.waiting() }); }
-    if (session) { processNumber = step.process; opened = session; }
+    if (record === null) record = recordOf(session, { drawnBy: readToolState() });
+    loadedNow = await load(session);
+    takeIds.push(loadedNow.id);
+  };
+  for (const [n, step] of plan.entries()) {
     try {
-      if (session) {
-        if (record === null) record = recordOf(session, { drawnBy: readToolState() });
-        loadedNow = await load(session);
-        takeIds.push(loadedNow.id);
-      }
+      if (step.process !== processNumber) { processNumber = step.process; await openFor(step); }
       for (const index of step.frames) {
-        const d = await drawFrame(opened, index);
+        const { drawn: d, redrawn } = await drawOnceMore({
+          draw: () => drawFrame(opened, index),
+          lost: (fault) => isLoss(fault, lostWords),
+          what: `frame ${index}, ${step.how}, of process ${step.process}`,
+          afresh: async () => {
+            say(redrawLine({ process: step.process, how: step.how, index }));
+            const was = opened;
+            opened = null;
+            await was.close();
+            await openFor(step);
+          },
+        });
+        if (redrawn) redraws.push({ process: step.process, how: step.how, index });
         await mayKeep(opened, loadedNow, index, { given });
         draws.push({ how: step.how, process: step.process, index, sha256: d.sha256, pixelSha256: d.pixelSha256, seconds: +d.seconds.toFixed(3), png: d.png });
         say(`  ${`process ${step.process}, ${step.how}:`.padEnd(25)} frame ${index}  ${d.sha256}  ${d.seconds.toFixed(2)} s`);
@@ -168,6 +194,11 @@ async function main() {
     height,
     tier,
     processes: processNumber,
+    // The processes opened in fact: those of the plan, and one more a redraw.
+    processesOpened,
+    // The draws that were made once more after a lost graphics context, each in a fresh process with the take loaded again.
+    redraws,
+    redrawsOf: 'the draws under which the page said that the graphics context was lost: the process was closed, a fresh one opened, the take loaded again and the frame drawn once more; one redraw a draw, a second loss is red',
     alone,
     oneByOne: probe ? { what: 'a probe, no proof of the run: the model files of every process were held back and let through one after another, in the order of their addresses', files: MODEL_FILES, settleMs: ONE_BY_ONE_SETTLE_MS, gapMs: ONE_BY_ONE_GAP_MS, letThrough } : null,
     aloneOf: 'how often each frame is drawn alone, each time first thing in a fresh browser process of its own',
@@ -177,7 +208,7 @@ async function main() {
   const file = writeOut(resolve(outDir, 'determinism.json'), JSON.stringify(result, null, 1) + '\n');
   for (const f of perFrame) say(`  frame ${f.index}: ${f.same ? 'the same bytes in all ' + f.draws.length + ' draws' : 'DIFFERS'}`);
   if (probe) for (const p of letThrough) say(`  process ${p.process}: ${p.files.length} model file(s) let through one by one${p.stillHeld ? `, ${p.stillHeld} still held` : ''}`);
-  say(`determinism${probe ? ' (a probe, the model files let through one by one; no proof of the run)' : ''}: ${pass ? 'PASS' : 'FAIL'}: ${draws.length} draws in ${processNumber} fresh browser processes${pass ? ', every frame the same bytes alone, in a run and out of order' : ''}`);
+  say(`determinism${probe ? ' (a probe, the model files let through one by one; no proof of the run)' : ''}: ${pass ? 'PASS' : 'FAIL'}: ${draws.length} draws in ${processNumber} fresh browser processes${pass ? ', every frame the same bytes alone, in a run and out of order' : ''}${redrawTail(redraws, processesOpened)}`);
   for (const p of problems) say(`  ${p}`);
   say(`take hash ${takeHash}`);
   say(`written: ${relative(rootPath(), file)}`);
