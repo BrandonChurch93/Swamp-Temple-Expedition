@@ -1,3 +1,53 @@
+# The hands: report at the limit of the lead's note n2920
+
+Written 2:44 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The idol's lower leg is squarer; the whole take is the same. The four on the head that holds it is red by `tests/scenes/hands-on-desk.test.ts` alone, which is green with the engine's 0.9.
+
+## Branch and commits
+
+- `agent/hands` `99ea395aa0b5cea2146455be441db0b12d67f47e`: the four alone, 2:15:09 to 2:43:33 AM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone. Build 0; 198 files, 197 passed; 2,145 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,645.13 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; tsc 0. With `engine.desktopHandFarM` 0.9 in the tree, uncommitted and put back, that test is green (8.38 s, 2:43 AM MT). `origin/main` at `976fe023` still has 0.75.
+- It holds, over `fb99f249` (its four of 1:34:49 to 2:02:57 AM MT in the report below): `51d9459c` (the report before, alone), `db8a6db5` (the idol's lower leg), and a merge of main `976fe023` (the kit's texts alone).
+- `agent/hands-bake` `f195ca12`: the numbers of `idol` in `pipeline/blender/hands/tools.json`. Before it `cbb7f2c0`, a narrower shin with a wedge of a foot, taken back by `f195ca12` after its view: the foot stood out as a round peg and a splinter showed at the knee.
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- None.
+
+## The whole take
+
+- `npm run perform -- --take whole` on the idol's newest file (2:14 AM MT): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the file the same byte for byte.
+
+## The idol (n2860, point 4)
+
+- `public/models/hands/idol.glb`: 6,888 triangles, 387,576 bytes, 0.247 m wide, 0.295 m high, 0.257 m deep. The shin and the foot are squarer in their sections, so that the lower leg shows flat cut faces; their thickness is as before.
+- Gaps beside T-D: tan against mottled green jade (the look's row is not on main); two thick posts seen from the front quarter against T-D's side-on fold with a narrow shin and a wedge of a foot, and no side-on frame (the page did not take the eyes that far round the idol); no wear, chips or roots.
+
+## With the engine's newest head, in a scratch tree, never committed
+
+- `51d9459c` with `agent/core-state` `b270d4a6` merged (the key for the stronger shadow at 0.55, `engine.desktopHandFarM` 0.9): `tests/hands/emulator.test.mjs` green alone (56.91 s): its kept pair of stills holds within the test's bounds under the key. `tests/scenes/hands-on-desk.test.ts` green (10.71 s). `tests/hands/reading.test.mjs` was not run again there: green with `3d751fa9` (the report below), UNKNOWN with `b270d4a6`.
+
+## Free disk
+
+- 2,318 MB free at the start of the four, 2,317 MB at its end.
+
+## Open
+
+- The idol: a side-on frame, the leg as one cut block and not three tubes; its green stone waits on the look's row. The disc's pitted stone waits on the look's row.
+- The reach: the fingers shut from half to whole in the one tick he closes; at a plain thing the drawn hands go back to the device's place in that tick; in the desktop take at 0.90 the drawn hands end 0.218 and 0.353 m over the disc's top.
+- From n2610, point 6, not begun: the hook's form with the tall wire bail, the cords of the hand and the wrist, the tone. The post's hook from scenes_near_builder's datum (not on main).
+- `tests/scenes/hands-on-desk.test.ts` is red until main holds the engine's 0.9.
+
+## Slips
+
+- An eighth late re-read, named in the report below.
+- In a line to tools_builder at 2:11 AM MT the emulator test's kept pair was called unchanged under the engine's key; what was measured is that the test is green.
+
+---
+
 # The hands: report for the lead's note n2920
 
 Written 2:03 AM MT, Dec 5, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
