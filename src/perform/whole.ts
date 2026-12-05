@@ -418,20 +418,18 @@ function lanternTick(p: Performer, r: Route): void {
 
 /**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
- * lower, out of the slab's way"): its rest is lowered by twice performer.build.glanceCarryLowerM, the number the
- * config has for a hand that carries a thing out of the way of his look: once leaves the hand over the slab in the
- * frame of a head bent over it, twice takes it under the frame's lower edge (`LOW_TIMES`; no key is added for it).
+ * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
+ * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
+ * leaves the hand over the slab in the frame of a head bent over it, twice takes it under the frame's lower edge).
  * It is eased down and eased up again over the ease of the lantern's hand (`lanternLook.easeSeconds`), never at once.
  */
-const LOW_TIMES = 2;
-
 function lowTick(p: Performer, r: Route): void {
   const low = r.low;
   if (low === null) return;
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
-  p.lowered[low.hand] = LOW_TIMES * p.n.glanceCarryLowerM * share;
+  p.lowered[low.hand] = p.n.readCarryLowerM * share;
   if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; r.low = null; }
 }
 

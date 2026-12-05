@@ -946,7 +946,7 @@ describe('the first whole take', () => {
 
   it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose right hand is at the height it has without the lowering is named', () => {
     const dt = run.performer.dt;
-    const up = 2 * n.glanceCarryLowerM;
+    const up = n.readCarryLowerM;
     const broken = readFaults(pictured.places, pictured.reads.map((row) => ({ ...row, hand: [row.hand[0], row.hand[1] + up, row.hand[2]] as Vec3 })), dt);
     console.info(`the whole take, broken: ${broken.join('; ')}`);
     expect(broken.some((line) => line.includes('so it is not out of the way'))).toBe(true);
