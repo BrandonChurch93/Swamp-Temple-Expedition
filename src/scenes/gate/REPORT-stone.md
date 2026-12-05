@@ -1068,6 +1068,19 @@ By the lead's note n2930, point 4 (the pier's broken top). In the pair of take 4
 - Told to `tools_builder` at 6:42 AM MT (n2940, point 4).
 - The newer heads `724ae200` (the round door) and `b853f12c` (the roots' take 14, the pier's take 8) have no four; the eleventh four runs on `b853f12c` since 6:45:37 AM MT.
 
+## The gate's stout roots, take 15, and the fluted pier's courses, take 9 (n2940, point 5; n2990; Dec 5, 2026, 6:52 AM MT)
+
+- The lead's note n2990 of Dec 5, 2026, 6:49 AM MT: the limit is 8:50 AM MT; n2940's list stays this builder's list in its order; no new ruling. Saved word for word (`out/work/NOTE-n2990-0649MT.md`).
+- Why (the roots): the three gaps of take 14's pair, above. What changed (bake `7559e612`, shapes only): both `stout` rows: 3 roots at the left (4) and 2 at the right (3), 0.18 to 0.32 m at the head (0.13 to 0.26), round again (`flat` 1.0 and 1.0; 1.15 and 0.85), the sag in toward the inner corners 0.88 to 0.98 (0.75 to 0.92), the fan 0.1 to 0.6 m (0.1 to 0.9).
+- MEASURED (the roots): two bakes gave the same bytes for all 46 files of both sets; against the handed-in set only the growth's file differs in both sets, and the tables. The file: 52,230 triangles (61,926 before), 2,254,908 bytes; the smaller set 14,000 triangles, 766,728 bytes. 5 stout roots, the longest 6.78 m, 15 toes. Points inside a solid of the layout by more than 0.01 m: 3,258 of 34,588 (take 14: 3,216 of 40,290). The gate's full set: 223,113 triangles, the smaller 133,247.
+- Why (the pier): the third gap of take 8's pair, above. What changed (the same bake commit, shapes only): of this pier's stones proudM -0.006 to 0.0 (the set's -0.04 to 0.02) and jointM 0.006 to 0.014 (0.02 to 0.05).
+- MEASURED (the pier): two bakes gave the same bytes for all 84 files of both sets; against the handed-in set only the pier's file differs in both sets, and the tables. The file: 8,290 triangles (8,130 before), 315,280 bytes; the smaller set 6,866 triangles. Its top stands at 1.79 m over about two thirds of the pier, at 1.44 m beside that and at 1.10 m in one corner. The heart's full set: 354,430 triangles, the smaller 155,152. The hall's files: STATED the same bytes (no line of the script changed).
+- Local: `src/scenes/gate`, `src/scenes/heart`, `tests/tools/parts`, `tests/world/tables.test.ts` and the words' tests: 12 files, 112 passed. No test changed.
+- Handed in by `out/work/gate-stone/handin-gate15.py` and `out/work/heart-stone/handin-pier9.py`.
+- PAIR-PENDING-GROWTH15: the pair at `gate.test` beside S05 is drawn when the eleventh four (on `b853f12c`) has ended; this line is replaced then.
+- PAIR-PENDING-PIER9: the pair of the pier's file alone beside S12 is drawn then too; this line is replaced then.
+- This head has no four.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
