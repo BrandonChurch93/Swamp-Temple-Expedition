@@ -2161,6 +2161,16 @@
    "sha256": "94f19e816bbdcd942dc7ce7864d2fa5d4df6f4776f1b50d4dc8b6a14dfa4cf57"
   },
   {
+   "part": "gate.stone-in-the-corners-of-the-round-door-opening",
+   "file": "stone-in-the-corners-of-the-round-door-opening.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 544,
+   "bytes": 42288,
+   "sha256": "c17fff831f72c4c461a1891810cb9af149a4645aed28f1be0d1da3bb8c1c5031"
+  },
+  {
    "part": "gate.temple-front-base-tier-left",
    "file": "temple-front-base-tier-left.glb",
    "materials": [
@@ -2273,7 +2283,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 134066,
+ "triangles": 134610,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2330,6 +2340,25 @@
     5.4987,
     5.6603,
     2.1542
+   ]
+  },
+  {
+   "part": "gate.stone-in-the-corners-of-the-round-door-opening",
+   "name": "Stone in the corners of the round door opening",
+   "at": "Door lintel",
+   "clearOf": [
+    "Round stone door",
+    "Leafy vines and hanging roots over the door"
+   ],
+   "min": [
+    -1.5,
+    2.3,
+    -0.52
+   ],
+   "max": [
+    1.5,
+    3.0,
+    -0.333
    ]
   }
  ],
@@ -2493,6 +2522,20 @@
    "triangles": 5120,
    "volumeM3": 1.4275,
    "fullCylinderM3": 1.5928
+  },
+  "doorCorners": {
+   "corners": 2,
+   "stones": 4,
+   "frontZ": -0.32,
+   "backZ": -0.52,
+   "made": [
+    "upper left",
+    "upper right"
+   ],
+   "notMade": [
+    "lower left",
+    "lower right"
+   ]
   }
  }
 }

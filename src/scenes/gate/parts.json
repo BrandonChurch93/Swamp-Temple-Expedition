@@ -355,6 +355,21 @@
       }
     },
     {
+      "id": "gate.stone-in-the-corners-of-the-round-door-opening",
+      "name": "Stone in the corners of the round door opening",
+      "method": "Hero things",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/gate/stone/stone-in-the-corners-of-the-round-door-opening.glb",
+          "public/models/gate/stone/models.json",
+          "src/scenes/gate/draw.ts",
+          "src/scenes/gate/stone.ts"
+        ]
+      }
+    },
+    {
       "id": "gate.ferns-on-the-steps-of-the-temple-front",
       "name": "Ferns on the steps of the temple front",
       "method": "The places",
