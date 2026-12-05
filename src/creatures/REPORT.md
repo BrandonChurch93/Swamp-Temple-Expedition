@@ -1,8 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:27 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:40 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 1:40 PM MT, Dec 5: the scratch trial of the spider's knees, seen beside S08; what is worst now is the reared pose (the four have not run)
+
+This entry is text on top of `1cc681d3`, green by my four. The four have not run on the commit that holds this entry. Nothing of the trials below is on this branch or in the config; they lie in a scratch tree that is never pushed.
+
+**Trial 1, the lower bone of the leg read as 1.2 m (0.85 on the rig), MEASURED in the scratch tree:** `tests/creatures/spider.test.ts` 31 passed; `tests/creatures/whole-take.test.ts` 23 passed in 396.56 s: the performer's whole take stays 38,788 ticks with the sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696, and the three bounds of the fallen spider hold (no part nearer than 0.3 m to the performer's line, none in a solid, no leg short of its foot). In the fight at tick 512, film tier, by code: the knees of the legs that stand are 1.00 to 1.16 m over the floor (0.66 to 0.82 m before), the hind body's top 1.06 m.
+- Seen (the scratch camera set back, beside S08): the standing legs arch a little over the hind body now; the body lies low with its back along the floor, the fore legs reach out sideways.
+- Where it differs from S08: there the fore body stands upright and high, the hind body hangs under it, the fore legs reach up over the head, the standing legs are long and slender with the feet wide.
+- Next: the reared pose itself, as a second scratch trial.
+
+**Trial 2, the rear steeper and higher (pitch 60 degrees for 35, lift 0.55 m for 0.3 m) on trial 1, MEASURED:** two of the rig's own tests go red (a knee of the second pair comes in from its hip in the rise; the hind body does not reach its turn in the strike), so these numbers are no offer. Seen beside S08: the body stands upright with the hind body under it, as S08 has it; the raised legs cross before the body. A third trial with the raised feet set up and out runs now.
+
+**What is worst now, by my own eye:** the spider's reared pose (low, its back along the floor, where S08 stands upright and tall); then its coat (one length, a bristly rim) and blunt feet; then the alligator's head beside T-F and its size at the pass beside S02.
 
 ## 1:27 PM MT, Dec 5: note n3040 taken; a scratch trial of the spider's knees over the back (the four have not run)
 
