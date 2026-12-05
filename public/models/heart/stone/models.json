@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 29565,
-   "bytes": 1862548,
-   "sha256": "27f30341832d7cd5e9b9ec97a1edc36d014ec1818a2d97f46c555026f0f3acc6"
+   "triangles": 43277,
+   "bytes": 3096628,
+   "sha256": "1cb4cd351c1a2b836bc98e173782f3c245e1fd23148fea4aaf2d742b61423b7c"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -41,9 +41,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 17451,
-   "bytes": 750588,
-   "sha256": "239dcb5ec11b1426a95da82f647c11a80e6e2d7db80400a08ea3bdf67158daeb"
+   "triangles": 18709,
+   "bytes": 798236,
+   "sha256": "1f32af8c1084e5837015c308498259e530a097581c4e427e72cc3ffd376a1bb5"
   },
   {
    "part": "heart.chamber-wall-run-11",
@@ -51,9 +51,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 16727,
-   "bytes": 722224,
-   "sha256": "9508eb52fb65d8c931f4d9f7cb871499da5665a06be7a68e4e7baea807c47db0"
+   "triangles": 18208,
+   "bytes": 778984,
+   "sha256": "6d95fcfff36280499cdee1b32176dfe4b645d2f5725a0c6cd2482343b5f3c7ff"
   },
   {
    "part": "heart.chamber-wall-run-12",
@@ -131,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 17344,
-   "bytes": 753412,
-   "sha256": "6359fd0c83914e78929c5616761fbe736b2ffa88513eb1cc328fe15e87fe2d7b"
+   "triangles": 19259,
+   "bytes": 826956,
+   "sha256": "f89a7c46104f2018e334f0ad40750dfd77e4f0ff4a93f6dd82d9d561cd30c11f"
   },
   {
    "part": "heart.chamber-wall-run-6",
@@ -141,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 16537,
-   "bytes": 701532,
-   "sha256": "dd099d734fbb80d2fcfaa032dddff25028b52514970e63f6993f467b310c2a02"
+   "triangles": 17967,
+   "bytes": 755192,
+   "sha256": "1cfa360f0908e9c8e1fcf7d4f3789ffb493e3f4640e7e53cf50004c521e2d0bb"
   },
   {
    "part": "heart.chamber-wall-run-7",
@@ -151,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 17503,
-   "bytes": 755604,
-   "sha256": "b2d1aa3c758e2ca28e805de16835f117f480506c1a18df4b437f341341c6f132"
+   "triangles": 18795,
+   "bytes": 804904,
+   "sha256": "4b0acfff8f0d541853a35867d9dec44c5edb4076f9852d7a0122f91aae370edf"
   },
   {
    "part": "heart.chamber-wall-run-8",
@@ -161,9 +161,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 17043,
-   "bytes": 731004,
-   "sha256": "9cc33dc6ff8412492950a077989172ca78fed9855f8d85426374080631d53a9d"
+   "triangles": 18716,
+   "bytes": 794632,
+   "sha256": "e98795164d5f797486c665ddfd72c77161b4567d83fdfafc41d8e473aab1df45"
   },
   {
    "part": "heart.chamber-wall-run-9",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 17130,
-   "bytes": 737404,
-   "sha256": "944458d296ec36f8afc6064ba3df9cf526760665f71fc053a8a1f85c2f47d7aa"
+   "triangles": 18606,
+   "bytes": 794532,
+   "sha256": "3bd2fa1f2b06cd4cf6be19a57dbb44f2773af8096482f3b63a24990b969f21db"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -201,9 +201,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 5808,
-   "bytes": 1012204,
-   "sha256": "f7fd8aa7cc9daf58401cdbdd5a6174864cc891ef6d6eb5713c97950871702db8"
+   "triangles": 9264,
+   "bytes": 1613552,
+   "sha256": "98dc14d1ee15b8fa096190412b3b2010eb7767e6f720fd936fc646f4d483f015"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -390,7 +390,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 246825,
+ "triangles": 274518,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -401,14 +401,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -3.4037,
+    -3.7142,
     -1.0203,
     -50.2223
    ],
    "max": [
     3.7822,
     -0.479,
-    -42.8316
+    -42.568
    ]
   },
   {
@@ -437,16 +437,16 @@
   "leftOpen": [],
   "paving": 185,
   "litter": {
-   "pieces": 1964,
+   "pieces": 5392,
    "leavesAtTheFeet": 0,
    "twigs": 142,
-   "heaps": 0,
-   "leavesInHeaps": 0,
+   "heaps": 23,
+   "leavesInHeaps": 3428,
    "feet": []
   },
   "ferns": {
-   "ferns": 10,
-   "fronds": 121,
+   "ferns": 24,
+   "fronds": 229,
    "notMade": 2,
    "feet": [
     [
@@ -488,6 +488,62 @@
     [
      2.738,
      -47.892
+    ],
+    [
+     -0.932,
+     -45.736
+    ],
+    [
+     0.941,
+     -46.146
+    ],
+    [
+     1.459,
+     -46.71
+    ],
+    [
+     1.945,
+     -46.292
+    ],
+    [
+     -1.437,
+     -49.329
+    ],
+    [
+     2.055,
+     -48.996
+    ],
+    [
+     -1.772,
+     -42.92
+    ],
+    [
+     -3.478,
+     -44.261
+    ],
+    [
+     1.899,
+     -42.947
+    ],
+    [
+     3.222,
+     -44.016
+    ],
+    [
+     -1.45,
+     -46.063
+    ],
+    [
+     -1.366,
+     -45.542
+    ],
+    [
+     1.515,
+     -46.034
+    ],
+    [
+     1.178,
+     -43.481
     ]
    ]
   },
