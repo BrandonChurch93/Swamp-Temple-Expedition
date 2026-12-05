@@ -298,12 +298,13 @@
     ],
     "of": {
      "edgeM": [
-      0.04,
-      0.09
+      0.08,
+      0.16
      ],
-     "wearM": 0.035,
-     "chipShare01": 0.7,
-     "brokenShare01": 0.5,
+     "wearM": 0.07,
+     "chipShare01": 0.9,
+     "brokenShare01": 0.8,
+     "take2Note": "The door's frame, worn, take 2 (n2930, point 4; written Dec 5, 2026, 4:42 AM MT; why: in the pair of the first worn take beside S05, seen by the builder at 4:20 AM MT, the jambs and the lintel still read as flat slabs with straight edges; the wear did not show at the view's distance). Edges twice as wide, the faces' wear twice as deep, nearly every stone chipped and most with a broken edge. The build's starting numbers.",
      "wornNote": "The door's frame worn and broken at its edges (the lead's note n2930 of Dec 5, 2026, point 4: the gate's front stone; written Dec 5, 2026, 3:56 AM MT): beside S05 the two jambs and the lintel stood as whole flat boxes with sharp edges, where the picture's frame is of old stones with rounded, chipped edges and uneven faces. Wider edges, a deeper wear of the faces, more stones chipped at a corner and more with an edge knocked off. Shape only; the colour is the look's."
     }
    },
@@ -343,12 +344,13 @@
     "courseM": null,
     "of": {
      "edgeM": [
-      0.04,
-      0.09
+      0.08,
+      0.16
      ],
-     "wearM": 0.035,
-     "chipShare01": 0.7,
-     "brokenShare01": 0.5,
+     "wearM": 0.07,
+     "chipShare01": 0.9,
+     "brokenShare01": 0.8,
+     "take2Note": "The door's frame, worn, take 2 (n2930, point 4; written Dec 5, 2026, 4:42 AM MT; why: in the pair of the first worn take beside S05, seen by the builder at 4:20 AM MT, the jambs and the lintel still read as flat slabs with straight edges; the wear did not show at the view's distance). Edges twice as wide, the faces' wear twice as deep, nearly every stone chipped and most with a broken edge. The build's starting numbers.",
      "wornNote": "The door's frame worn and broken at its edges (the lead's note n2930 of Dec 5, 2026, point 4: the gate's front stone; written Dec 5, 2026, 3:56 AM MT): beside S05 the two jambs and the lintel stood as whole flat boxes with sharp edges, where the picture's frame is of old stones with rounded, chipped edges and uneven faces. Wider edges, a deeper wear of the faces, more stones chipped at a corner and more with an edge knocked off. Shape only; the colour is the look's."
     }
    },
