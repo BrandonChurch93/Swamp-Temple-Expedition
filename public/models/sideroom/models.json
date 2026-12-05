@@ -76,8 +76,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 3841,
-   "bytes": 220104,
-   "sha256": "184fcba5d3d43c16c86c08efc108b55109ef0315d002baa941769016e039c1b5"
+   "bytes": 245300,
+   "sha256": "1f7090422829e1611c6c6a1860288f05f8a3d4703a49a0011b37c6460e99f9fb"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -261,8 +261,8 @@
     "spider-web"
    ],
    "triangles": 4356,
-   "bytes": 197044,
-   "sha256": "b9e16ce4add5f09037c223e1eae5c9bef185b1caff041bd0905f4d16eb24fe2e"
+   "bytes": 222244,
+   "sha256": "44a2a1d69f27efecf4db5b5263f25944c627e44e541b8f8f04e4a1d85c026d21"
   }
  ],
  "held": [],
