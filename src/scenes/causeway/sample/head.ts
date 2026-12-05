@@ -190,24 +190,25 @@ export function turnedBy(q: Quat, v: Vec3): Vec3 {
  * the crown is lifted from lying flat, and `fallenRiseM`, how far the middle of the head's height stands over
  * the middle of its box; and `fallenOutM` and `fallenAlongM`, how far that middle stands from the box's middle along x
  * (counted outward of the walker's way in the data; `outXM`, signed in the world's x) and along z (`outZM`); and `fallenTurnDeg`,
- * how far the dressed head is turned about the upright beyond the layout's turn of its thing (`turnDeg`). No point and no solid of the layout moves: the box stays what the walk reads.
+ * how far the dressed head is turned about the upright beyond the layout's turn of its thing (`turnDeg`); and `fallenFaceUpDeg`, how far it is first turned about its own long line so that its face looks up (`rollDeg`). No point and no solid of the layout moves: the box stays what the walk reads.
  */
-export function fallenPose(outward: number): { tiltDeg: number; riseM: number; outXM: number; outZM: number; turnDeg: number } {
+export function fallenPose(outward: number): { tiltDeg: number; riseM: number; outXM: number; outZM: number; turnDeg: number; rollDeg: number } {
   const numbers = headData.numbers as unknown as Record<string, { v: unknown } | undefined>;
   const of = (name: string): number => {
     const v = (numbers[name]?.v as number[] | undefined)?.[outward < 0 ? 0 : 1];
     return typeof v === 'number' && Number.isFinite(v) ? v : fail(`the bake's data file has no number ${name} for a fallen head on that side.`);
   };
   // a standing head's size laid over the middle of its box reaches into the far head's box and its plinth's: the dressed shape stands off the box's middle, by the data's `fallenOutM` along x and `fallenAlongM` along z (the lead's note n2620, point 1); the box does not move
+  // take 7: before it is laid over, the head is turned about its own long line by the data's `fallenFaceUpDeg`, toward the side that lies up, so that its face looks up to the light and to the camera (`rollDeg`, signed as a turn about the file's upright)
   // take 6: the dressed head is turned about the upright beyond the layout's own turn of its thing, by the data's `fallenTurnDeg`, so that its face shows to the camera of the unit's picture; the box does not turn
-  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM'), outXM: (outward < 0 ? -1 : 1) * of('fallenOutM'), outZM: of('fallenAlongM'), turnDeg: of('fallenTurnDeg') };
+  return { tiltDeg: of('fallenTiltDeg'), riseM: of('fallenRiseM'), outXM: (outward < 0 ? -1 : 1) * of('fallenOutM'), outZM: of('fallenAlongM'), turnDeg: of('fallenTurnDeg'), rollDeg: -outward * of('fallenFaceUpDeg') };
 }
 
 /**
  * A fallen head as a thing to draw. Its file holds the head upright, its foot at the origin. Here it is laid
  * over: turned about its own line from back to front until its crown points away from the middle of the walker's
- * way (the mean x of the area's path points), lifted from flat by the data's tilt, its face still looking where
- * an upright head looks; then turned as the layout turns its thing and on by the data's turn; and set so that the middle of its height
+ * way (the mean x of the area's path points), lifted from flat by the data's tilt, its face looking where
+ * an upright head looks and up by the data's `fallenFaceUpDeg`; then turned as the layout turns its thing and on by the data's turn; and set so that the middle of its height
  * stands over the middle of the layout's box, raised by the data's rise (`fallenPose`). The pose never scales it.
  */
 export function fallenHead(sources: WalkSources, name: string, tier?: string): BuiltModel {
@@ -219,10 +220,10 @@ export function fallenHead(sources: WalkSources, name: string, tier?: string): B
   if (area.path.length === 0) return fail(`the area of the unit ${UNIT} has no path.`);
   const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
   const outward = solid.centre[0] < way ? -1 : 1;
-  const { tiltDeg, riseM, outXM, outZM, turnDeg } = fallenPose(outward);
+  const { tiltDeg, riseM, outXM, outZM, turnDeg, rollDeg } = fallenPose(outward);
   const over = (-outward * (Math.PI / 2 - (tiltDeg * Math.PI) / 180)) / 2;
   const lie: Quat = [0, 0, Math.sin(over), Math.cos(over)];
-  const q = turnsOf(turnAboutY((solid.turn_y_deg ?? 0) + turnDeg), lie);
+  const q = turnsOf(turnAboutY((solid.turn_y_deg ?? 0) + turnDeg), turnsOf(lie, turnAboutY(rollDeg)));
   const half = turnedBy(q, [0, long / 2, 0]);
   return {
     is: 'model',

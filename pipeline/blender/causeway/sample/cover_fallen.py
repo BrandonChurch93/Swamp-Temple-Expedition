@@ -13,6 +13,8 @@ over the water's top. The eye places are read from measure_fallen.py's text (its
 can stand to it"); the eye looks at the middle of the far head's box, in a frame of fallenCoverEyeFovDeg.
 With "slide": the share of the face from the picture's camera at every place along z within fallenReachM (steps of
 fallenOutStepM) and whether that place keeps fallenApartM from every other box and fallenClearM from the path's line.
+With "place": at every place within fallenReachM (steps of two of fallenOutStepM) that keeps the gaps, at the turn as
+set: the share of the far face covered, the pixels of its own face and of the whole of it the camera sees.
 With "turn" (take 6): at every turn about the upright within fallenTurnMostDeg of the turn as set (steps of
 fallenTurnStepDeg), the head left where it lies: the share of the far face covered; how far the fallen head's own
 front, seen from above, looks past the picture's camera; how many pixels of its own face (its stone within
@@ -28,8 +30,8 @@ C = json.load(open("config/showcase.json")); L = json.load(open("world/layout.js
 D = json.load(open("pipeline/blender/causeway/sample/head.json")); N = lambda k: D["numbers"][k]["v"]
 T = json.load(open(B["models"]))
 FACE_DEG, EYE_VFOV, THIRD = N("fallenCoverFaceDeg"), N("fallenCoverEyeFovDeg"), N("fallenCoverMost")
-TIER = sys.argv[1]; MEAS = open(sys.argv[2]).read(); MODE = sys.argv[3] if len(sys.argv) > 3 else ""; SLIDE = MODE == "slide"; TURN = MODE == "turn"
-assert MODE in ("", "slide", "turn"), MODE
+TIER = sys.argv[1]; MEAS = open(sys.argv[2]).read(); MODE = sys.argv[3] if len(sys.argv) > 3 else ""; SLIDE = MODE == "slide"; TURN = MODE in ("turn", "place"); PLACE = MODE == "place"
+assert MODE in ("", "slide", "turn", "place"), MODE
 view = next(v for v in C["views"].values() if isinstance(v, dict) and v.get("unit") == "causeway" and v.get("beside"))
 key = C["keys"][view["beside"]]
 area = next(a for a in L["areas"] if any(s["name"] == B["sampleHead"]["solid"] for s in a["solids"]))
@@ -148,6 +150,7 @@ for i, name in enumerate(T.get("fallen", {})):
     tris = np.concatenate([p_ for p_, _ in parts]); ids = np.concatenate([np.full(len(p_), i_) for p_, i_ in parts])
     # the fallen head as the scene lays it (head.ts, fallenHead; measure_fallen.py)
     tilt = N("fallenTiltDeg")[side]; ang = -out * math.radians(90 - tilt) / 2; lie = (0, 0, math.sin(ang), math.cos(ang))
+    up = -out * math.radians(N("fallenFaceUpDeg")[side] if "fallenFaceUpDeg" in D["numbers"] else 0) / 2; lie = mul(lie, (0, math.sin(up), 0, math.cos(up)))  # take 7: first turned about its own long line, so that its face looks up by so much of a quarter turn
     ty = math.radians(s.get("turn_y_deg", 0) + (N("fallenTurnDeg")[side] if "fallenTurnDeg" in D["numbers"] else 0)) / 2
     q = mul((0, math.sin(ty), 0, math.cos(ty)), lie)
     F = np.concatenate(list(load(rec["file"]).values())); half = turned(q, np.array([0, rec["lying"]["tall"] / 2, 0]))
@@ -204,6 +207,25 @@ for i, name in enumerate(T.get("fallen", {})):
         Fm = np.concatenate([fs[own], fs[~own]] + [t_ for k_, t_ in fl.items() if k_ != stone]); own_id = np.concatenate([np.full(int(own.sum()), FACE), np.full(len(Fm) - int(own.sum()), REST)]).astype(np.int32)
         set_turn = N("fallenTurnDeg")[side] if "fallenTurnDeg" in D["numbers"] else 0
         step, most = N("fallenTurnStepDeg"), N("fallenTurnMostDeg"); rows = []
+        if PLACE:
+            # every place within fallenReachM, in steps of two of fallenOutStepM, at the turn as set: the places that keep the gaps, and at each what the head hides and what the camera sees of its face
+            ps, reach = 2 * N("fallenOutStepM"), N("fallenReachM"); ty_ = math.radians(s.get("turn_y_deg", 0) + set_turn) / 2; q_ = mul((0, math.sin(ty_), 0, math.cos(ty_)), lie)
+            base = turned(q_, Fm.reshape(-1, 3)) - turned(q_, np.array([0, rec["lying"]["tall"] / 2, 0])) + c + np.array([0, rise, 0]); n_ = int(reach / ps)
+            for a_ in range(-n_, n_ + 1):
+                for b_ in range(-n_, n_ + 1):
+                    ox, oz = round(a_ * ps, 3), round(b_ * ps, 3)
+                    if math.hypot(ox, oz) > reach + 1e-9: continue
+                    Q = base + np.array([out * ox, 0, oz])
+                    gap = min(float(np.linalg.norm(np.clip(in_box(Q, b), 0, None), axis=1).min()) for b in rest)
+                    if gap < N("fallenApartM"): continue
+                    clear = min(off(p_) for p_ in Q[::8][:, [0, 2]])
+                    if clear < N("fallenClearM"): continue
+                    dB, iB = raster(Q.reshape(-1, 3, 3), own_id, cm); cv = int((px & (dB < dA)).sum()); shown = (dB < dA) & (dB < dBox)
+                    rows.append((ox, oz, cv / max(1, int(px.sum())), int(((iB == FACE) & shown).sum()), int(shown.sum()), gap, clear))
+            print("  places that keep the gaps, at the turn as set, from the picture's camera (outward, along z, share of the far face covered, pixels of its own face the camera sees, pixels of the whole of it the camera sees, least gap to another box, least way to the path's line): " + "; ".join(f"{ox} {oz}: {sh:.3f}, {se}, {wh}, {g:.3f} m, {cl:.3f} m" for ox, oz, sh, se, wh, g, cl in rows))
+            good = sorted((r for r in rows if r[2] <= THIRD), key=lambda r: -r[3])[:6]
+            print("  of them, at or under the bound, the six that show most of its own face: " + "; ".join(f"{ox} {oz}: {sh:.3f}, {se}, {wh}, {g:.3f} m" for ox, oz, sh, se, wh, g, cl in good))
+            continue
         for j_ in range(-int(most / step), int(most / step) + 1):
             tn = set_turn + j_ * step; ty_ = math.radians(s.get("turn_y_deg", 0) + tn) / 2; q_ = mul((0, math.sin(ty_), 0, math.cos(ty_)), lie)
             half_ = turned(q_, np.array([0, rec["lying"]["tall"] / 2, 0]))

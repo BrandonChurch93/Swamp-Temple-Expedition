@@ -184,6 +184,7 @@ describe('the fallen heads of the causeway: their places', () => {
         const alone: [number, number, number, number] = [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
         expect(has(faults({ ...thing, pose: { p, q: alone } }), /is not turned as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, turnDeg: lim.turnDeg + 10 }), /is not turned as the data has it/), `${name} ${t}`).toBe(true);
+        expect(has(faults(thing, solid, { ...lim, rollDeg: lim.rollDeg + 10 }), /face is not turned up as the data has it/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, outXM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         expect(has(faults(thing, solid, { ...lim, outZM: 0 }), /does not stand over the middle of the layout's box/), `${name} ${t}`).toBe(true);
         // left over the middle of its box, the larger head meets the far head or its plinth on its side
@@ -209,11 +210,13 @@ describe('the fallen heads of the causeway: their places', () => {
         }
         // the layout's own box stays clear of the path too, and the dressed shape stays further off than the body's half width
         expect(posedReach(thing, bytes, skins, path).fromPathM, `${name} ${t}`).toBeGreaterThan((sources.config.walk as { bodyWidthM: number }).bodyWidthM / 2);
-        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot and higher than it, and the face looks flat
+        // the crown (the top of the file's own upright line) lies further from the middle of the walker's way than the foot and higher than it
         const crown = turnedBy(thing.pose.q, [0, solid.size![0], 0]);
         expect(Math.abs(p[0] + crown[0] - way), `${name} ${t}`).toBeGreaterThan(Math.abs(p[0] - way));
         expect(crown[1], `${name} ${t}`).toBeGreaterThan(0);
-        expect(Math.abs(turnedBy(thing.pose.q, [0, 0, 1])[1]), `${name} ${t}`).toBeLessThan(1e-9);
+        // take 7: the face looks up, by the data's turn about the head's own long line: the sine of that turn times the cosine of the tilt, and never down
+        expect(lim.rollDeg, `${name} ${t}`).not.toBe(0);
+        expect(turnedBy(thing.pose.q, [0, 0, 1])[1], `${name} ${t}`).toBeCloseTo(Math.sin((Math.abs(lim.rollDeg) * Math.PI) / 180) * Math.cos((lim.tiltDeg * Math.PI) / 180), 9);
       }
     }
     // no head is the plain mirror of another: each side has a tilt of its own, and the layout turns each by its own angle
