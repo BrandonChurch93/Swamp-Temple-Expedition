@@ -2003,6 +2003,13 @@
     1.2,
     0.7
    ]
+  },
+  "oneStone": {
+   "voxel01": 0.016,
+   "smoothTimes": 12,
+   "smoothBy": 0.5,
+   "triangles": 14000,
+   "note": "One stone (the lead's note n3040 of Dec 5, 2026, point 3: what is furthest from the approved picture; the fifteenth form beside T-D still read as a body with limbs laid on it as proud blocks, the picture's as one stone with its limbs cut on it). The closed forms are melted into one skin: voxel01 is the side of the cells the forms are filled into, a share of half the box across; smoothTimes and smoothBy soften that skin, so that a limb runs into the body by a round hollow and no seam stands between two forms; triangles is how many the skin keeps at most. The skin is then fitted back to the box the forms stood in, so the figure's size does not shrink. Without this key the forms stay as they are, set into one another."
   }
  }
 }
