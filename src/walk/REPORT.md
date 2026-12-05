@@ -198,8 +198,33 @@ The four, alone, on `e6deb160` (check 75): RED. MEASURED, 7:31:03 to 8:04:06 PM 
   12. `src/perform/whole.test.ts`, "moves without a fault of the motion watch at any tick of the whole take": "tick 7027: the head is frozen". The take that follows from the new place has a fault of its own.
 - So the last green head of the walk is `8c1c5f42` (check 74). `e6deb160` stays a head of its own, as the lead ordered, and is not for a batch.
 
-Asks, n2610.
+Asks, n2610, and the lead's answers in note n2620 (7:54 PM MT, arrived 8:05 PM MT, saved at `out/work/walk-note-146.md`). STATED by the lead.
 
-1. `e6deb160` is red by 12 tests of four other folders that hold the old place, and its take loses the lantern's act in the fight. Take the mend back on `agent/walk` (a revert, the commit stays in the history), or leave the head for the others to follow?
-2. The loosened test in `moving.test.ts`: keep, or change the step in its place?
-3. `tools/kept-take.json`: who writes it again if this head is to go in?
+1. Take the mend back, or leave the head? The place stays. `e6deb160` stays out of a batch until perform_builder has the fight play its acts from the state he arrives in, on a branch from this head; I change nothing under `src/perform/`.
+2. The loosened test in `moving.test.ts`? 12 places kept for `e6deb160`; in the next head the hold at the wall sets his place, if it can, and the test goes back to the last bit (done, below).
+3. `tools/kept-take.json`? tools_builder writes it again, in the batch that takes the move in. The world's line of the five is red on the kept take until then (not run by me).
+4. Gaps 1 and 2 beside S01 are his first look, asked of perform_builder. I do not turn him on the deck.
+
+Open asks, mailed at 8:06 PM MT with check 75: who mends reds 1 to 11 (tests of scenes, hands and `tests/core` that hold the path's first point as his start); and red 12 (the head frozen at tick 7,027 of the new take), which I take to be perform_builder's.
+
+### Note n2620, point 2: the hold at the wall sets his place
+
+`src/walk/state.ts`, `placed`: where the moving has said where he stands, his head and his feet are set to that place. Before, the rig was laid from that place less the head's place in the rig, and the two were added again, which may differ from the place in the last bit; so a walker in a headset held at a wall could creep by that bit. The carried walker (a floor that moved under him) is set to that place and the floor's move.
+
+- `moving.test.ts`, "a walker in a headset who steps into the wall is held at it": back to the last bit (`toEqual`), and his head stands over his feet to the last bit. The test as it stood before n2610 is the broken copy's proof: it failed on `e6deb160`'s code from the new place (`63.724200895185945` against `...594`).
+- The take does not move. MEASURED: the take probe's 21 lines on this tree are the same as on `e6deb160`, among them 38,868 ticks, the sum of the take's inputs `98e76b3dbc38775e`, the sum of every event `7e1fadececce57c9` (731) and the sum of the walker's part at every tick `760ff3c8fb299345` (`out/work/logs/n2610/tp6-lines.txt` and `tp7-lines.txt`). Which ticks move: none.
+
+The four, alone, on `ea8bc29b` (check 76): RED by the same 12 tests as check 75, and by no other. MEASURED, 8:09:39 to 8:38:51 PM MT, nothing edited and nothing run beside it; logs `out/work/logs/check76/`.
+
+- `npm run build`: exit 0.
+- `npm test`: exit 1. Test Files 6 failed | 193 passed (199); Tests 12 failed | 2,126 passed | 1 expected fail | 2 skipped (2,141); Duration 1,683.16 s. The 12 names and their messages are the same as in check 75, line for line; none is under `src/walk/`.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- `npx tsc --noEmit`: exit 0, 0 bytes.
+
+### Note n2630 (8:10 PM MT, arrived 8:19 PM MT, saved at `out/work/walk-note-147.md`)
+
+STATED by the lead: a test that holds the old start place is its owner's to mend; the owner makes it read the place from the walk's source or from the layout; a test that holds a kept frame or a kept sum is written again by tools_builder in the batch that takes the move in; red 12 is perform_builder's, on its branch from `8fd6d429`; `8fd6d429` stays out of a batch until perform_builder's head carries it, green. I change no test outside `src/walk/`.
+
+- Mailed once each, at 8:21 PM MT: scenes_near_builder and scenes_far_builder (the landing's test), hands_builder (7 tests of `src/hands/messages.test.ts` and 1 of `tests/hands/reading.test.mjs`), engine_builder (`tests/core/world-run.test.ts`, `tests/core/page.test.mjs`): the test's name, the old place (feet `[3.1, -1.1, 66.0]`, the rig 9.46 degrees to the right of -z), the new place (feet `[3.1, -1.1, 67.611]`, 5.03 degrees), and where the source gives it: `presetPlace(sources, preset)` of `src/walk/state.ts`, `makeState(world, seed, preset).walker.feet`, and `firstStandOf(area)` of `src/walk/testworld.ts`.
+- Mailed to perform_builder at 8:21 PM MT, red 12, MEASURED on the take of 38,868 ticks: from tick 7,016 to 7,039 he stands still in `crossing.shallows` (feet `[1.2240, -2.2000, 23.5553]`), pitch -42.000 at each tick; his look turns from 8.543 degrees to the right of -z to 8.558 at ticks 7,025 to 7,028 and back to 8.526: tick 7,027 is the turning point of a slow sway, where two ticks give the same head. Cause STATED, not proven.
+- 4c: the ruling is still owed; the working picks stand.

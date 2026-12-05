@@ -335,8 +335,12 @@ export function movingOf(world: World, state: WorldState): { system: string; mov
 }
 
 /** The walker's part with the poses of an input laid on a rig, and the water read at the feet. */
-function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, 'head' | 'hands' | 'grip'>, rest: Pick<WalkerPart, 'gait' | 'flashTicks' | 'table'>, waters: readonly { shape: Parameters<typeof inside>[0] }[]): WalkerPart {
-  const head = inWorld(inputs.head, rig);
+function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, 'head' | 'hands' | 'grip'>, rest: Pick<WalkerPart, 'gait' | 'flashTicks' | 'table'>, waters: readonly { shape: Parameters<typeof inside>[0] }[], stands?: readonly [number, number]): WalkerPart {
+  const laid = inWorld(inputs.head, rig);
+  // Where the moving has said where he stands (`stands`: x and z), his head and his feet are set there. The rig was
+  // laid from that place less the head's place in it; adding the two again may differ from it in the last bit, so
+  // a walker in a headset who is held at a wall would creep by that bit (the lead's note n2620, point 2).
+  const head: Pose = stands ? { p: [stands[0], laid.p[1], stands[1]], q: laid.q } : laid;
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
   // In water only where it stands over the floor: a sheet whose surface lies at the floor he stands on wets nobody.
@@ -798,7 +802,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       events.push({ kind: 'refused', system: 'walk', what: going.id, why: r.why ?? '' });
     }
   }
-  let walker = placed(world, rig, inputs, { gait, flashTicks: Math.max(0, before.walker.flashTicks - 1), table }, waters);
+  let walker = placed(world, rig, inputs, { gait, flashTicks: Math.max(0, before.walker.flashTicks - 1), table }, waters, to);
 
   // 2. Every system steps.
   let asked: { system: string; by: string } | null = null;
@@ -842,7 +846,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const carriedTo = stoodOn && now.flatMap((m) => m.moving.floors).find((f) => f.id === stoodOn.id);
   const d = stoodOn && carriedTo ? [0, 1, 2].map((i) => carriedTo.shape.centre[i] - stoodOn.shape.centre[i]) : [0, 0, 0];
   const watersNow = [...world.ground.waters, ...now.flatMap((m) => m.moving.waters)];
-  walker = placed(world, { p: [rig.p[0] + d[0], rig.p[1] + d[1], rig.p[2] + d[2]], yawDeg: rig.yawDeg }, inputs, { gait, flashTicks: walker.flashTicks, table }, watersNow);
+  walker = placed(world, { p: [rig.p[0] + d[0], rig.p[1] + d[1], rig.p[2] + d[2]], yawDeg: rig.yawDeg }, inputs, { gait, flashTicks: walker.flashTicks, table }, watersNow, [to[0] + d[0], to[1] + d[2]]);
   state = { ...state, walker };
   // A shape that meets the body is a touch.
   const half = cfg.walk.bodyWidthM / 2;
