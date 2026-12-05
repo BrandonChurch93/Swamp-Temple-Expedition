@@ -12,16 +12,16 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
 - Quality check: not reached
-- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active again (MEASURED 10:10 AM MT). The first stays paused: only Brandon can resume it.
+- Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2` (the planner, Dec 1, 2026); read again in Phase 0 at commit `7921650`: five files byte for byte the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E).
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 4, 2026, 3:57 PM MT, from commit `947dc1b9`. On Vercel: none, and nothing goes up there before Brandon's go.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: walk's 4c ruling; the spider's legs and coat; the heart's first stop; disk room; batches 28 to 32: look, then merge; cue list's ten readings; far's E09 to E11; Blocked turns' last three things; E15's helper.
+- Open step: owed: walk's 4c ruling; the spider's legs and coat; the heart's first stop; batches 28 to 32: look, then merge; cue list's ten readings; far's E09 to E11; Blocked turns' last three things; E15's helper.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
-- Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it; no call is open. `sound_builder` gets other work.
+- Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it. Owed: row 1's takes to him as one listening file.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
 - Open step: `ASSETS.md` rows for `@fontsource/literata` 5.3.0, `opentype.js` 2.0.0, `iwer` 2.9.2 and the audiomap packages, asked of the idle `terms_reader`; the literals in two tests of the tools.
 - Open step: stills of four more set-back places go to Brandon, drawn fresh on `main`.
@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: a set-back row at the fight for `S08`'s still; addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: mails of `perform_builder` and `scenes_far_builder` (10:26, 10:28 PM MT): rule; seven pictures: give.
+- Open step: 13 newer pictures of six builders: give.
 - Open step: asked of Brandon: one status an hour?
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -224,6 +224,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2557/`: Swamp Temple Expedition - Causeway's Vines, Take 80, Hung from a Drawn Limb, Its Picture Then the Test View, Film Tier, Its Builder Says, Working Frame, Unreviewed - 2008x560.
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2561/`: Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Judged View at the Rough Tier beside Its Picture, Its Builder Says, Working Frame, Unreviewed - 2720x765; Swamp Temple Expedition - Causeway's Fallen Heads, Take 4, the Middle Part at Its Own Size, Rough Tier, Its Builder Says, Working Frame, Unreviewed - 1480x600.
 - Dec 4, 2026, 10:26 PM MT, given to Brandon in this chat, unopened by the lead, as their builder describes them; copies under `out/work/share/s2563/`: Swamp Temple Expedition - Drawn Reach, a Trial, the Landing from the Walker's Eyes at Tick 1340, Before beside with the Reach, Film Tier, Its Builder Says, Working Frame, Unreviewed - 3224x900.
+- Dec 4, 2026, 11:33 PM MT, for that minute's status: 24 working looks from seven builders, given unopened as copies; names in `out/work/share/s2591/shared.txt`; their faults not yet named by the lead.
 
 ## Clock
 
@@ -733,6 +734,10 @@ none
 - Dec 4, 2026, 10:27 PM MT: Hands' looks may lie under `out/look/` on its own branch, the newest of each thing only; whether that folder comes onto `main` is ruled at the merge.
 - Dec 4, 2026, 10:27 PM MT: Hero's fallen heads slide by its own `fallenReachM` 1.8, the layout's boxes unmoved; a seen stone the walker can touch must keep a solid.
 - Dec 4, 2026, 10:41 PM MT: On Brandon's word of 10:35 PM MT the prompt question leaves the status's first line and stands under its Open items as his to bring; the rhythm question takes the first line.
+- Dec 4, 2026, 10:51 PM MT: The lead's call on Brandon's question of 10:35 PM MT: row 1's 60 takes go to him here as one listening file, each named; no paid call.
+- Dec 4, 2026, 11:03 PM MT: n2750: keys `creatures.alligator.build.escapeDrawnDownM` and `hands.build.reachTrial` stand; engine's `2c4b93e4` replaces `7872a39a`; the page test may run alone in the four; one line in another's file is allowed, named to its owner.
+- Dec 4, 2026, 11:03 PM MT: n2750: the side room may name an allowance for the skeleton past its box; the heart's trunk rounds at 3 places; near's walker's-eyes row is a working view.
+- Dec 4, 2026, 11:03 PM MT: n2750, perform: S01's look is owed at the boat's rest only; the reading hand's lowering gets a key of its own; looks go under `out/look/` on its branch.
 
 ## Calls by the manager
 
@@ -862,7 +867,7 @@ Later calls:
 - Dec 4, 2026, 12:12 AM MT, in this chat, after the notice that a turn was blocked: "Please continue with the build until it's finished". Applied: his message lifted the stop of the blocked turn; the build carries on, and no step waits for him but the prompt text.
 - Dec 4, 2026, 12:49 PM MT, in this chat: "I have fired your manager. Now I will communicate with you directly. Can you please give me an update on where you are in the process, what's left to build, if you're missing anything, and what your ETA is on completion? Are you still in the quality phase? If so, how many more hours do you have approved??" Applied: no mail goes to the manager from that minute; his questions are answered in this chat; what waited for the manager is the lead's call, or asked of him.
 - Dec 4, 2026, 2:17 PM MT, in this chat (whole: Decisions), his words to the Desert build, given here "so you have the same understanding": "I see, maybe there was a hiccup in the plan. You should be improving the graphical quality of everything across the board nonstop. The 36 hours isn't a hard budget. We can extend that at any time what I like to do is just have you run for 36 hours and then review on how good everything looks if something still need work we'll go from there as far as the king statues. They actually look really good. I'm not gonna 100% say they're approved now I'd like you to keep working on them as well as everything else. This is the part of the build where we really dial in the graphics and make everything look beautiful." Applied: look work on every area at once; the quality clock started 2:27 PM MT; at 36 hours his review, and no hour count stops the work.
-- Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here; the prompt question left the first line.
+- Dec 4, 2026, 10:35 PM MT, in this chat: "I’ll get back with you about the prompt opening. Later in the build. As far as the sound, are you still waiting on my review on the audio?" Applied: answered here.
 
 ## Blocked turns
 
@@ -888,7 +893,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 686 MB free on the lead's machine (MEASURED Dec 4, 10:41 PM MT), under `work.freeDiskGb`; the lead's to cure.
+- Disk: 746 MB free (MEASURED Dec 4, 11:59 PM MT), under `work.freeDiskGb`; the lead's to cure.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -929,20 +934,20 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 11:57 PM MT, Dec 4 | `agent/core` | Notes n2650 to n2680: the soft shadow with a hands head; the drawer's greys test; samples: the lead's look | `b1760b32` under its four; `90ec0edd` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 11:57 PM MT, Dec 4 | `agent/walk` | Notes n2650, n2700: the side room as S11, then the flooded room | `df5b8781` on `agent/walk-rooms`, no four yet; `5bde8c4f` red, out of a batch |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 11:57 PM MT, Dec 4 | `agent/tools` | Notes n2710, n2730: batch 34 on `4d4705a0`; the engine's and hands' pair laid second | 33's first laying `4d4705a0` green: merge; 34's head `442cfb2b` under its four |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 1:01 AM MT, Dec 5 | `agent/core` | Notes n2650 to n2680: the soft shadow with a hands head; the drawer's greys test; samples: the lead's look | `7872a39a` red; mend `2c4b93e4` under its four |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 1:01 AM MT, Dec 5 | `agent/walk` | Notes n2650, n2700: the side room as S11, then the flooded room | `1d597869` on `agent/walk-rooms` under its four |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 1:01 AM MT, Dec 5 | `agent/tools` | Notes n2710, n2730: batch 34 on `4d4705a0`; the engine's and hands' pair laid second | `4d4705a0`, then 34's `a54b4aad`: merge; second `54021855` under its five |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `3a640ac2` green, for batch 34; `7b587ed8` under its four |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `d69e78d3` green, for batch 34; `69dcf326` under its four |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/hands` | Notes n2700 to n2740: the reach trial eased in; the disc's stone; the idol | `4ec429f9` red by the desktop test alone; `707793a9`, four not run |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 11:57 PM MT, Dec 4 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `1a165b3b` green, for batch 33; tip `d4138270`, its four not run |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 11:57 PM MT, Dec 4 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green, for batch 33; newest `8172e4e7`, ten reds, others' |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 11:57 PM MT, Dec 4 | `agent/look` | Quality team, notes n2700 to n2730: the words over the mist first; six rows; webs' sheet | `fce4bf23` green alone; `c7252ae6` red by hands' reading test |
-| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 11:57 PM MT, Dec 4 | `agent/hero` | Quality team, notes n2680, n2740: fallen heads slid clear of the far faces; near's vines lines | `66abf932` green, for the next laying; the slid head follows |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/scenes-near` | Notes n2690, n2720: the causeway's vines rising into leaves over the way; plank and roots | `3a640ac2` for 34; `7b587ed8` green; `bab24098` red by a closed browser |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/scenes-far` | Notes n2690, n2720: gaps in the heart's crown; the webs' shape and edges; the slab as laid | `012bae1e` green, with tools; `b7b6a4c4` under its four |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/hands` | Notes n2700 to n2740: the reach trial eased in; the disc's stone; the idol | `33f348cc` for the pair, red alone by the desk test; head `864a1d59` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 1:01 AM MT, Dec 5 | `agent/creatures` | Notes n2650, n2680: a finer coat as a trial; rounder knees; legs: the lead's look | `9cca33af` for 34's second laying; `d695d957` red by a crashed browser |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 1:01 AM MT, Dec 5 | `agent/perform` | Note n2650: the side room's look from the steps; the lantern at rest at the heart | `35f219c7` green, for batch 33; newest `184430ae`, ten reds, others' |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 1:01 AM MT, Dec 5 | `agent/look` | Quality team, notes n2700 to n2730: the words over the mist first; six rows; webs' sheet | `fce4bf23` green alone; `398c6a3e` under its four to 11:54 PM |
+| `hero_builder` | Dec 3, 2026, 8:18 AM MT | 1:01 AM MT, Dec 5 | `agent/hero` | Quality team, notes n2680, n2740: fallen heads slid clear of the far faces; near's vines lines | `5043590d` green; `b6315f72` pushed; its machine dead |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
-- Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`.
+- Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
 - `agent/index-a` and `agent/index-b`: the indexes and checks of the kit that two readers wrote; never merged, read by the lead from the branch.
 
 The helpers of the picture rounds of planning are left idle and are not used by the build (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
@@ -2078,6 +2083,45 @@ none
 - Dec 4, 2026, 10:41 PM MT: Brandon (10:35 PM MT): the prompt text comes later in the build; he asks whether the sound waits for his review. Answered in this chat.
 - Dec 4, 2026, 10:41 PM MT: The status made 10:33 PM MT is delivered with the eleven pictures' names; Brandon answered it.
 - Dec 4, 2026, 10:41 PM MT: Read for that answer, the heads of their lines, not the whole of rule 6: Sound in this file, addendum 010.
+- Dec 4, 2026, 10:48 PM MT: compaction, the two-hundred-and-fifty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: the status delivered; the word of Brandon logged, pushed, still unanswered; side UNKNOWN.
+- Dec 4, 2026, 10:48 PM MT: `creatures_builder` (10:42 PM MT): `9cca33af` green by its four, offered: the fur in the skin, thicker legs; frame time up 6.8 to 7.5 percent; one ask; two pictures wait.
+- Dec 4, 2026, 10:51 PM MT: `hands_builder` (10:47 PM MT): head `33f348cc`, its four running; the whole take unmoved, key off and on; one ask: key `hands.build.reachTrial`; four pictures wait.
+- Dec 4, 2026, 10:51 PM MT: `scenes_near_builder` (10:47 PM MT): `7b587ed8` green; new head `bab24098`, vines into a mass of leaves, its four running; one ask: a walker's-eyes row; two pictures wait.
+- Dec 4, 2026, 10:51 PM MT: `engine_builder` (10:47 PM MT): `7872a39a` red by its own test; the mend `2c4b93e4` on `agent/core-state`, its four running to about 11:27 PM; no kept sum moved; no ask.
+- Dec 4, 2026, 10:51 PM MT: `tools_builder` (10:48 PM MT): batch 34's head `442cfb2b` red by one test, in a run where a browser was ended; that file alone next; three asks.
+- Dec 4, 2026, 11:01 PM MT: compaction, the two-hundred-and-fifty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: four mails kept raw, logged, pushed; the listening file decided; side UNKNOWN.
+- Dec 4, 2026, 11:01 PM MT: `creatures_builder` (10:49 PM MT): the escape's two are built, drawn 0.02 m lower, not committed: its key is named by no note; one ask, the same key; two pictures wait.
+- Dec 4, 2026, 11:01 PM MT: `walk_builder` (10:50, 10:54 PM MT): head `52ce15a9` on `agent/walk-rooms` red by one test of 2129; it pushes `2c135bb6`; two asks; one picture waits.
+- Dec 4, 2026, 11:03 PM MT: `walk_builder` (10:57 PM MT): it pushes `agent/walk-rooms-bake` `69ac9396`, the flooded room's bake recipe, never merged; `agent/walk-rooms` stays `2c135bb6`, red until its line is ruled.
+- Dec 4, 2026, 11:03 PM MT: `scenes_far_builder` (10:58 PM MT): head `012bae1e` under its four; `69dcf326` green, with tools; the crown's openings are cut; two asks; three pictures wait.
+- Dec 4, 2026, 11:03 PM MT: Note n2750 sent to the ten builders: asks of 10:26 to 10:58 PM MT ruled; limit 1:01 AM MT, Dec 5; green heads named for batch 34's second laying.
+- Dec 4, 2026, 11:09 PM MT: compaction, the two-hundred-and-fifty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: two mails kept raw, logged; n2750 sent to ten builders, pushed; side UNKNOWN.
+- Dec 4, 2026, 11:09 PM MT: `hero_builder` (11:04 PM MT): `5043590d`, the slid heads, green; `b6315f72` under its four; one ask; three pictures wait.
+- Dec 4, 2026, 11:13 PM MT: `walk_builder` (11:09 PM MT): n2750 read; it pushes `agent/walk-rooms` `1d597869`, stone take 3 with the ruled line and key, its four starting; bake `d70a0935`.
+- Dec 4, 2026, 11:16 PM MT: compaction, the two-hundred-and-fifty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stand three steps: Brandon answered; a mail logged; pictures and a note prepared; side UNKNOWN.
+- Dec 4, 2026, 11:31 PM MT: compaction, the two-hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a record script and a status script written, not run; side UNKNOWN.
+- Dec 4, 2026, 11:31 PM MT: `tools_builder` (11:18 PM MT): batch 34's first laying `a54b4aad`, red by one test where a browser ended at 55 MB free, alone green; second `54021855` under its five; two asks.
+- Dec 4, 2026, 11:31 PM MT: `hands_builder` (11:19 PM MT): head `864a1d59`; `33f348cc` red by the desk test alone, green with the engine's mend; one ask; one picture waits.
+- Dec 4, 2026, 11:31 PM MT: `scenes_near_builder` (11:19 PM MT): `bab24098` red, one of 2150 where a browser closed, alone green; take 84 next; no ask.
+- Dec 4, 2026, 11:31 PM MT: `walk_builder` (11:20 PM MT): `1d597869` under its four since 11:11 PM, no result yet; two asks; two pictures wait.
+- Dec 4, 2026, 11:31 PM MT: `look_builder` (11:24 PM MT): head `398c6a3e`, hands' reading test green on it; its four runs to about 11:54 PM; the landing lost mist on batch 34; one picture waits.
+- Dec 4, 2026, 11:31 PM MT: `perform_builder` (11:25 PM MT): head `184430ae`, its own checks green, ten reds of other folders; the take moves 26 ticks from tick 27,542; one ask; three pictures wait.
+- Dec 4, 2026, 11:31 PM MT: `hero_builder` (11:26 PM MT): its machine answers no command; `b6315f72` pushed, its four without a result; green stays `5043590d`; it tries again.
+- Dec 4, 2026, 11:32 PM MT: `scenes_far_builder` (11:28 PM MT): `012bae1e` green by its four, with tools; newest `b7b6a4c4` under its four; trunk tangents, the gate's tier growth; no ask; three pictures wait.
+- Dec 4, 2026, 11:33 PM MT: Note n2760 sent to `hero_builder`: its ask of 11:04 PM MT ruled, the commit named holds; `5043590d` taken for a later laying; limit 1:01 AM MT, Dec 5.
+- Dec 4, 2026, 11:33 PM MT: 24 pictures from nine mails of seven builders, 10:26 to 11:04 PM MT, given to Brandon unopened; clock ticked 11:16 PM MT.
+- Dec 4, 2026, 11:33 PM MT: Note n2770 sent to six builders: asks of 11:18 to 11:26 PM MT ruled; the pair is `2c4b93e4` with `33f348cc`; `a54b4aad` taken for main; limit 1:01 AM MT, Dec 5.
+- Dec 4, 2026, 11:39 PM MT: compaction, the two-hundred-and-fifty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: a mail logged, then 24 looks given, notes sent, status made; side UNKNOWN.
+- Dec 4, 2026, 11:39 PM MT: `creatures_builder` (11:36 PM MT): head `d695d957` red by one test of the core's where a browser crashed, alone green; its four runs again to about 12:03 AM; one ask; three pictures wait.
+- Dec 4, 2026, 11:39 PM MT: Note n2780 sent to `creatures_builder`: its ask of 11:36 PM MT ruled, the tint under the water is the look's; a crashed browser is no red; limit 1:01 AM MT, Dec 5.
+- Dec 4, 2026, 11:47 PM MT: compaction, the two-hundred-and-sixtieth. The check of the approved pictures passed, 26 of 26. After the summary stand three steps: a note sent and logged, the status made anew, then delivered; side UNKNOWN.
+- Dec 4, 2026, 11:47 PM MT: `hero_builder` (11:43 PM MT): three more tries failed, its machine answers no command since 11:16 PM; it stopped, nothing changed; `5043590d` green, `b6315f72` pushed, its four UNKNOWN.
+- Dec 4, 2026, 11:47 PM MT: The status of 11:40 PM MT delivered to Brandon as its turn's last message, with the 24 pictures; asked in it: one status an hour?
+- Dec 4, 2026, 11:59 PM MT: compaction, the two-hundred-and-sixty-first. The check of the approved pictures passed, 26 of 26. After the summary stand two steps: a reading printed, then looks copied and two notes written, unsent; side UNKNOWN.
+- Dec 4, 2026, 11:59 PM MT: `engine_builder` (11:50 PM MT): `2c4b93e4` red by two tests of the hands only, its own green; named to tools; a sight trial on `agent/core-reach`; one ask.
+- Dec 4, 2026, 11:59 PM MT: `hands_builder` (11:51 PM MT): head `8c15fe69` under its four to about 12:19 AM; the take holds; 339 MB free there; no ask; four pictures wait.
+- Dec 4, 2026, 11:59 PM MT: `look_builder` (11:55 PM MT): `398c6a3e` green by its four, named to tools and walk; next the landing's mist; one ask.
+- Dec 4, 2026, 11:59 PM MT: Room made: three scratch builds of the lead's checks under `out/work/` and doubled loose git objects removed; 288 MB freed, 746 MB free.
 
 ## From planning (Dec 1, 2026)
 
