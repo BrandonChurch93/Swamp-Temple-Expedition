@@ -811,4 +811,8 @@ Written Dec 4, 2026, late evening MT. MEASURED where a number stands.
 
 ### The four, alone (MEASURED)
 
-- As this was committed the four had NOT run on this head: my two test files passed on its tree of code (81 of 81). The run of the four, alone, follows; its result is added in a commit of this report alone.
+- The four ran alone on c3c2f6cd (the head with this section and main at a3ffc093), from 1:31:32 AM to 1:58:49 AM MT, Dec 5; 9,355 MB free on the disk before it, 9,317 MB after. `tests/hands/reading.test.mjs` was left out of the run, as the lead asked.
+- `npx tsc --noEmit`: no error. `npm run build`: exit 0.
+- `npx vitest run`: 4 files failed, 194 passed (198); 10 tests failed, 2,146 passed, 1 expected fail, 2 skipped (2,159: two tests more than on 4ed80354, the left hand's and its broken copy). The 10 reds are the same 10 as on 4ed80354 and e116c710, each another folder's, none under `src/perform/`: `src/scenes/landing/landing.test.ts` (1), `tests/core/world-run.test.ts` (1), `tests/core/page.test.mjs` (1), `src/hands/messages.test.ts` (7). None came of a full disk, an ended browser or a signal.
+- `npm run determinism`: PASS, 9 draws in 4 fresh browser processes, every frame the same bytes.
+- `npm run perform -- --take whole`: ended in `escape.away` after 40,316 ticks; sha256 of `whole.take.json` 4e9b88c5663bd68d0cc387486fb446f71cead72a8a29c9509305c048ea8a8696, of `whole.inputs.json` 36120c5eb4b9d675faca953383287f32dcabe4856eab65cdc0b766d3520ee864: the sums measured before the run.
