@@ -30,8 +30,8 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 11288,
-   "bytes": 638668
+   "triangles": 28069,
+   "bytes": 1199960
   },
   {
    "part": "logrun.right-wall",
@@ -39,8 +39,8 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 11711,
-   "bytes": 661704
+   "triangles": 28635,
+   "bytes": 1229224
   },
   {
    "part": "logrun.roof-slabs-far",

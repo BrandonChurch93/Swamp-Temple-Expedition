@@ -2,6 +2,25 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's stone toward S06, bark and lashing darker, and what the white shapes are (the lead's note n2990, point 4)
+
+Written Dec 5, 2026, 7:24 AM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- (a) The three white boxes at the lower edge of `logrun.test` are the cut strips of `gate.leafy-vines-and-hanging-roots-over-the-door` (unit gate; state `stand-in` in `src/scenes/gate/parts.json`; drawn by `cutStandIns` in `src/scenes/standins.ts`): in the view's state the vines over the door are cut, and every second strip lies tipped forward on the floor of the log run, under the view's camera. Found by a probe that listed what the page draws inside the frame's lower tenth; the probe is not in the repo.
+- (b) The 8 files of the log run's stone are made again (stone take 2, bake `8f4daa51`; numbers of `stone-shapes.json` only, and the rings' places read from `world/layout.json`): 68,537 triangles and 3,042,648 bytes together; the two walls 28,069 and 28,635 triangles. The walls' courses are 0.7 to 0.95 m high (take 1: 0.3 to 0.5), their blocks 0.8 to 1.5 m long; each wall carries five ripple rings at four places.
+- (c) The three logs' files are made again (logs take 13, same bake commit; numbers only): bark and lashing fully wet and deep in their point colours. 6,008 triangles a log as before; the ropes' files do not change.
+- With these files: `npx vitest run src/scenes/logrun src/scenes/boardwalk/models.test.ts tests/scenes`: 19 files, 103 of 103 tests pass; `npm run build`: 0.
+
+STATED
+- (a) The white sheet at the far end: the built file `roots.webs-across-the-far-end` (unit roots, scenes_far_builder's; state `built`; surface `spider-web`) covers 0.94 of the bright patch, 25.5 to 26.4 m from the camera. This is from the part's box seen through the layout's camera, not from hiding the part and drawing again. Which strip of the vines is which of the three boxes is not measured either.
+- Seen in the still at the film tier beside S06 (pair under `out/work/near/mail/`, not in the repo): the walls now stand in about four courses of large blocks and are darker than take 1; the floor is dark and reads wet; the bark is dark brown; the rings are faint and mostly hidden behind the logs from this camera.
+- The three largest gaps to S06 as the frame stands: the light (flat and even with a white far end, where S06 has a dark passage with a shaft of light in haze; the look's); the walls have no moss, stain, fungi or roots and their rings are too faint; the rope is pale tan where S06's is dark and wet, and the three white strips lie in the frame's lower edge.
+- The stone's colour comes from the look's row `wet-wall-block-stone`; this take changes shape and point colours only.
+
+UNKNOWN
+- Whether the vines' strips should lie in this view at all: the part is a stand-in in my folder, and no key is begun without the lead's word.
+
 ## agent/scenes-near-logrun: the log run's logs toward S06, their cut ends (the lead's note n2940, point 6)
 
 Written Dec 5, 2026, 6:35 AM MT (clock). The four have not run on this head when this is written.

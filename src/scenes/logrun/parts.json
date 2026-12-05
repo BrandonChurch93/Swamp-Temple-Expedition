@@ -15,7 +15,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -34,7 +34,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -53,7 +53,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -72,7 +72,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -91,7 +91,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -110,7 +110,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -129,7 +129,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -148,7 +148,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "68703e6b",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/stone.py"
         }
       }
@@ -168,7 +168,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "43a2a6aa7703eea15305dfd62f965212c935edb8",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -188,7 +188,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "43a2a6aa7703eea15305dfd62f965212c935edb8",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
@@ -208,7 +208,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "43a2a6aa7703eea15305dfd62f965212c935edb8",
+          "commit": "8f4daa515625ebb0474db7508c8065e3f33bd79f",
           "path": "pipeline/blender/logrun/logs.py"
         }
       }
