@@ -21,9 +21,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 21287,
-   "bytes": 1436940,
-   "sha256": "41881e5926a57ae893e38ac67c072ed874d3b933d16b267c58f3df16ad7ce8ac"
+   "triangles": 22779,
+   "bytes": 1571220,
+   "sha256": "a9a70b5d30451f735c32b8beb0d924f6c34caa9f3c4274240153bb47faa5723a"
   },
   {
    "part": "heart.chamber-wall-run-1",
@@ -41,9 +41,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6529,
-   "bytes": 319644,
-   "sha256": "d80f0303c6f2c41e8909e5511ee554d05a520fbe1689ce6adcd65232328e2b19"
+   "triangles": 6567,
+   "bytes": 321272,
+   "sha256": "9955feffdc3f915f329929487b49b29ec64c88acaa80daf5405d214374b89822"
   },
   {
    "part": "heart.chamber-wall-run-11",
@@ -51,9 +51,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6771,
-   "bytes": 327368,
-   "sha256": "0c434f5ea749cba166496666d9b6bda3ab06d3b8310a08033137eff7289253ca"
+   "triangles": 6827,
+   "bytes": 329776,
+   "sha256": "b5a56acae39f49000d0479be7a2f7c7f478d0046ff08550f76dbf28d771bd961"
   },
   {
    "part": "heart.chamber-wall-run-12",
@@ -131,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6896,
-   "bytes": 338976,
-   "sha256": "9aef01e76b886cfe514063a58185a760b408cee2f14e74eceeaa852321e6feed"
+   "triangles": 6958,
+   "bytes": 341588,
+   "sha256": "2aeaa00607fd116565f4da0bd77fe757a4fcf2627c641ccc9ac83b011509b5ad"
   },
   {
    "part": "heart.chamber-wall-run-6",
@@ -141,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6225,
-   "bytes": 299336,
-   "sha256": "607594c732a6d92991e2956788bac6c703e583a22439bd506aa385365c3d6f50"
+   "triangles": 6293,
+   "bytes": 302152,
+   "sha256": "4d700c73ea77cff89dd44c454648cc3cef9c58929729e4b6ab5cf19b8b2c35c4"
   },
   {
    "part": "heart.chamber-wall-run-7",
@@ -151,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6845,
-   "bytes": 337384,
-   "sha256": "389d52260516215894edafa90a2c5da178fcc48f1f0c98bb40755c425e3933cc"
+   "triangles": 6919,
+   "bytes": 340572,
+   "sha256": "2e8f62d1240bcb799f5d7d4683b99aba1e8ea63df3d49af5d967ecb5ebb1a714"
   },
   {
    "part": "heart.chamber-wall-run-8",
@@ -161,9 +161,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6785,
-   "bytes": 328852,
-   "sha256": "e0fb36b77a7b60007741f8f62c8930e1a2aa78177a4fed092e145e0ebd771733"
+   "triangles": 6871,
+   "bytes": 332448,
+   "sha256": "f933f5bf040f1ecc74e68efffb6bb50d9d97bc5348463fc5c87c38d7f93bc6a3"
   },
   {
    "part": "heart.chamber-wall-run-9",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 6918,
-   "bytes": 336704,
-   "sha256": "4ad56afed3b8d4dbf92d18a7fca449e86a187c153940a5bad51e2468f2e9f4e7"
+   "triangles": 6992,
+   "bytes": 339724,
+   "sha256": "f1c65380e8722098e050748071a901e7477d52b78dfc8702c14598949be57e99"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -242,9 +242,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 332,
-   "bytes": 23884,
-   "sha256": "88002af4ee3bf4c04497e880776b688ca712021b633fb8dab3318b343266adff"
+   "triangles": 324,
+   "bytes": 23160,
+   "sha256": "7054df43f0d0c2eb0501198dfb049364e65c7985bbc2b374b89752370a7e72d7"
   },
   {
    "part": "heart.passage-roof",
@@ -373,9 +373,9 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 827,
-   "bytes": 63624,
-   "sha256": "38ba5f0b0f8b2a12b679a03c2d63c2a12a744fa5d6dc2269d03ba39cfd8dda82"
+   "triangles": 1051,
+   "bytes": 83792,
+   "sha256": "f96c59989de0278f3f346aa34fe91df1ce642895ec0d231eac194af06c5d305a"
   },
   {
    "part": "heart.thick-root-across-the-altar-front",
@@ -390,7 +390,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 111263,
+ "triangles": 113429,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -437,7 +437,7 @@
   "leftOpen": [],
   "paving": 185,
   "litter": {
-   "pieces": 1537,
+   "pieces": 1964,
    "leavesAtTheFeet": 0,
    "twigs": 142,
    "heaps": 0,
