@@ -67,6 +67,7 @@ const handOutFrames = (page) => page.evaluate(() => {
     for (const each of asked) each(now);
     return asked.length;
   };
+  window.framesWaiting = () => waiting.size;
 });
 // The emulator's next frame, read by the page: asked of the page and counted by the page. The device says how many
 // frames of the session it has read; the frame asked here is one more.
@@ -85,6 +86,30 @@ const eyesOn = (page) => page.evaluate(() => {
   window.frame();
   return asked;
 });
+
+// A page that draws on its own, live or in autopilot, draws its scene anew at every frame of the display, and goes
+// on doing so behind every question of its test. MEASURED Dec 4, 2026 on the site as it ships, the whole world drawn
+// by the processor alone: 5 frames shown in 27.9 s, a question to the page answered up to 11.9 s later, behind the
+// frame that was being drawn; with the display's frames held in the test's list an empty question took 1 to 31 ms.
+// So the test of such a page holds the display's frames as soon as the page is open and hands out the frames it
+// reads. That the page asks the display for its next frame by itself is not lost with it: that ask is the frame
+// that waits in the list, and the last line here holds it.
+const holdFrames = async (page) => {
+  await handOutFrames(page);
+  // Where no frame comes to wait, the line below says so, and not the wait's own words.
+  await waitOnPage(page, () => window.framesWaiting() > 0).catch(() => {});
+  expect(await page.evaluate(() => window.framesWaiting()), 'the frame the page asked of the display by itself waits in the list').toBeGreaterThan(0);
+};
+// Hands the page one frame after another until it says what is waited for, and says how many frames that took. It
+// waits for the frames and for no time: the one limit is the file's own for an answer of the page.
+const framesUntil = async (page, ask, arg) => {
+  const until = Date.now() + PAGE_WAIT_MS;
+  for (let handed = 0; ; handed += 1) {
+    if (await page.evaluate(ask, arg)) return handed;
+    expect(Date.now(), `the page said what was waited for within the ${handed} frames handed to it`).toBeLessThan(until);
+    expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+  }
+};
 
 // Two test files build the site at the same time, each into a folder of its own; the bundler would refuse
 // the second build of one project while the first runs, so each build is told that it may run alongside.
@@ -306,18 +331,22 @@ async function canvasInWindow(page, { trySetFormat = false } = {}) {
 }
 
 /** Waits, on the page's own count of shown frames, for a frame drawn in buffers of this size after the frames counted so far. */
+const shownAt = ({ size: want, after: n }) => {
+  const shown = window.showcase.info().shown;
+  return shown.frames > n && shown.width === want.width && shown.height === want.height;
+};
 async function frameShownAt(page, size, after) {
-  await waitOnPage(page, ({ size: want, after: n }) => {
-    const shown = window.showcase.info().shown;
-    return shown.frames > n && shown.width === want.width && shown.height === want.height;
-  }, { size, after });
+  await waitOnPage(page, shownAt, { size, after });
 }
 
 /**
  * What a page that fills its window must do, whatever the scene: lie over the whole window, be drawn at the
  * size it is shown, show a picture, follow a resize with new buffers and a frame in them, and take no format.
  */
-async function fillsItsWindow(page, size) {
+async function fillsItsWindow(page, size, { held = false } = {}) {
+  // Where the test holds the display's frames (`holdFrames`), it hands out the frames this reads: none where the
+  // page has shown one already, and after the resize as many as it takes until one stands in the new buffers.
+  if (held) await framesUntil(page, () => window.showcase.info().shown.frames > 0);
   const first = await canvasInWindow(page);
   expect(first.mode).toBe('live');
   expect(first.window).toEqual([size.width, size.height]);
@@ -335,6 +364,7 @@ async function fillsItsWindow(page, size) {
 
   const next = { width: size.height, height: size.width - 200 };
   await page.setViewportSize(next);
+  if (held) await framesUntil(page, shownAt, { size: next, after: first.shown.frames });
   // A frame is drawn in the new buffers, with the camera's shape following the window.
   await frameShownAt(page, next, first.shown.frames);
   const second = await canvasInWindow(page, { trySetFormat: true });
@@ -395,7 +425,8 @@ describe('the page in a window', () => {
   test('the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize', async () => {
     const size = { width: 800, height: 600 };
     const { page, said } = await openAt({}, undefined, size, 'shipped');
-    const { first } = await fillsItsWindow(page, size);
+    await holdFrames(page);
+    const { first } = await fillsItsWindow(page, size, { held: true });
     // The folders the repo holds are the repo's to say: the page names the drawings it gathered, and stands on the scene that follows from them.
     const world = await page.evaluate(() => window.showcase.info().world);
     const stands = world.drawings.length > 0 ? 'world' : 'testscene';
@@ -1392,6 +1423,8 @@ describe('the world on the page', () => {
   /** Opens the site in autopilot with a file as its take, steps it past the take's end and says what the page holds. */
   const idAndEndOf = async (file, ticks) => {
     const opened = await openAt({ mode: 'autopilot', tier: 'rough', take: file });
+    // The clock is stepped by the test here: no frame of the display is read, and none is handed out.
+    await holdFrames(opened.page);
     const answer = await opened.page.evaluate(async (t) => {
       const ready = await window.showcase.ready;
       if (!ready.world.autopilot.loaded) return { autopilot: ready.world.autopilot, id: ready.take ? ready.take.id : null };
@@ -1409,11 +1442,12 @@ describe('the world on the page', () => {
     const take = await turnTakeOnTheSite();
     const { ticks, ended, tickHz } = take;
     const { page, said } = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test.take.json', stats: '1' });
+    await holdFrames(page);
     await page.evaluate(() => window.showcase.ready);
-    // Played in real time to its end, in whole ticks. The line of `?stats=1` says the take and its end, on the page itself.
-    await waitOnPage(page, () => window.showcase.info().world.autopilot.ended);
+    // Played in real time to its end, in whole ticks, frame after frame as the display would hand them out. The line of `?stats=1` says the take and its end, on the page itself.
+    await framesUntil(page, () => window.showcase.info().world.autopilot.ended);
     expect((await page.evaluate(() => window.showcase.state())).tick).toBe(ticks);
-    await waitOnPage(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
+    await framesUntil(page, (words) => document.getElementById('stats').textContent.includes(words), `take takes/core-test.take.json: ended at tick ${ticks}`);
     // In a test its clock is stepped like any other: past the take's end the state holds.
     const state = await page.evaluate((t) => {
       window.showcase.step(0);
@@ -1438,7 +1472,9 @@ describe('the world on the page', () => {
     const { ended } = await turnTakeOnTheSite();
     for (const word of ['takes/none.take.json', 'https://elsewhere.invalid/a.json', '../a.json']) {
       const other = await openAt({ mode: 'autopilot', tier: 'rough', take: word, stats: '1' });
-      await waitOnPage(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
+      await holdFrames(other.page);
+      await other.page.evaluate(() => window.showcase.ready);
+      await framesUntil(other.page, (words) => document.getElementById('stats').textContent.includes(words), `take ${word}: not played`);
       const got = await other.page.evaluate(async () => {
         await window.showcase.ready;
         window.showcase.step(0);
@@ -1478,6 +1514,7 @@ describe('the world on the page', () => {
     expect(cut.id).toBeNull();
     // A file of the site that holds no take is said too.
     const empty = await openAt({ mode: 'autopilot', tier: 'rough', take: 'takes/core-test-none.json' });
+    await holdFrames(empty.page);
     const none = await empty.page.evaluate(async () => (await window.showcase.ready).world.autopilot);
     expect(none.loaded).toBe(false);
     expect(none.fault).toMatch(/is not played: its take names no count of frames and holds no input/);
