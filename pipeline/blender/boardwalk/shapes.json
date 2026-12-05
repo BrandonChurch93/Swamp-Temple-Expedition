@@ -1,5 +1,10 @@
 {
  "note": "The numbers of the boardwalk's shapes, read by build.py. Each is the build's starting number, set in Phase 3 by the owner of the look-sample unit, judged beside LOOK and S02; none is a size or place of world/layout.json, which the script reads from that file. Metres, degrees, counts.",
+ "roundFarWall": {
+  "note": "round_far_wall.py beside this file (the lead's note n3010, Dec 5, 2026, point 5): the crowns of the canopy's far wall that the look view's camera sees are cut finer. steps: how often every triangle of such a crown is cut into four (2: a crown of 80 faces comes to 1,280). bump: by what share of its distance from the crown's middle a new point is pushed in or out, so the outline bends. Working numbers of the bake, set by eye beside LOOK; the view and its window are the config's (units.boardwalk.build.openFarEnd).",
+  "steps": 2,
+  "bump": 0.05
+ },
  "trunksOfOtherUnits": {
   "note": "The lead's note n2430 (Dec 4, 2026, 7:35 AM MT), point 5: the trunks of another unit that this bake makes with its own trunk's numbers, by the names world/layout.json gives them; their files lie in this folder and their rows in that unit's table beside this one. Beginning with the trunk that stands behind the head's nose in causeway.head.",
   "crossing": ["Trunk behind the platform, left", "Trunk, crossing left", "Trunk, crossing right 1", "Trunk, crossing right 2", "Trunk, crossing left far", "Trunk, crossing right far"],
