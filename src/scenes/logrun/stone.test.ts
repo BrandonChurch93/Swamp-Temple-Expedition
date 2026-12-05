@@ -1,7 +1,7 @@
 // The log run's first built pass (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 2, and n2510 of 2:59 PM
 // MT, point 1): the floor slabs, the two walls, the roof slabs, the two wall piers and the beam between them as
-// files of the bake, each in the place of its grey stand-in. The three spiked logs stay stand-ins, posed by the
-// walk's state. Each check here finds a broken copy of what it holds.
+// files of the bake, each in the place of its grey stand-in. The three spiked logs are no stone: ./logs.test.ts
+// holds their made files, which are the rows of the same table that name a piece. Each check here finds a broken copy of what it holds.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { buildOf } from '../area.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { areaOf, partId, thingsOf, withSink } from './blockout.ts';
-import { drawing, grey } from './draw.ts';
+import { grey, stone } from './draw.ts';
 import { bake, handedIn, handedInBy, stoneFaults, stoneOf, withStone, type StoneBuild } from './stone.ts';
 import { logsOf, mechanism, system, UNIT } from './system.ts';
 
@@ -32,6 +32,10 @@ const drawFile = `src/scenes/${UNIT}/draw.ts`;
 const builtState = Object.keys(config.tools.parts.madeBy).find((state) => config.tools.parts.madeBy[state].includes(config.tools.parts.scriptMade))!;
 interface Row { id: string; name: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }
 const rows = json<{ unit: string; parts: Row[] }>(partsFile);
+/** The rows of the table that are stone: the whole of their part. A row with a piece is a log's. */
+const stoneRows = table.parts.filter((row) => row.piece === undefined);
+/** Every made file that the parts file hands in, the logs' with the stone. */
+const everyHandedIn = handedInBy(rows);
 
 /** What is wrong with the parts of the table: a part it names twice, one the layout does not lay in this area, one that swings. */
 function tableFaults(parts: string[], laid: string[], swinging: string[]): string[] {
@@ -45,11 +49,11 @@ function tableFaults(parts: string[], laid: string[], swinging: string[]): strin
 /** What is wrong with the rows of the parts file against the made files that are handed in. */
 function rowFaults(list: Row[]): string[] {
   return list.flatMap((row) => {
-    const made = handedIn.find((r) => r.part === row.id);
-    if (!made) return row.state === builtState ? [`${row.id}: it reads built and the bake made no file of it`] : [];
+    const made = everyHandedIn.filter((r) => r.part === row.id);
+    if (made.length === 0) return row.state === builtState ? [`${row.id}: it reads built and the bake made no file of it`] : [];
     const out: string[] = [];
     if (row.state !== builtState || row.madeOf.by !== config.tools.parts.scriptMade) out.push(`${row.id}: it is drawn as a made file and its row does not read built by script`);
-    if (!row.madeOf.files.includes(fileOf(made.file)) || !row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name its made file, the bake's table and the drawing`);
+    if (!made.every((m) => row.madeOf.files.includes(fileOf(m.file))) || !row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name its made file, the bake's table and the drawing`);
     if (!row.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) out.push(`${row.id}: a file of its row is not there`);
     if (!row.madeOf.script?.branch || !row.madeOf.script?.commit || !row.madeOf.script?.path) out.push(`${row.id}: its row does not name the script's branch, commit and path`);
     return out;
@@ -85,7 +89,7 @@ describe('the log run\'s first built pass', () => {
     expect(tables).toEqual([resolve(ROOT, tablePath)]);
     expect(table.unit).toBe(UNIT);
     expect(bake).toEqual(table);
-    const parts = table.parts.map((row) => row.part);
+    const parts = stoneRows.map((row) => row.part);
     const laid = thingsOf(sources, UNIT).map((thing) => thing.part);
     const swinging = logsOf(sources).map((log) => log.part);
     expect(parts.length).toBeGreaterThan(0);
@@ -103,11 +107,11 @@ describe('the log run\'s first built pass', () => {
     const downM = sources.config.walk.eyeHeightM;
     const down = withSink(rest, { fromM: 0, downM });
     for (const [slot, m] of [[undefined, 0], [down, downM]] as const) {
-      for (const tick of [0, 37]) expect(stoneFaults(grey.draw(slot, tick, world), drawing.draw(slot, tick, world), sources, m), `down ${m}, tick ${tick}`).toEqual([]);
+      for (const tick of [0, 37]) expect(stoneFaults(grey.draw(slot, tick, world), stone.draw(slot, tick, world), sources, m), `down ${m}, tick ${tick}`).toEqual([]);
     }
     const stand = grey.draw(undefined, 0, world);
-    const list = drawing.draw(undefined, 0, world);
-    // The logs stay stand-ins in the page's list.
+    const list = stone.draw(undefined, 0, world);
+    // The logs stay stand-ins in the list of the made stone: their made files are laid over it (./logs.ts).
     for (const log of logsOf(sources)) expect(list.filter((t) => t.is === 'standin' && t.part === log.part).length, log.part).toBe(1);
     // The broken copies: the made stone left standing while the temple is down; a stand-in drawn beside its made
     // file; a made file left out; a made file drawn that the parts file does not hand in; a stand-in left out.
@@ -122,19 +126,21 @@ describe('the log run\'s first built pass', () => {
   });
 
   it('hands in a made file only where the part\'s row names it, and each such row reads built by script with its files and its script; the broken copies are found', () => {
-    expect(handedIn.map((row) => row.part).sort()).toEqual(table.parts.map((row) => row.part).sort());
+    expect(handedIn.map((row) => row.part).sort()).toEqual(stoneRows.map((row) => row.part).sort());
+    expect(everyHandedIn.map((row) => row.file).sort()).toEqual(table.parts.map((row) => row.file).sort());
     expect(rowFaults(rows.parts)).toEqual([]);
     const firstBuilt = rows.parts.findIndex((row) => handedIn.some((r) => r.part === row.id));
     const withBuilt = (change: (row: Row) => Row): Row[] => rows.parts.map((row, i) => (i === firstBuilt ? change(JSON.parse(JSON.stringify(row)) as Row) : row));
-    const greyRow = rows.parts.find((row) => !handedIn.some((r) => r.part === row.id))!;
-    expect(greyRow).toBeDefined();
-    expect(rowFaults(withBuilt((row) => ({ ...row, state: greyRow.state })))).not.toEqual([]);
+    const greyState = Object.keys(config.tools.parts.madeBy).find((state) => state !== builtState)!;
+    expect(greyState).toBeDefined();
+    expect(rowFaults(withBuilt((row) => ({ ...row, state: greyState })))).not.toEqual([]);
     expect(rowFaults(withBuilt((row) => ({ ...row, madeOf: { ...row.madeOf, files: [drawFile] } })))).not.toEqual([]);
     expect(rowFaults(withBuilt((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
-    expect(rowFaults(rows.parts.map((row) => (row === greyRow ? { ...row, state: builtState } : row)))).not.toEqual([]);
+    // A row that reads built and that the bake made no file of.
+    expect(rowFaults([...rows.parts, { ...rows.parts[firstBuilt], id: `${UNIT}.no-file-of-the-bake` }])).not.toEqual([]);
     // A row that does not name the made file hands none in: its thing keeps its stand-in.
     const unnamed = { parts: withBuilt((row) => ({ ...row, madeOf: { ...row.madeOf, files: [drawFile] } })) };
-    expect(handedInBy(unnamed).length).toBe(handedIn.length - 1);
+    expect(handedInBy(unnamed).length).toBe(everyHandedIn.length - 1);
   });
 
   it('holds each file to its row of the table and to the surfaces of the look, and a material of no surface is found', () => {
@@ -166,8 +172,8 @@ describe('the log run\'s first built pass', () => {
 
   it('stands each made thing on its own solid of the layout, and a copy pushed aside by the solid\'s width is found', () => {
     const area = areaOf(sources, UNIT);
-    const placed = table.parts.flatMap((row) => area.solids.filter((solid) => partId(UNIT, solid.name) === row.part).map((solid) => ({ row, solid })));
-    expect(placed.map(({ row }) => row.part).sort()).toEqual(table.parts.map((row) => row.part).sort());
+    const placed = stoneRows.flatMap((row) => area.solids.filter((solid) => partId(UNIT, solid.name) === row.part).map((solid) => ({ row, solid })));
+    expect(placed.map(({ row }) => row.part).sort()).toEqual(stoneRows.map((row) => row.part).sort());
     const { eyeHeightM } = config.walk;
     for (const { row, solid } of placed) {
       const points = trianglesOf(readGlb(resolve(ROOT, fileOf(row.file))));

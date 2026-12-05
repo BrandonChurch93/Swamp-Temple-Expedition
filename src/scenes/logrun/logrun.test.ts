@@ -16,6 +16,7 @@ import type { ActRow } from '../../walk/types.ts';
 import { areaOf, groundOf, partRows, rowsBetween, slotAt, stateRow, statesOf, thingActs, walkedInto, type Mechanism } from './blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, walkFaults, withHandAt, withOneMoved, withoutFloorAt, type Moved } from './checks.ts';
 import { drawing, grey } from './draw.ts';
+import { logRows } from './logs.ts';
 import { handedIn } from './stone.ts';
 import { logsOf, mechanism, reachOf, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
 import { BY_WALKER, TOOL_IN_HAND } from './words.ts';
@@ -57,16 +58,17 @@ describe('the log run, drawn', () => {
     // A part that the page draws as its made file (./stone.ts) is drawn: it is read here as the stand-in whose place it takes.
     const one = grey.draw(undefined, 0, world).find((t) => t.is === 'standin');
     expect(one).toBeDefined();
-    const list: DrawList = drawing.draw(undefined, 0, world).map((t) => (t.is === 'model' ? { ...one!, part: t.part } : t));
+    const list: DrawList = drawing.draw(undefined, 0, world).filter((t, i, all) => t.is !== 'model' || all.findIndex((o) => o.is === 'model' && o.part === t.part) === i).map((t) => (t.is === 'model' ? { ...one!, part: t.part } : t));
     // The rows as they began: a row of a made file with the state and the making that the layout asks of a stand-in
     // (./stone.test.ts holds the built rows themselves).
     const asked = partRows(sources, UNIT);
-    const began = { ...file, parts: file.parts.map((row) => { const was = asked.parts.find((r) => r.id === row.id); return was && handedIn.some((m) => m.part === row.id) ? { ...row, state: was.state, madeOf: was.madeOf } : row; }) };
+    const made = [...handedIn, ...logRows];
+    const began = { ...file, parts: file.parts.map((row) => { const was = asked.parts.find((r) => r.id === row.id); return was && made.some((m) => m.part === row.id) ? { ...row, state: was.state, madeOf: was.madeOf } : row; }) };
     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
     // A broken copy: a drawing that leaves the made parts out, each a row that is not drawn.
-    expect(handedIn.length).toBeGreaterThan(0);
-    expect(partsFaults(sources, UNIT, began, list.filter((t) => !('part' in t) || !handedIn.some((m) => m.part === t.part)))).not.toEqual([]);
+    expect(made.length).toBeGreaterThan(0);
+    expect(partsFaults(sources, UNIT, began, list.filter((t) => !('part' in t) || !made.some((m) => m.part === t.part)))).not.toEqual([]);
   });
 });
 

@@ -2,6 +2,26 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the mooring post, the pale roots, the three logs (n2570 points 1 and 4, n2550)
+
+Written Dec 4, 2026, 4:54 PM MT (clock). Passes, shown rough; nothing here is called finished. The logs' part lies in `src/scenes/logrun/REPORT-near.md`.
+
+MEASURED
+- FOUND in the still of take 68 and mended in take 69: in takes 66 to 68 every post of the landing had its side toward the boat wound inward, so that side was not drawn and each post read as a thin board (the "thin bare posts" of the first pass's gaps). By code: the signed volume of the mooring post's file was 0.1465 of 0.2195 cubic metres; it is 0.2192 now. The landing's head `167e9d5e` of batch 29 holds the posts as they were; this head mends them. A test guards it (`models.test.ts`, "shows a face of every post to every side"): it fails on the files of take 66 (0.517 of the skin's sum) and on a copy with one side turned about.
+- The mooring post (n2570 point 1), measured in the landing's picture by code with the layout's solved camera (`world/layout.json`, the landing's first camera): 0.283, 0.283 and 0.300 m wide on the three rows clear of the lantern and the hook, its top 0.995 m over the deck. It is made square, 0.28 m a side, square to the dock, its top 0.013 m under the solid's top. Its drawn sides stand 0.04 to 0.05 m outside the solid's sides over the deck (the solid is 0.2 m; the file's own bounds, read by code): hands_builder has the number by mail.
+- The pale roots under the surface beside the dock are a built file (5,808 triangles, 402,424 bytes), every point inside their solid of the layout; they wear the look's surface `pale-root-bark-of-the-temple-tree` and no sheet. 19 of the landing's 22 rows are built; the boat, the bow step and the water stay.
+- The flat boat: scenes_far_builder's file is not on `main` when this is written (`src/scenes/escape/made.ts` is not there), so the boat is still the grey slab. No second boat is built.
+- Bake: takes 67 and 69 of `pipeline/blender/boardwalk/build.py` at `c57bad62` on `agent/scenes-near-bake` (remote head `c8de4b33`); both ran clean.
+
+The pair, unmarked: `out/work/near/mail/landing-test-S01-and-mooring-post-take-69-film.jpg` (view `landing.test`, tick 600, film tier, 1360 by 765; still sha256 `0e171f42…`).
+- Seen: the mooring post stands as a thick square timber at the dock's near corner with the machete in its top and the lantern at its side; the dock's other posts read as thick timbers.
+- The three largest gaps: (1) the posts are clean, even and red-brown with sharp edges, where the picture has grey weathered posts with moss, worn edges and split tops; (2) the boat is a pale flat slab, where the picture has a boat of grey boards with a seat and a rope; (3) no warm rays or haze, red trunks, orange weed, and water so dark that the pale roots do not show (the look's).
+- Mend next: far's boat in the slab's place once its commit is on `main`; then moss and wear on the posts and the planks.
+
+STATED
+- The six other posts' girth (1.1 to 1.3 of their solids) is by eye, not measured.
+- The four have not run on this head when this is written; the mail says what they gave.
+
 ## agent/scenes-near-logrun: the log run's first built pass (n2500 point 2, n2510 point 1)
 
 Written 3:55 PM MT (clock). The whole of it lies in `src/scenes/logrun/REPORT-near.md`, beside `REPORT-far.md`. In short, MEASURED: 8 of the log run's 11 rows are built stone (34,832 triangles, 1,913,836 bytes), the three spiked logs stay stand-ins; the key `units.logrun.build.models` = `public/models/boardwalk/logrun.models.json`; the pair `logrun-test-S06-and-first-built-pass-take-1-film.jpg` with its three lines is in that file. The landing's head `167e9d5e` is green: the four alone, 3:19:29 to 3:48:50 PM MT, build 0; 195 files of 195, 2,109 tests passed, 1 expected fail, 2 skipped; tsc 0; determinism PASS.
