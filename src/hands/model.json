@@ -236,8 +236,8 @@
     "sha256": "b2b927a754a898266bf11d9e5177011126a4c33564f7734eda1456b1e37baa45"
    },
    "idol": {
-    "bytes": 389352,
-    "sha256": "a28d87e3136903694cb85fd825a50ebfb96457bfd897843a3a340b8ea89cbd73"
+    "bytes": 379620,
+    "sha256": "21c70317d26b0bd605196ab5a3ceb3307c8c8928c86adf8f795c2ba6240022eb"
    }
   },
   "sheets": {
@@ -272,7 +272,7 @@
   },
   "table": {
    "bytes": 6972,
-   "sha256": "587e7d8cc72bfee32134c6053a6fdf3a4592e1190e1352df1b7b0057c0aac024",
+   "sha256": "e96a9645975ee8cba7c6ef02b36a199ed63912415f74a7fbf4e17c75bc4bed4f",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -481,11 +481,11 @@
     "bytes": 2134360
    },
    "idol": {
-    "triangles": 6876,
+    "triangles": 6888,
     "boxM": [
-     0.2491,
-     0.2432,
-     0.2946
+     0.2407,
+     0.24,
+     0.2945
     ],
     "materials": [
      "mossy-kerb-stone"
@@ -497,12 +497,12 @@
       0.3
      ],
      "leastM": [
-      -0.124553,
-      -0.123196,
-      -0.149826
+      -0.120367,
+      -0.12,
+      -0.149736
      ],
      "mostM": [
-      0.124553,
+      0.120367,
       0.12,
       0.14475
      ],
@@ -510,12 +510,12 @@
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 389352
+    "bytes": 379620
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "08c6ecc0",
+   "commit": "84dfae54",
    "things": [
     "beltHook",
     "postHook",
