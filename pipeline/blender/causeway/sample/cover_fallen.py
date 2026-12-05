@@ -200,11 +200,11 @@ for i, name in enumerate(T.get("fallen", {})):
             for q0, q1, q2, q3 in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)):
                 bt += [[cn[q0], cn[q1], cn[q2]], [cn[q0], cn[q2], cn[q3]]]
         bt = np.array(bt); dBox, _ = raster(bt, np.zeros(len(bt), np.int32), cm)
-        # the fallen head's own face, in its file: as the far head's is read above
-        fl = load(rec["file"]); fs = fl[stone]; ftop = fs[:, :, 1].max()
+        # the fallen head's own face, in its file: as the far head's is read above; its stone has a name of its own (the data's materials.fallenStone), read from its record
+        fl = load(rec["file"]); own_stone = rec["meshes"][0]["material"]; fs = fl[own_stone]; ftop = fs[:, :, 1].max()
         fn = np.cross(fs[:, 1] - fs[:, 0], fs[:, 2] - fs[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-12)[:, None]
         own = (fn[:, 2] * front > math.cos(math.radians(FACE_DEG))) & (fs[:, :, 1].mean(axis=1) < mz["bandBottomZ"]["v"] * ftop)
-        Fm = np.concatenate([fs[own], fs[~own]] + [t_ for k_, t_ in fl.items() if k_ != stone]); own_id = np.concatenate([np.full(int(own.sum()), FACE), np.full(len(Fm) - int(own.sum()), REST)]).astype(np.int32)
+        Fm = np.concatenate([fs[own], fs[~own]] + [t_ for k_, t_ in fl.items() if k_ != own_stone]); own_id = np.concatenate([np.full(int(own.sum()), FACE), np.full(len(Fm) - int(own.sum()), REST)]).astype(np.int32)
         set_turn = N("fallenTurnDeg")[side] if "fallenTurnDeg" in D["numbers"] else 0
         step, most = N("fallenTurnStepDeg"), N("fallenTurnMostDeg"); rows = []
         if PLACE:

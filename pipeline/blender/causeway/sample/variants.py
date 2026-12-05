@@ -150,6 +150,8 @@ def main():
         for of in (d, said):
             of.pop("lean", None)  # a fallen head lies: the scene lays it on its side, nothing leans
         d["lying"] = said["lying"] = True
+        if "fallenStone" in d["materials"]:  # a fallen head wears a stone row of its own (the lead's note n2940, point 3): the bake names the stone's mesh and its height sheet's line by it
+            d["materials"] = dict(d["materials"], stone=d["materials"]["fallenStone"])
         n = d["numbers"]
         side = 0 if s["centre"][0] < way else 1
         if "fallenSizeShare" in n:  # the same carving as a standing head, lying: its own size, larger than its box of the layout

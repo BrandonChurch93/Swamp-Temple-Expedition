@@ -2484,6 +2484,8 @@
  "materials": {
   "note": "The material names of the model's meshes: the names of kit/02-SUBJECT.md, Materials, lower case with hyphens, as look_builder draws them (config/look.json, surfaces).",
   "stone": "causeway-head-stone-pitted-with-lichen",
+  "fallenStone": "fallen-causeway-head-stone-pale-with-lichen",
+  "fallenStoneNote": "The stone of the two fallen heads, in the place of `stone` (the lead's note n2940 of Dec 5, 2026, point 3: so that the faces are pale in the picture and not only in the data). look_builder's row under config/look.json, surfaces.byName, the name as look_builder gave it at 6:04 AM MT, Dec 5; the row reads the same point colours and the same height sheet as the standing heads' row. variants.py hands it to a fallen head's data as its `stone`; the height sheet's line of the table under `mapsByFile` is keyed by it.",
   "roots": "pale-root-bark-of-the-temple-tree",
   "rootsNote": "STATED: world/inventory.json gives the roots of the giant tree (pale grey-tan root bark) as also in area 3, the causeway; look_builder draws both root barks.",
   "plant": "fern",
