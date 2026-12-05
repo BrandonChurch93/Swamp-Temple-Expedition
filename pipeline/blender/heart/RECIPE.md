@@ -158,3 +158,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes (`claspRoots[0].fingers` with the `take2Note`; `wallGrowth.roots.proud01` 0.7, in the `take3Note`) and the script (`build_clasp_roots` of `pipeline/blender/roots/build.py`: thin ends at the foot, from a seed of their own), on `agent/scenes-far-bake` at `28eea6ad`.
 - `roots-that-clasp-the-pier-at-the-near-right.glb`: 8,928 triangles (the smaller set 1,680); 7 roots, 18 thin ends. `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads. The same things in both sets. Every other file of the set the same bytes.
+
+## The tree's roots, take 10 (Dec 4, 2026, 8:58 PM MT)
+
+- Shapes (`tree.roots.kinds`, `tree.roots.stout`, with the `take10Note`) and the script (`tree_roots`: the shapes may name further kinds of root), on `agent/scenes-far-bake` at `7ad0d6fd`.
+- `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 18,898 triangles (the smaller set 3,824); 12 thick roots, 10 thin, 7 stout, 14 forks, the same in both sets. Every other file of the set the same bytes.
