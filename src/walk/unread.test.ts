@@ -36,6 +36,8 @@ const UNREAD: Record<string, string> = {
   'BeatRow.words': 'creatures',
   // The words of a beat that begins later than its state is come to: the copy prints them; the creature's code goes by the timetable itself (./scatter.ts).
   'BeatRow.then': 'creatures',
+  // The words of a beat that goes by a timetable of the walk's from the coming to its state: the copy prints them; the creature's code goes by the timetable itself (./arrival.ts).
+  'BeatRow.goes': 'creatures',
   // The cues that no act carries: the beds, and those no event sets off.
   'WalkTable.beds': 'sound',
   'BedRow.starts': 'sound',
