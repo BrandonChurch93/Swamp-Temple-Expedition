@@ -225,6 +225,10 @@ def hairs(sh, rows, row, across):
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
     sh.tag = kind
 
+def curve(a, corner, b, k):
+    """A place on the curve from a to b that leans toward the corner between them (k from 0 at a to 1 at b); it leaves a along the line to the corner and comes to b along the line from it."""
+    return a * ((1 - k) ** 2) + corner * (2 * k * (1 - k)) + b * (k ** 2)
+
 def limb(sh, joints, names, thick, row, outlines, hairy=False):
     """A limb of two or three parts as one run of skin: no seam at a joint. Each part is hard: its rings are held by that part's bone alone, but for
     a short band at a joint (legs.bandRadii of the limb's radius there, to each side of it), where a ring is shared with the bone of the part beyond it,
@@ -250,7 +254,22 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False):
             bind = {names[i]: 1.0}
             if b0 and u < b0: k = (1 + u / b0) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
             elif b1 and u > 1 - b1: k = (1 + (1 - u) / b1) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
-            rows.append((lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u)), eased(outlines[i], u) * thick, (i + u) / parts, bind))
+            at = lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u))
+            # A round knee (legs.kneeRound01; the lead's note n2680 of Dec 4, 2026, point 5): within the band the skin leaves the straight line of its part and
+            # runs through the joint on a curve that meets both parts' lines at the band's ends, so that the limb bends there as an arch and not as a kink.
+            # The bones and the joints stand where they stood; the skin of a part's middle is not moved.
+            R01 = LG.get('kneeRound01', 0)
+            if R01 and b0 and u < b0:
+                before = joints[i] - joints[i - 1]
+                reach_a, reach_b = min(R01 * b0 * long_m, before.length / 2), R01 * b0 * long_m
+                s = u * long_m
+                if s < reach_b: at = curve(joints[i] - before.normalized() * reach_a, joints[i], joints[i] + (joints[i + 1] - joints[i]).normalized() * reach_b, (1 + s / reach_b) / 2)
+            elif R01 and b1 and u > 1 - b1:
+                after = joints[i + 2] - joints[i + 1]
+                reach_a, reach_b = R01 * b1 * long_m, min(R01 * b1 * long_m, after.length / 2)
+                s = (1 - u) * long_m
+                if s < reach_a: at = curve(joints[i + 1] - (joints[i + 1] - joints[i]).normalized() * reach_a, joints[i + 1], joints[i + 1] + after.normalized() * reach_b, (1 - s / reach_a) / 2)
+            rows.append((at, eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
     if hairy and LG.get('hair'): hairs(sh, rows, row, hinge)
 
@@ -553,6 +572,7 @@ if out:
     kinds = {t: SKIN.t.count(t) for t in sorted(set(SKIN.t))}
     print(f'{UNIT}: {file}, {os.path.getsize(file)} bytes: one skin of {len(SKIN.v)} points and {SKIN.tris()} triangles over a skeleton of {len(BONES)} bones ({", ".join(name for name, _, _, _ in BONES)}); {two} points are held by two bones, the rest by one; points by kind: {kinds}')
     print(f'{UNIT}: the solid of world/layout.json is {WIDE} x {TALL} x {LONG} m; the body, its jaws and its eyes span x {body_low_high[0][0]:+.3f} to {body_low_high[0][1]:+.3f}, y {body_low_high[1][0]:+.3f} to {body_low_high[1][1]:+.3f}, z {body_low_high[2][0]:+.3f} to {body_low_high[2][1]:+.3f} m and pass the solid by {past[0][1]:.3f} m to a side, {past[1][0]:.3f} m down, {past[1][1]:.3f} m up, {past[2][0]:.3f} m ahead and {past[2][1]:.3f} m behind; with its legs, feelers and fangs the animal spans {low_high[0][1] - low_high[0][0]:.3f} x {low_high[1][1] - low_high[1][0]:.3f} x {low_high[2][1] - low_high[2][0]:.3f} m; its lowest point stands {low_high[1][0] - GROUND:+.3f} m from the floor, which lies {STAND - HANG:.3f} m under its middle ({HANG:.3f} m nearer than under the stand-in of the rig); behind its place in the webs the hall has {SOLID["centre"][2] - AREA["bounds"]["min"][2]:.2f} m, the abdomen ends {body_low_high[2][1]:.3f} m behind its middle')
+    print(f"{UNIT}: hairs in the skin: {SKIN.t.count('hair') // 4} (each a spike of four points and three triangles)")
     print(f"{UNIT}: the coat, read back from the file: {COAT['attribute']}, one float a point on the file's {COAT['count']} points, {COAT['least']} to {COAT['most']}, over nought on {COAT['over0']}")
     print(f"{UNIT}: read back from the file: {HELD['skins']} skin on {HELD['meshes']} mesh, material {', '.join(HELD['materials'])}, {len(HELD['bones'])} joints, each named as built and hung on the bone built for it: {all(HELD['bones'][name]['on'] == parent for name, _, _, parent in BONES)}; each bone's rest place in the file lies within {off * 1000:.3f} mm of the head the script built")
     print(f"{UNIT}: bent (abdomen {BEND['abdomenDeg']}, fangs {BEND['fangDeg']}, hips {BEND['hipDeg']}, knees {BEND['kneeDeg']}, ankles {BEND['ankleDeg']} degrees): the skin as Blender bends it lies within {apart * 1000:.3f} mm of where the code's sum puts each of its {len(SKIN.v)} points")
