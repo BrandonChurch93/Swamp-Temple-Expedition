@@ -80,6 +80,28 @@ export function wakeSlots(wakes: readonly Wake[], max: number, lifeSeconds: numb
 }
 
 /**
+ * The share, 0 to 1, of the bright bank low at the horizon that a wake's crests show at a place on the water, in
+ * plain numbers for the tests: the shader (`waterFrag`, Wakes) mixes the water's colour toward the sky's colour at
+ * the horizon by this share. It lies on the crests' faces alone (where the slope's cosine is over nought), in the
+ * same band, the same fade and the same arms as the slope, times the look file's `water.wakeGlint01`.
+ */
+export function wakeGlintAt(x: number, z: number, slot: WakeSlot, w: { wakeHalfAngleDeg: number; wakeCrestWidthM: number; wakeCrests: number; wakeGlint01: number }): number {
+  const [armM, strong] = slot.run;
+  if (armM <= 0 || strong <= 0) return 0;
+  const off = [x - slot.at[0], z - slot.at[1]];
+  const behind = -(off[0] * slot.at[2] + off[1] * slot.at[3]);
+  if (behind <= 0) return 0;
+  const aside = [-slot.at[3], slot.at[2]];
+  const side = off[0] * aside[0] + off[1] * aside[1] < 0 ? -1 : 1;
+  const half = (w.wakeHalfAngleDeg * Math.PI) / 180;
+  const out = [side * aside[0] * Math.cos(half) + slot.at[2] * Math.sin(half), side * aside[1] * Math.cos(half) + slot.at[3] * Math.sin(half)];
+  const u = off[0] * out[0] + off[1] * out[1];
+  const bandM = (w.wakeCrests * w.wakeCrestWidthM) / 2;
+  const rise = Math.min(1, Math.max(0, behind / w.wakeCrestWidthM));
+  return Math.min(1, w.wakeGlint01 * strong * Math.exp(-(u * u) / (bandM * bandM)) * Math.exp(-behind / armM) * rise * rise * (3 - 2 * rise) * Math.max(Math.cos((2 * Math.PI * u) / w.wakeCrestWidthM), 0));
+}
+
+/**
  * How high a wake's crests stand at a place on the water, from -1 to 1 times the strength, in plain numbers for
  * the tests: the shader (`waterFrag`, Wakes) lays the slope of this height across the arm (its cosine is this
  * sine's slope), with the same band, the same fade and the same arms. Nought before the mark; behind it two arms
@@ -205,6 +227,7 @@ uniform vec4 uWakes[${wakes}];
 uniform vec2 uWakeRun[${wakes}];
 uniform vec4 uWake;
 uniform vec2 uWakeCrest;
+uniform vec4 uWakeGlint;
 uniform vec4 uUnder;
 uniform vec3 uMurk;
 varying vec3 vWorld;
@@ -239,6 +262,7 @@ void main() {
   }
   // Wakes: behind each thing that moves through the water two arms of crests open as a V and fade with the way
   // it has come. The mark gives the place, the heading, the speed and the strength; the water draws the rest.
+  float glint = 0.0;
   for (int i = 0; i < ${wakes}; i++) {
     vec4 wake = uWakes[i];
     vec2 run = uWakeRun[i];
@@ -255,7 +279,11 @@ void main() {
     float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
     g += out2 * (uWake.y * run.y * band * cos(6.2831853 * u / uWakeCrest.x) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
+    // The face of each crest that leans away from the arm is steep enough to mirror the bright bank low at the
+    // horizon, whatever dark thing the flat water mirrors there: the share of it the look file gives.
+    glint += uWakeGlint.w * run.y * band * max(cos(6.2831853 * u / uWakeCrest.x), 0.0) * (1.0 - smoothstep(uFade.x, uFade.y, fine));
   }
+  glint = min(glint, 1.0);
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   float cosV = max(dot(n, V), 0.0);
   float fres = uFresnel.x + (1.0 - uFresnel.x) * pow(1.0 - cosV, uFresnel.y);
@@ -278,6 +306,7 @@ void main() {
   // a shaded stretch seen steeply from going flat black.
   vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
   vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
+  col = mix(col, uWakeGlint.rgb, glint);
   // Duckweed in drifts, with loose specks near a drift.
   // Each field crosses the noise's cube on a slanted plane (the look file's slant): read flat, the cube came back
   // after one field's length and the drifts stood as a regular net of squares on the water.
@@ -298,7 +327,7 @@ void main() {
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
-  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed));
+  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed) * (1.0 - glint));
 }
 `;
 
@@ -915,6 +944,8 @@ export class OutsideLook implements DrawableScene {
         uWakeRun: { value: Array.from({ length: w.wakeMax }, () => new THREE.Vector2(0, 0)) },
         uWake: { value: new THREE.Vector4(Math.tan(w.wakeHalfAngleDeg * Math.PI / 180), w.wakeSlope, Math.cos(w.wakeHalfAngleDeg * Math.PI / 180), Math.sin(w.wakeHalfAngleDeg * Math.PI / 180)) },
         uWakeCrest: { value: new THREE.Vector2(w.wakeCrestWidthM, w.wakeCrests * w.wakeCrestWidthM / 2) },
+        // What a crest's steep face mirrors: the sky low at the horizon, as the dome shows it, and the look file's share of it.
+        uWakeGlint: { value: new THREE.Vector4(look.skySeen.horizonColour[0] * look.skySeen.strength, look.skySeen.horizonColour[1] * look.skySeen.strength, look.skySeen.horizonColour[2] * look.skySeen.strength, w.wakeGlint01) },
         uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
       },
     });
