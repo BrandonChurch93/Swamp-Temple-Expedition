@@ -136,6 +136,24 @@ def things():
         return lo[1] + K['edgeM'] + (H - K['edgeM']) * min(1.0, h) * rim
     sheet(shape(part(s), slug(K['material'])), [[(lo[0] + s['size'][0] * i / nx, high(lo[0] + s['size'][0] * i / nx, lo[2] + s['size'][2] * j / nz), lo[2] + s['size'][2] * j / nz) for j in range(nz + 1)] for i in range(nx + 1)])
     facts['bedroll'] = {'cells': [nx, nz]}
+
+    K = T['skeleton']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']; J = {k: tuple(lo[i] + v[i] * s['size'][i] for i in range(3)) for k, v in K['joints'].items()}
+    bone = shape(part(s), slug(K['bone'])); cloth = shape(part(s), slug(K['cloth'])); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
+    def knob(c, r): lathe(bone, (c[0], c[1] - r, c[2]), (0.0, 1.0, 0.0), [(r * (1 - math.cos(math.pi * k / 4)), r * math.sin(math.pi * k / 4)) for k in range(5)], n, smooth=True)   # a joint's round end
+    def limb(a, b, r): tube(bone, [a, b], r, n); knob(a, r * K['knobTimes']); knob(b, r * K['knobTimes'])
+    def pair(a, b):   # the two bones of a forearm or a shin, side by side
+        d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
+        limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
+    L = dist(J['pelvis'], J['chest']); lathe(cloth, J['pelvis'], way(J['pelvis'], J['chest']), [(t * L, r) for t, r in K['torso']], n, smooth=True)
+    tube(bone, [J['chest'], J['skull']], K['neckM'], n); lathe(bone, J['skull'], K['skullLean'], K['skullProfile'], n if rough else n * 2, smooth=True)
+    for side in 'LR':
+        sh, el, ha, hip, kn, an, toe = (J[k + side] for k in ('shoulder', 'elbow', 'hand', 'hip', 'knee', 'ankle', 'toe'))
+        tube(cloth, [J['chest'], sh, el], K['sleeveM'], n); pair(el, ha)
+        d = way(el, ha); u, w = frame(d)
+        for k in range(K['fingers']):
+            f = (k - (K['fingers'] - 1) / 2) * 0.3; tip = tuple(ha[i] + (d[i] * math.cos(f) + u[i] * math.sin(f)) * K['fingerLongM'] for i in range(3)); tube(bone, [ha, (tip[0], max(tip[1], lo[1] + K['fingerM']), tip[2])], K['fingerM'], 4)
+        tube(cloth, [J['pelvis'], hip, kn], K['trouserM'], n); pair(kn, an); limb(an, toe, K['boneM'])
+    facts['skeleton'] = {'joints': len(J), 'sides': n}
     return facts
 
 laid_stone = G['build']

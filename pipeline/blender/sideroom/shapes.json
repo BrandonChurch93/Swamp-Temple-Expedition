@@ -258,7 +258,7 @@
   "take2Note": "Take 2 (Dec 4, 2026, after the first pair beside S11): the hall's numbers made large, pillow-round blocks with wide dark joints here, seen from under a metre in the passage. S11 shows tight, flat-faced blocks. The side room's own from this take: jointM, proudM, edgeM, wearM, chipM, chipShare01, brokenM, brokenShare01, leanM, all smaller than the hall's. The build's own starting numbers."
  },
  "things": {
-  "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in. The skeleton is not built yet.",
+  "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
   "slab": {
    "thing": "Raised slab",
    "material": "Wet wall block stone",
@@ -477,6 +477,179 @@
    "wrinkleM": 0.09,
    "wrinkleLong": 4,
    "note": "The bedroll as it lies folded on the floor: a sheet over the layout's box whose height (a share of the box's) is a base layer, a rise where a fold lays one layer over another (each fold: along which way, at which share, on which side, how much), and long wrinkles; it falls to edgeM at the rim over rimM. Not handed in: the look holds no surface for canvas."
+  },
+  "skeleton": {
+   "thing": "Skeleton sitting against the back wall",
+   "bone": "Bone",
+   "cloth": "Khaki canvas",
+   "sides": 8,
+   "roughSides": 5,
+   "joints": {
+    "pelvis": [
+     0.2,
+     0.13,
+     0.5
+    ],
+    "chest": [
+     0.15,
+     0.66,
+     0.5
+    ],
+    "skull": [
+     0.17,
+     0.745,
+     0.5
+    ],
+    "shoulderL": [
+     0.15,
+     0.62,
+     0.76
+    ],
+    "shoulderR": [
+     0.15,
+     0.62,
+     0.24
+    ],
+    "elbowL": [
+     0.25,
+     0.3,
+     0.86
+    ],
+    "elbowR": [
+     0.25,
+     0.32,
+     0.14
+    ],
+    "handL": [
+     0.4,
+     0.2,
+     0.62
+    ],
+    "handR": [
+     0.38,
+     0.1,
+     0.2
+    ],
+    "hipL": [
+     0.21,
+     0.11,
+     0.62
+    ],
+    "hipR": [
+     0.21,
+     0.11,
+     0.38
+    ],
+    "kneeL": [
+     0.55,
+     0.2,
+     0.68
+    ],
+    "kneeR": [
+     0.57,
+     0.13,
+     0.32
+    ],
+    "ankleL": [
+     0.9,
+     0.06,
+     0.74
+    ],
+    "ankleR": [
+     0.92,
+     0.06,
+     0.26
+    ],
+    "toeL": [
+     0.97,
+     0.15,
+     0.78
+    ],
+    "toeR": [
+     0.985,
+     0.13,
+     0.22
+    ]
+   },
+   "jointsNote": "Each joint as a share of the layout's box (x from the back wall toward the passage, y up, z): he sits with his back to the back wall, as the layout's name and box have him, the legs out along x, the left knee a little raised, the right hand on the floor, the left in his lap.",
+   "torso": [
+    [
+     0,
+     0.1
+    ],
+    [
+     0.25,
+     0.125
+    ],
+    [
+     0.7,
+     0.145
+    ],
+    [
+     0.92,
+     0.12
+    ],
+    [
+     1,
+     0.05
+    ]
+   ],
+   "torsoNote": "The jacket over the ribs, turned about the line from pelvis to chest: (share of that line, radius in metres).",
+   "skullProfile": [
+    [
+     0,
+     0.028
+    ],
+    [
+     0.03,
+     0.044
+    ],
+    [
+     0.065,
+     0.05
+    ],
+    [
+     0.085,
+     0.06
+    ],
+    [
+     0.12,
+     0.082
+    ],
+    [
+     0.16,
+     0.088
+    ],
+    [
+     0.19,
+     0.074
+    ],
+    [
+     0.21,
+     0.042
+    ],
+    [
+     0.218,
+     0
+    ]
+   ],
+   "skullLean": [
+    0.25,
+    1,
+    0.08
+   ],
+   "skullNote": "Jaw and skull turned about one line that leans a little forward and aside: (metres up from the chin, radius in metres). No eye is cut yet.",
+   "sleeveM": 0.046,
+   "trouserM": 0.06,
+   "boneM": 0.013,
+   "thinBoneM": 0.008,
+   "neckM": 0.017,
+   "knobTimes": 1.55,
+   "fingerM": 0.005,
+   "fingerLongM": 0.085,
+   "fingers": 4,
+   "twoBoneApartM": 0.013,
+   "note": "The skeleton of S11 in the jacket and trousers, inside the layout's box: skull, neck, jacket, sleeves down to the elbows, the two bones of each forearm with the fingers, trousers down to the knees, the two bones of each shin, the feet. Radii in metres. The build's own starting numbers, by eye beside S11, unmarked. Not handed in: the look holds no surface for bone or canvas. The layout seats him against the back wall with his legs along x; S11 seats him against the left wall with his legs to the right: the lead rules which holds."
   }
  },
  "fullTier": "film",
