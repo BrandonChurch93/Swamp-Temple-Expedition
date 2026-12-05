@@ -236,8 +236,8 @@
     "sha256": "b2b927a754a898266bf11d9e5177011126a4c33564f7734eda1456b1e37baa45"
    },
    "idol": {
-    "bytes": 388008,
-    "sha256": "a2a5703396669df6407aa1883892572e89bfd89eb6967cec99c94b259b1d7e2a"
+    "bytes": 389352,
+    "sha256": "a28d87e3136903694cb85fd825a50ebfb96457bfd897843a3a340b8ea89cbd73"
    }
   },
   "sheets": {
@@ -272,7 +272,7 @@
   },
   "table": {
    "bytes": 6972,
-   "sha256": "ab42e1d70781f55590bcbc4f86589fa2955387b5a66cf93f4bf1c7277d26061f",
+   "sha256": "587e7d8cc72bfee32134c6053a6fdf3a4592e1190e1352df1b7b0057c0aac024",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -510,12 +510,12 @@
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 388008
+    "bytes": 389352
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "9331574f",
+   "commit": "08c6ecc0",
    "things": [
     "beltHook",
     "postHook",
