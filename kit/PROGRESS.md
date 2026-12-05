@@ -2256,6 +2256,7 @@ none
 - Dec 5, 2026, 6:34 AM MT: `hero_second_builder` (6:30 AM MT): take 11 at `086f871a`, its four runs; asks: the crossing's drawing, S03, the head's size; two pictures.
 - Dec 5, 2026, 6:38 AM MT: compaction, the two-hundred-and-eighty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands one step: a mail kept, the clock ticked; side UNKNOWN.
 - Dec 5, 2026, 6:38 AM MT: `walk_builder` (6:36 AM MT): its four run on `8a065e53`; two takes wait as data; no ask.
+- Dec 5, 2026, 6:40 AM MT: `scenes_near_builder` (6:38 AM MT): log run head `30f7ee21` pushed, its four run until about 7:07; logs take 12; a rule question on script sheets; three pictures.
 
 ## From planning (Dec 1, 2026)
 
