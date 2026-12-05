@@ -9,7 +9,9 @@ alone, by --lying: its footing is not worked out for a turned head).
 
 Run from the root of the repo: python3 pipeline/blender/causeway/sample/variants.py <folder for the data files>
 It prints, for each head, the file it wrote and the head's name in the layout, a tab between them, and
-`lying` after a third tab for a fallen head.
+`lying` after a third tab for a fallen head. A thing an upright head stands on is its plinth: it gets a data
+file too, marked `plinth` (the bake makes courses of cut stone inside its box, by --plinth), and `plinth`
+after the third tab.
 Imports nothing of Blender."""
 import copy
 import hashlib
@@ -36,6 +38,18 @@ def others(config, layout, unit):
     kind = [s["kind"] for s in area["solids"] if s["name"] == sample][0]
     same = [s for s in area["solids"] if s["kind"] == kind and s["name"] != sample]
     return [s for s in same if s.get("turn_y_deg", 0) == 0], [s for s in same if s.get("turn_y_deg", 0) != 0]
+
+
+def bearing(config, layout, unit):
+    """The plinths: the things of the unit's area that an upright thing of the sample head's kind stands on
+    (the same middle in plan, its top at that head's foot), in the layout's order."""
+    sample = config["units"][unit]["build"]["sampleHead"]["solid"]
+    area = [a for a in layout["areas"] if a.get("unit") == unit][0]
+    kind = [s["kind"] for s in area["solids"] if s["name"] == sample][0]
+    heads = [s for s in area["solids"] if s["kind"] == kind and s.get("turn_y_deg", 0) == 0]
+    near = lambda a, b: abs(a - b) < 1e-9
+    return [s for s in area["solids"] if s["kind"] != kind and "size" in s and any(
+        near(s["centre"][0], h["centre"][0]) and near(s["centre"][2], h["centre"][2]) and near(s["centre"][1] + s["size"][1] / 2, h["centre"][1] - h["size"][1] / 2) for h in heads)]
 
 
 def variant(data, seed, name):
@@ -105,6 +119,15 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         print(path + "\t" + s["name"] + "\tlying")
+    for s in bearing(config, layout, unit):
+        d, said = variant(data, config["seed"], s["name"])
+        for of in (d, said):
+            of.pop("lean", None)  # a plinth stands in its box: nothing leans
+        d["plinth"] = said["plinth"] = True
+        path = os.path.join(out, slug(s["name"]) + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+        print(path + "\t" + s["name"] + "\tplinth")
 
 
 if __name__ == "__main__":

@@ -142,6 +142,86 @@
     },
     "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
    }
+  },
+  "plinth-of-the-far-left-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-left-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1602782
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-left-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-left-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 536361
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-right-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-right-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1538553
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-far-right-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-far-right-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 535241
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-near-left-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-near-left-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1394501
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-near-left-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-near-left-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 497760
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-near-right-head.preview.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-near-right-head.preview.stone-height.png",
+    "sizePx": 2048,
+    "bytes": {
+     "height": 1403943
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
+  },
+  "plinth-of-the-near-right-head.rough.glb": {
+   "causeway-head-stone-pitted-with-lichen": {
+    "height": "plinth-of-the-near-right-head.rough.stone-height.png",
+    "sizePx": 1024,
+    "bytes": {
+     "height": 489920
+    },
+    "reads": "height: PNG, one grey channel of 8 bits, linear; 1 on the stone's face and above it, 0 at 0.03 m under it or deeper, an empty texel 1; row 0 of the file is v = 1; it lies on the stone's own places in this file (TEXCOORD_0, the unwrap of the normal map inside) and does not tile; written by this tier's own bake"
+   }
   }
  },
  "mapsByFileNote": "The sheets that lie beside one file alone, by the file's last name and then by material name, as the look reads them (its field of Dec 4, 2026, on the lead's note n2422): the height sheet of the stone of each tier's file.",
@@ -1574,5 +1654,876 @@
    }
   }
  },
- "fallenNote": "The fallen heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is the stone of a variant of the sample head, upright in its file (the record's lying: its height, width and depth in metres); the scene lays it on its side inside its box of the layout. No roots and no ferns yet. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
+ "fallenNote": "The fallen heads of the unit that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is the stone of a variant of the sample head, upright in its file (the record's lying: its height, width and depth in metres); the scene lays it on its side inside its box of the layout. No roots and no ferns yet. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file.",
+ "plinths": {
+  "Plinth of the far left head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
+     "bytes": 556768,
+     "sha256": "6b6dc2d0323f092f3b16f2f4074c0b69c9aa468d0b27694f2e1dd334aa3951cd",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2675,
+       "points": 1355
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 536361,
+      "sha256": "6d1c5dc59b3310be7f73718a1361e090201e2ab91c1a19b8300fe91dc24daf88",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+     "bytes": 1620096,
+     "sha256": "4b616625a8c22967b7d40c0fe1d344aa19024a0786282420dedacf9044c222cb",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8225,
+       "points": 4129
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1602782,
+      "sha256": "28b13713d5918b5ea297bce5bc99a530aed3dd877b086e86ff4efe6dd4301efa",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+     "bytes": 1620096,
+     "sha256": "4b616625a8c22967b7d40c0fe1d344aa19024a0786282420dedacf9044c222cb",
+     "layoutSolid": "Plinth of the far left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8225,
+       "points": 4129
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 41273,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far left head",
+      "seedAdd": 39337,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        20,
+        22
+       ],
+       "turned": 16
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [],
+       "turned": 2
+      },
+      "bandBreakAt": -0.03,
+      "chipCount": 14,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1602782,
+      "sha256": "28b13713d5918b5ea297bce5bc99a530aed3dd877b086e86ff4efe6dd4301efa",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Plinth of the far right head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
+     "bytes": 554820,
+     "sha256": "122ca6b78204d0fb01df2d4c82e0fd2aa08f1061b9f0ae8f25dc445df25bc375",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2676,
+       "points": 1347
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 535241,
+      "sha256": "00fd67a12bd5ec1d4a5cf2dfa724ba47e039fde17eadae5c70294827957a5e54",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+     "bytes": 1586612,
+     "sha256": "f5abde22c8ad90ba65d933de1eeb5e6e5526ec36a315228fd064e0cb4780aa38",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8227,
+       "points": 4121
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1538553,
+      "sha256": "e6713eaf34f858d09ce0e9ea57b63082ac0830b3ddfb782b11a82255a90fd203",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+     "bytes": 1586612,
+     "sha256": "f5abde22c8ad90ba65d933de1eeb5e6e5526ec36a315228fd064e0cb4780aa38",
+     "layoutSolid": "Plinth of the far right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8227,
+       "points": 4121
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 65698,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      1.1
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the far right head",
+      "seedAdd": 63762,
+      "roots": {
+       "takenOut": [
+        2,
+        4,
+        6,
+        12,
+        14
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.442,
+      "chipCount": 13,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 1.1,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1538553,
+      "sha256": "e6713eaf34f858d09ce0e9ea57b63082ac0830b3ddfb782b11a82255a90fd203",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Plinth of the near left head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
+     "bytes": 548360,
+     "sha256": "a2714bd529eef591eb149c753c0fbde2d9178ce464139a2eab30c58d6379d256",
+     "layoutSolid": "Plinth of the near left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2685,
+       "points": 1305
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 19446,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near left head",
+      "seedAdd": 17510,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": 0.521,
+      "chipCount": 19,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 497760,
+      "sha256": "8bc835d396815635486c0690957e9805fe4dca6fb39d5f4e862473a38e1e15a7",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
+     "bytes": 1598616,
+     "sha256": "86e0ed2311c4a1b15726122f848ea913208d7c77d01ca67754f25282f875229e",
+     "layoutSolid": "Plinth of the near left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8233,
+       "points": 4079
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 19446,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near left head",
+      "seedAdd": 17510,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": 0.521,
+      "chipCount": 19,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1394501,
+      "sha256": "4b2ed0fb0e822f8d5cf12e88964c0ea9b1ce948de8d7bf569010c2750e0ff62a",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
+     "bytes": 1598616,
+     "sha256": "86e0ed2311c4a1b15726122f848ea913208d7c77d01ca67754f25282f875229e",
+     "layoutSolid": "Plinth of the near left head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8233,
+       "points": 4079
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 19446,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near left head",
+      "seedAdd": 17510,
+      "roots": {
+       "takenOut": [
+        3,
+        4,
+        18
+       ],
+       "turned": 17
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": 0.521,
+      "chipCount": 19,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1394501,
+      "sha256": "4b2ed0fb0e822f8d5cf12e88964c0ea9b1ce948de8d7bf569010c2750e0ff62a",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  },
+  "Plinth of the near right head": {
+   "tiers": {
+    "rough": {
+     "tier": "rough",
+     "file": "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
+     "bytes": 539200,
+     "sha256": "b9d110898f24a76cc703568d2275d19f6f593bb3a3ba0414e9c1282008aa9927",
+     "layoutSolid": "Plinth of the near right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 2680,
+       "points": 1321
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 1024,
+     "voxelM": 0.007,
+     "seed": 27765,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near right head",
+      "seedAdd": 25829,
+      "roots": {
+       "takenOut": [
+        8,
+        11,
+        13,
+        21
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.063,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 1024,
+      "bytes": 489920,
+      "sha256": "dc591257cc7df6e45408fba75f1edb23aeca94ef6fd4f1631942e5123fa2c1aa",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "preview": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
+     "bytes": 1631820,
+     "sha256": "0e1e43e84301242c9369424e62373ffbb0a5263b3c6e5ee94f3b8c59847823cc",
+     "layoutSolid": "Plinth of the near right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8233,
+       "points": 4095
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 27765,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near right head",
+      "seedAdd": 25829,
+      "roots": {
+       "takenOut": [
+        8,
+        11,
+        13,
+        21
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.063,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1403943,
+      "sha256": "fb53c04659c7efb8862a73a65bb7c34c84eef76d5e01ed67feb3b5ebef627f1f",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    },
+    "film": {
+     "tier": "preview",
+     "file": "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
+     "bytes": 1631820,
+     "sha256": "0e1e43e84301242c9369424e62373ffbb0a5263b3c6e5ee94f3b8c59847823cc",
+     "layoutSolid": "Plinth of the near right head",
+     "sheetKey": "T-G",
+     "meshes": [
+      {
+       "material": "causeway-head-stone-pitted-with-lichen",
+       "triangles": 8233,
+       "points": 4095
+      }
+     ],
+     "plantFeet": [],
+     "plantFeetNote": "Where each clump of ferns roots on the skin, in the sculpt's own axes (see boxNote), metres.",
+     "mapSize": 2048,
+     "voxelM": 0.007,
+     "seed": 27765,
+     "boxMin": [
+      -1.0,
+      -1.0,
+      0.0
+     ],
+     "boxMax": [
+      1.0,
+      1.0,
+      0.6
+     ],
+     "boxNote": "The sculpt's own box in Blender's axes (x right, y back, z up), metres, the head's foot at z 0.",
+     "blender": "4.5.17 LTS",
+     "variant": {
+      "head": "Plinth of the near right head",
+      "seedAdd": 25829,
+      "roots": {
+       "takenOut": [
+        8,
+        11,
+        13,
+        21
+       ],
+       "turned": 15
+      },
+      "rootsNotHeldOff": {
+       "takenOut": [
+        3,
+        4
+       ],
+       "turned": 1
+      },
+      "bandBreakAt": -0.063,
+      "chipCount": 18,
+      "keptTriangles": 100000,
+      "note": "What variants.py drew for this head from its own chance stream (the config's seed and the head's name in the layout); every other number is the sample head's.",
+      "plinth": true
+     },
+     "plinth": {
+      "wide": 2.0,
+      "tall": 0.6,
+      "deep": 2.0,
+      "note": "A plinth: the stone alone, its foot at the origin, inside the layout's own box of the plinth; the scene sets it at that box's foot. Metres."
+     },
+     "heightSheet": {
+      "file": "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
+      "material": "causeway-head-stone-pitted-with-lichen",
+      "sizePx": 2048,
+      "bytes": 1403943,
+      "sha256": "fb53c04659c7efb8862a73a65bb7c34c84eef76d5e01ed67feb3b5ebef627f1f",
+      "depthM": 0.03,
+      "pitShadeUnder": 0.0
+     }
+    }
+   }
+  }
+ },
+ "plinthsNote": "The plinths of the unit's heads that have a built form, by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is courses of cut stone inside the layout's own box of the plinth (the record's plinth: its width, height and depth in metres), the stone alone, by plinth.py on the bake branch; the scene sets it at that box's foot. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
 }

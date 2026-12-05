@@ -1701,7 +1701,7 @@
     0.0,
     0.15
    ],
-   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more). Since v88 the stone's is 0.003 (0.006 from v70 to v87): eye places of the walk see the far side, so it keeps only as much of this thinning as the file's bound forces; MEASURED at 94000 triangles and 0.0013: 0.731 on the walker's side. The roots' stays as it was: not measured against the eye places yet. Since v89 the stone's is 0: the far side is level with the near one (the lead's note n2370, point 2: only what no eye place sees is thinned harder than the rest). The roots' stands as it was."
+   "note": "Starting number, set by trial runs (v70): how hard the far side is thinned before the near one, as the factor of the thinning for its weights: the stone's, the roots'. MEASURED in the trials, the share of triangles on the walker's side, in front and behind: the stone 0.60 without, 0.71 at 0.001, 0.78 at 0.003; the roots 0.67 without and at 0.001, 0.70 at 0.01, 0.80 at 0.05 (their edges are shorter, so they need more). Since v88 the stone's is 0.003 (0.006 from v70 to v87): eye places of the walk see the far side, so it keeps only as much of this thinning as the file's bound forces; MEASURED at 94000 triangles and 0.0013: 0.731 on the walker's side. The roots' stays as it was: not measured against the eye places yet. Since v89 the stone's is 0: the far side is even with the near one (the lead's note n2370, point 2: only what no eye place sees is thinned harder than the rest). The roots' stands as it was."
   },
   "rootUvMargin": {
    "v": 0.0008,
@@ -1886,6 +1886,52 @@
   "variantKeptTriangles": {
    "v": 100000,
    "note": "Starting number. The other heads of the causeway (variants.py; the lead's note n2500 of Dec 4, 2026, point 2: each with a break, lean and root run of its own). A count: the triangles of the stone of another head at the heaviest tier, under the sample head's keptTriangles, for room under stonePointsUnder: another seed splits other points."
+  },
+  "plinthCourseM": {
+   "v": 0.3,
+   "note": "Starting number. The plinths of the causeway's heads (plinth.py; the lead's note n2500 of Dec 4, 2026, point 3). The height of one course of cut blocks, in metres, counted down from the plinth's top."
+  },
+  "plinthCourseBackM": {
+   "v": 0.018,
+   "note": "Starting number. The plinths. How far at most a course under the top one stands back from the layout's box, in metres, by the seed."
+  },
+  "plinthJointWidthM": {
+   "v": 0.03,
+   "note": "Starting number. The plinths. How wide a joint between two blocks is, in metres."
+  },
+  "plinthJointDepthM": {
+   "v": 0.03,
+   "note": "Starting number. The plinths. How deep a joint is cut, in metres."
+  },
+  "plinthJointEdgeM": {
+   "v": 0.008,
+   "note": "Starting number. The plinths. How soft a joint's edge is, in metres."
+  },
+  "plinthBlocksASide": {
+   "v": [
+    2,
+    4
+   ],
+   "note": "Starting number. The plinths. A count: between how many blocks a course shows on one side, by the seed."
+  },
+  "plinthChipRadiusM": {
+   "v": [
+    0.05,
+    0.14
+   ],
+   "note": "Starting number. The plinths. Between which sizes a bite off an edge or a corner is, in metres."
+  },
+  "plinthChipCount": {
+   "v": 9,
+   "note": "Starting number. The plinths. A count: bites off the top edges and the upright corners, by the seed."
+  },
+  "plinthKeptShare": {
+   "v": 0.25,
+   "note": "Starting number. The plinths. The triangles of a plinth's stone as a part of a head's stone at the same tier."
+  },
+  "plinthOutM": {
+   "v": 0.01,
+   "note": "Starting number. The plinths. How far a plinth's stone may stand outside the layout's box of the plinth, in metres (the test beside the scene's code): next to nothing, since the head's roots lie on that box."
   }
  },
  "sheet": {

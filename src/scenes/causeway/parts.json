@@ -265,26 +265,46 @@
       "id": "causeway.plinth-of-the-near-left-head",
       "name": "Plinth of the near left head",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/plinth-of-the-near-left-head.rough.glb",
+          "public/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png",
+          "public/models/causeway/plinth-of-the-near-left-head.preview.glb",
+          "public/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "4983a17591d63aae8328cac944a114d3f92bea04",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
       "id": "causeway.plinth-of-the-near-right-head",
       "name": "Plinth of the near right head",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/plinth-of-the-near-right-head.rough.glb",
+          "public/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png",
+          "public/models/causeway/plinth-of-the-near-right-head.preview.glb",
+          "public/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "4983a17591d63aae8328cac944a114d3f92bea04",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
@@ -342,26 +362,46 @@
       "id": "causeway.plinth-of-the-far-left-head",
       "name": "Plinth of the far left head",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/plinth-of-the-far-left-head.rough.glb",
+          "public/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png",
+          "public/models/causeway/plinth-of-the-far-left-head.preview.glb",
+          "public/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "4983a17591d63aae8328cac944a114d3f92bea04",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
       "id": "causeway.plinth-of-the-far-right-head",
       "name": "Plinth of the far right head",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
-        ]
+          "public/models/causeway/plinth-of-the-far-right-head.rough.glb",
+          "public/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png",
+          "public/models/causeway/plinth-of-the-far-right-head.preview.glb",
+          "public/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png",
+          "public/models/causeway/models.json",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "4983a17591d63aae8328cac944a114d3f92bea04",
+          "path": "pipeline/blender/causeway/sample/sculpt_head.py"
+        }
       }
     },
     {
