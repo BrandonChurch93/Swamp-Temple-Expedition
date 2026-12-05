@@ -543,3 +543,33 @@ SEEN: under one light from the side both faces show two eyes, a nose and a mouth
 
 - `fallenCarve` in `head.json`: the numbers of the carving a fallen head has in place of the standing head's: the eye's hollow 0.38 m deep under the brow (0.27), the cut between the lips [0.13, 0.15] m deep and 0.09 m wide ([0.055, 0.07] and 0.036), the nose's tip 0.33 m out (0.275), the brow's shade 0.22 m long and 0.85 dark (0.16 and 0.6). `variants.py` writes them into a fallen head's data and names them in its record (`carve`). The standing heads keep the finer carving: the walker passes them at arm's length.
 - `lyingUp`, the way up as the scene lays the head, now goes back through `fallenFaceUpDeg` as well as `fallenTiltDeg` (takes 7 and 8 turned the faces up and left the moss and the wet as laid for a face that looks straight out). MEASURED by code against the pose's own matrices: the left file's way up (0.627507, -0.439385, 0.642788), the right's (-0.836516, -0.482963, 0.258819); the faces look 26.1 and 28.9 degrees up, as `fallenFaceUpDeg`'s note has them.
+
+### Take 9 baked, laid and looked at (written 1:51 AM MT, Dec 5)
+
+The scripts are those of `agent/hero-bake` at `d100ba8de30e45359f62828767f624c57580771e`, unchanged; only the data of `head.json` moved. Baked one after the other, 1:40 to 1:45 AM MT (MEASURED by the clock): the right head's rough file in 42 s, the left's in 63 s, the right's preview in 74 s, the left's in 111 s.
+
+MEASURED of the files: left rough `.glb` 1,722,340 bytes with its height sheet 492,705; left preview 4,974,504 and 1,410,649; right rough 799,508 and 510,475; right preview 2,249,664 and 1,394,922; `models.json` 198,424 bytes. None is over the site's bound. The rows of `RECIPE.md` and `ASSETS.md` are set from the files by code.
+
+MEASURED after the bake (`measure_fallen.py`, `cover_fallen.py`, each on both tiers): the far face covered from the camera of `S04` 0.242 (left) and 0.241 (right) by the rough files, 0.254 and 0.242 by the preview files, each under `fallenCoverMost`; no other thing's box met; the least gap 0.164 m (left, to the plinth of the far left head) and 0.774 m (right, to the far right head), each over `fallenApartM`; the nearest place the walker can stand 2.625 m (left) and 2.956 m (right) off seen from above, so he reaches neither. The sample's own tests: 6 files, 62 tests, all pass; `tsc` 0; build 0.
+
+The page's stills from the camera of `S04`, 1280 by 720, drawn alone on the machine: rough tier in 18.34 s (sha256 3dd97e10…ad18730), film tier in 127.85 s (sha256 687bbb30…49b505f1). The film-tier still of take 8, which n2920 asks for, drew in 128.17 s at 1:38 AM MT (sha256 7ae6b7c5…02a2a3).
+
+Looks, each unmarked, small copies:
+
+- `looks/fallen-heads-take-9-working-frame-of-the-page-rough-from-the-camera-of-S04-beside-S04.jpg`
+- `looks/fallen-heads-take-9-working-frame-of-the-page-film-from-the-camera-of-S04-beside-S04.jpg`
+- `looks/fallen-heads-take-8-working-frame-of-the-page-film-from-the-camera-of-S04-beside-S04.jpg`
+- `looks/fallen-heads-take-8-beside-take-9-working-frames-of-the-page-rough-close-parts-beside-S04.jpg` and the same at the film tier (`…-film-close-parts-beside-S04.jpg`): the part of the frame about each fallen head, take 8, take 9, `S04`; top row the left head, bottom row the right.
+- `looks/fallen-heads-take-8-beside-take-9-a-working-look-at-shapes-by-code-never-the-world-s-frame-flat-grey-even-light-and-one-light-rough-files.jpg`: a working look at shapes by code, never the world's frame.
+
+SEEN, said plainly: in the working look by code the deeper carving reads: under the even light take 9's mouth is a clear dark slit and its eyes' hollows are darker, on both heads, where take 8's were faint or gone. In the page's own frame it does not: at the rough tier and at the film tier take 9 can hardly be told from take 8. Both fallen heads are still dark, mossy blocks; neither shows eyes, nose or mouth at that size. So n2920's aim, that the three read at the rough tier too, is NOT met by the carving alone, and a still deeper cut would not meet it: where no light falls on a face and its stone is charcoal, a hollow is dark on dark. The film tier is smoother than the rough and shows no more of a face.
+
+What stays between the page's frame and `S04` is what the report of take 8 names and the lead has routed: the light on the two faces and the stone's colour row (the look's), and the near plinths' roots before the right head (the layout's). Nothing of these was changed.
+
+### Open, said plainly (1:51 AM MT, Dec 5)
+
+- (c): the carving is deeper and baked; the faces' stone is no paler (the colour row is the look's; no `secondTint`, by n2920). The bar of `S04` is not met.
+- The four has not run on the head that holds take 9.
+- The gap to other boxes at a turn, and the turn's own bounds, are held by no test yet (n2870: after the look).
+- `cover_fallen.py` has a word `place` that has not run to its end.
+- The merge `ac1d341a` carries git's own message and no trailer: a slip of mine, said to the lead, not rewritten (no force push).
