@@ -46,7 +46,6 @@ describe('the outside\'s air and sky by place', () => {
     // LOOK and S01 are not moved together: LOOK's camera stands at the boardwalk, just inside the landing's box.
     expect(outsideAtOf(look, areas, cameraOf('boardwalk.look'))).toEqual(own);
     expect(outsideAtOf(look, areas, cameraOf('boardwalk.test'))).toEqual(own);
-    expect(outsideAtOf(look, areas, cameraOf('crossing.test'))).toEqual(own);
     const landing = String(layout.areas.find((a) => a.unit === config.views['landing.test'].unit)?.id);
     const fog = look.fog.byArea[landing];
     const sky = look.skySeen.byArea[landing];
@@ -129,6 +128,56 @@ describe('the outside\'s air and sky by place', () => {
       expect(outsideAtOf(look, areas, point.p)).toEqual(own);
     }
     // And between the two the row comes in over a walk of some steps, not at one step.
+    expect(fog.fromEdgeM[1] - fog.fromEdgeM[0]).toBeGreaterThanOrEqual(2);
+  });
+
+  it('gives the crossing a row of its own, gold and lit, that holds at the cameras of both its pictures and leaves the look picture and the landing as they stand (the lead\'s note n2940 of Dec 5, 2026, point 5)', () => {
+    const crossing = layout.areas.find((a) => a.unit === config.views['crossing.test'].unit);
+    const id = String(crossing?.id);
+    const fog = look.fog.byArea[id];
+    const sky = look.skySeen.byArea[id];
+    expect(fog).toBeDefined();
+    expect(sky).toBeDefined();
+    // The row differs from the file's own: more of the sky's and of the sun's light in the air, and gold.
+    expect(fog.skyScatter).toBeGreaterThan(look.fog.skyScatter);
+    expect(fog.sunScatter).toBeGreaterThan(look.fog.sunScatter);
+    expect(fog.ambientTint[0]).toBeGreaterThan(fog.ambientTint[1]);
+    expect(fog.ambientTint[1]).toBeGreaterThan(fog.ambientTint[2]);
+    expect(sky.horizonColour[0]).toBeGreaterThan(sky.horizonColour[1]);
+    expect(sky.horizonColour[1]).toBeGreaterThan(sky.horizonColour[2]);
+    expect(sky.strength).toBeGreaterThan(look.skySeen.strength);
+    // Both pictures of the pair are taken from inside the crossing's box (S04's camera stands before the causeway's
+    // steps), and the row holds at both, nearly whole: the pair is tuned together.
+    const share = (p: readonly number[]): number => placeShare(crossing!.bounds, fog.fromEdgeM, p);
+    for (const view of ['crossing.test', 'causeway.test']) {
+      const camera = cameraOf(view);
+      expect(share(camera), view).toBeGreaterThan(0.9);
+      const at = outsideAtOf(look, areas, camera);
+      expect(at.skyScatter, view).toBeGreaterThan(look.fog.skyScatter + 0.9 * (fog.skyScatter - look.fog.skyScatter));
+      expect(at.skyStrength, view).toBeGreaterThan(look.skySeen.strength + 0.9 * (sky.strength - look.skySeen.strength));
+      expect(at.ambientTint[0], view).toBeGreaterThan(at.ambientTint[2]);
+    }
+    // In the middle of the crossing it is whole.
+    const mid = [0, 1, 2].map((i) => (crossing!.bounds.min[i] + crossing!.bounds.max[i]) / 2);
+    expect(share(mid)).toBe(1);
+    const whole = outsideAtOf(look, areas, mid);
+    expect(whole.densityPerM).toBeCloseTo(fog.densityPerM, 12);
+    expect(whole.skyScatter).toBeCloseTo(fog.skyScatter, 12);
+    expect(whole.sunScatter).toBeCloseTo(fog.sunScatter, 12);
+    expect(whole.skyStrength).toBeCloseTo(sky.strength, 12);
+    for (let k = 0; k < 3; k += 1) {
+      expect(whole.ambientTint[k]).toBeCloseTo(fog.ambientTint[k], 12);
+      expect(whole.horizonColour[k]).toBeCloseTo(sky.horizonColour[k], 12);
+    }
+    // LOOK and the landing are not moved by it: at their cameras the air is what it is with no such row.
+    const bare = raw();
+    delete bare.fog.byArea[id];
+    delete bare.sky.byArea[id];
+    const without = readLook(bare, config.look.lightGroups, areaIds);
+    for (const view of ['boardwalk.look', 'boardwalk.test', 'landing.test']) expect(outsideAtOf(look, areas, cameraOf(view)), view).toEqual(outsideAtOf(without, areas, cameraOf(view)));
+    // And with no such row the crossing's cameras have the file's own air.
+    for (const view of ['crossing.test', 'causeway.test']) expect(outsideAtOf(without, areas, cameraOf(view)), view).toEqual(own);
+    // The row comes in over a stretch of the way, not at one step.
     expect(fog.fromEdgeM[1] - fog.fromEdgeM[0]).toBeGreaterThanOrEqual(2);
   });
 
