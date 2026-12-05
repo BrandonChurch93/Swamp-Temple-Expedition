@@ -28,6 +28,9 @@
   "spikes": {
    "material": "lantern-tin",
    "materialNote": "Take 3: the look's dark, sooted grey tin with rust at its seams, which wears no sheet in the folder the files lie in. Take 2 wore the look's rusted tin, which drew the spikes pale orange in the still; take 1 the surface of the boardwalk's break faces, whose sheet drew them pale. S06 has dark iron spikes. A working choice, named in the report.",
+   "skin": {"moss": [0.0, 0.0], "upGain": 0.0, "northGain": 0.0, "wet": [1.0, 1.0], "mossGain": 0.0},
+   "deep": 0.9,
+   "darkNote": "Take 6: the spikes' masks: wet over the whole of them and read deep in a hollow, so that the look darkens them: in the still of take 5 they drew tan and orange beside the lantern, where S06 has black iron.",
    "rings": 6,
    "perRing": 9,
    "spanOfLength": 0.92,

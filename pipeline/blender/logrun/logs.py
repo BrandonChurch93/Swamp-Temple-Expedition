@@ -54,7 +54,7 @@ def spiked_log(s):
             d = (across * math.cos(a) + UP * math.sin(a) + along * rng.uniform(-Sp['rake'], Sp['rake'])).normalized()
             foot = r * Sp['footOfRadius']; tip = r + REACH * rng.uniform(*Sp['reachShare']); cuts = Sp['cuts']
             B.tube(spike, [at + d * (foot + (tip - foot) * t / cuts) for t in range(cuts + 1)],
-                   [(Sp['baseM'] * (1 - t / cuts) + Sp['tipM'] * (t / cuts)) / 2 for t in range(cuts + 1)], segs=Sp['segs'], tile=Sp['tileM'])
+                   [(Sp['baseM'] * (1 - t / cuts) + Sp['tipM'] * (t / cuts)) / 2 for t in range(cuts + 1)], segs=Sp['segs'], tile=Sp['tileM'], skin=Sp.get('skin'), hollow=[Sp.get('deep', 0.0)] * (cuts + 1))
     # The turns of rope round the log where each rope holds it.
     # Take 3 (the lead's note n2590, Dec 4, 2026, 5:14 PM MT, point 2a: "the ropes to the picture's thickness and sag"):
     # the turns lie pressed into the bark and stray along the log, a knot of the same rope sits on the log where the
