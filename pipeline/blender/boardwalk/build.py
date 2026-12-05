@@ -1530,9 +1530,11 @@ def way_vines(s, part, rng):
             # higher than topOverFloorM over the masses' floor (it is made flatter, and lies on the floor); from there out to withinM + easeM the height it
             # may reach grows to what it had. Seen from the boardwalk the leaves then hang thin over the way and thick to its two sides; from the causeway's
             # view, whose top lies lower, they close the top as before. sq, fw: this mass's own squash and its own share of floorWanderM.
-            sq = Lv['squash']; fw = Lv['floorWanderM']; Ow = Lv.get('openOverWay')
+            # Take 93: topOverFloorM is a span, and each mass draws its own height from it (a source of its own, so that the masses stand where they stood):
+            # with one height for all, take 92's leaves over the way were one level bar.
+            sq = Lv['squash']; fw = Lv['floorWanderM']; Ow = Lv.get('openOverWay'); ro = rng_for(f"{part}:way-vine:open:{i}")
             if Ow:
-                t_o = min(1.0, max(0.0, (abs((m - c).dot(ax)) - Ow['withinM']) / Ow['easeM'])); cap = floor + Ow['topOverFloorM'] + t_o * t_o * Ow['riseM']
+                t_o = min(1.0, max(0.0, (abs((m - c).dot(ax)) - Ow['withinM']) / Ow['easeM'])); cap = floor + ro.uniform(*Ow['topOverFloorM']) + t_o * t_o * Ow['riseM']
                 if m.y + R * sq > cap:
                     m.y = max(min(m.y, cap - R * sq), floor + R * sq * Lv.get('liftedBy', 0.0))
                     if m.y + R * sq > cap: sq = max(Ow['squashAtLeast'], (cap - floor) / (2 * R)); m.y = floor + R * sq; fw = fw * Ow['floorWanderOf']
