@@ -953,8 +953,8 @@
    "offWayM": 0.45,
    "clearM": 0.03,
    "drapeM": 0.1,
-   "proud01": 0.8,
-   "sunk01": 0.55,
+   "proud01": 1.25,
+   "sunk01": 0.7,
    "stepM": 0.1,
    "driftRadPerM": 0.14,
    "swayRad": 0.3,
@@ -964,16 +964,16 @@
    "tries": 800,
    "leastPoints": 6,
    "thick": {
-    "count": 30,
+    "count": 26,
     "fromM": [
      1.2,
      5.0
     ],
     "radiusM": [
-     0.05,
-     0.11
+     0.06,
+     0.12
     ],
-    "top01": 0.75,
+    "top01": 0.8,
     "tip01": 0.25,
     "groundM": [
      0.4,
@@ -982,14 +982,14 @@
     "sides": 8
    },
    "thin": {
-    "count": 36,
+    "count": 18,
     "fromM": [
      0.8,
      5.0
     ],
     "radiusM": [
-     0.015,
-     0.035
+     0.025,
+     0.045
     ],
     "top01": 0.5,
     "tip01": 0.3,
@@ -999,71 +999,20 @@
     ],
     "sides": 5
    },
-   "shutAtSkin01": 0.75,
+   "shutAtSkin01": 0.85,
    "shutFrom": -0.3,
    "shutTo": 0.6,
-   "moss01": 0.35,
-   "mossScaleM": 0.5
+   "moss01": 0.2,
+   "mossScaleM": 0.5,
+   "material": "Hanging root curtain"
   },
-  "clasp": {
-   "Roots round the idol": {
-    "grips": [
-     [
-      0.4,
-      0.95,
-      0.35,
-      0.1
-     ],
-     [
-      0.34,
-      0.3,
-      0.9,
-      0.12
-     ],
-     [
-      0.6,
-      0.22,
-      0.16,
-      0.06
-     ],
-     [
-      0.28,
-      0.62,
-      0.55,
-      -0.08
-     ]
-    ],
-    "weave01": 0.6,
-    "weaves": 1.0,
-    "gnarl01": 0.2,
-    "gnarlScaleM": 0.15,
-    "end01": 0.5,
-    "stepM": 0.03,
-    "sides": 10,
-    "hairs": [
-     14,
-     18
-    ],
-    "hairRadiusM": [
-     0.004,
-     0.009
-    ],
-    "hairLength01": [
-     0.45,
-     1.0
-    ],
-    "hairWanderM": 0.05,
-    "hairScaleM": 0.2,
-    "hairTip01": 0.4,
-    "hairSides": 4
-   }
-  },
-  "claspNote": "Roots of the tree that hold a thing before its trunk, inside their own box of the layout and under the box's own name (the roots round the idol, a white stand-in till now; the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and this builder's gap 2 of the tree's take 4 beside S12). grips: roots that run across the box from its left side to its right, each [its radius as a share of half the box's depth, how high of the box it starts at the left, how high it ends at the right, how far it sags between, as shares of the box's height]; they weave through the box's depth weave01 of the room they have, weaves times, swell and narrow by gnarl01 over gnarlScaleM and thin to end01 at the two ends. The layout's note names one gripping root 0.06 m thick and a thick root across the knees: the first and the third. hairs: how many thin roots hang from the box's top, their radius, their length as a share of the box's height, how far they wander sideways (hairWanderM over hairScaleM), how thin the tip (hairTip01), their sides. One file, whole: it does not part in short lengths at a cut yet. The build's own starting numbers, by eye beside S12; nothing here is judged.",
+  "claspNote": "Until the lead's note n2620 the roots round the idol were made here as one whole file (clasp). They are made in short lengths that part at the cut now: see cutVines of this file.",
   "barkPower": 2.0,
   "mossInFurrow01": 0.6,
   "shutInFurrow01": 0.7,
   "shutInBark01": 0.6,
-  "take5Note": "Take 5 of the tree (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the trunk's bark, grey, furrowed and mossed as S12 has it, and arm-thick roots; the colour is the look's, the shape and the masks are the file's): the bark's furrows narrower and deeper between broad plates (barkRibs 34, barkCut01 0.11, barkPower 2.0: the furrow's share of a plate's width falls with it), sides 224 so that they show; the file's own masks follow the shape, so that the furrows read where no light models them: green gathers in the furrows between the ribs (mossInFurrow01) and higher up the trunk (moss01 0.5, mossOverM 4.5), and the skin lies less open in a furrow of the ribs (shutInFurrow01) and of the bark (shutInBark01), the look's third mask. The build's own starting numbers, by eye beside S12."
+  "take5Note": "Take 5 of the tree (the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4: the trunk's bark, grey, furrowed and mossed as S12 has it, and arm-thick roots; the colour is the look's, the shape and the masks are the file's): the bark's furrows narrower and deeper between broad plates (barkRibs 34, barkCut01 0.11, barkPower 2.0: the furrow's share of a plate's width falls with it), sides 224 so that they show; the file's own masks follow the shape, so that the furrows read where no light models them: green gathers in the furrows between the ribs (mossInFurrow01) and higher up the trunk (moss01 0.5, mossOverM 4.5), and the skin lies less open in a furrow of the ribs (shutInFurrow01) and of the bark (shutInBark01), the look's third mask. The build's own starting numbers, by eye beside S12.",
+  "take6Note": "Take 6 of the tree's roots (the lead's note n2620 of Dec 4, 2026, 7:54 PM MT, point 3: the roots down the trunk as pale arm-thick cords standing off the bark): the roots wear the roots' own surface of the look (roots.material: the hall's hanging roots' surface), not the bark's, so that the look can set them pale; they stand off the skin (proud01 1.25 from 0.8: a root's middle line lies more than its own radius outside the bark, so a dark line of shadow lies under it), are thicker (thick 0.06 to 0.12 m, 26 of them; thin 0.025 to 0.045, 18) and lie higher on the ground (sunk01 0.7). The colour is the look's. The build's own starting numbers, by eye beside S12."
  },
  "litter": {
   "note": "Take 2 of the fallen leaves (take 1: small flecks that hardly read in the frame; now 0.1 to 0.24 m long and 70 to the square metre, from 0.06 to 0.15 m and 45) on the heart's paving (the lead's note n2590 of Dec 4, 2026, 5:14 PM MT, point 4a, and my own third gap under the heart's frames: bare paving; world/inventory.json, area 8: 'Fallen leaves on the paving', many). The hall's own way of strewing leaves and twigs (build_litter of pipeline/blender/roots/build.py), on this unit's floors: so many pieces a square metre (perSquareM), fewer on the floor's middle line (middleShare01), none under a thing that stands on the floor (notUnder, names of world/layout.json) and none beyond the round of the chamber's wall (within: the least reach of a wall's run from the floor's middle, less marginM). They stop nobody and are no solid of the layout. Every number is the build's own starting number, by eye beside S12; nothing here is judged.",
@@ -1380,5 +1329,120 @@
   "sweep01": 0.6,
   "droop01": 0.25,
   "backBelowM": 0.001
+ },
+ "cutVines": {
+  "note": "The roots round the idol, which the walker cuts away (world/layout.json, the thing named here and its note: one gripping root 0.06 m thick and thin hair roots, a thick root across the knees; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall; the lead's notes n2610, point 2, and n2620 of Dec 4, 2026, 7:54 PM MT, point 3: pale arm-thick cords). Two files of the one thing, made as the gate's vines over its door are (pipeline/blender/roots/build.py, build_cut_vines): every root whole as it hangs before the idol inside the thing's box, and the same roots in pieces, each a node: a stub that stays and swings, and the length below the cut, which drops and comes to lie on the altar's top (restOnKinds: what a length may lie on beside the floors). The build's starting numbers. Metres; a pair is least and most; 01 is a share.",
+  "thing": "Roots round the idol",
+  "pieces": {
+   "whole": "whole",
+   "cut": "cut"
+  },
+  "hangsFromKinds": [
+   "wall",
+   "ceiling"
+  ],
+  "restOnKinds": [
+   "floor",
+   "plinth"
+  ],
+  "stepM": 0.04,
+  "tileM": 0.25,
+  "swayM": 0.045,
+  "swayDeepM": 0.012,
+  "swayScaleM": 0.35,
+  "swayAfterM": 0.1,
+  "cutOverFloorM": [
+   0.62,
+   0.85
+  ],
+  "cutMaterial": "cut-vine-wood",
+  "cutFaceOffM": 0.0015,
+  "leafLiftM": 0.02,
+  "kinds": [
+   {
+    "name": "gripping roots",
+    "count": 4,
+    "material": "hanging-root-curtain",
+    "radiusM": [
+     0.026,
+     0.036
+    ],
+    "tip01": 0.75,
+    "sides": 8,
+    "across01": [
+     0,
+     1
+    ],
+    "overFootM": [
+     0.0,
+     0.06
+    ],
+    "moss01": [
+     0,
+     0.2
+    ],
+    "wet01": [
+     0,
+     0.2
+    ]
+   },
+   {
+    "name": "hair roots",
+    "count": 10,
+    "material": "hanging-root-curtain",
+    "radiusM": [
+     0.006,
+     0.012
+    ],
+    "tip01": 0.4,
+    "sides": 4,
+    "across01": [
+     0,
+     1
+    ],
+    "overFootM": [
+     0.0,
+     0.25
+    ],
+    "moss01": [
+     0,
+     0.1
+    ],
+    "wet01": [
+     0,
+     0.2
+    ]
+   }
+  ],
+  "swing": {
+   "startShare01": [
+    0,
+    0.08
+   ],
+   "axisTurnDeg": 25,
+   "deg": [
+    5,
+    12
+   ],
+   "turns": [
+    1.5,
+    2.5
+   ]
+  },
+  "fall": {
+   "lengthM": 0.45,
+   "tries": 40,
+   "restInM": 0.04,
+   "restBesideM": 0.3,
+   "restOutM": 0.3,
+   "startShare01": [
+    0,
+    0.2
+   ],
+   "dropShare01": [
+    0.35,
+    0.55
+   ]
+  }
  }
 }

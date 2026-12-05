@@ -1202,7 +1202,7 @@ def tree_roots(T, K, seed_of, solids, mat, mid, f_lo, f_hi, t_foot, H, Rf, Rt, s
             h = y - t_foot; R = Rt * lerp(1.0, T['above01'], smooth(min(1.0, h / T['thinsOverM']))) * lerp(1.0, T['top01'], h / H); A = lerp(T['trunkCut01'], T['highCut01'], min(1.0, h / T['ribsFadeOverM']))
         w = T['ribs'] * a + turn0 + T['twistPerM'] * y + T['wander'] * noise.noise(Vector((seed, y / T['wanderScaleM'], math.cos(a) * 2))); cut = (0.5 + 0.5 * math.cos(w)) ** T['furrowPower']
         return R * (1 - A * cut) * (1 + T['bump01'] * noise.noise(Vector((math.cos(a) * R / T['bumpScaleM'], y / T['bumpScaleM'], math.sin(a) * R / T['bumpScaleM'] + seed))))
-    part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, mat); DRESSING.append({'part': part, 'name': K['name'], 'at': T['trunk'], 'clearOf': K['clearOf']})
+    part = f'{UNIT}.{slug(K["name"])}'; sh = shape(part, slug(K['material']) if 'material' in K else mat); DRESSING.append({'part': part, 'name': K['name'], 'at': T['trunk'], 'clearOf': K['clearOf']})   # the roots may wear a surface of their own (n2620, point 3: pale cords)
     rr = rng_for(seed_of + ':roots'); raised = [box_of(solids[n]) for n in K['over']]; clear = [box_of(solids[n]) for n in K['clearOf']]; way = [p['p'] for p in AREA['path']]; pav = solids[K['within']]
     stops = [(s['centre'][0], s['centre'][2], math.hypot(s['size'][0], s['size'][2]) / 2) for s in AREA['solids'] if s['kind'] in K['stopAtKinds']]
     def ground(x, z, r):
@@ -1286,7 +1286,7 @@ def build_cut_vines():
     A strand hangs from the underside of the stone over it, inside the thing's box; the walk's solid stays the layout's box."""
     K = SH['cutVines']; solids = {s['name']: s for s in AREA['solids']}; thing = solids[K['thing']]; lo, hi = box_of(thing); part = f'{UNIT}.{slug(K["thing"])}'
     whole, cut = part + '#' + K['pieces']['whole'], part + '#' + K['pieces']['cut']
-    over = [box_of(s) for s in AREA['solids'] if s is not thing and s['kind'] in K['hangsFromKinds']]; floors = [box_of(s) for s in AREA['solids'] if s['kind'] == 'floor']
+    over = [box_of(s) for s in AREA['solids'] if s is not thing and s['kind'] in K['hangsFromKinds']]; floors = [box_of(s) for s in AREA['solids'] if s['kind'] in K.get('restOnKinds', ('floor',))]   # what a fallen length comes to lie on: the floors, and the kinds the shapes name beside them (an altar)
     inside = lambda b, x, z: b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2]
     floor_at = lambda x, z: max(b[1][1] for b in floors if inside(b, x, z))
     rng = rng_for('cutVines'); F, S = K['fall'], K['swing']; rest_lo = (lo[0] + F['restInM'], lo[2] + F['restInM']); rest_hi = (hi[0] + F['restBesideM'], hi[2] + F['restOutM'])
