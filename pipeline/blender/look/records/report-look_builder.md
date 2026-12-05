@@ -1,8 +1,44 @@
-# Report of look_builder: the rounds of the lead's notes n2480 to n2650
+# Report of look_builder: the rounds of the lead's notes n2480 to n2710
 
 First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 and the ends written anew at 3:03:27 PM MT, Dec 4, 2026 (the clock). Branch `agent/look`. Times are Mountain Time, read from the clock.
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
+
+## Written anew at 10:01:00 PM MT, Dec 4, 2026 (the clock): the round of the notes n2680, n2700 and n2710
+
+This part is the newest and stands over the parts below where they differ. Nothing in it is called approved or finished: his eye judges. The four have not run on the commit that first holds this writing unless a later line says so. The limit is 11:57 PM MT, Dec 4 (n2710).
+
+### The heads
+
+- MEASURED: `fce4bf23801e274a6655d3750512079be8f8930f` is green in the four, run alone from 9:28:31 to 9:57:57 PM MT, Dec 4, 2026, merged with main `db0ec408`. Printed ends: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order", take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; "Test Files  199 passed (199)"; "Tests  2176 passed | 1 expected fail | 2 skipped (2179)"; "Duration  1708.86s". It holds the heart's own light (the part below). Mailed to the lead and to tools_builder at 9:58 PM MT.
+- The commit that first holds this writing: the four have NOT run on it.
+
+### The six rows of n2700, and one more
+
+- Laid in `config/look.json`, `surfaces.byName`, each number with its note; S11 and T-C were opened at about 9:53 PM MT (keys, under `references/approved/`, unmarked) and the numbers read from them by eye. NOT DRAWN: no file wears the names yet.
+- `bone`: a yellowed ivory, colour [0.5,0.44,0.3], in its hollows [0.15,0.115,0.07], roughness 0.6, a fine grain along its length.
+- `khaki-cloth`: the canvas of the jacket, the hat and the bedroll: a dull olive, colour [0.2,0.185,0.1], matte, a weave of 6 mm.
+- `journal-paper`: cream, the palest thing of the room, colour [0.62,0.55,0.4], browner at its edges [0.28,0.2,0.11], matte.
+- `journal-leather`: a dark red-brown, colour [0.11,0.06,0.032], roughness 0.6.
+- `candle-wax`: cream-white, colour [0.62,0.57,0.45], roughness 0.45, `through01` 0.2; not lit: it gives no light by itself.
+- `disc-stone-pitted-grey`: grey with a little olive, colour [0.2,0.2,0.17], pitted (`furrow01` 0.5, relief 4 mm), rough 0.8, takes the wet's gloss whole, carried.
+- A fault of mine found and mended with it: `idol-stone-mottled-green` kept the kerb's `carried01` 0 since 8:31 PM MT; the idol is carried, so its mottling must go with it: 0 to 1, logged.
+- `thick-hanging-vine-bark` (scenes_near_builder's ask of 9:59 PM MT by the lead's note n2690, point 3, as it words it: the causeway's thick vines read bright red-brown where S04's hanging roots are nearly black against the light): colour [0.05,0.04,0.03], a maker's sheet times [0.25,0.22,0.18], rim 0.3. STATED by its words; its frame was not opened by me; NOT DRAWN.
+- Tests: two new in `tests/world/surfaces.test.ts`. MEASURED: ten broken copies each fail (B1 to B8, V1, V2; logs `out/work/broken/rows6.log` and `vines.log` on my machine), run one at a time. Own tests 175 of 175, tsc 0.
+- Two lines that differ, the reading taken named to the lead at 9:58 PM MT: n2700 says "canvas", the kit's list "Khaki cloth" (taken: the kit's name, `khaki-cloth`); n2700 names the disc's row "as the idol's row is named, with the disc in the idol's place", the kit's list has "Stone disc" (taken: the lead's, the newer, `disc-stone-pitted-grey`). The kit's list has no wax and no leather of the journal: working names `candle-wax`, `journal-leather`.
+
+### The landing's mist (n2680, points 1 and 2)
+
+- One message went to engine_builder at 9:56 PM MT: the test's name, the number that caps (`fog.byArea`, row "1", `densityPerM` 0.05) and the number the landing needs (0.07 at the least). The mist stays at 0.05 until its answer. I change no test of the engine's.
+
+### Not begun in this round
+
+- The heart after the pale trunk (n2680, point 4): the moss over the lower half, the fan of rays (asked of the lead at 9:58 PM MT: gaps in the crown from scenes_far_builder and a new key of the room's row). The side room's light beside S11 (n2700, point 4). The crossing's plank that reads pale though wet (scenes_near_builder, 9:24 PM MT). The spider's coat as fur.
+
+### Slips of this round
+
+- Slip 48: `39f73f0d` was pushed at 9:25 PM MT while main had moved by one commit (kit/PROGRESS.md, one line) and was not merged first; merged in `fce4bf23` three minutes later.
+- Slip 49: my message to engine_builder carried the stamp "9:57 PM MT (clock)"; the clock read 9:56:31 before it and 9:56:53 after it: the stamp was not from a read immediately before.
 
 ## Written anew at 9:20:57 PM MT, Dec 4, 2026 (the clock): the round of the note n2650
 

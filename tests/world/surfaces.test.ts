@@ -342,6 +342,77 @@ describe('a surface of the look', () => {
     expect(idol.through01).toBe(0);
   });
 
+  it('gives the side room its five surfaces as its picture has them: bone, khaki cloth, the journal\'s paper and leather, the candle\'s wax; and the carried disc a grey pitted stone of its own (the lead\'s note n2700 of Dec 4)', () => {
+    const row = (name: string) => {
+      expect(names).toContain(name);
+      expect(surfaceMaterial(name, look, facts, 'attribute').name).toBe(name);
+      const r = look.surfaces.byName[name];
+      // Nothing of these gives light by itself, none is metal, and none grows moss or lichen but the disc from the water.
+      expect(r.glow).toBe(0);
+      expect(r.metal01).toBe(0);
+      for (let i = 0; i < 3; i += 1) expect(r.darkColour[i]).toBeLessThan(r.colour[i]);
+      return r;
+    };
+    const [bone, cloth, paper, leather, wax, disc] = ['bone', 'khaki-cloth', 'journal-paper', 'journal-leather', 'candle-wax', 'disc-stone-pitted-grey'].map(row);
+    const top = (r: typeof bone) => Math.max(...r.colour);
+    for (const r of [bone, cloth, paper, leather, wax]) { expect(r.moss01).toBe(0); expect(r.lichen01).toBe(0); expect(r.carried01).toBe(0); }
+    // Bone: a yellowed ivory, pale, red over green over blue, with a fine grain.
+    expect(top(bone)).toBeGreaterThan(0.4);
+    expect(bone.colour[0]).toBeGreaterThan(bone.colour[1]);
+    expect(bone.colour[2]).toBeLessThan(0.75 * bone.colour[0]);
+    expect(Math.min(...bone.grainM)).toBeLessThanOrEqual(0.05);
+    // Khaki cloth: a dull olive, far darker than bone, its blue well under its red and green, matte, a fine weave.
+    expect(top(cloth)).toBeLessThan(0.6 * top(bone));
+    expect(cloth.colour[2]).toBeLessThan(0.7 * Math.min(cloth.colour[0], cloth.colour[1]));
+    expect(cloth.roughness01).toBeGreaterThanOrEqual(0.9);
+    expect(Math.max(...cloth.grainM)).toBeLessThanOrEqual(0.02);
+    // Paper: the palest thing of the room, cream, browner at its edges, matte.
+    for (const r of [bone, cloth, leather]) expect(top(paper)).toBeGreaterThan(top(r));
+    expect(paper.colour[0]).toBeGreaterThan(paper.colour[2]);
+    expect(paper.darkColour[2]).toBeLessThan(0.5 * paper.darkColour[0]);
+    expect(paper.roughness01).toBeGreaterThanOrEqual(0.8);
+    // The journal's leather: a dark red-brown, a third of the paper at most, smoother than the cloth.
+    expect(top(leather)).toBeLessThan(top(paper) / 3);
+    expect(leather.colour[0]).toBeGreaterThan(1.5 * leather.colour[2]);
+    expect(leather.roughness01).toBeLessThan(cloth.roughness01);
+    // Wax: pale, the smoothest of the five, and a little of the light comes through it.
+    expect(top(wax)).toBeGreaterThan(0.4);
+    for (const r of [bone, cloth, paper, leather]) expect(wax.roughness01).toBeLessThan(r.roughness01);
+    expect(wax.through01).toBeGreaterThan(0);
+    // The disc: grey (its three parts near one another, not the idol's green), pitted and rough, wet from the water, carried.
+    const idol = look.surfaces.byName['idol-stone-mottled-green'];
+    expect(disc).not.toBe(idol);
+    expect(Math.min(...disc.colour)).toBeGreaterThan(0.8 * top(disc));
+    expect(disc.colour[1]).toBeLessThan(1.2 * disc.colour[0]);
+    expect(disc.furrow01).toBeGreaterThanOrEqual(0.4);
+    expect(disc.roughness01).toBeGreaterThan(idol.roughness01);
+    expect(disc.wetGloss01).toBe(1);
+    // Both are carried in the hand: the grain goes with the shape.
+    expect(disc.carried01).toBe(1);
+    expect(idol.carried01).toBe(1);
+    expect(disc.through01).toBe(0);
+  });
+
+  it('gives the thick hanging vines a bark of their own, nearly black against the light, apart from the swamp trunk\'s red-brown (scenes_near_builder\'s ask of Dec 4 beside the causeway\'s picture)', () => {
+    const vine = look.surfaces.byName['thick-hanging-vine-bark'];
+    const trunk = look.surfaces.byName['swamp-trunk-bark'];
+    expect(names).toContain('thick-hanging-vine-bark');
+    expect(surfaceMaterial('thick-hanging-vine-bark', look, facts, 'attribute').name).toBe('thick-hanging-vine-bark');
+    expect(vine).not.toBe(trunk);
+    // A third of the trunk's light at most, on the row's own colour and on a maker's sheet alike; less of the sun's rim.
+    for (let i = 0; i < 3; i += 1) {
+      expect(vine.colour[i]).toBeLessThan(trunk.colour[i] / 3 + 0.02);
+      expect(vine.sheetTint[i]).toBeLessThan(0.7 * trunk.sheetTint[i]);
+      expect(vine.darkColour[i]).toBeLessThan(vine.colour[i]);
+    }
+    expect(Math.max(...vine.colour)).toBeLessThan(0.08);
+    // Less red than the trunk: red over blue well under the trunk's.
+    expect(vine.colour[0] / vine.colour[2]).toBeLessThan(0.7 * trunk.colour[0] / trunk.colour[2]);
+    expect(vine.rim01).toBeLessThan(trunk.rim01);
+    expect(vine.glow).toBe(0);
+    expect(vine.metal01).toBe(0);
+  });
+
   it('gives the round door at the gate a surface of its own: the temple\'s grey stone out in the weather, matte, with lichen, and no light of its own (the lead\'s note n2510 of Dec 4, 2:59 PM MT)', () => {
     // The name is the build's, as the gate's built files carry it.
     const door = look.surfaces.byName['round-door-stone'];
