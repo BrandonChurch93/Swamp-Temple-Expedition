@@ -31,14 +31,14 @@
     "bracket-fungus",
     "pale-fungus"
    ],
-   "triangles": 6800,
-   "bytes": 314624,
-   "sha256": "ab71d15f55b7513596e8847ecad61d8f33b7d9a5114ddc159223c6d1e321cdbd"
+   "triangles": 14160,
+   "bytes": 667936,
+   "sha256": "630d234f0f31b830c0bd12f14b4f4f5531fe71309b561ecefeec4d36e2455cc5"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 15848,
+ "triangles": 23208,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -50,13 +50,13 @@
    ],
    "min": [
     -2.7288,
-    -0.0052,
+    -0.0114,
     -19.6906
    ],
    "max": [
     2.728,
     3.097,
-    -15.7792
+    -15.6479
    ]
   }
  ],
@@ -100,8 +100,9 @@
      "footHalfM": 1.2
     }
    ],
-   "nearestToTheWayM": 0.653,
-   "clearOfTheBodyM": 0.453
+   "drops": 920,
+   "nearestToTheWayM": 0.45,
+   "clearOfTheBodyM": 0.25
   },
   "boards": {
    "things": 1,
