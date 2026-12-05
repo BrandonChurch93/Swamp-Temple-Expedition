@@ -858,3 +858,34 @@ What is furthest from the approved pictures now (n3040, point 3):
 1. At the causeway, the fallen heads as `S04` has them: large in open water before the far heads, dark with a rim of light. Ours stand small and half hidden, pale, in even shade. Their place, the plinths and the camera are the layout's (ruled to stay, n2920); the light and the stone's colour row are the look's. Left to this folder: the right head's ribbed disc and band, which `S04` shows plainly and ours does not.
 2. At the unit before the causeway, the stone itself: pale, smooth, with round dark dots, where `S03` has a dark, cracked, mossy block; and the head shows its crown where the picture's shows its face.
 3. The eyes: there now as form, still weak in the page's even shade.
+
+The four on `cdbac6cc` (take 14 with its looks; it holds `main` `ca2e0313`): started 1:28:16 PM MT, Dec 5, 2026, alone on the machine; at 1:43 PM MT `tsc` 0 and the build 0 (MEASURED), the tests running. Its end follows here.
+
+Next, as point 1 above names it (STATED, a plan, nothing baked yet): for the fallen heads alone, the grooves round the rim of the right head's disc deeper and the rods of its fringe thicker, by `flatDisc` and `fringe` under `fallenCarve` in `head.json`, so that the ribs read from the camera of `S04`. No script changes; the standing heads keep their numbers.
+
+The four on `cdbac6cc`, whole and green (MEASURED, 1:28:16 to 2:00:55 PM MT, alone on the machine): `tsc` 0, the build 0, `npm test` 213 of 213 files, 2,260 passed, determinism 0 (9 draws in 4 fresh browser processes, every frame the same bytes). Named to `tools_builder` at 2:01 PM MT with its branch.
+
+A finding on the fringe (MEASURED by three rough bakes of the right fallen head laid nowhere, each seen grey from the front of its file by code, 2:09 PM MT): the right fallen head's fringe never showed as rods on its brow. The band's break (`bandBreak`, drawn at -0.062 across for this head, 0.34 m large, so about 0.88 m wide) and the bites out of the band's lower edge (`bandChips`, twelve, up to 0.3 m) are cut after the fringe is laid and bite it off whole, with the lower two ribs of the disc; only stubs of rods are left under the brow. With the break at 0.35 of its size and five bites of 0.05 to 0.11 m, thirteen bars stand across the whole brow under a disc of four ribs, as `S04` has that head. The standing near right head, which bears the same disc and fringe and is on `main`, shows the same scoop in the place of its fringe (STATED by eye from its preview file, grey, from the front): open, named to the lead at the limit.
+
+
+## n3040, point 3: the right fallen head keeps its fringe and its disc's ribs (take 15) (written 2:21 PM MT, Dec 5; by hero_second_builder)
+
+What changed, in data and in `variants.py` on this branch alone; no script of the bake branch changed (`agent/hero-bake` stands at `9cb763ac1944f9f40dca54a075f012e86ecc482b`):
+- `head.json`, `fallenFringeBand` (new, the build's starting numbers): a fallen head that bears a fringe keeps 0.35 of the size of the band's break (0.119 m in the place of 0.34 m) and takes five bites of 0.05 to 0.11 m out of the band's lower edge in the place of twelve of up to 0.3 m. `variants.py` reads it and writes `bandBreakM` and `bandBites` into the head's record.
+- `head.json`, `fallenCarve`: `flatDisc` and `fringe` for the fallen heads alone: the grooves round the disc 0.07 m deep and 0.075 m wide, the rods 0.05 m in radius. The standing heads keep their numbers.
+- Baked 2:11 to 2:16 PM MT, all three fallen heads. The left fallen head's `rough` file and both its sheets and the four files of the head before the causeway came out byte for byte as take 14 had them (MEASURED by git); the left head's `preview` file has other bytes and the same form.
+
+MEASURED (2:16 to 2:18 PM MT, in this tree): `tsc` 0; the tests of my folders, 27 files, 296 of 296; the build 0. The new test of `fallen.test.ts` (a fallen head that bears a fringe keeps it: the record's break and bites against the data) is red with `breakShare` 0.2 in a broken copy of the data, shown once at 2:17 PM MT. Moss on the faces by the test's own measure: left 0.118 and 0.118 (`rough`, `preview`), right 0.110 and 0.112 (take 14: 0.091 and 0.089; the fringe stands there now and holds moss between its rods; inside the ruled 0.09 to 0.12), the head before the causeway 0.068 and 0.068. That head: lowest point -1.850, 0.350 m over the bed, its top 1.27 m over the water, 0.94 of the face's front quarter over the water, as take 14 had it.
+
+The looks (unmarked; the frames of the page at the film tier, 2720 by 1530 made smaller):
+- `pipeline/blender/causeway/sample/looks/fallen-head-right-take-14-beside-take-15-grey-from-the-front-of-the-preview-file-by-code-no-light-of-the-page.jpg`: a working look at shapes by code, never the world's own frame.
+- `pipeline/blender/causeway/sample/looks/fallen-heads-take-14-beside-take-15-working-frames-of-the-page-film-close-parts-beside-S04.jpg`: take 14, take 15, `S04`, the left head's part above, the right head's below.
+- `pipeline/blender/causeway/sample/looks/fallen-head-right-take-14-beside-take-15-working-frames-of-the-page-film-the-right-part-beside-S04.jpg`.
+
+SEEN, in plain words. From the front, grey: take 14 has a scooped, bare forehead with stubs under the brow; take 15 has thirteen bars across the whole brow under a disc of four ribs. From the camera of `S04`: the gain is small. The right fallen head lies chin toward the way and crown away, behind the plinth and the roots of the near right standing head; of its disc one corner shows, and there ribs now read where take 14 was smooth. `S04` shows that head large, in open water, its fringe and disc turned to the camera, dark stone with a lit rim. So the walker on the deck gains; the judged view hardly does.
+
+What is furthest from the approved pictures now (STATED by eye, each pair above and take 14's):
+1. The fallen heads of the causeway against `S04`: small and half hidden behind the near standing heads and their plinths, pale and flat in even shade, where `S04`'s lie large in open water, dark, wet and rim lit. Place, plinths and camera are the layout's and ruled to stay; the light and the stone's row are the look's.
+2. The head before the causeway against `S03`: pale, smooth and dotted where `S03` has a dark, cracked block with moss in its cracks; and from the camera of `S03` it shows more crown than face.
+3. The eyes: there as form (lids, ball, a cut line), weak in the even shade.
+4. The near right standing head (on `main`, `hero_builder`'s take): its fringe is bitten off by the same break and bites; open, an ask for the lead.

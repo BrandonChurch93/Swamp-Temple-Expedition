@@ -202,6 +202,11 @@ def main():
             n["flatDisc"]["v"][0], n["fringe"]["v"][0] = n["fallenFlatDiscEach"]["v"][side], n["fallenFringeEach"]["v"][side]
             if n["flatDisc"]["v"][0] or n["fringe"]["v"][0]:
                 said.update({"flatDisc": n["flatDisc"]["v"][0], "fringeRods": n["fringe"]["v"][0]})
+            if n["fringe"]["v"][0] and "fallenFringeBand" in n:  # the band's break and the bites out of its lower edge are cut after the fringe is laid and would bite it off: a fallen head that bears a fringe keeps a share of the break and bites of its own
+                keep = n["fallenFringeBand"]["v"]
+                n["bandBreak"]["v"][2] = round(n["bandBreak"]["v"][2] * keep["breakShare"], 3)
+                n["bandChips"]["v"] = list(keep["bandChips"])
+                said.update({"bandBreakM": n["bandBreak"]["v"][2], "bandBites": n["bandChips"]["v"][0]})
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
