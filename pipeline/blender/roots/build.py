@@ -6,7 +6,7 @@
 # Every solid of the layout keeps its box: the blocks fill it and none stands outside it. A hole of the layout (kind void) is left open.
 # A root solid of the layout is filled with roots as they stand uncut; what a hand does to them is the unit's system's, not this file's.
 import bpy, hashlib, json, math, os, random, re, sys
-from mathutils import Vector, noise
+from mathutils import Quaternion, Vector, noise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -47,6 +47,7 @@ OPEN = (0.0, 0.0, 1.0)  # the look's masks of a corner where no moss and no wet 
 PAVING = []  # each stone of the paving as laid, (lo, hi): what lies on the floor lies on its stone
 PARTS = {}  # part id -> material name -> Shape
 RIM_STONES = []  # the stones of a rim laid round, as (lo, hi) of each as it is laid: the roots through that hole hang clear of them (build_hole_roots)
+NODES = {}  # a node of a file in pieces, by its key "<part>#<piece>@<node>": its name in the file, where it rests (p; q as a turn), the point its shapes are built about (pivot), how it moves
 DRESSING = []  # the parts that are dressing and no thing of the layout: part id, name, the layout's solid each lies against
 def shape(part, material): return PARTS.setdefault(part, {}).setdefault(material, Shape())
 
@@ -1276,6 +1277,77 @@ def build_vault_roots(V=None, seed='vaultRoots'):
     if facts['roots']: DRESSING.append({'part': part, 'name': V['name'], 'at': V['at']})
     return facts
 
+def build_cut_vines():
+    """The vines and roots that hang over a door and are cut by the walker (kit/03-METHOD.md, The hands and the tools, Using: made by script in short lengths, so
+    that each parts at the cut, and the cut pieces fall). One thing of the layout, two files of it: `whole`, every strand as it hangs, and `cut`, the same
+    strands in pieces, each piece a node of its own: the stub of strand k that still hangs (`hang-<k>`, it swings about the point it hangs from and comes to
+    rest) and the lengths below the cut (`fall-<k>`, with a letter after it where there is more than one: each drops on its foot and topples to where it
+    lies on the floor). The page draws the whole file before the cut, the nodes of the cut file while they move, the cut file after (src/scenes/gate/).
+    A strand hangs from the underside of the stone over it, inside the thing's box; the walk's solid stays the layout's box."""
+    K = SH['cutVines']; solids = {s['name']: s for s in AREA['solids']}; thing = solids[K['thing']]; lo, hi = box_of(thing); part = f'{UNIT}.{slug(K["thing"])}'
+    whole, cut = part + '#' + K['pieces']['whole'], part + '#' + K['pieces']['cut']
+    over = [box_of(s) for s in AREA['solids'] if s is not thing and s['kind'] in K['hangsFromKinds']]; floors = [box_of(s) for s in AREA['solids'] if s['kind'] == 'floor']
+    inside = lambda b, x, z: b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2]
+    floor_at = lambda x, z: max(b[1][1] for b in floors if inside(b, x, z))
+    rng = rng_for('cutVines'); F, S = K['fall'], K['swing']; rest_lo = (lo[0] + F['restInM'], lo[2] + F['restInM']); rest_hi = (hi[0] + F['restBesideM'], hi[2] + F['restOutM'])
+    facts = {'strands': 0, 'leaves': 0, 'nodes': 0, 'longestLengthM': 0.0, 'cutOverFloorM': [None, None], 'floorM': None}
+    def disc(sh, at, r, sides, up):
+        """The bare wood of a cut end: a small round face, a hair off the end it lies on."""
+        c = (at[0], at[1] + up * K['cutFaceOffM'], at[2]); ring = [(c[0] + r * math.cos(2 * math.pi * i / sides), c[1], c[2] + r * math.sin(2 * math.pi * i / sides)) for i in range(sides)]
+        sh.add([c] + ring, [[0, 1 + (i + 1) % sides, 1 + i] if up > 0 else [0, 1 + i, 1 + (i + 1) % sides] for i in range(sides)], [(0.5, 0.5)] + [(0.5 + 0.5 * math.cos(2 * math.pi * i / sides), 0.5 + 0.5 * math.sin(2 * math.pi * i / sides)) for i in range(sides)])
+    k = 0
+    for kind in K['kinds']:
+        mat = slug(kind['material']); L = kind.get('leaves')
+        for _ in range(kind['count']):
+            r0 = rng.uniform(*kind['radiusM']); seedv = rng.uniform(0, 1000); g = r0 + K['swayM']; gz = r0 + K['swayDeepM']
+            x = rng.uniform(lerp(lo[0], hi[0], kind['across01'][0]) + g, lerp(lo[0], hi[0], kind['across01'][1]) - g); z = rng.uniform(lo[2] + gz, hi[2] - gz)
+            top = min([hi[1]] + [b[0][1] for b in over if inside(b, x, z) and b[0][1] > lo[1]]); foot = lo[1] + rng.uniform(*kind['overFootM']); floor = floor_at(x, z)
+            m = max(6, round((top - foot) / K['stepM'])); pts, radii = [], []
+            for i in range(m + 1):
+                t = i / m; y = top - (top - foot) * t; free = min(1.0, (top - y) / K['swayAfterM']); n = lambda a, scale: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / scale, a)))))
+                pts.append((x + free * K['swayM'] * n(1.3, K['swayScaleM']), y, z + free * K['swayDeepM'] * n(6.1, K['swayScaleM']))); radii.append(r0 * lerp(1.0, kind['tip01'], t))
+            masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
+            leaves = []                                                                                    # each leaf by the point of the strand it grows from: the same leaf in both files
+            if L:
+                step = max(1, round(L['everyM'] / ((top - foot) / m)))
+                for i in range(step, m, step):
+                    for _l in range(rng.randint(*L['at'])):
+                        a = rng.uniform(0, 2 * math.pi); ln = rng.uniform(*L['lengthM']); w = ln * rng.uniform(*L['width01']); dr = rng.uniform(*L['droop01']); p = Vector(pts[i])
+                        out = Vector((math.cos(a), 0, math.sin(a))); side = Vector((-out.z, 0, out.x)); b = p + out * radii[i]; tip = b + out * ln * (1 - dr) + Vector((0, -ln * dr, 0)); mid = b.lerp(tip, L['widestAt01']) + Vector((0, ln * L['cup01'], 0))
+                        nrm = (tip - b).cross(side).normalized(); V = [b, mid - side * w / 2, tip, mid + side * w / 2]; back = [v - nrm * L['backBelowM'] for v in V]
+                        V = [(max(lo[0], min(hi[0], v.x)), v.y, max(lo[2], min(hi[2], v.z))) for v in V + back]   # no leaf leaves the thing's box
+                        leaves.append((i, V, [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]], [(0.5, 0.0), (0.0, L['widestAt01']), (0.5, 1.0), (1.0, L['widestAt01'])] * 2))
+            # The whole strand.
+            tube(shape(whole, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
+            for _i, V, Fc, UV in leaves: shape(whole, slug(L['material'])).add(V, Fc, UV)
+            # The same strand in pieces: where the blade goes through it, and the lengths below.
+            want = floor + rng.uniform(*K['cutOverFloorM']); ic = max(2, min(m - 2, next((i for i, q in enumerate(pts) if q[1] <= want), m - 2)))
+            name = f'hang-{k:02d}'; key = f'{cut}@{name}'; pv = Vector(pts[0]); a = rng.uniform(-S['axisTurnDeg'], S['axisTurnDeg']) * math.pi / 180
+            NODES[key] = {'node': name, 'p': pv, 'q': Quaternion((1, 0, 0, 0)), 'pivot': pv, 'moves': {'kind': 'swing', 'startShare': round(rng.uniform(*S['startShare01']), 3), 'axis': [round(math.sin(a), 6), 0.0, round(math.cos(a), 6)], 'deg': round(rng.uniform(*S['deg']) * rng.choice((-1, 1)), 2), 'turns': round(rng.uniform(*S['turns']), 2)}}
+            tube(shape(key, mat), pts[:ic + 1], radii[:ic + 1], kind['sides'], K['tileM'], tone=False, lies=lies); disc(shape(key, slug(K['cutMaterial'])), pts[ic], radii[ic], kind['sides'], -1)
+            for i, V, Fc, UV in leaves:
+                if i < ic: shape(key, slug(L['material'])).add(V, Fc, UV)
+            below = sum((Vector(pts[i + 1]) - Vector(pts[i])).length for i in range(ic, m)); count = max(1, math.ceil(below / F['lengthM'])); ends = [ic + round((m - ic) * j / count) for j in range(count + 1)]
+            for j in range(count):
+                a0, a1 = ends[j], ends[j + 1]
+                if a1 - a0 < 1: continue
+                name = f'fall-{k:02d}' + (f'-{chr(97 + j)}' if count > 1 else ''); key = f'{cut}@{name}'; sub = pts[a0:a1 + 1]; rad = radii[a0:a1 + 1]; ft = Vector(sub[-1]); length = sum((Vector(sub[i + 1]) - Vector(sub[i])).length for i in range(len(sub) - 1))
+                for _try in range(F['tries']):
+                    ang = rng.uniform(0, 2 * math.pi); d = Vector((math.cos(ang), 0, math.sin(ang))); rx = rng.uniform(rest_lo[0], rest_hi[0]); rz = rng.uniform(rest_lo[1], rest_hi[1]); hx, hz = rx + d.x * length, rz + d.z * length
+                    if rest_lo[0] <= hx <= rest_hi[0] and rest_lo[1] <= hz <= rest_hi[1]: break
+                else: d = Vector((0, 0, 1)); rx = max(rest_lo[0], min(rest_hi[0], ft.x)); rz = rest_hi[1] - length
+                lift = max(0.0, max((Vector(q) - ft).dot(d) for q in sub)) + max(rad) + (K['leafLiftM'] if L else 0.0); s45 = math.sqrt(0.5)
+                NODES[key] = {'node': name, 'p': Vector((rx, floor_at(rx, rz) + lift, rz)), 'q': Quaternion((s45, d.z * s45, 0, -d.x * s45)), 'pivot': ft,
+                              'moves': {'kind': 'fall', 'startShare': round(rng.uniform(*F['startShare01']), 3), 'dropShare': round(rng.uniform(*F['dropShare01']), 3), 'from': [round(v, 4) for v in ft], 'drop': [round(ft.x, 4), round(floor + rad[-1], 4), round(ft.z, 4)]}}
+                tube(shape(key, mat), sub, rad, kind['sides'], K['tileM'], both=True, tone=False, lies=lies)
+                if j == 0: disc(shape(key, slug(K['cutMaterial'])), sub[0], rad[0], kind['sides'], 1)
+                for i, V, Fc, UV in leaves:
+                    if a0 <= i < a1 or (j == count - 1 and i == a1): shape(key, slug(L['material'])).add(V, Fc, UV)
+                facts['nodes'] += 1; facts['longestLengthM'] = max(facts['longestLengthM'], round(length, 3))
+            o = round(pts[ic][1] - floor, 3); c = facts['cutOverFloorM']; facts['cutOverFloorM'] = [o if c[0] is None else min(c[0], o), o if c[1] is None else max(c[1], o)]
+            facts['strands'] += 1; facts['nodes'] += 1; facts['leaves'] += len(leaves); facts['floorM'] = round(floor, 4); k += 1
+    return {**facts, 'part': part, 'lengthM': F['lengthM']}
+
 def build_mushrooms():
     """The pale mushrooms at the foot of the roots (world/inventory.json, area 6; the lead's ruling of note n2380): one part of the dressing, caps and stems,
     no two of one size, in small groups, each standing on the stone of the paving under it as that stone is laid. Placed from seeds of the part's own, the
@@ -1354,9 +1426,14 @@ def to_blender():
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)                                           # a set made after another keeps the kit's material names: none left over to push a suffix onto a new one
     mats, made = {}, []
     for part, by_mat in PARTS.items():
+        nd = NODES.get(part); of = part.split('@')[0]; holder = None
+        if nd:                                                                                                # a node of a file in pieces: an empty at its rest, and its shapes about its pivot
+            holder = bpy.data.objects.new(nd['node'], None); holder['part'] = of; bpy.context.scene.collection.objects.link(holder); made.append(holder)
+            holder.location = (nd['p'].x, -nd['p'].z, nd['p'].y); holder.rotation_mode = 'QUATERNION'; holder.rotation_quaternion = Quaternion((nd['q'].w, nd['q'].x, -nd['q'].z, nd['q'].y))
         for mat, sh in by_mat.items():
             if not sh.f: continue
-            me = bpy.data.meshes.new(f'{part}:{mat}'); me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v], [], sh.f)
+            pv = nd['pivot'] if nd else None
+            me = bpy.data.meshes.new(f'{part}:{mat}'); me.from_pydata([(p[0], -p[2], p[1]) for p in sh.v] if not nd else [(p[0] - pv.x, -(p[2] - pv.z), p[1] - pv.y) for p in sh.v], [], sh.f)
             uv = me.uv_layers.new(name='UVMap'); col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'POINT')
             for vi, c in enumerate(sh.col): col.data[vi].color = (c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)   # the fourth value: a web's cover where the script gives one (web_cover), else 1
             for li, loop in enumerate(me.loops): uv.data[li].uv = sh.uv[loop.vertex_index]
@@ -1367,10 +1444,15 @@ def to_blender():
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
-            ob = bpy.data.objects.new(f'{part}:{mat}', me); ob['part'] = part
+            ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = of
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
+            if holder: ob.parent = holder
     bpy.context.view_layer.update()
     return made, mats
+
+def nodes_of(part):
+    """The nodes of a file in pieces, for the table: each by its name, where it rests in the file (`at`: place and turn in the layout's frame, the turn as x, y, z, w) and how it moves."""
+    return [{'node': nd['node'], 'at': {'p': [round(v, 4) for v in nd['p']], 'q': [round(v, 6) for v in (nd['q'].x, nd['q'].y, nd['q'].z, nd['q'].w)]}, 'moves': nd['moves']} for key, nd in NODES.items() if key.split('@')[0] == part]
 
 def export(objects, out, facts):
     """The set's files and its table. A part with a material that the look file holds no surface for is HELD: the page fails loudly on such a name
@@ -1382,13 +1464,14 @@ def export(objects, out, facts):
         bpy.ops.object.select_all(action='DESELECT'); mine = [o for o in objects if o['part'] == part]
         for o in mine: o.select_set(True)
         bpy.context.view_layer.objects.active = mine[0]
-        waits = sorted({o.data.materials[0].name for o in mine} - look); into = os.path.join(out, 'held') if waits else out; os.makedirs(into, exist_ok=True)
-        file = os.path.join(into, part.split('.', 1)[1] + '.glb')
+        shapes = [o for o in mine if o.type == 'MESH']; nodes = nodes_of(part)
+        waits = sorted({o.data.materials[0].name for o in shapes} - look); into = os.path.join(out, 'held') if waits else out; os.makedirs(into, exist_ok=True)
+        file = os.path.join(into, part.split('.', 1)[1].replace('#', '.') + '.glb')
         bpy.ops.export_scene.gltf(filepath=file, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_tangents=True, export_normals=True,
                                   export_texcoords=True, export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_attributes=True, export_extras=False, export_animations=False, export_cameras=False, export_lights=False)
-        (held if waits else table).append({'part': part, 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in mine}),
-                      'triangles': sum(len(p.vertices) - 2 for o in mine for p in o.data.polygons), 'bytes': os.path.getsize(file),
-                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {})})
+        (held if waits else table).append({'part': part.split('#')[0], **({'piece': part.split('#')[1]} if '#' in part else {}), 'file': os.path.basename(file), 'materials': sorted({o.data.materials[0].name for o in shapes}),
+                      'triangles': sum(len(p.vertices) - 2 for o in shapes for p in o.data.polygons), 'bytes': os.path.getsize(file),
+                      'sha256': hashlib.sha256(open(file, 'rb').read()).hexdigest(), **({'waitsFor': waits} if waits else {}), **({'nodes': nodes} if nodes else {})})
     dressing = []                                                                                              # where each dressing part lies as built: its box, in the layout's frame
     for d in DRESSING:
         V = [v for sh in PARTS[d['part']].values() for v in sh.v]
@@ -1548,7 +1631,7 @@ def render(mats, png, view):
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
-    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear()
+    TIER.clear(); TIER.update(SH.get('tiers', {}).get(tier, {})); THIN['seen'] = 0; PARTS.clear(); PAVING.clear(); DRESSING.clear(); RIM_STONES.clear(); NODES.clear()
     facts = build(); print('STONE', tier, json.dumps(facts))
     if 'roots' in SH: facts = {**facts, 'roots': build_roots()}; print('ROOTS', tier, json.dumps(facts['roots']))
     if 'wallStrands' in SH: facts = {**facts, 'wallStrands': build_wall_strands()}; print('STRANDS', tier, json.dumps(facts['wallStrands']))
@@ -1563,6 +1646,7 @@ def build_set(tier):
     if 'trees' in SH: facts = {**facts, 'trees': [build_tree({**SH['trees']['each'], 'trunk': name}, 'tree:' + name) for name in SH['trees']['trunks']]}; print('TREES', tier, json.dumps(facts['trees']))
     if 'vaultRoots' in SH: facts = {**facts, 'vaultRoots': build_vault_roots()}; print('VAULT ROOTS', tier, json.dumps(facts['vaultRoots']))
     for V in SH.get('vaultRootsToFloor', []): facts = {**facts, 'vaultRoots:' + V['name']: build_vault_roots(V, 'vaultRoots:' + V['name'])}; print('VAULT ROOTS', V['name'], tier, json.dumps(facts['vaultRoots:' + V['name']]))
+    if 'cutVines' in SH: facts = {**facts, 'cutVines': build_cut_vines()}; print('CUT VINES', tier, json.dumps(facts['cutVines']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
     objects, mats = to_blender()

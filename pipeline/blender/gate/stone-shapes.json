@@ -401,5 +401,139 @@
    "wetLow01": 0.8,
    "wetOverM": 3.2
   }
+ },
+ "cutVines": {
+  "note": "The vines and roots over the door, which the walker cuts (world/layout.json, the thing named here; world/inventory.json: about 12 leafy strands and 15 thin roots, picture 05; kit/03-METHOD.md, The hands and the tools, Using: short lengths that part at the cut, pieces that fall). The build's starting numbers, by the lead's note n2610 of Dec 4, 2026, 6:51 PM MT, point 4. Two files of the one thing: every strand whole, and the same strands in pieces, each piece a node (pipeline/blender/roots/build.py, build_cut_vines). Metres; a pair is least and most; 01 is a share.",
+  "thing": "Leafy vines and hanging roots over the door",
+  "pieces": {
+   "whole": "whole",
+   "cut": "cut"
+  },
+  "hangsFromKinds": [
+   "wall",
+   "ceiling"
+  ],
+  "stepM": 0.08,
+  "tileM": 0.25,
+  "swayM": 0.07,
+  "swayDeepM": 0.05,
+  "swayScaleM": 0.9,
+  "swayAfterM": 0.5,
+  "cutOverFloorM": [
+   1.1,
+   1.75
+  ],
+  "cutMaterial": "cut-vine-wood",
+  "cutFaceOffM": 0.0015,
+  "leafLiftM": 0.02,
+  "kinds": [
+   {
+    "name": "leafy vines",
+    "count": 12,
+    "material": "leafy-door-vines",
+    "radiusM": [
+     0.014,
+     0.03
+    ],
+    "tip01": 0.6,
+    "sides": 6,
+    "across01": [
+     0,
+     1
+    ],
+    "overFootM": [
+     0.0,
+     0.5
+    ],
+    "moss01": [
+     0,
+     0.3
+    ],
+    "wet01": [
+     0.1,
+     0.5
+    ],
+    "leaves": {
+     "material": "vine-leaf",
+     "everyM": 0.16,
+     "at": [
+      1,
+      2
+     ],
+     "lengthM": [
+      0.09,
+      0.16
+     ],
+     "width01": [
+      0.6,
+      0.85
+     ],
+     "droop01": [
+      0.3,
+      0.7
+     ],
+     "widestAt01": 0.4,
+     "cup01": 0.05,
+     "backBelowM": 0.002
+    }
+   },
+   {
+    "name": "thin roots",
+    "count": 15,
+    "material": "hanging-root-curtain",
+    "radiusM": [
+     0.005,
+     0.011
+    ],
+    "tip01": 0.5,
+    "sides": 4,
+    "across01": [
+     0,
+     1
+    ],
+    "overFootM": [
+     0.0,
+     0.9
+    ],
+    "moss01": [
+     0,
+     0.1
+    ],
+    "wet01": [
+     0,
+     0.3
+    ]
+   }
+  ],
+  "swing": {
+   "startShare01": [
+    0,
+    0.08
+   ],
+   "axisTurnDeg": 25,
+   "deg": [
+    5,
+    12
+   ],
+   "turns": [
+    1.5,
+    2.5
+   ]
+  },
+  "fall": {
+   "lengthM": 0.8,
+   "tries": 24,
+   "restInM": 0.06,
+   "restBesideM": 0.5,
+   "restOutM": 0.9,
+   "startShare01": [
+    0,
+    0.2
+   ],
+   "dropShare01": [
+    0.35,
+    0.55
+   ]
+  }
  }
 }
