@@ -719,3 +719,26 @@ Each line is MEASURED from the printed ends (logs out/work/logs-kept/bee56007/hb
 - So the five on bee56007 are green but for hands' two, as on every head of mine since the soft shadow; of n2890, point 2, (a) holds by its test and by these sums, (b) holds only in that sense, (c) is not done: the trial stays on its own branch by n2930, point 4.
 - The rooms behind the temple's front in the lit picture of boardwalk.look (the UNKNOWN above), MEASURED on the preview still of batch 38's tree against the ids view of the same size, read by code: the 1,340 pixels of the rooms' parts round the door have a mean grey of 0.440 (least 0.305, most 0.680); the gate's built pixels within 3 pixels of them 0.451; the door's stand-in pixels within 3 pixels of them 0.460. By part: logrun.floor-slabs 0.384, logrun.left-wall 0.399, logrun.right-wall 0.425, roots.floor-slabs 0.437, logrun.beam-between-the-piers 0.493, logrun.roof-slabs-near 0.500, roots.entry-wall-left-of-the-way-in 0.517. So they stand in the mist within 0.07 of the front's grey: seen as a slightly darker or lighter edge round the door, not as a hole. Whose it is to close: the door's stand-in is narrower than the opening it stands in; none of it is in my folder.
 - colourOfName, the mend weighed and not made (written 4:56 AM MT, Dec 5, from the clock). MEASURED by code on batch 38's 340 names: as built, 1 pair of names stands within 1 step of 255 on every channel, 2 pairs within 1.5 and within 2 steps, 3 pairs within 3. With a strong mix in the place of the sum (sha256, 300 different salts, squeezed the same way): within 1 step a mean of 0.10 pairs (none in 0.903 of the salts); within 2 steps a mean of 0.44 pairs (none in 0.633 of the salts); within 3 steps a mean of 2.6 pairs (none in 0.09). On the whole range of a byte the counts within 1 and 2 steps are the same. So a stronger mix halves the chance and does not cure it: among 340 names a colour from a name alone cannot keep every pair apart. STATED from the code (src/core/standins.ts, the fragment's line "uFlat > 0.5 ? uTint : uTint * grey" and tintOf, view ids, flat false): a stand-in's face in the view ids is its colour times the grey of the face's direction, so a stand-in is read from that view by its share of the three channels alone, which is narrower still. A cure would give the colours by a name's rank in the sorted list of the picture's names, with that list in the still's record: it changes what a colour of the view means (no longer the same for a name on every tree), it wants the lead's word, a test with its broken copy, and the four. Not made; it stays an open point. Until then a reading of the view ids by code names the pairs it cannot tell apart, as ids_exact did ("to two or more").
+
+### At the limit of n2930, 5:40 AM MT, Dec 5 (written 4:58 AM MT, Dec 5, from the clock; words alone, the head in batch 38 stays bfa13770)
+
+Green
+- The five on 3d751fa9 (the code under bfa13770) and the five on agent/core-reach bee56007, each alone: tsc, build, both determinism lines, perform and walk, with the sums named in the two sections above; each sum and each hash the same on the two heads.
+- The whole test on each ends with two reds alone, both hands_builder's (below); no test of src/core, src/capture or tests/core is red on either.
+
+Red
+- tests/hands/emulator.test.mjs, line 245: "the kept still's line 0, toRow: expected 5 to be less than or equal to 4".
+- tests/hands/reading.test.mjs, line 596: "dropped-dropped, looking at machete.dropped.shutWay: the lines stand in 3 runs of rows: expected 3 to be 2".
+- Both on my heads alone; STATED by hands_builder (its mails of 1:31 and 2:11 AM MT): green with its own head merged with mine. So bfa13770 goes as a pair with its 99ea395a (n2930, point 4).
+
+Open
+- 8 or 16 samples at the film tier: the lead's look decides; nothing is built on either number.
+- The trial of sight stays on agent/core-reach bee56007 (key engine.reachNeedsSight01, default 0). Of n2890, point 2: (a) holds, (b) holds only as green but for hands' two, (c) is not done. n2890, point 2 ("yes, if three things hold") and n2930, point 4 ("The sight trial stays on its own branch") read against each other; the newer is taken, and both are named to the lead.
+- colourOfName's near-equal pairs in the view ids: a cure wants the lead's word (the section above).
+- The letters in the emulator's view: traced to its end, nothing mended; two ways stand open, neither built (a sharper read of the sheet for small letters, which is a key; or hands' reading).
+- The spider's state for spider.test and spider.walker waits on creatures_builder.
+- tools/still.mjs, lines 180 and 174, and tools/hostcheck.mjs, line 32, are tools_builder's.
+- Notes in config/showcase.json that no test reads (n2390, point 4): views landing.test and views logrun.test; and the note of views escape.walker, which names tick 32413 of an older take.
+- Notes that never reached me: n2690, n2700, n2720, n2730, n2740, n2760, n2770.
+- For a headset every line is UNKNOWN: the emulator alone was used.
+- Slips 54 to 59 are logged outside the repo and told to the lead in the mails of 4:39 AM MT and of the limit.
