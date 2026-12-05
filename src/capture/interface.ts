@@ -195,7 +195,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         greyWater01: config.engine.standInGreyWater01,
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
-        ...(wordsOff ? {} : { words: wordsNumbers(config.engine) }),
+        ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
@@ -761,7 +761,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (typeof on !== 'boolean') throw new Error('setWords takes true (the floating words are drawn) or false (they are not).');
       if (mode !== 'capture') throw new Error(`setWords holds in capture mode only; this page is in ${mode} mode, and the floating words are drawn.`);
       if (!drawsWorld) throw new Error('setWords turns the floating words of the world off and on; this page draws the test scene, which has none.');
-      return { words: grey!.setWords(on, wordsNumbers(config.engine)) };
+      return { words: grey!.setWords(on, wordsNumbers(config.engine, config.clock.tickHz)) };
     },
 
     /** A take is a preset, a seed and a list of inputs. Loads everything its frames need before one is drawn. */
