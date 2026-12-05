@@ -120,6 +120,10 @@ def wear(kind):
             ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; link(sub.outputs[0], ab.inputs[0])
             mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = w['vein']; mr.inputs['To Min'].default_value = w.get('to', 1.0); mr.inputs['To Max'].default_value = 0.0
             link(ab.outputs[0], mr.inputs['Value'])
+        if 'up' in w:       # more of the layer on the faces that look up (or down, with the pair turned round): [from, to, how much] of the face's own direction, added to the noise, so a crust lies on the tops and a stain under the overhangs
+            geo = nt.nodes.new('ShaderNodeNewGeometry'); gz = nt.nodes.new('ShaderNodeSeparateXYZ'); link(geo.outputs['Normal'], gz.inputs[0])
+            g = nt.nodes.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = w['up'][0]; g.inputs['From Max'].default_value = w['up'][1]; g.inputs['To Min'].default_value = 0.0; g.inputs['To Max'].default_value = w['up'][2]; link(gz.outputs['Z'], g.inputs['Value'])
+            ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'ADD'; link(nz.outputs['Fac'], ad.inputs[0]); link(g.outputs[0], ad.inputs[1]); link(ad.outputs[0], mr.inputs['Value'])
         if 'by' in w:       # drawn in by a number the shape wrote on its points (the blade's edge), not by noise
             an = nt.nodes.new('ShaderNodeAttribute'); an.attribute_name = w['by']; link(an.outputs['Fac'], mr.inputs['Value'])
             if 'scuff' in w:       # the number is moved up and down by the layer's own noise, so the band's rim is ragged and the band patchy
