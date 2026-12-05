@@ -143,3 +143,8 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 
 - Shapes (`tree.roots.fork`, `driftRadPerM` 0.3, with the `take8Note`) and the script (`tree_roots` of `pipeline/blender/roots/build.py`: a root forks on the skin; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `a218f66c`.
 - `roots-of-the-tree-down-its-trunk-and-over-the-altar.glb`: 16,098 triangles (the smaller set 3,296); 12 thick roots, 10 thin, 14 forks, the same in both sets. Every other file of the set the same bytes.
+
+## The wall's moss and roots, take 3 (Dec 4, 2026, 8:48 PM MT)
+
+- Shapes (`wallGrowth.roots.fork`, with the `take3Note`) and the script (`build_wall_growth` of `pipeline/blender/roots/build.py`: a root forks on the face; the forks draw from a seed of their own), on `agent/scenes-far-bake` at `9ceed092`.
+- `moss-on-the-chamber-wall-and-roots-down-it.glb`: 39,198 triangles (the smaller set 13,320); 33 roots, 63 forks, 638 pads, the same in both sets. Every other file of the set the same bytes.

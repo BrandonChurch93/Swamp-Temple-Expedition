@@ -242,9 +242,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 29418,
-   "bytes": 1340512,
-   "sha256": "4bdf89e1e1944a088df4cbbeee71e027bccc97da899ed9a27ba7d998a84e278e"
+   "triangles": 39198,
+   "bytes": 1813720,
+   "sha256": "b92ac6885cc9aeb5c4fdfc94897a2587fb8e2436b53cb55bff4129cce2f87fb5"
   },
   {
    "part": "heart.passage-landing",
@@ -1296,7 +1296,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 318122,
+ "triangles": 327902,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1346,13 +1346,13 @@
    ],
    "min": [
     -5.4206,
-    -0.9956,
+    -0.9991,
     -51.9576
    ],
    "max": [
     5.2506,
     2.3375,
-    -43.7161
+    -43.6609
    ]
   },
   {
@@ -1508,7 +1508,8 @@
    "walls": 11,
    "roots": 33,
    "pads": 638,
-   "longestM": 3.91
+   "longestM": 3.91,
+   "forks": 63
   },
   "claspRoots": {
    "Pier with roots, near right": {
