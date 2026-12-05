@@ -965,6 +965,15 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - The row reads stand-in and names its file, as before. No key of the config added, no row's word changed.
 - PAIR-PENDING-GROWTH11: no look at this take yet (the eighth four runs on `6774651b`; no still is drawn while it runs). This head has no four yet.
 
+## The heart: the fluted pier, its flutes, take 5: flat ribs, narrower deeper channels (n2930, point 4; after the pair of take 4's file alone beside S12; Dec 5, 2026, 4:28 AM MT)
+
+- Why: in the pair of take 4's file alone beside S12, seen by the builder, the pier's ribs were pillowed and its channels wide and shallow; S12's ribs are flat bands with channels cut deep between them.
+- What changed, shapes only, in the row `^Fluted pier` of `stone.faces` in `pipeline/blender/heart/stone-shapes.json` on the bake branch at `62c274b0`: `flutes.deepM` 0.11 (0.085), `flutes.groove01` 0.45 to 0.62 (0.25 to 0.75), with its `take5Note`. The script is as it was; no other file of the heart's set changes, and the gate's and the hall's files are not touched by it.
+- MEASURED: `fluted-pier-near-left.glb` 7,646 triangles (7,778 before), 292,316 bytes (297,140); the smaller set 6,682 triangles as before, 258,132 bytes (258,136). Two bakes one after another gave the same bytes for all 84 files of both sets; against the handed-in set only the pier's file of each set and the two tables differ. The heart's set: 353,786 triangles, the smaller 154,968. The pier's top stands at 1.69 m at the far left corner and falls to 1.23 m at the near right one (1.75 to 1.22 in take 4: the deeper channels lower the corners' reach).
+- Local: `src/scenes/heart` and `tests/tools/parts`, 5 files, 68 passed; `tsc` 0. The row's word is as it was; it names the bake's commit.
+- Not done in this take: the top broken by whole blocks (it is still one stone drawn down on a slant). STATED, open.
+- PAIR-PENDING-FLUTES5: no look at this take yet (the eighth four runs on `6774651b`; no Blender look is drawn while it runs). This head has no four yet.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
@@ -1028,3 +1037,4 @@ Bake `66f13482` on `agent/scenes-far-bake`, handed in by `out/work/gate-stone/ha
 - 112: the section on the four on `7a8d2c9c` first said that `tools_builder` was told at 4:13 AM MT, a time typed by hand; the clock had answered 4:14 AM MT after the mail went. Mended in the next call, before any commit.
 - 113: after a memory cut two calls (a wait on the waiter's log for the stills and one poll of it) stood before the notes, the brief, both mails and the memory file were read whole from disk; nothing was written or built in them. Named at 4:20 AM MT, Dec 5.
 - 114: after a memory cut of about 4:22 AM MT, Dec 5, three calls stand after the summary before my reading of the notes (the gate shapes' stout rows printed by code; the stout loop of the bake's script given the optional key `round` and the gate's shapes its take 11, on the bake branch, uncommitted; two gate bakes and the heart's and the hall's check bakes started; an older hand-in script read). Then all notes, the brief, both mails and the memory file were read whole (by the clock's 4:23 AM MT).
+- 115: after a memory cut of about 4:25 AM MT, Dec 5, about seven calls stand after the summary before my reading of the notes (the bake branch merged with main and pushed; a line in the memory file; the stone's flute code and the fluted pier's row read; the pier's flutes, take 5, written into the heart's shapes on the bake branch and baked twice; the two sets compared; a hand-in script written, not run). Then all notes, the brief, both mails and the memory file were read whole (by the clock's 4:27 AM MT).
