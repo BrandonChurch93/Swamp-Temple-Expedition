@@ -22,9 +22,25 @@
   "Back wall, above the far door",
   "Far door (the block that carries the middle head)",
   "Roof slabs, main",
-  "Roof slabs, back strip"
+  "Roof slabs, back strip",
+  "Wading ledge: landing at the foot of the stair",
+  "Wading ledge: along the right wall",
+  "Wading ledge: in front of the back wall",
+  "Wading ledge: back ledge widened at the left end to the side doorway",
+  "Floor of the deep pool, main part",
+  "Floor of the deep pool, far part",
+  "Kerb along the landing",
+  "Kerb along the right ledge",
+  "Kerb along the back ledge",
+  "Kerb along the widened left end, side",
+  "Kerb along the widened left end, front",
+  "Left wall, near part",
+  "Left wall, beyond the doorway",
+  "Left wall, above the doorway",
+  "Right wall",
+  "Roof slabs, back left edge"
  ],
- "onlyNote": "The names of world/layout.json's solids that this take builds. The heads, the rings, the walls of the room's sides, the ledges, the pool and what lies in it are not built yet.",
+ "onlyNote": "The names of world/layout.json's solids that this script builds. The first 22 are scenes_far_builder's take 1 (bake 7fc82198), kept as they were, so that their files keep their bytes. The 16 after them are walk_builder's, as the third scene builder (the lead's note n2650, Dec 4, 2026, 8:52 PM MT, point 3: \"Then the flooded room's stone and water\"; note n2700, 9:46 PM MT, point 4): the wading ledges, the pool's floor, the kerbs, the left wall's three pieces, the right wall and the roof's back left edge. Not built: the carved heads and their rings, the ray on the back wall (stopped by the lead), and what lies in the pool.",
  "stone": {
   "note": "How a rough solid of the layout is laid up of blocks: the numbers of the hall of roots (pipeline/blender/roots/shapes.json, `stone`) as they stood on Dec 4, 2026, so that the stone behind the hall's way on is the hall's stone. Metres. A range is drawn from by the seed. Without the hall's `growth`: no cushion of moss is set in a joint here yet (the lowest joints stand under the room's water).",
   "wall": {
@@ -160,15 +176,274 @@
   "masksTake21Note": "Take 21 (the lead's note n2100, point 3: the floor dry; its note n2040, point 1 (v): no wet shine on the paving): the paving is wetter all over (floorWet01 was 0.55) and its pools stand off more sharply (poolTimes was 2.2), so that more of it carries the full wet mask. Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
   "masksTake24Note": "Take 24 (the lead's note n2100, point 3, the walls clean, a second step: take 20's stain showed only faintly beside S07): the stain is broader and stronger. Where the stain's field stands over stainFrom01 (was 0.42) the wet mask rises by stainWet01 (was 0.8), and in a stain's middle the moss mask rises on the open face by stainMoss01 (was 0.55). Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
   "plain": {
-   "kinds": [
-    "step"
-   ],
+   "kinds": [],
    "names": [
+    "Step down 1",
+    "Step down 2",
+    "Step down 3",
+    "Step down 4",
+    "Step down 5",
+    "Step down 6",
+    "Step down 7",
+    "Step down 8",
+    "Step down 9",
+    "Step down 10",
     "Far door (the block that carries the middle head)"
    ],
    "thinnerThanM": 0.05,
-   "note": "Solids laid as one plain box of the wall's stone, each face its own corners, the sheet in metres: the ten steps down (no blocks are cut into them yet), the far door (one block as the layout names it; the page moves it by the layout's travel), and a wall thinner than thinnerThanM (the entry wall above the stair mouth is 0.01 m thick in the layout). Nothing stands past the layout's box."
-  }
+   "note": "Solids laid as one plain box of the wall's stone, each face its own corners, the sheet in metres: the ten steps down (no blocks are cut into them yet), the far door (one block as the layout names it; the page moves it by the layout's travel), and a wall thinner than thinnerThanM (the entry wall above the stair mouth is 0.01 m thick in the layout). Nothing stands past the layout's box. From walk_builder's take on (Dec 4, 2026): the ten steps are named one by one in place of the kind `step`, so that the kerbs, which the layout also calls steps, are laid up of blocks."
+  },
+  "faces": [
+   {
+    "match": "^Wading ledge",
+    "as": "floor",
+    "thin": 1,
+    "away": -1,
+    "note": "A ledge is a deep block of the layout whose face is its top: the paving the walker wades on. Its sides toward the pool stand behind the kerbs."
+   },
+   {
+    "match": "^Kerb along the (landing|back ledge|widened left end, front)",
+    "as": "wall",
+    "thin": 2,
+    "seen": [
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    },
+    "note": "A kerb is a low wall of upright stones between a ledge and the pool: both its faces are seen, the pool's through the water, and its top."
+   },
+   {
+    "match": "^Kerb along the (right ledge|widened left end, side)",
+    "as": "wall",
+    "thin": 0,
+    "seen": [
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      1,
+      -1
+     ]
+    ],
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    }
+   },
+   {
+    "match": "^Left wall, near part",
+    "seen": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      -1
+     ]
+    ],
+    "unseen": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    },
+    "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it."
+   },
+   {
+    "match": "^Left wall, beyond the doorway",
+    "seen": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "unseen": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    },
+    "note": "The doorway's far side."
+   },
+   {
+    "match": "^Left wall, above the doorway",
+    "seen": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "unseen": [
+     [
+      0,
+      -1
+     ]
+    ],
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    },
+    "note": "The stones over the doorway: their face and their underside."
+   },
+   {
+    "match": "^Right wall",
+    "of": {
+     "jointM": [
+      0.008,
+      0.02
+     ],
+     "proudM": [
+      -0.012,
+      0.008
+     ],
+     "edgeM": [
+      0.006,
+      0.016
+     ],
+     "leanM": 0.006,
+     "wearM": 0.008
+    }
+   },
+   {
+    "match": "^Roof slabs, back left edge",
+    "as": "floor",
+    "thin": 1,
+    "away": 1,
+    "of": {
+     "acrossM": [
+      0.5,
+      0.95
+     ],
+     "blockM": [
+      0.6,
+      1.2
+     ],
+     "proudM": [
+      -0.03,
+      0
+     ],
+     "jointM": [
+      0.015,
+      0.04
+     ],
+     "edgeM": [
+      0.015,
+      0.04
+     ],
+     "leanM": 0.012,
+     "wearM": 0.015
+    },
+    "note": "The strip of roof left of the hole, off the room's middle line: slabs seen from below, as the two strips beside it."
+   }
+  ],
+  "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds. walk_builder's rows, for its 16 solids only; `of` holds tighter joints and flatter faces than the hall's numbers, as S09's large, tight blocks and the side room's take 2 have them. The build's own starting numbers."
  },
  "fullTier": "film",
  "tiers": {
