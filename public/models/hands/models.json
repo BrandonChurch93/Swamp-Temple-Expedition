@@ -84,7 +84,7 @@
     "wet-wall-block-stone"
    ],
    "triangles": 49916,
-   "bytes": 2141136
+   "bytes": 2134360
   },
   {
    "thing": "idol",
@@ -96,7 +96,7 @@
     "mossy-kerb-stone"
    ],
    "triangles": 6876,
-   "bytes": 382912
+   "bytes": 389352
   }
  ],
  "maps": {

@@ -232,12 +232,12 @@
     "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
-    "bytes": 2141136,
-    "sha256": "e5955c513237347008fb20ca3b315be9d57d85f7eb498dd21dc41a4b8c86bfd7"
+    "bytes": 2134360,
+    "sha256": "b2b927a754a898266bf11d9e5177011126a4c33564f7734eda1456b1e37baa45"
    },
    "idol": {
-    "bytes": 382912,
-    "sha256": "83cf8e2d176e5af05569b1afba491d9951352ed1b3a20ac752c7925b9e33c414"
+    "bytes": 389352,
+    "sha256": "a28d87e3136903694cb85fd825a50ebfb96457bfd897843a3a340b8ea89cbd73"
    }
   },
   "sheets": {
@@ -272,7 +272,7 @@
   },
   "table": {
    "bytes": 6972,
-   "sha256": "1cfa8c9390524871dccc2601c50898749124e0c8bc6e909cdabe1840a66afe72",
+   "sha256": "587e7d8cc72bfee32134c6053a6fdf3a4592e1190e1352df1b7b0057c0aac024",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -471,21 +471,21 @@
      "radiusM": 0.2,
      "bodyRadiusM": 0.2,
      "highM": 0.1,
-     "faceM": 0.02,
+     "faceM": 0.032,
      "ringDeepM": 0.009,
      "pitDeepM": 0.02,
      "lugFromM": 0.152,
-     "lugHighM": 0.03,
-     "lugHalfWideM": 0.026
+     "lugHighM": 0.018,
+     "lugHalfWideM": 0.032
     },
-    "bytes": 2141136
+    "bytes": 2134360
    },
    "idol": {
     "triangles": 6876,
     "boxM": [
      0.2491,
-     0.2956,
-     0.2893
+     0.2432,
+     0.2946
     ],
     "materials": [
      "mossy-kerb-stone"
@@ -497,25 +497,25 @@
       0.3
      ],
      "leastM": [
-      -0.124564,
-      -0.148594,
+      -0.124553,
+      -0.123196,
       -0.149826
      ],
      "mostM": [
-      0.124564,
-      0.147,
-      0.1395
+      0.124553,
+      0.12,
+      0.14475
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 8
     },
-    "bytes": 382912
+    "bytes": 389352
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "197e5a10",
+   "commit": "08c6ecc0",
    "things": [
     "beltHook",
     "postHook",

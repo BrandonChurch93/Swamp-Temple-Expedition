@@ -1,3 +1,56 @@
+# The hands: report for the lead's notes n2700, n2710, n2730, n2740 and n2750
+
+Written 11:18 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The open hand's reach stands behind a key, off as the head stands, and eases in by the reach alone with the fingers half shut and the palm at the thing's surface; the whole take is the same with the key off and on. The carried disc is rolled onto both hands, and the idol has its fourth form. The four ran alone on `33f348cc` and are red by `tests/scenes/hands-on-desk.test.ts` alone, the test that waits on the engine's desktop reach; with `engine.desktopHandFarM` at 0.9 in the tree, not committed, that test is green on this head. The disc's pitted stone waits on the look's row; the tall wire bail, the cords, the tone and the post's hook from the drawn face are not begun.
+
+## Branch and commits
+
+- `agent/hands` `33f348cc6f189e7dab4efb09445231cbc43f7bb5`: the four alone, 10:46:27 to 11:14:23 PM MT: RED by `tests/scenes/hands-on-desk.test.ts` alone ("can be done from a desktop"). The build ended with 0; 197 files, 196 passed; 2,139 tests passed, 1 failed, 1 expected fail, 2 skipped; 1617.92 s; determinism PASS, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`; `tsc` 0. That one test run alone at 11:14 PM MT with `engine.desktopHandFarM` set to 0.9 in the tree and put back after it: green, 6.7 s. The lead's n2750 (11:01 PM MT) names this head for a laying together with the engine's `2c4b93e4`; tools_builder has the result in one line since 11:15 PM MT.
+- It holds, over `4ec429f9` (the four of 9:36 PM MT, red by `tests/scenes/hands-on-desk.test.ts` alone; the head for the pair with the engine's head, by n2740, point 5; that head is `2c4b93e4` in the place of `7872a39a` by n2750, point 3): `197dc4dd` (the reach, first trial), `707793a9` (looks), `342b3f04` (the report before), `de63c4e3` (the carried disc rolled onto both hands), `76c2773c` (the idol's fourth form), `1d0949da` (the looks, the newest of each thing, in place), `33f2e477` (the reach behind its key, eased).
+- `agent/hands-bake` `197e5a10400820ca79fe192b4d8ed0106273e732`: the idol's fourth form (`idol` of `pipeline/blender/hands/tools.json`; `idol()` of `pipeline/blender/hands/tools.py` draws one knob or two ears by the table).
+- This report is committed after the four, alone; no test reads it.
+
+## Keys added to or changed in the config
+
+- `hands.build.reachTrial` (false) and `hands.build.reachTrialNote` are new. The trial of 10:15 PM MT had no key; n2740, point 2, says "behind its key" and point 3 asks for it off and on: I read that as the lead's word for a key and said so in the mail of 10:47 PM MT; n2750, point 1, says yes to it. No number was added: the ease is by `hands.build.reachM` alone.
+- No other key was added, changed or removed.
+
+## The whole take
+
+- Key off, as the head stands (`npm run perform -- --take whole`): 38,788 ticks, the sum `9f21c690d88aede1f5f22d64947b34b93079c30c296a6939e40faf7f675bedc9`, the same as before the trial; the file is the same byte for byte.
+- Key on: 38,788 ticks, the same sum, the same file byte for byte. What moves with the key on is the drawing alone.
+- The carried disc's roll and the idol's fourth form are drawn only: no number the performer reads changes (STATED).
+
+## n2740, point 2: the reach, mended
+
+- `src/hands/rig.ts`, `reachOf` (in the place of `reachedTo`), read by `skinPose` and `curlOf`; `src/hands/reach.test.ts`, 2 tests.
+- Ease: the drawn hand is as far ahead of the device's hand as the device's hand has come inside the taking distance: at the edge (the gap `hands.build.reachM`) it is drawn where the device has it, and it has arrived when the gap is half the reach or less. Arrived on a grip (the blade, the light) the skin lies where it lies at the tick he closes, so the palm is at the grip's surface; at a plain thing the hand's middle stands half a hand's thickness off the nearest point of the solid. The fingers: half of `hands.build.gripCurl01` of the thing's kind, times the share of the way; whole at the tick he closes.
+- Six frames from his own eyes at `landing.dock`, film tier, ticks 1300, 1320 and 1340 of the whole take, key on and key off, went to the lead as two strips at 10:47 PM MT.
+- Gaps named: at the middle tick the hand's turn is half way between the device's and the grip's, so the fingers stand beside the grip; a hand that closes between half the reach and the reach still jumps the rest in that tick, and at a plain thing the hands go back to where the device has them as the thing comes to them; the table's permission is not read.
+- The desktop take with the engine's 0.90 (point 4): by the code on the two places measured at 9:14 PM MT with the reach at 0.90: key off, at the tick before they close in `causeway.open` the main hand is 0.375 m over the disc's top and the other 0.400 m over it; key on, the main hand (gap 0.241 m, share of the way 0.449) is drawn 0.218 m over the top and the other (gap 0.311 m, share 0.126) 0.353 m over it. The gap is smaller, not closed: the disc still crosses it in the tick he closes.
+
+## The idol's fourth form and the carried disc's roll
+
+- `76c2773c`: `public/models/hands/idol.glb` 6,876 triangles, 382,912 bytes: the head flat on top and squarer, an ear on each side of the crown, the limbs and the body with planes. Gaps beside T-D: tan against mottled green jade (the look's row is not on main); the head wide, boxy and upright against hung forward and down, the ears pegs against low lumps; squat against taller than wide, no wear, no roots.
+- `de63c4e3`: the carried disc is rolled onto both hands (`src/hands/draw.ts`, `carriedPose`): before, a forearm stood through its near rim; rolled, it passes under. Gaps beside T-C: no pitting, cracks or moss, dark grey-green and orange where it faces him (cause UNKNOWN); the lugs crisp and tall against worn and low; from his eyes the disc is cut by the frame.
+- The look's row `disc-stone-pitted-grey` stands on `agent/look` `379f9779`, not on main: the disc keeps the grey wall stone (n2700, point 1).
+
+## Looks
+
+- `out/look/` holds the newest look of each of the hands' things only, replaced in place, each under 1 MB (n2740, point 1). The four `hands-lantern-...` files are main's and stand as they are.
+
+## Broken copies
+
+- B57 in `out/work/hands/broken.log` (not in git): the share of the way set to 1 at every gap: the key-on test of `src/hands/reach.test.ts` red ("expected 1 to be less than 0.01"); the key not read: the key-off test red. Put back, green.
+
+## Slips
+
+- After the cut of 10:22 PM MT the idol's numbers were written and its bake run before the saved notes were read whole; they were read at 10:23 PM MT. The fourth time on Dec 4.
+- After the cut near 10:52 PM MT one look at the waiting four was taken before the saved notes were read whole; they were read at 10:53 PM MT. The fifth time.
+
 # The hands: report for the lead's notes n2650, n2670, n2700 and n2710
 
 Written 10:16 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written; where they say `hands.build.discTrial`, the key is `hands.build.discCarry` now. Nothing here is called approved or finished: Brandon's eye judges.
