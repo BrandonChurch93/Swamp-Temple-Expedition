@@ -248,6 +248,22 @@ My report of this round lies here and no longer in `src/scenes/logrun/REPORT-far
   3. The ground: the ferns are few, small and dark, the leaves hardly read, no orchids (no row, no file), and the white sheet of the waters at the frame's foot where the picture has a brown puddle. The rings' grooves stay near black where the picture's are soft and mossed.
 - What I mend next: ferns twice as large and more of them near the altar and the fallen pieces; then the rings' grooves wider and shallower by their shape, since less depth alone did not lighten them.
 
+## The heart: ferns on the paving (take 2) and the wall's rings (take 4) (written 6:57 PM MT)
+
+- On my own words under the pair before: ferns twice as large; grooves wider and shallower.
+- The ferns, take 2: the ferns' file made again, fronds 0.8 to 1.4 m long (0.4 to 0.8 before), 10 to 14 a fern: 10 ferns of 121 fronds, 5,808 triangles (two of the twelve asked found no room). Bake 4f7da92f. Only that file and the table change.
+- The rings, take 4: the seven runs behind the tree with four rings of 0.21 m (1.68 m across), 0.05 m deep (five of 0.17 m, 0.06 m deep before): 118,119 triangles in the seven files. Bake ed7d003e. Only those seven files and the table change.
+- The set: 38 models, 243,501 triangles (smaller set 111,263). Rows built 40 of 42. No key of the config is added.
+- Locally, each take: tsc 0; the heart's folder, `tests/tools/parts.test.mjs`, `src/core/models.test.ts`: 5 files, 63 passed. A four runs on 4be35665 (the ferns' take 2) since 6:50 PM MT: UNKNOWN when this was written. No four on the rings' take 4.
+- The pairs, view `heart.test`, half size 1360x765, film tier, beside the picture S12, unmarked, as copies. Ferns take 2: `out/work/mail/heart-ferns-take2-4f7da92f-left-beside-S12-right.png` (177.49 s to draw, sha256 3e01a2bc...fac3). Rings take 4 (with those ferns): `out/work/mail/heart-rings-take4-ed7d003e-left-beside-S12-right.png` (265.48 s, sha256 86cea8c0...ee8b). Both stills read: STAND-IN in part (168 built models, 165 stand-in pieces).
+- Seen, ferns take 2: four ferns read now: a large one at the frame's lower right, one at the lower left, one at each side of the altar by the roots' ends. They are a flat blue-green, darker and cooler than the picture's yellow-green ferns in the light.
+- Seen, rings take 4: the rings are wider and fewer, and the grooves still read near black. The reliefs read less whole than in take 3: the joints of the stones break them into arcs. By my eye this is no gain over take 3.
+- Its three largest gaps, by my eye, nothing judged:
+  1. Black above the wall and behind the boughs where the picture has sky, haze and shafts of light (`src/world/`, not my folders; asked 5:32 PM MT, no word).
+  2. The trunk and the idol: a smooth orange-brown cone with thin flat roots and a white box (the hands' stand-in); the picture has grey furrowed bark with moss and arm-thick roots that hold a seated figure. The trunk's ribs and furrows are in the file and do not read in this even light.
+  3. The wall's rings: black line-work broken at the joints, where the picture's reliefs are whole, soft and mossed, lit from the side. Then the ground: no orchids (no row, no file), leaves that hardly read, the white sheet of the waters.
+- What I would mend next: the rings back to take 3's five rings with the stones' joints closed across each relief; a second kind of fern, small, between the large ones; orchids, when a row is named for them.
+
 ## Slips of this round
 
 - 54: after the memory cut of about 2:47 PM MT I made four tool calls (the gate's `stone.ts`, `draw.ts`, `parts.json`, two test runs) before reading the note, the brief and my memory file.
