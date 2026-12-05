@@ -1463,7 +1463,7 @@
   }
  },
  "idol": {
-  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees).",
+  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees). A third form on Dec 4, 2026 (the lead's note n2620, point 7; the gaps named beside the picture): the back a higher hump that stands over the head, the head lower and further forward so that its jaw lies on the forearms, the forearms across under it, the knee drawn up under the elbow, the shin folded back tight under a thicker thigh, the foot shorter.",
   "around": 40,
   "body": {
    "square": 2.0,
@@ -1494,27 +1494,33 @@
     ],
     [
      0.2,
+     0.68,
      0.66,
+     0.3
+    ],
+    [
+     0.5,
      0.62,
-     0.28
+     0.6,
+     0.26
     ],
     [
+     0.72,
      0.5,
-     0.55,
-     0.5,
-     0.18
+     0.48,
+     0.2
     ],
     [
-     0.7,
-     0.4,
-     0.36,
-     0.05
+     0.86,
+     0.32,
+     0.3,
+     0.14
     ],
     [
-     0.8,
-     0.2,
-     0.18,
-     -0.02
+     0.93,
+     0.12,
+     0.12,
+     0.1
     ]
    ],
    "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round)."
@@ -1523,43 +1529,43 @@
    "square": 2.1,
    "rings": [
     [
-     0.14,
+     0.0,
      0.2,
      0.22,
-     -0.52
+     -0.56
     ],
     [
-     0.24,
+     0.1,
      0.36,
      0.38,
-     -0.52
+     -0.55
     ],
     [
-     0.42,
+     0.28,
      0.45,
+     0.44,
+     -0.53
+    ],
+    [
      0.46,
+     0.47,
+     0.45,
      -0.5
     ],
     [
      0.62,
-     0.47,
-     0.47,
-     -0.47
-    ],
-    [
-     0.8,
      0.42,
-     0.43,
-     -0.44
+     0.42,
+     -0.46
     ],
     [
-     0.91,
+     0.73,
      0.3,
      0.3,
-     -0.42
+     -0.43
     ],
     [
-     0.96,
+     0.78,
      0.14,
      0.14,
      -0.42
@@ -1570,7 +1576,7 @@
   "cap": {
    "at": [
     -0.42,
-    0.95
+    0.77
    ],
    "radius01": 0.13,
    "high01": 0.035,
@@ -1578,8 +1584,8 @@
   },
   "ear": {
    "at": [
-    -0.46,
-    0.58
+    -0.5,
+    0.42
    ],
    "radii01": [
     0.15,
@@ -1594,34 +1600,34 @@
   "arm": {
    "path": [
     [
-     0.58,
-     0.2,
-     0.55
+     0.56,
+     0.22,
+     0.48
     ],
     [
      0.7,
-     0.1,
-     0.15
+     0.0,
+     0.2
     ],
     [
-     0.7,
-     -0.25,
-     -0.12
+     0.68,
+     -0.4,
+     0.0
     ],
     [
      0.45,
-     -0.72,
-     -0.02
+     -0.78,
+     -0.05
     ],
     [
      0.12,
-     -0.8,
-     0.02
+     -0.83,
+     -0.05
     ],
     [
      0.0,
-     -0.82,
-     0.02
+     -0.83,
+     -0.05
     ]
    ],
    "wide01": 0.14,
@@ -1639,18 +1645,18 @@
      -0.62
     ],
     [
-     0.52,
+     0.54,
      -0.3,
-     -0.35
+     -0.42
     ],
     [
-     0.4,
-     -0.74,
-     -0.1
+     0.44,
+     -0.72,
+     -0.22
     ]
    ],
-   "wide01": 0.17,
-   "deep01": 0.17,
+   "wide01": 0.2,
+   "deep01": 0.2,
    "sides": 14,
    "square": 2.2,
    "smooth": 2,
@@ -1659,23 +1665,23 @@
   "shin": {
    "path": [
     [
+     0.44,
+     -0.72,
+     -0.22
+    ],
+    [
+     0.42,
+     -0.6,
+     -0.55
+    ],
+    [
      0.4,
-     -0.74,
-     -0.1
-    ],
-    [
-     0.38,
-     -0.62,
-     -0.5
-    ],
-    [
-     0.36,
-     -0.5,
-     -0.84
+     -0.38,
+     -0.82
     ]
    ],
-   "wide01": 0.14,
-   "deep01": 0.14,
+   "wide01": 0.16,
+   "deep01": 0.16,
    "sides": 14,
    "square": 2.2,
    "smooth": 2,
@@ -1684,13 +1690,13 @@
   "foot": {
    "path": [
     [
-     0.36,
-     -0.42,
+     0.4,
+     -0.3,
      -0.9
     ],
     [
-     0.36,
-     -0.84,
+     0.4,
+     -0.7,
      -0.91
     ]
    ],
