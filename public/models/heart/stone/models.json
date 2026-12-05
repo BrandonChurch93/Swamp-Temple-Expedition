@@ -236,6 +236,17 @@
    "sha256": "82fc64d82cd5ec77a647810845d746a57aeb5262ed604793f30acc00a1badf73"
   },
   {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "file": "moss-on-the-chamber-wall-and-roots-down-it.glb",
+   "materials": [
+    "hanging-root-curtain",
+    "wet-wall-block-stone"
+   ],
+   "triangles": 36342,
+   "bytes": 1668336,
+   "sha256": "ef88f5d6618d6dbc03d24b9dcacabd91ce64fd01f66d9199e5db9e69bbdcb0e8"
+  },
+  {
    "part": "heart.passage-landing",
    "file": "passage-landing.glb",
    "materials": [
@@ -1217,7 +1228,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 288022,
+ "triangles": 324364,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1255,6 +1266,25 @@
     2.5311,
     3.896,
     -46.2893
+   ]
+  },
+  {
+   "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+   "name": "Moss on the chamber wall and roots down it",
+   "at": "Chamber wall, run 8",
+   "clearOf": [
+    "Idol",
+    "Roots round the idol"
+   ],
+   "min": [
+    -5.4182,
+    -0.9933,
+    -51.9865
+   ],
+   "max": [
+    5.449,
+    2.4268,
+    -43.6668
    ]
   }
  ],
@@ -1385,6 +1415,12 @@
     "tried": 53,
     "longestM": 6.9
    }
+  },
+  "wallGrowth": {
+   "walls": 11,
+   "roots": 72,
+   "pads": 513,
+   "longestM": 3.72
   },
   "cutVines": {
    "strands": 14,

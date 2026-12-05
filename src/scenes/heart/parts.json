@@ -820,6 +820,21 @@
           "path": "pipeline/blender/heart/stone.py"
         }
       }
+    },
+    {
+      "id": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+      "name": "Moss on the chamber wall and roots down it",
+      "method": "The places",
+      "state": "stand-in",
+      "madeOf": {
+        "by": "stand-in",
+        "files": [
+          "public/models/heart/stone/moss-on-the-chamber-wall-and-roots-down-it.glb",
+          "public/models/heart/stone/models.json",
+          "src/scenes/heart/draw.ts",
+          "src/scenes/heart/stone.ts"
+        ]
+      }
     }
   ]
 }
