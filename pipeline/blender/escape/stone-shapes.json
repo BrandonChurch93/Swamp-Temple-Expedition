@@ -230,11 +230,11 @@
   "upM": 0.46,
   "downM": 0.2,
   "roundPower": 0.5,
-  "streakM": 0.12,
-  "streaks": 7.0,
+  "streakM": 0.2,
+  "streaks": 9.0,
   "streakAlong": 1.2,
-  "alongSteps": 20,
-  "acrossSteps": 16,
+  "alongSteps": 28,
+  "acrossSteps": 36,
   "tileM": 1.0,
   "masks": [
    0.0,
@@ -285,21 +285,18 @@
    "lumpsAlong": 6.0
   },
   "spray": {
-   "offTheSheet": 260,
+   "offTheSheet": 420,
    "fromS": 0.2,
    "offM": 0.55,
    "beside": 1.25,
-   "atTheFoot": 200,
+   "atTheFoot": 320,
    "upMps": [
     1.2,
     4.2
    ],
    "outMps": 1.1,
-   "radiusM": [
-    0.006,
-    0.016
-   ],
-   "longer": 1.8
+   "radiusM": [0.004, 0.011],
+   "longer": 3.5
   },
   "frothNotHandedIn": {
    "onTheSheet": 44,
@@ -330,6 +327,7 @@
   "clearOf": [
    "The way out through the hall"
   ],
+  "take5Note": "Take 5 of the torrents (written 9:29 AM MT, Dec 5, 2026, before its bake; why: in the still at escape.test beside S13 under the look's torrent-water, seen by the builder, each sheet read as one smooth mound and the drops as few large pale diamonds, where S13 has streaked sheets and fine spray): the streaks deeper and closer (streakM 0.12 to 0.2, streaks 7 to 9) on a finer net that can carry them (alongSteps 20 to 28, acrossSteps 16 to 36); the drops thinner, longer along their fall and more (radiusM 0.006-0.016 to 0.004-0.011, longer 1.8 to 3.5, offTheSheet 260 to 420, atTheFoot 200 to 320). The build's own numbers, by eye; nothing here is judged.",
   "sprayNote": "Spray, the second numbers (written at the bake; why: in the still of the first numbers in place beside S13, seen by the builder, 400 drops of 0.018 to 0.05 m read as pale chips of stone, where S13's spray is a fine speckle): 920 drops of 0.006 to 0.016 m. The build's starting numbers; nothing here is judged."
  },
  "boards": {
