@@ -1,3 +1,62 @@
+# The hands: report for the lead's note n2590
+
+Written 6:42 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
+
+## The result in one line
+
+The forearm (hand take 47) and the fist (hand takes 48 and 49) are built, handed in and pushed, and the four passed alone on the head. The disc is shown beside T-C for the first time and nothing of it is mended. The belt's hook beside its picture, the lantern's tall bail and the iron's body are not done.
+
+## Branch and commits
+
+- `agent/hands` `20b270d08b98ce1c35409279fd33b10b5e6a9357`: the four alone, 6:15 PM to 6:42 PM MT: build exit 0; 196 files, 2,137 passed, 1 expected fail, 2 skipped, 1,578.63 s; determinism PASS (the take's hash `03a35478…dd81`, as before); tsc exit 0. Inside the run `tests/hands/reading.test.mjs` took 328.7 s and `tests/hands/emulator.test.mjs` 53.5 s.
+- It holds, over `83d41a9f` (the head of my mail of 5:40 PM MT): `269d17bf` (hand take 47, the forearm), `5af754b1` (hand take 48, the fist), `cb52764f` (hand take 49, the fist once more) and main `bde8dab1` (main's `kit/PROGRESS.md` and `kit/CLOCK.json` only). It still holds engine_builder's head `f8f5fd6c`, so it goes into a batch only together with the engine's.
+- `agent/hands-bake` `19ca8d2290dcd3c15f7e5367a8f2f6be515e0615` (take 49); before it `f16bd7da` (take 48) and `4ee6158b` (take 47). Numbers of `pipeline/blender/hands/proportions.json` only; no script changed.
+- This report is committed after the four, alone; no test reads it.
+
+## Point 2, first and second part: the fade's side and the post's hook
+
+Both stand as reported below (my mail of 5:40 PM MT); nothing of them moved in this stretch. Point 3: my side reads the two lengths of the fade from `engine.wordsFadeInSeconds` and `engine.wordsFadeOutSeconds` and fixes neither in code. The shadow's numbers are the engine's and my side draws no shadow. The one number of that kind on my side is the reading test's least contrast, 4.5, the same constant `tests/core/page.test.mjs` holds; it is a test's bound and no number of the look.
+
+## Point 2, third part: the forearm (hand take 47)
+
+- What changed, all in the skin's shape: the forearm fills from the wrist on (`forearm.stations` at 0.45 and 0.67 of a hand behind the wrist: half widths 0.166 and 0.184, before 0.162 and 0.17; half thicknesses 0.117 and 0.138, before 0.115 and 0.13); the middles of five stations are set so that the upper outline rises from the wrist to the elbow without a step; the bone at the wrist is a low wide swell (`detail.wrist.bone` height 0.014 and wide 0.085, before 0.032 and 0.05); the skin passes from the hand's bone to the arm's over a longer piece (`wristBlend` 0.11, before 0.07).
+- The hand and the arm have no approved picture of their own: the unit's view stands beside none, and its two look targets, T-A and T-B, show the machete and the lantern and no hand. So the pair is the take before beside this take, the tool's own near view at the film tier, 1,280 by 720, unmarked: `forearm-lantern-near-view-take46-left-take47-right-film.png` (mailed as a copy).
+- What is seen: the arm comes in from the lower left, its fist on the carried light's ring. In take 47 the arm is a little fuller behind the wrist and its upper edge runs to the fist in one line; the knob that stood at the wrist in take 46 is gone.
+- The three largest gaps: (1) the arm is one smooth tube from the wrist to the frame's edge: no cord of a tendon, no line of a muscle, no vein; (2) its skin is one even warm tone, lit flat, and the hairs and pores do not read at this size; (3) the wrist is still slender against the fist, and the pass from the back of the hand to the arm keeps a shallow hollow.
+- What I mend next there: the cords at the wrist and one muscle's line along the arm; then the tone.
+
+## Point 2, fourth part: the fist (hand takes 48 and 49)
+
+- Take 48: the domes over the fingers' roots higher and narrower (`detail.knuckle` height 0.025, wideAcross 0.03, wideAlong 0.042; before 0.019, 0.036, 0.05), the hollows between them deeper and narrower (valley 0.022, valleyWide 0.018; before 0.017, 0.022), the groove between two fingers deeper (`detail.between.depth` 0.008, before 0.005), the folds narrower (`detail.knuckleWrinkle` wide 0.004 and gap 0.011, before 0.006 and 0.014; `detail.flexCrease.wide` 0.008, before 0.011). In its frames the change was hardly seen.
+- Take 49, the same numbers a step further: domes 0.031, hollows 0.03 deep and 0.14 long (before 0.11), the groove between two fingers 0.012.
+- The pairs, take 47 beside take 49, the tool's own views at the film tier, cut to the fist, unmarked (mailed as copies): `fist-rest-view-cut-take47-left-take49-right-film.png` (the shut hand low at rest, its back toward his eyes) and `fist-lantern-near-view-cut-take47-left-take49-right-film.png` (the fist on the light's ring, from the side).
+- What is seen: at rest, four knuckles in a row against the grey behind, the thumb's end under them at the right. In take 49 each knuckle stands as its own dome and a hollow runs back from between each two onto the hand; in take 47 they are lower and broader and run together. From the side the fist's upper outline has four small peaks where take 47 has a wavy line.
+- The three largest gaps: (1) behind the knuckles the back of the hand is still one smooth sheet: the hollows fade after a short way and the cords to the fingers do not read, so the fingers are parted at the knuckles only; (2) the domes are round, soft and alike: no edge of bone under them and no paler skin drawn tight over them; (3) the folds over the knuckles and at the fingers' joints do not read at this size, and the fingers curled under the fist are smooth rolls without a nail or a fold seen.
+- What I mend next there: the cords from each knuckle back toward the wrist (`detail.tendon`), then the tone over the knuckles, then the folds.
+- Tests: on take 48 the tests of the hands alone (`src/hands`, `tests/hands`, `tests/core/hand-rest.test.ts`): 17 files, 91 tests, green, 296 s; tsc 0. On take 49 `src/hands` and `tests/core/hand-rest.test.ts` alone: 12 files, 84 tests, green. With take 47 handed in and the parts' rows of the two hands still naming take 46's commit, `src/hands/draw.test.ts` failed (B48 in my log); with the rows set it passed.
+
+## The disc beside T-C (note n2560, point 4)
+
+- I drew two frames of the whole take at the film tier, from the walker's eyes, where the state says both hands hold the disc (ticks 11,078, in `gate.vines`, and 7,460). The pair, mailed as a copy: `disc-carried-tick-11078-picture-T-C-left-built-right-film.png`, left T-C, right the frame of tick 11,078, both whole and unmarked.
+- I read the frame wrongly at first, as the swamp's water with one hand over it; it is the disc. That misreading is the first gap.
+- What is seen: the disc's carved face fills the whole view: a round boss in the middle and rings round it as low soft rolls, dark olive, running out past every edge of the frame. One hand lies on it at the upper right as a shut lump. The other hand, the rim and the four lugs are not seen. The state at that tick: his eyes 1.099 m over his feet and turned 42 degrees down, the two hands 0.87 and 0.91 m up and 0.33 m before him.
+- The three largest gaps: (1) it is carried flat and so near under his eyes that it fills the view and reads as rippled water; T-C shows it whole, with its thick rim and its four lugs, and none of that is ever seen in the hands; (2) its face is soft and smooth: no ring of drilled dots, no chipped edge, no crack, no grain of stone, no moss, no wet; (3) the hand lies on the face as a shut fist where it should grip the rim, and it reads as a lump at that nearness.
+- What I mend next: where and how the disc sits between the two hands (lower, further off, tipped so that the rim and a lug show, the hands on the rim), then the stone's face. UNKNOWN: whether the hands' places at those ticks are the performer's to move or mine; I read it before I change a number.
+- The frame of tick 7,460 shows the face alone, nearer still.
+
+## Not done
+
+- The disc is shown beside T-C (above) but nothing of it is mended. The belt's hook beside its picture: no pair.
+- The lantern's tall wire bail in place of the small ring; the iron's body, thick, dark and pitted, with rust run into the wood (note n2560, point 2).
+- The hook on the post's drawn face: it waits for the answer to my ask of 5:40 PM MT (below).
+- The idol, the ring's fold. The elbow's limits; the lantern lit in water; the lantern is never held up before the eyes in the whole take; a film-tier frame of each message; one size in the view for a far line. UNKNOWN still: how the words' coming and going reads in motion.
+
+## What I ask
+
+- The ask of my mail of 5:40 PM MT stands, and no new one: where the post's hook shall read the post's drawn face from, a number scenes_near_builder writes in the landing's data, or one key of mine.
+
+---
+
 # The hands: report for the lead's notes n2550 and n2560
 
 Written 5:40 PM MT, Dec 4, 2026, from the clock. Each line is MEASURED unless it says STATED or UNKNOWN. The reports for the notes before stand below, as they were written. Nothing here is called approved or finished: Brandon's eye judges.
