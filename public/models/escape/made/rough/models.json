@@ -1,0 +1,41 @@
+{
+ "unit": "escape",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "escape.falling-blocks-in-the-hall",
+   "file": "falling-blocks-in-the-hall.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 120,
+   "bytes": 9072,
+   "sha256": "0ad7e54a965f19592c9484545367e00d36c6a0e0e3fa364ab3daa74861eeb972"
+  },
+  {
+   "part": "escape.flat-boat-waiting",
+   "file": "flat-boat-waiting.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 4584,
+   "bytes": 235232,
+   "sha256": "d93b73ad5cbe19f06094bc8b82d289563a99fdf5dfa969446c7e422052086a32"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 4704,
+ "dressing": [],
+ "stone": {
+  "solids": 1,
+  "blocks": 1,
+  "leftOpen": [],
+  "boards": {
+   "things": 1,
+   "boards": 26
+  }
+ }
+}

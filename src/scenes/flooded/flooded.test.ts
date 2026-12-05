@@ -10,9 +10,10 @@ import type { Place, WorldState } from '../../walk/contract.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { placeOf } from '../../walk/step.ts';
-import { areaOf, boundsOf, groundOf, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
-import { drawing } from './draw.ts';
+import { drawing as page } from './draw.ts';
+import { greyOf, handedIn } from './made.ts';
 import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
 import { KIND, TURN_RIGHT } from '../logrun/words.ts';
 
@@ -30,6 +31,11 @@ function pulledAt(state: string): Record<string, Moved> {
   const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing));
   return Object.fromEntries(held.map((r) => [r.part.part, { size: r.part.solid.size!, p: r.part.solid.centre.map((v, i) => v + r.part.solid.travel![i]), asLaid: true }]));
 }
+/**
+ * The room's drawing as the checks that every folder shares read it: each made shape swapped for the grey stand-in
+ * of its thing, moved as the made shape is moved (./made.ts). `made.test.ts` holds the made shapes themselves.
+ */
+const drawing: typeof page = { ...page, draw: (part, tick, w) => greyOf(sources, page.draw(part, tick, w)) };
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
 
 describe('the flooded room, drawn', () => {
@@ -53,8 +59,14 @@ describe('the flooded room, drawn', () => {
   it('keeps a parts.json that is the list of what it draws, and a list with a row less is caught', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8'));
     const list = drawing.draw(undefined, 0, world);
-    expect(partsFaults(sources, UNIT, file, list)).toEqual([]);
-    expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list)).not.toEqual([]);
+    // A row of a thing that the page draws as its made file reads built (`made.test.ts` holds those rows); the
+    // list of the layout is held with each such row read as the row it began as.
+    const asked = partRows(sources, UNIT);
+    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
+    expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+    expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+    // The broken copy: the file as it lies reads as no list of stand-ins alone once a row reads built.
+    expect(handedIn.length === 0 || partsFaults(sources, UNIT, file, list).length > 0).toBe(true);
   });
 });
 

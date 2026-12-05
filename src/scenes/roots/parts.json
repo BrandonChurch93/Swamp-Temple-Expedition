@@ -490,7 +490,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "d06b5dae",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -528,7 +528,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "718e6625",
+          "commit": "6775919e",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -741,6 +741,44 @@
       }
     },
     {
+      "id": "roots.root-mass-down-the-left-wall-at-the-far-end",
+      "name": "Root mass down the left wall at the far end",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/root-mass-down-the-left-wall-at-the-far-end.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "6775919e",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.root-mass-down-the-right-wall-at-the-far-end",
+      "name": "Root mass down the right wall at the far end",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/root-mass-down-the-right-wall-at-the-far-end.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "6775919e",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
       "id": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
       "name": "Veil of web: Hole in the roof above the webs",
       "method": "The places",
@@ -893,6 +931,63 @@
       }
     },
     {
+      "id": "roots.roots-hanging-from-the-vault-before-the-webs",
+      "name": "Roots hanging from the vault before the webs",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-hanging-from-the-vault-before-the-webs.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "e5fb16f1",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+      "name": "Roots from the vault to the floor before the webs, left",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-from-the-vault-to-the-floor-before-the-webs-left.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0f44d09d",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
+      "id": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+      "name": "Roots from the vault to the floor before the webs, right",
+      "method": "The places",
+      "state": "built",
+      "madeOf": {
+        "by": "script",
+        "files": [
+          "public/models/roots/roots-from-the-vault-to-the-floor-before-the-webs-right.glb",
+          "public/models/roots/models.json",
+          "src/scenes/roots/draw.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "0f44d09d",
+          "path": "pipeline/blender/roots/build.py"
+        }
+      }
+    },
+    {
       "id": "roots.pale-mushrooms-at-the-foot-of-the-roots",
       "name": "Pale mushrooms at the foot of the roots",
       "method": "The places",
@@ -906,7 +1001,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "26a76877",
+          "commit": "7857ea9d",
           "path": "pipeline/blender/roots/build.py"
         }
       }

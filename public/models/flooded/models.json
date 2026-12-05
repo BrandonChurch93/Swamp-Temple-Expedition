@@ -1,0 +1,240 @@
+{
+ "unit": "flooded",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "flooded.back-wall-above-the-far-door",
+   "file": "back-wall-above-the-far-door.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 364,
+   "bytes": 22988,
+   "sha256": "cbc276b7f8a62c1a5087663cb826cd490f0cee86ed6257e19831db7211a430b9"
+  },
+  {
+   "part": "flooded.back-wall-left-of-the-far-door",
+   "file": "back-wall-left-of-the-far-door.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1272,
+   "bytes": 75152,
+   "sha256": "3fff235d28f09cbdd96c362e5801ed650f23740caca4bc00b9c5fc85d6653228"
+  },
+  {
+   "part": "flooded.back-wall-right-of-the-far-door",
+   "file": "back-wall-right-of-the-far-door.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1048,
+   "bytes": 60920,
+   "sha256": "e460392254aa8cea7a8410116e9800e90de501a19605f06406c2c723b0ede79e"
+  },
+  {
+   "part": "flooded.entry-wall-left-of-the-stair-mouth",
+   "file": "entry-wall-left-of-the-stair-mouth.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1322,
+   "bytes": 77360,
+   "sha256": "cee82ce8dd8701b27d4015e18b7525976c636cf99778fbebebde6912aa2dd2a6"
+  },
+  {
+   "part": "flooded.entry-wall-of-the-room-above-the-stair-mouth",
+   "file": "entry-wall-of-the-room-above-the-stair-mouth.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3036,
+   "sha256": "4e4adc19e382f94877b15196782b5ad6082c02f8bdef9da8e784c5f35037c698"
+  },
+  {
+   "part": "flooded.entry-wall-right-of-the-stair-mouth",
+   "file": "entry-wall-right-of-the-stair-mouth.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1278,
+   "bytes": 74296,
+   "sha256": "f5de339dd8ea59a77db30ca91cb3e5193093bd936e2d97cabbda62cd87c58c2f"
+  },
+  {
+   "part": "flooded.far-door-the-block-that-carries-the-middle-head",
+   "file": "far-door-the-block-that-carries-the-middle-head.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3040,
+   "sha256": "5bd25cfacd14979702cd66a81a2c3b0dd81c9db4968558521afbb995ab3b6045"
+  },
+  {
+   "part": "flooded.roof-slabs-back-strip",
+   "file": "roof-slabs-back-strip.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1092,
+   "bytes": 53992,
+   "sha256": "5847331203e579ab77051643d61e1dba31a47c0a629f25aa717e29c5f4bfc5f6"
+  },
+  {
+   "part": "flooded.roof-slabs-main",
+   "file": "roof-slabs-main.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 3158,
+   "bytes": 144236,
+   "sha256": "7ebbbfc78bee7768a2f4d03a3c620788cd8a765a6b89b93c95c6e3d8167ea21d"
+  },
+  {
+   "part": "flooded.stair-roof",
+   "file": "stair-roof.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 1612,
+   "bytes": 77152,
+   "sha256": "4c6a6f862803f610fde0ef7a7267625d1bb3337cca5f68a49710826d2996cec1"
+  },
+  {
+   "part": "flooded.stair-side-wall-left",
+   "file": "stair-side-wall-left.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 4058,
+   "bytes": 231188,
+   "sha256": "e291f7fab145c68519cd0766653ba7a37e748607fe440e6ecc3820cf694a1481"
+  },
+  {
+   "part": "flooded.stair-side-wall-right",
+   "file": "stair-side-wall-right.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 4150,
+   "bytes": 236384,
+   "sha256": "9b050849946158426ae79409976c0b99940501b08210cdd66622e2d4b4533f22"
+  },
+  {
+   "part": "flooded.step-down-1",
+   "file": "step-down-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3000,
+   "sha256": "eee9148edd123f6ba3a0eff374f7a411c23db3ff705896e9350ae5d610727070"
+  },
+  {
+   "part": "flooded.step-down-10",
+   "file": "step-down-10.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2984,
+   "sha256": "c5aaef4f555725d668e4eddc3a2b6165bce3f1a22d3a662ffcca571996ca14f8"
+  },
+  {
+   "part": "flooded.step-down-2",
+   "file": "step-down-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3000,
+   "sha256": "e039bcccba38add63feed26e6caf7c1dee975d424dcf946a190a7b11a19b76ab"
+  },
+  {
+   "part": "flooded.step-down-3",
+   "file": "step-down-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2988,
+   "sha256": "9c9e2af1d87faab55efd96455d93052410cb75da7ce0400a5d8e9cd6e43e802c"
+  },
+  {
+   "part": "flooded.step-down-4",
+   "file": "step-down-4.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2984,
+   "sha256": "97cf0e7f5479b66dfd120329fdfca50e31581ee103a7129e31d08ff1e6ee20ac"
+  },
+  {
+   "part": "flooded.step-down-5",
+   "file": "step-down-5.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2984,
+   "sha256": "4ed5c498008d6f087678ca21ddb0aa7b1342f04c5c6e043f4b9254d1c123c5c7"
+  },
+  {
+   "part": "flooded.step-down-6",
+   "file": "step-down-6.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3000,
+   "sha256": "fb8b51081077e90e216ba860e791983fc35473b1618d02787c79af894d4171e7"
+  },
+  {
+   "part": "flooded.step-down-7",
+   "file": "step-down-7.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3000,
+   "sha256": "79fe5e1a235b5ce3366c9fb22911956c50cc588dfc00fcf0c928687863f5f6c3"
+  },
+  {
+   "part": "flooded.step-down-8",
+   "file": "step-down-8.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2984,
+   "sha256": "6c95df48b10f4ced857f1132f2e487b0b3cd3342d7185edfba609145f51d1930"
+  },
+  {
+   "part": "flooded.step-down-9",
+   "file": "step-down-9.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 2984,
+   "sha256": "a4679a1ccfcf347d7bf15a9e306fba86a412b75c844c7e0887f8876d64466f3f"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 19498,
+ "dressing": [],
+ "stone": {
+  "solids": 22,
+  "blocks": 166,
+  "leftOpen": [
+   "Hole in the roof, back left"
+  ],
+  "plain": 12
+ }
+}

@@ -16,6 +16,7 @@ import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
+import { stoneOf } from './stone.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -73,7 +74,10 @@ describe('the gate', () => {
     // its model to the layout's cylinder). Its stand-in is made here, to count it among the things of the layout
     // at its size and place; the scene draws the model in its stead.
     const built = areaOf(sources, UNIT).solids.filter((solid) => models.some((m) => m.part === partOf(UNIT, solid.name)));
-    expect(built.map((solid) => solid.kind)).toEqual(['tree']);
+    // And the stone the bake laid (./stone.ts; `stone.test.ts` holds each file to its thing's box).
+    const stone = new Set(stoneOf(sources).map((m) => m.part));
+    expect(stone.size).toBeGreaterThan(0);
+    expect(built.filter((solid) => !stone.has(partOf(UNIT, solid.name))).map((solid) => solid.kind)).toEqual(['tree']);
     expect(layoutFaults(UNIT, [...standInsOf(list), ...built.map((solid) => standInOf(UNIT, solid))])).toEqual([]);
     // And no thing of the layout is left out without a model: the stand-ins alone lack exactly those.
     expect(layoutFaults(UNIT, standInsOf(list)).length).toBe(built.length);

@@ -1,4 +1,4 @@
-// The escape (area 9) as grey stand-ins: every thing world/layout.json names for it, at its size and place: the
+// The escape (area 9): every thing world/layout.json names for it, at its size and place: the
 // flat boat where it has been carried to along its line (in the scene only once it has left the landing: the trigger
 // stands at `boatLeftLanding` in ./system.ts), the blocks of the hall where they fell, and the rising
 // water of the rooms as a sheet at the height the walk is handed. The wave is not in the scene before the boat leaves the flight
@@ -7,10 +7,12 @@
 // share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
 // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
-import type { FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
+// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
+import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
-import { drawThings, standIn } from '../logrun/blockout.ts';
+import { drawThings, standIn, thingsOf } from '../logrun/blockout.ts';
 import { goesDown, lowered, swampOver } from './sinking.ts';
+import { madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
@@ -24,9 +26,11 @@ export function risingOf(slot: EscapeSlot, world: World): StandIn[] {
   });
 }
 
-export const drawing: FolderDrawing<EscapeSlot | undefined> = {
-  slot: UNIT,
-  draw(part, _tick, world) {
+/**
+ * The escape as stand-ins alone, as the state has it: what the page drew before any thing of it was made, and what
+ * the made things are placed by.
+ */
+export function greyDrawing(part: EscapeSlot | undefined, world: World): DrawList {
     const slot = part ?? mechanism.rest(world);
     const boat = boatOf(world.sources).part;
     const moved = travellers(world);
@@ -44,5 +48,20 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     // What of the escape's own lies in a room that goes down (the blocks in the hall, the water in the rooms) goes down with it.
     // The swamp holds its height: its sheets over the rooms that have gone down are not lowered with them.
     return [...lowered([...things, ...risingOf(slot, world)], slot.sink, goesDown(world)), ...swampOver(world, slot.sink)];
+}
+
+export const drawing: FolderDrawing<EscapeSlot | undefined> = {
+  slot: UNIT,
+  draw(part, _tick, world) {
+    // A thing of stone that the bake's table holds a made file for is drawn as that file (./made.ts; the lead's
+    // note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass): the file stands at its thing's place in the
+    // layout, so it is moved by what the escape has moved its stand-in from that place (into the roof's hole,
+    // along its fall, down with the room). A thing the table holds no file for stays a grey stand-in.
+    const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, thing.solid.centre]));
+    return greyDrawing(part, world).map((thing) => {
+      if (thing.is !== 'standin') return thing;
+      const [at, p] = [places.get(thing.part), thing.pose.p];
+      return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
+    });
   },
 };

@@ -141,9 +141,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 23152,
-   "bytes": 1068792,
-   "sha256": "a5d8ad4b6c5616d66d13dc46cb3108e7a7128cdf598ea1660b4085ebe6ff3c19"
+   "triangles": 49364,
+   "bytes": 2123356,
+   "sha256": "fa2bb1778195d492e3ce484dc5fa4a608a5e6ae412b79205014e095e8f366e04"
   },
   {
    "part": "roots.hanging-roots-thick-right-over-the-murals",
@@ -151,9 +151,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 12531,
-   "bytes": 591732,
-   "sha256": "66a6a8bda9864db6876b22864da3d04d27559ca7fa70c408b9a8b7af131866e6"
+   "triangles": 14033,
+   "bytes": 645996,
+   "sha256": "5990876027c78538a57109f200a2be7047611aae01bc47ea92400a812b5b8cf3"
   },
   {
    "part": "roots.hanging-roots-thin-across-the-hall",
@@ -202,9 +202,9 @@
    "materials": [
     "pale-fungus"
    ],
-   "triangles": 1320,
-   "bytes": 57732,
-   "sha256": "e5b73bd902c0c44fbb22a57f071b96fc126329aad7f5aa033b1f7a652efae166"
+   "triangles": 1452,
+   "bytes": 63340,
+   "sha256": "3fa395f0f4ad113257c7241d03ae79163f7e078cf8eb3481429a8c6750cd22c0"
   },
   {
    "part": "roots.right-wall-lower",
@@ -235,6 +235,56 @@
    "triangles": 1402,
    "bytes": 81960,
    "sha256": "eb20f107b11d287f7fb5c7121ad9e11eca855ddeb2be1ee11cad7f21992bea80"
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "file": "root-mass-down-the-left-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 17850,
+   "bytes": 752008,
+   "sha256": "ea51447552ce689d1d035a89dd413d028aa343d5dca25e3ef49af37075a6a9ff"
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "file": "root-mass-down-the-right-wall-at-the-far-end.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 15864,
+   "bytes": 687000,
+   "sha256": "1676cce10ed95eb93242494eb596770b7a1497180beb923434d57a5c5505e9cf"
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-left.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 9348,
+   "bytes": 418912,
+   "sha256": "42ee9e066458c8fc68dea022b19d8e6d19bc684a0574b5451b4fd78356982768"
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "file": "roots-from-the-vault-to-the-floor-before-the-webs-right.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 7033,
+   "bytes": 324216,
+   "sha256": "46279299f5b8ac43ba996d66ed26348ed79e16304dfa4a585564ffcb5e42f405"
+  },
+  {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "file": "roots-hanging-from-the-vault-before-the-webs.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 16106,
+   "bytes": 747808,
+   "sha256": "53296ad41c585c2871c3206f5288c99cabd0648f995a449548d446f61a59c09b"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -470,7 +520,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 301559,
+ "triangles": 395606,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -545,6 +595,36 @@
     -1.8613,
     5.504,
     -19.0969
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-left-wall-at-the-far-end",
+   "name": "Root mass down the left wall at the far end",
+   "at": "Left wall",
+   "min": [
+    -2.4099,
+    -0.027,
+    -26.599
+   ],
+   "max": [
+    -1.1116,
+    5.5132,
+    -24.5192
+   ]
+  },
+  {
+   "part": "roots.root-mass-down-the-right-wall-at-the-far-end",
+   "name": "Root mass down the right wall at the far end",
+   "at": "Right wall, lower",
+   "min": [
+    1.1937,
+    -0.0166,
+    -26.6065
+   ],
+   "max": [
+    2.3941,
+    5.5088,
+    -24.5246
    ]
   },
   {
@@ -668,73 +748,105 @@
    ]
   },
   {
+   "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+   "name": "Roots hanging from the vault before the webs",
+   "at": "Left wall",
+   "min": [
+    -2.3685,
+    2.5959,
+    -26.5218
+   ],
+   "max": [
+    2.3151,
+    6.5636,
+    -23.519
+   ]
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-left",
+   "name": "Roots from the vault to the floor before the webs, left",
+   "at": "Left wall",
+   "min": [
+    -2.2415,
+    0.004,
+    -26.5787
+   ],
+   "max": [
+    -1.1093,
+    4.8961,
+    -24.4547
+   ]
+  },
+  {
+   "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
+   "name": "Roots from the vault to the floor before the webs, right",
+   "at": "Right wall, lower",
+   "min": [
+    1.0615,
+    0.0038,
+    -26.6814
+   ],
+   "max": [
+    2.2401,
+    5.7213,
+    -24.529
+   ]
+  },
+  {
    "part": "roots.pale-mushrooms-at-the-foot-of-the-roots",
    "name": "Pale mushrooms at the foot of the roots",
    "at": "Floor slabs",
    "waitsFor": "pale-fungus",
    "groups": [
     {
+     "where": "the left side, on the clear stone between the feet of the roots that sprawl from the left wall",
+     "min": [
+      -1.9633,
+      -0.009,
+      -18.8391
+     ],
+     "max": [
+      -1.6467,
+      0.1655,
+      -18.427
+     ]
+    },
+    {
+     "where": "the right side, on the clear stone before the feet of the strands down the right wall",
+     "min": [
+      1.8183,
+      -0.0079,
+      -17.9722
+     ],
+     "max": [
+      2.1498,
+      0.1033,
+      -17.5581
+     ]
+    },
+    {
      "where": "the left wall's foot, among the flares of the thick near-left trunks",
      "min": [
-      -1.8359,
+      -2.0971,
       -0.0098,
-      -16.0048
+      -15.9283
      ],
      "max": [
-      -1.6296,
-      0.098,
-      -15.4955
-     ]
-    },
-    {
-     "where": "the near left, where the roots' feet end on the floor",
-     "min": [
-      -1.8817,
-      -0.0075,
-      -14.1212
-     ],
-     "max": [
-      -1.4967,
-      0.115,
-      -13.7466
-     ]
-    },
-    {
-     "where": "the right wall's foot, at the foot of the roots that hang before the murals",
-     "min": [
-      1.623,
-      -0.0006,
-      -17.0451
-     ],
-     "max": [
-      2.1109,
-      0.0801,
-      -16.7596
-     ]
-    },
-    {
-     "where": "the near right corner, at the wall's foot",
-     "min": [
-      1.795,
-      -0.0095,
-      -14.3683
-     ],
-     "max": [
-      2.0775,
-      0.093,
-      -14.2093
+      -1.479,
+      0.1415,
+      -15.6002
      ]
     }
    ],
    "min": [
-    -1.8817,
+    -2.0971,
     -0.0098,
-    -17.0451
+    -18.8391
    ],
    "max": [
-    2.1109,
-    0.115,
-    -13.7466
+    2.1498,
+    0.1655,
+    -15.6002
    ]
   }
  ],
@@ -749,11 +861,12 @@
   "paving": 182,
   "roots": {
    "solids": 4,
-   "roots": 353
+   "roots": 353,
+   "trunks": 35
   },
   "wallStrands": {
-   "groups": 5,
-   "strands": 158
+   "groups": 7,
+   "strands": 236
   },
   "litter": {
    "pieces": 3968,
@@ -893,14 +1006,32 @@
    "longestM": 3.743,
    "broughtIn": 18
   },
+  "vaultRoots": {
+   "roots": 109,
+   "notMade": 11,
+   "leastOverFloorM": 2.6,
+   "longestM": 3.875
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, left": {
+   "roots": 33,
+   "notMade": 0,
+   "leastOverFloorM": 0.005,
+   "longestM": 4.825
+  },
+  "vaultRoots:Roots from the vault to the floor before the webs, right": {
+   "roots": 29,
+   "notMade": 0,
+   "leastOverFloorM": 0.004,
+   "longestM": 5.651
+  },
   "mushrooms": {
-   "mushrooms": 10,
-   "groups": 4,
+   "mushrooms": 11,
+   "groups": 3,
    "acrossM": [
-    0.0885,
-    0.1911
+    0.0878,
+    0.1962
    ],
-   "sizes": 10,
+   "sizes": 11,
    "pointsOfOtherPartsInside": [
     0,
     0,
@@ -911,98 +1042,108 @@
     0,
     0,
     0,
-    0
+    0,
+    50
    ],
    "stand": [
     {
      "at": [
-      -1.7759,
+      -1.7441,
+      -0.0085,
+      -18.535
+     ],
+     "acrossM": 0.1962,
+     "tallM": 0.1394
+    },
+    {
+     "at": [
+      -1.7474,
+      -0.009,
+      -18.746
+     ],
+     "acrossM": 0.1647,
+     "tallM": 0.1738
+    },
+    {
+     "at": [
+      -1.8297,
+      -0.009,
+      -18.714
+     ],
+     "acrossM": 0.1535,
+     "tallM": 0.1229
+    },
+    {
+     "at": [
+      -1.749,
+      -0.009,
+      -18.6515
+     ],
+     "acrossM": 0.0934,
+     "tallM": 0.0896
+    },
+    {
+     "at": [
+      -1.8828,
+      -0.0085,
+      -18.5077
+     ],
+     "acrossM": 0.1384,
+     "tallM": 0.135
+    },
+    {
+     "at": [
+      1.979,
+      -0.0079,
+      -17.8447
+     ],
+     "acrossM": 0.0878,
+     "tallM": 0.0643
+    },
+    {
+     "at": [
+      2.0736,
+      -0.0079,
+      -17.6506
+     ],
+     "acrossM": 0.181,
+     "tallM": 0.1058
+    },
+    {
+     "at": [
+      1.886,
+      -0.0079,
+      -17.6571
+     ],
+     "acrossM": 0.1214,
+     "tallM": 0.111
+    },
+    {
+     "at": [
+      2.0231,
+      -0.0079,
+      -17.9161
+     ],
+     "acrossM": 0.107,
+     "tallM": 0.0906
+    },
+    {
+     "at": [
+      -1.9996,
+      -0.0098,
+      -15.8566
+     ],
+     "acrossM": 0.1764,
+     "tallM": 0.1371
+    },
+    {
+     "at": [
+      -1.5511,
       -0.002,
-      -15.563
+      -15.6663
      ],
-     "acrossM": 0.1442,
-     "tallM": 0.0727
-    },
-    {
-     "at": [
-      -1.722,
-      -0.0098,
-      -15.7601
-     ],
-     "acrossM": 0.1608,
-     "tallM": 0.1072
-    },
-    {
-     "at": [
-      -1.7839,
-      -0.0098,
-      -15.9428
-     ],
-     "acrossM": 0.1256,
-     "tallM": 0.0715
-    },
-    {
-     "at": [
-      -1.6556,
-      -0.0075,
-      -14.0297
-     ],
-     "acrossM": 0.1861,
-     "tallM": 0.0945
-    },
-    {
-     "at": [
-      -1.534,
-      -0.0075,
-      -13.8079
-     ],
-     "acrossM": 0.0885,
-     "tallM": 0.0382
-    },
-    {
-     "at": [
-      -1.7751,
-      -0.0044,
-      -13.8152
-     ],
-     "acrossM": 0.1911,
-     "tallM": 0.1189
-    },
-    {
-     "at": [
-      1.6753,
-      -0.0006,
-      -17.0066
-     ],
-     "acrossM": 0.0948,
-     "tallM": 0.0507
-    },
-    {
-     "at": [
-      2.0491,
-      -0.0006,
-      -16.8163
-     ],
-     "acrossM": 0.1097,
-     "tallM": 0.0789
-    },
-    {
-     "at": [
-      1.8578,
-      -0.0084,
-      -14.284
-     ],
-     "acrossM": 0.1327,
-     "tallM": 0.0709
-    },
-    {
-     "at": [
-      2.0077,
-      -0.0095,
-      -14.2858
-     ],
-     "acrossM": 0.1732,
-     "tallM": 0.0999
+     "acrossM": 0.1279,
+     "tallM": 0.1412
     }
    ]
   }
