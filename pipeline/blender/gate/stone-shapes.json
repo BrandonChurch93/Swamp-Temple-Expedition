@@ -609,9 +609,10 @@
   }
  },
  "roundDoor": {
-  "note": "The round stone door as a made file, a first bake (the lead's notes n2620, point 5, and n2630, point 6). Its size, place and axis are the layout's (the thing named here); the carved surround is as wide as the layout's disc (config: units.gate.build.disc names the unit and the thing), read by code. All else here is a shape number of this script, the build's starting number. The file waits in held/ until the look holds the surface named here (look_builder's row round-door-stone); the row of the door stays a stand-in until then (n2590, point 3).",
+  "note": "The round stone door as a made file, a first bake (the lead's notes n2620, point 5, and n2630, point 6). Its size, place and axis are the layout's (the thing named here); the carved surround is as wide as the layout's disc (config: units.gate.build.disc names the unit and the thing), read by code. All else here is a shape number of this script, the build's starting number. The door's stone is named in the line `material` below, with its note: a stone that main's look holds now, its own row later (n2940, point 3). A file whose surface the look does not hold would be written into held/ and not into the set; this one is written into the set.",
   "thing": "Round stone door",
-  "material": "Round door stone",
+  "material": "Wet wall block stone",
+  "materialNote": "The one line of data for the door's stone (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: build the round door now, on a stone that main holds; its own row is swapped in later, in one line of data). Wet wall block stone is the stone of the front the door stands in, a surface main's look holds. When the look's own row for the door (round-door-stone, named Round door stone here) is on main, the line above takes that name and the set is baked again; nothing else changes. Written Dec 5, 2026, 6:04 AM MT.",
   "sides": 96,
   "tileM": 1.0,
   "chamferM": 0.03,
