@@ -228,8 +228,8 @@
     "sha256": "128bf7ce357782a01016883a1d6d0e1d4d77143920cd2cfab793fdcbd579e52e"
    },
    "postHook": {
-    "bytes": 35916,
-    "sha256": "e4ac58fca32960b9ad3a01bbb6efd04cc5ca297d8edd24ae2a17005c487c5dd4"
+    "bytes": 70172,
+    "sha256": "b8d0c9e7367b6e83bfa27acebd728e958ed0f5251d91cce5cdff0a0e809409a8"
    },
    "disc": {
     "bytes": 1249288,
@@ -267,8 +267,8 @@
    }
   },
   "table": {
-   "bytes": 6740,
-   "sha256": "eda40c469ecbd90e889cce242c12c091109db58bd061fc82b665d0c0ece98442",
+   "bytes": 6741,
+   "sha256": "3568631f4cb20b0d9db6c489fd87d1855de1b0efc42ec081b1148fdf0e84e8c5",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -428,21 +428,27 @@
     "bytes": 90172
    },
    "post-hook": {
-    "triangles": 664,
+    "triangles": 1332,
     "boxM": [
-     0.052,
-     0.2013,
-     0.0583
+     0.0312,
+     0.143,
+     0.1122
     ],
     "materials": [
      "rusted-tin"
     ],
     "bar": {
      "ringHoleTopM": 0.013108,
-     "barAxisM": -0.000892,
-     "barHalfM": 0.004
+     "barAxisM": -0.000492,
+     "barHalfM": 0.0036,
+     "barAcrossM": 0.0132,
+     "crookOutM": 0.125,
+     "eyeAtM": 0.092508,
+     "eyeRadiusM": 0.012,
+     "tipRiseM": 0.036,
+     "crookM": 0.015
     },
-    "bytes": 35916
+    "bytes": 70172
    },
    "disc": {
     "triangles": 33276,
@@ -470,7 +476,7 @@
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "42681b08",
+   "commit": "9f22c759",
    "things": [
     "beltHook",
     "postHook",

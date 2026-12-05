@@ -1815,8 +1815,8 @@
       "foundAtNote": "How a thing waits on the solid of world/layout.json that names it: top is stuck into its top (hands.items.machete.foundAt), hook is hung at its side toward the nearest point of the path (hands.items.lantern.foundAt). A thing not named here is the solid itself. The build's reading of the two foundAt lines, set in Phase 2 (addendum 005, rule 23).",
       "postHookBelowTopM": 0.15,
       "postHookBelowTopMNote": "How far below the top of the mooring post the top of the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
-      "postHookOutM": 0.15,
-      "postHookOutMNote": "How far out from the side of the mooring post the lantern hangs on its hook. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "postHookOutM": 0.125,
+      "postHookOutMNote": "How far out from the side of the mooring post's solid the lantern hangs on its hook. MEASURED by code in the landing's approved picture (Dec 4, 2026; the lead's note n2560, point 1; no mark was drawn on it): the lantern's foot is 178 pixels broad, which at hands.build.lanternBodyM's 0.16 m gives 1,112 pixels to a metre; its middle line stands 0.056 m out of the post's edge in the rows just over the lantern and 0.080 m out of it at the foot, where the lantern's near side meets the post's edge. Taken: 0.08 m out of the post's drawn face, so that a lantern 0.16 m broad hangs close and clear of the wood. STATED by scenes_near_builder (Dec 4, 4:56 PM MT, its take 69, not on main at this writing): the post's drawn face stands 0.04 to 0.05 m outside its solid's face; this number is counted from the solid's face, so 0.045 m is added: 0.125 m. Before it was 0.15, the build's starting number. Free to tune.",
       "postHookM": [
         0.02,
         0.02,
