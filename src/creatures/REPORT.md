@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:32 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:49 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:49 PM MT, Dec 5: the four still runs on `af116525`; what follows it (the four have not run on this commit)
+
+A heartbeat: text alone. The four run alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` since 9:28:00 PM MT (tsc 0, build 0; the tests run still, no red line so far); nothing runs beside them.
+
+- What I see again in my newest pair beside the fight's picture (the scratch stance, set-back scratch camera, tick 512), STATED: my legs read as thick brushes that go out and then down like a table's; the picture's are slim and stand in tall arches, the knees well over the body; mine is an even mid brown, the picture's dark with lit hair at its rim.
+- After the four, in this order: the heavy tests on the stance's trial 2 (scratch); trial 21 of the fur's tone beside trial 20 and S08 (a drawing alone; laid only if it reads nearer, with the take measured unmoved before its push); then a scratch trial of longer bones under the same span (the span stays inside the lead's bounds of n2260; no bound of a test loosened), to bring the standing knees over the body as the picture has them. That last one moves the performer's take: scratch alone, for the lead's word.
 ## 9:32 PM MT, Dec 5: slip 139; the four still runs on `af116525` (the four have not run on this commit)
 
 A heartbeat: text alone. The four run alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` since 9:28:00 PM MT (tsc 0 and build 0 so far; the tests run); nothing runs beside them. Their printed ends go into the next entry and into the 10:55 PM MT report.
