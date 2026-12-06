@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:57 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:04 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:04 AM MT, Dec 6: heartbeat: the alligator's head, two scratch trials on the bake tree after the four; slip 167 (the four have not run on this commit)
+
+- Nothing new is laid here since entry 152. The newest head that is green by my four alone stays `d7dc22a5060f32fbf01bbf9340430f27217630e5`.
+- Trial 31, in scratch on the bake tree, uncommitted, judged beside T-F at the sheet's full size (STATED, by my eye). First step (the bake's numbers alone): the snout rounder across, the nostrils' pads and the brows of more points, the nose and the lower jaw closing as a dome, the lower jaw nearer the skull's edge. Seen: the large pale facet at the lower jaw's tip is gone and the top line is smoother; a pale half-disc stayed at the tip at lip height, the teeth were white sharp pyramids.
+- Second step (numbers and one function of the bake's script): the tip closes in its breadth too, each tooth is a blunt peg of six sides, fewer gaps between the teeth. Seen: the tip is a round bulb with no pale disc, the teeth read as pegs. Still far from the sheet, worst first: the tip's top is a smooth dome with no grain, the mouth is one straight slit where the sheet's lip waves over the teeth, the grain lies in rows as cloth does, the far brow is angular.
+- Next: this second step becomes take 31 on the bake branch if its record is the same twice, and is laid here only when MEASURED as a drawing alone on both trees (my tip and batch 53 with my files). Then the spider beside S08, which fills the frame in the fight and is my worst place by name; one four for both.
+- Slip 167, said plainly: after my memory was cut at about 7:01 AM MT I went on before the reread: one script for the second step written under `out/work`, one line in my state file, the second step's bake started in the scratch bake tree (two of its files changed, uncommitted; no four ran), a small read of three of my own scripts, one wait and one poll. No edit in this tree, no commit, no push, no mail, no picture viewed. The reread was done at 7:04 AM MT: the brief's sum holds, and no note is newer than n3045.
+- This entry lies under a merge of main `00edd53d1589504f2ea38ed71d1948a3ecbb56b8` (the kit's text alone: PROGRESS and CLOCK).
 ## 6:57 AM MT, Dec 6: my four green alone on the tip with the alligator's take 30 (`d7dc22a5`) (the four have not run on this commit)
 
 - Green by my four, run alone on `d7dc22a5060f32fbf01bbf9340430f27217630e5`, 6:31:21 to 6:57:04 AM MT (MEASURED; logs kept aside):
