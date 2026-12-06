@@ -1,54 +1,57 @@
-# hero_second_builder: report of 6:54 PM MT, Dec 5, 2026
+# hero_second_builder: report of 8:50 PM MT, Dec 5, 2026
 
-Branch `agent/hero`, tip `cc636a9f` (it holds `main` at `d10436e5`). Bake scripts: `agent/hero-bake` at `6342840f629fcbea242efa088499ea49e0d06b74`. Free disk 6408M.
+Branch `agent/hero`, tip `b1f17a94` (it holds `main` at `93297527`). Since `5f08191d`, which the heads below hold, `main` moved in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git). Bake scripts: `agent/hero-bake` at `cbe06a4ac104842dfe0022725242d8f4510224a2`. Free disk 6176M.
 
 ## Heads, green or red, by which lines
 
-- `f6d99b11ca047f3885eab84a495e8d71e5557bd6`: GREEN by my four alone, MEASURED 5:37:08 to 6:08:49 PM MT, nothing beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. Named to `tools_builder` at 6:09 PM MT.
-- `5fbfe421904bd8cdda4fcc0b353cd7653e659741` (the far heads without their stumps): GREEN by my four alone, MEASURED 6:22:17 to 6:54:43 PM MT, nothing beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. It holds `f6d99b11`.
-- Commits after `5fbfe421` up to the tip: text and looks alone, not run by the four.
-- `a61d3560662adddbc98bf4e924081199cc37f5b4`: green by my four, 4:02 to 4:34 PM MT, named to the tools at 4:35 PM MT; both heads above hold it.
+- `a15a490ab76ace460af0bde9db68165e357560f9`: GREEN by my four alone, MEASURED 7:33:36 to 8:05:49 PM MT, nothing beside it: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. It holds `5fbfe421` (green by my four, 6:22:17 to 6:54:43 PM MT), the knot off three crowns and the near right head's even rods.
+- `12ca4a5843fe741984c3930af2344adf7c3f0302` (the steps, side walls, wings and kerbs in their second form): its four began at 8:22:19 PM MT, alone, and still runs as this is written: `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm test` at 152 of 213 files with no red so far, `npm run determinism` to come. Neither green nor red yet; the result goes into `REPORT.md` on `agent/hero` and into the next writing of this file.
+- Commits after `12ca4a58` up to the tip: text alone, pushed between runs of the four, not run by it.
 
-FOR THE BATCH: 5fbfe421904bd8cdda4fcc0b353cd7653e659741 on `agent/hero` (green by my four, 6:54 PM MT; it holds `f6d99b11` and `a61d3560`; whether `hero_builder` told the tools that the head holds `3a640ac2` is UNKNOWN)
+FOR THE BATCH: `a15a490ab76ace460af0bde9db68165e357560f9` on `agent/hero` (green by my four). UNKNOWN whether `hero_builder` told the tools that the head holds `3a640ac2`. `12ca4a58` follows once its four is green.
 
-## What I did since the last report (my limit mail of 3:20 PM MT and n3043, n3044)
+## What I did since the last report (6:54 PM MT)
 
-- n3043, ask 2 (a): the near right head's disc wider and taller than its box, thick rods. MEASURED by code how far it stands out of the layout's box: left 0.273, right 0.384, front 0.172, behind 0.472, above 0.423 m; the rods do not stand out; nearest such point to a walker's eye 1.351 m (arm 0.75 m); no layout solid met; box and solids unchanged. In `a61d3560`.
-- n3043, ask 4 (b): the scratch pair for a wider reach of the right fallen head. Best place at the bound of a third shows 1.09 times the face; way (a) stays. Nothing laid.
-- n3044, "pale": the two fallen heads damp all over (take 16; wet at the water 0.5 to 0.8, fading over 2.5 of the height; the first number of `fallenMoss` stays 0.23). MEASURED, the right head where it shows, darkest tenth, median, lightest tenth of 255: 34 60 77 before, 29 47 62 now; `S04` 55 76 155. In `f6d99b11`.
-- n3044, "no water round them": NOT mended, and not mendable in my folders. MEASURED from `world/layout.json` by code: from the camera of `S04` a free line reaches 0.138 and 0.147 of the water round the two heads and none of the water before them; the head platform's wings hide it (the water lies 1.2 m under the deck). A what-if in memory alone: the water's top 0.5 m higher gives 0.488 and 0.518, and 0.449 and 0.420 before the heads. See ask 1.
-- The near right head without the stump on its disc (in `f6d99b11`); both far heads without their pointed stumps (in `5fbfe421`): `variantTrunkEach` to 0.0, as `S04` has the three.
-- Numbers for the look, sent to `look_builder` in two low-priority lines (5:20 and 6:23 PM MT): the near heads' faces stand where `S04` has them (median 28 and 31; `S04` 34 and 27); the far heads do not (median 38 and 34; `S04` 81 and 80; lightest tenth 67 and 57; `S04` 183 and 167).
-- All of it with its looks and measures in `pipeline/blender/causeway/sample/REPORT.md` on `agent/hero`.
+- The low knot off three crowns (both far heads, the near right head): the splintered stub stood where the trunk's height is 0.0. Baked 6:57 to 7:15 PM MT; in `8a35cbd0`.
+- The near right head beside `S04`: its rods even and paler bars (width 0.33 to 0.24 of the gap), its nose whole. Baked 7:22 to 7:29 PM MT; in `f8c8b280`, pushed as `a15a490a`.
+- Then the worst I named beside `S04`: the steps. They read as pale flat boards with hair-line joints. Second form of the stone floors and walls: joints 0.05 m wide and 0.07 m deep (0.03 and 0.03), edges rounded 0.04 m, blocks sunk unevenly 0.025 m, more chips, a wear of their own, upright faces wet. MEASURED on step 1's file: the risers' wet 0.31 to 0.79, the top's 0.71 to 0.82. Sixteen of seventeen things baked 8:06 to 8:13 PM MT; in `12ca4a58`. MEASURED: no point more than 0.0096 m out of its layout box (0.01 allowed); 0.893 to 0.994 of the normals outward.
+- NOT done: `Causeway deck (paved way)`. With the new numbers its lighter mesh failed my own test (points 0.015 and 0.020 m out of the box; 5,879 of 7,507 normals outward where 0.8 must be). I did not loosen the test. The deck's two files stay those of Dec 4, and `RECIPE.md` says that today's data file does not give them.
+- FOUND while the four ran, MEASURED by code on the files and the layout: a step of the flight is a box from the bed up, and about a ninth of its skin is ever seen (its tread and the top 0.2 m of its riser); the hidden eight ninths took their share of its 3,217 triangles and of its one sheet of 1024 px. That is why the moss shows in coarse squares. The mend is written on the bake worktree (`hidden.py`: hidden faces stay, thinned first and small on the sheet) and NOT yet baked or pushed; three more numbers for the floors wait with it (less moss on the treads, finer pits, darker risers).
+- After each laying, alone: table joined 0, tsc 0, my tests 0 (27 files, 298 passed), build 0.
+- All of it with looks and measures in `pipeline/blender/causeway/sample/REPORT.md` on `agent/hero`.
 
 ## Worst place by name
 
-The causeway's two fallen heads (`Fallen head in the water, left` and `right`): small, half hidden by the wing, the kerb and the near plinth, in shade, their faces do not read, and no water is seen round them. Second: the two far standing heads, near black where the picture's stand in lit haze.
+By my eye beside `S04` (STATED): the foot of the frame. The steps are still brown, blotched and dry where the picture's are near black, wet, with water falling over them, and five steps fill the frame where the picture has three with water at their foot. Of that, mine: the blotches (the moss shows as coarse squares on the wings and the lower steps) and the deck. Not mine: the stone's colour row and the falling water (the look's), the water's height (the layout's, ask 1). Second: the two fallen heads, flat pale slabs with no water round them. Third: the far heads, near black.
 
 ## What comes next
 
-1. The low knot left on three crowns: a splintered stub of the trunk's break still stands where the trunk's height is 0.0. One condition in `roots.py` on `agent/hero-bake` (written, not baked yet), one scratch bake, then the three heads baked anew, their rows, a four.
-2. Then the worst I can mend myself beside `S04`: the near right head's rods (dark and thin beside the picture's pale bars), and the fallen heads' faces from the walker's nearest standing places.
-3. The crossing's head and its mound stay undrawn by my heads until the lead's addendum on its box (n3043, ask 3).
+1. Right after the four: one scratch bake of step 1 with `hidden.py` and the three numbers; if it holds, all seventeen stone things baked anew (about 7 minutes), laid, tested, a still beside `S04`, a four.
+2. The deck with it: its lighter mesh held inside the box by the bake; my test of the normals made truer, not looser. If the way is still soft: cut in lengths, or the film tier's first files for the stone the camera of `S04` sees.
+3. Then the fallen heads' faces (their shade taken from the sky as they lie, one scratch bake first), from the walker's nearest standing places too.
+4. The crossing's head and its mound stay undrawn by my heads until the lead's addendum on its box (n3043, ask 3).
 
 ## Asks, one line each, with my recommendation
 
-1. Water round the fallen heads: an addendum that lifts the water's top beside the causeway by 0.5 m (to 0.7 m under the deck). Recommendation: yes; it costs the two water solids, the two fallen heads' boxes, one bake of mine (6 minutes) and whatever else reads that height (UNKNOWN to me). I change nothing under `world/`; until it is ruled the heads stay as they are.
-2. "Pale" (n3044) reads against "the faces stay pale" (n2930, point 3; n2940, points 3 and 4). Recommendation, taken: the later note holds; the stone's row and the moss stay, the wet alone darkens them, and one number takes it back.
-3. The far heads near black: the look's air and light over the far end of the causeway. Recommendation: `look_builder` takes it; sent with numbers.
-4. n3043, point 5 ("the lead's addendum on the disc's size in `world/layout.json`") read against its ask 2 ("The box and the solids stay unchanged"): n3045 says it is the carried stone disc, not my head's; nothing to rule. I changed nothing in the layout.
+1. Water round the fallen heads and at the steps' foot: an addendum that lifts the water's top beside the causeway by 0.5 m (to 0.7 m under the deck). Recommendation: yes; it costs the two water solids, the two fallen heads' boxes, one bake of mine (6 minutes) and whatever else reads that height (UNKNOWN to me). I change nothing under `world/`.
+2. "Pale" (n3044) against "the faces stay pale" (n2930, point 3; n2940, points 3 and 4). Recommendation, taken: the later note holds; the wet alone darkens the fallen heads, and one number takes it back.
+3. The far heads near black: the look's air and light. Recommendation: `look_builder` takes it; sent with numbers at 5:20 and 6:23 PM MT.
+4. n3043, point 5 against its ask 2: n3045 says the disc is the carried stone disc; nothing to rule.
+5. New. The near heads' facing: `S04` shows the two near heads turned toward the way (the left about 40 degrees off its front, the right near profile); `S02` shows all four facing the walker who comes, and the layout has `turn_y_deg` 0, as `S02`. MEASURED: at turn 0 the camera of `S04` sees each near head 30 degrees off its front. Recommendation: leave the layout. If the lead wants the facing of `S04`: a quarter turn keeps the square boxes, and costs a bake of both near heads (about 40 minutes) and my tests of fit. I change nothing.
+6. New. The steps' colour and water: the row of `causeway-paving` draws sandy brown where `S04` has grey to near black wet stone, and no water runs over the steps. Recommendation: `look_builder` takes both; my files carry the wet (green) and the hollows (blue) for it to darken by.
 
 ## Slips and differences from the lead's words
 
-- After the memory cut of about 5:20 PM MT three steps ran before the saved brief was read (a clock read, one line to `look_builder`, a wait on a bake). It was the third time. After the cut of about 6:50 PM MT it happened a fourth time: two waits on the running four came before the brief; it was read whole at 6:52 PM MT, with the twelve notes, before anything else was done.
-- One push came 22 minutes after the one before (5:57:21 to 6:19:46 PM MT), while a bake ended.
-- Ask 2 of n3043 said one scratch bake; two ran.
-- n3045 has me push a third branch, `agent/hero-report`; my brief names two. The later note holds; only `report.md` and the three pictures go onto it.
+- After the memory's cuts of about 7:33 PM and 8:22 PM MT the saved brief was again not read first (the fifth and sixth time): each time one commit, its push and the start of the four came before it. All thirteen texts were read whole at 7:34 to 7:36 PM and at 8:23 PM MT. Nothing those steps did went against the texts (MEASURED by reading them after), but the order was wrong.
+- No line went to `tools_builder` for my green heads: n3040 point 2 reads against n3045 point 1; the later holds, the line `FOR THE BATCH:` alone names them.
+- On this machine alone a still applies a scratch patch that draws the crossing's head and takes it out again; no commit holds it.
+- The deck's files and the data file no longer agree (above); said in `RECIPE.md`.
+- A third branch, `agent/hero-report`, against my brief's two: n3045 holds.
 
 ## The pictures
 
-- `p1.jpg`: the whole working frame of the page (film tier, `causeway.test`, from the camera of `S04`, 6:22 PM MT) over `S04`. Worst fault: no water beside the way and no lit haze; the far end is dark boxes and a curtain of red-brown stems where the picture is open to the gate.
-- `p2.jpg`: both fallen heads' parts of the frame: take 15, take 16 (damp), `S04`; the left head's over the right one's. Worst fault: each reads as a flat slab in shade, half hidden, with no water round it.
-- `p3.jpg`: the middle part of the frame with both far heads: with their stumps (5:28 PM MT), without (6:22 PM MT), `S04`. Worst fault: the far heads are near black and their faces do not read; the picture's stand lit in haze over open water.
+- `p1.jpg`: the whole working frame of the page (film tier, `causeway.test`, from the camera of `S04`, 8:21 PM MT) over `S04`. Worst fault: no lit haze and no open water; the far end is grey boxes and a curtain of red-brown stems where the picture is open to the gate and its tree.
+- `p2.jpg`: the lower middle of the frame: 7:32 PM MT (first form), 8:21 PM MT (second form), `S04`. Worst fault: the steps are brown, blotched and dry; the picture's are near black and wet with water falling over them.
+- `p3.jpg`: the near right head's part of the frame: before, with even rods (7:32 PM MT), `S04`. Worst fault: the head is seen 30 degrees off its front where the picture has it near profile (ask 5), and its rods are dark under the disc.
 
 UNKNOWN: whether `hero_builder` told the tools that the head holds `3a640ac2`; which stills the lead looked at at 4:01 PM MT.
