@@ -2,9 +2,17 @@
 
 Written Dec 6, 2026, 8:40 AM MT (clock read 08:40:30), whole, ahead of the limit of 8:55 AM MT. The whole report before it: 6:42 AM MT, Dec 6, added to three times up to 7:34 AM MT. The next whole report: 10:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 9:16 AM MT, Dec 6 (clock read 09:16:14)
+
+- `76171e91` is GREEN. The four alone on it, 8:39:20 to 9:16:01 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,137 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as on every head before it). Beside it I used the edit tool on files outside that tree, read, and used git (this report's push of 8:41 AM MT and one push of the bake branch), nothing else.
+- It is the head without take 112: the log run's stone, take 15, the reeds, take 113, and the boardwalk's torn planks as take 110 made them. The line `FOR THE BATCH:` below now names it.
+- The bake branch is at `edab1d37757af9b7e1373eb25ad64a1bd16732a2` (pushed 8:41 AM MT): the two rows of take 112 are out of the bake's shapes too, before take 114 runs; take 114 (two more boards lying on the deck's end) is still written and not run. It runs next.
+- One more time written ahead of the clock, mended before its commit: "8:42 AM MT" in a note of the bake's `shapes.json`, written just before the clock read 08:41:30 (mended to 8:41).
+- At 8:41 AM MT one `git fetch` answered 503 from the host and the next answered 0; nothing was lost.
+
 ## Heads
 
-- `agent/scenes-near-logrun`: `76171e91ac09f4ad47cb4c567b63dbf55c578759` (pushed 8:39 AM MT): `f8ba37c7`, on it the boardwalk's take 112 taken out again (`6eb8ff5b`; addendum 012, rule 4; ask n) and main `c1402fd7` (the merge brought `kit/CLOCK.json` and `kit/PROGRESS.md` and nothing else). It holds the log run's stone, take 15, and the reeds, take 113, and not take 112. Not green or red yet: its four runs since 8:39:20 AM MT and ends at about 9:16 AM MT; its result comes as an addition to this report.
+- `agent/scenes-near-logrun`: `76171e91ac09f4ad47cb4c567b63dbf55c578759` (pushed 8:39 AM MT): `f8ba37c7`, on it the boardwalk's take 112 taken out again (`6eb8ff5b`; addendum 012, rule 4; ask n) and main `c1402fd7` (the merge brought `kit/CLOCK.json` and `kit/PROGRESS.md` and nothing else). It holds the log run's stone, take 15, and the reeds, take 113, and not take 112. GREEN by its four (the section added 9:16 AM MT).
 - Under it `f8ba37c7a9a19da505de28562655fd0c30616c85` (pushed 7:57 AM MT): the green `9f2188d8`, on it take 113 of the boardwalk's bake laid (`b6991fb4`: the reeds) and main `69a93389` (the merge brought `kit/CLOCK.json` and `kit/PROGRESS.md` and nothing else). Its four had one red file, a crashed browser page, and that file passes alone (below). It holds take 112.
 - Under it `9f2188d8cafab360bd7e2f7d6fbc84cfe24d172e` (pushed 6:46 AM MT): the green `c3a06555`, on it the log run's stone, take 15, and the boardwalk's take 112 laid (`55edaf81`) and main `34096154`. GREEN by its four (below), with one thing of mine named beside it.
 - Under it `c3a065558fe1cc8e010799ffb8c93474219f98ab` (pushed 5:52 AM MT; take 111). GREEN by its four.
@@ -14,7 +22,7 @@ Written Dec 6, 2026, 8:40 AM MT (clock read 08:40:30), whole, ahead of the limit
 
 ## Green or red, and by which lines
 
-- `76171e91`: not green or red yet (its four runs since 8:39:20 AM MT). Before its commit, on its tree (MEASURED): `npm run parts` 0; the tests of the boardwalk, the crossing, the landing, `tests/scenes` and `tests/parts`, 18 files of 18, 100 tests passed; `npx tsc --noEmit -p .` 0.
+- `76171e91`: GREEN by its four, 8:39:20 to 9:16:01 AM MT (the section added 9:16 AM MT, above). Before its commit, on its tree (MEASURED): `npm run parts` 0; the tests of the boardwalk, the crossing, the landing, `tests/scenes` and `tests/parts`, 18 files of 18, 100 tests passed; `npx tsc --noEmit -p .` 0.
 - `f8ba37c7`: GREEN BY n3043 e, one file named; or VOID by n2910: the lead's to hold. The four on it, 7:58:20 to 8:31:38 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 1 (232 files of 233 passed; 2,517 tests passed, 1 failed, 1 expected fail, 2 skipped; 1,938 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; the same take hash). The one red file: `tests/hands/reading.test.mjs` (the hands builder's), "Error: page.evaluate: Target crashed" at its line 164: a crashed browser page, no line of a check failed. That file alone on the same head, 8:31:55 to 8:37:18 AM MT (MEASURED): exit 0, 1 file of 1, 1 test passed (323 s). Two rules meet here and I name both: n3043 e, "a head whose red files pass alone is green, each such file named"; n2910, a four whose one red is a closed browser is void. A FAULT OF MINE beside that four, at 8:26 to 8:27 AM MT: nine edits of this report's draft made through the script tool of my harness in one call (named under Slips); it touched nothing of the tree under test. I do not offer this head: it holds take 112.
 - `9f2188d8`: GREEN. The four on it, 6:56:08 to 7:32:43 AM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,134 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS, 9 draws in 4 fresh browser processes; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as on `c3a06555`). A FAULT OF MINE beside that four: between 6:59 and 7:00 AM MT I ran `python3 --version` once (a stray tail on a reading command, its output thrown away; it wrote nothing and read no file of the repo). My own rule, from the lead's "One four at a time on a machine, nothing beside it", forbids even that. I let the four run on and I hold its result; if the lead holds that run void, `c3a06555` is the newest head before `f8ba37c7` whose four had nothing beside it.
 - A run that is no result: the four first started on `9f2188d8` at 6:47:10 AM MT I stopped myself at 6:52:20 AM MT, when only `npm run build` had ended (0), because I then meant to take the boards of take 112 out (ask n); having measured, I started the four again on the same head.
@@ -22,9 +30,9 @@ Written Dec 6, 2026, 8:40 AM MT (clock read 08:40:30), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: none
+FOR THE BATCH: 76171e91ac09f4ad47cb4c567b63dbf55c578759
 
-(Why none: `c3a06555` is in the tools' batch 64 already, by the tools builder's word of 8:14 AM MT (STATED). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered; the tools builder holds `9f2188d8` out of its batch 65 for addendum 012, rule 4. The head without take 112, `76171e91ac09f4ad47cb4c567b63dbf55c578759`, with the log run's stone, take 15, and the reeds, take 113, is under its four; when that is green this line names it, in an addition to this report at about 9:20 AM MT.)
+(Changed 9:16 AM MT: this line said `none` from 8:40 AM MT until the four on `76171e91` had ended green. `c3a06555` is in the tools' batch 64 already, by the tools builder's word of 8:14 AM MT (STATED). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered; the tools builder holds `9f2188d8` out of its batch 65 for addendum 012, rule 4. `76171e91` holds the log run's stone, take 15, and the reeds, take 113, and not take 112.)
 
 ## Done since the last whole report (6:42 AM MT, Dec 6)
 
@@ -53,7 +61,7 @@ Each step is the worst fault of mine that I could see beside an approved picture
 
 ## Next
 
-1. The four on `76171e91` to its end (about 9:16 AM MT); if green, an addition to this report whose `FOR THE BATCH:` line names it.
+1. DONE 9:16 AM MT: the four on `76171e91` ended green; the line `FOR THE BATCH:` names it.
 2. The boardwalk's end beside `LOOK`: take 114, two more boards lying on the deck's end, one of them propped (WRITTEN, NOT RUN, on the bake branch `63ff1edf`, pushed 8:07 AM MT, with its words `pipeline/blender/boardwalk/looks/boardwalk-deck-end-take-114.txt`). Before it runs, the two rows of take 112 come out of the bake's shapes too. Dressing on the deck, no solid; kept left of the plank on end and under a step's rise (`walk.build.stepRiseM`); measured against the alligator's line and from the camera of `LOOK` before it is laid; seen beside `LOOK`, kept or taken back.
 3. A frame of `boardwalk.look` of the head without take 112, beside `LOOK`, as the new `p2.jpg`.
 4. The crossing's foreground in the walker's own view (the sunken plank, the pale roots under the water), beside the crossing's approved picture.
