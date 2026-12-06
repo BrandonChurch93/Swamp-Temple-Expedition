@@ -29,7 +29,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: asked of Brandon, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? May the superseded working pictures leave this chat's attached files? One status an hour?
-- Open step: batch 55 (`129f7d09`), green by the tools (STATED): after the lead's check (Running jobs), one merge onto `main` with addendum 016's config edits.
+- Open step: batch 55 (`129f7d09`): check ended 1:05 PM MT, Dec 6: build, tsc pass; 4 tests fail in two page files; next: those tests on `main`, then the merge with addendum 016's edits, or a note.
 - Open step: the builders' reports since 6:27 AM MT, Dec 6, and the looks given to Brandon unopened: the lead's look, newest first, faults named; then the builders' next note.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -971,7 +971,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- The lead's check of batch 55: trial commit `62b88874`, tree `/home/user/b55`; started 10:32 AM MT, Dec 6; expected 100 minutes; log `out/work/b55-check.log`; past 200: Waits read, then the stop.
+- None.
 
 ## Running agents
 
@@ -981,7 +981,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads; n3047 | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 67 | batch 66 `44048dff` green (STATED 10:30 AM, Dec 6); batch 55 in the lead's check |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 67 | batch 66 `44048dff` green (STATED 10:30 AM, Dec 6); batch 55 checked, not merged |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Note n3045 | `683b5761` green and offered (STATED 10:30 AM, Dec 6); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13; n3047 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2501,6 +2501,9 @@ none
 - Dec 6, 2026, 1:05 PM MT: Owed from the notes: the 11:14 AM status went out about 11:20 AM MT; the 377th reading came after its line. No status reached Brandon from then to this one.
 - Dec 6, 2026, 1:05 PM MT: Status prepared, to go out as this turn's last message: clock ticked 1:05 PM; same first line; four frames of 12:16 and 12:17 PM attached, opened first; note n3047 to four builders.
 - Dec 6, 2026, 1:52 PM MT: compaction, the three-hundred-and-eighty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the 1:13 PM status, five files, sent before this reading, a fault; side UNKNOWN.
+- Dec 6, 2026, 1:57 PM MT: Batch 55's check ended 1:05 PM: build and tsc pass, 4 tests fail in two page files; not merged; whether `main` fails them too is UNKNOWN.
+- Dec 6, 2026, 2:01 PM MT: compaction, the three-hundred-and-eighty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: PROGRESS edited before this reading, status line taken back, a fault; side UNKNOWN.
+- Dec 6, 2026, 2:03 PM MT: Status made, this turn's last message: clock ticked 1:55 PM, 23.5 of 36.0; same first line; the four frames of 12:16 and 12:17 PM again, no newer one opened.
 
 ## From planning (Dec 1, 2026)
 
