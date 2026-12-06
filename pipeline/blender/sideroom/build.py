@@ -331,6 +331,7 @@ def things():
             m = math.sqrt(sum(v * v for v in e)); return ((x - e[0] / m) ** 2 + (z - e[2] / m) ** 2) / (s * s) + (y - e[1] / m) ** 2 / ((sy or s) ** 2)
         def near(x, y, z, e, s, p=1.0, sy=None): return math.exp(-far(x, y, z, e, s, sy) ** p)
         cut = SK.get('sharp', 1.0); nw = SK['noseWide']; nwx, nwy = nw if isinstance(nw, list) else (nw, nw); ew = SK['eyeWide']; ewx, ewy = ew if isinstance(ew, list) else (ew, ew)   # take 17: a hollow with a flat floor and a steep wall, the nose's taller than wide
+        RO, SU = SK.get('rough'), SK.get('sutures')
         def field(x, y, z):   # x across, y up, z toward the face: how far the bone stands from the middle, as a share of the radius, and how open its skin lies
             b, dn, f = max(0.0, -z), max(0.0, -y), max(0.0, z)
             r = 1.0 - SK['narrow01'] * x * x + SK['back01'] * b * b * (1.0 - abs(y)) - SK['tuck01'] * dn * b
@@ -342,7 +343,13 @@ def things():
             teeth = math.exp(-((y - SK['teethAt']) / SK['teethWide']) ** 2) * (1.0 if f > 0.15 and abs(x) < SK['teethAcross'] else 0.0)
             r += SK['brow01'] * math.exp(-((y - SK['browAt']) / 0.08) ** 2) * f * f * math.exp(-(x / 0.6) ** 2) + SK['cheek01'] * near(abs(x), y, z, SK['cheekAt'], 0.2)
             r -= SK['eye01'] * eye + SK['nose01'] * nose + SK['teeth01'] * teeth + SK['temple01'] * near(abs(x), y, z, SK['templeAt'], 0.25)
-            return r, max(0.0, min(1.0, 1.0 - 1.7 * eye - 1.7 * nose - 0.8 * teeth))
+            line = 0.0
+            if RO: r += RO['by01'] * G['noise'].noise(G['Vector']((x / RO['scale'] + 3.1, y / RO['scale'], z / RO['scale']))) * (1.0 - min(1.0, eye + nose))   # `rough` (take 38, S11; the lead's note n3047, line 2: `the skull smooth as a toy`): old bone is no smooth ball: it rises and falls a little all over, outside the hollows
+            if SU and y > SU['fromUp']:   # `sutures` (take 38): the seams of the brain case, thin wavering dark lines cut a little into the bone: one from the brow over the crown to the back, one across the crown from side to side, and one low round the back
+                wv = lambda t: SU['wave'] * (math.sin(SU['waves'] * t) + 0.5 * math.sin(2.3 * SU['waves'] * t + 1.0))
+                line = max(math.exp(-((x - wv(z)) / SU['wide']) ** 2) * (1.0 if z < SU['crossAt'] else 0.0), math.exp(-((z - SU['crossAt'] - wv(x) + SU['sweep'] * x * x) / SU['wide']) ** 2), math.exp(-((z - SU['backAt'] - wv(x) - SU['sweep'] * x * x) / SU['wide']) ** 2)) * min(1.0, (y - SU['fromUp']) / 0.1)
+                r -= SU['cut01'] * line
+            return r, max(0.0, min(1.0, 1.0 - 1.7 * eye - 1.7 * nose - 0.8 * teeth - (SU['dark01'] * line if SU else 0.0)))
         V, UV, M, F_ = [], [], [], []
         for i in range(nl + 1):
             th = math.pi * i / nl
@@ -434,14 +441,28 @@ def things():
                 wnd = min(LP['roundM'], Q[i][1], run - Q[i][1]); near_ = [q_ for q_, s2 in Q if abs(s2 - Q[i][1]) <= wnd + 1e-9]
                 return tuple(sum(q_[a_] for q_ in near_) / len(near_) for a_ in range(3))
             Q = [(eased(i), Q[i][1]) for i in range(len(Q))]
+        # `creases.ridges` (take 38, S11; the lead's note n3047, line 1): the cloth is drawn in nearly everywhere and stands at its full girth only along narrow lines: folds that stand up as ridges on slack cloth, in the place of narrow valleys cut into a full tube; a ridge has a sharp top (the cloth falls away from it at once, the faster the larger `sharp`)
         def crease(s_, k):   # metres drawn in at this place: each family a row of sharp valleys that winds round the limb, deeper near a bend; each valley runs only part of the way round, and that part wanders along the limb
             near = 1.0 + CR['bunch'] * max((math.exp(-((s_ - sb) / CR['bunchM']) ** 2) for sb in bends[:-1]), default=0.0)
-            return CR['M'] * near * sum(sh_ * (1.0 - abs(math.sin(math.pi * (s_ / pm + tw * k / n_) + c0))) ** CR['sharp'] * (0.5 + 0.5 * math.sin(2 * math.pi * (k / n_ + s_ / (CR['roundM'] * pm / CR['pitchM'][0])) + c1)) for pm, tw, sh_, (c0, c1) in zip(CR['pitchM'], CR['winds'], CR['share'], cph))
+            return CR['M'] * near * sum(sh_ * ((1.0 - (1.0 - abs(math.cos(math.pi * (s_ / pm + tw * k / n_) + c0))) ** CR['sharp']) if CR.get('ridges') else (1.0 - abs(math.sin(math.pi * (s_ / pm + tw * k / n_) + c0))) ** CR['sharp']) * (0.5 + 0.5 * math.sin(2 * math.pi * (k / n_ + s_ / (CR['roundM'] * pm / CR['pitchM'][0])) + c1)) for pm, tw, sh_, (c0, c1) in zip(CR['pitchM'], CR['winds'], CR['share'], cph))
         for i, (q, s_) in enumerate(Q):
             d = unit(tuple(Q[min(i + 1, len(Q) - 1)][0][a] - Q[max(i - 1, 0)][0][a] for a in range(3))); u, w = frame(d); base = len(cloth.v)
             g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
-            lev = (1.0 - d[1] * d[1]) if LP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * lev if LP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
-            cloth.add([tuple(q[a] + u[a] * sag - w[a] * hang + max(0.55 * r, g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n_ + ph[3] + s_ / FO['shortM'])) - (crease(s_, k) if CR else 0.0)) * (math.cos(2 * math.pi * k / n_) * wd * u[a] + math.sin(2 * math.pi * k / n_) * fl * w[a]) for a in range(3)) for k in range(n_)], [],
+            lev = (1.0 - d[1] * d[1]) if LP else 0.0; wd = 1.0 + ((LP['wide01'] - 1.0) * lev if LP else 0.0); fl = 1.0 - ((1.0 - LP['flat01']) * max(lev, LP.get('flatAll01', 0.0)) if LP else 0.0); hang = LP['hangM'] * lev if LP else 0.0
+            DR = LP.get('drape01', 0.0) if LP else 0.0; PN = LP.get('pinch01', 0.0) * lev if LP else 0.0   # `drape01`, `pinch01`, `flatAll01` (take 38, S11; the lead's note n3047, line 1: `S11's cloth hangs empty over the bones`): the cloth lies on the bone and hangs under it (its upper side that share of the way down to the bone's own), narrower over the bone than below it; and a part that stands upright is flattened too, as an empty sleeve is
+            hang += DR * lev * max(0.0, fl * r - K['boneM'] * K.get('knobTimes', 1.0) - LP.get('clearM', 0.006))   # the cloth clears the knob of a joint too
+            RDG = bool(CR and CR.get('ridges')); BM = K['boneM']; KN = BM * (K.get('knobTimes', 1.0) - 1.0)
+            # take 38: with `creases.ridges` a crease is cut in along the cloth's own outward line at its whole depth (before: along the round's radius, so that a flattened limb kept only `flat01` of it), and the upper side keeps clear of the bone that lies under it (and, by a bend or an end, of the joint's knob)
+            top_ = (hang + BM + 0.003 + KN * max((math.exp(-((s_ - sb) / (2.0 * BM * K.get('knobTimes', 1.0))) ** 2) for sb in [0.0] + bends), default=0.0)) if RDG and LP else 0.0
+            def at_ring(k):
+                cs = math.cos(2 * math.pi * k / n_); sn = math.sin(2 * math.pi * k / n_); g_ = g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n_ + ph[3] + s_ / FO['shortM'])); c_ = crease(s_, k) if CR else 0.0
+                if RDG:
+                    x_ = max(0.5 * r, g_ * wd * (1.0 - PN * max(0.0, sn)) - c_) * cs; y_ = max(0.25 * r * fl, g_ * fl - c_) * sn
+                    if sn > 0.0: y_ = max(y_, top_ * sn)
+                    else: y_ = min(y_, min(0.0, 2.0 * hang - top_) * -sn)   # and the under side keeps clear of the bone and the knob as well (a limb that stands upright has its bone in its middle)
+                else: rr_ = max(0.55 * r, g_ - c_); x_ = rr_ * cs * wd * (1.0 - PN * max(0.0, sn)); y_ = rr_ * sn * fl
+                return tuple(q[a] + u[a] * sag - w[a] * hang + x_ * u[a] + y_ * w[a] for a in range(3))
+            cloth.add([at_ring(k) for k in range(n_)], [],
                       [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [(0.0, 0.0, 1.0 - CR['dark01'] * min(1.0, crease(s_, k) / CR['M'])) for k in range(n_)] if CR and CR.get('dark01') else [OPEN] * n_); rings.append(base)   # take 33: a crease's bottom darker by the blue mask (`creases.dark01`)
         for i in range(len(rings) - 1):
             for k in range(n_): k1 = (k + 1) % n_; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
@@ -495,6 +516,8 @@ def things():
     at_of = lambda s, at: tuple(box_of(s)[0][i] + at[i] * s['size'][i] for i in range(3))
     K = D['hat']; s = solids[K['on']]; hat_sh = shape(part(s), slug(K['material'])); hat_base = len(hat_sh.v); hat_at = at_of(s, K['at01'])
     lathe(hat_sh, hat_at, tuple(K['up']), [tuple(q) for q in K['profile']], K['roughSides'] if rough else K['sides'], smooth=True)
+    hat_d = unit(tuple(K['up'])); hat_pre = []   # each point's height over the hat's foot and its distance from the hat's own line, as turned, before the slouch
+    for i_ in range(hat_base, len(hat_sh.v)): rel = tuple(hat_sh.v[i_][k] - hat_at[k] for k in range(3)); t_ = sum(rel[k] * hat_d[k] for k in range(3)); hat_pre.append((t_, math.sqrt(max(0.0, sum(x * x for x in rel) - t_ * t_))))
     SL = K.get('slouch')
     if SL:   # take 23 (S11): no turned bowl: a slouch hat, its crown pinched and creased along its top, its brim narrower across than along and curled up in waves. It only draws in and up, so it stays inside its turned outline and over the bedroll
         hd = unit(tuple(K['up'])); hu, hw = frame(hd); top = max(q[0] for q in K['profile']); rmax = max(q[1] for q in K['profile'])
@@ -504,7 +527,9 @@ def things():
             rw *= 1.0 - SL['pinch01'] * tt; t -= SL['creaseM'] * tt * math.exp(-(rw / SL['creaseWideM']) ** 2)
             if r > SL['brimFromM']: k_ = (r - SL['brimFromM']) / max(1e-9, rmax - SL['brimFromM']); t += SL['brimWaveM'] * k_ * (0.5 + 0.5 * math.sin(2.0 * ang + SL['phase'])) + SL['brimCurlM'] * k_ * k_ * abs(math.sin(ang))
             hat_sh.v[i_] = tuple(hat_at[k] + t * hd[k] + ru * hu[k] + rw * hw[k] for k in range(3))
-    if K.get('tone') is not None: hat_sh.tone += [None] * (hat_base - len(hat_sh.tone)) + [K['tone']] * (len(hat_sh.v) - hat_base)   # take 31: the hat alone, darker than the bedroll it lies on (they are one surface in one file)
+    BN = K.get('band')   # `band` (take 38, S11; the lead's note n3047, line 3: `S11's hat has a crown and a curled brim`): a hat band round the crown's foot, darker than the felt by the maker's tone, so that the crown is read apart from the brim from above
+    hat_tone = [K['tone'] * (BN['tone01'] if BN and BN['fromM'] - 1e-6 <= t_ <= BN['toM'] + 1e-6 and r_ <= BN['withinM'] else 1.0) for t_, r_ in hat_pre] if K.get('tone') is not None else None
+    if hat_tone is not None: hat_sh.tone += [None] * (hat_base - len(hat_sh.tone)) + hat_tone   # take 31: the hat alone, darker than the bedroll it lies on (they are one surface in one file)
     K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']; toned(shape(part(s), slug(K['material'])), K)
     lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r)] + ribbed(0.014, K['h'] - 0.012, r, K) + [(K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
     made = 0

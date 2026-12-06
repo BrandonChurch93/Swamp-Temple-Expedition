@@ -380,16 +380,16 @@
     "note": "Take 3: the cell's three walls in S11's courses. ESTIMATED by eye from S11, unmarked: the seated skeleton (0.85 m in the layout) stands a little over three courses high, and a block is one and a half to two courses long. The inventory's ESTIMATED 0.35 to 0.45 high and 0.5 to 0.9 long stays for the passage's walls, which S11 shows in larger blocks at the picture's left edge.",
     "of": {
      "jointM": [
-      0.008,
-      0.016
+      0.006,
+      0.012
      ],
      "proudM": [
       -0.008,
       0.004
      ],
      "edgeM": [
-      0.01,
-      0.022
+      0.005,
+      0.012
      ],
      "wearM": 0.008,
      "chipM": 0.025,
@@ -398,8 +398,8 @@
      "near": {
       "withinM": 6.0,
       "cell01": 0.2,
-      "hewnM": 0.02,
-      "hewnScaleM": 0.1,
+      "hewnM": 0.03,
+      "hewnScaleM": 0.07,
       "pitM": 0.028,
       "pitScaleM": 0.06,
       "pitFrom01": 0.2,
@@ -1016,8 +1016,8 @@
     0.25
    ],
    "skullNote": "Jaw and skull turned about one line that leans a little out from the wall and toward the passage (across, up, out): (metres up from the chin, radius in metres). The eyes are the hollow between two bands of bone (face.arcs).",
-   "sleeveM": 0.045,
-   "trouserM": 0.062,
+   "sleeveM": 0.05,
+   "trouserM": 0.07,
    "boneM": 0.016,
    "thinBoneM": 0.0105,
    "neckM": 0.017,
@@ -1115,7 +1115,7 @@
     "note": "Take 8 (Dec 5, 2026, after the working look of take 7 in the modelling program: the turned skull with its bands read as a cap with a brim): the skull as one shape, a ball drawn out by a field of its ways (x across, y up, z toward the face; each `At` a way from the skull's middle, each `01` a share of the radius): the brain case, longer behind and tucked in under; the face drawn down to the chin; the hollows of the eyes and the nose, shut to the light by the look's blue mask; the brow, the cheekbones, the temples, the line of the teeth. The turned skull, its bands and its flat rounds are not built while this key stands. The build's own starting numbers, by eye.",
     "radiusM": 0.082,
     "upM": 0.105,
-    "turnDeg": 50,
+    "turnDeg": 64,
     "cuts": [
      72,
      96
@@ -1135,13 +1135,13 @@
     ],
     "faceWide": 0.52,
     "eyeAt": [
-     0.38,
+     0.43,
      -0.1,
      0.9
     ],
     "eyeWide": [
-     0.27,
-     0.27
+     0.24,
+     0.25
     ],
     "eye01": 0.5,
     "noseAt": [
@@ -1150,32 +1150,32 @@
      0.88
     ],
     "noseWide": [
-     0.11,
-     0.17
+     0.13,
+     0.2
     ],
-    "nose01": 0.34,
+    "nose01": 0.4,
     "browAt": 0.0,
-    "brow01": 0.05,
+    "brow01": 0.09,
     "cheekAt": [
      0.62,
      -0.45,
      0.62
     ],
-    "cheek01": 0.16,
+    "cheek01": 0.2,
     "templeAt": [
      0.85,
      -0.2,
      0.45
     ],
-    "temple01": 0.12,
+    "temple01": 0.16,
     "teethAt": -0.665,
     "teethWide": 0.014,
     "teethAcross": 0.3,
     "teeth01": 0.06,
-    "sharp": 2.0,
-    "rim01": 0.05,
+    "sharp": 4.0,
+    "rim01": 0.07,
     "rimWide": 0.35,
-    "hollow01": 0.17,
+    "hollow01": 0.24,
     "hollowAt": [
      0.62,
      -0.7,
@@ -1209,7 +1209,22 @@
      ]
     ],
     "dark01": 0.85,
-    "tone01": 0.85
+    "tone01": 0.85,
+    "rough": {
+     "by01": 0.02,
+     "scale": 0.22
+    },
+    "sutures": {
+     "fromUp": 0.15,
+     "wide": 0.018,
+     "wave": 0.035,
+     "waves": 28.0,
+     "crossAt": 0.2,
+     "backAt": -0.72,
+     "sweep": 0.25,
+     "cut01": 0.03,
+     "dark01": 0.8
+    }
    },
    "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them.",
    "take13Note": "Take 13 (the lead's note n3030, A; the still of take 12 beside S11: `a smooth stiff doll, bolt upright`): he slumps, as S11 has him: the chest lower and out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down. Joints and `skullLean` only. By eye.",
@@ -1355,7 +1370,7 @@
     },
     "twistDeg": 50,
     "folds": {
-     "M": 0.012,
+     "M": 0.018,
      "longM": 0.14,
      "shortM": 0.09,
      "slant": 1.6,
@@ -1372,34 +1387,39 @@
     "longM": 0.17,
     "shortM": 0.075,
     "sagM": 0.015,
-    "ridge01": 0.08,
+    "ridge01": 0.12,
     "creases": {
-     "M": 0.008,
+     "M": 0.024,
      "pitchM": [
-      0.07,
-      0.12
+      0.055,
+      0.1
      ],
      "winds": [
       2,
       -3
      ],
      "share": [
-      0.7,
-      0.6
+      0.8,
+      0.7
      ],
-     "sharp": 4.0,
+     "sharp": 2.0,
      "roundM": 0.3,
      "bunch": 0.6,
      "bunchM": 0.06,
-     "stepM": 0.008,
-     "sides": 28,
-     "dark01": 0.8
+     "stepM": 0.005,
+     "sides": 40,
+     "dark01": 0.5,
+     "ridges": true
     },
     "limp": {
-     "roundM": 0.05,
-     "flat01": 0.42,
-     "wide01": 1.35,
-     "hangM": 0.006
+     "roundM": 0.025,
+     "flat01": 0.7,
+     "wide01": 1.45,
+     "hangM": 0.006,
+     "flatAll01": 0.6,
+     "drape01": 1.0,
+     "pinch01": 0.3,
+     "clearM": 0.02
     },
     "take26Note": "Take 26 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 25 beside S11: `his jacket is a pale tight suit where S11's hangs open`; the working look: `his limbs are smooth tubes, only flatter`): his cloth a little wider on the bone (the skeleton's `sleeveM` 0.046 to 0.05, `trouserM` 0.052 to 0.058), broader and flatter where it lies (`limp.wide01` 1.2 to 1.35, `flat01` 0.6 to 0.42). The first numbers (`sleeveM` 0.058, `trouserM` 0.066, `creases.M` 0.018) made a padded suit of rings in the working look and were taken back; `creases.M` stays 0.012. By eye in a working look in the modelling program beside S11, unmarked. The jacket still does not hang open off his shoulders.",
     "take25Note": "Take 25 (Dec 5, 2026; the working look of take 24 beside S11: `his limbs are stuffed sausages with sharp corners at the elbow and the knee, where S11's cloth hangs empty on the bone`): `limp`: the cloth's line is eased round each bend over `roundM` metres of its way to either side (its two ends stay where they were); where a limb lies along the ground its cloth is `flat01` as deep as its radius and `wide01` as wide, and hangs `hangM` under its line; a limb that stands upright stays round. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
@@ -1465,10 +1485,10 @@
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
     "base": 0.4,
-    "dark": 0.5,
+    "dark": 0.45,
     "scaleM": 0.045,
-    "from01": 0.42,
-    "edge01": 0.3,
+    "from01": 0.5,
+    "edge01": 0.12,
     "seed": 3
    },
    "clothStain": {
@@ -1505,7 +1525,8 @@
     "heelM": 0.024
    },
    "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it.",
-   "take37Note": "Take 37 (Dec 6, 2026; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. The opening a little wider (`cage.halfDeg` 60 to 66, `waist01` 0.4 to 0.45). `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge; broader (`toDeg` 76 to 86) and flatter on the chest (`rollM` 0.045 to 0.022, `proudM` 0.03 to 0.014: in the first working look it stood off the chest like a fin). `body.front.fine`, new: a sewn piece is cut as finely as the body under it and follows its folds; with fewer cuts its edge ran in a zigzag. The breast pocket and its flap nearer the front (70 to 94 degrees of the round, 78 to 100 before) and flatter (`proudM` 0.024 to 0.012, the flap's 0.03 to 0.02). For `his cloth is stuffed tubes of a mottled olive that reads as moss or felt`, where S11's `hangs in creases`: the creases round his sleeves and trouser legs fewer and darker at their bottom (`folds.creases.M` 0.012 to 0.015, `pitchM` 0.035 and 0.06 to 0.05 and 0.085, `dark01` 0.6 to 0.7, `sharp` 6 to 3: at 0.02 m deep and sharp they read as torn slits in the working look); the jacket's folds longer and softer (`body.folds.longM` 0.1 to 0.14, `shortM` 0.06 to 0.09, `M` 0.014 to 0.012, `dark01` 0.6 to 0.9: the shorter, deeper ones made the opening's edge a zigzag); the sleeves thinner (`sleeveM` 0.052 to 0.045). By eye in toned working looks in the modelling program from S11's eye, whole, narrowed to him and narrowed to his chest, beside the same cut of S11, unmarked: the opening is a clean V with a facing band along each edge; the sleeves and trouser legs are still doughy tubes beside S11's hanging cloth, and no button is built. The mottle is the look's (ask 7)."
+   "take37Note": "Take 37 (Dec 6, 2026; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. The opening a little wider (`cage.halfDeg` 60 to 66, `waist01` 0.4 to 0.45). `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge; broader (`toDeg` 76 to 86) and flatter on the chest (`rollM` 0.045 to 0.022, `proudM` 0.03 to 0.014: in the first working look it stood off the chest like a fin). `body.front.fine`, new: a sewn piece is cut as finely as the body under it and follows its folds; with fewer cuts its edge ran in a zigzag. The breast pocket and its flap nearer the front (70 to 94 degrees of the round, 78 to 100 before) and flatter (`proudM` 0.024 to 0.012, the flap's 0.03 to 0.02). For `his cloth is stuffed tubes of a mottled olive that reads as moss or felt`, where S11's `hangs in creases`: the creases round his sleeves and trouser legs fewer and darker at their bottom (`folds.creases.M` 0.012 to 0.015, `pitchM` 0.035 and 0.06 to 0.05 and 0.085, `dark01` 0.6 to 0.7, `sharp` 6 to 3: at 0.02 m deep and sharp they read as torn slits in the working look); the jacket's folds longer and softer (`body.folds.longM` 0.1 to 0.14, `shortM` 0.06 to 0.09, `M` 0.014 to 0.012, `dark01` 0.6 to 0.9: the shorter, deeper ones made the opening's edge a zigzag); the sleeves thinner (`sleeveM` 0.052 to 0.045). By eye in toned working looks in the modelling program from S11's eye, whole, narrowed to him and narrowed to his chest, beside the same cut of S11, unmarked: the opening is a clean V with a facing band along each edge; the sleeves and trouser legs are still doughy tubes beside S11's hanging cloth, and no button is built. The mottle is the look's (ask 7).",
+   "take38Note": "Take 38 (Dec 6, 2026; the lead's note n3047, his own look at the page's still of take 37 beside S11: line 1 `sleeves and legs are stuffed felt tubes`, line 2 `the ribs are a flat ladder, the skull smooth as a toy`, line 3 `the hat is a flat disc, the wall blocks smooth pillows`). The cloth: `folds.limp.drape01`, `pinch01`, `flatAll01`, `clearM` and `folds.creases.ridges` are new optional keys read by the bake's code. A sleeve and a trouser leg lie on the bone and hang under it, flatter than wide, and are drawn in nearly everywhere: they stand at their girth only along narrow, sharp-topped ridges that wind round the limb (`creases.M` 0.024, `pitchM` 0.055 and 0.1, `sharp` 2, `stepM` 0.005, `sides` 40); the upper and the under side keep clear of the bone and of a joint's knob. `body.front.seam01`: a dark rim round each sewn piece. The bones: the ribs slope down from the breastbone (`body.cage.ribs.droopM` 0.07); the skull's eye hollows are two holes with a bridge of bone between them (`eyeAt`, `eyeWide`), deeper and harder walled (`sharp` 4), the brow stands out more (`brow01` 0.09), the bone rises and falls a little all over (`skull.rough`, new), seams run over the brain case (`skull.sutures`, new), the stains are darker with harder edges (`boneStain`), and the skull is turned farther toward the judged eye (`turnDeg` 50 to 64). The hat: a taller crown with a pinch and a crease, a band round its foot (`hat.band`, new), a curled, waved brim, darker. To take any of it back: remove the new key; the code then draws as take 37 did."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -1523,7 +1544,7 @@
      0.06
     ],
     "material": "Khaki cloth",
-    "sides": 20,
+    "sides": 40,
     "roughSides": 10,
     "profile": [
      [
@@ -1535,31 +1556,47 @@
       0.17
      ],
      [
-      0.012,
-      0.15
+      0.01,
+      0.155
+     ],
+     [
+      0.014,
+      0.13
      ],
      [
       0.016,
-      0.098
+      0.1
      ],
      [
-      0.07,
-      0.092
+      0.022,
+      0.097
      ],
      [
-      0.105,
-      0.084
+      0.05,
+      0.094
      ],
      [
-      0.122,
+      0.09,
+      0.089
+     ],
+     [
+      0.12,
+      0.08
+     ],
+     [
+      0.136,
       0.062
      ],
      [
-      0.116,
-      0.03
+      0.132,
+      0.04
      ],
      [
-      0.11,
+      0.122,
+      0.02
+     ],
+     [
+      0.118,
       0.0
      ]
     ],
@@ -1567,21 +1604,27 @@
     "take11Note": "Take 11 (gap 3 of the still of take 9: S11's hat is darker than the bedroll): the hat in the look's dark leather.",
     "slouch": {
      "oval01": 0.1,
-     "pinch01": 0.35,
+     "pinch01": 0.45,
      "pinchFromM": 0.05,
-     "creaseM": 0.022,
+     "creaseM": 0.03,
      "creaseWideM": 0.03,
      "brimFromM": 0.1,
-     "brimWaveM": 0.022,
-     "brimCurlM": 0.02,
+     "brimWaveM": 0.03,
+     "brimCurlM": 0.04,
      "phase": 0.6
     },
     "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. By eye in a working look in the modelling program beside S11, unmarked.",
     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
-    "tone": 1.0,
+    "tone": 0.42,
     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the hat is not to be told from the bedroll it lies on, where S11's is a darker olive felt`): `tone`, the maker's tone on the hat's points alone (the hat and the bedroll are one surface in one file). Taken back by removing the key.",
     "take32Note": "Take 32 (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 31 beside S11: `the hat is a low dark shape on the bedroll that reads as a stain`): the crown a fifth taller (0.103 m to 0.122 m at its rim) and the cloth paler than the bedroll's (`tone` 0.55 to 0.8), so that it stands off the cloth it lies on. To take it back: `tone` 0.55 and the profile's five last rows to [0.016, 0.095], [0.06, 0.09], [0.09, 0.082], [0.103, 0.06], [0.098, 0.03], [0.094, 0.0] from its fourth.",
-    "take34Note": "Take 34 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 33 beside S11 as it stands in the RECIPE: `the hat is a dark ring on the dark bedroll, hardly found`): the hat's cloth carries no darkening of the maker's (`tone` 1), where the bedroll's stands at 0.55 and under: S11's hat is a khaki paler than the bedroll it lies beside."
+    "take34Note": "Take 34 (Dec 6, 2026, text before a look; gap 2 of the page's still of take 33 beside S11 as it stands in the RECIPE: `the hat is a dark ring on the dark bedroll, hardly found`): the hat's cloth carries no darkening of the maker's (`tone` 1), where the bedroll's stands at 0.55 and under: S11's hat is a khaki paler than the bedroll it lies beside.",
+    "band": {
+     "fromM": 0.02,
+     "toM": 0.052,
+     "withinM": 0.099,
+     "tone01": 0.4
+    }
    },
    "can": {
     "on": "Raised slab",
@@ -1777,7 +1820,7 @@
      "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
      "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the webs are hard white lines as of wire, where S11's are fine grey threads`): every web's `strandM` 0.004 to 0.0025 and its `thread01` down by 0.25.",
      "fine": {
-      "rings": 60,
+      "rings": 100,
       "strandM": 0.0006,
       "wobble01": 0.5,
       "torn01": 0.12
@@ -1846,8 +1889,8 @@
       "driftM": 0.012
      },
      "fine": {
-      "rings": 36,
-      "strandM": 0.0012,
+      "rings": 100,
+      "strandM": 0.0008,
       "wobble01": 0.5,
       "torn01": 0.12
      }
@@ -1910,8 +1953,8 @@
       "driftM": 0.012
      },
      "fine": {
-      "rings": 36,
-      "strandM": 0.0012,
+      "rings": 100,
+      "strandM": 0.0008,
       "wobble01": 0.5,
       "torn01": 0.12
      }
