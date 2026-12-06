@@ -1,7 +1,7 @@
 {
  "note": "The record of the built hands and of the things they hold (kit/06-ASSETS.md, Built assets: the script is the recipe). The files are written by the scripts named here, which live only on their bake branch and are never merged into main; this record names that branch and its commit, the commands, and the bytes the scripts wrote. The hands and the things may come from two commits of the branch: `commit` is the hands', `tools.commit` the things'. To make the files again: check out the commit on its branch, run each command from the root, then the hand-in. The words of the recipe stand in RECIPE.md beside the scripts.",
  "branch": "agent/hands-bake",
- "commit": "ef45c722",
+ "commit": "526b0819",
  "scripts": [
   "pipeline/blender/hands/build.py",
   "pipeline/blender/hands/proportions.json",
@@ -21,39 +21,39 @@
  "files": {
   "handRight": {
    "bytes": 4096304,
-   "sha256": "b937c911b0b7a24b264432b1362b39cc1a08970c1bcc18ea08f8d968a096174a"
+   "sha256": "0d940b1fa2f06de433f398465f7bc1e002291d7416a8246513ef165a125d41bb"
   },
   "handLeft": {
    "bytes": 4096304,
-   "sha256": "2b2b3b6131f46b28db508d542f1683d41c925ef6d9a1c24c920ab7be3137413f"
+   "sha256": "e9775b2e2d752376b6cdf572a03c14165d827453012d00df44264820ea2b8eb0"
   }
  },
  "lighter": {
   "rough": {
    "handRight": {
     "bytes": 1007248,
-    "sha256": "9a21089eb0401467ef1b7652f5de159d99909603c883c76143b24d2b37a22a89",
+    "sha256": "1965660a18dea5dcb557e29dd979a6ae2d563766b7474b23a854b1165d9341ac",
     "vertices": 3758,
     "triangles": 7512,
     "tone": {
      "attribute": "_TONE",
      "points": 5650,
-     "least": 0.4469568729400635,
-     "most": 1.3000000715255737,
-     "mean": 0.9983865426493957
+     "least": 0.5269568562507629,
+     "most": 1.4000000953674316,
+     "mean": 1.015689292882396
     }
    },
    "handLeft": {
     "bytes": 1007248,
-    "sha256": "5c6ec05b68776bbafd13b1f6148ccdea8112e7e7c323cc0ed98fa23368dbda4f",
+    "sha256": "c3c2fc8d0a852d134a5cee64dc5d3b7476977c544377448e607ac1ed581f4330",
     "vertices": 3758,
     "triangles": 7512,
     "tone": {
      "attribute": "_TONE",
      "points": 5650,
-     "least": 0.4469568729400635,
-     "most": 1.3000000715255737,
-     "mean": 0.9983865426493957
+     "least": 0.5269568562507629,
+     "most": 1.4000000953674316,
+     "mean": 1.015689292882396
     }
    }
   }
@@ -62,16 +62,16 @@
   "handRight": {
    "attribute": "_TONE",
    "points": 43323,
-   "least": 0.4356703758239746,
-   "most": 1.2999999523162842,
-   "mean": 1.0202152574873806
+   "least": 0.5156703591346741,
+   "most": 1.4000000953674316,
+   "mean": 1.0307567685500623
   },
   "handLeft": {
    "attribute": "_TONE",
    "points": 43323,
-   "least": 0.4356703758239746,
-   "most": 1.2999999523162842,
-   "mean": 1.0202152574873806
+   "least": 0.5156703591346741,
+   "most": 1.4000000953674316,
+   "mean": 1.0307567685500623
   },
   "note": "The skin's own tone as each full file holds it (the lead's ruling of Dec 3, 2026, 5:38 PM MT, note n1740, point 4 (a)): one float a point under the attribute named, read back out of the file's bytes by the hand-in script. 1 leaves the surface's own colour as it is, less is darker (a crease, a hollow, the wrinkled skin over a knuckle), more is paler (the nail's plate, the palm's side). The lighter files hold theirs under lighter."
  },
@@ -138,7 +138,7 @@
    "green": "wet, 0",
    "blue": "open",
    "blueLeast": 0.524200766413218,
-   "blueMean": 0.9941658715831783
+   "blueMean": 0.99448088260369
   }
  },
  "bones": [
@@ -166,13 +166,13 @@
   "sizePx": 2048,
   "files": {
    "colour": {
-    "bytes": 2973501,
-    "sha256": "49935f07dcc68a491cf6a8c3f8f621e420c7efd40db042d6af90d90aae2b1cad",
+    "bytes": 3088547,
+    "sha256": "615948fdba2d97f951a6b9eac879b82dfbad95e9ffdc4d53edaabb6aa1d4be53",
     "file": "walker-skin.colour.png"
    },
    "height": {
-    "bytes": 2095365,
-    "sha256": "76affa9fc831bb47b0f407e73da7258fb8ec16f5ea6ab96bd31a2a5384377899",
+    "bytes": 2096021,
+    "sha256": "1c5f430596b75e64c2069b9b79d85078677aec9fe5ae393f9ff6d0309ce70cd5",
     "file": "walker-skin.height.png"
    }
   },
@@ -181,13 +181,13 @@
     "sizePx": 1024,
     "files": {
      "colour": {
-      "bytes": 975064,
-      "sha256": "92a136f0371c20a3313195c26f18dc507d07986eac335036f8c3ee1ea8d821f4",
+      "bytes": 1015615,
+      "sha256": "8c7a05e3cb865b5cc1593bab41ff789aaac303473b227a0d814c1b0f3af0f8b8",
       "file": "walker-skin.colour.rough.png"
      },
      "height": {
-      "bytes": 607592,
-      "sha256": "77467df85d879f7485f9eeca0beb6c4bb1b1c86525e8be5c3b30c3bb8a020063",
+      "bytes": 607819,
+      "sha256": "30e99ca74f8a552ee911ecf0ddd8f2087875e564e21a35d6833cd5b29bfdd318",
       "file": "walker-skin.height.rough.png"
      }
     }
@@ -291,8 +291,8 @@
    }
   },
   "table": {
-   "bytes": 8648,
-   "sha256": "0d4f66a27c0bc32ad264849bb77633d92a267df00e38362c8785da1e3dd108d1",
+   "bytes": 8650,
+   "sha256": "c1bf7b59f3fbc3001fecafb3042a4fb7f7eccdc7aef47f15faa27b94b0fddf07",
    "file": "public/models/hands/models.json"
   },
   "record": {
