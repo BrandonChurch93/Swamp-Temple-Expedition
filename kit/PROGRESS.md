@@ -929,7 +929,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 311 MB free (MEASURED Dec 6, 3:00 AM MT), under `work.freeDiskGb`.
+- Disk: 272 MB free (MEASURED Dec 6, 3:38 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -974,11 +974,11 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
 | `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/tools` | Batch 56 on batch 55 | batch 55 `129f7d09` green 11:30 PM MT (STATED) |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:55 PM MT, Dec 5, rolling | `agent/scenes-near` | Note n3045; n3046 met: its machine answers | answers since 7:05 PM (STATED); log run `6c60a46c` on git by 7:16 PM (MEASURED); bake `c163ff55` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 8:55 PM MT, Dec 5, rolling | `agent/scenes-near` | Note n3045 | answers since 7:05 PM (STATED); log run `6c60a46c` on git by 7:16 PM (MEASURED); bake `c163ff55` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:55 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48; `a7dcaba9` green (STATED); tip `464339fb` |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:55 PM MT, Dec 5 | `agent/perform` | Machine silent since 2:58 AM MT; it retries | `280fa6c7` in the second laying; tip `be2dedb3`, report `149e141e` (MEASURED 3:27 AM MT) |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
 
@@ -2437,6 +2437,10 @@ none
 - Dec 6, 2026, 1:41 AM MT: compaction, the three-hundred-and-forty-second. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four attachments and a status, sent before Part A and the reading; side UNKNOWN.
 - Dec 6, 2026, 1:58 AM MT: compaction, the three-hundred-and-forty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four attachments, then a bare context block; side UNKNOWN.
 - Dec 6, 2026, 3:01 AM MT: compaction, the three-hundred-and-forty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one cell before the reading (disk line, look-ups), then a context block; side UNKNOWN.
+- Dec 6, 2026, 3:19 AM MT: compaction, the three-hundred-and-forty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a context block, then a helper mail, its machine silent; side UNKNOWN.
+- Dec 6, 2026, 3:27 AM MT: compaction, the three-hundred-and-forty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: look-ups for addendum 016 before the reading, then a context block; side UNKNOWN.
+- Dec 6, 2026, 3:33 AM MT: compaction, the three-hundred-and-forty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this and a look-up cell; side UNKNOWN.
+- Dec 6, 2026, 3:38 AM MT: compaction, the three-hundred-and-forty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, a stopped cell, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
