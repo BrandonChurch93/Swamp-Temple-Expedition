@@ -82,7 +82,7 @@
     "overAllNote": "Hand take 44: one tint over the whole sheet, set so that the sheet's mean colour stands where it stood in take 43 after the marks changed (MEASURED over the sheet's own places; the numbers are in ASSETS.md). The arm's shade in the look is not the sheet's to move."
    },
    "reads": "colour: sRGB, 8 bits a channel, the skin's own colour, no light, shadow, moss or wet in it; height: linear grey, 0 the deepest, 1 the highest; row 0 of the file is v = 1; both lie on the skin's own places (TEXCOORD_0 inside one tile) and do not tile; made by rule from skin.sheet of pipeline/blender/hands/proportions.json",
-   "marks": {"nail": {"share": 1.0, "tint": [1.18, 1.08, 1.08], "smooth": 0.9, "flat": 0.9, "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.55, "tint": [0.7, 0.6, 0.56]}, 
+   "marks": {"nailTip": {"share": 0.9, "tint": [1.25, 1.45, 1.6], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the nail's free edge in the sheet, paler and whiter than its plate. The build's starting number."}, "nailMoon": {"share": 0.7, "tint": [1.1, 1.16, 1.2], "note": "Hand take 55 (the lead's note n3047 of Dec 6, 2026, line 2): the half-moon at the nail's root in the sheet, a little paler than its plate. The build's starting number."}, "nail": {"share": 1.0, "tint": [1.16, 1.2, 1.26], "smooth": 0.9, "flat": 0.9, "note": "The nail's plate in the sheet (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2): its colour times this tint, and the sheet's height brought toward `flat` by `smooth`, so that the plate has no pores. The build's starting numbers."}, "between": {"share": 0.55, "tint": [0.7, 0.6, 0.56]}, 
     "note": "The larger, uneven marks over the fine pattern of the sheet (the lead's note n2040 of Dec 3, 2026, 8:44 PM MT, point 1 (i)). A share is how much of a tint is laid on (0 none, 1 all); a tint multiplies the colour, channel by channel; deep and rise are shares of the height's whole range. The builder's starting numbers, by eye from the page's frames at the walker's eye; no picture of the kit shows the walker's skin to hold them against. Take 25: the crease's tint is laid on thinner and paler (share 0.6 to 0.25): at the walker's eye the creases at the base of the thumb and at the wrist read as dark strokes drawn on, since the points' own tone darkens a crease already. Take 27 (the lead's note n2100 of Dec 3, 2026, 9:48 PM MT, point 1, the veins): the veins read faint, so they are laid on fuller, cooler, wider and higher, and more of each is drawn (share 0.5 to 0.9, wide01 0.1 to 0.15, rise 0.35 to 0.6, breakFrom and breakTo 0.42 and 0.58 to 0.38 and 0.52).",
     "crease": {
      "deep": 0.8,
@@ -145,7 +145,7 @@
       0.8,
       0.9
      ],
-     "tone": {"wide01": 0.15, "share": 0.7, "tint": [0.62, 0.78, 0.88], "armFadeAt": [-0.5, -1.5]},
+     "tone": {"wide01": 0.11, "share": 0.5, "tint": [0.7, 0.82, 0.92], "armFadeAt": [-0.5, -1.5]},
      "toneNote": "Hand take 44 (the lead's note n2440 of Dec 4, 2026, 10:24 AM MT, point 5; the fault named by the builder at 10:32 AM MT: the sheet was an even ground with marks drawn hard upon it). In the colour a vein is a wide, soft, faint shade (tone: how wide of its cell, how much of the tint is laid on, the tint) and thins out up the arm: whole from armFadeAt[0] hands behind the wrist toward the hand, gone at armFadeAt[1] (negative is behind the wrist). With the lantern held up the veins stood as a grey net over the whole forearm. share and tint above are no longer read; the height keeps its veins as they were (wide01, rise)."
     },
     "hair": {
@@ -799,6 +799,8 @@
    "endDrop": 0.007,
    "endRound01": 0.7,
    "tipM": 0.012,
+   "moonM": 0.02,
+   "foldCrease01": 1.0,
    "take53Note": "Hand take 53 (the lead's note n3047 of Dec 6, 2026, 12:41 PM MT, line 2: nails that catch light). The nail's free end is round: at the plate's sides it lies back by endRound01 of the plate's half width, falling as the square of the way across. tipM is how far back from that end the pale free edge reaches; its tone is detail.tone.nailTip. The plate is sunk 0.004 and the fold round it stands 0.005 (0.006 and 0.007 in take 51 made the finger's end a box)."
   },
   "handVein": {
@@ -998,6 +1000,7 @@
    "palmTo": 0.7,
    "nail": 0.4,
    "nailTip": 0.3,
+   "nailMoon": 0.1,
    "least": 0.4,
    "most": 1.7
   },
