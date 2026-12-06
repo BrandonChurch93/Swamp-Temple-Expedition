@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:00 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:07 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:07 PM MT, Dec 6: heartbeat: the look's answer measured under my file; my four #17 run (the four have not run on this commit)
+
+- The measure named in entry 183 ended at 12:06 PM MT; the scratch tree is restored and nothing of it is pushed. MEASURED by code on the unmarked frames (tick 520 of the hall's run, film tier, the fourteenth take's file; the animal's pixels are those where the two cases of the look's row differ by more than 2 of 255):
+  - From the walker's eyes (112,478 pixels of the animal): mean brightness 17.64 of 255 under the look of my scratch tree's head, 8.12 under `agent/look` `a701f84b` with the row as the look has it (`mirror01` 0), 10.66 on that head with a scratch copy of the row at `mirror01` 1. The lightest tenth: 41.28, 15.41, 17.96. Pixels of the animal brighter than 60: 900, 12, 21.
+  - From my set-back frame, a scratch (29,656 pixels): mean 17.93, 13.08, 15.53; the lightest tenth 39.38, 22.41, 24.58; brighter than 60: 116, 1, 1.
+  - The whole frame from the walker's eyes: mean 58.0 before, 43.0 under that head.
+- What it says (MEASURED, with my reading of it STATED): under the look's head the pale bars on the legs are gone from the walker's eyes. The new table's own share is small (about 2.5 of 255 on the animal, no pixel moved by more than 20); most of the change is the darker hall of that head. My ask to the look on the shine is closed with thanks; no tone of my file moved for it (n2780).
+- A new fault it brings, mine to name: under that head the animal is very dark, a mean of 8 of 255 from the walker's eyes, where S08's spider is a warm brown with a lit fringe along each leg. The coat's tones in my file are numbers of the bake; whether they or the hall's light should rise is not mine alone, and I name it in the next `report.md` with my recommendation.
+- My four #17 run alone since 12:06:55 PM MT on `b6e4b80b51088c27bf5257b83181d082bfba1831`, which holds the spider's fourteenth take (`c85f004f`); tsc and the build have ended with exit 0, the tests run. Beside them: text and git alone.
 ## 12:00 PM MT, Dec 6: heartbeat: slip 181 said; the look's answer under my file, first frames (the four have not run on this commit)
 
 - Slip 181 (mine, logged in STATE): after a cut of my memory at about 11:56 AM MT I went on before the reread of my saved brief. Before it I viewed one pair of my own (the first frame of the measure below, set back, beside S08, unmarked), read my draft of the next `report.md` with a listing, and polled the running measure once. No edit, no commit, no push, no mail, no fetch. The reread was done at 11:59 AM MT, whole; no note of the lead later than n3045 lies there.
