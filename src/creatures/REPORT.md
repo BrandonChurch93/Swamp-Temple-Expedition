@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:23 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:29 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:29 AM MT, Dec 6: the spider's twelfth take laid (`12083732`): stouter legs, a looser lie of the coat; seen beside S08 (the four have not run on this commit)
+
+- Laid and pushed at 9:25:30 AM: `120837325e2578de25b7387065a5389c76bfa2dc`, the spider's twelfth take (bake `31d2e2b6` of the bake branch, never merged). A drawing alone, MEASURED alone before the commit (9:17:46 to 9:24:58 AM): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed.
+- What changed in the file: a leg's skin thicker (`legs.radiusThick` 3.0 for 2.2), the foot's tip as thin as it was, the lowest point 0.006 m under the floor (inside the 0.008 m of n2290); the coat lies less close (`leanDeg` 74 for 84, `leanDiffer01` 0.45). 9,191,316 bytes, 28,072 hairs; the thin file 2,757,648 bytes, 7,851 hairs.
+- Seen in two fresh stills of the laid file (tick 520, film tier; the scratch camera set back, and the walker's eyes), each beside S08, unmarked (`out/work`, not in the repo): the legs read as stout furred limbs, about five and a half times as long as thick in a raised part (S08: four and a half to five); the outline of legs and body is a soft shag; the coat is a warm mid brown.
+- Its three largest gaps beside S08 (STATED): (1) the legs stand as straight parts in a V and the body squats on the floor, where S08's legs arch at clear knees and carry the body off the floor (the pose is the lead's to rule; nothing of it is pushed); (2) the hind body ends in a brush of hairs that hang to the floor where S08 has a round furred ball behind and under the body; (3) at the knees of the raised legs a small pale band crosses each leg, and from the eyes the long pale hairs stand off like straw. The hall's even light (no light from behind on the hairs) is the look's.
+- Next: my four alone on this entry's head; beside it only reading: what draws the pale band at the knees. Then the hind body's shape in scratch.
 ## 9:23 AM MT, Dec 6: heartbeat: the spider's trial 34 baked as its twelfth take and under my lay check; slip 174 (the four have not run on this commit)
 
 - Slip 174 (MEASURED from my own steps): after a cut of my memory at about 9:17 AM I went on before the reread: I started the lay check of trial 34 (tsc, the near tests, the performer's whole take on both scratch trees), wrote one line of my state, read one script of mine and three commit messages, and polled the check once. No commit, no push, no mail, no picture viewed, no fetch in that time. The reread was done at 9:23 AM (the saved brief's sum as it must be; no note of the lead after n3045). The reread comes first; this was the failure to do so again.
