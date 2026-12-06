@@ -1,0 +1,29 @@
+Boardwalk, the reeds: take 113. WRITTEN, NOT RUN (written 7:04 AM MT, Dec 6, 2026, by the clock, beside a four, with the edit
+tool alone; nothing baked, nothing laid, nothing measured by code yet).
+
+Seen before the take (the frame of `boardwalk.look` with take 112 beside LOOK, unmarked, film tier, whole): our reeds read as thin straight
+pale lines that stand up the lower left and the lower right of the frame. LOOK has one low bushy clump at its left edge, by the foot of the
+near trunk left of the break, its blades broad and arched outward, and low dark grass in its lower right corner.
+
+What the take changes, and nothing else:
+- `shapes.json`, `reeds`: blades in a clump 22 to 40 (14 to 30 before); heightM 0.45 to 1.0 (0.5 to 1.4 before); widthM, half a blade's
+  width at its foot, 0.012 to 0.026 (0.008 to 0.02 before); bendOfHeight, a new key, 0.2 to 0.7; of besideTheWalk the first clump stands at
+  -1.9, 3.0 (-1.45, 3.1 before) and a seventh at -3.36, -0.95. The note `take113Note` says the same.
+- `build.py`, `reeds`: how far a blade's tip leans out, as a part of its height, is read from `reeds.bendOfHeight`; without the key it is
+  0.05 to 0.45, as it was. One line.
+- Every clump of the unit changes by it (the reeds have one stream of their own); no other shape of the bake changes: to be MEASURED after
+  the run (every other file of the bake the same as the laid one, byte for byte).
+
+Where the numbers come from:
+- The first clump's place: STATED, by hand through the layout's camera of LOOK: at -1.45, 3.1 it stood 2.9 m before the camera at the
+  frame's left edge, its foot under the frame's lower edge, so that only blades were seen, as lines. At -1.9, 3.0 it stands outside the
+  frame's left edge by about half a metre, beside the walk as before.
+- The seventh clump: STATED, by hand: LOOK's clump has its foot at about 0.03 of the frame's width and 0.80 of its height, which on the
+  water is about 6.5 m from the camera, x -3.05, z 39.5. That lies about 0.47 m from the middle of the alligator's line (the layout's
+  moving solid, half its width 0.45 m), on the trunk's side of it. So the clump is set 0.55 m further from the line, toward the trunk: world
+  x -3.36, z 39.05. To be MEASURED by code before the run (`out/work/near/scratch/reed_spots.py`): each clump's place in the frame and how
+  far it lies from that line and from the walker's path.
+- The four numbers of the blades: CHOSEN, by eye from LOOK's clump (about 0.9 m high in the picture by the same hand reckoning).
+
+What it is not: the colour of the blades is the look's row `reed` in `config/look.json`, not a number of this bake. Reeds stop nobody and
+are no solid; `world/layout.json` is not touched.

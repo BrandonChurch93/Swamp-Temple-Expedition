@@ -1218,7 +1218,7 @@ def reeds(part, trees, door):
             if in_the_way(bx, bz, clear): continue
             for bi in range(rng.randint(*Rd['blades'])):
                 o = Vector((bx + rng.gauss(0, Rd['spreadM']), WATER_Y - 0.25, bz + rng.gauss(0, Rd['spreadM']))); hgt = rng.uniform(*Rd['heightM']); wd = rng.uniform(*Rd['widthM'])
-                ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(0.05, 0.45) * hgt; steps = 7
+                ya = rng.uniform(0, 2 * math.pi); out = Vector((math.cos(ya), 0, math.sin(ya))); sidev = Vector((-out.z, 0, out.x)); bend = rng.uniform(*(Rd.get('bendOfHeight') or (0.05, 0.45))) * hgt; steps = 7  # take 113 (reeds.bendOfHeight): how far a blade's tip leans out, as a part of its height; without the key as before
                 P, UV, C = [], [], []
                 for st in range(steps + 1):
                     g = st / steps; cen = o + Vector((0, (hgt + 0.25) * g, 0)) + out * (bend * g * g); half = wd * (1 - g) ** 0.6 + 0.001
