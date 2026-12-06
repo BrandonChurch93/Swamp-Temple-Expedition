@@ -1,4 +1,4 @@
-Boardwalk, the boards on end at the deck's end: take 109. WRITTEN, NOT RUN (4:07 AM MT, Dec 6, 2026, by the clock).
+Boardwalk, the boards on end at the deck's end: take 109. Written 4:07 AM MT, Dec 6, 2026; run 4:07 AM MT (below).
 
 Seen before the take (the frame of `boardwalk.look` with take 108 beside the frame before it, unmarked, film tier): of the two torn boards on
 end at the left of the deck's end one has no face toward the walker: a thin pale edge, the pale line of its top, and the water through it. The
@@ -10,5 +10,14 @@ so that the underside "winds as chance has it: nobody sees under a deck". A boar
 What the take changes: the boards on end are made `whole` (the point is the board's true middle, as for a post): the two of `torn_planks` and
 the loose plank of `standing_plank`. No draw changes; no shape moves.
 
-UNKNOWN until it has run: which files differ (expected: `torn-planks-at-the-break.glb`, and the loose plank's file if its underside was wound
-the other way); the look in the frame.
+RUN at 4:07 AM MT, Dec 6, 2026 (MEASURED): bake 0. Against take 108 two files differ and no other: `torn-planks-at-the-break.glb` (1,892
+triangles, 105,540 bytes, as before) and `loose-plank-standing-on-end-at-the-break.glb` (348 triangles, 19,224 bytes, as before). Laid, those
+two, in my worktree at 4:08 AM MT.
+
+SEEN at 4:12 AM MT, the frame of `boardwalk.look` beside take 108's frame and beside LOOK, unmarked, film tier: both boards at the left are
+drawn as boards now, one near plumb, one leaning to the right, as LOOK's two; the one at the right leans to the right with its top aslant.
+Nearer LOOK. Still differs: ours are near black against the light where LOOK's catch it warm (the light is the look builder's); LOOK's
+boards are narrower and taller; the two at the left have the same notch in their tops.
+
+On `agent/scenes-near-logrun` the files of takes 107 to 109 are laid in `d577560c` (pushed 4:15 AM MT with main merged in, `6fc16559`); the
+four have not run on it when this is written.
