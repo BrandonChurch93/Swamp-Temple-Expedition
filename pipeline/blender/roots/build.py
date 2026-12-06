@@ -1813,7 +1813,7 @@ def build_top_roots():
         fall = rng.uniform(*K['fallPower']); n = max(8, round(L / K['stepM'])); pts, radii = [], []
         for i in range(n + 1):
             t = i / n; p = S.lerp(E, t) + side * (bow * 4 * t * (1 - t) + K['windM'] * noise.noise(Vector((sv, t * L / K['windScaleM'], 1.3))) * math.sin(math.pi * t))
-            r = re + (rs - re) * (1 - t) ** K['flarePower']; free = E.y + (S.y - E.y) * (1 - t) ** fall
+            r = re + (rs - re) * (1 - t) ** K['flarePower'] + (K['buttress']['addM'] * max(0.0, 1 - t * L / K['buttress']['overM']) ** K['buttress']['power'] if K.get('buttress') else 0.0); free = E.y + (S.y - E.y) * (1 - t) ** fall   # the top roots' take 4: a buttress: so much thicker where the root leaves the trunk, gone within overM along its way, so that the roots stand together as a flared foot (no number is drawn for it; shapes without the key are made as before)
             for lo, hi in walls:                                                                                   # a block that stands higher than the root comes: the root passes before its front face, lying against it, and does not climb it
                 if i < n and lo[0] - r < p.x < hi[0] + r and p.z < hi[2] + r * (1 - K['sunk01']) and free - r < hi[1]: p.z = hi[2] + r * (1 - K['sunk01'])
             g = top_at(p.x, p.z, r)
