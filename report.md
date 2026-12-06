@@ -7,10 +7,12 @@
 **Head:** `agent/scenes-far` `f4e72e6e`, pushed; it holds `main` `d10436e5`. Bake branch `agent/scenes-far-bake` `e69ad7aa`, pushed (it imports `bpy`; it goes into no batch).
 
 **Green or red:**
-- `f4e72e6e` (the gate's hung vines, take 7, and the growth's thin roots, take 20): NO FOUR YET. My four on it runs alone since 6:47:22 PM MT; its result is UNKNOWN at this report. MEASURED before the push: my folders' tests `Test Files 15 passed (15)`, `Tests 190 passed (190)`; tsc 0.
+- `f4e72e6e` (the gate's hung vines, take 7, and the growth's thin roots, take 20; it holds `main` `d10436e5`): GREEN (line added 7:26 PM MT). My four on it, alone on a scratch tree, 6:47:22 to 7:25:46 PM MT (MEASURED): build 0 (`built in 35.74s`); tsc 0; tests `Test Files 207 passed (207)`, `Tests 2244 passed | 1 expected fail | 2 skipped (2247)`; `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order`; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before. Not mailed to the tools builder: by n3045 it takes the head from the line below.
 - `18b22e1c` (the gate's roots, take 19; it holds `main` `d0b6c409`) counts GREEN by n3030, point C, with one red by a time limit alone. My four on it, alone on a scratch tree, 5:29:39 to 6:12:47 PM MT (MEASURED): build 0; tsc 0; tests `Test Files 1 failed | 206 passed (207)`, `Tests 1 failed | 2243 passed | 1 expected fail | 2 skipped (2247)`; the one red: `tests/tools/determinism.test.mjs`, "draws the frames of a take in the world in a run, out of order and alone in fresh processes ...": `Test timed out in 240000ms` after 294.7 s beside the other tests; run alone on the same head, 6:22:04 to 6:24:40 PM MT: passed in 125.3 s. The determinism step alone: `determinism: PASS: 9 draws in 4 fresh browser processes`, take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`, the same as before. UNKNOWN: whether the heavier roots file (93,398 triangles; 52,230 before) had a share in the slower test run (2,515 s in all). The tools builder was told at 6:25 PM MT.
 
-**FOR THE BATCH: 18b22e1c**
+FOR THE BATCH: f4e72e6e
+
+(Changed 7:26 PM MT from `18b22e1c`, which `f4e72e6e` holds.)
 
 **My worst place, by name (n3044): the gate's front beside S05.** Under `main`'s look the roots are still pale and smooth of skin (their bark is the look's row `gate-root-bark`; MEASURED at each fetch: `main` `d10436e5` does not hold it); the leaves hang in upright strands where S05's trail slantwise along the roots; the thin strands on the tiers read orange; the tiers' stone is near black where S05's is grey green with carved rings. After it: the escape's left torrent (one brown wall over the frame's left third beside S13), then the heart's light (the look's).
 
