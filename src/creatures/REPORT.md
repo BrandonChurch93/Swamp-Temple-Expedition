@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:18 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:26 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:26 PM MT, Dec 5: slip 134; the report for the limit of 8:55 PM MT is on the report branch; the hind body's hang measured and held back (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT, two entries below).
+
+- SLIP 134 (mine). After a cut of my memory at about 8:22 PM MT I went on before reading my brief and notes again: I copied the filled report and its three pictures into the report branch's tree, ran my word check on it (clean), read the staged list, committed and pushed that branch (`c91bafaacc8309c9c77c7e36d21ef52a4c0aac40`: the text and three JPEG, nothing that moves the take), wrote one line of my state, and read two stretches of the spider's rig and the spider's build numbers in a scratch tree. No mail, no picture opened, no four, no edit in a tree. The reread was then done whole, ended 8:26 PM MT (the brief's sum as it must be; no note after n3045).
+- The report branch `agent/creatures-report` holds `report.md` for the limit of 8:55 PM MT and three pictures: trial 15 in the fight beside the fight's picture from my scratch camera set back and from the walker's eyes, and a scratch of the hind body hanging. It is written again before 8:55 PM MT with this slip in it.
+- The hind body hanging as it rears (scratch alone, not laid). MEASURED by a probe of my own that is never committed: with the rear's carry asking the hind body to hang straight down, the rig's rule that keeps it out of the floor holds its drawn turn at nought through most of the rise, lets it go to 28.3 degrees in one step at the rise's last tick, and takes 35 to 40 degrees back in one tick two ticks into the strike. So it would be seen to jump twice. The cause (MEASURED from the body's numbers): the body rests on the hind body's far end, and that end lies deepest at 68.6 degrees from the floor's plane, between the rear's 55 and straight down, about 3 cm deeper than at either. It is not laid before it moves without a jump: the hang begins when the body has arrived at its pitch, the body rises by what the far end needs and no more, and it is back in line within the strike's first ticks. My test of the hind body then holds the carry's own turn as its rest and gains a check that the drawn turn never jumps from one tick to the next, each seen red once on a broken copy. It may move the take; I say so when it is measured.
+- Next: the hang as above in scratch; the face (jaws and fangs set off from the fore body by tone and shape, on the bake branch); a four alone on the newest head before 10:55 PM MT.
+- The head I offer for a batch stays `1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (take unmoved).
 ## 8:18 PM MT, Dec 5: slip 133; trial 16 seen and not taken; trial 15 laid on the rig as a drawing alone, `b139a93d` (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit; they ran on `96089cfd05161892d467c642a745fa03bf5134d8` (green, 7:38:36 to 8:03:43 PM MT, the entry below).
