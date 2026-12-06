@@ -376,9 +376,9 @@
     {
      "note": "rust along the seam at the foot; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
      "colour": [
-      0.12,
-      0.062,
-      0.036
+      0.2,
+      0.09,
+      0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -396,9 +396,9 @@
     {
      "note": "rust along the tank's shoulder; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
      "colour": [
-      0.12,
-      0.062,
-      0.036
+      0.2,
+      0.09,
+      0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -416,9 +416,9 @@
     {
      "note": "rust under the hood's rim; after the view of the tall bail beside the landing's picture on Dec 5, 2026 (the lead's note n3030, point A; the built tin stood rust-orange in broad patches, the picture's lantern is dark grey steel with a little dull brown rust at its seams): less of it, a duller and darker brown",
      "colour": [
-      0.12,
-      0.062,
-      0.036
+      0.2,
+      0.09,
+      0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -436,9 +436,9 @@
     {
      "note": "rust in the creases; after the view of the lantern held near beside T-B on Dec 5, 2026 (the lead's note n3045: the worst fault of my part beside its picture; the built tin stood clean with small specks, the picture's steel carries orange-brown rust where its parts meet: round the tubes' feet and heads, under the hood, round the plate): gathered in the hollows of the lantern's own shape, not on its open planes",
      "colour": [
-      0.17,
-      0.078,
-      0.036
+      0.24,
+      0.1,
+      0.04
      ],
      "rough": 0.92,
      "metal": 0.05,
@@ -489,7 +489,8 @@
      "least01": 0.6
     }
    ],
-   "notOnNote": "Tools take 23 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 3: the ring's tone the cap's own metal): a layer with notOn is held off the points a shape marked by that name. The lantern's ring marks its points (lantern.ring.handled), so the rust in patches and the specks of rust do not lie on its wire; every other layer of the tin lies on it as on the cap. Before, the wire stood in a patch of rust and read dark and brown beside the cap."
+   "notOnNote": "Tools take 23 (the lead's note n2430 of Dec 4, 2026, 7:35 AM MT, point 3: the ring's tone the cap's own metal): a layer with notOn is held off the points a shape marked by that name. The lantern's ring marks its points (lantern.ring.handled), so the rust in patches and the specks of rust do not lie on its wire; every other layer of the tin lies on it as on the cap. Before, the wire stood in a patch of rust and read dark and brown beside the cap.",
+   "rustNote": "After the view from the lantern's own height beside T-B (Dec 6, 2026): the rust at the seams and in the creases stood dark red-brown; the picture's is orange-brown. The four layers' colours are lighter and more orange."
   },
   "rust": {
    "colour": [
@@ -1262,35 +1263,39 @@
   ],
   "globe": [
    [
-    0.48,
+    0.46,
     0.278
    ],
    [
-    0.6,
+    0.49,
     0.3
    ],
    [
-    0.67,
-    0.345
+    0.55,
+    0.35
    ],
    [
-    0.695,
-    0.4
+    0.605,
+    0.41
    ],
    [
-    0.695,
-    0.46
+    0.645,
+    0.47
    ],
    [
-    0.665,
+    0.655,
     0.52
    ],
    [
-    0.595,
-    0.57
+    0.63,
+    0.565
    ],
    [
-    0.52,
+    0.565,
+    0.59
+   ],
+   [
+    0.5,
     0.6
    ]
   ],
@@ -1327,32 +1332,32 @@
     0.735
    ],
    [
-    0.6,
-    0.742
+    0.545,
+    0.74
    ],
    [
-    0.615,
-    0.75
+    0.56,
+    0.748
    ],
    [
-    0.6,
-    0.76
+    0.545,
+    0.757
    ],
    [
-    0.555,
-    0.775
+    0.515,
+    0.765
    ],
    [
-    0.535,
-    0.81
+    0.505,
+    0.8
    ],
    [
-    0.525,
-    0.85
+    0.49,
+    0.84
    ],
    [
-    0.47,
-    0.868
+    0.445,
+    0.862
    ],
    [
     0.3,
@@ -1415,12 +1420,12 @@
      0.82
     ],
     [
-     0.76,
-     0.848
+     0.74,
+     0.842
     ],
     [
-     0.5,
-     0.83
+     0.42,
+     0.825
     ]
    ],
    "smooth": 6
@@ -1430,21 +1435,21 @@
    "sides": 6,
    "rings": [
     [
-     0.66,
-     0.31
+     0.58,
+     0.3
     ],
     [
-     0.77,
-     0.47
+     0.72,
+     0.49
     ]
    ],
    "ringR01": [
     0.6,
-    0.76
+    0.7
    ],
    "cross": 3,
-   "crossFrom01": 0.31,
-   "crossTo01": 0.47,
+   "crossFrom01": 0.3,
+   "crossTo01": 0.49,
    "crossSweepDeg": 120,
    "steps": 18,
    "twist": {
@@ -1681,10 +1686,10 @@
    "rise01": 0.28
   },
   "flameNote": "After the views of the lantern held near beside T-B (Dec 5, 2026): the flame a pointed tongue as the picture's, about 15 mm across and 27 mm high on a lantern 0.30 m high (the picture's flame measures a twelfth of the lantern's height and three fifths as wide as high); the pass before made it too slim and too tall.",
-  "hoodNote": "After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045): the hood stood as a flat plate under a narrow can; the picture's is a bell nearly as wide as its own rim, its shoulder rounded in to the chimney's neck.",
+  "hoodNote": "After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045): the hood stood as a flat plate under a narrow can; the picture's is a bell nearly as wide as its own rim, its shoulder rounded in to the chimney's neck. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the bell stood a sixth wider than the cap over it; the picture's bell is as wide as its cap, a straight wall over a small flange.",
   "wickAround": 20,
   "wickNote": "After the same view: the flame stood on a thin bright stub that read as a candle; the picture's burns at the slot of a low brass dome, the burner's cap, about a third as wide as the globe. This profile is that dome with the slot's lip at its top.",
-  "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above."
+  "globeNote": "After the view of the lantern held near beside T-B (Dec 5, 2026): the globe stood as a ball; the picture's has straighter sides, widest over the middle third of its height, drawn in to the plate below and to the gallery above. Then, after the view from the lantern's own height beside T-B (Dec 6, 2026): the globe stood wider than the picture's and widest at its middle; the picture's is widest high, under its shoulder, and draws in to the plate."
  },
  "render": {
   "samples": 48,
