@@ -1001,7 +1001,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "c72277fb",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1020,7 +1020,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "c72277fb",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }
@@ -1039,7 +1039,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "c72277fb",
+          "commit": "001238dc",
           "path": "pipeline/blender/roots/build.py"
         }
       }

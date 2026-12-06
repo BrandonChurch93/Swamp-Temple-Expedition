@@ -52,3 +52,7 @@ Shapes with no surface of their own: the surfaces, the light and the mist are `l
 ## The hall's roots, take 46 (1:33 AM MT, Dec 6, 2026)
 
 - A thick root is wound of three or four cords where it was wound of two or three, and a thick hanging root ends in a tail: from half its length its thickness falls on to a tenth of what it had there. No number is drawn for either, so every root stands and hangs where it did. Why: seen at roots.test beside S07, the thick roots at the frame's right stood as broad, flat bands that ended blunt in the air, like sawn planks, where S07's are round cords that thin out. On `agent/scenes-far-bake` at `c72277fb`; run as above. 15 files of the full set change and 14 of them in the smaller set too (in the full set alone: `roots-sprawling-over-the-floor-on-the-path.glb`); the others come out the same bytes.
+
+## The hall's roots before the webs, take 47 (2:12 AM MT, Dec 6, 2026)
+
+- Fewer thin roots hang before the webs: 60 to 76 across the hall's width where 130 to 160 hung, and at each side of the walker's way 12 to 16, a little thicker, where 34 to 44 stood. The thick ones are drawn first and hang where they hung, every one. Why: seen at roots.test beside S07, the far end showed a dense dark fringe of straight thin lines, like cloth, where S07 has single cords with air between them. On `agent/scenes-far-bake` at `001238dc`; run as above. 3 files of each set change; the others come out the same bytes.

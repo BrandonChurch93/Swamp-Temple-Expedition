@@ -262,9 +262,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 14127,
-   "bytes": 642976,
-   "sha256": "94ce05fb8fca5a6cf05712534572a3ae9205ac3779bdb50bb9e039de541ba6d6"
+   "triangles": 11244,
+   "bytes": 482760,
+   "sha256": "118f16d1b139ef861537831304400a6d7fb83be7f4305fb69ec26b370225c976"
   },
   {
    "part": "roots.roots-from-the-vault-to-the-floor-before-the-webs-right",
@@ -272,9 +272,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 12430,
-   "bytes": 584628,
-   "sha256": "18a2dc00c46c17b10dcf2770aaf767f999bcc0f21fa2d42febc65b16e655ede9"
+   "triangles": 9328,
+   "bytes": 411788,
+   "sha256": "7033ee2a9c3b097dc43b585600fccafe69346021a8fbcd6c1411ae5ba2edc429"
   },
   {
    "part": "roots.roots-hanging-from-the-vault-before-the-webs",
@@ -282,9 +282,9 @@
    "materials": [
     "hanging-root-curtain"
    ],
-   "triangles": 32477,
-   "bytes": 1531484,
-   "sha256": "de33308ea995754b6ef82e01c660228541cdf6f18b33e03b42a1f42a3580fa0c"
+   "triangles": 26849,
+   "bytes": 1204496,
+   "sha256": "f97f62cbf27c9f19572ea77f56ea7ccefc7fd539146c087c56401fda88c2a0d5"
   },
   {
    "part": "roots.roots-sprawling-over-the-floor-on-the-path",
@@ -550,7 +550,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 472333,
+ "triangles": 460720,
  "dressing": [
   {
    "part": "roots.strands-down-the-left-wall",
@@ -827,12 +827,12 @@
    "name": "Roots hanging from the vault before the webs",
    "at": "Left wall",
    "min": [
-    -2.3565,
+    -2.3658,
     2.5949,
     -26.6123
    ],
    "max": [
-    2.3336,
+    2.3287,
     6.5625,
     -23.4461
    ]
@@ -843,13 +843,13 @@
    "at": "Left wall",
    "min": [
     -2.2949,
-    0.004,
+    0.0062,
     -26.8132
    ],
    "max": [
-    -1.1303,
-    5.7205,
-    -24.3767
+    -1.1305,
+    5.7208,
+    -24.3734
    ]
   },
   {
@@ -858,13 +858,13 @@
    "at": "Right wall, lower",
    "min": [
     1.0474,
-    0.0037,
-    -26.7359
+    0.0063,
+    -26.6838
    ],
    "max": [
-    2.3002,
+    2.2151,
     5.7237,
-    -24.3768
+    -24.5248
    ]
   },
   {
@@ -1083,22 +1083,22 @@
    "broughtIn": 18
   },
   "vaultRoots": {
-   "roots": 223,
-   "notMade": 14,
+   "roots": 139,
+   "notMade": 11,
    "leastOverFloorM": 2.6,
    "longestM": 3.9
   },
   "vaultRoots:Roots from the vault to the floor before the webs, left": {
-   "roots": 54,
+   "roots": 31,
    "notMade": 0,
-   "leastOverFloorM": 0.004,
-   "longestM": 5.656
+   "leastOverFloorM": 0.008,
+   "longestM": 5.651
   },
   "vaultRoots:Roots from the vault to the floor before the webs, right": {
-   "roots": 57,
+   "roots": 31,
    "notMade": 0,
-   "leastOverFloorM": 0.004,
-   "longestM": 5.652
+   "leastOverFloorM": 0.007,
+   "longestM": 5.632
   },
   "mushrooms": {
    "mushrooms": 11,
