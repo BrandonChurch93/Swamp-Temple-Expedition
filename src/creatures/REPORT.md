@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:47 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:54 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:54 AM MT, Dec 6: heartbeat: my four run alone on `765a5429` (the alligator's take 28) (the four have not run on this commit)
+
+- My four run alone on `765a54297fde6606d1a4186f6090156a317b45af` since 4:47:53 AM MT; they had not ended as I write (tsc exit 0 and build exit 0 so far). Nothing runs beside them; this entry is text alone.
+- Seen meanwhile (my own stills, STATED): take 28 in the judged view at the boardwalk's broken end, film tier, reads as take 27 did there (a dark low body, pale glints on the plates' ridges; the head pale under the water is the look's tint, n2780); in the bake's plain render beside T-F the eye is a round pale disc where the sheet's is a narrow almond under a heavy upper lid. The ball's own colour in that working render is dark and glossy by the bake's numbers (MEASURED by reading them); why it reads pale there is UNKNOWN (the bright room mirrored in it is my guess, not measured). The opening of the lids is mine.
+- Next after the four: the eye's lids heavier and the opening narrower, as a trial on the bake tree; then the spider's jaws beside S08.
+- Slip 161: after a cut of my memory about 4:48 AM MT I went on before the reread: one small read of the bake tree's script and numbers for the alligator, this entry's text written under `out/work`, a read of the four's status file, and a wait on it with one poll. No edit in a tree, no commit, no push, no mail, no bake, no run beside the four, no picture viewed. The reread was done at 4:54 AM MT (the brief's sum holds; no note after n3045).
 ## 4:47 AM MT, Dec 6: the alligator's head, take 28, laid (`658b4185`): the mouth's line, a rounder nose, a lower skull; a drawing alone (the four have not run on this commit)
 
 - Laid on this branch at `658b4185`, on my own recommendation (n3045, point 2; one revert takes it back): take 28 of the alligator's body, bake branch `f7d692c2`. The file `public/models/alligator/alligator.glb` has 1,340,296 bytes, sha256 `cba9fc26c810001b09dc56c94788b92cf323aa5b79da3a1ba3b5b400b61276c5`; its record, its row in `ASSETS.md` and its recipe go with it. No number of the config and no test changed.
