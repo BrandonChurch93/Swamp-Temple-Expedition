@@ -41,6 +41,7 @@ if '--thin' in ARGS:
     TH = PR['thin']
     LG['hair'].update(around=TH['legsAround'], between=TH['legsBetween'], wideRadii=LG['hair']['wideRadii'] * TH['wideTimes'])
     BD['hair'].update(stepM=BD['hair']['stepM'] * TH['bodyApartTimes'], aroundM=BD['hair']['aroundM'] * TH['bodyApartTimes'], wideM=BD['hair']['wideM'] * TH['wideTimes'])
+    if JW.get('hair'): JW['hair'].update(stepM=JW['hair']['stepM'] * TH['bodyApartTimes'], wideM=JW['hair']['wideM'] * TH['wideTimes'])
 TWO_PI = 2 * math.pi
 SIDES = (-1, 1)  # the left and the right of the animal, in the order of the rig
 ANGLES = BUILD['legAnglesDegrees']
@@ -173,6 +174,42 @@ def ball(sh, middle, half, rings, around, row, bind):
         sh.face([bottom, rows[-1][j], rows[-1][j + 1]], middle)
     for ra, rb in zip(rows, rows[1:]):
         for j in range(around): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], middle)
+
+def jaw_hairs(sh, middle, half, row, bind, seed):
+    """The hair of a jaw (jaws.hair; S08: the two jaws are dark and shaggy over the fangs): bristles over the lump of a jaw, each a thin spike of three sides
+    that leans down toward the fang, as the body's are. Stood by measure: a round every stepM down the jaw, a bristle every stepM round it. None over the
+    lowest skipLow01 of the jaw's height, where the fang hangs, and none further back than skipBack01 of its half length behind its middle, where it
+    lies under the fore body. A bristle is held as the jaw is held."""
+    H, kind = JW['hair'], sh.tag
+    sh.tag = 'hair'
+    sh.bind = bind
+    middle = Vector(middle)
+    down = Vector((0, -1, 0))
+    n = max(2, round(math.pi * half[1] / H['stepM']))
+    for i in range(1, n):
+        a = math.pi * i / n
+        if (1 - math.cos(a)) / 2 > 1 - H['skipLow01']: continue
+        count = max(3, round(TWO_PI * (half[0] + half[2]) / 2 * math.sin(a) / H['stepM']))
+        for j in range(count):
+            b = TWO_PI * (j + (i % 2) / 2 + (chance(seed, i, j, 0) - 0.5) * H['stray01']) / count
+            off = Vector((half[0] * math.sin(a) * math.cos(b), half[1] * math.cos(a), half[2] * math.sin(a) * math.sin(b)))
+            if off.z > H['skipBack01'] * half[2]: continue
+            out = Vector((off.x / half[0] ** 2, off.y / half[1] ** 2, off.z / half[2] ** 2)).normalized()
+            along = down - out * down.dot(out)
+            if along.length < 1e-6: continue
+            along.normalize()
+            across_it = along.cross(out).normalized()
+            foot = middle + off - out * H['sunkM']
+            long_m = H['longM'] * (1 - H['differ01'] * chance(seed, i, j, 1))
+            if chance(seed, i, j, 3) < H.get('guardShare01', 0): long_m *= H['guardTimes']
+            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(seed, i, j, 2)))
+            uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
+            base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
+            sh.tip = True
+            tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
+            sh.tip = False
+            for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
+    sh.tag = kind
 
 def tube(sh, rows, around, row, across):
     """One run of rings through a line of places, closed at both ends. Each row: its place, its radius, how far along it lies (0 to 1) and the bones that hold it.
@@ -375,7 +412,9 @@ def build():
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
         half = (JW['halfWide01'] * WIDE, JW['halfTall01'] * TALL, JW['halfLong01'] * LONG)
-        ball(sh, middle, half, BD['rings'] // 2, BD['around'] // 2, row, {BODY: 1.0}); row += 1
+        ball(sh, middle, half, BD['rings'] // 2, BD['around'] // 2, row, {BODY: 1.0})
+        if JW.get('hair'): jaw_hairs(sh, middle, half, row, {BODY: 1.0}, 131 + (side > 0))
+        row += 1
         # The fang: a horn that hangs from the jaw's lower end and curls back to its tip, on a bone of its own.
         sh.tag = 'fang'
         root = middle - Vector((0, half[1] * (1 - JW['tip01']), 0))
