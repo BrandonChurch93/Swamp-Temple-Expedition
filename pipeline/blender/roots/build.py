@@ -2473,7 +2473,9 @@ def build_torrents():
                     wasr = (cx, cy); half = w0 / 2 + K['spreadM'] / 2 * s ** K['spreadPower']; fill = lerp(1.05, TR['fill01'], min(1.0, s / TR['partS']))
                     zc = z0 + ur * half + TR['wanderM'] * s * noise.noise(Vector((s * TR['wanderAlong'] + sd, sd, 5.0)))
                     wr = half / nr * fill * (1 - TR['narrower01'] * s) * (1 + TR['uneven01'] * noise.noise(Vector((s * 3.0 + sd, 9.0, sd))))
-                    thin = (1 - TR['thinner01'] * s) * prof_g; up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
+                    GO = TR.get('gouts'); gq = 1.0 if not GO else max(GO['least01'], 1 - GO['deep01'] * min(1.0, s / GO['byS']) * min(1.0, max(0.0, 0.5 + GO['gain'] * noise.noise(Vector((s * GO['along'] + sd * 1.7, sd, 13.0))))))   # take 12: a ribbon pinched and swollen along its fall, torn into gouts (without the key as before)
+                    wr *= gq
+                    thin = (1 - TR['thinner01'] * s) * prof_g * gq ** 0.5; up_m, dn_m = lerp(h0, K['upM'], s) * thin, lerp(h0, K['downM'], s) * thin; ta, ba = [], []
                     for m in range(kr + 1):
                         ul = -1 + 2 * m / kr; prof = max(0.0, 1 - ul * ul) ** 0.5; ug = ur + ul / nr; z = zc + ul * wr
                         streak = K['streakM'] * noise.noise(Vector((ug * K['streaks'] + seed, s * K['streakAlong'], seed)))
