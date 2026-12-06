@@ -1,0 +1,18 @@
+Boardwalk, the boards on end at the deck's end: take 110. WRITTEN, NOT RUN (4:39 AM MT, Dec 6, 2026, by the clock).
+
+Seen before the take (the frame of `boardwalk.look` with take 109 beside LOOK, unmarked, film tier): the two torn boards on end at the left of
+the deck's end are wider and shorter than LOOK's two, and their tops share one notch. STATED, by eye; not measured yet.
+
+What the take changes in the script (`build.py`, `torn_planks`), and nothing else: three keys of `tornPlanks` in `shapes.json` that the script
+reads if they are there: `standingOverDeckM` (how far each of the two stands over the deck before its top is torn), `standingWidthOf` (its
+width as a part of the board's drawn width: a board split down its length), `standingAcross` (the columns across its top; 3 without the
+key, which gives one notch). The draws stay as they were, so that no other board changes. Without the keys the boards are made as in take
+109. No key is set yet: the numbers come after the measure (the laid boards through the layout's camera of LOOK, by code, and LOOK beside
+the frame, unmarked).
+
+The script's line `TORN STANDING` printed `overDeckM` 0.25 m too low in take 108 (the board runs from 0.25 m under its foot); the line is
+mended. The figure was written into no report.
+
+No solid of the layout moves and none is added: these boards are dressing of the bake.
+
+UNKNOWN until it has run: everything of its result.

@@ -1231,8 +1231,14 @@ def torn_planks(part, door, rng):
         if Ln:
             lean = Vector((Ln[j][0], 1, Ln[j][1])).normalized(); across = (Vector((1, 0, 0)) - lean * lean.x).normalized(); thick = lean.cross(across).normalized()
             foot = foot - Vector((Ln[j][0], 0, Ln[j][1])) * 0.5
-            print('TORN STANDING', j, {'leanDeg': round(math.degrees(math.atan(math.hypot(Ln[j][0], Ln[j][1]))), 2), 'overDeckM': round(hgt * lean.y - 0.5, 3)})
-        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick, slant=(0, Sl[j] if Sl else 0), whole=True)  # whole (take 109): a board on end is seen from both sides
+        wdt = rng.uniform(*D['plankWidthM'])
+        # Take 110 (tornPlanks.standingOverDeckM, standingWidthOf, standingAcross): how far each board on end stands over the deck before its top is torn
+        # (the board runs from 0.25 m under its foot to hgt + 0.25 m over it, the foot 0.5 m under the deck), its width as a part of the board's drawn
+        # width (a board split down its length), and the columns across its top. The draws stay as they were. Without the keys: as before.
+        if Tp.get('standingOverDeckM'): hgt = (Tp['standingOverDeckM'][j] + 0.5) / lean.y - 0.25
+        if Tp.get('standingWidthOf'): wdt *= Tp['standingWidthOf'][j]
+        if Ln: print('TORN STANDING', j, {'leanDeg': round(math.degrees(math.atan(math.hypot(Ln[j][0], Ln[j][1]))), 2), 'overDeckM': round(lean.y * (hgt + 0.25) - 0.5, 3), 'widthM': round(wdt, 3)})
+        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, wdt, D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick, slant=(0, Sl[j] if Sl else 0), whole=True, nv=Tp.get('standingAcross', 3))  # whole (take 109): a board on end is seen from both sides
     for x, z, ln in Tp['floating']:
         yaw = rng.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
         if in_the_way(d.x + x, d.z + z, 0.9): continue
