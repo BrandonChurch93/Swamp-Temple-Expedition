@@ -752,7 +752,56 @@ export function discFaults(bytes: Uint8Array, stone: string, solid: LayoutSolid,
 /** One record of a fallen head: the stone alone, upright in its file, with the head's own measures as the bake wrote them. */
 export interface FallenRecord extends TierRecord {
   lying?: { tall: number; wide: number; deep: number };
-  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number };
+  variant?: { head: string; seedAdd: number; fringeRods?: number; bandBreakM?: number; bandBites?: number; carveOwn?: string[] };
+}
+
+/**
+ * The points of a file's meshes of `material` that lie under the file's own floor (its y 0: the foot of a head, the
+ * break of one that lies) by more than `underM`, and the lowest of them. A fallen head lies broken off its plinth:
+ * nothing lies under its foot, so a root that runs on past the foot stands off the break in the air once the
+ * head is laid over (head.json, `fallenRootEndM`, take 18).
+ */
+export function underFloor(bytes: Uint8Array, material: string, underM: number): { points: number; under: number; lowest: number } {
+  const glb = readGlb(bytes);
+  let points = 0;
+  let under = 0;
+  let lowest = Infinity;
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== material) continue;
+      for (const row of rowsOf(glb, prim.attributes.POSITION)) {
+        points += 1;
+        if (row[1] < -underM) under += 1;
+        if (row[1] < lowest) lowest = row[1];
+      }
+    }
+  }
+  return { points, under, lowest };
+}
+
+/**
+ * What is wrong with the numbers a fallen head is said to have of its own over the common `fallenCarve` (head.json,
+ * `fallenCarveEach`, take 17: a fallen head is the same carving as its standing twin, lying). `ownOf` gives the
+ * data's names for a head by its name. Nothing where every tier's record of a head with such numbers names
+ * exactly them (`carveOwn`, as variants.py wrote them into the head's data), and no record of a head without any
+ * names one.
+ */
+export function carveOwnFaults(fallen: Record<string, { tiers: Record<string, FallenRecord | undefined> }>, ownOf: (name: string) => readonly string[]): string[] {
+  const faults: string[] = [];
+  for (const [name, head] of Object.entries(fallen)) {
+    const want = [...ownOf(name)].sort().join(', ');
+    for (const [tier, record] of Object.entries(head.tiers)) {
+      const v = record?.variant;
+      if (!v) continue;
+      const said = v.carveOwn === undefined ? undefined : [...v.carveOwn].sort().join(', ');
+      if (want.length > 0) {
+        if (said !== want) faults.push(`"${name}" at ${tier}: the record names ${said === undefined ? 'no numbers' : `"${said}"`} of the head's own, the data "${want}".`);
+      } else if (said !== undefined) {
+        faults.push(`"${name}" at ${tier}: the record names numbers of the head's own, the data gives this head none.`);
+      }
+    }
+  }
+  return faults;
 }
 
 /**

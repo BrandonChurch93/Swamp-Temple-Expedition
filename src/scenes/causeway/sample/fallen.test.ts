@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, carveOwnFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -67,6 +67,27 @@ describe('the fallen heads of the causeway: the table', () => {
     expect(faultsOfTable()).toEqual([]);
     const sample = sampleHeadSolid(sources);
     expect(fallenHeadSolids(sources).map((s) => s.name).sort()).toEqual(area.solids.filter((s) => s.kind === sample.kind && s.name !== sample.name && (s.turn_y_deg ?? 0) !== 0).map((s) => s.name).sort());
+  });
+
+  it('gives a fallen head the numbers of its standing twin where the data has them: the record of every tier names exactly the data\'s (carveOwn), each a number the data has by that name; told from a record that names none, from one that names one more, and from a head without any that names some', () => {
+    const ownOf = (name: string): string[] => Object.keys(numberOf<Record<string, unknown>[]>('fallenCarveEach')[solidOf(area, name).centre[0] < WAY ? 0 : 1]);
+    const faultsOf = (table = fallen): string[] => carveOwnFaults(table, ownOf);
+    expect(faultsOf()).toEqual([]);
+    const bearing = names.filter((name) => ownOf(name).length > 0);
+    const plain = names.filter((name) => ownOf(name).length === 0);
+    expect(bearing.length).toBeGreaterThan(0);
+    expect(plain.length).toBeGreaterThan(0);
+    // variants.py lays each over the number of the same name: a name the data does not have would be laid nowhere
+    for (const name of bearing) for (const key of ownOf(name)) expect(data.numbers[key], `${name}: ${key}`).toBeDefined();
+    let c = fresh();
+    delete c[bearing[0]].tiers[TIERS[0]].variant!.carveOwn;
+    expect(has(faultsOf(c), /names no numbers of the head's own/)).toBe(true);
+    c = fresh();
+    c[bearing[0]].tiers[TIERS[0]].variant!.carveOwn = [...ownOf(bearing[0]), `${ownOf(bearing[0])[0]} and one more`];
+    expect(has(faultsOf(c), /of the head's own, the data "/)).toBe(true);
+    c = fresh();
+    c[plain[0]].tiers[TIERS[0]].variant!.carveOwn = ownOf(bearing[0]);
+    expect(has(faultsOf(c), /gives this head none/)).toBe(true);
   });
 
   it('keeps the fringe of a fallen head that bears one: its record says the data\'s rods, a band\'s break of the data\'s share at most and the data\'s few bites; told from a record with the whole break, from one without its count of bites, from one with other rods, and from a head without a fringe that says one', () => {
