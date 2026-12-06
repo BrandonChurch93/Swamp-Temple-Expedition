@@ -1279,7 +1279,7 @@
     "through": "Hole in the roof, back left",
     "seed": 17,
     "count": 16,
-    "material": "Hanging root curtain",
+    "material": "Pale root bark of the temple tree",
     "across01": [
      0.04,
      0.8
@@ -1309,8 +1309,8 @@
     "roughCuts": 8,
     "note": "Take 22 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 21 beside S09: S09 has roots that hang through the hole in the roof into its ray; the room had none): dressing, no thing of the layout: `count` thin roots that start in the hole at the roof's upper face (`across01`, `along01`: shares of the hole's own box, toward the slab they are built into), hang free down into the room by `long01` of the way from there to the lowest height a thing may leave its box at (`units.flooded.build.leavesOverEyeM` over the walker's eye, and `overM` more), sway by up to `swingM` and thin out to `tipM`. In the look's `hanging-root-curtain` (its own words: paler and gold where a shaft catches them). They are built into the file of the roof slab beside the hole and leave its box: `units.flooded.build.leavesM` names that slab with what is measured from the baked files of both sets (1.417 m at most, the lowest point out of the box 2.284 m over the room's floor, where 2.05 m is asked). One optional key of the bake's code. By eye in a working look in the modelling program beside S09, unmarked.",
     "tone": [
-     0.28,
-     0.6
+     0.6,
+     1.0
     ]
    }
   ],
@@ -1327,7 +1327,7 @@
      "Carved head on the right wall, near (no ring)",
      "Carved head on the right wall, far (ring half in the water)"
     ],
-    "material": "Hanging root curtain",
+    "material": "Pale root bark of the temple tree",
     "thickM": [
      0.01,
      0.022
@@ -1356,10 +1356,10 @@
     "take21Note": "Take 21 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 19 beside S09: `they are pale threads on a dark wall where S09's are dark and tangled`): the hanging roots of all three walls wear the look's hanging root curtain (the look's words: the roots that hang through the hall of roots' roof and cling to its walls, warm orange-brown strands) in the place of the pale root bark of the temple tree: S09's are thin red-brown strands, and of the surfaces the look names this is the nearest. The builder's choice, by eye beside S09; the layout and the inventory name no surface for them (they are dressing). They hang longer too (`long01` 0.35 to 0.95 becomes 0.55 to 1.0 on all three walls; none lower than before: the lowest end stays `units.flooded.build.leavesOverEyeM` over the walker's eye): S09's reach down to the heads. By eye in a working look in the modelling program beside S09, unmarked.",
     "take19Note": "Take 19 (Dec 5, 2026; gap 2 of the still of take 17 beside S09: `they are few, pale and straight, where S09's are many, dark and tangled`), for all three: more strands (`count`), drawn together in `clumps` bunches (each strand within about `clumpM` of its bunch's place along the wall), swaying wider and more often (`swingM`, `bendsPerM`). Their colour is the look's. By eye in a working look in the modelling program beside S09, unmarked: they read as bunches now.",
     "tone": [
-     0.28,
-     0.6
+     0.4,
+     0.75
     ],
-    "take29Note": "Take 29 of `walk_builder` (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 28 beside S09: `the hanging roots are orange where S09's are dark red-brown`): each hanging root of the three walls and of the hole in the roof takes a tone of its own out of `tone` (the maker's tone, `_TONE`: 1 as the surface is, less darker), by the row's seed and the strand's number alone, so that no strand moves and they are not of one colour. A new optional key of this folder's script. To take it back: remove `tone` from the rows of `hangs` and `drops`."
+    "take29Note": "Take 29 of `walk_builder` (Dec 6, 2026; the lead's note n3045; gap 2 of the page's still of take 28 beside S09: `the roots at the right wall are bright orange cords where S09's are thin and pale`): the hanging roots of the three walls and of the hole in the roof wear the pale root bark of the temple tree again, as before take 21, and each strand takes a tone of its own out of `tone` (the maker's tone, `_TONE`: 1 as the surface is, less darker), by the row's seed and the strand's number alone, so that no strand moves and they are not of one colour: grey-brown on the walls (0.4 to 0.75), paler in the ray under the hole (0.6 to 1.0). Take 21 had moved them to the look's hanging root curtain because the pale bark read as `pale threads on a dark wall where S09's are dark and tangled`; on the page that surface draws bright orange, further from S09 than the pale bark made darker. Two lines of mine that read against each other (take 21's `dark and tangled`, take 28's `thin and pale`): held beside S09 once more, unmarked, S09's hanging roots are thin and grey-brown, near white where the ray catches them. `tone` is a new optional key of this folder's script. To take it back: `material` to `Hanging root curtain` and `tone` removed in the rows of `hangs` and `drops`."
    },
    {
     "on": "Left wall, near part",
@@ -1370,7 +1370,7 @@
      0.9
     ],
     "clearOf": [],
-    "material": "Hanging root curtain",
+    "material": "Pale root bark of the temple tree",
     "thickM": [
      0.01,
      0.022
@@ -1397,8 +1397,8 @@
     "clumps": 3,
     "clumpM": 0.14,
     "tone": [
-     0.28,
-     0.6
+     0.4,
+     0.75
     ]
    },
    {
@@ -1410,7 +1410,7 @@
      0.9
     ],
     "clearOf": [],
-    "material": "Hanging root curtain",
+    "material": "Pale root bark of the temple tree",
     "thickM": [
      0.01,
      0.022
@@ -1437,8 +1437,8 @@
     "clumps": 2,
     "clumpM": 0.14,
     "tone": [
-     0.28,
-     0.6
+     0.4,
+     0.75
     ]
    }
   ]
