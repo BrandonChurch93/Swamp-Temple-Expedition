@@ -1,0 +1,32 @@
+The gate's roots, takes 5 to 7 of the gate's dressing (the lead's note n3044 of Dec 5, 2026, 5:11 PM MT: "Gate: roots read as pale
+smooth tubes").
+
+Which roots are whose, read from the two tables (public/models/gate/models.json and public/models/gate/stone/models.json):
+- the bundle that leaves the roof tree and comes down over the temple top (gate.roots-over-the-temple-top) and the thin ones beside the
+  door (gate.thin-roots-beside-the-door) are this script's (pipeline/blender/gate/build.py);
+- the stout legs that stand on the tiers and reach the paving are a file of the stone front
+  (gate.roots-and-moss-over-the-tiers-of-the-temple-front, the far builder's);
+- all wear the surface pale-root-bark-of-the-temple-tree, which has no sheet; its colour is a key of the look.
+
+What the takes change (script commits on agent/scenes-near-bake: 6fdd8837 take 5, e201476d take 6, 9c699a49 take 7):
+- take 5: the tube takes `flutes`: ribs along a root that turn slowly round it; the radius is cut in the grooves and the grooves read as
+  hollows (the points' blue). 15 points round a root where there were 8. The skin of the boardwalk's thick stems (moss on the upper and the
+  north side, wet along the root).
+- take 6: short bends on top of the long wander (`kinks`), wander 0.25 to 0.45 m, four ribs 0.4 deep, more knots (lump 0.55).
+- take 7: the whole skin reads 0.6 deep in a hollow (`darkAll`), the grooves deeper; wet 0.6 to 1.0.
+
+MEASURED by code on the files of take 7, laid on agent/scenes-near-logrun as 1369cc91:
+- roots-over-the-temple-top.glb: 41,370 triangles, 2,721,076 bytes (22,496 and 1,553,908 before); points' red (moss) mean 0.46, green (wet)
+  0.80, blue (open) 0.31 (0.15 to 0.4; 1 at every corner before);
+- thin-roots-beside-the-door.glb: 8,490 triangles, 559,748 bytes (4,528 and 314,104 before); red 0.44, green 0.84, blue 0.31.
+Where a root starts and ends and what it lies on are as before. No solid moves.
+
+Seen in gate.test at the film tier beside the gate's approved picture, unmarked
+(gate-test-S05-and-take-7-roots-ribbed-bent-darker-film.jpg):
+- seen: the bundle from the roof tree is darker than it was and carries dark lines along each root; the roots bend a little;
+- differs from the picture: its roots are golden brown, broad and flattened where they lie on the stone, they fork and thin to threads,
+  and they flow down the block faces; ours are grey sticks of one thickness that cross the air straight from the trunk to the tier, in a
+  bundle. The palest, smoothest shapes of the frame are the stout legs before the tiers (the stone front's file, not this script's);
+- mend next: the roots' way, not their skin: each root down the trunk's flare and then on the stone (over the top's edge and down the block
+  faces), broad and flat where it lies, forking twice, thinning to its tip; a warmer bark needs the look's colour key or a sheet for the
+  surface (no sheet is made here: that takes the lead's word on which).

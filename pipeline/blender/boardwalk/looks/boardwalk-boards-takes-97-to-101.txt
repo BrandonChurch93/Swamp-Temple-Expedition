@@ -1,0 +1,27 @@
+The boardwalk's boards, takes 97 to 101 of the boardwalk's bake (the lead's note n3044 of Dec 5, 2026, 5:11 PM MT: "Boardwalk look:
+planks too clean; weed too yellow.").
+
+The weed is not this script's: its colour is `weedColour` in config/look.json (the look's keys).
+
+What a board's top carries (deck.topSkin in shapes.json): the points' red (moss), green (wet) and blue (how open the skin is).
+- take 97: moss on the face between the seams (bareMoss 0.4 to 0.9, patches over 0.7), dark blotches by the points' blue (`stain`).
+- take 98: more of each (bareMoss 0.55 to 1.0, patches over 0.6, stain 0.55 to 1.0 deep, wet 0.85 to 1.0).
+- takes 99 and 100: the moss taken back in two steps.
+- take 101 (script commit d94d5557 on agent/scenes-near-bake; laid on agent/scenes-near-logrun as 1369cc91): the moss as before take 97;
+  the stain and the wet of take 98 stay.
+
+Why the moss went back: src/scenes/boardwalk/models.test.ts keeps the look builder's reading of the boards' tops (its mail of Dec 3, 2026,
+3:10 PM MT): red over 0.6 on 0.15 to 0.5 of a deck's top, red under 0.3 on more than 0.15 of it. MEASURED on the first bend: take 98 had
+0.98 of the top over 0.6; take 99 0.56; take 100 had 0.086 of the top under 0.3. Take 101 passes (18 of 18 in that file).
+Two lines read against each other here: the lead's "planks too clean" and that bound. The bound is kept; both are named in the mail.
+
+MEASURED by code on boardwalk-last-run-to-the-break.glb (the wood's surface, all its points): before, red 0.275, green 0.635, blue 0.952
+(least 0.4); take 101, red 0.275, green 0.652, blue 0.858 (least 0). Triangles and bytes of the six files are as before.
+
+Seen in boardwalk.look at the film tier beside LOOK, unmarked (boardwalk-look-LOOK-and-take-101-boards-stained-and-wetter-film.jpg):
+- seen: at the view's distance hardly a change; from near (take 98) the moss shows as a dark speckle, not as green;
+- differs from the picture: its boards are dark brown, wet with a sheen, green with moss along most of their length, with broken ends and
+  litter; ours read pale grey and dry in the sun, with clean straight edges;
+- mend next: the points' colours have little hold on this. What holds it are keys of the look (the wood's colour and sheet tint, how much
+  moss a point's red gives and its colour, the gloss of a wet board in the sun). On the shapes' side: litter on the boards (leaves, twigs,
+  mud at the seams) and more broken edges.
