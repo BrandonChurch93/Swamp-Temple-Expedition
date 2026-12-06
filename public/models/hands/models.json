@@ -106,8 +106,8 @@
    "height": "walker-skin.height.png",
    "sizePx": 2048,
    "bytes": {
-    "colour": 3129375,
-    "height": 2120442
+    "colour": 3243204,
+    "height": 2161900
    },
    "wornBy": [
     "hand"
@@ -226,30 +226,6 @@
   }
  },
  "mapsByFile": {
-  "hand-right.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1015993,
-     "height": 617739
-    },
-    "of": "hand"
-   }
-  },
-  "hand-left.rough.glb": {
-   "walker-skin": {
-    "colour": "walker-skin.colour.rough.png",
-    "height": "walker-skin.height.rough.png",
-    "sizePx": 1024,
-    "bytes": {
-     "colour": 1015993,
-     "height": 617739
-    },
-    "of": "hand"
-   }
-  },
   "belt-hook.glb": {
    "sheath-leather": {
     "of": "beltHook"
@@ -290,6 +266,30 @@
      "height": 418968
     },
     "of": "idol"
+   }
+  },
+  "hand-right.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1082625,
+     "height": 630421
+    },
+    "of": "hand"
+   }
+  },
+  "hand-left.rough.glb": {
+   "walker-skin": {
+    "colour": "walker-skin.colour.rough.png",
+    "height": "walker-skin.height.rough.png",
+    "sizePx": 1024,
+    "bytes": {
+     "colour": 1082625,
+     "height": 630421
+    },
+    "of": "hand"
    }
   }
  }
