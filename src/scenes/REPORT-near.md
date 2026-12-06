@@ -2,6 +2,56 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the roots through the roof's hole as dressing of their own, the vines' leaves take 95, the plank's measure (the lead's note n3043)
+
+Written Dec 5, 2026, 4:06 PM MT (clock). The four have not run on this head when this is written.
+
+- The crossing's sunken plank, MEASURED by code on the laid file (`public/models/boardwalk/crossing-sunken-plank-on-the-path.glb`): the unwrap is sound (1.00 m per unit, no flat triangle); the points' red (moss) is 0 at every corner, where the boardwalk's runs carry a mean of 0.23 to 0.28; green (wet) 0.86 and 1.0, blue 0.78 and 0.69; its top lies 0.036 m over the water. With no moss the wood's bare sheet shows. Told to the look builder at 3:47 PM MT. Nothing of the plank is changed on this head.
+- Point a, the log run's dressing row and the roots' own file: the stone's bake, take 5 (script at `30d2d75b450849dec060b5c427478e2f348e881c` on `agent/scenes-near-bake`), folds the roots into no slab any more. `public/models/boardwalk/logrun-roots-through-hole-in-the-roof.glb` (1,302 triangles, 72,976 bytes) is a file of its own; `logrun-roof-slabs-near.glb` is the slabs alone (3,308 triangles, 152,076 bytes); `logrun.models.json` names 15 files, 130,229 triangles, 7,064,308 bytes and carries a `dressing` list with the part, its name, the layout's entry it hangs from and its box. `src/scenes/logrun/dressing.ts` reads that list and draws the part once, down with the temple; `src/scenes/logrun/parts.json` has its row (11 parts), and `tests/scenes/logrun.test.ts` hands the dressing to `partsFaults` with two broken copies that are found. MEASURED: the unit's tests 11 files, 62 of 62; `tsc` 0; `npm run parts` 0; the still of `logrun.test` at the film tier has the same bytes as take 4's.
+- Point d, the vines' leaf masses: take 95 of the boardwalk's bake (script at `d0000d807e7255e1f7db6d921dddec1ad3f38b02`): 20 masses where take 94 had 28, each with a smaller dark heart and each on a floor of its own; lowest point 4.549 m, highest 7.473 m over the paving (take 94: 3.772 m and 6.939 m); the file 58,452 triangles, 5,820,452 bytes. Seen beside the approved pictures at the film tier, unmarked: in the causeway's view take 94's two slabs with one straight under-edge are gone and the two great heads are free; from the boardwalk the round clumps on the heads are gone and the leaves stand over them as a broken band, where the middle is less open than in the causeway's view. No solid moves, no cut file (n2690).
+- Not done: the look from the deck's edge to the causeway's right fallen head (the hero builder's line of 12:27 PM MT): the still tool draws named views only. UNKNOWN whether the stems hide that head from there.
+- Furthest from its approved picture now, by my eye: the log run beside S06 (walls plain and dark where the picture's are ringed and mossed, no shaft of light, the far end a flat brown sheet); MEASURED: the walls' points carry red (moss) of 0.58 and 0.57 at the mean, more than the hall's left wall (0.42), so the moss that is missing is in the row's share and the light, which are the look's.
+
+## agent/scenes-near-logrun: the log run's stone take 4, leaf litter on the floor and roots through the roof's hole (the lead's note n3040)
+
+Written Dec 5, 2026, 2:47 PM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- Stone take 4 (script `pipeline/blender/logrun/stone.py` with `stone-shapes.json` at `5a767b62` on `agent/scenes-near-bake`; the hall of roots' own script is read, not a line of it changed): litter in the floor's own file, material `leaf-litter` (1,274 pieces: 140 twigs, 12 heaps with 716 leaves); `logrun-floor-slabs.glb` 15,159 triangles, 1,004,364 bytes (take 3: 332,184 bytes). Roots through the hole in the roof, material `hanging-root-curtain`: 23 made, 3 not made, the lowest 2.155 m over the floor, the longest 1.719 m, folded into `logrun-roof-slabs-near.glb` (4,610 triangles, 224,788 bytes; take 3: 152,076 bytes). The walls, the far roof slabs, the beam, the piers, the logs and the ropes keep their bytes. The unit's table: 14 files, 130,229 triangles, 7,064,044 bytes. No solid and nothing of `world/layout.json` is moved or added.
+- `npx vitest run src/scenes/logrun` with all laid (2:41 PM MT): 10 files, 59 of 59. `npm run parts` ended with 0.
+- The four on the head before this one, `4b9118ad` (1:51 to 2:19 PM MT, alone): build 0, tsc 0, determinism 0 with the hash expected, test 1: 5 red of 2,411 in five files: `tests/core/page.test.mjs` (the graphics context was lost), `tests/core/site.test.mjs` (time limit of 120 s), `tests/hands/page.test.mjs` (a page error in `onDeviceFrame`), `tests/hands/reading.test.mjs` (a failed assertion: "machete.take: the first letter: expected 43.09 to be less than 21.33"), `tests/tools/preset.test.mjs` (time limit of 240 s). The five files alone (2:19 to 2:40 PM MT): 5 of 5 files, 107 of 107. `tests/hands/reading.test.mjs` passed in the four on `4ad73258` (take 93).
+
+STATED
+- By the lead's rules a red by a time limit alone that is green alone is green, a lost graphics context voids, and a failed assertion stays red: `4b9118ad` is therefore not called green here, though all five files are green alone. Whether take 94's open bright middle moved the reading of the machete's line under the load of the four is not known.
+- Seen in `logrun.test` beside S06 (film, 1360 x 765; the pair is in the mail and under `pipeline/blender/boardwalk/looks/` on the bake branch): thin roots hang as short strokes under the roof at the far middle; the litter reads as a few dim brown marks on the dark floor. Differs from S06: S06's roots hang long and pale in a shaft of light, its floor is wet with bright chips and lengths; ours has no light from the hole, so both additions are nearly lost in the dark. Mend next: the look's shaft and dust (the look builder's by n2482, point 3); the roots as a part with its own row.
+- The roots ride in the near roof slabs' file and have no row of their own: a first pass, named to the lead as an ask.
+- The far end's flat brown sheet is, by the layout's line and the frame, the hall of roots' "Hanging roots, thin, across the hall" (4.4 x 5.7 x 0.3 m at z -20.45; `public/models/roots/hanging-roots-thin-across-the-hall.glb`, `scenes_far_builder`'s). Not measured by a draw without it. Nothing of it is touched here.
+- look_builder (2:28 PM MT): the crossing's sunken plank file carries no sheets and so reads pale tan. Not mended in this step; next.
+
+UNKNOWN
+- Why `tests/hands/reading.test.mjs` failed its assertion in the four and not alone.
+
+What is furthest from its picture now, by my own word: still the log run. The three largest gaps to S06: no shaft of light, dust or haze from the roof's hole, so the hall is a dark box; the walls are plain dark slabs whose rings and moss do not read; the far end is a flat brown sheet where S06 is bright haze.
+
+## agent/scenes-near-logrun: the leaves open over the causeway's middle, take 94; the log run's stone take 3 and ropes take 14 (the lead's note n3040)
+
+Written Dec 5, 2026, 1:49 PM MT (clock). The four have not run on this head when this is written.
+
+MEASURED
+- Take 94 of the boardwalk's bake (script at `44ad7a29` on `agent/scenes-near-bake`): a leaf mass whose edge would stand nearer than 1.5 m to the way's middle line is moved aside; the 28 masses keep their sizes; lowest point 3.772 m over the paving, highest 6.939 m. The vines' file: 61,618 triangles, 5,994,284 bytes (take 93: 60,512 and 5,857,144). The stems are take 91's. No solid and nothing of `world/layout.json` moves; no key of the config is added.
+- The log run (scripts at `d70d6952` on the same branch, numbers written there before and run now): the two walls' carved rings 0.05 m deep and 0.12 m apart with full green in their grooves (take 2: 0.024 and 0.1); left wall 34,661 triangles and 1,451,644 bytes, right wall 33,857 and 1,430,128 (take 2: 28,069 and 1,199,960; 28,635 and 1,229,224). The three ropes' files keep their triangles and bytes; their long run is read wet and deep in the points' colours. The unit's table: 14 files, 119,831 triangles, 6,319,152 bytes. The rows of `src/scenes/logrun/parts.json` name the scripts' commit.
+- `npx vitest run src/scenes/boardwalk src/scenes/logrun tests/scenes/causeway-vines.test.ts` with all laid (1:50 PM MT): 16 files, 101 of 101. `npm run parts`: 89 stand-in, 244 built, 0 fallback, 2 ended.
+- Seen in the frames (film, 1360 x 765; pairs in the mail and under `pipeline/blender/boardwalk/looks/` on the bake branch): from the look picture's camera the leaves stand as two masses, one over each of the two great heads, with bright haze and hanging stems between them; in `causeway.test` the top middle is open bright haze into which the stems rise, leaves at both sides. In `logrun.test` the ropes are dark where they were pale; rings show faintly low on the left wall and behind the right log; nothing else changes.
+
+STATED
+- The line of the lead's note n2720, point 2 ("a mass of leaves that also closes the top of the view there") holds from now for the two sides only; the lead's note n3040 rules the middle open.
+- From the walker's eyes at the deck's edge nearest the causeway's right fallen head the vines' stems hide that head (hero_second_builder, 12:26 PM MT, from one still of its own). Not looked at here. Open.
+
+UNKNOWN
+- What the flat brown hanging at the log run's far end is (it fills the middle of `logrun.test`): not found out in this step.
+
+What is furthest from its picture now, by my own word: the log run. The three largest gaps to S06: the walls are dark and plain where S06 has great wet blocks with carved rings, moss and open joints in a shaft of light; no light and no hanging roots come from a hole in the roof, and the far end is a flat brown hanging where S06 is bright haze; the floor is dry and bare where S06's is wet with chips and lengths. To LOOK from the boardwalk: the temple and its roof tree are faint or not seen in the opened middle; the two heads are dark blocks with no lit face; the planks are grey and dry. To S04: the temple and its great tree with the sun behind are not there in the opened top; the stems hang as a straight row in the middle; no water runs over the steps.
+
 ## agent/scenes-near-logrun: the leaves over the way seen from the look picture's camera, take 93 (the lead's note n3030, point 4, the boardwalk's canopy)
 
 Written Dec 5, 2026, 12:28 PM MT (clock). The four have not run on this head when this is written.
@@ -10,7 +60,7 @@ MEASURED
 - By code from `world/layout.json` and the built scene: the camera of `boardwalk.look` stands 29.3 m before the vines that close the way, and its frame ends 5.57 m over the causeway's paving at their plane; the camera of `causeway.test` ends 4.2 m over the paving there. The masses of leaves begin 3.65 m over the paving (the top of the layout's solid and a clearance), so the look view sees nearly 2 m of them over the way, and the causeway's view only their under side.
 - Take 93 of the boardwalk's bake (script at `f9927392` on `agent/scenes-near-bake`): the 28 masses stand where they stood; a mass within 2.2 m of the way's middle line is pressed flat and held low, each to a height of its own drawn from a span, rising again toward the sides; lowest point 3.76 m over the paving, highest 6.939 m. The file holds 60,512 triangles and 5,857,144 bytes (take 91: 71,092 and 7,169,064). The stems are take 91's. No solid and nothing of `world/layout.json` moves; no key of the config is added.
 - `npx vitest run src/scenes/boardwalk tests/scenes/causeway-vines.test.ts` with the file laid (12:29 PM MT): 6 files, 42 of 42.
-- Seen in the frames (film, 1360 x 765; pairs in the mail): from the look picture's camera the dark level band is gone; over the way stands one lower hump of green leaves in the shaft of light, haze and hanging stems over and under it. In `causeway.test` the leaves close the top of the view as before (n2720, point 2), and the large pale flat shapes behind the vines, named UNKNOWN in the section below, are gone since the far wall was rounded: they were the far wall's crowns.
+- Seen in the frames (film, 1360 x 765; pairs in the mail): from the look picture's camera the dark flat band is gone; over the way stands one lower hump of green leaves in the shaft of light, haze and hanging stems over and under it. In `causeway.test` the leaves close the top of the view as before (n2720, point 2), and the large pale flat shapes behind the vines, named UNKNOWN in the section below, are gone since the far wall was rounded: they were the far wall's crowns.
 
 STATED
 - The numbers of the mend stand in the bake's `shapes.json` (`wayVines.leaves.openOverWay`), not in the config (n3010's rule 5).
@@ -19,7 +69,7 @@ STATED
 UNKNOWN
 - Whether a hump of leaves there serves the look picture at all: in it the temple's top and the tree on its roof stand in that place, in bright haze. Here the temple is not seen from this camera with or without the leaves; the haze is not this unit's.
 
-The three largest gaps to LOOK in this view: the temple and its roof tree are not seen, a green hump stands in their place; the two carved heads are dark blocks without a lit face; the planks are grey and dry where LOOK's are wet, mossy and warm. To S04 in the causeway's view: the top is a level ceiling of yellow-green leaves where S04 has open bright sky, the temple and its great tree; the stems hang as a straight row in the middle where S04's swing in from the sides; no water runs over the steps.
+The three largest gaps to LOOK in this view: the temple and its roof tree are not seen, a green hump stands in their place; the two carved heads are dark blocks without a lit face; the planks are grey and dry where LOOK's are wet, mossy and warm. To S04 in the causeway's view: the top is a flat ceiling of yellow-green leaves where S04 has open bright sky, the temple and its great tree; the stems hang as a straight row in the middle where S04's swing in from the sides; no water runs over the steps.
 
 ## agent/scenes-near-logrun: the flat triangles against the sky of the look view (the lead's note n3010, point 5)
 

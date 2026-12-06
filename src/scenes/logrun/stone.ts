@@ -29,8 +29,11 @@ export type StoneBuild = UnitBuild & { models: string };
 export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files: readonly string[] } }[] }, made: readonly ModelRow[] = bake.parts): ModelRow[] =>
   made.filter((m) => list.parts.some((row) => row.id === m.part && row.madeOf.files.some((f) => f.endsWith(`/${m.file}`))));
 
-/** The made stone that the page draws: the rows of the bake's table that this folder's `parts.json` hands in and that are the whole of their part (a row with a piece is a log's: ./logs.ts). */
-export const handedIn: ModelRow[] = handedInBy(rows).filter((row) => row.piece === undefined);
+/** The parts of the bake's table that are dressing and no thing of the layout (the table's `dressing`): no stone, and laid by ./dressing.ts. */
+export const dressingParts: string[] = ((table as { dressing?: { part: string }[] }).dressing ?? []).map((d) => d.part);
+
+/** The made stone that the page draws: the rows of the bake's table that this folder's `parts.json` hands in and that are the whole of their part (a row with a piece is a log's: ./logs.ts; a part of the dressing is ./dressing.ts's). */
+export const handedIn: ModelRow[] = handedInBy(rows).filter((row) => row.piece === undefined && !dressingParts.includes(row.part));
 
 /** The made stone as the page draws it at rest: each handed-in file under its thing's part id, at the layout's origin. */
 export function stoneOf(sources: WalkSources, made: readonly ModelRow[] = handedIn): BuiltModel[] {

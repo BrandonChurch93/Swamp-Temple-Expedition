@@ -14,7 +14,8 @@ import { buildOf } from '../area.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { MAPS_BY_FILE, sheetsOf } from '../../world/maps.ts';
 import { areaOf, withSink } from './blockout.ts';
-import { drawing, stone } from './draw.ts';
+// The list the logs are held in is the one before the dressing is laid (`logged`); ./dressing.test.ts holds the page's own list against it.
+import { logged as drawing, stone } from './draw.ts';
 import { logFaults, logRows, logsOfTable, PIECES, pivotOf, ropesPose, turn, type LogRow, type LogState } from './logs.ts';
 import { bake, type StoneBuild } from './stone.ts';
 import { logAt, logsOf, mechanism, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
