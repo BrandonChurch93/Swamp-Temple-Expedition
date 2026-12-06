@@ -1,9 +1,21 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:49 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:54 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:54 PM MT, Dec 5: the four green on `af116525`, which holds the face (the four have not run on this commit)
+
+The four ran alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` (9:28:00 to 9:53:40 PM MT, MEASURED; it holds the face's lay `95a2c4c3fed19cdd69c7e5762337ae58160381a6`, trial 20's body, a drawing alone):
+
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.93s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1479.19s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+
+- The performer's whole take with the face laid: unmoved against `96089cfd` on my tree (38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4, MEASURED before the lay's push). Against the batch's tree my branch moves the take by the longer legs and the reared pose (entry 97), so I offer no head before the lead's word.
+- The work disk stood at 1,673 MB free after the four (under 2 GB): I cleared the test builds under `out/work/` of my tree (a test run makes them again); 3,035 MB after.
+- Running now, in scratch: the heavy tests on the stance's trial 2; trial 21 of the fur's tone is baked (the same counts and bytes as trial 20; the tone alone differs) and its still is being drawn.
 ## 9:49 PM MT, Dec 5: the four still runs on `af116525`; what follows it (the four have not run on this commit)
 
 A heartbeat: text alone. The four run alone on `af1165256c7ad716f2311065bd2c886cd6876e3f` since 9:28:00 PM MT (tsc 0, build 0; the tests run still, no red line so far); nothing runs beside them.
