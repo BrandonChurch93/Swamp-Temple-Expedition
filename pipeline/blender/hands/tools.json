@@ -448,7 +448,7 @@
      "to": 0.84,
      "hollow": [
       0.012,
-      0.85
+      0.7
      ]
     },
     {
@@ -1455,7 +1455,9 @@
     "points": 40,
     "kind": "copper",
     "sides": 6,
-    "sidesNote": "Six sides, not five: with five every face of the twist's thin wire was laid on the copper sheet as a place of its own, under a pixel wide, and the bake drew nothing on most of them (tests/hands/sheets.test.mjs went red on the head with the first copper twists, Dec 5, 2026); with six the faces lie together in broader places."
+    "sidesNote": "Six sides, not five: with five every face of the twist's thin wire was laid on the copper sheet as a place of its own, under a pixel wide, and the bake drew nothing on most of them (tests/hands/sheets.test.mjs went red on the head with the first copper twists, Dec 5, 2026); with six the faces lie together in broader places.",
+    "plain": true,
+    "plainNote": "The twist's wire is under a millimetre thick: it takes no places of its own on the copper sheet (sheets.plainPlace01)."
    },
    "note": " After the view of the lantern held near beside T-B (Dec 5, 2026, the lead's note n3045: the worst fault of my part beside its picture; the built guard stood as a close cage of thick wires, the picture's is a few thin wires that cross once before the glass): the wire about half as thick, three crossed pairs in the place of four, each wire a third of the way round, so that each pair crosses once at the middle and the ends meet at the upper ring."
   },
@@ -1766,7 +1768,9 @@
   "fileOf": {
    "hookIron": "post-hook-iron"
   },
-  "fileOfNote": "A swatch whose sheet is not named by its material: the post's hook wears the name of the lantern's tin and a sheet of its own, so its sheet's file is named here and stands in the page's table under the hook's file alone (mapsByFile), never in the place of the lantern's."
+  "fileOfNote": "A swatch whose sheet is not named by its material: the post's hook wears the name of the lantern's tin and a sheet of its own, so its sheet's file is named here and stands in the page's table under the hook's file alone (mapsByFile), never in the place of the lantern's.",
+  "plainPlace01": 0.002,
+  "plainPlace01Note": "A wire marked plain is laid, whole, into a square this share of the sheet's side, on the middle of the broadest other face of its material: every corner of it then reads a drawn place. With places of its own the faces of the lantern's twists lay under a pixel and the bake drew nothing on one in seven of them (tests/hands/sheets.test.mjs, Dec 5, 2026)."
  },
  "beltHook": {
   "note": "The hook on the walker's belt, where the lantern rides (the lead's notes n2500 of Dec 4, 2026, 2:38 PM MT, point 3, and n2510 of 2:59 PM MT, point 1: a first built form in the place of the grey box). A strap of leather looped over the belt, a brass rivet on each of its faces, and a hook of brass wire under it. Every length is a share of the box the config gives the hook (hands.build.beltHookM: across, up, deep), measured from the box's middle; the shape stays inside that box, and the file's origin is the box's middle. The builder's starting numbers.",

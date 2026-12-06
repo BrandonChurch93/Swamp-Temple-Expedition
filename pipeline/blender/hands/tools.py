@@ -39,10 +39,14 @@ class Shape:
     def slot(self, kind):
         if kind not in self.slots: self.slots.append(kind)
         return self.slots.index(kind)
-    def loft(self, rings, kind, closed=True, cap=(True, True), worn=None):
+    def loft(self, rings, kind, closed=True, cap=(True, True), worn=None, plain=False):
         i = self.slot(kind); bm = self.bm
         lay = bm.verts.layers.float.get('worn') or bm.verts.layers.float.new('worn')       # made before the points: a new layer drops the points made before it
+        pl = bm.verts.layers.float.get('plain') or bm.verts.layers.float.new('plain')       # a wire too thin for a place of its own on a sheet (unwrap reads it)
         vs = [[bm.verts.new(p) for p in r] for r in rings]; n = len(rings[0])
+        if plain:
+            for r in vs:
+                for v in r: v[pl] = 1.0
         if worn:       # how bare each point of a ring is worn (0 to 1): the layers of wear read it by its name
             for r in vs:
                 for v, k in zip(r, worn): v[lay] = k
@@ -57,7 +61,7 @@ class Shape:
         rot = Matrix.Identity(3) if axis is None else axis
         rings = [[centre + rot @ Vector((r * math.cos(a), r * math.sin(a), z)) for a in [k / around * 2 * math.pi for k in range(around)]] for r, z in profile]
         self.loft(rings, kind, True, (profile[0][0] > 0 and False, profile[-1][0] > 0 and False))
-    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None):
+    def tube(self, path, kind, wide, deep, sides, up=Z, closed_path=False, square=2.0, worn=None, taper=None, plain=False):
         """A tube along a path; its section is wide across and deep along `up` (a wire where both are one radius).
         `worn` marks every point of it for the layers of wear (0 to 1), as a loft's does. `taper`, where given, is
         the share of its section at its first point and at its last, even between them along the path's points."""
@@ -72,7 +76,7 @@ class Shape:
                 ring.append(p + s * (f * wide * math.copysign(abs(c) ** e, c)) + u * (f * deep * math.copysign(abs(sn) ** e, sn)))
             rings.append(ring)
         if closed_path: rings.append(rings[0])
-        self.loft(rings, kind, True, (not closed_path, not closed_path), worn=[worn] * sides if worn else None)
+        self.loft(rings, kind, True, (not closed_path, not closed_path), worn=[worn] * sides if worn else None, plain=plain)
     def mesh(self, name):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-6)
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
@@ -358,7 +362,7 @@ def lantern():
                     t = i / Tw['points']; f = m0 + (len(path) - 1 - m0) * t; i0 = min(int(f), len(path) - 2); p = path[i0].lerp(path[i0 + 1], f - i0)
                     along = (path[i0 + 1] - path[i0]).normalized(); out = Vector((p.x, p.y, 0)).normalized(); side = along.cross(out).normalized(); ph = t * Tw['turns'] * 2 * math.pi
                     coil.append(p + (out * math.cos(ph) + side * math.sin(ph)) * rr)
-                sh.tube(coil, Tw.get('kind', 'tin'), wr * 0.8, wr * 0.8, Tw.get('sides', 5), up=Z)
+                sh.tube(coil, Tw.get('kind', 'tin'), wr * 0.8, wr * 0.8, Tw.get('sides', 5), up=Z, plain=bool(Tw.get('plain')))
     Cp = N['cap']; rot = Matrix.Rotation(-rad(Cp['tiltDeg']), 3, 'X'); cr = Cp['radius01'] * R; chh = Cp['high01'] * H
     ring = lambda r, z: [base + Vector((Cp['at'][0] * R, Cp['at'][1] * R, Cp['at'][2] * H)) + rot @ Vector((r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.cos(k / (Cp['around'] * 2) * 2 * math.pi), r * (1 + (Cp['knurl01'] if k % 2 else 0)) * math.sin(k / (Cp['around'] * 2) * 2 * math.pi), z)) for k in range(Cp['around'] * 2)]
     sh.loft([ring(cr * 0.75, -chh * 0.6), ring(cr * 0.75, 0), ring(cr, 0), ring(cr, chh), ring(cr * 0.8, chh * 1.15)], 'brass')
@@ -592,6 +596,21 @@ def unwrap(objs):
             for f in o.data.polygons:
                 if f.material_index != i: continue
                 for li in f.loop_indices: uv[li].uv = (m + uv[li].uv[0] * (1 - 2 * m), m + uv[li].uv[1] * (1 - 2 * m))
+        # A wire marked plain is too thin for places of its own: its faces would lie under a pixel and the bake would draw nothing on
+        # them. All its faces are drawn together, very small, onto the middle of the material's broadest other face, so every corner
+        # of it reads a drawn place of its own material.
+        thin = []; broad = (0.0, None)
+        for o in wears:
+            i = [k.material for k in o.material_slots].index(mat); uv = o.data.uv_layers.active.data; mark = o.data.attributes.get('plain')
+            for f in o.data.polygons:
+                if f.material_index != i: continue
+                if mark and all(mark.data[v].value > 0.5 for v in f.vertices): thin.append((uv, f)); continue
+                pts = [Vector(uv[li].uv) for li in f.loop_indices]; mid = sum(pts, Vector((0.0, 0.0))) / len(pts)
+                area = abs(sum(pts[k].x * pts[(k + 1) % len(pts)].y - pts[(k + 1) % len(pts)].x * pts[k].y for k in range(len(pts)))) / 2
+                if area > broad[0]: broad = (area, mid)
+        if thin and broad[1] is not None:
+            for uv, f in thin:
+                for li in f.loop_indices: uv[li].uv = broad[1] + (Vector(uv[li].uv) - Vector((0.5, 0.5))) * S['plainPlace01']
 
 def sheets(objs, folder, worn_only=False):
     """Bakes the layers of wear into one colour sheet for each material, by the faces' own places in it, and writes each beside
