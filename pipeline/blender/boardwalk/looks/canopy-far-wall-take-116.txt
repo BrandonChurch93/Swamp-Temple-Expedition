@@ -1,7 +1,7 @@
 Take 116: the crowns of the canopy's far wall, left out where the gate's and the crossing's test views see them
 ==============================================================================================================
 
-RUN, LAID AS A TRIAL IN THE WORKING TREE, NOT YET SEEN. Written Dec 6, 2026, 12:08 PM MT, by the clock. Nothing here is called finished: his eye judges.
+RUN, LAID, SEEN. Written Dec 6, 2026, 12:08 PM MT, by the clock; the lines on what was seen added at 12:21 PM MT. Nothing here is called finished: his eye judges.
 
 Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
 Named mine by: the lead's notes n2260 point 3, n3010 point 5 and n3030 point 4 (the boardwalk's canopy). The far builder measured the same
@@ -34,5 +34,15 @@ The run (12:07 PM MT, on the file as laid at `66a8434b`, with the config and the
 After it, by the same measure: the gate's and the crossing's cameras see no crown of the file; the camera of `boardwalk.look` still sees 13,
 at the two edges of its frame (0.0 to 0.105 and 0.898 to 1.0 across), 49.97 m off and more.
 
-UNKNOWN until the frames are seen: what the missing crowns do to the light. The page draws the canopy into the sun's shadow map; the sheet
-that closes the wall stays, the crowns stood before it.
+Laid: `public/models/boardwalk/canopy.glb` on `agent/scenes-near-logrun` with its row of `models.json`, in the place of the file laid before.
+The bake's whole canopy is not laid.
+
+Seen (frames with the file laid, the film tier, 1360x765, unmarked; the head's frame beside the new one, then each new one beside its approved
+picture; 12:18 to 12:21 PM MT):
+- `gate.test`: the dark lumps at the right edge are gone; pale fog stands there.
+- `crossing.test`: the slabs are gone at the right and behind the left head; thin trunks and hanging moss show in the fog.
+- `boardwalk.look`: nothing of the far end's shapes changes.
+- The light: in `crossing.test` and `boardwalk.look` the far end is brighter than before and more shafts of sun show; in `crossing.test` a bright band lies on the water
+  at the right. The sun reaches where the crowns shaded.
+Kept. Still differs: S03 has two great dark trunks in the near water at its right and S05 a great lit trunk at its right, where ours is pale
+empty fog; the crossing's frame is paler and colder than S03's warm gold.
