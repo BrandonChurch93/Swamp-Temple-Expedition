@@ -568,17 +568,17 @@
       "round": true,
       "longM": 0.24,
       "overM": 0.14,
-      "bevelM": 0.02,
-      "rM": 0.13,
+      "bevelM": 0.14,
+      "rM": 0.17,
       "in01": 0.85,
-      "end01": 0.96,
+      "end01": 1.18,
       "deepM": 0.0,
       "alongM": -0.05,
       "sides": 14,
       "roughSides": 8
      }
     ],
-    "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the page's still of take 17 beside S09: `the near head of the right wall is a broad mask seen side on, where S09's is a whole head turned to the viewer, with a neck`): narrower (`wide01` 0.8 to 0.66, the ears with it), turned farther along its wall toward the judged view (`turn01` 0.25 to 0.6, `turnBackM` 0.01 to 0.12, so that it keeps to its box along the wall), shorter in its box and at its upper end (`tall01`, `up01`), and under its chin a neck: a round stump about the wall's own face, standing `rM` out under the chin and behind it, down to the box's lower end (`ends`, the toppled head's own key; `alongM` sets it under the turned chin). All of it under `units.flooded.build.leavesOverEyeM` over the walker's eye keeps inside the box, as before; no way is made narrower. NOT YET BAKED when written.",
+    "take20Note": "Take 20 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the page's still of take 17 beside S09: `the near head of the right wall is a broad mask seen side on, where S09's is a whole head turned to the viewer, with a neck`): narrower (`wide01` 0.8 to 0.66, the ears with it), turned farther along its wall toward the judged view (`turn01` 0.25 to 0.6, `turnBackM` 0.01 to 0.12, so that it keeps to its box along the wall), shorter in its box and at its upper end (`tall01`, `up01`), and under its chin a neck: a round stump about the wall's own face, standing `rM` out under the chin and behind it, down to the box's lower end (`ends`, the toppled head's own key; `alongM` sets it under the turned chin). All of it under `units.flooded.build.leavesOverEyeM` over the walker's eye keeps inside the box, as before; no way is made narrower. By eye in a working look in the modelling program beside S09, unmarked.",
     "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown.",
     "cracks": {
      "seed": 11,
@@ -649,7 +649,7 @@
     "turn01": 0.5,
     "take14Note": "Take 14 (Dec 5, 2026, the lead's note n3043: the right wall's heads; gap of the still of take 9 beside S09: `dark masses with no face to read`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands: a point goes along the wall by this share of how far it stands out (the far head less, since its ring is a solid of the layout and stays where it hangs). `turnBackM`: the whole head stands that far back the other way along the wall, so that it keeps to its box. The build's own starting numbers, by eye beside S09, unmarked.",
     "turnBackM": 0.08,
-    "take20Note": "Take 20: as the near head: narrower (`wide01` 0.76 to 0.64, the ears with it) and turned farther along its wall toward the judged view (`turn01` 0.2 to 0.5, `turnBackM` 0.01 to 0.08). It keeps to its box (the lead's note n2940: width 0.9 m). NOT YET BAKED when written.",
+    "take20Note": "Take 20: as the near head: narrower (`wide01` 0.76 to 0.64, the ears with it) and turned farther along its wall toward the judged view (`turn01` 0.2 to 0.5, `turnBackM` 0.01 to 0.08). It keeps to its box (the lead's note n2940: width 0.9 m). By eye in a working look in the modelling program beside S09, unmarked.",
     "cracks": {
      "seed": 23,
      "count": 4,

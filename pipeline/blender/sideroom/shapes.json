@@ -1128,25 +1128,27 @@
     "sagM": 0.015,
     "ridge01": 0.14,
     "creases": {
-     "M": 0.011,
+     "M": 0.012,
      "pitchM": [
-      0.05,
-      0.085
+      0.035,
+      0.06
      ],
      "winds": [
-      1,
-      -2
+      2,
+      -3
      ],
      "share": [
-      0.6,
-      0.5
+      0.7,
+      0.6
      ],
-     "sharp": 2.0,
-     "bunch": 1.0,
-     "bunchM": 0.07,
-     "stepM": 0.011
+     "sharp": 4.0,
+     "roundM": 0.3,
+     "bunch": 1.2,
+     "bunchM": 0.06,
+     "stepM": 0.008,
+     "sides": 18
     },
-    "take24Note": "Take 24 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the working look of take 23 beside S11: `his sleeves and trouser legs are smooth swollen cloth with no crease, where S11's hang crumpled`): `creases`: sharp folds round each sleeve and trouser leg. Each family is a row of valleys `pitchM` apart along the limb that winds round it `winds` times per pitch (a whole number, so that it closes), drawn in by its `share` of `M` and sharper with `sharp`; near an elbow or a knee (within about `bunchM`) deeper by `bunch`. A ring every `stepM`, so that a valley has rings to stand on. It only draws the cloth in: nothing stands farther out than before. The smaller set keeps the soft folds alone. One optional key of the bake's code. NOT YET BAKED when written.",
+    "take24Note": "Take 24 (Dec 5, 2026; the lead's note n3045: the worst fault of my part beside its picture; the working look of take 23 beside S11: `his sleeves and trouser legs are smooth swollen cloth with no crease, where S11's hang crumpled`): `creases`: sharp folds round each sleeve and trouser leg. Each family is a row of valleys `pitchM` apart along the limb that winds round it `winds` times per pitch (a whole number, so that it closes), drawn in by its `share` of `M` and sharper with `sharp`; each valley runs only part of the way round, and that part wanders once round the limb every `roundM`; `sides`: the cloth's ring has this many points where creases stand; near an elbow or a knee (within about `bunchM`) deeper by `bunch`. A ring every `stepM`, so that a valley has rings to stand on. It only draws the cloth in: nothing stands farther out than before. The smaller set keeps the soft folds alone. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
     "note": "Take 15: the sleeves and the trouser legs are no smooth pipes: every stepM along its way a ring whose girth swells and draws in by amp01 (two waves, longM and shortM long), which sags sagM off its line and stands in three soft ridges round (ridge01). By eye beside S11, unmarked."
    },
    "take16Note": "Take 16 (the still of take 15 beside S11: `the legs are two thick straight pipes where S11 has one knee up and the shin bones bare`): the left knee is raised (kneeL, ankleL, toeL), the left hand lies on that thigh, the trouser legs are thinner (trouserM) and end halfway down the shins (trouserLong01), so that more of the shin bones shows. Numbers only; by eye beside S11, unmarked.",
