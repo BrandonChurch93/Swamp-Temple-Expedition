@@ -213,7 +213,7 @@ def things():
             f = clamp((y - over_y) / O['riseM']); return O['M'] * f * f * (3.0 - 2.0 * f)
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
-        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []; TN = None; DS = []   # TN: the maker's tone of each point where the head gives it point by point (`whole.carve`); DS: how far each point of a whole head stands off its plain round
+        sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []; TN = None; DS = []; CK = []   # TN: the maker's tone of each point where the head gives it point by point (`whole.carve`); DS: how far each point of a whole head stands off its plain round
         TO = K.get('tone')   # take 24 (S09): a wall head's stone is not of one tone: pale patches of lichen with a hard edge, and a fine mottle, as one number a point (`_TONE`), by a rule of the place for every point of the head
         if TO: sh.tone_at = lambda p, TO=TO, off=off: TO['base'] * (1.0 + TO['blotch'] * clamp((0.5 + 0.5 * noise.noise(Vector((p[0] / TO['blotchScaleM'], p[1] / TO['blotchScaleM'], p[2] / TO['blotchScaleM'] + off))) - TO['blotchFrom01']) / TO['blotchEdge01'])) * (1.0 + TO['M'] * noise.noise(Vector((p[0] / TO['scaleM'] + 3.1, p[1] / TO['scaleM'], p[2] / TO['scaleM'] + off))))
         CR = K.get('cracks'); crack_lines = []   # take 19 (S09): cracks run over a wall head: wandering lines cut into its stone, dark at their bottom
@@ -262,7 +262,7 @@ def things():
                     q = held([q0[k] + nw[k] * disp for k in range(3)])
                     run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
                     o1 = clamp(o1 - EA.get('dark01', 0.5) * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
-                    V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False)); DS.append(feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole)
+                    V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False)); DS.append(feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole); CK.append(crk)
                     MC = WH.get('mossCap')   # take 31 (S09): a cap of moss lies on the crown: the look's moss mask rises over `from01` of the head's height (1 at the crown, -1 at the chin) across `edge01`, its lower edge ragged by a noise of `scaleM`
                     cap = MC['by01'] * clamp((v - MC['from01'] + MC['ragged01'] * field(MC['scaleM'], 11.0)) / MC['edge01']) if MC else 0.0
                     M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1) + cap), K['wet01'], o1))
@@ -282,7 +282,7 @@ def things():
                     if CV.get('cutM'):   # `cutM` (take 32, S09): the chisel's cut: a point that stands over the mean of the round about it is set further out, one that lies under it further in, by up to this many metres, so that an edge is an edge and no swell; outward is away from the head's own middle, and no point leaves what `held` allows
                         o3 = [V[k_][a3] - c0[a3] for a3 in range(3)]; ln = math.sqrt(sum(x * x for x in o3)) or 1.0
                         V[k_] = tuple(held([V[k_][a3] + o3[a3] / ln * CV['cutM'] * clamp(dv, -1.0, 1.0) for a3 in range(3)]))
-                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad)
+                    M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad * (1.0 - CV.get('crack01', 0.0) * CK[k_]))   # `crack01` (take 34, S09): a crack is dark by the maker's tone too, so that it is read in the page's flat light
             F = []
             for i in range(nl_):
                 for j in range(nm_):
