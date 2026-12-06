@@ -2117,6 +2117,14 @@
    "v": 0.3,
    "note": "Starting number. The stone floors and walls. The triangles of one thing's stone as a part of a head's stone at the same tier."
   },
+  "stoneRowEach": {
+   "v": ["paving", "paving", "riser", "kerb", "kerb", "kerb"],
+   "note": "Starting number, here a list of names and no number of the shape. The stone floors and walls. Which row of the look a thing wears, by its kind: one entry for each kind of the config's `units.<unit>.build.kinds`, the floors first, then the solids, in the config's order, each the key under `materials` of this file whose row it is. The third, the steps', is the risers' row since the take of Dec 6, 2026 (the lead's note n2620 of Dec 4, 2026, point 3, and n2680, point 4: the risers of S04 are its darkest stone, and the deck stays pale beside them); until then every floor wore the paving's row and every wall the kerb's."
+  },
+  "stoneAgainstM": {
+   "v": 0.02,
+   "note": "Starting number. The stone floors and walls. A thing that is no floor (a wall) whose box of the layout lies within this of a floor's box wears that floor's row, where that row is another than the first floor kind's: so the flight's side walls, which lie against the steps, wear the risers' row with them, and the kerbs along the paved way keep their own. In metres, between the two boxes as the layout has them, unturned: the largest of the three gaps along the axes."
+  },
   "stoneOutM": {
    "v": 0.01,
    "note": "Starting number. The stone floors and walls. How far a thing's stone may stand outside the layout's box of the thing, in metres (the test beside the scene's code): it is cut inside its box."
@@ -2581,9 +2589,11 @@
   "plant": "fern",
   "plantNote": "kit/02-SUBJECT.md, Materials, Plants and fungus: Fern; look_builder draws it (config/look.json, surfaces.byName.fern).",
   "paving": "causeway-paving",
-  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the steps, the paved way, the wings of the heads' platform (stone.py).",
+  "pavingNote": "kit/02-SUBJECT.md, Materials, Stone: Causeway paving; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone floors of the causeway that have a built form: the paved way and the wings of the heads' platform (stone.py); the steps wore it until the take of Dec 6, 2026, and wear `riser` since.",
   "kerb": "mossy-kerb-stone",
-  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs and the flight's side walls (stone.py)."
+  "kerbNote": "kit/02-SUBJECT.md, Materials, Stone: Mossy kerb stone; look_builder draws it (config/look.json, surfaces.byName). Worn by the stone walls of the causeway that have a built form: the kerbs (stone.py); the flight's side walls wore it until the take of Dec 6, 2026, and wear `riser` since.",
+  "riser": "causeway-riser-stone",
+  "riserNote": "The build's own name, with a row of its own under config/look.json, surfaces.byName, which look_builder draws: the stone of the risers and side walls of the causeway's flight, dark and wet with water running over it (S04), so that the deck's paving stays pale beside it (the lead's note n2620 of Dec 4, 2026, point 3, as that row's own note has it, and n2680, point 4). Worn since the take of Dec 6, 2026, by the steps and by the flight's side walls: the numbers' stoneRowEach and stoneAgainstM say which things, and variants.py hands the row to a thing's data as its `stone`. A step is one mesh, so its tread wears the row with its riser: the steps of S04 are dark and wet on their treads too."
  },
  "configNote": "Which thing of world/layout.json the head stands for, the model's file, the side of its maps at each tier and the triangles of the lighter tiers are the config's (units.causeway.build.sampleHead, since Dec 3, 2026, 4:00 PM MT, on the lead's word of 3:50 PM MT); the bake reads them there, and this file no longer repeats them. keptTriangles and rootTriangles below are the heaviest tier's.",
  "attributes": {
