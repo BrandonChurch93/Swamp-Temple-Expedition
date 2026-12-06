@@ -2,6 +2,12 @@
 
 Written Dec 6, 2026, 4:30 PM MT (clock read 16:30:15), whole, ahead of the limit of 4:55 PM MT. The whole report before it: 2:14 PM MT, Dec 6, added to at 2:18, 2:33, 2:52, 3:03, 3:08, 3:25, 3:35, 3:38, 3:47 and 4:05 PM MT; all of them are folded in here. The next whole report: 6:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 4:44 PM MT (clock read 16:44:20)
+
+- A slip of mine, the 96th on read-first: after a cut of my memory I went on from the summary before reading my saved brief. From after 4:40:35 PM MT (my last clock read before the cut) to 4:43:47 PM MT (the clock when the memory file was read): I wrote two scratch scripts for the next whole report (never run), made three edits of my state file and one of a scratch script, ran one reading command (the clock, the four's status, two files' times) and started one wait on the four. Nothing was written in a work tree, committed or pushed in between; the four was not touched (beside it: the write and edit tools on files outside its tree, reading, a wait). Then I read the memory file, the lead's notes n3046 to n3043 and my state file, whole (4:43:47 to 4:44:12 PM MT). My memory file says 96 in both copies.
+- A time written ahead of the clock, in the slip: "4:47" on two lines of my state file, written without a fresh read of the clock, which had last read 16:40:35; the file was written at 16:42:44. In that file only; mended there to 4:42.
+- The four on `6206f61f` runs (MEASURED at 4:44 PM MT: `npm run build` 0, the tests under way). The line `FOR THE BATCH:` below stands until it ends.
+
 ## Added 4:40 PM MT (clock read 16:40:00)
 
 - New head of `agent/scenes-near-logrun`: `6206f61fc674aa6f613d732771ccdc5a84142eb3` (pushed 4:39 PM MT): one commit on `3bf78143`, take 118 of the boardwalk's bake laid (the landing's hanging moss, hung where a limb is seen in the landing's own picture). NOT YET GREEN OR RED: its four runs since 4:39:30 PM MT (`npm run build` 0 at 4:40 PM MT). The line `FOR THE BATCH:` below stands until it ends. Before the commit, on its tree (MEASURED): `npm run parts` 0; the tests of the landing, the boardwalk, `tests/scenes` and `tests/parts`, 16 files of 16, 88 tests passed; `npx tsc --noEmit -p .` 0. Out again by reverting that one commit.
