@@ -404,7 +404,7 @@
    "swayScaleM": 1.1,
    "swayAfterM": 1.2,
    "note": "A curtain of thick roots: so many a square metre of the solid seen from above (the near left solid, 3.5 square metres, gives about 40), one in five stout.",
-   "wobbleM": 0.035,
+   "wobbleM": 0.035, "tail": {"from01": 0.5, "tip01": 0.1, "power": 0.8},
    "wobbleScaleM": 0.35,
    "finePerSquareM": 28,
    "fineRadiusM": [
@@ -605,9 +605,9 @@
   "sidesNote": "How many sides the ring of a root has, by its greatest radius in metres (under the first number of a pair: the second): a thick trunk near the walker is round and only the thinnest strands keep three sides (the lead's bound of note n2000). A thick root of a layout's curtain has never fewer than its own `sides`, a trunk down a wall never fewer than wallStrands.thickSides.",
   "knots": {
    "cords": [
-    2,
-    2,
-    3
+    3,
+    3,
+    4
    ],
    "cord01": [
     0.22,
@@ -622,6 +622,7 @@
    "fromSides": 6,
    "least01": 0.4
   },
+  "knotsTake46Note": "Take 46 (written 12:52 AM MT, Dec 6, 2026, before its bake; why: the lead's note n3045, point 1: the worst fault of my part beside its approved picture; seen by the builder at full size in a still of the head at roots.test beside S07: the thick roots that hang at the frame's right stand as broad, flat, stiff bands, where S07's are round cords): cords was [2, 2, 3]. A root wound of two cords has a ring broader one way than the other, by up to 1.4 to 0.6 of its radius, and reads as a tape that turns; of three or four it reads round and gnarled from every side. One number is drawn for it as before, so no root moves and none is thicker at its most. And a thick hanging root ends in a tail (roots.thick.tail: from from01 of its length its thickness falls on to tip01 of what it had there, by the power; seen in the same still: a thick root ended blunt in the air at 0.45 of its thickness, like a sawn plank). No number is drawn for it, so every root hangs where it hung. The fine strands keep their ends.",
   "knotsNote": "The gnarl of a thick root (the lead's eye, notes n1920 and n2000: the roots read as smooth tubes; S07 has gnarled trunks): its ring is no circle. A few cords grown into one wind round it (cords, each cord01 of the radius deep, turnsPerM turns a metre, either way) and it is lumpy (lump01 of the radius, lumps of lumpM). Only a root with fromSides sides or more shows it. Drawn from a seed of its own, so that no root moved for it. The build's own starting numbers, by eye beside S07.",
   "knotsTake12Note": "Take 12: deeper cords and lumps (cord01 was [0.1, 0.22], lump01 0.24: beside S07 the trunks still read as smooth hoses); least01 is the least share of its radius a knot leaves a root. A lying root and a stem wound round a trunk take their sides by thickness too and are gnarled where they have six or more.",
   "tone": {

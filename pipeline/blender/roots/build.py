@@ -514,7 +514,7 @@ def build_roots():
                     hx, hh, hr = HK[rng_h.randrange(len(HK))]; x0 = max(lo[0] + r0, min(hi[0] - r0, hx + hh * max(-2.0, min(2.0, rng_h.gauss(0, 1))))); L = min(L, (hi[1] - lo[1]) * hr * rng_h.uniform(K['hanks']['within01'], 1.0))
                 m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
                 for i in range(m + 1):
-                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
+                    t = i / m; r = r0 * lerp(1.0, K['tip01'], t) * (lerp(1.0, K['tail']['tip01'], ((t - K['tail']['from01']) / (1 - K['tail']['from01'])) ** K['tail']['power']) if K.get('tail') and not fine and t > K['tail']['from01'] else 1.0); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
                     x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
                     z = z0 + noise.noise(Vector((off, y / K['swayScaleM'], 5.3))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 9.2))) * K['wobbleM']
                     q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
