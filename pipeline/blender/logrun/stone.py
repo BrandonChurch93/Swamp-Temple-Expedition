@@ -147,7 +147,7 @@ def build_wall_fungi():
                 return (bx + inw * rho * math.cos(phi) * reach * edge, y + yv - K['droopOfAcross'] * D * rho, z + inw * rho * math.sin(phi) * half * edge)
             def masks(j, up):
                 rho = j / nr
-                if not up: return (0.0, M['wet01'], M['openUnder01'])
+                if not up: return (0.0, M.get('wetUnder01', M['wet01']), M['openUnder01'])                      # take 13: the under side may be wetter, so darker, than the top
                 band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
                 return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho ** M.get('openPow', 1.0)) * band)))   # take 12: openPow keeps the top dark out to its last ring, the rim alone pale
             for up in (True, False):
@@ -214,7 +214,7 @@ def build_low_fungi():
                 return (bx + inw * rho * math.cos(phi) * reach * edge, y + yv - K['droopOfAcross'] * D * rho, z + inw * rho * math.sin(phi) * half * edge)
             def masks(j, up):
                 rho = j / nr
-                if not up: return (0.0, M['wet01'], M['openUnder01'])
+                if not up: return (0.0, M.get('wetUnder01', M['wet01']), M['openUnder01'])                      # take 13: the under side may be wetter, so darker, than the top
                 band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
                 return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho ** M.get('openPow', 1.0)) * band)))   # take 12: openPow keeps the top dark out to its last ring, the rim alone pale
             for up in (True, False):

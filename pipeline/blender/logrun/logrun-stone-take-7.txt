@@ -170,3 +170,17 @@ right, where take 11 showed none; pale lengths of board read on the floor at the
 (agent/scenes-near-logrun 0ce499a6). What did not move to the eye: the shelves read pale tan and flat as before
 (the darker tops do not show in the shaft's light). Worst fault left that is mine: the shelves; then the ring's
 height in the frame (S06 has two, at mid height and low; ours stands high).
+
+Take 13, written Dec 6, 2026, 12:33 to 12:40 AM MT beside the four on 0ce499a6, NOT RUN when these lines were
+written. Numbers of the shapes and one word of the script, no new part.
+(1) The rings: both walls 5 rings of 0.085 m (0.85 m across; 1.2 m before, where the inventory says 0.6 to 1.0),
+cut 0.06 m deep, on a net of 0.02 m. The right wall's nearest ring stands at along01 0.733, up01 0.47, and a fifth
+ring under it at up01 0.192: S06 has two on its right wall, one over the other, at chest and knee height a little
+beyond the first log. Where that is on the wall was worked out by hand from the config's camera of logrun.test
+and the wall's box (STATED): z about -4.2, middles at about 1.5 and 0.6 m over the floor.
+(2) The fungi's masks: the under side of a shelf wet 1.0 and open 0.0 (a new key wetUnder01, read by both
+masks() of stone.py; without it as before); the tops wet 0.7 and open 0.0 at the wall, the rim pale as before.
+Why: the camera of S06 sees a hip-high shelf from under, and by the page's own line (src/world/surfaces.ts) and
+the look's two numbers (wetDarken01 0.5, hollowDarken01 0.45; read, not changed) an under side kept 0.45 of the
+row's pale colour, more than the walls keep of theirs. Now 0.225 of it. The row `bracket-fungus` is the look's.
+Laid only if the frame is nearer the picture than take 12's.

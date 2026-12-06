@@ -144,9 +144,9 @@
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
-      "pitchM": 0.12,
-      "deepM": 0.08,
-      "cellM": 0.028,
+      "pitchM": 0.085,
+      "deepM": 0.06,
+      "cellM": 0.02,
       "moss01": 1.0,
       "at": [
        { "along01": 0.14, "up01": 0.6 },
@@ -163,21 +163,23 @@
      "material": "Log run wall stone",
      "rings": {
       "rings": 5,
-      "pitchM": 0.12,
-      "deepM": 0.08,
-      "cellM": 0.028,
+      "pitchM": 0.085,
+      "deepM": 0.06,
+      "cellM": 0.02,
       "moss01": 1.0,
       "at": [
        { "along01": 0.2, "up01": 0.35 },
        { "along01": 0.4, "up01": 0.6 },
        { "along01": 0.63, "up01": 0.33 },
-       { "along01": 0.78, "up01": 0.6 }
+       { "along01": 0.733, "up01": 0.47 },
+       { "along01": 0.733, "up01": 0.192 }
       ]
      }
     }
    }
   ],
   "facesNote": "Take 2 (the lead's note n2990, point 4b): S06's walls carry ripple rings cut over their blocks, about a third of the wall's height across, one high and one low by turns, green in the grooves. Each wall of the log run is faced by name for that alone: `of.rings` gives the rings and, in `at`, where each set stands on the wall's face as shares of the wall's own length and height (`along01` from the end of the lesser z, `up01` from its foot). stone.py reads the wall's box from world/layout.json and writes the points (`centres`), the wall's thin way (`axis`) and the side of it that looks into the hall (`sgn`) for the hall of roots' script: no place of the layout is copied here. Take 1 named no face.",
+  "facesTake13Note": "Take 13 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): take 12's frame beside S06: one ring reads on the right wall, but it stands at the frame's upper edge and is 1.2 m across (5 rings of 0.12 m each way), where the inventory's row \"Ripple-ring reliefs\" says 0.6 to 1.0 across and S06 has two on its right wall, one over the other, at the walker's chest and at his knee, a little beyond the first log. Both walls: 5 rings of 0.085 m, so 0.85 m across, cut 0.06 m deep (the same steepness as 0.08 in 0.12), on a finer net (cellM 0.02) so that a groove keeps four cells. The right wall's nearest ring stands at along01 0.733 (z about -4.2, where the picture's two stand in its frame, worked out by hand from the camera of `logrun.test` in the config and the wall's box in the layout: STATED) at up01 0.47, and a fifth under it at up01 0.192: their middles 0.89 m apart, 0.04 m of plain stone between them. Each block is cut by the ring whose middle is nearest it (the hall's script), so two rings never cross. The left wall's four keep their places. The fungi, the rootlets and the climbing roots keep off a ring by its new reach.",
   "facesTake12Note": "Take 12 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): in take 11's frame beside S06 the rings hardly read, and the right wall's near stretch, which fills the frame's right third, is bare where the picture carries its rings largest. So the rings are cut deeper on both walls (deepM 0.08; takes 3 to 11: 0.05), and the right wall's ring nearest the path's first point stands further in (along01 0.78; before: 0.85, where the layout's camera of S06 saw less than half of it). The fungi and the low fungi find their places clear of it by the script. The other seven rings stand as they stood. Numbers only.",
   "facesTake10Note": "Take 10 (NOT RUN when written): the left wall's ring nearest the path's first point stood at along01 0.79, in the gap between the first two logs, where the climbing roots now stand (`wallRoots`). It stands at 0.72, a little further in, clear of them: S06 has the roots nearer the eye than the first ring of the left wall. The other seven rings stand as they stood.",
   "facesTake9Note": "Take 9 (the lead's note n3045; the look builder's proposal of Dec 5, 2026, 7:27 PM MT, to which the near builder said at 8:13 PM MT it has no objection): the two walls wear the look's own row `log-run-wall-stone` (config/look.json, in the tools' green batch 53) in the place of `wet-wall-block-stone`, which the hall of roots and the heart wear too, so that the look can make the log run's walls dark and mossed beside S06 without moving those rooms. The row starts with the shared row's numbers: nothing moves in the frame by this take. The floor, the roofs and the beam keep `wet-wall-block-stone`; the piers keep the carved stone. Not a number of the shapes is changed.",
@@ -341,7 +343,8 @@
    "nearestUpOfWidths": 0.7
   },
   "masksTake12Note": "Take 12 (NOT RUN when written): beside S06 the shelves of takes 7 to 11 read pale tan and flat; the picture's are brown with dark tops and a pale lip. The top's third mask (how open the place is: the page darkens what is closed) rose evenly from the wall to the rim, so half of every top was pale. openPow 2.5 keeps it low out to the last ring but one, and openAtWall01 is 0.2 (was 0.25): by the rings 0.2, 0.22, 0.34, 0.59, then 1 at the rim, before the bands (STATED, by hand). The colour itself is the look's row `bracket-fungus` and is not touched. The shelves over the walker's eyes change with it: one row of masks serves both.",
-  "masks": { "mossAtWall01": 0.5, "wet01": 0.3, "openAtWall01": 0.2, "openPow": 2.5, "band01": 0.45, "bands": 2.5, "openUnder01": 0.15 }
+  "masksTake13Note": "Take 13 (written beside a four, NOT RUN when written): take 12's frame beside S06: the shelves still read pale tan and flat, brighter than the wall they stand on. What the camera of S06 sees of a shelf at hip and shoulder height is its under side and its rim. By the page's own line (src/world/surfaces.ts: the colour times 1 less wetDarken01 times the second mask, times a mix from hollowDarken01 to 1 by the third; config/look.json: 0.5 and 0.45, read, not changed) an under side with wet 0.3 and open 0.15 kept 0.45 of the row's colour, where the walls with their masks keep 0.39 of a darker stone (STATED, by hand). wetUnder01 1.0 and openUnder01 0.0 leave an under side 0.225 of it: dark brown under a shelf, as in the picture. The tops: wet01 0.7 (was 0.3) and openAtWall01 0.0 (was 0.2), the rim pale as before. The colour itself is the look's row `bracket-fungus` and is not touched.",
+  "masks": { "mossAtWall01": 0.5, "wet01": 0.7, "wetUnder01": 1.0, "openAtWall01": 0.0, "openPow": 2.5, "band01": 0.45, "bands": 2.5, "openUnder01": 0.0 }
  },
  "roofRootlets": {
   "note": "Take 7 (the same note): the inventory's row \"Hanging rootlets and cobweb strands from the roof\" (about 30, ESTIMATED 0.2 to 1.0 long, thin root) had nothing built but the roots through the hole. Thirty thin roots under the two roofs, shared by the roofs' lengths, more than half of them along the walls' tops. Dressing and no thing of the layout. pipeline/blender/logrun/stone.py makes them (build_roof_rootlets) with the hall's tube and the unit's `roots` block: none ends lower than `clearOverFloorM` over the floor or `overEyesM` over the walker's eyes; over a log none hangs in the sweep of its ropes (read from the layout: the log's travel and the length it hangs on) or lower than the log comes, by `clearOfSwingM`; none starts in the beam or a pier. `intoRoofM`: how far a rootlet starts inside the roof's box. No cobweb is made here: the look holds no surface for one in this unit.",
