@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:52 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:54 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:54 PM MT, Dec 6: trial 39d seen beside the fourteenth take and beside S08 (the four have not run on this commit)
+
+- Nothing laid: this entry is text alone. Trial 39d (entry 188; `spider.glb` 9,696,604 bytes, MEASURED, under the cap) is in scratch on the bake tree.
+- SEEN, 39d beside the fourteenth take, unmarked, tick 520 of the hall's run, film tier (three cuts: two from the walker's eyes, one from my set-back scratch camera): the jaws are two furred lobes with lighter tips where the fourteenth take has dark lobes with thin pins; the feelers' knees are smaller, tidier knobs where they were wide round bursts; the body's long sideways needles are fewer; set back, the legs' outline is cleaner. The cost: on the legs' upper parts, from the walker's eyes, the short broad hairs read as pale wedge chips.
+- SEEN, 39d beside S08 (both pairs), its three largest gaps, named by me: (1) the stance: S08 carries the body high between bent knees, with slim legs of clear segments; mine sits low with straight legs in a V (it moves the take; it waits for the lead's word). (2) The coat: S08 has a short velvet pelt with a soft lit fringe; mine is still straight spikes of one brown, shorter now on the legs. (3) The fore body: S08 shows a round carapace over small jaws; mine shows two large furred jaw lobes and no carapace from the front.
+- Next: one trial more for the wedge chips (the legs' hairs narrower, 39e, running in scratch); then the better of the two goes onto the bake branch and is laid as the fifteenth take with its check on both trees (a drawing alone, or it is not laid), then my four alone. After that, in scratch: a smaller file for the same hairs (fewer bytes a point), so that the skin can carry more and finer hairs under the cap.
+- My four #17 are green on `b6e4b80b` (entry 186); the newest green head stands.
 ## 12:52 PM MT, Dec 6: the jaws' fur denser, trials 39c and 39d in scratch; slip 183 (the four have not run on this commit)
 
 - Nothing laid: this entry is text alone. Both trials are in scratch on the bake tree (the bake's own table, uncommitted), each a bake and two stills at tick 520 of the hall's run, film tier, unmarked. They change the drawing's file alone; no number of the config, no test.
