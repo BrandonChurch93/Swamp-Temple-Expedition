@@ -398,7 +398,7 @@ def things():
             run += dist(a, b)
             if CR: bends.append(run)
         Q.append((pts[-1], run)); rings = []
-        LP = FO.get('limp')   # take 25 (S11): empty cloth hangs on a bone: its bends are round, and where the limb lies level it is flatter than it is wide and hangs under its line
+        LP = FO.get('limp')   # take 25 (S11): empty cloth hangs on a bone: its bends are round, and where the limb lies along the ground it is flatter than it is wide and hangs under its line
         if LP:
             def eased(i):
                 wnd = min(LP['roundM'], Q[i][1], run - Q[i][1]); near_ = [q_ for q_, s2 in Q if abs(s2 - Q[i][1]) <= wnd + 1e-9]
