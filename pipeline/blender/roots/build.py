@@ -108,6 +108,9 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         if carve and q[carve['axis']] * carve['sgn'] >= h[carve['axis']] - 1e-9: p[carve['axis']] -= carve['sgn'] * carve['deepM'] * groove(q)
         if flute:   # the heart's fluted pier: nothing of the stone stands past a groove's bed, on either of the two faces it is cut into
             for a in (0, 2): reach = h[a] - flute['deepM'] * fluted(q, a); p[a] = max(-reach, min(reach, p[a]))
+            if flute.get('rough'):   # a fluted face seen from near is no ruled board: on the faces that carry flutes every point stands in by a noise of its place, each stone its own (an absent key: as before)
+                for a in (0, 2):
+                    if abs(q[a]) >= h[a] - 1e-9 and flute.get('countAcross', {}).get(str(2 - a), flute['count']): p[a] -= (1 if q[a] > 0 else -1) * roughed(q, a)
         if broke:   # the heart's fluted pier: its uppermost stone is broken off on a slant, lower at one side, rough; what lies above the line `y0` is drawn down between that line and the break
             y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM'])
             if p[1] > y0:
@@ -128,9 +131,15 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
         o = 2 - a; half = flute['half'][o] - flute['marginM']; u = c[o] + q[o] - flute['centre'][o]; cnt = flute.get('countAcross', {}).get(str(o), flute['count'])   # a long wall: its own count across each way, none (0) on its ends (an absent key: `count` on all four faces, as before)
         if abs(u) >= half or not cnt: return 0.0
         lo_w, hi_w = flute['groove01']; wave = 0.5 - 0.5 * math.cos(math.pi * cnt * (u + half) / half)
+        if flute.get('nicks'):   # bites out of the ribs' edges: where a noise of the place passes `from01` a channel is wider there, by up to `wide01` of the wave (an absent key: every lip a ruled line, as before)
+            N = flute['nicks']; k = 0.5 + 0.5 * noise.noise(Vector(((c[o] + q[o]) / N['scaleM'], (c[1] + q[1]) / N['scaleM'] + off, a * 3.1 + 41.7)))
+            lo_w -= N['wide01'] * max(0.0, (k - N['from01']) / (1 - N['from01']))
         v = max(0.0, min(1.0, (wave - lo_w) / (hi_w - lo_w)))
         if flute.get('wornM'): v *= 1 - flute['worn01'] * (0.5 + 0.5 * noise.noise(Vector(((c[o] + q[o]) / flute['wornM'], (c[1] + q[1]) / (3 * flute['wornM']), a * 5.3))))   # worn: a channel is silted up and its bed stands less deep in places, in long patches up the pier (an absent key: every channel at its full depth, as before)
         return v
+    def roughed(q, a):
+        """How far a point of a fluted face stands in, in metres: the sum of the layers `rough.layers` names (ampM, scaleM), each a noise of the point's place, the stone's own."""
+        return sum(amp * (0.5 + 0.5 * noise.noise(Vector(((c[0] + q[0]) / scale + off, (c[1] + q[1]) / scale, (c[2] + q[2]) / scale + 9.1 * a)))) for amp, scale in flute['rough']['layers'])
     def groove(q):
         """How deep the carving is at a point of the carved face, 0 to 1: rings of one pitch about the carving's middle, none beyond the last ring."""
         b, d = (carve['axis'] + 1) % 3, (carve['axis'] + 2) % 3; u, v = c[b] + q[b] - carve['centre'][b], c[d] + q[d] - carve['centre'][d]; rho = math.hypot(u, v)
@@ -171,9 +180,12 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
                 t = sorted([v for v in t if not (a0 - carve['cellM'] * 0.5 < v < a1 + carve['cellM'] * 0.5)] + fine)
         if flute and axis != 1 and flute.get('countAcross', {}).get(str(axis), flute['count']):   # a point at each break of a flute's shape: the two lips, the two ends of its bed and its middle; the same on every face that shares the edge
             cnt = flute.get('countAcross', {}).get(str(axis), flute['count']); half = flute['half'][axis] - flute['marginM']; P = 2 * half / cnt; x = [P * math.acos(1 - 2 * w) / (2 * math.pi) for w in flute['groove01']]
-            fine = [u + flute['centre'][axis] - c[axis] for k in range(cnt) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]))]
+            fine = [u + flute['centre'][axis] - c[axis] for k in range(cnt) for u in (-half + k * P + d for d in (x[0], x[1], P / 2, P - x[1], P - x[0]) + ((0.0,) if flute.get('nicks') else ()))]   # with nicks, a point at each rib's middle too, so that a bite takes the rib's edge and not the whole rib
             fine = [v for v in fine if abs(v) < h[axis] - r - flute['leastM']]
             t = sorted([v for v in t if abs(v) >= h[axis] - r - 1e-9 or all(abs(v - f) > flute['leastM'] for f in fine)] + fine)
+        if flute and axis == 1 and flute.get('rowM'):   # rows of points up a fluted stone, rowM apart in the full set and wider by the set's cell in a smaller one, so that its roughness and its nicks have points to stand on (an absent key: as before)
+            row = flute['rowM'] * TIER.get('cellM', ST['cellM']) / ST['cellM']; n = max(1, round(2 * (h[1] - r) / row))
+            t = sorted([v for v in t if abs(v) >= h[1] - r - 1e-9] + [-(h[1] - r) + 2 * (h[1] - r) * i / n for i in range(1, n)])
         if broke and axis == 1:   # rows of points down the sides of a stone with a broken top, so that the break's line shows on them
             y0 = max(-h[1] * broke['reach01'], h[1] - broke['deepM'] - broke['keepM']); n = max(1, round((h[1] - r - y0) / broke['rowM'])); fine = [y0 + (h[1] - r - y0) * i / n for i in range(n)]
             t = sorted([v for v in t if all(abs(v - f) > broke['rowM'] * 0.4 for f in fine)] + fine)
@@ -1739,7 +1751,7 @@ def build_wall_growth():
                     if KNE: r *= 1 + KNE['swell01'] * math.exp(-((sn - total) / KNE['overM']) ** 2)
                     if G.get('swell'): r *= 1 + G['swell']['amp01'] * noise.noise(Vector((sv + 31.7, sn / G['swell']['scaleM'], 4.4)))   # the gate's take 24: a stout root is no even ribbon: it swells and thins along its way, by its own place in the noise (no number is drawn for it; shapes without the key are made as before)
                     lift = r * G['proud01']
-                    a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg; araw = a
+                    a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg + (-sgn * G['lead']['inM'] * (1 - min(1.0, sn / G['lead']['overM'])) ** G['lead']['power'] if TT and G.get('lead') else 0.0); araw = a   # the gate's take 37 (seen at twice the frame's size beside S05: a stout root came over the lintel's front edge straight at the camera and stood there as a domed post, where S05's roots come from the trunk on a slant and sweep over the corner): a taut root may start lead.inM nearer the door's middle line on the top and come onto its own line over its first lead.overM of way, by lead.power: it crosses the edge on a slant, in line with the root that comes to it from the trunk; kept within the walls' lengths as before; no number is drawn for it; shapes without the key are made as before
                     if TT and not onfloor: i0 = min(max(j - 1, 0), len(rows) - 1); i1 = min(j, len(rows) - 1); a = max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r, a))   # between two edges it keeps within the two walls' lengths
                     elif not onfloor: a = max(lo + r, min(hi - r, a))
                     elif over is not None: a = max(lof - over, min(hif + over, a))
@@ -1784,10 +1796,11 @@ def build_wall_growth():
                 cp, cr = [], []; run = 0.0; offv = Vector((Tw[0], 1.0, Tw[2])).normalized()
                 AWk = FK.get('away') if rga is not None else None                                                   # the gate's take 32 (seen beside S05: the great root at the right jamb kept one width to the paving, its limbs lying against it inside the jamb's width, where S05's parts into a fan of limbs from half its height): a limb may part to the side away from the door (away.share01 of the limbs) and leave the stone's span on that side by away.overM, grown in by away.power of its way, so that the limbs fan out beside the jamb and come down to the floor apart; never nearer the door than before; shapes without the key are made as before
                 if AWk and rga.random() < AWk['share01']: side = sgn * abs(side)
+                # the gate's take 37 (seen at twice the frame's size: a limb began on its root as a sawn stub, its flat start standing out of the root's side): a limb may start thin, forks.start01 of its thickness, and come to its thickness over its first forks.startPts points, so that it grows out of the root from inside it; no number is drawn for it; shapes without the keys are made as before
                 pwf = rgb.uniform(*FK['powerRange']) if rgb is not None else FK['power']                           # the gate's take 34 (seen beside S05: the limbs of the great root came down as straight spokes of one bend): each limb sweeps out by a power of its own (forks.powerRange): one leaves the root early and comes down plumb beside it, another keeps to it and sweeps out late, so that they bend, differ and cross; the bound on the side away from the door grows in by the smaller of its own power and the limb's; shapes without the key are made as before
                 for i in range(f0, len(fp)):
                     t = (i - f0) / (len(fp) - 1 - f0); run += math.dist(fp[i], fp[i - 1]) if i > f0 else 0.0
-                    r = fr[i] * rk * lerp(1.0, FK['tip01'], t); da = side * t ** pwf + (noise.noise(Vector((svf, run / FK['windScaleM'], 1.3))) - noise.noise(Vector((svf, 0.0, 1.3)))) * FK['windM']
+                    r = fr[i] * rk * lerp(1.0, FK['tip01'], t) * (lerp(FK['start01'], 1.0, min(1.0, (i - f0) / FK['startPts'])) if FK.get('start01') else 1.0); da = side * t ** pwf + (noise.noise(Vector((svf, run / FK['windScaleM'], 1.3))) - noise.noise(Vector((svf, 0.0, 1.3)))) * FK['windM']
                     ex = AWk['overM'] * t ** (min(AWk.get('power', 1.0), pwf) if rgb is not None else AWk.get('power', 1.0)) if AWk else 0.0; slo = way[i][4][0] - (ex if AWk and sgn < 0 else 0.0); shi = way[i][4][1] + (ex if AWk and sgn > 0 else 0.0)
                     a = max(slo + r, min(shi - r, way[i][0] + da)) if shi - slo > 2 * r else way[i][0]
                     d = (Vector(fp[min(i + 1, len(fp) - 1)]) - Vector(fp[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))   # off the stone, as the pressed ring has it: the thinner limb lies as close to the stone as the root it left
