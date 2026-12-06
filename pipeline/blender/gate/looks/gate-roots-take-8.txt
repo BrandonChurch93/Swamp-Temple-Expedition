@@ -1,0 +1,11 @@
+Gate, the roots over the temple's top: take 8 (Dec 5, 2026, baked 7:10 PM MT, bake commit 9dab1212; laid on agent/scenes-near-logrun 6c60a46c).
+
+What changed in shapes.json: roots.side.fall [3.0, 6.0] (was [0.9, 2.2]); hangShare 0.85.
+MEASURED: roots-over-the-temple-top.glb 37,680 triangles, 2,478,520 bytes, sha256 34f2f25666abf68ccdaf5876b21e0715158b81982c6b2901db49b9ab2f9a98e4. The thin roots' file did not change (8,490 triangles, 559,748 bytes). Points: red 0.46, green 0.80, blue 0.31 (means).
+
+Seen at gate.test beside S05 (the approved picture of the gate), side by side, unmarked:
+- Seen: the roots no longer stand as rafters through the air; they lie dark over the upper blocks and hang down the faces.
+- Differs from S05: the strongest fault left in the view is not in this file: the palest smooth lengths are the stout legs of the far builder's file (gate.roots-and-moss-over-the-tiers-of-the-temple-front). These roots' bark colour is the look's key (pale-root-bark-of-the-temple-tree), not the mesh's.
+- Mend next: look again beside S05 once the far builder's legs and the look's bark have moved.
+
+The pair: out/work/near/mail/gate-test-S05-and-take-8-roots-on-the-stone-film.jpg (a folder git ignores); p1.jpg on agent/scenes-near-report.
