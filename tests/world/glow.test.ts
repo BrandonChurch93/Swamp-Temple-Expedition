@@ -172,11 +172,19 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     const grain = look.fog.noiseFloor01 + look.fog.noiseGain / 2;
     let seen = 0;
     let split = 0;
+    let faced = 0;
+    // A look whose drifting grain has another mean: the beams' light goes with it.
+    const coarse = { ...look, fog: { ...look.fog, noiseGain: look.fog.noiseGain * 2 + 1 } };
+    const coarseGrain = coarse.fog.noiseFloor01 + coarse.fog.noiseGain / 2;
+    expect(coarseGrain).not.toBeCloseTo(grain, 6);
     for (const id of ids) {
       const own = shafts.filter((s) => s.area === id);
       if (own.length === 0) continue;
       const floor = floors[id];
       const beams = glowBeamsOf(look, own, openings, floor, own.length);
+      const coarser = glowBeamsOf(coarse, own, openings, floor, own.length);
+      expect(coarser).toHaveLength(beams.length);
+      coarser.forEach((beam, i) => { for (let k = 0; k < 3; k += 1) expect(beam.light[k]).toBeCloseTo(beams[i].light[k] * coarseGrain / grain, 9); });
       const down = own.filter((s) => s.along[1] < 0);
       expect(beams).toHaveLength(down.length);
       beams.forEach((beam, i) => {
@@ -191,6 +199,10 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
           const at = [0, 1, 2].map((k) => beam.from[k] + beam.along[k] * beam.startM - b.face!.at[k]);
           expect(at[0] * b.face.out[0] + at[1] * b.face.out[1] + at[2] * b.face.out[2]).toBeCloseTo(0, 9);
           expect(beam.widenPerM * beam.startM).toBeCloseTo((b.face.half[0] + b.face.half[1]) / 2, 9);
+          // A floor between the light's start and its opening: the lit mist would end before it begins, so no beam.
+          faced += 1;
+          expect(beam.startM).toBeGreaterThan(0);
+          expect(glowBeamsOf(look, [shaft], openings, beam.from[1] + beam.along[1] * beam.startM / 2, 1)).toEqual([]);
         } else {
           expect(beam.startM).toBe(0);
           expect(beam.widenPerM).toBeCloseTo(shaft.halfWidthM / shaft.fromM, 9);
@@ -214,6 +226,7 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     }
     expect(seen).toBeGreaterThan(2);
     expect(split).toBeGreaterThan(0);
+    expect(faced).toBeGreaterThan(0);
   });
 
   it('lays the mirror in the shader by the same lines, on the wet\'s own gloss alone, and leaves it out of the room\'s turned mirror', () => {
@@ -273,6 +286,9 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     expect(patch.x).toBe(look.inside.wetGlowPatchM);
     expect(patch.y).toBe(look.inside.wetGlowDamp01);
     expect(plain.shader.uniforms.uSfGlowPatch).toBeUndefined();
+    // Both of the surface's lines for it stand behind the glow's own define: a surface without the glow knows neither.
+    expect(lit.shader.fragmentShader.split('#if defined( LOOK_GLOW )\n// How far water stands')).toHaveLength(2);
+    expect(lit.shader.fragmentShader.split('#if defined( LOOK_GLOW )\n    // Water stands in patches')).toHaveLength(2);
     expect(both.key).toBe(`${plain.key}-thrown-glow`);
     expect(drawn({ thrown }).key).toBe(`${plain.key}-thrown`);
     expect(both.shader.fragmentShader.split(glowLines)).toHaveLength(2);
