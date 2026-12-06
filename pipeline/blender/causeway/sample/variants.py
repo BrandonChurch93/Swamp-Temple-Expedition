@@ -120,6 +120,11 @@ def variant(data, seed, name, place=None, roots=None):
     rng = np.random.default_rng([seed, own])
     v = lambda key: n[key]["v"]
     said = {"head": name, "seedAdd": int(rng.integers(1, v("variantSeedMost") + 1))}
+    if "variantRootLists" in n:  # an other head's roots are drawn from the lists as they stood when it was baked: an entry the sample head has changed since stands here as it was, by its list and its place in it, until that head is held beside the picture with the sample head's
+        for key, rows in v("variantRootLists").items():
+            for at, row in rows.items():
+                n[key]["v"][int(at)] = copy.deepcopy(row)
+    as_baked = {key: copy.deepcopy(v(key)) for key in ("roots", "rootsNotHeldOff")}
     turn, keep, thick, side, least = v("variantRootTurnDeg"), v("variantRootKeep"), v("variantRootThick"), v("variantRootSideDeg"), v("variantRootLeastM")
     more = 1.0
     if place is not None:
@@ -154,6 +159,7 @@ def variant(data, seed, name, place=None, roots=None):
     if "variantRootEase" in n:  # an other head's roots keep the easing and the thickness they were baked with, until that head is held beside the picture with the sample head's
         n["rootEase"]["v"] = list(v("variantRootEase"))
         n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
+        n["rootOpenLead"]["v"] = v("variantRootOpenLead")
     if place is not None:
         share = v("variantTrunkEach")[place]
         tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays
@@ -177,7 +183,7 @@ def variant(data, seed, name, place=None, roots=None):
         said.update({"rootKeep": keep, "rootThick": more})
     if place is not None and "variantBareEach" in n and v("variantBareEach")[place]:  # a head the unit's picture has plain: no root stays on it, the first of a list neither; drawn above all the same, so that its other draws stand where they stood
         for key in ("roots", "rootsNotHeldOff"):
-            said[key] = {"takenOut": [i for i, row in enumerate(data["numbers"][key]["v"]) if row is not None], "turned": 0}
+            said[key] = {"takenOut": [i for i, row in enumerate(as_baked[key]) if row is not None], "turned": 0}
             n[key]["v"] = [None for _ in v(key)]
         d["standingBare"] = said["bare"] = True  # the bake lays no root and sets no fern: the file holds the stone alone
     d["seedAdd"] = said["seedAdd"]

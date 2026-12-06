@@ -174,7 +174,13 @@ describe('the other heads of the causeway: the head left bare', () => {
     const each = numberOf<number[]>('variantBareEach');
     expect(each.length).toBe(order.length);
     const bareOf = (name: string): boolean => each[order.indexOf(name)] > 0;
-    const counts = { roots: numberOf<unknown[]>('roots').filter((row) => row !== null).length, rootsNotHeldOff: numberOf<unknown[]>('rootsNotHeldOff').filter((row) => row !== null).length };
+    // the lists as every other head was drawn from them: the data's lists with what `variantRootLists` keeps laid back (the sample head's own lists have moved on since take 23)
+    const asDrawn = (list: string): unknown[] => {
+      const rows = [...numberOf<unknown[]>(list)];
+      for (const [at, row] of Object.entries(numberOf<Record<string, Record<string, unknown>>>('variantRootLists')[list] ?? {})) rows[Number(at)] = row;
+      return rows;
+    };
+    const counts = { roots: asDrawn('roots').filter((row) => row !== null).length, rootsNotHeldOff: asDrawn('rootsNotHeldOff').filter((row) => row !== null).length };
     const faultsOf = (table = others): string[] => bareFaults(table, bareOf, data.materials.stone, counts);
     const bare = names.filter(bareOf);
     const rooted = names.filter((name) => !bareOf(name));

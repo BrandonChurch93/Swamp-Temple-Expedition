@@ -800,7 +800,7 @@ export function fallenRootFaults(table: Record<string, { tiers: Record<string, F
 }
 
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[] }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -808,13 +808,18 @@ export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[] 
  * onto the skin) and the thickening (`rootThickFrom`: from which radius at the trunk, by how much) its head
  * has in the data, and at least one line. With `must`, every record has to say it (the sample head, baked
  * anew for the take); without, a record baked before the take may be silent (an other head, which keeps the
- * easing it was baked with). A thickening under 1 or a lift under 0 is a fault of the data. Nothing where it holds.
+ * easing it was baked with). A thickening under 1 or a lift under 0 is a fault of the data. Since take 23 a record
+ * also says over what share of the head's height above a place the roots leave open a root was already turned
+ * aside (`rootOpenLead`, the record's `openLead`): with `must` it has to say the data's; without, a record baked
+ * before the take may be silent on it, and one that speaks says what its head has. A share under 0 or of 1 or
+ * more is a fault of the data. Nothing where it holds.
  */
-export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, ease: readonly number[], thickFrom: readonly number[], must: boolean): string[] {
+export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, ease: readonly number[], thickFrom: readonly number[], must: boolean, openLead: number): string[] {
   const faults: string[] = [];
   const same = (a: readonly number[] | undefined, b: readonly number[]): boolean => a !== undefined && a.length === b.length && a.every((v, i) => v === b[i]);
   if (ease.length !== 3 || ease[0] < 0 || ease[1] < 0 || ease[2] < 0) faults.push(`the data's easing ${JSON.stringify(ease)} is not three numbers of 0 or more`);
   if (thickFrom.length !== 2 || thickFrom[1] < 1) faults.push(`the data's thickening ${JSON.stringify(thickFrom)} would lay a thick root thinner`);
+  if (!(openLead >= 0 && openLead < 1)) faults.push(`the data's turn above an open place, ${String(openLead)}, is no share of the head's height`);
   for (const [name, record] of Object.entries(records)) {
     const said = record.roots;
     if (said === undefined) {
@@ -824,6 +829,7 @@ export function rootEaseFaults(records: Record<string, { roots?: RootsSaid }>, e
     if (!(said.lines >= 1)) faults.push(`${name}: the record says ${String(said.lines)} lines of roots`);
     if (!same(said.ease, ease)) faults.push(`${name}: its roots were eased by ${JSON.stringify(said.ease)}, the data has ${JSON.stringify(ease)}`);
     if (!same(said.thickFrom, thickFrom)) faults.push(`${name}: its thick roots were laid by ${JSON.stringify(said.thickFrom)}, the data has ${JSON.stringify(thickFrom)}`);
+    if (said.openLead === undefined ? must : said.openLead !== openLead) faults.push(`${name}: its roots were turned aside over ${String(said.openLead)} of the head's height above an open place, the data has ${String(openLead)}`);
   }
   return faults;
 }
