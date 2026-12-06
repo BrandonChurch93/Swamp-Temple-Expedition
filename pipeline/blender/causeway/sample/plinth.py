@@ -36,7 +36,7 @@ def build(N, size, vox, seed=0):
         for across, along, length in ((Y, X, W), (X, Y, D)):
             for sign in (-1.0, 1.0):
                 n = int(rng.integers(lo_n, hi_n + 1))
-                cuts = (np.arange(1, n) + rng.uniform(-0.25, 0.25, n - 1)) / n * length - length / 2
+                cuts = (np.arange(1, n) + rng.uniform(-N("cutShift"), N("cutShift"), n - 1)) / n * length - length / 2
                 for c in cuts:
                     slot = np.minimum(np.minimum(width / 2 - np.abs(along - c), inside), np.minimum(sign * across, F + depth))
                     F = form.smax(F, slot.astype(np.float32), soft)
@@ -72,9 +72,10 @@ def build(N, size, vox, seed=0):
             c = (sx * W / 2, t * D / 2, H)
         else:  # an upright corner
             c = (sx * W / 2, sy * D / 2, (0.5 + 0.5 * t) * H)
-        out = rng.uniform(*N("chipOut")) * 0.5
+        out = rng.uniform(*N("chipOut")) * N("chipOutShare")
         c = (c[0] + np.sign(c[0]) * r * out, c[1] + np.sign(c[1]) * r * out, c[2] + (r * out if kind < 2 else 0.0))
-        rr = (r * rng.uniform(0.8, 1.6), r * rng.uniform(0.8, 1.6), r * rng.uniform(0.6, 1.2))
+        level, up = N("chipStretch")
+        rr = (r * rng.uniform(*level), r * rng.uniform(*level), r * rng.uniform(*up))
         s, Xc, Yc, Zc = g.box(np.array(c) - 2 * np.array(rr), np.array(c) + 2 * np.array(rr))
         g.F[s] = form.smax(g.F[s], -form.ell(Xc, Yc, Zc, c, rr).astype(np.float32), N("chipEdgeM"))
     g.F = form.worn(g.F, N("wearRoundM") / vox)
