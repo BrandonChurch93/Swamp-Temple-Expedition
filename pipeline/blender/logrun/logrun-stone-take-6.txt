@@ -1,0 +1,32 @@
+The log run's stone, take 6, in words. Dec 5, 2026, 8:22 PM MT (clock read 20:21:48).
+
+Why: the lead's note n3045 (Dec 5, 2026, 6:26 PM MT): take the worst fault of the part
+beside its approved picture and mend it. Beside the log run's approved picture (the key
+file of the log run under references/approved/) take 5's walls read as plain smooth slabs.
+
+What changed (stone-shapes.json at f3e9a86f6dca223d16160d1a85f9a43c62580ad6, this branch):
+- stone.wall: jointM [0.012, 0.035], wearM 0.045, edgeM [0.03, 0.085], proudM [-0.07, 0.03].
+- stone.chipM 0.1 (0.07 before), stone.chipShare01 0.5 (0.3 before).
+No solid of the layout moves and none is added: a block only stands back inside its
+solid's box.
+
+MEASURED (the run's lines and the unit's table):
+- logrun-left-wall.glb 31,766 triangles, 1,342,316 bytes (34,661 and 1,451,644 before).
+- logrun-right-wall.glb 31,304 triangles, 1,331,200 bytes (33,857 and 1,430,128 before).
+- logrun-floor-slabs.glb 15,206 triangles, 1,007,388 bytes (15,159 and 1,004,364 before).
+- logrun-roof-slabs-near.glb 3,120 triangles, 145,072 bytes (3,308 and 152,076 before).
+- The table: 15 files, 124,640 triangles, 6,852,076 bytes (130,229 and 7,064,308 before).
+- The unit's tests with tests/scenes: 19 files, 88 of 88; tsc 0; build 0.
+- Laid on agent/scenes-near-logrun as ecac2fe3, pushed with the merge of main as
+  c98209488bbf569b214f9cac7385997155fada1d at 8:21 PM MT. The four began on it at 8:21 PM MT.
+
+Seen (my eye, the frame of logrun.test at the film tier beside the approved picture and
+beside take 5's frame, unmarked):
+- The joints now read as dark gaps between blocks on both walls; the blocks' corners are rounder.
+- Differs from the approved picture: no moss in the joints and on the faces; no carved
+  rings on the wall's blocks (ours has them on the two piers only); no bracket fungi; no
+  shaft of light from the roof's hole (the look builder's); the far end reads as a flat
+  brown sheet (the roots through the hole).
+- Mend next: the roots through the hole (fewer, thicker, apart, so the far end shows),
+  then moss by the points' colours once the walls wear a row of their own
+  (`log-run-wall-stone`, the look builder's proposal of 7:27 PM MT).
