@@ -189,6 +189,7 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
     for i in range(1, n):
         a = math.pi * i / n
         if (1 - math.cos(a)) / 2 > 1 - H['skipLow01']: continue
+        if (1 - math.cos(a)) / 2 < H.get('skipHigh01', 0): continue  # none over the jaw's top, where it joins the fore body
         count = max(3, round(TWO_PI * (half[0] + half[2]) / 2 * math.sin(a) / H['stepM']))
         for j in range(count):
             b = TWO_PI * (j + (i % 2) / 2 + (chance(seed, i, j, 0) - 0.5) * H['stray01']) / count
@@ -205,7 +206,7 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
-            sh.tip = True
+            sh.tip = H.get('tipTone', True)  # a jaw's hair may be darker at its tip than the body's (S08: the jaws dark under a paler fore body)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
@@ -358,7 +359,7 @@ def tone_of(tag, tip):
     """The tone at a point (tone of proportions.json): the number the look multiplies onto the surface's own colour, 1 the colour as it is. By the point's
     kind; a hair is dark at its root and paler at its tip, so that the coat has depth and its rim takes the light."""
     T = PR['tone']
-    if tag == 'hair': return T['hairTip'] if tip else T['hairRoot']
+    if tag == 'hair': return (T['hairTip'] if tip is True else tip) if tip else T['hairRoot']  # a tip may carry a tone of its own (jaws.hair.tipTone)
     return T['byKind'].get(tag, 1.0)
 
 def file_coat(file):
@@ -421,7 +422,7 @@ def build():
         fang_thick, fang_long, _ = BUILD['fangM']
         fang_long *= JW['fangLong01']
         n = JW['fangRings']
-        rows = [(root + Vector((0, -fang_long * k / n, JW['fangCurlLong01'] * LONG * (k / n) ** 2)), fang_thick * JW['fangThick01'] * (1 - k / n) + fang_thick * JW['tip01'] * (k / n), k / n, {fang_name(side): 1.0}) for k in range(n + 1)]
+        rows = [(root + Vector((-side * JW.get('fangCurlIn01', 0) * WIDE * (k / n) ** 2, -fang_long * k / n, JW['fangCurlLong01'] * LONG * (k / n) ** 2)), fang_thick * JW['fangThick01'] * (1 - k / n) + fang_thick * JW['tip01'] * (k / n), k / n, {fang_name(side): 1.0}) for k in range(n + 1)]
         tube(sh, rows, LG['around'], row, Vector((1, 0, 0))); row += 1
         bones.append((fang_name(side), root, rows[-1][0], BODY))
     sh.tag = 'eye'
