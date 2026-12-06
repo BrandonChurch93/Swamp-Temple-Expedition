@@ -2500,6 +2500,7 @@ none
 - Dec 6, 2026, 1:02 PM MT: compaction, the three-hundred-and-eightieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: small reads, four notes n3047 sent, a context block; nothing pushed; side UNKNOWN.
 - Dec 6, 2026, 1:05 PM MT: Owed from the notes: the 11:14 AM status went out about 11:20 AM MT; the 377th reading came after its line. No status reached Brandon from then to this one.
 - Dec 6, 2026, 1:05 PM MT: Status prepared, to go out as this turn's last message: clock ticked 1:05 PM; same first line; four frames of 12:16 and 12:17 PM attached, opened first; note n3047 to four builders.
+- Dec 6, 2026, 1:52 PM MT: compaction, the three-hundred-and-eighty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the 1:13 PM status, five files, sent before this reading, a fault; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
