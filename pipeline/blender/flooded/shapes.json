@@ -308,8 +308,8 @@
       0.014
      ],
      "proudM": [
-      -0.03,
-      0.008
+      -0.045,
+      0.012
      ],
      "edgeM": [
       0.006,
@@ -321,29 +321,30 @@
      "chipShare01": 0.45,
      "cell01": 0.3,
      "near": {
-      "withinM": 2.8,
+      "withinM": 7.5,
       "cell01": 0.2,
-      "hewnM": 0.02,
+      "hewnM": 0.035,
       "hewnScaleM": 0.16,
-      "pitM": 0.03,
+      "pitM": 0.045,
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
-      "hewnShut01": 0.45,
-      "tone01": 0.65
+      "hewnShut01": 0.7,
+      "tone01": 0.9
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.6,
-      "wideM": 0.09,
+      "by01": 0.85,
+      "wideM": 0.12,
       "longM": 3.0,
-      "from01": 0.22,
+      "from01": 0.14,
       "edge01": 0.22
      }
     },
     "note": "The left wall's face toward the room, and its end at the doorway: the doorway's near side, as S09 shows it.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25.",
-    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were."
+    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were.",
+    "take36Note": "Take 36 (Dec 6, 2026; S09; the lead's note n3047, line 4: `hewn, pitted blocks with dark wet streaks`). In the page's still of take 35 the hewn skin and the streaks were hardly found: the skin now reaches the whole wall (`near.withinM` 7.5), stands deeper (`hewnM` 0.035, `pitM` 0.045) and darker in its hollows (`tone01` 0.9, `hewnShut01` 0.7), the streaks are more and darker (`by01` 0.85, `from01` 0.14, `wideM` 0.12), and the stones stand less even (`proudM`). The build's own numbers; taken back by setting them as take 35 had them (RECIPE.md)."
    },
    {
     "match": "^Left wall, beyond the doorway",
@@ -369,8 +370,8 @@
       0.014
      ],
      "proudM": [
-      -0.03,
-      0.008
+      -0.045,
+      0.012
      ],
      "edgeM": [
       0.006,
@@ -382,29 +383,30 @@
      "chipShare01": 0.45,
      "cell01": 0.3,
      "near": {
-      "withinM": 2.8,
+      "withinM": 7.5,
       "cell01": 0.2,
-      "hewnM": 0.02,
+      "hewnM": 0.035,
       "hewnScaleM": 0.16,
-      "pitM": 0.03,
+      "pitM": 0.045,
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
-      "hewnShut01": 0.45,
-      "tone01": 0.65
+      "hewnShut01": 0.7,
+      "tone01": 0.9
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.6,
-      "wideM": 0.09,
+      "by01": 0.85,
+      "wideM": 0.12,
       "longM": 3.0,
-      "from01": 0.22,
+      "from01": 0.14,
       "edge01": 0.22
      }
     },
     "note": "The doorway's far side.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25.",
-    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were."
+    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were.",
+    "take36Note": "Take 36 (Dec 6, 2026; S09; the lead's note n3047, line 4: `hewn, pitted blocks with dark wet streaks`). In the page's still of take 35 the hewn skin and the streaks were hardly found: the skin now reaches the whole wall (`near.withinM` 7.5), stands deeper (`hewnM` 0.035, `pitM` 0.045) and darker in its hollows (`tone01` 0.9, `hewnShut01` 0.7), the streaks are more and darker (`by01` 0.85, `from01` 0.14, `wideM` 0.12), and the stones stand less even (`proudM`). The build's own numbers; taken back by setting them as take 35 had them (RECIPE.md)."
    },
    {
     "match": "^Left wall, above the doorway",
@@ -430,8 +432,8 @@
       0.014
      ],
      "proudM": [
-      -0.03,
-      0.008
+      -0.045,
+      0.012
      ],
      "edgeM": [
       0.006,
@@ -443,29 +445,30 @@
      "chipShare01": 0.45,
      "cell01": 0.3,
      "near": {
-      "withinM": 2.8,
+      "withinM": 7.5,
       "cell01": 0.2,
-      "hewnM": 0.02,
+      "hewnM": 0.035,
       "hewnScaleM": 0.16,
-      "pitM": 0.03,
+      "pitM": 0.045,
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
-      "hewnShut01": 0.45,
-      "tone01": 0.65
+      "hewnShut01": 0.7,
+      "tone01": 0.9
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.6,
-      "wideM": 0.09,
+      "by01": 0.85,
+      "wideM": 0.12,
       "longM": 3.0,
-      "from01": 0.22,
+      "from01": 0.14,
       "edge01": 0.22
      }
     },
     "note": "The stones over the doorway: their face and their underside.",
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25.",
-    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were."
+    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were.",
+    "take36Note": "Take 36 (Dec 6, 2026; S09; the lead's note n3047, line 4: `hewn, pitted blocks with dark wet streaks`). In the page's still of take 35 the hewn skin and the streaks were hardly found: the skin now reaches the whole wall (`near.withinM` 7.5), stands deeper (`hewnM` 0.035, `pitM` 0.045) and darker in its hollows (`tone01` 0.9, `hewnShut01` 0.7), the streaks are more and darker (`by01` 0.85, `from01` 0.14, `wideM` 0.12), and the stones stand less even (`proudM`). The build's own numbers; taken back by setting them as take 35 had them (RECIPE.md)."
    },
    {
     "match": "^Right wall",
@@ -475,8 +478,8 @@
       0.014
      ],
      "proudM": [
-      -0.012,
-      0.008
+      -0.03,
+      0.012
      ],
      "edgeM": [
       0.006,
@@ -488,28 +491,29 @@
      "chipShare01": 0.45,
      "cell01": 0.3,
      "near": {
-      "withinM": 3.6,
+      "withinM": 7.5,
       "cell01": 0.15,
-      "hewnM": 0.02,
+      "hewnM": 0.035,
       "hewnScaleM": 0.16,
-      "pitM": 0.03,
+      "pitM": 0.045,
       "pitScaleM": 0.07,
       "pitFrom01": 0.2,
       "pitShut01": 0.65,
-      "hewnShut01": 0.45,
-      "tone01": 0.65
+      "hewnShut01": 0.7,
+      "tone01": 0.9
      },
      "take31Note": "Take 31 (Dec 6, 2026, text before a look; for gap 3 of the page's still of take 30 beside S09 as it stands in the RECIPE: `the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): the stones within 2.8 m of a judged eye (4.5 m in the first bake: 68,000 triangles more in the full set and 14,000 in the smaller one, for stones that are small in the frame) of this room carry the hewn, pitted skin the side room's jambs have (`near`, the stone script's own key since the side room's take 27: finer cells, a skin cut inward into the seen faces alone, its hollows dark by the look's blue mask). No stone moves; the skin is always inward.",
      "streak": {
-      "by01": 0.6,
-      "wideM": 0.09,
+      "by01": 0.85,
+      "wideM": 0.12,
       "longM": 3.0,
-      "from01": 0.22,
+      "from01": 0.14,
       "edge01": 0.22
      }
     },
     "take26Note": "Take 26 (Dec 6, 2026; the lead's note n3045; gap 1 of the page's still of take 25 beside S09: `the side walls are flat-faced blocks with thin joints, but clean and smooth as cut clay, where S09's stones are rough hewn and chipped at their edges`): more of the side walls' corners are knocked off, and a little deeper (`chipShare01` 0.3 to 0.45, `chipM` 0.07 to 0.085), so that the stones' outlines are broken as S09's are. Tried in the same take and taken back, both seen in grey working looks in the modelling program: worn edges of 0.014 to 0.034 m made the stones pillows again (the fault of take 24); a hewn, pitted skin on the stones near the judged view's eye (`near`, as the side room's passage walls carry it), up to 0.022 m deep, cost 70,000 triangles and was not to be read from S09's place, 2 m and more from the walls. The rough skin of S09's stones is the look's sheet, not this bake's; named in the report. No stone leaves its box. A corner's chip is a draw of the stone's own numbers, so with more chips the stones of these four solids are drawn anew and their joints lie elsewhere than in take 25.",
-    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were."
+    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S09: `smooth dark blocks with wide dark joints`, where S09's stones are tight-jointed): `of.jointM` 0.012 to 0.028 becomes 0.005 to 0.014 and `of.edgeM` 0.01 to 0.022 becomes 0.006 to 0.014: a joint with its two worn edges is 0.017 to 0.042 m across where it was 0.032 to 0.072 m. The courses and the stones' lengths stay. To take it back: set the two keys to what they were.",
+    "take36Note": "Take 36 (Dec 6, 2026; S09; the lead's note n3047, line 4: `hewn, pitted blocks with dark wet streaks`). In the page's still of take 35 the hewn skin and the streaks were hardly found: the skin now reaches the whole wall (`near.withinM` 7.5), stands deeper (`hewnM` 0.035, `pitM` 0.045) and darker in its hollows (`tone01` 0.9, `hewnShut01` 0.7), the streaks are more and darker (`by01` 0.85, `from01` 0.14, `wideM` 0.12), and the stones stand less even (`proudM`). The build's own numbers; taken back by setting them as take 35 had them (RECIPE.md)."
    },
    {
     "match": "^Roof slabs, back left edge",

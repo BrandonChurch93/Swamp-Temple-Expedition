@@ -276,7 +276,12 @@ def things():
             a_, b_, c_ = (V[k] for k in Fq[0][:3]); nrm = cross(tuple(b_[k] - a_[k] for k in range(3)), tuple(c_[k] - a_[k] for k in range(3)))
             if sum(nrm[k] * bf[k] for k in range(3)) < 0: Fq = [q[::-1] for q in Fq]   # wound so that it looks out of the chest
             cloth.add(V, Fq, [(q[0], q[1]) for q in V], [OPEN if i in (0, rows_) or j in (0, cols_) else HOLLOW for i in range(rows_ + 1) for j in range(cols_ + 1)])
-            def within(t, a, inM): w_, d_ = oval(t); w_ = min(w_, CG['halfWideM']); return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ - inM) + bs[i] * math.sin(a) * (w_ - inM) for i in range(3))
+            BR = CG.get('barrel')   # `cage.barrel` (take 39, S11; the lead's note n3047, line 2: `S11's cage is round and deep`): the cage is a barrel of its own and no stretch of the jacket's round: widest a third of the way up its ribs, drawn in to `top01` of its width at the uppermost rib, and its front stands `proudM` before the jacket's round where it is widest, so that the ribs are seen to turn back at their sides
+            def swell(t): return math.sin(math.pi * (BR['low01'] + (1.0 - BR['low01']) * max(0.0, min(1.0, (t - CG['ribs']['from01']) / (CG['ribs']['to01'] - CG['ribs']['from01']))))) ** BR['round'] if BR else 0.0
+            def within(t, a, inM):
+                w_, d_ = oval(t); w_ = min(w_, CG['halfWideM']); s_ = swell(t)
+                if BR: w_ = w_ * (BR['top01'] + (1.0 - BR['top01']) * s_); d_ = d_ + BR['proudM'] * s_ * max(0.0, math.cos(a))
+                return tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * math.cos(a) * (d_ - inM) + bs[i] * math.sin(a) * (w_ - inM) for i in range(3))
             sp = lambda t: tuple(J['pelvis'][i] + ta_[i] * t * L + bf[i] * (oval(t)[1] - CG['spineBackM']) for i in range(3)); r_ = CG['spineM']
             nv = max(2, int(round((thi - tlo) * L / CG['spinePitchM']))); h_ = (thi - tlo) * L / nv * 0.72
             for k in range(nv): lathe(bone, sp(tlo + (thi - tlo) * (k + 0.14) / nv), ta_, [(0.0, r_ * 0.7), (h_ * 0.5, r_), (h_, r_ * 0.7)], 5 if rough else 8, smooth=True)   # the bones of the back, one over another
@@ -286,6 +291,11 @@ def things():
                 t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); a0 = math.radians(rb['frontDeg'] + (rb['freeDeg'] - rb['frontDeg']) * max(0.0, min(1.0, (b0 - t) / max(b0 - rb['from01'], 1e-9))))
                 for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * (a - a0) / (back - a0) / L, sg * a, rb['inM']) for a in (a0 + (back - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6)
             tube(bone, [within(b0, 0.0, rb['inM'] - rb['M']), within((b0 + b1) / 2, 0.0, rb['inM'] - rb['M'] * 1.5), within(b1, 0.0, rb['inM'] - rb['M'])], CG['breastM'], 4 if rough else 6)
+            CB = CG.get('collarBones')   # `cage.collarBones` (take 39, S11): from the breastbone's top a thin bone runs out to each shoulder, bowed a little forward, as S11 shows them over the uppermost ribs
+            if CB and not rough:
+                top_b = within(b1, 0.0, rb['inM'] - rb['M'])
+                for sd_ in 'LR':
+                    sh_j = J['shoulder' + sd_]; mid_b = tuple((top_b[i] + sh_j[i]) / 2 + bf[i] * CB['bowM'] + ta_[i] * CB['riseM'] for i in range(3)); tube(bone, [top_b, mid_b, sh_j], CB['M'], 6)
             facts['cage'] = {'hole': len(hole), 'ribs': 2 * rb['count'], 'backBones': nv}
         FR = BD.get('front')
         if FR:   # take 15 (S11): the open jacket's turned-back fronts, its collar and its breast pockets, each a raised piece on the body's own round
@@ -316,7 +326,13 @@ def things():
                 if SKT:   # take 22 (S11): below the waist the jacket's fronts hang loose and stand off the hips, their hem in waves
                     piece(SKT['from01'], SKT['to01'], sg * rad(SKT['fromDeg']), sg * rad(SKT['toDeg']), 0.0, 2 if rough else 6, 2 if rough else 8, proud_of=lambda u, v, sg=sg: SKT['topM'] + (1.0 - u) ** SKT['fall'] * (SKT['flareM'] + SKT['waveM'] * math.sin(2 * math.pi * SKT['waves'] * v + 1.3 * sg))); pieces += 1
             co = FR['collar']; kk = 6 if rough else 14
-            tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
+            CF = co.get('flat') if CG else None   # `collar.flat` (take 39, S11; the lead's note n3047, line 1: `a collar`): the collar is no roll round the neck: a flat band of cloth turned down over the jacket's shoulders, and at each front a point that hangs down along the opening's edge; its lower rim stands off the jacket, as a turned-down collar does
+            if CF:
+                for sg in (1, -1):
+                    le = lambda u, sg=sg: sg * edge(min(CG['to01'], CF['from01'] + (CF['to01'] - CF['from01']) * u))
+                    def far(u, sg=sg, le=le): w_ = max(0.0, min(1.0, (u - CF['band01']) / CF['edge01'])); return (1.0 - w_) * (le(u) + sg * rad(CF['pointDeg'] * min(1.0, u / CF['band01']))) + w_ * sg * rad(co['halfDeg'])
+                    piece(CF['from01'], CF['to01'], le, far, 0.0, 3 if rough else 14, 3 if rough else 18, proud_of=lambda u, v: CF['proudM'] * (1.0 - CF['in01'] * u)); pieces += 1
+            else: tube(cloth, [shell(co['at01'] - co['dip01'] * abs(2 * k / kk - 1), math.pi - rad(co['halfDeg']) * (2 * k / kk - 1), co['M'] * 0.6) for k in range(kk + 1)], co['M'], 4 if rough else 8)
             facts['jacketFront'] = {'pieces': pieces}
     tube(bone, [J['chest'], J['skull']], K['neckM'], n); SK = K.get('skull')
     NK = K.get('neck')
@@ -461,7 +477,17 @@ def things():
                     if sn > 0.0: y_ = max(y_, top_ * sn)
                     else: y_ = min(y_, min(0.0, 2.0 * hang - top_) * -sn)   # and the under side keeps clear of the bone and the knob as well (a limb that stands upright has its bone in its middle)
                 else: rr_ = max(0.55 * r, g_ - c_); x_ = rr_ * cs * wd * (1.0 - PN * max(0.0, sn)); y_ = rr_ * sn * fl
-                return tuple(q[a] + u[a] * sag - w[a] * hang + x_ * u[a] + y_ * w[a] for a in range(3))
+                P_ = tuple(q[a] + u[a] * sag - w[a] * hang + x_ * u[a] + y_ * w[a] for a in range(3))
+                if LP and LP.get('overKnobM') is not None:   # `limp.overKnobM` (take 39): no knob of a joint stands through the cloth: a point of the cloth nearer a joint on its way than the knob's radius and this much is moved straight out from the joint to that distance (the cloth's rounded way cuts a bend's corner, so the knob stood through it at a bent knee and elbow, as two pale spots in the working look)
+                    RJ = K['boneM'] * K.get('knobTimes', 1.0) + LP['overKnobM']
+                    RS = max(K['boneM'], K.get('twoBoneApartM', 0.0) / 2 + K.get('thinBoneM', 0.0)) + LP['overKnobM']   # and no bone between two joints stands through it either (a forearm and a shin are two thin bones side by side)
+                    for c_a, c_b in zip(pts, pts[1:]):
+                        ab = tuple(c_b[a] - c_a[a] for a in range(3)); f_ = max(0.0, min(1.0, sum((P_[a] - c_a[a]) * ab[a] for a in range(3)) / max(sum(x * x for x in ab), 1e-12))); c_s = tuple(c_a[a] + ab[a] * f_ for a in range(3)); dd = dist(P_, c_s)
+                        if dd < RS: P_ = tuple(c_s[a] + (P_[a] - c_s[a]) * RS / max(dd, 1e-9) for a in range(3))
+                    for c_j in pts[:-1]:
+                        dd = dist(P_, c_j)
+                        if dd < RJ: P_ = tuple(c_j[a] + (P_[a] - c_j[a]) * RJ / max(dd, 1e-9) for a in range(3))
+                return P_
             cloth.add([at_ring(k) for k in range(n_)], [],
                       [(2 * math.pi * r * k / n_, s_) for k in range(n_)], [(0.0, 0.0, 1.0 - CR['dark01'] * min(1.0, crease(s_, k) / CR['M'])) for k in range(n_)] if CR and CR.get('dark01') else [OPEN] * n_); rings.append(base)   # take 33: a crease's bottom darker by the blue mask (`creases.dark01`)
         for i in range(len(rings) - 1):

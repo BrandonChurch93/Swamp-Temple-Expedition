@@ -864,24 +864,24 @@
      0.2
     ],
     "chest": [
-     -0.03,
-     0.47,
+     -0.035,
+     0.555,
      0.2
     ],
     "skull": [
-     -0.03,
-     0.555,
-     0.22
+     -0.035,
+     0.64,
+     0.225
     ],
     "shoulderL": [
-     -0.13,
-     0.43,
-     0.31
+     -0.14,
+     0.51,
+     0.32
     ],
     "shoulderR": [
-     0.1,
-     0.44,
-     0.07
+     0.11,
+     0.52,
+     0.06
     ],
     "elbowL": [
      -0.2,
@@ -889,8 +889,8 @@
      0.38
     ],
     "elbowR": [
-     0.27,
-     0.19,
+     0.28,
+     0.22,
      0.12
     ],
     "handL": [
@@ -1236,43 +1236,53 @@
     "rings": [
      [
       -0.06,
-      0.085,
+      0.1,
       0.07
      ],
      [
       0.08,
-      0.11,
-      0.082
+      0.135,
+      0.084
      ],
      [
       0.32,
-      0.112,
-      0.082
+      0.15,
+      0.084
      ],
      [
       0.5,
-      0.115,
-      0.085
+      0.16,
+      0.086
      ],
      [
       0.72,
+      0.19,
+      0.1
+     ],
+     [
+      0.87,
+      0.215,
+      0.115
+     ],
+     [
+      0.95,
+      0.2,
+      0.105
+     ],
+     [
+      1.01,
       0.14,
-      0.102
+      0.075
      ],
      [
-      0.9,
-      0.162,
-      0.104
+      1.06,
+      0.085,
+      0.052
      ],
      [
-      1.0,
-      0.156,
-      0.088
-     ],
-     [
-      1.09,
-      0.065,
-      0.048
+      1.1,
+      0.055,
+      0.045
      ]
     ],
     "note": "Take 14 (the lead's note n3040: the skeleton first; the still of take 13 beside S11: `the jacket is a plain tube`): the jacket as a body in the place of the turned tube: at each share of the line from pelvis to chest, half its width across the shoulders and half its depth from breast to back, in metres: the hips, the waist drawn in, the chest, the shoulders broad and flat, the collar drawn in to the neck. The ribs, the breastbone and the dark of the open jacket lie on this body's own round. `torso` is not built while this key stands. By eye beside S11, unmarked.",
@@ -1281,48 +1291,64 @@
       "from01": 0.3,
       "to01": 0.99,
       "fromDeg": 60,
-      "toDeg": 86,
-      "rollM": 0.022,
-      "proudM": 0.014,
+      "toDeg": 78,
+      "rollM": 0.008,
+      "proudM": 0.008,
       "alongEdge": true,
       "foot01": 0.15,
       "taper": 0.7
      },
      "pockets": [
       {
-       "from01": 0.52,
-       "to01": 0.72,
-       "fromDeg": 70,
-       "toDeg": 94,
-       "proudM": 0.012
+       "from01": 0.5,
+       "to01": 0.7,
+       "fromDeg": 44,
+       "toDeg": 66,
+       "proudM": 0.004
       },
       {
-       "from01": 0.69,
-       "to01": 0.76,
-       "fromDeg": 69,
-       "toDeg": 95,
-       "proudM": 0.02
+       "from01": 0.66,
+       "to01": 0.745,
+       "fromDeg": 43,
+       "toDeg": 67,
+       "proudM": 0.006
       },
       {
-       "from01": 0.1,
+       "from01": 0.08,
+       "to01": 0.26,
+       "fromDeg": 40,
+       "toDeg": 66,
+       "proudM": 0.004
+      },
+      {
+       "from01": 0.23,
        "to01": 0.3,
-       "fromDeg": 76,
-       "toDeg": 102,
-       "proudM": 0.012
+       "fromDeg": 39,
+       "toDeg": 67,
+       "proudM": 0.006
       }
      ],
      "collar": {
       "at01": 1.05,
       "dip01": 0.07,
       "halfDeg": 150,
-      "M": 0.018
+      "M": 0.009,
+      "flat": {
+       "from01": 0.8,
+       "to01": 1.04,
+       "pointDeg": 20,
+       "band01": 0.5,
+       "edge01": 0.18,
+       "proudM": 0.008,
+       "in01": 0.6
+      }
      },
      "note": "Take 15 (the working look of take 14 beside S11: `a doll's smooth trunk with a panel of ribs`): the open jacket as S11 has it: on either side of the opening a front turned back (from fromDeg to toDeg to either side of the breast's middle, standing rollM at its rolled edge and proudM at its outer one), a breast pocket with its flap and a lower pocket (each a piece standing proudM), and the collar, a roll round the neck from the back to either side of the opening that dips toward the breast. Shares of the line from pelvis to chest; degrees round the body; metres. By eye beside S11, unmarked.",
      "skirt": {
       "from01": -0.08,
       "to01": 0.36,
-      "fromDeg": 45,
-      "toDeg": 118,
+      "fromDeg": 24,
+      "toDeg": 100,
       "topM": 0.012,
       "flareM": 0.065,
       "waveM": 0.02,
@@ -1337,8 +1363,8 @@
      "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; gap 3 of the still of take 26 beside S11: `his cloth is closed over him, where S11's jacket hangs open`): the jacket stands open wider and lower (`halfDeg` 45 to 60, `from01` 0.34 to 0.24: the bones of his back show under the ribs), its turned-back fronts, pockets and skirts moved out with the opening's edge (`front.lapel` 60 to 76 degrees, the pockets 15 degrees farther round, `front.skirt.fromDeg` 45). By eye in a working look in the modelling program beside S11, unmarked.",
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
      "from01": 0.24,
-     "to01": 0.99,
-     "halfDeg": 66,
+     "to01": 1.07,
+     "halfDeg": 38,
      "rows": 10,
      "cols": 10,
      "roughRows": 4,
@@ -1348,7 +1374,7 @@
      "spineBackM": 0.082,
      "spineM": 0.015,
      "spinePitchM": 0.03,
-     "halfWideM": 0.135,
+     "halfWideM": 0.118,
      "breast": [
       0.6,
       0.95
@@ -1360,24 +1386,35 @@
       "to01": 0.93,
       "frontDeg": 6,
       "freeDeg": 24,
-      "backDeg": 95,
+      "backDeg": 105,
       "droopM": 0.07,
       "inM": 0.012,
-      "M": 0.005
+      "M": 0.0058
      },
-     "waist01": 0.45,
-     "straight": true
+     "waist01": 0.4,
+     "straight": true,
+     "barrel": {
+      "proudM": 0.03,
+      "top01": 0.5,
+      "low01": 0.3,
+      "round": 0.8
+     },
+     "collarBones": {
+      "M": 0.006,
+      "bowM": 0.02,
+      "riseM": 0.015
+     }
     },
     "twistDeg": 50,
     "folds": {
      "M": 0.018,
      "longM": 0.14,
      "shortM": 0.09,
-     "slant": 1.6,
+     "slant": 2.6,
      "waistTo01": 0.45,
      "chest01": 0.6,
      "note": "Take 19 (Dec 5, 2026; gap 2 of take 18's line beside S11: `his clothes are a smooth tight sack with no fold`): folds run round the jacket: two waves (`longM` and `shortM` long along the trunk, the first slanted round it by `slant`), standing and sinking by `M`; whole up to `waistTo01` of the line from pelvis to chest, where the cloth is bunched over the hips, and from there fading to `chest01` of that at the chest. The lapels, pockets and collar ride on the folded cloth. `cuts` 14 to 40 so that the folds have rings to stand on; the belly a little flatter (rings 2 and 3), since no flesh fills it. By eye beside S11, unmarked.",
-     "dark01": 0.9
+     "dark01": 0.55
     }
    },
    "folds": {
@@ -1389,23 +1426,23 @@
     "sagM": 0.015,
     "ridge01": 0.12,
     "creases": {
-     "M": 0.024,
+     "M": 0.025,
      "pitchM": [
-      0.055,
-      0.1
+      0.07,
+      0.13
      ],
      "winds": [
-      2,
-      -3
+      1,
+      -2
      ],
      "share": [
       0.8,
-      0.7
+      0.45
      ],
-     "sharp": 2.0,
+     "sharp": 1.4,
      "roundM": 0.3,
-     "bunch": 0.6,
-     "bunchM": 0.06,
+     "bunch": 1.0,
+     "bunchM": 0.08,
      "stepM": 0.005,
      "sides": 40,
      "dark01": 0.5,
@@ -1419,7 +1456,8 @@
      "flatAll01": 0.6,
      "drape01": 1.0,
      "pinch01": 0.3,
-     "clearM": 0.02
+     "clearM": 0.02,
+     "overKnobM": 0.004
     },
     "take26Note": "Take 26 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 25 beside S11: `his jacket is a pale tight suit where S11's hangs open`; the working look: `his limbs are smooth tubes, only flatter`): his cloth a little wider on the bone (the skeleton's `sleeveM` 0.046 to 0.05, `trouserM` 0.052 to 0.058), broader and flatter where it lies (`limp.wide01` 1.2 to 1.35, `flat01` 0.6 to 0.42). The first numbers (`sleeveM` 0.058, `trouserM` 0.066, `creases.M` 0.018) made a padded suit of rings in the working look and were taken back; `creases.M` stays 0.012. By eye in a working look in the modelling program beside S11, unmarked. The jacket still does not hang open off his shoulders.",
     "take25Note": "Take 25 (Dec 5, 2026; the working look of take 24 beside S11: `his limbs are stuffed sausages with sharp corners at the elbow and the knee, where S11's cloth hangs empty on the bone`): `limp`: the cloth's line is eased round each bend over `roundM` metres of its way to either side (its two ends stay where they were); where a limb lies along the ground its cloth is `flat01` as deep as its radius and `wide01` as wide, and hangs `hangM` under its line; a limb that stands upright stays round. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
@@ -1526,7 +1564,8 @@
    },
    "take35Note": "Take 35 (Dec 6, 2026, text before a look; for gap 1 of the page's still of take 34 beside S11 as it stands in the RECIPE): the jacket stands open in a V (`body.cage.waist01` 0.4, a new optional key: the opening at the waist is that share of its width at the collar; `body.sides` 24 to 48 so that its edge runs in fine steps), where a square window of even ribs stood; the bones darker (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it.",
    "take37Note": "Take 37 (Dec 6, 2026; gap 1 of the page's still of take 35 beside S11: `its two edges are ragged steps, no lapel, collar or pocket is to be read`): `body.cage.straight`, a new optional key: on every ring of the jacket the same column of points lies on the opening's edge, so that its two edges are straight lines from collar to waist and no steps; the dark inside follows the same V. The opening a little wider (`cage.halfDeg` 60 to 66, `waist01` 0.4 to 0.45). `body.front.lapel.alongEdge` (with `foot01` 0.15 and `taper` 0.7), new: each turned-back front runs along that edge, broad at the collar and to a point at its foot, where it lay at one angle of the round before and left the edge; broader (`toDeg` 76 to 86) and flatter on the chest (`rollM` 0.045 to 0.022, `proudM` 0.03 to 0.014: in the first working look it stood off the chest like a fin). `body.front.fine`, new: a sewn piece is cut as finely as the body under it and follows its folds; with fewer cuts its edge ran in a zigzag. The breast pocket and its flap nearer the front (70 to 94 degrees of the round, 78 to 100 before) and flatter (`proudM` 0.024 to 0.012, the flap's 0.03 to 0.02). For `his cloth is stuffed tubes of a mottled olive that reads as moss or felt`, where S11's `hangs in creases`: the creases round his sleeves and trouser legs fewer and darker at their bottom (`folds.creases.M` 0.012 to 0.015, `pitchM` 0.035 and 0.06 to 0.05 and 0.085, `dark01` 0.6 to 0.7, `sharp` 6 to 3: at 0.02 m deep and sharp they read as torn slits in the working look); the jacket's folds longer and softer (`body.folds.longM` 0.1 to 0.14, `shortM` 0.06 to 0.09, `M` 0.014 to 0.012, `dark01` 0.6 to 0.9: the shorter, deeper ones made the opening's edge a zigzag); the sleeves thinner (`sleeveM` 0.052 to 0.045). By eye in toned working looks in the modelling program from S11's eye, whole, narrowed to him and narrowed to his chest, beside the same cut of S11, unmarked: the opening is a clean V with a facing band along each edge; the sleeves and trouser legs are still doughy tubes beside S11's hanging cloth, and no button is built. The mottle is the look's (ask 7).",
-   "take38Note": "Take 38 (Dec 6, 2026; the lead's note n3047, his own look at the page's still of take 37 beside S11: line 1 `sleeves and legs are stuffed felt tubes`, line 2 `the ribs are a flat ladder, the skull smooth as a toy`, line 3 `the hat is a flat disc, the wall blocks smooth pillows`). The cloth: `folds.limp.drape01`, `pinch01`, `flatAll01`, `clearM` and `folds.creases.ridges` are new optional keys read by the bake's code. A sleeve and a trouser leg lie on the bone and hang under it, flatter than wide, and are drawn in nearly everywhere: they stand at their girth only along narrow, sharp-topped ridges that wind round the limb (`creases.M` 0.024, `pitchM` 0.055 and 0.1, `sharp` 2, `stepM` 0.005, `sides` 40); the upper and the under side keep clear of the bone and of a joint's knob. `body.front.seam01`: a dark rim round each sewn piece. The bones: the ribs slope down from the breastbone (`body.cage.ribs.droopM` 0.07); the skull's eye hollows are two holes with a bridge of bone between them (`eyeAt`, `eyeWide`), deeper and harder walled (`sharp` 4), the brow stands out more (`brow01` 0.09), the bone rises and falls a little all over (`skull.rough`, new), seams run over the brain case (`skull.sutures`, new), the stains are darker with harder edges (`boneStain`), and the skull is turned farther toward the judged eye (`turnDeg` 50 to 64). The hat: a taller crown with a pinch and a crease, a band round its foot (`hat.band`, new), a curled, waved brim, darker. To take any of it back: remove the new key; the code then draws as take 37 did."
+   "take38Note": "Take 38 (Dec 6, 2026; the lead's note n3047, his own look at the page's still of take 37 beside S11: line 1 `sleeves and legs are stuffed felt tubes`, line 2 `the ribs are a flat ladder, the skull smooth as a toy`, line 3 `the hat is a flat disc, the wall blocks smooth pillows`). The cloth: `folds.limp.drape01`, `pinch01`, `flatAll01`, `clearM` and `folds.creases.ridges` are new optional keys read by the bake's code. A sleeve and a trouser leg lie on the bone and hang under it, flatter than wide, and are drawn in nearly everywhere: they stand at their girth only along narrow, sharp-topped ridges that wind round the limb (`creases.M` 0.024, `pitchM` 0.055 and 0.1, `sharp` 2, `stepM` 0.005, `sides` 40); the upper and the under side keep clear of the bone and of a joint's knob. `body.front.seam01`: a dark rim round each sewn piece. The bones: the ribs slope down from the breastbone (`body.cage.ribs.droopM` 0.07); the skull's eye hollows are two holes with a bridge of bone between them (`eyeAt`, `eyeWide`), deeper and harder walled (`sharp` 4), the brow stands out more (`brow01` 0.09), the bone rises and falls a little all over (`skull.rough`, new), seams run over the brain case (`skull.sutures`, new), the stains are darker with harder edges (`boneStain`), and the skull is turned farther toward the judged eye (`turnDeg` 50 to 64). The hat: a taller crown with a pinch and a crease, a band round its foot (`hat.band`, new), a curled, waved brim, darker. To take any of it back: remove the new key; the code then draws as take 37 did.",
+   "take39Note": "Take 39 (Dec 6, 2026; S11; the lead's note n3047, lines 1 and 2). The build's own numbers, by eye in working looks in the modelling program beside S11, unmarked; each is taken back by setting it as take 38 had it (the take-38 values stand in RECIPE.md). The trunk is longer (chest and skull 0.085 m higher along his line, shoulders 0.02 m wider apart): take 38's trunk was 1.8 skulls long where S11's is near 2.7, which read as a doll's. The jacket's body is broader than the cage (`body.rings`), so that its two fronts lie broad and look outward beside the ribs, with their pockets and flaps on them, flat sewn patches clear of the turned-back fronts; the opening is as wide as the cage (`cage.halfDeg` 38) and runs up to the neck (`cage.to01`). `cage.barrel`: the cage a barrel of its own before the jacket's round. `cage.collarBones`: a thin bone from the breastbone's top to each shoulder. `front.collar.flat`: the collar a flat band turned down, with a point at each front, in the place of the roll. `folds.creases`: fewer, longer, rounder folds on sleeves and trouser legs (`pitchM` 0.07 and 0.13, `sharp` 1.4, `M` 0.025), since take 38's many narrow ridges read as lumps with a spiky outline in the page. `folds.limp.overKnobM` 0.004: the cloth keeps that far clear of a joint's knob and of the bone under it."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
