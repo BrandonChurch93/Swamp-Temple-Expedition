@@ -1,0 +1,23 @@
+The log run's stone, take 7: bracket fungi on the two walls, rootlets under the two roofs
+Written Dec 5, 2026, 9:30 PM MT (clock read 21:30:16), scenes_near_builder. BEFORE THE RUN: nothing below is seen yet.
+
+Why: the lead's note n3045 (the worst fault of the part beside its approved picture). Beside the log run's approved
+picture the frame of take 6 is a dark box with bare walls and a bare roof. Two rows of the inventory's area of the
+log run had nothing built: "Bracket fungi on the walls" and "Hanging rootlets and cobweb strands from the roof".
+
+What the script does (stone.py at f6b34551, shapes `wallFungi` and `roofRootlets`), STATED from the code, not run:
+- Fungi: 6 shelves a wall, 0.14 to 0.32 m across, half rounds thick at the wall and thin at the rim, some in tiers.
+  Their lowest height is read from the layout and the config: over the walker's eyes, over the highest a swinging
+  log comes (its rise read from its travel and the length it hangs on), under the roof, off the piers and the
+  carved rings. Each wall's fungi are a part of their own, a file of their own, a row of the table's `dressing`.
+- Rootlets: 30 between the two roofs by their lengths, 0.2 to 1.0 m long, most along the walls' tops, each foot
+  over the walker's eyes, none in a rope's sweep or lower than a log comes, none in the beam or a pier.
+- No solid, no state, no cut, no stop of the body: dressing. Not a line of the hall's script is changed.
+
+Read by eye at 9:02 PM MT, beside a four, with no run: every name the two functions take from the hall's script
+stands in pipeline/blender/roots/build.py (AREA, CFG, MID, UNIT, SH, PARTS, DRESSING, shape, tube, box_of, slug,
+lerp, rng_for, Vector, noise); the layout's log run has the kinds the code asks for (two walls, two piers of kind
+pillar, three moving props with a travel across the hall). MEASURED by rg on the two files; the run may still fail.
+
+When it runs: after the four on da652fd6 (the head that holds the tools' batch 52). Then this file gets the numbers
+and what is seen beside the approved picture, or the word that the take is not laid.
