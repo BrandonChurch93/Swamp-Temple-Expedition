@@ -487,6 +487,9 @@ def main():
             if root_lines is not None:
                 rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")), "openLead": float(N("rootOpenLead")), "bridgeM": float(N("rootBridgeM")), "hollowReachM": float(N("rootHollowReachM")), "over": {what: list(found) for what, found in sys.modules["roots"].OVER.items()},
                                 "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead); how wide a hollow of the stone the ground the roots are laid on closes, as half its width in metres (rootBridgeM), and from how far off the stone's skin a root's own skin counts as open, in metres (rootHollowReachM: the blue of the roots' point colour, 1 open); and which lines lie over an eye, the nose and the mouth where they cross the height of each (over: by the data's name of that height, each line's name, the data's list it comes from, and where it crosses, metres from the head's middle)."}
+                if a.lying and "fallenRootWet" in N.n:  # a fallen head that lies in roots: how damp its roots are (bake.py, roots_object)
+                    rec["roots"]["wet"] = float(N("fallenRootWet"))
+                    rec["roots"]["note"] += " A fallen head that lies in roots says as well how damp its roots are, as a share of its stone's own wet (fallenRootWet: the green of the roots' point colour, by the two numbers of fallenMoss that wet its stone)."
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:

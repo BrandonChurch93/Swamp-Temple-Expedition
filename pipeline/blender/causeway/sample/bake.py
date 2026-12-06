@@ -614,6 +614,14 @@ def roots_object(N, g, size, seed, foot, mesher, fine=False, kept=False, out_dir
     patch = np.sin(co @ waves.T * (2.0 * np.pi / patch_m) + rng.uniform(0, 2 * np.pi, 6)).mean(1)
     patch = np.clip(patch / 0.35 + 0.5, 0.0, 1.0)
     col[:, 0] = np.clip(col[:, 0] + more * up * patch, 0.0, 1.0)
+    if "lyingUp" in N.j and "fallenRootWet" in N.n:
+        # the roots of a head that lies in the swamp are damp as its stone is, wettest at the water: green, by the same two numbers of
+        # fallenMoss as the stone's (how wet at the water, up to what share of the lying height it fades), times the share the data names;
+        # the height is counted over the roots' own lowest and highest point as the head lies
+        fm = N("fallenMoss")
+        hu = co.astype(np.float64) @ np.array(N.j["lyingUp"], dtype=np.float64)
+        hu = (hu - hu.min()) / max(float(hu.max() - hu.min()), 1e-9)
+        col[:, 1] = np.clip(N("fallenRootWet") * fm[1] * np.clip(1.0 - hu / fm[2], 0.0, 1.0), 0.0, 1.0)
     # the hollow where a root lies against the stone: blue, 1 open, less the nearer the stone's skin is
     reach = N("rootHollowReachM")
     q = (co.astype(np.float64) - g.lo) / g.vox
