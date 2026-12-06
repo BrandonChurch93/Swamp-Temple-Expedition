@@ -216,7 +216,16 @@ def tone_of(p, tag):
     if BK:
         field = sum(math.sin(TWO_PI * BK['scale'] * (a * p[2] + b_ * p[0] + c * p[1]) + shift + BK['shift']) for a, b_, c, shift in HIDE['waves']) / len(HIDE['waves'])
         tone *= 1 + BK['mottle01'] * field * clamp((1 - dark) / (1 - HIDE['darkest01']))
-    return tone
+    return lerp(tone, HIDE['lip']['tone'], lip_of(p, s)) if 'lip' in HIDE else tone
+
+def lip_of(p, s):
+    """How far a point of the head lies in the pale band along the lips (hide.lip): 1 on the line of the mouth, eased to 0 at halfTall01 of the
+    head's height over and under it; none behind the hinge."""
+    LP = HIDE['lip']
+    if s >= HINGE: return 0.0
+    line, lo_r, hi_r = mouth(s)
+    k = 1 - clamp(abs(p[1] - line) / max(hi_r - lo_r, 1e-9) / LP['halfTall01'])
+    return k * k * (3 - 2 * k) * (1 - clamp((s / HINGE - LP['fadeFrom01']) / (1 - LP['fadeFrom01'])))
 
 def tint_of(p, tag):
     """How far the hide's colour goes toward the look's second tint at a point (hide.tint; 0 the hide's own colour, 1 the tint: the grey goes tan):
@@ -226,7 +235,9 @@ def tint_of(p, tag):
     s = clamp((p[2] + LONG / 2) / LONG)
     _, lo, _, hi = section(s)
     k = clamp(((p[1] - lo) / (hi - lo) - T['from01']) / (T['to01'] - T['from01']))
-    return T['most01'] * (1 - k * k * (3 - 2 * k))
+    tint = T['most01'] * (1 - k * k * (3 - 2 * k))
+    # The band along the lips is tan as the belly is (hide.lip).
+    return max(tint, HIDE['lip']['tint01'] * lip_of(p, s)) if 'lip' in HIDE else tint
 
 def fleck_of(p, tag):
     """How much moss lies on a point, for the red of the look's masks (0 none, the hide as it is; up to 1 in a fleck): small green flecks strewn over

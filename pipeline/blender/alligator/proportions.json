@@ -232,7 +232,7 @@
     "eyeSide01": 0.2,
     "eyeUp01": 0.2,
     "eyeLong": 1.15,
-    "lidWide": 1.22,
+    "lidWide": 1.3,
     "roofWide01": 0.56,
     "roofEase": 1.4,
     "roofFrom01": [
@@ -248,7 +248,7 @@
     "snoutRoundNote": "How square the snout's top is across, before the table of the skull eases in (tableFrom01): rounder than the table, so that the snout's tip closes round and is no box. STATED: by eye beside the sheet.",
     "lidEdgeIn": 0.97,
     "lidEdgeTurn": 0.5,
-    "lidOpenUpDeg": 27,
+    "lidOpenUpDeg": 30,
     "lidOpenDownDeg": 24,
     "lidCornerDeg": 62,
     "lidPoint": 1.5,
@@ -258,7 +258,7 @@
     "ballRings": 8,
     "pupilWide01": 0.3,
     "pupilTall01": 0.75,
-    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids (the lead's note of Dec 3, 2026, 9:32 PM MT: an eye with lids that read) are one shell round the ball, lidWide times its size, open on the outer side in the shape of an almond: the opening reaches lidOpenUpDeg degrees up from the axis that looks out, lidOpenDownDeg down and lidCornerDeg ahead and behind, the sharper at its corners the smaller lidPoint (2 is an oval); its edge turns in to lidEdgeIn of the ball's size, which is the lids' thickness (lidEdgeTurn says to which side the edge's faces look). lidAround and lidRings count its points. The ball (ballAround, ballRings) lies on one place of the sheet, so it wears no scales; its points within pupilWide01 of its radius of the upright through the axis, up to pupilTall01 high, are the pupil. The tones of ball, pupil and the lids' edge are hide.byKind's. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again. Take 24 (Dec 6, 2026, by the pair beside T-F): the ball smaller (eyeBall01 0.068, was 0.078) and lower under the brow (eyeUp01 0.2, was 0.35), the upper lid lower over it (lidOpenUpDeg 27, was 34): the eye stood as a ball on the head's top line, where the sheet's is set under the brow, half lidded. The builder's numbers, by eye."
+    "eyeNote": "The eye (the lead's note of Dec 3, 2026, 10:04 AM MT: a lidded eye under a bony brow, not a knob): the brow is a ridge along the skull, browLong01 of the length long, browWide01 of the head's width wide, browTall01 of the body's height tall. The ball of the eye, eyeBall01 of the body's height in radius and eyeLong times as long as tall, sits on the brow's outer flank: eyeSide01 of the brow's width out from its middle, eyeUp01 of its height up. The lids (the lead's note of Dec 3, 2026, 9:32 PM MT: an eye with lids that read) are one shell round the ball, lidWide times its size, open on the outer side in the shape of an almond: the opening reaches lidOpenUpDeg degrees up from the axis that looks out, lidOpenDownDeg down and lidCornerDeg ahead and behind, the sharper at its corners the smaller lidPoint (2 is an oval); its edge turns in to lidEdgeIn of the ball's size, which is the lids' thickness (lidEdgeTurn says to which side the edge's faces look). lidAround and lidRings count its points. The ball (ballAround, ballRings) lies on one place of the sheet, so it wears no scales; its points within pupilWide01 of its radius of the upright through the axis, up to pupilTall01 high, are the pupil. The tones of ball, pupil and the lids' edge are hide.byKind's. The brow lies on the skull and follows it (its rim stands on the skin all round); eyeSide01 is now a share of the head's half width out from the brow's middle, and eyeUp01 the ball's middle over the skin there, as a share of the brow's height. After the render of 42bdbd9: the ball and the brow stood over the head as a bulb; both lower again. Take 24 (Dec 6, 2026, by the pair beside T-F): the ball smaller (eyeBall01 0.068, was 0.078) and lower under the brow (eyeUp01 0.2, was 0.35), the upper lid lower over it (lidOpenUpDeg 27, was 34): the eye stood as a ball on the head's top line, where the sheet's is set under the brow, half lidded. The builder's numbers, by eye. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): the upper lid opens to 30 degrees (lidOpenUpDeg, was 27) and the lids' rim stands wider round the ball (lidWide 1.3, was 1.22): the sheet's eye is an open almond, about 0.6 as tall as wide, in a pale rim of lid; a try at heavier lids (15 and 17 degrees) read as a shut slit and is dropped."
   },
   "scutes": {
     "note": "The scutes of the back, in rows from the neck to the tail, and the crest of the tail: two rows that run into one. Each is a low keeled plate on the skin: a long ridge, nearly as high at its front as at its rear. They grow from the neck to the middle of the back and shrink to the hips (smallest01, growEase, shortest01), the outer rows stand lower (edgeTall01), each differs from its neighbour (differ01), and gaps01 of them are missing, so the rows stand broken; neckGap01 is the bare ring of skin behind the plates of the neck. mix: the four numbers of the share that says which, the same at every run; no dice are thrown.",
@@ -457,11 +457,11 @@
     "toeApart": 1.5,
     "drawnOutOver": 2,
     "fine": {
-      "most": 2.6,
+      "most": 6.5,
       "to01": 0.17,
       "over01": 0.16
     },
-    "fineNote": "fine: the sheet lies finer on the head than on the trunk (the lead's note of Dec 3, 2026, 9:32 PM MT: the head wore the back's large plates; T-F has small scales there). most: how many times finer, from the nose to to01 of the length; over over01 of the length behind that it eases back to 1. Along the animal u adds up the length, each stretch counted as many times as the sheet is finer there; round it v is multiplied by the same, so a scale stays as long as it is wide. Where it eases, the sheet is sheared a little on the sides of the neck, the more the further from the middle of the back; the script's count of drawn-out faces says how much."
+    "fineNote": "fine: the sheet lies finer on the head than on the trunk (the lead's note of Dec 3, 2026, 9:32 PM MT: the head wore the back's large plates; T-F has small scales there). most: how many times finer, from the nose to to01 of the length; over over01 of the length behind that it eases back to 1. Along the animal u adds up the length, each stretch counted as many times as the sheet is finer there; round it v is multiplied by the same, so a scale stays as long as it is wide. Where it eases, the sheet is sheared a little on the sides of the neck, the more the further from the middle of the back; the script's count of drawn-out faces says how much. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): most 6.5 (was 2.6): at 2.6 the head wore scales the size of bricks, where the sheet's head is dark hide with a fine pebbling; at 6.5 it reads as finely grained."
   },
   "render": {
     "note": "The working render of the shape: plain clay on a plain floor, one sun, unmarked. views: the places it is seen from, in the layout's frame with the animal's middle at 0 (the nose toward -z); 'side' is the sheet's own side, the head to the left. A view 'from' the sheet is the sheet's own side and frame, measured (sheet.json), for a look beside the sheet at one size. A view 'from' the meeting is where the walker meets the animal: views.alligator.test of the config and world/layout.json, with the water at its height as a plain dark plane. tiltDeg of the sheet view: raised from 4 to 10 after the render of 42bdbd9, by eye (STATED): the sheet shows the top of the back, so its eye stands higher than 4 degrees over the ground.",
@@ -615,8 +615,8 @@
       "ease": 0.6
     },
     "mouthWaveNote": "The line of the mouth waves, as the sheet has it: tall01 of the head height up and down, waves times between the nose and the hinge, begun shift of a wave on; it is the plain line at both ends (ease shapes how soon the wave is whole). The builder's starting numbers, by eye beside T-F. Take 28 (Dec 6, 2026, by the pair beside T-F): one wave where one and a half stood, begun half a wave on, 0.1 of the head's height tall (0.13 before), with the plain line held low for longer and risen higher at the hinge (mouthEase 2.6, mouthBack01 0.66; before 1.6, 0.62) and a thinner slit (gap01 0.004; before 0.007): the line runs low and even along the snout and sweeps up under the eye, as the sheet's does, where it ran straight and drooped toward the nose.",
-    "tipBack01": 0.011,
-    "tipBackNote": "The lower jaw ends this share of the length behind the snout's tip, under the upper jaw's overhang, as on the sheet. The builder's starting number, by eye beside T-F.",
+    "tipBack01": 0.005,
+    "tipBackNote": "The lower jaw ends this share of the length behind the snout's tip, under the upper jaw's overhang, as on the sheet. The builder's starting number, by eye beside T-F. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): 0.005 (was 0.011): the lower jaw lay too far back under the tip, which read as a beak; on the sheet it ends just behind the snout's tip.",
     "jowl": {
       "from01": 0.5,
       "to01": 1.22,
@@ -833,11 +833,18 @@
     "head": {
       "to01": 0.17,
       "over01": 0.22,
-      "darkFrom01": 0.58,
-      "darkTo01": 1.0,
-      "paleTo01": 0.66,
+      "darkFrom01": 0.45,
+      "darkTo01": 0.72,
+      "paleTo01": 0.52,
       "paleLift01": 1.4
     },
-    "headNote": "The head (the sheet, T-F: the skull's top and the snout's top are near black, the sides of both jaws pale down from there, palest under the jaw): before to01 of the length the tone's heights are these, and they ease back to the trunk's over over01 of the length behind it. paleLift01, where given, is the head's own rise of the pale. STATED, read off the sheet by eye: starting numbers."
+    "lip": {
+      "halfTall01": 0.09,
+      "tone": 1.4,
+      "tint01": 1.0,
+      "fadeFrom01": 0.85
+    },
+    "lipNote": "Take 29 (Dec 6, 2026, by the pair beside T-F): the sheet has a pale, tan, stippled band along both lips, between the near black of the upper jaw and the tan of the lower. lip: on the line of the mouth the tone is `tone` and the tint tint01, eased to the hide's own over halfTall01 of the head's height above and below the line; from fadeFrom01 of the way from the nose to the hinge on it fades, and is none at the hinge. It lies in the tone and the tint of the points alone: no point moves by it. The builder's starting numbers, by eye.",
+    "headNote": "The head (the sheet, T-F: the skull's top and the snout's top are near black, the sides of both jaws pale down from there, palest under the jaw): before to01 of the length the tone's heights are these, and they ease back to the trunk's over over01 of the length behind it. paleLift01, where given, is the head's own rise of the pale. STATED, read off the sheet by eye: starting numbers. Take 29 (Dec 6, 2026, by the pair beside T-F with the working render at the sheet's full size): darkFrom01 0.45, darkTo01 0.72 and paleTo01 0.52 (were 0.58, 1.0 and 0.66): the side of the upper jaw read brown and pale; on the sheet it is near black down to the pale band along the lip (hide.lip), and the lower jaw is tan."
   }
 }
