@@ -29,8 +29,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: the looks given to Brandon unopened: the lead opens each and names its faults, newest first.
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
-- Open step: asked of Brandon: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
-- Open step: the second laying of batch 47 (`e21f2bac`): green by the tools (STATED); onto `main` as one merge after the lead's addendum 016 on the disc in `world/layout.json` (hands' `4ee5049ab`, note n2620) and the lead's check.
+- Open step: asked of Brandon (status of 6:30 PM MT): may the superseded working pictures leave this chat's attached files? Earlier, unanswered: may the planning days' folders (about 3.7 GB) leave the lead's machine? One status an hour?
+- Open step: batch 49 (`54318f81`), green by the tools (STATED), holds batch 48: onto `main` as one merge after the lead's addendum 016 on the disc in `world/layout.json` (hands' `4ee5049ab`, note n2620) and the lead's check.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -770,6 +770,7 @@ none
 - Dec 5, 2026, 9:24 AM MT: The look's asks 1 and 3 (the lead's decision, in note n3010): yes, each as a key whose default leaves every other view unmoved, proved by a test. `scenes_far_builder` builds on the look's `abe3e497`.
 - Dec 5, 2026, 9:24 AM MT: The lead checks and merges batch 42 (`c1f8ed36`), not batches 40 and 41 alone: it holds both, and the tools' five lines are green on it (STATED, 8:53 AM MT).
 - Dec 5, 2026, 9:24 AM MT: The disk: Brandon is asked whether the planning days' folders (about 3.7 GB) may leave the lead's machine; until his word none is touched (addendum 004, rule 10). Until then the heavy test builds of a batch's check go to the machine's memory disk.
+- Dec 5, 2026, 6:27 PM MT: Builders return at each limit on a never-merged `-report` branch (`report.md`, three pictures at most) and mail only when wholly blocked; the tools read those reports for batches (note n3045). A mail costs the lead most of its working memory.
 
 ## Calls by the manager
 
@@ -966,17 +967,17 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5 | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/tools` | Batch 50 on batch 49 | batch 49 `54318f81` green 5:57 PM MT, holds batch 48 (STATED) |
+| `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5, rolling | `agent/tools` | Batch 50 on batch 49 | batch 49 `54318f81` green 5:57 PM MT, holds batch 48 (STATED) |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 7:25 PM MT, Dec 5 | `agent/scenes-near` | Note n3046: ten small tries at its machine; then n3045 | BLOCKED: machine silent since 6:27 PM MT (STATED); bake `c163ff55`, log run `1369cc91` |
+| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
+| `hands_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hands` | Note n3043: idol beside its picture; hooks' iron sheet and J crook; reading test under load | `fd5f9e85` in the second laying; `deb4a77d` for batch 48 |
 | `creatures_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/creatures` | Note n3043: rear pose in scratch; scratch camera at the alligator's head; then spider | `1cc681d3` in the second laying; tip `5aac379d`; pushes nothing that moves the take |
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | 6:55 PM MT, Dec 5 | `agent/perform` | Note n3043: at the gate he steps back empty-handed, sees the door whole | `280fa6c7` in the second laying; `ef54130d` for batch 48; `a7dcaba9` green (STATED); tip `464339fb` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:55 PM MT, Dec 5 | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 6:55 PM MT, Dec 5 | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/look` | Note n3043: place and target of `crossing.walker`; log run's shaft, dust, mist | `87245db1` for batch 48 |
+| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | 6:55 PM MT, Dec 5, rolling | `agent/hero` | Note n3043: one scratch bake: disc and rods against the layout's box | `cdbac6cc` in the second laying; `74399ac5` for batch 48; tip `1654cfa9` |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2409,6 +2410,14 @@ none
 - Dec 5, 2026, 5:20 PM MT: `scenes_near_builder`, 5:11 PM MT, limit mail: head `d172cda2` green but one red, green alone; head now `47c9e8ba`; three asks owed (STATED).
 - Dec 5, 2026, 6:07 PM MT: compaction, the three-hundred-and-twenty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: two look-up cells (a mail copied, a fetch), a context block; side UNKNOWN.
 - Dec 5, 2026, 6:08 PM MT: `tools_builder`, 5:57 PM MT: batch 49 green, merge `54318f81`, holds batch 48; kept take 39,238 ticks; hook value 0.15; batch 50 laid (STATED).
+- Dec 5, 2026, 6:14 PM MT: compaction, the three-hundred-and-twenty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: three look-up cells for addendum 016, a context block; side UNKNOWN.
+- Dec 5, 2026, 6:27 PM MT: Fault of order, cycle 328: reading and line came before Part A; note n3045 and the status went out with Part A unread. Nothing paid, published or opened.
+- Dec 5, 2026, 6:27 PM MT: Note n3045, 6:26 PM MT, to the ten builders: limits roll every 120 minutes from 6:55 PM; returns on report branches, no limit mails; asks by own recommendation.
+- Dec 5, 2026, 6:53 PM MT: compaction, the three-hundred-and-twenty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a look-up, log lines, commit, push, the 6:30 PM status, a mail; side UNKNOWN.
+- Dec 5, 2026, 7:03 PM MT: compaction, the three-hundred-and-thirtieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, Waits read, git heads, a context block; side UNKNOWN.
+- Dec 5, 2026, 7:09 PM MT: Faults of order: the 6:30 PM status went with Part A and the reading unread; in cycle 330 line and note n3046 preceded Part A. Nothing paid or published.
+- Dec 5, 2026, 7:09 PM MT: `scenes_near_builder`, 6:49 PM MT: BLOCKED, its machine silent since 6:27 PM (STATED); on git `ececbd23`, log run `1369cc91`, bake `c163ff55` (MEASURED). Note n3046, 7:05 PM: ten tries, limit 7:25 PM.
+- Dec 5, 2026, 7:12 PM MT: compaction, the three-hundred-and-thirty-first. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one cell, the bookkeeping of 7:09 PM, then a bare context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
