@@ -236,8 +236,8 @@
     "sha256": "6afe0cd90f4c570b6dca356c56e3a22db9bbc11a2a41b0802be16cd4de32268a"
    },
    "idol": {
-    "bytes": 739312,
-    "sha256": "a6a6b581068d472c4bbe9d54227dd9c434244f819eae974de23226702846abcd"
+    "bytes": 775252,
+    "sha256": "1740ca0dc026c5a7334ee2a7e53fb0711e56264fd01fd0f43bd88a88ea597ece"
    }
   },
   "sheets": {
@@ -278,17 +278,17 @@
     "sha256": "a717e3f137cd80665fb4b8b0954579dd27a2854b70baa4f7c01f16a40995b12a"
    },
    "idol-stone-mottled-green.colour.png": {
-    "bytes": 1062295,
-    "sha256": "7c4863f53939524c7c256babee0861fc8ea532ed60edb52e0cbf617b487e92a8"
+    "bytes": 948319,
+    "sha256": "cefbe0a003f8cbcf01e18c25eda2bd16ed465f89147379a6067227b581066f66"
    },
    "idol-stone-mottled-green.height.png": {
-    "bytes": 545515,
-    "sha256": "f7a0a4c42f2091b2a89eedc7b0ebc3b6c42b4a848e1b96dcbfbf264dba597aae"
+    "bytes": 425858,
+    "sha256": "143c39f7a385f55a3ecc6bf14897f04182b7cf1899854bc347bc8c4a994a19e0"
    }
   },
   "table": {
-   "bytes": 8506,
-   "sha256": "8cb8ac3d89b97200e1fd4a71db8b13c949e1c961fdfb6a55ab25681a0ff97bf6",
+   "bytes": 8504,
+   "sha256": "06e589dd91a10e6e4d4e41d05162d9ecd5c3a1665c124c458e74e8e2e3612ff7",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -504,9 +504,9 @@
    "idol": {
     "triangles": 15920,
     "boxM": [
-     0.2204,
-     0.2209,
-     0.2847
+     0.2047,
+     0.2263,
+     0.2948
     ],
     "materials": [
      "idol-stone-mottled-green"
@@ -518,25 +518,25 @@
       0.3
      ],
      "leastM": [
-      -0.110198,
-      -0.12765,
+      -0.102339,
+      -0.1305,
       -0.147
      ],
      "mostM": [
-      0.110198,
-      0.0933,
-      0.137685
+      0.102339,
+      0.09576,
+      0.14775
      ],
      "ears": 2,
      "rings": 4,
      "limbs": 10
     },
-    "bytes": 739312
+    "bytes": 775252
    }
   },
   "more": {
    "branch": "agent/hands-bake",
-   "commit": "cd047da9",
+   "commit": "b2325eeb",
    "things": [
     "beltHook",
     "postHook",
