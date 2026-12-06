@@ -31,7 +31,7 @@ OPEN, HOLLOW, SIDES, unit, cross, frame = (W[k] for k in ('OPEN', 'HOLLOW', 'SID
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def bell(x, s): return math.exp(-(x / s) ** 2)
 
-def taper(sh, pts, radii, sides, mask=OPEN):
+def taper(sh, pts, radii, sides, mask=OPEN, tone=None):
     """A round strand through `pts` whose radius changes along it, open at its ends."""
     rings, d = [], (0.0, 0.0, 1.0)
     for i, p in enumerate(pts):
@@ -39,9 +39,13 @@ def taper(sh, pts, radii, sides, mask=OPEN):
         if sum(c * c for c in step) > 1e-12: d = unit(step)   # where two points fall together (a strand held at its box's end) the strand keeps its way
         u, w = frame(d); base = len(sh.v); r = radii[i]
         sh.add([tuple(p[a] + r * (math.cos(2 * math.pi * k / sides) * u[a] + math.sin(2 * math.pi * k / sides) * w[a]) for a in range(3)) for k in range(sides)], [],
-               [(2 * math.pi * r * k / sides, float(i)) for k in range(sides)], [mask] * sides); rings.append(base)
+               [(2 * math.pi * r * k / sides, float(i)) for k in range(sides)], [mask] * sides, None if tone is None else [tone] * sides); rings.append(base)   # `tone`: the maker's tone of the whole strand (`_TONE`), where one is given
     for i in range(len(rings) - 1):
         for k in range(sides): k1 = (k + 1) % sides; sh.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
+
+def strand_tone(K, c):
+    """Take 29 (S09): a hanging root's own tone, one number for the whole strand, out of the range `tone` of its row by the row's seed and the strand's number alone (no draw of the strand's shape is used for it, so that no strand moves). None where the row names no `tone`."""
+    return __import__('random').Random(K['seed'] * 7919 + c).uniform(*K['tone']) if K.get('tone') else None
 
 def outline(u, v, P):
     """How far inside a head's outline a point of its box's face lies: 1 at its middle, 0 at its edge and beyond. The jaw narrows toward the chin."""
@@ -132,7 +136,7 @@ def things():
                 f = i / m; r = r0 + (K['tipM'] - r0) * f; q = [0.0, 0.0, 0.0]
                 q[1] = hi[1] - K['topM'] - ln * f; q[al] = clamp(a0 + sw * f * math.sin(ph + kk * ln * f), lo[al] + r, hi[al] - r); q[ax] = face + sgn * (r * K['lift01'] + K['standM'] * 0.5 * (1.0 + math.sin(ph * 1.3 + 7.0 * f)))
                 pts.append(tuple(q)); radii.append(r)
-            taper(sh, pts, radii, n); made += 1
+            taper(sh, pts, radii, n, tone=strand_tone(K, c)); made += 1
         facts.setdefault('hangs', []).append({'on': K['on'], 'strands': made})
 
     for K in T.get('drops', ()):   # take 22 (S09): roots hang through the hole in the roof, free in the room. Dressing built into the file of the roof slab beside the hole; none hangs lower than a wall head may stand out (over the walker)
@@ -146,7 +150,7 @@ def things():
                 f = i / m; r = r0 + (K['tipM'] - r0) * f; y = vhi[1] - ln * f; x = x0 + sw * f * math.sin(p1 + k1 * ln * f); z = z0 + sw * f * math.sin(p2 + k2 * ln * f)
                 if y > vlo[1]: x = clamp(x, vlo[0] + r, vhi[0] - r); z = clamp(z, vlo[2] + r, vhi[2] - r)   # in the roof's thickness it keeps inside the hole
                 pts.append((x, max(low, y), z)); radii.append(r)
-            taper(sh, pts, radii, n); made += 1
+            taper(sh, pts, radii, n, tone=strand_tone(K, c)); made += 1
         facts.setdefault('drops', []).append({'from': K['from'], 'strands': made})
 
     for K in T.get('rings', ()):   # the pull rings: each a round ring of the layout's width and thickness, hanging upright, its flat toward the way it is pulled
