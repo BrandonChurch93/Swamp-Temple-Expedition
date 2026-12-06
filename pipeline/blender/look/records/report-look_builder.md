@@ -4,6 +4,12 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 7:45:22 PM MT, Dec 5, 2026 (the clock): the torrents: the far builder's take 10 with flow coordinates; the drawer's change in hand
+
+- The far builder answered at 7:38 PM MT: take 10 of the torrents (`agent/scenes-far-take9` `f3d417a0`, for no batch) carries on every point of `torrent-water` the attribute `_FLOW`: two numbers in metres, across the fall and down the fall from the lip along its own arc (STATED by it: all 46,951 points; the second number 0 to 3.79).
+- In hand, written beside the running four and NOT on this commit (never compiled, no test run on it yet): a way `flow` of the grain in `src/world/surfaces.ts` (`FLOW_ATTRIBUTE`, `flowGrainPlace`, the switch `LOOK_FLOW`: the grain's place is the flow's two numbers over the row's width and length, with no place of the world in it), one type in `src/world/outside.ts`, one new case in `tests/world/index.test.ts`. It goes on the branch once it compiles and its case is green and fails on broken copies; then a trial at `escape.test` beside S13 in my scratch with take 10.
+- The four run alone on `1c57ded2` since 7:30 PM MT; nothing runs beside them.
+
 ## Written at 7:30:07 PM MT, Dec 5, 2026 (the clock): the round of the note n3045, second part: the causeway's far heads beside S04; the torrents with the far builder's take 9
 
 - The causeway's far end (view `causeway.test` beside `S04`; the hero builder's measure of 6:23 PM MT: the two far standing heads near black where S04 has them in lit haze). FOUND: the cameras of S03 and S04 both stand in the area "2a", so `fog.byArea` has one row for both views and a row for the causeway's own area would not move `causeway.test`: light by place, not air.
