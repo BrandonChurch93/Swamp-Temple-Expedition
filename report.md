@@ -1,6 +1,6 @@
 # walk_builder: report
 
-Time: 11:26 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
+Time: 11:27 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
 
 Head: `agent/walk-rooms` at `cf920d59` (holds `main` `df66cb62`; side room take 25, flooded take 21). Bake branch `agent/walk-rooms-bake` at `3875d33c` (it imports `bpy`; it goes nowhere).
 
@@ -19,7 +19,8 @@ Done since the report of 8:54 PM MT, worst first beside S09, S10 and S11 (n3044,
 4. Flooded take 21 (`300278cb`; it holds take 20's changes): the right wall's two heads narrower and turned farther toward the judged view, the near one shorter in its box on a neck; the hanging roots longer and in the look's `hanging-root-curtain` in the place of the pale root bark. The room's test is green.
 5. Side room take 25 (`43992f2b`): the stone close jointed and sharper edged with a fine grain in the full set; the lantern with a frame (two side tubes and a fallen handle); the hat in the look's khaki cloth; his sleeves and trouser legs limp, flatter where they lie, the folds calmer.
 6. The page's stills of both on `2f4e91e2` (film tier; `flooded.test` 641.43 s, `sideroom.test` 392.20 s), each beside its picture, one gap line each in the rooms' `RECIPE.md` (`cf920d59`).
-7. Written on the bake branch while the four runs, NOT YET BAKED, in no file of `agent/walk-rooms` (`43894003` to `3875d33c`): flooded take 22 (the right wall's near head broader and rounder on a shorter, thicker neck, its features cut deeper; the far head rounder; the pitted head's pits larger; tufts of water weed on the pool's floor round the two fallen heads, inside their boxes; roots hanging free through the roof's hole at the back left, as S09 has them) and side room take 26 (his sleeves and trouser legs wider and limper).
+7. The four of `cf920d59` and the two files run alone after it (above).
+8. Written on the bake branch while the four ran, baked since 11:21 PM MT and under tuning in working looks, in no file of `agent/walk-rooms` (`43894003` to `3875d33c`): flooded take 22 (the right wall's near head broader and rounder on a shorter, thicker neck, its features cut deeper; the far head rounder; the pitted head's pits larger; tufts of water weed on the pool's floor round the two fallen heads, inside their boxes; roots hanging free through the roof's hole at the back left, as S09 has them) and side room take 26 (his sleeves and trouser legs wider and limper).
 - Two lines that read against each other, both named: my recipe's take 11 (`the hat in the look's dark leather`, my own choice then) and the look's note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). I took the look's line: the look owns the surfaces, and S11's hat is of his jacket's cloth.
 - My slips: (a) a compiled file (`__pycache__`) on the bake branch in `94b0db8e`, taken out in `12d92987`; (b) a word the build does not use (the second of the three that the rule on words names; I wrote it for a limb that lies along the ground) in one line of the side room's recipe at `43992f2b` and in three notes of the bake: reworded in `2f4e91e2` and bake `277c97fe`, no number changed.
 
@@ -30,7 +31,7 @@ Worst now, by name (beside S09, S10, S11, unmarked):
 4. S10, the toppled head: from S10's own place it lies low at the frame's left edge under a tangle of thick roots, its face not to be read; the pool's ring head stands at the right with its face under the frame's lower edge. No frame of the page: `views["flooded.under"]` is no key of the config in my tree.
 
 What comes next:
-- The four of `cf920d59` to its end; if green, it is the head I offer in the next report.
+- A four on the next head (flooded take 22, side room take 26), alone; if it is green, that head is offered.
 - Flooded take 22 and side room take 26 (point 7 above): baked, held beside S09, S10 and S11 in working looks, tuned, handed in, then the page's stills.
 - A step of my own that can be taken back, named here before I take it (n3045 point 2): the roots through the roof's hole hang out of their slab's box (`Roof slabs, back left edge`), all of them above the walker's height. Handing them in needs a second entry in `units.flooded.build.leavesM` of `config/showcase.json`, my room's `build` key, as measured; the first entry was the lead's ruling for the near head (n2750 ruling 2, n2930 point 3). No solid, no way and no tick changes; `world/layout.json` is not edited. If the room's test does not pass cleanly with it, the roots stay out.
 - The toppled head from S10's own place: fewer and thinner roots over the face.
