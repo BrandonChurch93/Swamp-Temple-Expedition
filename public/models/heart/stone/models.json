@@ -211,9 +211,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 9264,
-   "bytes": 1613552,
-   "sha256": "98dc14d1ee15b8fa096190412b3b2010eb7767e6f720fd936fc646f4d483f015"
+   "triangles": 9744,
+   "bytes": 1697068,
+   "sha256": "4e67a284d60b0e0bf37de9ba644843ab073047f99934f72fc94d6c655735ed5a"
   },
   {
    "part": "heart.fluted-pier-near-left",
@@ -1317,7 +1317,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 398824,
+ "triangles": 399304,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1334,8 +1334,8 @@
    ],
    "max": [
     3.7822,
-    -0.479,
-    -42.568
+    -0.4299,
+    -42.3639
    ]
   },
   {
@@ -1449,8 +1449,8 @@
    "feet": []
   },
   "ferns": {
-   "ferns": 24,
-   "fronds": 229,
+   "ferns": 25,
+   "fronds": 241,
    "notMade": 2,
    "feet": [
     [
@@ -1548,6 +1548,10 @@
     [
      1.178,
      -43.481
+    ],
+    [
+     -1.042,
+     -42.8
     ]
    ]
   },
