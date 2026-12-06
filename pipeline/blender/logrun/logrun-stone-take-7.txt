@@ -80,3 +80,19 @@ box of the roots in the laid table reaches 0.085 m out of the wall's face, knots
 agent/scenes-near-logrun as dae46040 (pushed 10:49 PM MT). Seen beside the approved picture, unmarked: a band of
 roots at the left edge and a branch at the bottom left, both where the picture has them; worst fault, the roots
 read much as one flat strip.
+
+Take 11, written Dec 5, 2026, between 10:53 and 10:56 PM MT beside a four, NOT RUN when these lines were written
+(commit 683a6051 of this branch). Two mends of what take 10's frame shows beside the approved picture. One: the
+climbing roots. Four roots of 0.039 to 0.076 m were 0.23 m of root side by side in a gap of 0.3 m: a strip. They
+are 0.018 to 0.052 m thick now (stone-shapes.json, wallRoots.radiusM), so that about half the gap shows the wall
+between them, knotted from 0.016 m of radius on, and lifted less off the wall (liftM 0.02). Two: the bracket
+fungi. The picture has them down its walls, at knee, hip and shoulder height; takes 7 to 10 keep every shelf over
+the walker's eyes and over the logs, in a row under the roof. stone.py, build_low_fungi; stone-shapes.json,
+wallFungi.low: four low shelves a wall, 0.14 to 0.25 m across, 0.3 to 1.6 m over the floor, a part of their own a
+wall ("Low bracket fungi on: <wall>"). They stand only along the lengths of a wall that no swinging log passes
+at any height (the gaps between the logs and the wall beyond the last, 0.05 m clear of each; read from the
+layout's moving solids), the nearest to the path's first point first; not in the gap the climbing roots stand in,
+not on a pier, not on a carved ring; and no rim stands further out of the wall than half the walker's body is
+wide less 0.05 m (walk.bodyWidthM, the config's), which the script checks on every point it makes and stops at.
+The shelves over his eyes do not move by a byte: the low ones draw from a seed of their own. Dressing: no solid of
+the layout moves and none is added, nothing carries a state, nothing is cut. STATED until the run.
