@@ -1,8 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:33 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:43 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
+
+## 5:43 PM MT, Dec 5: slip 123; in scratch, a narrower stand with longer legs (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. Nothing of what follows is on this branch; it lies in scratch and on the bake tree, uncommitted (the lead's note n3044).
+
+Slip 123, logged in STATE: after a cut of my memory at about 5:33 PM MT I went on before the reread. Before it I laid the numbers of trial 9 into the bake tree's config (uncommitted) and started its bake, started the rig's trial in the scratch tree, wrote two lines of STATE, wrote and pushed entry 77 (text alone), and waited once. No mail, no picture opened, nothing pushed that moves the take. The reread was done at 5:34 PM MT. Slips 122 and 123 are said in my mail at the limit.
+
+Trial 9, MEASURED in scratch: `legSpanM` 2.6 (the lower bound of the lead's note n2260), `upperLegM` 1.1, `lowerLegM` 1.2, on the stepped-down pose with trial 7's body (10,001,828 bytes before packing).
+- The rig's file `tests/creatures/spider.test.ts`: 30 of 31 passed. The one red is the rig's own check that every leg reaches its foot: 203 lines, each a foot missed by 13.8 mm, 178 of them the fore pair while the animal hangs in the webs, 18 in the drop, 7 in the fall. The cause, by the numbers: a foot that stands nearer to its hip than the two bones differ in length (0.1 m here) cannot be reached. So such numbers are not offered; a trial that is to be green keeps the two bones within 0.05 m of each other, as the config's numbers do.
+- SEEN in the pair beside S08 (the fight, tick 512, film tier, the scratch camera set back; not mailed yet): the raised legs stand higher and the stand is narrower than in trial 8, the knees a little higher. Still far from S08: the body is about 1.7 times too wide against S08's and sits low, and the legs are thick and short where S08's are thin and long.
+
+Next in scratch, trial 10: a narrower fore body and hind body and thinner legs in the bake's own shares, with `legSpanM` 2.6 and bones of 1.15 and 1.2, and a higher lift of the rear.
 
 ## 5:33 PM MT, Dec 5: in scratch, a trial of longer legs on the stepped-down pose with trial 7's body (the four have not run on this commit)
 
