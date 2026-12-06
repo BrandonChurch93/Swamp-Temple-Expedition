@@ -32,21 +32,21 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
 | Side passage roof | `side-passage-roof.glb` | 774 |
 | Cell floor | `cell-floor.glb` | 1,170 |
-| Cell back wall | `cell-back-wall.glb` | 4,268 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 4,390 |
+| Cell back wall | `cell-back-wall.glb` | 4,588 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 5,010 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,023 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
 | Cell roof, main | `cell-roof-main.glb` | 796 |
 | Cell roof, edge | `cell-roof-edge.glb` | 220 |
-| Raised slab | `raised-slab.glb` | 422 |
+| Raised slab | `raised-slab.glb` | 1,286 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
-| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 21,848 |
+| Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 22,812 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 22's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 23's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -63,6 +63,8 @@ Take 13 (Dec 5, 2026, 12:22 PM MT; the lead's note n3030, A and point 4; the sti
 Take 15 (Dec 5, 2026, 1:46 PM MT; the lead's note n3040, the skeleton first; the still drawn on `998a8ea0`, film tier, 400.27 s to draw, sha256 `5b840cd9...`; `looks/take15-frame-of-the-page-film-sideroom-test-on-998a8ea0.webp`, at half its size), beside S11, by eye, unmarked, the three largest in one line: (1) the stone and the light, as before: smooth pale blocks in an even light where S11 has rough mossed stone, dark, with one warm shaft (the surfaces and the light are the look's); (2) the skeleton has a jacket now, a body with dark open fronts and ribs, but he is still a doll: the skull shows no sockets and no teeth from here, the legs are two thick straight pipes where S11 has one knee up and the shin bones bare, the jacket's fronts, collar and pockets are too slight to read at this size, and there is no web over him; (3) he sits small and high at the left where S11 has him large in the middle of the frame, and the bedroll, the hat (brown; S11's is olive) and the lantern lie apart where S11 gathers them at his side. Nothing here is called approved or finished.
 
 Take 16 (Dec 5, 2026, 2:43 PM MT; the lead's note n3040; `looks/take16-a-working-look-in-the-modelling-program.webp`: a working look in the modelling program, never a frame of the page; no still of the page is drawn of this take yet), beside S11, by eye, unmarked, the three largest in one line: (1) as in take 15, the stone and the light, which are the look's; (2) the skeleton sits as S11's now, one knee up and the shin bones bare, but near to he is a padded doll: the skull has no sockets and no teeth cut into it, the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it, the hands are four straight pins, and the jacket has no rag, no fold at the elbow and no button; (3) he sits small and high at the left of the judged view where S11 has him large in the middle, and no web lies over him. Nothing here is called approved or finished.
+
+Take 23 (Dec 5, 2026, 8:58 PM MT; takes 22 and 23; the still drawn on `3602c5d6`, view `sideroom.test`, film tier, 385.55 s, sha256 `d8336ceb...`; `looks/take23-frame-of-the-page-film-sideroom-test-on-3602c5d6.webp`), beside S11, by eye, unmarked, the three largest in one line: (1) as before: he is small, high and far at the left of the frame between two huge dark jambs, where S11 looks at him from near across the floor, large in the middle, the journal broad before him (his place and the camera are the layout's); (2) the back wall's blocks are pale puffed pillows with broad dark joints in a hard light, where S11's are flat rough faces, close jointed, dark, wet and mossed (the light and the colour are the look's; the pillow shape is mine); the fungi now read as a cluster of shelves, as S11's do; (3) the lantern is a plain orange drum where S11's is a storm lantern with its glass and wire, lying on its side; his sleeves and trouser legs are smooth pale cloth with no crease, and the hat and the cans are bright orange where S11's are dark felt and rust (colour is the look's). Nothing here is called approved or finished; the rows read stand-in.
 
 Take 21 (Dec 5, 2026, 7:42 PM MT; takes 20 and 21; the still drawn on `7e77efa6`, view `sideroom.test`, film tier, 380.86 s, sha256 `4292ae62...`; `looks/take21-frame-of-the-page-film-sideroom-test-on-7e77efa6.webp`), beside S11, by eye, unmarked, the three largest in one line: (1) as in take 19: he is small, high and far at the left of the frame between two huge dark jambs, where S11 looks at him from near across the floor, large in the middle (his place and the camera are the layout's); (2) the wall behind him is now worn and uneven at its joints, but it stands as pale clean pillows of stone in a hard light, where S11's blocks are dark, wet and mossed (stone and light are the look's), and the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets; (3) his jacket is a pale tight suit that does not hang open over his lap, the rags at his cuffs and the bones of his neck do not show at this size, and the hat, the lantern and the cans are bright orange where S11's are dark felt and rust. Nothing here is called approved or finished; the rows read stand-in.
 
@@ -324,3 +326,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The bedroll (`things.bedroll`, see `take22Note`): deeper and shorter wrinkles and a third fold. Numbers only.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 52,845 triangles and 2,888,376 bytes, the smaller set 28,120 triangles and 1,728,668 bytes.
+
+## Take 23 (Dec 5, 2026, 8:38 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `24385dc8`; the same command as take 1.
+- The webs: five rings, some of their spans torn out (`torn01`), the rings sagging and wobbling (`ringSagM`, `wobble01`), threads hanging from the spokes (`drips`).
+- The hat (`slouch`): the crown oval, pinched and creased along its top, the brim lifted in two waves and curled up at its sides; it stays inside its turned outline.
+- The back wall's fungi: seven shelves, each set to one side of the one under it. Numbers only.
+- The cans: `ribs` rings pressed into the walls of the tins and of the fallen can; the smaller set keeps the plain wall.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 6 files new, 19 the same bytes (MEASURED). 25 files. The full set 57,341 triangles and 3,270,440 bytes, the smaller set 28,200 triangles and 1,734,072 bytes.

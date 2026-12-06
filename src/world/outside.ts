@@ -1095,7 +1095,7 @@ export class OutsideLook implements DrawableScene {
   dressModel(object: THREE.Object3D, sheets: { dress(material: THREE.MeshStandardMaterial): void } | null = null): void {
     const made = new Map<string, THREE.MeshStandardMaterial>();
     // The grain runs along the maker's own direction where the file has one, else along a mesh's tangents; a mesh that has neither takes it upward.
-    const dressed = (own: THREE.Material, grain: 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean, thin: boolean, coat: boolean): THREE.MeshStandardMaterial => {
+    const dressed = (own: THREE.Material, grain: 'flow' | 'along' | 'tangent' | 'up', masks: boolean, moves: boolean, tone: boolean, field: boolean, tint: boolean, thin: boolean, coat: boolean): THREE.MeshStandardMaterial => {
       const key = `${own.uuid} ${grain} ${masks} ${moves} ${tone} ${field} ${tint} ${thin} ${coat}`;
       let have = made.get(key);
       if (!have) {

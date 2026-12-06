@@ -65,8 +65,8 @@ export function writeGlb(glb: Glb): Uint8Array {
 }
 
 const WIDTH: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-const FLOAT = 5126;
-const USHORT = 5123;
+export const FLOAT = 5126;
+export const USHORT = 5123;
 const UBYTE = 5121;
 const UINT = 5125;
 
@@ -1160,6 +1160,64 @@ export function mossOf(bytes: Uint8Array, stone: string, faceDeg: number): { fac
   return { face: faceArea > 0 ? faceMoss / faceArea : NaN, whole: wholeArea > 0 ? wholeMoss / wholeArea : NaN, faceTriangles };
 }
 
+/** The means, by area, of a stone floor's or wall's point colour on two kinds of its triangles: `top`, and `upright`. */
+export interface StoneFaces { top: { moss: number; wet: number; open: number; area: number }; upright: { moss: number; wet: number; open: number; area: number } }
+
+/**
+ * A stone floor's or wall's point colour (red is moss, green is wet, blue is how open a point lies), as means by
+ * area over the triangles whose own flat side looks within `leanDeg` degrees of straight up (the file's +y: its
+ * top, a tread) and over those that stand within `leanDeg` degrees of upright (a riser, a wall's face). A
+ * triangle's value is the mean of its three corners'. NaN where the stone has no such triangle.
+ */
+export function stoneFaces(bytes: Uint8Array, stone: string, leanDeg: number): StoneFaces {
+  const glb = readGlb(bytes);
+  const [up, flat] = [Math.cos((leanDeg * Math.PI) / 180), Math.sin((leanDeg * Math.PI) / 180)];
+  const sums = { top: [0, 0, 0, 0], upright: [0, 0, 0, 0] };
+  for (const mesh of glb.json.meshes ?? []) {
+    for (const prim of mesh.primitives) {
+      if (glb.json.materials?.[prim.material ?? -1]?.name !== stone) continue;
+      if (prim.attributes.COLOR_0 === undefined) throw new Error(`the stone of the .glb has no COLOR_0.`);
+      const points = rowsOf(glb, prim.attributes.POSITION);
+      const colours = rowsOf(glb, prim.attributes.COLOR_0);
+      const corners = prim.indices === undefined ? points.map((_, i) => i) : cornersOf(glb, prim.indices);
+      for (let i = 0; i + 2 < corners.length; i += 3) {
+        const [a, b, c] = [points[corners[i]], points[corners[i + 1]], points[corners[i + 2]]];
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const twice = Math.hypot(n[0], n[1], n[2]);
+        if (!(twice > 0)) continue;
+        const lean = n[1] / twice;
+        const into = lean > up ? sums.top : Math.abs(lean) < flat ? sums.upright : null;
+        if (!into) continue;
+        into[3] += twice;
+        for (const k of [0, 1, 2]) into[k] += (twice * (colours[corners[i]][k] + colours[corners[i + 1]][k] + colours[corners[i + 2]][k])) / 3;
+      }
+    }
+  }
+  const of = (t: number[]): StoneFaces['top'] => ({ moss: t[3] > 0 ? t[0] / t[3] : NaN, wet: t[3] > 0 ? t[1] / t[3] : NaN, open: t[3] > 0 ? t[2] / t[3] : NaN, area: t[3] / 2 });
+  return { top: of(sums.top), upright: of(sums.upright) };
+}
+
+/**
+ * What is wrong with a stone floor's or wall's point colour beside `S04` (the lead's notes n3040, point 3, and
+ * n3045, point 1, Dec 5, 2026: the steps were the worst of this part, their treads green and their risers as
+ * light as their treads). Nothing where its upright faces lie less open than `uprightOpenMost` (a riser or a
+ * wall's face sees half the sky: the bake darkens the blue there by the data file's `stoneUprightShade`), and,
+ * where the walker treads on it, the moss of its top stays at `treadMossMost` or under (feet and water keep a
+ * tread bare; the moss keeps to joints and edges).
+ */
+export function stoneFaceFaults(faces: StoneFaces, walked: boolean, uprightOpenMost: number, treadMossMost: number): string[] {
+  const faults: string[] = [];
+  if (!(faces.upright.area > 0) || !Number.isFinite(faces.upright.open)) faults.push('the stone has no upright triangle: the shade of its upright faces cannot be measured.');
+  else if (!(faces.upright.open < uprightOpenMost)) faults.push(`the upright faces lie open ${faces.upright.open.toFixed(3)} by area: a face that sees half the sky stays under ${uprightOpenMost.toFixed(3)}.`);
+  if (walked) {
+    if (!(faces.top.area > 0) || !Number.isFinite(faces.top.moss)) faults.push('the stone has no triangle that looks up: the moss of its top cannot be measured.');
+    else if (faces.top.moss > treadMossMost) faults.push(`the top carries moss ${faces.top.moss.toFixed(3)} by area: where the walker treads it stays at ${treadMossMost} or under.`);
+  }
+  return faults;
+}
+
 /**
  * What is wrong with the moss on a fallen head's face (the lead's note n2930 of Dec 5, 2026, point 3: the faces
  * stay pale; the moss on each face stands about where take 8 had it). Nothing where the face's moss lies inside
@@ -1405,6 +1463,28 @@ export interface BlockWords {
 }
 const PLINTH_WORDS: BlockWords = { table: 'plinths', one: 'plinth', due: 'bears a head in the layout', notDue: 'bears no head in the layout', box: (r) => r.plinth };
 const STONE_WORDS: BlockWords = { table: 'stone floors and walls', one: 'stone floor or wall', due: 'is a stone floor or wall of the layout', notDue: 'is no stone floor or wall of the layout', box: (r) => r.stone };
+
+/**
+ * The numbers a kind of stone floor or wall has of its own (head.json, `stoneOwnEach`): one entry for each kind
+ * the config counts, in the config's order, and an entry names only numbers the data file has, each of the
+ * common number's own make (a number for a number, a list for a list). Returns what is wrong; nothing where the
+ * data file names no such numbers.
+ */
+export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: readonly string[]): string[] {
+  const own = numbers.stoneOwnEach?.v;
+  if (own === undefined) return [];
+  if (!Array.isArray(own) || own.length !== kinds.length) return [`stoneOwnEach holds ${Array.isArray(own) ? own.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  const faults: string[] = [];
+  own.forEach((entry: unknown, i: number) => {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) { faults.push(`stoneOwnEach: the entry of the kind "${kinds[i]}" is no set of numbers by their names.`); return; }
+    for (const [key, value] of Object.entries(entry)) {
+      const common = numbers[key]?.v;
+      if (common === undefined || key === 'stoneOwnEach') faults.push(`stoneOwnEach names "${key}" for the kind "${kinds[i]}": the data file has no such number.`);
+      else if (typeof value !== typeof common || Array.isArray(value) !== Array.isArray(common)) faults.push(`stoneOwnEach: "${key}" of the kind "${kinds[i]}" is not of the common number's make.`);
+    }
+  });
+  return faults;
+}
 
 /**
  * The stone floors and walls of an area (the lead's notes n2550 and n2570, Dec 4, 2026: the steps, the paved way

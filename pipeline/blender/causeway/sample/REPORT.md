@@ -1005,3 +1005,278 @@ What it says (STATED from the table): the water's height does it, not the wings.
 ## n3044: the two far standing heads each bear a pointed stump that `S04` does not show (written 5:57 PM MT, Dec 5; by hero_second_builder; text and one look alone, written while the four ran on `f6d99b11`)
 
 SEEN in the working frame of 5:28 PM MT (film tier, from the camera of `S04`) beside `S04`, unmarked: each far head ends in a point over its crown. In `S04` the far left head is round under its net of roots and the far right head ends flat at its brow band. SEEN in the files by code: `looks/far-left-and-far-right-standing-heads-preview-files-as-they-stand-each-with-a-pointed-stump-grey-from-the-front-by-code-no-light-of-the-page.jpg` (a working look at shapes, grey, no light of the page): the point is the stump of the sample head's trunk (the second and third numbers of `variantTrunkEach`, 0.3 and 0.12). Unlike the near right head's, these two stand in the judged view. Next, once the four on `f6d99b11` has ended: both numbers to 0.0, both heads baked at their two tiers, their rows, a still beside `S04`. Not done yet; nothing of it is on the branch but this text and the look.
+
+## n3044: the two far standing heads without their pointed stumps; the four on `f6d99b11` (written 6:22 PM MT, Dec 5; by hero_second_builder; text and two looks, written while the four ran on `5fbfe421`)
+
+The four on `f6d99b11ca047f3885eab84a495e8d71e5557bd6` (the fallen heads' take 16 and the near right head without its stump), alone, nothing beside it, MEASURED 5:37:08 to 6:08:49 PM MT: `tsc` 0, the build 0, the tests 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped), determinism 0. Named to the tools builder at 6:09 PM MT.
+
+What changed after it (commit `5fbfe421`): the second and third numbers of the data's `variantTrunkEach` go from 0.3 and 0.12 to 0.0; both far heads baked at their two tiers 6:09 to 6:18 PM MT (146 s, 192 s, 98 s, 149 s) with the scripts of `agent/hero-bake` at `6342840f629fcbea242efa088499ea49e0d06b74`, unchanged. MEASURED: the records' `trunkHighM` reads 0.0; the stone's triangles are the same (10,737 and 32,931; 10,742 and 32,936) and the four height sheets come back byte for byte; the roots' triangles 74, 67, 3 and 4 fewer. Until now these two heads' files came from an older commit of the bake branch; that the newer scripts make the rest of each head the same is SEEN in the grey look, not measured point by point.
+
+The looks: `looks/far-standing-heads-with-their-stumps-over-without-them-working-frames-of-the-page-film-the-middle-part-from-the-camera-of-S04-over-S04.jpg` (the frame of 5:28 PM MT, the frame of 6:22 PM MT, `S04`; unmarked) and `looks/far-left-and-far-right-standing-heads-preview-files-baked-anew-without-their-stumps-grey-from-the-front-by-code-no-light-of-the-page.jpg`.
+
+SEEN, in plain words. Better: neither far head ends in a point; the far left one is round under its roots, the far right one ends at its band, as in `S04`. A low knot of the trunk's foot is left on each crown (seen in the grey look, hardly in the frame). Still wrong in this part of the frame, most of it not in my folders: no open water (the layout's, above); the far heads are near black where the picture's are a lit grey-brown with faces that read (the stone's row and the light are the look's); the fallen heads are small, half hidden and in shade; a curtain of red-brown stems stands across the way where the picture is open to the gate; grey boxes stand where the picture has the gate's front.
+
+The four on `5fbfe421` runs since 6:22 PM MT; the sample's tests (27 files, 298 tests), `tsc` and the build are green on it.
+
+## Where the heads stand beside `S04` by the number, and what is furthest now (written 6:23 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `5fbfe421`)
+
+MEASURED in the working frame of 6:22 PM MT (film tier, `causeway.test`, from the camera of `S04`) and in `S04`, each in a window round the head that I set by eye (so the windows are STATED; nothing is drawn on either picture), of 255: darkest tenth, median, lightest tenth; then the mean colour.
+
+| the head | ours | `S04` |
+|---|---|---|
+| near left, its face | 19, 28, 49; 32 34 26 | 12, 34, 70; 41 42 34 |
+| near right, its face | 20, 31, 58; 36 39 31 | 10, 27, 62; 36 36 29 |
+| far left | 26, 38, 67; 50 49 38 | 25, 81, 183; 100 98 88 |
+| far right | 21, 34, 57; 39 41 32 | 23, 80, 167; 101 95 81 |
+| right fallen head, where it shows | 29, 47, 62; 51 50 39 | 55, 76, 155 |
+
+What it says (STATED from the table): the two near heads stand about where the picture has them. The far end of the causeway is the gap: the far heads and the fallen heads have a median near half of the picture's and a lightest tenth near a third of it. In the picture they stand in lit haze; ours stand in clear, dark air. The stone's row is one for near and far heads, so this is air and light over the far end, which are the look's; sent to `look_builder` in one line at 6:23 PM MT.
+
+What is furthest from `S04` in my own area now, worst first: (1) the two fallen heads: small, half hidden by the wing, the kerb and the near plinth, in shade, and no water seen round them (the layout's water lies 1.2 m under the deck; the what-if above); (2) the far heads: near black where the picture's are lit, their faces do not read (the look's air and light); (3) a low knot of the trunk's foot left on the near right head's disc and on each far head's crown, and one root down the disc's edge; (4) the near right head's rods are dark and thin beside the picture's pale bars.
+
+## The knot left on three crowns: its cause, read from the bake's code; not mended yet (written 6:25 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `5fbfe421`)
+
+STATED from `roots.py` on `agent/hero-bake` at `6342840f629fcbea242efa088499ea49e0d06b74` (read, not run): the trunk is laid for every standing head, whatever its height. Its top is the crown's height plus the trunk's height (the fourth number of `trunk`, which `variantTrunkEach` now sets to 0.0 for the three other heads) plus the break: a slant across the trunk's width and splinters (the first two numbers of `trunkBreak`, 0.5 and 0.15 m). So with a height of 0.0 a splintered stub still stands over the crown on one side, a few tenths of a metre high: the low knot of the grey looks. The mend, next: where the trunk's height is 0.0 the bake lays no trunk at all (one condition in `roots.py`, at the trunk's field in the roots' mesh and in the ground the roots are laid on), then the three heads baked anew (about 17 minutes) and a four. A script of the bake branch changes, so the recipe's commit moves with it. Not started: no heavy job runs beside the four.
+
+## n3045: the limit's return goes onto `agent/hero-report`, not into a mail (written 6:30 PM MT, Dec 5; by hero_second_builder; text alone)
+
+The lead's note n3045 (6:26 PM MT; saved word for word beside the brief) has each builder keep a second branch that is never merged, the branch's name with `-report` added, with `report.md` and at most three pictures, rewritten at each limit; no limit mail. Mine is `agent/hero-report`. Two lines read against each other and I name both: the brief n2800 ("You push only to `agent/hero` and `agent/hero-bake`") and n3045, point 1 ("Keep a second branch that is never merged anywhere"); the later note holds, so I push that one branch more, and nothing but `report.md`, `p1.jpg`, `p2.jpg` and `p3.jpg` goes onto it.
+
+## The knot's mend, written and not baked (written 6:47 PM MT, Dec 5; by hero_second_builder; text alone, written while the four ran on `5fbfe421`)
+
+The smaller mend is taken, not the one named above: the trunk's field stays in the ground the roots are laid on and in the roots' mesh, so that the roots still start from one plate on the crown; where the data gives the trunk a height of 0.0 the break's slant and splinters are left out, so the plate ends flush with the crown. One line of `roots.py` in my tree of `agent/hero-bake`, not committed there: it is committed and pushed once a scratch bake at the tier `rough` has shown it, after the four. The sample head (a trunk of 2.2 m) and the fallen heads (`fallenTrunkShare` 0.08) keep their break, STATED from the condition.
+
+## The four on `5fbfe421`: green; the first report on `agent/hero-report` (written 6:55 PM MT, Dec 5; by hero_second_builder; text alone, a push between runs of the four)
+
+MEASURED, on `5fbfe421904bd8cdda4fcc0b353cd7653e659741` (the far heads without their stumps; it holds `f6d99b11`), alone on my machine with nothing beside it, 6:22:17 to 6:54:43 PM MT: `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0. No red, so no time limit to name.
+
+As n3045 has it, the head is offered in the line `FOR THE BATCH:` of `report.md` on `agent/hero-report` (its first commit `07f2c179`, pushed 6:55 PM MT) and not by a mail. Whether `hero_builder` told the tools that the head holds `3a640ac2` stays UNKNOWN, and the line says so. n3040, point 2 ("name each newest green head to tools_builder in one line") reads against n3045, point 1 ("when you lay a batch, read the nine `report.md` files and take the heads their `FOR THE BATCH:` lines offer"): I take the later note, so no line went to the tools for this head.
+
+A slip, named: after my memory was cut at about 6:50 PM MT two waits on the running four came before the saved brief was read. It is the fourth time. The brief and the twelve notes were read whole at 6:52 PM MT, before anything else.
+
+Next, as the paragraph above has it: the knot's mend, one scratch bake at the tier `rough` first (started 6:55 PM MT, the one heavy job).
+
+## The knot's mend: shown by one scratch bake; the three heads bake now (written 6:58 PM MT, Dec 5; by hero_second_builder; a look and text alone, a push between runs of the four)
+
+MEASURED by one scratch bake of `Far right head (plain, brow band)` at the tier `rough`, laid nowhere (6:55 to 6:57 PM MT, 100 s), read from the two files by code: the roots' highest point falls from 2.679 m to 2.545 m over the foot; the stone's highest point stands at 2.497 m in both, so the knot over the crown goes from 0.182 m to 0.048 m, which is the roots' plate lying on the crown. The stone's points (8,046), its extent and the fern are the same in both; the roots' mesh has 10,085 points for 10,485. STATED by my eye on the grey pair (the file on the branch beside the scratch bake, from the front, by code, no light of the page): the splintered stub on the crown is gone and nothing else of the head moves.
+
+The look: `looks/far-right-standing-head-rough-file-on-the-branch-beside-a-scratch-bake-laid-nowhere-without-the-knot-on-its-crown-grey-from-the-front-by-code-no-light-of-the-page.jpg`. Its dark specks are the sampling of that working look, not part of the stone.
+
+The script's one line is committed on `agent/hero-bake` as `ffc263bc0e59937ff8335d44bc20c85f79d0dd27` and pushed. The near right head (three tiers) and the two far heads (two tiers each) bake with it since 6:57 PM MT, one after the other; they are laid, with their rows and the recipe's words, once the bakes end.
+
+## The knot off the three crowns: baked and laid (written 7:15 PM MT, Dec 5; by hero_second_builder)
+
+What changed: one line of `roots.py` on `agent/hero-bake`, commit `ffc263bc0e59937ff8335d44bc20c85f79d0dd27`: a head whose data gives the trunk a height of 0.0 bears no broken stub over its crown. No number of the data changes. Baked on my machine, by its clock: `Near right head (flat disc and fringe)` 6:57 to 7:05 PM MT (127 s, 154 s, 156 s for `rough`, `preview`, `film`); `Far left head (wrapped in roots)` and `Far right head (plain, brow band)` 7:05 to 7:15 PM MT (142 s, 191 s; 97 s, 147 s for `rough`, `preview`).
+
+MEASURED on the files in their places against the files of the commit before, by code (metres over the head's foot):
+
+- Near right head (flat disc and fringe) | rough | stone top 3.023, roots top before 3.172, now 3.059; over the stone before 0.149, now 0.036; the stone's points are the same, number for number
+- Near right head (flat disc and fringe) | preview | stone top 3.025, roots top before 3.169, now 3.058; over the stone before 0.144, now 0.033; the stone's points are the same, number for number
+- Near right head (flat disc and fringe) | film | stone top 3.023, roots top before 3.168, now 3.058; over the stone before 0.145, now 0.035; the stone's points are the same, number for number
+- Far left head (wrapped in roots) | rough | stone top 2.494, roots top before 2.673, now 2.550; over the stone before 0.178, now 0.056; the stone's points are the same, number for number
+- Far left head (wrapped in roots) | preview | stone top 2.495, roots top before 2.682, now 2.566; over the stone before 0.186, now 0.071; the stone's points are the same, number for number
+- Far right head (plain, brow band) | rough | stone top 2.497, roots top before 2.679, now 2.545; over the stone before 0.182, now 0.048; the stone's points are the same, number for number
+- Far right head (plain, brow band) | preview | stone top 2.498, roots top before 2.679, now 2.543; over the stone before 0.181, now 0.045; the stone's points are the same, number for number
+
+So the roots stand 0.03 to 0.07 m over the stone where they stood 0.14 to 0.19 m: that is the roots' plate lying on the crown. The seven height sheets of the stone are byte for byte the same (their sha256 stand unchanged in the table).
+
+What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0; the tests of `src/scenes/causeway`, `src/scenes/crossing`, three files of `tests/scenes` and `tests/world` 0 (27 files, 298 passed); `npm run build` 0. The four on this head follows the film still.
+
+The look: `looks/near-right-standing-head-preview-file-with-the-knot-beside-baked-anew-without-it-grey-from-the-front-by-code-no-light-of-the-page.jpg` (grey, by code, no light of the page; its dark specks are the working look's sampling). STATED by my eye on it: the stub on the disc is gone; the roots' plate still shows as a low flat step at the disc's right rear edge.
+
+## The near right head: its rods evened, its nose whole (written 7:33 PM MT, Dec 5; by hero_second_builder)
+
+Why: n3040, point 3, and n3045, point 1 (the worst fault I can see in my part beside its approved picture, after the knot). Held beside `S04`, unmarked: the picture's rods end close to one line over the eyes and its nose is whole and strong; ours hung ragged, some to the tip of the nose and some stubs, and its nose was a broken lump (the sample head's `noseBreak`, which the sheet `T-G` has and this head's picture has not).
+
+What changed: the data's `variantDiscCarve` alone, no script. The rods end 0.33 to 0.24 of the height under the band's lower edge (0.36 to 0.15 before); a rod at the very middle keeps 0.6 of its length (0.45 before); this head has a `noseBreak` of its own whose depth is 0.0, so `form.py` cuts no break. First shown by one scratch bake at the tier `rough`, laid nowhere (7:18 to 7:20 PM MT, 128 s). Baked at the three tiers 7:22 to 7:29 PM MT (126 s, 158 s, 162 s), from `agent/hero-bake` at `ffc263bc0e59937ff8335d44bc20c85f79d0dd27`.
+
+MEASURED by code on the film file against the layout's box, as for n3043, ask 2: the disc stands out of the box by left 0.273, right 0.384, front 0.172, behind 0.472, above 0.423 m, the same as before; under the band's lower edge the rods and ears stand left 0.045 and right 0.095 m out and 0.037 m inside the front face; the nearest point past the box to an eye over the deck is 1.351 m off, the arm 0.75 m. So no seen stone that the walker can reach is without a solid, as before.
+
+What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0; the tests of `src/scenes/causeway`, `src/scenes/crossing`, three files of `tests/scenes` and `tests/world` 0 (27 files, 298 passed); `npm run build` 0. The four on this head starts next.
+
+The looks: `looks/near-right-standing-head-preview-file-before-beside-its-rods-evened-and-its-nose-whole-grey-from-the-front-by-code-no-light-of-the-page.jpg` (grey, by code) and `looks/near-right-standing-head-before-beside-its-rods-evened-and-its-nose-whole-working-frames-of-the-page-film-the-right-part-from-the-camera-of-S04-beside-S04.jpg` (the right part of the working frame of the page at the film tier from the camera of `S04`: 7:18 PM MT, 7:32 PM MT, then `S04`).
+
+What is still wrong beside `S04`, in plain words: the rods are dark and flat where the picture's are pale bars with a hard shadow under each and under the disc's rim (the light, the look's); the stone has no pale lichen spots (the stone's row, the look's); the nose is whole now but blunt and broad where the picture's is long with a sharp bridge; and the picture shows this head nearly from the side, turned toward the way, where the layout has it face the walker who comes, as `S02` has all four (named in `report.md` as an ask; I change nothing).
+
+## The steps and the paved way beside `S04`: what is wrong, and what is tried next (written 7:37 PM MT, Dec 5; by hero_second_builder)
+
+A slip first: after the cut of my memory at about 7:33 PM MT the saved brief was not read first (n3043, point 6): one commit, one push (`a15a490a`) and the start of the four came before it. All thirteen texts were read whole 7:34 to 7:36 PM MT. It is the fifth time.
+
+The four on `a15a490ab76ace460af0bde9db68165e357560f9` runs alone since 7:33:36 PM MT; nothing heavy runs beside it, and this push is one between its lines.
+
+The look: `looks/steps-and-paved-way-working-frame-of-the-page-film-tier-from-the-camera-of-S04-over-S04-the-lower-middle-of-both.jpg` (the lower middle of the working frame of 7:32 PM MT over the same part of `S04`, unmarked).
+
+In plain words, what is wrong with the steps, which fill the lower half of the judged frame: `S04` has few, heavy, dark, wet blocks with deep gaps between them and rounded, broken edges, water falling over the risers and standing on the treads, and water at the foot of the frame; ours are pale, sandy, speckled risers, flat as boards, whose joints are hair lines, with dry moss on the treads, five steps high, and no water in the frame. Whose it is: the form of the blocks and the masks of moss and wet are mine (`stone.py`, the `stone…` numbers of `head.json`; their recipe says itself that this is their first form, at the tier `rough` alone, 3,222 triangles a step); the stone's colour, the light that falls on the risers and the running water are the look's; how high the water stands and where the camera stands are the layout's (ask 1 of `report.md`).
+
+Tried next, when the four has ended: the joints wider and deeper, the blocks' edges rounder and the slabs more unlike in height, and the risers wet (a new number, since `stoneWetTop` wets the tops alone); one scratch bake of one step first, then all of the area's stone floors and walls at the tier they have.
+
+Written 7:54 PM MT, Dec 5, while the four on `a15a490a` still runs (its `tsc` 0 and its build 0; `npm test` under way): the numbers for the steps are set in the data on my machine and not pushed yet, since a data file goes with the files baked from it. They are: `stoneJointWidthM` 0.03 to 0.05, `stoneJointDepthM` 0.03 to 0.07, `stoneEdgeRoundM` 0.02 to 0.04, `stoneSlabDropM` 0.012 to 0.025, `stoneChipsAMetre` 1.0 to 1.6, and three new ones, `stoneJointEdgeM` 0.03, `stoneWetUpright` 0.7 and `stoneWear`. MEASURED on the step's file as it stands: its risers' wet is 0.31 in the mean and its top's 0.71; the look's `wetDarken01` is 0.5 (read from `config/look.json` by code), so a riser that is wet all over is drawn at half its colour.
+
+## The four on `a15a490a`: green (written 8:07 PM MT, Dec 5; by hero_second_builder)
+
+MEASURED, alone on my machine, nothing beside it, 7:33:36 to 8:05:49 PM MT, on `a15a490ab76ace460af0bde9db68165e357560f9` (the knot off the three crowns, the near right head's rods and nose; it holds `main` at `5f08191d`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,263 passed, 1 expected fail, 2 skipped); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). Offered to the tools in the line `FOR THE BATCH:` of `report.md` on `agent/hero-report` at the next report (n3045, point 1). UNKNOWN still: whether `hero_builder` told the tools that the head holds `3a640ac2`.
+
+The steps: one scratch bake of `Flight step 1` at the tier `rough` with the new numbers, laid nowhere (8:06 PM MT, 26 s). MEASURED on its file: the risers' wet 0.79 in the mean (0.31 before), the top's 0.82 (0.71); its points stand 0.003 m out of the layout's box across and 0.006 m along at most, under `stoneOutM` 0.01. All seventeen stone floors and walls of the area bake now at the tier they have.
+
+## The steps in their second form (written 8:22 PM MT, Dec 5; by hero_second_builder)
+
+Baked 8:06 to 8:13 PM MT at the tier `rough`, the one tier they have: sixteen of the area's seventeen stone floors and walls (the ten steps, the two side walls of the flight, the two wings of the heads' platform, the two kerbs), 20 to 26 s each, from `agent/hero-bake` at `cbe06a4ac104842dfe0022725242d8f4510224a2` (two scripts read three new numbers of the data: a joint's edge and a wear of the floors' own, and wet upright faces). The numbers are in `RECIPE.md`, The stone floors and walls of the causeway, and each one's note in `head.json` says what it was.
+
+NOT done, said plainly: `Causeway deck (paved way)`. Baked with the new numbers, its lighter mesh failed my own test twice over (points 0.015 and 0.020 m out of the layout's box where 0.01 is allowed; 5,879 of 7,507 normals outward where 0.8 of them must be), and one of two scratch bakes with the old joints stood 0.0125 m out as well: the first form passed by a narrow chance. I did not loosen the test. The deck's two files are still those of Dec 4 and of that day's numbers, and `RECIPE.md` says that a bake from today's data file does not give them. Its mend is next: the way cut in lengths with a file each (16 m in one file of about 3,000 triangles and one map of 1024 px cannot hold its slabs), and the bake holding the lighter mesh inside the box.
+
+What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0; the tests of `src/scenes/causeway`, `src/scenes/crossing`, three files of `tests/scenes` and `tests/world` 0 (27 files, 298 passed); `npm run build` 0. MEASURED by code on the sixteen files: no point stands more than 0.0096 m out of its box (`stoneOutM` 0.01; `Flight step 3` is the nearest to it), and 0.893 to 0.994 of the normals point outward.
+
+The look: `looks/steps-first-form-over-second-form-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (the lower middle of the working frame of the page at the film tier from the camera of `S04`: 7:32 PM MT, 8:21 PM MT, then `S04`; unmarked).
+
+Beside `S04`, in plain words: better, and still far. The steps now read as rows of separate blocks with dark gaps and broken edges, and the risers are darker. Still wrong: the risers are brown and blotched where the picture's are near black and wet; the blotches of the moss show as coarse squares on the wings and the lower steps (one map of 1024 px a side over a box 4 m wide: mine, the next mend after the deck); no water falls over the steps or stands on them (the look's water); the stone's colour is sandy where the picture's is grey (the look's row); five dry steps fill the frame where the picture has three with water at their foot (the layout's water, ask 1 of `report.md`).
+
+## While the four runs on `12ca4a58`: what the steps still lack, and the next take (written 8:27 PM MT, Dec 5)
+
+The four on `12ca4a5843fe741984c3930af2344adf7c3f0302` began at 8:22 PM MT in the other clone, alone; nothing is baked, built or drawn beside it. Its result follows here.
+
+Held beside `S04` at the frame's own size (STATED by eye, on the frame of 8:21 PM MT): three faults of the steps are my files' and not the look's. (1) The treads are green all over: the patches of moss that a head wears high on its crown (`mossHigh`) fall on the top third of every stone thing, and a step's top third is its tread. The picture's treads are bare dark stone with moss in the joints. (2) The risers are spotted with dark round dots: the head's largest pits, near 0.07 m across, on a face 0.2 m high. (3) A riser's measure of how open it lies (the blue of the point colour) is as high as its tread's, so the page darkens neither more than the other. The next take gives the floors and walls three numbers of their own for these (`stoneMossHigh`, `stonePits`, `stoneUprightShade`), and with them the first files of the stone things at the film tier for those the camera of `S04` sees: at the tier `rough`, the one they have, a step 4 m wide has about 3,200 triangles, and the moss, which rides on the points, shows as coarse squares. One scratch bake first, for the time and the bytes. Nothing of it is on the branch yet.
+
+## Why the steps stand coarse: most of each file is stone no eye meets (written 8:41 PM MT, Dec 5; the four still runs)
+
+MEASURED by code on the files of `12ca4a58` (the triangles' areas and point colours, read from each `.glb`): `flight-step-1.rough.glb` holds 3.5 m2 of faces that look up and 17.4 m2 of upright faces. From `world/layout.json`: the step is a box from the bed up, 4 m wide, 2.0 m tall, 0.35 m deep; the deck stands against its back, the side walls against its ends, the next step against its front up to 0.2 m under its top. What is ever seen is its tread (1.4 m2) and the top 0.2 m of its riser (0.8 m2): about a ninth of the skin. The other eight ninths took their share of the 3,217 triangles and of the one sheet of 1024 px. That, more than the tier, is why the moss shows in coarse squares and the joints are soft.
+
+The mend, written on the bake branch's worktree and not yet baked (the four runs): a file `hidden.py` that reads from the layout's boxes which faces of a stone thing lie against another floor, wall or plinth; those faces stay, so that the stone still fills its box, but they are thinned first and laid small on the sheet. One scratch bake of step 1 follows the four; if it holds, all seventeen are baked anew with it, and the film tier's files may not be needed at all.
+
+## The four on `12ca4a58` is green; the hidden stone, tried on one step (written 9:00 PM MT, Dec 5; nothing runs beside it)
+
+MEASURED alone, 8:22:19 to 8:55:34 PM MT, on `12ca4a5843fe741984c3930af2344adf7c3f0302` (it holds `main` `5f08191d`): `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm test` 0 with 213 of 213 files (2,263 passed, 1 expected fail, 2 skipped), `npm run determinism` 0.
+
+The hidden stone, MEASURED on scratch bakes of `Flight step 1` at the tier `rough` (none committed; triangles on the tread, on the top strip of the riser, and the sheet's texels a metre on the seen stone, by code from each file):
+
+| what | tread | riser strip | texels a metre, seen |
+|---|---|---|---|
+| the file of `12ca4a58` | 121 | 74 | 135 |
+| hidden faces thinned, weight 5 | 297 | 164 | about 250 |
+| weight 50 | 773 | 322 | 250 to 276 |
+| weight 500 | 1,102 | 440 | 220 |
+| weight 100, and the mesh cut along the line between seen and hidden | 1,336 | 594 | 329 to 338 |
+
+So the seen stone of a step gets about eleven times the triangles and two and a half times the sheet a metre, at the same tier and near the same bytes. With the cut the file has 7,304 points (3,862 without): the cut adds points along its lines, which is to be brought down before all seventeen are baked. Every scratch file holds the layout's box (0 points out of it). Next: the seventeen stone things baked anew with this, the moss lowered on walked tops, the risers shaded, and a film still beside `S04`.
+
+## The steps' third form: the seen stone has the triangles and the sheet (written 9:15 PM MT, Dec 5; its four not yet run)
+
+Baked 9:02 to 9:08 PM MT with the scripts of `agent/hero-bake` at `123f2cf17af2e17fc148697f781fbfedce74798b`: the ten steps, the two side walls, the two wings and the two kerbs (16 of 17; the deck is not, see below). What changed, each by a number of `head.json` with its note: the stone that lies against another floor or wall is thinned first, cut off along the line between seen and hidden, and laid small on the sheet (`stoneHidden`, the new `hidden.py`); a tread keeps a fifth of the moss that lies high on a thing (`stoneMossHigh`); the upright faces stand darker (`stoneUprightShade`); the floors and walls have finer pits of their own (`stonePits`).
+
+MEASURED by code on the files (means by area of the point colour): the tops of the steps carry moss 0.21 to 0.42 where they carried 0.38 and more; their upright faces lie open 0.49 to 0.53 where they lay 0.77. On `Flight step 1`: 1,155 triangles on the tread (121 before), 555 on the top strip of the riser (74 before), about 335 texels of the sheet a metre there (135 before). A new test in `stone.test.ts` holds the upright faces' shade and the treads' moss; it fails on a copy whose blue is full and on a kerb's top read as a tread, both shown in the test.
+
+The look `looks/steps-second-form-over-third-form-with-the-hidden-stone-thinned-over-S04-…` (a working frame of the page at the film tier from the camera of `S04`, the lower middle; the second form of 8:21 PM over the third of 9:14 PM over `S04`). In plain words, what is still wrong beside `S04`:
+- The risers are now plain dark stone without the round dots, nearer the picture. The joints between blocks are sharper. But the steps still read as long low bars with a green rim; the picture's are few, heavy, near black wet blocks with water running over them. The running water and the wet shine are the look's.
+- The paved way is the worst now: a soft grey green sheet with no stone to be told from the next, where the picture has pale irregular flags with dark gaps and puddles. Its files are still the first form's of Dec 4: a bake from today's data fails this folder's test of the file (0.759 of its normals point outward where 0.8 must; its field's cell is 0.023 m because its box is 16 m long, and 6,000 triangles cannot hold its joints). The new test of the point colour says so of the deck by name (`stoneFirstForm` in `head.json`: its top carries moss 0.58) and does not hold it. The deck is the next mend: a finer field and files of a heavier tier, or the way cut in lengths.
+- The kerbs are a low flat strip; the picture's are separate upright blocks with moss on top.
+- No water stands beside the way: the layout's water lies 1.2 m under the deck (ask 1 of the report).
+
+## The paved way, tried in scratch (written 9:22 PM MT, Dec 5; a bake of all seventeen runs, no test beside it)
+
+MEASURED on scratch bakes of `Causeway deck (paved way)`, laid nowhere: with a field of up to 30,000,000 cells (its cell 0.015 m, where 8,000,000 gave 0.023 m) and at the tier `preview` (a sheet of 2048 px), 0.852 of its normals point outward (the test asks 0.8; 0.759 before), it holds the layout's box, its top has 2,712 triangles where the file of Dec 4 has 351, and 96 to 99 texels of the sheet a metre where that file has 60. Two tries to give its top more of the sheet gained nothing and are not kept: parting the sheet's islands every 4 m (95), and laying the islands closer by their outlines (96). The sheet holds about 3,000 islands, and the gaps between them take the room. A bake of 80 s. Being baked now: all seventeen at `rough` with that field and with the treads' share of the high moss at 0.05 (0.2 left whole patches green), and the deck at `preview` and `film` as well.
+
+## The paved way at three tiers, and why its lightest file is not laid yet (written 9:37 PM MT, Dec 5; a scratch bake runs, no test beside it)
+
+All seventeen stone things were baked once more, 9:22 to 9:33 PM MT, with the finer field (`stoneCellsMost` 30,000,000) and barer treads (`stoneMossHigh` first number 0.05), the paved way at the tiers `preview` and `film` as well. Nothing of it is committed yet. MEASURED by code on the baked files, laid nowhere but my work tree:
+
+- The steps' tops carry 0.14 to 0.20 of moss by area (0.21 to 0.42 in the take of 9:08 PM MT), the wings' 0.20 and 0.27 (0.39 and 0.49).
+- The paved way at `preview`: 13,889 triangles, 3,356 of them in its top; at `film`: 36,880, with 12,021 in its top. The file of Dec 4 has 378 in its top.
+- The paved way at `rough` is NOT good, and I say so before I lay it: of its 6,387 triangles about 4,400 lie in its foot, which no eye meets, in 133 m2 of folded skin where the foot is 45 m2, and 325 in its top; 0.747 of its points have a normal that points outward, where my test asks 0.8; its top reads dark in the point colour (open 0.34, where the file of Dec 4 has 0.83). The cause, as I read it (STATED): the hidden stone keeps its joints, sunk slabs and wear in the field, the thinning takes it first and hard, folds it over itself and then stops there.
+- The mend being tried now in scratch: hidden stone is plain in the field (the layout's box itself), so that it thins to a few triangles and the seen stone gets the rest. If it holds, all seventeen are baked once more with it, and every step and wall gains by it, not the paved way alone.
+
+## Hidden stone plain in the field: all seventeen baked anew and laid, the paved way at three tiers (written 9:56 PM MT, Dec 5; its four not yet run, a still follows)
+
+The mend held. With hidden stone plain in the field (`hidden.py`, `plain`), all seventeen were baked once more, 9:39 to 9:49 PM MT, and laid. MEASURED by code on the laid files:
+
+- No point stands out of its box. The share of points whose normal points outward is 0.886 to 0.955 at `rough` (the paved way 0.889, where it was 0.747), 0.943 at `preview`, 0.965 at `film`.
+- The paved way: `rough` 4,418 triangles, 864 of them in its top; `preview` 12,713 with 3,324; `film` 34,578 with 8,570. Its file of Dec 4 had 351 in its top by the same count (the 378 above was another count: every triangle in the top 0.1 m). Its foot at `rough` holds 204 triangles in 44.6 m2, where it held about 4,400 in 133 m2 of folds. Its top reads open 0.89 in the point colour (0.34 before).
+- Moss on the tops by area: steps 0.15 to 0.24, wings 0.24 and 0.25, paved way 0.23 to 0.26, kerbs 0.52 and 0.65, side walls 0.30 and 0.41.
+- A fault found by my own test and mended: three steps (1, 2 and 6) held triangles of no area on a cut line (two, one and one). `hidden.py` now takes such a sliver out, told by its height over its longest side; the three were baked again 9:54 to 9:56 PM MT. All 44 `.glb` files of the folder hold none now.
+- Still short, and said plainly: the thinning stops under its count where hidden stone is plain (the paved way at `rough` has 4,418 of the 6,000 it may have). A second pass that asks for the shortfall would give the seen stone a third more. Not done yet.
+- One change outside `sample/`, in the rows of my own parts alone: `src/scenes/causeway/parts.json` names the paved way's four new files and the bake commits (earlier commits of this branch kept those rows the same way). And one in my test: `stone.test.ts` takes its "too many triangles" broken copy from a tier that has a count to keep (the heaviest has none).
+- Local lines after the lay: join 0, tsc 0, 27 test files with 299 tests green, build 0. The four on this head is not run yet. What the paved way looks like beside `S04` is not judged yet: the still comes next.
+
+## The paved way beside `S04` (written 10:00 PM MT, Dec 5; the four on this head starts next, nothing beside it)
+
+The look `looks/paved-way-first-form-over-its-new-form-at-the-film-tier-with-the-hidden-stone-plain-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (working frames of the page at the film tier from the camera of `S04`, the lower middle of each, unmarked: 9:14 PM MT with the paved way's file of Dec 4, then 9:59 PM MT with its new file, then `S04`).
+
+What changed, by my eye (STATED): the paved way reads as laid flags with dark joints now, where it was one smooth smeared plane; the light of the leaves falls across separate stones.
+
+What is still wrong beside `S04`, in plain words:
+
+- The flags are soft. Their edges waver and their tops swell like cushions; the picture's are flat, pale slabs with sharp, dark, narrow gaps, and puddles lie in the low ones. Ours are also larger: about four across the way where the picture has five to seven.
+- The kerbs are one long low bank with a block on its end. The picture's are a row of separate upright blocks, each a hand higher than the way, green on top.
+- The steps are still brown and dry, and five of them fill the foot of the frame; the picture has three, near black and wet, with water falling over them and standing at their foot. The stone's colour and the falling water are the look's (ask 6); the water's height is the layout's (ask 1).
+- The top edge of each step wavers in its outline, as if melted; a cut stone has a straight edge with chips out of it.
+- The far end is grey boxes behind red-brown stems; the picture is open to the gate in lit haze. Not mine.
+- The fallen heads lie dry and flat; no water round them (ask 1).
+
+## Next take, prepared while the four runs: the paved way's flags and the kerbs' blocks (written 10:17 PM MT, Dec 5; text alone, nothing baked, the four on `d43fdeba` still runs)
+
+Beside `S04` the worst of my own stone is now the paved way's flags (large, swollen, soft at their edges) and the kerbs (one long low bank). Prepared, not baked and not committed, to be tried in scratch when the four has ended:
+
+- A kind of stone thing gets numbers of its own in the place of the common ones (`stoneOwnEach` in the data file, by the place of its kind among the config's kinds; `variants.py` writes them into the thing's data file). The paved way: flags of 0.32 to 0.6 m (0.55 to 1.1 now), joints 0.035 m wide with a harder edge, a flatter top. The walls (kerbs and the flight's side walls): blocks of 0.35 to 0.6 m along the top, each sunk by up to 0.06 m, joints 0.12 m deep, so that a kerb reads as a row of blocks.
+- The thinning is asked again where it ends under its count (`stoneThinAgain`): the seen stone is owed the triangles that plain hidden stone gave back.
+- The kerbs get files at the tiers `preview` and `film` as the paved way has, if the scratch take shows the gain beside `S04`.
+- A test for `stoneOwnEach` beside the scene's code, with its broken copies. Not yet run: n2870 point 3 allows `tsc` in a second tree beside the four, n3030 point C says nothing beside it; the later holds, so it waits.
+
+## The four on `d43fdeba` is green (written 10:33 PM MT, Dec 5; a scratch bake runs, no test beside it)
+
+MEASURED, alone, 10:00:19 to 10:33:32 PM MT, on `d43fdebaafd821d42b0718066650b69b4c5f47f3` (hidden stone plain, all seventeen baked anew, the paved way at three tiers; it holds `main` at `df66cb62`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,264 passed, 1 expected fail, 2 skipped); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). The scratch take of the flags and the kerbs' blocks bakes now, at the film tier first.
+
+## The paved way's flags and the kerbs' blocks (written 10:48 PM MT, Dec 5)
+
+What was furthest from `S04` in my part at 9:59 PM MT (STATED by eye): the paved way read as a few large swollen cushions and each kerb as one long low bank, where the picture has many small flat flags with narrow dark gaps and kerbs as rows of separate blocks.
+
+Done: a kind of stone thing takes numbers of its own (`stoneOwnEach` in `head.json`, by the place of its kind in the config's list of kinds; `variants.py` applies them; `stone.test.ts` holds them, with three broken copies). The paved way: smaller flags, narrow joints, flatter wear. The walls: shorter blocks, each sunk a little by itself, deeper joints. The paved way and both kerbs are baked anew at the three tiers, 10:34 to 10:46 PM MT, with the scripts of `agent/hero-bake` at `fb0fff7eca866015b766450234da7bfe53ef51e7`; the kerbs have a file a tier now. `stoneThinAgain` (ask the thinning again where it ends short) did not run in this take: the first asking met its count each time (MEASURED from the logs).
+
+MEASURED on the new files: no point out of its box; no triangle without area; film tier 34,248 (paved way), 30,362 and 30,472 (kerbs) triangles; each file under 2.7 MB. Local: `tsc` 0; the tests of the causeway, the crossing, three of `tests/scenes` and `tests/world` 0 (27 files, 300 tests); build 0. The four on this head follows.
+
+The look: `looks/paved-way-and-kerbs-second-form-over-their-third-form-small-flags-and-kerbs-as-rows-of-blocks-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (the frame of 9:59 PM MT, over the frame of 10:39 PM MT with the new film files, over `S04`; unmarked).
+
+Still wrong beside `S04`, in plain words (STATED by eye):
+- The flags are dark grey-green and a little swollen; the picture's are pale, warm, flat and dry on top, with puddles between them. The colour is the look's row; the flatness and the puddles are mine and come next.
+- The kerb's blocks are lower and longer than the picture's, which are near cubes with moss caps.
+- The flight: five wide steps of long blocks, where the picture has three narrow, dark, wet steps with water running over them (ask 7; the water is the look's).
+- No water stands beside the way (ask 1: the water's top by an addendum).
+- The far heads stand near black; the picture's are pale and lit (the look's light; named to it).
+
+## While the four runs on `11b06dc3` (written 11:04 PM MT, Dec 5; text alone, nothing is baked, built or tested beside it)
+
+The four on `11b06dc3a1c236df01685645e3613923100bf569` started 10:49:03 PM MT, alone: `tsc` 0 and build 0 so far; the tests run.
+
+Seen beside `S04` in the frame of 10:39 PM MT at its full size (STATED by eye), and so the next takes of mine, worst first:
+- The flight's steps. At the film tier the page draws their files of the tier `rough` (about 3,300 triangles and a sheet of 1,024 px over a step 4 m wide): the treads are blotched and the risers flat with hair-thin joints, where the picture has heavy round-cornered blocks. Next: the six steps the camera sees, baked at `preview` and `film`; first three of them in scratch at `film`, one still, then their numbers.
+- The two fallen heads read as pale tilted slabs with faint lines for eyes and mouth, where the picture's are round heads with dark sockets and a strong nose, standing in water. After the steps: their shade as they lie, in scratch first, judged from the walker's nearest standing places too.
+- Prepared, not yet run: three numbers that stood as literals in the bake's scripts for the stone floors and the plinths (how far a joint is shifted, how far a bite stands out, a bite's stretch) are named in the data file with the same values (the brief of Dec 3: no number of the shape is a literal in the script). The scripts were `hero_builder`'s in this; they go to `agent/hero-bake` with the next bake, the data file with the next tested commit.
+
+At 11:21 PM MT the four on `11b06dc3` still runs (the tests; `tsc` 0 and build 0). Text alone; nothing beside it.
+
+## The four on `11b06dc3`: one red by an ended browser page, green alone (written 11:32 PM MT, Dec 5)
+
+MEASURED, alone, 10:49:03 to 11:22:52 PM MT, on `11b06dc3a1c236df01685645e3613923100bf569` (the paved way's flags and the kerbs' blocks; it holds `main` at `df66cb62`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm run determinism` 0; `npm test` 1: 212 of 213 files passed (2,264 passed, 1 failed, 1 expected fail, 2 skipped). The one red: `tests/core/page.test.mjs`, "the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize", by `page.waitForFunction: Target crashed`: the browser's page ended under the test. By the brief that is no red and no green. That file run again alone, 11:23 to 11:32 PM MT: 66 of 66 passed, in 554 s (880 s inside the four). Why the page ended is UNKNOWN; the disk had 5.6 GB free and the memory 4.3 GB.
+
+Since: `main` moved to `5c790972`, in `kit/PROGRESS.md` and `kit/CLOCK.json` alone (MEASURED by git); it is merged in (`7260a23f`). A scratch bake of three steps at the film tier runs now.
+
+## The steps at the film tier: no gain by the tier alone (written 11:45 PM MT, Dec 5; scratch, nothing of it committed)
+
+Scratch: the three nearest steps baked at the film tier with the numbers as they stood (30,000 triangles each where the page drew about 3,300), one still from the camera of `S04` at 11:43 PM MT. STATED by eye beside the frame of 10:39 PM MT and `S04`: next to no difference. So the tier was not the cause; the form and the tone are. What the picture has and mine has not: risers near black and wet where mine are sandy and matt; heavy blocks with wide dark gaps and round corners where mine are flat faces with hair-thin joints; treads dark and wet where mine are blotched with pale moss. A second scratch bake runs now with numbers of the steps' own for these (wet and shade of the upright faces, less moss on the treads, wider and deeper joints with rounder corners). The sun in my frame falls on the risers from the camera's side, in the picture from behind the gate: that is the look's, and the larger part of the difference in tone.
+
+## The steps with numbers of their own: a small gain in scratch, the take is baking (written 11:52 PM MT, Dec 5; text alone, between runs of the four)
+
+Scratch, the three nearest steps at the film tier with numbers of the steps' own, one still from the camera of `S04` at 11:50 PM MT, held beside the still of 11:43 PM MT and `S04`, unmarked. STATED by eye: the blocks stand darker, their corners rounder, the gaps between them deep and dark; nearer the picture than before, by a small step. Still wrong, in plain words: the stone is brown and matt where the picture's is near black and shines wet; with joints 0.08 m wide the row read as loose blocks with gaps between them, where the picture's blocks fit tight; the treads are lumpy where the picture's lie flat under a film of water; no water runs. MEASURED on the three scratch files: no point outside the layout's box, no triangle of no area, wet 1.00 on the tops and 0.92 on the upright faces, moss 0.15 to 0.17 on the tops.
+
+Taken from it: the steps' own numbers stand between that trial and the common ones (joints 0.06 m wide and 0.1 m deep, their edge 0.04 m, the block's worn edge 0.06 m, tops and risers wholly wet, risers darker by the measure of how open a point lies, 0.05 of the top's moss kept). The take bakes now: the six steps over the water at three tiers, the four under it and the flight's two side walls at `rough`. The scripts are at `016c2a346025fc5a7b649fa89d244ff7cbe88c88` of `agent/hero-bake`: three numbers of the stone's cut are read from the data file there and are no longer literals (same values, same order of draws). Files, rows and tests follow in the next commit.
+
+A slip, said plainly: after the cut of memory near 11:48 PM MT four polls of a waiting command went out before the saved brief was read (the lead's note n3043, point 6); the brief and the twelve notes were read whole at 11:50 PM MT.
+
+## The steps' fourth form: numbers of the steps' own (written 12:07 AM MT, Dec 6)
+
+Baked Dec 5, 11:51 PM to Dec 6, 12:03 AM MT with the scripts at `016c2a346025fc5a7b649fa89d244ff7cbe88c88` of `agent/hero-bake`: the steps 1 to 6 each at its three tiers (their first files at `preview` and `film`), the steps 7 to 10 and the flight's two side walls at `rough` (the side walls now with the walls' own numbers). The steps' entry of `stoneOwnEach`: tops and risers wholly wet, risers darker by the measure of how open a point lies, 0.05 of the top's moss kept, joints 0.06 m wide and 0.1 m deep with an edge of 0.04 m, the block's worn edge 0.06 m. Three numbers of the cut that stood as literals in the bake's scripts are read from `head.json` now (`cutShift`, `chipOutShare`, `chipStretch`; same values, same order of draws).
+
+MEASURED on the baked files: no point outside its box; normals outward 0.902 to 0.936 at `rough`, 0.916 to 0.953 at `preview`, 0.935 to 0.962 at `film`; no triangle of no area in the 24 files; the largest file 1,872,040 bytes. The tests of my folders: see the commit's message.
+
+The look: `looks/steps-third-form-over-fourth-form-with-numbers-of-the-steps-own-wet-dark-risers-wider-joints-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (the frame of 10:39 PM MT, Dec 5, over the frame of 12:06 AM MT, Dec 6, over `S04`, unmarked).
+
+Held beside `S04`, in plain words (STATED by eye). Nearer than before: the steps read as rows of separate heavy blocks with dark gaps and worn corners, and their risers are a shade darker. Still wrong: the stone is brown and matt where the picture's is near black and shines wet (the stone's colour row and the light are the look's; my files carry the wet and the hollows for it); the treads are lumpy where the picture's lie flat under a film of water; no water runs over the steps or stands on the way (the look's); the flight is 4 m wide with five steps in the frame where the picture has three as narrow as the way (the layout's; I change nothing). Past the steps: the fallen heads are flat pale slabs on dry ground where the picture's are round heads half in water; the far end is grey boxes behind red-brown stems where the picture is open to the gate in lit haze.
+
+A slip of words, put right before this commit: the note of `chipStretch` in `head.json` and one name in `stone.py` and `plinth.py` at `016c2a34` held a word the build does not use. The note is reworded here; the name is changed at `d29eea7f6893dff1663c72353c2a54f75faa934e` of `agent/hero-bake`, which changes no number, draw or output. The files of this take were baked at `016c2a34`, as the recipe says.

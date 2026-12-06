@@ -2036,12 +2036,12 @@
    "note": "Starting number. The plinths. How far a plinth's stone may stand outside the layout's box of the plinth, in metres (the test beside the scene's code): next to nothing, since the head's roots lie on that box."
   },
   "stoneCellsMost": {
-   "v": 8000000,
-   "note": "Starting number. The stone floors and walls of the causeway (stone.py; the lead's notes n2550 and n2570 of Dec 4, 2026: the steps, the paved way and the wings out of their grey boxes). A count: the most cells the field of one thing holds; a large box gets a coarser cell than voxelFineM so that it stays under it."
+   "v": 30000000,
+   "note": "Starting number. The stone floors and walls of the causeway (stone.py; the lead's notes n2550 and n2570 of Dec 4, 2026: the steps, the paved way and the wings out of their grey boxes). A count: the most cells the field of one thing holds; a large box gets a coarser cell than voxelFineM so that it stays under it. Was 8000000 until the take of Dec 5, 2026, 9:22 PM MT: the paved way, 16 m long, had a cell of 0.023 m with it and joints 0.05 m wide that its triangles could not hold (0.759 of its normals pointed outward, MEASURED, where the test asks 0.8); with 30000000 its cell is 0.016 m (0.852 on a scratch bake at the tier preview, 0.747 at the tier rough until the hidden stone was made plain: stoneHidden) and a wing's 0.009 m."
   },
   "stoneEdgeRoundM": {
-   "v": 0.02,
-   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres."
+   "v": 0.04,
+   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres. Was 0.02 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneCourseM": {
    "v": 0.4,
@@ -2062,20 +2062,24 @@
    "note": "Starting number. The stone floors and walls. Between which lengths a block of a course under the top one is, in metres, by the seed."
   },
   "stoneJointWidthM": {
-   "v": 0.03,
-   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine."
+   "v": 0.05,
+   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine. Was 0.03 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneJointCells": {
    "v": 2.2,
    "note": "Starting number. The stone floors and walls. A count: a joint is at least this many cells of the field wide, so that a coarse field of a large thing still holds it; its depth and the softness of its edge grow with its width."
   },
   "stoneJointDepthM": {
+   "v": 0.07,
+   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres. Was 0.03 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
+  },
+  "stoneJointEdgeM": {
    "v": 0.03,
-   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres."
+   "note": "Starting number. The stone floors and walls. How soft the edge of a joint is, in metres, where the joint is stoneJointWidthM wide: the blocks of S04's steps are worn round at their joints, rounder than a plinth's (plinthJointEdgeM, which held here until the take of Dec 5, 2026, about 8:10 PM MT)."
   },
   "stoneSlabDropM": {
-   "v": 0.012,
-   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed."
+   "v": 0.025,
+   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed. Was 0.012 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneTreadWornM": {
    "v": 0.02,
@@ -2086,8 +2090,28 @@
    "note": "Starting number. The stone floors and walls. How wide the worn hollow is, as a part of the thing's width."
   },
   "stoneChipsAMetre": {
-   "v": 1.0,
-   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM)."
+   "v": 1.6,
+   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM). Was 1.0 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
+  },
+  "cutShift": {
+   "v": 0.25,
+   "note": "Starting number. The stone floors and walls, and the plinths. How far a joint between two slabs or blocks stands from its even place, by the seed, to either side, as a part of one slab's share of the length. It stood as a literal in the bake's scripts until Dec 5, 2026 (the brief of Dec 3: no number of the shape is a literal in the script); the value is the same."
+  },
+  "chipOutShare": {
+   "v": 0.5,
+   "note": "Starting number. The stone floors and walls, and the plinths. A bite off an edge stands out of the stone by this part of chipOut times its radius. It stood as a literal in the bake's scripts until Dec 5, 2026; the value is the same."
+  },
+  "chipStretch": {
+   "v": [[0.8, 1.6], [0.6, 1.2]],
+   "note": "Starting number, here two pairs. The stone floors and walls, and the plinths. A bite's half sizes as parts of its radius, by the seed: least and most along the two flat ways, then least and most upward. It stood as literals in the bake's scripts until Dec 5, 2026; the values are the same."
+  },
+  "stoneOwnEach": {
+   "v": [{"stoneSlabM": [0.32, 0.6], "stoneJointWidthM": 0.035, "stoneJointDepthM": 0.06, "stoneJointEdgeM": 0.012, "stoneWear": [[0.5, 0.008], [0.16, 0.006], [0.05, 0.004]]}, {}, {"stoneWetUpright": 1.0, "stoneWetTop": 1.0, "stoneUprightShade": 0.7, "stoneMossTop": 0.05, "stoneJointWidthM": 0.06, "stoneJointDepthM": 0.1, "stoneJointEdgeM": 0.04, "stoneEdgeRoundM": 0.06}, {"stoneSlabM": [0.35, 0.6], "stoneSlabDropM": 0.06, "stoneJointDepthM": 0.12, "stoneJointEdgeM": 0.018}, {}, {}],
+   "note": "Starting number, here a list. The stone floors and walls. Numbers that one kind of thing has of its own in the place of the common ones, each by its name: one entry for each kind of the config's `units.<unit>.build.kinds`, the floors first, then the solids, in the config's order (variants.py reads the order there and writes the numbers into the thing's data file); an empty entry keeps the common numbers. The first entry is the paved way's: smaller flags (0.32 to 0.6 m where the common slab is 0.55 to 1.1), narrower joints with a harder edge, a flatter top: beside `S04` the way's flags stood large, swollen like cushions and soft at their edges where the picture has small flat slabs with narrow dark gaps, STATED by eye from the working frame of Dec 5, 2026, 9:59 PM MT. The fourth is the walls' (the kerbs and the flight's side walls): shorter blocks along the top, each sunk by up to 0.06 m, joints 0.12 m deep: the kerbs stood as one long low bank where the picture has a row of separate blocks. New Dec 5, 2026, 10:03 PM MT. The third is the steps' of the flight, new Dec 5, 2026, 11:45 PM MT: wholly wet on top and on the risers, the risers darker by the measure of how open a point lies, next to no moss on the treads, and wider, deeper joints with rounder edges on the whole block: beside `S04` the steps stood pale, dry and sharp where the picture has its darkest stone, wet, in heavy blocks worn round, STATED by eye from the working frames of Dec 5, 2026, 11:43 and 11:50 PM MT (the second with joints 0.08 m wide and 0.12 m deep, which read as gaps between loose blocks; these stand between that and the common numbers)."
+  },
+  "stoneThinAgain": {
+   "v": [0.92, 3],
+   "note": "Starting number. The stone floors and walls. [the share of its count of triangles under which a thing's lighter mesh is thinned once more, from the fine mesh again, asking for more by as much as it fell short; how many times at most, a count]. Where hidden stone is plain the thinning ends under its count (the paved way at the tier rough: 4,418 of 6,000, MEASURED Dec 5, 2026, 9:49 PM MT), and the seen stone is owed the rest. New Dec 5, 2026, 10:03 PM MT."
   },
   "stoneKeptShare": {
    "v": 0.3,
@@ -2104,6 +2128,38 @@
   "stoneWetTop": {
    "v": 0.7,
    "note": "Starting number. The stone floors and walls. How wet a face that looks straight up is, added to the wet of the upright faces: water stands and runs on the steps of S04."
+  },
+  "stoneWetUpright": {
+   "v": 0.7,
+   "note": "Starting number. The stone floors and walls. How wet an upright face is, added to the wet every upright face has: water runs down the risers and the walls of S04, which are its darkest stone. New with the take of Dec 5, 2026, about 8:10 PM MT; until then stoneWetTop wetted the tops alone."
+  },
+  "stoneMossHigh": {
+   "v": [0.05, 0.8],
+   "note": "Starting number. The stone floors and walls. The share of the patches of moss high on a thing (mossHigh) that a stone floor or wall keeps: first where the walker treads (a step, the paved way, a wing of the platform), then on a wall or a kerb. S04 has dark bare treads with moss in their joints and at their edges, and green tops on the kerbs and side walls. The first was 0.2 in the take of 9:08 PM MT, Dec 5, 2026: the patches are five times as strong as they are wide (mossHigh), so a fifth still left whole patches green on the treads (0.21 to 0.42 of moss on the steps' tops, by area). New with the take of Dec 5, 2026, 9:01 PM MT; until then every stone thing kept all of them, and the treads stood green."
+  },
+  "stoneUprightShade": {
+   "v": 0.45,
+   "note": "Starting number. The stone floors and walls. How much darker the blue of the point colour (the measure of how open a point lies) stands on an upright face than on a top: an upright face sees half the sky, and the risers of S04 are its darkest stone. New with the take of Dec 5, 2026, 9:01 PM MT; until then a riser's blue stood as high as its tread's."
+  },
+  "stonePits": {
+   "v": [[60, 0.25, 0.2, 0.004], [38, 0.3, 0.3, 0.007], [22, 0.3, 0.2, 0.01]],
+   "note": "Starting number. The stone floors and walls. Their own pits, as the head's `pits`: each [cells a metre, radius of a pit as a part of a cell, part of the cells that hold a pit, depth in metres]. Dressed blocks, pitted finer and shallower than a carved head: with the head's pits (the largest near 0.07 m across and 0.03 m deep) the risers stood spotted with dark round dots beside S04, whose risers are plain dark wet stone. New with the take of Dec 5, 2026, 9:01 PM MT."
+  },
+  "stoneHidden": {
+   "v": [0.03, 0.005, 100.0, 0.25],
+   "note": "Starting number. The stone floors and walls. What of a thing is never seen (hidden.py on the bake branch): the faces that lie against another floor, wall or plinth of the layout, and its foot. [how far inside the other thing's edges a face must lie to count as hidden, in metres, so that a strip beside a worn edge stays seen; how far out of the thing's own box a point is brought before it is asked, in metres; how hard the hidden stone is thinned before the seen, as the factor of the thinning for its weights; the size the hidden stone is given on the sheet, as a part of its own (1 its own size)]. MEASURED before it, Dec 5, 2026: a step of the flight is a box from the bed up, 4 m wide and up to 2 m tall, and about a ninth of its skin is seen (its tread and the top 0.2 m of its riser); the rest took eight ninths of its triangles and of its sheet, and the seen stone stood coarse beside S04. The hidden faces stay, so the stone still fills its box. The mesh is cut along the line between seen and hidden, so that no triangle lies across it. MEASURED on scratch bakes of the first step at the tier rough, Dec 5, 2026 (triangles on its tread, on the top strip of its riser, the sheet's texels a metre there): without it 121, 74, 135; factor 5: 297, 164, about 250; 50: 773, 322, about 260; 100 with the cut: 1,155, 555, about 335. New with the take of Dec 5, 2026, 9:01 PM MT. Since the take of Dec 5, 2026, 9:39 to 9:49 PM MT the hidden stone is also plain in the field (hidden.py, plain: the layout's box itself, without joints, sunk slabs, wear or chips), and no number was added for it: carved, it folded over itself under the thinning and held its triangles (MEASURED on the paved way at the tier rough: about 4,400 of 6,387 triangles in its foot, 325 in its top)."
+  },
+  "stoneFacesHeld": {
+   "v": [30, 0.35],
+   "note": "Starting number. The stone floors and walls. What the test beside the scene's code holds of their point colour: [within how many degrees of straight up a triangle counts as a top, and of upright as an upright face; the most moss, by area, the top of a thing the walker treads on carries]. MEASURED on the take of Dec 5, 2026, 9:39 to 9:49 PM MT (means by area of the files' point colours): the tops of the steps 0.15 to 0.24, of the wings 0.24 and 0.25, of the paved way 0.26, 0.25 and 0.23 at its three tiers, of the kerbs 0.52 and 0.65, of the side walls 0.30 and 0.41; the upright faces lie open 0.47 to 0.60. The second number was 0.5 until that take (written 9:49 PM MT), when the treads' share of the high moss went to a twentieth (stoneMossHigh); in the take of 9:08 PM MT the tops of the steps carried 0.21 to 0.42, of the wings 0.39 and 0.49."
+  },
+  "stoneFirstForm": {
+   "v": [],
+   "note": "Starting number, here a list of names and no number of the shape. The stone floors and walls, by their names in the layout, whose files are still those of the first form (Dec 4, 2026) because a bake from this data file fails this folder's own test of the file (RECIPE.md says by how much). The test of the point colour (stoneFacesHeld) says of each of them that it fails it, and does not hold it. Empty since the take of Dec 5, 2026, 9:39 to 9:49 PM MT: the paved way, the last of them, is baked anew at every tier (until then it stood here)."
+  },
+  "stoneWear": {
+   "v": [[0.5, 0.02], [0.16, 0.012], [0.05, 0.005]],
+   "note": "Starting number. The stone floors and walls. Their own wear, as the head's `wear`: pairs of a size in metres and how far the skin moves at that size, in metres; rough hewn blocks, where the head's skin is dressed smoother. New with the take of Dec 5, 2026, about 8:10 PM MT; until then the head's `wear` held here."
   },
   "plinthRing": {
    "v": [
@@ -2283,8 +2339,8 @@
    "note": "Starting number. The upright heads of the causeway, Dec 5, 2026, 2:58 PM MT (the lead's note n3040, point 3: first what is furthest from the approved picture). An upright other head that bears a fringe (variantFringeEach: the near right head) keeps its fringe, as a fallen head does by fallenFringeBand, and by the same two numbers: the band's break and the bites out of the band's lower edge are cut after the fringe is laid (form.py) and scooped that head's forehead bare, stubs of rods left over the eyes (MEASURED by one rough bake laid nowhere, seen grey from the front of its file by code beside the file as it stood; the sheet T-H has about thirteen rods across the brow). breakShare: the share of the break's size, after variantBandBreakSizeEach, that such a head keeps. bandChips: its own six numbers in the place of bandChips. Read by variants.py, which writes the break's size and the count of bites into the head's record (bandBreakM, bandBites). An upright head without a fringe keeps the break and the bites of its own chance stream."
   },
   "variantDiscCarve": {
-   "v": {"gridMarginM": 0.5, "flatDisc": [0, 0.81, 1.333, 1.333, 0.105, 2.2, 3, 0.06, 0.1, 1.15, 0.7], "fringe": [0, 0.78, 0.36, 0.15, 0.052, 0.004, 0.03, 6, 71, 0.012, 0.08, 0.3, 0.45], "mossHigh": [1.2, 0.7, 0.65], "mossInHollow": 0.25},
-   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, ask 2, way (a): the disc wider and taller than the layout's box, by one scratch bake first, said by code how far the disc and the rods stand out of the box; the box and the solids of world/layout.json stay unchanged). The numbers that head has in the place of the sample head's, each by its own name in this file: variants.py writes them into its data and says their names in its record, as fallenCarve does for a fallen head; every other head keeps its own. STATED by eye from the sheet T-H and from the unit's approved picture, each held beside the frame, unmarked, not measured on them by code: there the disc is a round slab about 1.28 times as wide as the face and about 0.31 of the head's height, of bare dark stone with white lichen, three bold ribs round the lower part of its rim; about thirteen thick rods hang close together from under it over brow and eyes, short over the nose and long at the sides; ours was as wide as the head, its rods faint and its brow heavy with moss. So: flatDisc with a half width and half depth of 1.333 of the box's, an outline nearer a circle (power 2.2), grooves 0.06 m deep and 0.10 m wide, and two numbers more, its top at 1.15 of the height and the grooves kept to the lower 0.7 of the rim; fringe with rods 0.052 m thick that hang 0.36 to 0.15 of the height under the band's lower edge and stand nearly clear of the skin, and two numbers more, by which a rod within 0.3 of the half width of the middle keeps 0.45 of its length (the nose stays seen); gridMarginM 0.5, so that the field holds the wider disc; mossHigh and mossInHollow less, so that the disc and the brow are stone and not moss. MEASURED by code on the scratch bake at the rough tier (out/work, laid nowhere), against the layout's box of this head: the stone stands out of it 0.274 m left, 0.384 m right, 0.172 m in front, 0.471 m behind and 0.423 m above (the head's lean is in the file); the lowest point that passes the box by more than fitToleranceM lies 1.982 m over the head's foot; under the band's lower edge the rods end 0.074 m inside the box's front face."
+   "v": {"gridMarginM": 0.5, "flatDisc": [0, 0.81, 1.333, 1.333, 0.105, 2.2, 3, 0.06, 0.1, 1.15, 0.7], "fringe": [0, 0.78, 0.33, 0.24, 0.052, 0.004, 0.03, 6, 71, 0.012, 0.08, 0.3, 0.6], "noseBreak": [-0.03, 0.12, 0.0, -0.45, -0.8, -0.35, 0.007, 0.03, 0.2], "mossHigh": [1.2, 0.7, 0.65], "mossInHollow": 0.25},
+   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, ask 2, way (a): the disc wider and taller than the layout's box, by one scratch bake first, said by code how far the disc and the rods stand out of the box; the box and the solids of world/layout.json stay unchanged). The numbers that head has in the place of the sample head's, each by its own name in this file: variants.py writes them into its data and says their names in its record, as fallenCarve does for a fallen head; every other head keeps its own. STATED by eye from the sheet T-H and from the unit's approved picture, each held beside the frame, unmarked, not measured on them by code: there the disc is a round slab about 1.28 times as wide as the face and about 0.31 of the head's height, of bare dark stone with white lichen, three bold ribs round the lower part of its rim; about thirteen thick rods hang close together from under it over brow and eyes, short over the nose and long at the sides; ours was as wide as the head, its rods faint and its brow heavy with moss. So: flatDisc with a half width and half depth of 1.333 of the box's, an outline nearer a circle (power 2.2), grooves 0.06 m deep and 0.10 m wide, and two numbers more, its top at 1.15 of the height and the grooves kept to the lower 0.7 of the rim; fringe with rods 0.052 m thick that hang 0.36 to 0.15 of the height under the band's lower edge and stand nearly clear of the skin, and two numbers more, by which a rod within 0.3 of the half width of the middle keeps 0.45 of its length (the nose stays seen); gridMarginM 0.5, so that the field holds the wider disc; mossHigh and mossInHollow less, so that the disc and the brow are stone and not moss. MEASURED by code on the scratch bake at the rough tier (out/work, laid nowhere), against the layout's box of this head: the stone stands out of it 0.274 m left, 0.384 m right, 0.172 m in front, 0.471 m behind and 0.423 m above (the head's lean is in the file); the lowest point that passes the box by more than fitToleranceM lies 1.982 m over the head's foot; under the band's lower edge the rods end 0.074 m inside the box's front face. Dec 5, 2026, 7:22 PM MT (the lead's note n3040, point 3, first what is furthest from the approved picture, and n3045, point 1): held beside the unit's approved picture, unmarked, the rods of ours hung ragged, some to the tip of the nose and some stubs, and its nose was a broken lump, where the picture's rods end close to one line over the eyes and its nose is whole and strong. So the rods now end 0.33 to 0.24 of the height under the band's lower edge (0.36 to 0.15 before), a rod at the very middle keeps 0.6 of its length (0.45 before), and this head has a noseBreak of its own whose third number, how deep behind the tip, is 0.0: form.py cuts no break then, the other numbers are the sample head's. STATED by eye on one scratch bake at the tier rough, laid nowhere, seen grey from the front of its file by code beside the file as it stood."
   },
   "fallenTurnStepDeg": {
    "v": 5,

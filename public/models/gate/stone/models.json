@@ -40,9 +40,9 @@
    "materials": [
     "fern"
    ],
-   "triangles": 6448,
-   "bytes": 1123600,
-   "sha256": "acb3df5e9128df690e49601ee2fb91563816eff9e6093d05c92a7c29c8dbb5be"
+   "triangles": 7564,
+   "bytes": 1317784,
+   "sha256": "4ad2fe6d4070562171807e9fa701ec7bd4c0200fff7d788813f4d8d062e87e10"
   },
   {
    "part": "gate.forecourt-paving",
@@ -2123,9 +2123,9 @@
     "leafy-door-vines",
     "vine-leaf"
    ],
-   "triangles": 33975,
-   "bytes": 2014752,
-   "sha256": "74dae83062450945dd02b7fe9b704276f0f3c2354955a0af069b81691340004e"
+   "triangles": 37235,
+   "bytes": 2266716,
+   "sha256": "c69f2ccdaf7807bcc3c88bcad555816d7f909a27d63dbbbe6bd8ee146bb0f77c"
   },
   {
    "part": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
@@ -2135,9 +2135,9 @@
     "hanging-root-curtain",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 93410,
-   "bytes": 3889556,
-   "sha256": "9b662a7d5fb7828dfb64e4ce1ba9da466aa0a7cfa9ea519cf3a9bddba8dd0925"
+   "triangles": 99910,
+   "bytes": 4126236,
+   "sha256": "87db69a5421876e8c7a1abe13507b37e2d75ab49c21bb22761fc95c1a7733645"
   },
   {
    "part": "gate.round-stone-door",
@@ -2283,7 +2283,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 268834,
+ "triangles": 279710,
  "dressing": [
   {
    "part": "gate.ferns-on-the-steps-of-the-temple-front",
@@ -2294,14 +2294,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.3148,
+    -5.507,
     -0.021,
-    -2.7699
+    -2.8338
    ],
    "max": [
-    4.6951,
-    5.6388,
-    1.6454
+    4.855,
+    5.7014,
+    1.7541
    ]
   },
   {
@@ -2313,14 +2313,14 @@
     "Leafy vines and hanging roots over the door"
    ],
    "min": [
-    -5.1559,
-    0.0192,
-    -2.6621
+    -5.0233,
+    0.0036,
+    -2.6946
    ],
    "max": [
-    3.0963,
-    5.5728,
-    0.9908
+    3.3534,
+    5.7065,
+    0.8921
    ]
   },
   {
@@ -2333,13 +2333,13 @@
    ],
    "min": [
     -5.5302,
-    -0.0189,
+    -0.0267,
     -2.6926
    ],
    "max": [
     5.4995,
     5.7249,
-    2.8548
+    3.5842
    ]
   },
   {
@@ -2379,7 +2379,7 @@
   },
   "stepFerns": {
    "ferns": 17,
-   "fronds": 166,
+   "fronds": 197,
    "notMade": 0,
    "feet": [
     [
@@ -2388,92 +2388,95 @@
      -0.285
     ],
     [
-     -4.939,
+     -5.03,
      1.08,
-     -0.91
+     0.104
     ],
     [
-     -4.85,
+     -4.693,
      1.08,
-     -0.149
+     0.008
     ],
     [
-     4.059,
+     4.301,
      1.08,
-     0.208
+     0.221
     ],
     [
-     4.258,
+     4.111,
      1.08,
-     -0.286
+     -0.217
     ],
     [
-     -3.748,
+     -3.823,
      2.33,
-     -1.017
+     -0.554
     ],
     [
-     -4.054,
+     -3.881,
      2.33,
-     -0.762
+     -0.97
     ],
     [
-     2.389,
+     2.966,
      2.33,
-     -1.117
+     -0.822
     ],
     [
-     -2.514,
+     -3.636,
      3.73,
-     -1.528
+     -1.629
     ],
     [
-     3.877,
+     2.184,
      3.73,
-     -1.656
+     -1.744
     ],
     [
-     -2.587,
+     -3.122,
      5.48,
-     -2.332
+     -2.428
     ],
     [
-     2.213,
+     3.448,
      5.48,
-     -2.439
+     -2.306
     ],
     [
-     -4.113,
+     -3.959,
      -0.02,
-     0.855
+     1.333
     ],
     [
-     -4.619,
+     -4.057,
      -0.02,
-     1.262
+     0.879
     ],
     [
-     -3.516,
+     -3.436,
      -0.02,
-     1.215
+     1.24
     ],
     [
-     3.304,
+     4.382,
      -0.02,
-     0.998
+     1.056
     ],
     [
-     4.051,
+     3.815,
      -0.02,
-     0.754
+     0.673
     ]
    ]
   },
   "hungVines": {
-   "strands": 132,
-   "leaves": 1474,
+   "strands": 135,
+   "leaves": 1115,
    "notMade": 0,
-   "longestM": 4.162
+   "longestM": 4.304,
+   "crownTufts": 98,
+   "crownLeaves": 724,
+   "crownLeftOut": 47
   },
   "trees": [
    {
@@ -2492,10 +2495,10 @@
    "longestM": 4.53,
    "forks": 29,
    "runOn": 13,
-   "stout": 15,
+   "stout": 14,
    "stoutLongestM": 7.18,
    "stoutForks": 15,
-   "stoutEnds": 34
+   "stoutEnds": 36
   },
   "cutVines": {
    "strands": 27,

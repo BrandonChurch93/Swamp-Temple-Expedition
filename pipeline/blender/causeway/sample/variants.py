@@ -236,6 +236,13 @@ def main():
         d["stone"] = said["stone"] = True
         floors = config["units"][unit]["build"]["kinds"]["floors"]  # a floor wears the paving's stone, a wall the kerb's
         d["materials"] = dict(d["materials"], stone=d["materials"]["paving" if s["kind"] in floors else "kerb"])
+        if "stoneOwnEach" in d["numbers"]:  # a kind of stone thing has numbers of its own in the place of the common ones, each by its name: by the place of its kind among the config's kinds, the floors first, then the solids
+            kinds = floors + config["units"][unit]["build"]["kinds"]["solids"]
+            own = d["numbers"]["stoneOwnEach"]["v"][kinds.index(s["kind"])]
+            for key, value in own.items():
+                d["numbers"][key]["v"] = copy.deepcopy(value)
+            if own:
+                said["stoneOwn"] = sorted(own)
         path = os.path.join(out, slug(s["name"]) + ".json")
         with open(path, "w", encoding="utf-8") as f:
             f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")

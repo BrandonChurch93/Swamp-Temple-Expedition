@@ -14,7 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -476,6 +476,117 @@ describe('the tone of a built shape', () => {
     expect(grainFrom((n) => n === 'tangent')).toBe('tangent');
     expect(grainFrom(() => false)).toBe('up');
     expect(ALONG_ATTRIBUTE).toBe('_ALONG'.toLowerCase());
+  });
+
+  // The torrents beside S13 (the lead's note n3043: "the water's row stays yours"; the far builder's take 10 of
+  // 7:38 PM MT, Dec 5, 2026: every point of the water carries `_FLOW`, metres across the fall and down it).
+  it('lays the grain of running water by the maker\'s own flow coordinates of each point, before any direction: long down the fall and narrow across it on a face turned any way', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const box = (flow: boolean) => {
+      const shape = new THREE.BoxGeometry(1, 1, 1);
+      const count = shape.getAttribute('position').count;
+      shape.setAttribute('tangent', new THREE.BufferAttribute(new Float32Array(count * 4).fill(1), 4));
+      shape.setAttribute(ALONG_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count * 3).fill(1), 3));
+      if (flow) shape.setAttribute(FLOW_ATTRIBUTE, new THREE.BufferAttribute(new Float32Array(count * 2).fill(1), 2));
+      return shape;
+    };
+    const withFlow = new THREE.Mesh(box(true), own);
+    const without = new THREE.Mesh(box(false), own);
+    hook.dressModel(null, new THREE.Group().add(withFlow, without));
+    const a = withFlow.material as THREE.MeshStandardMaterial;
+    const b = without.material as THREE.MeshStandardMaterial;
+    expect(a).not.toBe(b);
+    expect(a.customProgramCacheKey()).not.toBe(b.customProgramCacheKey());
+    const [sa, sb] = [compiled(a), compiled(b)];
+    // The two numbers of the point reach the pixel as they are: no matrix turns them, they are no direction.
+    expect(sa.vertexShader).toContain(`attribute vec2 ${FLOW_ATTRIBUTE};`);
+    expect(sa.vertexShader.match(new RegExp(`vLookFlow = ${FLOW_ATTRIBUTE};`, 'g'))).toHaveLength(1);
+    expect(sa.vertexShader.match(/varying vec2 vLookFlow;/g)).toHaveLength(1);
+    expect(sa.vertexShader).not.toContain(`attribute vec3 ${ALONG_ATTRIBUTE};`);
+    expect(sa.vertexShader).not.toContain('tangent.xyz');
+    // The mesh without them: the maker's direction, as before, and no word of the flow on either side.
+    expect(sb.vertexShader).not.toContain('vLookFlow');
+    expect(sb.vertexShader).not.toContain(FLOW_ATTRIBUTE);
+    expect(sb.fragmentShader).not.toContain('#define LOOK_FLOW');
+    expect(sb.vertexShader).toBe(compiled(surfaceMaterial(name, look, { seed: config.seed, waterY: 0, pass, soft }, 'along', own)).vertexShader);
+    // The pixel's side differs by the one switch alone; under it the grain's place is the flow's, written once,
+    // after the world's line and before the grain is first read.
+    expect(sa.fragmentShader.split('#define LOOK_FLOW\n').length).toBe(2);
+    expect(sa.fragmentShader.replace('#define LOOK_FLOW\n', '')).toBe(sb.fragmentShader);
+    const flowLine = 'sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);';
+    expect(sa.fragmentShader.split(flowLine).length).toBe(2);
+    const at = (text: string) => sa.fragmentShader.indexOf(text);
+    expect(at('vec3 sfGp = ')).toBeGreaterThan(0);
+    expect(at('#ifdef LOOK_FLOW\n    //')).toBeGreaterThan(at('vec3 sfGp = '));
+    expect(at(flowLine)).toBeGreaterThan(at('#ifdef LOOK_FLOW\n    //'));
+    expect(at('sfFbm(sfGp)')).toBeGreaterThan(at(flowLine));
+    // The height of the place is not in it (the way down is the flow's alone), nor a direction, nor the flow's first number.
+    expect(flowLine).not.toMatch(/sfP\.y|vLookWorld|sfG\b|vLookFlow\.x/);
+    expect(flowLine.match(/sfP\.[xz] \/ uSfGrain\.y/g)).toHaveLength(2);
+    // The order: the flow's coordinates, then the maker's direction, then the tangents, then up; the name is the
+    // file's `_FLOW` in small letters.
+    expect(grainFrom((n) => n === FLOW_ATTRIBUTE || n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('flow');
+    expect(grainFrom((n) => n === ALONG_ATTRIBUTE || n === 'tangent')).toBe('along');
+    expect(FLOW_ATTRIBUTE).toBe('_FLOW'.toLowerCase());
+    // The same line in numbers: the place on the ground plan over the grain's width, the flow's way down over its length.
+    const grainM: [number, number] = [3, 0.25];
+    expect(flowGrainPlace([0.5, 9, -2], [4, 1.5], grainM)).toEqual([0.5 / 0.25, 1.5 / 3, -2 / 0.25]);
+    // One metre down the fall moves the grain's place by far less than one metre to either side on the ground plan, and
+    // the height alone and the flow's first number alone move it not at all: streaks down the fall on every face.
+    const here = flowGrainPlace([0, 0, 0], [0, 0], grainM);
+    const down = flowGrainPlace([0, -1, 0], [0, 1], grainM);
+    const besideX = flowGrainPlace([1, 0, 0], [0, 0], grainM);
+    const besideZ = flowGrainPlace([0, 0, 1], [1, 0], grainM);
+    const moved = (p: number[]) => Math.hypot(p[0] - here[0], p[1] - here[1], p[2] - here[2]);
+    expect(flowGrainPlace([0, -1, 0], [0, 0], grainM)).toEqual(here);
+    expect(flowGrainPlace([0, 0, 0], [1, 0], grainM)).toEqual(here);
+    expect(moved(besideX)).toBeGreaterThan(moved(down) * 8);
+    expect(moved(besideZ)).toBeGreaterThan(moved(down) * 8);
+  });
+
+  it('tears the foam of running water along the flow: on a mesh with the flow and the maker\'s tint the water\'s own colour shows again in the furrows between the streaks, by the share the furrows have in the grain; with one of the two alone nothing of it is switched on', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const box = (...names: [string, number][]) => {
+      const shape = new THREE.BoxGeometry(1, 1, 1);
+      const count = shape.getAttribute('position').count;
+      for (const [n, size] of names) shape.setAttribute(n, new THREE.BufferAttribute(new Float32Array(count * size).fill(1), size));
+      return shape;
+    };
+    const both = new THREE.Mesh(box([FLOW_ATTRIBUTE, 2], [TINT_ATTRIBUTE, 1]), own);
+    const flow = new THREE.Mesh(box([FLOW_ATTRIBUTE, 2]), own);
+    const tint = new THREE.Mesh(box([TINT_ATTRIBUTE, 1]), own);
+    hook.dressModel(null, new THREE.Group().add(both, flow, tint));
+    const [sb, sf, st] = [both, flow, tint].map((m) => compiled(m.material as THREE.MeshStandardMaterial));
+    const has = (text: string, word: string) => text.includes(`#define ${word}\n`);
+    expect([has(sb.fragmentShader, 'LOOK_FLOW'), has(sb.fragmentShader, 'LOOK_TINT')]).toEqual([true, true]);
+    expect([has(sf.fragmentShader, 'LOOK_FLOW'), has(sf.fragmentShader, 'LOOK_TINT')]).toEqual([true, false]);
+    expect([has(st.fragmentShader, 'LOOK_FLOW'), has(st.fragmentShader, 'LOOK_TINT')]).toEqual([false, true]);
+    // The colour before the tint is kept, and mixed back after it, each once and only where both switches are set.
+    const text = sb.fragmentShader;
+    const keep = 'vec3 sfBare = sfAlbedo;';
+    const tintLine = 'sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));';
+    const tear = 'sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);';
+    expect(text.split(keep).length).toBe(2);
+    expect(text.split(tear).length).toBe(2);
+    expect(text).toMatch(/#if defined\(LOOK_FLOW\) && defined\(LOOK_TINT\)\s*vec3 sfBare = sfAlbedo;\s*#endif/);
+    expect(text).toMatch(/#if defined\(LOOK_FLOW\) && defined\(LOOK_TINT\)\s*(\/\/[^\n]*\n\s*)+sfAlbedo = mix\(sfAlbedo, sfBare, [^\n]*\n\s*#endif/);
+    expect(text.indexOf(keep)).toBeGreaterThan(text.indexOf('float sfFurrow = '));
+    expect(text.indexOf(tintLine)).toBeGreaterThan(text.indexOf(keep));
+    expect(text.indexOf(tear)).toBeGreaterThan(text.indexOf(tintLine));
+    // Before lichen, moss and wet are laid on, as the tint itself.
+    expect(text.indexOf(tear)).toBeLessThan(text.indexOf('float sfRough = uSfMore.w;'));
+    // The same line in numbers: whole in a furrow's line where the maker marks foam, none on a crest, none without foam.
+    expect(tornTintShare(1, 0, 0.6)).toBeCloseTo(0.6, 12);
+    expect(tornTintShare(1, 1, 0.6)).toBe(0);
+    expect(tornTintShare(0, 0, 1)).toBe(0);
+    expect(tornTintShare(0.5, 0.25, 0.8)).toBeCloseTo(0.3, 12);
+    expect(tornTintShare(2, 0, 1)).toBe(1);
+    expect(tornTintShare(-1, 0, 1)).toBe(0);
+    expect(tornTintShare(1, 0, 0)).toBe(0);
   });
 });
 

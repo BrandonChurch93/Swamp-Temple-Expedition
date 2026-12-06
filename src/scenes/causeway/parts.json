@@ -11,13 +11,17 @@
         "files": [
           "public/models/causeway/flight-step-1.rough.glb",
           "public/models/causeway/flight-step-1.rough.stone-height.png",
+          "public/models/causeway/flight-step-1.preview.glb",
+          "public/models/causeway/flight-step-1.preview.stone-height.png",
+          "public/models/causeway/flight-step-1.glb",
+          "public/models/causeway/flight-step-1.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -32,13 +36,17 @@
         "files": [
           "public/models/causeway/flight-step-2.rough.glb",
           "public/models/causeway/flight-step-2.rough.stone-height.png",
+          "public/models/causeway/flight-step-2.preview.glb",
+          "public/models/causeway/flight-step-2.preview.stone-height.png",
+          "public/models/causeway/flight-step-2.glb",
+          "public/models/causeway/flight-step-2.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -53,13 +61,17 @@
         "files": [
           "public/models/causeway/flight-step-3.rough.glb",
           "public/models/causeway/flight-step-3.rough.stone-height.png",
+          "public/models/causeway/flight-step-3.preview.glb",
+          "public/models/causeway/flight-step-3.preview.stone-height.png",
+          "public/models/causeway/flight-step-3.glb",
+          "public/models/causeway/flight-step-3.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -74,13 +86,17 @@
         "files": [
           "public/models/causeway/flight-step-4.rough.glb",
           "public/models/causeway/flight-step-4.rough.stone-height.png",
+          "public/models/causeway/flight-step-4.preview.glb",
+          "public/models/causeway/flight-step-4.preview.stone-height.png",
+          "public/models/causeway/flight-step-4.glb",
+          "public/models/causeway/flight-step-4.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -95,13 +111,17 @@
         "files": [
           "public/models/causeway/flight-step-5.rough.glb",
           "public/models/causeway/flight-step-5.rough.stone-height.png",
+          "public/models/causeway/flight-step-5.preview.glb",
+          "public/models/causeway/flight-step-5.preview.stone-height.png",
+          "public/models/causeway/flight-step-5.glb",
+          "public/models/causeway/flight-step-5.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -116,13 +136,17 @@
         "files": [
           "public/models/causeway/flight-step-6.rough.glb",
           "public/models/causeway/flight-step-6.rough.stone-height.png",
+          "public/models/causeway/flight-step-6.preview.glb",
+          "public/models/causeway/flight-step-6.preview.stone-height.png",
+          "public/models/causeway/flight-step-6.glb",
+          "public/models/causeway/flight-step-6.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -143,7 +167,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -164,7 +188,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -185,7 +209,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -206,7 +230,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -266,7 +290,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -287,7 +311,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "016c2a346025fc5a7b649fa89d244ff7cbe88c88",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -308,7 +332,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "e4ea095a66005a1f32f314087fcac5b402309eb1",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -329,7 +353,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "e4ea095a66005a1f32f314087fcac5b402309eb1",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -344,13 +368,17 @@
         "files": [
           "public/models/causeway/causeway-deck-paved-way.rough.glb",
           "public/models/causeway/causeway-deck-paved-way.rough.stone-height.png",
+          "public/models/causeway/causeway-deck-paved-way.preview.glb",
+          "public/models/causeway/causeway-deck-paved-way.preview.stone-height.png",
+          "public/models/causeway/causeway-deck-paved-way.glb",
+          "public/models/causeway/causeway-deck-paved-way.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -365,13 +393,17 @@
         "files": [
           "public/models/causeway/kerb-left.rough.glb",
           "public/models/causeway/kerb-left.rough.stone-height.png",
+          "public/models/causeway/kerb-left.preview.glb",
+          "public/models/causeway/kerb-left.preview.stone-height.png",
+          "public/models/causeway/kerb-left.glb",
+          "public/models/causeway/kerb-left.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -386,13 +418,17 @@
         "files": [
           "public/models/causeway/kerb-right.rough.glb",
           "public/models/causeway/kerb-right.rough.stone-height.png",
+          "public/models/causeway/kerb-right.preview.glb",
+          "public/models/causeway/kerb-right.preview.stone-height.png",
+          "public/models/causeway/kerb-right.glb",
+          "public/models/causeway/kerb-right.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "8feb160d488555fe414dcccc29d9ff60794d3da6",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }

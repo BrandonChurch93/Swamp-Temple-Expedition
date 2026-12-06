@@ -139,3 +139,31 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The gate's hung vines, take 8 (Dec 5, 2026, 7:36 PM MT)
 
 - The hung vines, take 8: a strand leans as it falls, away from the middle of the door's lintel, by a lean of its own (a leafy one up to 0.38 m for each metre it hangs, a thin root up to 0.3 m, a few a little the other way), so that the strands trail slantwise outward as the roots they hang among do and no longer stand as a curtain of plumb lines (S05's trail slantwise along the roots); a strand whose lean would take it into a solid, into the round door's box or out of the area hangs plumb as before (none did). The lean is drawn from a seed of its own: every strand starts where it did. On `agent/scenes-far-bake` at `6759b4e3`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The gate's hung vines, take 9 (Dec 5, 2026, 8:24 PM MT)
+
+- The hung vines, take 9: the leaves of the strands that hang from the door lintel's left end begin at its edge (a place may name its own bare length below the edge: 0 to 0.1 m and 0 to 0.15 m there, where the kind's is 0 to 1.1 m), and that end carries 8 leafy strands of its second row where it had 5 (MEASURED: 135 strands, 1,788 leaves; 132 and 1,474 before). Seen by the builder at `gate.test` beside S05 in a scratch tree before this hand-in: the green begins at the lintel's edge and falls as one broad mass down the left of the door, as S05's does; before, the lintel's left end stood bare. On `agent/scenes-far-bake` at `e6209590`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The gate's hung vines, take 10 (Dec 5, 2026, 9:15 PM MT)
+
+- The hung vines, take 10: the leafy strands' leaves are smaller and fewer (0.07 to 0.18 m long, where they were 0.09 to 0.3 m; one to three at a place, where one to four; 45 of a hundred places left bare, where 30). No strand moves (MEASURED: 135 strands; 1,115 leaves, 1,788 before). Seen by the builder at `gate.test` beside S05 in a scratch tree before this hand-in: the green left of the door is loose, small leaves in tufts along each strand with the thin roots and the stone showing between them, as S05's is; before, it stood as one solid sheet of large leaves. On `agent/scenes-far-bake` at `7ce0fb67`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The hung vines, take 11, and the roots over the tiers, take 21 (Dec 5, 2026, 10:02 PM MT)
+
+- Leaves of the leafy strands' own kind lie heaped on top of the lintel's left half, along the front edges of the left tiers and on the top blocks at the left, where the strands begin (S05 has them there; before, a strand's bare top lay on bare stone): 98 tufts, 724 leaves, 47 leaves left out by the rules on the way, the boxes and the bounds; no strand moved. Before the right tiers one thick root and two thinner ones stand where two and four stood (S05's stone is nearly bare there, beside the one great root down the right jamb). On `agent/scenes-far-bake` at `49cffe46`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 10:02 PM MT)
+
+- The three roots that led over the temple top to the roots no longer made before the right tiers are gone (12 lead to the stout roots, 3 more). Its tangents are rounded to three places by the script's own step (`roundTangents` in the shapes): one tangent lay on the edge of the exporter's four-place rounding and the file came out in two forms, two bytes apart, from bake to bake (MEASURED on sets 240 and 241). On `agent/scenes-far-bake` at `49cffe46`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's great root, take 22, and the ferns on the tiers, take 3 (Dec 5, 2026, 10:52 PM MT)
+
+- the great root down the right jamb parts at its foot into seven to nine thinner roots that fan to the side away from the door over the paving; the ferns on the tiers are longer and fuller (0.42 to 0.75 m, 9 to 13 fronds) On `agent/scenes-far-bake` at `deb91a4c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The gate's wall growth, take 23 (Dec 5, 2026, 11:40 PM MT)
+
+- The great root's foot parts into fewer, thicker roots that sweep to their side in curves (5 to 7 ends, each 0.8 of the root's own thickness where it parts, a power of 1.8 on its way to the side, its own winding), where take 22's foot was a fan of thin, nearly straight rays; and two heavy roots come down the left jamb beside the door, with ends that part away from the door (S05: a heavy mass of roots stands left of the door). On `agent/scenes-far-bake` at `143f7cf2`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 11:40 PM MT)
+
+- Two more stout roots over the temple top, which feed the two heavy roots down the left jamb (the wall growth's take 23). On `agent/scenes-far-bake` at `143f7cf2`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.

@@ -266,9 +266,10 @@ export function wetSunMirror(wetGloss01: number, share01: number): number {
 
 /**
  * Where the grain of a surface runs: along an attribute of the mesh in the world's space (`aLookGrain`), along the
- * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up.
+ * maker's own direction a point in the mesh's space (`along`, the attribute ALONG_ATTRIBUTE), along its tangents, or up;
+ * or, for running water, by the maker's own two flow coordinates of each point (`flow`, the attribute FLOW_ATTRIBUTE).
  */
-export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up';
+export type GrainFrom = 'attribute' | 'along' | 'tangent' | 'up' | 'flow';
 
 const SURFACE_PARS = /* glsl */ `
 varying vec3 vLookWorld;
@@ -285,6 +286,9 @@ varying vec3 vLookWorld;
   varying vec3 vLookOwn;
 #endif
 varying vec3 vLookGrain;
+#ifdef LOOK_FLOW
+  varying vec2 vLookFlow;
+#endif
 uniform float uLookWaterY;
 uniform float uLookSee;
 uniform float uLookOn;
@@ -303,6 +307,9 @@ uniform vec4 uSfMossWhere;
 uniform vec3 uSfMossEdge;
 uniform vec4 uSfWet;
 uniform vec4 uSfTone;
+uniform vec4 uSfCourse;
+uniform vec4 uSfWear;
+uniform vec2 uSfStain;
 uniform vec2 uSfCluster;
 uniform vec2 uSfLichenOwn;
 uniform float uSfWetOwn;
@@ -389,6 +396,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   #else
     vec3 sfMask = vec3(0.0, 0.0, 1.0);
   #endif
+  // The place the courses of a wall are laid by: the world's own, before the surface's seed slides the grain.
+  vec3 sfC = sfP;
   sfP += uSfSeed;
   vec3 sfG = normalize(vLookGrain);
   float sfAlong = dot(sfP, sfG);
@@ -408,9 +417,43 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     float f = fract(s);
     sfSeam = 1.0 - smoothstep(0.0, uSfTone.z, min(f, 1.0 - f));
   }
-  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
-  // Where a pixel is wider than the grain, the grain goes to its mean: no single bright or dark pixels far off.
+  // How wide a pixel is on the surface, in metres.
   float sfWide = length(fwidth(vLookWorld));
+  // The courses of a wall of blocks (surfaces.coursesByName; courseJointAt is the same in numbers): beds at even heights
+  // of the world, and upright joints at even places along the world's x and z, each course slid by a share of its own.
+  // The joints are laid by the place alone. The normal only says which joints a face can show (a face turned to x shows
+  // those across z; a face that looks up or down shows none), so over carved stone, where the normal turns from pixel
+  // to pixel, a joint may fade but never moves: no swirl (the plank's seam above is laid across the normal and swirled there).
+  float sfJoint = 0.0;
+  float sfWorn = 0.0;
+  float sfStained = 0.0;
+  if (uSfCourse.x > 0.0) {
+    float sfCy = sfC.y / uSfCourse.x;
+    float sfRow = floor(sfCy);
+    vec2 sfCu = sfC.zx / uSfCourse.y + sfHash(vec3(sfRow, 5.0, 2.0));
+    float sfBed = min(fract(sfCy), 1.0 - fract(sfCy)) * uSfCourse.x;
+    vec2 sfUp = min(fract(sfCu), 1.0 - fract(sfCu)) * uSfCourse.y;
+    vec2 sfTurned = smoothstep(0.55, 0.8, abs(sfN.xz));
+    float sfUpright = 1.0 - smoothstep(0.5, 0.8, abs(sfN.y));
+    vec2 sfUpJoint = (1.0 - smoothstep(0.0, uSfCourse.z, sfUp)) * sfTurned;
+    sfJoint = max(1.0 - smoothstep(0.0, uSfCourse.z, sfBed), max(sfUpJoint.x, sfUpJoint.y)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfCourse.z));
+    sfSeam = sfJoint;
+    sfPlank = sfHash(vec3(sfRow, abs(sfN.x) >= abs(sfN.z) ? floor(sfCu.x) : floor(sfCu.y), 7.0));
+    // The block's own face (courseWearAt is the same in numbers): worn round toward the joints it shows, and stained
+    // by what runs down the wall: streaks far longer down than across, laid by the world's place as the joints are.
+    float sfToJoint = min(sfBed, min(mix(uSfCourse.y, sfUp.x, sfTurned.x), mix(uSfCourse.y, sfUp.y, sfTurned.y)));
+    sfWorn = (1.0 - smoothstep(0.0, uSfWear.x, sfToJoint)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfWear.x));
+    sfStained = uSfWear.w * smoothstep(0.42, 0.58, sfFbm(vec3(sfC.x / uSfStain.x, sfC.y / uSfStain.y, sfC.z / uSfStain.x) + 11.0)) * sfUpright * (1.0 - smoothstep(0.5, 2.0, sfWide / uSfStain.x));
+  }
+  vec3 sfGp = sfAcross / uSfGrain.y + sfG * (sfAlong / uSfGrain.x + sfSlide);
+  #ifdef LOOK_FLOW
+    // Running water: the grain's long way is the maker's own way down the fall (the flow's second number, metres from
+    // the lip along the fall's own arc), and its narrow way is the place on the ground plan of the world (x and z), so that a face
+    // of the water turned any way has a number that runs across it: the streaks run down the fall over every fold and
+    // side of it and never lie across it (see flowGrainPlace). The flow's first number (across the fall) is not asked:
+    // on a face turned to it, it is one number, and the grain there lay in bands across the fall.
+    sfGp = vec3(sfP.x / uSfGrain.y, vLookFlow.y / uSfGrain.x, sfP.z / uSfGrain.y);
+  #endif
   float sfFar = smoothstep(0.25, 1.5, sfWide / uSfGrain.y);
   float sfN1 = mix(sfFbm(sfGp), 0.5, sfFar);
   float sfFurrow = mix(smoothstep(0.0, uSfTone.x, abs(2.0 * sfFbm(sfGp * 0.5 + 3.7) - 1.0)) * (0.7 + 0.3 * sfN1), 0.7, sfFar);
@@ -446,10 +489,20 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
     sfAlbedo *= vLookTone;
   #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    vec3 sfBare = sfAlbedo;
+  #endif
   #ifdef LOOK_TINT
     // The maker's tint, one number a point of the mesh (tintOf): 0 the surface's own colour, 1 that colour times the surface's second tint.
     sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));
   #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    // Running water: its foam rides the crests of the streaks, torn along the flow. In the furrows between them the
+    // water's own colour shows again, by the share the furrows have in the grain (tornTintShare).
+    sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);
+  #endif
+  // A block of a wall is darker toward its worn edge and under its stains (surfaces.coursesByName); lichen and moss lie over both.
+  sfAlbedo *= (1.0 - uSfWear.z * sfWorn) * (1.0 - sfStained);
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
   // the share of the surface they cover, so that a stone keeps its pale tone far off.
@@ -464,6 +517,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   float sfLow = 1.0 - smoothstep(0.0, uSfMossWhere.z, sfOverWater);
   // Its edge is soft and broken by the fine grain, and the fine grain thins it, so the skin under it shows through (T-G).
   float sfField = sfFbm(sfP / uSfPatch.x + 31.0) + uSfMossWhere.x * sfN.y + uSfMossWhere.y * sfLow + uSfPatch.y * sfMask.r + uSfMore.y - 1.0 + uSfMossEdge.y * (sfFine - 0.5);
+  // Moss gathers in the joints of a wall of blocks (surfaces.coursesByName, jointMoss).
+  sfField += uSfCourse.w * sfJoint;
   float sfMoss = smoothstep(uSfMossWhere.w, uSfMossWhere.w + uSfMossEdge.x, sfField) * (1.0 - uSfMossEdge.z * (1.0 - sfFine)) * step(0.001, uSfMore.y + sfMask.r);
   sfAlbedo = mix(sfAlbedo, uSfMoss * (0.45 + 1.1 * sfFine * sfN1), sfMoss);
   sfRough = mix(sfRough, 1.0, sfMoss);
@@ -476,6 +531,8 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
+  // The block's edge falls away round toward the joint, by the row's depth.
+  sfHm -= uSfWear.y * sfWorn * sfWorn;
   #if defined(USE_NORMALMAP) || defined(USE_BUMPMAP)
     // The maker's sheet has bent the normal already: the look's own made relief stays out, but for the moss that lies over it.
     sfHm *= sfMoss;
@@ -584,6 +641,45 @@ export const coatLines: { readonly soft: string; readonly sheen: string } = { so
 
 /** The coat's two numbers for a surface: the look file's row for its name (`surfaces.coatByName`), and null where it has no row. */
 export const coatOf = (look: LookNumbers, name: string | null): { sheen: number; soft01: number } | null => (name !== null && Object.hasOwn(look.surfaces.coatByName, name) ? look.surfaces.coatByName[name] : null);
+
+/** The courses of a wall of blocks for a surface: the look file's row for its name (`surfaces.coursesByName`), and null where it has no row. */
+export const coursesOf = (look: LookNumbers, name: string | null): { courseM: number; blockM: number; jointM: number; jointMoss: number; wearM: number; wearDeepM: number; wearDark01: number; stain01: number; stainM: readonly [number, number] } | null => (name !== null && Object.hasOwn(look.surfaces.coursesByName, name) ? look.surfaces.coursesByName[name] : null);
+
+/**
+ * The joint between blocks at a place of a wall, 0 (the block's face) to 1 (the middle of a joint): the shader's own
+ * lines in numbers, for a pixel far narrower than a joint. `slide01` is the share of a block's length by which the
+ * place's course is slid (the shader takes it from its hash of the course's number). The place alone says where a
+ * joint lies; the normal only says which joints the face can show: beds and the upright joints across z on a face
+ * turned to x, those across x on a face turned to z, none on a face that looks up or down.
+ */
+export function courseJointAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; jointM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const joint = (d: number): number => 1 - step(0, row.jointM, d);
+  return Math.max(joint(bed), joint(up[0]) * turned[0], joint(up[1]) * turned[1]) * upright;
+}
+
+/**
+ * How far a block's face is worn at a place of a wall, 0 (the face, a wear's reach or more from every joint it shows)
+ * to 1 (the middle of a joint): the shader's own lines in numbers, for a pixel far narrower than the wear. The edge is
+ * darker by `wearDark01` times this, and falls away by `wearDeepM` times its square.
+ */
+export function courseWearAt(place: readonly [number, number, number], normal: readonly [number, number, number], row: { courseM: number; blockM: number; wearM: number }, slide01: number): number {
+  const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const fract = (x: number): number => x - Math.floor(x);
+  const near = (x: number): number => Math.min(fract(x), 1 - fract(x));
+  const bed = near(place[1] / row.courseM) * row.courseM;
+  const up = [near(place[2] / row.blockM + slide01) * row.blockM, near(place[0] / row.blockM + slide01) * row.blockM];
+  const turned = [step(0.55, 0.8, Math.abs(normal[0])), step(0.55, 0.8, Math.abs(normal[2]))];
+  const upright = 1 - step(0.5, 0.8, Math.abs(normal[1]));
+  const toJoint = Math.min(bed, row.blockM + (up[0] - row.blockM) * turned[0], row.blockM + (up[1] - row.blockM) * turned[1]);
+  return (1 - step(0, row.wearM, toJoint)) * upright;
+}
 
 /**
  * By how much a coat multiplies the light on a point: `normalToEye` is the cosine between the surface's normal and
@@ -794,6 +890,16 @@ export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple
   return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
 }
 
+/**
+ * How far running water shows its own colour again where the maker marks foam: the foam rides the crests of the
+ * streaks and is torn in the furrows between them. `furrow` is the grain's furrow at the place (0 in a furrow's
+ * line, 1 on a crest), `furrow01` the share the furrows have in the surface's grain: the share of the colour
+ * without the foam's tint that is mixed back over the tinted one. The shader's own line, in numbers.
+ */
+export function tornTintShare(tint: number, furrow: number, furrow01: number): number {
+  return Math.min(1, Math.max(0, tint)) * (1 - furrow) * furrow01;
+}
+
 /** The made grain's noise at a point: the same lines as the shader's sfHash, sfNoise and sfFbm. */
 function grainHash(x: number, y: number, z: number): number {
   const fract = (v: number): number => v - Math.floor(v);
@@ -886,9 +992,31 @@ NO_SHEET.needsUpdate = true;
  */
 export const ALONG_ATTRIBUTE = '_along';
 
-/** Where the grain of a built mesh runs: along the maker's own direction where the file has one, else along its tangents, else up. */
-export function grainFrom(has: (attribute: string) => boolean): 'along' | 'tangent' | 'up' {
-  return has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+/**
+ * The attribute a maker of running water writes on each point of its body: two numbers in metres, the first across
+ * the fall and the second down the fall along its own arc, each running on without a break over one body (agreed
+ * with the far builder by mail, Dec 5, 2026, 7:17 and 7:38 PM MT). The loader hands a file's `_FLOW` over under
+ * this name.
+ */
+export const FLOW_ATTRIBUTE = '_flow';
+
+/**
+ * Where the grain of a built mesh runs: by the maker's flow coordinates where the file has them, else along the
+ * maker's own direction where the file has one, else along its tangents, else up.
+ */
+export function grainFrom(has: (attribute: string) => boolean): 'flow' | 'along' | 'tangent' | 'up' {
+  return has(FLOW_ATTRIBUTE) ? 'flow' : has(ALONG_ATTRIBUTE) ? 'along' : has('tangent') ? 'tangent' : 'up';
+}
+
+/**
+ * The place the made grain is read at for a point of running water (the shader's own line under LOOK_FLOW): the
+ * point's place on the ground plan of the world (its x and z, the seed added as for every surface) over the grain's width, and the
+ * flow's way down over the grain's length. Two points one under the other on the fall differ in the second number
+ * alone, so with a long grain and a narrow one the grain changes slowly down the fall and fast across it, on a face
+ * turned any way: streaks down the fall. The height of the place is not in it, nor the flow's first number.
+ */
+export function flowGrainPlace(place: readonly [number, number, number], flow: readonly [number, number], grainM: readonly [number, number]): [number, number, number] {
+  return [place[0] / grainM[1], flow[1] / grainM[0], place[2] / grainM[1]];
 }
 
 /**
@@ -961,6 +1089,9 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     uSfMossEdge: { value: new THREE.Vector3(s.mossSoft, s.mossBreak, s.mossThin01) },
     uSfWet: { value: new THREE.Vector4(s.wetBandM, s.wetDarken01, s.wetRoughness01, s.hollowDarken01) },
     uSfTone: { value: new THREE.Vector4(s.furrowWidth01, s.plankVary01, s.seamWidth01, s.seamFaceSin) },
+    uSfCourse: { value: new THREE.Vector4(coursesOf(look, name)?.courseM ?? 0, coursesOf(look, name)?.blockM ?? 1, coursesOf(look, name)?.jointM ?? 1, coursesOf(look, name)?.jointMoss ?? 0) },
+    uSfWear: { value: new THREE.Vector4(coursesOf(look, name)?.wearM ?? 1, coursesOf(look, name)?.wearDeepM ?? 0, coursesOf(look, name)?.wearDark01 ?? 0, coursesOf(look, name)?.stain01 ?? 0) },
+    uSfStain: { value: new THREE.Vector2(...(coursesOf(look, name)?.stainM ?? [1, 1])) },
     uSfCluster: { value: new THREE.Vector2(s.lichenClusterM, s.lichenCluster01) },
     uSfLichenOwn: { value: new THREE.Vector2(n ? n.lichenMore : 0, s.lichenUp) },
     uSfWetOwn: { value: n ? n.wetGloss01 : 1 },
@@ -1018,10 +1149,10 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
     Object.assign(shader.uniforms, uniforms);
     const grainLine = grain === 'attribute' ? 'vLookGrain = aLookGrain;' : grain === 'along' ? (ownSpace ? `vLookGrain = normalize(${ALONG_ATTRIBUTE});` : `vLookGrain = normalize(mat3(modelMatrix) * ${ALONG_ATTRIBUTE});`) : grain === 'tangent' ? (ownSpace ? 'vLookGrain = normalize(tangent.xyz);' : 'vLookGrain = normalize(mat3(modelMatrix) * tangent.xyz);') : 'vLookGrain = vec3(0.0, 1.0, 0.0);';
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grainLine}`);
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLookWorld;\nvarying vec3 vLookGrain;${ownSpace ? '\nvarying vec3 vLookOwn;' : ''}${tone ? `\nattribute float ${TONE_ATTRIBUTE};\nvarying float vLookTone;` : ''}${field ? `\nattribute float ${FIELD_ATTRIBUTE};\nvarying float vLookField;` : ''}${tint ? `\nattribute float ${TINT_ATTRIBUTE};\nvarying float vLookTint;` : ''}${thin ? `\nattribute float ${THIN_ATTRIBUTE};\nvarying float vLookThin;` : ''}${coat ? `\nattribute float ${COAT_ATTRIBUTE};\nvarying float vLookCoat;` : ''}${grain === 'attribute' ? '\nattribute vec3 aLookGrain;' : grain === 'along' ? `\nattribute vec3 ${ALONG_ATTRIBUTE};` : grain === 'flow' ? `\nattribute vec2 ${FLOW_ATTRIBUTE};\nvarying vec2 vLookFlow;` : grain === 'tangent' ? '\n#ifndef USE_TANGENT\nattribute vec4 tangent;\n#endif' : ''}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvLookWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;\n${ownSpace ? `${OWN_PLACE}\n` : ''}${tone ? `vLookTone = ${TONE_ATTRIBUTE};\n` : ''}${field ? `vLookField = ${FIELD_ATTRIBUTE};\n` : ''}${tint ? `vLookTint = ${TINT_ATTRIBUTE};\n` : ''}${thin ? `vLookThin = ${THIN_ATTRIBUTE};\n` : ''}${coat ? `vLookCoat = ${COAT_ATTRIBUTE};\n` : ''}${grain === 'flow' ? `vLookFlow = ${FLOW_ATTRIBUTE};\n` : ''}${grainLine}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
+      .replace('#include <common>', `#include <common>\n${ownSpace ? '#define LOOK_OWN_SPACE\n' : ''}${grain === 'flow' ? '#define LOOK_FLOW\n' : ''}${tone ? '#define LOOK_TONE\n' : ''}${field ? '#define LOOK_FIELD\n' : ''}${tint ? '#define LOOK_TINT\n' : ''}${thin ? '#define LOOK_THIN\n' : ''}${coat ? '#define LOOK_COAT\n' : ''}${softPars(soft.length)}${roomPars(rooms.length)}${sidePars(side.length)}${SURFACE_PARS}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${SURFACE_BODY}\n${COAT_SOFT}`)
       .replace('#include <lights_fragment_begin>', wetSun ? sunMirrorChunk() : '#include <lights_fragment_begin>')
       .replace('#include <lights_fragment_end>', `${side.length > 0 ? SIDE : ''}${soft.length > 0 ? SOFT : ''}${rooms.length > 0 ? ROOM : ''}#include <lights_fragment_end>\n${THROUGH}\n${LAMP_THROUGH}\n${COAT_SHEEN}\n${RIM}`)

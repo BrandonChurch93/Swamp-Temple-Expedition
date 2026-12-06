@@ -139,6 +139,27 @@ export function beamGainOf(look: LookNumbers, fire?: string): number {
 }
 
 /**
+ * The light of the murk in a room's water, for an eye under its top: the colour of the murk of water that stands
+ * under a roof (`water.roomMurkColour`), by the look file's share (`water.roomMurkLight`), of the daylight the
+ * room throws on its water from all round (the soft light's mean of above and below, as the room's mist has it).
+ */
+export function roomMurkOf(look: LookNumbers, openings: string): Triple {
+  const light = look.lightGroups[openings];
+  const n = look.inside;
+  const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * look.water.roomMurkLight;
+  const c = look.water.roomMurkColour;
+  return [c[0] * light.colour[0] * on, c[1] * light.colour[1] * on, c[2] * light.colour[2] * on];
+}
+
+/** What the murk of a room's water gives back of a shaft's light that falls into it: the murk's own hue (its colour over its largest share), by the share the water's murk sends on of any light from above (`water.murkLight`). */
+export function murkBeamOf(look: LookNumbers): Triple {
+  const c = look.water.roomMurkColour;
+  const most = Math.max(c[0], c[1], c[2]);
+  const by = most > 0 ? look.water.murkLight / most : 0;
+  return [c[0] * by, c[1] * by, c[2] * by];
+}
+
+/**
  * The air of a room that stands open to the sky (`inside.openSkyByArea` of the look file, by the area's id): how
  * many times the common mist it holds, and what its mist sends on of the sky's light from all round (the sky's
  * colour at the horizon, times its strength, times the row's share). A room without a row keeps the common mist
@@ -187,6 +208,9 @@ uniform vec2 uCone[${Math.max(shafts, 1)}];
 uniform vec4 uSplit[${Math.max(shafts, 1)}];
 uniform vec4 uGap[${Math.max(shafts, 1)}];
 uniform vec3 uLight[${Math.max(shafts, 1)}];
+uniform vec4 uSunk;
+uniform vec3 uMurk;
+uniform vec3 uMurkBeam;
 out vec4 outColor;
 const int STEPS = ${steps};
 const int SHAFTS = ${shafts};
@@ -230,6 +254,13 @@ void main() {
     float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
     vec3 S = uAmbient;
     for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]);
+    if (uSunk.z > 0.5 && p.y < uSunk.x) {
+      // The eye is under a room's water and so is this place: not mist but murk, as thick as the water's own
+      // length of sight makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
+      // throws on its water and by the shafts that fall into it, in the water's own hue, less the deeper it lies.
+      dens = uSunk.y * (uNoise.x + uNoise.y * n);
+      S = (uMurk + (S - uAmbient) * uMurkBeam) * exp(-(uSunk.x - p.y) * uSunk.y);
+    }
     float a = exp(-dens * stepLen);
     L += T * S * (1.0 - a);
     T *= a;
@@ -420,6 +451,9 @@ export class InsideAir {
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the
       // light the room throws back (uAmbient) meets the mist from all round and keeps its plain share.
       uLight: { value: list((_b, i) => vec(lightOf(shafts[i]), beamGainOf(look, shafts[i].name)), vec(none)) },
+      // For an eye under a room's water (`passOf`): the height of the water's top, one over the length of sight in
+      // it, and whether the eye is under it now; the murk's own light; the hue and share the murk gives a shaft's light.
+      uSunk: { value: new THREE.Vector4(0, 1 / look.water.murkSightM, 0, 0) }, uMurk: { value: vec(roomMurkOf(look, openings)) }, uMurkBeam: { value: vec(murkBeamOf(look)) },
     }, true);
     pass.uniforms.uAir = airOfTheRun(pass.uniforms as { tDepth: { value: unknown } });
     // The specks: one cloud for each shaft, in the shaft's own box, riding the mist's drift.
@@ -471,9 +505,15 @@ export class InsideAir {
     return room.dust;
   }
 
-  /** The mist's pass of a room for one sample: it reads the sample's picture and its depth, and adds the sample to the frame. */
-  passOf(id: string, box: AirBox, ctx: SampleContext): THREE.RawShaderMaterial {
+  /**
+   * The mist's pass of a room for one sample: it reads the sample's picture and its depth, and adds the sample to the frame.
+   * Where the room holds water at this sample and the eye is under its top, the way under the water is murk.
+   */
+  passOf(id: string, box: AirBox, ctx: SampleContext, waterY: number | null = null): THREE.RawShaderMaterial {
     const u = this.room(id, box).pass.uniforms;
+    // The water of the room at this sample, where it has any (`waterY`): an eye under its top sees murk, not mist.
+    (u.uSunk.value as THREE.Vector4).x = waterY ?? 0;
+    (u.uSunk.value as THREE.Vector4).z = waterY !== null && ctx.camera.position.y < waterY ? 1 : 0;
     u.tColor.value = ctx.sceneTarget.texture;
     u.tDepth.value = ctx.sceneTarget.depthTexture;
     (u.uAir as ReturnType<typeof airOfTheRun>).own = ctx.sceneTarget.depthTexture;
