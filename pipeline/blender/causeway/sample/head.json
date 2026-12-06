@@ -247,7 +247,7 @@
     0.012,
     0.06
    ],
-   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's fringe: round rods of unlike length that hang from the band's lower edge over the brow, lying on the skin (form.py). Eleven numbers: how many rods (0 here: the sample head has none; variants.py sets it by variantFringeEach; about thirteen across the face on the sheet); how far across they reach (share of half the width); how far under the band's lower edge the longest and the shortest end (shares of the height; on the sheet they hang over brow and eyes to about the nose, of unlike length); a rod's radius in metres; how far its middle lies inside the skin, in metres; the most it steps back from the band's face where the skin under it falls away (the eye's hollow), in metres; into how many lengths a rod is laid along the skin; what is added to the seed for the chance stream of the rods' lengths (a stream of its own, so that no other draw of the head moves); how softly a rod joins the stone, in metres; and the pad of the box it is laid in, in metres. Two numbers more may follow, and data without them bakes as before: how near the middle a rod is shortened (share of half the width), and the share of its length a rod at the very middle keeps (the nose stays seen). A fourteenth number may follow, and data without it bakes as before: over 0, each rod ends flat, a cut bar, as the sheet has them (without it the end is round). The head that bears the fringe takes its own numbers from variantDiscCarve."
+   "note": "Starting number, STATED from the sheet T-H by eye (opened whole on the lead's word, note n2610 of Dec 4, 2026, point 2), not measured on it by code. The second head's fringe: round rods of unlike length that hang from the band's lower edge over the brow, lying on the skin (form.py). Eleven numbers: how many rods (0 here: the sample head has none; variants.py sets it by variantFringeEach; about thirteen across the face on the sheet); how far across they reach (share of half the width); how far under the band's lower edge the longest and the shortest end (shares of the height; on the sheet they hang over brow and eyes to about the nose, of unlike length); a rod's radius in metres; how far its middle lies inside the skin, in metres; the most it steps back from the band's face where the skin under it falls away (the eye's hollow), in metres; into how many lengths a rod is laid along the skin; what is added to the seed for the chance stream of the rods' lengths (a stream of its own, so that no other draw of the head moves); how softly a rod joins the stone, in metres; and the pad of the box it is laid in, in metres. Two numbers more may follow, and data without them bakes as before: how near the middle a rod is shortened (share of half the width), and the share of its length a rod at the very middle keeps (the nose stays seen). A fourteenth number may follow, and data without it bakes as before: over 0, each rod ends flat, a cut bar, as the sheet has them (without it the end is round). A fifteenth number may follow, and data without it bakes as before: over 0, each rod is a slat, as thick from front to back as this share of its width (without it round). The head that bears the fringe takes its own numbers from variantDiscCarve."
   },
   "bandJointWidthM": {
    "v": 0.032,
@@ -1234,13 +1234,13 @@
   "rootFoot": {
    "v": [
     0.3,
-    0.7,
-    50,
     1.0,
-    3,
+    50,
+    0.0,
+    1,
     0.85
    ],
-   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6])."
+   "note": "Starting number. The feet of the roots: how far a root runs on over the platform in metres before it goes into it, the share of the thickness its end has, how far it swings aside at the foot in degrees, and how likely it forks on the plinth. Since v66 the roots are thinner at their ends and fork more often on the plinth (the lead's eye on v63 beside the sheet, 3:50 PM MT, Dec 3) (before: [0.3, 0.9, 30, 0.35]). Since v82 for the lead's note n2150, point 4(c), the plinth's net: every root forks where it reaches the plinth, the forks swing wider and thin less toward their ends; a fifth number, how deep forks of forks go on the plinth, and a sixth, the share of its root's thickness a fork there keeps (without them the numbers of `rootForks` hold) (before: [0.3, 0.6, 30, 0.6]). Since v96 (Dec 6, 2026) no root forks on the plinth and a root's end there is as thick as the root is on the head: from the camera of `S04` the net read as a pale curtain over the plinth's face and hid its carved ring, where `S04` and the sheet `T-G` have few thick roots over the plinth with the stone open between them. This undoes the plinth's net of n2150, point 4(c), by my own recommendation (ask 8 of my reports of Dec 5 and 6, unruled; n3045, point 2), on this branch, where it can be taken back: the numbers before bring the net back with a bake (before: [0.3, 0.7, 50, 1.0, 3, 0.85])."
   },
   "rootFlare": {
    "v": [
@@ -2103,7 +2103,15 @@
   },
   "chipStretch": {
    "v": [[0.8, 1.6], [0.6, 1.2]],
-   "note": "Starting number, here two pairs. The stone floors and walls, and the plinths. A bite's half sizes as parts of its radius, by the seed: least and most along the two flat ways, then least and most upward. It stood as literals in the bake's scripts until Dec 5, 2026; the values are the same."
+   "note": "Starting number, here two pairs. The stone floors and walls, and the plinths. A bite's half sizes as parts of its radius, by the seed: least and most along the two flat ways, then least and most upward. It stood as literals in the bake's scripts until Dec 5, 2026; the values are the same. Since Dec 6, 2026 the heads' spalls and bites read it too (form.py: across, then upward), where the same four values stood as literals; the values are the same."
+  },
+  "chipAcrossMost": {
+   "v": 0.95,
+   "note": "Starting number. The heads. How far from the middle of the face a spall or a bite may sit, to either side, as a share of half the head's width, by the seed. It stood as a literal in form.py until Dec 6, 2026 (the brief of Dec 3: no number of the shape is a literal in the script); the value is the same."
+  },
+  "chipAsideShare": {
+   "v": 0.3,
+   "note": "Starting number. The heads. How far aside of its place on the skin the middle of a spall or a bite may lie, by the seed, as a share of its radius. It stood as a literal in form.py until Dec 6, 2026; the value is the same."
   },
   "stoneOwnEach": {
    "v": [{"stoneSlabM": [0.32, 0.6], "stoneJointWidthM": 0.035, "stoneJointDepthM": 0.06, "stoneJointEdgeM": 0.012, "stoneWear": [[0.5, 0.008], [0.16, 0.006], [0.05, 0.004]]}, {}, {"stoneWetUpright": 1.0, "stoneWetTop": 1.0, "stoneUprightShade": 0.7, "stoneMossTop": 0.05, "stoneJointWidthM": 0.06, "stoneJointDepthM": 0.1, "stoneJointEdgeM": 0.04, "stoneEdgeRoundM": 0.06}, {"stoneSlabM": [0.35, 0.6], "stoneSlabDropM": 0.06, "stoneJointDepthM": 0.12, "stoneJointEdgeM": 0.018}, {}, {}],

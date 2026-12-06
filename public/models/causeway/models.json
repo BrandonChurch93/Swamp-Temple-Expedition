@@ -599,8 +599,8 @@
   "rough": {
    "tier": "rough",
    "file": "public/models/causeway/head-wrapped-in-roots.rough.glb",
-   "bytes": 1948172,
-   "sha256": "ef96b1c4bf791daad8d35c7def6e2f3a94d88dda0e8f2f1ee9df02925e818101",
+   "bytes": 1862740,
+   "sha256": "ac088688f5681fd9c66b3498b1802772c1484e453418d1346f8e1227bfa8902b",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -611,8 +611,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 8325,
-     "points": 3651
+     "triangles": 8371,
+     "points": 3955
     },
     {
      "material": "fern",
@@ -661,8 +661,8 @@
   "preview": {
    "tier": "preview",
    "file": "public/models/causeway/head-wrapped-in-roots.preview.glb",
-   "bytes": 5335676,
-   "sha256": "cc2b92a7aad77db8a3871bc52d9b1c8cddf1afe738c12ba771a9f91a2cb5786c",
+   "bytes": 5174656,
+   "sha256": "532ddadd94f504ad6d36ae682a1f749cf3cc47b67f9551b00c670122873a0a2f",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -673,8 +673,8 @@
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 25762,
-     "points": 12370
+     "triangles": 25809,
+     "points": 12674
     },
     {
      "material": "fern",
@@ -723,20 +723,20 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9334132,
-   "sha256": "5b7144541e254fc651d2df280f9427087f38ef77e3afb288784dfcf92d98479c",
+   "bytes": 9112864,
+   "sha256": "9b843d2ec64659245b6c643e2862dc2127d9d184bb3a392d18c0327daf21bac7",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
     {
      "material": "causeway-head-stone-pitted-with-lichen",
-     "triangles": 102234,
-     "points": 51117
+     "triangles": 102660,
+     "points": 51330
     },
     {
      "material": "pale-root-bark-of-the-temple-tree",
-     "triangles": 65901,
-     "points": 32431
+     "triangles": 65931,
+     "points": 32735
     },
     {
      "material": "fern",
@@ -778,12 +778,12 @@
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 105799,
-    "unseen": 11300,
-    "thinnedFrom": 4752,
-    "gone": 3565,
+    "unseen": 10869,
+    "thinnedFrom": 4183,
+    "gone": 3139,
     "turns": 1,
-    "ringKept": 6039,
-    "nearestEyePlaceM": 0.441,
+    "ringKept": 6162,
+    "nearestEyePlaceM": 0.479,
     "seenTrianglesMoved": 0,
     "ringTrianglesMoved": 0,
     "cameIntoSight": 0
@@ -805,8 +805,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 2001276,
-     "sha256": "0e80cdeb5e85e037feba6f6e8d5534d6f5e476de586cbbb6fa597ec6217d0c74",
+     "bytes": 1876420,
+     "sha256": "e0cca210263d5a029d4e0b31d43a8f674bd12a7ad58c81393f6c62a900259c3c",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -817,8 +817,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8122,
-       "points": 3028
+       "triangles": 8221,
+       "points": 3787
       },
       {
        "material": "fern",
@@ -833,8 +833,8 @@
        0.8875
       ],
       [
-       0.8928,
-       -0.1809,
+       0.8914,
+       -0.1804,
        1.325
       ]
      ],
@@ -892,8 +892,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5517340,
-     "sha256": "30ea6fb4f8d7077960a0baf6e3297f1f7e0668232a9042dfd541ceca99080bf1",
+     "bytes": 5232940,
+     "sha256": "38caffbd195580aeec65f989da2b804ac6d66d64914949b9ef4ba20c0720fabe",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -904,8 +904,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25549,
-       "points": 11747
+       "triangles": 25659,
+       "points": 12506
       },
       {
        "material": "fern",
@@ -920,8 +920,8 @@
        0.8875
       ],
       [
-       0.8926,
-       -0.1809,
+       0.8931,
+       -0.1811,
        1.325
       ]
      ],
@@ -979,8 +979,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5517340,
-     "sha256": "30ea6fb4f8d7077960a0baf6e3297f1f7e0668232a9042dfd541ceca99080bf1",
+     "bytes": 5232940,
+     "sha256": "38caffbd195580aeec65f989da2b804ac6d66d64914949b9ef4ba20c0720fabe",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -991,8 +991,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25549,
-       "points": 11747
+       "triangles": 25659,
+       "points": 12506
       },
       {
        "material": "fern",
@@ -1007,8 +1007,8 @@
        0.8875
       ],
       [
-       0.8926,
-       -0.1809,
+       0.8931,
+       -0.1811,
        1.325
       ]
      ],
@@ -1070,8 +1070,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 1738092,
-     "sha256": "12787c9998bb6d3d4388c876b686c6d69bc6318760046b784b835d310558ea50",
+     "bytes": 1688940,
+     "sha256": "9bb342e146ad8fe8831a87ea5ca9b65b0b44339e126ffd907d994ef18dd054e4",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1082,8 +1082,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8383,
-       "points": 4186
+       "triangles": 8426,
+       "points": 4198
       },
       {
        "material": "fern",
@@ -1098,8 +1098,8 @@
        0.8875
       ],
       [
-       0.9166,
-       -0.1896,
+       0.9142,
+       -0.1888,
        1.325
       ]
      ],
@@ -1180,8 +1180,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4868060,
-     "sha256": "e66c3bf3d0a8051bc7ac637b648a8394af5c5fb47ed545b139d4fb8b9ffe1ded",
+     "bytes": 4685024,
+     "sha256": "5a9e5b93e663cd965a43b3d2ddf60350a4a91f749545444485d02b83682239ea",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1192,8 +1192,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25833,
-       "points": 12905
+       "triangles": 25865,
+       "points": 12917
       },
       {
        "material": "fern",
@@ -1208,8 +1208,8 @@
        0.8875
       ],
       [
-       0.9162,
-       -0.1895,
+       0.9161,
+       -0.1894,
        1.325
       ]
      ],
@@ -1290,8 +1290,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4868060,
-     "sha256": "e66c3bf3d0a8051bc7ac637b648a8394af5c5fb47ed545b139d4fb8b9ffe1ded",
+     "bytes": 4685024,
+     "sha256": "5a9e5b93e663cd965a43b3d2ddf60350a4a91f749545444485d02b83682239ea",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1302,8 +1302,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25833,
-       "points": 12905
+       "triangles": 25865,
+       "points": 12917
       },
       {
        "material": "fern",
@@ -1318,8 +1318,8 @@
        0.8875
       ],
       [
-       0.9162,
-       -0.1895,
+       0.9161,
+       -0.1894,
        1.325
       ]
      ],
@@ -1404,8 +1404,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb",
-     "bytes": 1623528,
-     "sha256": "70e0f6323b89e714d1e4a1385eb0e27942a1606ed2335d0accf771e319d2e00f",
+     "bytes": 1614556,
+     "sha256": "813eef0b517f3a53560c0ea545590680b8ab1ddf21e990acfa5eea3c6e5a2d8d",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1416,8 +1416,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8425,
-       "points": 4195
+       "triangles": 8432,
+       "points": 4209
       },
       {
        "material": "fern",
@@ -1432,8 +1432,8 @@
        0.923
       ],
       [
-       0.8745,
-       -0.1743,
+       0.873,
+       -0.1737,
        1.378
       ]
      ],
@@ -1546,8 +1546,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb",
-     "bytes": 4321076,
-     "sha256": "b5e4495bd392285de80eebf2227cee8e7a95d60446f00e5c484c7c00b98f9fad",
+     "bytes": 4505548,
+     "sha256": "f11dbb94ed27a024cb6f2a7e426e3510678fc3b7edcb494e43235933cc350126",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1558,8 +1558,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25869,
-       "points": 12914
+       "triangles": 25870,
+       "points": 12928
       },
       {
        "material": "fern",
@@ -1574,8 +1574,8 @@
        0.923
       ],
       [
-       0.8749,
-       -0.1744,
+       0.874,
+       -0.1741,
        1.378
       ]
      ],
@@ -1688,8 +1688,8 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/near-right-head-flat-disc-and-fringe.glb",
-     "bytes": 8072120,
-     "sha256": "dca7d32b4398300ad33fee2f8935d2336aae6c5b65c27cc7f0c1edc331713fbe",
+     "bytes": 7905860,
+     "sha256": "0081b211b215677bee229f1621785821c7bc363e5c20e83b08b2e216b0dc8a78",
      "layoutSolid": "Near right head (flat disc and fringe)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1701,7 +1701,7 @@
       {
        "material": "pale-root-bark-of-the-temple-tree",
        "triangles": 65992,
-       "points": 32975
+       "points": 32989
       },
       {
        "material": "fern",
@@ -1716,8 +1716,8 @@
        0.923
       ],
       [
-       0.875,
-       -0.1745,
+       0.874,
+       -0.1741,
        1.378
       ]
      ],
@@ -1837,8 +1837,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1736860,
-     "sha256": "bb1f60418c2fdc8dbc29d2c37feb157c9947b0f701fd0be4487008dc69046d5c",
+     "bytes": 1686568,
+     "sha256": "64ae9d04ff42e7e090825df9452f2cd5e9baf28948bfe3940a4d09232461f806",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1942,8 +1942,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4976516,
-     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
+     "bytes": 4977624,
+     "sha256": "c6aa01e14eb6218160b60212b6e8aa9720a11934bf20ad3e060adef00eea906f",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2047,8 +2047,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4976516,
-     "sha256": "ecc25160bb61a82ab39b1f80f8b70c4507db374018d212180c695d9c9eb98326",
+     "bytes": 4977624,
+     "sha256": "c6aa01e14eb6218160b60212b6e8aa9720a11934bf20ad3e060adef00eea906f",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
