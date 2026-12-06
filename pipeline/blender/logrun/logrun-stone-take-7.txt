@@ -50,3 +50,18 @@ the row. The laying step (a helper of the machine, not in the repo) lays a held 
 tree it lays into has every surface the file waits for, and checks the bytes against the sha256 of the script's
 table. Whoever runs this script again once main holds the row gets the two walls among the set's files, not held.
 The same blocks as take 8: 4 bytes fewer a file, the material's name being two letters shorter. MEASURED.
+
+Take 10, written Dec 5, 2026, between 10:02 and 10:15 PM MT beside a four, NOT RUN when these lines were written
+(commits ea441b66, 8b67aa84, 11ac0b3d of this branch): the inventory's row "Roots climbing the near left wall, and
+a fallen branch on the floor at the left" had nothing built. stone.py, build_wall_roots; stone-shapes.json,
+wallRoots. Four roots climb "Left wall" from inside the floor to under the roof. Between 0.375 m and 1.775 m over
+the floor (what a swinging log can reach, with 0.4 m of room under and over it: read from the layout's moving
+solids) every point of a root lies in the gap along the wall between the first two logs; under and over that band
+the roots spread along the wall. A dead branch with four twigs lies on "Floor slabs" at the wall's foot, further
+in. Where the script stops, each with the place named: a point of a root where a log swings, on a pier, on a
+carved ring, or further out of the wall than half the walker's body is wide (walk.bodyWidthM, the config's); a
+point of the branch as high as a log comes, higher over its floor than a step the walker takes
+(walk.build.stepRiseM, the config's), in the wall, in a pier, or where a log lies once its ropes are cut. The left
+wall's carved ring nearest the sill stands a little further in (along01 0.79 to 0.72), clear of the roots. The
+roots wear the look's hanging-root-curtain, the branch swamp-trunk-bark. Dressing: no solid of the layout moves and
+none is added, nothing carries a state, nothing is cut. STATED until the run; the numbers of the run follow.
