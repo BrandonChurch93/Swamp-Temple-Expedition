@@ -1813,70 +1813,70 @@
   }
  },
  "idol": {
-  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees). A third form on Dec 4, 2026 (the lead's note n2620, point 7; the gaps named beside the picture): the back a higher hump that stands over the head, the head lower and further forward so that its jaw lies on the forearms, the forearms across under it, the knee drawn up under the elbow, the shin folded back tight under a thicker thigh, the foot shorter. The same day, after its first view: the thigh and the shin run into one another at the knee, so that no end of a limb shows there. A fourth form the same day (the lead's note n2700, point 4; the gaps named beside the picture): planes in the place of pipes (the body, the head and the limbs squarer in their sections), the head flat on top with an ear standing on each side of its crown in the place of the one knob, the body narrower, the feet blocks. A fifth form the same night (the gaps named beside the picture in the mail of 10:47 PM MT): the head lower and hung forward, its crown leaning back onto the shoulders, its chin on the forearms; the ears low lumps at the crown's corners in the place of pegs. A sixth form the same night (the gaps named beside the picture in the mail of 11:19 PM MT): the figure less deep, so that it stands higher than it is deep; the head shorter and higher, at the figure's top, its chin on the forearms; the back one curve that leans to the head and ends under its crown; the upper arm one long slope from the shoulder to the elbow on the knee; the knee drawn up, the shin standing. The same night, after its first view: the two ears sunk into the crown so that they stand as low lumps at its corners and not as pads on it, and the arm broader, begun inside the shoulder so that no end of it shows behind the head. After its second view: the head narrower than the shoulders and rounder in its section, the shin slanted back from the knee to a foot tucked under the seat, the thigh thicker so that it runs into the body. A seventh form on Dec 5, 2026 (the lead's note n2810, point 1: the weakest look of the hands' folder; the gaps named beside the picture in the mail of 11:51 PM MT, Dec 4): one mass in the place of blocks with seams: the body broader so that the legs lie inside its outline, the thigh and the shin of one thickness so that no ledge stands at the knee, the shin run into a thicker foot, each arm ended inside the other past the middle line so that no end shows where the hands meet, and the head's underside broad and flat so that its lower edge reads as a jaw line. After its first view: the two wrists cross at a clear slant (lying nearly along one another they showed as broken facets). After its second view: the arm's depth is counted upward, since its forearm runs across. After its third view: the head stands further forward, out over the knees, and the limbs are squarer in their sections, so that they show cut planes with edges and not round rolls. An eighth form the same night (the gaps named beside the picture in the mail of 12:51 AM MT): the arm tapered, broad at the shoulder and narrow at the wrist; the head larger. After its first view: the legs stay of one thickness (tapered, the thigh's end stood out over the shin as a ledge and the foot stood apart as a stub). After its second view, tried and taken back: a narrower shin with a wedge of a foot (the foot stood out as a round peg and a splinter showed at the knee). After its third view: the shin and the foot squarer in their sections, so that the lower leg shows flat cut faces; their thickness as in the eighth form. A ninth form on Dec 5, 2026 (the lead's note n2930, point 4: the idol's lean, arm and shin; the gaps named beside the picture in the nearly side-on pair of 2:47 AM MT): the whole figure leans forward, its back one slope from the seat up and over to the head; the head hangs lower, tipped, its jaw furthest forward; the arm is folded, the upper arm down the side to an elbow over the thigh and the forearm forward along the thigh to the knee; the shin is tucked back under the thigh from the knee to a foot under the seat, the thigh narrowed to the shin's thickness at the knee. After its first view: the thigh ends at the knee inside the shin, of the shin's thickness there (its end stood on the knee as a cap); the foot shorter and thicker, a wedge under the ankle (it lay before the figure as a thin plank). After its second view: the arm begins deeper inside the shoulder (its square end stood out of the body's side). After the ninth form's third view, on Dec 5, 2026 (the gaps named beside the picture, nearly side-on): the head a rounded block in the place of a wide dome, narrower and squarer, with a round chin under it and its two ears larger and further back on the crown; the shoulders' hump higher on the back and behind the head; the shoulder further back and higher and the elbow higher, so that the upper arm is one slope from the shoulder to the elbow and the forearm lies flat along the thigh; the arm's bend sharper. After its fourth view: the two ears lower, so that they stand as low lumps and not as pegs; the shoulder a little further forward, inside the back's outline (it stood out behind as a step). From Dec 5, 2026, it wears the look's own row for it, the mottled green idol stone (the lead's note n2620, point 6; the row came with the look's head that its builder names green), in the place of the mossy kerb stone: the name stands in the table of materials above. A tenth form the same morning (the lead's note n2940, point 5; the gaps named beside the picture in the mail of 5:10 AM MT): the two ears round lumps on the crown in the place of flat plates, and the back's top a little lower than the head's, so that a dip shows at the neck. After its first view: the ears broader and lower (they stood as narrow knobs). A fifteenth form on Dec 5, 2026 (the lead's notes n3030, point 4, and n3040, point 3: what is furthest from the picture first; the gaps named beside the picture in the mail of 12:35 PM MT: the limbs stood proud of the body as square blocks with flat ends, a machine's part and no carved figure): the limbs' sections between a pipe and a block, so that they show soft cut faces that run into the body; the arm a little broader and nearer the side; the back rounder in its section.",
+  "note": "The idol (the lead's note n2610 of Dec 4, 2026, point 5: its first built form, in the place of the white box). The picture: a squat figure of green stone crouched with its head bowed on its knees, a round hunched back, a flat cap on the crown, a ring cut on each side of the head, the arms down to hands laid on the knees, the feet out in front. Its size is its solid's in world/layout.json, found by the name the config gives the thing. It faces the file's +z (here -Y); lengths are shares of half the box (01 of a half), on each axis its own. It wears the nearest surface the look holds, the mossy kerb stone: a green stone of the idol's own would be the look's to add. The builder's starting numbers; a second form on Dec 4, 2026 (rounder: the body an egg, the head a round bowed dome with a knob on its crown, the limbs round, the two hands met on the knees). A third form on Dec 4, 2026 (the lead's note n2620, point 7; the gaps named beside the picture): the back a higher hump that stands over the head, the head lower and further forward so that its jaw lies on the forearms, the forearms across under it, the knee drawn up under the elbow, the shin folded back tight under a thicker thigh, the foot shorter. The same day, after its first view: the thigh and the shin run into one another at the knee, so that no end of a limb shows there. A fourth form the same day (the lead's note n2700, point 4; the gaps named beside the picture): planes in the place of pipes (the body, the head and the limbs squarer in their sections), the head flat on top with an ear standing on each side of its crown in the place of the one knob, the body narrower, the feet blocks. A fifth form the same night (the gaps named beside the picture in the mail of 10:47 PM MT): the head lower and hung forward, its crown leaning back onto the shoulders, its chin on the forearms; the ears low lumps at the crown's corners in the place of pegs. A sixth form the same night (the gaps named beside the picture in the mail of 11:19 PM MT): the figure less deep, so that it stands higher than it is deep; the head shorter and higher, at the figure's top, its chin on the forearms; the back one curve that leans to the head and ends under its crown; the upper arm one long slope from the shoulder to the elbow on the knee; the knee drawn up, the shin standing. The same night, after its first view: the two ears sunk into the crown so that they stand as low lumps at its corners and not as pads on it, and the arm broader, begun inside the shoulder so that no end of it shows behind the head. After its second view: the head narrower than the shoulders and rounder in its section, the shin slanted back from the knee to a foot tucked under the seat, the thigh thicker so that it runs into the body. A seventh form on Dec 5, 2026 (the lead's note n2810, point 1: the weakest look of the hands' folder; the gaps named beside the picture in the mail of 11:51 PM MT, Dec 4): one mass in the place of blocks with seams: the body broader so that the legs lie inside its outline, the thigh and the shin of one thickness so that no ledge stands at the knee, the shin run into a thicker foot, each arm ended inside the other past the middle line so that no end shows where the hands meet, and the head's underside broad and flat so that its lower edge reads as a jaw line. After its first view: the two wrists cross at a clear slant (lying nearly along one another they showed as broken facets). After its second view: the arm's depth is counted upward, since its forearm runs across. After its third view: the head stands further forward, out over the knees, and the limbs are squarer in their sections, so that they show cut planes with edges and not round rolls. An eighth form the same night (the gaps named beside the picture in the mail of 12:51 AM MT): the arm tapered, broad at the shoulder and narrow at the wrist; the head larger. After its first view: the legs stay of one thickness (tapered, the thigh's end stood out over the shin as a ledge and the foot stood apart as a stub). After its second view, tried and taken back: a narrower shin with a wedge of a foot (the foot stood out as a round peg and a splinter showed at the knee). After its third view: the shin and the foot squarer in their sections, so that the lower leg shows flat cut faces; their thickness as in the eighth form. A ninth form on Dec 5, 2026 (the lead's note n2930, point 4: the idol's lean, arm and shin; the gaps named beside the picture in the nearly side-on pair of 2:47 AM MT): the whole figure leans forward, its back one slope from the seat up and over to the head; the head hangs lower, tipped, its jaw furthest forward; the arm is folded, the upper arm down the side to an elbow over the thigh and the forearm forward along the thigh to the knee; the shin is tucked back under the thigh from the knee to a foot under the seat, the thigh narrowed to the shin's thickness at the knee. After its first view: the thigh ends at the knee inside the shin, of the shin's thickness there (its end stood on the knee as a cap); the foot shorter and thicker, a wedge under the ankle (it lay before the figure as a thin plank). After its second view: the arm begins deeper inside the shoulder (its square end stood out of the body's side). After the ninth form's third view, on Dec 5, 2026 (the gaps named beside the picture, nearly side-on): the head a rounded block in the place of a wide dome, narrower and squarer, with a round chin under it and its two ears larger and further back on the crown; the shoulders' hump higher on the back and behind the head; the shoulder further back and higher and the elbow higher, so that the upper arm is one slope from the shoulder to the elbow and the forearm lies flat along the thigh; the arm's bend sharper. After its fourth view: the two ears lower, so that they stand as low lumps and not as pegs; the shoulder a little further forward, inside the back's outline (it stood out behind as a step). From Dec 5, 2026, it wears the look's own row for it, the mottled green idol stone (the lead's note n2620, point 6; the row came with the look's head that its builder names green), in the place of the mossy kerb stone: the name stands in the table of materials above. A tenth form the same morning (the lead's note n2940, point 5; the gaps named beside the picture in the mail of 5:10 AM MT): the two ears round lumps on the crown in the place of flat plates, and the back's top a little lower than the head's, so that a dip shows at the neck. After its first view: the ears broader and lower (they stood as narrow knobs). A fifteenth form on Dec 5, 2026 (the lead's notes n3030, point 4, and n3040, point 3: what is furthest from the picture first; the gaps named beside the picture in the mail of 12:35 PM MT: the limbs stood proud of the body as square blocks with flat ends, a machine's part and no carved figure): the limbs' sections between a pipe and a block, so that they show soft cut faces that run into the body; the arm a little broader and nearer the side; the back rounder in its section. After the view of the fourteenth pass beside T-D (the built figure stood squat and broad, 0.231 m across, 0.2655 m high and 0.279 m deep; the picture's is taller than it is deep, its back one long arc): the whole figure narrower across and from back to front, and a little higher, inside the same cube.",
   "around": 40,
   "body": {
    "square": 2.1,
    "rings": [
     [
      -0.98,
-     0.3,
-     0.1,
-     0.04
+     0.252,
+     0.08,
+     0.014
     ],
     [
-     -0.88,
-     0.46,
-     0.33,
-     0.09
+     -0.8755,
+     0.3864,
+     0.264,
+     0.054
     ],
     [
-     -0.6,
-     0.54,
-     0.55,
-     0.13
+     -0.5829,
+     0.4536,
+     0.44,
+     0.086
     ],
     [
-     -0.2,
-     0.57,
-     0.685,
-     0.105
+     -0.1649,
+     0.4788,
+     0.548,
+     0.066
     ],
     [
-     0.15,
-     0.57,
-     0.64,
-     0.16
+     0.2008,
+     0.4788,
+     0.512,
+     0.11
     ],
     [
-     0.48,
-     0.56,
-     0.49,
-     0.23
+     0.5457,
+     0.4704,
+     0.392,
+     0.166
     ],
     [
-     0.66,
-     0.54,
-     0.36,
-     0.22
+     0.7338,
+     0.4536,
+     0.288,
+     0.158
     ],
     [
-     0.77,
-     0.48,
-     0.25,
-     0.17
+     0.8487,
+     0.4032,
+     0.2,
+     0.118
     ],
     [
-     0.84,
-     0.36,
-     0.15,
-     0.12
+     0.9219,
+     0.3024,
+     0.12,
+     0.078
     ],
     [
-     0.88,
-     0.18,
-     0.06,
-     0.06
+     0.9637,
+     0.1512,
+     0.048,
+     0.03
     ]
    ],
    "note": "rings from the seat up, each [how high, half across, half deep, how far back its middle lies]; square: how square its rings are (2 is round). After the view of the twelfth form beside T-D on Dec 5, 2026 (the lead's note n3030, point 4: the idol's mass; the built figure read as a bundle of bars with hollows between them, the picture's as one stone with its limbs cut on it): the body broader and deeper from the seat to the chest and its middle farther forward, so that it fills the lap between the knees and the hollows under the arms, and the thighs, the shins and the arms lie half sunk in it as a relief. After the second view of the one stone beside T-D (the built seat stood as a block with corners, the picture's is round as an egg): the rings rounder. After the fourth view of the one stone beside T-D (the lead's note n3040 of Dec 5, 2026, point 3; the built figure stood squat and upright, its head as high as its back): the back rises higher and rounder, one hunch that stands over the head and curves forward to it. After the fifth view (the hunch stood over the head as a second block and buried the ears on the crown; T-D's head is the figure's top, its back as high nearly): the back as high as the crown and no higher. After the sixth view (the back and the head stood as one broad lump, the ears on the crown sunk into the back's top): the back's top stands behind the head, not over it, so that a hollow lies at the neck and the ears stand free on the crown. After the view of the one stone at T-D's own angle, plain grey, beside T-D on Dec 5, 2026 (the lead's note n3043: the taller figure, the long back, the head looking down, the arm, the planes of the legs; the built figure read as an upright barrel): the back one long arc, from a seat tucked in under the hips out to its fullest a little under the middle and in again to a high shoulder that ends well before the back's fullest line; the trunk narrower across, so that the arm and the leg stand proud of it as slabs; the lower front cut away behind the shins. After the view of the ninth pass from a quarter before it, beside T-D (the two legs stood apart with air between them; T-D's figure is one closed crouch): the lower front comes forward again to the line of the shins, so that the lap between the knees is stone."
@@ -1885,71 +1885,71 @@
    "square": 2.4,
    "rings": [
     [
-     0.02,
-     0.1,
-     0.06,
-     -0.48
+     0.065,
+     0.084,
+     0.048,
+     -0.402
     ],
     [
-     0.08,
-     0.22,
-     0.18,
-     -0.5
+     0.1277,
+     0.1848,
+     0.144,
+     -0.418
     ],
     [
-     0.18,
-     0.3,
-     0.31,
-     -0.51
+     0.2322,
+     0.252,
+     0.248,
+     -0.426
     ],
     [
-     0.31,
-     0.34,
-     0.39,
-     -0.52
+     0.368,
+     0.2856,
+     0.312,
+     -0.434
     ],
     [
-     0.45,
-     0.345,
-     0.43,
-     -0.53
+     0.5143,
+     0.2898,
+     0.344,
+     -0.442
     ],
     [
-     0.58,
-     0.33,
-     0.42,
-     -0.55
+     0.6502,
+     0.2772,
+     0.336,
+     -0.458
     ],
     [
-     0.68,
-     0.27,
-     0.355,
-     -0.565
+     0.7547,
+     0.2268,
+     0.284,
+     -0.47
     ],
     [
-     0.74,
-     0.17,
-     0.22,
-     -0.58
+     0.8174,
+     0.1428,
+     0.176,
+     -0.482
     ]
    ],
    "note": "as the body's, from the jaw up: the head is bowed forward over the knees. After the fourth view of the one stone beside T-D: the whole head lower by 0.22, so that it hangs before the hunch with its jaw down between the knees; the ears on the crown and the rings on its sides go down with it. After the fifth view: lower by 0.05 in all, not by 0.22. After the same view: the head a rounded block before the shoulder, a little further forward, its top as high as the shoulder's. After the view of the tenth pass beside T-D (the head stood as a broad block, high and upright; the picture's is a rounded mass bowed onto the knees): rounder in its rings, a little larger, lower and further forward; the ears and the side rings go with it."
   },
   "cap": {
    "at": [
-    -0.5,
-    0.69
+    -0.418,
+    0.7651
    ],
-   "radius01": 0.16,
+   "radius01": 0.128,
    "high01": 0.1,
-   "side01": 0.11,
+   "side01": 0.0924,
    "note": "the two ears that stand on the crown, one on each side (the second and third forms had one knob in the middle, the first a flat cap): where their middles are [back, high], how wide, how high, how far to each side. round: each ear a round lump, a dome of that many steps, sunk a little into the crown (the tenth form; a flat plate without it).",
    "round": 6
   },
   "ear": {
    "at": [
-    -0.5,
-    0.4
+    -0.418,
+    0.4621
    ],
    "radii01": [
     0.13,
@@ -1964,23 +1964,23 @@
   "arm": {
    "path": [
     [
-     0.36,
-     0.4,
-     0.7
+     0.3024,
+     0.302,
+     0.7756
     ],
     [
-     0.62,
-     0.08,
-     0.1
+     0.5208,
+     0.046,
+     0.1486
     ],
     [
-     0.52,
-     -0.54,
-     0.16
+     0.4368,
+     -0.45,
+     0.2113
     ]
    ],
-   "wide01": 0.19,
-   "deep01": 0.19,
+   "wide01": 0.1596,
+   "deep01": 0.1753,
    "sides": 16,
    "square": 2.4,
    "smooth": 1,
@@ -1994,23 +1994,23 @@
   "hand": {
    "path": [
     [
-     0.52,
-     -0.48,
-     0.16
+     0.4368,
+     -0.402,
+     0.2113
     ],
     [
-     0.5,
-     -0.68,
-     0.12
+     0.42,
+     -0.562,
+     0.1695
     ],
     [
-     0.48,
-     -0.76,
-     -0.08
+     0.4032,
+     -0.626,
+     -0.0395
     ]
    ],
-   "wide01": 0.15,
-   "deep01": 0.11,
+   "wide01": 0.126,
+   "deep01": 0.1015,
    "sides": 14,
    "square": 3.0,
    "smooth": 1,
@@ -2023,23 +2023,23 @@
   "thigh": {
    "path": [
     [
-     0.42,
-     0.4,
-     -0.46
+     0.3528,
+     0.302,
+     -0.4366
     ],
     [
-     0.42,
-     -0.1,
-     -0.24
+     0.3528,
+     -0.098,
+     -0.2067
     ],
     [
-     0.4,
-     -0.66,
-     0.0
+     0.336,
+     -0.546,
+     0.0441
     ]
    ],
-   "wide01": 0.17,
-   "deep01": 0.24,
+   "wide01": 0.1428,
+   "deep01": 0.2214,
    "sides": 16,
    "square": 3.0,
    "smooth": 1,
@@ -2052,23 +2052,23 @@
   "shin": {
    "path": [
     [
-     0.4,
-     -0.62,
-     -0.01
+     0.336,
+     -0.514,
+     0.0336
     ],
     [
-     0.4,
-     -0.72,
-     -0.16
+     0.336,
+     -0.594,
+     -0.1231
     ],
     [
-     0.4,
-     -0.46,
-     -0.76
+     0.336,
+     -0.386,
+     -0.7501
     ]
    ],
-   "wide01": 0.24,
-   "deep01": 0.26,
+   "wide01": 0.2016,
+   "deep01": 0.2399,
    "sides": 16,
    "square": 3.0,
    "smooth": 1,
@@ -2081,18 +2081,18 @@
   "foot": {
    "path": [
     [
-     0.4,
-     -0.4,
-     -0.82
+     0.336,
+     -0.338,
+     -0.8128
     ],
     [
-     0.4,
-     -0.64,
-     -0.895
+     0.336,
+     -0.53,
+     -0.8912
     ]
    ],
-   "wide01": 0.21,
-   "deep01": 0.1,
+   "wide01": 0.1764,
+   "deep01": 0.0922,
    "sides": 14,
    "square": 3.0,
    "smooth": 0,
