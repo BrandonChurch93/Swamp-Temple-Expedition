@@ -2,6 +2,17 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: open water between the near left trunk and the deck's end, as LOOK has it (the lead's note n3045)
+
+Written Dec 6, 2026, 5:50 AM MT (clock). The head before it, `cc9176bf`, is green by its four alone (5:07:08 to 5:43:27 AM MT, each exit 0; 233 files of 233, 2,518 tests passed, 1 expected fail, 2 skipped: MEASURED). The four have not run on the head this section is laid on when it is written.
+
+- What is new: one model file of the boardwalk's bake, take 111, in the place of the file laid before, with its row: `public/models/boardwalk/near-trunk-left-of-the-break.glb` (34,736 triangles, 2,181,704 bytes; before 36,976 and 2,333,128). Drawn things only: no solid of `world/layout.json` moves and none is added; no line of the page's code changes; no sheet is made.
+- Why (the worst fault of mine at the boardwalk's end beside `LOOK`, after take 110): left of the two boards on end stood a row of round knees out of the water, which read as posts; `LOOK` has open water with weed there. MEASURED by code through the layout's camera of `LOOK` before the take: the nearest shapes in that piece of the frame were 1,162 triangles of this trunk's file, 7.2 to 8.6 m from the camera.
+- What the bake does now: of the trunk's eleven knees the seven that stood between it and the walker's way (x -1.52 to -3.18, z 36.22 to 39.04, 0.22 to 0.57 m over the water: MEASURED, the script's lines) are left out; the four others and the trunk are as they were.
+- Seen at 5:49 AM MT, the frame of `boardwalk.look` beside `LOOK`, unmarked, film tier, whole and near: the row is gone, open water with weed lies between the trunk's foot and the boards. Still differs there: the picture's left trunk is wider in the frame, warm orange and lit (ours darker; its girth is the layout's); the picture has a long board lying in the water from the deck's left edge; ours has none; our weed lies in flat yellow green patches (the look builder's surface).
+- Seen in the same frame, not mended by this take: the crossing's sunken plank (my shape on the layout's solid; MEASURED: `crossing-sunken-plank-on-the-path.glb`, 10.6 to 11.4 m from the camera, its top from 0.146 m under the water to 0.036 m over it) draws as a pale bright board on the water where the picture has the alligator. It wears the deck's wood, wet over the whole of it and mossed by its points (MEASURED on the file: wet 0.85 to 1, moss 0 to 1, mean 0.21), and is pale as the deck is pale (the surface's row is the look builder's). White ribbed stripes lie on the water right of the deck's end (no shape of the boardwalk's, the alligator's or the causeway's folders stands in that piece of the frame: MEASURED; whose they are is UNKNOWN to me).
+- Before the commit: `npm run parts`; the tests of the boardwalk, the crossing and `tests/scenes`; `npx tsc --noEmit -p .` (their ends are in the commit's message).
+
 ## agent/scenes-near-logrun: the two boards on end at the deck's end stand where LOOK's stand; two boards lie askew on the end (the lead's note n3045)
 
 Written Dec 6, 2026, 5:05 AM MT (clock). The head before it, `6fc16559`, is green by its four alone (4:15:19 to 4:51:48 AM MT, each exit 0; 233 files of 233, 2,518 tests passed, 1 expected fail, 2 skipped: MEASURED). The four have not run on the head this section is laid on when it is written.
