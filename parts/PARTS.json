@@ -4661,7 +4661,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4786,7 +4786,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4822,7 +4822,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4858,7 +4858,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4890,11 +4890,11 @@
           "files": [
             {
               "path": "public/models/gate/roots-over-the-temple-top.glb",
-              "sha256": "040a08f3794f7a9fc729b60c68b434247aa2e14e5ceee1dad231b17ceead5a3f"
+              "sha256": "34f2f25666abf68ccdaf5876b21e0715158b81982c6b2901db49b9ab2f9a98e4"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4930,7 +4930,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4966,7 +4966,7 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "b7e41bdf83c3d9c018b5592144bacff01c23239fb44acdd150b8d142756d15ab"
+              "sha256": "a1148e21c61740c19b602579966175d0bbb4307294e0d495df41d60306a980fd"
             },
             {
               "path": "src/scenes/gate/draw.ts",
