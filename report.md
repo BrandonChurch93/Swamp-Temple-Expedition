@@ -2,6 +2,14 @@
 
 Written Dec 6, 2026, 2:14 PM MT (clock read 14:14:05), whole, ahead of the limit of 2:55 PM MT. The whole report before it: 12:23 PM MT, Dec 6, added to six times (12:27, 1:00, 1:03, 1:13, 1:37 and 1:50 PM MT); all six are folded in here. The next whole report: 4:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 3:08 PM MT (clock read 15:08:21)
+
+- A clock slip of mine: I first wrote this section's "3:08 PM MT" when the clock had last read 15:07:59, a minute ahead. Read again (15:08:21) and mended here before the push.
+
+- `69bb8578b2b76864d3e23578072b7102bed0eaa2` is GREEN. The four alone on it, 2:32:06 to 3:07:25 PM MT (MEASURED, the run's own status and logs): `npm run build` 0; `npm test` 0 (233 files of 233 passed; 2,518 tests passed, 1 expected fail, 2 skipped; 2,056.57 s); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (PASS: 9 draws in 4 fresh browser processes; the same take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81` as the heads before it). Beside it ran only the edit and write tools on files outside that tree, reading, git and waits.
+- The line `FOR THE BATCH:` below now offers `69bb8578`.
+- Under way now: the walker's first frames of the landing on that tree (film tier, unmarked), to be seen beside S01; then the mend of the worst fault of mine there.
+
 ## Added 3:03 PM MT (clock read 15:03:15)
 
 - A new slip on read-first, the 90th (the line under "Slips, mine" below says 87, the sections of 2:18 and 2:33 PM MT say 88 and 89: it is 90 now). From after 2:53:20 PM MT, my last clock read before a cut of my memory, to 3:02:40 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time (MEASURED: my own record of the commands) I made one poll of the wait on the four, and nothing else. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (3:02:40 to 3:03:02 PM MT). Nothing was written, run, laid, committed or pushed in between; the four was not touched. My memory file says 90 in both copies.
@@ -54,9 +62,9 @@ Written Dec 6, 2026, 2:14 PM MT (clock read 14:14:05), whole, ahead of the limit
 - Earlier, as the reports before this one give them: `cc9176bf`, `6fc16559`, `b641f58a`, `aead008b`, `15eaccbb`, `0ce499a6`, `dae46040`, `8755220f`, `da652fd6`, `c9820948` green; `74b70121` and `6c60a46c` green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: fc6ef49d2ee4c47e74a09e6b1b486baec0996198
+FOR THE BATCH: 69bb8578b2b76864d3e23578072b7102bed0eaa2
 
-(Changed at 2:14 PM MT. It is green by its four with every line 0; it holds all that `8e62eb5b` holds, with take 7 of the gate's far canopy on it and main `738bb2d4`. `8e62eb5b`, offered before it, is green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone; `66a8434b` under it is green by its four with every line 0. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered.)
+(Changed at 3:08 PM MT. It is green by its four with every line 0 (the section "Added 3:08 PM MT" on top); it holds all that `fc6ef49d` holds, with the gate's hanging moss narrowed on it and main `7ab4ff8f`. What follows is the line of `fc6ef49d`, offered before it, as it was written at 2:14 PM MT: It is green by its four with every line 0; it holds all that `8e62eb5b` holds, with take 7 of the gate's far canopy on it and main `738bb2d4`. `8e62eb5b`, offered before it, is green by n3043 e, the one file `tests/core/page.test.mjs` named, red once in its four and green alone; `66a8434b` under it is green by its four with every line 0. `c3a06555` is in the tools' batch 64 already (STATED, the tools builder's word of 8:14 AM MT). `9f2188d8` and `f8ba37c7` hold take 112 and are not offered.)
 
 ## Done since the last whole report (12:23 PM MT, Dec 6)
 
