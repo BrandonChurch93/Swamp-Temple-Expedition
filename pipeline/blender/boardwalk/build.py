@@ -1478,16 +1478,25 @@ def pale_roots(s, part, rng):
     """Pale roots that lie under the water beside a dock (the lead's note n2550, Dec 4, 2026, 4:07 PM MT, point 5: the landing's pale roots out of their stand-in):
     a few long roots that run the length of the layout's solid, each wandering and thinning to its tip, with shorter roots forking from them; every point is held
     inside the solid, which is where the layout has them. They wear the look's surface for the temple tree's pale roots, which has no sheet in this folder."""
-    R = SH['paleRoots']; sh = shape(part, R['material']); c, ax, az = frame_of(s); w, hgt, d = s['size']; up = Vector((0, 1, 0))
-    along, across, L, W = (ax, az, w, d) if w >= d else (az, ax, d, w)
+    # Take 115 (the walker's own view of the crossing, 3.6 m on from where he steps down, beside S03, Dec 6, 2026: the roots read as a raft of long straight grey
+    # slats side by side): byUnit: a unit's own numbers over the common ones, so that the roots of another unit stay as they are.
+    R = SH['paleRoots']; R = {**R, **(R.get('byUnit') or {}).get(part.split('.')[0], {})}
+    sh = shape(part, R['material']); c, ax, az = frame_of(s); w, hgt, d = s['size']; up = Vector((0, 1, 0))
+    along, across, L, W = (ax, az, w, d) if w >= d else (az, ax, d, w); Sw = R.get('sway')
     def held(p, r):
         q = p - c; lim = lambda v, half: max(-(half - r), min(half - r, v))
-        return c + along * lim(q.dot(along), L / 2) + across * lim(q.dot(across), W / 2) + up * lim(q.y, hgt / 2)
+        # softHold (take 115): across the solid and in its height a point nears the solid's side and never lies along it (a root that was cut off straight
+        # where it met the side lay flat and straight there); along the solid it is held as before. Still every point lies inside the solid.
+        soft = (lambda v, half: (half - r) * math.tanh(v / (half - r)) if half - r > 1e-6 else 0.0) if R.get('softHold') else lim
+        return c + along * lim(q.dot(along), L / 2) + across * soft(q.dot(across), W / 2) + up * soft(q.y, hgt / 2)
     def root(start, way, length, r0, cuts):
         k = rng.random() * 40; side = up.cross(way).normalized(); pts, rad = [], []
+        # sway (take 115): a root bows aside in long curves and dips and rises along its length, each by its own draw; a short root bows less (fullAtOfSolid).
+        sw = (rng.uniform(*Sw['M']) * min(1.0, length / (L * Sw['fullAtOfSolid'])), rng.uniform(*Sw['turns']), rng.uniform(0, 2 * math.pi), rng.uniform(*Sw['riseM']), rng.uniform(*Sw['riseTurns']), rng.uniform(0, 2 * math.pi)) if Sw else None
         for j in range(cuts + 1):
             t = j / cuts; r = r0 * (1 - (1 - R['tipOfBase']) * t)
             p = start + way * (length * t) + side * (R['wanderM'] * nz(k, t * R['bends'], 1.7)) + up * (R['riseM'] * nz(3.3, t * R['bends'], k))
+            if sw: p = p + side * (sw[0] * math.sin(2 * math.pi * sw[1] * t + sw[2])) + up * (sw[3] * math.sin(2 * math.pi * sw[4] * t + sw[5]))
             pts.append(held(p, r * (1 + R['lump']) + R['skinM'])); rad.append(r)
         tube(sh, pts, rad, segs=R['segs'], tile=R['tileM'], lump=R['lump'], grain_along=True)
         return pts, rad, side
