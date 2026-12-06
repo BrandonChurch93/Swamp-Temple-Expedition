@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:32 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:48 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:48 AM MT, Dec 6: the first raised pair bent at the knee (`a31982f2`, a drawing alone); the report of 12:55 AM MT pushed (the four have not run on this commit)
+
+- Laid and pushed: `a31982f21364b966c4de469dd2218fc3f0716de9`: `creatures.spider.build.rearFeetM`, the first pair `[1.55, 0.8, -2.1]` for `[1.45, 0.65, -1.6]`, with its note; the second pair as it was. A number of my own object (n2260), on my own recommendation (n3045, point 2); one revert takes it back.
+- MEASURED with it before the push: tsc clean; the near tests 53 green; my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4; the batch's tree (batch 53 with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005; each as without it; the performer's whole test 90 green there; the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817, the spider's eyes in his frame at 30 of 30 ticks of each. It does not move the performer's whole take. No bound of a test changed. The four have not run on it.
+- MEASURED at the rear's hold with it: the first pair's knee 142 degrees (98 before), its tip 1.63 m aside and 3.39 m over the floor; the vault's lowest course begins 4.0 m up and 1.9 m aside (from `world/layout.json`, by code).
+- STATED by my own eye at tick 520 beside S08, unmarked: the thigh out and up, the shin steeper: nearer S08's raised pair than the square corner before, and nearer than a trial with the leg near straight. Still thinner, longer and shorter-haired than S08's. The second raised pair still shows as two tufts beside the head.
+- Main came in twice (`db3b3d74`, `2b734d85`): kit text alone.
+- `report.md` with `p1.jpg` to `p3.jpg` pushed to `agent/creatures-report` at 12:47 AM MT (`46401249`): no head offered; slips 142 to 147 said there.
+- Next: the second raised pair as an arch, knee up, tip down before the head: in my own rig the knee of a raised leg whose foot is held in before the body turns toward straight up (no new key); in scratch first, measured on both trees. Then the legs' coat in the bake.
 ## 12:32 AM MT, Dec 6: slip 147 said; the rear's hold is tick 520, not 512; the raised pairs in scratch (the four have not run on this commit)
 
 - Slip 147 (mine): after a cut of my memory at about 12:30 AM MT, Dec 6, I went on before reading my brief and notes again: two runs of my scratch probe of the rear's pose (six sets of numbers, scratch tree), one scratch still started, one line of state, one scratch script read. No edit in my tree, no commit, no push, no mail, no picture opened, no bake, no four. The reread was then done whole (no note later than n3045).
