@@ -1617,6 +1617,7 @@ def build_wall_growth():
         lo = max(a - h for a, d, top, bot, h in rows); hi = min(a + h for a, d, top, bot, h in rows)             # where every wall of the chain stands
         far = (pav['centre'][0] - O[0]) * Tw[0] + (pav['centre'][2] - O[2]) * Tw[2] + pav['size'][2] / 2          # the floor's far edge, out of the front
         rgk = rng_for('wallGrowth:stout:knot:' + G['chain'][0] + G.get('seed', '')) if G.get('knot') else None                        # the gate's take 8: a stout root is no round pipe: cords wind round it and it is lumpy, drawn from a seed of its own
+        rgf = rng_for('wallGrowth:stout:forks:' + G['chain'][0] + G.get('seed', '')) if G.get('forks') else None                       # the gate's take 19: the limbs a stout root parts into on its way down draw from a seed of their own
         rge = rng_for('wallGrowth:stout:ends:' + G['chain'][0] + G.get('seed', '')) if G.get('ends') else None                         # the gate's take 4: the thin ends a stout root parts into on the floor draw from a seed of their own
         over = G.get('floorOverM')                                                                                 # how far a root may run along the front past the chain's walls once it lies on the floor
         TT = G.get('taut'); lof, hif = (rows[-1][0] - rows[-1][4], rows[-1][0] + rows[-1][4]) if TT else (lo, hi)  # the gate's take 5: a taut root touches only the outer edge of each step and crosses the steps in one slant, fanning away from the door; on the floor it keeps to the lowest wall's length
@@ -1650,7 +1651,8 @@ def build_wall_growth():
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
                     if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
-                    pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r); way.append((a, out, y, onfloor))
+                    span = ((lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt), lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt)) if TT and not onfloor else (lo, hi) if not onfloor else (lof - over, hif + over) if over is not None else (-1e9, 1e9)) if G.get('forks') else None   # the gate's take 19: how far along the front the stone reaches under this point (a limb that forks off keeps within it)
+                    pts.append([O[0] + Lw[0] * a + Tw[0] * out, y, O[2] + Lw[2] * a + Tw[2] * out]); radii.append(r); way.append((a, out, y, onfloor, span))
                     if onfloor: lies.append((a, out, r))
                 s += seg
             RD = G.get('round')                                                                                     # the gate's take 11: a root bends over a step's edge in a round, not in a knee; shapes without the key are made as before, and no number is drawn for it
@@ -1663,12 +1665,26 @@ def build_wall_growth():
                 for _ in range(RD['passes'] // 2): E = sm(E)
                 for i in range(nw):                                                                                 # never lower and never farther in than the way it had: the stone lies down and in of every point of that way
                     out, y = max(S[i][0] + E[i][0], first[i][0]), max(S[i][1] + E[i][1], first[i][1]); pts[i] = [O[0] + Lw[0] * way[i][0] + Tw[0] * out, y, O[2] + Lw[2] * way[i][0] + Tw[2] * out]
+            fp, fr = list(pts), list(radii)                                                                         # the root's whole way, before a smaller set thins its points: a limb that forks off follows it
             if every > 1: keep = sorted(set(range(0, len(pts), every)) | {len(pts) - 1}); pts = [pts[i] for i in keep]; radii = [radii[i] for i in keep]
             STOUT_STARTS.append((tuple(pts[0]), radii[0]))
             KN = G.get('knot'); kn = {'cords': rgk.choice(KN['cords']), 'cord01': rgk.uniform(*KN['cord01']), 'turnsPerM': rgk.uniform(*KN['turnsPerM']) * rgk.choice((-1, 1)), 'phase': rgk.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if rgk else None
             FL = G.get('flat')                                                                                      # the gate's take 12: pressed against the stone it lies on (off the stepped front: up and out of it); shapes without the key are made as before
             tube(sh_s, pts, radii, ss, G['tileM'], both=True, tone=False, knot=kn, flat={'off': Vector((Tw[0], 1.0, Tw[2])).normalized(), 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stout'] = facts.get('stout', 0) + 1
             facts['stoutLongestM'] = max(facts.get('stoutLongestM', 0.0), round(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 2))
+            FK = G.get('forks')                                                                                     # the gate's take 19 (the lead's note n3044 of Dec 5, 2026: the roots read as smooth tubes): a root is no hose of one width: on its way down it parts into thinner limbs that leave it sideways, come down beside it over the same stone, cross their neighbours and thin to a tip; drawn from a seed of their own, so that no root moves for them; shapes without the key are made as before
+            for _ in range(rgf.randint(*FK['count']) if FK else 0):
+                nfl = next((i for i, w in enumerate(way) if w[3]), len(way)); f0 = max(1, min(len(fp) - 4, round(rgf.uniform(*FK['from01']) * (nfl - 1)))); side = rgf.choice((-1, 1)) * rgf.uniform(*FK['spreadM']); svf = rgf.uniform(0, 1000); rk = rgf.uniform(*FK['radius01'])
+                knf = {'cords': rgf.choice(KN['cords']), 'cord01': rgf.uniform(*KN['cord01']), 'turnsPerM': rgf.uniform(*KN['turnsPerM']) * rgf.choice((-1, 1)), 'phase': rgf.uniform(0, 2 * math.pi), 'lump01': KN['lump01'], 'lumpM': KN['lumpM'], 'fromSides': KN['fromSides'], 'least01': KN['least01']} if KN else None
+                cp, cr = [], []; run = 0.0; offv = Vector((Tw[0], 1.0, Tw[2])).normalized()
+                for i in range(f0, len(fp)):
+                    t = (i - f0) / (len(fp) - 1 - f0); run += math.dist(fp[i], fp[i - 1]) if i > f0 else 0.0
+                    r = fr[i] * rk * lerp(1.0, FK['tip01'], t); da = side * t ** FK['power'] + (noise.noise(Vector((svf, run / FK['windScaleM'], 1.3))) - noise.noise(Vector((svf, 0.0, 1.3)))) * FK['windM']
+                    a = max(way[i][4][0] + r, min(way[i][4][1] - r, way[i][0] + da)) if way[i][4][1] - way[i][4][0] > 2 * r else way[i][0]
+                    d = (Vector(fp[min(i + 1, len(fp) - 1)]) - Vector(fp[max(i - 1, 0)])).normalized(); nf = offv - d * offv.dot(d); nf = nf.normalized() if nf.length > 1e-6 else Vector((0, 0, 0))   # off the stone, as the pressed ring has it: the thinner limb lies as close to the stone as the root it left
+                    q = Vector(fp[i]) + Vector((Lw[0], 0.0, Lw[2])) * (a - way[i][0]) - nf * (fr[i] - r) * G['proud01'] * min(1.0, t * 6); cp.append([q.x, q.y, q.z]); cr.append(r)
+                if every > 1: keep = sorted(set(range(0, len(cp), every)) | {len(cp) - 1}); cp = [cp[i] for i in keep]; cr = [cr[i] for i in keep]
+                tube(sh_s, cp, cr, max(4, sides_for(max(cr)) if FK.get('sidesByRadius') else ss), G['tileM'], both=True, tone=False, knot=knf, flat={'off': offv, 'wide01': FL['wide01'], 'thin01': FL['thin01']} if FL else None); facts['stoutForks'] = facts.get('stoutForks', 0) + 1
             for _ in range(rge.randint(*G['ends']['count']) if rge is not None and len(lies) > 2 else 0):         # take 4: on the floor a stout root parts into thin ends that run on, spreading
                 E = G['ends']; a1, o1, r1 = lies[rge.randint(0, max(0, round(len(lies) * E['from01']) - 1))]; re = r1 * E['radius01']; length = rge.uniform(*E['lengthM']); side = rge.choice((-1, 1)) * rge.uniform(*E['spreadM']); sve = rge.uniform(0, 1000)
                 ne = max(3, round(length / G['stepM'])); ep, er = [], []; w0 = noise.noise(Vector((sve, 0.0, 1.3)))
