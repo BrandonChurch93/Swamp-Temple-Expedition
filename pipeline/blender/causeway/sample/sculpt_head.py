@@ -485,8 +485,8 @@ def main():
             if a.stone:
                 rec["stone"] = {"wide": W, "tall": H, "deep": D, "note": "A stone floor or wall: the stone alone, its foot at the origin, inside the layout's own box of the thing; the scene sets it at that box's foot. Metres."}
             if root_lines is not None:
-                rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")),
-                                "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom)."}
+                rec["roots"] = {"lines": root_lines, "ease": list(N("rootEase")), "thickFrom": list(N("rootThickFrom")), "openLead": float(N("rootOpenLead")),
+                                "note": "The roots as this bake laid them: how many lines (the roots of the lists and their forks), how each line was eased (the data's rootEase as this head has it) and from which radius at the trunk a root was laid thicker and by how much (rootThickFrom), and over what share of the height above a place the roots leave open a root was already turned aside (rootOpenLead)."}
             if unseen_facts:
                 rec["unseen"] = unseen_facts
             if "sheet" in paths:

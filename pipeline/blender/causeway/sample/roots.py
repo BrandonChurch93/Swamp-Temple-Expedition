@@ -183,6 +183,7 @@ def lay(N, L, size, foot, seed):
     flat0, flat1 = N("rootFlatFrom"), N("rootCrownFlat")
     sit0 = N("rootSitOut")
     thick = N("rootThickFrom")  # from which radius at the trunk a root of the lists is laid thicker, and by how much
+    lead = N("rootOpenLead")  # over what share of the head's height above an open place a root is already turned toward the side it keeps to (0: only at the place's own height, where it then turns sharply)
     ease = N("rootEase")     # how often a root's line is eased, how often its thickness, and how far at most a point of the eased line is lifted back out of the stone, in metres (0: not lifted)
     stall = N("rootStall")   # a root stands still where, over this many steps, it has made less than this share of their length; it is then let go straight down for this many steps
     todo = []
@@ -288,6 +289,10 @@ def lay(N, L, size, foot, seed):
                     keep[io] = -1 if aim < (la + ha) / 2 else 1
                 if lo_z < zf < hi_z + 0.05:
                     want = min(want, la) if keep[io] < 0 else max(want, ha)
+                elif lead > 0.0 and hi_z + 0.05 <= zf < hi_z + 0.05 + lead:  # above the place the turn comes in slowly, so that the root comes down beside it in one long curve
+                    w = 1.0 - (zf - hi_z - 0.05) / lead
+                    w = w * w * (3.0 - 2.0 * w)
+                    want = want + ((min(want, la) if keep[io] < 0 else max(want, ha)) - want) * w
             err = (want - here + np.pi) % (2 * np.pi) - np.pi
             sgn = 1.0 if ((az(p + side * e) - here + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.0
             steer = 0.0 if dive >= 0 else float(np.clip(N("rootSteer") * err, -1.2, 1.2)) * sgn
