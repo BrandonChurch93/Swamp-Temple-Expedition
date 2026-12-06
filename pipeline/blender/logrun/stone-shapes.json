@@ -300,6 +300,20 @@
   "nearestOfWidths": 0.9,
   "nearestUpOfWidths": 0.45,
   "tries": 400,
+  "low": {
+   "note": "Take 11 (the lead's note n3045: the worst fault of the part beside its approved picture; written beside a four, NOT RUN when written): S06 has its bracket fungi down the walls, at knee, hip and shoulder height too, where takes 7 to 10 keep every shelf over the walker's eyes and over the logs, so that they stand in a row under the roof. The low shelves are a part of their own a wall (the page's rule on dressing, since take 10: a part on a wall may stand lower than the walker's eyes if no point of it stands further out of the wall's box than half his body is wide, `walk.bodyWidthM`, the config's). pipeline/blender/logrun/stone.py makes them (build_low_fungi) and reads from the layout where they may stand: only along the lengths of the wall that no swinging thing passes at any height, `asideM` clear of each, the nearest such length to the path's first point first, one after another; not in the gap the climbing roots stand in; not on a pier, not on a carved ring. `insideBodyM` is how much nearer the wall than half his body's width a shelf's rim stays at the least: his eyes pass no nearer than that. Dressing: no solid, no state, no cut, no stop of the body.",
+   "name": "Low bracket fungi on",
+   "walls": ["Left wall", "Right wall"],
+   "perWall": 4,
+   "acrossM": [0.14, 0.25],
+   "overFloorM": [0.3, 1.6],
+   "insideBodyM": 0.05,
+   "asideM": 0.05,
+   "fromEndM": 0.8,
+   "nearPow": 2.0,
+   "triesAGap": 20,
+   "nearestUpOfWidths": 0.7
+  },
   "masks": { "mossAtWall01": 0.5, "wet01": 0.3, "openAtWall01": 0.25, "band01": 0.45, "bands": 2.5, "openUnder01": 0.15 }
  },
  "roofRootlets": {
@@ -333,7 +347,8 @@
   "name": "Roots climbing",
   "wall": "Left wall",
   "count": 4,
-  "radiusM": [0.015, 0.04],
+  "radiusM": [0.009, 0.026],
+  "radiusNote": "Take 11 (NOT RUN when written): take 10's four roots were 0.039 to 0.076 m thick, 0.23 m of root side by side in a gap of 0.3 m, and read as one flat strip at the frame's edge. S06's are thin and the wall shows between them: 0.018 to 0.052 m thick now (the inventory's estimate is 0.03 to 0.08), about half the gap left bare. Knots from 0.016 m of radius on.",
   "lengthM": [1.9, 3.0],
   "tip01": 0.3,
   "taper": 1.5,
@@ -352,10 +367,10 @@
   "wanderM": 0.11,
   "wanderScaleM": 0.3,
   "wanderInGap01": 1.0,
-  "knotFromM": 0.02,
+  "knotFromM": 0.016,
   "wanderNote": "Second run of take 10: the first (0.06, 0.5, 0.35, no knots) gave four straight roots side by side, which read as one post at the frame's edge. They wander the whole width of the gap now and wind over one another, and the thicker ones are gnarled as the hall's thick roots are.",
   "outOfRadius": 0.6,
-  "liftM": 0.03,
+  "liftM": 0.02,
   "liftScaleM": 0.4,
   "liftRiseM": 0.3,
   "branch": {

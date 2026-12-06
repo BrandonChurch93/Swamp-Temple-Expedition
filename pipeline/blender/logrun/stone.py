@@ -161,6 +161,77 @@ def build_wall_fungi():
         G['DRESSING'].append({'part': part, 'name': K['name'] + ': ' + name, 'at': name}); facts['walls'] += 1
     return facts
 
+def build_low_fungi():
+    """Take 11. Bracket fungi lower than the walker's eyes, as picture S06 has them down its walls. They stand only where no swinging thing comes at any
+    height (the gaps along the wall between the things that swing, and the wall beyond the last of them), never on a pier, on a carved ring or in the gap
+    the climbing roots stand in, and no further out of the wall than half the walker's body is wide less `insideBodyM`, so that his eyes never come to
+    one. A part of their own a wall: the page holds a part that stands lower than his eyes closer to its wall than one that stays over them. The shelf
+    is the shelf of `build_wall_fungi`, written out here a second time so that not a byte of the shelves over his eyes moves."""
+    SH = G['SH']; K = SH['wallFungi']; L = K['low']; AREA = G['AREA']; box_of = G['box_of']; Vector = G['Vector']; noise = G['noise']; lerp = G['lerp']; slug = G['slug']; M = K['masks']
+    mat = slug(K['material']); floor = AREA['floor_y']; swings = swings_of(); start = AREA['path'][0]['p']; body = G['CFG']['walk']['bodyWidthM'] / 2
+    piers = [box_of(s) for s in AREA['solids'] if s['kind'] in ('pillar', 'plinth', 'statue')]
+    carved = [(row['match'], c, row['of']['rings']['rings'] * row['of']['rings']['pitchM']) for row in SH['stone'].get('faces', ()) if 'centres' in row.get('of', {}).get('rings', {}) for c in row['of']['rings']['centres']]
+    R = SH.get('wallRoots'); na, nr = K['around'], K['rings']
+    dpmax = (body - L['insideBodyM'] + K['intoWallM']) / (1 + K['wave01']) - K['intoWallM']                # the furthest a low shelf may stand out, its waved rim counted
+    if dpmax <= 0: raise SystemExit('the low bracket fungi have no room between the wall and half the walker\'s body')
+    facts = {'walls': 0, 'shelves': 0, 'overFloorM': [None, None], 'acrossM': [None, None], 'mostOutOfWallM': 0.0, 'atZ': []}
+    for name in L['walls']:
+        found = [s for s in AREA['solids'] if s['name'] == name]
+        if len(found) != 1: raise SystemExit(f'"{name}": {len(found)} solids of the layout bear that name; the low fungi want one wall')
+        lo, hi = box_of(found[0]); inw = 1 if found[0]['centre'][0] < G['MID'][0] else -1; face = hi[0] if inw > 0 else lo[0]
+        spans = sorted((w['lo'][2] - L['asideM'], w['hi'][2] + L['asideM']) for w in swings); free = []; zc = lo[2] + L['fromEndM']
+        for s0, s1 in spans:                                                                                   # the lengths of the wall no swinging thing passes
+            if s0 > zc: free.append((zc, s0))
+            zc = max(zc, s1)
+        if hi[2] - L['fromEndM'] > zc: free.append((zc, hi[2] - L['fromEndM']))
+        if R and R['wall'] == name:                                                                            # the gap the climbing roots stand in is theirs
+            order = sorted(swings, key=lambda w: abs((w['lo'][2] + w['hi'][2]) / 2 - start[2])); a, b = order[R['afterMover'] - 1], order[R['afterMover']]
+            g0, g1 = sorted((a['lo'][2], a['hi'][2], b['lo'][2], b['hi'][2]))[1:3]; free = [f for f in free if f[1] <= g0 or f[0] >= g1]
+        free.sort(key=lambda f: abs((f[0] + f[1]) / 2 - start[2]))                                             # the nearest to the path's first point first
+        rng = G['rng_for']('wallFungi:low:' + name); part = f"{G['UNIT']}.{slug(L['name'] + ': ' + name)}"; sh = G['shape'](part, mat)
+        n = L['perWall']; a0, a1 = L['acrossM']; across = [a0 + (i + rng.uniform(0.15, 0.85)) * (a1 - a0) / n for i in range(n)]; rng.shuffle(across); mine = []
+        for k, D in enumerate(across):
+            half = D / 2; wide = half * (1 + K['wave01']); dp = min(D * rng.uniform(*K['outOfAcross']), dpmax); tk = D * rng.uniform(*K['thickOfAcross']); seedv = rng.uniform(0, 1000)
+            fits = [f for f in free if f[1] - f[0] >= 2 * wide]
+            if not fits: raise SystemExit(f'no length of "{name}" that the logs leave alone is wide enough for a low bracket fungus {round(D, 3)} m across')
+            for _try in range(K['tries']):
+                f = fits[(k + _try // L['triesAGap']) % len(fits)]                                             # one gap after another, the nearest first
+                near, far = (f[1] - wide, f[0] + wide) if abs(f[1] - start[2]) < abs(f[0] - start[2]) else (f[0] + wide, f[1] - wide)
+                z = near + (far - near) * rng.random() ** L['nearPow']; y = rng.uniform(floor + L['overFloorM'][0] + tk, floor + L['overFloorM'][1])
+                if any(b[0][2] - half - K['clearM'] < z < b[1][2] + half + K['clearM'] and b[0][1] < y < b[1][1] for b in piers): continue
+                if any(re.search(m, name) and math.hypot(z - c[2], y - c[1]) < ring + K['clearM'] for m, c, ring in carved): continue
+                if any(abs(z - oz) < (half + oh) * K['nearestOfWidths'] and abs(y - oy) < (half + oh) * L['nearestUpOfWidths'] for oy, oz, oh in mine): continue
+                break
+            else: raise SystemExit(f'no place for a low bracket fungus on "{name}"')
+            mine.append((y, z, half)); bx = face - inw * K['intoWallM']; reach = dp + K['intoWallM']
+            def at(i, j, up):
+                phi = -math.pi / 2 + math.pi * i / na; rho = j / nr; edge = 1 + K['wave01'] * noise.noise(Vector((seedv, i * 0.9, 0.0)))
+                if up: yv = tk * K['crownOfThick'] * (1 - rho) * (1 + K['bumpOfThick'] * noise.noise(Vector((seedv, i * 1.0, j * 1.0))))
+                else:
+                    rim = K.get('rimOfThick', 0.0)
+                    if j < nr: rho = 1 - (1 - rho) ** 2; yv = -tk * (rim + (1 - rim) * (1 - rho) ** 0.7)
+                    else: yv = 0.0
+                return (bx + inw * rho * math.cos(phi) * reach * edge, y + yv - K['droopOfAcross'] * D * rho, z + inw * rho * math.sin(phi) * half * edge)
+            def masks(j, up):
+                rho = j / nr
+                if not up: return (0.0, M['wet01'], M['openUnder01'])
+                band = 1 - M['band01'] * (0.5 + 0.5 * math.sin(rho * M['bands'] * 2 * math.pi + seedv))
+                return (M['mossAtWall01'] * (1 - rho), M['wet01'], max(0.0, min(1.0, lerp(M['openAtWall01'], 1.0, rho) * band)))
+            for up in (True, False):
+                V = [at(0, 0, up)] + [at(i, j, up) for j in range(1, nr + 1) for i in range(na + 1)]; UV = [(0.5, 0.0)] + [(i / na, j / nr) for j in range(1, nr + 1) for i in range(na + 1)]
+                C = [masks(0, up)] + [masks(j, up) for j in range(1, nr + 1) for i in range(na + 1)]; ix = lambda i, j: 1 + (j - 1) * (na + 1) + i
+                F = [[0, ix(i + 1, 1), ix(i, 1)] for i in range(na)] + [[ix(i, j), ix(i + 1, j), ix(i + 1, j + 1), ix(i, j + 1)] for j in range(1, nr) for i in range(na)]
+                if not up: F = [fc[::-1] for fc in F]                                                            # the under side looks down
+                out = max(inw * (v[0] - face) for v in V); span = [min(v[2] for v in V), max(v[2] for v in V)]
+                if out > body - 1e-6: raise SystemExit(f'{L["name"]}: {name}: a shelf stands {round(out, 3)} m out of the wall, further than half the walker\'s body is wide')
+                if any(w['lo'][2] - L['asideM'] + 1e-6 < span[1] and span[0] < w['hi'][2] + L['asideM'] - 1e-6 for w in swings): raise SystemExit(f'{L["name"]}: {name}: a shelf at z {round(z, 3)} stands where a log swings')
+                facts['mostOutOfWallM'] = max(facts['mostOutOfWallM'], round(out, 3)); sh.add(V, F, UV, C)
+            facts['shelves'] += 1; under = round(y - tk - K['droopOfAcross'] * D - floor, 3); facts['atZ'].append(round(z, 2))
+            facts['overFloorM'] = [under if facts['overFloorM'][0] is None else min(facts['overFloorM'][0], under), round(y - floor, 3) if facts['overFloorM'][1] is None else max(facts['overFloorM'][1], round(y - floor, 3))]
+            facts['acrossM'] = [round(D, 4) if facts['acrossM'][0] is None else min(facts['acrossM'][0], round(D, 4)), round(D, 4) if facts['acrossM'][1] is None else max(facts['acrossM'][1], round(D, 4))]
+        G['DRESSING'].append({'part': part, 'name': L['name'] + ': ' + name, 'at': name}); facts['walls'] += 1
+    return facts
+
 def build_roof_rootlets():
     """Rootlets that hang from the roof (world/inventory.json, the log run): thin roots through the joints of the slabs, most of them along the walls' tops,
     each ending over the walker's eyes. None hangs in the sweep of a rope or over a log lower than the log comes; none starts in the beam or a pier."""
@@ -295,6 +366,7 @@ if 'wallFungi' in G['SH'] or 'roofRootlets' in G['SH'] or 'wallRoots' in G['SH']
     def roots_and_growth():
         facts = roots_alone()
         if 'wallFungi' in G['SH']: facts = {**facts, 'wallFungi': build_wall_fungi()}
+        if 'low' in G['SH'].get('wallFungi', {}): facts = {**facts, 'lowFungi': build_low_fungi()}
         if 'roofRootlets' in G['SH']: facts = {**facts, 'roofRootlets': build_roof_rootlets()}
         if 'wallRoots' in G['SH']: facts = {**facts, 'wallRoots': build_wall_roots()}
         return facts
