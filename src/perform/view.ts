@@ -432,11 +432,15 @@ export interface Carry {
   states: { tick: number; at: string }[];
   /**
    * Each time he lets go of a thing both of his hands carried: the first tick it is out of his hands (`from`), the
-   * tick both hands hold it again (`to`, -1 while they do not), where his feet stood at `from`, the furthest his
-   * feet went from there in plan before `to` (`wentM`), and the furthest the thing lay from his feet in plan in that
-   * time (`layM`).
+   * tick both hands hold it again (`to`, -1 while they do not), where his feet stood at `from`, the first tick
+   * after `from` at which the table stands in another state than at `from` (`cut`: the cut's end; -1 while it
+   * does not), the furthest his feet went from where they stood in plan before the cut's end (`wentM`), the
+   * furthest the thing lay from his feet in plan in that time (`layM`), and how far it lay from his feet in plan
+   * at the last tick before both hands held it again (`takenM`). Where the table never steps on while it lies,
+   * the two furthest are of the whole time it lies. The lead's note n3043 of Dec 5, 2026, Ask B: the line of
+   * n2930, point 3 (5), on his feet "holds for the cut alone".
    */
-  downs: { thing: string; from: number; to: number; feet: Vec3; wentM: number; layM: number }[];
+  downs: { thing: string; from: number; to: number; feet: Vec3; cut: number; wentM: number; layM: number; takenM: number }[];
 }
 
 /**
@@ -460,13 +464,15 @@ export function carryWatch(world: World): Carry & { see: (was: WorldState, input
     const feet = state.walker.feet;
     const before = spans[spans.length - 1];
     const down = downs[downs.length - 1];
-    if (!both && before !== undefined && before.to === state.tick - 1) downs.push({ thing: before.thing, from: state.tick, to: -1, feet: [feet[0], feet[1], feet[2]], wentM: 0, layM: 0 });
+    if (!both && before !== undefined && before.to === state.tick - 1) downs.push({ thing: before.thing, from: state.tick, to: -1, feet: [feet[0], feet[1], feet[2]], cut: -1, wentM: 0, layM: 0, takenM: 0 });
     else if (down !== undefined && down.to < 0) {
       if (both && id === down.thing) down.to = state.tick;
       else {
         const lies = slot.things[down.thing]?.pose;
-        down.wentM = Math.max(down.wentM, Math.hypot(feet[0] - down.feet[0], feet[2] - down.feet[2]));
-        if (lies) down.layM = Math.max(down.layM, Math.hypot(feet[0] - lies.p[0], feet[2] - lies.p[2]));
+        if (down.cut < 0 && at !== states.filter((one) => one.tick <= down.from).pop()?.at) down.cut = state.tick;
+        if (down.cut < 0) down.wentM = Math.max(down.wentM, Math.hypot(feet[0] - down.feet[0], feet[2] - down.feet[2]));
+        if (lies && down.cut < 0) down.layM = Math.max(down.layM, Math.hypot(feet[0] - lies.p[0], feet[2] - lies.p[2]));
+        if (lies) down.takenM = Math.hypot(feet[0] - lies.p[0], feet[2] - lies.p[2]);
       }
     }
     if (id === null || !both) return;
@@ -515,10 +521,13 @@ export function carryFaults(world: World, watch: Carry, log: readonly { tick: nu
  * What is wrong where he sets down the thing both of his hands carry to cut what bars the way (walk_builder's place
  * 2; the lead's note n2930 of Dec 5, 2026, point 3 (5)), in words: of each time he let it go and took it up again
  * with a step of the table between (the cut). Nothing where he set it down at his stand before what he cuts: from
- * the tick it is out of his hands to the tick both hold it again his feet go no further than a step
- * (walk.stepLengthM) from where they stood, so that he neither walks on from it to his stand nor walks back for
- * it; and it lies no further from his feet than that step and the reach of an arm (performer.build.armReachM) in that time. Where
- * he never sets it down and takes it up again about a step of the table, that is named.
+ * the tick it is out of his hands to the cut's end his feet go no further than a step (walk.stepLengthM) from
+ * where they stood, so that he does not walk on from it to his stand; it lies no further from his feet than that
+ * step and the reach of an arm (performer.build.armReachM) in that time; and at the last tick before both hands
+ * hold it again it lies no further from his feet than that: where he stepped away from it after the cut, for
+ * the breath at the way he opened, he walked back to it (the lead's note n3043 of Dec 5, 2026, Ask B: the line
+ * on his feet "holds for the cut alone"; "walks back to the disc, takes it up"). Where he never sets it down and
+ * takes it up again about a step of the table, that is named.
  */
 export function downFaults(world: World, watch: Carry): string[] {
   const step = world.sources.config.walk.stepLengthM;
@@ -528,8 +537,9 @@ export function downFaults(world: World, watch: Carry): string[] {
   if (about.length === 0) out.push('at no place does he set down the thing both of his hands carry, have the table step on, and take it up again');
   for (const one of about) {
     const where = `he sets \`${one.thing}\` down at tick ${one.from} (in \`${watch.states.filter((state) => state.tick <= one.from).pop()?.at}\`) and takes it up again at tick ${one.to}`;
-    if (one.wentM > step) out.push(`${where}: between the two his feet go ${one.wentM.toFixed(2)} m from where they stood as he set it down, further than a step (${step} m): it was not set down at his stand before what he cuts`);
-    if (one.layM > reach) out.push(`${where}: between the two it lies ${one.layM.toFixed(2)} m from his feet at the most, further than a step and an arm's reach (${reach.toFixed(2)} m)`);
+    if (one.wentM > step) out.push(`${where}: up to the cut's end his feet go ${one.wentM.toFixed(2)} m from where they stood as he set it down, further than a step (${step} m): it was not set down at his stand before what he cuts`);
+    if (one.layM > reach) out.push(`${where}: up to the cut's end it lies ${one.layM.toFixed(2)} m from his feet at the most, further than a step and an arm's reach (${reach.toFixed(2)} m)`);
+    if (one.takenM > reach) out.push(`${where}: as he takes it up it lies ${one.takenM.toFixed(2)} m from his feet, further than a step and an arm's reach (${reach.toFixed(2)} m): he did not walk back to it`);
   }
   return out;
 }
