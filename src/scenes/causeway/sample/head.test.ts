@@ -11,7 +11,7 @@ import { readRawConfig } from '../../../core/config-facts.ts';
 import { areaOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
 import { GROUND_KINDS } from '../../../walk/steps.ts';
-import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootsOverFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
+import { blenderFaults, dataFaults, grainFaults, rootEaseFaults, rootsOverFaults, rootReachFaults, type RootsSaid, pointCountFaults, groundText, unseenFaults, type UnseenRecord, mapSidesOf, modelFaults, placeFaults, readGlb, rowsOf, sheetFaults, tierFaults, walkedGround, writeGlb, type Glb, type HeadData, type ModelLimits, type ModelRecord, type TierRecord } from './checks.ts';
 import { filesFaults, fullTier, headRecord, headTable, sampleHead, sampleHeadKeys, sampleHeadSolid, tierNames } from './head.ts';
 import { faceLooks, faceMiddle, headViewCandidate, headViewWords, squarest, standingPlaces } from './head-view.ts';
 import { closeWorkingCamera, heightOfView, nearestOnPath, sideThePathPasses } from './working-frame.ts';
@@ -495,6 +495,41 @@ describe('the sample causeway head: a file for each tier', () => {
     // an other head whose record speaks of the turn says the others' own: told from one that says the sample head's
     told[Object.keys(told)[0]].roots = { lines: 1, ease: list('variantRootEase'), thickFrom: list('variantRootThickFrom'), openLead: lead };
     expect(has(rootEaseFaults(told, list('variantRootEase'), list('variantRootThickFrom'), false, leadOfOthers), /were turned aside over/)).toBe(true);
+  });
+
+  it("shades the sample head's roots where they lie on the stone from further off than the other heads' (take 25), and says so: the record of every tier says the data's rootBridgeM and rootHollowReachM, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is not over 0", () => {
+    const num = (name: string): number => data.numbers[name].v as number;
+    const [bridge, reach] = [num('rootBridgeM'), num('rootHollowReachM')];
+    const [bridgeOfOthers, reachOfOthers] = [num('variantRootBridgeM'), num('variantRootHollowReachM')];
+    const said = (): Record<string, { roots?: RootsSaid }> => JSON.parse(JSON.stringify(Object.fromEntries(TIERS.map((t) => [t, headTable.tiers[t]])))) as Record<string, { roots?: RootsSaid }>;
+    expect(rootReachFaults(said(), bridge, reach, true)).toEqual([]);
+    // the take's own number: the sample head's roots are shaded from further off the stone than the other heads', which keep what they were baked with
+    expect(reach).toBeGreaterThan(reachOfOthers);
+    let c = said();
+    delete c[TIERS[0]].roots!.hollowReachM;
+    expect(has(rootReachFaults(c, bridge, reach, true), /count as open from undefined m off the stone/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots!.bridgeM;
+    expect(has(rootReachFaults(c, bridge, reach, true), /bridge hollows of undefined m/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.hollowReachM = reachOfOthers;
+    expect(has(rootReachFaults(c, bridge, reach, true), /count as open from/)).toBe(true);
+    c = said();
+    c[TIERS[0]].roots!.bridgeM = bridgeOfOthers;
+    expect(has(rootReachFaults(c, bridge, reach, true), /bridge hollows of/)).toBe(true);
+    c = said();
+    delete c[TIERS[0]].roots;
+    expect(has(rootReachFaults(c, bridge, reach, true), /does not say how its roots were laid/)).toBe(true);
+    expect(has(rootReachFaults(said(), 0, reach, true), /width of a bridged hollow, 0 m, is not over 0/)).toBe(true);
+    expect(has(rootReachFaults(said(), bridge, -0.1, true), /reach of the shade under a root, -0.1 m, is not over 0/)).toBe(true);
+    // the other heads: a record baked before the take may be silent; one that speaks says the others' own
+    const others = Object.fromEntries(Object.entries({ ...(headTable.others ?? {}), ...((headTable as unknown as { fallen?: Record<string, { tiers: Record<string, unknown> }> }).fallen ?? {}) })
+      .flatMap(([name, row]) => Object.entries(row.tiers).map(([t, r]) => [`${name}, ${t}`, r as { roots?: RootsSaid }])));
+    expect(Object.keys(others).length).toBeGreaterThan(0);
+    expect(rootReachFaults(others, bridgeOfOthers, reachOfOthers, false)).toEqual([]);
+    const told = JSON.parse(JSON.stringify(others)) as typeof others;
+    told[Object.keys(told)[0]].roots = { lines: 1, ease: [], thickFrom: [], bridgeM: bridgeOfOthers, hollowReachM: reach };
+    expect(has(rootReachFaults(told, bridgeOfOthers, reachOfOthers, false), /count as open from/)).toBe(true);
   });
 
   it("leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye", () => {

@@ -1106,6 +1106,10 @@
    "v": 0.07,
    "note": "Starting number. Take 24 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootBridgeM`: the bridging its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's value, head by head."
   },
+  "variantRootHollowReachM": {
+   "v": 0.035,
+   "note": "Starting number. The other heads of the causeway and the crossing (variants.py), Dec 6, 2026, take 25: from how far off the stone's skin a root of another head counts as open (rootHollowReachM), which variants.py writes into that head's data in the place of the sample head's: the value every other head was baked with, so that its file stays as it is until that head is baked anew with the wider shade."
+  },
   "variantRootLists": {
    "v": {
     "roots": {
@@ -1598,8 +1602,8 @@
    "note": "Starting number. Moss on the roots, as red of their point colour: how much more of it lies on what faces up (over rootMoss, from mossUpFrom of the up part of the normal), and the size of a patch in metres."
   },
   "rootHollowReachM": {
-   "v": 0.035,
-   "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face."
+   "v": 0.2,
+   "note": "Starting number. The hollow measure of the roots (blue of their point colour, 1 open): a point of a root this far from the skin of the stone, in metres, or further, is open; at the skin it is 0. Asked by look_builder so that a root reads as lying on the face. Dec 6, 2026, 2:23 PM MT, take 25 (the lead's note n3045 of Dec 5, 2026, point 1: the worst fault of the part beside its approved picture): 0.2 for the sample head (0.035 before). Held beside the unit's approved picture, unmarked, the roots of the near left head drew as smooth pale tubes, thick and thin alike, shaded only on the line where each touches the stone; the picture's thin roots are dark cords and its thick ones are shaded where they lie on the stone. With 0.2 a thin root, which lies wholly near the stone, keeps about half its light by the look's recipe and a thick one is shaded up its sides. STATED by eye on two scratch bakes at the tier rough (0.12 and 0.2), laid nowhere, each drawn once by the page from that picture's camera beside the frame as it stood: 0.2 is the nearer. The row's colour stays the look's. Every other head keeps what it was baked with (variantRootHollowReachM) until its own bake. 0.035 here and one bake of this head take it back."
   },
   "earInnerRidge": {
    "v": [

@@ -500,7 +500,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "7f0ce71619c2733a6d95c9cba442195f33510827",
+          "commit": "b9c2a19fe31b62f3978dad7ad12b73c7d6de9ee2",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
