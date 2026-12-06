@@ -2505,8 +2505,8 @@
           0.04
         ],
         "darkColourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour in its grain, cracks and furrows.",
-        "roughness01": 0.6,
-        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry.",
+        "roughness01": 0.42,
+        "roughness01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How rough it is, dry. LOG 1:14 AM MT, Dec 6, 2026: 0.6 to 0.42: nearer the picture's grey steel; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN.",
         "grainM": [
           0.05,
           0.3
@@ -2522,8 +2522,8 @@
         "moss01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How readily moss takes it.",
         "lichen01": 0,
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
-        "metal01": 0.85,
-        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
+        "metal01": 0.6,
+        "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal. LOG 1:14 AM MT, Dec 6, 2026: 0.85 to 0.6: the tin took the swamp's green from the sky and stood dark green-grey; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN.",
         "glow": 0,
         "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
         "sheetTint": [
@@ -3263,10 +3263,10 @@
         "note": "The lantern's flame: one of the two things of this world that give light by themselves (a flame and a firefly). A working name, as the hands' files give it.",
         "colour": [
           1,
-          0.55,
-          0.18
+          0.5,
+          0.12
         ],
-        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest.",
+        "colourNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The colour of the surface where it is lightest. LOG 1:14 AM MT, Dec 6, 2026: [1, 0.55, 0.18] to [1, 0.5, 0.12]: the flame stays orange-yellow; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN.",
         "darkColour": [
           1,
           0.4,
@@ -3292,8 +3292,8 @@
         "lichen01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much lichen specks it.",
         "metal01": 0,
         "metal01Note": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. How much of a metal it is: 1 mirrors what stands around it in its own colour, 0 is no metal.",
-        "glow": 3,
-        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly.",
+        "glow": 2,
+        "glowNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. The light it gives by itself, as a share of its colour: 0 for everything but a flame and a firefly. LOG 1:14 AM MT, Dec 6, 2026: 3 to 2: the flame burnt out to pale yellow; by the hands builder's measure of 1:05 AM MT, Dec 6 (STATED by it: three scratch trials of the lantern held at eye height beside its thing picture, film tier; not measured by the quality team); what it does to the lantern on the post at the landing is UNKNOWN.",
         "sheetTint": [
           1,
           1,
