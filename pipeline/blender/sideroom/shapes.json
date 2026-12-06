@@ -1104,19 +1104,19 @@
     ],
     "nose01": 0.34,
     "browAt": 0.0,
-    "brow01": 0.02,
+    "brow01": 0.05,
     "cheekAt": [
      0.62,
      -0.45,
      0.62
     ],
-    "cheek01": 0.1,
+    "cheek01": 0.16,
     "templeAt": [
      0.85,
      -0.2,
      0.45
     ],
-    "temple01": 0.08,
+    "temple01": 0.12,
     "teethAt": -0.665,
     "teethWide": 0.014,
     "teethAcross": 0.3,
@@ -1124,7 +1124,7 @@
     "sharp": 2.0,
     "rim01": 0.05,
     "rimWide": 0.35,
-    "hollow01": 0.1,
+    "hollow01": 0.17,
     "hollowAt": [
      0.62,
      -0.7,
@@ -1157,7 +1157,8 @@
       0.09
      ]
     ],
-    "dark01": 0.85
+    "dark01": 0.85,
+    "tone01": 0.8
    },
    "take11Note": "Take 11 (the lead's note n2940, point 5, the side room toward S11; gap 3 of the still of take 9: `stiff with one knee raised`): his left knee lower (0.3 to 0.17 over the floor) and that leg stretched a little farther, so that both legs lie nearly flat toward the slab, as S11 has them.",
    "take13Note": "Take 13 (the lead's note n3030, A; the still of take 12 beside S11: `a smooth stiff doll, bolt upright`): he slumps, as S11 has him: the chest lower and out from the wall, a little toward his left; the shoulders lower and rolled forward; the head sunk forward on its neck and tipped down. Joints and `skullLean` only. By eye.",
@@ -1422,7 +1423,7 @@
    },
    "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's still of take 30 beside S11, by eye: `the bones are one clean cream as if of plastic, where S11's are a yellowed ivory stained brown; the jacket and trousers are a pale cream sack in the beam, where S11's are a dull olive khaki with dark stains at the knee and the breast`): `boneStain` and `clothStain`, the maker's tone (`_TONE`, which the look reads: `src/world/surfaces.ts`, `toneOf`) by a rule of the place: `base` all over, down to `base` times `dark` inside stains `scaleM` wide (they begin where a noise passes `from01` and are full `edge01` further). Two optional keys of the bake's code (`stained`). A step of my own that can be taken back: remove the two keys and bake again. No line of the look is changed; the bedroll, a file of its own, keeps the sheet's own colour.",
    "take33Note": "Take 33 (Dec 6, 2026, by toned working looks in the modelling program from S11's eye, whole and narrowed to the skull; rounds a to d; for gap 1 and gap 3 of take 32's still as they stand in the RECIPE: `its skull a smooth pale egg with a wide row of teeth, high on a ball of a neck`, `no jacket to be told`, `the hat is a low pale disc on the bedroll`; and for what the same still shows held near beside S11: the bedroll pale cream where S11's is dark olive): the skull lower on its neck and leaning less forward (`upM` 0.14 to 0.105, `skullLean` z 0.6 to 0.25), its eyes' hollows rounder, larger and deeper (`eyeAt`, `eyeWide` 0.27, `eye01` 0.5), the nose's hollow wider (`noseWide`, `nose01` 0.34), finer cuts (72 by 96), and `dark01` 0.85: the maker's tone falls with the skin's openness, so that the hollows are dark holes; the bones darker (`boneStain.base` 0.72 to 0.6); the cloth darker (`clothStain.base` 0.74 to 0.5) with its folds' and creases' dark by the mask (`dark01` 0.6); the bedroll a dark stained cloth (`bedroll.stain`); the hat darker again (`tone` 0.8 to 0.5). Still wrong in the last look beside S11: the skull is a tall smooth egg without cheekbones or a jaw of its own, its teeth one even row of pegs; the jacket has no collar, lapels or pocket; the webs are hard lines.",
-   "take34Note": "Take 34 (Dec 6, 2026, text before a look; for the page's still of take 33 beside S11, held unmarked: the jacket a pale sack with no collar, lapel or pocket to be read at the still's size; the hat a dark ring on the dark bedroll, hardly found): the turned-back fronts, the collar and the pockets stand twice as far off the cloth (`front.lapel.proudM` 0.012 to 0.03, `rollM` 0.03 to 0.045, `front.collar.M` 0.018 to 0.03, each pocket's `proudM` doubled); the cloth darker under the ray (`clothStain.base` 0.5 to 0.42); the hat paler than the bedroll again (`tone` 0.5 to 0.78: the bedroll went dark in take 33 and the hat with it); and for the same still held near beside S11 (gap 1 of take 33 in the RECIPE: `his limbs are thin lumpy tubes of a grey-green mottled cloth that reads as moss or felt, his shins bare sticks with a ball at each end and no feet, one small white hand`): fuller sleeves and trouser legs (`sleeveM` 0.042 to 0.052, `trouserM` 0.05 to 0.062); the cloth's stains wider, softer and fainter (`clothStain`: `scaleM` 0.11 to 0.22, `edge01` 0.12 to 0.3, `dark` 0.55 to 0.75), the fine mottle being the look's own; thicker bones in the limbs (`boneM` 0.013 to 0.016, `thinBoneM` 0.008 to 0.0105); larger hands with thicker bones (`hand.palmM` 0.05 to 0.065, `M` 0.0042 to 0.0065, `knobM` 0.0058 to 0.0095); a foot of bones at each ankle (`foot`, a new optional key: a heel, five bones of the sole spread toward the toes, two short bones to each toe) in the place of one stick from the ankle to the toe.",
+   "take34Note": "Take 34 (Dec 6, 2026, text before a look; for the page's still of take 33 beside S11, held unmarked: the jacket a pale sack with no collar, lapel or pocket to be read at the still's size; the hat a dark ring on the dark bedroll, hardly found): the turned-back fronts, the collar and the pockets stand twice as far off the cloth (`front.lapel.proudM` 0.012 to 0.03, `rollM` 0.03 to 0.045, `front.collar.M` 0.018 to 0.03, each pocket's `proudM` doubled); the cloth darker under the ray (`clothStain.base` 0.5 to 0.42); the hat paler than the bedroll again (`tone` 0.5 to 0.78: the bedroll went dark in take 33 and the hat with it); and for the same still held near beside S11 (gap 1 of take 33 in the RECIPE: `his limbs are thin lumpy tubes of a grey-green mottled cloth that reads as moss or felt, his shins bare sticks with a ball at each end and no feet, one small white hand`): fuller sleeves and trouser legs (`sleeveM` 0.042 to 0.052, `trouserM` 0.05 to 0.062); the cloth's stains wider, softer and fainter (`clothStain`: `scaleM` 0.11 to 0.22, `edge01` 0.12 to 0.3, `dark` 0.55 to 0.75), the fine mottle being the look's own; thicker bones in the limbs (`boneM` 0.013 to 0.016, `thinBoneM` 0.008 to 0.0105); larger hands with thicker bones (`hand.palmM` 0.05 to 0.065, `M` 0.0042 to 0.0065, `knobM` 0.0058 to 0.0095); a foot of bones at each ankle (`foot`, a new optional key: a heel, five bones of the sole spread toward the toes, two short bones to each toe) in the place of one stick from the ankle to the toe. The skull, for the same gap (`it is a smooth cream egg where S11's is brown and worn with cheekbones and a jaw`): the cheekbones stand further out, the cheeks under them and the temples fall further in, the brow stands a little (`cheek01` 0.1 to 0.16, `hollow01` 0.1 to 0.17, `temple01` 0.08 to 0.12, `brow01` 0.02 to 0.05), and its tone is lower than the other bones' (`tone01` 0.8, a new optional key, default 1).",
    "foot": {
     "long01": [
      1.0,
