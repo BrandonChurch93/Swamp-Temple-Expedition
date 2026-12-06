@@ -154,7 +154,7 @@ def body_hairs(sh):
             lean = math.radians((H.get('guardLeanDeg', H['leanDeg']) if guard else H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
-            sh.tip = True
+            sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], middle)
@@ -275,7 +275,7 @@ def hairs(sh, rows, row, across):
             if 'underFloorM' in H and min(tip_at.y, foot.y - wide / 2) < GROUND - H['underFloorM']: continue
             uv = strip_uv(row, (a / TWO_PI) % 1, v)
             base = [sh.point(foot + across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot - across_it * (wide / 2) - along * (wide / 2), uv), sh.point(foot + along * (wide / 2), uv)]
-            sh.tip = True
+            sh.tip = H.get('guardTipTone', True) if guard else True  # a guard hair's tip may be paler than the coat's (S08: the long hairs lit at the rim)
             tip = sh.point(foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m, uv)
             sh.tip = False
             for k in range(3): sh.face([base[k], base[(k + 1) % 3], tip], p)
