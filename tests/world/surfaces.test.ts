@@ -296,8 +296,10 @@ describe('a surface of the look', () => {
     expect(names).toContain('torrent-water');
     expect(surfaceMaterial('torrent-water', look, facts, 'attribute').name).toBe('torrent-water');
     expect(torrent).not.toBe(wall);
-    // Water, not stone: glossy, and nothing in it gives light (only a flame and a firefly do).
-    expect(torrent.roughness01).toBeLessThan(0.3);
+    // Water, not stone: glossier than the wall it bursts from, and nothing in it gives light (only a flame and a
+    // firefly do). Restated on Dec 5, 2026, 9:30 PM MT: this line asked a roughness under 0.3; with the streaks' relief
+    // by the flow the water at 0.28 read as running metal beside S13. Torn water scatters the light: under a half.
+    expect(torrent.roughness01).toBeLessThan(0.5);
     expect(torrent.roughness01).toBeLessThan(wall.roughness01);
     expect(torrent.metal01).toBe(0);
     expect(torrent.glow).toBe(0);
@@ -305,21 +307,30 @@ describe('a surface of the look', () => {
     expect(torrent.colour[0]).toBeGreaterThan(torrent.colour[1]);
     expect(torrent.colour[1]).toBeGreaterThan(torrent.colour[2]);
     expect(Math.max(...torrent.colour)).toBeLessThan(0.4);
-    // Streaked along the flow: the grain far longer one way than the other, most of the relief in furrows.
-    expect(torrent.grainM[1] / torrent.grainM[0]).toBeGreaterThanOrEqual(4);
+    // Streaked along the flow: the grain far longer along its way (the first number, as the drawer reads the pair)
+    // than across it (the second), most of the relief in furrows. Restated on Dec 5, 2026: this line held the pair
+    // the other way round, which lay the grain across a way that runs down the fall.
+    expect(torrent.grainM[0] / torrent.grainM[1]).toBeGreaterThanOrEqual(4);
+    expect(torrent.grainM[1]).toBeLessThanOrEqual(0.1);
     expect(torrent.furrow01).toBeGreaterThan(0.5);
-    // The streaks follow each face's own direction, not the flow's: a deep relief draws fine lines that turn from
-    // face to face (seen at escape.test, Dec 5). Until the shapes carry the flow's way the relief is nearly flat,
-    // and it is still a relief.
-    expect(torrent.reliefM).toBeGreaterThan(0);
-    expect(torrent.reliefM).toBeLessThan(0.01);
+    // The streaks have a relief that breaks the gloss along the flow, so that the flat faces of the shape do not
+    // read as folds of cloth. Restated on Dec 5, 2026, 9:30 PM MT: this line held the relief under a centimetre for
+    // as long as the streaks followed each face's own direction; the shapes carry the flow's way now (the grain's
+    // way 'flow'), and the streaks run down the fall on every face. Deeper than a centimetre, no deeper than five.
+    expect(torrent.reliefM).toBeGreaterThan(0.01);
+    expect(torrent.reliefM).toBeLessThanOrEqual(0.05);
     // Nothing grows on running water.
     expect(torrent.moss01).toBe(0);
     expect(torrent.lichen01).toBe(0);
     expect(torrent.mossMaskTimes).toBe(0);
     // Foam where the files mark a point: paler than the brown, near grey, and no brighter than white paper.
     const foam = torrent.colour.map((c, i) => c * torrent.secondTint[i]);
-    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(2 * torrent.colour[i]);
+    // Restated on Dec 5, 2026, 9:30 PM MT: this line asked a foam over twice the brown in each number; so white a
+    // foam on nearly every point read as pale cloth beside S13. Half as bright again at the least, and the more
+    // the less red the number is: the foam is greyer than the brown.
+    for (let i = 0; i < 3; i += 1) expect(foam[i]).toBeGreaterThan(1.5 * torrent.colour[i]);
+    expect(torrent.secondTint[2]).toBeGreaterThan(torrent.secondTint[1]);
+    expect(torrent.secondTint[1]).toBeGreaterThan(torrent.secondTint[0]);
     expect(Math.min(...foam) / Math.max(...foam)).toBeGreaterThan(0.7);
     expect(Math.max(...foam)).toBeLessThanOrEqual(0.8);
     // Torn white water with light in it (the lead's note n3030 of Dec 5, point 4d): the daylight behind it comes

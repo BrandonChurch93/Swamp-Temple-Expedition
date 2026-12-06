@@ -13,12 +13,12 @@ import type * as THREE from 'three';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
-import { InsideAir, floorsOf } from './air.ts';
+import { InsideAir, floorsOf, roomMurkOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { RoomWater } from './pool.ts';
+import { RoomWater, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { roomSoftOf, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 
@@ -120,7 +120,7 @@ export interface LookOut {
 }
 
 type Box = { min: Triple; max: Triple };
-interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null; /** The height of the bed under its water, where the layout names one. */ bedY?: number | null }
+interface AreaIn { id: string; bounds: Box; outside: boolean; waterY: number | null; /** The height of the bed under its water, where the layout names one. */ bedY?: number | null; /** The height of its floor, where the layout names one. */ floorY?: number | null }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isTriple = (v: unknown): v is Triple => Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === 'number' && Number.isFinite(n));
@@ -141,7 +141,7 @@ export function areasOf(layout: unknown): AreaIn[] {
   if (!isRecord(layout) || !Array.isArray(layout.areas)) throw new Error('world/layout.json has no list `areas`.');
   return layout.areas.map((a: unknown) => {
     if (!isRecord(a) || !isRecord(a.bounds) || !isTriple(a.bounds.min) || !isTriple(a.bounds.max)) throw new Error('An area of world/layout.json has no box `bounds`.');
-    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null, bedY: typeof a.bed_y === 'number' ? a.bed_y : null };
+    return { id: String(a.id), bounds: { min: a.bounds.min, max: a.bounds.max }, outside: typeof a.fog_end_m === 'number', waterY: typeof a.water_level_y === 'number' ? a.water_level_y : null, bedY: typeof a.bed_y === 'number' ? a.bed_y : null, floorY: typeof a.floor_y === 'number' ? a.floor_y : null };
   });
 }
 
@@ -327,14 +327,19 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         if (specks) scene.group.add(specks);
         if (sky) scene.group.add(sky);
         // The water of a room belongs to the clean picture, for an eye over it: the room's mirror is drawn first,
-        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. An eye
-        // under the surface, a room without water and the view of the light are drawn as before.
-        const waterY = room ? room.waterY : null;
-        const pool = room && waterY !== null ? { bounds: room.bounds, waterY, bedY: room.bedY ?? null } : null;
-        const pooled = pool && ctx.camera.position.y > pool.waterY && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. A room
+        // without water and the view of the light are drawn as before.
+        // The room's water is the picture's own: the sheet that lies in the room at this tick, at its own height (the
+        // flooded room's at the layout's line; water that rises in a room where it stands now).
+        const pool = room && scene.picture ? wetRoomOf(scene.picture, roundSides, room, look.water.mirrorKeepUnderM) : null;
+        const stands = pool && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
+        const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
+        // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
+        const sunk = stands && !pooled ? stands : null;
         let dry = (): void => undefined;
         try {
           if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under);
+          else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
           r.clear();
@@ -347,7 +352,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           asTheyWere();
           for (const o of dark) o.visible = true;
         }
-        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx));
+        if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx, sunk ? sunk.waterY : null));
         else ctx.accumulate();
         return;
       }
