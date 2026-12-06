@@ -2481,6 +2481,7 @@ none
 - Dec 6, 2026, 9:00 AM MT: compaction, the three-hundred-and-sixty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call that logged and pushed a line, then a context block; side UNKNOWN.
 - Dec 6, 2026, 9:02 AM MT: The disk ran full when the first commit from the lean copy fetched files from GitHub; the unfinished download was removed, then the old git data; nothing of the build was lost.
 - Dec 6, 2026, 9:02 AM MT: Room on the disk (004 r10): the old git data removed, a lean copy in its place, 5126 MB freed; 5608 MB free now; local-only commits kept in the lean copy; planning folders untouched.
+- Dec 6, 2026, 9:11 AM MT: compaction, the three-hundred-and-sixty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: four calls that made room on the disk, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
