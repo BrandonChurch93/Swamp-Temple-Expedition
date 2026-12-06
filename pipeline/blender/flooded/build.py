@@ -263,7 +263,9 @@ def things():
                     run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
                     o1 = clamp(o1 - EA.get('dark01', 0.5) * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
                     V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False)); DS.append(feat * WH['reliefM'] + EA['M'] * ear - EA['holeM'] * hole)
-                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1)), K['wet01'], o1))
+                    MC = WH.get('mossCap')   # take 31 (S09): a cap of moss lies on the crown: the look's moss mask rises over `from01` of the head's height (1 at the crown, -1 at the chin) across `edge01`, its lower edge ragged by a noise of `scaleM`
+                    cap = MC['by01'] * clamp((v - MC['from01'] + MC['ragged01'] * field(MC['scaleM'], 11.0)) / MC['edge01']) if MC else 0.0
+                    M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1) + cap), K['wet01'], o1))
             CV = WH.get('carve')   # take 30 (S09): the carving is drawn onto the stone as old stone wears: what lies lower than the round about it (the seam of the lids, the line of the mouth, under the nose and the brow, behind the ear) is darker by the blue mask and by the maker's tone, what stands higher (the nose's ridge, the lips, the lids, the ear's rim) is paler by the tone; "about it" is the mean of the cells within `down01` of the rows and `around01` of the columns, and `M` is the step that counts as a whole one
             if CV:
                 ri, rj = max(1, round(CV['down01'] * nl_)), max(1, round(CV['around01'] * nm_))
