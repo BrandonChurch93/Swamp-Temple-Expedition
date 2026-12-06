@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 1498,
-   "bytes": 65048,
-   "sha256": "22323f254316541d034eeab34f6af740267411fa435f77cd1cca2fb4c67d4adc"
+   "triangles": 1506,
+   "bytes": 65520,
+   "sha256": "067c25e62da78c87611582697d96a4bc7435d96a19dfdb79e2a92996ec49c3aa"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -172,7 +172,7 @@
    ],
    "triangles": 732,
    "bytes": 46020,
-   "sha256": "6db89ef95629889041bc50b981f29d4b8d34f1995a90ad2febddd653e0e81956"
+   "sha256": "16060af78514bc287721ea0bfa9c97e9b7b008489e2bc4510e94605a78d0f799"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -183,7 +183,7 @@
    ],
    "triangles": 2652,
    "bytes": 160600,
-   "sha256": "d91caec68007923d90d4c6d91f21145bdf110e864c3387650f996739387ca1b4"
+   "sha256": "b72b6e6e7fa38e443122dc2b8fce02fd75b4c6446fea14ee9d427901d328538b"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -194,7 +194,7 @@
    ],
    "triangles": 5016,
    "bytes": 301972,
-   "sha256": "839789e1aff18e60165db4473299f2b0f02d0a0124aa3d8c0323bcf8207b3b14"
+   "sha256": "bb3bb4119065f4da615fa421445fc86c743dab328f9ac3949dbe5f5a744fc9c4"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -215,7 +215,7 @@
    ],
    "triangles": 5484,
    "bytes": 353644,
-   "sha256": "d9a61afd8ab0d61693de74b721c51266c0c7daa7342310f9865560acf4db0ba0"
+   "sha256": "58f60fb0b5924eb62c96bb7239f3ae85deb27760cc119892885c908827448345"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 42044,
+ "triangles": 42052,
  "dressing": [],
  "stone": {
   "solids": 38,

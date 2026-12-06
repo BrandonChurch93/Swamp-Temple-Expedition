@@ -12,7 +12,7 @@
    ],
    "triangles": 1860,
    "bytes": 74620,
-   "sha256": "34ba7ace75638d39be9b18894cbaff740eee81c8f62fadc82b6a94edc6834d2e"
+   "sha256": "8bdb4366f581be79cc9d0cb7cb0525330c9ca74197cbf15ada9cfbe37ef51e03"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -107,7 +107,7 @@
    ],
    "triangles": 40320,
    "bytes": 1532724,
-   "sha256": "f22ba428c7217d75e4cd4848092fe4d65467560109b80a86c9df814a61c61a29"
+   "sha256": "5f21cc9c8c2caa2c968afb2f79fe26907d5339ad2e040a5be256265207d321ce"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -240,7 +240,7 @@
    ],
    "triangles": 23765,
    "bytes": 1051192,
-   "sha256": "9a07cb0ae53449069eef3b2eab9285571f615f181f7c7a79d1b96db6110314da"
+   "sha256": "87a06b9433ca952c9198e40d99f93722938d1a02c29e8e6ee48b5d09001da545"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 32172,
-   "bytes": 1594188,
-   "sha256": "e2e58c5bdb826b2cd3931bd8680816ceb4e5ae24b31660e626d94fa18a50db2e"
+   "triangles": 37884,
+   "bytes": 1801748,
+   "sha256": "93645ae159db36e28d7777ffa7d9269ddad715bf6fbb8d4b8df336681645b17b"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 184940,
+ "triangles": 190652,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -317,8 +317,8 @@
    },
    "skull": {
     "cuts": [
-     56,
-     72
+     72,
+     96
     ],
     "radiusM": 0.082,
     "teeth": 24

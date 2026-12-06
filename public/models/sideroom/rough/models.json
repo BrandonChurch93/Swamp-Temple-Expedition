@@ -12,7 +12,7 @@
    ],
    "triangles": 412,
    "bytes": 19836,
-   "sha256": "2c68ee9a8799297a36f3612a64e99722d368708b9016e358eacc379021f6717f"
+   "sha256": "8dd55214e2ac31e4c1d987e42a5b1728c225296d888ff77c83dd040d1f7cefd7"
   },
   {
    "part": "sideroom.cans-mug-and-candle-stub",
@@ -261,8 +261,8 @@
     "spider-web"
    ],
    "triangles": 4960,
-   "bytes": 320232,
-   "sha256": "05004655d19f2daa16e68683f1b127cb54c35184d4d4e246712fe73dfc397962"
+   "bytes": 320236,
+   "sha256": "af21950b4844ef1e0a4bc2d683d3112795e1e247bccfbc74ca98a9fc651025b3"
   }
  ],
  "held": [],

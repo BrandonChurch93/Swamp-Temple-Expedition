@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 19894,
-   "bytes": 784212,
-   "sha256": "0e4935b4c08b6dd990d8dd671aaedb954c0dc35d699e83a1ca6f38bf574d74ff"
+   "triangles": 55942,
+   "bytes": 2118608,
+   "sha256": "d20ab1fa0a4dd1e5a3cbafd133b13609489bf4bcf5987508a12eb5d1ea587c72"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -170,9 +170,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2208,
-   "bytes": 109432,
-   "sha256": "8a1c54a60ac0444d3c26e75977e524e23fed605939c38eb2ad4a7b56183c572a"
+   "triangles": 2338,
+   "bytes": 114712,
+   "sha256": "08f4342df4e4a7d736a30b380130db08928beaa0e6daf321ae994410def8acf4"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -181,9 +181,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 9602,
-   "bytes": 459356,
-   "sha256": "771faa697ec2e93bc88a33c075255766db60b805f8ec9ce8cb5cf35f06ba78a6"
+   "triangles": 9936,
+   "bytes": 472880,
+   "sha256": "d7e91af183e835a7f74a5f436ac363f0f6fcac61e2da71baa82c9a786bddb30f"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -192,9 +192,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 21728,
-   "bytes": 1015168,
-   "sha256": "34ef335775ecd406d94d1cfff3e25ec6d4a6a89ea0b047ea97a150d03c1d806b"
+   "triangles": 22668,
+   "bytes": 1052912,
+   "sha256": "8f9ea7c42283f41c405221ca0234ec8043204290bb5f85365a8027cb946b1b52"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -213,9 +213,9 @@
     "pale-root-bark-of-the-temple-tree",
     "wet-wall-block-stone"
    ],
-   "triangles": 17716,
-   "bytes": 918160,
-   "sha256": "c759ec9590624fe46ae6108020441f619dab2c386a6c75a3ea7afd1e9d99985c"
+   "triangles": 18496,
+   "bytes": 952720,
+   "sha256": "6333ce5e3a25270ed7bfa8af6f4e6ab05b377d6dcbb45cdf48acd3b6d0241f86"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 170660,
+ "triangles": 208892,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -586,10 +586,10 @@
     {
      "thing": "Carved head on the right wall, near (no ring)",
      "cells": [
-      120,
-      96
+      180,
+      180
      ],
-     "faces": 10035
+     "faces": 28075
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",
