@@ -259,3 +259,15 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (11:31 AM MT, Dec 6, 2026)
 
 - The roots over the temple top follow the great root's new start at the lintel's outer corner (take 13; same triangles and bytes, other places). On `agent/scenes-far-bake` at `945ffa34`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The growth over the temple front, take 36 (12:13 PM MT, Dec 6, 2026)
+
+- The great root at the right jamb and its limbs, where they have left the jamb's face, lie on the base tier's face beside it (they hung free in the jamb's plane, up to 0.49 m before that face); they step out again to their foot on the paving over the last 0.45 m. No number is drawn for it; no solid moves. On `agent/scenes-far-bake` at `f2de169b`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The gate's wall growth, take 37 (Dec 6, 2026, 1:06 PM MT)
+
+- Seen at twice the frame's size beside S05: a stout root came over the lintel's front edge straight at the camera and stood there as a domed post, and a limb began on its root as a sawn stub. A taut root may now start nearer the door's middle line on the lintel's top and come onto its own line over its first stretch (stout.lead), so that it crosses the edge on a slant, in line with the root from the trunk; a limb starts thin inside its root (forks.start01, forks.startPts). No number is drawn for either; shapes without the keys are made as before. On `agent/scenes-far-bake` at `ec1be57c`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 6, 2026, 1:06 PM MT)
+
+- Take 14: the roots over the temple top end where the stout roots of the wall growth start, and those starts moved with the growth's take 37 (a taut root starts nearer the door's middle line on the lintel's top); the roots follow them. Nothing else in their making changes. On `agent/scenes-far-bake` at `ec1be57c`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.

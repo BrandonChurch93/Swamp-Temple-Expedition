@@ -393,3 +393,11 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The fallen block, take 7 (the heart's take 31) (11:31 AM MT, Dec 6, 2026)
 
 - The block's carved face is pitted (26 pits, 12 to 45 mm wide, 4 to 16 mm deep) and one winding crack 12 mm wide and 20 mm deep runs across it from the lower edge to the upper; the rings and the outline stay. On `agent/scenes-far-bake` at `945ffa34`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The fluted passage walls, take 4 (the heart's take 32) (12:13 PM MT, Dec 6, 2026)
+
+- The channels of the two passage walls are wider and deeper (0.1 m; groove01 0.45 to 0.62), more worn in places, and a corner or an edge is knocked off some stones at the walls' ends. On `agent/scenes-far-bake` at `f2de169b`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The heart's passage walls, their flutes' take 5 (the heart's take 33) (Dec 6, 2026, 1:06 PM MT)
+
+- Seen beside S12: the two fluted walls at the passage's mouth, 0.40 m from the camera, stood as ruled boards with straight lips. The ribs now have rows of points up each stone (flutes.rowM), their faces stand in and out by a noise of their place, each stone its own (flutes.rough), and bites are taken out of the ribs' edges (flutes.nicks); no number is drawn for it; the pier, which names none of the keys, keeps its bytes. On `agent/scenes-far-bake` at `ec1be57c`; run as above. 2 files of each set change; the others come out the same bytes.

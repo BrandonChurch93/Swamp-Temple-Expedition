@@ -294,9 +294,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5900,
-   "bytes": 302144,
-   "sha256": "cf36f07f654bd5fca729bb39dd76ae7ef72c663ba7019414fcbfb270ed4ab62f"
+   "triangles": 8242,
+   "bytes": 394036,
+   "sha256": "ed164c8eab58271038b6edc8b3d253a0409fbdc73eb879b6bef263ab62ad7659"
   },
   {
    "part": "heart.passage-wall-right",
@@ -304,9 +304,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5844,
-   "bytes": 299232,
-   "sha256": "012bac121e4348ab366ddfdbb9b8e68e4fb661c26619a405e9614767882e991b"
+   "triangles": 8108,
+   "bytes": 388976,
+   "sha256": "4c3a8b1242ec03e9f0a2e16875b2e670fd6f048c85fe3a349868913634347098"
   },
   {
    "part": "heart.pier-with-roots-near-right",
@@ -1319,7 +1319,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 179446,
+ "triangles": 184052,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
