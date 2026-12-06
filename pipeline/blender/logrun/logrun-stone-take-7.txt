@@ -199,8 +199,8 @@ code on the laid files:
   34,491 triangles).
 - What the pairs cost: the hall's script cuts a block by the ring whose middle is nearest the BLOCK's middle, so
   where two rings stand close a slice of one stays plain. Of 36 parts of each ring's disc (12 ways round, 3 bands
-  out) the fine net stands in: right wall 36, 30, 32, 35, 36 (in the order above, nearest the path's first point
-  first: 36 upper, 30 lower, then 32, 35, 36); left wall 36, 34, 36, 33, 31.
+  out) the fine net stands in, the ring nearest the path's first point first (the pair's upper ring, its lower
+  ring, then the three further in): right wall 36, 30, 32, 35, 36; left wall 36, 34, 36, 33, 31.
 - Fungi: 12 shelves over the eyes (lowest 2.014 m over the floor, 0.146 to 0.313 m across), 8 low shelves (0.357
   to 1.52 m over the floor, 0.152 to 0.242 m across, most out of the wall 0.122 m, at z -5.41, -10.92, -5.44,
   -8.29, -3.39, -5.41, -8.58, -3.39). The other parts as in take 12.
