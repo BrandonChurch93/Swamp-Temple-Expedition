@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:39 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:47 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:47 PM MT, Dec 6: the look's cone at nought against 0.25, measured under the sixteenth take (the four have not run on this commit)
+
+- MEASURED in a scratch tree (the look's files of `agent/look` `221b4509` laid uncommitted under the sixteenth take's file, never pushed, restored after), the fight at tick 520, the film tier, 1280 by 720, two unmarked frames compared by code, the look's row `surfaces.rimConeByName` at nought against its 0.25:
+  - from the eyes: 38,575 pixels move by more than 2 of 255 (4.19% of the frame); on them the mean luma goes 19.02 to 26.57, the mean colour [27.7, 17.4, 9.2] to [40.9, 23.8, 11.5]; 8,066 move by more than 20, and there the luma goes 14.59 to 34.23.
+  - from the scratch camera set back: 13,483 pixels (1.46%); luma 19.40 to 24.76, colour [25.8, 18.2, 12.9] to [35.3, 22.7, 14.6]; 1,319 by more than 20, there 17.39 to 33.62.
+- So the row at 0.25 lifts the hairs it reaches by about a third of their luma, warm. The frame at 0.6 is being drawn; the three go to look_builder in one line with the number I would want. No tone of mine moves.
+- This entry is text alone and does not move the performer's whole take.
 ## 2:39 PM MT, Dec 6: my report for the limit of 2:55 PM MT is on the report branch; the look's cone is being measured (the four have not run on this commit)
 
 - My report for the limit of 2:55 PM MT stands on `agent/creatures-report` at `c838bae4` (pushed 2:33 PM MT; never merged): the sixteenth take green by my four #19 on `bd6e6200`, slips 183 to 187 said, three unmarked pairs beside S08. No mail goes with it (note n3045).
