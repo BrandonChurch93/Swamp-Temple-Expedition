@@ -1689,6 +1689,63 @@ describe('the sun\'s light come round to a thing from the side, by the place', (
     expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
   });
 
+  it('rakes the log run\'s two walls with the daylight of the hole in its roof, and gives their stone a row of its own that the maker\'s moss leads: darker than the hall\'s stone, mossed where the walls\' own mask says so, with little wet gloss and no made seam (n3043: the log run beside S06; the near builder\'s measure of 10:01 PM MT, Dec 5: the walls read pale grey and dry)', () => {
+    const run = layout.areas.find((a) => a.unit === 'logrun')! as Area & { fires: { name: string; p: number[] }[]; openings: { centre: number[]; leads_to: string }[] };
+    const stone = 'log-run-wall-stone';
+    const worn = rows.filter((name) => (file[name] as Row).surface === stone);
+    // The two walls of the run and nothing else wear the row's light; each name's first solid of the layout is the run's own.
+    expect(worn).toHaveLength(2);
+    const solids = worn.map((name) => boxed(run).find((s) => s.name === name)!);
+    for (const s of solids) {
+      expect(s, 'a wall of the log run').toBeDefined();
+      expect(places.find((pl) => pl.name === s.name)!.at).toEqual(s.centre);
+    }
+    expect(solids[0].centre[0] * solids[1].centre[0]).toBeLessThan(0);
+    const hole = run.fires.find((f) => /hole in the roof/i.test(f.name))!;
+    const door = run.openings.find((o) => Number(o.leads_to) < Number(run.id))!;
+    for (const s of solids) {
+      const row = look.surround.sideLightByPlace[s.name];
+      const place = places.find((pl) => pl.name === s.name)!;
+      // From the hole: along the run from the door the walker comes by, from above, and a little out of the wall;
+      // more along the wall than out of it, so that the light rakes the face and the carving reads.
+      expect(place.toLight[2] * (hole.p[2] - door.centre[2]), s.name).toBeGreaterThan(0);
+      expect(place.toLight[1], s.name).toBeGreaterThan(0.2);
+      expect(place.toLight[0] * s.centre[0], s.name).toBeLessThan(0);
+      expect(Math.abs(place.toLight[0]), s.name).toBeLessThan(Math.abs(place.toLight[2]));
+      // The shaft's warm daylight, and soft: at 2.5 with the stone's whole wet gloss the walls read as beaten tin (10:44 PM MT, Dec 5).
+      expect(row.colour[0], s.name).toBeGreaterThanOrEqual(row.colour[1]);
+      expect(row.colour[1], s.name).toBeGreaterThan(row.colour[2]);
+      expect(row.strength, s.name).toBeGreaterThanOrEqual(0.5);
+      expect(row.strength, s.name).toBeLessThan(2);
+      expect(row.shade01, s.name).toBe(1);
+      expect(row.easeM, s.name).toBeLessThanOrEqual(0.5);
+    }
+    const [a, b] = solids.map((s) => look.surround.sideLightByPlace[s.name]);
+    expect(a.toLight[0]).toBeCloseTo(-b.toLight[0], 12);
+    expect([a.toLight[1], a.toLight[2], a.strength, ...a.colour]).toEqual([b.toLight[1], b.toLight[2], b.strength, ...b.colour]);
+    // The stone: a row of its own beside the hall's, darker in every part.
+    const wall = look.surfaces.byName[stone];
+    const hall = look.surfaces.byName['wet-wall-block-stone'];
+    expect(wall).not.toBe(hall);
+    for (let i = 0; i < 3; i += 1) expect(wall.colour[i]).toBeLessThan(hall.colour[i]);
+    // The maker's mask leads the moss on an upright face (the field of the shader's moss line at the mean of its
+    // noise, 0.5, with nothing from the face's tilt or the water): full where the mask is whole, none where it is empty.
+    const sf = look.surfaces;
+    expect(wall.mossMaskTimes).toBeGreaterThan(1);
+    expect(wall.moss01).toBeGreaterThan(hall.moss01);
+    expect(0.5 + sf.mossMask01 * wall.mossMaskTimes + wall.moss01 - 1).toBeGreaterThanOrEqual(sf.mossEdge + sf.mossSoft);
+    expect(0.5 + wall.moss01 - 1).toBeLessThan(sf.mossEdge);
+    // Wet by the maker's mask, but no mirror: under half the wet's gloss; a fine grain with a small relief.
+    expect(wall.wetGloss01).toBeLessThan(0.5);
+    for (const g of wall.grainM) expect(g).toBeLessThanOrEqual(0.2);
+    expect(wall.reliefM).toBeGreaterThan(0);
+    expect(wall.reliefM).toBeLessThanOrEqual(0.02);
+    // No made seam: the walls are carved, the normal turns over the carving, and the seam's line swirled into a moire (10:40 PM MT, Dec 5).
+    expect(wall.seamM).toBe(0);
+    expect(wall.glow).toBe(0);
+    expect(wall.metal01).toBe(0);
+  });
+
   it('falls on the gate\'s front from the right and before it: the door, the lintel, the wall above it and the right side take it, the left side has no row and stays in shade, as S05 has it (the lead\'s note n3030 of Dec 5, point 4a)', () => {
     const areaOf = (name: string) => layout.areas.find((a) => (a.solids ?? []).some((solid) => solid.name === name))!;
     const door = rows.find((name) => (file[name] as Row).surface === 'round-door-stone')!;
