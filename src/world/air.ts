@@ -29,6 +29,8 @@ export interface Beam {
   face: { at: Triple; out: Triple; sideA: Triple; sideB: Triple; half: [number, number] } | null;
   /** The cosines of the round cone's edge and of where its soft rim begins. */
   cone: [number, number];
+  /** How far ahead of where the light starts it passes its place in the layout: there the gaps of a round cone are counted. */
+  throughM: number;
   /** What hangs across the opening and lets the light through in gaps (`inside.shaftSplitByFire`); null where the light comes in whole. */
   split: ShaftSplit | null;
 }
@@ -40,14 +42,14 @@ export function beamOf(shaft: Shaft, soft01: number): Beam {
   const from: Triple = [shaft.through[0] - shaft.along[0] * shaft.fromM, shaft.through[1] - shaft.along[1] * shaft.fromM, shaft.through[2] - shaft.along[2] * shaft.fromM];
   const angle = Math.atan2(shaft.halfWidthM, shaft.fromM);
   const cone: [number, number] = [Math.cos(angle), Math.cos(angle * (1 - soft01))];
-  if (!shaft.opening) return { from, along: shaft.along, face: null, cone, split: null };
+  if (!shaft.opening) return { from, along: shaft.along, face: null, cone, throughM: shaft.fromM, split: shaft.split ?? null };
   const { centre, size, out } = shaft.opening;
   const way = Math.sign(shaft.along[out]);
   const sides = [0, 1, 2].filter((i) => i !== out);
   const at: [number, number, number] = [centre[0], centre[1], centre[2]];
   at[out] = centre[out] + way * size[out] / 2;
   const outward: Triple = [out === 0 ? way : 0, out === 1 ? way : 0, out === 2 ? way : 0];
-  return { from, along: shaft.along, face: { at, out: outward, sideA: AXES[sides[0]], sideB: AXES[sides[1]], half: [size[sides[0]] / 2, size[sides[1]] / 2] }, cone, split: shaft.split ?? null };
+  return { from, along: shaft.along, face: { at, out: outward, sideA: AXES[sides[0]], sideB: AXES[sides[1]], half: [size[sides[0]] / 2, size[sides[1]] / 2] }, cone, throughM: shaft.fromM, split: shaft.split ?? null };
 }
 
 /** A beam's gaps as the card takes them: the way across and the spacing (0 where the light comes in whole). */
@@ -71,7 +73,11 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
     const length = Math.hypot(ray[0], ray[1], ray[2]);
     if (!(length > 0)) return 1;
     const c = dot(ray, beam.along) / length;
-    return ease(Math.min(1, Math.max(0, (c - beam.cone[0]) / (beam.cone[1] - beam.cone[0]))));
+    const rim = ease(Math.min(1, Math.max(0, (c - beam.cone[0]) / (beam.cone[1] - beam.cone[0]))));
+    if (!beam.split || !(rim > 0)) return rim;
+    // Under the open sky: the gaps lie across the light's own way, counted where it passes its place in the layout
+    // (`crownCutOf` in ./inside.ts, which lights the surfaces).
+    return rim * splitShareAt(beam.split, dot(ray, beam.split.across) * beam.throughM / dot(ray, beam.along));
   }
   const f = beam.face;
   const ahead = dot([p[0] - f.at[0], p[1] - f.at[1], p[2] - f.at[2]], f.out);
@@ -95,7 +101,14 @@ float beamShare(vec3 p, vec3 from, vec3 along, vec3 faceAt, vec3 faceOut, vec3 s
   if (halfSize.x < 0.0) {
     float c = dot(normalize(ray), along);
     float t = clamp((c - cone.x) / (cone.y - cone.x), 0.0, 1.0);
-    return t * t * (3.0 - 2.0 * t);
+    float rim = t * t * (3.0 - 2.0 * t);
+    if (split.w <= 0.0 || rim <= 0.0) return rim;
+    // Under the open sky: the gaps lie across the light's own way, counted where it passes its place in the layout
+    // (halfSize.y is that length ahead of the light's start).
+    float over = dot(ray, split.xyz) * halfSize.y / dot(ray, along);
+    float so = (over + gap.z * sin(6.283185307179586 * over / gap.w)) / split.w;
+    float go = clamp((gap.x * 0.5 - abs(fract(so + 0.5) - 0.5) * split.w) / gap.y + 0.5, 0.0, 1.0);
+    return rim * go * go * (3.0 - 2.0 * go);
   }
   float ahead = dot(p - faceAt, faceOut);
   if (ahead <= 0.0) return 0.0;
@@ -443,7 +456,7 @@ export class InsideAir {
       uFrom: { value: list((b) => vec(b.from), vec(none)) }, uAlong: { value: list((b) => vec(b.along), vec(none)) },
       uFaceAt: { value: list((b) => vec(b.face ? b.face.at : none), vec(none)) }, uFaceOut: { value: list((b) => vec(b.face ? b.face.out : none), vec(none)) },
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
-      uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1), new THREE.Vector2(-1, -1)) },
+      uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
       uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) },
       // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
@@ -477,7 +490,7 @@ export class InsideAir {
           uVelocity: { value: vec(velocity) }, uTime: { value: 0 }, uSizeM: { value: look.dust.sizeM }, uPxPerM: { value: 1 },
           uFrom: { value: vec(b.from) }, uAlong: { value: vec(b.along) }, uFaceAt: { value: vec(b.face ? b.face.at : none) }, uFaceOut: { value: vec(b.face ? b.face.out : none) },
           uSideA: { value: vec(b.face ? b.face.sideA : none) }, uSideB: { value: vec(b.face ? b.face.sideB : none) },
-          uHalf: { value: new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : -1) }, uCone: { value: new THREE.Vector2(b.cone[0], b.cone[1]) },
+          uHalf: { value: new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM) }, uCone: { value: new THREE.Vector2(b.cone[0], b.cone[1]) },
           uSoftM: { value: n.shaftEdgeSoftM }, uSplit: { value: splitOf(b) }, uGap: { value: gapOf(b) },
           // A speck gives the light back to all sides as a plain surface does, `dust.brightness` of it.
           uColour: { value: vec(lightOf(shaft), look.dust.brightness / Math.PI) },

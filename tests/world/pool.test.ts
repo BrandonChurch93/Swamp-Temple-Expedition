@@ -147,6 +147,8 @@ describe('the sheets of a room\'s water', () => {
     expect(sheetReachesPlan([cx + wide, y, cz - deep / 4, cx - wide / 4, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
     expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx + wide, y, cz + deep], dryRoom.bounds, near)).toBe(false);
     expect(sheetReachesPlan([cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
+    // A sheet of two triangles whose second alone reaches in: every triangle is tried, not the first alone.
+    expect(sheetReachesPlan([cx + 3 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 3 * deep, cx + 4 * wide, y, cz + 4 * deep, cx + wide, y, cz - deep, cx - wide, y, cz + deep, cx - wide / 4, y, cz - deep / 4], dryRoom.bounds, near)).toBe(true);
     expect(sheetReachesPlan([], dryRoom.bounds, near)).toBe(false);
     expect(sheetInPlan([], dryRoom.bounds, near)).toBe(false);
     // No sheet, a box alone, a sheet beside the room, one over its roof and one under its floor: no water.

@@ -134,7 +134,8 @@ describe('the lights of the inside', () => {
         expect(cone.map).not.toBeNull();
       } else {
         expect(Math.tan(cone.angle) * s.fromM).toBeCloseTo(s.halfWidthM, 6);
-        expect(cone.map).toBeNull();
+        // A light through no opening is a plain round cone, save where a row of gaps cuts it into rays (a room under the open sky).
+        expect(cone.map === null).toBe(!s.split);
       }
       expect(cone.penumbra).toBe(n.shaftSoft01);
       expect(cone.decay).toBe(0);
@@ -193,7 +194,8 @@ describe('the lights of the inside', () => {
       const opening = openingOf(fires[i], s.along);
       const cut = cutOf(s, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
       if (!opening) {
-        expect(cut).toBeNull();
+        // No opening and no row of gaps: a round cone; with a row (a room under the open sky) the gaps' own sheet.
+        expect(cut === null).toBe(!s.split);
         continue;
       }
       cutOnes += 1;
@@ -571,10 +573,14 @@ describe('the lights of the inside', () => {
       const b = cutOf(bare[k], n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells);
       expect(a === null ? null : Array.from(a.share)).toEqual(b === null ? null : Array.from(b.share));
     }
-    // Loud failures: a name the layout lacks, a shaft in no opening, a way through the roof, and rows that are no gaps.
+    // Loud failures: a name the layout lacks, a shaft in no opening of a room that is not open to the sky (a room
+    // under the open sky takes gaps across its light's own way: tests/world/open-sky.test.ts), a way through the roof,
+    // and rows that are no gaps.
     const noOpening = shafts.find((s) => !s.opening);
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { 'no such hole': split } })).toThrow(/no such hole/);
-    if (noOpening) expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [noOpening.name]: split } })).toThrow(/lies in no opening/);
+    if (noOpening) expect(() => shaftsOf(layout, { ...n, openSkyByArea: {}, shaftSplitByFire: { [noOpening.name]: split } })).toThrow(/lies in no opening/);
+    const shut = shafts.find((s) => !s.opening && n.openSkyByArea[s.area] === undefined);
+    if (shut) expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [shut.name]: split } })).toThrow(/lies in no opening/);
     const through: [number, number, number] = [0, 0, 0];
     through[o.out] = 1;
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { [beam.name]: { ...split, across: through } } })).toThrow(/leaves the face/);
