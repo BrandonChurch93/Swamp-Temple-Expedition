@@ -349,3 +349,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart's tree roots, take 20; the wall's reliefs, take 7; the wall's roots, take 6 (Dec 5, 2026, 10:52 PM MT)
 
 - fewer and thicker roots down the trunk (4 thick, 5 thin, 4 stout); each relief of ripple rings on the seven carved runs has seven rings of 0.14 m (1.96 m across), 0.05 m deep; the wall's roots run in longer, slower bends; the carved runs' tangents are rounded to three places On `agent/scenes-far-bake` at `deb91a4c`; run as above. 9 files of each set change; the others come out the same bytes.
+
+## The heart's chamber wall, its top broken away (take 21) (Dec 5, 2026, 11:53 PM MT)
+
+- The chamber wall's top is broken away: 21 stones of its upper courses are left out by a noise over the ground (the top course on every run, the course under it too on the runs without a ring relief), none left hanging and one stone of every run's top course kept; the moss and the roots on the wall's top lie on what is left. The layout's solids keep their boxes; only what is drawn of them ends lower there (S12: the wall ends in a broken line). On `agent/scenes-far-bake` at `a1d09af6`; run as above. 16 files of each set change; the others come out the same bytes.
