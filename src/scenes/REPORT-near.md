@@ -2,6 +2,15 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's stone take 11: bracket fungi lower than the walker's eyes where no log comes; the climbing roots thinner (the lead's note n3045)
+
+Written Dec 5, 2026, 11:32 PM MT (clock). The four alone on the head before it, `dae46040` (take 10): 10:49:51 to 11:26:07 PM MT, each exit 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped). MEASURED. The head this section is laid on: the four have not run on it when it is written.
+
+- What is new: two files of dressing in the unit's table and in `src/scenes/logrun/parts.json`, `logrun.low-bracket-fungi-on-left-wall` and `logrun.low-bracket-fungi-on-right-wall` (each hangs from its wall), four shelves a wall between 0.755 and 1.52 m over the floor; and the climbing roots' file with thinner roots. Their measures stand in `ASSETS.md`. No solid moves and none is added; no line of the page's code changes.
+- Why they may stand lower than the walker's eyes: the rule of take 10 in `dressingFaults` (a part on a wall, no point further out of the wall's box than half his body is wide, `walk.bodyWidthM`). The shelves reach 0.122 m out of the wall's face at the most, so his eyes pass no nearer than 0.078 m. They are a part of their own a wall, since the shelves over his eyes reach further out (0.23 m) and are held by the older rule. Where they stand is read from the layout by the script: only where no swinging log passes at any height.
+- Seen beside S06, unmarked (frame of `logrun.test`, film tier): shelves at shoulder and hip height on the right wall and one on the left, a thin root at the left edge. Worst fault: the shelves read pale tan and flat (the picture's are brown, dark on top); only one of the four roots reads; the walls are pale (the look builder's walls on `agent/look` are not in this head).
+- Ran before the commit: `npx vitest run --maxWorkers=2 src/scenes/logrun tests/scenes` 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` exit 0; `npm run parts` exit 0. MEASURED.
+
 ## agent/scenes-near-logrun: the log run's stone take 10: roots that climb the left wall and a fallen branch at its foot; the dressing's rule on what may stand lower than the walker's eyes (the lead's note n3045)
 
 Written Dec 5, 2026, 10:48 PM MT (clock). The four alone on the head before it, `8755220f` (take 9, the tools' batch 53 merged in): 10:00:27 to 10:34:39 PM MT, each exit 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped). MEASURED. The head this section is laid on: the four have not run on it when it is written.
