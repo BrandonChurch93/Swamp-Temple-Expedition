@@ -34,6 +34,15 @@
    "bytes": 36908
   },
   {
+   "part": "logrun.broken-wood-on-floor-slabs",
+   "file": "logrun-broken-wood-on-floor-slabs.glb",
+   "materials": [
+    "dock-and-boardwalk-wood"
+   ],
+   "triangles": 202,
+   "bytes": 25492
+  },
+  {
    "part": "logrun.fallen-branch-on-the-floor-at-the-left",
    "file": "logrun-fallen-branch-on-the-floor-at-the-left.glb",
    "materials": [
@@ -85,8 +94,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 35105,
-   "bytes": 1476588
+   "triangles": 34491,
+   "bytes": 1453528
   },
   {
    "part": "logrun.roof-slabs-far",
@@ -312,14 +321,14 @@
    "name": "Low bracket fungi on: Right wall",
    "at": "Right wall",
    "min": [
-    1.1284,
-    0.9824,
-    -9.8824
+    1.1238,
+    0.9481,
+    -11.5859
    ],
    "max": [
     1.35,
-    1.5496,
-    -3.2778
+    1.252,
+    -3.2709
    ]
   },
   {
@@ -380,6 +389,21 @@
     -0.8688,
     0.1021,
     -3.6484
+   ]
+  },
+  {
+   "part": "logrun.broken-wood-on-floor-slabs",
+   "name": "Broken wood on: Floor slabs",
+   "at": "Floor slabs",
+   "min": [
+    -1.1557,
+    -0.0674,
+    -11.2213
+   ],
+   "max": [
+    1.0397,
+    0.0399,
+    -1.9692
    ]
   }
  ],
