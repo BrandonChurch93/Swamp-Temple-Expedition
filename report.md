@@ -1,10 +1,10 @@
 # report.md of scenes_near_builder
 
-Written Dec 6, 2026, 12:31 AM MT (clock read 00:30:08), whole, ahead of the limit of 12:55 AM MT; added to at 12:35 and 12:47 AM MT (the bake's head; slip 66 and two more, under Slips). The whole report before it: 10:12 PM MT, Dec 5, added to six times up to 12:22 AM MT. The next whole report: 2:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 6, 2026, 12:31 AM MT (clock read 00:30:08), whole, ahead of the limit of 12:55 AM MT; added to at 12:35 and 12:47 AM MT (the bake's head; slip 66 and two more, under Slips) and at 1:05 AM MT (`0ce499a6` green and offered). The whole report before it: 10:12 PM MT, Dec 5, added to six times up to 12:22 AM MT. The next whole report: 2:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `0ce499a6dd86723477e8d1666a152c48a1b6a50a` (pushed 12:28 AM MT): `74b70121` and on it the log run's stone, take 12. NOT YET green or red: its four runs alone since 12:28:45 AM MT (`npm run build` 0 so far). Main `5c790972` is in it.
+- `agent/scenes-near-logrun`: `0ce499a6dd86723477e8d1666a152c48a1b6a50a` (pushed 12:28 AM MT): `74b70121` and on it the log run's stone, take 12. GREEN by its four (below) and offered. Main `5c790972` is in it.
 - Under it `74b70121c5fab4b6f9935d9c8f2185c9c6d2d410` (pushed 11:33 PM MT, Dec 5): `dae46040`, the stone's take 11 and main `5c790972`. GREEN by n3043 e and offered. The tools' batch 57 holds it (MEASURED by git on `agent/tools-batch57` `4907b849`).
 - `agent/scenes-near-bake`: `cdaf1799c65dbfd095558c4f60c217829dac8490` (pushed 12:38 AM MT): the stone's take 13, written and NOT RUN (the rings 0.65 m across on a finer net, on each wall a pair one over the other where S06 has its two; the fungi's under sides dark by their masks). It runs when the four is done. The one place for files that import `bpy`.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
@@ -12,13 +12,13 @@ Written Dec 6, 2026, 12:31 AM MT (clock read 00:30:08), whole, ahead of the limi
 
 ## Green or red, and by which lines
 
-- `0ce499a6`: NOT YET green or red (its four runs). Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` 0 (MEASURED).
+- `0ce499a6`: GREEN. The four alone on it, 12:28:45 to 1:05:04 AM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` 0 (MEASURED).
 - `74b70121`: GREEN by n3043 e, the one file named here: `tests/core/page.test.mjs`. The four alone on it, 11:33:46 PM to 12:06:50 AM MT: `npm run build` 0; `npm test` 1 (232 files of 233 passed; 2,459 tests passed, 38 failed, 1 expected fail, 2 skipped; the one red file is `tests/core/page.test.mjs`, each of its failures the line `browser.newContext: Target page, context or browser has been closed`: ask d); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). By n2910 a four whose one red is a closed browser is void; by n3043 e the head is green if the red file passes alone. That file then ran alone on the same head, 12:06:59 to 12:20:30 AM MT, exit 0: 1 file of 1, 69 tests of 69 passed (MEASURED).
 - `dae46040`: GREEN. The four alone on it, 10:49:51 to 11:26:07 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED).
 - `8755220f`: GREEN by its four, 10:00:27 to 10:34:39 PM MT, each exit 0 (233 files, 2,497 passed; MEASURED). `da652fd6`: GREEN by its four, 8:57:01 to 9:32:05 PM MT (batch 54 holds it). `c9820948`: GREEN by its four. `6c60a46c`: green by n3043 e.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 74b70121c5fab4b6f9935d9c8f2185c9c6d2d410 (`agent/scenes-near-logrun`; green by n3043 e, 12:20 AM MT: the four's one red file, `tests/core/page.test.mjs`, a closed browser, passes alone; the tools' batch 57 holds it already; `0ce499a6`, the stone's take 12 on it, is named here when its four is green, not before)
+FOR THE BATCH: 0ce499a6dd86723477e8d1666a152c48a1b6a50a (`agent/scenes-near-logrun`; green by its four alone, 1:05 AM MT, every line 0; it is `74b70121`, which the tools' batch 57 holds already, and on it the log run's stone, take 12)
 
 ## Done since the last whole report (10:12 PM MT, Dec 5)
 
@@ -42,7 +42,7 @@ All of it is the log run beside its approved picture (n3045: the worst fault of 
 
 ## Next
 
-1. The four on `0ce499a6` (ends about 1:02 AM MT); green, the `FOR THE BATCH:` line names it.
+1. The stone's take 13 (started 1:05 AM MT): smaller rings in pairs, darker under sides of the fungi; laid only if its frame is nearer the picture than take 12's.
 2. The shelves of fungi: thicker, cupped and tilted, in layers, so that they hold shade of their own (the picture's are brown brackets with layered tops).
 3. The right wall's rings lower, at the height the picture has its two; then rougher block faces.
 4. The climbing roots: fewer and stouter, crossing each other.
