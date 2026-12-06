@@ -279,6 +279,9 @@ def things():
                 for k_ in range(len(DS)):
                     dv = (DS[k_] - cb2[k_]) / CV['M']; hol, rid = clamp(-dv), clamp(dv); mk = M[k_]; broad = 1.0
                     if WD: dw = (DS[k_] - cw2[k_]) / WD['M']; broad = 1.0 - WD['shade01'] * clamp(-dw) + WD['pale01'] * clamp(dw)
+                    if CV.get('cutM'):   # `cutM` (take 32, S09): the chisel's cut: a point that stands over the mean of the round about it is set further out, one that lies under it further in, by up to this many metres, so that an edge is an edge and no swell; outward is away from the head's own middle, and no point leaves what `held` allows
+                        o3 = [V[k_][a3] - c0[a3] for a3 in range(3)]; ln = math.sqrt(sum(x * x for x in o3)) or 1.0
+                        V[k_] = tuple(held([V[k_][a3] + o3[a3] / ln * CV['cutM'] * clamp(dv, -1.0, 1.0) for a3 in range(3)]))
                     M[k_] = (mk[0], mk[1], mk[2] * (1.0 - CV['dark01'] * hol)); TN.append((sh.tone_at(V[k_]) if sh.tone_at else 1.0) * (1.0 - CV['shade01'] * hol + CV['pale01'] * rid) * broad)
             F = []
             for i in range(nl_):
