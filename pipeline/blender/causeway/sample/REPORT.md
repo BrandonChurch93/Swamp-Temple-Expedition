@@ -1055,3 +1055,11 @@ As n3045 has it, the head is offered in the line `FOR THE BATCH:` of `report.md`
 A slip, named: after my memory was cut at about 6:50 PM MT two waits on the running four came before the saved brief was read. It is the fourth time. The brief and the twelve notes were read whole at 6:52 PM MT, before anything else.
 
 Next, as the paragraph above has it: the knot's mend, one scratch bake at the tier `rough` first (started 6:55 PM MT, the one heavy job).
+
+## The knot's mend: shown by one scratch bake; the three heads bake now (written 6:58 PM MT, Dec 5; by hero_second_builder; a look and text alone, a push between runs of the four)
+
+MEASURED by one scratch bake of `Far right head (plain, brow band)` at the tier `rough`, laid nowhere (6:55 to 6:57 PM MT, 100 s), read from the two files by code: the roots' highest point falls from 2.679 m to 2.545 m over the foot; the stone's highest point stands at 2.497 m in both, so the knot over the crown goes from 0.182 m to 0.048 m, which is the roots' plate lying on the crown. The stone's points (8,046), its extent and the fern are the same in both; the roots' mesh has 10,085 points for 10,485. STATED by my eye on the grey pair (the file on the branch beside the scratch bake, from the front, by code, no light of the page): the splintered stub on the crown is gone and nothing else of the head moves.
+
+The look: `looks/far-right-standing-head-rough-file-on-the-branch-beside-a-scratch-bake-laid-nowhere-without-the-knot-on-its-crown-grey-from-the-front-by-code-no-light-of-the-page.jpg`. Its dark specks are the sampling of that working look, not part of the stone.
+
+The script's one line is committed on `agent/hero-bake` as `ffc263bc0e59937ff8335d44bc20c85f79d0dd27` and pushed. The near right head (three tiers) and the two far heads (two tiers each) bake with it since 6:57 PM MT, one after the other; they are laid, with their rows and the recipe's words, once the bakes end.
