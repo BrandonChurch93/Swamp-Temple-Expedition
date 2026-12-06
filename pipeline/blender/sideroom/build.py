@@ -384,15 +384,21 @@ def things():
     def clothes(pts, r, key):   # take 15: a sleeve or a trouser leg is no smooth pipe: its girth swells and draws in along its way, and it sags a little off its line
         if not FO: tube(cloth, pts, r, n); return
         rnd = random.Random(FO['seed'] + sum(ord(c) for c in key)); ph = [rnd.uniform(0, 2 * math.pi) for _ in range(4)]; step = FO['stepM'] * (2.5 if rough else 1.0); Q = []; run = 0.0
+        CR = None if rough else FO.get('creases')   # take 24 (S11): sharp creases round a sleeve and a trouser leg, drawn in only, gathered at the elbow and the knee; the smaller set keeps the soft folds alone
+        if CR: step = min(step, CR['stepM']); cph = [rnd.uniform(0, math.pi) for _ in CR['pitchM']]; bends = []
         for a, b in zip(pts, pts[1:]):
             m = max(1, int(round(dist(a, b) / step)))
             for k in range(m): Q.append((part_way(a, b, k / m), run + dist(a, b) * k / m))
             run += dist(a, b)
+            if CR: bends.append(run)
         Q.append((pts[-1], run)); rings = []
+        def crease(s_, k):   # metres drawn in at this place: each family a row of sharp valleys that winds round the limb, deeper near a bend
+            near = 1.0 + CR['bunch'] * max((math.exp(-((s_ - sb) / CR['bunchM']) ** 2) for sb in bends[:-1]), default=0.0)
+            return CR['M'] * near * sum(sh_ * (1.0 - abs(math.sin(math.pi * (s_ / pm + tw * k / n) + c0))) ** CR['sharp'] for pm, tw, sh_, c0 in zip(CR['pitchM'], CR['winds'], CR['share'], cph))
         for i, (q, s_) in enumerate(Q):
             d = unit(tuple(Q[min(i + 1, len(Q) - 1)][0][a] - Q[max(i - 1, 0)][0][a] for a in range(3))); u, w = frame(d); base = len(cloth.v)
             g = r * (1 + FO['amp01'] * (0.6 * math.sin(2 * math.pi * s_ / FO['longM'] + ph[0]) + 0.4 * math.sin(2 * math.pi * s_ / FO['shortM'] + ph[1]))); sag = FO['sagM'] * math.sin(2 * math.pi * s_ / (FO['longM'] * 1.7) + ph[2])
-            cloth.add([tuple(q[a] + u[a] * sag + g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n + ph[3] + s_ / FO['shortM'])) * (math.cos(2 * math.pi * k / n) * u[a] + math.sin(2 * math.pi * k / n) * w[a]) for a in range(3)) for k in range(n)], [],
+            cloth.add([tuple(q[a] + u[a] * sag + max(0.55 * r, g * (1 + FO['ridge01'] * math.sin(3 * 2 * math.pi * k / n + ph[3] + s_ / FO['shortM'])) - (crease(s_, k) if CR else 0.0)) * (math.cos(2 * math.pi * k / n) * u[a] + math.sin(2 * math.pi * k / n) * w[a]) for a in range(3)) for k in range(n)], [],
                       [(2 * math.pi * r * k / n, s_) for k in range(n)], [OPEN] * n); rings.append(base)
         for i in range(len(rings) - 1):
             for k in range(n): k1 = (k + 1) % n; cloth.f.append([rings[i] + k, rings[i] + k1, rings[i + 1] + k1, rings[i + 1] + k])
