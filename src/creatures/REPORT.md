@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:29 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:37 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:37 AM MT, Dec 6: heartbeat: my four run on `2f4ab843`; read beside them: the legs' skin shows bare from the walker's eyes (the four have not run on this commit)
+
+- My four #15 run alone on `2f4ab8434b809415b29862e480657d8e81f2a957` (the twelfth take) since 9:30:05 AM; tsc exit 0 and build exit 0 so far. Beside them only reading and text.
+- Read in larger, unmarked cuts of my two stills of the twelfth take (tick 520, film tier): from the walker's eyes, where a leg comes toward him its hairs are seen end on, as short dashes, and the skin between them shows bare: pale grey brown bars with hard edges, and a pale bare facet on the outer side of each raised knee. MEASURED in the frame: such a bar reads about 105, 94, 74 of 255, the jaws' skin under the same light about 40. By the bake's numbers the legs' skin carries a tone of 0.18 and the jaws' 0.07, and the hairs 0.2 at the root to 0.6 at the tip: the bare skin of a leg is as pale as its hair, so the coat has no dark under it there. It is my file's tone, not the look's and no hole (the file's material is two sided).
+- This is the worst of what still reads as made in my part from his eyes (n3030: the legs' joints, the lie of the coat). Trial 35 after the four, in scratch: the skin of the legs, the feelers and the body as dark as the jaws' under the coat (the tone alone; no point, hair or byte more), judged in both views beside S08 before anything is laid; then, if the knees still show bare, a tuft of hair round each joint.
+- Also read: no file under `src/world/` reads `_COAT` on this tree, so the hairs of my file are the whole coat that is drawn.
+- Slip 175 (said here, and owed to `report.md` of 10:55 AM with 173 and 174): after a cut of my memory at about 9:34 AM I went on before the reread of my saved brief: I opened two unmarked cuts of my own stills, made three small reads (a search under `src/world/`, the head of `spider.glb`, the head of the bake's pack script), wrote one line of my state and the text of this entry. No edit in the tree, no commit, no push, no mail, no fetch, no poll of the four. The reread was done at 9:36 AM (the brief's sum as it must be; no note of the lead after n3045).
 ## 9:29 AM MT, Dec 6: the spider's twelfth take laid (`12083732`): stouter legs, a looser lie of the coat; seen beside S08 (the four have not run on this commit)
 
 - Laid and pushed at 9:25:30 AM: `120837325e2578de25b7387065a5389c76bfa2dc`, the spider's twelfth take (bake `31d2e2b6` of the bake branch, never merged). A drawing alone, MEASURED alone before the commit (9:17:46 to 9:24:58 AM): tsc exit 0; the near tests 53 passed; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005`, each as without it; the performer's whole test 90 passed there. It does not move the performer's whole take. No number of the config and no test changed.
