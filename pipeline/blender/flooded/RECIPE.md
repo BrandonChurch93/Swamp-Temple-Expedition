@@ -27,7 +27,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Kerb along the widened left end, side | `kerb-along-the-widened-left-end-side.glb` | 600 |
 | Left wall, above the doorway | `left-wall-above-the-doorway.glb` | 1,180 |
 | Left wall, beyond the doorway | `left-wall-beyond-the-doorway.glb` | 5,034 |
-| Left wall, near part | `left-wall-near-part.glb` | 9,968 |
+| Left wall, near part | `left-wall-near-part.glb` | 11,186 |
 | Pale roots on the floor under the water | `pale-roots-on-the-floor-under-the-water.glb` | 2,520 |
 | Right wall | `right-wall.glb` | 10,848 |
 | Ring head under the surface, in the pool | `ring-head-under-the-surface-in-the-pool.glb` | 9,690 |
@@ -347,7 +347,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - 50 files. The full set 111,902 triangles and 5,497,188 bytes, the smaller set 40,280 triangles and 2,411,320 bytes. 5 files new or changed, 45 the same bytes as take 21 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.2950 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
-## Take 23 of `walk_builder` (Dec 5, 2026, 12:49 AM MT)
+## Take 23 of `walk_builder` (Dec 6, 2026, 12:49 AM MT)
 
 - branch `agent/walk-rooms-bake`, commit `c06b9108`; the same command as above, in that branch's tree.
 - On the lead's note n3045 of Dec 5, 2026, for the gaps of the page's still of take 22 beside S09 (`the door frame is two plain bands where S09's is a stepped moulding`; `the near head shows its profile, dark and smooth, where S09's is turned three quarters to the viewer, pale, chipped and mossy with lidded eyes`; `the side walls are smooth where S09's are the same masonry as its back wall`).
@@ -356,5 +356,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The far head of the right wall: the same pits and wear; it keeps to its box (MEASURED 0.0093 m, the cells' rounding) and is still a thin profile from S09's place. The pitted head's ear lower (`ear01` 0.1).
 - The left wall's three parts and the right wall (`stone.faces`): joints of 0.012 to 0.028 (were 0.008 to 0.02), worn edges of 0.01 to 0.022, more lean and wear; on the left wall faces that stand back by up to 0.03 from their solid's face, never past it; on the right wall as before, so that no slit opens behind the rims of its two heads. The kerbs keep theirs. The three heads and the ray of the back wall are not touched.
 - 50 files. The full set 113,548 triangles and 5,561,332 bytes, the smaller set 40,394 triangles and 2,416,252 bytes. 7 files new or changed, 43 the same bytes as take 22 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.2933 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 24 of `walk_builder` (Dec 6, 2026, 2:01 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `5fdb93e5`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 2 and 3 of the page's still of take 23 beside S09 (`the side walls are flat clean blocks, all of one tone, with no moss, where no two of S09's stones are of one tone, each is mottled, and its left wall carries green in its joints from the water up`; `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`).
+- The maker's tone (`stone.tone`, a new optional key, read in `pipeline/blender/roots/build.py`, `block`): every laid stone carries one number a point beside the look's masks, the attribute `_TONE` of its file (src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between 0.72 and 1.28, by its place alone (no draw of the stone's own numbers is used, so no shape moves); over its faces it is mottled by 0.2 in patches of 0.35 m and by 0.1 in specks of 0.07 m. It evens out to 1: the look's colour stays the look's. A step of `walk_builder`'s own under n3045 point 2, named in its report; it is taken back by removing the key `tone`.
+- The right wall's two heads (`tone`, a new optional key of a head): patches of 0.12 m that are paler by 0.7 with a hard edge, and a fine mottle of 0.18 in specks of 0.045 m, as a rule of the place for every point of the head.
+- Moss in the joints (`stone.growth`, as the hall and the side room have it; new here: `only`, a pattern of the solids that take it, and `fromWater`, which counts from `water_level_y` of world/layout.json and sets none under it): low cushions in the bed joints of `Left wall, near part` alone. That wall stands over the pool, 2.6 m and more from the walker's way; the right wall, the left wall beyond the doorway and the part over the doorway take none. A cushion's crown stands at most a fifth of its radius (0.13 m at most) out of the joint, under `units.flooded.build.proudM`. Dressing in the wall's own file: no thing added to the layout, no solid changed, no way narrower.
+- No shape of a head, of the door's frame or of a stone changes in this take; the three heads and the ray of the back wall are not touched (the back wall's laid stones take the tone as every laid stone does).
+- 50 files. The full set 114,766 triangles and 5,832,124 bytes, the smaller set 41,612 triangles and 2,602,892 bytes. 31 files new or changed, 19 the same bytes as take 23 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.2933 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

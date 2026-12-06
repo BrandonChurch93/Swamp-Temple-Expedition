@@ -34,8 +34,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 3559,
-   "bytes": 217228,
-   "sha256": "2307801a01402f919e526a19868c9a829c9a8554a7de2501f6776bd898e10342"
+   "bytes": 229916,
+   "sha256": "fd44e8623826bd590120272b65d29afa80c4d08277c8d574183defc40d184c12"
   },
   {
    "part": "sideroom.cell-floor",
@@ -43,9 +43,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1052,
-   "bytes": 62812,
-   "sha256": "ea6d13a5a8d53c738588578002566f03cf808384ec1cadc7ab355f58d9795166"
+   "triangles": 1154,
+   "bytes": 71448,
+   "sha256": "4626b3c96964ffbfd263838fcceb60191dfcc713300769f2d418d76e11beba0b"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -54,8 +54,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 144,
-   "bytes": 10988,
-   "sha256": "8b76fad8eff645288fa24f9e6fd49177f1d4922e54f19386875cf563be661f72"
+   "bytes": 11736,
+   "sha256": "308feb1a451ecd13efb8d513f7cd951b305d3c4274bd9c4969fa108872a6ee59"
   },
   {
    "part": "sideroom.cell-roof-main",
@@ -64,8 +64,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 474,
-   "bytes": 30896,
-   "sha256": "11856c48f3efe19f309d011e2ae5596937d506bccc1c1138a50a65e830badbf1"
+   "bytes": 32924,
+   "sha256": "90278a4d34d66405351f9578fd55d9a514eefd05f89090cde12d3f26894fe46d"
   },
   {
    "part": "sideroom.cell-wall-left-of-the-camera",
@@ -76,8 +76,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 3227,
-   "bytes": 211472,
-   "sha256": "80f1f3a18cd9a897e76efbd055b8518958e3d248eb3a56bb2802a34955165570"
+   "bytes": 222748,
+   "sha256": "360e5850a942a11bcd40d3d9e88a1d6a85a7cb711e09b369a667022020364467"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -86,8 +86,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 2820,
-   "bytes": 170012,
-   "sha256": "f6b1b4cc89c929edbc2712cbb01b2001fba3fc0b648010a992e305210c78c8bc"
+   "bytes": 180972,
+   "sha256": "692ccf14b434cb1361de250c0bd7c9bc5dd6be91a177bd31f735de6f0e1cb6ac"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 468,
-   "bytes": 27296,
-   "sha256": "32cc733d6bb0bc983155b2f089cf5f4ed885aa4d43959852da582399aaa756fe"
+   "triangles": 622,
+   "bytes": 35872,
+   "sha256": "ef0ac1166c1788d18851090ffca31bf5e3b700e71dbd4d8c44c4f8ba395be950"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 906,
-   "bytes": 45384,
-   "sha256": "fa9404e73e8c1547164e9c7c0f1e6d0ee35315df1054652536b9ab0b6a1dc33a"
+   "triangles": 1304,
+   "bytes": 64988,
+   "sha256": "b2611b2615308ce5642fcb9d10b78202c3406e38624b03341eddd4c328988dea"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -128,8 +128,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 212,
-   "bytes": 16368,
-   "sha256": "33b83a8d9b7f0eebdf7d8a875b075d0abf8ae3af049a36b902bf6c884fb46ba4"
+   "bytes": 16876,
+   "sha256": "afd5ee60630bae95e7ec3e003ff1022374b212145e4559fdb7db4a4c4e5646b3"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -149,8 +149,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 144,
-   "bytes": 11020,
-   "sha256": "ef1fc96becef36d5386198ff587d9aa457c28964849b273d1d5e3f24a9700db5"
+   "bytes": 11764,
+   "sha256": "bd36fd62da063e5d8d8ce772534876205cb8fde12d80217172f5661e4805b9dd"
   },
   {
    "part": "sideroom.side-passage-landing",
@@ -158,9 +158,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 140,
-   "bytes": 9804,
-   "sha256": "7ab46c71f3352a3d8292d32342ed4f29a8e2101433310bec0929193cc7d4dfdc"
+   "triangles": 178,
+   "bytes": 12196,
+   "sha256": "e3a8969c5d13ec9a76c5418df43cc9ddc9dc5f4e316eb18cb07a8d556d8eb6c3"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -169,8 +169,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 422,
-   "bytes": 27568,
-   "sha256": "c9cdbd90ffb405abd3547b02934cfb638bc68c173fe9fa3be327dfae42b62724"
+   "bytes": 29380,
+   "sha256": "7d9b8690f1184b8ee43ba6933ed4dc7b4259206595aeabea3440372b40d8b44e"
   },
   {
    "part": "sideroom.side-passage-step-up-1",
@@ -179,8 +179,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 84,
-   "bytes": 7056,
-   "sha256": "b7cbeecfbad433fe9ac952bb73df73dbd97f42a243f4ac73c85723567f3fc0f2"
+   "bytes": 7544,
+   "sha256": "c1643372ddaa356040097ef75cb8b0a70d91d92c84b4248825019e54c278f61a"
   },
   {
    "part": "sideroom.side-passage-step-up-2",
@@ -189,8 +189,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 156,
-   "bytes": 11080,
-   "sha256": "f4cd1af35cb7d3ecaf380684e7d90b0cc3504063ac47890a7c6f26643ea2ced5"
+   "bytes": 11828,
+   "sha256": "82305865cb077880892d6b3e9647d9b4f8ff549eb6e5adba1601c5a0dbbf1b9f"
   },
   {
    "part": "sideroom.side-passage-step-up-3",
@@ -199,8 +199,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 84,
-   "bytes": 7056,
-   "sha256": "37065467a586868211d9a24e08934b8b1d93ccdeeeb9de82595de9135be30ee1"
+   "bytes": 7544,
+   "sha256": "2b45b35019496700af82333b5ba5ef201f58cc288da6dd7472eba97dd6cccb77"
   },
   {
    "part": "sideroom.side-passage-step-up-4",
@@ -209,8 +209,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 156,
-   "bytes": 11076,
-   "sha256": "487afe0f5fcacee199ba8707ad4f4f54cd54d020e72d6ec24f1b401eb9974184"
+   "bytes": 11824,
+   "sha256": "8ef2860ffe00fd3e2c94817bed41a82d5aa3a8883dcc3dccc602132da0c6e786"
   },
   {
    "part": "sideroom.side-passage-step-up-5",
@@ -219,8 +219,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 102,
-   "bytes": 7844,
-   "sha256": "7678e03a0667475d40b185ca08f08d347f434efbe4543496c7930367bcae2fe6"
+   "bytes": 8380,
+   "sha256": "4b6802d798d56eadc5f21ec6a0b04e02f62041f86a91351c9fe068a229ac0d6e"
   },
   {
    "part": "sideroom.side-passage-step-up-6",
@@ -229,8 +229,8 @@
     "wet-wall-block-stone"
    ],
    "triangles": 192,
-   "bytes": 12640,
-   "sha256": "5181feede1a6675b10d85aa0b311edecd43039cb2cd0f6c809389e04a296cd56"
+   "bytes": 13484,
+   "sha256": "986a79c26c3bb76c7638b9493a648f67ca7cd0ba39f1f87b10103528c9c817f0"
   },
   {
    "part": "sideroom.side-passage-wall-north",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4797,
-   "bytes": 249736,
-   "sha256": "5e8b2e824073ccef8734faede5cd0a782d6ec43f4d06c5cec11d8e3d76d37f31"
+   "triangles": 4973,
+   "bytes": 273860,
+   "sha256": "a7aa1b639408a1e163862622e37937bb4941191e9f31ac268972eebcdbeda871"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4105,
-   "bytes": 211540,
-   "sha256": "87756ae53fd4d19aabe71f4578944e1b380581cabb655da71db576ce462e672c"
+   "triangles": 4351,
+   "bytes": 236288,
+   "sha256": "3ed849a6cf7027da8f58a3c17cd5dce8b56f96e96551a574ea229ca605f5c932"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 30133,
+ "triangles": 31247,
  "dressing": [],
  "stone": {
   "solids": 19,

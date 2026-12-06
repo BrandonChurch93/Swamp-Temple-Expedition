@@ -27,16 +27,16 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 5 | `side-passage-step-up-5.glb` | 458 |
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 716 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
-| Side passage landing | `side-passage-landing.glb` | 966 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 11,473 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 11,195 |
+| Side passage landing | `side-passage-landing.glb` | 1,534 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 15,149 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 15,059 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
-| Cell floor | `cell-floor.glb` | 4,892 |
+| Cell floor | `cell-floor.glb` | 6,792 |
 | Cell back wall | `cell-back-wall.glb` | 6,659 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,821 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,758 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 3,320 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 11,596 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 5,340 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 19,468 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
 | Raised slab | `raised-slab.glb` | 1,532 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 27's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 28's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -371,7 +371,7 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 83,052 triangles and 4,317,032 bytes, the smaller set 28,349 triangles and 1,740,844 bytes.
 
-## Take 27 (Dec 5, 2026, 12:49 AM MT)
+## Take 27 (Dec 6, 2026, 12:49 AM MT)
 
 - branch `agent/walk-rooms-bake`, commit `c06b9108`; the same command as take 1.
 - On the lead's note n3045 of Dec 5, 2026, for the gaps of the page's still of take 26 beside S11 (`the passage's walls and jambs fill near half of the frame from half a metre off, and mine are smooth as soap, where S11's are hewn, pitted stone`; `the cell's floor is of whole flat slabs where S11's is of broken flags`; `his cloth is closed over him, where S11's jacket hangs open`).
@@ -381,3 +381,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The full tier grows from 83,052 to 108,262 triangles (MEASURED), nearly all of it in the near stones.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 10 files new, 15 the same bytes (MEASURED). 25 files. The full set 108,262 triangles and 5,289,060 bytes, the smaller set 30,133 triangles and 1,822,804 bytes.
+
+## Take 28 (Dec 6, 2026, 2:01 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `5fdb93e5`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 1 of the page's still of take 27 beside S11 (`the passage's walls and jambs are smooth plain brown faces, all of one tone: the hewn, pitted skin hardly shows in the page, where no two of S11's stones are of one tone and each is mottled, rough and pitted`).
+- The maker's tone (`stone.tone`, a new optional key, read in `pipeline/blender/roots/build.py`, `block`): every laid stone carries one number a point beside the look's masks, the attribute `_TONE` of its file (src/world/surfaces.ts, `toneOf`; the look multiplies it onto its sheet, as for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between 0.7 and 1.3, by its place alone (no draw of the stone's own numbers is used, so no shape moves by it); over its faces it is mottled by 0.22 in patches of 0.3 m and by 0.14 in specks of 0.06 m. It evens out to 1: the look's colour stays the look's. A step of `walk_builder`'s own under n3045 point 2, named in its report; it is taken back by removing the key `tone`.
+- The near stones (`near`): the page lights them flat, so a skin 0.009 m deep gave no shade of its own. Its hollows now darken the look's blue mask as the pits do (`hewnShut01` 0.45 at the deepest), the cells are finer (`cell01` 0.3 to 0.22), the swells a little broader (`hewnScaleM` 0.09), the pits nearer together and more (`pitScaleM` 0.07, `pitFrom01` 0.2). Always inward: no stone leaves its box and no way is narrower.
+- The full tier grows from 108,262 to 128,162 triangles (MEASURED), all of it in the near stones. A grey working look shows the skin little changed; tone and mask are the page's still to show.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 128,162 triangles and 6,254,552 bytes, the smaller set 31,247 triangles and 1,955,500 bytes.
