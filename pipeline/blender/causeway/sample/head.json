@@ -2040,8 +2040,8 @@
    "note": "Starting number. The stone floors and walls of the causeway (stone.py; the lead's notes n2550 and n2570 of Dec 4, 2026: the steps, the paved way and the wings out of their grey boxes). A count: the most cells the field of one thing holds; a large box gets a coarser cell than voxelFineM so that it stays under it."
   },
   "stoneEdgeRoundM": {
-   "v": 0.02,
-   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres."
+   "v": 0.04,
+   "note": "Starting number. The stone floors and walls. The worn edge of the whole block, in metres. Was 0.02 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneCourseM": {
    "v": 0.4,
@@ -2062,20 +2062,24 @@
    "note": "Starting number. The stone floors and walls. Between which lengths a block of a course under the top one is, in metres, by the seed."
   },
   "stoneJointWidthM": {
-   "v": 0.03,
-   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine."
+   "v": 0.05,
+   "note": "Starting number. The stone floors and walls. How wide a joint is, in metres, where the field's cell is fine. Was 0.03 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneJointCells": {
    "v": 2.2,
    "note": "Starting number. The stone floors and walls. A count: a joint is at least this many cells of the field wide, so that a coarse field of a large thing still holds it; its depth and the softness of its edge grow with its width."
   },
   "stoneJointDepthM": {
+   "v": 0.07,
+   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres. Was 0.03 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
+  },
+  "stoneJointEdgeM": {
    "v": 0.03,
-   "note": "Starting number. The stone floors and walls. How deep a joint of the width stoneJointWidthM is cut, in metres."
+   "note": "Starting number. The stone floors and walls. How soft the edge of a joint is, in metres, where the joint is stoneJointWidthM wide: the blocks of S04's steps are worn round at their joints, rounder than a plinth's (plinthJointEdgeM, which held here until the take of Dec 5, 2026, about 8:10 PM MT)."
   },
   "stoneSlabDropM": {
-   "v": 0.012,
-   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed."
+   "v": 0.025,
+   "note": "Starting number. The stone floors and walls. How far at most a slab of the top has sunk under the layout's top, in metres, by the seed. Was 0.012 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneTreadWornM": {
    "v": 0.02,
@@ -2086,8 +2090,8 @@
    "note": "Starting number. The stone floors and walls. How wide the worn hollow is, as a part of the thing's width."
   },
   "stoneChipsAMetre": {
-   "v": 1.0,
-   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM)."
+   "v": 1.6,
+   "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM). Was 1.0 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
   "stoneKeptShare": {
    "v": 0.3,
@@ -2104,6 +2108,14 @@
   "stoneWetTop": {
    "v": 0.7,
    "note": "Starting number. The stone floors and walls. How wet a face that looks straight up is, added to the wet of the upright faces: water stands and runs on the steps of S04."
+  },
+  "stoneWetUpright": {
+   "v": 0.7,
+   "note": "Starting number. The stone floors and walls. How wet an upright face is, added to the wet every upright face has: water runs down the risers and the walls of S04, which are its darkest stone. New with the take of Dec 5, 2026, about 8:10 PM MT; until then stoneWetTop wetted the tops alone."
+  },
+  "stoneWear": {
+   "v": [[0.5, 0.02], [0.16, 0.012], [0.05, 0.005]],
+   "note": "Starting number. The stone floors and walls. Their own wear, as the head's `wear`: pairs of a size in metres and how far the skin moves at that size, in metres; rough hewn blocks, where the head's skin is dressed smoother. New with the take of Dec 5, 2026, about 8:10 PM MT; until then the head's `wear` held here."
   },
   "plinthRing": {
    "v": [
