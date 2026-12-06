@@ -783,18 +783,19 @@ def build_ferns():
         return best
     feet = []; fronds = 0; not_made = 0
     for place in K['places']:
-        s = solids[place['by']]; lo, hi = box_of(s); r_s = math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2
+        if 'beside' in place: at0 = SH[place['beside']]['block']['at']; cen = (at0[0] + place['fromM'][0], at0[1] + place['fromM'][1]); r_s = 0.0   # the heart's take 22: a place beside a part of the dressing that is no solid of the layout (the fallen block), so far from its middle
+        else: s = solids[place['by']]; lo, hi = box_of(s); r_s = math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2; cen = (s['centre'][0], s['centre'][2])
         for _ in range(place['count']):
             for _try in range(K['tries']):
                 reach = rng.uniform(*place.get('lengthM', K['lengthM'])); a = rng.uniform(0, 2 * math.pi); d = r_s * rng.uniform(*K['fromThing01']) + rng.uniform(*place.get('offM', K['offM']))
-                x, z = s['centre'][0] + d * math.cos(a), s['centre'][2] + d * math.sin(a); g = reach * K['footClear01']
+                x, z = cen[0] + d * math.cos(a), cen[1] + d * math.sin(a); g = reach * K['footClear01']
                 if math.hypot(x - cx, z - cz) > wall - reach or off_way(x, z) < body + K['offWayM'] + reach: continue
                 if any(b0[0] - g < x < b1[0] + g and b0[2] - g < z < b1[2] + g for b0, b1 in keep) or any(math.hypot(x - fx, z - fz) < place.get('apartM', K['apartM']) for fx, fz in feet): continue
                 tops = [b[1][1] for b in PAVING if b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2] and b[1][1] <= f_hi[1] + 1e-6]
                 if not tops: continue
                 y0 = max(tops); feet.append((x, z)); n = rng.randint(*place.get('fronds', K['fronds'])); turn = rng.uniform(0, 2 * math.pi)
                 for k in range(n):
-                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*K['arch01']); W = L * rng.uniform(*K['width01']); m = place.get('segments', K['segments'])
+                    az = turn + 2 * math.pi * (k + rng.uniform(-0.3, 0.3)) / n; L = reach * rng.uniform(K['shortest01'], 1.0); arch = rng.uniform(*place.get('arch01', K['arch01'])); W = L * rng.uniform(*K['width01']); m = place.get('segments', K['segments'])
                     fx, fz = math.cos(az), math.sin(az); sx, sz = -fz, fx
                     rib = [(x + fx * L * K['out01'] * (i / m), y0 + L * arch * (1.9 * (i / m) - 1.5 * (i / m) ** 2), z + fz * L * K['out01'] * (i / m)) for i in range(m + 1)]
                     for i in range(m):
@@ -1722,7 +1723,9 @@ def build_wall_growth():
                 seg = math.dist(p0, p1); n = max(2, round(seg / G['stepM'])); flat = p0[1] == p1[1]; last = j == len(corners) - 2; was = slant; slant = not flat and p0[0] != p1[0]
                 for i in range(0 if flat and not was else 1, n + 1):
                     tt = i / n; sn = s + seg * tt; onfloor = last and flat; tg = tt if onfloor else 0.0
-                    r = r0 * (lerp(G['top01'], 1.0, tt) if j == 0 else lerp(1.0, G['foot01'], min(1.0, sn / total)) * lerp(1.0, G['tip01'], tg)); lift = r * G['proud01']
+                    r = r0 * (lerp(G['top01'], 1.0, tt) if j == 0 else lerp(1.0, G['foot01'], min(1.0, sn / total)) * lerp(1.0, G['tip01'], tg))
+                    if G.get('swell'): r *= 1 + G['swell']['amp01'] * noise.noise(Vector((sv + 31.7, sn / G['swell']['scaleM'], 4.4)))   # the gate's take 24: a stout root is no even ribbon: it swells and thins along its way, by its own place in the noise (no number is drawn for it; shapes without the key are made as before)
+                    lift = r * G['proud01']
                     a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg
                     if TT and not onfloor: i0 = min(max(j - 1, 0), len(rows) - 1); i1 = min(j, len(rows) - 1); a = max(lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt) + r, min(lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt) - r, a))   # between two edges it keeps within the two walls' lengths
                     elif not onfloor: a = max(lo + r, min(hi - r, a))
