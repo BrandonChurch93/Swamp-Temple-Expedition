@@ -139,8 +139,11 @@ not measured by me: UNKNOWN. The times are MEASURED.
 
 `origin/main` moved under the batch, from `8a945818` to `738bb2d4`: `kit/CLOCK.json` and `kit/PROGRESS.md`
 alone. It was merged after the lines (`94d7fca2`); the thirteen test files that read those two files ran
-again on the merge, 13 of 13 files and 256 of 256 tests green. The four have not run on the merge or on this
-report's commit; over the lines' commit lie the two kit files and this report alone.
+again on the merge, 13 of 13 files and 256 of 256 tests green. While this report was written `main` moved
+once more, to `a6cf8183` (the same two kit files alone: `kit/CLOCK.json` 4 in, 4 out, `kit/PROGRESS.md` 1
+in); it was merged over the report (`5b4cf3d7`) and the thirteen files ran again, 13 of 13 and 256 of 256
+green. The four have not run on the merges or on this report's commits; over the lines' commit lie the two
+kit files and this report alone.
 
 The engine's change to `tests/core/page.test.mjs` (in batch 55) did not act in this run: its line "ended
 under" stands 0 times in the output of the file alone and 0 times in the output of the other 238. MEASURED.
