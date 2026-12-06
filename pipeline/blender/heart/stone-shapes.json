@@ -1375,6 +1375,18 @@
     "apartM": 0.3,
     "offM": [0.0, 0.06],
     "note": "Take 22 of the heart's ferns (written 11:59 PM MT, Dec 5, 2026, before its bake; why: seen by the builder at full size beside S12 at heart.test: no fern stands at the near foot of the fallen block before the passage wall, where S12 has one. The block is a part of the dressing and no solid of the layout, so the place is given beside it (`beside`: the shapes' key of the block; `fromM`: so far from the block's middle, across and toward the passage). A fern of the middle size: by the ferns' own rule it stays off the walker's way by half his body, offWayM and its own reach. Drawn after every other fern, which stay where they were. Taken back by removing this place. Its second form, written 12:40 AM MT, Dec 6, 2026 after the first was baked and seen: at the first place and as a low rosette it stood under the frame's lower edge (MEASURED from the layout: S12's camera stands at y 0.225 and looks straight ahead; 3.2 m off it sees nothing lower than y -0.77, and the paving lies at -1.0). Now it stands 0.8 m nearer the passage and its fronds rise steeply before they arch over (`arch01` of its own), as S12's fern does. Its third form (seen after the second: it stood as high as the block and hid half of its rings, where S12's hides the lower left third): lower (arch01 1.3 to 1.8, was 1.8 to 2.4) and 0.07 m further left.)"
+   },
+   {
+    "beside": "fallenBlock",
+    "fromM": [-0.5, 0.65],
+    "arch01": [1.2, 1.7],
+    "count": 1,
+    "lengthM": [0.5, 0.7],
+    "fronds": [11, 14],
+    "segments": 10,
+    "apartM": 0.3,
+    "offM": [0.0, 0.06],
+    "note": "Take 27 of the heart (written 6:59 AM MT, Dec 6, 2026, before its bake; why: seen by the builder in the pair of take 26 beside S12, unmarked: S12 has ferns to both sides of the fallen block's near foot, the left one broad and bright before the block's corner; this chamber has one small fern there). One fern more to the left of the block's near foot, made as the fern of take 22 is. A second place to the right of the block's near foot was written with this one; the bake made no fern there (the guard that keeps ferns off the way refused it), and its row was taken out again at 7:38 AM MT, Dec 6, 2026."
    }
   ],
   "fromThing01": [

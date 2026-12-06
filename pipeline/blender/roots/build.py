@@ -1724,6 +1724,8 @@ def build_wall_growth():
                 for i in range(0 if flat and not was else 1, n + 1):
                     tt = i / n; sn = s + seg * tt; onfloor = last and flat; tg = tt if onfloor else 0.0
                     r = r0 * (lerp(G['top01'], 1.0, tt) if j == 0 else lerp(1.0, G['foot01'], min(1.0, sn / total)) * lerp(1.0, G['tip01'], tg))
+                    KNE = G.get('knee')                                                                             # the gate's take 30: where a stout root comes onto the floor it is no thinning hose: it swells into a foot (knee.swell01 of its radius, over knee.overM of its way to either side of the landing) and its first stretch on the floor arches off it as a knuckle (knee.liftM, over knee.arch01 of its run on the floor); no number is drawn for it; shapes without the key are made as before
+                    if KNE: r *= 1 + KNE['swell01'] * math.exp(-((sn - total) / KNE['overM']) ** 2)
                     if G.get('swell'): r *= 1 + G['swell']['amp01'] * noise.noise(Vector((sv + 31.7, sn / G['swell']['scaleM'], 4.4)))   # the gate's take 24: a stout root is no even ribbon: it swells and thins along its way, by its own place in the noise (no number is drawn for it; shapes without the key are made as before)
                     lift = r * G['proud01']
                     a = a0 + drift * min(1.0, sn / total) + noise.noise(Vector((sv, sn / G['windScaleM'], 1.3))) * G['windM'] * min(1.0, sn * 2) + turn * tg * tg; araw = a
@@ -1738,6 +1740,7 @@ def build_wall_growth():
                     elif flat and i == n and not last: out, y = p1[0] + lift * 0.7, p1[1] + lift * 0.7            # round the edge
                     elif flat: out, y = max(p0[0] + lerp(0.0, seg, tt), (corners[j - 1][0] + lift) if j > 0 else -1e9), p0[1] + lift + kink * 0.5
                     else: out, y = p0[0] + lift + kink, max(lerp(p0[1], p1[1], tt), p1[1] + lift)
+                    if KNE and onfloor: y += KNE['liftM'] * math.sin(math.pi * min(1.0, tg / KNE['arch01']))               # take 30: the knuckle
                     if slant and sag: bow = math.sin(math.pi * tt) * sag; out, y = out + (p0[0] + lift - out) * bow, y + (p1[1] + lift - y) * bow   # take 6: bowed (after the choice above, so that a slant without a sag stays as it was: mended in take 8), toward the corner of the face above and the step below, never into either
                     span = ((lerp(rows[i0][0] - rows[i0][4], rows[i1][0] - rows[i1][4], tt), lerp(rows[i0][0] + rows[i0][4], rows[i1][0] + rows[i1][4], tt)) if TT and not onfloor else (lo, hi) if not onfloor else (lof - over, hif + over) if over is not None else (-1e9, 1e9)) if G.get('forks') else None   # the gate's take 19: how far along the front the stone reaches under this point (a limb that forks off keeps within it)
                     if span and TT and G.get('sideBow'): span = (span[0] + sb - (wr if sgn < 0 else 0.0), span[1] + sb + (wr if sgn > 0 else 0.0))   # take 26: the limbs of a root that bows follow its bowed line, not the wall it left
