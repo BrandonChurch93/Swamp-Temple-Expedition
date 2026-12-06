@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:01 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:10 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:10 PM MT, Dec 5: trial 22 (the legs' hair shorter) seen beside S08; the stance's trial measured (the four have not run on this commit)
+
+- Trial 22 (scratch, the bake tree uncommitted: the legs' bristles shorter, `longRadii` 1.0 for 1.5 and `longThick01` 0.22 for 0.36 in the bake's own shares, with trial 21's darker tips): MEASURED 8,874,496 bytes packed (9,787,624 before), 114,019 points, 91,871 triangles, 27,053 hairs; the thinner file 2,692,040 bytes, 7,635 hairs; the lowest point 0.006 m under the floor as before. Seen beside trial 21 and beside S08 from the scratch camera set back, tick 512, film tier, unmarked. STATED: the legs read slimmer and their joints a little more; the gain is small. Not laid yet.
+- The stance's trial 2 with the hang, in scratch, MEASURED: the performer's own whole test 48 green (the four strikes with the spider's eyes in his frame at 30 of 30 ticks each); my whole-take test 23 green, 38,790 ticks, sum `0edfb74108fa483ad68bd18c974003b72762b99fca421436904bad2c6b492efd`: the same sum as the hang alone. So the raised feet's places may not move the take by themselves. That is being measured now, without the hang, on my tip and on the batch's tree with my tip. If the take stands unmoved on both, the stance's trial 2 is a drawing alone and I lay it on this branch, as a commit of its own that one revert takes back; if it moves on either, it stays in scratch for the lead's word.
+- Running in scratch beside it: the rig's test on longer bones (1.3 and 1.35, 1.4 and 1.45, 1.5 and 1.55 at the same span), toward S08's knees that stand well over the body.
 ## 10:01 PM MT, Dec 5: slip 140; trial 21 of the fur's tone seen beside S08 (the four have not run on this commit)
 
 - Slip 140 (about 9:55 PM MT): after a cut of my memory I went on before reading my brief and notes again. Before the reread I committed and pushed entry 101 (text alone, staged before the cut) under a merge of `main` (the kit's text alone), wrote two lines of state, read the last line of `main`'s progress file and began one wait on a scratch still. No code read or changed, no bake, no test, no mail, no picture opened, nothing pushed that moves the performer's take. The reread was then done whole (10:00 PM MT): no note later than n3045.
