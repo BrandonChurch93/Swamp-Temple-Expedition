@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:14 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:21 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:21 PM MT, Dec 6: slip 191 said; the hooks on the bake branch; the bake's two runs differ at an eye's poles (the four have not run on this commit)
+
+- Slip 191 (said here as my rule has it): after a cut of my memory at about 4:15 PM MT I went on before the reread of my brief. Before it I committed and pushed the report of 4:55 PM on the report branch (`fa5037f3`), wrote a line of my state, read my own lay scripts, added the words `jaws.hookNote` to the bake's table, committed and pushed the bake branch (`0a7bb9a7`: the arc in `build.py`, the numbers of trial t43c) and made the bake twice. No push here, no mail, no fetch, no picture opened, nothing laid on this tree, nothing that moves the performer's whole take. The reread was whole at 4:17 PM MT; no note of the lead later than n3045 lies there.
+- The report of 4:55 PM MT is on `agent/creatures-report` at `fa5037f3` (pushed 4:15:21 PM MT), with three unmarked pairs beside S08.
+- The bake branch stands at `0a7bb9a7` (never merged; no four runs there): the fangs as hooks, trial t43c.
+- MEASURED on `0a7bb9a7`, twelve runs of the bake, accessor by accessor, by a script of my scratch: the film file came out as one of two files (seven runs and five) and the thinner as one of four (eight runs, two, one and one); sizes equal each time (9,632,980 and 2,624,928 bytes). The files differ in `_ALONG` alone, at the top and bottom points of the eyes' balls (two points in the film file, two or four in the thinner); places, normals, UVs, coat, tone, weights, bones and triangles are the same in every run. It is the open point the recipe names (the way of the grain where the maker's tangent has no one answer), now seen in the film file too. Nothing is laid from it yet.
+- Next (STATED): `pack.py` on the bake branch gives such a point a way that the file's own steady rows decide, so that two runs write the same bytes; then the hooks as the eighteenth take, laid here only when MEASURED as a drawing alone on both trees, and my four on that head.
 ## 4:14 PM MT, Dec 6: the fangs as hooks, three trials on the bake tree (the four have not run on this commit)
 
 - The worst part of the fore body beside S08 after the seventeenth take, by my own eye: the fangs were straight spikes where S08 has thin black crescents that curl in toward each other.
