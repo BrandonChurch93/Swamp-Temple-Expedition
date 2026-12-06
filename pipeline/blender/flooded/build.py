@@ -253,7 +253,7 @@ def things():
                     nw = [rt_[k] * nr[0] + fw_[k] * nr[2] for k in range(3)]; nw[1] += nr[1]
                     q = held([q0[k] + nw[k] * disp for k in range(3)])
                     run = max(0.0, noise.noise(Vector((q[au] / K['streakM'], q[av] / (K['streakM'] * K['streakLong']), off + 7.0))))
-                    o1 = clamp(o1 - 0.5 * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
+                    o1 = clamp(o1 - EA.get('dark01', 0.5) * hole) * (1.0 - (CR['dark01'] * crk if CR else 0.0))
                     V.append(tuple(q)); UV.append((a_ * ph, q[1])); AT.append((u if front > 0 else 9.0, v, False))
                     M.append((clamp(K['moss01'] * (0.25 + 1.5 * run) + 0.4 * (1.0 - o1)), K['wet01'], o1))
             F = []
