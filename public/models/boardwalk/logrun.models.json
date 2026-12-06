@@ -13,7 +13,7 @@
     "wet-wall-block-stone"
    ],
    "triangles": 228,
-   "bytes": 13524
+   "bytes": 13528
   },
   {
    "part": "logrun.floor-slabs",
@@ -22,8 +22,8 @@
     "leaf-litter",
     "wet-wall-block-stone"
    ],
-   "triangles": 15159,
-   "bytes": 1004364
+   "triangles": 15206,
+   "bytes": 1007388
   },
   {
    "part": "logrun.left-wall",
@@ -31,8 +31,8 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 34661,
-   "bytes": 1451644
+   "triangles": 31766,
+   "bytes": 1342316
   },
   {
    "part": "logrun.right-wall",
@@ -40,8 +40,8 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 33857,
-   "bytes": 1430128
+   "triangles": 31304,
+   "bytes": 1331200
   },
   {
    "part": "logrun.roof-slabs-far",
@@ -58,8 +58,8 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 3308,
-   "bytes": 152076
+   "triangles": 3120,
+   "bytes": 145072
   },
   {
    "part": "logrun.roots-through-hole-in-the-roof",
@@ -77,7 +77,7 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 462,
-   "bytes": 27032
+   "bytes": 27028
   },
   {
    "part": "logrun.wall-pier-right",
@@ -86,7 +86,7 @@
     "ripple-ring-carved-stone"
    ],
    "triangles": 408,
-   "bytes": 23568
+   "bytes": 23572
   },
   {
    "part": "logrun.spiked-log-1",
