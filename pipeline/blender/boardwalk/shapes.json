@@ -328,6 +328,12 @@
   ],
   "postTornM": 0.14,
   "standingTornM": 0.1,
+  "atBreak": {
+   "note": "Take 107 (Dec 6, 2026): the broken timbers at the deck's end lean, as LOOK's do (ours stood plumb, each with the same notched top). Drawn things only: no solid of the layout moves, and each leans about a height at which it stays where the layout has it. standing: the loose plank on end; leanOfHeight is metres aside (the world's x, z) per metre up, about the deck's height; across is the columns across its top; slantM is how much shorter its far edge is snapped off. risenPost: a post of the deck that stands more than 0.2 m over it; outOfHeight leans it out of the deck (times 0.6 to 1.4 by its place), alongOfHeight along the deck (times -1 to 1). snapped: the two snapped posts in the water, each its own lean about the middle of the layout's solid. Without this object the three are made as before take 107.",
+   "standing": {"leanOfHeight": [0.22, -0.06], "across": 7, "slantM": 0.12},
+   "risenPost": {"outOfHeight": 0.16, "alongOfHeight": 0.1},
+   "snapped": {"leanOfHeight": [[-0.2, 0.08], [0.14, -0.1]]}
+  },
   "postSplinters": {
    "splinters": [
     26,

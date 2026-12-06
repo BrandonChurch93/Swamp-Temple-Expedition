@@ -215,7 +215,7 @@ def frame_of(s):
     a = math.radians(s.get('turn_y_deg') or 0)
     return Vector(s['centre']), Vector((math.cos(a), 0, -math.sin(a))), Vector((math.sin(a), 0, math.cos(a)))
 
-def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0):
+def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=(0, 0), ends=(0, 0), up=None, jag=(0, 0), top_skin=None, nu=10, nv=3, whole=False, moss=0.0, slant=(0, 0)):
     """One board: c the middle of its top, ax along it, az across it. Never straight, never square at its ends. whole: it is seen from every side (a post), so
     its sides are wound away from its true middle, the underside too."""
     k = rng.random() * 100
@@ -227,6 +227,9 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         # A broken end: the board is snapped off there, each fibre at its own length.
         if u == 0 and jag[0]: x += jag[0] * (0.25 + 1.5 * abs(nz(k + 21, v * 3.3, 0)))
         if u == 1 and jag[1]: x -= jag[1] * (0.25 + 1.5 * abs(nz(k + 27, v * 3.3, 0)))
+        # slant (take 107): an end snapped off aslant: shorter across the board, by this much at its far edge.
+        if u == 0 and slant[0]: x += slant[0] * v
+        if u == 1 and slant[1]: x -= slant[1] * v
         y = -sag * (1 - (2 * u - 1) ** 2) + tilt[0] * x + tilt[1] * z
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
@@ -312,7 +315,13 @@ def deck(s, part, rng, break_at=None):
             y0, y1 = BED_Y - 0.3, DECK_Y + rise
             lean = Vector((rng.uniform(-0.03, 0.03), 0, rng.uniform(-0.03, 0.03)))
             n = 14
-            pts = [Vector((foot.x, y0 + (y1 - y0) * i / n, foot.z)) + lean * ((y0 + (y1 - y0) * i / n) - y0) + Vector((0.012 * nz(foot.x, i * 0.4, foot.z), 0, 0.012 * nz(foot.z, i * 0.4, foot.x))) for i in range(n + 1)]
+            # Take 107 (deck.atBreak.risenPost): a post that stands over the deck leans out of it, about the deck's height (LOOK: the broken timbers at the
+            # deck's end lean); by noise of its place, so that no draw of the deck's stream changes. Without the key no post changes.
+            Rp = (D.get('atBreak') or {}).get('risenPost'); out = Vector((0, 0, 0))
+            if Rp and rise > 0.2:
+                out = ax * (sx * Rp['outOfHeight'] * (0.6 + 0.8 * abs(nz(foot.x * 7, 3, foot.z * 7)))) + az * (Rp['alongOfHeight'] * nz(foot.z * 7, 5, foot.x * 7))
+                print('RISEN POST', part, {'at': [round(foot.x, 3), round(foot.z, 3)], 'riseM': round(rise, 3), 'leanDeg': round(math.degrees(math.atan(out.length)), 2)})
+            pts = [Vector((foot.x, y0 + (y1 - y0) * i / n, foot.z)) + lean * ((y0 + (y1 - y0) * i / n) - y0) + out * ((y0 + (y1 - y0) * i / n) - DECK_Y) + Vector((0.012 * nz(foot.x, i * 0.4, foot.z), 0, 0.012 * nz(foot.z, i * 0.4, foot.x))) for i in range(n + 1)]
             tube(sh, pts, [r0 * (1.08 - 0.12 * i / n) * (1 + 0.05 * nz(foot.x * 3, i * 0.7, 2)) for i in range(n + 1)], segs=10, tile=0.5, broken_end=D['postTornM'] if rise > 0.2 else 0.008, grain_along=True, end_sh=ends_of(sh))
             if rise > 0.2: splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r0 * 0.96, f"{s['name']}:post:{zq:.3f}:{sx}", of=D['postSplinters'])
 
@@ -1330,13 +1339,27 @@ def branch(s, part, rng):
 
 def standing_plank(s, part, rng):
     sh = planks(part); c, ax, az = frame_of(s); w, hgt, th = s['size']
+    # Take 107 (deck.atBreak.standing): it leans as LOOK's broken timber at the deck's end does, about the deck's height, so that it stands where the
+    # layout has it there; its top is snapped off aslant, over more columns. Without the key it is made as before.
+    St = (SH['deck'].get('atBreak') or {}).get('standing')
+    if St:
+        lx, lz = St['leanOfHeight']; lean = Vector((lx, 1, lz)).normalized(); across = (ax - lean * ax.dot(lean)).normalized(); thick = lean.cross(across).normalized()
+        mid = c + Vector((lx, 0, lz)) * (c.y - DECK_Y)
+        plank(sh, mid + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=St['across'], slant=(0, St['slantM']))
+        print('STANDING', part, {'leanDeg': round(math.degrees(math.atan(math.hypot(lx, lz))), 2), 'topAsideM': [round(lx * (c.y + hgt / 2 - DECK_Y), 3), round(lz * (c.y + hgt / 2 - DECK_Y), 3)], 'slantM': St['slantM']})
+        return
     lean = Vector((0.07, 1, -0.05)).normalized(); across = ax; thick = lean.cross(across).normalized()
     plank(sh, c + thick * (th / 2), lean, across, hgt, w, th, rng, ragged=0.03, ends=(0, -0.02), up=thick, jag=(0, SH['deck']['standingTornM']), nv=5)
 
 def snapped_post(s, part, rng):
     sh = planks(part); c = Vector(s['centre']); r = s['size'][0] / 2; hgt = s['size'][1]; n = 12
-    for off in (Vector((0, 0, 0)), Vector((1.35, 0, 0.05))):
-        pts = [c + off + Vector((0.02 * nz(i * 0.4, off.x, 0), -hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n, 0.03 * i / n)) for i in range(n + 1)]
+    # Take 107 (deck.atBreak.snapped): each of the two leans its own way, about the middle of the layout's solid, so that it stays where the layout has
+    # it (LOOK: the broken posts in the water before the deck's end lean). Without the key they stand as before.
+    Sn = (SH['deck'].get('atBreak') or {}).get('snapped')
+    for j, off in enumerate((Vector((0, 0, 0)), Vector((1.35, 0, 0.05)))):
+        lx, lz = Sn['leanOfHeight'][j] if Sn else (0, 0)
+        if Sn: print('SNAPPED POST', part, j, {'leanDeg': round(math.degrees(math.atan(math.hypot(lx, lz))), 2), 'topAsideM': [round(lx * (hgt / 2 + (0.25 if off.x else 0)), 3), round(lz * (hgt / 2 + (0.25 if off.x else 0)), 3)]})
+        pts = [c + off + Vector((0.02 * nz(i * 0.4, off.x, 0), -hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n, 0.03 * i / n)) + Vector((lx, 0, lz)) * (-hgt / 2 - 0.3 + (hgt + 0.3 + (0.25 if off.x else 0)) * i / n) for i in range(n + 1)]
         tube(sh, pts, [r * (1.1 - 0.1 * i / n) for i in range(n + 1)], segs=10, tile=0.5, broken_end=SH['deck']['postTornM'], grain_along=True, end_sh=ends_of(sh))
         splinters(ends_of(sh) or sh, pts[-1], (pts[-1] - pts[-2]).normalized(), r, f"{s['name']}:top:{off.x}", of=SH['deck']['postSplinters'])
 
