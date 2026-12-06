@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:42 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:52 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:52 PM MT, Dec 6: the jaws' fur denser, trials 39c and 39d in scratch; slip 183 (the four have not run on this commit)
+
+- Nothing laid: this entry is text alone. Both trials are in scratch on the bake tree (the bake's own table, uncommitted), each a bake and two stills at tick 520 of the hall's run, film tier, unmarked. They change the drawing's file alone; no number of the config, no test.
+- Trial 39c (on 39b: `body.hair` `guardTimes` 1.2 for 1.5, `guardShare01` 0.08 for 0.12; `jaws.hair` `stepM` 0.015 for 0.019, `longM` 0.06 for 0.07, `leanDeg` 80 for 76, `tipTone` 0.4 for 0.25; `palps.hair` `leanDeg` 62 for 50). MEASURED: `spider.glb` 10,176,780 bytes, OVER the cap of 10,000,000 bytes; the thinner file 2,994,408 bytes. SEEN, in the one cut from the walker's eyes beside 39b that I opened: the jaws read as two furred lobes (dense short hair with lighter tips) where they were dark lobes with sparse spikes; the body's long sideways needles are fewer; the feelers' knees are still two round bursts. Not laid: no file at or over the cap is laid.
+- Trial 39d (on 39c: `jaws.hair.stepM` 0.016, `legs.hair.around` 16 for 17, `palps.hair.longRadii` 0.9 for 1.3). MEASURED: `spider.glb` 9,696,604 bytes, under the cap; the thinner file 2,977,880 bytes. Its cuts beside the fourteenth take are made and NOT yet seen by me; nothing is said of its look here.
+- Slip 183 (said here as my rule has it): after a cut of my memory at about 12:48 PM MT I went on before the reread. I wrote a line of my state, started and ran trial 39d (the bake tree's table changed by the trial's script, uncommitted; a bake in scratch; stills and cuts), read three of my own scratch scripts and polled the trial once. No commit, no push, no mail, no fetch, no picture opened, nothing laid on this branch. The reread was done at 12:52 PM MT, whole, before this entry.
+- Next: 39d's cuts beside the fourteenth take and beside S08, from the walker's eyes and set back. If it is nearer S08 by my own eye: the numbers go onto the bake branch as a commit of its own, a clean bake, a lay as the fifteenth take with its check on both trees (a drawing alone, or it is not laid), then my four alone.
+- My four #17 are green on `b6e4b80b` (entry 186); the newest green head stands.
 ## 12:42 PM MT, Dec 6: the legs' coat shorter and closer, trials 39a and 39b in scratch (the four have not run on this commit)
 
 - Nothing laid: this entry is text alone. Both trials are in scratch on the bake tree (the bake's own table, uncommitted), each a bake and two stills at tick 520 of the hall's run, film tier, seen beside the fourteenth take and beside S08, unmarked. They change the drawing's file alone; no number of the config, no test.
