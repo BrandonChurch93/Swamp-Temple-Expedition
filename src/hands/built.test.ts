@@ -563,7 +563,13 @@ describe('the built things the hands hold', () => {
           expect(box.max[axis] - box.min[axis]).toBeGreaterThan(size[axis] * (axis === 1 ? 0.75 : 0.5));
         }
         expect(box.min[1]).toBeLessThan(-size[1] / 2 + size[1] / 50);
-        expect([...tools.record[tool.id].boxM].sort()).toEqual([0, 1, 2].map((axis) => Math.round((box.max[axis] - box.min[axis]) * 1e4) / 1e4).sort());
+        // The bake's record names the figure's box to a tenth of a millimetre, the table of things its two corners to a
+        // thousandth: the two agree within half a step of the record's. (They were held equal after rounding; a side that
+        // ends on a half step, 0.22095 m, then rounds one way in the record and the other way here.)
+        const named = [...tools.record[tool.id].boxM].sort((a, b) => a - b);
+        const measured = [0, 1, 2].map((axis) => box.max[axis] - box.min[axis]).sort((a, b) => a - b);
+        expect(named.length).toBe(measured.length);
+        for (const side of [0, 1, 2]) expect(Math.abs(named[side] - measured[side]), `${tool.id}: side ${side} of its box, ${named[side]} named, ${measured[side]} measured`).toBeLessThanOrEqual(1e-4 / 2 + 2e-6);
         // A crouched figure, not a block: rings on the two sides of its head, its limbs, and a middle wider than its crown.
         expect(figure.ears).toBe(2);
         expect(figure.limbs).toBeGreaterThan(3);
