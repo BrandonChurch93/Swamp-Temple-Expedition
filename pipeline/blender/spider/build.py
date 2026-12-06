@@ -150,7 +150,7 @@ def body_hairs(sh):
             foot = at - out * H['sunkM']
             long_m = H['longM'] * (1 - H['differ01'] * chance(97, i, j, 1))
             if chance(97, i, j, 4) < H.get('guardShare01', 0): long_m *= H['guardTimes']  # a guard hair, as on the legs
-            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(97, i, j, 2)))
+            lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(97, i, j, 2)))
             uv = (UVS['bodyU01'] * ((a / TWO_PI) % 1), (z - Z_FROM) / (Z_TO - Z_FROM))
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = True
@@ -202,7 +202,7 @@ def jaw_hairs(sh, middle, half, row, bind, seed):
             foot = middle + off - out * H['sunkM']
             long_m = H['longM'] * (1 - H['differ01'] * chance(seed, i, j, 1))
             if chance(seed, i, j, 3) < H.get('guardShare01', 0): long_m *= H['guardTimes']
-            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(seed, i, j, 2)))
+            lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(seed, i, j, 2)))
             uv = strip_uv(row, (b / TWO_PI) % 1, i / n)
             base = [sh.point(foot + across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot - across_it * (H['wideM'] / 2) - along * (H['wideM'] / 2), uv), sh.point(foot + along * (H['wideM'] / 2), uv)]
             sh.tip = True
@@ -260,7 +260,7 @@ def hairs(sh, rows, row, across):
             across_it = along.cross(out)
             foot = p + out * (radius * (1 - H['sunk01']))
             long_m = (H['longRadii'] * radius + H['longThick01'] * thick) * (1 - H['differ01'] * chance(row, i, j, 1))
-            lean = math.radians(H['leanDeg'] * (1 - H['differ01'] * chance(row, i, j, 2)))
+            lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
             # A guard hair: one in so many stands longer than the rest, where its tip then still stands over the floor.
             if chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m * H['guardTimes']).y > GROUND: long_m *= H['guardTimes']
             wide = H['wideRadii'] * radius
