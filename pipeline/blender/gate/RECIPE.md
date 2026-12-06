@@ -159,3 +159,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The gate's great root, take 22, and the ferns on the tiers, take 3 (Dec 5, 2026, 10:52 PM MT)
 
 - the great root down the right jamb parts at its foot into seven to nine thinner roots that fan to the side away from the door over the paving; the ferns on the tiers are longer and fuller (0.42 to 0.75 m, 9 to 13 fronds) On `agent/scenes-far-bake` at `deb91a4c`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The gate's wall growth, take 23 (Dec 5, 2026, 11:40 PM MT)
+
+- The great root's foot parts into fewer, thicker roots that sweep to their side in curves (5 to 7 ends, each 0.8 of the root's own thickness where it parts, a power of 1.8 on its way to the side, its own winding), where take 22's foot was a fan of thin, nearly straight rays; and two heavy roots come down the left jamb beside the door, with ends that part away from the door (S05: a heavy mass of roots stands left of the door). On `agent/scenes-far-bake` at `143f7cf2`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 11:40 PM MT)
+
+- Two more stout roots over the temple top, which feed the two heavy roots down the left jamb (the wall growth's take 23). On `agent/scenes-far-bake` at `143f7cf2`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.

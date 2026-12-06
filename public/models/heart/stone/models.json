@@ -31,9 +31,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2160,
-   "bytes": 124640,
-   "sha256": "0107c5e1839325e95467a6f21c2b1722b2883ffb6ef3d1a668d4814fbc12b7a4"
+   "triangles": 2048,
+   "bytes": 121056,
+   "sha256": "604737b1e656e6e8a6fae7d1ed8cadd3b17bc31fcf83f83d32702d3a2e4d2081"
   },
   {
    "part": "heart.chamber-wall-run-10",
@@ -41,9 +41,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 22721,
-   "bytes": 952788,
-   "sha256": "4b43e036561bf510fd8dba04dddfd52ee50104b9a99a39ed914f4860d843209d"
+   "triangles": 21885,
+   "bytes": 917420,
+   "sha256": "6b866ec76dd6845e78b1818c9ba88be11d5fe57aa952c80e80fcb9632c35b7ff"
   },
   {
    "part": "heart.chamber-wall-run-11",
@@ -51,9 +51,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 22118,
-   "bytes": 930408,
-   "sha256": "fec4fede264e980da2b0b47cb6e23b47857ea9c1a2e60fff95191ed31af5f25d"
+   "triangles": 21200,
+   "bytes": 887156,
+   "sha256": "c2ca9a029aa9fbc934a45a9d530c727e0f1764870e5b1472a366ca6225ce3680"
   },
   {
    "part": "heart.chamber-wall-run-12",
@@ -61,9 +61,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2373,
-   "bytes": 137964,
-   "sha256": "b11bca512a42c4305987a227cf5bf3661df60f830a7edae6d1b821ecaf4f5975"
+   "triangles": 2445,
+   "bytes": 146460,
+   "sha256": "c5405843b644fc382e3cc689781fcd1316dbb26054a45a7c7ad221611e95637d"
   },
   {
    "part": "heart.chamber-wall-run-13",
@@ -71,9 +71,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2224,
-   "bytes": 127772,
-   "sha256": "634f758115323bea5f9672d4a36c717ae1e385beba569bddf191c915f3a02e06"
+   "triangles": 2072,
+   "bytes": 121484,
+   "sha256": "8c6b05b85b5d7b4477b194f826d3e180e8fc048a17d9b431bc6035b938447130"
   },
   {
    "part": "heart.chamber-wall-run-14",
@@ -81,9 +81,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2228,
-   "bytes": 128244,
-   "sha256": "2102180ec804f1dc15cb9439e9f9f566d0ec0f59b34774a190f01ff54201c4a2"
+   "triangles": 2010,
+   "bytes": 117976,
+   "sha256": "089f60137021f68ee03482b54f901ffe30e106e1aaa86c0cb332259550a6ce97"
   },
   {
    "part": "heart.chamber-wall-run-15",
@@ -91,9 +91,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2267,
-   "bytes": 131336,
-   "sha256": "d50f1eff3c5f2d0dc13a9499023b4f312dd9abe54aeec13969d07dc244df3af9"
+   "triangles": 2339,
+   "bytes": 139836,
+   "sha256": "af187506808fa6667725f32485489059f5022181e9b399dbb46a1aa07ce1b451"
   },
   {
    "part": "heart.chamber-wall-run-2",
@@ -101,9 +101,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2259,
-   "bytes": 131676,
-   "sha256": "ecd6d08afe4453d63eb8b4a7b652380522b854eff75bbb43f7df99e1ed52647e"
+   "triangles": 2211,
+   "bytes": 132844,
+   "sha256": "b4213ffa48dcb0ebd4eb95352f301862be7404d7a1b2563900e47bd5d6a5e8db"
   },
   {
    "part": "heart.chamber-wall-run-3",
@@ -111,9 +111,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2063,
-   "bytes": 119860,
-   "sha256": "4b34a868466a931d0af83c6a82361cad71e5175d75cd09346a4891a41fa285d0"
+   "triangles": 1779,
+   "bytes": 105612,
+   "sha256": "ae5b8a8717a42d1d598e1c1f8d7f957f25b8e7f286a10c5bddfa9d5a9a8fc6ee"
   },
   {
    "part": "heart.chamber-wall-run-4",
@@ -121,9 +121,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 2198,
-   "bytes": 126828,
-   "sha256": "f304b77425edab49367414e591019bf56438a2d76b57a38fedb5c1176d621f39"
+   "triangles": 2282,
+   "bytes": 136740,
+   "sha256": "e897b33282a0396df56be3585cddce71a0de8f63296916895185133e9727ba95"
   },
   {
    "part": "heart.chamber-wall-run-5",
@@ -131,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 23063,
-   "bytes": 974436,
-   "sha256": "49bfe5fd198a01d620d48fad20bffafdf2648f3067c678c55f328a949fd94241"
+   "triangles": 22671,
+   "bytes": 957188,
+   "sha256": "f5fb7bd3b2e1bbba4617c0c84cdaf4c074d8cf0fda9dd70cdd07fc60cdf5f58d"
   },
   {
    "part": "heart.chamber-wall-run-6",
@@ -141,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 21591,
-   "bytes": 894540,
-   "sha256": "e2009bbe5e12af15f72c937330cb308fe1cddc830678bb6e1a799e222f7c6a0d"
+   "triangles": 19819,
+   "bytes": 820740,
+   "sha256": "60c4c4f53380b3033989d744a054cc656667134494b5e94b231fd3fd739c665a"
   },
   {
    "part": "heart.chamber-wall-run-7",
@@ -151,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 22903,
-   "bytes": 963896,
-   "sha256": "eecf442ab3c4eb1f5651c0b895169f0940883646830d3ab608605d0b54bf348a"
+   "triangles": 22939,
+   "bytes": 968144,
+   "sha256": "b59db088a3881a715b1929257b2d4be49afbbd179239fc5b19f3097d9410404a"
   },
   {
    "part": "heart.chamber-wall-run-8",
@@ -161,9 +161,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 22722,
-   "bytes": 949148,
-   "sha256": "1b37331a07dc71ae8f13aaa9da8d02731540d1545143cfa8550303b75ba21a13"
+   "triangles": 21902,
+   "bytes": 910404,
+   "sha256": "396449e02628b2ebb2cfdde7b835e22590dbb45ea04c96d7d889ce92c4f48d6d"
   },
   {
    "part": "heart.chamber-wall-run-9",
@@ -171,9 +171,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 23106,
-   "bytes": 968196,
-   "sha256": "c1f9544b00cce422d38d7acd4c5a65c294265345eb87762dcc740383ae6a3980"
+   "triangles": 22798,
+   "bytes": 954812,
+   "sha256": "637d2940112a75d3d0f29ff1d6e5af33caf36e2358765b6c07ab2a1750e3f9a4"
   },
   {
    "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
@@ -252,9 +252,9 @@
     "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 34458,
-   "bytes": 1586364,
-   "sha256": "18b412768e6532c13e572a7f559ae2f7cb557e5076f3f9a74274c2ae7c0dda73"
+   "triangles": 33498,
+   "bytes": 1544760,
+   "sha256": "e1cd0b722703fe1163a563180f5f30f690f52ca4dbbc3f08d8f2757726d94424"
   },
   {
    "part": "heart.orchids-at-the-foot-of-the-tree",
@@ -1317,7 +1317,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 405380,
+ "triangles": 398824,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1405,13 +1405,13 @@
    ],
    "min": [
     -5.4187,
-    -0.9972,
+    -0.9983,
     -51.9543
    ],
    "max": [
     5.2506,
-    2.3375,
-    -43.7161
+    2.3267,
+    -43.7094
    ]
   },
   {
@@ -1439,6 +1439,7 @@
   "blocks": 571,
   "leftOpen": [],
   "paving": 185,
+  "ruinGone": 21,
   "litter": {
    "pieces": 5392,
    "leavesAtTheFeet": 0,
