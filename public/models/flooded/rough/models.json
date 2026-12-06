@@ -42,7 +42,7 @@
    ],
    "triangles": 476,
    "bytes": 23868,
-   "sha256": "6ec32f4ddd981db7332373376c1f3065faea3ab7fbed961f4b9b0d5f9e73f10a"
+   "sha256": "077c09ed4113ad0da2c269ae4de3c4e4c42b350707fede6b29374efe1114a2c3"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 452,
-   "bytes": 24744,
-   "sha256": "ed5ab2f01c8fcf5dc848055c9e1d9737be4bde91f92d4ead1b0cc1fff7da7446"
+   "triangles": 492,
+   "bytes": 25288,
+   "sha256": "3628a7170380cd8cf89873eb6a89296a972ed4342c1b9924890407ae026c3106"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -172,7 +172,7 @@
    ],
    "triangles": 732,
    "bytes": 46020,
-   "sha256": "4334c0c4c2d490b0daa0169b9663ae8feb5d9afc3b1e340418f0b585253325a6"
+   "sha256": "b08e74d1c30aab5dd94131fda03ca09bd46060797c8f7430455eef2f565ef02e"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -183,7 +183,7 @@
    ],
    "triangles": 2652,
    "bytes": 159172,
-   "sha256": "c6e1bb21cc32ffae01af5670b66e3d97fe1a443c71b2226669ff8d96f09d2b01"
+   "sha256": "7ff0ae874712ce16c7782b36353cdbaeeb2a5919d9761c7c9857c25c50db14d0"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -194,7 +194,7 @@
    ],
    "triangles": 5016,
    "bytes": 299088,
-   "sha256": "28871cfa0f20654632c32f38a412af5eb51605643e9b706475b9528e125d4fc6"
+   "sha256": "c3ea1d16d98c6491d33bdb916d1b8360a4ea7d88835a0cddd36a0ed578a4bc1f"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -215,7 +215,7 @@
    ],
    "triangles": 5484,
    "bytes": 348780,
-   "sha256": "93a9e2867579b751c1d444dee0b592b175a633557f2842b4fe96d83e2d4fe872"
+   "sha256": "e359a9da95c15c661b86f990a63076af5e3bb6f19622bec7aa0f4034f4e00c89"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 40394,
+ "triangles": 40434,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -589,7 +589,7 @@
       20,
       17
      ],
-     "faces": 194
+     "faces": 214
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",

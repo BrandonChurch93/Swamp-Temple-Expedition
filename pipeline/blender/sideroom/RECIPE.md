@@ -28,15 +28,15 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage step up 6 | `side-passage-step-up-6.glb` | 716 |
 | Side passage floor, wet end | `side-passage-floor-wet-end.glb` | 428 |
 | Side passage landing | `side-passage-landing.glb` | 1,534 |
-| Side passage wall, north | `side-passage-wall-north.glb` | 15,149 |
-| Side passage wall, south | `side-passage-wall-south.glb` | 15,059 |
+| Side passage wall, north | `side-passage-wall-north.glb` | 23,765 |
+| Side passage wall, south | `side-passage-wall-south.glb` | 24,649 |
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
 | Cell back wall | `cell-back-wall.glb` | 6,707 |
 | Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 6,869 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 4,790 |
-| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 5,340 |
-| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 19,468 |
+| Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,602 |
+| Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 40,320 |
 | Cell roof, main | `cell-roof-main.glb` | 1,668 |
 | Cell roof, edge | `cell-roof-edge.glb` | 476 |
 | Raised slab | `raised-slab.glb` | 1,532 |
@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 29's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 30's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -406,3 +406,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - By eye in grey working looks in the modelling program beside S11, unmarked: the back wall reads as flat blocks with thin joints; the passage's wall as flat hewn blocks with small nicks along their edges. Whether the page shows it so is the still's to say. The skeleton, the dressing and the floors are not changed.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 128,290 triangles and 6,260,600 bytes, the smaller set 31,247 triangles and 1,955,492 bytes.
+
+## Take 30 (Dec 6, 2026, 3:19 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ff4aa4fa`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 1 and 2 of the page's still of take 29 beside S11 (`the passage's walls beside the eye are large smooth slabs with wide black joints and pale strips along their edges, no hewn skin to be read on them`; `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs`).
+- The passage's two walls and the jambs (`stone.faces`, their rows' `of`): S11's eye stands 0.477 m from the north wall (MEASURED from the layout), where a joint of 0.009 m between two worn edges of 0.008 m draws as a black band a thumb wide; joints and worn edges are now 0.002 to 0.005 m (`jointM`, `edgeM`). The hewn skin of the stones near the eye is deeper and its cells are finer than its own grain (`near`: `hewnM` 0.009 to 0.016, `hewnScaleM` 0.09 to 0.11, `pitM` 0.013 to 0.02, `pitScaleM` 0.07 to 0.08, `cell01` 0.22 to 0.15). No stone leaves its box; no draw of a stone's numbers is added or dropped, so the joints stand where they stood. The skin is cut into the seen faces alone now (the stone script's `block`): until this take it was cut into the joint faces too, which opened every joint by the skin's depth on either side and left a stone's rim standing as a thin lip. The landing's and the cell floor's stones near the eye carry the same skin under the same rule, so their files change too.
+- The skeleton (`things.skeleton`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). Its joints stay where they were; nothing comes nearer to the walker's way.
+- Seen in a grey working look in the modelling program before the hand-in: the walls beside the eye read as rough hewn stone; the jacket is narrower. What the page makes of it is in the still's own line.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 7 files new, 18 the same bytes (MEASURED). 25 files. The full set 172,610 triangles and 7,950,420 bytes, the smaller set 33,535 triangles and 2,055,180 bytes.

@@ -45,7 +45,7 @@
    ],
    "triangles": 1154,
    "bytes": 71448,
-   "sha256": "075198500df52ef3acdc88049609314768700fb6c891e18fe0236512fec9d066"
+   "sha256": "2349312a8caab306b2fbd260cc3e461c19321db8aef8968c3d4f5b8fcab643f8"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 622,
-   "bytes": 35868,
-   "sha256": "87d914c67637a3587786dbf29c40623d609a97cde83ad62f1ceac1ff3f3019c5"
+   "triangles": 870,
+   "bytes": 46540,
+   "sha256": "4317103d233f3fab87725c352a56945ebbc1d7345b175a6928b5cf94c9ee55f7"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1304,
-   "bytes": 64988,
-   "sha256": "2b686d2faf946fbdd4e09bc83fd7426e44bcc7293c52435d941861c0ba74127c"
+   "triangles": 2024,
+   "bytes": 94280,
+   "sha256": "25a580433801bd8211b18f39216ec97b1eb3fa14bd1f137f2cf2c320dd013ebb"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -160,7 +160,7 @@
    ],
    "triangles": 178,
    "bytes": 12196,
-   "sha256": "1f7a34ebabe606e21844fb4d67befce5f9260eedb056d31b0d57131b979338ef"
+   "sha256": "dcb7a2de070ffe77e8e8d255b6b659d927d77c7296ad1f57f65a40060af64e3b"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -238,9 +238,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4973,
-   "bytes": 273860,
-   "sha256": "67a689a214848913c8ed17b4e063fac3281c9775b8ffe2f29588aec78a1d7c97"
+   "triangles": 5683,
+   "bytes": 306264,
+   "sha256": "d6575d31bee8cda77825ca6cb891c1f2a601d2fa812003e451165f2596e898c2"
   },
   {
    "part": "sideroom.side-passage-wall-south",
@@ -248,9 +248,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 4351,
-   "bytes": 236288,
-   "sha256": "13e2e9757d2f1f8628d7d2deffe4a32ba226efe5ea687516b07579de43bc872f"
+   "triangles": 4961,
+   "bytes": 263832,
+   "sha256": "9ce7c970af52f69aadf3528eca3df25c52ef1874dc3f32bd36a4f1734e1e96b1"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -261,13 +261,13 @@
     "spider-web"
    ],
    "triangles": 4960,
-   "bytes": 304704,
-   "sha256": "10ae198ddeaacb2c2019cd51f10736f4c16ad949276bd09bd6c4b73e5e59831c"
+   "bytes": 304480,
+   "sha256": "62b2b8fa2bc6c2cd007305d7b133166421553623ba4fa983ec0dd328a1cb9d31"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 31247,
+ "triangles": 33535,
  "dressing": [],
  "stone": {
   "solids": 19,
