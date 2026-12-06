@@ -968,7 +968,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/core` | Note n3043: packing into the build; preset `roots.rears`; three views rows | `94159423` in the second laying; `agent/core-pack` `0f86de48`; trial `738ac462` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | 6:55 PM MT, Dec 5 | `agent/walk` | Note n3043: skull's sockets and teeth, open rib cage, toppled head's face, right wall's heads | `54294623` for batch 48; `7c6461d0` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/tools` | Note n3043: batch 48 on `e21f2bac`; hook's value in a commit of its own | batch 48 `061b06d5` green 5:02 PM MT (STATED); batch 49 laid; `e21f2bac` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | 6:55 PM MT, Dec 5 | `agent/tools` | Batch 50 on batch 49 | batch 49 `54318f81` green 5:57 PM MT, holds batch 48 (STATED) |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound: row 1's 60 takes are bought | stopped: no call, none open; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-near` | Note n3043: sunken plank's measure; dressing row; vines thinned off the two great heads | `4ad73258` in the second laying; `6edd825c`, `4b9118ad` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | 6:55 PM MT, Dec 5 | `agent/scenes-far` | Note n3043: gate roots' shapes; S12's fallen block; torrents beside S13 | `49a19985`, `a0b015c7` in the second laying; `6b7b8b2b` for batch 48; tip `dcea2e10`; bake `ed923a64` |
@@ -2408,6 +2408,7 @@ none
 - Dec 5, 2026, 5:20 PM MT: compaction, the three-hundred-and-twenty-sixth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the line before this, note sent to builders, commits pushed, stills attached; side UNKNOWN.
 - Dec 5, 2026, 5:20 PM MT: `scenes_near_builder`, 5:11 PM MT, limit mail: head `d172cda2` green but one red, green alone; head now `47c9e8ba`; three asks owed (STATED).
 - Dec 5, 2026, 6:07 PM MT: compaction, the three-hundred-and-twenty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: two look-up cells (a mail copied, a fetch), a context block; side UNKNOWN.
+- Dec 5, 2026, 6:08 PM MT: `tools_builder`, 5:57 PM MT: batch 49 green, merge `54318f81`, holds batch 48; kept take 39,238 ticks; hook value 0.15; batch 50 laid (STATED).
 
 ## From planning (Dec 1, 2026)
 
