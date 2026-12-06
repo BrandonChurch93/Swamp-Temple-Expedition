@@ -1,6 +1,6 @@
 # perform_builder: report
 
-Time: 2:46 AM MT, Dec 6, 2026 (from the clock). The report of the limit of 2:55 AM MT (note n3045, point 1). MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
+Time: 2:56 AM MT, Dec 6, 2026 (from the clock). The report of the limit of 2:55 AM MT (note n3045, point 1). MEASURED where a number stands; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
@@ -11,7 +11,7 @@ Time: 2:46 AM MT, Dec 6, 2026 (from the clock). The report of the limit of 2:55 
 
 - `8496366a` (the flooded hall's look from the stair; the last report's head), the four on the tools' batch 57 (`4907b849` then), with this head's `src/perform` and its lines of `performer.build`, in a scratch tree that is never pushed, alone on the machine, 12:30:06 to 1:04:58 AM MT: `npm ci` exit 0; tsc clean; build exit 0; vitest (without `tests/hands/reading.test.mjs`, as ordered; two workers): **232 of 232 files passed; 2,520 tests passed, 1 expected fail, 2 skipped; exit 0**; determinism exit 0; `npm run perform` exit 0 (40,026 ticks, take `c9db3099`, inputs `bca148a8`). GREEN by those lines. The log is kept aside (`out/work/perform/gates/batch8-8496366a.kept.log`, not in git).
 - `d823ead0` (the head's `src/perform`), my own tree: `npx tsc --noEmit` clean; `npx vitest run src/perform`, alone, 2:02:57 to 2:11:17 AM MT: **2 of 2 files, 115 passed**. GREEN by that line. (The run before it, 1:49 to 2:02 AM MT, was RED: 1 failed of 115, by a slip of my new test itself, see the slips; mended, run again.)
-- `d823ead0`, the four on the tools' batch 58 (`72f24da3`, the newest), alone, started 2:12:00 AM MT: running, not ended at 2:46 AM MT: `npm ci` exit 0, tsc clean, build exit 0; the take there before the tests: `97d2b607`; vitest since 2:13:02 AM MT. **One failed line stands in its log already, not of my folder: `tests/core/page.test.mjs` (69 tests, 1 failed, 1,591,878 ms): "is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start", 728,018 ms.** A test of the core's in the browser, of the kind named under the open points on batches 50 and 52; I change no test of another folder (n2850, n2630). Why it failed is UNKNOWN until the run has ended and its lines are read; so this four will not end green by its lines. No file of `src/perform` has a failed line so far (MEASURED by reading the log). (A first copy of this report, pushed 2:46 AM MT, said "no failed line in its log so far": wrong, written before the log was read; set right here.)
+- `d823ead0`, the four on the tools' batch 58 (`72f24da3`, the newest), alone, started 2:12:00 AM MT: ended 2:48 AM MT: **NO GREEN, and by the lead's note n2770 no red either** (a run ended by the machine). `npm ci` exit 0, tsc clean, build exit 0; vitest exit 1: 1 file failed, 230 passed, of 232; tests 1 failed, 2,426 passed, 1 expected fail, 2 skipped, of 2,531; determinism exit 0; `npm run perform` exit 0 (40,026 ticks, take `97d2b607`). The lines: (1) `tests/core/page.test.mjs`, "is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start": "Test timed out in 728000ms" (in the green run on batch 57 it took 1,193 ms; the core's test in the browser, not my folder, not changed: n2850, n2630). (2) "Worker exited unexpectedly": **the file that never reported is my own `src/perform/whole.test.ts`**: no line of it stands in the log, its 101 tests did not run. Why the worker ended is UNKNOWN: no line of a memory kill by the kernel in that half hour (its last is of 9:01 PM MT, Dec 5), no line of the heap; free disk 4,264 MB at the end. To tell the machine from my own work I ran that file alone on the same scratch tree (batch 58 with `d823ead0`), 2:51:03 to 2:56:25 AM MT: **1 of 1 file, 101 passed, exit 0**; its worker's most memory 751 MB (MEASURED). So the file is sound there, alone. The four runs again on batch 58 with `d823ead0`, alone, since 02:56:57 AM MT; its end goes into `src/perform/REPORT.md` and the next report. (The first copy of this report, pushed 2:46 AM MT, said "no failed line in its log so far", and the second said the failed line was not of my folder and no more: both written before the log was read whole; set right here.)
 
 ## The take (its count of ticks and the first tick that moves)
 
@@ -77,4 +77,4 @@ FOR THE BATCH: none
 
 ## Disk
 
-- Free 4229 MB.
+- Free 6355 MB.
