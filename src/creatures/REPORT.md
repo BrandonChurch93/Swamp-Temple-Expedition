@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:01 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:12 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:12 PM MT, Dec 6: the fore body beside S08, trials on the bake tree alone (the four have not run on this commit)
+
+- SEEN beside S08, unmarked, the body cut from the scratch camera set back (STATED): S08's jaws stand as one velvet dome with a parting, set high between the raised legs, mid brown, short hair combed down; mine were small and near black and were lost in the mass, and each feeler beside them read as a round burst of hair. Under them S08 has the large round hind body; mine shows a shallow lens there (the hang of the hind body moves the take and waits for the lead's word).
+- Trials on the bake tree alone (nothing laid on this branch yet; scratch stills at tick 520, film tier, each beside the take before it, unmarked):
+  - t42a: the jaws' tone 0.13 for 0.07, their hair shorter, closer and paler at the tip (0.045 m for 0.06, lean 84 for 80, tip tone 0.7 for 0.4); the feelers' hair shorter and closer (0.6 radii for 0.9, lean 80 for 62). SEEN: the two jaws read as a dome with a parting; the feelers as small furred limbs, no burst.
+  - t42b: the fangs curl further in (0.125 for 0.09). SEEN: a small step; they still hang straighter than S08's black hooks.
+  - t42c (being drawn): the legs' close fur shorter with fewer, finer long hairs over it, against the spikes that stand round the jaws from the walker's eyes.
+- The file's size and counts stay as on the sixteenth take (9,458,712 bytes in t42b, MEASURED; the lowest point 0.006 m under the floor, as before).
+- This entry is text alone and does not move the performer's whole take.
 ## 3:01 PM MT, Dec 6: the look's cone at nought, 0.25 and 0.6 measured; the number I would want named to look_builder (the four have not run on this commit)
 
 - MEASURED in the scratch tree (as in the entry before; restored after, never pushed), the fight at tick 520, film tier, three unmarked frames a view, the look's row `surfaces.rimConeByName` at 0, 0.25 and 0.6; "the animal's pixels" are those that nought against 0.6 moves by more than 2 of 255:
