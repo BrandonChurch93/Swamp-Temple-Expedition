@@ -70,27 +70,27 @@
    "note": "The cell's paving and the passage's. S11 shows broad worn flags."
   },
   "jointM": [
-   0.008,
-   0.02
+   0.015,
+   0.04
   ],
   "jointNote": "The open joint between two blocks.",
   "proudM": [
-   -0.012,
-   0.008
+   -0.03,
+   0.016
   ],
   "proudNote": "How far a block's face stands before or behind its neighbours'.",
   "edgeM": [
-   0.006,
-   0.016
+   0.012,
+   0.035
   ],
   "edgeNote": "The radius of a block's worn edge.",
   "cellM": 0.4,
   "cellNote": "The spacing of a face's points, for the wear.",
-  "wearM": 0.008,
-  "wearScaleM": 0.8,
+  "wearM": 0.018,
+  "wearScaleM": 0.55,
   "wearNote": "How far a face is worn in and out, and over what length.",
-  "chipM": 0.03,
-  "chipShare01": 0.18,
+  "chipM": 0.06,
+  "chipShare01": 0.3,
   "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
   "backM": 0.06,
   "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
@@ -105,7 +105,7 @@
   "sliverM": 0.08,
   "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
   "brokenM": 0.07,
-  "brokenShare01": 0.06,
+  "brokenShare01": 0.12,
   "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
   "leanM": 0.006,
   "leanNote": "How far a face leans in over its length: no face is true.",
@@ -322,7 +322,8 @@
   "take3Note": "Take 3 (Dec 4, 2026): only the cell's three walls change, to lower and shorter blocks (the row above). All else as take 2.",
   "take4Note": "Take 4 (Dec 5, 2026): more moss on the walls, as S11 shows it in patches on the blocks' faces up to mid height and in the joints: faceLow01 0.3 to 0.55, jointHigh01 0.35 to 0.55, patchM 0.7 to 0.45. The build's own starting numbers, by eye beside S11, unmarked.",
   "take5Note": "Take 5 (Dec 5, 2026, after the pair of take 4 beside S11, unmarked): the cushions of moss stood as five-sided knobs on the walls up to the roof; S11 has moss as tufts along the walls' feet. From this take they are set only in the lowest joints (growth.belowM 2.4 to 0.7), more of them (perM 1.5 to 3), smaller and flatter (radiusM, bulge01 0.55 to 0.35), of seven sides. The passage's two walls and the two jambs, seen from half a metre, showed joints and steps of some centimetres; S11's left edge is a tight, flat face. They take numbers of their own (faces, of: jointM, proudM, edgeM, leanM). The build's own starting numbers, by eye.",
-  "take7Note": "Take 7 (Dec 5, 2026, after the pair of take 5 beside S11, unmarked): the jambs and the passage's walls still showed dark notches from half a metre: a broken edge (brokenM 0.07) reads there as a slot. They take shares of their own (faces, of): no broken edge, few knocked corners. The build's own starting numbers, by eye."
+  "take7Note": "Take 7 (Dec 5, 2026, after the pair of take 5 beside S11, unmarked): the jambs and the passage's walls still showed dark notches from half a metre: a broken edge (brokenM 0.07) reads there as a slot. They take shares of their own (faces, of): no broken edge, few knocked corners. The build's own starting numbers, by eye.",
+  "take21Note": "Take 21 (Dec 5, 2026; the lead's note n3044; gap 3 of the still of take 19 beside S11: `the walls are smooth blocks`): the cell's stone is rougher, toward the flooded room's and the hall's numbers: wider open joints (`jointM`), faces that stand farther before and behind their neighbours' (`proudM`), rounder worn edges (`edgeM`), deeper wear over a shorter length (`wearM`, `wearScaleM`), more and deeper knocked corners and broken edges (`chipM`, `chipShare01`, `brokenShare01`). Numbers only; every face stays within `units.sideroom.build.proudM` of its box. By eye beside S11, unmarked."
  },
  "things": {
   "note": "The things of the cell that are no laid stone, each built inside its own box of world/layout.json (pipeline/blender/sideroom/build.py, things). Metres; a share is of the box. The build's own starting numbers, by eye beside S11, unmarked. A thing whose surface config/look.json does not hold yet is written into held/ by the hall's script and is not handed in.",
