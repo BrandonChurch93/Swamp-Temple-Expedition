@@ -1141,3 +1141,19 @@ Held beside `S04` at the frame's own size (STATED by eye, on the frame of 8:21 P
 MEASURED by code on the files of `12ca4a58` (the triangles' areas and point colours, read from each `.glb`): `flight-step-1.rough.glb` holds 3.5 m2 of faces that look up and 17.4 m2 of upright faces. From `world/layout.json`: the step is a box from the bed up, 4 m wide, 2.0 m tall, 0.35 m deep; the deck stands against its back, the side walls against its ends, the next step against its front up to 0.2 m under its top. What is ever seen is its tread (1.4 m2) and the top 0.2 m of its riser (0.8 m2): about a ninth of the skin. The other eight ninths took their share of the 3,217 triangles and of the one sheet of 1024 px. That, more than the tier, is why the moss shows in coarse squares and the joints are soft.
 
 The mend, written on the bake branch's worktree and not yet baked (the four runs): a file `hidden.py` that reads from the layout's boxes which faces of a stone thing lie against another floor, wall or plinth; those faces stay, so that the stone still fills its box, but they are thinned first and laid small on the sheet. One scratch bake of step 1 follows the four; if it holds, all seventeen are baked anew with it, and the film tier's files may not be needed at all.
+
+## The four on `12ca4a58` is green; the hidden stone, tried on one step (written 9:00 PM MT, Dec 5; nothing runs beside it)
+
+MEASURED alone, 8:22:19 to 8:55:34 PM MT, on `12ca4a5843fe741984c3930af2344adf7c3f0302` (it holds `main` `5f08191d`): `npx tsc --noEmit -p .` 0, `npm run build` 0, `npm test` 0 with 213 of 213 files (2,263 passed, 1 expected fail, 2 skipped), `npm run determinism` 0.
+
+The hidden stone, MEASURED on scratch bakes of `Flight step 1` at the tier `rough` (none committed; triangles on the tread, on the top strip of the riser, and the sheet's texels a metre on the seen stone, by code from each file):
+
+| what | tread | riser strip | texels a metre, seen |
+|---|---|---|---|
+| the file of `12ca4a58` | 121 | 74 | 135 |
+| hidden faces thinned, weight 5 | 297 | 164 | about 250 |
+| weight 50 | 773 | 322 | 250 to 276 |
+| weight 500 | 1,102 | 440 | 220 |
+| weight 100, and the mesh cut along the line between seen and hidden | 1,336 | 594 | 329 to 338 |
+
+So the seen stone of a step gets about eleven times the triangles and two and a half times the sheet a metre, at the same tier and near the same bytes. With the cut the file has 7,304 points (3,862 without): the cut adds points along its lines, which is to be brought down before all seventeen are baked. Every scratch file holds the layout's box (0 points out of it). Next: the seventeen stone things baked anew with this, the moss lowered on walked tops, the risers shaded, and a film still beside `S04`.
