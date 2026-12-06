@@ -1063,3 +1063,23 @@ MEASURED by one scratch bake of `Far right head (plain, brow band)` at the tier 
 The look: `looks/far-right-standing-head-rough-file-on-the-branch-beside-a-scratch-bake-laid-nowhere-without-the-knot-on-its-crown-grey-from-the-front-by-code-no-light-of-the-page.jpg`. Its dark specks are the sampling of that working look, not part of the stone.
 
 The script's one line is committed on `agent/hero-bake` as `ffc263bc0e59937ff8335d44bc20c85f79d0dd27` and pushed. The near right head (three tiers) and the two far heads (two tiers each) bake with it since 6:57 PM MT, one after the other; they are laid, with their rows and the recipe's words, once the bakes end.
+
+## The knot off the three crowns: baked and laid (written 7:15 PM MT, Dec 5; by hero_second_builder)
+
+What changed: one line of `roots.py` on `agent/hero-bake`, commit `ffc263bc0e59937ff8335d44bc20c85f79d0dd27`: a head whose data gives the trunk a height of 0.0 bears no broken stub over its crown. No number of the data changes. Baked on my machine, by its clock: `Near right head (flat disc and fringe)` 6:57 to 7:05 PM MT (127 s, 154 s, 156 s for `rough`, `preview`, `film`); `Far left head (wrapped in roots)` and `Far right head (plain, brow band)` 7:05 to 7:15 PM MT (142 s, 191 s; 97 s, 147 s for `rough`, `preview`).
+
+MEASURED on the files in their places against the files of the commit before, by code (metres over the head's foot):
+
+- Near right head (flat disc and fringe) | rough | stone top 3.023, roots top before 3.172, now 3.059; over the stone before 0.149, now 0.036; the stone's points are the same, number for number
+- Near right head (flat disc and fringe) | preview | stone top 3.025, roots top before 3.169, now 3.058; over the stone before 0.144, now 0.033; the stone's points are the same, number for number
+- Near right head (flat disc and fringe) | film | stone top 3.023, roots top before 3.168, now 3.058; over the stone before 0.145, now 0.035; the stone's points are the same, number for number
+- Far left head (wrapped in roots) | rough | stone top 2.494, roots top before 2.673, now 2.550; over the stone before 0.178, now 0.056; the stone's points are the same, number for number
+- Far left head (wrapped in roots) | preview | stone top 2.495, roots top before 2.682, now 2.566; over the stone before 0.186, now 0.071; the stone's points are the same, number for number
+- Far right head (plain, brow band) | rough | stone top 2.497, roots top before 2.679, now 2.545; over the stone before 0.182, now 0.048; the stone's points are the same, number for number
+- Far right head (plain, brow band) | preview | stone top 2.498, roots top before 2.679, now 2.543; over the stone before 0.181, now 0.045; the stone's points are the same, number for number
+
+So the roots stand 0.03 to 0.07 m over the stone where they stood 0.14 to 0.19 m: that is the roots' plate lying on the crown. The seven height sheets of the stone are byte for byte the same (their sha256 stand unchanged in the table).
+
+What ran after the laying, alone: the table joined 0; `npx tsc --noEmit -p .` 0; the tests of `src/scenes/causeway`, `src/scenes/crossing`, three files of `tests/scenes` and `tests/world` 0 (27 files, 298 passed); `npm run build` 0. The four on this head follows the film still.
+
+The look: `looks/near-right-standing-head-preview-file-with-the-knot-beside-baked-anew-without-it-grey-from-the-front-by-code-no-light-of-the-page.jpg` (grey, by code, no light of the page; its dark specks are the working look's sampling). STATED by my eye on it: the stub on the disc is gone; the roots' plate still shows as a low flat step at the disc's right rear edge.
