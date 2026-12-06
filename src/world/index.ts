@@ -18,9 +18,9 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { RoomWater, wetRoomOf } from './pool.ts';
+import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
-import { roomSoftOf, sidePlacesOf, softPlacesOf } from './surfaces.ts';
+import { THROWN_POOLS, roomSoftOf, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -243,7 +243,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
   // The water that stands in a room (./pool.ts): the room's own mirror and the water's hue on what lies under it.
-  const roomWater = new RoomWater(look, roundSides, inside.cones.length);
+  const roomWater = new RoomWater(look, roundSides, inside.cones.length, inside.shafts);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -336,9 +336,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;
+        // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
+        setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time);
         let dry = (): void => undefined;
         try {
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under);
+          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned);
           else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
           r.setRenderTarget(ctx.sceneTarget);
           r.setClearColor(0x000000, 1);
@@ -368,6 +370,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       });
       const group = (ctx as { lightGroup?: string | null }).lightGroup ?? null;
       outside.showAlone(ctx.diagnostic === LIGHT_VIEW ? group : null);
+      // Under the open sky no room's water throws its light up.
+      setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);
       outside.setGuest(scene.group);
       try {
         outside.drawSample(ctx);

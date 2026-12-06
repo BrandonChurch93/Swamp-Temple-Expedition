@@ -23,7 +23,7 @@ export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAt
  * one another, in the layout's frame; one gap every `everyM` metres, `passM` wide, its edge soft over `softM`; each
  * gap wanders from its even place by up to `wanderM`, swinging once over `wanderEveryM` across the opening.
  */
-export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number }
+export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; haze01?: number }
 
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
@@ -97,7 +97,7 @@ export interface LookNumbers {
     deepColour: Triple; deepSun01: number; weedSlant: readonly [number, number]; weedFleck: Triple; weedFlecksPerLength: number; weedShoreReachM: number; weedShore01: number; weedShoreCellM: number; weedShoreUnderM: number; weedShoreRiseM: number; fresnelFloor01: number; fresnelPower: number; mirrorScale01: number; mirrorKeepUnderM: number;
     mirrorFogPerM: number; rippleCount: number; rippleLengthM: readonly [number, number]; rippleSlope: number;
     rippleSpeedMps: readonly [number, number]; rippleBend: number; weedColour: Triple; weedCover01: number; weedPatchM: number;
-    murkColour: Triple; /** The murk of water that stands under a roof, for an eye under its top: its colour, and how much of the room's light on the water it sends to that eye. */ roomMurkColour: Triple; roomMurkLight: number; /** Water that stands under a roof holds silt: how far the eye sees down through it, what it gives back of the light on it, and the share of a shaft's own light that it gives back. */ roomSightM: number; roomSiltColour: Triple; roomSiltSun01: number; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number; wakeMax: number; wakeHalfAngleDeg: number; wakeLifeSeconds: number; wakeSlope: number; wakeGlint01: number; wakeCrestWidthM: number; wakeCrests: number;
+    murkColour: Triple; /** The murk of water that stands under a roof, for an eye under its top: its colour, and how much of the room's light on the water it sends to that eye. */ roomMurkColour: Triple; roomMurkLight: number; /** Water that stands under a roof holds silt: how far the eye sees down through it, what it gives back of the light on it, and the share of a shaft's own light that it gives back. */ roomSightM: number; roomSiltColour: Triple; roomSiltSun01: number; /** Round where a shaft falls on such water the silt carries its light on: the share of the lit pool's light that stands at the pool's rim, and the length over which it dies away from there. */ roomSiltSpread01: number; roomSiltSpreadM: number; /** The light a lit pool of a room's water throws up on the roof and walls over it: the share of the shaft's light, the reach in metres at which a half of it is left, and the length in metres of one mesh of its net of ripples on the stone. */ roomThrow01: number; roomThrowM: number; roomThrowEveryM: number; murkSightM: number; ringMax: number; ringSpeedMps: number; ringLengthM: number; ringWidthM: number; ringLifeSeconds: number; ringSlope: number; wakeMax: number; wakeHalfAngleDeg: number; wakeLifeSeconds: number; wakeSlope: number; wakeGlint01: number; wakeCrestWidthM: number; wakeCrests: number;
     seeIntoM: number; murkLight: number; underWindowCos: number; underWindowSoft: number; underWindowLight: number; underMirror01: number; /** The small ripples of the top of a room's water, for an eye under it: their slope, their length in metres, their turns a second. */ underRippleSlope: number; underRippleEveryM: number; underRippleTurnsPerS: number; /** How far the room's long swells push those ripples about, in turns of a ripple. */ underRippleWanderTurns: number; rippleFade: readonly [number, number]; weedLight: number;
     calmPatchM: number; calmDriftPerSecond: number; calmFloor01: number; calmGain: number; bendFadePerM: number; weedFineM: number; weedFineShare01: number; weedEdge01: number; weedSpeckM: number; weedSpeckShare01: number; weedMirror01: number; shadowBias: number; reachM: number;
   };
@@ -270,10 +270,11 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const splits: Record<string, ShaftSplit> = {};
   for (const name of splitByFire.names()) {
     const row = splitByFire.child(name);
-    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}) };
+    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}), ...(row.has('haze01') ? { haze01: row.number('haze01') } : {}) };
     if (!(Math.hypot(...split.across) > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a way across with no length: the gaps follow one another along a direction.`);
     if (!(split.everyM > 0) || !(split.passM > 0) || !(split.passM <= split.everyM)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.passM} m wide every ${split.everyM} m: a gap is over 0 wide and no wider than the way to the next.`);
     if (split.crossEveryM !== undefined && (!(split.crossEveryM > 0) || !(split.crossPassM! > 0) || !(split.crossPassM! <= split.crossEveryM))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.crossPassM} m wide every ${split.crossEveryM} m the second way: both are lengths over 0, and a gap is no wider than the step from one to the next.`);
+    if (split.haze01 !== undefined && (!(split.haze01 >= 0) || !(split.haze01 <= 1))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a haze of ${split.haze01}: what the mist between the rays holds is a share, 0 to 1, of the whole light.`);
     if (!(split.softM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" an edge ${split.softM} m soft: an edge fades over a length over 0.`);
     if (!(split.wanderM >= 0) || !(split.wanderEveryM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a wander of ${split.wanderM} m over ${split.wanderEveryM} m: the wander is 0 or more, and it swings over a length over 0.`);
     splits[name] = split;
@@ -380,6 +381,17 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     if (!Number.isInteger(n) || n < least) throw new Error(`\`${key}\` of the look file is not a whole number of ${least} or more.`);
     return n;
   };
+  // The light a room's water throws up: a share, and two lengths that must be over nothing.
+  const share = (r: Reader, key: string): number => {
+    const n = r.number(key);
+    if (!(n >= 0) || !(n <= 1)) throw new Error(`\`${key}\` of the look file is ${n}: it is a share, 0 to 1.`);
+    return n;
+  };
+  const length = (r: Reader, key: string): number => {
+    const n = r.number(key);
+    if (!(n > 0)) throw new Error(`\`${key}\` of the look file is ${n}: it is a length in metres, over 0.`);
+    return n;
+  };
   const wholeEach = (r: Reader, key: string, least: number): Record<string, number> => {
     const each = r.numbers(key);
     const names = Object.keys(each);
@@ -447,7 +459,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       mirrorScale01: water.number('mirrorScale01'), mirrorKeepUnderM: water.number('mirrorKeepUnderM'), mirrorFogPerM: water.number('mirrorFogPerM'),
       rippleCount: whole(water, 'rippleCount', 1), rippleLengthM: water.pair('rippleLengthM'), rippleSlope: water.number('rippleSlope'),
       rippleSpeedMps: water.pair('rippleSpeedMps'), rippleBend: water.number('rippleBend'), weedColour: water.triple('weedColour'),
-      weedCover01: water.number('weedCover01'), weedPatchM: water.number('weedPatchM'), murkColour: water.triple('murkColour'), roomMurkColour: water.triple('roomMurkColour'), roomMurkLight: water.number('roomMurkLight'), roomSightM: water.number('roomSightM'), roomSiltColour: water.triple('roomSiltColour'), roomSiltSun01: water.number('roomSiltSun01'), murkSightM: water.number('murkSightM'), ringMax: whole(water, 'ringMax', 1), ringSpeedMps: water.number('ringSpeedMps'), ringLengthM: water.number('ringLengthM'),
+      weedCover01: water.number('weedCover01'), weedPatchM: water.number('weedPatchM'), murkColour: water.triple('murkColour'), roomMurkColour: water.triple('roomMurkColour'), roomMurkLight: water.number('roomMurkLight'), roomSightM: water.number('roomSightM'), roomSiltColour: water.triple('roomSiltColour'), roomSiltSun01: water.number('roomSiltSun01'), roomSiltSpread01: water.number('roomSiltSpread01'), roomSiltSpreadM: water.number('roomSiltSpreadM'), roomThrow01: share(water, 'roomThrow01'), roomThrowM: length(water, 'roomThrowM'), roomThrowEveryM: length(water, 'roomThrowEveryM'), murkSightM: water.number('murkSightM'), ringMax: whole(water, 'ringMax', 1), ringSpeedMps: water.number('ringSpeedMps'), ringLengthM: water.number('ringLengthM'),
       ringWidthM: water.number('ringWidthM'), ringLifeSeconds: water.number('ringLifeSeconds'), ringSlope: water.number('ringSlope'), wakeMax: whole(water, 'wakeMax', 1), wakeHalfAngleDeg: water.number('wakeHalfAngleDeg'), wakeLifeSeconds: water.number('wakeLifeSeconds'), wakeSlope: water.number('wakeSlope'), wakeGlint01: share01(water, 'wakeGlint01'), wakeCrestWidthM: water.number('wakeCrestWidthM'), wakeCrests: water.number('wakeCrests'), seeIntoM: water.number('seeIntoM'), murkLight: water.number('murkLight'),
       underWindowCos: water.number('underWindowCos'), underWindowSoft: water.number('underWindowSoft'), underWindowLight: water.number('underWindowLight'), underMirror01: water.number('underMirror01'), underRippleSlope: water.number('underRippleSlope'), underRippleEveryM: water.number('underRippleEveryM'), underRippleTurnsPerS: water.number('underRippleTurnsPerS'), underRippleWanderTurns: water.number('underRippleWanderTurns'), rippleFade: water.pair('rippleFade'), weedLight: water.number('weedLight'),
       calmPatchM: water.number('calmPatchM'), calmDriftPerSecond: water.number('calmDriftPerSecond'), calmFloor01: water.number('calmFloor01'), calmGain: water.number('calmGain'), bendFadePerM: water.number('bendFadePerM'), weedFineM: water.number('weedFineM'), weedFineShare01: water.number('weedFineShare01'), weedEdge01: water.number('weedEdge01'), weedSpeckM: water.number('weedSpeckM'), weedSpeckShare01: water.number('weedSpeckShare01'), weedMirror01: water.number('weedMirror01'), shadowBias: water.number('shadowBias'), reachM: water.number('reachM'),
