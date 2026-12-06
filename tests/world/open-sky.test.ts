@@ -11,7 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import type { SampleContext } from '../../src/core/renderer.ts';
 import { InsideAir, airFrag, beamOf, beamShareAt, floorsOf, openAirOf } from '../../src/world/air.ts';
 import { areaAt, areasOf, makeLook, openSkiesOf } from '../../src/world/index.ts';
-import { InsideLook, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
+import { InsideLook, crossShareAt, crossWayOf, cutOf, shaftsOf, splitShareAt } from '../../src/world/inside.ts';
 import { marchStepsOf, readLook } from '../../src/world/look.ts';
 import { LIGHT_VIEW } from '../../src/world/outside.ts';
 
@@ -200,7 +200,7 @@ describe('a room that stands open to the sky', () => {
       inGap = share >= 0.5;
     }
     expect(rays).toBeGreaterThanOrEqual(4);
-    expect(rays).toBeLessThanOrEqual(12);
+    expect(rays).toBeLessThanOrEqual(20);
     expect(passed).toBeGreaterThan(0.15);
     expect(passed).toBeLessThanOrEqual(0.5);
     expect(splitShareAt(split, 0)).toBe(1);
@@ -224,7 +224,7 @@ describe('a room that stands open to the sky', () => {
       const u = ((i + 0.5) / cut.cells * 2 - 1) * spread;
       const v = ((j + 0.5) / cut.cells * 2 - 1) * spread;
       const ray = [0, 1, 2].map((k) => ahead[k] + right[k] * u + up[k] * v);
-      expect(cut.share[j * cut.cells + i], `cell ${i}, ${j}`).toBe(Math.round(splitShareAt(split, dot(ray, split.across) * beam.fromM / dot(ray, beam.along)) * 255));
+      expect(cut.share[j * cut.cells + i], `cell ${i}, ${j}`).toBe(Math.round(splitShareAt(split, dot(ray, split.across) * beam.fromM / dot(ray, beam.along)) * crossShareAt(split, dot(ray, crossWayOf(beam.along, split.across)) * beam.fromM / dot(ray, beam.along)) * 255));
     }
     let lit = 0;
     let dark = 0;
@@ -295,5 +295,107 @@ describe('a room that stands open to the sky', () => {
     // A room that is not open to the sky has no light to cut where its shaft lies in no opening: refused aloud.
     expect(() => shaftsOf(layout, { ...n, openSkyByArea: {} })).toThrow(/lies in no opening/);
     expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { ...n.shaftSplitByFire, [beam.name]: { ...row, across: [beam.along[0], beam.along[1], beam.along[2]] } } })).toThrow(/runs along the light/);
+  });
+
+  it('lets that light down as pencils where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose rays are thin from every side), in the lamp\'s sheet, in the air and on the specks alike; a light through an opening takes none', () => {
+    const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const n = look.inside;
+    const mine = shaftsOf(layout, n).filter((s) => s.area === open.id && !s.opening);
+    const beam = mine.find((s) => s.split && s.split.crossEveryM !== undefined)!;
+    expect(beam, 'a shaft of the open room with gaps both ways').toBeDefined();
+    const row = n.shaftSplitByFire[beam.name];
+    const split = beam.split!;
+    expect([split.crossEveryM, split.crossPassM]).toEqual([row.crossEveryM, row.crossPassM]);
+    // The file names both, each with its note; a gap is no wider than the step, and the second way's holes are
+    // longer than the first way's (a hole between leaves, not a pin prick).
+    const fileRow = (raw().inside as unknown as { shaftSplitByFire: Record<string, Record<string, unknown>> }).shaftSplitByFire[beam.name];
+    for (const key of ['crossEveryM', 'crossPassM']) {
+      expect(typeof fileRow[key]).toBe('number');
+      expect(fileRow[`${key}Note`], key).toContain('The build\'s starting number');
+      expect(fileRow[`${key}Note`], key).toMatch(/LOG \d+:\d\d [AP]M MT/);
+    }
+    expect(split.crossPassM!).toBeGreaterThan(0);
+    expect(split.crossPassM!).toBeLessThanOrEqual(split.crossEveryM! / 2);
+    expect(split.crossEveryM!).toBeGreaterThanOrEqual(split.everyM);
+    expect(split.crossPassM!).toBeGreaterThanOrEqual(split.passM);
+    // Between a twelfth and a third of the light comes down: rays with dark between them, and enough for dapples.
+    const through = (split.passM / split.everyM) * (split.crossPassM! / split.crossEveryM!);
+    expect(through).toBeGreaterThan(1 / 12);
+    expect(through).toBeLessThan(1 / 3);
+    // The second way lies across the light and across the first way, and has length 1.
+    const other = crossWayOf(beam.along, split.across);
+    expect(Math.hypot(...other)).toBeCloseTo(1, 12);
+    expect(dot(other, beam.along)).toBeCloseTo(0, 12);
+    expect(dot(other, split.across)).toBeCloseTo(0, 12);
+    // The share that way is the first way's own count with the second step and width; 1 where a row names none.
+    for (const m of [-1.3, -0.4, 0, 0.11, 0.27, 0.45, 0.9, 2.2]) expect(crossShareAt(split, m), `${m} m`).toBe(splitShareAt({ ...split, everyM: split.crossEveryM!, passM: split.crossPassM! }, m));
+    expect(crossShareAt(split, 0)).toBe(1);
+    const { crossEveryM: _e, crossPassM: _p, ...sheets } = split;
+    for (const m of [-1.3, 0, 0.45, 2.2]) expect(crossShareAt(sheets, m)).toBe(1);
+    let shutAt: number | null = null;
+    for (let a = 0; a < split.crossEveryM! && shutAt === null; a += split.crossEveryM! / 200) if (crossShareAt(split, a) === 0) shutAt = a;
+    expect(shutAt, 'a place between two gaps the second way').not.toBeNull();
+    // In the air: at the light's own place the middle passes whole and a place between two gaps the second way is
+    // dark, at every depth of the light (the gaps spread with it); with sheets alone that place is lit.
+    const b = beamOf(beam, n.shaftSoft01);
+    const softM = n.shaftEdgeSoftM;
+    const at = (aheadM: number, acrossM: number, crossM: number) => [0, 1, 2].map((i) => b.from[i] + beam.along[i] * aheadM + split.across[i] * acrossM + other[i] * crossM) as [number, number, number];
+    expect(beamShareAt(b, at(beam.fromM, 0, 0), softM)).toBe(1);
+    const plain = beamOf({ ...beam, split: sheets }, n.shaftSoft01);
+    for (const aheadM of [beam.fromM - 2, beam.fromM, beam.fromM + 3]) {
+      expect(beamShareAt(b, at(aheadM, 0, shutAt! * aheadM / beam.fromM), softM), `${aheadM} m ahead`).toBe(0);
+      expect(beamShareAt(plain, at(aheadM, 0, shutAt! * aheadM / beam.fromM), softM), `${aheadM} m ahead, sheets`).toBeCloseTo(1, 9);
+      for (const [a, c] of [[0.07, 0.1], [-0.21, 0.33], [0.3, -0.52], [0.52, 0.85]]) {
+        expect(beamShareAt(b, at(aheadM, a * aheadM / beam.fromM, c * aheadM / beam.fromM), softM), `${a}, ${c} m at ${aheadM} m`).toBeCloseTo(splitShareAt(split, a) * crossShareAt(split, c), 9);
+      }
+    }
+    // On the surfaces: the lamp's sheet holds both ways' share, so fewer cells are lit than with sheets alone.
+    const cut = cutOf(beam, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells)!;
+    const cutSheets = cutOf({ ...beam, split: sheets }, n.shaftEdgeSoftM, n.shaftSoft01, n.shaftCutCells)!;
+    const sum = (a: Uint8Array) => a.reduce((s, x) => s + x, 0);
+    expect(sum(cut.share)).toBeLessThan(sum(cutSheets.share) * 0.7);
+    expect(sum(cut.share)).toBeGreaterThan(0);
+    for (let k = 0; k < cut.share.length; k += 1) expect(cut.share[k]).toBeLessThanOrEqual(cutSheets.share[k]);
+    // The card: one more function and one more pair of numbers a shaft; the lines of the first way stand as they were.
+    const text = airFrag(24, 1);
+    expect(text).toContain('uniform vec2 uSecond[1];');
+    expect(text).toContain('float secondShare(vec3 p, vec3 from, vec3 along, vec2 halfSize, vec4 split, vec4 gap, vec2 second) {');
+    expect(text).toContain('if (halfSize.x >= 0.0 || split.w <= 0.0 || second.x <= 0.0) return 1.0;');
+    expect(text).toContain('float over = dot(ray, normalize(cross(along, split.xyz))) * halfSize.y / ahead;');
+    expect(text).toContain('float so = (over + gap.z * sin(6.283185307179586 * over / gap.w)) / second.x;');
+    expect(text).toContain('float go = clamp((second.y * 0.5 - abs(fract(so + 0.5) - 0.5) * second.x) / gap.y + 0.5, 0.0, 1.0);');
+    expect(text).toContain('uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);');
+    const air = new InsideAir({ look, seed: config.seed, shafts: mine, floors: floorsOf(layout), noise: new THREE.Data3DTexture(new Uint8Array(1), 1, 1, 1), openings, steps: marchStepsOf(look.fog) });
+    const camera = new THREE.PerspectiveCamera();
+    const ctx = { camera, sceneTarget: { texture: null, depthTexture: null }, sample: { dither: 0 }, time: 0, width: 4, height: 2 } as unknown as SampleContext;
+    const box = { min: [open.bounds.min[0], open.bounds.min[1], open.bounds.min[2]] as [number, number, number], max: [open.bounds.max[0], open.bounds.max[1], open.bounds.max[2]] as [number, number, number] };
+    const u = air.passOf(open.id, box, ctx).uniforms;
+    expect(u.uSecond.value[mine.indexOf(beam)].toArray()).toEqual([split.crossEveryM, split.crossPassM]);
+    const clouds = air.dustOf(open.id, box, { ...ctx, diagnostic: null } as unknown as SampleContext).children as THREE.Points[];
+    const own = clouds.map((c) => (c.material as THREE.ShaderMaterial).uniforms).filter((m) => m.uSplit.value.w === split.everyM);
+    expect(own.length).toBeGreaterThan(0);
+    for (const m of own) expect(m.uSecond.value.toArray()).toEqual([split.crossEveryM, split.crossPassM]);
+    // A shaft with sheets alone hands the card 0 and 1: no second way.
+    const airSheets = new InsideAir({ look, seed: config.seed, shafts: [{ ...beam, split: sheets }], floors: floorsOf(layout), noise: new THREE.Data3DTexture(new Uint8Array(1), 1, 1, 1), openings, steps: marchStepsOf(look.fog) });
+    expect(airSheets.passOf(open.id, box, ctx).uniforms.uSecond.value[0].toArray()).toEqual([0, 1]);
+    // Refused aloud: one of the two alone, a gap wider than its step, a step of 0, and pencils through an opening.
+    const withRow = (change: (r: Record<string, unknown>) => void) => {
+      const out = raw();
+      change((out.inside as unknown as { shaftSplitByFire: Record<string, Record<string, unknown>> }).shaftSplitByFire[beam.name]);
+      return out;
+    };
+    expect(() => readLook(withRow((r) => { delete r.crossPassM; }), groups, areaIds)).toThrow(/crossPassM/);
+    expect(() => readLook(withRow((r) => { delete r.crossEveryM; }), groups, areaIds)).toThrow(/crossEveryM/);
+    expect(() => readLook(withRow((r) => { delete r.crossEveryMNote; }), groups, areaIds)).toThrow(/crossEveryMNote/);
+    expect(() => readLook(withRow((r) => { r.crossPassM = (r.crossEveryM as number) * 1.01; }), groups, areaIds)).toThrow(/the second way/);
+    expect(() => readLook(withRow((r) => { r.crossEveryM = 0; }), groups, areaIds)).toThrow(/the second way/);
+    expect(() => readLook(withRow((r) => { r.crossPassM = 0; }), groups, areaIds)).toThrow(/the second way/);
+    const throughOpening = shaftsOf(layout, n).find((s) => s.opening && s.split)!;
+    expect(throughOpening, 'a shaft through an opening with a row of gaps').toBeDefined();
+    expect(() => shaftsOf(layout, { ...n, shaftSplitByFire: { ...n.shaftSplitByFire, [throughOpening.name]: { ...n.shaftSplitByFire[throughOpening.name], crossEveryM: 0.9, crossPassM: 0.3 } } })).toThrow(/gaps the second way/);
+    // Without the two numbers the row is read as before: sheets.
+    const bare = readLook(withRow((r) => { delete r.crossEveryM; delete r.crossEveryMNote; delete r.crossPassM; delete r.crossPassMNote; }), groups, areaIds);
+    expect(bare.inside.shaftSplitByFire[beam.name].crossEveryM).toBeUndefined();
+    expect(shaftsOf(layout, bare.inside).find((s) => s.name === beam.name)!.split!.crossEveryM).toBeUndefined();
   });
 });
