@@ -12,11 +12,11 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 27, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 28, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 4,278 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 22,068 |
 | Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 19,814 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
@@ -407,5 +407,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The stump of take 21 under the chin (`ends`) is kept as `endsTake21`, read by nothing. To take the step back: remove `whole`, name `endsTake21` `ends` again, set `tall01` 0.62, bake.
 - Four working looks in the modelling program beside S09, unmarked. Still wrong there: the nose ends in a point, the neck is a smooth tube, the lower cheek is lumpy, no shut eye shows from the side; the far head is still a relief in its 0.35 m box.
 - 50 files. The full set 128,594 triangles and 6,361,028 bytes, the smaller set 41,438 triangles and 2,583,500 bytes. 1 files new or changed, 49 the same bytes as take 26 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.2077 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 28 of `walk_builder` (Dec 6, 2026, 6:02 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `4f203d17`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gap 1 of the page's still of take 27 beside S09 (`a dark line runs from the root of its nose to its ear, its nose is a hooked point, its ear stands off as a small funnel where S09's is long and lies against the head, its tone is still a patchwork as of camouflage`; `the far head is still a dark lump at the water`).
+- The far head (`things.heads`, its row): in the round as the near head is (`whole`), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; it has no `out` and `outM` is 0; `whole` no longer asks for an `out`), without a neck, `tall01` 0.75 at its box's lower end (`up01` -1) so that its chin stays by its ring at the water. Its open eyes (the lead's note n3010, point 5) are wider and shallower on the round (`whole.face.eyes`). The ring is the layout's solid and is not touched.
+- The near head: cracks over the crown alone (`whole.cracksOver01`, a new optional key), the nose shorter and rounder under its tip (`nose01` 0.48 to 0.42, `noseUnder01`, a new optional key of `relief`), the ear longer, lower and flatter (`ear`), the tone's patches fainter with a soft edge (`tone.blotch` 0.5 to 0.35, `blotchEdge01` 0.06 to 0.25).
+- No solid moves; the walker's way is as wide as it was. To take the far head back: remove its `whole`, `tall01` and `up01`, bake.
+- Two working looks in the modelling program beside S09, unmarked. Still wrong there: the far head's eyes read as empty hollows, as of a mask; the near head's neck is a smooth tube and its lower cheek lumpy.
+- 50 files. The full set 146,384 triangles and 7,051,520 bytes, the smaller set 42,036 triangles and 2,608,212 bytes. 2 files new or changed, 48 the same bytes as take 27 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.2070 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
