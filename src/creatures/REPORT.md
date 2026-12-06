@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:46 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:59 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:59 PM MT, Dec 5: the seventh take of the spider's body laid and pushed: a darker tone, a drawing alone; the four run on it (the four have not run on this commit)
+
+- Trial 28 (the tone between the sixth take's and trial 27's; the shin and the foot as the sixth take has them), drawn in the fight at tick 512, film tier, from the walker's eyes and from my scratch camera set back (not a judged view), beside picture 08 and beside the sixth take's pair, unmarked. STATED by my own eye: darker than the sixth take and nearer picture 08's dark animal, and the hair's drawing on the fore body and the thighs stays, which trial 27 lost.
+- Laid and pushed as `66298b3d684d25cbf744bf784f4dd2cd4e9963bc` (11:58:42 PM MT, Dec 5; the lead's note n3045, point 2, by my own recommendation; one revert takes it back): the body of bake `ecb83bdf` on `agent/creatures-bake`. The tone a point: the skin 0.17 for 0.22, a leg and a feeler 0.18 for 0.24, a jaw 0.12 for 0.15, a hair's root 0.15 for 0.2, its tip 0.43 for 0.5. The shape, the points (113,431), the triangles (91,337) and the hairs (26,875) are the sixth take's; `spider.glb` 8,819,884 bytes, the thinner file 2,673,688 bytes. No number of the config changed.
+- MEASURED with the lay before the push: `npx tsc --noEmit -p .` clean; the near tests 53 green; the performer's whole take on my tree 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4, and on the batch's tree (`agent/tools-batch53` with my files) 39,238 ticks, sum 1a2f0e8036533c6581f3ce1660553832b24157b59f99f7d0984532c17aac6005: each the same as without it. The performer's whole test 90 green there; the four strikes at ticks 20,978 / 21,261 / 21,539 / 21,817. So this commit does not move the performer's whole take.
+- The four run alone on `66298b3d` since 11:58:49 PM MT; their ends follow in the next entry.
+- Its three largest gaps beside picture 08, STATED: the body's carriage (the fore body low and seen from above, the hind body behind it on the floor; the hang that cures part of it is in scratch, for the lead's word); the hall's light and webs (the look's and the scenes'); the legs' coat (short and close where picture 08's is long and loose, and the first raised pair straight where picture 08's bends).
 ## 11:46 PM MT, Dec 5: slip 145; trial 27 seen beside picture 08: darker reads nearer, the thinner shin does not (the four have not run on this commit)
 
 - Slip 145: after a cut of my memory (about 11:43 PM MT) I went on before the reread: I wrote and pushed entry 113 (text alone), wrote one line of my state, and waited on the still of trial 27 that ran from before the cut. No edit in a tree, no mail, no picture opened, no bake, no four, nothing pushed that moves the take. The reread was done at 11:45 PM MT; no note newer than n3045 lies there.
