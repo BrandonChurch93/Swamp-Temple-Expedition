@@ -625,8 +625,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.rough.glb",
-     "bytes": 2001720,
-     "sha256": "bb995027a6719fca2c1fdd7b176f948b1cce8e860070665bc22c037c4dd6c92a",
+     "bytes": 2003352,
+     "sha256": "3fe7a98754d84e68dada558c12410d67777b07b17723af9252fc733085b493de",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -637,8 +637,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8195,
-       "points": 3038
+       "triangles": 8121,
+       "points": 3012
       },
       {
        "material": "fern",
@@ -653,8 +653,8 @@
        0.8875
       ],
       [
-       0.905,
-       -0.1854,
+       0.8928,
+       -0.1809,
        1.325
       ]
      ],
@@ -688,7 +688,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -712,8 +712,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5564816,
-     "sha256": "6267b8ce5b4c45be97ace3d096eddcc601df9b8e1c3250b6665dba3fa79a27f1",
+     "bytes": 5657508,
+     "sha256": "bf3a16d0864c9f4003dc92199939b3b748243dee9ffc98e627f167f6e80ae815",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -724,8 +724,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25619,
-       "points": 11757
+       "triangles": 25552,
+       "points": 11731
       },
       {
        "material": "fern",
@@ -740,8 +740,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8925,
+       -0.1808,
        1.325
       ]
      ],
@@ -775,7 +775,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -799,8 +799,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-left-head-wrapped-in-roots.preview.glb",
-     "bytes": 5564816,
-     "sha256": "6267b8ce5b4c45be97ace3d096eddcc601df9b8e1c3250b6665dba3fa79a27f1",
+     "bytes": 5657508,
+     "sha256": "bf3a16d0864c9f4003dc92199939b3b748243dee9ffc98e627f167f6e80ae815",
      "layoutSolid": "Far left head (wrapped in roots)",
      "sheetKey": "T-G",
      "meshes": [
@@ -811,8 +811,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25619,
-       "points": 11757
+       "triangles": 25552,
+       "points": 11731
       },
       {
        "material": "fern",
@@ -827,8 +827,8 @@
        0.8875
       ],
       [
-       0.8864,
-       -0.1786,
+       0.8925,
+       -0.1808,
        1.325
       ]
      ],
@@ -862,7 +862,7 @@
       "place": 1,
       "rootKeep": 1.0,
       "rootThick": 1.2,
-      "trunkHighM": 0.66,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.238,
       "lean": [
        1.84,
@@ -890,8 +890,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/far-right-head-plain-brow-band.rough.glb",
-     "bytes": 1807060,
-     "sha256": "33395e93531466b7dff2f5d414887649b5d3205385c744422b3fcd4b2db20c19",
+     "bytes": 1781888,
+     "sha256": "4131c643c6e556f3d222dbcddf885222b75fcc538c05c68758d651edcdf06bfc",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -902,8 +902,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8385,
-       "points": 4197
+       "triangles": 8382,
+       "points": 4196
       },
       {
        "material": "fern",
@@ -918,8 +918,8 @@
        0.8875
       ],
       [
-       0.9162,
-       -0.1895,
+       0.9166,
+       -0.1896,
        1.325
       ]
      ],
@@ -976,7 +976,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
@@ -1000,8 +1000,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4995448,
-     "sha256": "637466a180d4cfd6ea0599dac774d09cd160ae8792000055d0eda211929b99df",
+     "bytes": 4998156,
+     "sha256": "b30ccf8574b1cf71c14581a87217c36d09c8edc9fdf6fa56449ebd6a35f67022",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1012,8 +1012,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12916
+       "triangles": 25831,
+       "points": 12915
       },
       {
        "material": "fern",
@@ -1028,8 +1028,8 @@
        0.8875
       ],
       [
-       0.9165,
-       -0.1896,
+       0.9162,
+       -0.1895,
        1.325
       ]
      ],
@@ -1086,7 +1086,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
@@ -1110,8 +1110,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/far-right-head-plain-brow-band.preview.glb",
-     "bytes": 4995448,
-     "sha256": "637466a180d4cfd6ea0599dac774d09cd160ae8792000055d0eda211929b99df",
+     "bytes": 4998156,
+     "sha256": "b30ccf8574b1cf71c14581a87217c36d09c8edc9fdf6fa56449ebd6a35f67022",
      "layoutSolid": "Far right head (plain, brow band)",
      "sheetKey": "T-G",
      "meshes": [
@@ -1122,8 +1122,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25835,
-       "points": 12916
+       "triangles": 25831,
+       "points": 12915
       },
       {
        "material": "fern",
@@ -1138,8 +1138,8 @@
        0.8875
       ],
       [
-       0.9165,
-       -0.1896,
+       0.9162,
+       -0.1895,
        1.325
       ]
      ],
@@ -1196,7 +1196,7 @@
       "place": 2,
       "rootKeep": 0.12,
       "rootThick": 0.85,
-      "trunkHighM": 0.264,
+      "trunkHighM": 0.0,
       "bandBreakM": 0.578,
       "lean": [
        1.15,
