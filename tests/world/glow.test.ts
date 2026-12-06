@@ -11,7 +11,7 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { beamGainOf, beamOf, floorsOf, glowBeamsOf, hazeOf } from '../../src/world/air.ts';
 import { shaftsOf } from '../../src/world/inside.ts';
 import { readLook, type Triple } from '../../src/world/look.ts';
-import { GLOW_BEAMS, glowAt, glowLines, glowParsLines, glowUniforms, setGlow, surfaceMaterial, surfaceNames, thrownUniforms, wetMirrorAt, type GlowBeam, type GlowMist } from '../../src/world/surfaces.ts';
+import { GLOW_BEAMS, glowAt, glowLines, glowParsLines, glowUniforms, setGlow, surfaceMaterial, surfaceNames, thrownUniforms, wetMirrorAt, wetStandAt, type GlowBeam, type GlowMist } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -45,6 +45,37 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     expect(bent(1.1)).toThrow(/wetGlow01.*share/);
     expect(bent(0)).not.toThrow();
     expect(bent(1)).not.toThrow();
+  });
+
+  it('lets water stand in patches: the whole mirror where it stands, the damp share between, by two numbers of the look file', () => {
+    expect(look.inside.wetGlowPatchM).toBe(lookFile.inside.wetGlowPatchM);
+    expect(look.inside.wetGlowDamp01).toBe(lookFile.inside.wetGlowDamp01);
+    expect(typeof lookFile.inside.wetGlowPatchMNote).toBe('string');
+    expect(typeof lookFile.inside.wetGlowDamp01Note).toBe('string');
+    // A patch is smaller than a slab is long and wider than a hand; the damp stone mirrors less than half.
+    expect(look.inside.wetGlowPatchM).toBeGreaterThan(0.1);
+    expect(look.inside.wetGlowPatchM).toBeLessThan(1.5);
+    expect(look.inside.wetGlowDamp01).toBeLessThan(0.5);
+    const bent = (key: string, value: unknown) => {
+      const file = JSON.parse(JSON.stringify(lookFile));
+      file.inside[key] = value;
+      return () => readLook(file, config.look.lightGroups, ids);
+    };
+    expect(bent('wetGlowPatchM', 0)).toThrow(/wetGlowPatchM.*size/);
+    expect(bent('wetGlowPatchM', -1)).toThrow(/wetGlowPatchM.*size/);
+    expect(bent('wetGlowDamp01', -0.1)).toThrow(/wetGlowDamp01.*share/);
+    expect(bent('wetGlowDamp01', 1.1)).toThrow(/wetGlowDamp01.*share/);
+    expect(bent('wetGlowDamp01', 0)).not.toThrow();
+    // The damp share under the field's cut, the whole over it, a soft edge between that rises all the way.
+    expect(wetStandAt(0, 0.1)).toBeCloseTo(0.1, 12);
+    expect(wetStandAt(0.42, 0.1)).toBeCloseTo(0.1, 12);
+    expect(wetStandAt(0.5, 0.1)).toBeCloseTo(0.55, 12);
+    expect(wetStandAt(0.58, 0.1)).toBeCloseTo(1, 12);
+    expect(wetStandAt(1, 0.1)).toBeCloseTo(1, 12);
+    expect(wetStandAt(0.46, 0.1)).toBeGreaterThan(wetStandAt(0.44, 0.1));
+    expect(wetStandAt(0.46, 0.1)).toBeLessThan(wetStandAt(0.5, 0.1));
+    expect(wetStandAt(0.3, 1)).toBe(1);
+    expect(wetStandAt(0.3, 0)).toBe(0);
   });
 
   it('mirrors nothing until beams are handed in, takes at most its own count of them and puts the others out', () => {
@@ -187,7 +218,7 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
 
   it('lays the mirror in the shader by the same lines, on the wet\'s own gloss alone, and leaves it out of the room\'s turned mirror', () => {
     for (const line of [
-      'float sfGOn = uSfGlow * sfWetGloss;',
+      'float sfGOn = uSfGlow * sfWetGloss * sfWetStand;',
       'if (uSfThrowTurned > 0.5) sfGOn = 0.0;',
       'vec3 sfGR = reflect(-sfGV, sfGN);',
       'float sfGMirror = 0.02 + 0.98 * pow(1.0 - clamp(dot(sfGN, sfGV), 0.0, 1.0), 5.0);',
@@ -219,7 +250,8 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     const plain = drawn({});
     const lit = drawn({ glow });
     const both = drawn({ glow, thrown });
-    expect(plain.shader.fragmentShader).not.toContain('LOOK_GLOW');
+    expect(plain.shader.fragmentShader).not.toContain('#define LOOK_GLOW');
+    expect(plain.shader.fragmentShader).not.toContain('uniform float uSfGlow;');
     expect(plain.shader.uniforms.uSfGlow).toBeUndefined();
     expect(lit.shader.fragmentShader).toContain(glowParsLines);
     expect(lit.shader.fragmentShader.split(glowLines)).toHaveLength(2);
@@ -230,6 +262,17 @@ describe('the glow of a shaft in the mist, mirrored by a wet surface', () => {
     expect(lit.shader.uniforms.uSfGlowLight).toBe(glow.uSfGlowLight);
     expect(lit.shader.uniforms.uSfGlowMist).toBe(glow.uSfGlowMist);
     expect(lit.key).toBe(`${plain.key}-glow`);
+    // Where water stands: the surface's own lines, laid with the glow alone, and the look file's two numbers.
+    const stand = 'sfWetStand = mix(uSfGlowPatch.y, 1.0, smoothstep(0.42, 0.58, sfFbm(sfP / uSfGlowPatch.x + 71.0)));';
+    expect(lit.shader.fragmentShader.split(stand)).toHaveLength(2);
+    expect(lit.shader.fragmentShader.split('float sfWetStand = 1.0;')).toHaveLength(2);
+    expect(lit.shader.fragmentShader.indexOf('float sfWetStand = 1.0;')).toBeLessThan(lit.shader.fragmentShader.indexOf(stand));
+    expect(lit.shader.fragmentShader.indexOf(stand)).toBeLessThan(lit.shader.fragmentShader.indexOf(glowLines));
+    expect(glowParsLines).toContain('uniform vec2 uSfGlowPatch;');
+    const patch = lit.shader.uniforms.uSfGlowPatch.value as THREE.Vector2;
+    expect(patch.x).toBe(look.inside.wetGlowPatchM);
+    expect(patch.y).toBe(look.inside.wetGlowDamp01);
+    expect(plain.shader.uniforms.uSfGlowPatch).toBeUndefined();
     expect(both.key).toBe(`${plain.key}-thrown-glow`);
     expect(drawn({ thrown }).key).toBe(`${plain.key}-thrown`);
     expect(both.shader.fragmentShader.split(glowLines)).toHaveLength(2);

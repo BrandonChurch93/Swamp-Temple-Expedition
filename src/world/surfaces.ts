@@ -395,6 +395,11 @@ export function setGlow(glow: Glow, beams: readonly GlowBeam[], mist: GlowMist, 
   glow.uSfGlowMist.value.set(mist[0], mist[1], mist[2], mist[3]);
   glow.uSfGlow.value = beams.length > 0 ? share01 : 0;
 }
+/** How far water stands on a wet face where the made field is `field01`: whole in a patch, `damp01` between the patches, a soft edge between (the shader's own line). */
+export function wetStandAt(field01: number, damp01: number): number {
+  const t = Math.min(1, Math.max(0, (field01 - 0.42) / (0.58 - 0.42)));
+  return damp01 + (1 - damp01) * t * t * (3 - 2 * t);
+}
 /** The mirror's share of what meets a wet face, by the cosine between the face's normal and the way to the eye: water's own share at a square look, the whole at a look along the face. */
 export function wetMirrorAt(cosine: number): number {
   return WATER_SQUARE + (1 - WATER_SQUARE) * (1 - Math.min(1, Math.max(0, cosine))) ** 5;
@@ -426,11 +431,11 @@ export function glowAt(p: Triple, normal: Triple, toEye: Triple, roughness01: nu
   const k = dens * chord * wide * wide / w2 * Math.exp(-d3(c, c) / w2);
   return [beam.light[0] * k, beam.light[1] * k, beam.light[2] * k];
 }
-const glowPars = (on: boolean) => (on ? `#define LOOK_GLOW ${GLOW_BEAMS}\nuniform vec4 uSfGlowFrom[LOOK_GLOW];\nuniform vec4 uSfGlowAlong[LOOK_GLOW];\nuniform vec4 uSfGlowLight[LOOK_GLOW];\nuniform vec4 uSfGlowMist;\nuniform float uSfGlow;\n` : '');
+const glowPars = (on: boolean) => (on ? `#define LOOK_GLOW ${GLOW_BEAMS}\nuniform vec4 uSfGlowFrom[LOOK_GLOW];\nuniform vec4 uSfGlowAlong[LOOK_GLOW];\nuniform vec4 uSfGlowLight[LOOK_GLOW];\nuniform vec4 uSfGlowMist;\nuniform float uSfGlow;\nuniform vec2 uSfGlowPatch;\n` : '');
 const GLOW = /* glsl */ `
 #if defined( LOOK_GLOW )
 {
-  float sfGOn = uSfGlow * sfWetGloss;
+  float sfGOn = uSfGlow * sfWetGloss * sfWetStand;
   #if defined( LOOK_THROWN )
     // The room's mirror in its water is drawn turned over: the glow is left out of it.
     if (uSfThrowTurned > 0.5) sfGOn = 0.0;
@@ -597,6 +602,10 @@ vec3 sfBump(vec3 surfPos, vec3 surfNorm, vec2 dHdxy) {
 const SURFACE_BODY = /* glsl */ `
 // How far the surface is wet and glossy here, 0 to 1: 0 where the surface is not drawn.
 float sfWetGloss = 0.0;
+#if defined( LOOK_GLOW )
+// How far water stands on the wet face here, as the mirror of the glow takes it: whole in a patch, the damp share between.
+float sfWetStand = 1.0;
+#endif
 if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The place in the world itself: in the water's mirror the world is drawn turned over, and the grain must not turn with it.
   vec3 sfP = vLookWorld;
@@ -756,6 +765,10 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
   // The wet's gloss, as far as this surface takes it: a pitted stone stays matte under a run of water, a plank shines (wetRoughness below is the same line).
   sfRough = mix(sfRough, uSfWet.z, sfWet * (1.0 - sfMoss) * uSfWetOwn);
   sfWetGloss = sfWet * (1.0 - sfMoss) * uSfWetOwn;
+  #if defined( LOOK_GLOW )
+    // Water stands in patches on a wet face and the stone between them is only damp (wetStandAt below is the same line).
+    sfWetStand = mix(uSfGlowPatch.y, 1.0, smoothstep(0.42, 0.58, sfFbm(sfP / uSfGlowPatch.x + 71.0)));
+  #endif
   // The small relief: the height, bent into the normal, and let go where a pixel is wider than the grain.
   float sfHm = sfH * uSfGrain.w * (1.0 - smoothstep(0.04, 0.3, sfWide / uSfGrain.y)) * (1.0 - sfSeam) - sfSeam * uSfGrain.w;
   // The block's edge falls away round toward the joint, by the row's depth.
@@ -1367,7 +1380,8 @@ export function surfaceMaterial(name: string | null, look: LookNumbers, facts: S
   if (thrown) Object.assign(uniforms, thrown);
   // The glow of the room's shafts as a wet surface mirrors it: the look's own shared uniforms, set by sample.
   const glow = facts.glow ?? null;
-  if (glow) Object.assign(uniforms, glow);
+  // Where water stands on a wet face, and what the damp stone between mirrors (`inside.wetGlowPatchM`, `inside.wetGlowDamp01`).
+  if (glow) Object.assign(uniforms, glow, { uSfGlowPatch: { value: new THREE.Vector2(look.inside.wetGlowPatchM, look.inside.wetGlowDamp01) } });
   // The sun's mirrored part on a wet surface: its lines are laid only where the look file's share is not 1.
   const wetSun = s.wetSunMirror01 !== 1;
   if (field) {

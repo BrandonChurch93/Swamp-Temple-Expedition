@@ -59,7 +59,7 @@ export interface LookNumbers {
      */
     bounceTimesByArea: Record<string, { times: number; easeM: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
-    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number;
+    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number; /** How wide the patches are in which water stands on a wet face, in metres, and the share of the glow the damp stone between them mirrors. */ wetGlowPatchM: number; wetGlowDamp01: number;
     /**
      * `openSkyByArea`: a room of the inside that stands open to the sky, by its area's id in world/layout.json: the
      * sky seen above its walls, how many times the common mist its air holds, and the share of the sky's light that mist sends on.
@@ -226,6 +226,13 @@ function least0(r: Reader, key: string): number {
 function share01(r: Reader, key: string): number {
   const n = r.number(key);
   if (!(n >= 0 && n <= 1)) throw new Error(`\`${key}\` of the look file is ${n}: a share is 0 to 1.`);
+  return n;
+}
+
+/** A size of the look file: a number over 0, in metres, or a loud failure. */
+function over0(r: Reader, key: string): number {
+  const n = r.number(key);
+  if (!(n > 0)) throw new Error(`\`${key}\` of the look file is ${n}: a size is over 0, in metres.`);
   return n;
 }
 
@@ -416,7 +423,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
-      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'), wetGlow01: share01(inside, 'wetGlow01'),
+      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'), wetGlow01: share01(inside, 'wetGlow01'), wetGlowPatchM: over0(inside, 'wetGlowPatchM'), wetGlowDamp01: share01(inside, 'wetGlowDamp01'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
