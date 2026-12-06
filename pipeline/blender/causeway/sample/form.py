@@ -487,7 +487,10 @@ def build(data, size, vox, upto=None, seed=0):
                 y = g.front_y(x, z)
                 pts.append((x, (yb if y is None else min(y, yb + fr[6])) + fr[5], z))
             lo_, hi_ = bounds(pts, fr[4])
-            add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts))), fr[9], pad=fr[10])
+            if len(fr) > 13 and fr[13] > 0:  # a fourteenth number over 0: the rod ends flat, a cut bar (the sheet T-H), not round
+                add((lo_, hi_, lambda X, Y, Z, pts=pts, zend=zt - long: np.maximum(tube(X, Y, Z, pts, [fr[4]] * len(pts)), zend - Z)), fr[9], pad=fr[10])
+            else:
+                add((lo_, hi_, lambda X, Y, Z, pts=pts: tube(X, Y, Z, pts, [fr[4]] * len(pts))), fr[9], pad=fr[10])
     # the side behind the ear: the cloth of the headband hangs down there, a flap in low relief, a groove inside its edge, pleats across it
     fl = N("sideFlap")
     if fl[4] > 0:
