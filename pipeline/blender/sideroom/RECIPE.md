@@ -33,7 +33,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage roof | `side-passage-roof.glb` | 1,496 |
 | Cell floor | `cell-floor.glb` | 6,792 |
 | Cell back wall | `cell-back-wall.glb` | 11,131 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 10,569 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 13,689 |
 | Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 8,842 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 10,602 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 40,320 |
@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 37,884 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 44,504 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 33's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 34's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -460,3 +460,15 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 4 files new, 21 the same bytes (MEASURED). 25 files. The full set 190,652 triangles and 8,814,440 bytes, the smaller set 33,689 triangles and 2,091,276 bytes.
 - Of the 4, two are the skeleton's and the bedroll's (with the hat). The other two, `jamb-right-of-the-camera.glb` and `side-passage-wall-north.glb`, differ from take 32's files in two numbers each of the exporter's tangents, by 0.0001 and 0.0002 (MEASURED by reading both files' buffers; every place, normal, mask, tone and index is the same): the modelling program's export, not the recipe. No stone moves.
+
+## Take 34 (Dec 6, 2026, 9:54 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `5a452b04`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 1 of the page's still of take 33 beside S11 (`his limbs are thin lumpy tubes of a grey-green mottled cloth that reads as moss or felt, his shins bare sticks with a ball at each end and no feet, one small white hand`), gap 2 (`the hat is a dark ring on the dark bedroll, hardly found`) and gap 3 (`a few hard lines for webs where S11's are soft dusty sheets over him and the wall`), and by toned working looks in the modelling program from S11's eye and narrowed to him, beside S11, unmarked.
+- His skull (`things.skeleton.skull`), for the same gap (`it is a smooth cream egg where S11's is brown and worn with cheekbones and a jaw`): the cheekbones stand further out, the cheeks under them and the temples fall further in, the brow stands a little (`cheek01`, `hollow01`, `temple01`, `brow01`), and its tone is lower than the other bones' (`tone01` 0.8, a new optional key, default 1).
+- His feet (`things.skeleton.foot`, new code): at the end of each shin a heel and five toes of two bones each with knuckles, spread and curled down, S11's long feet of bones. His hands larger with longer finger bones (`hand.palmM`, `bonesM`, `M`, `knobM`, `spreadDeg`); his bones thicker (`boneM` 0.016, `thinBoneM` 0.0105).
+- His cloth: fuller sleeves and trouser legs (`sleeveM` 0.052, `trouserM` 0.062); `clothStain`: wide dark stains on the cloth by the maker's tone, so that the look's fine mottle reads less as moss; the jacket's lapels roll further out, its collar stands higher, its pocket flaps stand prouder (`body.front`). The cloth's colour is the look's (ask 7).
+- The hat (`things.dressing.hat`): its cloth carries no darkening of the maker's (`tone` 1), where the bedroll's stands at 0.55 and under. The webs (`things.dressing.webs`, all three): `fine`, a new optional key: 36 more rings of threads 0.0012 m wide between the net's own, at unlike shares of each spoke, a few spans torn; thinner than a point of the picture at the judged eye's distance, they draw together as a haze. No sheet is laid (take 10: the look draws a whole sheet of this surface as a closed veil).
+- The passage's walls and the jambs (`stone.faces`, three rows), for gap 3 (`smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6); the fine mottle of a stone's tone stronger (`stone.tone.fine` 0.14 to 0.2). No point moves. The tone is one key for all the room's laid stones, so every file of laid stone is new by its tones alone.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 22 files new, 3 the same bytes (MEASURED). 25 files. The full set 200,392 triangles and 9,961,460 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.
