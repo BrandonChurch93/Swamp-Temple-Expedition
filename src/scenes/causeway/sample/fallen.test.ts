@@ -14,7 +14,7 @@ import { turnAboutY } from '../../../core/draw.ts';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { apartFaults, carveOwnFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, sheetFaults, walkedGround, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
+import { apartFaults, carveOwnFaults, fallenFaults, fringeBandFaults, lyingFaults, modelFaults, mossOf, paleFaults, posedAgainst, posedApart, posedReach, pointCountFaults, readGlb, sheetFaults, underFloor, walkedGround, writeGlb, type ApartLimits, type FallenRecord, type HeadData, type LyingLimits, type ModelLimits } from './checks.ts';
 import { builtHeads, fallenHead, fallenHeadRecord, fallenPose, fallenHeadSolids, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, tierNames, turnedBy } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -241,6 +241,42 @@ describe('the fallen heads of the causeway: their files', () => {
       expect(has(faults(table(), () => null), /does not lie at/), name).toBe(true);
     }
   });
+
+  it('ends the roots of a fallen head in its own stone over its foot, the break: no point of them stands under the foot, where nothing lies for a root to run on (take 18); told from a copy whose roots hang lower by the data\'s fallenRootEndM', () => {
+    const end = numberOf('fallenRootEndM');
+    expect(end).toBeGreaterThan(0);
+    let withRoots = 0;
+    for (const { name, record } of made) {
+      const bytes = bytesOf(record.file);
+      const roots = underFloor(bytes, data.materials.roots, 0);
+      if (!rooted(name)) {
+        expect(roots.points, record.file).toBe(0);
+        continue;
+      }
+      withRoots += 1;
+      expect(roots.points, record.file).toBeGreaterThan(0);
+      expect(roots.under, `${record.file}: its lowest root point stands at ${roots.lowest.toFixed(3)} m`).toBe(0);
+      // the roots come down to the break all the same: their lowest point lies under the height at which they go into the stone
+      expect(roots.lowest, record.file).toBeLessThan(end);
+      // a copy whose roots hang lower by that height: every point of the roots, and no point of the stone
+      const glb = readGlb(bytes);
+      const copy = { json: glb.json, bin: new Uint8Array(glb.bin) };
+      for (const mesh of copy.json.meshes ?? []) {
+        for (const prim of mesh.primitives) {
+          if (copy.json.materials?.[prim.material ?? -1]?.name !== data.materials.roots) continue;
+          const accessor = copy.json.accessors![prim.attributes.POSITION];
+          const view = copy.json.bufferViews![accessor.bufferView];
+          const step = view.byteStride ?? 12;
+          const floats = new DataView(copy.bin.buffer, copy.bin.byteOffset + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0));
+          for (let row = 0; row < accessor.count; row += 1) floats.setFloat32(row * step + 4, floats.getFloat32(row * step + 4, true) - end, true);
+        }
+      }
+      const hung = writeGlb(copy);
+      expect(underFloor(hung, data.materials.roots, 0).under, record.file).toBeGreaterThan(0);
+      expect(underFloor(hung, STONE, 0).lowest, record.file).toBeCloseTo(underFloor(bytes, STONE, 0).lowest, 6);
+    }
+    expect(withRoots).toBeGreaterThan(0);
+  });
 });
 
 describe('the fallen heads of the causeway: their places', () => {
@@ -325,7 +361,7 @@ describe('the fallen heads of the causeway: their places', () => {
     expect(() => fallenHeadRecord(sources, names[0], 'no such tier')).toThrow(/is not a tier/);
   });
 
-  it('keeps the data\'s fallenApartM from the box of every other thing, stands within fallenReachM of its box\'s middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by two of the scan\'s steps (take 7), from a shorter reach, from a turn past the scan\'s and from a turn between its steps', () => {
+  it('keeps the data\'s fallenApartM from the box of every other thing, stands within fallenReachM of its box\'s middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data\'s most (take 7), from a shorter reach, from a turn past the scan\'s and from a turn between its steps', () => {
     const build = (sources.config.units as unknown as Record<string, { build: { noFloor?: string[]; kinds: { waters: string[] } } }>)[UNIT].build;
     const noFloor = build.noFloor ?? [];
     const way = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
@@ -350,10 +386,14 @@ describe('the fallen heads of the causeway: their places', () => {
         const by = (apart.leastM - lim.apartM / 2) / apart.leastM;
         const slid = { ...thing, pose: { ...thing.pose, p: [p[0] + (apart.to[0] - apart.from[0]) * by, p[1] + (apart.to[1] - apart.from[1]) * by, p[2] + (apart.to[2] - apart.from[2]) * by] as [number, number, number] } };
         expect(has(apartFaults(posedApart(slid, bytes, skins, rest), lim), /comes within .* of the box of/), `${name} ${t}`).toBe(true);
-        // a broken copy: the head turned on about the upright through the middle of its height, by two of the scan's steps to either side (take 7 left the left head at such a turn, 0.010 m from a plinth's box)
+        // a broken copy: the head turned on about the upright through the middle of its height, by each whole count of the scan's steps, to either side, that keeps it inside the data's fallenTurnMostDeg (take 7 left the left head two steps on, 0.010 m from a plinth's box; since take 18 its roots end at its foot, and it takes five steps to bring it inside the data's gap)
         const tall = record.lying!.tall;
         const half = turnedBy(thing.pose.q, [0, tall / 2, 0]);
-        for (const on of [2 * step, -2 * step]) {
+        const ons: number[] = [];
+        for (let on = step; Math.abs(lim.turnDeg + on) <= lim.turnMostDeg; on += step) ons.push(on);
+        for (let on = -step; Math.abs(lim.turnDeg + on) <= lim.turnMostDeg; on -= step) ons.push(on);
+        expect(ons.length, `${name} ${t}`).toBeGreaterThan(0);
+        for (const on of ons) {
           const q = times(turnAboutY(on), thing.pose.q);
           const h = turnedBy(q, [0, tall / 2, 0]);
           const turned = { ...thing, pose: { p: [p[0] + half[0] - h[0], p[1] + half[1] - h[1], p[2] + half[2] - h[2]] as [number, number, number], q } };

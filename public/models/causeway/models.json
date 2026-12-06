@@ -1837,8 +1837,8 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/fallen-head-in-the-water-left.rough.glb",
-     "bytes": 1686568,
-     "sha256": "64ae9d04ff42e7e090825df9452f2cd5e9baf28948bfe3940a4d09232461f806",
+     "bytes": 1715704,
+     "sha256": "180df99a65e1f4a7b5ce21f15410e76d21f7d2940fdfd70cff2f0c853f941d07",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1849,8 +1849,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 8381,
-       "points": 4046
+       "triangles": 8404,
+       "points": 4102
       }
      ],
      "plantFeet": [],
@@ -1942,8 +1942,8 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4977624,
-     "sha256": "c6aa01e14eb6218160b60212b6e8aa9720a11934bf20ad3e060adef00eea906f",
+     "bytes": 4930588,
+     "sha256": "9afac596ddc684303cb034cc956db3d2e5a2bad88e02fe6d149a512564730300",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -1954,8 +1954,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25819,
-       "points": 12765
+       "triangles": 25842,
+       "points": 12821
       }
      ],
      "plantFeet": [],
@@ -2047,8 +2047,8 @@
     "film": {
      "tier": "preview",
      "file": "public/models/causeway/fallen-head-in-the-water-left.preview.glb",
-     "bytes": 4977624,
-     "sha256": "c6aa01e14eb6218160b60212b6e8aa9720a11934bf20ad3e060adef00eea906f",
+     "bytes": 4930588,
+     "sha256": "9afac596ddc684303cb034cc956db3d2e5a2bad88e02fe6d149a512564730300",
      "layoutSolid": "Fallen head in the water, left",
      "sheetKey": "T-G",
      "meshes": [
@@ -2059,8 +2059,8 @@
       },
       {
        "material": "pale-root-bark-of-the-temple-tree",
-       "triangles": 25819,
-       "points": 12765
+       "triangles": 25842,
+       "points": 12821
       }
      ],
      "plantFeet": [],

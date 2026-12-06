@@ -2311,6 +2311,10 @@
    "v": 0.45,
    "note": "Starting number. The fallen heads, take 4. How far beyond the foot's own plan, in metres on every side, the roots of a fallen head may lie: the stone stands wider than that plan at its cheeks and ears, and a root that lies on them must not be ended there. The bake (lying_footing on the bake branch) grows the reach of the roots by it; rootReachInM is then taken off it as for a standing head. With the plan alone as the reach every root ended at the crown's edge (MEASURED in the first bake of take 4: 91 of 100 root points above 2.0 m of the head's 2.52 m)."
   },
+  "fallenRootEndM": {
+   "v": 0.25,
+   "note": "Starting number. The fallen heads, take 18 (Dec 6, 2026; the lead's note n3044 of Dec 5, 2026: the worst place of the builder's own area beside its approved picture). How far over its foot, the break, a root of a fallen head goes into the head's own stone, in metres: where a root comes this low it dives (rootDive) and ends in the stone. A fallen head lies broken off its plinth, so nothing lies under its foot; until this take its roots ran on over the sill that stands in for the plinth (fallenRootSillM) and out past the foot, and from the camera of the unit's approved picture they stood off the head's lower edge in the air like fingers. MEASURED on the rough file before it: 994 of 10,040 root points under the foot, the lowest 0.168 m under it. sculpt_head.py (lying_footing) hands it to roots.py as the footing's endOverM; a standing head's footing names none."
+  },
   "fallenRootFoot": {
    "v": [
     0.0,
