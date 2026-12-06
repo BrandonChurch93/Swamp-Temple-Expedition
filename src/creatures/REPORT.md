@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:46 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:57 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:57 AM MT, Dec 6: my four green alone on the tip with the alligator's take 30 (`d7dc22a5`) (the four have not run on this commit)
+
+- Green by my four, run alone on `d7dc22a5060f32fbf01bbf9340430f27217630e5`, 6:31:21 to 6:57:04 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.85s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1485.06s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 150, 151 and this one, with main `34096154`, the kit's text alone, merged under entry 151); the four have not run on it. `d7dc22a5` holds the alligator's take 30 (`541252cf`: a lower snout with a blunt round tip, the nostrils' pad, larger teeth), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on its takes 28 and 29 and the spider's ninth take. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 724 MB free after the four; under 2 GB (n3030, point F), so I cleared the test runs' builds of the page under `out/work/test-*` (1,368 MB, made again by any test run): 2089 MB free after.
+- Next, in scratch on the bake tree (nothing pushed): the hard planes of the alligator's head rounded off beside T-F (the snout rounder across, the nose and the lower jaw closing as a dome and no disc, the pads and brows of more points), then its mouth's line; then the spider's jaws beside S08.
 ## 6:46 AM MT, Dec 6: heartbeat: my four still run on the tip with take 30 (the four have not run on this commit)
 
 - My four run alone on `d7dc22a5060f32fbf01bbf9340430f27217630e5` since 6:31:21 AM MT; tsc and the build ended with exit 0, the tests run and should end near 6:57 AM MT. The next entry names their printed ends. Beside them: text and small reads alone.
