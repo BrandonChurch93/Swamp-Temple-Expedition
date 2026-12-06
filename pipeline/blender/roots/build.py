@@ -1951,6 +1951,7 @@ def build_cut_vines():
         for _ in range(kind['count']):
             r0 = rng.uniform(*kind['radiusM']); seedv = rng.uniform(0, 1000); g = r0 + K['swayM']; gz = r0 + K['swayDeepM']
             x = rng.uniform(lerp(lo[0], hi[0], kind['across01'][0]) + g, lerp(lo[0], hi[0], kind['across01'][1]) - g); z = rng.uniform(lo[2] + gz, hi[2] - gz)
+            if kind.get('evenAcross'): xa, xb = lerp(lo[0], hi[0], kind['across01'][0]) + g, lerp(lo[0], hi[0], kind['across01'][1]) - g; x = xa + (_ + (x - xa) / (xb - xa)) / kind['count'] * (xb - xa)   # the gate's cut vines, take 3: the strands of a kind stand spread over its width, each within its own share of it by the place it drew, so that no five of them hang as one bunch; no number is drawn for it; kinds without the key are made as before
             top = min([hi[1]] + [b[0][1] for b in over if inside(b, x, z) and b[0][1] > lo[1]]); foot = lo[1] + rng.uniform(*kind['overFootM']); floor = floor_at(x, z)
             m = max(6, round((top - foot) / K['stepM'])); pts, radii = [], []
             for i in range(m + 1):
@@ -1958,7 +1959,12 @@ def build_cut_vines():
                 pts.append((x + free * K['swayM'] * n(1.3, K['swayScaleM']), y, z + free * K['swayDeepM'] * n(6.1, K['swayScaleM']))); radii.append(r0 * lerp(1.0, kind['tip01'], t))
             if kind.get('leanM'):                                                                          # the heart's take 25: a root that grips a thing does not hang plumb: its foot stands to one side of its top (leanM) and it bows on its way (bowM), inside the thing's box; drawn from a seed of its own, so that every other number stays
                 ln = rgl.uniform(*kind['leanM']); bw = rgl.uniform(*kind['bowM']); cu = kind.get('curl'); ca, ct, cp = (rgl.uniform(*cu['ampM']), rgl.uniform(*cu['turns']), rgl.uniform(0, 2 * math.pi)) if cu else (0.0, 0.0, 0.0)   # the heart's take 26: a root that winds on its way down (curl: so far to each side, so many turns, from nothing at its top over fromM); kinds without the key draw nothing more
-                pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + ln * (i / m - 0.5) + bw * math.sin(math.pi * i / m) + (ca * min(1.0, (pts[0][1] - p[1]) / cu['fromM']) * math.sin(2 * math.pi * ct * i / m + cp) if cu else 0.0))), p[1], p[2]) for i, p in enumerate(pts)]
+                if kind.get('leanFit'):                                                                    # the gate's cut vines, take 3 (seen beside S05: strands that leaned past the thing's box were cut flat at its side and ran down it together as one bunch): the strand's lean, bow and winding are fitted inside the box instead: mirrored where that fits better, then made smaller by one factor for the whole strand, so that it keeps its form and none runs flat along the box's side; no number is drawn for it; kinds without the key are made as before
+                    offs = [ln * (i / m - 0.5) + bw * math.sin(math.pi * i / m) + (ca * min(1.0, (pts[0][1] - p[1]) / cu['fromM']) * math.sin(2 * math.pi * ct * i / m + cp) if cu else 0.0) for i, p in enumerate(pts)]
+                    fit = lambda sg: min([1.0] + [((hi[0] - r0 - p[0]) if sg * o > 0 else (p[0] - lo[0] - r0)) / abs(o) for o, p in zip(offs, pts) if abs(o) > 1e-9])
+                    sg = 1.0 if fit(1.0) >= fit(-1.0) else -1.0; fk = max(0.0, fit(sg))
+                    pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + sg * fk * o)), p[1], p[2]) for o, p in zip(offs, pts)]
+                else: pts = [(max(lo[0] + r0, min(hi[0] - r0, p[0] + ln * (i / m - 0.5) + bw * math.sin(math.pi * i / m) + (ca * min(1.0, (pts[0][1] - p[1]) / cu['fromM']) * math.sin(2 * math.pi * ct * i / m + cp) if cu else 0.0))), p[1], p[2]) for i, p in enumerate(pts)]
             masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
             leaves = []                                                                                    # each leaf by the point of the strand it grows from: the same leaf in both files
             if L:
@@ -2022,6 +2028,7 @@ def build_fallen_block():
             if CH: chop[kb] = CH['broken01']
             else: cut[kb] = K['brokenCorner01']
         if CH: rgc = rng_for('fallenBlock:chops'); chop = [c if c else rgc.uniform(*CH['others01']) for c in chop]   # the other corners: smaller breaks, drawn from a seed of their own
+        if CH and CH.get('byCorner01'): chop = [g if g is not None else c for g, c in zip(CH['byCorner01'], chop)]   # the fallen block's take 6: a corner's break may be given outright (lower left, lower right, upper left, upper right; null: as drawn); without the key as before
         cb, sb = math.cos(math.radians(lean)), math.sin(math.radians(lean)); ct, st = math.cos(math.radians(turn)), math.sin(math.radians(turn))
         cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
         def place(q):   # turned in its own face by `rollDeg` (an absent key: none), laid back about its own x (its top away, its face up), then turned about the upright
