@@ -4,6 +4,12 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 3:55:49 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, thirty-eighth part: a cut of my memory, slip 129; the heart's trials written, not started
+
+- A CUT of my memory fell at about 3:49 PM MT. SLIP 129, mine: six calls came before the reread of the saved brief: lines of the last report read with a measure by git; the next report's draft written and three pictures copied beside it; a note with a read of the heart's rows in `config/look.json`; two helper files read; a scratch script of four rough trials at `heart.test` written, not started; one poll of the four. Nothing of the repo was changed, committed, pushed or sent by them. Then the reread from 3:55 PM MT (the brief's lines 1 to 62 and its newest notes whole; the lines between are held by summary alone).
+- THE FOUR run alone on `2c776baf` since 3:48 PM MT (MEASURED at 3:49 PM MT: the type check 0, the build 0, determinism 0; the tests run). They have not run on this commit, which adds text alone.
+- NEXT, after the four (n3047, line 1, my worst place by my eye): rough trials of the heart beside S12, unmarked: the open sky's share of the glow round the sun and a gold horizon behind the tree; the rays' air stronger inside my cases. Nothing of it is in the file yet. UNKNOWN until drawn: whether the sky's glow stands at the upper right of the view at all.
+
 ## Written at 3:48:44 PM MT, Dec 6, 2026 (the clock): the round of the note n3045, thirty-seventh part: the hall of roots' far end lit by its air (n3047, line 2), in film; the flooded room's take 9 and the gate's take 4 in film
 
 - THE HALL OF ROOTS' FAR END (n3047, line 2: "the far end a grey haze. S07 has dark near roots against a lit far end"). IN at `2c776baf` (3:25 PM MT). NEW, optional: `airTint` in a shaft's row of `inside.shaftMistTimesByFire`: what the group's light is multiplied by in that shaft's AIR alone; its tint on the stone stays as it is. The row of the hole above the webs: `airTint` [1.5, 1.25, 0.9] (a warm white), `times` 10 to 5; in its row of `inside.shaftSplitByFire`: `haze01` 1.0 (new), `passM` 0.1 to 0.13, `softM` 0.06 to 0.1. The stone under that hole keeps the cool dim tint [0.3, 0.34, 0.42] that the note n2720, point 2, set.
