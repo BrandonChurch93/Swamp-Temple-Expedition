@@ -236,7 +236,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 5:10 PM MT: working frames of the limit mails of 4:44, 4:47, 4:51 and 5:09 PM MT, copies under `out/work/share/s1705/`, for the status of this hour; unreviewed.
 - Dec 5, 2026, 5:20 PM MT: working frames of the limit mail of 5:11 PM MT (causeway and boardwalk take 95, crossing take 96), copies under `out/work/share/s1705/`; unreviewed.
 - Dec 5, 2026, 9:54 PM MT: four working frames from the builders' reports of 8:42 to 8:54 PM MT (idol's eighteenth pass, hall of roots look, spider reared, flooded room take 19), copies under `out/work/share/s2153/`; unopened, unreviewed.
-- Dec 6, 2026, 12:32 AM MT, the status that follows this line: three frames from the builders' report branches, opened by the lead, as copies (`out/work/share/1206-0030/`): the gate beside S05 and the heart beside S12 (`agent/scenes-far-report` `a3095ae1`), the crossing from the walker's eyes (`agent/core-state-report` `871421ec`); with them Preview 04, unchanged.
+- Dec 6, 2026, 12:40 AM MT, the status that follows this line: three frames from the builders' report branches, opened by the lead, as copies (`out/work/share/1206-0030/`): the gate beside S05 and the heart beside S12 (`agent/scenes-far-report` `a3095ae1`), the crossing from the walker's eyes (`agent/core-state-report` `871421ec`); with them Preview 04, unchanged.
 
 ## Clock
 
@@ -2433,6 +2433,7 @@ none
 - Dec 6, 2026, 12:22 AM MT: compaction, the three-hundred-and-thirty-ninth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a look-up, five attachments and a status of mine, then a wake-up; side UNKNOWN.
 - Dec 6, 2026, 12:27 AM MT: Faults of order, cycle 340: three builders' frames were fetched and opened and this file edited before Part A and the reading. In cycle 339 Part A came last. Nothing paid or published.
 - Dec 6, 2026, 12:32 AM MT: compaction, the three-hundred-and-fortieth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: frames fetched, three opened, this file edited, then a context block; side UNKNOWN.
+- Dec 6, 2026, 12:40 AM MT: compaction, the three-hundred-and-forty-first. The check of the approved pictures passed, 26 of 26. After the summary stands no tail. Fault: a draft and four attachments preceded Part A and the reading; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
