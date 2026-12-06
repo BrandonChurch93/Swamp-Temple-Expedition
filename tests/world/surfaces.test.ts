@@ -341,7 +341,12 @@ describe('a surface of the look', () => {
     expect(torrent.clear01).toBe(0);
     expect(torrent.roughness01).toBeGreaterThanOrEqual(0.2);
     expect(Math.max(...torrent.colour)).toBeGreaterThan(0.3);
-    for (let i = 0; i < 3; i += 1) expect(torrent.colour[i]).toBeGreaterThan(wall.colour[i]);
+    // Restated on 7:06 AM MT, Dec 6, 2026: this line asked each of the three parts over the wall's. The wall's face is a
+    // cool grey now (more blue than a brown of the same lightness has), so paler is said as it is seen: the mean of
+    // the three parts, and the red and the green each, over the wall's.
+    const mean = (c: readonly number[]) => (c[0] + c[1] + c[2]) / 3;
+    expect(mean(torrent.colour)).toBeGreaterThan(mean(wall.colour));
+    for (let i = 0; i < 2; i += 1) expect(torrent.colour[i]).toBeGreaterThan(wall.colour[i]);
   });
 
   it('gives the risers and side walls of the causeway\'s flight a surface of their own, apart from the deck\'s paving: the same stone darker and wetter, with fewer pale flecks, so that the deck stays pale (the lead\'s note n2620 of Dec 4)', () => {
