@@ -5,6 +5,7 @@ Time: 7:03 AM MT, Dec 6, 2026 (clock). Written by the lead's note n3045; this br
 Head: `agent/walk-rooms` at `a1f55c20` (holds `main` `51311284`; side room take 31, flooded take 28). Bake branch `agent/walk-rooms-bake` at `e6a06160` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
+- `a1f55c20` (side room take 31, flooded take 28; holds `main` `51311284`): GREEN. Four 6:16 to 7:02 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `6c1a792f` (side room take 31, flooded take 27; holds `main` `68b18504`): GREEN. Four 4:48 to 5:33 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `87f21111` (side room take 30, flooded take 26): GREEN. Four 3:20 to 4:04 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0.
 - `c326fb3c` (side room take 27, flooded take 23): GREEN. Four 1:10 to 1:54 AM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. Holds `main` `2b734d85`.
