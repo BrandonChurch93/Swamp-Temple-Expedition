@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 21, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 22, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 4,278 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,724 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 3,272 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -35,10 +35,10 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Ring, back wall left head | `ring-back-wall-left-head.glb` | 560 |
 | Ring, back wall right head | `ring-back-wall-right-head.glb` | 560 |
 | Ring, right wall far head (half in the water) | `ring-right-wall-far-head-half-in-the-water.glb` | 560 |
-| Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 584 |
+| Roof slabs, back left edge | `roof-slabs-back-left-edge.glb` | 4,104 |
 | Sunken boulder or broken piece | `sunken-boulder-or-broken-piece.glb` | 160 |
-| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 1,712 |
-| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 12,200 |
+| Sunken head, pitted, on its side | `sunken-head-pitted-on-its-side.glb` | 10,440 |
+| Sunken head, toppled, wrapped in roots | `sunken-head-toppled-wrapped-in-roots.glb` | 18,524 |
 | Sunken plank | `sunken-plank.glb` | 162 |
 | Wading ledge: along the right wall | `wading-ledge-along-the-right-wall.glb` | 1,258 |
 | Wading ledge: back ledge widened at the left end to the side doorway | `wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb` | 428 |
@@ -328,5 +328,18 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The hanging roots of the three walls wear the look's `hanging-root-curtain` in the place of the pale root bark of the temple tree (the look's words: the roots that hang through the hall of roots' roof and cling to its walls, warm orange-brown strands; S09's are thin red-brown strands), and hang longer (`long01` 0.55 to 1). The builder's choice among the look's surfaces: the layout and the inventory name none for them (they are dressing). None hangs lower than before.
 - No way is made narrower: under `units.flooded.build.leavesOverEyeM` over the walker's eye nothing of the near head or its neck is out of its box (the room's own test measures it from the made file).
 - 50 files. The full set 93,782 triangles and 4,520,804 bytes, the smaller set 39,184 triangles and 2,329,600 bytes. 5 files new or changed, 45 the same bytes as take 20 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.2029 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 22 of `walk_builder` (Dec 5, 2026, 11:35 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `1c1b65d4`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for the gaps of the still of take 21 beside S09 and of the working looks beside S09 and S10 (`the near head is long, narrow and flat faced on a long thin neck where S09's is a broad round head on a short thick neck`; `S09 has roots that hang through the hole in the roof into its ray; the room had none`; `the fallen heads lie on bare stone where S10's lie in tufts of water weed`; `under a tangle of thick roots, its face not to be read`).
+- The near head of the right wall: broader (`wide01` 0.66 to 0.76, `earAt01` 0.82, `turnBackM` 0.09), its skull rounder (`dome01` 0.6), brow, eye hollows and lips cut deeper (`brow01` 0.2, `socket01` 0.24, `lips01` 0.18, `nose01` 0.34). The first working look of these numbers showed the old fault still: mouth and chin lay flat in the box and the brow leaned out over them like a visor, because only what is `units.flooded.build.leavesOverEyeM` over the walker's eye may leave the box. So the head is shorter (`tall01` 0.8 to 0.62: 0.744 m tall, its chin just over that height), the whole of it stands out as one round head (`out.riseM` 0.55 to 0.12, `out.M` 0.4 to 0.31), and its neck is a short thick stump under the chin, inside the box (`ends[0]`: `longM` 0.14, `bevelM` 0.04, `rM` 0.2, `end01` 0.95). In the working look from S09's own place it reads as a whole head turned to the viewer, as S09's does; S09's is taller in the skull and its eyes are lidded where mine are two cut slots.
+- The far head of the right wall: its skull rounder (`dome01` 0.52 to 0.6, `nose01` 0.34). It keeps to its box (the lead's note n2940) and still reads as a thin face in profile from S09's own place.
+- The pitted head: cells of 0.014 m in the full set (0.03 before) and wider pits (`pitScaleM` 0.022 to 0.045, `pitM` 0.03). Its ear still stands up from it as a round stub.
+- The toppled head: fewer and thinner roots over it (`wraps.runs.count` 6 to 4, `wraps.thickM` [0.016, 0.04] to [0.012, 0.028], `crossThickM` [0.008, 0.016]). Its face is still hard to read under them.
+- Water weed (`weeds`, a new optional key of a fallen head): tufts of thin three-sided blades on the pool's floor before the head's face and at its ends, inside the head's own box, in the look's `fern` (the builder's choice among the look's surfaces: the layout and the inventory name none; they are dressing). 34 tufts at the toppled head, 20 at the pitted head.
+- Roots through the roof's hole (`things.drops`, a new optional key): 16 thin roots that start in `Hole in the roof, back left` and hang free into the room, in the look's `hanging-root-curtain`, built into the file of `Roof slabs, back left edge`. They leave that slab's box, all of them over the walker: `units.flooded.build.leavesM` has a second entry for that slab, as measured (a step of `walk_builder`'s own under n3045 point 2, named in its report, to be taken back by removing the entry and the key `drops`; the first entry was the lead's ruling, n2750 ruling 2 and n2930 point 3). No thing is added to the layout, no solid changes and no way is made narrower; `world/layout.json` is not edited.
+- 50 files. The full set 111,902 triangles and 5,497,188 bytes, the smaller set 40,280 triangles and 2,411,320 bytes. 5 files new or changed, 45 the same bytes as take 21 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.2950 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 25's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 26's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -357,3 +357,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - What the working look still shows beside S11, in plain words: his limbs are still smooth tubes, only flatter; his jacket is a closed padded suit with a window on the ribs where S11's is an open jacket with lapels, pockets and buttons hanging off the shoulders; the skull is smooth.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 23 files new, 2 the same bytes (MEASURED). 25 files. The full set 83,052 triangles and 4,317,028 bytes, the smaller set 28,349 triangles and 1,740,844 bytes.
+
+## Take 26 (Dec 5, 2026, 11:35 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `1c1b65d4`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 3 of the still of take 25 beside S11 (`his jacket is a pale tight suit where S11's hangs open`) and the working look (`his limbs are smooth tubes, only flatter`).
+- His cloth: `sleeveM` 0.046 to 0.05, `trouserM` 0.052 to 0.058; where a limb lies its cloth is `limp.wide01` 1.35 as wide and `flat01` 0.42 as deep as its radius (1.2 and 0.6 before). The first numbers tried (`sleeveM` 0.058, `trouserM` 0.066, `creases.M` 0.018) made a padded suit of rings in the working look and were taken back; `creases.M` stays 0.012.
+- What the working look still shows beside S11, in plain words: the cloth lies broad and limp now but is smooth, with few folds, where S11's is wrinkled; the jacket does not hang open off his shoulders; the skull is smooth.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 83,052 triangles and 4,317,032 bytes, the smaller set 28,349 triangles and 1,740,844 bytes.

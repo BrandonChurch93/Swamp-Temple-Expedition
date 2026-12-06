@@ -42,7 +42,7 @@
    ],
    "triangles": 476,
    "bytes": 22560,
-   "sha256": "110c4da26869128032c81d2017fc7af15f2380d186319415d338829d8d4f1843"
+   "sha256": "390056c5500c391a403cbbdfafc3478882ecdc2210bd128e4f913762681c62ba"
   },
   {
    "part": "flooded.carved-head-on-the-right-wall-near-no-ring",
@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 568,
-   "bytes": 27092,
-   "sha256": "8b2a9dac944d18c3858edbc70a2193575dcf37a0d6da13430e962024b36f8250"
+   "triangles": 536,
+   "bytes": 25664,
+   "sha256": "eb093e40676689bdb00140c20ee1975f447a3f0540b765c4236ecb312675e61c"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -271,11 +271,12 @@
    "part": "flooded.roof-slabs-back-left-edge",
    "file": "roof-slabs-back-left-edge.glb",
    "materials": [
+    "hanging-root-curtain",
     "wet-wall-block-stone"
    ],
-   "triangles": 408,
-   "bytes": 26936,
-   "sha256": "995aa4b5b76c82a5a200ce03e0fd068b937758658023ff2b1de0a7369f2a1eda"
+   "triangles": 1176,
+   "bytes": 73268,
+   "sha256": "f55d82759af4c8825ca5285dd0e70195f7ee611834797b88d686ceced373e2d3"
   },
   {
    "part": "flooded.roof-slabs-back-strip",
@@ -441,22 +442,24 @@
    "part": "flooded.sunken-head-pitted-on-its-side",
    "file": "sunken-head-pitted-on-its-side.glb",
    "materials": [
-    "causeway-head-stone-pitted-with-lichen"
+    "causeway-head-stone-pitted-with-lichen",
+    "fern"
    ],
-   "triangles": 340,
-   "bytes": 15812,
-   "sha256": "6ad4593f4f41cd5f5e30bfa3c9455d41570dbea698552de08f9805551ccb6943"
+   "triangles": 520,
+   "bytes": 30844,
+   "sha256": "357af7277d03fe3962da74cff96e84c2ae494a0adebda00ece44013dd4097dcb"
   },
   {
    "part": "flooded.sunken-head-toppled-wrapped-in-roots",
    "file": "sunken-head-toppled-wrapped-in-roots.glb",
    "materials": [
     "causeway-head-stone-pitted-with-lichen",
+    "fern",
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 1920,
-   "bytes": 95608,
-   "sha256": "a4e8fa02db0650025d610df3f623ec5e826497b8781516327c368b0e754eba72"
+   "triangles": 2100,
+   "bytes": 117392,
+   "sha256": "5e06b62558e4dee0087c41821e2cee7347a0f7e3385487401294127917dc9bf6"
   },
   {
    "part": "flooded.sunken-plank",
@@ -511,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 39184,
+ "triangles": 40280,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -539,6 +542,12 @@
     {
      "on": "Left wall, beyond the doorway",
      "strands": 7
+    }
+   ],
+   "drops": [
+    {
+     "from": "Roof slabs, back left edge",
+     "strands": 16
     }
    ],
    "rings": [
@@ -578,9 +587,9 @@
      "thing": "Carved head on the right wall, near (no ring)",
      "cells": [
       20,
-      21
+      17
      ],
-     "faces": 252
+     "faces": 236
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",
@@ -618,8 +627,18 @@
    "wraps": [
     {
      "thing": "Sunken head, toppled, wrapped in roots",
-     "strands": 15,
+     "strands": 11,
      "sides": 4
+    }
+   ],
+   "weeds": [
+    {
+     "thing": "Sunken head, toppled, wrapped in roots",
+     "blades": 39
+    },
+    {
+     "thing": "Sunken head, pitted, on its side",
+     "blades": 15
     }
    ]
   }
