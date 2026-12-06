@@ -373,3 +373,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The roots round the idol, take 26: they wind on their way down and thin to their ends (6:55 AM MT, Dec 6, 2026)
 
 - Why: seen by the builder in the pair of take 25 beside S12, unmarked: the roots round the idol leaned and crossed, yet each was a straight stick of one thickness with a blunt end, where S12's roots wind round the idol and thin to their ends. What: each root winds on its way down (so far to each side, so many turns, from nothing at its top; drawn from the seed of take 25's lean, after it), and a gripping root thins to under half its thickness at its foot (0.45; 0.75 before). All stay inside the thing's own box of the layout; the count, the surfaces and the heights of the cuts keep their numbers. On `agent/scenes-far-bake` at `1951f888`; run as above. 2 files of each set change; the others come out the same bytes.
+
+## The ferns on the paving, take 27: one fern more before the fallen block (7:48 AM MT, Dec 6, 2026)
+
+- One fern more stands at the fallen block's near foot, to its left (0.5 m left of the block's place and 0.65 m nearer the passage; 11 to 14 fronds of 0.5 to 0.7 m). A second place to the right of the block was written with it; the guard that keeps ferns off the walker's way refused it at the bake, and its row was taken out again. 26 ferns, 253 fronds. On `agent/scenes-far-bake` at `b8d251d2`; run as above. 1 files of each set change; the others come out the same bytes.

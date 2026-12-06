@@ -2137,7 +2137,7 @@
    ],
    "triangles": 25188,
    "bytes": 1309080,
-   "sha256": "d2cfe032f99d72868847d37aac32fb5d31c5b768ac88faf92193d435c07db8cf"
+   "sha256": "ba46bad88b04dc42b92a2eab6d2e61b6647d6eafd5db14d0cc2a1c5a696da966"
   },
   {
    "part": "gate.round-stone-door",
@@ -2333,13 +2333,13 @@
    ],
    "min": [
     -5.4845,
-    -0.0154,
+    -0.0358,
     -2.6926
    ],
    "max": [
     5.4996,
     5.6603,
-    3.5827
+    3.5853
    ]
   },
   {

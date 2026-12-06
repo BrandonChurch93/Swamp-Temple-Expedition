@@ -219,3 +219,11 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (6:55 AM MT, Dec 6, 2026)
 
 - Take 9: the roof tree leads one root to each start of the growth's take 29 (ten thinner roots over the left tiers, three over the right, two heavy ones at the left), so the roots over the top run to where the growth's roots now begin; the roots that lead to the door's jambs keep their way. On `agent/scenes-far-bake` at `1951f888`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The growth over the temple front, take 30: the great root's foot swells and arches off the paving at the right jamb (7:48 AM MT, Dec 6, 2026)
+
+- The great root down the right jamb swells by half its radius where it comes onto the paving (over 0.35 m of its way to either side of the landing), stays thick along its run on the paving (0.8 of its radius at the landing; 0.5 before) and its first half on the paving arches 0.1 m off it as a knuckle; every other root is made as in take 29. Two forms before this one gave the roots of the left jamb the same foot: seen beside S05 they ran together into one pale lump there, and those two rows went back to take 29's values. On `agent/scenes-far-bake` at `b8d251d2`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roof tree's stout roots over the temple top, remade (7:48 AM MT, Dec 6, 2026)
+
+- Take 10: the roof tree's roots follow the growth's take 30 (the same count, places a little moved with the great root's foot) On `agent/scenes-far-bake` at `b8d251d2`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
