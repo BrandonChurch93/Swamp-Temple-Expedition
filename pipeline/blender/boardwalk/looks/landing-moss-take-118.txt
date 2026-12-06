@@ -30,5 +30,16 @@ RUN (Dec 6, 2026, 4:31:12 to 4:31:37 PM MT, exit 0; the bake's own MOSS line)
 - Besides the files that always differ and are never laid, the landing's seven trunk files differ from the laid
   ones, and nothing else.
 
-LAID, SEEN
-Not yet: this file is completed with the next commit (laid as a trial, seen beside S01, kept or taken back).
+LAID, SEEN (completed Dec 6, 2026, 4:37 PM MT, clock)
+- Laid on my branch agent/scenes-near-logrun, over 3bf78143: the landing's seven trunk files with their rows of
+  landing.models.json (the rows name this bake's commit 5f54258e).
+- MEASURED after the laying (the same scratch measure, the layout's camera of S01): 221 tresses have a point in the
+  frame (before 830); 1 of them hangs from a point outside the frame (before 610), 7.62 m from the camera, at the
+  frame's right edge.
+- SEEN, unmarked, the frame before beside the new one, and the new one beside S01 (frames of 3:32 and 4:35 PM MT):
+  the long green strands that hung into the frame's top are gone; the trunks, their limbs and the thin vines stand
+  as before. KEPT.
+- Still differs from S01: the picture has grey wisps of moss high on its far trunks at the left; ours has little
+  moss to be seen there. The picture's light is warm and low; ours is cold (the look's).
+- UNKNOWN: how the moss reads from the walker's other places at the landing; the rule judges the one camera.
+- Out again by one commit on the branch.
