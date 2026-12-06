@@ -1009,7 +1009,7 @@
      "Carved head on the right wall, near (no ring)",
      "Carved head on the right wall, far (ring half in the water)"
     ],
-    "material": "Pale root bark of the temple tree",
+    "material": "Hanging root curtain",
     "thickM": [
      0.01,
      0.022
@@ -1035,6 +1035,7 @@
     "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. By eye beside S09, unmarked: the first bake (9 and 5 strands) read as too few.",
     "clumps": 6,
     "clumpM": 0.14,
+    "take21Note": "Take 21 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 19 beside S09: `they are pale threads on a dark wall where S09's are dark and tangled`): the hanging roots of all three walls wear the look's hanging root curtain (the look's words: the roots that hang through the hall of roots' roof and cling to its walls, warm orange-brown strands) in the place of the pale root bark of the temple tree: S09's are thin red-brown strands, and of the surfaces the look names this is the nearest. The builder's choice, by eye beside S09; the layout and the inventory name no surface for them (they are dressing). NOT YET BAKED when written.",
     "take19Note": "Take 19 (Dec 5, 2026; gap 2 of the still of take 17 beside S09: `they are few, pale and straight, where S09's are many, dark and tangled`), for all three: more strands (`count`), drawn together in `clumps` bunches (each strand within about `clumpM` of its bunch's place along the wall), swaying wider and more often (`swingM`, `bendsPerM`). Their colour is the look's. By eye in a working look in the modelling program beside S09, unmarked: they read as bunches now."
    },
    {
@@ -1046,7 +1047,7 @@
      0.9
     ],
     "clearOf": [],
-    "material": "Pale root bark of the temple tree",
+    "material": "Hanging root curtain",
     "thickM": [
      0.01,
      0.022
@@ -1082,7 +1083,7 @@
      0.9
     ],
     "clearOf": [],
-    "material": "Pale root bark of the temple tree",
+    "material": "Hanging root curtain",
     "thickM": [
      0.01,
      0.022
