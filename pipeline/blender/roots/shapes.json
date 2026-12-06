@@ -58,12 +58,12 @@
    "rowsAcross": true,
    "seedStones": 154,
    "jointM": [
-    0.006,
-    0.02
+    0.012,
+    0.05
    ],
    "edgeM": [
-    0.008,
-    0.022
+    0.012,
+    0.04
    ],
    "crackShare01": 0.22,
    "crackAt01": [
@@ -80,11 +80,16 @@
     1.0
    ],
    "proudM": [
-    -0.012,
+    -0.05,
     0.0
    ],
-   "leanM": 0.006,
-   "wearM": 0.006,
+   "leanM": 0.024,
+   "wearM": 0.012,
+   "chipShare01": 0.45,
+   "chipM": 0.09,
+   "brokenShare01": 0.3,
+   "brokenM": 0.16,
+   "take49Note": "Take 49 (written 3:53 PM MT, Dec 6, 2026, before its bake; the lead's note n3047 of Dec 6, 2026, line 6: 'S07 has dark heavy near roots, carved walls, a littered wet floor'; why: seen by the builder beside S07 at roots.test, unmarked, after take 48: the paving lies as large, flat, even slabs, where S07's floor is of broken flags that lie tilted, with open joints and knocked-off corners). The paving's stones lie less true: wider joints (jointM), rounder edges (edgeM), sunk by up to 5 cm (proudM: never over the floor's height, he walks on it), leaning (leanM), more worn (wearM), and the paving has its own share of knocked-off corners and broken edges over the stone's (chipShare01, chipM, brokenShare01, brokenM). No stone is added or dropped: the count of stones and of triangles stays.",
    "take12Note": "Take 12: the paving is of smaller stones (acrossM was [0.7, 1.3], blockM [0.7, 1.5]: beside S07 the floor read as a few big smooth slabs), and it has its own proudM, leanM and wearM, far smaller than a wall stone's: it is walked on, its top stays within about 2 cm under the layout's floor, and a leaf lies on its stone and does not hang over it."
   },
   "jointM": [
