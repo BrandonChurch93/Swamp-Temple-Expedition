@@ -1,16 +1,16 @@
 # walk_builder: report
 
-Time: 10:49 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
+Time: 11:26 PM MT, Dec 5, 2026 (clock). Written by the lead's note n3045; this branch is never merged anywhere.
 
 Head: `agent/walk-rooms` at `cf920d59` (holds `main` `df66cb62`; side room take 25, flooded take 21). Bake branch `agent/walk-rooms-bake` at `3875d33c` (it imports `bpy`; it goes nowhere).
 
 Green or red, by which lines (MEASURED on this machine, one four at a time, nothing beside it):
 - `4c50f69f`: GREEN. Four 9:07 to 9:50 PM MT: build 0; tests 208 of 208 files, 2,241 passed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. Holds `main` `93297527`, side room take 23, flooded take 19.
-- `cf920d59` (the head; side room take 25, flooded take 21): no four finished yet: its four started 10:21 PM MT and runs now, alone (build 0 so far); tsc 0 and the two rooms' tests pass.
+- `cf920d59` (the head; side room take 25, flooded take 21): RED in its run by two lines, both green alone. Four 10:21 to 11:02 PM MT: build 0; tests 206 of 208 files, 2,192 passed, 1 failed, 1 expected fail, 2 skipped; determinism PASS (take hash `03a35478`); tsc 0. The two lines: (a) `tests/core/page.test.mjs`, the test of the site as it ships opened with no parameters: a wait of 182 s on the page ran out (a time limit); (b) the worker of `src/perform/whole.test.ts` exited before its 48 tests ran (`Worker exited unexpectedly`: no time limit by the letter). Run alone, one after the other, 11:03 to 11:20 PM MT: `src/perform/whole.test.ts` 48 of 48, `tests/core/page.test.mjs` 66 of 66. By n3040 (`red by a time limit alone, green alone, is green`) line (a) is green; line (b) I name and do not call green by myself. Neither file is mine; my own commits since `4c50f69f` change only made files, looks, the two recipes and `ASSETS.md` (MEASURED from git), and `main` `df66cb62` came in.
 - `cf65aaef`, `300278cb`, `43992f2b`, `2f4e91e2` (between them): no four of their own; tsc 0 and the two rooms' tests pass on each hand-in.
 - `658c58b9`, `01652ea8` and older: GREEN, as the report of 8:54 PM MT has them.
 
-FOR THE BATCH: 4c50f69f
+FOR THE BATCH: 4c50f69f (a clean four). `cf920d59` is newer and green but for the two lines above, both green alone: the lead's choice.
 
 Done since the report of 8:54 PM MT, worst first beside S09, S10 and S11 (n3044, n3045):
 1. The four of `4c50f69f`: green (above). The page's stills of takes 19 and 23 beside S09 and S11, one gap line each in the rooms' `RECIPE.md`.
