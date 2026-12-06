@@ -3,7 +3,7 @@
 // as optional; each act is played by the head, the feet and the hands, and counts only when the walk's own state
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
-import { movingOf, slotOf } from '../walk/state.ts';
+import { floorAt, movingOf, slotOf } from '../walk/state.ts';
 import { facing, gapTo, headingOf, inside, turned, turnedBy } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
@@ -81,7 +81,7 @@ function wayPoints(p: Performer): { points: Vec3[]; gap: Vec3[]; stops: number[]
   areas.forEach((area, k) => {
     const found = sources.layout.areas.find((a) => a.unit === area.unit);
     const path: Vec3[] = (found?.path ?? []).map((point) => [point.p[0], point.p[1], point.p[2]]);
-    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) ?? overSightOf(p, found, after, point) ?? ownSightOf(p, found, point))); lates.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) !== null)); aheadFroms.push(...(found?.path ?? []).map((point) => aheadFromOf(found, after, point))); owns.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) === null && ownSightOf(p, found, point) !== null)); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); passes.push(...(found?.path ?? []).map((point) => passOf(p, found, point))); return; }
+    if (k < areas.length - 1) { out.push(...path); stops.push(...(found?.path ?? []).map((point) => (point as { stop_s?: number }).stop_s ?? 0)); sights.push(...(found?.path ?? []).map((point) => sightOf(found, point))); firsts.push(...(found?.path ?? []).map((point) => firstSightOf(found, point))); firstEyes.push(...(found?.path ?? []).map((point) => firstEyeOf(found, point))); { const after = areas[k + 1] === undefined ? undefined : sources.layout.areas.find((a) => a.unit === areas[k + 1].unit); aheads.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) ?? overSightOf(p, found, after, point) ?? ownSightOf(p, found, point))); lates.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) !== null)); aheadFroms.push(...(found?.path ?? []).map((point) => aheadFromOf(found, after, point))); owns.push(...(found?.path ?? []).map((point) => aheadSightOf(found, after, point) === null && overSightOf(p, found, after, point) === null && ownSightOf(p, found, point) !== null)); } views.push(...(found?.path ?? []).map((point) => viewFrom(found, point, area.unit, p.n.passWithinM))); passes.push(...(found?.path ?? []).map((point) => passOf(p, found, point) ?? comeDownOf(p, found, point))); return; }
     const run = logRunOf(sources);
     const gap = gapPoint(sources, 0);
     const side = Math.sign(gap[0]) || 1;
@@ -397,6 +397,74 @@ function passOf(p: Performer, area: unknown, point: unknown): Pass | null {
   if (from[1] > foot[1] + walk.eyeHeightM) return null;
   const k = (from[1] - here.floor_y) / (from[1] - to[1]);
   return { foot, to: [foot[0] + (to[0] - from[0]) * k, here.floor_y, foot[2] + (to[2] - from[2]) * k], eyeY: from[1] };
+}
+
+/**
+ * Where the picture of an area was taken inside the area itself, looks down, and stands over a place his eyes do
+ * not come up to (world/layout.json: the camera of the area's picture stands within the area's bounds, seen from
+ * above, and higher than his standing eyes, walk.eyeHeightM, are at the nearest place of the area's way), but his
+ * way comes DOWN to it: on the stretch of the way that begins at `point` his standing eyes go from over the
+ * camera's height to under it, and the place of that stretch at which they are nearest that height on the ground
+ * as it lies (the middle of that tread of a stair) lies behind the camera on its line of sight, no further from
+ * the line over the ground than a step (walk.stepLengthM). There he
+ * stops as he comes down and looks as that picture looks (`passLook`), the hand at his right low: what the camera
+ * looks at (`look_at`), moved as far as his standing eyes there lie from the camera, the camera's own line of sight
+ * laid through his eyes. Not in an area one of whose stops sends his look up (there `firstSightOf` has the
+ * picture's look). Quality first (the lead's notes n3040 of Dec 5, 2026, point 3, and n3045, point 1: "take the
+ * worst fault you can see in your part beside its approved picture, mend it"): the picture of the flooded hall was
+ * taken 0.6 m over his eyes where he wades, his one look there held the blade a quarter up the middle of his
+ * frame for a second, and on the stair down into the water his eyes pass the camera's height 2 m behind it.
+ * Null else.
+ */
+function comeDownOf(p: Performer, area: unknown, point: unknown): Pass | null {
+  const here = area as { bounds?: { min?: number[]; max?: number[] }; cameras?: { p?: number[]; look_at?: number[] }[]; path?: { p: number[]; stop_s?: number }[] } | undefined;
+  const camera = (here?.cameras ?? []).find((c) => Array.isArray(c.p) && c.p.length === 3 && Array.isArray(c.look_at) && c.look_at.length === 3);
+  const [min, max] = [here?.bounds?.min, here?.bounds?.max];
+  if (here === undefined || camera === undefined || !Array.isArray(min) || !Array.isArray(max)) return null;
+  const [from, to] = [camera.p as number[], camera.look_at as number[]];
+  if (from[0] < min[0] || from[0] > max[0] || from[2] < min[2] || from[2] > max[2] || !(to[1] < from[1])) return null;
+  const path = here.path ?? [];
+  if (path.some((other) => sightOf(area, other) !== null)) return null;
+  const walk = p.world.sources.config.walk;
+  // The nearest place of the area's way to the camera, over the ground, and its height.
+  let near: { far: number; y: number } | null = null;
+  for (let k = 0; k + 1 < path.length; k += 1) {
+    const [a, b] = [path[k].p, path[k + 1].p];
+    const long = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+    if (!(long > 0)) continue;
+    const t = Math.min(1, Math.max(0, ((from[0] - a[0]) * (b[0] - a[0]) + (from[2] - a[2]) * (b[2] - a[2])) / long));
+    const far = Math.hypot(a[0] + (b[0] - a[0]) * t - from[0], a[2] + (b[2] - a[2]) * t - from[2]);
+    if (near === null || far < near.far) near = { far, y: a[1] + (b[1] - a[1]) * t };
+  }
+  if (near === null || !(from[1] > near.y + walk.eyeHeightM)) return null;
+  const k = path.findIndex((other) => other === point);
+  if (k < 0 || k + 1 >= path.length) return null;
+  const [a, b] = [path[k].p, path[k + 1].p];
+  if (!(a[1] + walk.eyeHeightM > from[1]) || !(from[1] > b[1] + walk.eyeHeightM)) return null;
+  // The ground of that stretch as he walks it, a tick's walk apart (walk.walkSpeedMps): the run of it, in one piece,
+  // on which his standing eyes are nearest the camera's height (a stair comes down in treads, the way's line does
+  // not), and the middle of that run.
+  const long = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const pieces = Math.ceil(long / (walk.walkSpeedMps * p.dt));
+  if (!(pieces > 0)) return null;
+  const at = (i: number): [number, number] => [a[0] + ((b[0] - a[0]) * i) / pieces, a[2] + ((b[2] - a[2]) * i) / pieces];
+  const off = (i: number): number | null => { const y = floorAt(p.world.ground, ...at(i)); return y === null ? null : Math.abs(y + walk.eyeHeightM - from[1]); };
+  let best: { i: number; off: number } | null = null;
+  for (let i = 0; i <= pieces; i += 1) { const o = off(i); if (o !== null && (best === null || o < best.off)) best = { i, off: o }; }
+  if (best === null) return null;
+  let last = best.i;
+  while (last < pieces && off(last + 1) === best.off) last += 1;
+  const [x, z] = at((best.i + last) / 2);
+  const y = floorAt(p.world.ground, x, z);
+  if (y === null) return null;
+  const foot: Vec3 = [x, y, z];
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return null;
+  const [ux, uz] = [(to[0] - from[0]) / flat, (to[2] - from[2]) / flat];
+  const behind = (from[0] - foot[0]) * ux + (from[2] - foot[2]) * uz;
+  const aside = Math.abs((from[0] - foot[0]) * -uz + (from[2] - foot[2]) * ux);
+  if (!(behind > 0) || aside > walk.stepLengthM) return null;
+  return { foot, to: [to[0] + foot[0] - from[0], to[1] + foot[1] + walk.eyeHeightM - from[1], to[2] + foot[2] - from[2]], eyeY: from[1] };
 }
 
 /**
@@ -1213,6 +1281,8 @@ function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): 
   // A point of the way before the place that has a stop of its own: he comes to it, stops and stands it out, then goes on.
   for (let i = r.next; i < target && !changed(); i += 1) {
     if (!(r.stops[i] > 0) || r.stops[i] - stoodBy(p, r, i) <= 0 || after !== null) continue;
+    // Where his way to that stop passes the place the picture of the area was taken from, he stops there first for that picture's look (`passLook`).
+    if (passLook(p, r, i, run, changed)) return;
     p.walk(r.points.slice(r.next, i + 1), { stop: true, run });
     r.goal = r.points[i];
     r.next = i + 1;
