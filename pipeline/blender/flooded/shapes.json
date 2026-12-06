@@ -616,10 +616,10 @@
     "seamTall01": 0.022,
     "tone": {
      "base": 2.4,
-     "blotch": 0.5,
+     "blotch": 0.35,
      "blotchScaleM": 0.12,
      "blotchFrom01": 0.56,
-     "blotchEdge01": 0.06,
+     "blotchEdge01": 0.25,
      "M": 0.18,
      "scaleM": 0.045,
      "note": "Take 24 (Dec 6, 2026; gap 2 of the page's still of take 23 beside S09: `S09's near head is patched pale with lichen and mottled, mine is of one dull tone`): the maker's tone (`_TONE`) over the whole head: patches of `blotchScaleM` that are paler by `blotch`, with an edge `blotchEdge01` wide where the field passes `blotchFrom01`, and a fine mottle of `M` in specks of `scaleM`. `base` 1: the stone's own colour stays the look's. MEASURED from the baked set, the near head: 0.864 to 1.923, 1.181 on the mean (the pale patches lift the mean). A grey working look does not show it; the page's still does.",
@@ -652,15 +652,15 @@
      "roughDown": 24,
      "ear": {
       "atDeg": 103,
-      "wideDeg": 20,
-      "mid01": -0.02,
-      "tall01": 0.2,
-      "M": 0.032,
-      "holeM": 0.012,
-      "plate01": 0.45,
-      "rimAt01": 0.85,
-      "rimWide01": 0.2,
-      "inner01": 0.35
+      "wideDeg": 14,
+      "mid01": -0.04,
+      "tall01": 0.26,
+      "M": 0.022,
+      "holeM": 0.008,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.22,
+      "inner01": 0.3
      },
      "neck": {
       "from01": 0.55,
@@ -685,7 +685,7 @@
       "mouthTall01": 0.03,
       "lips01": 0.14,
       "chin01": 0.26,
-      "nose01": 0.48,
+      "nose01": 0.42,
       "noseWide01": 0.1,
       "brow01": 0.21,
       "browWide01": 0.36,
@@ -696,7 +696,8 @@
       "seam01": 0.13,
       "seamTall01": 0.04
      },
-     "crackM": 0.006
+     "crackM": 0.006,
+     "cracksOver01": 0.3
     },
     "endsTake21": [
      {
@@ -715,7 +716,8 @@
       "roughSides": 8
      }
     ],
-    "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the near head is a relief drawn out and turned: from S09's place it reads as a wide melon with dark bands right across it and a block under its chin like the foot of a bust, where S09's is a whole head that stands in the wall, seen from its side, its ear just before the stone and its neck going back into the wall`): `whole` builds this head in the round. A round of `wideM` across, the head's own height (`tall01` 0.62 to 0.6, so that its chin stays over the height from which it may leave its box) and `frontM` before and `backM` behind its middle, squarer than a ball by `square` (seen from the side) and `squareAround` (seen from above), the jaw drawn in as the relief's is; its middle `centreOutM` before the wall's face, turned `yawDeg` along the wall toward S09's place; the face's features are the relief's own numbers (`faceAt01`: the relief's across at the head's side; `reliefM`: the relief's depth of 1 in metres), an ear at `ear.atDeg` round from the nose with a hollow in it; `front01` puts more of the `around` by `down` cells on the face. No point lies behind the wall's face, none farther from it than the box's depth and, from `leavesOverEyeM` over the walker's eye up (`riseM`), `outM` more (inside `units.flooded.build.leavesM`), none past the box along the wall or over it. `neck`: a round from inside the head down and back `intoM` into the wall. The stump of take 21 (`ends`) is kept as `endsTake21`, read by nothing: to take this step back, remove `whole`, name `endsTake21` `ends` again and set `tall01` 0.62. One optional key of the bake's code. By eye in working looks in the modelling program beside S09, unmarked (four of them): the first showed the relief's wear on a round as lumps like a brain and the neck as a tube hanging under the head, so: `whole.stone` (the round's own wear: a smooth crown with few small pits), `whole.crackM` (cracks cut shallower than a cell is wide, or they tear), the neck short and under the back of the head; the second showed the brow as a bar right round to the ears, the mouth as an open gap and the ear as a lump, so: `whole.face` (the relief's numbers that differ on the round: a brow that ends at the temple by `browWide01`, shut lips, a longer nose, deeper sockets, a stronger chin), `jawDeep01` 0.35 to 0.15 (the chin no longer falls back under the lips), and the ear as an oval plate with a raised rim (`ear.plate01`, `rimAt01`, `rimWide01`, `inner01`). Still wrong there: the nose ends in a point, the neck is a smooth tube, the lower cheek is lumpy, and no shut eye shows from the side."
+    "take27Note": "Take 27 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the near head is a relief drawn out and turned: from S09's place it reads as a wide melon with dark bands right across it and a block under its chin like the foot of a bust, where S09's is a whole head that stands in the wall, seen from its side, its ear just before the stone and its neck going back into the wall`): `whole` builds this head in the round. A round of `wideM` across, the head's own height (`tall01` 0.62 to 0.6, so that its chin stays over the height from which it may leave its box) and `frontM` before and `backM` behind its middle, squarer than a ball by `square` (seen from the side) and `squareAround` (seen from above), the jaw drawn in as the relief's is; its middle `centreOutM` before the wall's face, turned `yawDeg` along the wall toward S09's place; the face's features are the relief's own numbers (`faceAt01`: the relief's across at the head's side; `reliefM`: the relief's depth of 1 in metres), an ear at `ear.atDeg` round from the nose with a hollow in it; `front01` puts more of the `around` by `down` cells on the face. No point lies behind the wall's face, none farther from it than the box's depth and, from `leavesOverEyeM` over the walker's eye up (`riseM`), `outM` more (inside `units.flooded.build.leavesM`), none past the box along the wall or over it. `neck`: a round from inside the head down and back `intoM` into the wall. The stump of take 21 (`ends`) is kept as `endsTake21`, read by nothing: to take this step back, remove `whole`, name `endsTake21` `ends` again and set `tall01` 0.62. One optional key of the bake's code. By eye in working looks in the modelling program beside S09, unmarked (four of them): the first showed the relief's wear on a round as lumps like a brain and the neck as a tube hanging under the head, so: `whole.stone` (the round's own wear: a smooth crown with few small pits), `whole.crackM` (cracks cut shallower than a cell is wide, or they tear), the neck short and under the back of the head; the second showed the brow as a bar right round to the ears, the mouth as an open gap and the ear as a lump, so: `whole.face` (the relief's numbers that differ on the round: a brow that ends at the temple by `browWide01`, shut lips, a longer nose, deeper sockets, a stronger chin), `jawDeep01` 0.35 to 0.15 (the chin no longer falls back under the lips), and the ear as an oval plate with a raised rim (`ear.plate01`, `rimAt01`, `rimWide01`, `inner01`). Still wrong there: the nose ends in a point, the neck is a smooth tube, the lower cheek is lumpy, and no shut eye shows from the side.",
+    "take28Note": "Take 28 (Dec 6, 2026; gap 1 of the page's still of take 27 beside S09: `a dark line runs from the root of its nose to its ear, its nose is a hooked point, its ear stands off as a small funnel where S09's is long and lies against the head, its tone is still a patchwork as of camouflage`): cracks over the crown alone (`whole.cracksOver01`), the nose shorter and rounder under its tip (`nose01` 0.48 to 0.42, `noseUnder01`), the ear longer, lower and flatter (`ear`), the tone's patches fainter with a soft edge (`tone.blotch` 0.5 to 0.35, `blotchEdge01` 0.06 to 0.25)."
    },
    {
     "take23Note": "Take 23 (Dec 5, 2026; with the near head): pits wider than its cells so that they show (`pitScaleM` 0.022 to 0.05, `pitM` 0.022), the stone worn deeper (`wornM` 0.02), pits from a lower mark (`pitFrom01` 0.12). It keeps to its box (MEASURED: 0.0093 m at the most, the cells' own rounding). By eye in a working look in the modelling program beside S09, unmarked. Still wrong there: from S09's place it is a thin profile.",
@@ -808,26 +810,26 @@
      "square": 2.6,
      "squareAround": 2.3,
      "jawDeep01": 0.15,
-     "front01": 0.45,
+     "front01": 0.55,
      "faceAt01": 0.74,
      "reliefM": 0.2,
      "outM": 0.0,
      "riseM": 0.04,
-     "around": 110,
-     "down": 88,
+     "around": 130,
+     "down": 110,
      "roughAround": 32,
      "roughDown": 22,
      "ear": {
       "atDeg": 103,
-      "wideDeg": 20,
-      "mid01": -0.02,
-      "tall01": 0.2,
-      "M": 0.032,
-      "holeM": 0.012,
-      "plate01": 0.45,
-      "rimAt01": 0.85,
-      "rimWide01": 0.2,
-      "inner01": 0.35
+      "wideDeg": 14,
+      "mid01": -0.04,
+      "tall01": 0.26,
+      "M": 0.022,
+      "holeM": 0.008,
+      "plate01": 0.6,
+      "rimAt01": 0.8,
+      "rimWide01": 0.22,
+      "inner01": 0.3
      },
      "stone": {
       "wornM": 0.006,
@@ -847,13 +849,32 @@
       "brow01": 0.21,
       "browWide01": 0.36,
       "socket01": 0.28,
-      "cheek01": 0.06
+      "cheek01": 0.06,
+      "eyes": {
+       "tall": 1.25,
+       "wide01": 0.17,
+       "open01": 0.095,
+       "ball01": 0.14,
+       "lid01": 0.0,
+       "ring01": 0.1,
+       "ringAt01": 0.105,
+       "ringWide01": 0.05,
+       "pupil01": 0.16,
+       "pupilWide01": 0.07,
+       "rim01": 0.08,
+       "rimAt": 1.3,
+       "rimWide": 0.3,
+       "groove01": 0.04,
+       "grooveAt": 0.95,
+       "grooveWide": 0.25
+      }
      },
-     "crackM": 0.006
+     "crackM": 0.006,
+     "cracksOver01": 0.3
     },
     "tall01": 0.75,
     "up01": -1.0,
-    "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the far head is a dark flat lump on the wall, where S09's is a round bald head that looks toward the viewer over the water, its ring under its chin`): the far head in the round too (`whole`, as the near head's), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; `outM` 0, and it has no `out`), no neck (its chin stands at the water), `tall01` 0.75 at the box's lower end (`up01` -1) so that its chin stays by its ring. The ring is the layout's solid and is not touched. To take the step back: remove `whole`, `tall01` and `up01`."
+    "take28Note": "Take 28 (Dec 6, 2026; the lead's note n3045; the page's still of take 26 beside S09, by eye: `the far head is a dark flat lump on the wall, where S09's is a round bald head that looks toward the viewer over the water, its ring under its chin`): the far head in the round too (`whole`, as the near head's), turned `yawDeg` 45 along the wall toward S09's place, wholly inside its box (the lead's note n2940: the far head keeps to its box; `outM` 0, and it has no `out`), no neck (its chin stands at the water), `tall01` 0.75 at the box's lower end (`up01` -1) so that its chin stays by its ring. The ring is the layout's solid and is not touched. To take the step back: remove `whole`, `tall01` and `up01`. Its open eyes (the lead's note n3010, point 5) keep their ball, ring, pupil and rim, each wider and shallower on the round (`whole.face.eyes`), where the relief's own numbers tore across the round's cells in the first working look."
    },
    {
     "material": "Causeway head stone pitted with lichen",
