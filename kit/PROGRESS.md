@@ -2475,6 +2475,8 @@ none
 - Dec 6, 2026, 8:09 AM MT: compaction, the three-hundred-and-sixty-third. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the window before, reading to two frames opened, a context block; side UNKNOWN.
 - Dec 6, 2026, 8:09 AM MT: After the 363rd the reading was not printed anew: the print made for the 362nd stands whole in the chat; a diff from disk, printed, showed what changed since.
 - Dec 6, 2026, 8:09 AM MT: Status made, this turn's last message: clock ticked; first line asks of the planning folders, disk at 568 MB; two builders' frames of 7:34 and 7:53 AM attached, opened by the lead.
+- Dec 6, 2026, 8:13 AM MT: compaction, the three-hundred-and-sixty-fourth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the call that shared the three files, then a context block; side UNKNOWN.
+- Dec 6, 2026, 8:16 AM MT: compaction, the three-hundred-and-sixty-fifth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: the last line logged and pushed, then a context block; side UNKNOWN.
 
 ## From planning (Dec 1, 2026)
 
