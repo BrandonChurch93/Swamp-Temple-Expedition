@@ -1117,3 +1117,11 @@ Written 1:29 PM MT, Dec 5, from the clock.
 - The disk fell to 1.8 GB free while the tests ran (5:28 AM MT): the kept frames of yesterday's measure of the flicker (out/work/flick, 283 MB; its numbers stand in this record, its script draws them again) were removed, 2.1 GB after. After the run the tests' build folders and the build of the main tree were removed (a run makes them again): 2.1 GB before that, 3.3 GB after it.
 - A slip, told in the report: after the cut of memory of about 5:01 AM MT five steps were taken before the saved brief was read again (SLIP 85).
 - The four have not run on this commit of words.
+
+
+### Stills on batch 62 (written 6:07 AM MT, Dec 6, from the clock)
+
+- Batch 62 (dc52d282; it holds my gathering e088f5e3 and the mend of what rides with the eyes cdf41ff2, and lacks b84917a4; batch 61, 69116f59, stands under it and was not drawn) as laid, 5:47 to 6:06 AM MT, 1280 x 720, MEASURED: boardwalk.look preview sha256 6473d6deadfd852642164c7a0775cbfdae50e404a3c357a5c249d2a29ff7eb3f, film 11973c733c55c4c06746f64eaabfa43ff18fdfe004e178aabbe65002e52f4993 (n2940: the pair); spider.test film cd70a0fcace9441107c15bfaed3ca2ef3fbf3f867a88334cd9de6987d5afa711 (the bytes of batch 60); crossing.walker film 4ba7abc97739c696badb530631f0fdae9379c95d33135b3e2680ddc1e63649a5; flooded.under film 7e6690844f5519f79836afdf2a86752bbb1ccb8f0167a6c546c73b2d8b3730ac.
+- Against batch 60 (8cf9d98d), pixels that differ by more than 8 of 255, MEASURED: boardwalk.look 4.4 in 100 at the preview tier and 4.5 at the film tier (most in the lower third, 6.3); spider.test none (the same bytes); crossing.walker and flooded.under under 0.05 in 100 (other bytes, the same pictures).
+- Seen, the film stills of boardwalk.look beside LOOK and of flooded.under, STATED. boardwalk.look: the planks grey with moss, the cut vine and the log on them, chips; the weed on the water stands as flat yellow patches with stepped edges at the left; the cut ends still orange; a pale ridged back in the water at the right of the broken posts. flooded.under: as on batch 60 (the smooth green ring large before the toppled head, the top's ripples flat pale spots).
+- The four have not run on this commit of words.
