@@ -58,7 +58,7 @@ describe('the log run\'s dressing', () => {
     }
   });
 
-  it('is drawn once after everything else, never turned, lower with the temple, and stops nobody: it hangs from the entry the table names and stays over the walker\'s eyes; the broken copies are found', () => {
+  it('is drawn once after everything else, never turned, lower with the temple, and stops nobody: it hangs from the entry the table names and stays over the walker\'s eyes, or keeps to its wall within half his body\'s width, or lies on its floor lower than a step; the broken copies are found', () => {
     const rest = mechanism.rest(world);
     const downM = sources.config.walk.eyeHeightM;
     const down = withSink(rest, { fromM: 0, downM });
@@ -79,15 +79,27 @@ describe('the log run\'s dressing', () => {
     expect(dressingFaults(before, list, sources, 0, [])).not.toEqual([]);
     expect(dressingFaults(before, list.slice(1), sources)).not.toEqual([]);
     // The broken tables: a part twice; an id that is not its name's; an entry the area does not hold; a box that
-    // does not meet its entry; a box that hangs lower than the walker's eyes over the floor under it.
-    const d = dressed[0];
-    const floorTop = Math.max(...areaOf(sources, UNIT).solids.filter((s) => s.kind === KIND.floor && s.size !== undefined).map((s) => s.centre[1] + s.size![1] / 2));
+    // does not meet its entry; a box that hangs lower than the walker's eyes over the floor under it; and the two
+    // that may stand lower, each beyond its bound.
+    const solids = areaOf(sources, UNIT).solids;
+    const kindOf = (name: string): string | undefined => solids.find((s) => s.name === name)?.kind;
+    const floorTop = Math.max(...solids.filter((s) => s.kind === KIND.floor && s.size !== undefined).map((s) => s.centre[1] + s.size![1] / 2));
+    // A part that hangs from neither a wall nor a floor; one on a wall and lower than his eyes; one on a floor.
+    const d = dressed.find((x) => kindOf(x.at) !== KIND.wall && kindOf(x.at) !== KIND.floor)!;
+    const onWall = dressed.find((x) => kindOf(x.at) === KIND.wall && x.min[1] < floorTop + downM)!;
+    const onFloor = dressed.find((x) => kindOf(x.at) === KIND.floor)!;
+    expect([d, onWall, onFloor].every((x) => x !== undefined)).toBe(true);
+    const bodyM = sources.config.walk.bodyWidthM;
+    const stepM = sources.config.walk.build.stepRiseM;
     const broken: Dressed[][] = [
       [...dressed, d],
       [{ ...d, name: `${d.name}, another` }],
       [{ ...d, at: 'no entry of the layout' }],
       [{ ...d, min: [d.min[0], d.min[1], d.min[2] + 1000], max: [d.max[0], d.max[1], d.max[2] + 1000] }],
       [{ ...d, min: [d.min[0], floorTop + downM / 2, d.min[2]] }],
+      // On a wall and lower than his eyes, but out of the wall by more than half his body's width; on a floor, but higher than a step.
+      [{ ...onWall, min: [onWall.min[0] - bodyM, onWall.min[1], onWall.min[2]], max: [onWall.max[0] + bodyM, onWall.max[1], onWall.max[2]] }],
+      [{ ...onFloor, max: [onFloor.max[0], floorTop + stepM + 0.01, onFloor.max[2]] }],
     ];
     for (const [i, of] of broken.entries()) expect(dressingFaults(before, list, sources, 0, handedIn, of), `broken table ${i}`).not.toEqual([]);
     expect(bake.unit).toBe(UNIT);

@@ -1,6 +1,7 @@
 // The dressing of the log run: the roots that hang down through the hole in the roof, as picture S06 shows them
 // in the light there (the lead's note n3043 of Dec 5, 2026, 3:31 PM MT, point a: "the log run's dressing row and
-// the roots' own file"). They are no thing of the layout: no point and no solid moves, they carry no state, are
+// the roots' own file"), and since then the fungi on the walls, the rootlets under the roofs, the roots that climb
+// the left wall and the fallen branch at its foot (the lead's note n3045). They are no thing of the layout: no point and no solid moves, they carry no state, are
 // never cut and stop nobody. The bake's table (`units.logrun.build.models`, read by ./stone.ts) names each part of
 // the dressing under `dressing`, with the entry of the layout it hangs from and its box in the layout's frame, and
 // names its made file among its parts, as the hall of roots' table does (../roots/dressing.ts, which this file
@@ -49,7 +50,9 @@ const partOf = (t: DrawThing): string | undefined => ('part' in t ? t.part : und
  * The faults of a drawn list against the list without the dressing (`before`) at the same state. Of the bake's
  * table: each part of the dressing bears the id of its name, once; it hangs from an entry of the layout's area
  * that its box meets; and no point of it hangs lower than the walker's eyes over a floor under it, so it stops
- * nobody and crosses nobody's eyes. Of the drawing: each handed-in part is drawn once, as its made file and as no
+ * nobody and crosses nobody's eyes, but for a part that keeps to its wall within half the walker's body's width
+ * (`walk.bodyWidthM`: roots that climb the wall) and a part that lies on its floor lower than a step he takes
+ * (`walk.build.stepRiseM`: a fallen branch; no solid is added for it, his feet pass through it). Of the drawing: each handed-in part is drawn once, as its made file and as no
  * stand-in, with no turn, under the layout's origin by `downM` and nowhere else; a part that is not handed in is
  * not drawn; and every thing of `before` is drawn as it stands there, in its order, and nothing more.
  */
@@ -57,6 +60,8 @@ export function dressingFaults(before: DrawList, list: DrawList, sources: WalkSo
   const faults: string[] = [];
   const area = areaOf(sources, bake.unit);
   const eyesM = sources.config.walk.eyeHeightM;
+  const bodyM = sources.config.walk.bodyWidthM / 2;
+  const stepM = sources.config.walk.build.stepRiseM;
   if (new Set(of.map((d) => d.part)).size !== of.length) faults.push('a part of the dressing stands twice in the bake\'s table');
   const want = dressingOf(sources, made);
   for (const d of of) {
@@ -64,11 +69,16 @@ export function dressingFaults(before: DrawList, list: DrawList, sources: WalkSo
     const at = area.solids.find((s) => s.name === d.at);
     if (!at || at.size === undefined) { faults.push(`${d.part}: world/layout.json has no entry "${d.at}" in this area for it to hang from`); continue; }
     if ([0, 1, 2].some((k) => d.min[k] >= at.centre[k] + at.size![k] / 2 || d.max[k] <= at.centre[k] - at.size![k] / 2)) faults.push(`${d.part}: it does not meet "${d.at}"`);
+    // Lower than his eyes a part may stand in two ways only. On a wall: no point of it stands further out of the
+    // wall's box, to any side, than half the walker's body is wide, so his eyes, at the middle of his body, never
+    // come to it. On a floor: no point of it lies higher over that floor than a step the walker takes.
+    const onWall = at.kind === KIND.wall && [0, 2].every((k) => d.min[k] >= at.centre[k] - at.size![k] / 2 - bodyM && d.max[k] <= at.centre[k] + at.size![k] / 2 + bodyM);
+    const onFloor = at.kind === KIND.floor && d.max[1] - (at.centre[1] + at.size[1] / 2) <= stepM;
     for (const floor of area.solids) {
       if (floor.kind !== KIND.floor || floor.size === undefined) continue;
       if ([0, 2].some((k) => d.min[k] >= floor.centre[k] + floor.size![k] / 2 || d.max[k] <= floor.centre[k] - floor.size![k] / 2)) continue;
       const over = d.min[1] - (floor.centre[1] + floor.size[1] / 2);
-      if (over < eyesM) faults.push(`${d.part}: it hangs to ${over} m over "${floor.name}", lower than the walker's eyes (${eyesM} m)`);
+      if (over < eyesM && !onWall && !onFloor) faults.push(`${d.part}: it hangs to ${over} m over "${floor.name}", lower than the walker's eyes (${eyesM} m); it neither keeps to its wall within half his body's width (${bodyM} m) nor lies on its floor lower than a step (${stepM} m)`);
     }
     const mine = list.filter((t) => partOf(t) === d.part);
     const model = want.find((m) => m.part === d.part);

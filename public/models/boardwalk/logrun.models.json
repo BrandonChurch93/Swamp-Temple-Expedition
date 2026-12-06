@@ -34,6 +34,15 @@
    "bytes": 36908
   },
   {
+   "part": "logrun.fallen-branch-on-the-floor-at-the-left",
+   "file": "logrun-fallen-branch-on-the-floor-at-the-left.glb",
+   "materials": [
+    "swamp-trunk-bark"
+   ],
+   "triangles": 453,
+   "bytes": 23864
+  },
+  {
    "part": "logrun.floor-slabs",
    "file": "logrun-floor-slabs.glb",
    "materials": [
@@ -49,8 +58,8 @@
    "materials": [
     "log-run-wall-stone"
    ],
-   "triangles": 35100,
-   "bytes": 1468772
+   "triangles": 34452,
+   "bytes": 1439012
   },
   {
    "part": "logrun.right-wall",
@@ -96,6 +105,15 @@
    ],
    "triangles": 726,
    "bytes": 47164
+  },
+  {
+   "part": "logrun.roots-climbing-left-wall",
+   "file": "logrun-roots-climbing-left-wall.glb",
+   "materials": [
+    "hanging-root-curtain"
+   ],
+   "triangles": 1662,
+   "bytes": 72440
   },
   {
    "part": "logrun.roots-through-hole-in-the-roof",
@@ -284,6 +302,36 @@
     1.2088,
     3.2801,
     -10.2341
+   ]
+  },
+  {
+   "part": "logrun.roots-climbing-left-wall",
+   "name": "Roots climbing: Left wall",
+   "at": "Left wall",
+   "min": [
+    -1.2722,
+    -0.0823,
+    -3.7072
+   ],
+   "max": [
+    -1.165,
+    2.6366,
+    -3.2402
+   ]
+  },
+  {
+   "part": "logrun.fallen-branch-on-the-floor-at-the-left",
+   "name": "Fallen branch on the floor at the left",
+   "at": "Floor slabs",
+   "min": [
+    -1.245,
+    -0.012,
+    -5.3491
+   ],
+   "max": [
+    -0.8688,
+    0.1021,
+    -3.6484
    ]
   }
  ],
