@@ -53,11 +53,11 @@ export function beamOf(shaft: Shaft, soft01: number): Beam {
 }
 
 /** A beam's gaps as the card takes them: the way across and the spacing (0 where the light comes in whole). */
-const splitOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.across[0], b.split.across[1], b.split.across[2], b.split.everyM) : new THREE.Vector4(0, 0, 0, 0));
+export const splitOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.across[0], b.split.across[1], b.split.across[2], b.split.everyM) : new THREE.Vector4(0, 0, 0, 0));
 /** And the gap's width, its soft edge, its wander and the wander's length (lengths over 0 where there are no gaps, so that nothing is divided by 0). */
 /** The gaps the second way, for the card: the step and the width; 0 and 1 where the row names none (`crossShareAt` in ./inside.ts). */
-const secondOf = (b: Beam): THREE.Vector2 => (b.split && !b.face && b.split.crossEveryM !== undefined && b.split.crossPassM !== undefined ? new THREE.Vector2(b.split.crossEveryM, b.split.crossPassM) : new THREE.Vector2(0, 1));
-const gapOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.passM, b.split.softM, b.split.wanderM, b.split.wanderEveryM) : new THREE.Vector4(0, 1, 0, 1));
+export const secondOf = (b: Beam): THREE.Vector2 => (b.split && !b.face && b.split.crossEveryM !== undefined && b.split.crossPassM !== undefined ? new THREE.Vector2(b.split.crossEveryM, b.split.crossPassM) : new THREE.Vector2(0, 1));
+export const gapOf = (b: Beam): THREE.Vector4 => (b.split ? new THREE.Vector4(b.split.passM, b.split.softM, b.split.wanderM, b.split.wanderEveryM) : new THREE.Vector4(0, 1, 0, 1));
 
 const dot = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const ease = (t: number): number => t * t * (3 - 2 * t);
@@ -97,8 +97,8 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
   return whole * splitShareAt(beam.split, dot(hit, beam.split.across) - dot(middle, beam.split.across));
 }
 
-/** The same share on the card, for one beam handed in whole. */
-const BEAM_SHARE = /* glsl */ `
+/** The same share on the card, for one beam handed in whole (./pool.ts lays a shaft's light on a room's water by it too). */
+export const BEAM_SHARE = /* glsl */ `
 // Under the open sky the gaps may lie a second way too, across the first: pencils of light, not sheets
 // (crossShareAt in ./inside.ts). second is the step and the width that way; the rim and the wander are the row's.
 float secondShare(vec3 p, vec3 from, vec3 along, vec2 halfSize, vec4 split, vec4 gap, vec2 second) {

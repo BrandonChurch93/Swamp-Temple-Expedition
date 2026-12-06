@@ -243,7 +243,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // from its own floor up, with the outside's sun.
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
   // The water that stands in a room (./pool.ts): the room's own mirror and the water's hue on what lies under it.
-  const roomWater = new RoomWater(look, roundSides, inside.cones.length);
+  const roomWater = new RoomWater(look, roundSides, inside.cones.length, inside.shafts);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
