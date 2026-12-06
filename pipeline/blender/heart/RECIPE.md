@@ -365,3 +365,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart, take 24: seven stout roots at the tree's foot (3:46 AM MT, Dec 6, 2026)
 
 - the stout roots at the tree's foot are seven (four before) of 0.13 to 0.2 m radius (0.12 to 0.18), drawn last of the three kinds, so that the trunk stands on a heavier foot that pours over the altar On `agent/scenes-far-bake` at `dbaf6a6c`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The roots round the idol, take 25: they lean, bow and cross, the gripping ones in the cracked grey bark (4:40 AM MT, Dec 6, 2026)
+
+- Why: seen by the builder at full size beside S12, the roots round the idol hung plumb, side by side and of one length, as a row of upright orange strips, where S12's roots grip the idol slantwise, cross each other and are of the tree's own grey bark. What: each root's foot stands to one side of its top and it bows on its way (keys `leanM` and `bowM`, inside the thing's own box); the five gripping roots now wear `Cracked grey root bark` (before: `hanging-root-curtain`), the surface that `world/inventory.json` names for the root that grips the idol; the hair roots keep `hanging-root-curtain`. The change of surface is this builder's own choice on its branch, where it can be taken back by one value in the shapes file. On `agent/scenes-far-bake` at `02cc99ed`; run as above. 2 files of each set change; the others come out the same bytes.

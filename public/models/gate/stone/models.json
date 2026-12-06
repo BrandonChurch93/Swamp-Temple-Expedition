@@ -2136,8 +2136,8 @@
     "pale-root-bark-of-the-temple-tree"
    ],
    "triangles": 104450,
-   "bytes": 4317104,
-   "sha256": "e22b23f1bfc764e7c39e1b988c45e91c0a2e050e791903875be5e67d34b34403"
+   "bytes": 4317108,
+   "sha256": "3d5e506f55859ef9bb86875dcac5c4577c41fbb04d148171a3b3178bbab08df6"
   },
   {
    "part": "gate.round-stone-door",
@@ -2333,13 +2333,13 @@
    ],
    "min": [
     -5.5302,
-    -0.0221,
+    -0.0154,
     -2.6926
    ],
    "max": [
     5.4995,
     5.7249,
-    3.5842
+    3.5831
    ]
   },
   {
