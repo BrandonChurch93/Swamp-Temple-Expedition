@@ -17,6 +17,7 @@ import { passMaterial, type SampleContext } from '../core/renderer.ts';
 import { airOfTheRun } from './over-air.ts';
 import { crossShareAt, crossWayOf, splitShareAt, type Shaft } from './inside.ts';
 import { lanternTimesAt, type LookNumbers, type ShaftSplit, type Triple } from './look.ts';
+import type { GlowBeam, GlowMist } from './surfaces.ts';
 
 /** A box of the layout: an area's bounds. */
 export interface AirBox { min: Triple; max: Triple }
@@ -73,6 +74,36 @@ export function hazeOf(b: Beam): number {
 }
 
 const dot = (a: Triple, b: Triple): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/**
+ * How a beam's glow in the mist thins as its light spreads below its opening (`spread01` of
+ * `inside.shaftSplitByFire`): the way from where the light starts to where it passes its opening (its place in
+ * the layout where it lies in none), and the power the glow falls by beyond it. A light that spreads from a point
+ * lies on an area that grows by the square of the way: at 1 the power is 2, at 0 (or no number) the glow stands
+ * as bright at the floor as at the opening. The light on the surfaces is not changed.
+ */
+export function spreadOf(b: Beam): [number, number] {
+  const s = b.split;
+  if (!s || s.spread01 === undefined || !(s.spread01 > 0)) return [1, 0];
+  const f = b.face;
+  const toM = f ? dot([f.at[0] - b.from[0], f.at[1] - b.from[1], f.at[2] - b.from[2]], f.out) / dot(b.along, f.out) : b.throughM;
+  return [toM, 2 * s.spread01];
+}
+/** What is left of a beam's glow at a point of the air by its spread: the whole up to the opening, less beyond it (the card's own line). */
+export function spreadShareAt(b: Beam, p: Triple): number {
+  const [toM, power] = spreadOf(b);
+  if (!(power > 0)) return 1;
+  return (toM / Math.max(Math.hypot(p[0] - b.from[0], p[1] - b.from[1], p[2] - b.from[2]), toM)) ** power;
+}
+/** The mean of that share along the beam's middle line, from `startM` to `endM` of its way: what a wet surface mirrors of it (glowBeamsOf). */
+export function spreadMeanOf(b: Beam, startM: number, endM: number): number {
+  const [toM, power] = spreadOf(b);
+  if (!(power > 0) || !(endM > startM)) return 1;
+  const whole = Math.max(0, Math.min(endM, toM) - startM);
+  const a = Math.max(startM, toM);
+  const thin = endM > a ? (power === 1 ? toM * Math.log(endM / a) : (toM ** power) * (endM ** (1 - power) - a ** (1 - power)) / (1 - power)) : 0;
+  return (whole + thin) / (endM - startM);
+}
 const ease = (t: number): number => t * t * (3 - 2 * t);
 
 /**
@@ -118,6 +149,37 @@ export function beamShareAt(beam: Beam, p: Triple, softM: number): number {
 export function mistShareAt(beam: Beam, p: Triple, softM: number): number {
   const haze = hazeOf(beam);
   return beamShareAt(beam, p, softM) + (haze > 0 ? haze * beamShareAt({ ...beam, split: null }, p, softM) : 0);
+}
+
+/**
+ * A room's beams as a wet surface mirrors their glow (./surfaces.ts, glowAt): each shaft that comes down on the
+ * room's floor, as a cone of lit mist round its own middle line. The lit mist begins where the light leaves its
+ * opening (at its start for a light that lies in none) and ends where the middle line meets the floor; its half
+ * width grows with the way as the opening's own mean half size does, or as the round cone's edge. What a metre of
+ * sight through it sends on is what the pass lays there on the mean: the shaft's light and gain, times what its
+ * spread leaves of it on the mean along the lit way (spreadMeanOf), times what its
+ * gaps let through and the haze between them hold (the whole light where it comes in whole), times the drifting
+ * grain's mean. A shaft that runs up or along, or starts under the floor, has no glow to mirror. At most `most`.
+ */
+export function glowBeamsOf(look: LookNumbers, shafts: readonly Shaft[], openings: string, floorY: number, most: number): GlowBeam[] {
+  const light = look.lightGroups[openings];
+  const grain = look.fog.noiseFloor01 + look.fog.noiseGain / 2;
+  const beams: GlowBeam[] = [];
+  for (const shaft of shafts) {
+    if (beams.length >= most) break;
+    const b = beamOf(shaft, look.inside.shaftSoft01);
+    if (!(b.along[1] < 0) || !(b.from[1] > floorY)) continue;
+    const endM = (b.from[1] - floorY) / -b.along[1];
+    const f = b.face;
+    const startM = f ? dot([f.at[0] - b.from[0], f.at[1] - b.from[1], f.at[2] - b.from[2]], f.out) / dot(b.along, f.out) : 0;
+    if (!(endM > startM)) continue;
+    const widenPerM = f ? (f.half[0] + f.half[1]) / 2 / startM : Math.tan(Math.acos(b.cone[0]));
+    const s = b.split;
+    const second = s && !f && s.crossEveryM !== undefined && s.crossPassM !== undefined ? s.crossPassM / s.crossEveryM : 1;
+    const gain = beamGainOf(look, shaft.name) * ((s ? (s.passM / s.everyM) * second : 1) + hazeOf(b)) * grain * light.strength * spreadMeanOf(b, startM, endM);
+    beams.push({ from: b.from, along: b.along, widenPerM, startM, endM, light: [light.colour[0] * shaft.tint[0] * gain, light.colour[1] * shaft.tint[1] * gain, light.colour[2] * shaft.tint[2] * gain] });
+  }
+  return beams;
 }
 
 /** The same share on the card, for one beam handed in whole (./pool.ts lays a shaft's light on a room's water by it too). */
@@ -260,6 +322,7 @@ uniform vec4 uSplit[${Math.max(shafts, 1)}];
 uniform vec4 uGap[${Math.max(shafts, 1)}];
 uniform vec2 uSecond[${Math.max(shafts, 1)}];
 uniform float uHaze[${Math.max(shafts, 1)}];
+uniform vec2 uSpread[${Math.max(shafts, 1)}];
 uniform vec3 uLight[${Math.max(shafts, 1)}];
 uniform vec4 uSunk;
 uniform vec3 uMurk;
@@ -268,6 +331,11 @@ out vec4 outColor;
 const int STEPS = ${steps};
 const int SHAFTS = ${shafts};
 ${BEAM_SHARE}
+// A beam's glow thins as its light spreads below its opening (spreadOf): the way to the opening and the power.
+float spreadShare(vec3 p, vec3 from, vec2 spread) {
+  if (spread.y <= 0.0) return 1.0;
+  return pow(spread.x / max(length(p - from), spread.x), spread.y);
+}
 void main() {
   ivec2 px = ivec2(gl_FragCoord.xy);
   vec3 col = texelFetch(tColor, px, 0).rgb;
@@ -306,9 +374,9 @@ void main() {
     float n = texture(tNoise, p * uNoiseScale + uDrift * uTime).r;
     float dens = (uMist.x + uMist.y * exp(-max(p.y - uMist.w, 0.0) / uMist.z)) * (uNoise.x + uNoise.y * n);
     vec3 S = uAmbient;
-    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);
+    for (int k = 0; k < SHAFTS; k++) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, uSplit[k], uGap[k]) * secondShare(p, uFrom[k], uAlong[k], uHalf[k], uSplit[k], uGap[k], uSecond[k]);
     // The haze between the rays: the whole light that came in by the opening, at the row's share (hazeOf).
-    for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));
+    for (int k = 0; k < SHAFTS; k++) if (uHaze[k] > 0.0) S += uLight[k] * spreadShare(p, uFrom[k], uSpread[k]) * (uHaze[k] * beamShare(p, uFrom[k], uAlong[k], uFaceAt[k], uFaceOut[k], uSideA[k], uSideB[k], uHalf[k], uCone[k], uSoftM, vec4(0.0), uGap[k]));
     if (uSunk.z > 0.5 && p.y < uSunk.x) {
       // The eye is under a room's water and so is this place: not mist but murk, as thick as the water's own
       // length of sight makes it, drifting as the mist drifts. It is lit from above: by the daylight the room
@@ -460,6 +528,17 @@ export class InsideAir {
     this.lampAt = at;
   }
 
+  /** The beams of a room and its mist, as a wet surface mirrors their glow: the pass's own shafts, floor and mist. */
+  glowOf(id: string, box: AirBox, most: number): { beams: GlowBeam[]; mist: GlowMist } {
+    const { look, openings } = this.facts;
+    const floor = this.facts.floors[id] ?? box.min[1];
+    const open = openAirOf(look, id);
+    return {
+      beams: glowBeamsOf(look, this.facts.shafts.filter((s) => s.area === id), openings, floor, most),
+      mist: [look.inside.mistPerM * open.mistTimes, look.inside.lowMistPerM * open.mistTimes, look.inside.lowMistHeightM, floor],
+    };
+  }
+
   /** How many steps the mist's march takes: the fog's own number for the tier. */
   setSteps(steps: number): void {
     if (steps === this.steps) return;
@@ -501,7 +580,7 @@ export class InsideAir {
       uSideA: { value: list((b) => vec(b.face ? b.face.sideA : none), vec(none)) }, uSideB: { value: list((b) => vec(b.face ? b.face.sideB : none), vec(none)) },
       uHalf: { value: list((b) => new THREE.Vector2(b.face ? b.face.half[0] : -1, b.face ? b.face.half[1] : b.throughM), new THREE.Vector2(-1, -1)) },
       uCone: { value: list((b) => new THREE.Vector2(b.cone[0], b.cone[1]), new THREE.Vector2(0, 1)) },
-      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) }, uSecond: { value: list((b) => secondOf(b), new THREE.Vector2(0, 1)) }, uHaze: { value: list((b) => hazeOf(b), 0) },
+      uSplit: { value: list((b) => splitOf(b), new THREE.Vector4(0, 0, 0, 0)) }, uGap: { value: list((b) => gapOf(b), new THREE.Vector4(0, 1, 0, 1)) }, uSecond: { value: list((b) => secondOf(b), new THREE.Vector2(0, 1)) }, uHaze: { value: list((b) => hazeOf(b), 0) }, uSpread: { value: list((b) => new THREE.Vector2(...spreadOf(b)), new THREE.Vector2(1, 0)) },
       // Air that sent a shaft's light to all sides alike would give a share of one in the whole sphere. Mist does not:
       // its drops send most of the light on along its way and to the sides near it, so a beam seen across the room
       // stands bright against the haze beside it. `inside.shaftMistTimes` is that gain, for the shafts alone; the

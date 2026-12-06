@@ -23,7 +23,7 @@ export interface OpenSky { horizonColour: Triple; zenithColour: Triple; zenithAt
  * one another, in the layout's frame; one gap every `everyM` metres, `passM` wide, its edge soft over `softM`; each
  * gap wanders from its even place by up to `wanderM`, swinging once over `wanderEveryM` across the opening.
  */
-export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; haze01?: number }
+export interface ShaftSplit { across: Triple; everyM: number; passM: number; softM: number; wanderM: number; wanderEveryM: number; crossEveryM?: number; crossPassM?: number; /** How far the shaft's glow in the mist thins as its light spreads below its opening: 0 not at all, 1 by the square of the way. */ spread01?: number; haze01?: number }
 
 export interface LookNumbers {
   /** One entry for each name of `look.lightGroups`, and no other. */
@@ -59,7 +59,7 @@ export interface LookNumbers {
      */
     bounceTimesByArea: Record<string, { times: number; easeM: number }>;
     /** The air of the inside (./air.ts): the thin mist all through a room, the low mist on its floor and the height it thins over. */
-    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number;
+    mistPerM: number; lowMistPerM: number; lowMistHeightM: number; shaftMistTimes: number; /** The share of a shaft's glow in the mist that a wet surface mirrors: 1 = as still water mirrors it. */ wetGlow01: number; /** How wide the patches are in which water stands on a wet face, in metres, and the share of the glow the damp stone between them mirrors. */ wetGlowPatchM: number; wetGlowDamp01: number;
     /**
      * `openSkyByArea`: a room of the inside that stands open to the sky, by its area's id in world/layout.json: the
      * sky seen above its walls, how many times the common mist its air holds, and the share of the sky's light that mist sends on.
@@ -229,6 +229,13 @@ function share01(r: Reader, key: string): number {
   return n;
 }
 
+/** A size of the look file: a number over 0, in metres, or a loud failure. */
+function over0(r: Reader, key: string): number {
+  const n = r.number(key);
+  if (!(n > 0)) throw new Error(`\`${key}\` of the look file is ${n}: a size is over 0, in metres.`);
+  return n;
+}
+
 /**
  * The look's numbers from the data of the look file. `lightGroups` are the names of `look.lightGroups` in
  * config/showcase.json and `areaIds` the ids of the areas of world/layout.json: the file must name exactly
@@ -270,11 +277,12 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   const splits: Record<string, ShaftSplit> = {};
   for (const name of splitByFire.names()) {
     const row = splitByFire.child(name);
-    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}), ...(row.has('haze01') ? { haze01: row.number('haze01') } : {}) };
+    const split: ShaftSplit = { across: row.triple('across'), everyM: row.number('everyM'), passM: row.number('passM'), softM: row.number('softM'), wanderM: row.number('wanderM'), wanderEveryM: row.number('wanderEveryM'), ...(row.has('crossEveryM') || row.has('crossPassM') ? { crossEveryM: row.number('crossEveryM'), crossPassM: row.number('crossPassM') } : {}), ...(row.has('haze01') ? { haze01: row.number('haze01') } : {}), ...(row.has('spread01') ? { spread01: row.number('spread01') } : {}) };
     if (!(Math.hypot(...split.across) > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a way across with no length: the gaps follow one another along a direction.`);
     if (!(split.everyM > 0) || !(split.passM > 0) || !(split.passM <= split.everyM)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.passM} m wide every ${split.everyM} m: a gap is over 0 wide and no wider than the way to the next.`);
     if (split.crossEveryM !== undefined && (!(split.crossEveryM > 0) || !(split.crossPassM! > 0) || !(split.crossPassM! <= split.crossEveryM))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a gap ${split.crossPassM} m wide every ${split.crossEveryM} m the second way: both are lengths over 0, and a gap is no wider than the step from one to the next.`);
     if (split.haze01 !== undefined && (!(split.haze01 >= 0) || !(split.haze01 <= 1))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a haze of ${split.haze01}: what the mist between the rays holds is a share, 0 to 1, of the whole light.`);
+    if (split.spread01 !== undefined && (!(split.spread01 >= 0) || !(split.spread01 <= 1))) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a spread of ${split.spread01}: how far its glow thins as the light spreads is a share, 0 to 1.`);
     if (!(split.softM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" an edge ${split.softM} m soft: an edge fades over a length over 0.`);
     if (!(split.wanderM >= 0) || !(split.wanderEveryM > 0)) throw new Error(`\`inside.shaftSplitByFire\` of the look file gives the shaft "${name}" a wander of ${split.wanderM} m over ${split.wanderEveryM} m: the wander is 0 or more, and it swings over a length over 0.`);
     splits[name] = split;
@@ -416,7 +424,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
       shaftHalfWidthM: inside.number('shaftHalfWidthM'), shaftFromM: inside.number('shaftFromM'), shaftSoft01: inside.number('shaftSoft01'),
       shaftEdgeSoftM: inside.number('shaftEdgeSoftM'), shaftCutCells: inside.number('shaftCutCells'),
       bounce01: inside.number('bounce01'), bounceBelowTimes: inside.number('bounceBelowTimes'), lanternTimes: inside.number('lanternTimes'), lanternLeastM: least0(inside, 'lanternLeastM'),
-      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'),
+      mistPerM: inside.number('mistPerM'), lowMistPerM: inside.number('lowMistPerM'), lowMistHeightM: inside.number('lowMistHeightM'), shaftMistTimes: inside.number('shaftMistTimes'), wetGlow01: share01(inside, 'wetGlow01'), wetGlowPatchM: over0(inside, 'wetGlowPatchM'), wetGlowDamp01: share01(inside, 'wetGlowDamp01'),
       openSkyByArea: Object.fromEntries(openSky.names().map((id) => [id, openSkyRow(openSky.child(id))])),
       lanternTimesByArea: Object.fromEntries(lampByArea.names().map((id) => [id, lampByArea.child(id).number('times')])),
       bounceTimesByArea: Object.fromEntries(bounceByArea.names().map((id) => [id, { times: bounceByArea.child(id).number('times'), easeM: bounceByArea.child(id).number('easeM') }])),
