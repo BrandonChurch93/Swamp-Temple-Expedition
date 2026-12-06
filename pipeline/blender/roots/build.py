@@ -1846,10 +1846,12 @@ def build_top_roots():
         one(rng, rgk, (x, hi[1] + r * (1 - K['sunk01']), z), r, True); facts['more'] += 1
     MD = K.get('middle')                                                                                           # the top roots' take 5: roots down the middle, from the trunk onto one top named in `on`, ending there as tips; drawn after all the others from seeds of their own, so that every other root keeps its way (shapes without the key are made as before)
     if MD:
-        rgm = rng_for('topRoots:middle'); rgmk = rng_for('topRoots:middle:knot'); lo, hi = box_of(solids[MD['on']])
+        rgm = rng_for('topRoots:middle'); rgmk = rng_for('topRoots:middle:knot'); rge = rng_for('topRoots:middle:edge'); lo, hi = box_of(solids[MD['on']])
         for _ in range(MD['count']):
             r = rgm.uniform(*MD['radiusM']); x = (lo[0] + hi[0]) / 2 + rgm.uniform(-MD['halfAcrossM'], MD['halfAcrossM']); z = rgm.uniform(hi[2] - MD['fromFrontM'][1], hi[2] - MD['fromFrontM'][0])
-            one(rgm, rgmk, (x, hi[1] + r * (1 - K['sunk01']), z), r, True); facts['middle'] = facts.get('middle', 0) + 1
+            E = (x, hi[1] + r * (1 - K['sunk01']), z)
+            if MD.get('overEdge') and rge.random() < MD['overEdge']['share01']: E = (x, hi[1] - rge.uniform(*MD['overEdge']['downM']), hi[2] + r + MD['overEdge']['offFaceM']); facts['overTheEdge'] = facts.get('overTheEdge', 0) + 1   # the top roots' take 6: some of the middle roots run on over the top's front edge and hang down before its face, drawn from a seed of their own (shapes without the key are made as before)
+            one(rgm, rgmk, E, r, True); facts['middle'] = facts.get('middle', 0) + 1
     return facts
 
 def build_clasp_roots():
