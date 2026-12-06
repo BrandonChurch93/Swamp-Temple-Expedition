@@ -17,8 +17,8 @@
   },
   "jaws": {
     "note": "The two heavy jaws under the front of the carapace (chelicerae), each a lump held by the body, and under each its fang, a curved horn on a bone of its own. at: the middle of a jaw as shares of the solid (across, up, along); half: its half sizes. The fang hangs from the jaw's lower end and is fangLong01 of the length creatures.spider.build.fangM gives (that length is the stand-in's box); curlLong01 is how far its tip curls back, thick01 its thickness at the root as a share of the config's.",
-    "atWide01": 0.095, "atTall01": -0.12, "atLong01": -0.385, "halfWide01": 0.09, "halfTall01": 0.2, "halfLong01": 0.07,
-    "fangLong01": 0.9, "fangCurlLong01": 0.06, "fangThick01": 0.65, "fangRings": 8, "tip01": 0.08
+    "atWide01": 0.095, "atTall01": -0.08, "atLong01": -0.385, "halfWide01": 0.09, "halfTall01": 0.2, "halfLong01": 0.07,
+    "fangLong01": 0.75, "fangCurlLong01": 0.06, "fangThick01": 0.65, "fangRings": 8, "tip01": 0.08
   },
   "eyes": { "note": "The knot of eyes on the front of the carapace: small bumps in two rows.", "atLong01": -0.27, "rows": [[-0.035, 0.0], [0.035, 0.0], [-0.07, 0.03], [0.07, 0.03], [-0.02, 0.045], [0.02, 0.045], [-0.055, -0.03], [0.055, -0.03]], "radiusWide01": 0.016, "rings": 4, "around": 8 },
   "palps": {
