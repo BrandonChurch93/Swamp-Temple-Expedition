@@ -385,3 +385,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The heart, take 29: the fallen block, take 5 (9:21 AM MT, Dec 6, 2026)
 
 - Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 4): the block lay far back, so that this camera saw its face at a flat angle and its rings as flat ovals, with fine upright streaks in its grooves; S12's block stands steeper and shows its rings nearly round. The block is laid back by 42 degrees from upright (58 before) and the net of its face is 0.011 m (0.014 before). Its place and its rubble are as before. On `agent/scenes-far-bake` at `f0806284`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart, take 30: the fallen block, take 6 (10:08 AM MT, Dec 6, 2026)
+
+- Why (SEEN at full size beside S12 at `heart.test`, unmarked, after take 5): the block stands well, but its edges were soft and of one roundness and its lower right corner round, where S12's is a broken slab whose face meets its sides in sharp edges, with a corner broken off on a slant. The face's rim falls away by 0.006 m (0.02 before), the corners are left nearly square, and the lower right corner is struck off straight by 0.3 of the side (`chops.byCorner01`; an absent key gives the bytes as before). On `agent/scenes-far-bake` at `a3f4e79a`; run as above. 1 files of each set change; the others come out the same bytes.
