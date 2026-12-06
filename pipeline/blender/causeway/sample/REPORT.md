@@ -1222,3 +1222,20 @@ Beside `S04` the worst of my own stone is now the paved way's flags (large, swol
 ## The four on `d43fdeba` is green (written 10:33 PM MT, Dec 5; a scratch bake runs, no test beside it)
 
 MEASURED, alone, 10:00:19 to 10:33:32 PM MT, on `d43fdebaafd821d42b0718066650b69b4c5f47f3` (hidden stone plain, all seventeen baked anew, the paved way at three tiers; it holds `main` at `df66cb62`): `npx tsc --noEmit -p .` 0; `npm run build` 0; `npm test` 0 (213 of 213 files; 2,264 passed, 1 expected fail, 2 skipped); `npm run determinism` 0 (9 draws in 4 fresh browser processes, every frame the same bytes). The scratch take of the flags and the kerbs' blocks bakes now, at the film tier first.
+
+## The paved way's flags and the kerbs' blocks (written 10:48 PM MT, Dec 5)
+
+What was furthest from `S04` in my part at 9:59 PM MT (STATED by eye): the paved way read as a few large swollen cushions and each kerb as one long low bank, where the picture has many small flat flags with narrow dark gaps and kerbs as rows of separate blocks.
+
+Done: a kind of stone thing takes numbers of its own (`stoneOwnEach` in `head.json`, by the place of its kind in the config's list of kinds; `variants.py` applies them; `stone.test.ts` holds them, with three broken copies). The paved way: smaller flags, narrow joints, flatter wear. The walls: shorter blocks, each sunk a little by itself, deeper joints. The paved way and both kerbs are baked anew at the three tiers, 10:34 to 10:46 PM MT, with the scripts of `agent/hero-bake` at `fb0fff7eca866015b766450234da7bfe53ef51e7`; the kerbs have a file a tier now. `stoneThinAgain` (ask the thinning again where it ends short) did not run in this take: the first asking met its count each time (MEASURED from the logs).
+
+MEASURED on the new files: no point out of its box; no triangle without area; film tier 34,248 (paved way), 30,362 and 30,472 (kerbs) triangles; each file under 2.7 MB. Local: `tsc` 0; the tests of the causeway, the crossing, three of `tests/scenes` and `tests/world` 0 (27 files, 300 tests); build 0. The four on this head follows.
+
+The look: `looks/paved-way-and-kerbs-second-form-over-their-third-form-small-flags-and-kerbs-as-rows-of-blocks-over-S04-working-frames-of-the-page-film-tier-from-the-camera-of-S04-the-lower-middle-of-each.jpg` (the frame of 9:59 PM MT, over the frame of 10:39 PM MT with the new film files, over `S04`; unmarked).
+
+Still wrong beside `S04`, in plain words (STATED by eye):
+- The flags are dark grey-green and a little swollen; the picture's are pale, warm, flat and dry on top, with puddles between them. The colour is the look's row; the flatness and the puddles are mine and come next.
+- The kerb's blocks are lower and longer than the picture's, which are near cubes with moss caps.
+- The flight: five wide steps of long blocks, where the picture has three narrow, dark, wet steps with water running over them (ask 7; the water is the look's).
+- No water stands beside the way (ask 1: the water's top by an addendum).
+- The far heads stand near black; the picture's are pale and lit (the look's light; named to it).

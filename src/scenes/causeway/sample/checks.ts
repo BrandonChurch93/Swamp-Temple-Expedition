@@ -1465,6 +1465,28 @@ const PLINTH_WORDS: BlockWords = { table: 'plinths', one: 'plinth', due: 'bears 
 const STONE_WORDS: BlockWords = { table: 'stone floors and walls', one: 'stone floor or wall', due: 'is a stone floor or wall of the layout', notDue: 'is no stone floor or wall of the layout', box: (r) => r.stone };
 
 /**
+ * The numbers a kind of stone floor or wall has of its own (head.json, `stoneOwnEach`): one entry for each kind
+ * the config counts, in the config's order, and an entry names only numbers the data file has, each of the
+ * common number's own make (a number for a number, a list for a list). Returns what is wrong; nothing where the
+ * data file names no such numbers.
+ */
+export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: readonly string[]): string[] {
+  const own = numbers.stoneOwnEach?.v;
+  if (own === undefined) return [];
+  if (!Array.isArray(own) || own.length !== kinds.length) return [`stoneOwnEach holds ${Array.isArray(own) ? own.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  const faults: string[] = [];
+  own.forEach((entry: unknown, i: number) => {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) { faults.push(`stoneOwnEach: the entry of the kind "${kinds[i]}" is no set of numbers by their names.`); return; }
+    for (const [key, value] of Object.entries(entry)) {
+      const common = numbers[key]?.v;
+      if (common === undefined || key === 'stoneOwnEach') faults.push(`stoneOwnEach names "${key}" for the kind "${kinds[i]}": the data file has no such number.`);
+      else if (typeof value !== typeof common || Array.isArray(value) !== Array.isArray(common)) faults.push(`stoneOwnEach: "${key}" of the kind "${kinds[i]}" is not of the common number's make.`);
+    }
+  });
+  return faults;
+}
+
+/**
  * The stone floors and walls of an area (the lead's notes n2550 and n2570, Dec 4, 2026: the steps, the paved way
  * and the wings out of their grey boxes): its things of a kind the config counts among the unit's floors or
  * solids, that are not of the sample head's kind, bear no head, and are not named by the config as no floor.

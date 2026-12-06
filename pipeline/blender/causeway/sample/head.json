@@ -2093,6 +2093,14 @@
    "v": 1.6,
    "note": "Starting number. The stone floors and walls. A count: bites off the top edges and the upright corners for each metre of the top's rim, by the seed; their sizes are the plinths' (plinthChipRadiusM). Was 1.0 until the take of Dec 5, 2026, about 8:10 PM MT (the lead's notes n3040, point 3, and n3045, point 1: the steps are the worst of this part beside S04, whose blocks are heavy, with deep gaps and round, broken edges, dark and wet)."
   },
+  "stoneOwnEach": {
+   "v": [{"stoneSlabM": [0.32, 0.6], "stoneJointWidthM": 0.035, "stoneJointDepthM": 0.06, "stoneJointEdgeM": 0.012, "stoneWear": [[0.5, 0.008], [0.16, 0.006], [0.05, 0.004]]}, {}, {}, {"stoneSlabM": [0.35, 0.6], "stoneSlabDropM": 0.06, "stoneJointDepthM": 0.12, "stoneJointEdgeM": 0.018}, {}, {}],
+   "note": "Starting number, here a list. The stone floors and walls. Numbers that one kind of thing has of its own in the place of the common ones, each by its name: one entry for each kind of the config's `units.<unit>.build.kinds`, the floors first, then the solids, in the config's order (variants.py reads the order there and writes the numbers into the thing's data file); an empty entry keeps the common numbers. The first entry is the paved way's: smaller flags (0.32 to 0.6 m where the common slab is 0.55 to 1.1), narrower joints with a harder edge, a flatter top: beside `S04` the way's flags stood large, swollen like cushions and soft at their edges where the picture has small flat slabs with narrow dark gaps, STATED by eye from the working frame of Dec 5, 2026, 9:59 PM MT. The fourth is the walls' (the kerbs and the flight's side walls): shorter blocks along the top, each sunk by up to 0.06 m, joints 0.12 m deep: the kerbs stood as one long low bank where the picture has a row of separate blocks. New Dec 5, 2026, 10:03 PM MT."
+  },
+  "stoneThinAgain": {
+   "v": [0.92, 3],
+   "note": "Starting number. The stone floors and walls. [the share of its count of triangles under which a thing's lighter mesh is thinned once more, from the fine mesh again, asking for more by as much as it fell short; how many times at most, a count]. Where hidden stone is plain the thinning ends under its count (the paved way at the tier rough: 4,418 of 6,000, MEASURED Dec 5, 2026, 9:49 PM MT), and the seen stone is owed the rest. New Dec 5, 2026, 10:03 PM MT."
+  },
   "stoneKeptShare": {
    "v": 0.3,
    "note": "Starting number. The stone floors and walls. The triangles of one thing's stone as a part of a head's stone at the same tier."

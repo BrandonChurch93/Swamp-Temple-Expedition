@@ -354,7 +354,7 @@
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "e4ea095a66005a1f32f314087fcac5b402309eb1",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -369,13 +369,17 @@
         "files": [
           "public/models/causeway/kerb-left.rough.glb",
           "public/models/causeway/kerb-left.rough.stone-height.png",
+          "public/models/causeway/kerb-left.preview.glb",
+          "public/models/causeway/kerb-left.preview.stone-height.png",
+          "public/models/causeway/kerb-left.glb",
+          "public/models/causeway/kerb-left.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "e4ea095a66005a1f32f314087fcac5b402309eb1",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
@@ -390,13 +394,17 @@
         "files": [
           "public/models/causeway/kerb-right.rough.glb",
           "public/models/causeway/kerb-right.rough.stone-height.png",
+          "public/models/causeway/kerb-right.preview.glb",
+          "public/models/causeway/kerb-right.preview.stone-height.png",
+          "public/models/causeway/kerb-right.glb",
+          "public/models/causeway/kerb-right.stone-height.png",
           "public/models/causeway/models.json",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
         ],
         "script": {
           "branch": "agent/hero-bake",
-          "commit": "e4ea095a66005a1f32f314087fcac5b402309eb1",
+          "commit": "fb0fff7eca866015b766450234da7bfe53ef51e7",
           "path": "pipeline/blender/causeway/sample/sculpt_head.py"
         }
       }
