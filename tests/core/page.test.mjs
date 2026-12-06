@@ -543,6 +543,56 @@ describe('the page in a window', () => {
     expect((await capture.page.evaluate(() => window.showcase.info())).shown).toMatchObject({ frames: 0, gathered: 0 });
   });
 
+  test('a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does', async () => {
+    const over = CONFIG.tiers.film.samples;
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop' }, undefined, SIZE, 'light');
+    await holdFrames(page);
+    // The light of each pixel of the picture on the canvas.
+    const lights = () => page.evaluate(() => {
+      const view = document.getElementById('view');
+      const flat = document.createElement('canvas');
+      [flat.width, flat.height] = [view.width, view.height];
+      const pen = flat.getContext('2d');
+      pen.drawImage(view, 0, 0);
+      const px = pen.getImageData(0, 0, flat.width, flat.height).data;
+      const out = [];
+      for (let i = 0; i < px.length; i += 4) out.push(px[i] + px[i + 1] + px[i + 2]);
+      return out;
+    });
+    const apart = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+    const gathered = () => page.evaluate(() => window.showcase.info().shown.gathered);
+    const frame = async () => expect(await page.evaluate(() => window.frame()), 'a frame of the page waited to be run').toBeGreaterThan(0);
+    const facing = () => page.evaluate(() => window.showcase.state().walker.rig.yawDeg);
+    // The mouse is used once; then the picture gathers at rest, once round the samples of a film frame.
+    const [midX, midY] = [SIZE.width / 2, SIZE.height / 2];
+    await page.mouse.move(midX, midY);
+    await frame();
+    const from = await gathered();
+    await framesUntil(page, (n) => window.showcase.info().shown.gathered >= n, from + over);
+    const faced = await facing();
+    const rest = await lights();
+    // A turn there and back, a frame after each move of the mouse, and one frame more: the walker faces as before.
+    // Each move is the width of the picture over the samples of a film frame: what stood at an edge leaves the picture.
+    const moves = [1, 2, 3, 4, 3, 2, 1, 0];
+    const step = Math.round(SIZE.width / over);
+    for (const k of moves) {
+      await page.mouse.move(midX + k * step, midY);
+      await frame();
+    }
+    await frame();
+    expect(await facing()).toBeCloseTo(faced, 9);
+    expect(await gathered()).toBe(from + over + moves.length + 1);
+    const turned = await lights();
+    // A frame drawn alone where the walker stands now: a still asked through the interface begins the gathering anew.
+    await page.evaluate((view) => window.showcase.still(view), Object.keys(CONFIG.views)[0]);
+    await frame();
+    expect(await gathered()).toBe(1);
+    const alone = await lights();
+    expect(apart(turned, rest)).toBeLessThan(apart(alone, rest));
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    await done(page);
+  });
+
   test('the light scene of these tests is in their own build only: the site as it ships does not hold it', () => {
     const holds = (dir) => readdirSync(join(dir, 'assets')).some((name) => readFileSync(join(dir, 'assets', name), 'utf8').includes('lightscene'));
     expect(holds(dirs.light)).toBe(true);
