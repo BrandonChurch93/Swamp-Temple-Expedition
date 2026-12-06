@@ -1,0 +1,31 @@
+Take 114 of the boardwalk's bake: more boards on the deck's end
+================================================================
+
+WRITTEN, NOT RUN (Dec 6, 2026, 8:06 AM MT, by the clock; written beside a four, by the edit tool alone; the JSON is not validated yet).
+
+Asked by: the lead's note n3045 (take the worst fault you can see in your part beside its approved picture, mend it, and go on to the next).
+
+What is seen (the frame of `boardwalk.look` with take 113 beside `LOOK`, unmarked, and the near pair of the deck's end made for take 110):
+`LOOK`'s deck ends in a jumble of four or five boards between the two boards on end at the left and the plank on end at the right: flat ones
+across the deck at unlike turns, and one that lies propped aslant on the others, its far left end up, its top catching the light. Ours has the
+two boards of take 110.
+
+What changes: two more rows of `tornPlanks.lying` in `shapes.json` ([x, z, length, degrees out of the deck boards' line, the middle of its top
+over the deck, its slope along its length]; places in metres from the door point, x to the right, z toward the eye), after the four rows that
+stand, so that those four keep their draws (the stream `lying planks`). No line of `build.py` changes.
+
+- [0.15, 0.2, 0.8, 20, 0.18, -0.12]: a board 0.8 m long propped on the two boards of take 110, its left far end up. STATED, by hand: its top
+  runs from about 0.13 to 0.23 m over the deck, under `walk.build.stepRiseM` (0.25); its underside lies over the tops of the two it crosses.
+- [-0.05, 0.72, 1.05, -7, 0.05, 0.02]: a board 1.05 m long lying on the deck 0.72 m before its end, across it.
+
+Both are dressing in the walker's way, as the two of take 110: no solid of `world/layout.json` moves and none is added; the walk's footing is
+as it was. Both lie left of the layout's loose plank on end, and low.
+
+To be measured on the baked file before anything is laid (never beside a four):
+- `out/work/near/scratch/line_covered.py`: how many of the sampled points of the alligator's box along its line each new board stands before,
+  from the camera of `LOOK`;
+- `out/work/near/scratch/line_clear.py`: each piece's least distance in plan from the middle of the alligator's line;
+- `out/work/near/scratch/lying_clear.py`: the least distance in plan between the lying boards and the single bent lengths of the cut curtain
+  as they are laid (the cut curtain's file is not laid again: no cut file is laid).
+
+Run, laid, seen: not yet.
