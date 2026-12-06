@@ -251,11 +251,11 @@ def chance(*at):
     v = math.sin(sum(n * k for n, k in zip(at, (12.9898, 78.233, 37.719, 4.581)))) * 43758.5453
     return v - math.floor(v)
 
-def hairs(sh, rows, row, across):
+def hairs(sh, rows, row, across, over=None):
     """The hair of a leg (legs.hair; the lead's note of Dec 3, 2026, 11:00 PM MT, point 4): at each ring of the leg and between the rings a round of bristles, each a thin
     spike of three sides that stands out of the skin and leans toward the foot. A bristle is held by the bones of the ring it stands on, so it bends with
     its part of the leg and with nothing else; it is part of the one skin and takes the leg's place on the sheet. None at the hip's cap or at the toe."""
-    H, kind = LG['hair'], sh.tag
+    H, kind = dict(LG['hair'], **(over or {})), sh.tag  # a feeler may carry numbers of its own over the legs' (palps.hair)
     sh.tag = 'hair'
     thick = BUILD['legThickM'] * LG['radiusThick']
     # A round stands at each ring and, between two rings, at each of legs.hair.between places more, on the bones of the ring before it.
@@ -299,12 +299,13 @@ def curve(a, corner, b, k):
     """A place on the curve from a to b that leans toward the corner between them (k from 0 at a to 1 at b); it leaves a along the line to the corner and comes to b along the line from it."""
     return a * ((1 - k) ** 2) + corner * (2 * k * (1 - k)) + b * (k ** 2)
 
-def limb(sh, joints, names, thick, row, outlines, hairy=False):
+def limb(sh, joints, names, thick, row, outlines, hairy=False, hair=None, round_all=False):
     """A limb of two or three parts as one run of skin: no seam at a joint. Each part is hard: its rings are held by that part's bone alone, but for
     a short band at a joint (legs.bandRadii of the limb's radius there, to each side of it), where a ring is shared with the bone of the part beyond it,
     half and half at the joint itself: the skin bends there and nowhere else (addendum 015; kit/04-LOOK.md, "joints that work"). The band has rings of
     its own, so that the bend is round and no ring of a part's middle is drawn into it. names: a bone for each part, or one for all.
-    outlines: for each part its radius along it."""
+    outlines: for each part its radius along it. round_all: a limb held by one bone (a feeler) has the band and its round bend at each joint too,
+    each ring held whole by that bone (palps.roundJoints). hair: numbers laid over legs.hair for this limb (palps.hair)."""
     M, parts = LG['rings'], len(joints) - 1
     hinge = (joints[1] - joints[0]).cross(joints[2] - joints[1]).normalized()  # the line the joints fold about
     # The last part of a limb of two parts (a feeler) is bowed a little away from the body; a leg has its own third part instead.
@@ -316,14 +317,14 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False):
     for i in range(parts):
         long_m = (joints[i + 1] - joints[i]).length
         # The band at each end of the part, as a share of its length: none where the part beyond is held by the same bone, or where the limb ends.
-        band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and names[other] != names[i] else 0.0
+        band = lambda u, other: min(LG['bandMost01'], LG['bandRadii'] * eased(outlines[i], u) * thick / long_m) if 0 <= other < parts and (names[other] != names[i] or round_all) else 0.0
         b0, b1 = band(0, i - 1), band(1, i + 1)
         inner = M - (1 if b0 else 0) - (1 if b1 else 0)
         us = ([0.0, b0 / 2] if b0 else []) + [lerp(b0, 1 - b1, m / inner) for m in range(inner + (1 if b1 else 0))] + ([1 - b1 / 2] if b1 else []) + ([1.0] if i == parts - 1 else [])
         for u in us:
             bind = {names[i]: 1.0}
-            if b0 and u < b0: k = (1 + u / b0) / 2; bind = {names[i]: k, names[i - 1]: 1 - k}
-            elif b1 and u > 1 - b1: k = (1 + (1 - u) / b1) / 2; bind = {names[i]: k, names[i + 1]: 1 - k}
+            if b0 and u < b0: k = (1 + u / b0) / 2; bind = {names[i]: k, names[i - 1]: 1 - k} if names[i - 1] != names[i] else {names[i]: 1.0}
+            elif b1 and u > 1 - b1: k = (1 + (1 - u) / b1) / 2; bind = {names[i]: k, names[i + 1]: 1 - k} if names[i + 1] != names[i] else {names[i]: 1.0}
             at = lerp(joints[i], joints[i + 1], u) + bow * ((bowed if i == parts - 1 else 0.0) * math.sin(math.pi * u))
             # A round knee (legs.kneeRound01; the lead's note n2680 of Dec 4, 2026, point 5): within the band the skin leaves the straight line of its part and
             # runs through the joint on a curve that meets both parts' lines at the band's ends, so that the limb bends there as an arch and not as a kink.
@@ -341,7 +342,7 @@ def limb(sh, joints, names, thick, row, outlines, hairy=False):
                 if s < reach_a: at = curve(joints[i + 1] - (joints[i + 1] - joints[i]).normalized() * reach_a, joints[i + 1], joints[i + 1] + after.normalized() * reach_b, (1 - s / reach_a) / 2)
             rows.append((at, eased(outlines[i], u) * thick, (i + u) / parts, bind))
     tube(sh, rows, LG['around'], row, hinge)
-    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge)
+    if hairy and LG.get('hair'): hairs(sh, rows, row, hinge, hair)
 
 def ankle_of(hip, foot):
     """Where the ankle stands over a foot, by rule: the foot's part, footLong01 of the config's lower leg long, stands footSteepDeg steep to the floor
@@ -427,7 +428,7 @@ def build():
         sh.tag = 'palp'
         # A feeler of three parts is jointed as a short leg is (its thigh, its shin and its foot's part, with the legs' own outlines); one of two parts as before.
         reach = [Vector((side * j[0] * WIDE, j[1] * TALL, j[2] * LONG)) for j in PL['joints01']]
-        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01']), hairy=bool(PL.get('hairy'))); row += 1
+        limb(sh, reach, [BODY] * (len(reach) - 1), thick * PL['thick01'], row, (LG['upper01'], LG['shin01'], LG['foot01']) if len(reach) == 4 else (LG['upper01'], LG['lower01']), hairy=bool(PL.get('hairy')), hair=PL.get('hair'), round_all=bool(PL.get('roundJoints'))); row += 1
     for side in SIDES:
         sh.tag = 'jaw'
         middle = Vector((side * JW['atWide01'] * WIDE, JW['atTall01'] * TALL, JW['atLong01'] * LONG))
