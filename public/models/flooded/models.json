@@ -50,9 +50,9 @@
    "materials": [
     "causeway-head-stone-pitted-with-lichen"
    ],
-   "triangles": 55942,
-   "bytes": 2118608,
-   "sha256": "3eef732b803bd089838da007c309a8a24ba4a6dc6ecdc84affc30b59fe86b93c"
+   "triangles": 56276,
+   "bytes": 2130752,
+   "sha256": "32611761f5ec0e2683189f67973c00b8874fe5eff50b4c94ef1f4db21971ac8b"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -172,7 +172,7 @@
    ],
    "triangles": 2338,
    "bytes": 114712,
-   "sha256": "231f6c210f0a0dfdfa87f87d31764ea379c91df7813438ff402622c88a707efe"
+   "sha256": "65c96eca5284c6d609147a4112f923e7b0970bf9c528939ab3b91fbb04983709"
   },
   {
    "part": "flooded.left-wall-beyond-the-doorway",
@@ -183,7 +183,7 @@
    ],
    "triangles": 9936,
    "bytes": 472880,
-   "sha256": "ef20716b1127a716c222a3f0db3c58b927f60f99d235a6f532c6b00f4dcf7039"
+   "sha256": "a9ce97799106bea0cadd17166361bda2335bc818781e785c5ebec8a7d1763c7c"
   },
   {
    "part": "flooded.left-wall-near-part",
@@ -194,7 +194,7 @@
    ],
    "triangles": 48996,
    "bytes": 2083828,
-   "sha256": "25d104ca968a5f6c06d1219b64388efbb9008b2af1028aaab773d8d9576c38c6"
+   "sha256": "6d3a487164d5362c9b5cbf95077db61c198d53c0e244e5be4f1bfab43cdc5d94"
   },
   {
    "part": "flooded.pale-roots-on-the-floor-under-the-water",
@@ -215,7 +215,7 @@
    ],
    "triangles": 26068,
    "bytes": 1275904,
-   "sha256": "4f80e4d220d86cdae6f792cbe3a68371f786e24f32090d2015ba12a44ff1df5b"
+   "sha256": "929c3271b289d76a56fb094879a8a36e568df56c8f6f6a5f942a5fe5e08864f7"
   },
   {
    "part": "flooded.ring-back-wall-left-head",
@@ -514,7 +514,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 260250,
+ "triangles": 260584,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -589,7 +589,7 @@
       180,
       180
      ],
-     "faces": 28075
+     "faces": 28242
     },
     {
      "thing": "Carved head on the right wall, far (ring half in the water)",

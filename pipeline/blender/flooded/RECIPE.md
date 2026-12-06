@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 31, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 32, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 39,526 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 55,942 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 56,276 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -461,5 +461,17 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The left wall's three parts and the right wall (`stone.faces`, four rows), for gap 3 (`the stones are smooth dark brown blocks with no stain, moss or wet streak to be found`): `of.near`, the stone script's own key since the side room's take 27: the stones within 4.5 m of a judged eye of this room carry a hewn, pitted skin, cut inward into the seen faces alone; a stone's own tone runs wider (`stone.tone.block` 0.72 to 1.28 before, 0.6 to 1.5 now). No stone moves. The tone is one key for all the room's laid stones, so every file of laid stone is new by its tones alone, the back wall's three among them: they stay plain stone, with no head and no ray (that step is stopped; nothing of it is built).
 - The head stays inside what `units.flooded.build.leavesM` allows; no solid moves; the walker's way is as wide as it was.
 - 50 files. The full set 260,250 triangles and 11,552,888 bytes, the smaller set 51,560 triangles and 3,038,544 bytes. 31 files new or changed, 19 the same bytes as take 30 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1661 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 32 of `walk_builder` (Dec 6, 2026, 10:22 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ee25b6d5`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for gaps 1 and 3 of the page's still of take 31 beside S09 as they stand above, and by three toned working looks in the modelling program from S09's eye, narrowed to the near head, beside the same cut of S09, unmarked.
+- The near head (`things.heads[0].whole`), for gap 1 (`its eyes are shut seams`): `face.eyes`, the relief's own key for an open eye as the toppled head has it: the ball of the eye between two lids with a low rim round it and a cut between rim and ball; no ring and no pupil. The first working look showed a wide ring about a hollow, like a goggle; the eye was made smaller and filled (`wide01` 0.105, `open01` 0.045, `ball01` 0.2). To take it back: remove the key.
+- For `every form of it is soft and melts into the next`: `carve.cutM` 0.004, a new optional key: a point that stands over the mean of the round about it is set further out and one under it further in, by up to that much and never past what the head's allowance holds, so that the carving's edges are edges.
+- For `its crown carries dark blotches (the cap of moss draws as a dark stain, the look's moss being near black)`: `mossCap` of take 31 is TAKEN BACK (the key removed; its code stays, unused). For `a pale crust of lichen over its brow and crown`: the pale patches of the maker's tone stronger, smaller and sharper at their edge (`tone.blotch` 0.4 to 0.7, `blotchScaleM` 0.12 to 0.05, `blotchFrom01` to 0.62, `blotchEdge01` 0.1 to 0.06). They lie over the whole head, not on the brow and crown alone.
+- The left wall's three parts and the right wall (`stone.faces`, four rows), for gap 3 (`each is a smooth plain face with no stain, moss or wet streak`): `of.streak`, a new optional key read by the shared stone script: dark runs down the wall in the maker's tone, bands 0.22 m wide and 3 m long from the hall's place alone, that run on over the joints, darker by up to 0.55. No point moves by it. In the working look from S09's eye they are faint, the side walls being seen at a flat angle. To take it back: remove the key from the four rows.
+- The far head is as it was in take 31 (ask 10 stands open). The back wall's three files are the same bytes: plain stone, no head, no ray. The head stays inside what `units.flooded.build.leavesM` allows; no solid moves; the walker's way is as wide as it was.
+- 50 files. The full set 260,584 triangles and 11,565,032 bytes, the smaller set 51,574 triangles and 3,039,044 bytes. 5 files new or changed, 45 the same bytes as take 31 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1698 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 

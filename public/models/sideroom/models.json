@@ -107,7 +107,7 @@
    ],
    "triangles": 40320,
    "bytes": 1532724,
-   "sha256": "f20a50c1484f32a2c7be9059889551e1debb0c955c65cdd39f5daaba1be14164"
+   "sha256": "a855d4f80552393ced5457b01fa57062d5d2205b35a060387ccebe951e530e9a"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 44504,
-   "bytes": 2580600,
-   "sha256": "a79c80868d4386f8d440ea29eef2f464c7b1a3ebe75c1cf202ecc5b860d7227c"
+   "triangles": 46296,
+   "bytes": 2645592,
+   "sha256": "d716bee2d8c2cdd85123899e124f47cfacf44222698c4bdfc3421de0a1485762"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 200392,
+ "triangles": 202184,
  "dressing": [],
  "stone": {
   "solids": 19,
@@ -304,11 +304,11 @@
     ]
    },
    "body": {
-    "sides": 24,
+    "sides": 48,
     "cuts": 40
    },
    "cage": {
-    "hole": 216,
+    "hole": 304,
     "ribs": 20,
     "backBones": 9
    },

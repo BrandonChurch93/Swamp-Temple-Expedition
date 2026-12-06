@@ -42,11 +42,11 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Raised slab | `raised-slab.glb` | 1,532 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 912 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 2,472 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 44,504 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 46,296 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 34's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 35's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -474,3 +474,14 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - The passage's walls and the jambs (`stone.faces`, three rows), for gap 3 (`smooth faceted jambs with thick black gaps`): the hollows of the hewn, pitted skin darker by the look's blue mask (`pitShut01` 0.5 to 0.75, `hewnShut01` 0.45 to 0.6); the fine mottle of a stone's tone stronger (`stone.tone.fine` 0.14 to 0.2). No point moves. The tone is one key for all the room's laid stones, so every file of laid stone is new by its tones alone.
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 22 files new, 3 the same bytes (MEASURED). 25 files. The full set 200,392 triangles and 9,961,460 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.
+
+## Take 35 (Dec 6, 2026, 10:22 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `ee25b6d5`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 1 of the page's still of take 34 beside S11 as it stands above (`his chest is a square window of even pale ribs`, `his skull and bones are smooth and pale cream`), and by toned working looks in the modelling program from S11's eye and narrowed to him, beside S11, unmarked.
+- His jacket (`things.skeleton.body`): `cage.waist01` 0.4, a new optional key: the jacket's opening at the waist is that share of its width at the collar, so that its two edges run together downward in a V; `sides` 24 to 48, so that the edge runs in fine steps. In the working look the edges are still ragged steps, no straight lapel.
+- His bones darker by the maker's tone (`boneStain.base` 0.6 to 0.48; the skull's `tone01` 0.8 to 0.85 of that), toward S11's brown bones. The bones' colour is the look's; the maker's tone only darkens it.
+- All else is as in take 34. No solid moves; nothing stands nearer than 0.3 m to the walker's way.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 202,184 triangles and 10,026,452 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.
+- Of the 2, one is the skeleton's. The other, `jamb-right-of-the-camera.glb`, differs from take 34's file in one number of the exporter's tangents, by 0.0001 (MEASURED by reading both files' buffers; every point, normal, mask, tone and face is the same, and so is the file's length): the modelling program's export, as in take 33. No stone moves.
