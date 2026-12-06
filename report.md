@@ -2,6 +2,11 @@
 
 Written Dec 6, 2026, 2:14 PM MT (clock read 14:14:05), whole, ahead of the limit of 2:55 PM MT. The whole report before it: 12:23 PM MT, Dec 6, added to six times (12:27, 1:00, 1:03, 1:13, 1:37 and 1:50 PM MT); all six are folded in here. The next whole report: 4:55 PM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
+## Added 3:03 PM MT (clock read 15:03:15)
+
+- A new slip on read-first, the 90th (the line under "Slips, mine" below says 87, the sections of 2:18 and 2:33 PM MT say 88 and 89: it is 90 now). From after 2:53:20 PM MT, my last clock read before a cut of my memory, to 3:02:40 PM MT, the clock when I read my saved brief: I went on from the summary first. In that time (MEASURED: my own record of the commands) I made one poll of the wait on the four, and nothing else. Only then did I read my saved brief, the notes n3046 to n3043 and my state file, whole (3:02:40 to 3:03:02 PM MT). Nothing was written, run, laid, committed or pushed in between; the four was not touched. My memory file says 90 in both copies.
+- The four on `69bb8578` still runs (its build 0; the tests under way since 2:32 PM MT). The line `FOR THE BATCH:` below stands until it has ended.
+
 ## Added 2:52 PM MT (clock read 14:52:58)
 
 - The four on `69bb8578` still runs (its build 0; the tests under way). Beside it: the edit and write tools on files outside that tree, reading, git; nothing else.
