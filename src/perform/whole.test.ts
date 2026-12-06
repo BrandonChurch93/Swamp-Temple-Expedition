@@ -729,11 +729,11 @@ const pictured = picturedWatch(world);
  * the ticks of his walk up to the stop are kept beside it, for the pose his hand has without the lowering.
  */
 const lowLooks: { tick: number; where: string; still: boolean; head: Pose; right: Pose; left: Pose; holds: boolean }[] = [];
-function lowSee(state: WorldState, where: string, still: boolean): void {
+function lowSee(state: WorldState, where: string, still: boolean, into: typeof lowLooks = lowLooks): void {
   const w = state.walker;
   const hands = state.slots[HANDS] as HandsSlot | undefined;
   const copy = (pose: Pose): Pose => ({ p: [...pose.p] as Vec3, q: [...pose.q] as Pose['q'] });
-  lowLooks.push({ tick: state.tick, where, still, head: copy(w.head), right: copy(w.hands[pictured.right]), left: copy(w.hands[pictured.left]), holds: (hands?.hands[pictured.right].holds ?? null) !== null });
+  into.push({ tick: state.tick, where, still, head: copy(w.head), right: copy(w.hands[pictured.right]), left: copy(w.hands[pictured.left]), holds: (hands?.hands[pictured.right].holds ?? null) !== null });
 }
 /** The stops at which he has stood for the picture's look, and those he has walked on from after it: the look is his first stand with what the picture frames in the middle of his view; a tick after he walked on from it is not the look's. */
 const lowStood = new Set<object>();
@@ -775,6 +775,33 @@ function handEnds(hand: Pose): Vec3[] {
  * look begins once it is down) does a hand of his (its middle, the ends of its fingers) or what the right one
  * carries (the points of `toolPoints`) stand in his frame above the lowest tenth of the frame's height.
  */
+/**
+ * His look under the water (the lead's notes n3040 of Dec 5, 2026, point 3: quality first, and n3030, point 3): the
+ * ticks his eyes are under the water he stands in on the way in (`poolWatch`, `under`), from the first of them
+ * until the table stands at another step than it stood at then: after that a hand of his reaches for what lies
+ * in the pool, and a hand at its work is no hand at rest. Each such tick is a row of `lowLooks`, so that
+ * `lowFaults` holds it as it holds every look that stands for a picture's view. The ticks before them at which he
+ * stands in that water with his eyes over it are rows of his way up to that look (the broken copy that holds the
+ * tool as he held it on his way up reads them).
+ */
+const UNDER_WHERE = 'under the water he stands in, until the table\'s next step';
+function underLowWatch(into: typeof lowLooks = lowLooks): (state: WorldState, under: boolean) => void {
+  let step: string | null = null;
+  // His way up to that look: the ticks since he last stepped into water, kept once his eyes go under it.
+  let wade: typeof lowLooks = [];
+  return (state, under) => {
+    if (!under) {
+      if (step !== null || wayOut.has(state.walker.table.at)) return;
+      if (state.walker.waterYM === null || state.walker.waterYM === undefined) wade = [];
+      else lowSee(state, UNDER_WHERE, false, wade);
+      return;
+    }
+    if (step === null) into.push(...wade);
+    step ??= state.walker.table.at;
+    if (state.walker.table.at === step) lowSee(state, UNDER_WHERE, true, into);
+  };
+}
+const underLow = underLowWatch();
 function lowFaults(all: typeof lowLooks): string[] {
   const out: string[] = [];
   const rows = all.filter((row) => row.still);
@@ -1481,6 +1508,7 @@ beforeAll(() => {
     aheadSee(was, state);
     passSee(was, state);
     downSee(was, state);
+    underLow(state, pool.under(state));
     aheadWalkSee(was, state);
     footSee(was, state);
     websSee(state);
@@ -1680,6 +1708,8 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${raised.join('; ')}; ${walked.join('; ')}`);
     expect(raised.some((line) => line.includes('it does not rest low') && line.includes('from the picture\'s place'))).toBe(true);
     expect(walked.some((line) => line.includes('it does not rest low') && line.includes('at the stop ['))).toBe(true);
+    // And under the water: as he held it as he waded up to the kerb (the lead's note n3040, point 3).
+    expect(walked.some((line) => line.includes('it does not rest low') && line.includes(UNDER_WHERE))).toBe(true);
     expect(lowFaults([])).toEqual(['no look of the take stands for a picture\'s view']);
   });
 
@@ -2270,6 +2300,15 @@ describe('the first whole take', () => {
     expect(faults.some((line) => line.includes('it waited for a turn'))).toBe(true);
     expect(faults.some((line) => line.includes('has the middle of his view on its face for'))).toBe(true);
     expect(heldTimeFaults(world, carry, soon).some((line) => line.includes('sooner than it is due'))).toBe(true);
+  });
+
+  it('rests his right hand and what it carries low while his head is under the water (the lead\'s notes n3040 of Dec 5, 2026, point 3, and n3030, point 3): at the ticks his eyes are under the water he stands in, until the table\'s next step (then a hand of his reaches into the pool), no hand and no point of what the right hand carries stands in his frame above the lowest tenth of its height at more than a tenth of them', () => {
+    const its = lowLooks.filter((row) => row.where === UNDER_WHERE && row.still);
+    const high = its.filter((row) => [...handEnds(row.left), ...handEnds(row.right), ...(row.holds ? toolPoints(row.right) : [])].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+    console.info(`the whole take, under the water: his eyes are under, at the step they went under at, at ${its.length} ticks (${its[0]?.tick} to ${its[its.length - 1]?.tick}); the right hand ${its.some((row) => row.holds) ? 'holds a thing' : 'holds nothing'}; a hand or what it carries stands above the lowest tenth of his frame at ${high.length} of them${high.length === 0 ? '' : ` (${high[0].tick} to ${high[high.length - 1].tick})`}.`);
+    expect(its.length).toBeGreaterThan(Math.round(1 / world.tickSeconds));
+    expect(its.some((row) => row.holds)).toBe(true);
+    expect(lowFaults(its)).toEqual([]);
   });
 
   it('looks into the pool with his head under the water, and not long (the lead\'s note n2440, point 2, faults 1, 2, 4 and 5): his eyes are under for 12 s at most; each second shows a sunken thing; the furthest sunken thing stands in the middle third of his view before his hand closes; his head turns no faster than 103.5 degrees a second; and through the pull the ring stands within the middle third of his view, where it lay and where the scene has it', () => {
