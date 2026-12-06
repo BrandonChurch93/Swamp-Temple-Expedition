@@ -208,7 +208,11 @@ describe('the built things the hands hold', () => {
     const ofThings = Object.keys(rows).filter((name) => name !== skin && rows[name].of === undefined);
     const ofPlain = Object.keys(rows).filter((name) => name !== skin && rows[name].of !== undefined);
     expect([...sheeted].sort()).toEqual(ofThings.sort());
-    expect(Object.keys(tools.sheets).sort()).toEqual([...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour).sort());
+    // A sheet that stands under a file's own name alone (the post hook's dark iron: the name of its material holds the
+    // lantern's sheet in `maps`) is of the record as well. The hands' own files are ./rig.test.ts's.
+    const byFile = ((table as unknown as { mapsByFile?: Record<string, Record<string, { colour?: string }>> }).mapsByFile ?? {});
+    const ofFiles = Object.values(byFile).flatMap((own) => Object.entries(own)).filter(([name, row]) => name !== skin && row.colour !== undefined && row.colour !== sheetsOf(table, name)?.colour).map(([, row]) => row.colour);
+    expect(Object.keys(tools.sheets).sort()).toEqual([...[...ofThings, ...ofPlain].map((name) => sheetsOf(table, name)?.colour), ...ofFiles].sort());
     // What the look does with a name it does not know: no surface is made, and the name is said. So no file of the hands may wear one.
     const strange = `${[...worn][0]}-of-no-look`;
     expect(known).not.toContain(strange);
@@ -349,10 +353,25 @@ describe('the built things the hands hold', () => {
       const parts = primitivesOf(bytes);
       expect([...new Set(parts.map((p) => p.material))]).toEqual(thingMaterials(hook));
       for (const material of thingMaterials(hook)) {
-        // A surface of the look, drawn as the look makes it: under the file's own name the table names no sheet for
-        // it, so the sheet another thing wears under the same material's name is not laid on the hook.
+        // A surface of the look. Under the file's own name the table names no sheet for it, or one colour sheet of
+        // the hook's own (the post hook's dark iron), of the record, a square of the size its row says, this file's
+        // faces inside it: so the sheet another thing wears under the same material's name is never laid on a hook.
         expect(known, `${hook}: ${material}`).toContain(material);
-        expect(sheetsOf(table, material, path), `${hook}: ${material}`).toBeNull();
+        const own = sheetsOf(table, material, path);
+        if (own === null) continue;
+        expect(own.colour, `${hook}: ${material}`).not.toBeNull();
+        expect([own.normal, own.height, own.alpha], `${hook}: ${material}`).toEqual([null, null, false]);
+        expect(own.colour, `${hook}: ${material}`).not.toBe(sheetsOf(table, material)?.colour);
+        expect(Object.keys(tools.sheets), `${hook}: ${material}`).toContain(own.colour);
+        const row = (table as unknown as { mapsByFile: Record<string, Record<string, { sizePx: number; of?: string }>> }).mapsByFile[path.slice(path.lastIndexOf('/') + 1)][material];
+        expect(row.of, `${hook}: ${material}`).toBe(hook);
+        const picture = readFileSync(resolve(folder, own.colour as string));
+        expect([...picture.subarray(0, PNG.length)]).toEqual(PNG);
+        expect(pngSize(picture), `${hook}: ${material}`).toEqual([row.sizePx, row.sizePx]);
+        for (const part of parts.filter((p) => p.material === material)) {
+          expect(part.placesMin, `${hook}: ${material}`).not.toBeNull();
+          for (const v of [...(part.placesMin as number[]), ...(part.placesMax as number[])]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+        }
       }
       points[hook] = pointsOf(bytes);
       expect(points[hook].length).toBeGreaterThan(0);
