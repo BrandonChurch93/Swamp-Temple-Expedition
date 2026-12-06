@@ -522,7 +522,7 @@
     "thing": "Carved head on the right wall, near (no ring)",
     "against": "Right wall",
     "material": "Causeway head stone pitted with lichen",
-    "cellM": 0.02,
+    "cellM": 0.016,
     "roughCellM": 0.045,
     "standM": 0.004,
     "wide01": 0.8,
@@ -560,7 +560,21 @@
     "turn01": 0.25,
     "take14Note": "Take 14 (Dec 5, 2026, the lead's note n3043: the right wall's heads; gap of the still of take 9 beside S09: `dark masses with no face to read`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands: a point goes along the wall by this share of how far it stands out (the far head less, since its ring is a solid of the layout and stays where it hangs). `turnBackM`: the whole head stands that far back the other way along the wall, so that it keeps to its box. The build's own starting numbers, by eye beside S09, unmarked. On this head the brow and the eyes' hollows stand as before take 14 (0.14, 0.17): deeper, in the working look from S09's place, they read as a hood over the face.",
     "turnBackM": 0.01,
-    "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown."
+    "take15Note": "Take 15 (Dec 5, 2026; gap 1 of take 14's line beside S09: `the near head of the right wall reads as a hood`): `out.riseM` 0.3 to 0.55: it leans out more gently from `leavesOverEyeM` over the walker's eye up, so that the face slants forward as a bowed head's does and the brow no longer hangs over it as a step. Nothing of it stands out of its box lower than before. By eye beside S09, unmarked: in the working look from S09's place the face reads again, brow, eye, nose and lips; it stands out less far at its crown.",
+    "cracks": {
+     "seed": 11,
+     "count": 5,
+     "segs": [
+      4,
+      8
+     ],
+     "stepM": 0.07,
+     "turn": 0.7,
+     "wideM": 0.022,
+     "M": 0.02,
+     "dark01": 0.85
+    },
+    "take19Note": "Take 19 (Dec 5, 2026; gap 3 of the still of take 17 beside S09: `the right wall's two heads stand as dark masses with no neck, crack or moss to be seen`): `cracks`, on both heads of the right wall: `count` wandering lines over the face (each of `segs` steps of `stepM`, turning by up to `turn` at each; `seed` draws them the same each time), cut `M` deep at the line and falling to nothing over `wideM` beside it, their bottom dark by `dark01` (the look's blue mask). The near head's cells finer (`cellM` 0.02 to 0.016), so that a crack has points enough. One optional key of the bake's code. NOT YET BAKED when written."
    },
    {
     "thing": "Carved head on the right wall, far (ring half in the water)",
@@ -615,7 +629,20 @@
     },
     "turn01": 0.2,
     "take14Note": "Take 14 (Dec 5, 2026, the lead's note n3043: the right wall's heads; gap of the still of take 9 beside S09: `dark masses with no face to read`): the brow, the eyes' hollows, the nose, the lips and the mouth each stand or sink by a larger share of the depth, over a lower dome; `turn01`: the face is turned along its wall toward the room's way in, where the judged view stands: a point goes along the wall by this share of how far it stands out (the far head less, since its ring is a solid of the layout and stays where it hangs). `turnBackM`: the whole head stands that far back the other way along the wall, so that it keeps to its box. The build's own starting numbers, by eye beside S09, unmarked.",
-    "turnBackM": 0.01
+    "turnBackM": 0.01,
+    "cracks": {
+     "seed": 23,
+     "count": 4,
+     "segs": [
+      3,
+      7
+     ],
+     "stepM": 0.06,
+     "turn": 0.7,
+     "wideM": 0.02,
+     "M": 0.018,
+     "dark01": 0.85
+    }
    },
    {
     "material": "Causeway head stone pitted with lichen",
@@ -952,7 +979,7 @@
    {
     "on": "Right wall",
     "seed": 31,
-    "count": 16,
+    "count": 26,
     "along01": [
      0.05,
      0.95
@@ -972,10 +999,10 @@
      0.95
     ],
     "bendsPerM": [
-     0.5,
-     1.2
+     0.6,
+     1.8
     ],
-    "swingM": 0.12,
+    "swingM": 0.16,
     "standM": 0.012,
     "lift01": 0.8,
     "topM": 0.02,
@@ -984,12 +1011,15 @@
     "roughSides": 3,
     "cuts": 18,
     "roughCuts": 8,
-    "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. By eye beside S09, unmarked: the first bake (9 and 5 strands) read as too few."
+    "note": "Take 16 (Dec 5, 2026; the lead's note n3044; gap 2 of take 15's line beside S09: `no roots hang down its walls`): thin roots that hang down the right wall from its top and lie on its face, as S09 has them: `count` strands at shares of the wall's length (`along01`), each `thickM` thick at its top and thinning to `tipM`, `long01` of the way from the wall's top down to `units.flooded.build.leavesOverEyeM` over the walker's eye (none hangs lower, so that no way is made narrower), swaying by `swingM`; none hangs over a head (`clearOf`, `clearM`). Dressing built into the wall's own file: no thing is added to the layout and no solid moves. By eye beside S09, unmarked: the first bake (9 and 5 strands) read as too few.",
+    "clumps": 6,
+    "clumpM": 0.14,
+    "take19Note": "Take 19 (Dec 5, 2026; gap 2 of the still of take 17 beside S09: `they are few, pale and straight, where S09's are many, dark and tangled`), for all three: more strands (`count`), drawn together in `clumps` bunches (each strand within about `clumpM` of its bunch's place along the wall), swaying wider and more often (`swingM`, `bendsPerM`). Their colour is the look's. NOT YET BAKED when written."
    },
    {
     "on": "Left wall, near part",
     "seed": 47,
-    "count": 9,
+    "count": 15,
     "along01": [
      0.1,
      0.9
@@ -1006,10 +1036,10 @@
      0.95
     ],
     "bendsPerM": [
-     0.5,
-     1.2
+     0.6,
+     1.8
     ],
-    "swingM": 0.12,
+    "swingM": 0.16,
     "standM": 0.012,
     "lift01": 0.8,
     "topM": 0.02,
@@ -1018,12 +1048,14 @@
     "roughSides": 3,
     "cuts": 18,
     "roughCuts": 8,
-    "note": "Take 16: the same on the near part of the left wall, fewer."
+    "note": "Take 16: the same on the near part of the left wall, fewer.",
+    "clumps": 3,
+    "clumpM": 0.14
    },
    {
     "on": "Left wall, beyond the doorway",
     "seed": 59,
-    "count": 4,
+    "count": 7,
     "along01": [
      0.1,
      0.9
@@ -1040,10 +1072,10 @@
      0.95
     ],
     "bendsPerM": [
-     0.5,
-     1.2
+     0.6,
+     1.8
     ],
-    "swingM": 0.12,
+    "swingM": 0.16,
     "standM": 0.012,
     "lift01": 0.8,
     "topM": 0.02,
@@ -1052,7 +1084,9 @@
     "roughSides": 3,
     "cuts": 18,
     "roughCuts": 8,
-    "note": "Take 16: the same beyond the doorway."
+    "note": "Take 16: the same beyond the doorway.",
+    "clumps": 2,
+    "clumpM": 0.14
    }
   ]
  }

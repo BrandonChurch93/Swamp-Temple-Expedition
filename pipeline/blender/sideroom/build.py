@@ -478,7 +478,25 @@ def things():
             for j in range(0, w_n, 2):   # the spokes to the holds
                 for i in range(2 * rings):
                     sd = w_unit(w_P[(i + 1) * w_n + j], w_P[(i + 1) * w_n + (j + 1) % w_n]); strip(w_P[i * w_n + j], w_P[(i + 1) * w_n + j], sd, sd)
-            for i in range(2, 2 * rings + 1, 2):   # the rings, hung between the spokes
+            RC = K.get('ringCuts')
+            if RC and not rough:   # take 23 (S11): no stiff net: each ring hangs in a curve between its spokes, at an unlike share of each spoke, some of its spans torn away, and loose threads hang down
+                wr = __import__('random').Random(K.get('seed', 1)); spoke = lambda j, f: tuple(hub[k] + (holds[j][k] - hub[k]) * f - (K['sagM'] * math.sin(math.pi * f) if k == 1 else 0.0) for k in range(3))
+                for r in range(1, rings + 1):
+                    fs = [1.0 if r == rings else min(1.0, r / rings * (1.0 + K.get('wobble01', 0.0) * wr.uniform(-1.0, 1.0))) for _ in range(m)]
+                    for j in range(m):
+                        j1 = (j + 1) % m; torn = wr.random() < K.get('torn01', 0.0) * (r < rings); a, b = spoke(j, fs[j]), spoke(j1, fs[j1]); prev = None
+                        if torn: continue
+                        for c in range(RC + 1):
+                            u = c / RC; hang = 4.0 * u * (1.0 - u); q = [a[k] + (b[k] - a[k]) * u for k in range(3)]; q = [q[k] + (hub[k] - q[k]) * K['scallop01'] * hang for k in range(3)]; q[1] -= K.get('ringSagM', 0.0) * hang * r / rings; q = tuple(q)
+                            if prev is not None: strip(prev, q, w_unit(hub, prev), w_unit(hub, q))
+                            prev = q
+                DR = K.get('drips')
+                for _ in range(DR['count'] if DR else 0):
+                    q = spoke(wr.randrange(m), wr.uniform(0.3, 1.0)); ln = wr.uniform(*DR['longM']); sd = w_unit(hub, q); sd = w_unit((0.0, 0.0, 0.0), (sd[0], 0.0, sd[2])) if abs(sd[1]) < 0.95 else [1.0, 0.0, 0.0]; n_ = 3; pv = q
+                    for c in range(1, n_ + 1):
+                        nx = (q[0] + DR.get('driftM', 0.0) * wr.uniform(-1.0, 1.0) * c / n_, q[1] - ln * c / n_, q[2]); strip(pv, nx, sd, sd); pv = nx
+            else:
+              for i in range(2, 2 * rings + 1, 2):   # the rings, hung between the spokes
                 for j in range(w_n):
                     a, b = w_P[i * w_n + j], w_P[i * w_n + (j + 1) % w_n]; strip(a, b, w_unit(hub, a), w_unit(hub, b))
         else:

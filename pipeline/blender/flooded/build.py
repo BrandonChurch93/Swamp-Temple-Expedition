@@ -119,7 +119,11 @@ def things():
         hr = __import__('random').Random(K['seed']); sh = shape(part(s), slug(K['material'])); n = K['roughSides'] if rough else K['sides']; m = K['roughCuts'] if rough else K['cuts']; made = 0
         low = AREA['floor_y'] + G['LAY']['eye_height_m'] + G['CFG']['units'][UNIT]['build']['leavesOverEyeM']; keep = [box_of(solids[nm]) for nm in K.get('clearOf', ())]
         for c in range(K['count']):
-            a0 = lo[al] + (hi[al] - lo[al]) * hr.uniform(*K['along01']); r0 = hr.uniform(*K['thickM']); ln = (hi[1] - low) * hr.uniform(*K['long01']); ph = hr.uniform(0, 2 * math.pi); kk = hr.uniform(*K['bendsPerM']) * 2 * math.pi; sw = hr.uniform(0.3, 1.0) * K['swingM']
+            a0 = lo[al] + (hi[al] - lo[al]) * hr.uniform(*K['along01'])
+            if K.get('clumps'):   # take 19 (S09): they hang in bunches, not evenly along the wall
+                if c == 0: bunches = [lo[al] + (hi[al] - lo[al]) * hr.uniform(*K['along01']) for _ in range(K['clumps'])]
+                a0 = clamp(hr.choice(bunches) + hr.gauss(0.0, K['clumpM']), lo[al] + (hi[al] - lo[al]) * K['along01'][0], lo[al] + (hi[al] - lo[al]) * K['along01'][1])
+            r0 = hr.uniform(*K['thickM']); ln = (hi[1] - low) * hr.uniform(*K['long01']); ph = hr.uniform(0, 2 * math.pi); kk = hr.uniform(*K['bendsPerM']) * 2 * math.pi; sw = hr.uniform(0.3, 1.0) * K['swingM']
             near = [b1[1] for b0, b1 in keep if b0[al] - K['clearM'] - K['swingM'] < a0 < b1[al] + K['clearM'] + K['swingM']]
             if near: ln = min(ln, hi[1] - max(near) - K['clearM'])
             if ln < 0.1: continue
@@ -188,6 +192,19 @@ def things():
         cv = s['centre'][av] + K.get('up01', 0.0) * (s['size'][av] / 2 - H2)   # `up01`: 1 lifts the head to its box's upper end, where it takes less than the whole length
         cell = K['roughCellM'] if rough else K['cellM']; nu, nv = max(8, round(2 * W2 / cell)), max(10, round(2 * H2 / cell)); rng = rng_for(s['name']); off = rng.uniform(0, 1000)
         sh = shape(part(s), slug(K['material'])); V, UV, M, AT = [], [], [], []
+        CR = K.get('cracks'); crack_lines = []   # take 19 (S09): cracks run over a wall head: wandering lines cut into its stone, dark at their bottom
+        if CR:
+            cr_ = __import__('random').Random(CR['seed'])
+            for _ in range(CR['count']):
+                x_, y_ = cr_.uniform(-0.7, 0.7) * W2, cr_.uniform(-0.8, 0.8) * H2; an = cr_.uniform(0, 2 * math.pi); ln_ = [(x_, y_)]
+                for _s in range(cr_.randint(*CR['segs'])): an += cr_.uniform(-CR['turn'], CR['turn']); x_ += math.cos(an) * CR['stepM']; y_ += math.sin(an) * CR['stepM']; ln_.append((x_, y_))
+                crack_lines.append(ln_)
+        def crack_at(x, y):   # 1 on a crack's line, falling to 0 over `wideM` beside it
+            best = 1e9
+            for ln_ in crack_lines:
+                for (x0, y0), (x1, y1) in zip(ln_, ln_[1:]):
+                    dx, dy = x1 - x0, y1 - y0; t_ = clamp(((x - x0) * dx + (y - y0) * dy) / max(dx * dx + dy * dy, 1e-12)); best = min(best, math.hypot(x - x0 - t_ * dx, y - y0 - t_ * dy))
+            return max(0.0, 1.0 - best / CR['wideM']) if crack_lines else 0.0
         at_uv = lambda i, j: (-1 + 2 * i / nu, -1 + 2 * j / nv); IN = [relief(*at_uv(i, j), K)[2] for j in range(nv + 1) for i in range(nu + 1)]
         F = [q for q in ([j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)) if any(IN[k] for k in q)]   # beside the head the wall shows
         rim = {k for q in F for k in q if not IN[k]}
@@ -205,6 +222,7 @@ def things():
                 p = [0.0, 0.0, 0.0]; p[au] = s['centre'][au] + u * W2; p[av] = cv + crown * v * H2
                 field = lambda scale, z: noise.noise(Vector((p[au] / scale, p[av] / scale, off + z)))
                 worn = K['wornM'] * field(K['wornScaleM'], 3.0) - K['pitM'] * max(0.0, abs(field(K['pitScaleM'], 0.0)) - K['pitFrom01']) / (1.0 - K['pitFrom01'])   # the stone worn in and out, and pitted where the field runs high
+                crk = crack_at(u * W2, v * H2); worn -= CR['M'] * crk if CR else 0.0; open01 = open01 * (1.0 - (CR['dark01'] * crk if CR else 0.0))
                 lean = out_at(p[av]) * math.sqrt(clamp(outline(u, v, K) * O['full01'])) if O else 0.0   # the whole face comes forward, its sides fall back to the wall as the sides of a head do
                 stand = 0.0 if k in rim or not inside else min(D * 0.99, max(K['standM'], d * D + worn)) + lean
                 p[ax] = base + sgn * stand
