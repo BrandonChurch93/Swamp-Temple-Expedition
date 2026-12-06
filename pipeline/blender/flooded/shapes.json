@@ -42,7 +42,7 @@
  ],
  "onlyNote": "The names of world/layout.json's solids that this script builds. The first 22 are scenes_far_builder's take 1 (bake 7fc82198), kept as they were, so that their files keep their bytes. The 16 after them are walk_builder's, as the third scene builder (the lead's note n2650, Dec 4, 2026, 8:52 PM MT, point 3: \"Then the flooded room's stone and water\"; note n2700, 9:46 PM MT, point 4): the wading ledges, the pool's floor, the kerbs, the left wall's three pieces, the right wall and the roof's back left edge. Not built: the carved heads and their rings, the ray on the back wall (stopped by the lead), and what lies in the pool.",
  "stone": {
-  "note": "How a rough solid of the layout is laid up of blocks: the numbers of the hall of roots (pipeline/blender/roots/shapes.json, `stone`) as they stood on Dec 4, 2026, so that the stone behind the hall's way on is the hall's stone. Metres. A range is drawn from by the seed. Without the hall's `growth`: no cushion of moss is set in a joint here yet (the lowest joints stand under the room's water).",
+  "note": "How a rough solid of the layout is laid up of blocks: the numbers of the hall of roots (pipeline/blender/roots/shapes.json, `stone`) as they stood on Dec 4, 2026, so that the stone behind the hall's way on is the hall's stone. Metres. A range is drawn from by the seed. Without the hall's `growth`: no cushion of moss is set in a joint here yet (the lowest joints stand under the room's water). Take 24 set cushions in the bed joints of the left wall's near part; the page's still of take 24 showed them as dark faceted knobs standing out of the wall, nothing like S09's flat green moss, and take 25 took them back (Dec 6, 2026; the lead's note n3045, point 2: a step of my own that can be taken back, taken back).",
   "wall": {
    "material": "Wet wall block stone",
    "courseM": [
@@ -445,24 +445,6 @@
   ],
   "facesNote": "What the script is told of one solid by its name (pipeline/blender/roots/build.py, facing): the first row whose match finds the name holds. walk_builder's rows, for its 16 solids only; `of` holds tighter joints and flatter faces than the hall's numbers, as S09's large, tight blocks and the side room's take 2 have them. The build's own starting numbers.",
   "facesTake23Note": "Take 23 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; the page's still of take 22 beside S09: `my side walls are flat clean blocks with hair-line joints, where S09's are rough blocks with dark open joints and worn arrises, the same masonry as its back wall`): the left wall's three parts and the right wall take joints of 0.014 to 0.034 (were 0.008 to 0.02), worn edges of 0.012 to 0.032 (were 0.006 to 0.016), on the left wall faces that stand back by up to 0.03 (was 0.012; none farther forward than before: a block stands back from its solid's face or up to it, never past it, so no way is narrower), on the right wall as before (0.012), so that no slit opens behind the rims of its two heads, lean 0.012 and wear 0.014 (were 0.006 and 0.008): about half way to the numbers the back wall is laid with. The kerbs keep theirs. In the first working look the blocks stood a little pillowed, so joints of 0.012 to 0.028 and edges of 0.01 to 0.022 hold. By eye in a working look in the modelling program beside S09, unmarked.",
-  "growth": {
-   "only": "^Left wall, near part",
-   "fromWater": true,
-   "belowM": 3.0,
-   "perM": 9,
-   "radiusM": [
-    0.04,
-    0.13
-   ],
-   "bulge01": 0.2,
-   "sides": 7,
-   "floorPerM": 0,
-   "floorFromShare01": 0.5,
-   "wet01": 0.7,
-   "open01": 0.45,
-   "tileM": 1,
-   "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks with no moss, where S09's left wall carries green in its joints from the water up, thickest by the door`): cushions of moss in the bed joints, as the hall's and the side room's (pipeline/blender/roots/build.py, `grown`), on the left wall's near part alone (`only`): that wall stands over the pool, 2.6 m and more from the walker's way along the right wall; the right wall, along which he walks, the left wall beyond the doorway, where he turns in, and the part over the doorway (a cushion under its lowest stone would hang into the opening: the first working look showed one) take none, so no way is narrower. Counted from the water's height (`fromWater`: world/layout.json, `water_level_y`, read by code) and none under it; many at the water, fewer up to `belowM` over it. A cushion's crown stands at most `bulge01` of its radius out of the joint, far under `units.flooded.build.proudM`. Dressing in the wall's own file and surface with the moss mask full: no thing added to the layout, no solid changed. The first working look showed a few round knobs, so they are more, broader and flatter (`perM` 5 to 9, `radiusM` to 0.13, `bulge01` 0.3 to 0.2). By eye in a working look in the modelling program beside S09, unmarked: low clumps along the bed joints; whether they read green is the page's to show."
-  },
   "tone": {
    "block": [
     0.72,
@@ -473,7 +455,9 @@
    "fine": 0.1,
    "fineScaleM": 0.07,
    "note": "Take 24 of `walk_builder` in the flooded room (Dec 6, 2026; the lead's note n3045; gap 3 of the page's still of take 23 beside S09: `the side walls are flat clean blocks, all of one tone, where no two of S09's stones are of one tone and each is mottled`): every laid stone carries the maker's tone, one number a point beside the look's masks (`_TONE`; src/world/surfaces.ts, `toneOf`: 1 leaves the surface's colour as it is, less darkens it, more makes it paler; the look multiplies it onto its sheet, as it does for the alligator's hide by the lead's ruling of Dec 3, 2026, 4:52 PM MT). A stone's own tone lies between the two numbers of `block`, by its place alone; over its faces it is mottled by `M` in patches of `scaleM` and by `fine` in specks of `fineScaleM`. It evens out to 1: the room is neither lighter nor darker by it, and the look's colour stays the look's. No shape changes by it. MEASURED from the baked set: on the left wall's near part the tone runs from 0.609 to 1.443, 0.984 on the mean. A grey working look does not show it; the page's still does."
-  }
+  },
+  "faceNormals": 90,
+  "faceNormalsNote": "Take 25 (Dec 6, 2026): as the side room's take 29 (pipeline/blender/sideroom/shapes.json, `stone.faceNormalsNote`): a laid stone's corners take the way their largest faces look, so that a flat face is shaded flat up to its worn edge. No point moves and no triangle is added."
  },
  "fullTier": "film",
  "tiers": {

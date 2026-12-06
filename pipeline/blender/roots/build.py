@@ -88,7 +88,7 @@ def block(sh, lo, hi, rng, tile=1.0, unseen=(), seen=(), deep=None, of=None, car
     M = ST['masks']; floor = AREA['floor_y']; of = of or {}; lean_m, wear_m = of.get('leanM', ST['leanM']), of.get('wearM', ST['wearM'])   # a kind of stone may have its own lean and wear (the paving: it is walked on)
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; h = [(hi[i] - lo[i]) / 2 for i in range(3)]
     r = min(rng.uniform(*of.get('edgeM', ST['edgeM'])), min(h) * 0.45); off = rng.uniform(0, 1000)
-    chips = {k: rng.uniform(0.3, 1.0) * ST['chipM'] for k in range(8) if rng.random() < of.get('chipShare01', ST['chipShare01'])}
+    chips = {k: rng.uniform(0.3, 1.0) * of.get('chipM', ST['chipM']) for k in range(8) if rng.random() < of.get('chipShare01', ST['chipShare01'])}   # a kind of stone may have its own chip (the side room's cell walls, take 29: small stones, small chips)
     if rng.random() < of.get('brokenShare01', ST['brokenShare01']):   # a broken edge: two corners that share it, knocked off deep
         k = rng.randrange(8); chips[k] = chips[k ^ (1 << rng.randrange(3))] = rng.uniform(0.6, 1.0) * ST['brokenM']
     lean = [rng.uniform(-1, 1) * lean_m for _ in range(3)]   # a face that is not true: it leans in over its length
@@ -1633,6 +1633,8 @@ def to_blender():
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
             ob = bpy.data.objects.new(f"{nd['node']}:{mat}" if nd else f'{part}:{mat}', me); ob['part'] = of
+            if ST.get('faceNormals') and mat in {v['material'] for v in ST.values() if isinstance(v, dict) and 'material' in v}:   # take 29 of the side room: a laid stone's corners take the way their largest faces look (weighed by `faceNormals`), so that a flat face is shaded flat up to its worn edge and does not read as a pillow
+                wn = ob.modifiers.new('faces', 'WEIGHTED_NORMAL'); wn.mode = 'FACE_AREA'; wn.weight = ST['faceNormals']; wn.keep_sharp = False
             bpy.context.scene.collection.objects.link(ob); made.append(ob)
             if holder: ob.parent = holder
     bpy.context.view_layer.update()
