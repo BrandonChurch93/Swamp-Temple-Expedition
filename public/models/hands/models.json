@@ -85,7 +85,7 @@
     "disc-stone-pitted-grey"
    ],
    "triangles": 49916,
-   "bytes": 2092192
+   "bytes": 2097680
   },
   {
    "thing": "idol",
@@ -97,7 +97,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15920,
-   "bytes": 775252
+   "bytes": 750484
   }
  ],
  "maps": {
@@ -200,20 +200,22 @@
    "colour": "disc-stone-pitted-grey.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 465095
+    "colour": 441328,
+    "height": 485899
    },
    "wornBy": [
     "disc"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json",
+   "height": "disc-stone-pitted-grey.height.png",
    "of": "disc"
   },
   "idol-stone-mottled-green": {
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 948319,
-    "height": 425858
+    "colour": 950716,
+    "height": 433126
    },
    "wornBy": [
     "idol"
@@ -269,9 +271,11 @@
   "disc.glb": {
    "disc-stone-pitted-grey": {
     "colour": "disc-stone-pitted-grey.colour.png",
+    "height": "disc-stone-pitted-grey.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 465095
+     "colour": 441328,
+     "height": 485899
     },
     "of": "disc"
    }
@@ -282,8 +286,8 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 948319,
-     "height": 425858
+     "colour": 950716,
+     "height": 433126
     },
     "of": "idol"
    }
