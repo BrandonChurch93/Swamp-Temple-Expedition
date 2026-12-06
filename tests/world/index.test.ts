@@ -14,7 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
-import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, wetRoughness } from '../../src/world/surfaces.ts';
+import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = readRawConfig(root) as unknown as Record<string, unknown> & { seed: number; look: { file: string; lightGroups: string[] }; world: { layout: { path: string } } };
@@ -544,6 +544,49 @@ describe('the tone of a built shape', () => {
     expect(flowGrainPlace([0, 0, 0], [1, 0], grainM)).toEqual(here);
     expect(moved(besideX)).toBeGreaterThan(moved(down) * 8);
     expect(moved(besideZ)).toBeGreaterThan(moved(down) * 8);
+  });
+
+  it('tears the foam of running water along the flow: on a mesh with the flow and the maker\'s tint the water\'s own colour shows again in the furrows between the streaks, by the share the furrows have in the grain; with one of the two alone nothing of it is switched on', () => {
+    const hook = makeLook(facts);
+    const name = surfaceNames(look)[0];
+    const own = new THREE.MeshStandardMaterial({ name });
+    const box = (...names: [string, number][]) => {
+      const shape = new THREE.BoxGeometry(1, 1, 1);
+      const count = shape.getAttribute('position').count;
+      for (const [n, size] of names) shape.setAttribute(n, new THREE.BufferAttribute(new Float32Array(count * size).fill(1), size));
+      return shape;
+    };
+    const both = new THREE.Mesh(box([FLOW_ATTRIBUTE, 2], [TINT_ATTRIBUTE, 1]), own);
+    const flow = new THREE.Mesh(box([FLOW_ATTRIBUTE, 2]), own);
+    const tint = new THREE.Mesh(box([TINT_ATTRIBUTE, 1]), own);
+    hook.dressModel(null, new THREE.Group().add(both, flow, tint));
+    const [sb, sf, st] = [both, flow, tint].map((m) => compiled(m.material as THREE.MeshStandardMaterial));
+    const has = (text: string, word: string) => text.includes(`#define ${word}\n`);
+    expect([has(sb.fragmentShader, 'LOOK_FLOW'), has(sb.fragmentShader, 'LOOK_TINT')]).toEqual([true, true]);
+    expect([has(sf.fragmentShader, 'LOOK_FLOW'), has(sf.fragmentShader, 'LOOK_TINT')]).toEqual([true, false]);
+    expect([has(st.fragmentShader, 'LOOK_FLOW'), has(st.fragmentShader, 'LOOK_TINT')]).toEqual([false, true]);
+    // The colour before the tint is kept, and mixed back after it, each once and only where both switches are set.
+    const text = sb.fragmentShader;
+    const keep = 'vec3 sfBare = sfAlbedo;';
+    const tintLine = 'sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));';
+    const tear = 'sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);';
+    expect(text.split(keep).length).toBe(2);
+    expect(text.split(tear).length).toBe(2);
+    expect(text).toMatch(/#if defined\(LOOK_FLOW\) && defined\(LOOK_TINT\)\s*vec3 sfBare = sfAlbedo;\s*#endif/);
+    expect(text).toMatch(/#if defined\(LOOK_FLOW\) && defined\(LOOK_TINT\)\s*(\/\/[^\n]*\n\s*)+sfAlbedo = mix\(sfAlbedo, sfBare, [^\n]*\n\s*#endif/);
+    expect(text.indexOf(keep)).toBeGreaterThan(text.indexOf('float sfFurrow = '));
+    expect(text.indexOf(tintLine)).toBeGreaterThan(text.indexOf(keep));
+    expect(text.indexOf(tear)).toBeGreaterThan(text.indexOf(tintLine));
+    // Before lichen, moss and wet are laid on, as the tint itself.
+    expect(text.indexOf(tear)).toBeLessThan(text.indexOf('float sfRough = uSfMore.w;'));
+    // The same line in numbers: whole in a furrow's line where the maker marks foam, none on a crest, none without foam.
+    expect(tornTintShare(1, 0, 0.6)).toBeCloseTo(0.6, 12);
+    expect(tornTintShare(1, 1, 0.6)).toBe(0);
+    expect(tornTintShare(0, 0, 1)).toBe(0);
+    expect(tornTintShare(0.5, 0.25, 0.8)).toBeCloseTo(0.3, 12);
+    expect(tornTintShare(2, 0, 1)).toBe(1);
+    expect(tornTintShare(-1, 0, 1)).toBe(0);
+    expect(tornTintShare(1, 0, 0)).toBe(0);
   });
 });
 

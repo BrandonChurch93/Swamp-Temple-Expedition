@@ -272,21 +272,30 @@ describe('the mist\'s pass', () => {
     // And off again at the next sample with no water.
     expect(air.passOf(room.id, room.bounds, ctx).uniforms.uSunk.value.toArray()).toEqual([0, 1 / water.murkSightM, 0, 0]);
     // The murk's own light: its colour, by the look file's share, of the daylight the room throws on its water from all round.
-    const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * water.murkLight;
+    const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * water.roomMurkLight;
     const murk = roomMurkOf(look, openings);
     for (let k = 0; k < 3; k += 1) {
-      expect(murk[k]).toBeCloseTo(water.murkColour[k] * light.colour[k] * on, 12);
+      expect(murk[k]).toBeCloseTo(water.roomMurkColour[k] * light.colour[k] * on, 12);
       expect(dryPass.uMurk.value.toArray()[k]).toBeCloseTo(murk[k], 12);
     }
     // What it gives back of a shaft: its hue (its largest share whole) by the same share; no brighter than the shaft, and of the murk's colour.
     const beam = murkBeamOf(look);
-    const most = Math.max(...water.murkColour);
+    const most = Math.max(...water.roomMurkColour);
     for (let k = 0; k < 3; k += 1) {
-      expect(beam[k]).toBeCloseTo(water.murkColour[k] / most * water.murkLight, 12);
+      expect(beam[k]).toBeCloseTo(water.roomMurkColour[k] / most * water.murkLight, 12);
       expect(dryPass.uMurkBeam.value.toArray()[k]).toBeCloseTo(beam[k], 12);
     }
     expect(Math.max(...beam)).toBeCloseTo(water.murkLight, 12);
-    expect(murkBeamOf({ ...look, water: { ...water, murkColour: [0, 0, 0] } })).toEqual([0, 0, 0]);
+    expect(murkBeamOf({ ...look, water: { ...water, roomMurkColour: [0, 0, 0] } })).toEqual([0, 0, 0]);
+    // A grey green, paler and cooler than the swamp's olive murk: green over red and over blue, each over the swamp's own, and no brighter than a half.
+    // Restated at 9:37 PM MT, Dec 5, 2026, before any push of it: the line first asked red over blue, written before a frame was measured; beside S10 the measured
+    // colour holds blue over red (the room's warm light turns it back in the frame), so green over both is what is asked.
+    expect(water.roomMurkColour[1]).toBeGreaterThan(water.roomMurkColour[0]);
+    expect(water.roomMurkColour[1]).toBeGreaterThan(water.roomMurkColour[2]);
+    for (let k = 0; k < 3; k += 1) expect(water.roomMurkColour[k]).toBeGreaterThan(water.murkColour[k]);
+    expect(Math.max(...water.roomMurkColour)).toBeLessThanOrEqual(0.5);
+    expect(water.roomMurkColour[2] / water.roomMurkColour[1]).toBeGreaterThan(water.murkColour[2] / water.murkColour[1]);
+    expect(water.roomMurkLight).toBeGreaterThan(0);
     // The march: under the top alone, with the drift's grain, the light less the deeper the place lies; over it the mist stays.
     const text = airFrag(24, 3);
     expect(text).toContain('if (uSunk.z > 0.5 && p.y < uSunk.x) {');

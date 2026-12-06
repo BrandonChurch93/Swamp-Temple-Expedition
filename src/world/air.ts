@@ -139,21 +139,21 @@ export function beamGainOf(look: LookNumbers, fire?: string): number {
 }
 
 /**
- * The light of the murk in a room's water, for an eye under its top: the water's own murk colour, by the look
- * file's share (`water.murkLight`), of the daylight the room throws on its water from all round (the soft light's
- * mean of above and below, as the room's mist has it).
+ * The light of the murk in a room's water, for an eye under its top: the colour of the murk of water that stands
+ * under a roof (`water.roomMurkColour`), by the look file's share (`water.roomMurkLight`), of the daylight the
+ * room throws on its water from all round (the soft light's mean of above and below, as the room's mist has it).
  */
 export function roomMurkOf(look: LookNumbers, openings: string): Triple {
   const light = look.lightGroups[openings];
   const n = look.inside;
-  const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * look.water.murkLight;
-  const c = look.water.murkColour;
+  const on = light.strength * n.bounce01 * (1 + n.bounceBelowTimes) / 2 * look.water.roomMurkLight;
+  const c = look.water.roomMurkColour;
   return [c[0] * light.colour[0] * on, c[1] * light.colour[1] * on, c[2] * light.colour[2] * on];
 }
 
-/** What the murk gives back of a shaft's light that falls into it: the murk's own hue (its colour over its largest share), by the look file's share (`water.murkLight`). */
+/** What the murk of a room's water gives back of a shaft's light that falls into it: the murk's own hue (its colour over its largest share), by the share the water's murk sends on of any light from above (`water.murkLight`). */
 export function murkBeamOf(look: LookNumbers): Triple {
-  const c = look.water.murkColour;
+  const c = look.water.roomMurkColour;
   const most = Math.max(c[0], c[1], c[2]);
   const by = most > 0 ? look.water.murkLight / most : 0;
   return [c[0] * by, c[1] * by, c[2] * by];

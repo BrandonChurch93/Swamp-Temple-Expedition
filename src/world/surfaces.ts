@@ -458,9 +458,17 @@ if (uSfOn > 0.5 && uLookPlain < 0.5) {
     // The maker's tone, one number a point of the mesh (toneOf): onto the surface's own colour, before lichen, moss and wet.
     sfAlbedo *= vLookTone;
   #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    vec3 sfBare = sfAlbedo;
+  #endif
   #ifdef LOOK_TINT
     // The maker's tint, one number a point of the mesh (tintOf): 0 the surface's own colour, 1 that colour times the surface's second tint.
     sfAlbedo *= mix(vec3(1.0), uSfSecondTint, clamp(vLookTint, 0.0, 1.0));
+  #endif
+  #if defined(LOOK_FLOW) && defined(LOOK_TINT)
+    // Running water: its foam rides the crests of the streaks, torn along the flow. In the furrows between them the
+    // water's own colour shows again, by the share the furrows have in the grain (tornTintShare).
+    sfAlbedo = mix(sfAlbedo, sfBare, clamp(vLookTint, 0.0, 1.0) * (1.0 - sfFurrow) * uSfGrain.z);
   #endif
   float sfRough = uSfMore.w;
   // Lichen: pale specks on what has stood long in the air. Where a pixel is wider than a speck the specks go to their mean:
@@ -804,6 +812,16 @@ export function fieldOf(first: Triple, second: Triple, field: number, has: numbe
 export function tintOf(colour: Triple, secondTint: Triple, tint: number): Triple {
   const share = clamp01(tint);
   return [colour[0] * (1 + (secondTint[0] - 1) * share), colour[1] * (1 + (secondTint[1] - 1) * share), colour[2] * (1 + (secondTint[2] - 1) * share)];
+}
+
+/**
+ * How far running water shows its own colour again where the maker marks foam: the foam rides the crests of the
+ * streaks and is torn in the furrows between them. `furrow` is the grain's furrow at the place (0 in a furrow's
+ * line, 1 on a crest), `furrow01` the share the furrows have in the surface's grain: the share of the colour
+ * without the foam's tint that is mixed back over the tinted one. The shader's own line, in numbers.
+ */
+export function tornTintShare(tint: number, furrow: number, furrow01: number): number {
+  return Math.min(1, Math.max(0, tint)) * (1 - furrow) * furrow01;
 }
 
 /** The made grain's noise at a point: the same lines as the shader's sfHash, sfNoise and sfFbm. */
