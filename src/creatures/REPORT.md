@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:38 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:49 AM MT, Dec 6: heartbeat: my four #14 run alone on the tip with the spider's eleventh take; my report for the limit of 8:55 AM is on the report branch (the four have not run on this commit)
+
+- My four #14 run alone on `dd7054e2bc2ccfc3630da7b369d5767a7191f5fc` since 8:38:28 AM MT (tsc exit 0 and build exit 0 so far); beside them I write text alone. Their printed ends come in the next entry.
+- `report.md` for the limit of 8:55 AM MT is pushed on `agent/creatures-report` (`4b65b42b650ae8f239724bf5c8e12c208253731b`, 8:39:28 AM MT; never merged anywhere), with three unmarked pairs: the eleventh take set back and from the walker's eyes beside S08, the alligator's head of take 31 beside T-F. It offers no head for a batch; of mine it recommends `e1972991a9f0e5cdf4f80db4b76bd321af9b326d`, the newest head green by my four.
+- Next after the four, worst first beside S08 of what is mine without moving the take (STATED): the hair as a soft dense fuzz in place of fine straight strokes; then the legs' thickness at the joints.
+- SLIP 173 (said here as my rule asks): after a cut of my memory at about 8:48 AM MT I made one step before the reread of my saved brief: one poll of the running four (it answered "running"). No edit, no commit, no push, no mail, no picture. The reread was done at 8:49 AM MT (the brief's sum as it must be; no note of the lead after n3045).
 ## 8:38 AM MT, Dec 6: the spider's eleventh take is laid (`a7a7928e`: the coat's tone alone, a warm brown in the hall); a drawing alone, MEASURED on both trees; slip 172 (the four have not run on this commit)
 
 - Laid and pushed as `a7a7928e46707da24cc2b468a890d824844bced5` (8:38:02 AM MT; on my own recommendation, n3045, point 2; one revert takes it back): bake `71973094f2ac35ef720b4bb543420a0fcff4b79d` of the bake branch (never merged). A guard hair's tip carries a tone of its own (a leg's 2.0, the body's 1.5 times the look's colour); a hair's root 0.2 for 0.15, its tip 0.6 for 0.43. The shape, the bones and every hair's place are as in the tenth take; `spider.glb` has 9,285,508 bytes, the thin file 2,778,068.
