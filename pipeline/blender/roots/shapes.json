@@ -468,6 +468,8 @@
   },
   "thin": {
    "sheetBelowM": 0.5,
+   "hanks": {"count": [6, 8], "shift01": 0.3, "halfM": [0.05, 0.14], "reach01": [0.4, 1.0], "within01": 0.6, "fineShare01": 0.5},
+   "hanksNote": "Take 45 (written 6:49 PM MT, Dec 5, 2026, before its bake; why: the lead's note n3043 of Dec 5, 2026, on the near builder's ask: from the view logrun.test the log run's far end shows a flat brown sheet; drawn once and seen by the builder: the thin roots across the hall, about 60 thin strands and as many fine ones spread evenly over 4.4 m in one plane, read as one sheet, where the log run's picture has that end open with light and a few wisps; the builder's ask 1 of 4:44 PM MT, its choice (a), taken by the lead's note n3045, point 2). hanks: the hung strands of a thin solid are gathered into `count` hanks across its width (a slot each, its middle line shifted by up to shift01 of the slot), each halfM wide to a side (a strand hangs within twice that) and reaching reach01 of the solid's height at the most (a strand of it at least within01 of that), with gaps between the hanks through which the way on and its light show; fineShare01: the share of the fine strands that stay. The count of the thin strands stays the layout's own (`About 60 thin strands across the hall`): this differs from the letter of the ask's (a), which spoke of a third of the strands; the layout's word holds. The solid's box, where the walker cuts, does not move. The build's own starting numbers; nothing here is judged.",
    "perSquareM": 45,
    "radiusM": [
     0.007,

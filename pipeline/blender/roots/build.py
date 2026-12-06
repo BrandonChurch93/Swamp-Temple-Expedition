@@ -38,7 +38,7 @@ def slug(name):
 
 class Shape:
     """The triangles of one material of one part, gathered in the layout's frame."""
-    def __init__(self): self.v, self.f, self.uv, self.col, self.tint, self.along = [], [], [], [], [], []   # along: where a shape gives it, the way the thing runs at each point, in the layout's frame (`_ALONG`: the look lays its grain or its streaks along it); tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
+    def __init__(self): self.v, self.f, self.uv, self.col, self.tint, self.along, self.flow = [], [], [], [], [], [], []   # along: where a shape gives it, the way the thing runs at each point, in the layout's frame (`_ALONG`: the look lays its grain or its streaks along it); tint: where a shape gives it, how far each point wears the surface's second tint (`_TINT`)
     def add(self, V, F, UV, C=None):
         base = len(self.v); self.v += V; self.uv += UV; self.col += C if C is not None else [OPEN] * len(V)
         self.f += [[base + i for i in f] for f in F]
@@ -481,7 +481,10 @@ def build_roots():
                     tube(sh, fp, fr, 4, R['tileM']); facts['roots'] += 1
                 return
             else:
-                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0); m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
+                L = (hi[1] - lo[1]) * rng.uniform(*K['length01']); x0 = rng.uniform(lo[0] + r0, hi[0] - r0); z0 = rng.uniform(lo[2] + r0, hi[2] - r0)
+                if HK:                                                                                           # gathered into hanks (see below): the strand hangs in one of them, near its middle line, and no longer than the hank reaches
+                    hx, hh, hr = HK[rng_h.randrange(len(HK))]; x0 = max(lo[0] + r0, min(hi[0] - r0, hx + hh * max(-2.0, min(2.0, rng_h.gauss(0, 1))))); L = min(L, (hi[1] - lo[1]) * hr * rng_h.uniform(K['hanks']['within01'], 1.0))
+                m = max(2, round(L / (K['stepM'] * (K.get('fineStepTimes', 1) if fine else 1))))
                 for i in range(m + 1):
                     t = i / m; r = r0 * lerp(1.0, K['tip01'], t); y = hi[1] - L * t; sway = K['swayM'] * min(1.0, (L * t) / K['swayAfterM'])
                     x = x0 + noise.noise(Vector((off, y / K['swayScaleM'], 0))) * sway + noise.noise(Vector((off, y / K['wobbleScaleM'], 3.1))) * K['wobbleM']
@@ -489,8 +492,16 @@ def build_roots():
                     q = keep([x, y, z], r); q[1] = y; pts.append(placed(q)); radii.append(r)
             tube(sh, pts, radii, 3 if fine else max(K['sides'], sides_for(max(radii))) if how == 'thick' else K['sides'], R['tileM'], knot=knot_for(rng_k) if how == 'thick' and not fine else None); facts['roots'] += 1
         area = (hi[0] - lo[0]) * (hi[2] - lo[2])
+        # Hanks (the hall's take 45): where the shapes ask for it, the hung strands of a solid are gathered into so many hanks across its width, each with a middle line of its
+        # own (one a slot, shifted within it), a half width and a reach of its own, with gaps between them; drawn from a seed of their own, so that every other draw stays as it was.
+        HK = None; H = K.get('hanks') if how != 'lying' else None
+        if H:
+            rng_h = rng_for(s['name'] + ':hanks'); n_h = rng_h.randint(*H['count']); slot = (hi[0] - lo[0]) / n_h
+            HK = [(lo[0] + slot * (j + 0.5 + rng_h.uniform(-H['shift01'], H['shift01'])), rng_h.uniform(*H['halfM']), rng_h.uniform(*H['reach01'])) for j in range(n_h)]
         for _ in range(max(1, round(K['perSquareM'] * area)) if how != 'lying' else rng.randint(*K['laid']['count']) if K.get('laid') else K['count']): one(K, how)
-        for _ in range(round(K.get('finePerSquareM', 0) * area)): one(K, how, True)
+        for _ in range(round(K.get('finePerSquareM', 0) * area * (H['fineShare01'] if H else 1))): one(K, how, True)
+        if H and TIER.get('mergeThin') and K['fineRadiusM'][1] < TIER['mergeThin']['belowM']:   # a smaller set counts its thin strands on from solid to solid (of so many one stands): the fine strands not made here are counted as before, so that every other file keeps its bytes
+            THIN['seen'] += round(K.get('finePerSquareM', 0) * area) - round(K.get('finePerSquareM', 0) * area * H['fineShare01'])
         T = K.get('trunks', {}).get(s['name'])
         if T: facts['trunks'] = facts.get('trunks', 0) + trunks_of(s, T, sh, placed)
     return facts
@@ -901,6 +912,7 @@ def build_hung_vines():
             best = min(best, math.hypot(x - (a[0] + u * (b[0] - a[0])), z - (a[2] + u * (b[2] - a[2]))))
         return best
     facts = {'strands': 0, 'leaves': 0, 'notMade': 0, 'longestM': 0.0}; kinds = {k['name']: k for k in K['kinds']}
+    rng_l = rng_for('hungVines:lean'); lean_mid = solids[K['leanAwayFrom']]['centre'][0] if 'leanAwayFrom' in K else 0.0
     for place in K['places']:
         s = solids[place['on']]; lo, hi = box_of(s); zf = hi[2]; top = hi[1]
         for kname, count in place['counts'].items():
@@ -918,9 +930,22 @@ def build_hung_vines():
                     foot = below + r0 + drop * (1 - rng.uniform(*kind['reach01'])); seedv = rng.uniform(0, 1000); back = rng.uniform(*K['backM'])
                     pts = [(x, top + r0, zf - back), (x, top + r0, zf - back * 0.4), (x, top + r0 * 0.8, zf + off * 0.45), (x, top - off * 0.9, zh)]; start = top - off * 0.9
                     m = max(6, round((start - foot) / K['stepM']))
-                    for i in range(1, m + 1):
-                        y = start - (start - foot) * i / m; free = min(1.0, (start - y) / K['swayAfterM']); n = lambda a: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / K['swayScaleM'], a)))))
-                        pts.append((x + free * K['swayM'] * n(1.3), y, zh + free * K['swayDeepM'] * abs(n(6.1))))
+                    # The gate's take 8: a strand may lean as it falls (leanPerM, metres to the side for each metre it hangs, away from the middle of the solid leanAwayFrom names;
+                    # a value under nothing leans towards it), so that the strands trail slantwise as the roots they hang among do and not as a curtain of plumb lines. The lean is
+                    # drawn from a seed of its own (every other draw stays as it was), and a strand whose lean would take it into a solid, into a box of clearOf or out of the
+                    # area's bounds hangs plumb, as before. Without the key as before.
+                    lean = (1 if x >= lean_mid else -1) * rng_l.uniform(*kind['leanPerM']) if 'leanPerM' in kind else 0.0
+                    def hang(lean):
+                        tail = []
+                        for i in range(1, m + 1):
+                            y = start - (start - foot) * i / m; free = min(1.0, (start - y) / K['swayAfterM']); n = lambda a: max(-1.0, min(1.0, noise.noise(Vector((seedv, y / K['swayScaleM'], a)))))
+                            tail.append((x + lean * (start - y) + free * K['swayM'] * n(1.3), y, zh + free * K['swayDeepM'] * abs(n(6.1))))
+                        return tail
+                    tail = hang(lean)
+                    if lean and any(not (B['min'][0] + g <= q[0] <= B['max'][0] - g) or any(b0[0] - g < q[0] < b1[0] + g and b0[2] < z_out and zh - r0 < b1[2] and b0[1] < top for b0, b1 in keep)
+                                    or any(o is not s and b0[0] - r0 < q[0] < b1[0] + r0 and b0[1] < q[1] < b1[1] and b0[2] < q[2] + r0 and q[2] - r0 < b1[2] for o, (b0, b1) in boxes) for q in tail):
+                        tail = hang(0.0); facts['plumb'] = facts.get('plumb', 0) + 1
+                    pts += tail
                     radii = [r0 * lerp(1.0, kind['tip01'], i / (len(pts) - 1)) for i in range(len(pts))]
                     masks = (rng.uniform(*kind['moss01']), rng.uniform(*kind['wet01']), OPEN[2]); lies = lambda p, out, masks=masks: masks
                     tube(shape(part, mat), pts, radii, kind['sides'], K['tileM'], tone=False, lies=lies)
@@ -2166,6 +2191,10 @@ def to_blender():
                 if len(sh.along) != len(sh.v): raise SystemExit(f'{part}:{mat}: a way along for {len(sh.along)} of {len(sh.v)} points')
                 al = me.attributes.new('_ALONG', 'FLOAT_VECTOR', 'POINT')
                 for vi, av in enumerate(sh.along): al.data[vi].vector = av
+            if sh.flow:                                                                                       # each point's place in the flow, metres across it and metres down it, as the file's own attribute `_FLOW` (the torrents' take 10)
+                if len(sh.flow) != len(sh.v): raise SystemExit(f'{part}:{mat}: a place in the flow for {len(sh.flow)} of {len(sh.v)} points')
+                fl = me.attributes.new('_FLOW', 'FLOAT2', 'POINT')
+                for vi, fv in enumerate(sh.flow): fl.data[vi].vector = fv
             for poly in me.polygons: poly.use_smooth = True
             if mat not in mats: mats[mat] = bpy.data.materials.new(mat)
             me.materials.append(mats[mat]); me.update()
@@ -2397,10 +2426,13 @@ def build_torrents():
         return quad if nrm.dot(Vector(toward)) >= 0 else quad[::-1]
     FT = K.get('foamTint')   # where the shapes give it, every point says how far it wears the surface's second tint (`_TINT`): the look's torrent water turns to foam there
     AL = K.get('along')   # where the shapes ask for it (the look builder's mail of Dec 5, 2026, 4:55 PM MT: without it the water's streaks follow each face's tangent and turn from face to face), every point says the way the water runs there (`_ALONG`): down its own arc on a sheet, a ribbon and a jet, straight down on foam and froth
-    def lay(sh, P, F, UV, C, t, A=None):
+    FW = K.get('flow')   # take 10 (the look builder's mail of Dec 5, 2026, 7:17 PM MT: its drawer lays the grain by the place in the world, and a way along that differs from point to point makes the grain swirl into rows): every point says its place in the flow (`_FLOW`), two numbers in metres: across the fall (its place along the wall, the file's z) and down the fall (how far the water has run from the lip along its own arc; for foam and drops how far under the lip's upper edge), running on without a break over each torrent
+    flow_top = hall['floor_y'] + K['fromYM'][1]
+    def lay(sh, P, F, UV, C, t, A=None, FL=None):
         sh.add(P, F, UV, C)
         if FT: sh.tint += t if isinstance(t, list) else [t] * len(P)
         if AL: sh.along += A if A is not None else [(0.0, -1.0, 0.0)] * len(P)
+        if FW: sh.flow += FL if FL is not None else [(q[2], max(0.0, flow_top - q[1])) for q in P]
     wm, fm = tuple(K['masks']), tuple(FO['masks']); facts = {'torrents': 0, 'jets': 0, 'foam': 0, 'each': []}; nearest = 1e9
     for E in K['each']:
         wall = solids[E['wall']]; lo, hi = box_of(wall); d = 1 if wall['centre'][0] < mid else -1; face = hi[0] if d > 0 else lo[0]   # d: the way into the hall from this wall
@@ -2458,7 +2490,7 @@ def build_torrents():
             for grid, sign in ((g_top, 1), (g_bot, -1)):
                 P = [q[0] for line in grid for q in line]; idx = lambda i, m: i * (kk + 1) + m
                 F = [faced(P, [idx(i, m), idx(i, m + 1), idx(i + 1, m + 1), idx(i + 1, m)], (sign * d, sign * 0.35, 0.0)) for i in range(n) for m in range(kk)]
-                lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line])
+                lay(water, P, F, [q[1] for line in grid for q in line], [wm] * len(P), [q[2] for line in grid for q in line], [q[3] for line in grid for q in line], [(q[1][0] * K['tileM'], q[1][1] * K['tileM']) for line in grid for q in line])
         facts['torrents'] += 1; foot_x, foot_half = x0 + d * v * T, w0 / 2 + K['spreadM'] / 2
         for j in range(J['count']):                                                                                       # thin jets from the same hole, beside the sheet
             vj, a, vy = rng.uniform(*J['outMps']), math.radians(rng.uniform(-J['fanDeg'], J['fanDeg'])), rng.uniform(0, J['upMps'])
@@ -2474,7 +2506,7 @@ def build_torrents():
             for p in P:
                 if (p[0] - face) * d > 0: nearest = min(nearest, off_way(p[0], p[2]))
             F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
-            lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0, [tuple((rings[min(i + 1, steps)][0] - rings[max(i - 1, 0)][0]).normalized()) for i in range(steps + 1) for q in range(S)]); facts['jets'] += 1
+            lay(water, P, F, UV, [wm] * len(P), [lerp(FT['jet01'][0], FT['jet01'][1], i / steps) for i in range(steps + 1) for q in range(S)] if FT else 0.0, [tuple((rings[min(i + 1, steps)][0] - rings[max(i - 1, 0)][0]).normalized()) for i in range(steps + 1) for q in range(S)], [(ring[q][2], tot) for _, ring, tot in rings for q in range(S)]); facts['jets'] += 1
         for j in range(FO['count']):                                                                                      # foam where it lands: low rough domes on the floor
             r, h = rng.uniform(*FO['radiusM']), rng.uniform(*FO['heightM']); z = z0 + rng.uniform(-1, 1) * foot_half; x = foot_x + d * rng.uniform(-FO['alongM'], FO['alongM'])
             x = mid - d * max(K['wayClearM'] + r * (1 + FO['rough01']), (mid - x) * d); x = face + d * max(r * 0.5, (x - face) * d); c = Vector((x, floor, z)); A, B = max(2, FO['rings'] // coarse), max(5, FO['around'] // coarse); sd = rng.uniform(0, 100)
