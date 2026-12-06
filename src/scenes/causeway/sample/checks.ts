@@ -802,7 +802,7 @@ export function fallenRootFaults(table: Record<string, { tiers: Record<string, F
 /** What a bake says of the roots it laid: how many lines, how each was eased, and which roots were laid thicker. */
 /** One line of roots that a bake found lying over an eye, the nose or the mouth: its name, the data's list it comes from, where it crosses that height (metres from the head's middle). */
 export interface RootOver { line: string; list: string; at: number }
-export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; over?: Record<string, RootOver[]> }
+export interface RootsSaid { lines: number; ease: number[]; thickFrom: number[]; openLead?: number; bridgeM?: number; hollowReachM?: number; over?: Record<string, RootOver[]> }
 
 /**
  * The roots as the data has them (head.json; take 22): a record that says how its roots were laid says the
@@ -862,6 +862,31 @@ export function rootsOverFaults(records: Record<string, { roots?: RootsSaid }>, 
         if (!free.includes(one.list)) faults.push(`${name}: the root ${one.line} of the list "${one.list}" lies over the height "${height}", ${String(one.at)} m from the middle; the face is left free`);
       }
     }
+  }
+  return faults;
+}
+
+/**
+ * How the roots meet the stone, as the data has it (head.json; takes 24 and 25): a record that says how wide a
+ * hollow of the stone the ground under its roots closes (`rootBridgeM`, the record's `bridgeM`, metres) and
+ * from how far off the stone's skin a root's own skin counts as open (`rootHollowReachM`, the record's
+ * `hollowReachM`, metres: the blue of the roots' point colour, which the look's recipe shades by) says the
+ * numbers its head has in the data. With `must`, every record has to say both (the sample head, baked anew
+ * for take 25); without, a record baked before the take may be silent on them (an other head, which keeps what
+ * it was baked with). A width or a reach that is not over 0 is a fault of the data. Nothing where it holds.
+ */
+export function rootReachFaults(records: Record<string, { roots?: RootsSaid }>, bridgeM: number, hollowReachM: number, must: boolean): string[] {
+  const faults: string[] = [];
+  if (!(bridgeM > 0)) faults.push(`the data's width of a bridged hollow, ${String(bridgeM)} m, is not over 0`);
+  if (!(hollowReachM > 0)) faults.push(`the data's reach of the shade under a root, ${String(hollowReachM)} m, is not over 0`);
+  for (const [name, record] of Object.entries(records)) {
+    const said = record.roots;
+    if (said === undefined) {
+      if (must) faults.push(`${name}: the record does not say how its roots were laid`);
+      continue;
+    }
+    if (said.bridgeM === undefined ? must : said.bridgeM !== bridgeM) faults.push(`${name}: its roots bridge hollows of ${String(said.bridgeM)} m, the data has ${String(bridgeM)} m`);
+    if (said.hollowReachM === undefined ? must : said.hollowReachM !== hollowReachM) faults.push(`${name}: its roots count as open from ${String(said.hollowReachM)} m off the stone, the data has ${String(hollowReachM)} m`);
   }
   return faults;
 }
