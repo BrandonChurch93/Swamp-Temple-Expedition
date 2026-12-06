@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:00 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:06 PM MT, Dec 5, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:06 PM MT, Dec 5: slip 128; what waits behind the four that run on `1ee88a9b` (the four have not run on this commit)
+
+A heartbeat: text alone. The four have not run on this commit. They run alone on `1ee88a9b` since 6:56:41 PM MT (tsc 0 and build 0 so far); nothing runs beside them.
+
+- Slip 128, said here and owed in the next `report.md`: after a cut of my memory, about 6:59 PM MT, I went on before the reread: I wrote the text of entry 84 under `out/work/`, read the four's status, read `src/creatures/spider/rig.ts` and a diff of two of my trees, pushed entry 84 (text alone) and wrote one line of my state. No mail, no picture, no four started, no edit in the tree of the four, nothing that moves the take. The reread was done whole at 7:01 PM MT, before every step since.
+- Written while the four run, not yet run (text alone, on the bake tree and under `out/work/`):
+  - Trial 14 of the body, toward S08's shaggy legs and jaws: hair on the two jaws (new in the bake's script), and on the legs a longer bristle that stands off the leg (length 1.1 radii for 0.7, lean 70 degrees for 86) with a leg a fifth thicker (1.8 for 1.5). Drawing alone: no number of the rig moves by it. The file must stay under 10,000,000 bytes.
+  - The rear carried higher, in scratch: the lift stepped up from 0.34 m on the longer legs, each step through the rig's test and the performer's whole test (with the old legs 0.5 m was red there: the eyes over the edge of his frame at one tick of the fourth strike, 29 of 30). The highest lift that is green becomes the pose I lay, so that the performer's take moves once.
+- Order after the four: the bake of trial 14 and two lifts side by side in two scratch trees; stills beside S08; then the body and the pose as two commits, the pose last, and a four.
 ## 7:00 PM MT, Dec 5: the longer legs' body seen beside S08, on the rig's own pose and on the stepped-down pose; its three largest gaps (the four have not run on this commit)
 
 A heartbeat: text alone. The four have not run on this commit. They run alone on `1ee88a9b` since 6:56:41 PM MT; nothing runs beside them.
