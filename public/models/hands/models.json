@@ -17,7 +17,7 @@
     "sheath-leather"
    ],
    "triangles": 16464,
-   "bytes": 1063328
+   "bytes": 1063272
   },
   {
    "thing": "sheath",
@@ -30,7 +30,7 @@
     "tool-brass"
    ],
    "triangles": 8432,
-   "bytes": 605840
+   "bytes": 605896
   },
   {
    "thing": "light",
@@ -44,10 +44,11 @@
     "tool-brass",
     "lantern-glass",
     "rusted-tin",
+    "tool-copper",
     "lantern-flame"
    ],
-   "triangles": 49576,
-   "bytes": 2581516
+   "triangles": 49336,
+   "bytes": 2536380
   },
   {
    "thing": "beltHook",
@@ -96,7 +97,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15920,
-   "bytes": 731964
+   "bytes": 735492
   }
  ],
  "maps": {
@@ -118,7 +119,7 @@
    "colour": "machete-steel.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 300645
+    "colour": 300705
    },
    "wornBy": [
     "machete"
@@ -129,7 +130,7 @@
    "colour": "tool-grip-wood.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 371339
+    "colour": 371385
    },
    "wornBy": [
     "machete"
@@ -140,7 +141,7 @@
    "colour": "tool-brass.colour.png",
    "sizePx": 256,
    "bytes": {
-    "colour": 65337
+    "colour": 67243
    },
    "wornBy": [
     "machete",
@@ -151,12 +152,13 @@
   },
   "tool-copper": {
    "colour": "tool-copper.colour.png",
-   "sizePx": 256,
+   "sizePx": 512,
    "bytes": {
-    "colour": 68045
+    "colour": 206881
    },
    "wornBy": [
-    "machete"
+    "machete",
+    "lantern"
    ],
    "reads": "sRGB, 8 bits a channel; the surface's own colour with its wear, no light, shadow, moss or wet in it; row 0 of the file is v = 1; it lies on the faces' own places (TEXCOORD_0 inside one tile) and does not tile; made by rule from the layers of wear in pipeline/blender/hands/tools.json"
   },
@@ -164,7 +166,7 @@
    "colour": "sheath-leather.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 202250
+    "colour": 201498
    },
    "wornBy": [
     "machete",
@@ -176,7 +178,7 @@
    "colour": "lantern-tin.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 756286
+    "colour": 730956
    },
    "wornBy": [
     "lantern"
@@ -187,7 +189,7 @@
    "colour": "rusted-tin.colour.png",
    "sizePx": 512,
    "bytes": {
-    "colour": 17400
+    "colour": 17827
    },
    "wornBy": [
     "lantern"
@@ -210,8 +212,8 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 1173402,
-    "height": 554181
+    "colour": 1192149,
+    "height": 552522
    },
    "wornBy": [
     "idol"
@@ -280,8 +282,8 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 1173402,
-     "height": 554181
+     "colour": 1192149,
+     "height": 552522
     },
     "of": "idol"
    }
