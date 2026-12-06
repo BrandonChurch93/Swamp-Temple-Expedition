@@ -669,18 +669,18 @@
      "take6Note": "Take 6 (the working look of take 5 showed seven thick bands that stood off the head; S10 has many thin roots that lie on the face): twelve thinner strands that lie closer on the stone, with more slant and wave.",
      "runs": {
       "count": 6,
-      "cross": 3,
+      "cross": 2,
       "from01": [
-       0.55,
-       0.92
+       0.72,
+       0.96
       ],
       "to01": [
-       0.5,
-       0.9
+       0.7,
+       0.95
       ],
       "crossTo01": [
-       -0.75,
-       -0.1
+       -0.6,
+       0.05
       ],
       "crossThickM": [
        0.01,
@@ -706,7 +706,8 @@
       ],
       "forkThick01": 0.6,
       "take10Note": "Take 10 (the working look of take 9 beside S10: `roots even tubes without forks`): nine roots, and each forks twice: a fork leaves its root at a share of its length (`forkFrom01`), runs beside it over a share (`forkLong01`), goes off by a share of the face's half width (`forkOut01`), thinner (`forkThick01`) and thins out. The forks draw from their own seed (`forkSeed`), so that no other strand moves. By eye.",
-      "take11Note": "Take 11 (the working look of take 10 beside S10: nine roots with two forks each lay as one bundle and hid the face): six roots, three of them down across the face, one fork each that goes farther off; the others keep nearer the head's upper edge, so that brow, eye, nose and lips stay clear between them, as S10 has them. By eye."
+      "take11Note": "Take 11 (the working look of take 10 beside S10: nine roots with two forks each lay as one bundle and hid the face): six roots, three of them down across the face, one fork each that goes farther off; the others keep nearer the head's upper edge, so that brow, eye, nose and lips stay clear between them, as S10 has them. By eye.",
+      "take17Note": "Take 17 (Dec 5, 2026; the working look of take 16 from S10's own place beside S10: `the roots lie in one sheaf across the face and hide it`): the roots that run along the head keep to its upper side (`from01`, `to01` nearer 1), and two, not three, come down across the face, so that the eye, the nose and the lips lie free as in S10. Numbers only; by eye in a working look in the modelling program: seen from above little is changed, the face's lower half lies freer."
      },
      "gnarl": {
       "seed": 7,

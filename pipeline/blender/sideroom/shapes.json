@@ -1343,16 +1343,17 @@
        -36.06
       ]
      ],
-     "rings": 7,
+     "rings": 12,
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
      "thread01": 0.85,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
-     "strandM": 0.005,
+     "strandM": 0.004,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
-     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye."
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
+     "take20Note": "Take 20: twelve rings of thinner threads (0.004 m), denser, toward S11's dusty sheets; threads still, since the look draws a whole sheet of this surface as a veil."
     },
     {
      "of": "Skeleton sitting against the back wall",
@@ -1389,17 +1390,63 @@
        -36.06
       ]
      ],
-     "rings": 7,
+     "rings": 12,
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
      "thread01": 0.8,
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
-     "strandM": 0.005,
+     "strandM": 0.004,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull.",
-     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye."
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
+     "take20Note": "Take 20: twelve rings of thinner threads (0.004 m), denser, toward S11's dusty sheets; threads still, since the look draws a whole sheet of this surface as a veil."
+    },
+    {
+     "of": "Skeleton sitting against the back wall",
+     "material": "Spider web",
+     "hub": [
+      -6.85,
+      -0.3,
+      -36.12
+     ],
+     "holds": [
+      [
+       -6.6,
+       0.0,
+       -36.07
+      ],
+      [
+       -6.62,
+       -0.55,
+       -36.07
+      ],
+      [
+       -6.98,
+       -0.5,
+       -36.13
+      ],
+      [
+       -7.08,
+       -0.25,
+       -36.24
+      ],
+      [
+       -6.95,
+       0.1,
+       -36.06
+      ]
+     ],
+     "rings": 12,
+     "roughRings": 3,
+     "scallop01": 0.32,
+     "sagM": 0.05,
+     "thread01": 0.8,
+     "gauze01": 0.1,
+     "note": "Take 20 (Dec 5, 2026; gap 2 of the still of take 19 beside S11: `the webs are a few threads`): a second web on his right, the side the judged view sees: from his skull and his right shoulder to the left wall beside and over him, as S11 has the webs spread from his head over the wall. Its holds in the layout's frame, each over the skeleton's own box or on the wall's face behind it, so that it comes no nearer to the walker's way than he does.",
+     "strandM": 0.004,
+     "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them."
     }
    ]
   }
