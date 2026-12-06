@@ -249,7 +249,7 @@ def things():
         for B in K.get('ends', ()):   # take 12 (S10): a fallen head is no ball: a neck stands beyond its chin and a squared band lies over its crown, along the head's long way, inside its box
             end = -crown if B['at'] == 'chin' else crown; edge = cv + end * H2; held = lambda x: min(hi[av], max(lo[av], x))
             if B.get('round'):   # the neck: a round stump with flat sides, from inside the head out to a flat end, about the middle of the face's own plane
-                xs = [edge - end * B['overM'], edge, edge + end * (B['longM'] - B['bevelM']), edge + end * B['longM'], edge + end * (B['longM'] + 0.001)]; c = [0.0, 0.0, 0.0]; c[au] = s['centre'][au]; c[ax] = base + sgn * B['deepM']
+                xs = [edge - end * B['overM'], edge, edge + end * (B['longM'] - B['bevelM']), edge + end * B['longM'], edge + end * (B['longM'] + 0.001)]; c = [0.0, 0.0, 0.0]; c[au] = s['centre'][au] + B.get('alongM', 0.0); c[ax] = base + sgn * B['deepM']
                 ns_ = B['roughSides'] if rough else B['sides']; base_v = len(sh.v)
                 taper(sh, [tuple(held(x) if a == av else c[a] for a in range(3)) for x in xs], [B['rM'] * f for f in (B['in01'], 1.0, 1.0, B['end01'], 0.004)], ns_, mask=(clamp(K['moss01'] * 0.6), K['wet01'], 1.0))
                 if B.get('jagM'):   # take 18 (S10): the neck ends in no sawn face: it is broken off, its rim standing back by unlike lengths round it and its middle sunk
