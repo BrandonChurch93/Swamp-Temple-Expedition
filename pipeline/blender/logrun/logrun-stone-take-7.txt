@@ -225,3 +225,22 @@ What take 13's frame shows besides, and what I do not know yet: the shelves high
 under, read bright orange tan, brighter than the wall, though their under side's masks (wet 1, open 0) should
 leave 0.225 of the row's colour by the page's line (STATED, by hand). Whether the masks reach the page as written
 is UNKNOWN until the four has ended and the files' COLOR_0 can be read by code.
+
+Take 14, RUN Dec 6, 2026, 1:51:18 to 1:56:10 AM MT, at the first try, the script at 0bd1a109 (every step of the
+run exit 0). MEASURED by the script's own line of the run and by code on the laid files:
+- The masks first (1:51 AM MT, by code on take 13's laid file logrun-bracket-fungi-on-right-wall.glb): every
+  point of an under side holds moss 0, wet 1, open 0. So the masks reach the page; the bright orange tan is the
+  light and the row's colour (the look's), not the masks.
+- Over the walker's eyes: 29 shelves on the two walls, 17 of them layers, 0.062 to 0.313 m across, the lowest
+  2.1 m over the floor (left 2,240 triangles, 95,720 bytes; right 1,820 and 78,076; 840 and 36,908 each before).
+- Lower than his eyes: 16 shelves, 8 of them layers, 0.085 to 0.242 m across, 0.362 to 1.521 m over the floor,
+  none further out of the wall than 0.125 m, at z -5.41, -5.44, -11.69, -11.69, -11.7, -5.41, -5.42, -5.43,
+  -8.91, -3.39, -5.39, -5.36, -8.85, -8.85, -3.37, -3.36 (left 1,260 triangles, 54,556 bytes; right 980 and
+  42,796; 560 each before).
+- The unit's table: 24 files, 143,868 triangles, 7,676,424 bytes. Every other file as in take 13.
+Seen beside S06 and beside take 13's frame, unmarked: on the right wall a shelf now reads as three lumps one over
+another with shade between them, as the picture's clusters do; take 13's read as single flat lozenges. So it is
+LAID (agent/scenes-near-logrun 3ce04ee0, then main b4389880 merged: aead008b). What did not come: the shelves are
+still a bright orange tan, brighter than the wall, where the picture's are brown with a pale lip (the look's
+row and light); few of the low shelves show in this view. Worst fault left that is mine in this view: the
+climbing roots, one flat orange strip at the frame's left edge.
