@@ -266,8 +266,10 @@ def hairs(sh, rows, row, across):
             lean = math.radians(H['leanDeg'] * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
             # A guard hair: one in so many stands longer than the rest, where its tip then still stands over the floor.
             lean_guard = math.radians(H.get('guardLeanDeg', H['leanDeg']) * (1 - H.get('leanDiffer01', H['differ01']) * chance(row, i, j, 2)))
-            if chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean_guard) + along * math.sin(lean_guard)) * long_m * H['guardTimes']).y > GROUND: long_m, lean = long_m * H['guardTimes'], lean_guard
-            wide = H['wideRadii'] * radius
+            guard = chance(row, i, j, 3) < H.get('guardShare01', 0) and (foot + (out * math.cos(lean_guard) + along * math.sin(lean_guard)) * long_m * H['guardTimes']).y > GROUND
+            if guard: long_m, lean = long_m * H['guardTimes'], lean_guard
+            # A guard hair is finer than the coat's (legs.hair.guardWide01 of the coat's breadth): a wisp over the fur, not a thorn.
+            wide = H['wideRadii'] * radius * (H.get('guardWide01', 1.0) if guard else 1.0)
             # No hair into the floor (legs.hair.underFloorM): one whose tip or root would stand lower than that under the floor at the stand is left out.
             tip_at = foot + (out * math.cos(lean) + along * math.sin(lean)) * long_m
             if 'underFloorM' in H and min(tip_at.y, foot.y - wide / 2) < GROUND - H['underFloorM']: continue
