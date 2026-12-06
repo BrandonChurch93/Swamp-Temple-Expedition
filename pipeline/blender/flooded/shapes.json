@@ -837,7 +837,8 @@
        "lowerTall": 0.04,
        "lower01": 0.8,
        "line": -0.435
-      }
+      },
+      "crisp01": 0.7
      },
      "crackM": 0.01,
      "cracksOver01": 0.2,
