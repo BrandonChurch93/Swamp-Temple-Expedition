@@ -10,7 +10,7 @@
     "buildTeamDone": false,
     "check": "not reached"
   },
-  "lastTickAt": "2026-12-06T07:23:01.137Z",
+  "lastTickAt": "2026-12-06T08:41:19.128Z",
   "lastStatusAt": "2026-12-06T04:59:08.863Z",
   "log": [
     {
@@ -96,6 +96,10 @@
     {
       "at": "2026-12-06T07:23:01.137Z",
       "what": "no time added: a gap of 76 minutes, longer than a working task leaves (60 minutes)"
+    },
+    {
+      "at": "2026-12-06T08:41:19.128Z",
+      "what": "no time added: the start of a task"
     }
   ],
   "build": {
@@ -107,8 +111,8 @@
     }
   },
   "task": {
-    "number": 18,
-    "startedAt": "2026-12-06T07:23:01.137Z",
+    "number": 19,
+    "startedAt": "2026-12-06T08:41:19.128Z",
     "bootId": "b47d8f81-432d-4038-b75b-cc342f60ac59"
   }
 }
