@@ -1,72 +1,88 @@
 # creatures_builder: report
 
-Written 6:32 PM MT, Dec 5, 2026 (clock), for the limit of 6:55 PM MT (the lead's note n3045). No mail goes with it.
+Written 8:22 PM MT, Dec 5, 2026 (clock), for the limit of 8:55 PM MT (the lead's note n3045). No mail goes with it.
 
 ## Head
 
-- `agent/creatures`, pushed tip `aa31551a1086cf2f68b270d6ad262c125af3d06e` (main `d10436e5` in). It is my report's text and main's kit text on top of `51ef5f75263edaf2140076ab5aae0e1e1a2927c1`; the four have not run on the tip.
-- `agent/creatures-bake` `cf11126af32e54f10b9b3b3fae46c442de4ada67` (never merged; the only place of `bpy`): trial 11's shares of the spider's body as a working take.
+- `agent/creatures`, pushed tip `09d99138467462ad94ed34fad5517a6a5460a884` (main `5f08191d` in). It is my report's text on top of `b139a93d49cba346d97b3cc6127c4854740f4a7f` (trial 15's body, a drawing alone, laid at 8:18 PM MT on `96089cfd05161892d467c642a745fa03bf5134d8`). The four have not run on `b139a93d` or on the tip; on `b139a93d`: tsc exit 0, my six near test files green (53 tests).
+- `agent/creatures-bake` `515fe61ad043f552791e4cf4ff1178f3dfc60ff9` (never merged; the only place of `bpy`).
 
 ## Green or red, and by which lines
 
-GREEN by my four, alone, 4:56:08 to 5:22:05 PM MT, on `51ef5f75263edaf2140076ab5aae0e1e1a2927c1` (MEASURED):
+Two heads, each GREEN by my four, alone on the machine (MEASURED). Nothing is red.
+
+`1ee88a9b486a35a5e8732b19403b0b39d7ccd845` (the longer legs with trial 13's body; the take unmoved), 6:56:41 to 7:21:45 PM MT:
 - `npx tsc --noEmit -p .`: exit 0, no output.
-- `npm run build`: exit 0; "built in 2.09s".
-- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2146 passed | 1 expected fail | 2 skipped (2149)"; "Duration  1496.06s".
+- `npm run build`: exit 0; "built in 1.47s".
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1446.92s".
 - `npm run determinism`: exit 0; PASS; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
-- The performer's whole take on it: 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696: unmoved against `1cc681d3`, the head the tools hold. It adds one commit over that head: `daa399a3`, trial 7's body on the rig's own pose (`spider.glb` 8,998,516 bytes, `spider.rough.glb` 2,712,832 bytes).
-Nothing is red.
+- The performer's whole take on it: 38,788 ticks, sum ce21cbc75faa9254ed824b0e70218bcc512e2dbc2b18a25150bd6d49d18c3696: unmoved against `51ef5f75` and `1cc681d3`.
 
-FOR THE BATCH: 51ef5f75263edaf2140076ab5aae0e1e1a2927c1 (branch agent/creatures; green by my four; it moves no tick of the performer's whole take)
+`96089cfd05161892d467c642a745fa03bf5134d8` (on top of it: trial 14's body, a drawing alone, and the reared pose), 7:38:36 to 8:03:43 PM MT:
+- `npx tsc --noEmit -p .`: exit 0, no output.
+- `npm run build`: exit 0; "built in 1.65s".
+- `npm test`: exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1445.38s".
+- `npm run determinism`: exit 0; PASS; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- THE PERFORMER'S WHOLE TAKE MOVES ON IT, by the pose alone (commit `96089cfd`, three numbers of `creatures.spider.build`: `rearPitchDegrees` 35 to 55, `rearLiftM` 0.3 to 0.34, the raised feet's places `rearFeetM`): 38,788 to 38,790 ticks, sum ce21cbc7... to 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4. The tools write the kept take anew if they lay it.
 
-## Since my last report (the mail of 4:51 PM MT)
+FOR THE BATCH: 1ee88a9b486a35a5e8732b19403b0b39d7ccd845 (branch agent/creatures; green by my four; it moves no tick of the performer's whole take)
 
-- Trial 7's body laid on the rig (`daa399a3`), its four green (above).
-- In scratch, each seen beside S08 in the fight at tick 512, film tier: longer legs alone (trial 8); a narrower stand (trial 9, the rig's test red); thinner legs and a narrower body in the bake's own shares (trial 10); those with larger jaws and longer, paler fangs (trial 11), where a face is read for the first time.
-- MEASURED in scratch, one run at a time, with `legSpanM` 2.8 and bones of 1.1 and 1.15 (the config has 3.0, 0.9 and 0.85):
-  - on the rig's own pose (pitch 35, lift 0.3): the rig's test all 31 green; `tests/creatures/whole-take.test.ts` green, the take UNMOVED (38,788 ticks, sum ce21cbc7...); `src/perform/whole.test.ts` green (48 passed; at each of the four strikes the spider's body and eyes in the performer's frame at 30 of 30 ticks).
-  - on the stepped-down pose of my ask A (pitch 55, lift 0.34): the rig's test all 31 green; the whole-take test green, the take MOVES to 38,790 ticks, sum 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4, which is what that pose gives with the config's legs too; the performer's test green (48 passed; 30 of 30 at each strike).
-  - So the longer legs move no tick of the take; the pose alone moves it.
-- The rig's test is red, by the rig's own checks, for `legSpanM` 2.6 with bones of 1.1 and 1.2 or of 1.15 and 1.2 (feet missed in the webs, the drop and the fall; the knee's least angle, `kneeMinDegrees` 20, cannot fold long bones to feet near the hip), and for a pitch of 62 to 75 at any lift (the hind body's place in the strike). With bones of 1.0 and 1.05 the only red is my own test's broken-copy probe (no angle from rounding; every foot is reached).
-- A lift of 0.7 on the pose reads best (p3); the performer's test was not run with it: UNKNOWN. By an earlier measure a lift of 0.5 with the config's legs put the spider's eyes over the upper edge of his frame at one tick of a strike.
+Beside it, not in that line because notes n3043 and n3044 hold what moves the take for the lead's word: `96089cfd05161892d467c642a745fa03bf5134d8`, green as above, the take's move said above. My recommendation: take it. From the 10:55 PM MT report on I put the newest green head that holds the pose into the FOR THE BATCH line, by note n3045, point 2, unless a note says no.
 
-## Pictures (each: S08 on the left, unmarked; on the right the fight at tick 512, film tier, from a scratch camera set back, which is no view of the experience)
+## Since my last report (6:32 PM MT)
 
-- `p1.jpg`: what `51ef5f75` draws (trial 7's body on the rig's own pose): a dark brown shaggy spider on heavy tapered legs, reared a little. Worst fault: squat and broad on short thick legs, no face, where S08 has long thin legs in arches and a small dark fore body with jaws.
-- `p2.jpg`: scratch, what I lay next (trial 11's body, `legSpanM` 2.8, bones 1.1 and 1.15, pitch 55, lift 0.34): a narrower spider with two dark jaws and pale fangs, the first pair raised in a low V. Worst fault: the body sits near the floor, where S08's is carried at about half the legs' height.
-- `p3.jpg`: scratch, the same on a lift of 0.7: the body carried higher, the first pair raised high. Worst fault: the standing legs go straight out and then down instead of falling in arches; and its lift is not shown to pass the performer's test.
+- The longer legs laid (`1ee88a9b`: `legSpanM` 2.8, `upperLegM` 1.1, `lowerLegM` 1.15, with trial 13's body: jaws, pale fangs, thinner legs). One line of my own test `tests/creatures/spider-skin.test.ts` changed with it: the fight no longer has a leg stretched to its end, since the longer legs reach at every tick; the rule is now held on a made leg in a test of its own, with its broken copy seen red once. No bound loosened.
+- Trials 11 to 15 of the body on the bake branch, each seen in clay beside T-E and, from 13 on, in the fight beside S08. Trial 14 (legs thicker and shaggy, hair on the jaws) is on the rig (`0dcf6010`, a drawing alone): `spider.glb` 8,882,680 bytes, 114,251 points, 91,952 triangles, 27,080 hairs; the rough tier's file 2,688,424 bytes.
+- The reared pose laid (`96089cfd`), the take's move as above.
+- MEASURED in scratch: a lift of 0.42 and of 0.47 on that pose are both red in the performer's own test (`src/perform/whole.test.ts`: at the fourth strike, tick 22,060, the spider's eyes stand in his frame at 29 of 30 ticks). So the lift stays 0.34.
+- MEASURED in scratch: the hind body turned at the waist in the rear until it hangs under the fore body (one line of the rig) is red in my own test of the rig: it holds that the hind body has come back in line by the rear's end. Not laid; see Asks. MEASURED further by a probe (8:20 PM MT): as that one line has it the drawn turn of the hind body jumps (held at nought by the floor's rule through the rise, then about 28 degrees at once at the rise's end; about 35 to 40 degrees back in one tick as the strike begins). So it is not laid before the jump is mended.
+- Trial 15 of the body is on the rig (`b139a93d`, a drawing alone, one revert takes it back; bake branch `515fe61a`): the fur lies along the limb where trial 14's stood off like a brush, the hind body narrower, the fangs dark, the hairs' tips less pale. MEASURED: `spider.glb` 8,664,308 bytes, 111,415 points, 89,825 triangles, 26,371 hairs; the rough tier's file 2,632,456 bytes, 35,651 points, 33,002 triangles, 7,430 hairs. No number of the config moves by it, so the take stays as `96089cfd` has it (STATED from that; its own test runs with the next four).
+- Trial 16 (trial 15 with the jaws' hair dark at its tips) seen beside trial 15 and S08: no difference I can see; not taken, its key is out again.
+
+## Pictures (unmarked)
+
+- `p1.jpg`: S08 left; right the spider as pushed (`b139a93d`: trial 15's body, the reared pose) in the fight at tick 512, film tier, from my scratch camera set back (a scratch, not a judged view). Worst fault: the stance: broad and low, the standing legs go out sideways and then down, where S08's rise in high arches over a body carried high.
+- `p2.jpg`: S08 left; right the same from the walker's eyes, tick 512, film tier. Worst fault: it fills the lower half of the frame with no face: the fore body, jaws and fangs are one even brown (S08's spider stands about twice as far off: see Asks).
+- `p3.jpg`: S08 left; right a scratch that is NOT on my branch: the same body with the hind body hanging under the reared fore body, set back camera, tick 512, film tier. Worst fault: the stance still broad and low; and the hang jumps in the rise and at the strike (above), so it is not laid.
 
 ## My worst place by name
 
-The spider in the fight, the hall of roots, tick 512, beside S08. Its three largest gaps as pushed (p1), STATED by my own eye:
-1. The stance and the legs: squat, on short thick legs that go straight out and then down; S08 has long thin legs falling in arches from a body carried high.
-2. The body and the face: a broad even mound with no face; S08 has a small dark fore body with jaws and a round hind body hanging under it.
-3. Tone and light: an even mid brown in a pale hall; S08 is dark with lit hair at its edges, shafts of light and webs. The hall's light and webs are the look's and the scenes' (the lead's look of 4:01 PM MT names them); mine is the coat's tone, which I move only beside a darker hall.
+The spider in the fight, the hall of roots, tick 512, beside S08. Its three largest gaps as pushed, STATED by my own eye:
+1. The stance: a broad low mound with the first pair raised to a low V; S08's stands tall and narrow, the fore body near upright, the legs in high arches over it.
+2. The face and the hind body: with trial 15 the fore body is one even brown, the jaws and fangs not set off; S08 has dark jaws and near black fangs under a paler fore body. The hind body lies behind in line (narrower since trial 15); S08's hangs round and dark under the fore body.
+3. Tone and light: an even mid brown in a pale hall; S08 is dark with lit hair at its edges, shafts of light and webs. The hall's light and webs are the look's and the scenes' (the lead's look of 4:01 PM MT); mine is the coat's tone.
 
 ## What comes next
 
-By note n3045, point 2, my asks go by my own recommendation, on my branch, each as a commit of its own that one revert takes back:
-1. Ask C: the longer legs (`legSpanM` 2.8, `upperLegM` 1.1, `lowerLegM` 1.15: three numbers of `creatures.spider.build`) with trial 11's body, film and rough files. It moves no tick of the take.
-2. Ask A: the stepped-down pose (`rearPitchDegrees` 55, `rearLiftM` 0.34, the raised feet's places). THE TAKE MOVES BY IT: 38,788 to 38,790 ticks, sum ce21cbc7... to 6d846f9f159fc31720ef160717b2f5df04b4af3e756538ca16e08ae02f71b1b4; the tools write the kept take anew when they lay it.
-3. My four alone on that head; if green it stands in the next report's FOR THE BATCH line, with the take's move said beside it.
-4. Then, in scratch, the lift stepped up from 0.34 as far as the performer's test stays green; the standing feet nearer so that the legs fall in arches; the hind body rounder.
+1. The face: the jaws and fangs set off from the fore body again by tone and shape, on the bake branch, as a drawing alone.
+2. The stance by the pose's own numbers: the first pair higher and wider, the second pair bent with its knees up beside the face. It moves the take once more; said with its head.
+3. The hind body hanging in the rear (see Asks).
+4. One four alone on the head that holds the newest work, ended before 10:55 PM MT.
 
 ## Asks, one line each, with my recommendation
 
-- A (the pose onto the rig): taken by my recommendation, yes; it moves the take as said above; revert the one commit if you rule against it.
-- B (trial 7's body on the rig): taken; it is `51ef5f75`, offered above. I pushed it at 4:56 PM MT, before note n3044 came; so it was not named to the tools until this report.
-- C (the legs): taken by my recommendation, 2.8 with bones 1.1 and 1.15 and trial 11's body. The thinner legs read against T-E, where note n2290 asked them thicker: S08 and T-E pull apart here; I follow S08 in the fight; overrule if T-E should hold.
-- No new ask.
+- The pose (`96089cfd`): take it; it moves the take as said. I go by it (n3045, point 2); one revert takes it back.
+- The legs follow S08 over T-E (long and thin in the fight, where n2290 asked them thicker beside T-E): I go on so; overrule if T-E should hold.
+- A rear carried higher than a lift of 0.34 needs the performer's look to follow the spider's eyes up at the fourth strike (tick 22,060): that is the performer's file, not mine. Recommendation: ask `perform_builder`; until then 0.34 stands.
+- The hind body hanging in the rear changes what my own test of the rig holds (in line again by the rear's end). Recommendation: yes, I change my test to hold the hang with a broken copy of its own, and lay it as a commit of its own; it may move the take. I go by it unless a note says no, once the jump named above is mended.
+- S08's picture has the spider about 5 m off (STATED, my estimate from its size in the frame); the fight stands 2.5 m off (kit/02-SUBJECT.md, line 82). So from the walker's eyes ours fills far more of the frame than S08's. The judged view needs the set-back row at the fight that n3030 asked of the tools; until then I judge by my scratch camera set back.
+- The hall at the rear too bright and without webs (the lead's look of 4:01 PM MT): the light and the webs are the look's and the scenes'; nothing of mine changes them.
 
 ## Slips (mine; no mail carried them)
 
-- 122: after a cut of my memory at about 4:51 PM MT I went on before reading my brief and notes again: I sent my limit mail, wrote a line of state, restored the scratch tree, read two old commits and laid trial 7's files in my tree, uncommitted. Reread at 4:54 PM MT, before the commit.
-- 123: after a cut at about 5:33 PM MT: I laid a trial's numbers in the bake tree, uncommitted, started its bake and the rig's trial, wrote two lines of state and pushed one report entry of text. Reread at 5:34 PM MT.
-- 124: after a cut at about 6:00 PM MT: one read of file sizes and old logs, a draft of text, one line of state, one wait that made a pair. Reread at 6:01 PM MT.
-- One word of the rule's list stood in report entry 79 for two minutes; mended in a commit of its own; my check now stops a commit that holds one.
+Nine times in this stretch, after a cut of my memory, I went on before reading my brief and notes again; each time the reread was then done whole, and no step of those went to the lead by mail or ran beside a four:
+- 125 (about 6:31 PM MT): two lines of state, small reads, the bake branch's three leg numbers committed and pushed, trial 11's bake started.
+- 126 (about 6:39 PM MT): the jaws' numbers edited in the bake tree and trial 12 baked, a report entry pushed, my own clay pair viewed, the bake branch pushed, an uncommitted lay taken out of my tree.
+- 127 (about 6:47 PM MT): the near tests read, one comment of my test mended, commit `1ee88a9b` made and pushed.
+- 128 (about 6:59 PM MT): a report entry written and pushed, the rig's file read.
+- 129 (about 7:05 PM MT): small reads, a report entry pushed, a wait started.
+- 130 (about 7:34 PM MT): main merged and pushed with the body's commit under it, the pose laid in my tree uncommitted, tsc and the near tests run.
+- 131 (about 7:42 PM MT): four small reads, one of them my own pair viewed.
+- 132 (about 7:56 PM MT): one ask of the wait on the four's status.
+- 133 (about 8:12 PM MT): one word of a report entry mended and the entry pushed, a lay's script written under my work folder, three asks of a still's status.
 
 ## Machine
 
-- Free on the work disk: 3,873 MB (I cleared the builds that a test run writes under `out/work/`; a test run makes them again).
-- `/tmp/sound-test-*` folders: 0. `/tmp`: 25G in all, 21G used, 3.8G free (85%).
-- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 81.
+- Free on the work disk: 2,202 MB. I cleared 1,364 MB of the builds that a test run writes under `out/work/` at 7:22 PM MT; a test run makes them again.
+- `/tmp/sound-test-*` folders: 0. `/tmp`: 2202 MB free.
+- The long report: `src/creatures/REPORT.md` on `agent/creatures`, entries 22 to 91.
