@@ -181,9 +181,9 @@
    "materials": [
     "ripple-ring-carved-stone"
    ],
-   "triangles": 10186,
-   "bytes": 420080,
-   "sha256": "d68e991bd6c1353d857709d272a9195979b5cb0c097970b83d81e1c18a667487"
+   "triangles": 16250,
+   "bytes": 643396,
+   "sha256": "ed7cc4d1529bcec1fea8c811f0c4f7c65b107798e36c5a38a33dc47f933994f1"
   },
   {
    "part": "heart.fallen-fragment-carved-with-ripple-rings-near-right",
@@ -1319,7 +1319,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 400984,
+ "triangles": 407048,
  "dressing": [
   {
    "part": "heart.ferns-on-the-paving",
@@ -1368,14 +1368,14 @@
     "Roots round the idol"
    ],
    "min": [
-    -1.2808,
+    -1.2883,
     -1.02,
     -44.2407
    ],
    "max": [
-    -0.2371,
-    -0.2504,
-    -43.1562
+    -0.2245,
+    -0.0692,
+    -43.216
    ]
   },
   {
@@ -1617,16 +1617,16 @@
   "fallenBlock": {
    "stones": 3,
    "rings": 5,
-   "points": 5099,
+   "points": 8131,
    "min": [
-    -1.281,
+    -1.288,
     -1.02,
     -44.241
    ],
    "max": [
-    -0.237,
-    -0.25,
-    -43.156
+    -0.225,
+    -0.069,
+    -43.216
    ]
   },
   "tree": {

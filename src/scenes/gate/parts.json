@@ -529,7 +529,7 @@
         ],
         "script": {
           "branch": "agent/scenes-far-bake",
-          "commit": "b8d251d2",
+          "commit": "f0806284",
           "path": "pipeline/blender/gate/stone.py"
         }
       }
