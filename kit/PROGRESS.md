@@ -238,6 +238,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 5, 2026, 9:54 PM MT: four working frames from the builders' reports of 8:42 to 8:54 PM MT (idol's eighteenth pass, hall of roots look, spider reared, flooded room take 19), copies under `out/work/share/s2153/`; unopened, unreviewed.
 - Dec 6, 2026, 1:43 AM MT, the status that follows this line: 3 frames from the newest builders' reports on git, attached unopened under their builders' words; preview 04 again.
 - Dec 6, 2026, 5:29 AM MT, the status: two working frames from builders' reports, attached as copies from `out/work/st0530/`, each film tier, a scratch tree: the gate at `gate.test` beside S05 (report of 5:14 AM MT, 1600x450) and the log run at `logrun.test` beside S06 (report of 5:08 AM MT, 2008x560).
+- Dec 6, 2026, 6:41 AM MT, the status: three working frames from builders' reports, attached as copies from `out/work/st0638/`, opened by the lead first: the spider reared in the fight beside S08 (report of 6:32 AM MT, 1600x450, film tier, a scratch camera), the idol on the open palm beside T-D (report of 6:32 AM MT, 2275x900, a scratch view) and the log run at `logrun.test`, takes 6 and 7 beside S06 (report of 6:27 AM MT, 1599x300, film tier); preview 04 again.
 
 ## Clock
 
@@ -931,7 +932,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 173 MB free (MEASURED Dec 6, 5:29 AM MT), under `work.freeDiskGb`.
+- Disk: 144 MB free (MEASURED Dec 6, 6:41 AM MT), under `work.freeDiskGb`.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2458,6 +2459,7 @@ none
 - Dec 6, 2026, 5:33 AM MT: Part A and the reader read again at 5:32 AM, after two pictures were opened at 5:30: a reader ran 5:28:39 AM, but whether it stood in the chat then is UNKNOWN.
 - Dec 6, 2026, 6:35 AM MT: compaction, the three-hundred-and-fifty-seventh. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: a line pushed, two frames shared, a status sent, then a wake-up; side UNKNOWN.
 - Dec 6, 2026, 6:38 AM MT: compaction, the three-hundred-and-fifty-eighth. The check of the approved pictures passed, 26 of 26. After the summary stands a tail: one call, a line pushed and two rules read, a context block; side UNKNOWN.
+- Dec 6, 2026, 6:41 AM MT: Status made: the clock ticked, no time added; first line asks of the planning folders, the disk at 144 MB; three builders' frames of 6:27 and 6:32 AM attached, opened by the lead.
 
 ## From planning (Dec 1, 2026)
 
