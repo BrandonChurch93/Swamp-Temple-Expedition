@@ -46,7 +46,7 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 840 |
 
-The triangles above are take 35's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 36's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -487,3 +487,13 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 2 files new, 23 the same bytes (MEASURED). 25 files. The full set 202,184 triangles and 10,026,452 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.
 - Of the 2, one is the skeleton's. The other, `jamb-right-of-the-camera.glb`, differs from take 34's file in one number of the exporter's tangents, by 0.0001 (MEASURED by reading both files' buffers; every point, normal, mask, tone and face is the same, and so is the file's length): the modelling program's export, as in take 33. No stone moves.
+
+## Take 36 (Dec 6, 2026, 10:47 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `44e32729`; the same command as take 1.
+- On the lead's note n3045 of Dec 5, 2026, for gap 2 of the page's still of take 34 beside S11 as it stands above (`the passage's walls and jambs are large smooth faces with dark gaps, their hewn skin hardly seen`, where S11's stones are `rough, pitted and mossed, each of its own tone`), and by a toned working look in the modelling program from S11's eye.
+- The passage's two walls and the jambs (`stone.faces`, three rows): `of.near.tone01` 0.55, a new optional key read by the shared stone script: the hollows of the hewn, pitted skin are darker by the maker's tone too, by up to that share at the deepest. No point moves. In the working look the change is slight: broad darker dents on the jambs.
+- A stone's own tone runs wider (`stone.tone.block` 0.7 to 1.3 before, 0.6 to 1.45 now), which makes every laid-stone file of the room new.
+- The skeleton and the dressing are as in take 35. No solid moves; nothing stands nearer than 0.3 m to the walker's way.
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 20 files new, 5 the same bytes (MEASURED). 25 files. The full set 202,184 triangles and 10,026,452 bytes, the smaller set 33,989 triangles and 2,116,000 bytes.

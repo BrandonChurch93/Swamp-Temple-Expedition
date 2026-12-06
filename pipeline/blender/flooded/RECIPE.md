@@ -12,12 +12,12 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 32, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 33, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
-| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 39,526 |
-| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 56,276 |
+| Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 41,036 |
+| Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 56,490 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 412 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 1,548 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 328 |
@@ -475,5 +475,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - The left wall's three parts and the right wall (`stone.faces`, four rows), for gap 3 (`each is a smooth plain face with no stain, moss or wet streak`): `of.streak`, a new optional key read by the shared stone script: dark runs down the wall in the maker's tone, bands 0.22 m wide and 3 m long from the hall's place alone, that run on over the joints, darker by up to 0.55. No point moves by it. In the working look from S09's eye they are faint, the side walls being seen at a flat angle. To take it back: remove the key from the four rows.
 - The far head is as it was in take 31 (ask 10 stands open). The back wall's three files are the same bytes: plain stone, no head, no ray. The head stays inside what `units.flooded.build.leavesM` allows; no solid moves; the walker's way is as wide as it was.
 - 50 files. The full set 260,584 triangles and 11,565,032 bytes, the smaller set 51,574 triangles and 3,039,044 bytes. 5 files new or changed, 45 the same bytes as take 31 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1698 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 33 of `walk_builder` (Dec 6, 2026, 10:47 AM MT)
+
+- branch `agent/walk-rooms-bake`, commit `44e32729`; the same command as above, in that branch's tree.
+- On the lead's note n3045 of Dec 5, 2026, for the three gaps of the pages' stills of takes 31 and 32 beside S09 as they stand above, and by two toned working looks in the modelling program from S09's eye, whole and narrowed to the near head, beside the same cut of S09, unmarked.
+- The far head (`things.heads[1].whole`), for gap 2 of take 31's still (`the far head is a small dark mask with two wide ringed eyes that stare, like a doll's, over the water`): its eyes smaller, between lids, with no ring and a faint pupil (`eyes.wide01` 0.17 to 0.12, `open01` 0.095 to 0.055, `lid01` 0 to 0.1, `ring01` 0.06 to 0, `pupil01` 0.16 to 0.05, `rim01` 0.08 to 0.05); they stay open (the lead's note n3010, point 5). Its sockets deeper (`socket01` 0.14 to 0.22); the near head's `carve.cutM` 0.004. It keeps to its box (ask 10 stands open).
+- The near head (`things.heads[0].whole`), for gap 1 of take 32's still (`it is smooth and soft like wax, its ear is a thick ring, its neck a pale faceted stump`): its skin rougher (`stone.pitM` 0.006 to 0.011, `pitFrom01` 0.32 to 0.25, `wornM` 0.006 to 0.009); the ear longer and lower with a thinner rim and a fuller plate (`ear.tall01` 0.26 to 0.34, `mid01` -0.04 to -0.1, `rimWide01` 0.15 to 0.1, `plate01` 0.6 to 0.8, `inner01` 0.3 to 0.45); the neck darker and rounder (`neck.tone01` 0.6 to 0.4, `sides` 16 to 24, `rings` 8 to 10). In the working look the ear's edge runs in steps and the neck's end is still a jagged edge.
+- The left wall's three parts and the right wall (`stone.faces`, four rows), for gap 3 of take 31's still (`the hewn skin of the nearest stones is not to be found in the page`): `of.near.tone01` 0.5, a new optional key read by the shared stone script: the hollows of the hewn, pitted skin are darker by the maker's tone too. No point moves by it. To take it back: remove the key. Two of the four files are new by it (the near part of the left wall and the right wall); the other two stand further than 2.8 m from the judged eye and are the same bytes.
+- The back wall's three files are the same bytes: plain stone, no head, no ray. The head stays inside what `units.flooded.build.leavesM` allows; no solid moves; the walker's way is as wide as it was.
+- 50 files. The full set 262,308 triangles and 11,661,956 bytes, the smaller set 51,654 triangles and 3,043,364 bytes. 4 files new or changed, 46 the same bytes as take 32 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1698 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
