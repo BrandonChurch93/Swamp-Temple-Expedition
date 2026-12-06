@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:42 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:52 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:52 AM MT, Dec 6: the spider's tenth take laid (the face from the walker's eyes); the disk ran full under a fetch; four #13 started again (the four have not run on this commit)
+
+- Laid and pushed at 7:49 AM MT: `43e8f972`, the spider's tenth take beside the fight's picture (bake branch `940d6479`, trial 32 e), under a merge of main `760f90d9` (the kit's text alone): my tip was `e1972991`. A drawing alone. MEASURED before the push: tsc clean; the near tests 53 green; the performer's whole take on my tree 38,790 ticks, sum `6d846f9f…`, and on the batch's tree (batch 53 with my files) 39,238 ticks, sum `1a2f0e80…`, each as without it; the performer's whole test 90 green there. The take does NOT move. `spider.glb` 9,285,508 bytes (under 10,000,000); the thinner 2,778,068.
+- What changed, STATED by my eye on my own frames at tick 520 of the fight beside S08: the two jaws are larger dark lobes side by side, their hair short; from each hangs a longer, thicker dark fang curled a little inward, its tip over the floor at the stand; a guard hair of a leg is finer.
+- Its three largest gaps beside S08, STATED: (1) the raised legs are straight thin poles spread in a V, where S08's are thick, bend at every joint and arch over the body (the pose moves the take and waits for the lead's word); (2) the body and legs stand near black with no warm lit rim of hair, where S08's coat is lit amber from behind; (3) the lobes' short hair is a speckle of stubble and the underside behind the jaws is one even brown. Nothing here is called finished.
+- The disk ran full, MEASURED: four #13 was started alone on `e1972991` at 7:50:00 AM MT with 2,007 MB free. At about 7:50:27 a fetch of mine for this report (all branches of the repo) drew a pack of over 2 GB and failed with "No space left on device"; the disk stood at 0 MB. By the lead's note n2780 that start is no red and no green: I stopped it at about 7:51, before its tests had ended.
+- Cleared, said by n3030, point F: two leftovers of failed fetches in the repo's own store (2,034,925,568 bytes of this fetch and 1,351,274,496 bytes of one of Dec 5) and the page builds the stopped tests had written. 3,230 MB were free after it.
+- Four #13 was started again, alone, on `e1972991` at 7:51:31 AM MT; it holds the alligator's take 31 (`a0654060`) and the spider's tenth take. Its ends come in the next entry. From now on I fetch only main and my own three branches by name, so that no other branch's pack is drawn.
+- UNKNOWN: which branch of the repo carries the 2 GB; I did not look.
+- Also: a first start of the lay's check ran for some seconds without the legs' four numbers on the batch's tree; I stopped it, restored that tree and started it again with them, as for the ninth take. One fetch at 7:49 was answered with a 503 and went through on the second try.
 ## 7:42 AM MT, Dec 6: the spider's fangs stood under the floor in trial 32 d, found before the lay; trial 32 e (the four have not run on this commit)
 
 - Found before the lay, MEASURED from the record of the bake of trial 32 d (bake branch, `d4610955`): the lowest point of the body at the build's own rest lay at -0.561 m, where the laid body has -0.462 m and the floor lies at -0.456 m. The longer fangs under the taller jaws reached about 0.10 m under the floor at the stand. Trial 32 d was not laid; `d4610955` stays on the bake branch as a working take.
