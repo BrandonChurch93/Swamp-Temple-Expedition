@@ -605,7 +605,9 @@
     "handleR01": 0.022
    },
    "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the lantern is a plain drum where S11's is a storm lantern on its side`): `frame`: the two side tubes of a storm lantern, in the flat plane through its middle line: `path` as (share of the length from the tank's end, share of the box's half width out from the middle line), from the tank's shoulder out round the glass and in to the chimney, `r01` their radius as a share of the box's height; `handle`: the wire handle fallen over the glass, half of it as (share of the length, share of the half width, height over the middle line as a share of the box's height), the other half its mirror, `handleR01` its radius. All inside the layout's box. By eye in a working look in the modelling program beside S11, unmarked.",
-   "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap."
+   "note": "A hurricane lantern lying on its side, its length along the box's longest way: profiles as (share of the length, radius as a share of the box's height); the tank, the glass, the cap and chimney; guard wires from tank to cap.",
+   "tone": 0.5,
+   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
   },
   "tins": {
    "thing": "Cans, mug and candle stub",
@@ -634,7 +636,8 @@
      "lidOpenDeg": 0,
      "material": "Rusted tin",
      "ribs": 9,
-     "ribM": 0.0022
+     "ribM": 0.0022,
+     "tone": 0.6
     }
    ],
    "mug": {
@@ -660,7 +663,8 @@
     "sides": 8,
     "material": "Candle wax"
    },
-   "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
+   "take23Note": "Take 23 (Dec 5, 2026; S11's cans beside the still of take 21: `the cans are plain pipes, where S11's have rings pressed into their walls`): `ribs` rings, each `ribM` deep, between the two rims of each can and of the fallen one (`things.dressing.can`); the smaller set keeps the plain wall. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
+   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
   },
   "journal": {
    "thing": "Journal on the raised slab",
@@ -1385,7 +1389,24 @@
     "from01": 0.25,
     "M": 0.021
    },
-   "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way."
+   "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
+   "boneStain": {
+    "base": 0.82,
+    "dark": 0.5,
+    "scaleM": 0.045,
+    "from01": 0.5,
+    "edge01": 0.3,
+    "seed": 3
+   },
+   "clothStain": {
+    "base": 0.74,
+    "dark": 0.5,
+    "scaleM": 0.11,
+    "from01": 0.62,
+    "edge01": 0.12,
+    "seed": 11
+   },
+   "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's still of take 30 beside S11, by eye: `the bones are one clean cream as if of plastic, where S11's are a yellowed ivory stained brown; the jacket and trousers are a pale cream sack in the beam, where S11's are a dull olive khaki with dark stains at the knee and the breast`): `boneStain` and `clothStain`, the maker's tone (`_TONE`, which the look reads: `src/world/surfaces.ts`, `toneOf`) by a rule of the place: `base` all over, down to `base` times `dark` inside stains `scaleM` wide (they begin where a noise passes `from01` and are full `edge01` further). Two optional keys of the bake's code (`stained`). A step of my own that can be taken back: remove the two keys and bake again. No line of the look is changed; the bedroll, a file of its own, keeps the sheet's own colour."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
@@ -1457,7 +1478,9 @@
      "phase": 0.6
     },
     "take25Note": "Take 25 (Dec 5, 2026; the lead's note n3045; gap 3 of the still of take 23 beside S11: `the hat is orange`): the hat wears the look's khaki cloth again in the place of its sheath leather. Two lines read against each other: take 11's line here (`S11's hat is darker than the bedroll: the hat in the look's dark leather`) and the look's own note on `khaki-cloth` (`the explorer's jacket and trousers, the hat and the bedroll`). The look names the hat's surface, so the look's line holds; in the page's still the leather drew the hat orange, further from S11's olive felt than the cloth is. By eye in a working look in the modelling program beside S11, unmarked.",
-    "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
+    "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the hat is a turned bowl with a round brim, where S11's is a slouch hat with a creased crown and a bent brim`): `slouch`: the crown is pinched across (`pinch01`, from `pinchFromM` up) and creased along its top (`creaseM` deep, `creaseWideM` wide); the whole is narrower across than along (`oval01`); the brim, outside `brimFromM`, is lifted in two waves (`brimWaveM`, `phase`) and curled up at its sides (`brimCurlM`). It only draws in and up: it stays inside its turned outline. One optional key of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
+    "tone": 0.55,
+    "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the hat is not to be told from the bedroll it lies on, where S11's is a darker olive felt`): `tone`, the maker's tone on the hat's points alone (the hat and the bedroll are one surface in one file). Taken back by removing the key."
    },
    "can": {
     "on": "Raised slab",
@@ -1478,7 +1501,9 @@
     "roughSides": 8,
     "note": "The fallen can (S11 has it at the front right, on the floor before the jamb): a rusted can on its side on the slab beside the standing tins, right of the journal. Bent in from the picture's place: at the front right the layout has the walker's way through the opening, and nothing is set within 0.3 m of it (the lead's note n2700; `no way made narrower`, n2930 point 5).",
     "ribs": 9,
-    "ribM": 0.0022
+    "ribM": 0.0022,
+    "tone": 0.6,
+    "take31Note": "Take 31 (Dec 6, 2026; the lead's note n3045, point 2; the page's stills of takes 28 and 29 beside S11: `the lantern and the cans are bright orange drums, where S11's lantern is dark iron under brown rust and its cans a dull brown`; ask 7 of walk_builder's report names the surface to the look's owner): the look's `rusted-tin` draws a bright orange on the page; the maker's tone (`tone`, a new optional key; `_TONE`) darkens these things alone toward S11 with no word of the look's changed. A step of walk_builder's own, named in the report; it is taken back by removing the key."
    },
    "fungi": [
     {
@@ -1534,7 +1559,19 @@
      "note": "The stack of bracket fungi on the back wall right of the middle, over the tins (S11): five shelves, each (along the wall and up it as shares of the wall's box, radius, thickness in metres).",
      "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye.",
-     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the fungi on the back wall are five plates one over another like a ladder, where S11's are a cluster of shelves set left and right of one another`): seven shelves, each set to one side of the one under it, of unlike breadth, the stack lower. Numbers only; none broader than before. By eye in a working look in the modelling program beside S11, unmarked."
+     "take23Note": "Take 23 (Dec 5, 2026; the still of take 21 beside S11: `the fungi on the back wall are five plates one over another like a ladder, where S11's are a cluster of shelves set left and right of one another`): seven shelves, each set to one side of the one under it, of unlike breadth, the stack lower. Numbers only; none broader than before. By eye in a working look in the modelling program beside S11, unmarked.",
+     "from01": 0.18,
+     "rootM": 0.03,
+     "thick": 1.7,
+     "tone": {
+      "top": 0.5,
+      "rim": 1.25,
+      "rimPow": 3.0,
+      "band": 0.08,
+      "bands": 3.0,
+      "under": 1.15
+     },
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them."
     },
     {
      "on": "Cell wall, left of the camera",
@@ -1558,7 +1595,19 @@
      ],
      "note": "The bracket fungus on the left wall beside the skull, toward the passage (S11): one shelf and a small one under it.",
      "take11Note": "Take 11 (gap 3 of the still of take 9: `small brown shelves, the stack thinner and higher than S11's`): broader shelves, the stack on the back wall closer together and lower. Each stands out of its wall by its radius times `out01`, under `proudM`.",
-     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye."
+     "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): each shelf thicker (1.6 times) and a little broader (1.15 times), so that a stack reads as S11's heavy brackets. By eye.",
+     "from01": 0.18,
+     "rootM": 0.03,
+     "thick": 1.7,
+     "tone": {
+      "top": 0.5,
+      "rim": 1.25,
+      "rimPow": 3.0,
+      "band": 0.08,
+      "bands": 3.0,
+      "under": 1.15
+     },
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the brackets are thin tan plates of one colour with dark three-cornered faults at the wall, where S11's are thick shelves, dark and green-grey above and pale along their rims`): `thick` times each shelf's thickness; `from01` and `rootM`: the shelf begins as a half ring inside the wall (it began at one point, whose faces had no side: the dark faults); `tone`: the maker's tone, `top` at the wall to `rim` along the rim by the power `rimPow`, with `bands` bands of `band`, and `under` below. Optional keys of the bake's code; taken back by removing them."
     }
    ],
    "webs": [
@@ -1601,10 +1650,10 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
-     "thread01": 0.85,
+     "thread01": 0.6,
      "gauze01": 0.12,
      "note": "The web in the corner between the left jamb, the left wall and the lantern (S11, lower left): its holds on the jamb's edge, at its foot, on the lantern and on the wall, in the layout's frame. It keeps within `proudM` of the left wall's box and 0.3 m from the walker's way.",
-     "strandM": 0.004,
+     "strandM": 0.0025,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
      "take20Note": "Take 20: twelve rings of thinner threads (0.004 m), denser, toward S11's dusty sheets; threads still, since the look draws a whole sheet of this surface as a veil.",
@@ -1621,7 +1670,8 @@
       ],
       "driftM": 0.012
      },
-     "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked."
+     "take23Note": "Take 23 (Dec 5, 2026; gap 2 of the still of take 21 beside S11: `the two webs by him read as stiff nets of straight thread, where S11's are torn soft sheets`), for all three webs: each ring hangs in a curve between its spokes (`ringCuts` spans of thread, drawn toward the hub by `scallop01` at its middle and `ringSagM` down), at a share of each spoke unlike by `wobble01`; `torn01` of the spans are torn away; `drips.count` loose threads hang down from the spokes, each `drips.longM` long and `driftM` off the plumb. `seed` draws them the same each time. The smaller set keeps the plain net. One optional set of keys of the bake's code. By eye in a working look in the modelling program beside S11, unmarked.",
+     "take31Note": "Take 31 (Dec 6, 2026; the page's still of take 30 beside S11: `the webs are hard white lines as of wire, where S11's are fine grey threads`): every web's `strandM` 0.004 to 0.0025 and its `thread01` down by 0.25."
     },
     {
      "of": "Skeleton sitting against the back wall",
@@ -1662,10 +1712,10 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.06,
-     "thread01": 0.8,
+     "thread01": 0.55,
      "gauze01": 0.1,
      "note": "The web behind the skeleton's head, from the corner of the back wall and the left wall to his shoulder (S11). It hangs from him and is built into his file, inside the allowance `units.sideroom.build.leavesM` holds for him.",
-     "strandM": 0.004,
+     "strandM": 0.0025,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "take11Note": "Take 11 (the still of take 10: the web stood over the skull, higher than S11's): the web hangs behind his head and shoulder now, between the left wall, the back wall, his shoulder and his skull.",
      "take12Note": "Take 12 (the lead's note n3010, point 5; gap 3 of the still of take 11: `thin pale fungi, few bright straight web threads`): seven rings of thinner threads (0.005 m) that hang deeper between their spokes (`scallop01` 0.32, `sagM` 0.06), toward S11's dense sagging webs. By eye.",
@@ -1723,10 +1773,10 @@
      "roughRings": 3,
      "scallop01": 0.32,
      "sagM": 0.05,
-     "thread01": 0.8,
+     "thread01": 0.55,
      "gauze01": 0.1,
      "note": "Take 20 (Dec 5, 2026; gap 2 of the still of take 19 beside S11: `the webs are a few threads`): a second web on his right, the side the judged view sees: from his skull and his right shoulder to the left wall beside and over him, as S11 has the webs spread from his head over the wall. Its holds in the layout's frame, each over the skeleton's own box or on the wall's face behind it, so that it comes no nearer to the walker's way than he does.",
-     "strandM": 0.004,
+     "strandM": 0.0025,
      "strandNote": "Take 10: the page's still of take 9 drew both webs as pale closed sheets (the look draws a whole sheet of `spider-web` as a veil). With this key only threads are built: a strip this wide, in metres, along each spoke and each ring, and nothing between them.",
      "ringCuts": 5,
      "seed": 33,

@@ -66,6 +66,20 @@ def disc(sh, c, n, ahead, r, sides, mask=OPEN):
         base = len(sh.v); V = [tuple(c[i] + sgn * n[i] * 0.0004 for i in range(3))] + [tuple(c[i] + sgn * n[i] * 0.0004 + r * (math.cos(2 * math.pi * k / sides) * u[i] + math.sin(2 * math.pi * k / sides) * w[i]) for i in range(3)) for k in range(sides)]
         sh.add(V, [[0, 1 + k, 1 + (k + 1) % sides] if sgn > 0 else [0, 1 + (k + 1) % sides, 1 + k] for k in range(sides)], [(v[0], v[2]) for v in V], [mask] * len(V))
 
+def toned(sh, K):
+    """A shape whose every point carries one maker's tone (`_TONE`), where the thing names one (`tone`, take 31): the surface's own colour times that number."""
+    if K.get('tone') is not None: sh.tone_at = lambda p, t=K['tone']: t
+    return sh
+
+def stained(sh, ST):
+    """A shape of one tone with darker stains (`_TONE`, take 31): `base` all over, down to `base` times `dark` inside a stain; the stains are `scaleM` wide, begin where the noise passes `from01` and are full `edge01` further."""
+    if not ST: return sh
+    noise, Vector = G['noise'], G['Vector']; off = ST.get('seed', 0) * 7.3
+    def at(p):
+        k = min(1.0, max(0.0, (0.5 + 0.5 * noise.noise(Vector((p[0] / ST['scaleM'] + off, p[1] / ST['scaleM'], p[2] / ST['scaleM']))) - ST['from01']) / ST['edge01']))
+        return ST['base'] * (1.0 - (1.0 - ST['dark']) * k)
+    sh.tone_at = at; return sh
+
 def flat(sh, pts, inside, mask=OPEN):
     """One flat face with corners of its own, wound so that it looks away from `inside`."""
     n = cross(tuple(pts[1][i] - pts[0][i] for i in range(3)), tuple(pts[2][i] - pts[0][i] for i in range(3))); mid = tuple(sum(p[i] for p in pts) / len(pts) for i in range(3))
@@ -91,7 +105,7 @@ def things():
     K = T['lantern']; s = solids[K['thing']]; lo, hi = box_of(s); n = K['roughSides'] if rough else K['sides']
     long = 0 if s['size'][0] >= s['size'][2] else 2; L = s['size'][long]; R = s['size'][1]
     at = [s['centre'][0], s['centre'][1], s['centre'][2]]; at[long] = hi[long]; d = [0.0, 0.0, 0.0]; d[long] = -1.0   # the tank at the end toward the passage, as S11 has it toward the camera
-    tin = shape(part(s), slug(K['tin'])); glass = shape(part(s), slug(K['glass'])); scale = lambda pr: [(t * L, r * R) for t, r in pr]
+    tin = shape(part(s), slug(K['tin'])); toned(tin, K); glass = shape(part(s), slug(K['glass'])); scale = lambda pr: [(t * L, r * R) for t, r in pr]
     lathe(tin, at, d, scale(K['profile']), n); lathe(glass, at, d, scale(K['glassProfile']), n, smooth=True, closed=False); lathe(tin, at, d, scale(K['capProfile']), n)
     t0, t1 = K['profile'][-1][0] * L, K['capProfile'][1][0] * L; u, w = frame(tuple(d)); out = K['wireOut01'] * R
     for k in range(K['wires']):
@@ -110,7 +124,7 @@ def things():
         nr = 0 if rough else c.get('ribs', 0); st = (t1 - t0) / max(1, nr)
         return [q for i in range(nr) for q in ((t0 + st * (i + 0.25), r), (t0 + st * (i + 0.5), r - c['ribM']), (t0 + st * (i + 0.75), r))]
     for c in K['cans']:
-        sh = shape(part(s), slug(c['material'])); p = foot(c['at']); r, h = c['r'], c['h']
+        sh = shape(part(s), slug(c['material'])); toned(sh, c); p = foot(c['at']); r, h = c['r'], c['h']
         if c['lidOpenDeg']:   # an opened can: its wall, its rim, the wall inside down to its floor, and the lid bent up on the side away from the passage
             lathe(sh, p, up, [(0.0, r)] + ribbed(0.01, h - 0.01, r, c) + [(h, r), (h, r - 0.0015), (0.012, r - 0.0015), (0.012, 0.0)], n, closed=False)
             t = math.radians(c['lidOpenDeg']); hinge = (p[0] - r, p[1] + h, p[2]); mid = (hinge[0] + math.cos(t) * (r - 0.002), hinge[1] + math.sin(t) * (r - 0.002), hinge[2])
@@ -202,7 +216,7 @@ def things():
         if origin: p[ax] = face
         p[ax] += sgn * v[2]; p[2 - ax] += v[0]; p[1] += v[1]; return tuple(p)
     J = {k: local(v) for k, v in K['joints'].items()}
-    bone = shape(part(s), slug(K['bone'])); cloth = shape(part(s), slug(K['cloth'])); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
+    bone = stained(shape(part(s), slug(K['bone'])), K.get('boneStain')); cloth = stained(shape(part(s), slug(K['cloth'])), K.get('clothStain')); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
     def knob(c, r): lathe(bone, (c[0], c[1] - r, c[2]), (0.0, 1.0, 0.0), [(r * (1 - math.cos(math.pi * k / 4)), r * math.sin(math.pi * k / 4)) for k in range(5)], n, smooth=True)   # a joint's round end
     part_way_ = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))
     def limb(a, b, r): tube(bone, [a, b], r, n); knob(a, r * K['knobTimes']); knob(b, r * K['knobTimes'])
@@ -462,21 +476,23 @@ def things():
             rw *= 1.0 - SL['pinch01'] * tt; t -= SL['creaseM'] * tt * math.exp(-(rw / SL['creaseWideM']) ** 2)
             if r > SL['brimFromM']: k_ = (r - SL['brimFromM']) / max(1e-9, rmax - SL['brimFromM']); t += SL['brimWaveM'] * k_ * (0.5 + 0.5 * math.sin(2.0 * ang + SL['phase'])) + SL['brimCurlM'] * k_ * k_ * abs(math.sin(ang))
             hat_sh.v[i_] = tuple(hat_at[k] + t * hd[k] + ru * hu[k] + rw * hw[k] for k in range(3))
-    K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']
+    if K.get('tone') is not None: hat_sh.tone += [None] * (hat_base - len(hat_sh.tone)) + [K['tone']] * (len(hat_sh.v) - hat_base)   # take 31: the hat alone, darker than the bedroll it lies on (they are one surface in one file)
+    K = D['can']; s = solids[K['on']]; c = at_of(s, K['at01']); r = K['r']; toned(shape(part(s), slug(K['material'])), K)
     lathe(shape(part(s), slug(K['material'])), (c[0], c[1] + r, c[2]), tuple(K['along']), [(0.0, r), (0.004, r + 0.0015), (0.008, r)] + ribbed(0.014, K['h'] - 0.012, r, K) + [(K['h'] - 0.004, r), (K['h'], r + 0.0015), (K['h'], r - 0.003), (0.012, r - 0.003), (0.012, 0.0)], K['roughSides'] if rough else K['sides'], closed=False)
     made = 0
     for K in D['fungi']:   # bracket fungi: shelves that stand out of a wall's face, each a half round, domed above and hollow below, thinner toward its rim
         s = solids[K['on']]; lo, hi = box_of(s); ax = min((0, 2), key=lambda a: s['size'][a]); al = 2 - ax; sgn = 1.0 if G['MID'][ax] > s['centre'][ax] else -1.0; face = hi[ax] if sgn > 0 else lo[ax]
         sh = shape(part(s), slug(K['material'])); na = K['roughAround'] if rough else K['around']; nt = 2 if rough else 4
         for (l01, y01, r, th) in K['shelves']:
-            cl = lo[al] + l01 * s['size'][al]; cy = lo[1] + y01 * s['size'][1]; base = len(sh.v); V, UV = [], []
+            cl = lo[al] + l01 * s['size'][al]; cy = lo[1] + y01 * s['size'][1]; base = len(sh.v); V, UV = [], []; TN = K.get('tone'); TT = []; th = th * K.get('thick', 1.0)   # `tone` (take 31): a shelf's top is dark at the wall and pale along its rim, in bands; its underside is pale
             for side in (1, -1):   # above, then below
                 for i in range(nt + 1):
-                    f = i / nt
+                    f = K.get('from01', 0.0) + (1.0 - K.get('from01', 0.0)) * i / nt   # `from01` (take 31): the shelf begins as a half ring inside the wall and not at one point on it
                     for j in range(na + 1):
-                        a = math.pi * j / na; q = [0.0, 0.0, 0.0]; q[al] = cl + r * f * math.cos(a); q[ax] = face + sgn * (r * f * math.sin(a) * K['out01'] - (0.01 if i == 0 else 0.0))
+                        a = math.pi * j / na; q = [0.0, 0.0, 0.0]; q[al] = cl + r * f * math.cos(a); q[ax] = face + sgn * (r * f * math.sin(a) * K['out01'] - (K.get('rootM', 0.01) if i == 0 else 0.0))
                         q[1] = cy + (th * (1.0 - f * f) * 0.55 + 0.012 * math.sin(7.0 * a + l01 * 40.0) * f if side > 0 else -th * 0.45 * (1.0 - f) ** 0.6)
                         V.append(tuple(q)); UV.append((r * f * math.cos(a), r * f))
+                        if TN: TT.append(TN['under'] if side < 0 else TN['top'] + (TN['rim'] - TN['top']) * f ** TN['rimPow'] + TN['band'] * math.sin(2 * math.pi * f * TN['bands'] + l01 * 30.0))
             row = na + 1; F = []
             for sd in (0, 1):
                 o = sd * (nt + 1) * row
@@ -485,7 +501,7 @@ def things():
                         q4 = [o + i * row + j, o + i * row + j + 1, o + (i + 1) * row + j + 1, o + (i + 1) * row + j]; F.append(q4 if sd == 0 else q4[::-1])
             a_, b_, c_ = (V[k] for k in F[0][:3]); nrm = cross(tuple(b_[i] - a_[i] for i in range(3)), tuple(c_[i] - a_[i] for i in range(3)))
             if nrm[1] < 0: F = [q4[::-1] for q4 in F]   # the first faces are the upper side's: they look up; the lower side's look down
-            sh.add(V, F, UV, [(0.15, 0.3, 1.0 - 0.6 * (k >= len(V) // 2)) for k in range(len(V))]); made += 1
+            sh.add(V, F, UV, [(0.15, 0.3, 1.0 - 0.6 * (k >= len(V) // 2)) for k in range(len(V))], TT if TN else None); made += 1
     facts['fungi'] = made
     made = 0
     for K in D['webs']:   # a web: a hub, spokes out to its holds on stone and bone, rings between them; the look's cover is full along a spoke and a ring and thin between
