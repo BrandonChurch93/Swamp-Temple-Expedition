@@ -32,21 +32,21 @@ Written Dec 4, 2026, 10:51 PM MT, by the lead's note n2700 (Dec 4, 2026, 9:46 PM
 | Side passage wall, south | `side-passage-wall-south.glb` | 4,173 |
 | Side passage roof | `side-passage-roof.glb` | 774 |
 | Cell floor | `cell-floor.glb` | 1,170 |
-| Cell back wall | `cell-back-wall.glb` | 4,394 |
-| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 4,081 |
-| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,065 |
+| Cell back wall | `cell-back-wall.glb` | 4,268 |
+| Cell wall, left of the camera | `cell-wall-left-of-the-camera.glb` | 4,390 |
+| Cell wall, right of the camera | `cell-wall-right-of-the-camera.glb` | 3,023 |
 | Jamb, left of the camera | `jamb-left-of-the-camera.glb` | 444 |
 | Jamb, right of the camera | `jamb-right-of-the-camera.glb` | 820 |
-| Cell roof, main | `cell-roof-main.glb` | 812 |
+| Cell roof, main | `cell-roof-main.glb` | 796 |
 | Cell roof, edge | `cell-roof-edge.glb` | 220 |
 | Raised slab | `raised-slab.glb` | 422 |
 | Rusted lantern on its side | `rusted-lantern-on-its-side.glb` | 720 |
 | Cans, mug and candle stub | `cans-mug-and-candle-stub.glb` | 744 |
-| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 20,184 |
+| Skeleton sitting against the back wall | `skeleton-sitting-against-the-back-wall.glb` | 21,544 |
 | Bedroll | `bedroll.glb` | 1,860 |
 | Journal on the raised slab | `journal-on-the-raised-slab.glb` | 686 |
 
-The triangles above are take 20's, read from the table `public/models/sideroom/models.json`.
+The triangles above are take 21's, read from the table `public/models/sideroom/models.json`.
 
 Drawn grey:
 
@@ -304,3 +304,12 @@ Shapes with a surface name and masks, no colour of their own: the surfaces and t
 - Deeper folds on the sleeves and trouser legs (`folds.amp01`, `ridge01`, `sagM`); the turned-back fronts, the pockets and the collar prouder (`body.front`).
 - He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
 - 1 files new, 24 the same bytes (MEASURED). 25 files. The full set 51,056 triangles and 2,676,364 bytes, the smaller set 27,853 triangles and 1,698,156 bytes.
+
+## Take 21 (Dec 5, 2026, 7:23 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `9f1b39c9`; the same command as take 1.
+- On the lead's note n3044, for gaps 2 and 3 of the still of take 19 beside S11 (`the webs are a few threads`; `the walls are smooth blocks`).
+- The webs (`things.dressing.webs`, see each `take20Note` and the third's `note`): a second web on the skeleton's right, the side the judged view sees, from his skull and shoulder to the left wall beside and over him; all three of twelve rings of thinner threads. Threads still: the look draws a whole sheet of this surface as a veil.
+- The stone (`stone`, see `take21Note`): wider open joints, faces farther before and behind their neighbours', rounder worn edges, deeper wear over a shorter length, more and deeper knocked corners and broken edges. Every face stays within `units.sideroom.build.proudM` of its box (the room's own test measures it).
+- He leaves his box within `units.sideroom.build.leavesM` (the room's own test measures it from the made file). No thing is added to `world/layout.json`, no solid moves, no way is made narrower.
+- 21 files new, 4 the same bytes (MEASURED). 25 files. The full set 52,541 triangles and 2,871,432 bytes, the smaller set 28,072 triangles and 1,725,524 bytes.

@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 16, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 50 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 28 of `walk_builder`'s takes 1 to 17, which read `stand-in`: a row's word changes on the lead's word only. 7 are drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -285,5 +285,13 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - On the lead's note n3044 of Dec 5, 2026 (the worst place of the room beside its picture), for gap 2 of take 15's line beside S09 (`no roots hang down its walls`).
 - Hanging roots (`things.hangs`, see each `note`): thin roots hang down the right wall, the near part of the left wall and the part beyond the doorway from their tops and lie on the wall's face, each of its own length, thinning to its tip and swaying; none hangs lower than `units.flooded.build.leavesOverEyeM` over the walker's eye, so that no way is made narrower, and none hangs over a head of the right wall. Dressing built into each wall's own file (the lead's note n2930, point 5): no thing is added to the layout and no solid moves. The back wall is not touched. One optional key of the bake's code.
 - 50 files. The full set 89,650 triangles and 4,305,860 bytes, the smaller set 38,200 triangles and 2,265,380 bytes. 3 files new or changed, 47 the same bytes as take 15 (MEASURED). The walls' files stand 0.138 m out of their boxes at most (frames and roots), the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
+- Every row of these takes stays `stand-in` and names its made files.
+
+## Take 17 of `walk_builder` (Dec 5, 2026, 7:23 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `9f1b39c9`; the same command as above, in that branch's tree.
+- On the lead's note n3044 of Dec 5, 2026, for the working look of take 16 from S10's own place beside S10 (`the roots lie in one sheaf across the toppled head's face and hide it`).
+- The roots over the toppled head (`things.heads[2].wraps.runs`, see its `take17Note`): they keep to the head's upper side, and two, not three, come down across the face. Numbers only. By eye in a working look in the modelling program: seen from above little is changed; the face's lower half lies freer.
+- 50 files. The full set 89,650 triangles and 4,305,860 bytes, the smaller set 38,200 triangles and 2,265,380 bytes. 1 files new or changed, 49 the same bytes as take 16 (MEASURED). The walls' files stand 0.138 m out of their boxes at most, the near head of the right wall 0.1894 m, the latter within `units.flooded.build.leavesM`.
 - Every row of these takes stays `stand-in` and names its made files.
 
