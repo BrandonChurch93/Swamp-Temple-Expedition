@@ -274,7 +274,7 @@
    }
   },
   "flight-side-wall-left.rough.glb": {
-   "mossy-kerb-stone": {
+   "causeway-riser-stone": {
     "height": "flight-side-wall-left.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -284,7 +284,7 @@
    }
   },
   "flight-side-wall-right.rough.glb": {
-   "mossy-kerb-stone": {
+   "causeway-riser-stone": {
     "height": "flight-side-wall-right.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -294,7 +294,7 @@
    }
   },
   "flight-step-1.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -304,7 +304,7 @@
    }
   },
   "flight-step-1.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -314,7 +314,7 @@
    }
   },
   "flight-step-1.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-1.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -324,7 +324,7 @@
    }
   },
   "flight-step-10.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-10.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -334,7 +334,7 @@
    }
   },
   "flight-step-2.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -344,7 +344,7 @@
    }
   },
   "flight-step-2.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -354,7 +354,7 @@
    }
   },
   "flight-step-2.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-2.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -364,7 +364,7 @@
    }
   },
   "flight-step-3.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -374,7 +374,7 @@
    }
   },
   "flight-step-3.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -384,7 +384,7 @@
    }
   },
   "flight-step-3.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-3.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -394,7 +394,7 @@
    }
   },
   "flight-step-4.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -404,7 +404,7 @@
    }
   },
   "flight-step-4.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -414,7 +414,7 @@
    }
   },
   "flight-step-4.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-4.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -424,7 +424,7 @@
    }
   },
   "flight-step-5.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -434,7 +434,7 @@
    }
   },
   "flight-step-5.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -444,7 +444,7 @@
    }
   },
   "flight-step-5.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-5.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -454,7 +454,7 @@
    }
   },
   "flight-step-6.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -464,7 +464,7 @@
    }
   },
   "flight-step-6.preview.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.preview.stone-height.png",
     "sizePx": 2048,
     "bytes": {
@@ -474,7 +474,7 @@
    }
   },
   "flight-step-6.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-6.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -484,7 +484,7 @@
    }
   },
   "flight-step-7.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-7.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -494,7 +494,7 @@
    }
   },
   "flight-step-8.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-8.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -504,7 +504,7 @@
    }
   },
   "flight-step-9.rough.glb": {
-   "causeway-paving": {
+   "causeway-riser-stone": {
     "height": "flight-step-9.rough.stone-height.png",
     "sizePx": 1024,
     "bytes": {
@@ -3885,13 +3885,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -3949,7 +3949,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -3960,13 +3960,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -4024,7 +4024,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -4035,13 +4035,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-left.rough.glb",
-     "bytes": 586916,
-     "sha256": "2e8e64995796c0cf4451c3a8eedc5550316036c0627daf887bad4080ff7ef629",
+     "bytes": 586920,
+     "sha256": "6f46c3d5c81763cc1a8dc1ebd532f1248449b09fc7460e89302b521348440cf2",
      "layoutSolid": "Flight side wall, left",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4504,
        "points": 2731
       }
@@ -4099,7 +4099,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-left.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 444354,
       "sha256": "96daf19aef7b82d13ddae47f4b63c660ae8065527d0775ecbbcd4bb8facf9402",
@@ -4114,13 +4114,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4177,7 +4177,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4188,13 +4188,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4251,7 +4251,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4262,13 +4262,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-side-wall-right.rough.glb",
-     "bytes": 595120,
-     "sha256": "c18157cf4a1a80243a77bd1c98cd86e3176dfdf6b850cbaf22c8447588c1e768",
+     "bytes": 595124,
+     "sha256": "3ba4ee73f5ff4f7bc61ca43d924b4172632ac694d79d3a583b77b470546ad62c",
      "layoutSolid": "Flight side wall, right",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "mossy-kerb-stone",
+       "material": "causeway-riser-stone",
        "triangles": 4811,
        "points": 3002
       }
@@ -4325,7 +4325,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-side-wall-right.rough.stone-height.png",
-      "material": "mossy-kerb-stone",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 436601,
       "sha256": "30c50118321885e1b6b3894774d7bf94d30bd7ba9f9905fe8fba525f574a86a1",
@@ -4340,13 +4340,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-1.rough.glb",
-     "bytes": 609212,
-     "sha256": "0455f611eb9b077329964ece1532339789bfcfd963ddc8f267bb5dc8a1b3d8a1",
+     "bytes": 609216,
+     "sha256": "aa041da690bde1d5b58f0fe88a0a14b665633f499c2a370924b23789457eb76f",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 5168,
        "points": 3607
       }
@@ -4408,7 +4408,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 382683,
       "sha256": "68c46a3a6bc0c9caad050b4645114ab3ec3f1466c2c443e46d584e87b325aa7e",
@@ -4419,13 +4419,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-1.preview.glb",
-     "bytes": 1030744,
-     "sha256": "046e7ee7731be4cc74aface34fb7db42e5046d0b6a7d3d7deb5b02cc713f71d4",
+     "bytes": 1030748,
+     "sha256": "47746ba98c3a7698d8e4958461362055bb3e45a3e8b35c32280c862c1c9ffde3",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 12894,
        "points": 8204
       }
@@ -4487,7 +4487,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 557084,
       "sha256": "771aecc0f9db66a10f37b999cb98470c2c6eae18b7a79aa0203ca9635bcd8de3",
@@ -4498,13 +4498,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-1.glb",
-     "bytes": 1872040,
-     "sha256": "1ca28abbf4c444ed578d3f051bfbb796efc8cca80dd6a6e1755192d4c93e9cfa",
+     "bytes": 1872044,
+     "sha256": "9255454422d92cb9485fc0eecc0e03af2b9150cfa1c4a892b898da9ec0ab3491",
      "layoutSolid": "Flight step 1",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 34632,
        "points": 20313
       }
@@ -4566,7 +4566,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-1.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 704503,
       "sha256": "550e016b3f3c50b618b774718f638d7e6780c674d9928be6d5fc1da07487b244",
@@ -4581,13 +4581,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4654,7 +4654,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4665,13 +4665,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4738,7 +4738,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4749,13 +4749,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-10.rough.glb",
-     "bytes": 247108,
-     "sha256": "6b20219a365730cff02bdffea3886ab7de85f102b4bd07a7c35dbbdfd928452e",
+     "bytes": 247112,
+     "sha256": "317bf45bd842135cd5de5a9988a19d58fd4320222b841a79e0717eefd97fefb7",
      "layoutSolid": "Flight step 10",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3534,
        "points": 2048
       }
@@ -4822,7 +4822,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-10.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 142385,
       "sha256": "bbb70488b85138d246b659adb4387db6a2102529fba37389c9730830dabadf1b",
@@ -4837,13 +4837,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-2.rough.glb",
-     "bytes": 390644,
-     "sha256": "2b74f3ce6ef6490f4dfeb81ee2ef5bc30f9a0d35f11d8892a582498eeae0de22",
+     "bytes": 390648,
+     "sha256": "fab9b934d350e836b5469889e72114d76682f26d74b386fb5faf3d84fbec99fe",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4188,
        "points": 2826
       }
@@ -4907,7 +4907,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 231795,
       "sha256": "b5609973c0790ca40c7bbf8d327377c9fd72d41882156c1dea1f9f3f66dc608d",
@@ -4918,13 +4918,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-2.preview.glb",
-     "bytes": 972244,
-     "sha256": "86aaabf3b643ea810b87b412d248681446f2294ee85060dc4e0ed7fd58fe9ecd",
+     "bytes": 972368,
+     "sha256": "e4fac3763f11fed4000025c1c3386a935aadee2f657b0206b406e193fbe98e95",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11594,
        "points": 7101
       }
@@ -4988,7 +4988,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 544572,
       "sha256": "1de5b1971f810a1f567f1f70143806d3dd1532d77b1346935336fbfdb9648a17",
@@ -4999,13 +4999,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-2.glb",
-     "bytes": 1620288,
-     "sha256": "260ae25cc840411f5232203936e0924e708f6192073c65a8f1c3eadf387b1b13",
+     "bytes": 1620292,
+     "sha256": "f6484787fcf3ccb1b7854c848e67b1e9929bd7468708009a3bc9aa2c4ad48a3a",
      "layoutSolid": "Flight step 2",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32819,
        "points": 18660
       }
@@ -5069,7 +5069,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-2.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 555995,
       "sha256": "5dfbf9053da4ab3c94c308ab029b6e1c4bafd4173ffdb5e1f939c133f1df32b6",
@@ -5084,13 +5084,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-3.rough.glb",
-     "bytes": 304712,
-     "sha256": "8e0b1dea50411d99361a9279574790bc0b3db24e56dad083b897c0ad08ed1b16",
+     "bytes": 304720,
+     "sha256": "aa685594dac303db909b81d431290daf03dc541182ad31e3990c2b1b45ff12c2",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4228,
        "points": 2806
       }
@@ -5156,7 +5156,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 145129,
       "sha256": "dbd75c0d3f0ce884a169b14d4f8059a1419cc6aa2e9c0855f7fcfe7ee3b2c74b",
@@ -5167,13 +5167,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-3.preview.glb",
-     "bytes": 931828,
-     "sha256": "e7b58c49778c288e092c4b80a03d799dfdeedf8def443f3a3f073c685a64d01a",
+     "bytes": 931832,
+     "sha256": "53a439bf03d2c654bc137bf08173563a50b3a51b43056f87b6f8652c2857a4b5",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11450,
        "points": 6919
       }
@@ -5239,7 +5239,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 523706,
       "sha256": "8b919026e2407d1c52995fc8fb9fdd01644d22f8fce0d8352b0fa0b32c04a560",
@@ -5250,13 +5250,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-3.glb",
-     "bytes": 1552440,
-     "sha256": "c407583314adb57cca1b2d4cb4d06c46bc71562dc260efd0310cd2a156db76b7",
+     "bytes": 1552448,
+     "sha256": "7cbae05f3433b0f58e9e71a31937c04477b960925cc9193208c515928e9d88bc",
      "layoutSolid": "Flight step 3",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32722,
        "points": 18540
       }
@@ -5322,7 +5322,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-3.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 510266,
       "sha256": "93b7514a4547d5c61d521577e67f229912ee5fbd07338f1e9528108c67e4501e",
@@ -5337,13 +5337,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-4.rough.glb",
-     "bytes": 343224,
-     "sha256": "24a36a874f8677857c0aebaf972770a72b75522e8c36394d27773e4294fefdfa",
+     "bytes": 343232,
+     "sha256": "0e086e47faa05959beaffa9789a4ffce5f8a274a876cf5e2d7c4b155411d8af3",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4178,
        "points": 2778
       }
@@ -5405,7 +5405,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 191645,
       "sha256": "09e743983841be58b1267228055352c04c7fc04966c7f14aecf26aa1abdb3baa",
@@ -5416,13 +5416,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-4.preview.glb",
-     "bytes": 972196,
-     "sha256": "d09a122de3ecf5894a477253b0300cd7c5344d83285ff0799f1fe01be09835d3",
+     "bytes": 972200,
+     "sha256": "b6f321800a31d66917a96337b12d5cad094533787e4c7ecc8115b606070fb604",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11444,
        "points": 6994
       }
@@ -5484,7 +5484,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 563603,
       "sha256": "5155a4cab722380ba048c62c6923a27c63ac5749ee5cef47a619e1dbcfdfba2d",
@@ -5495,13 +5495,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-4.glb",
-     "bytes": 1612940,
-     "sha256": "d075e7eae9289e1a9a33b3f43640dcf16fd5257a823023b5cd91d22344ee6f61",
+     "bytes": 1612944,
+     "sha256": "c6365a2207aa3b668bcbe0e6982982bddeac290bb61f9fab7b3c3f91d110f7f0",
      "layoutSolid": "Flight step 4",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32542,
        "points": 18586
       }
@@ -5563,7 +5563,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-4.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 565575,
       "sha256": "c0a83f62717f98d8f616e188a7ba3f15821c0c72fbd006e441dc44d99e1bafc6",
@@ -5578,13 +5578,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-5.rough.glb",
-     "bytes": 577364,
-     "sha256": "4c2ea6690c337e0f40c2f69b16d860065158899ff7802d78977355edc9824267",
+     "bytes": 577368,
+     "sha256": "6830821a6d6347405318337db222da89067125bf0d4cbb544557464f876a781e",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4237,
        "points": 2818
       }
@@ -5644,7 +5644,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 383918,
       "sha256": "d63ae93e4fcaa3a347d2e8740b95b878b5ab986637091c0d576cc0848120b8f0",
@@ -5655,13 +5655,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-5.preview.glb",
-     "bytes": 1278448,
-     "sha256": "42eb61e91c5051881c6a394920b2a624eb03362d1ee89a458f572df1a168498b",
+     "bytes": 1278456,
+     "sha256": "012ed5454e61945b95a60fe4bc1dbba3ee6217c75a295fc25fd1f367408736a6",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11506,
        "points": 7050
       }
@@ -5721,7 +5721,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 826025,
       "sha256": "092a99dd0686b923b7ee883505f0af0ef6a7a10adcd6d36fe078bf8cb6628211",
@@ -5732,13 +5732,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-5.glb",
-     "bytes": 1542808,
-     "sha256": "736c1b61e23470e86354358d446f5cbc0864af2d05e8a91d90972a87d6a4aa34",
+     "bytes": 1542812,
+     "sha256": "fe88d2177824158c5874f5c3577e5b815bf0a9784d215c43b4a4d898cfeefdc7",
      "layoutSolid": "Flight step 5",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32577,
        "points": 18506
       }
@@ -5798,7 +5798,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-5.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 516816,
       "sha256": "4b97f1263e35c3408d299a392e4843958fd84a1321c0e61f04aa3a36a73cc971",
@@ -5813,13 +5813,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-6.rough.glb",
-     "bytes": 415848,
-     "sha256": "598aca014dbaed553ec39669b58fe025ba349205a8edf11f4d36e72b5ea27541",
+     "bytes": 415852,
+     "sha256": "326d8c23f2f4d79e88ab519511e441e6b469dd5c20c8fd63fc3c6d58b15d6adc",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4467,
        "points": 2960
       }
@@ -5883,7 +5883,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 245734,
       "sha256": "8ad4822d59e378bb9f4dbd62d13c177dd7f10f8a178b6e434dbc967bcf870d37",
@@ -5894,13 +5894,13 @@
     "preview": {
      "tier": "preview",
      "file": "public/models/causeway/flight-step-6.preview.glb",
-     "bytes": 907200,
-     "sha256": "b98638e6a016c87b5e0a9b027e23035b553060680159f9311eb032d0ec17f0c8",
+     "bytes": 907204,
+     "sha256": "2657dadd876ef9253c8b9a9d5080383c7e60a5819522cb5d950de06661b8c97f",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 11748,
        "points": 7108
       }
@@ -5964,7 +5964,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.preview.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 522723,
       "sha256": "20ac6ec3283ca0a9aa4b4275692d9fb223eb1f8d0fdea65836f61172b2c337c8",
@@ -5975,13 +5975,13 @@
     "film": {
      "tier": "film",
      "file": "public/models/causeway/flight-step-6.glb",
-     "bytes": 1538900,
-     "sha256": "0d1343e7ee2aab92f1e03b81c2bcea0ed9847c9b082ac9d07b5c442f85e59b60",
+     "bytes": 1538908,
+     "sha256": "b9874c940a9583d0537236ca622291d4a78d627f8eff0d7e457b05d662e66197",
      "layoutSolid": "Flight step 6",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 32962,
        "points": 18557
       }
@@ -6045,7 +6045,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-6.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 2048,
       "bytes": 527888,
       "sha256": "26d7f1b1f496e8ab2be73166974a5b62b20567b1a6abd7c9bae4cb08eeedfe04",
@@ -6060,13 +6060,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6132,7 +6132,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6143,13 +6143,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6215,7 +6215,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6226,13 +6226,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-7.rough.glb",
-     "bytes": 314816,
-     "sha256": "5aafdd3444cd0f96d2dc9fb56d92666badbf3e346a50c70820d1d4bea42dc9c2",
+     "bytes": 314820,
+     "sha256": "35ac26a95f02c28b49bdfa3aa481058959cbd72f6a15cca9e5bf74e5fa5c71b1",
      "layoutSolid": "Flight step 7",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4067,
        "points": 2538
       }
@@ -6298,7 +6298,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-7.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 169311,
       "sha256": "bbbc76269d5570fc1a9b940f2d8fd1797cd5e3554dc8727a10142e35954435c8",
@@ -6313,13 +6313,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6379,7 +6379,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6390,13 +6390,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6456,7 +6456,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6467,13 +6467,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-8.rough.glb",
-     "bytes": 482676,
-     "sha256": "e3f1d40edc825c849cfb59b1138f5d8493930014fb90d442f02e9d7d6c7c2143",
+     "bytes": 482680,
+     "sha256": "43110ee53ad6255d927f33b7efcc18dba74b2717c4c40a5a175bea7d0dce5b80",
      "layoutSolid": "Flight step 8",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 4060,
        "points": 2569
       }
@@ -6533,7 +6533,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-8.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 307564,
       "sha256": "b46d6dd709e43101f06cd6718f60b1cadf08d4145b8ef186f347adf3b5b50fc9",
@@ -6548,13 +6548,13 @@
     "rough": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6617,7 +6617,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",
@@ -6628,13 +6628,13 @@
     "preview": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6697,7 +6697,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",
@@ -6708,13 +6708,13 @@
     "film": {
      "tier": "rough",
      "file": "public/models/causeway/flight-step-9.rough.glb",
-     "bytes": 289644,
-     "sha256": "3a836f77904828be185310eadcecc1dd4935a8ab5a1529aa7047ccae5d302010",
+     "bytes": 289652,
+     "sha256": "b9b67c6f48eef070257f30fe97fb23a1e0714480b82a106a44a22f15c82409c8",
      "layoutSolid": "Flight step 9",
      "sheetKey": "T-G",
      "meshes": [
       {
-       "material": "causeway-paving",
+       "material": "causeway-riser-stone",
        "triangles": 3898,
        "points": 2416
       }
@@ -6777,7 +6777,7 @@
      },
      "heightSheet": {
       "file": "public/models/causeway/flight-step-9.rough.stone-height.png",
-      "material": "causeway-paving",
+      "material": "causeway-riser-stone",
       "sizePx": 1024,
       "bytes": 155529,
       "sha256": "f7526be924daf44488503e97292aa3e1dfbc2e61e899c9a36cbb12d6e9d5f477",

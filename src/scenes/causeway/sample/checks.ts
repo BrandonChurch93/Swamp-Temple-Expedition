@@ -1487,6 +1487,33 @@ export function stoneOwnFaults(numbers: Record<string, { v?: unknown }>, kinds: 
 }
 
 /**
+ * Which row of the look a stone floor or wall wears, as the bake's data file has it (head.json, `stoneRowEach`
+ * and `stoneAgainstM`; variants.py, stone_row, reads the same): the key under the data file's `materials` that
+ * the thing's kind has. A thing that is no floor takes the row of the first floor, in the layout's order, whose
+ * box lies within `againstM` of its own (the largest of the three gaps along the axes, unturned), where that
+ * floor's row is another than the first floor kind's: the flight's side walls wear the steps' row.
+ */
+export function stoneRowKey(thing: LayoutSolid, things: readonly LayoutSolid[], floors: readonly string[], kinds: readonly string[], each: readonly string[], againstM: number): string {
+  const gap = (a: LayoutSolid, b: LayoutSolid): number => Math.max(...[0, 1, 2].map((i) => Math.abs(a.centre[i] - b.centre[i]) - ((a.size?.[i] ?? 0) + (b.size?.[i] ?? 0)) / 2));
+  if (!floors.includes(thing.kind)) {
+    for (const other of things) {
+      const row = each[kinds.indexOf(other.kind)];
+      if (floors.includes(other.kind) && row !== each[0] && gap(thing, other) <= againstM) return row;
+    }
+  }
+  return each[kinds.indexOf(thing.kind)];
+}
+
+/**
+ * What is wrong with the list of rows by kind (head.json, `stoneRowEach`): one entry for each kind the config
+ * counts, in the config's order, each a key of the data file's `materials` that names a row.
+ */
+export function stoneRowFaults(each: unknown, kinds: readonly string[], materials: Record<string, unknown>): string[] {
+  if (!Array.isArray(each) || each.length !== kinds.length) return [`stoneRowEach holds ${Array.isArray(each) ? each.length : 'no'} entries; the config counts ${kinds.length} kinds of floors and solids.`];
+  return each.flatMap((key: unknown, i: number) => (typeof key === 'string' && typeof materials[key] === 'string' ? [] : [`stoneRowEach: the entry of the kind "${kinds[i]}" names no row of the data file's materials.`]));
+}
+
+/**
  * The stone floors and walls of an area (the lead's notes n2550 and n2570, Dec 4, 2026: the steps, the paved way
  * and the wings out of their grey boxes): its things of a kind the config counts among the unit's floors or
  * solids, that are not of the sample head's kind, bear no head, and are not named by the config as no floor.

@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, sources } from '../../../../tests/scenes/checks.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
-import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stoneOwnFaults, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
+import { FLOAT, USHORT, modelFaults, pointCountFaults, readGlb, writeGlb, sheetFaults, standingFaults, stoneFaceFaults, stoneFaces, stoneFaults, stoneOwnFaults, stoneRowFaults, stoneRowKey, stonesDue, walkedGround, type HeadData, type ModelLimits, type PlinthRecord } from './checks.ts';
 import { builtHeads, filesFaults, fullTier, headTable, sampleHeadKeys, sampleHeadSolid, stone, stoneKeys, stoneRecord, stoneSolids, tierNames } from './head.ts';
 
 const BAKE = join(ROOT, 'pipeline', 'blender', UNIT, 'sample');
@@ -20,15 +20,16 @@ const keys = sampleHeadKeys(sources);
 const kinds = stoneKeys(sources);
 const TIERS = tierNames(sources);
 const FULL = fullTier(sources);
-const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: { stone: string; roots: string; plant: string; paving: string; kerb: string }; heightSheet: { ending: string } };
+const data = JSON.parse(readFileSync(join(BAKE, 'head.json'), 'utf8')) as HeadData & { materials: Record<string, string> & { stone: string; roots: string; plant: string }; heightSheet: { ending: string } };
 const numberOf = <T = number>(name: string): T => data.numbers[name].v as T;
 const heightOf = (name: string): number => (data.measured[name] as { v: number }).v;
 const area = areaOf(sources, UNIT);
 const stones = (headTable.stones ?? {}) as unknown as Record<string, { tiers: Record<string, PlinthRecord> }>;
 const names = Object.keys(stones);
 const due = stonesDue(area.solids, keys.solid, kinds.kinds, kinds.noFloor);
-/** The stone a thing wears: a floor the paving's, a wall the kerb's (the data file's materials). */
-const stoneOf = (name: string): string => (kinds.floors.includes(solidOf(area, name).kind) ? data.materials.paving : data.materials.kerb);
+/** The stone a thing wears: the row the data file names for its kind; a wall that lies against the steps wears theirs (stoneRowEach, stoneAgainstM). */
+const rowOf = (name: string, each = numberOf<string[]>('stoneRowEach'), againstM = numberOf('stoneAgainstM')): string => data.materials[stoneRowKey(solidOf(area, name), due, kinds.floors, kinds.kinds, each, againstM)];
+const stoneOf = (name: string): string => rowOf(name);
 const NOT_YET = /has no built form in the table/;
 const faultsOfTable = (table = stones): string[] => stoneFaults(table, area.solids, keys, TIERS, FULL, kinds.kinds, kinds.noFloor);
 const fresh = (): typeof stones => JSON.parse(JSON.stringify(stones)) as typeof stones;
@@ -109,7 +110,7 @@ describe('the stone floors and walls of the causeway: the table', () => {
 });
 
 describe('the stone floors and walls of the causeway: their files', () => {
-  it('has each file as its record has it, in the agreed form, the stone alone, inside the layout\'s box, its stone under the count of points; the stone of the paving on a floor and the stone of the kerb on a wall; told from a copy of another length, from a box of half the size, from a thing that should have roots, from a thing that should wear the stone of the heads and from a copy with its skin turned inside out', () => {
+  it('has each file as its record has it, in the agreed form, the stone alone, inside the layout\'s box, its stone under the count of points; the stone of the row the data file names for it; told from a copy of another length, from a box of half the size, from a thing that should have roots, from a thing that should wear the stone of the heads and from a copy with its skin turned inside out', () => {
     expect(made.length).toBeGreaterThanOrEqual(names.length);
     for (const { name, record } of made) {
       const bytes = bytesOf(record.file);
@@ -239,6 +240,22 @@ describe('the stone floors and walls of the causeway: their places', () => {
     expect(has(stoneOwnFaults(withOwn(own.slice(1)), kinds.kinds), /entries; the config counts/)).toBe(true);
     expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, 'no such number': 1 } : entry))), kinds.kinds), /the data file has no such number/)).toBe(true);
     expect(has(stoneOwnFaults(withOwn(own.map((entry, i) => (i === at ? { ...entry, [listed]: 1 } : entry))), kinds.kinds), /not of the common number's make/)).toBe(true);
+  });
+
+  it('wears on each thing the row the data file names for its kind, and on a wall that lies against a floor of another row the row of that floor; told from a list one entry short, an entry that names no row, a list that gives the floors one row, and a reach that takes no wall in', () => {
+    const each = numberOf<string[]>('stoneRowEach');
+    expect(stoneRowFaults(each, kinds.kinds, data.materials)).toEqual([]);
+    expect(has(stoneRowFaults(each.slice(1), kinds.kinds, data.materials), /entries; the config counts/)).toBe(true);
+    expect(has(stoneRowFaults(each.map((key, i) => (i === 0 ? 'no such row' : key)), kinds.kinds, data.materials), /names no row/)).toBe(true);
+    const worn = (name: string): string[] => [...new Set(TIERS.map((t) => stones[name].tiers[t]).flatMap((r) => r.meshes.map((m) => m.material)))];
+    for (const name of names) expect(worn(name), name).toEqual([rowOf(name)]);
+    const walls = names.filter((name) => !kinds.floors.includes(solidOf(area, name).kind));
+    const taken = walls.filter((name) => rowOf(name) !== rowOf(name, each, -1));
+    expect(taken.length).toBeGreaterThan(0);
+    expect(taken.length).toBeLessThan(walls.length);
+    const oneRow = each.map((key, i) => (i < kinds.floors.length ? each[0] : key));
+    expect(names.filter((name) => rowOf(name, oneRow) !== rowOf(name)).length).toBeGreaterThan(taken.length);
+    for (const name of taken) expect(worn(name), name).not.toEqual([rowOf(name, each, -1)]);
   });
 
   it('hands in every stone floor and wall once, no two things at one place', () => {

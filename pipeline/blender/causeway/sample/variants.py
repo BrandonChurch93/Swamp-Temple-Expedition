@@ -13,7 +13,8 @@ It prints, for each head, the file it wrote and the head's name in the layout, a
 file too, marked `plinth` (the bake makes courses of cut stone inside its box, by --plinth), and `plinth`
 after the third tab. A stone floor or wall of the area (a step, the paved way, a kerb, a side wall, a wing of
 the platform) gets a data file too, marked `stone` (the bake makes slabs and courses inside its box, by
---stone; a floor wears the data file's materials.paving, a wall its materials.kerb), and `stone` after the third tab.
+--stone; it wears the row the data file's stoneRowEach names for its kind, a wall that lies against the steps
+theirs), and `stone` after the third tab.
 Imports nothing of Blender."""
 import math
 import copy
@@ -83,6 +84,24 @@ def stones(config, layout, unit):
     kinds = build["kinds"]["floors"] + build["kinds"]["solids"]
     bears = [s["name"] for s in bearing(config, layout, unit)]
     return [s for s in area["solids"] if "size" in s and s["kind"] in kinds and s["kind"] != kind and s["name"] not in bears and s["name"] not in build.get("noFloor", [])]
+
+
+def box_gap(a, b):
+    """How far apart two boxes of the layout stand, unturned: the largest of the three gaps along the axes (under 0
+    where the boxes overlap)."""
+    return max(abs(a["centre"][i] - b["centre"][i]) - (a["size"][i] + b["size"][i]) / 2 for i in range(3))
+
+
+def stone_row(numbers, floors, kinds, thing, things):
+    """The key under the data's `materials` of the row a stone floor or wall wears: its kind's entry of stoneRowEach.
+    A thing that is no floor takes the row of the first floor, in the layout's order, whose box lies within
+    stoneAgainstM of its own, where that floor's row is another than the first floor kind's."""
+    each = numbers["stoneRowEach"]["v"]
+    if thing["kind"] not in floors:
+        for other in things:
+            if other["kind"] in floors and each[kinds.index(other["kind"])] != each[0] and box_gap(thing, other) <= numbers["stoneAgainstM"]["v"]:
+                return each[kinds.index(other["kind"])]
+    return each[kinds.index(thing["kind"])]
 
 
 def variant(data, seed, name, place=None):
@@ -234,8 +253,8 @@ def main():
         for of in (d, said):
             of.pop("lean", None)  # a floor or a wall stands in its box: nothing leans
         d["stone"] = said["stone"] = True
-        floors = config["units"][unit]["build"]["kinds"]["floors"]  # a floor wears the paving's stone, a wall the kerb's
-        d["materials"] = dict(d["materials"], stone=d["materials"]["paving" if s["kind"] in floors else "kerb"])
+        floors = config["units"][unit]["build"]["kinds"]["floors"]  # each kind wears the row the data names for it; a wall against the steps wears theirs
+        d["materials"] = dict(d["materials"], stone=d["materials"][stone_row(d["numbers"], floors, floors + config["units"][unit]["build"]["kinds"]["solids"], s, stones(config, layout, unit))])
         if "stoneOwnEach" in d["numbers"]:  # a kind of stone thing has numbers of its own in the place of the common ones, each by its name: by the place of its kind among the config's kinds, the floors first, then the solids
             kinds = floors + config["units"][unit]["build"]["kinds"]["solids"]
             own = d["numbers"]["stoneOwnEach"]["v"][kinds.index(s["kind"])]
