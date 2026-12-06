@@ -1,23 +1,23 @@
 # report.md of scenes_near_builder
 
-Written Dec 5, 2026, 10:12 PM MT (clock read 22:11:05), whole, ahead of the limit of 10:55 PM MT; added to at 10:36 PM MT (`8755220f` green and offered; take 10 ran) and at 10:50 PM MT for the limit of 10:55 PM MT (take 10 laid as `dae46040`, its four running; `p3.jpg` new; slip 63). The report before it: 8:51 PM MT, added to at 8:57 and 9:32 PM MT. The next whole report: 12:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
+Written Dec 5, 2026, 10:12 PM MT (clock read 22:11:05), whole, ahead of the limit of 10:55 PM MT; added to at 10:36 PM MT (`8755220f` green and offered; take 10 ran) at 10:50 PM MT for the limit of 10:55 PM MT (take 10 laid as `dae46040`; `p3.jpg` new; slip 63) and at 11:27 PM MT (`dae46040` green and offered; take 11 running). The report before it: 8:51 PM MT, added to at 8:57 and 9:32 PM MT. The next whole report: 12:55 AM MT. Asked by the lead's notes n3045 and n3046. This branch is never merged.
 
 ## Heads
 
-- `agent/scenes-near-logrun`: `dae4604021807e7502443340e544e7f0a9711689` (pushed 10:49 PM MT): `8755220f` and on it the log run's stone, take 10. Its four started 10:49:51 PM MT and has not ended: NOT yet green, not offered. Under it `8755220f7828f7e352e928709ed0f059e052c08b` (pushed 10:00 PM MT): `da652fd6`, then the log run's stone, take 8 (`41b83158`: fungi, rootlets, flatter blocks), then the tools' green batch 53 (`db5ce3ac`, merged unedited, `b7982392`), then the stone's take 9 (`dbb5b596`: the two walls wear the look's row `log-run-wall-stone`), then main `df66cb62` (the kit's files alone).
-- `agent/scenes-near-bake`: `a6c8b3d8221b2f84d6e64b0a0df74ede323c0603` (pushed 10:40 PM MT). The one place for files that import `bpy`.
+- `agent/scenes-near-logrun`: `dae4604021807e7502443340e544e7f0a9711689` (pushed 10:49 PM MT): `8755220f` and on it the log run's stone, take 10. GREEN by its four (ended 11:26:07 PM MT) and offered. Under it `8755220f7828f7e352e928709ed0f059e052c08b` (pushed 10:00 PM MT): `da652fd6`, then the log run's stone, take 8 (`41b83158`: fungi, rootlets, flatter blocks), then the tools' green batch 53 (`db5ce3ac`, merged unedited, `b7982392`), then the stone's take 9 (`dbb5b596`: the two walls wear the look's row `log-run-wall-stone`), then main `df66cb62` (the kit's files alone).
+- `agent/scenes-near-bake`: `803ea28142b43ac81260c6648814d229538e2337` (pushed 11:09 PM MT). The one place for files that import `bpy`.
 - `agent/scenes-near`: `ececbd23` (nothing is laid on it).
 - Two jobs at once at most (n3046): the tests of every four run with two workers.
 
 ## Green or red, and by which lines
 
-- `dae46040`: NOT yet green: its four runs alone since 10:49:51 PM MT. Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` 0 (MEASURED).
+- `dae46040`: GREEN. The four alone on it, 10:49:51 to 11:26:07 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (take hash `03a35478...dd81`, the tools' own) (MEASURED). It holds `8755220f`, the tools' batch 53 and main `df66cb62`. Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` 0 (MEASURED).
 - `8755220f`: GREEN. The four alone on it, 10:00:27 to 10:34:39 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,497 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). It holds the tools' batch 53 (`db5ce3ac`) and main `df66cb62`. Run before its commit: `npm run parts` 0; the log run's tests with `tests/scenes`, 19 files, 88 of 88; `npx tsc --noEmit -p .` 0 (MEASURED).
 - `da652fd6`: GREEN. The four alone on it, 8:57:01 to 9:32:05 PM MT, each exit 0: `npm run build` 0; `npm test` 0 (233 files of 233, 2,495 tests passed, 1 expected fail, 2 skipped); `npx tsc --noEmit -p .` 0; `npm run determinism` 0 (MEASURED). The tools' batch 54 holds it (STATED by the tools' report of 9:40 PM MT).
 - `c9820948`: GREEN by its four, 8:21:35 to 8:53:33 PM MT (228 files, 2,411 passed; MEASURED). `6c60a46c`: green by n3043 e, as the report before this one has it.
 - NOT green: `1369cc91` (its four VOID), `47c9e8ba`, `6edd825c`.
 
-FOR THE BATCH: 8755220f7828f7e352e928709ed0f059e052c08b (`agent/scenes-near-logrun`; green by its four, 10:34 PM MT; it holds `da652fd6`, which batch 54 has, the tools' batch 53 merged unedited, the log run's stone takes 8 and 9, and main `df66cb62`)
+FOR THE BATCH: dae4604021807e7502443340e544e7f0a9711689 (`agent/scenes-near-logrun`; green by its four, 11:26 PM MT; it holds `8755220f`, offered before it, and so `da652fd6`, which batch 54 has, the tools' batch 53 merged unedited, the log run's stone takes 8, 9 and 10, and main `df66cb62`)
 
 ## Done since the last report (8:51 PM MT)
 
@@ -44,9 +44,9 @@ FOR THE BATCH: 8755220f7828f7e352e928709ed0f059e052c08b (`agent/scenes-near-logr
 ## Next
 
 1. Done 10:34 PM MT: the four on `8755220f`, green; the `FOR THE BATCH:` line names it.
-2. Done 10:49 PM MT: take 10 baked twice, laid, pushed. Now: its four; when green, the `FOR THE BATCH:` line names `dae46040`.
-2a. The climbing roots again: spread them, let them cross over each other, vary their thickness more, so that they do not read as one strip.
-3. The fungi: larger, darker on top, scattered and lower where no log comes (the far half of the corridor).
+2. Done 11:26 PM MT: take 10 baked twice, laid, pushed, green by its four; the `FOR THE BATCH:` line names `dae46040`.
+3. Take 11, written beside the four (`683a6051`, `803ea281` on the bake branch), running since 11:26 PM MT, NOT laid: the climbing roots thinner (0.018 to 0.052 m; take 10's four were 0.23 m of root in a gap of 0.3 m, a strip), and four low bracket fungi a wall, 0.3 to 1.6 m over the floor, only where no log passes at any height, no further out of the wall than half the walker's body is wide less 0.05 m. Laid only if the frame is nearer the picture.
+3a. Then the carved rings: deeper and finer (the look builder's data of 11:07 PM MT: its walls on `agent/look` `a7652d9c` are dark and coursed; what the picture still has more, by its eye: deeper rings, rough dark block faces, litter on a wet floor; my fungi read pale tan in the shaft's light whatever the row's colour).
 4. The boardwalk's boards.
 
 ## Asks, each with my recommendation (n3045, point 2: I go by them and say so here)
