@@ -1,4 +1,4 @@
-Boardwalk, the broken timbers at the deck's end: take 107. WRITTEN, NOT RUN (3:19 AM MT, Dec 6, 2026, by the clock).
+Boardwalk, the broken timbers at the deck's end: take 107. Written 3:19 AM MT, Dec 6, 2026; run 3:48 AM MT (below).
 
 Seen before the take (the frame of `boardwalk.look` on `b641f58a` beside LOOK, unmarked, film tier): at the deck's end LOOK has three broken
 boards on end; two of them lean about a hand's width per forearm of height, toward the right of the picture, and the top of the widest is
@@ -12,5 +12,13 @@ What the take changes (drawn things only; no solid of the layout moves and none 
 - the two snapped posts in the water (`snapped_post`): each its own lean about the middle of the layout's solid.
 The numbers are in `shapes.json`, `deck.atBreak`; without that object the three are made as before.
 
-UNKNOWN until it has run: which files of the bake differ (the units' decks should differ only where a post rises or a broken timber stands);
-whether the leaning plank reads beside LOOK; the look in the frame.
+RUN at 3:48 AM MT, Dec 6, 2026, after the four on `b641f58a` (MEASURED): bake 0. Against take 106 three files differ and no other:
+`loose-plank-standing-on-end-at-the-break.glb` (348 triangles, 19,224 bytes; leans 12.85 degrees, its top 0.176 m aside in x and -0.048 m in z),
+`snapped-posts-at-the-break.glb` (1,268 triangles, 124,428 bytes; 12.16 and 9.76 degrees), `boardwalk-bend-1.glb` (10,024 triangles, 559,764 bytes:
+the unit's one post that stands more than 0.2 m over a deck, at x 2.02, z 53.881, rise 0.217 m, leans 6.01 degrees). Laid, those three, in my
+worktree at 3:49 AM MT.
+
+SEEN at 3:54 AM MT, the frame of `boardwalk.look` beside LOOK, unmarked, film tier: the plank on end right of the deck's end leans to the right
+as LOOK's widest does, and its top is aslant. Nearer LOOK. Still differs: the two boards on end at the left stand plumb (they are of
+`torn-planks-at-the-break.glb`: take 108); ours are near black against the light where LOOK's catch it warm (the light is the look builder's).
+The snapped posts hardly show in this view: their tops are under the deck's height.

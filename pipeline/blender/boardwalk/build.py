@@ -227,9 +227,9 @@ def plank(sh, c, ax, az, length, width, thick, rng, ragged=0.012, sag=0.0, tilt=
         # A broken end: the board is snapped off there, each fibre at its own length.
         if u == 0 and jag[0]: x += jag[0] * (0.25 + 1.5 * abs(nz(k + 21, v * 3.3, 0)))
         if u == 1 and jag[1]: x -= jag[1] * (0.25 + 1.5 * abs(nz(k + 27, v * 3.3, 0)))
-        # slant (take 107): an end snapped off aslant: shorter across the board, by this much at its far edge.
-        if u == 0 and slant[0]: x += slant[0] * v
-        if u == 1 and slant[1]: x -= slant[1] * v
+        # slant (take 107): an end snapped off aslant: shorter across the board, by this much at its far edge (take 108: below 0, at its near edge).
+        if u == 0 and slant[0]: x += slant[0] * v if slant[0] > 0 else -slant[0] * (1 - v)
+        if u == 1 and slant[1]: x -= slant[1] * v if slant[1] > 0 else -slant[1] * (1 - v)
         y = -sag * (1 - (2 * u - 1) ** 2) + tilt[0] * x + tilt[1] * z
         if w == 1: y += 0.003 * (2 * v - 1) ** 2 + 0.0025 * nz(k + x * 2.5, z * 70, 0) + 0.004 * nz(k + x * 0.8, z * 6, 3)
         else: y -= thick * (1 + 0.15 * nz(k + x, z * 5, 7))
@@ -1222,10 +1222,17 @@ def reeds(part, trees, door):
 def torn_planks(part, door, rng):
     """At the break: boards that stand on end beside it, and boards that float (the outline asks for both; world/layout.json, the note of the loose plank)."""
     Tp = SH['tornPlanks']; sh = planks(part); D = SH['deck']; d = Vector(door)
-    for x, z in Tp['standing']:
+    # Take 108 (tornPlanks.standingLean, standingSlantM): each board on end has its own lean, about the deck's height, and its top snapped off aslant (LOOK:
+    # of the two at the left of the deck's end one stands near plumb and one leans far to the right). The draws stay, so that nothing after them changes.
+    Ln = Tp.get('standingLean'); Sl = Tp.get('standingSlantM')
+    for j, (x, z) in enumerate(Tp['standing']):
         lean = Vector((rng.uniform(-0.12, 0.12), 1, rng.uniform(-0.1, 0.1))).normalized(); across = Vector((1, 0, 0)); thick = lean.cross(across).normalized()
         hgt = rng.uniform(*Tp['standM']); foot = Vector((d.x + x, DECK_Y - 0.5, d.z + z))
-        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick)
+        if Ln:
+            lean = Vector((Ln[j][0], 1, Ln[j][1])).normalized(); across = (Vector((1, 0, 0)) - lean * lean.x).normalized(); thick = lean.cross(across).normalized()
+            foot = foot - Vector((Ln[j][0], 0, Ln[j][1])) * 0.5
+            print('TORN STANDING', j, {'leanDeg': round(math.degrees(math.atan(math.hypot(Ln[j][0], Ln[j][1]))), 2), 'overDeckM': round(hgt * lean.y - 0.5, 3)})
+        plank(sh, foot + lean * (hgt / 2) + thick * 0.02, lean, across, hgt + 0.5, rng.uniform(*D['plankWidthM']), D['plankThickM'] * 1.4, rng, ragged=0.035, ends=(0, -0.03), up=thick, slant=(0, Sl[j] if Sl else 0))
     for x, z, ln in Tp['floating']:
         yaw = rng.uniform(0, math.pi); ax = Vector((math.cos(yaw), 0, math.sin(yaw))); az = Vector((-ax.z, 0, ax.x))
         if in_the_way(d.x + x, d.z + z, 0.9): continue
@@ -1376,7 +1383,7 @@ def dock_post(s, part, rng, about=None):
     across = (across - along * across.dot(along)).normalized(); thick = along.cross(across).normalized()
     # It leans about the deck's height, so that it stands where the layout has it there.
     mid = Vector((c.x, (y0 + y1) / 2, c.z)) + way * (lean * ((y0 + y1) / 2 - (DECK_Y if about is None else about)))
-    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=3)
+    plank(sh, mid + thick * (d * g * thin / 2), along, across, (y1 - y0) / along.y, w * g, d * g * thin, rng, ragged=P['raggedM'], up=thick, jag=(0, rng.uniform(*P['topTornM'])), whole=True, moss=P.get('moss', 0.0), nu=P['cuts'], nv=P.get('across', 3), slant=(0, rng_for(s['name'] + ':slant').uniform(*P['topSlantM']) if P.get('topSlantM') else 0))
     if P.get('faces'):
         # The post's four drawn faces, for what hangs on one (the lead's note n2610, Dec 4, 2026, 6:51 PM MT, point 5: the lantern's hook): the middle of each face
         # at the height of the solid's top, the way the face looks (out of the wood), and the way the post runs up, so that a place lower on a face is found along it.

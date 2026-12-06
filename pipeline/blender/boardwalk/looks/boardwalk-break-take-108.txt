@@ -1,0 +1,17 @@
+Boardwalk and crossing, broken timbers: take 108. WRITTEN, NOT RUN (3:55 AM MT, Dec 6, 2026, by the clock).
+
+Seen before the take, each beside its approved picture, unmarked, film tier:
+- `boardwalk.look` with take 107 beside LOOK: the two boards on end at the left of the deck's end stand plumb; LOOK's stand one near plumb, one
+  leaning far to the right.
+- `crossing.test` on the tools' batch 58 beside the crossing's picture: the picture's old posts end split and ragged; ours are straight with
+  flat, whole tops.
+
+What the take changes (drawn things only; no solid of the layout moves and none is added):
+- `torn_planks`: the two boards on end read their lean (`tornPlanks.standingLean`, about the deck's height) and the slant of their tops
+  (`tornPlanks.standingSlantM`); their draws stay, so that the floating and the sunken boards do not change;
+- `dock_post`: a post may name the columns across its top (`across`) and a slant of its top (`topSlantM`, from a stream of its own); the
+  crossing's five old posts: topTornM 0.14 to 0.3 (before 0.05 to 0.12), raggedM 0.02 (before 0.014), across 6 (before 3), topSlantM -0.12 to 0.12;
+- `plank`: a slant below 0 shortens the near edge.
+
+UNKNOWN until it has run: which files differ (expected: `torn-planks-at-the-break.glb` and the five `crossing-old-post-*.glb`, with the crossing's
+table); whether a top now stands over its solid's top by more than a test allows; the look in the frames.
