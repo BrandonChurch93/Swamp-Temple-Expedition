@@ -1110,7 +1110,7 @@ function aheadSee(was: WorldState, state: WorldState): void {
  * camera looks at until his eyes are by the camera's place along that line, then the point of the line as far
  * before him as that lay before the camera.
  */
-const aheadWalkRows: { tick: number; at: number; middle: boolean; thing: string; pitchDeg: number; z: number }[] = [];
+const aheadWalkRows: { tick: number; at: number; middle: boolean; shut: boolean; thing: string; pitchDeg: number; z: number }[] = [];
 function aheadWalkSee(was: WorldState, state: WorldState): void {
   const w = state.walker;
   if (was.walker.feet[0] === w.feet[0] && was.walker.feet[2] === w.feet[2]) return;
@@ -1125,21 +1125,28 @@ function aheadWalkSee(was: WorldState, state: WorldState): void {
     const t = Math.max(0, (w.head.p[0] - one.from[0]) * u[0] + (w.head.p[1] - one.from[1]) * u[1] + (w.head.p[2] - one.from[2]) * u[2]) + far;
     const on: Vec3 = [one.from[0] + u[0] * t, one.from[1] + u[1] * t, one.from[2] + u[2] * t];
     const [x, y, z, ww] = w.head.q;
-    aheadWalkRows.push({ tick: state.tick, at, middle: inFrame(framed(world, w.head, on), 9 / 10), thing, pitchDeg: (Math.asin(Math.max(-1, Math.min(1, -(2 * (y * z - ww * x))))) * 180) / Math.PI, z: w.feet[2] });
+    // A solid between his eyes and what the picture looks at (a shut door before a camera that stands behind it):
+    // read as at the stop (`aheadSee`); at such a tick the look is not his.
+    const solids = [...world.ground.solids.map((solid) => solid.shape), ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((shape) => shape.solid).map((shape) => shape.shape))];
+    const [by, span] = [world.sources.config.walk.bodyWidthM, Math.hypot(one.to[0] - w.head.p[0], one.to[1] - w.head.p[1], one.to[2] - w.head.p[2])];
+    let shut = false;
+    for (let d = by; d < span && !shut; d += by) shut = solids.some((shape) => clearOf(shape, [w.head.p[0] + ((one.to[0] - w.head.p[0]) * d) / span, w.head.p[1] + ((one.to[1] - w.head.p[1]) * d) / span, w.head.p[2] + ((one.to[2] - w.head.p[2]) * d) / span]) < by / 2);
+    aheadWalkRows.push({ tick: state.tick, at, middle: inFrame(framed(world, w.head, on), 9 / 10), shut, thing, pitchDeg: (Math.asin(Math.max(-1, Math.min(1, -(2 * (y * z - ww * x))))) * 180) / Math.PI, z: w.feet[2] });
   });
 }
 /**
  * What the look he owes to the picture of a next place holds, one line for each stop of `aheadStops` he came to
  * with one thing in both hands (no look standing: the lead's note n3030, point 1) and past whose picture's place
- * he then walks with it: as he passes that place, the picture's line of sight stands in the middle tenth of his
- * frame for no shorter than the shortest look beside the way lasts (performer.build.wayLookSeconds) on end.
+ * he then walks with it, nothing solid between his eyes and what the picture looks at (a camera behind a door
+ * that is still shut owes him nothing): as he passes that place, the picture's line of sight stands in the middle
+ * tenth of his frame for no shorter than the shortest look beside the way lasts (performer.build.wayLookSeconds) on end.
  */
 function aheadWalkFaults(stops: typeof aheadStops, stood: typeof aheadRows, rows: typeof aheadWalkRows): string[] {
   const out: string[] = [];
   let passed = 0;
   stops.forEach((one, at) => {
     const first = stood.find((row) => row.at === at);
-    const its = rows.filter((row) => row.at === at);
+    const its = rows.filter((row) => row.at === at && !row.shut);
     if (first === undefined || !first.both || its.length === 0) return;
     passed += 1;
     let [run, best] = [0, 0];
@@ -1545,9 +1552,11 @@ describe('the first whole take', () => {
 
   it('makes the look he owes to the picture of the next place walking, as he passes where it was taken, where he came to its stop with one thing in both hands (quality first, the lead\'s notes n3040, point 3, and n3044: the worst place of his own area beside its approved picture; n3030, point 1: nobody stands still holding a heavy stone): the picture\'s line of sight in the middle tenth of his frame for a shortest look beside the way on end, his feet going', () => {
     aheadStops.forEach((one, at) => {
-      const its = aheadWalkRows.filter((row) => row.at === at);
+      const all = aheadWalkRows.filter((row) => row.at === at);
+      const its = all.filter((row) => !row.shut);
       const looks = its.filter((row) => row.middle);
-      console.log(`the whole take: the place the picture of \`${one.next}\` was taken from (camera [${one.from.join(', ')}], looking at [${one.to.join(', ')}]): ${its.length === 0 ? 'he never walks past it with one thing in both hands' : `he walks past it with \`${its[0].thing}\` in both hands at ${its.length} ticks (${its[0].tick} to ${its[its.length - 1].tick}); the picture's line of sight stands in the middle tenth of his frame at ${looks.length} of them${looks.length > 0 ? ` (ticks ${looks[0].tick} to ${looks[looks.length - 1].tick}, his feet from z ${looks[0].z.toFixed(2)} to z ${looks[looks.length - 1].z.toFixed(2)}, his head between ${Math.min(...looks.map((row) => row.pitchDeg)).toFixed(1)} and ${Math.max(...looks.map((row) => row.pitchDeg)).toFixed(1)} degrees)` : ''}`}.`);
+      if (all.length > its.length) console.log(`the whole take: the place the picture of \`${one.next}\` was taken from: at ${all.length - its.length} of the ${all.length} ticks he walks by it with one thing in both hands a solid stands between his eyes and what that picture looks at; those ask no look of him.`);
+      console.log(`the whole take: the place the picture of \`${one.next}\` was taken from (camera [${one.from.join(', ')}], looking at [${one.to.join(', ')}]): ${its.length === 0 ? 'he never walks past it with one thing in both hands and nothing solid before what it looks at' : `he walks past it with \`${its[0].thing}\` in both hands at ${its.length} ticks (${its[0].tick} to ${its[its.length - 1].tick}); the picture's line of sight stands in the middle tenth of his frame at ${looks.length} of them${looks.length > 0 ? ` (ticks ${looks[0].tick} to ${looks[looks.length - 1].tick}, his feet from z ${looks[0].z.toFixed(2)} to z ${looks[looks.length - 1].z.toFixed(2)}, his head between ${Math.min(...looks.map((row) => row.pitchDeg)).toFixed(1)} and ${Math.max(...looks.map((row) => row.pitchDeg)).toFixed(1)} degrees)` : ''}`}.`);
     });
     expect(aheadWalkFaults(aheadStops, aheadRows, aheadWalkRows)).toEqual([]);
   });
