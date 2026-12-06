@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:19 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:33 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:33 PM MT, Dec 6: my four green alone on the tip with the spider's fourteenth take (`b6e4b80b`) (the four have not run on this commit)
+
+- Green by my four #17, run alone on `b6e4b80b51088c27bf5257b83181d082bfba1831`, 12:06:55 to 12:32:48 PM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.64s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1494.89s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text alone on top (entries 184 to 186); the four have not run on it. `b6e4b80b` holds the spider's fourteenth take (`c85f004f`: the jaws larger and furred, the feelers' joints round and covered), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), on the thirteenth take of `31a51f3a`. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head for a batch.
+- The work disk stood at 2445 MB free after the four; I cleared the page builds that the tests write (6 folders, 1,374 MB, made again by any test run): 3,815 MB free.
+- Next, worst first beside S08 (STATED): the coat near the walker (stiff needles of one brown where S08 has a short dense pelt with a lit fringe along each leg), in scratch on the bake tree; then the jaws' fur, deeper; then the alligator's head beside T-F. The legs' straight V and the low body are the pose, which waits for the lead's word.
 ## 12:19 PM MT, Dec 6: heartbeat: my four #17 still run (the four have not run on this commit)
 
 - My four #17 run alone since 12:06:55 PM MT on `b6e4b80b51088c27bf5257b83181d082bfba1831` (the spider's fourteenth take); tsc and the build ended with exit 0, the tests had not ended as I write. Beside them I write text and use git alone: the next `report.md` for the limit of 12:55 PM MT.
