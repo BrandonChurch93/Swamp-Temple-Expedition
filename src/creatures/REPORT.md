@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:00 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:14 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 4:14 PM MT, Dec 6: the fangs as hooks, three trials on the bake tree (the four have not run on this commit)
+
+- The worst part of the fore body beside S08 after the seventeenth take, by my own eye: the fangs were straight spikes where S08 has thin black crescents that curl in toward each other.
+- The build's script on the bake tree (uncommitted there until the take is chosen): a fang's middle line may now be an arc as long as the fang, by a new number of the bake's own table, `jaws.fangHookDeg`; the rings stand square to the arc. MEASURED: with the number at nought the film file is byte for byte the seventeenth take's (three runs); the thinner file too in two runs of three, the third differing as the open point of `_ALONG` at a pole has it.
+- Trials, scratch stills at tick 520 of the hall's run, film tier, each beside the take before it, unmarked (STATED where SEEN). t43a, the arc at 80 degrees along the old curl: the fangs bend back more than in and read shorter from the walker's eyes; not kept. t43b, 75 degrees turned mostly inward, a little longer, twelve rings: the fangs read as hooks; kept as a step. t43c, as long as the config's fang (share 1.0 for 0.75), thinner (0.7 for 0.9), 70 degrees: two slim crescents whose tips turn toward each other, nearer S08; kept. `spider.glb` 9,632,980 bytes in the trial (under the cap).
+- Next (STATED): the trial as the eighteenth take: the bake committed and made twice, laid here only when MEASURED as a drawing alone on both trees, then my four on it.
+- This entry is text alone and does not move the performer's whole take.
 ## 4:00 PM MT, Dec 6: my four green alone on the tip with the spider's seventeenth take (`18f0c7be`) (the four have not run on this commit)
 
 - Green by my four #20, run alone on `18f0c7befd75c5f97af28d609a0dc07fcc164040`, 3:35:20 to 4:00:40 PM MT (MEASURED; logs kept aside):
