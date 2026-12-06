@@ -281,11 +281,11 @@
       "note": "The colour of the daylight one room throws back, by the room's area id in world/layout.json (src/world/surfaces.ts): three shares the room's soft light from all round is taken times inside the box of its row of bounceTimesByArea, which it must have, eased out as that row is. A room with no row throws its daylight back in the light's own colour. A new key by the quality team's own recommendation (the lead's note n3045, point 2; n3047, point 1: the heart's walls stand in cool shade beside S12, and a room's soft light had one warm colour everywhere), first written 1:23 PM MT, Dec 6, 2026; one word and it is removed. No row yet.",
       "8": {
         "tint": [
-          0.55,
-          0.8,
-          1.0
+          0.68,
+          0.85,
+          0.92
         ],
-        "tintNote": "The build's starting number, set by the quality team at 1:31 PM MT, Dec 6, 2026 (the lead's note n3047 of Dec 6, 2026: the heart's walls in cool shade, warm on trunk and altar), with rough stills on a scratch tree with the builders' newest shapes, 1280 wide, beside the approved picture, unmarked; a new row by the quality team's own recommendation (n3045 point 2): one word and it goes. LOG 1:31 PM MT, Dec 6, 2026: none to [0.55, 0.8, 1.0]: the heart's thrown-back daylight is the open sky's and the leaves': cool; the warm comes by the rays and the trunk's side light; rough still ht-U7 beside S12."
+        "tintNote": "The build's starting number, set by the quality team at 1:31 PM MT, Dec 6, 2026 (the lead's note n3047 of Dec 6, 2026: the heart's walls in cool shade, warm on trunk and altar), with rough stills on a scratch tree with the builders' newest shapes, 1280 wide, beside the approved picture, unmarked; a new row by the quality team's own recommendation (n3045 point 2): one word and it goes. LOG 1:31 PM MT, Dec 6, 2026: none to [0.55, 0.8, 1.0]: the heart's thrown-back daylight is the open sky's and the leaves': cool; the warm comes by the rays and the trunk's side light; rough still ht-U7 beside S12. LOG 1:39 PM MT, Dec 6, 2026: [0.55, 0.8, 1.0] to [0.68, 0.85, 0.92]: seen in the rough still ht-U9 beside S12 (trio opened, unmarked): the walls in shade read blue where S12s stand grey green; less blue; film still ht-film13 draws it"
       },
       "6": {
         "tint": [
