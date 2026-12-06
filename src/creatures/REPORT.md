@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:29 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:44 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 1:44 AM MT, Dec 6: my four green alone on the eighth take (`e1a1350b`) (the four have not run on this commit)
+
+- GREEN by my four, run alone on `e1a1350b154bcca00aea64934d8c1a947c207e5f`, 1:18:14 to 1:43:27 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.64s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1454.66s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text and main's kit text (`52f959d3`) alone on top; the four have not run on it. `e1a1350b` holds the eighth take of the spider's body and the two raised pairs' places, each MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it). It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head.
+- The work disk stood at 1,146 MB free after the four; I cleared the test builds under `out/work/` of my trees (a test run makes them again): 2,501 MB after.
+- Next: the second pair's arches taller (scratch probes first, both trees measured before any push); then the alligator's head beside T-F from the scratch camera near it, its brow and creases.
 ## 1:29 AM MT, Dec 6: the eighth take of the spider's body laid and pushed (`e1a1350b`, a drawing alone); my four run on it now (the four have not run on this commit)
 
 - Laid and pushed at 1:17:58 AM MT: `e1a1350b154bcca00aea64934d8c1a947c207e5f`: the body of bake `c3facfc9` (trial 30): the legs stouter (`legs.radiusThick` 2.2 for 1.8) with more and longer guard hairs (`guardShare01` 0.28 for 0.2, `guardTimes` 2.0 for 1.6), the fore body broader and higher (`carapace.halfWide01` 0.38 for 0.3, `topTall01` 0.42 for 0.36), the hind body broader and deeper (`abdomen.halfWide01` 0.42 for 0.33, `bottomTall01` 0.44 for 0.38). The body's two files, its record and its texts alone; no number of the config changed. On my own recommendation (n3045, point 2); one revert takes it back.
