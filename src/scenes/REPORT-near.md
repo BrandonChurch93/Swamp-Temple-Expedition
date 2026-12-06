@@ -2,6 +2,14 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the log run's stone take 14: the bracket fungi domed, thicker and in layers (the lead's note n3045)
+
+Written Dec 6, 2026, 1:57 AM MT (clock). The head before it, `15eaccbb` (take 13 and main `2b734d85`): its four alone, 1:14:40 to 1:50:53 AM MT, each exit 0 (`npm run build`, `npm test` with 233 files of 233 and 2,497 tests passed, 1 expected fail, 2 skipped, `npx tsc --noEmit -p .`, `npm run determinism`). MEASURED. The head this section is laid on: the four have not run on it when it is written.
+
+- What is new: no file and no part; the four files of bracket fungi made again, every other file of the unit as it was. A shelf is thicker, its top a dome, and over every shelf that found its place stand one or two smaller ones, close over it and within its width: 29 shelves over the walker's eyes (17 of them layers) and 16 lower than his eyes (8 of them layers), the low ones only where no log passes at any height and none further out of the wall than 0.125 m. Their measures stand in `ASSETS.md`. No solid moves and none is added; no line of the page's code changes.
+- Seen beside S06, unmarked (frame of `logrun.test`, film tier), and beside take 13's frame: on the right wall a shelf now reads as three lumps one over another with shade between them, as the picture's clusters do; take 13's read as single flat lozenges. Worst fault: the shelves are a bright orange tan, brighter than the wall, where the picture's are brown with a pale lip. By code on take 13's laid file every point of an under side holds moss 0, wet 1, open 0, so the masks reach the page (MEASURED); the brightness is the light and the row's colour, the look's. The walls are pale (the look builder's walls on `agent/look` are not in this head).
+- Ran before the commit: `npx vitest run --maxWorkers=2 src/scenes/logrun tests/scenes` 19 files of 19, 88 tests passed; `npx tsc --noEmit -p .` exit 0; `npm run parts` exit 0 (90 stand-in, 255 built, 0 fallback, 2 ended). MEASURED.
+
 ## agent/scenes-near-logrun: the log run's stone take 13: the carved rings smaller and in pairs where the picture has them; the fungi darker by their masks (the lead's note n3045)
 
 Written Dec 6, 2026, 1:13 AM MT (clock). The head before it, `0ce499a6` (take 12): its four alone, 12:28:45 to 1:05:04 AM MT, each exit 0 (`npm run build`, `npm test` with 233 files of 233 and 2,497 tests passed, 1 expected fail, 2 skipped, `npx tsc --noEmit -p .`, `npm run determinism`). MEASURED. The head this section is laid on: the four have not run on it when it is written.

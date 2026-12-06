@@ -21,8 +21,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 840,
-   "bytes": 36908
+   "triangles": 2240,
+   "bytes": 95720
   },
   {
    "part": "logrun.bracket-fungi-on-right-wall",
@@ -30,8 +30,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 840,
-   "bytes": 36908
+   "triangles": 1820,
+   "bytes": 78076
   },
   {
    "part": "logrun.broken-wood-on-floor-slabs",
@@ -76,8 +76,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 560,
-   "bytes": 25156
+   "triangles": 1260,
+   "bytes": 54556
   },
   {
    "part": "logrun.low-bracket-fungi-on-right-wall",
@@ -85,8 +85,8 @@
    "materials": [
     "bracket-fungus"
    ],
-   "triangles": 560,
-   "bytes": 25152
+   "triangles": 980,
+   "bytes": 42796
   },
   {
    "part": "logrun.right-wall",
@@ -277,12 +277,12 @@
    "at": "Left wall",
    "min": [
     -1.35,
-    2.2012,
-    -12.5816
+    2.3074,
+    -9.4905
    ],
    "max": [
-    -1.0197,
-    2.8656,
+    -1.0366,
+    3.0308,
     -2.7549
    ]
   },
@@ -291,14 +291,14 @@
    "name": "Bracket fungi on: Right wall",
    "at": "Right wall",
    "min": [
-    1.0471,
-    2.0236,
-    -6.4246
+    1.0357,
+    2.1183,
+    -9.8269
    ],
    "max": [
     1.35,
-    2.7965,
-    -2.3392
+    2.9654,
+    -2.313
    ]
   },
   {
@@ -307,12 +307,12 @@
    "at": "Left wall",
    "min": [
     -1.35,
-    0.7688,
-    -11.0022
+    0.5789,
+    -11.7726
    ],
    "max": [
-    -1.1299,
-    1.2593,
+    -1.1275,
+    1.3306,
     -5.2888
    ]
   },
@@ -321,13 +321,13 @@
    "name": "Low bracket fungi on: Right wall",
    "at": "Right wall",
    "min": [
-    1.1284,
-    0.3659,
-    -8.6748
+    1.1254,
+    0.3764,
+    -8.9345
    ],
    "max": [
     1.35,
-    1.5496,
+    1.5765,
     -3.2778
    ]
   },
