@@ -329,17 +329,19 @@ def things():
         WD = K.get('weeds')
         if WD and F and K.get('lies'):   # take 22 (S10): water weed stands in tufts on the pool's floor round a fallen head: thin blades from the floor up, bent over, inside the head's own box. Its own draw, so that no other strand moves
             ws = shape(part(s), slug(WD['material'])); wr = __import__('random').Random(WD['seed']); blades = 0
+            hl = 0 if s['size'][0] >= s['size'][2] else 2; hs = 2 - hl; fs = sgn if ax == hs else 1.0   # the box's long way and its short way on the floor; the side the face looks to
             for _ in range(WD['roughTufts'] if rough else WD['tufts']):
-                v = wr.uniform(-0.9, 0.9); side = wr.choice((-1.0, 1.0)); edge = (K['wide01'] - K['jaw01'] * clamp((-v - 0.1) / 0.85) ** 1.3) * math.sqrt(max(0.0, 1.0 - (v / 0.95) ** 2))
-                u = clamp(side * (edge + wr.uniform(*WD['off01'])), -0.97, 0.97); foot = [0.0, 0.0, 0.0]; foot[au] = s['centre'][au] + u * W2; foot[av] = cv + crown * v * H2; foot[ax] = lo[ax]
+                foot = [0.0, lo[1], 0.0]; rim = wr.uniform(0.02, WD['rimM'])
+                if wr.random() < WD['front01']: foot[hl] = wr.uniform(lo[hl] + 0.03, hi[hl] - 0.03); foot[hs] = hi[hs] - rim if fs > 0 else lo[hs] + rim   # before the face
+                else: foot[hl] = wr.choice((lo[hl] + rim, hi[hl] - rim)); foot[hs] = wr.uniform(lo[hs] + 0.03, hi[hs] - 0.03)   # at the crown's end or the neck's
                 nb = wr.randint(*WD['blades']); nb = max(2, nb // 2) if rough else nb; nc = WD['roughCuts'] if rough else WD['cuts']
                 for _b in range(nb):
                     an = wr.uniform(0, 2 * math.pi); r0 = wr.uniform(*WD['wideM']); ln = wr.uniform(*WD['longM']); lean = wr.uniform(0.2, 1.0) * WD['leanM']; sp = wr.uniform(0, WD['spreadM']); an2 = wr.uniform(0, 2 * math.pi)
                     pts = []
                     for i_ in range(nc + 1):
-                        f_ = i_ / nc; q = list(foot); q[au] += math.cos(an2) * sp + math.cos(an) * lean * f_ * f_; q[av] += math.sin(an2) * sp + math.sin(an) * lean * f_ * f_; q[ax] = lo[ax] + ln * f_ * (1.0 - 0.25 * f_)
-                        q[au] = clamp(q[au], lo[au] + r0, hi[au] - r0); q[av] = clamp(q[av], lo[av] + r0, hi[av] - r0); q[ax] = min(q[ax], hi[ax] - r0); pts.append(tuple(q))
-                    taper(ws, pts, [max(0.0008, r0 * (1.0 - f_ / nc) ** 0.7) for f_ in range(nc + 1)], 3); blades += 1
+                        f_ = i_ / nc; q = list(foot); q[hl] += math.cos(an2) * sp + math.cos(an) * lean * f_ * f_; q[hs] += math.sin(an2) * sp + math.sin(an) * lean * f_ * f_; q[1] = min(hi[1] - r0, lo[1] + ln * f_ * (1.0 - 0.25 * f_))
+                        q[hl] = clamp(q[hl], lo[hl] + r0, hi[hl] - r0); q[hs] = clamp(q[hs], lo[hs] + r0, hi[hs] - r0); pts.append(tuple(q))
+                    taper(ws, pts, [max(0.0008, r0 * (1.0 - i_ / nc) ** 0.7) for i_ in range(nc + 1)], 3); blades += 1
             facts.setdefault('weeds', []).append({'thing': K['thing'], 'blades': blades})
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used]); heads += 1
