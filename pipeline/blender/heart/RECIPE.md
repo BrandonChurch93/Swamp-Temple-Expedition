@@ -345,3 +345,7 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 ## The fallen block before the passage wall, take 2 (Dec 5, 2026, 3:53 PM MT)
 
 - in the still of take 1 at heart.test beside S12, seen by the builder, the block stood upright as a pale smooth square cushion, where S12's is a dark mossed slab of broken outline that lies back and is turned in its own face: laid farther back (leanDeg 58, was 48), turned in its own face (rollDeg 17, a new key), facing a little to the left, its outline more broken, more moss and wet by its masks On `agent/scenes-far-bake` at `e1201bc0`; run as above. 1 files of each set change; the others come out the same bytes.
+
+## The heart's tree roots, take 20; the wall's reliefs, take 7; the wall's roots, take 6 (Dec 5, 2026, 10:52 PM MT)
+
+- fewer and thicker roots down the trunk (4 thick, 5 thin, 4 stout); each relief of ripple rings on the seven carved runs has seven rings of 0.14 m (1.96 m across), 0.05 m deep; the wall's roots run in longer, slower bends; the carved runs' tangents are rounded to three places On `agent/scenes-far-bake` at `deb91a4c`; run as above. 9 files of each set change; the others come out the same bytes.

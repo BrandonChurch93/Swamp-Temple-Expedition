@@ -155,3 +155,7 @@ They are shapes. The surfaces, the light, the fog and the water are `look_builde
 ## The roof tree's stout roots over the temple top, remade (Dec 5, 2026, 10:02 PM MT)
 
 - The three roots that led over the temple top to the roots no longer made before the right tiers are gone (12 lead to the stout roots, 3 more). Its tangents are rounded to three places by the script's own step (`roundTangents` in the shapes): one tangent lay on the edge of the exporter's four-place rounding and the file came out in two forms, two bytes apart, from bake to bake (MEASURED on sets 240 and 241). On `agent/scenes-far-bake` at `49cffe46`: `blender -b --python pipeline/blender/gate/stone.py -- --out <folder> --top-roots 1`; the one file `roots-over-the-temple-top.glb` of the folder goes to `public/models/gate/`, its row of `public/models/gate/models.json` takes its triangles and bytes.
+
+## The gate's great root, take 22, and the ferns on the tiers, take 3 (Dec 5, 2026, 10:52 PM MT)
+
+- the great root down the right jamb parts at its foot into seven to nine thinner roots that fan to the side away from the door over the paving; the ferns on the tiers are longer and fuller (0.42 to 0.75 m, 9 to 13 fronds) On `agent/scenes-far-bake` at `deb91a4c`; run as above. 2 files of each set change; the others come out the same bytes.
