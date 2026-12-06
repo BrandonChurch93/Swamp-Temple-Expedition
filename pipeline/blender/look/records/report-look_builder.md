@@ -4,6 +4,15 @@ First written 1:56:37 PM MT, Dec 4, 2026; the head, the four, the part of n2490 
 Each line is labelled MEASURED (by me, by code or by a run), STATED (told to me, or not proved) or UNKNOWN.
 The report of the round before (note n2450) is this file as it stands at commit bf949726; its open points are carried at the end.
 
+## Written at 3:57:22 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, twelfth part: the heart's court beside S12: the rays' rims softer
+
+- The fault named beside S12 in the sixth part: the rays have hard rims and stripe the paving in bars.
+- The row `inside.shaftSplitByFire['Open sky over the heart']`: `softM` 0.08 to 0.13 (head `e13e6437`). No code, no new key.
+- A film trial at 0.14 came first. MEASURED in that one still, of 255, frame | pier window | trunk window: 84.6 | 56.2 | 62.9; before 83.6 | 56.1 | 58.2; S12 87.4 | 63.1 | 66.5. REFUSED BY MY OWN CASE, which is not restated: `tests/world/open-sky.test.ts` asks that over three in a hundred of the cells of the cut be lit whole; at 0.14 there are 1734 of 65536. 0.13 is the widest rim that case holds.
+- Film still with the taken 0.13 (MEASURED): 84.5 | 56.2 | 62.5.
+- The look (film tier, unmarked, opened by me): `looks/heart-court-softer-rims-take7-heart.test-film-before-left-film-with-the-softer-rim-middle-beside-S12-right.jpg`. SEEN: the rays' rims a little softer, the bars on the paving softer, the tree's trunk a little lighter. DIFFERS: S12's far wall is clear with carved rings, its tree mossed, a fluted pier, a puddle and litter; ours has the far wall in haze, the near wall as big dark slabs, and the paving still striped. WORST FAULT: the paving striped in bars; then the far wall lost in haze.
+- Own tests 253 pass, tsc clean (MEASURED). The four have not run on this head as this part is written.
+
 ## Written at 3:39:50 AM MT, Dec 6, 2026 (the clock): the round of the note n3045, eleventh part: the flooded room beside S09: the light its lit water throws up onto the roof
 
 - The fault named four times beside S09: no ripples of light on the roof over the water.
