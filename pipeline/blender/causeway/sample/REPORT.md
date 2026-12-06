@@ -1239,3 +1239,12 @@ Still wrong beside `S04`, in plain words (STATED by eye):
 - The flight: five wide steps of long blocks, where the picture has three narrow, dark, wet steps with water running over them (ask 7; the water is the look's).
 - No water stands beside the way (ask 1: the water's top by an addendum).
 - The far heads stand near black; the picture's are pale and lit (the look's light; named to it).
+
+## While the four runs on `11b06dc3` (written 11:04 PM MT, Dec 5; text alone, nothing is baked, built or tested beside it)
+
+The four on `11b06dc3a1c236df01685645e3613923100bf569` started 10:49:03 PM MT, alone: `tsc` 0 and build 0 so far; the tests run.
+
+Seen beside `S04` in the frame of 10:39 PM MT at its full size (STATED by eye), and so the next takes of mine, worst first:
+- The flight's steps. At the film tier the page draws their files of the tier `rough` (about 3,300 triangles and a sheet of 1,024 px over a step 4 m wide): the treads are blotched and the risers flat with hair-thin joints, where the picture has heavy round-cornered blocks. Next: the six steps the camera sees, baked at `preview` and `film`; first three of them in scratch at `film`, one still, then their numbers.
+- The two fallen heads read as pale tilted slabs with faint lines for eyes and mouth, where the picture's are round heads with dark sockets and a strong nose, standing in water. After the steps: their shade as they lie, in scratch first, judged from the walker's nearest standing places too.
+- Prepared, not yet run: three numbers that stood as literals in the bake's scripts for the stone floors and the plinths (how far a joint is shifted, how far a bite stands out, a bite's stretch) are named in the data file with the same values (the brief of Dec 3: no number of the shape is a literal in the script). The scripts were `hero_builder`'s in this; they go to `agent/hero-bake` with the next bake, the data file with the next tested commit.
