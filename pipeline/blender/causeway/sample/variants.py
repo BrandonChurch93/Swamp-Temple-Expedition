@@ -151,6 +151,9 @@ def variant(data, seed, name, place=None, roots=None):
     lo, hi = v("variantChips")
     n["chipCount"]["v"] = int(rng.integers(lo, hi + 1))
     n["keptTriangles"]["v"] = v("variantKeptTriangles")
+    if "variantRootEase" in n:  # an other head's roots keep the easing and the thickness they were baked with, until that head is held beside the picture with the sample head's
+        n["rootEase"]["v"] = list(v("variantRootEase"))
+        n["rootThickFrom"]["v"] = list(v("variantRootThickFrom"))
     if place is not None:
         share = v("variantTrunkEach")[place]
         tk = n["trunk"]["v"]  # its fourth number is how high it stands over the crown, its fifth its lean at the top: both by the same share, so its slope stays

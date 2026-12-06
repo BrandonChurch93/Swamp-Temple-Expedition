@@ -1057,6 +1057,38 @@
    "v": 3.2,
    "note": "Starting number. How hard a root turns back toward its own line round the head."
   },
+  "rootEase": {
+   "v": [24, 6, 0.08],
+   "note": "Starting number. How a root's line is eased once it is laid: how often its line is eased (each time a point takes a quarter of each neighbour), how often its thickness, and how far at most, in metres, a point of the eased line that has sunk under its own seat is lifted back onto the stone's skin (0: not lifted). Until Dec 6, 2026 the first two stood in roots.py as literals. Take 22 (Dec 6, 2026; the lead's note n3045 of Dec 5, 2026, point 1: the worst fault beside the approved picture): 24 times and 0.08 m, so that a root runs in long curves and bridges the band's lower edge and the brow's corner, where it bent sharply; S04 has the near left head's roots in long curves (before: [2, 6, 0.0])."
+  },
+  "rootThickFrom": {
+   "v": [0.022, 1.4],
+   "note": "Starting number. Take 22 (Dec 6, 2026). A root of the lists `roots` and `rootsNotHeldOff` that leaves the trunk with at least the first number as its radius, in metres, is laid thicker by the second, at the trunk and at the foot alike; a thinner one stays as its list has it. STATED from S04, held beside it: the near left head's thick roots are about as thick as its brow band is deep, where ours read as cords (before: no such number, which is 1.0)."
+  },
+  "variantRootEase": {
+   "v": [2, 6, 0.0],
+   "note": "Starting number. Take 22 (Dec 6, 2026). What every other head (upright or fallen) has in the place of `rootEase`: the easing its roots were baked with, so that its files stay byte for byte as they are until its roots are held beside the picture with the sample head's values, head by head."
+  },
+  "variantRootThickFrom": {
+   "v": [0.022, 1.0],
+   "note": "Starting number. Take 22 (Dec 6, 2026). What every other head has in the place of `rootThickFrom`: none of its roots is laid thicker than its own lists and shares have it, as it was baked."
+  },
+  "noseBallFall": {
+   "v": 10.0,
+   "note": "Starting number. How steeply the ball at the nose's tip falls away outside its own outline, so that it adds nothing to the face beside it. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "lipTaperLeast": {
+   "v": 0.05,
+   "note": "Starting number. The least share to which the lips' height tapers at the mouth's corners (it keeps the division there from running away). Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "partPadM": {
+   "v": 0.25,
+   "note": "Starting number. How far, in metres, round a part's own box the stone is worked when the part is joined to it or cut from it, where the part names no room of its own. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
+  "noseChipRoughMost": {
+   "v": 2.0,
+   "note": "Starting number. The most, either way, that the noise on a broken nose's face may reach before it is scaled to the break's roughness. Until Dec 6, 2026 a literal in form.py; the value is the same."
+  },
   "rootStall": {
    "v": [
     10,
