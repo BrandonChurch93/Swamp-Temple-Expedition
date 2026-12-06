@@ -1,9 +1,13 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:06 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:17 PM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 2:17 PM MT, Dec 6: my four run alone on the head with the spider's sixteenth take (`bd6e6200`) (the four have not run on this commit)
+
+- My four #19 run alone on `bd6e620053b86c318d029d3b5177cb925cdd15e4` since 2:06:19 PM MT (MEASURED by the clock); tsc and the build have ended with exit 0, the tests run. Beside them I write text alone. This entry is text alone and does not move the performer's whole take.
+- Next (STATED): the four's printed ends in the next entry; my report on `agent/creatures-report` for the limit of 2:55 PM MT; then the look's cone at nought and at 0.6 under the sixteenth take's file, in a scratch tree.
 ## 2:06 PM MT, Dec 6: the spider's sixteenth take laid (`4c4b263e`); slip 187 (the four have not run on this commit)
 
 - The sixteenth take lies on this branch at `4c4b263e` (bake `e4cf7bdf`, never merged): more and finer hairs in a smaller file. MEASURED: 34,528 hairs (29,683 before), 144,183 points, 114,488 triangles, `spider.glb` 9,458,704 bytes (9,696,604 before; cap 10,000,000); the thin file 8,948 hairs, 2,581,400 bytes; the lowest point 0.006 m under the floor, as before; the bones as before. The room came from the pack (note n3010, point 4b): the way the grain runs is written as `_ALONG`, three signed bytes a point, in place of the tangents; on the fifteenth take's file alone that is 9,696,604 to 8,199,000 bytes, every other row byte for byte, the two ways 0.007 degrees apart in the mean, and the drawn frame at tick 520 differs by 1 of 255 at the most on 0.024 percent of its points from the walker's eyes, by nothing set back.
