@@ -394,5 +394,10 @@ describe('the light a room\'s lit water throws up', () => {
     drawAt([mid[0], room.waterY + 1, mid[2]], [], time);
     expect(seen).toEqual([0]);
     for (const l of light) expect(sum(l)).toBe(0);
+    // Under the open sky no room's water throws its light up: the page puts every pool out before the outside is drawn (its own line, read as text: the outside's own draw wants a drawer this file has none of).
+    const page = readFileSync(resolve(root, 'src/world/index.ts'), 'utf8');
+    const sky = page.indexOf('// Under the open sky no room\'s water throws its light up.');
+    expect(sky).toBeGreaterThan(0);
+    expect(page.slice(sky, page.indexOf('outside.drawSample(ctx)', sky))).toContain('setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);');
   });
 });
