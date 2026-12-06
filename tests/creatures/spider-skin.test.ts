@@ -5,7 +5,8 @@
 // other as a binary glTF lays its nodes, the bones put every foot's tip where the rig has its tip, every hip where
 // the file has it, the knee on the side the rig holds its own knee to, and no knee and no ankle in the floor; a foot
 // that stands on the floor stands as steep as the bake stood it, a foot lifted its own length is the rig's straight
-// lower leg; a fang's tip hangs no lower over the floor than at the stand, or the fang is folded as far as it folds;
+// lower leg; a leg stretched far has its foot's part laid over further and is still whole; a fang's tip
+// hangs no lower over the floor than at the stand, or the fang is folded as far as it folds;
 // and at the rig's stand the whole skeleton is the file's own at rest. Each check is shown once failing on a broken
 // copy of what it guards.
 import { describe, expect, it } from 'vitest';
@@ -13,7 +14,7 @@ import type { Quat, Vec3, World } from '../../src/walk/contract.ts';
 import { add, dist, dot, len, quatTimes, scale, sub, turned, unit } from '../../src/creatures/math.ts';
 import body from '../../src/creatures/spider/body.json';
 import { floorUnder, spiderNumbers, spiderPose, standing, type SpiderNumbers, type SpiderPose } from '../../src/creatures/spider/rig.ts';
-import { FOLD_MOST_DEG, builtLeg, legLengths, spiderSkin, type SpiderRecord, type SpiderSkin } from '../../src/creatures/spider/skin.ts';
+import { FOLD_MOST_DEG, builtLeg, legLengths, spiderSkin, type BuiltLeg, type SpiderRecord, type SpiderSkin } from '../../src/creatures/spider/skin.ts';
 import { atCutWebs, fighter, hallWorld, run, sources } from './hall.ts';
 
 const record: SpiderRecord = body;
@@ -28,8 +29,10 @@ const REST_M = 5e-5;
 const TURN_01 = 1e-6;
 /** How far the steepness of a foot that stands may be from the bake's, in degrees: the test's own. */
 const STEEP_DEG = 1e-3;
-/** How far the built knee may stand from the rig's knee over the fight, in metres: the test's own, over what was measured (0.249 m at the most, a leg as the spider is hurt; 0.237 m in a strike). */
+/** How far the built knee may stand from the rig's knee over the fight, in metres: the test's own, over what was measured (0.212 m at the most, a leg as the spider is hurt, on the legs of 1.1 m and 1.15 m with a foot's part of 0.345 m; 0.249 m on the legs before them). */
 const KNEE_M = 0.3;
+/** How long the stretched leg of the test is, as a share of its three parts laid out straight: the test's own. */
+const STRETCH_01 = 0.99;
 /** How many bones the file has: the body's, the abdomen's, two fangs', and three for each of eight legs. */
 const BONES = 28;
 
@@ -160,10 +163,34 @@ describe('the spider\'s skeleton as the rig sets it', () => {
     for (const action of ['rear', 'strike', 'standOff', 'hurt']) expect(actions.has(action as never), action).toBe(true);
     const faults = posed.flatMap((at) => skinFaults(at.pose, at.skin).map((fault) => `tick ${at.tick.state.tick} (${at.tick.spider.action}): ${fault}`));
     expect(faults).toEqual([]);
-    // What the fight asks of the two rules: feet are lifted, legs are stretched, fangs are folded.
+    // What the fight asks of the rules: feet are lifted, fangs are folded.
     expect(posed.some((at) => at.skin.legs.some((leg) => leg.lift01 > 0))).toBe(true);
-    expect(posed.some((at) => at.skin.legs.some((leg) => leg.over01 > leg.lift01))).toBe(true);
     expect(posed.some((at) => at.skin.fangs.some((fang) => fang.foldDeg > 0))).toBe(true);
+  });
+
+  it('lays the foot\'s part of a leg stretched far over further than it is lifted, the leg still whole', () => {
+    // The fight stretched the shorter legs so; the longer legs reach at every tick of it. So the rule is shown on a
+    // leg of the test's own: the first leg at the stand, its hip moved straight away from its foot, as high as it
+    // stood, until the leg is STRETCH_01 of its whole length long; the rig's own leg straight, its knee midway.
+    const lengths = legLengths(record, 0);
+    const { thighM, shinM, footM } = lengths;
+    const { tip, pole } = standPose.legs[0];
+    const stood = add(standPose.p, turned(standPose.q, v3(record.legs[0].hip)));
+    const away = unit([stood[0] - tip[0], 0, stood[2] - tip[2]], [1, 0, 0]);
+    const tall = stood[1] - tip[1];
+    const whole = (thighM + shinM + footM) * STRETCH_01;
+    const hip = add(tip, add(scale(away, Math.sqrt(whole * whole - tall * tall)), [0, tall, 0]));
+    const built = builtLeg(hip, scale(add(hip, tip), 0.5), tip, pole, hip, 0, lengths, record.foot);
+    const partFaults = (leg: BuiltLeg): string[] => ([[dist(leg.hip, leg.knee), thighM, 'thigh'], [dist(leg.knee, leg.ankle), shinM, 'shin'], [dist(leg.ankle, leg.tip), footM, 'foot\'s part']] as const)
+      .filter(([is, asked]) => Math.abs(is - asked) > JOINT_M).map(([is, asked, name]) => `its ${name} ${is} m long, ${asked} m in the file`);
+    expect(built.lift01).toBe(0);
+    expect(built.over01).toBeGreaterThan(0);
+    expect(built.over01).toBeLessThan(1);
+    expect(partFaults(built)).toEqual([]);
+    // A broken copy: the ankle where the bake's rule alone stands it, not laid over. The shin does not reach it.
+    const steep = (record.foot.steepDeg * Math.PI) / 180;
+    const ruled = add(tip, scale(add(scale(away, Math.cos(steep)), [0, Math.sin(steep), 0]), footM));
+    expect(partFaults({ ...built, ankle: ruled }).some((fault) => fault.includes('shin'))).toBe(true);
   });
 
   it('fails on broken copies', () => {
