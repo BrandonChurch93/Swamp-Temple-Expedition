@@ -85,7 +85,7 @@
     "disc-stone-pitted-grey"
    ],
    "triangles": 49916,
-   "bytes": 2092192
+   "bytes": 2097680
   },
   {
    "thing": "idol",
@@ -97,7 +97,7 @@
     "idol-stone-mottled-green"
    ],
    "triangles": 15920,
-   "bytes": 743416
+   "bytes": 750484
   }
  ],
  "maps": {
@@ -200,8 +200,8 @@
    "colour": "disc-stone-pitted-grey.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 548251,
-    "height": 507915
+    "colour": 441328,
+    "height": 485899
    },
    "wornBy": [
     "disc"
@@ -214,8 +214,8 @@
    "colour": "idol-stone-mottled-green.colour.png",
    "sizePx": 1024,
    "bytes": {
-    "colour": 950818,
-    "height": 433334
+    "colour": 950716,
+    "height": 433126
    },
    "wornBy": [
     "idol"
@@ -274,8 +274,8 @@
     "height": "disc-stone-pitted-grey.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 548251,
-     "height": 507915
+     "colour": 441328,
+     "height": 485899
     },
     "of": "disc"
    }
@@ -286,8 +286,8 @@
     "height": "idol-stone-mottled-green.height.png",
     "sizePx": 1024,
     "bytes": {
-     "colour": 950818,
-     "height": 433334
+     "colour": 950716,
+     "height": 433126
     },
     "of": "idol"
    }
