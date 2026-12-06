@@ -1,9 +1,14 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:44 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:59 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:59 AM MT, Dec 6: heartbeat: my four run alone on the head with the alligator's take 29 (the four have not run on this commit)
+
+- My four run alone on `7f8826c22b6e9178a57ebcaf545b2e85f7c24766` (the alligator's take 29 with the long report's entry 145) since 5:44:32 AM MT; tsc and the build have ended with exit 0, the whole test runs. Beside it only text, this entry and small reads. Its printed ends come in the next entry.
+- STATED in the judged view at the boardwalk's broken end, film tier (my own still of the lay): take 29 reads there as take 28 did, a dark low body with pale glints on the plates' ridges, half behind a post; the head's change shows in the near render alone.
+- Next for the alligator's head, in scratch after the four: larger teeth, the nostril's pad, a softer top line of the snout; each judged beside `T-F` at the sheet's full size.
 ## 5:44 AM MT, Dec 6: the alligator's head, take 29, laid and pushed: a drawing alone, MEASURED (the four have not run on this commit)
 
 - Laid and pushed as `3f50d069e7d443e00c90c4ce123f14f8a5997023` (5:43:46 AM MT; on my own recommendation, the lead's note n3045, point 2; one revert takes it back): `public/models/alligator/alligator.glb` (1,340,296 bytes, sha256 `4b72fb0609ac8251fad87d055151073e743a9c329c7c8548d144d8d8f4c89bd6`; two bakes at these numbers gave this same file), its record, its row in `ASSETS.md` and its recipe. From the bake branch `1e4df573` (never merged). No number of the config and no test changed. No bound of a test changed.
