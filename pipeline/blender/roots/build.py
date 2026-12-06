@@ -328,13 +328,16 @@ def build():
         RU = K.get('ruin') if kind == 'wall' and K.get('ruin') and re.search(K['ruin']['match'], s['name']) else None; gone = set(); ruin_y = None
         if RU:
             tops = sorted({b[1][1] for b in boxes}, reverse=True)[:1 if re.search(RU['oneCourse'], s['name']) else RU['courses']]
-            def depth_at(b):
-                m = turned([(b[0][a] + b[1][a]) / 2 for a in range(3)], s['centre'], s.get('turn_y_deg', 0)); n = noise.noise(Vector((m[0] / RU['scaleM'], RU['seed'], m[2] / RU['scaleM'])))
-                return sum(1 for t in RU['from'] if n > t)
+            def noise_at(b):
+                m = turned([(b[0][a] + b[1][a]) / 2 for a in range(3)], s['centre'], s.get('turn_y_deg', 0)); return noise.noise(Vector((m[0] / RU['scaleM'], RU['seed'], m[2] / RU['scaleM'])))
+            def depth_at(b): n = noise_at(b); return sum(1 for t in RU['from'] if n > t)
             for d, top in enumerate(tops):
-                for b in boxes:
-                    if abs(b[1][1] - top) > 1e-6 or depth_at(b) <= d: continue
-                    if all(tuple(o[0]) in gone for o in boxes if abs(o[0][1] - top) < 1e-6 and o[0][run] < b[1][run] - 1e-6 and o[1][run] > b[0][run] + 1e-6): gone.add(tuple(b[0])); RUINED.setdefault(s['name'], []).append((b[0][run] - s['centre'][run], b[1][run] - s['centre'][run], b[0][1]))
+                row = [b for b in boxes if abs(b[1][1] - top) <= 1e-6]
+                for b in row:
+                    if depth_at(b) <= d: continue
+                    if all(tuple(o[0]) in gone for o in boxes if abs(o[0][1] - top) < 1e-6 and o[0][run] < b[1][run] - 1e-6 and o[1][run] > b[0][run] + 1e-6): gone.add(tuple(b[0]))
+                if d == 0 and row and all(tuple(b[0]) in gone for b in row): gone.discard(tuple(min(row, key=noise_at)[0]))   # one stone of the top course always stays, the one the noise passes least: the wall's file still reaches its solid's top (src/scenes/heart/stone.test.ts: no file falls short of its thing's box)
+            if gone: RUINED[s['name']] = [(b[0][run] - s['centre'][run], b[1][run] - s['centre'][run], b[0][1]) for b in boxes if tuple(b[0]) in gone]
             ruin_y = min(b[0][1] for b in boxes if abs(b[1][1] - tops[-1]) < 1e-6)   # the core ends under the lowest course that may be broken away; each stone kept above it has its own back
         for b_lo, b_hi in boxes:
             if min(b_hi[a] - b_lo[a] for a in range(3)) < K.get('sliverM', ST['sliverM']): continue
