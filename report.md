@@ -1,19 +1,19 @@
-# scenes_far_builder: report of 8:26 PM MT, Dec 5, 2026
+# scenes_far_builder: report of 9:01 PM MT, Dec 5, 2026
 
 (Rewritten at each limit, n3045. This branch is never merged anywhere.)
 
-**Time:** 8:26 PM MT, Dec 5, 2026 (the limit of 8:55 PM MT). The next report: 10:55 PM MT.
+**Time:** 9:01 PM MT, Dec 5, 2026. The report for the limit of 8:55 PM MT was laid here at 8:27 PM MT; this is the same report with the four's end written in. The next report: 10:55 PM MT.
 
 **Head:** `agent/scenes-far` `c78777e3`, pushed; `main` was last seen at `5f08191d` and is held. Bake branch `agent/scenes-far-bake` `e6209590`, pushed (it imports `bpy`; it goes into no batch). A third branch of my own, `agent/scenes-far-take9` `f3d417a0`, offered to no batch (see below).
 
 **Green or red:**
 - `b5f959dc` (the gate's hung vines, take 8; the hall's thin roots across the hall, take 45; it holds `main` `5f08191d`): GREEN by my four, alone on a scratch tree, from Sat Dec  5 19:38:02 MST 2026 to Sat Dec  5 20:13:47 MST 2026 (MEASURED): build 0 (`built in 44.00s`); tsc 0; tests 0: `Test Files 207 passed (207)`, `Tests 2244 passed | 1 expected fail | 2 skipped (2247)`; determinism 0: `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of`; `take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
 - `f4e72e6e` (the gate's hung vines, take 7; it holds `main` `d10436e5`): GREEN by my four, alone on a scratch tree, from Sat Dec  5 18:47:22 MST 2026 to Sat Dec  5 19:25:46 MST 2026 (MEASURED): build 0 (`built in 35.74s`); tsc 0; tests 0: `Test Files 207 passed (207)`, `Tests 2244 passed | 1 expected fail | 2 skipped (2247)`; determinism 0: `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of`; `take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. `b5f959dc` holds it.
-- `c78777e3` (the gate's hung vines, take 9, over `b5f959dc`; it holds `main` `5f08191d`): its four is RUNNING alone on a scratch tree (started Sat Dec  5 20:26:05 MST 2026); no word on it yet. Before the push (MEASURED): the four folders' own tests `Test Files 15 passed (15)`, `Tests 190 passed (190)`; tsc 0. Its green or red is written into this file when the four ends.
+- `c78777e3` (the gate's hung vines, take 9, over `b5f959dc`; it holds `main` `5f08191d`): GREEN by my four, alone on a scratch tree, from Sat Dec  5 20:26:05 MST 2026 to Sat Dec  5 21:00:46 MST 2026 (MEASURED): build 0 (`built in 28.28s`); tsc 0; tests 0: `Test Files 207 passed (207)`, `Tests 2244 passed | 1 expected fail | 2 skipped (2247)`; determinism 0: `determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of`; `take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. Before the push (MEASURED): the four folders' own tests `Test Files 15 passed (15)`, `Tests 190 passed (190)`; tsc 0.
 
-FOR THE BATCH: b5f959dc
+FOR THE BATCH: c78777e3
 
-(`b5f959dc` is my newest head with a green four. `c78777e3` enters no laying before its own four is green, n2750; this line is rewritten then.)
+(`c78777e3` is my newest head with a green four; it holds `b5f959dc` and `f4e72e6e`. This line was rewritten when its four ended, after the report of 8:27 PM MT.)
 
 **My worst place, by name (n3044): the gate's front beside S05.** Under `main`'s look the roots are pale and smooth of skin (their bark is the look's row `gate-root-bark`; MEASURED at each fetch by a count of that name in `main`'s files: 0 at `5f08191d`), the thin strands read orange and the tiers' stone is near black where S05's is grey green: those three are the look's. Of my own shapes there: the lintel's left end stood bare where S05 has leaves heaped at its edge (take 9, below, p1); what is left of mine is that the green falls as one rather solid mass where S05's is looser with stone showing through. After the gate: the escape's torrents beside S13 (p2): they do not yet read as torn water bursting from the walls.
 
@@ -34,7 +34,7 @@ FOR THE BATCH: b5f959dc
 - No file under `world/`, `sound/`, `config/`, `kit/` or `references/` was touched. No key was added to `config/showcase.json`. No mail went to the lead. Low data lines went to the look builder only (6:34, 6:36 and 7:39 PM MT).
 
 **What comes next (until 10:55 PM MT), worst first, each seen beside its approved picture in a scratch tree before it is handed in:**
-1. The four on `c78777e3`; its line and `FOR THE BATCH:` are rewritten here when it ends.
+1. (Done: the four on `c78777e3` is green, above.)
 2. The escape's torrents beside S13: a take that widens the falls, throws them further into the hall and tears their edges, so that they read as water from S13's camera with the hall open; seen beside S13 in a scratch tree; handed in only if it reads nearer S13 than take 8.
 3. The gate's front beside S05: the leaf mass looser, with stone showing through.
 4. When `main` holds `gate-root-bark`: the gate's roots back onto that row (six lines), one bake, one hand-in, one line in the near builder's `src/scenes/gate/models.test.ts` (red once before it), a four.
