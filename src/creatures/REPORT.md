@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:49 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:07 AM MT, Dec 6, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 3:07 AM MT, Dec 6: my four green alone on the tip with the alligator's take 26 (`b7e073e9`) (the four have not run on this commit)
+
+- GREEN by my four, run alone on `b7e073e9f6ea6fa88f85ed8b57926954dc2c2f36`, 2:40:33 to 3:06:28 AM MT (MEASURED; logs kept aside):
+- npx tsc --noEmit -p . : exit 0, no output.
+- npm run build : exit 0; last line "built in 1.72s".
+- npm test : exit 0; "Test Files  198 passed (198)"; "Tests  2147 passed | 1 expected fail | 2 skipped (2150)"; "Duration  1494.45s".
+- npm run determinism : exit 0; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; "take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81".
+- The head of this entry is that head with my report's text and main's kit text (`ce91ad78`) alone on top; the four have not run on it. `b7e073e9` holds the lay of the alligator's head, take 26 (`2aec5072`: the eye under the brow, the skull's table), MEASURED before its push as a drawing alone (my tree 38,790 ticks, sum 6d846f9f; the batch's tree 39,238 ticks, sum 1a2f0e80; each as without it), and the spider's eighth take. It also holds, from before, the longer legs (`1ee88a9b`) and the reared pose (`96089cfd`), which move the take on the batch's tree and wait for the lead's word: I offer no head.
+- The work disk stood at 777 MB free after the four; I cleared the test builds under `out/work/` of my tree (a test run makes them again): 2,142 MB after.
+- Now, in scratch on the bake tree (nothing pushed): trial 31 of the spider's body: the guard hairs stand off the limb and the body (60 and 62 degrees from straight out, where every hair lay at 84), the rest of the coat as it lay, no hair longer or thicker. Judged at the rear's hold beside S08. Then the alligator's teeth and moss beside T-F.
 ## 2:49 AM MT, Dec 6: my four run alone on the tip with the alligator's take 26 (`b7e073e9`); the report of 2:55 AM MT pushed (the four have not run on this commit)
 
 - The report for the limit of 2:55 AM MT is on `agent/creatures-report` (`47b556298c27810cfc5b2b33c24b283bf9d8906c`, pushed 2:40:20 AM MT; never merged): `report.md` with `p1.jpg` and `p2.jpg` (the spider's eighth take at the rear's hold beside S08, from my scratch camera set back and from the walker's eyes) and `p3.jpg` (the alligator's head, take 26, in the bake's plain render beside its design sheet T-F). Slips 148 to 154 are said in it. Its asks: the pass's timing against picture 02 (it moves the take: left for the lead's word) and, named to the look, the wake's straight bright bars and the glint on the plates under the water.
